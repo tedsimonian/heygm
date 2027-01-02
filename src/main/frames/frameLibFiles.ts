@@ -1,5 +1,5 @@
 /// <reference types="electron-vite/node" />
-import { FRAME_LIB_PINS } from "virtual:fm-frame-lib";
+import { FRAME_LIB_PINS } from "virtual:gm-frame-lib";
 
 /**
  * The frame realm's lib as this build made it (scripts/frame-lib.ts): every

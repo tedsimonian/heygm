@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The captain's Split at the fold switch: on by default, so nobody's open iPhone Duo changes after the update, and kept
+/// The person's Split at the fold switch: on by default, so nobody's open iPhone Duo changes after the update, and kept
 /// on the device across launches once turned off.
 struct PhoneFoldSplitTests {
     /// A defaults domain of this test's own, removed after it, so the app's real choice is never read or changed.
@@ -32,7 +32,7 @@ struct PhoneFoldSplitTests {
     }
 }
 
-/// The captain's pick "Maximize card, as on the Mac", with the plan's "a maximized card stays maximized from card to card
+/// The person's pick "Maximize card, as on the Mac", with the plan's "a maximized card stays maximized from card to card
 /// and after a relaunch, saved on the device like Theme": the usual split at first, and each choice kept across launches.
 struct PhoneCardMaximizedTests {
     @Test func startsRestoredAndKeepsEachChoiceAcrossReads() {

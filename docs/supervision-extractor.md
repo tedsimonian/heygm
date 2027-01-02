@@ -3,7 +3,7 @@
 `pnpm extract:supervision` is an offline reader of **pre-S7c exports only**, not a source of current model turns.
 The app no longer writes `userData/supervision/sessions/`; the whose-turn rule sorts reports without a model session (`docs/report-sort.md`).
 The reader stays available for archived transcripts and databases, including the committed replay fixtures.
-It joins historical **decisions** (`supervision_outcomes`) to their **inputs and trajectories**: the served wake and context, `crew_status` and its result, and the assistant text.
+It joins historical **decisions** (`supervision_outcomes`) to their **inputs and trajectories**: the served wake and context, `studio_status` and its result, and the assistant text.
 No schema change, no product surface, no inference, nothing leaves the box.
 
 Current whose-turn outcomes still appear in the `supervision_outcomes` compatibility view with `model = "rule:<id>"`, but have no model transcript.
@@ -18,7 +18,12 @@ pnpm extract:supervision --user-data /path/to/pre-S7c/userData --out turns.jsonl
 pnpm export:corpus --user-data /path/to/pre-S7c/userData --out ./corpus
 ```
 
-Every input is a parameter: `--user-data`, `--supervision-sessions` (default `<user-data>/supervision/sessions`), `--db` (default `<user-data>/firstmate.db`), `--session-file` (repeatable, overrides the directory).
+Every input is a parameter:
+`--user-data`,
+`--supervision-sessions` (default `<user-data>/supervision/sessions`),
+`--db` (default `<user-data>/gm.db`),
+`--session-file` (repeatable,
+overrides the directory).
 The historical rolling-session pointer in `settings` (`supervision-session-file`) is read too, even when it sits outside the sessions directory.
 The default userData path remains supported for retained archives, not for collecting new supervision turns.
 An exported copy of another machine's userData runs identically.
@@ -42,7 +47,7 @@ Every record says what its join rests on (`join_basis`), strongest first:
 |---|---|
 | `decision-id` | A `decided` task event whose `producer.role` is `supervision` (R2). `disposition.outcomeId` joins the outcome row, `served.prompt.entryId` the session entry (preferring the file whose name matches `served.sessionFile`, so a path recorded on another machine still joins), and `disposition.toolCalls[].id` the calls and their results. A host-sorted repeat joins its row with `transcript` and `served` null: no model was served. |
 | `text-exact` | History before R2 has no decision record. An outcome row joins the unclaimed served turn with the same **task** (the context segment's `[context] task <id>` or the `report_outcome` call's `task_id`), the same **wake payload** (the served `[wake] ` line is the row's `wake` column verbatim), at its **time** (the row's `at` inside the turn's first and last entry timestamps, ±`TURN_TIME_SLACK_MS`). A `report_outcome` call matching the row's verdict and summary breaks ties. |
-| `text-prefix` | The same join for either known historical truncation shape: a stored `capWithOverflow` marker whose head prefixes the served wake, or the legacy 160-character excerpt exercised by `fleet-captain-only`. Other shorter prefixes do not match. |
+| `text-prefix` | The same join for either known historical truncation shape: a stored `capWithOverflow` marker whose head prefixes the served wake, or the legacy 160-character excerpt exercised by `fleet-person-only`. Other shorter prefixes do not match. |
 | `unjoined` | Nothing joined. `miss.reason` says why. |
 
 Nothing is dropped: every outcome row and every served turn yields a record, so "all turns joined or each miss explained" is a property of the output.
@@ -59,7 +64,7 @@ Miss reasons:
 | `served-entry-unlocated` | decision | the decision recorded no session entry (the turn failed before it reached the tree) |
 | `session-entry-missing` | decision | the named entry is in no session read |
 | `not-a-wake` | turn | the served text has no wake shape |
-| `turn-failed` / `unreported` | turn | the turn failed, or ended clean without `report_outcome` (handed to the first mate) |
+| `turn-failed` / `unreported` | turn | the turn failed, or ended clean without `report_outcome` (handed to the GM) |
 | `report-refused` | turn | `report_outcome` was refused, so no row exists |
 | `no-outcome-row` | turn | reported, but no row matches `(task_id, wake, at)` |
 
@@ -82,7 +87,17 @@ Every `fleet` outcome row raises a **warning** (stderr, and `manifest.supervisio
   - null - no wake shape, the raw `text` is kept instead.
     Historical reframed segments have no `origin` because none was recorded.
     `text_sha256` fingerprints the served text.
-- **The trajectory**: `crew_status` (each call's id, args and result), `report_outcome` (the call that filed this row), `other_tool_calls` (`steer_crewmate`, `tasks`, extra reports), `assistant`, `turn_failed`, `error`, `model`.
+- **The trajectory**:
+  `studio_status` (each call's id,
+  args and result),
+  `report_outcome` (the call that filed this row),
+  `other_tool_calls` (`steer_helper`,
+  `tasks`,
+  extra reports),
+  `assistant`,
+  `turn_failed`,
+  `error`,
+  `model`.
 - **Provenance**: `contract` `{version, prompt_sha, tools_sha}` and `prefix_message_count` from the R2 decision - **null before R2, never re-badged** with the version this checkout serves; `row_provenance` is the outcome row's own migration-15 stamp, verbatim (its `tools_sha` is over tool names only, a different thing).
 - **The label**: C3's `missed_escalation` / `missed_note` / `missed_at`, verbatim.
   Null is no label, never a confirmed negative.
@@ -92,7 +107,11 @@ Every `fleet` outcome row raises a **warning** (stderr, and `manifest.supervisio
 
 `tests/extract-supervision-turns.test.ts` drives the **real CLI**:
 
-- over the replay fixtures' independently authored historical-format supervision sessions with their outcome rows loaded into a database built by the app's own migrations - `fleet-mixed` joins 174 of 174 turns `text-exact` with the served wake equal to the stored payload; `fleet-captain-only`'s excerpted stored wakes join 18 of 18 as `text-prefix`; the reconstructions' turns, which have no outcome table, are each explained `no-outcome-row`;
+- over the replay fixtures' independently authored historical-format supervision sessions with their outcome rows loaded into a database built by the app's own migrations - `fleet-mixed` joins 174 of 174 turns `text-exact` with the served wake equal to the stored payload;
+  `fleet-person-only`'s excerpted stored wakes join 18 of 18 as `text-prefix`;
+  the reconstructions' turns,
+  which have no outcome table,
+  are each explained `no-outcome-row`;
 - over a synthetic archive built with current migrations and stores: a historical framed session, the `decided` record written through `TaskService.turns.recordDecision`, and the settings row written through `SettingsStore` - the framed turn joins by id with the served fingerprint matching, a pre-R2 turn whose wake quotes `[context]` reframes exactly, a host-sorted repeat joins by id with no transcript, every other row and turn carries its miss reason, a backup copy is excluded, a planted key is redacted, the `fleet` row warns, and a shut gate reads nothing;
 - through C4, which writes the records as `supervision-turns.jsonl` beside `supervision.jsonl`;
 - over a current rule outcome with no supervision directory: both exports retain the row without inventing a transcript.

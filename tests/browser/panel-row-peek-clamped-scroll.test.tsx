@@ -11,7 +11,7 @@ import { openSize } from "./window";
 /**
  * A Tasks row the pointer rests on keeps its summary while the row stays
  * under the pointer, even when its rail's scroll position changes (the
- * captain's report: the hover preview on a Tasks row disappeared by itself).
+ * person's report: the hover preview on a Tasks row disappeared by itself).
  * With the Tasks list scrolled to its end, the panel above it on the rail
  * gets shorter: the Tasks panel's body grows upward, and the browser pulls
  * its scroll position back by as much, so the Tasks frame and the row in it
@@ -20,7 +20,7 @@ import { openSize } from "./window";
  * afterwards moves the frame and still lets the row go.
  */
 
-/** The rail's height and the panel above the Tasks panel, px, as the captain's window drew them. */
+/** The rail's height and the panel above the Tasks panel, px, as the person's window drew them. */
 const RAIL_PX = 760;
 const ABOVE_PX = 162;
 
@@ -31,7 +31,7 @@ const nextFrames = () =>
 test("a Tasks row's summary stays when the panel above shrinks and the Tasks list's scroll position is pulled back", async () => {
   const api = Object.freeze(fakeBridge(await freshHome()).api);
   Object.defineProperty(window, "heygm", { value: api, configurable: false });
-  Object.defineProperty(window, "firstmate", { value: api, configurable: false });
+  Object.defineProperty(window, "gm", { value: api, configurable: false });
   await openSize();
 
   // Section: a rail with a panel above the Tasks panel, whose body scrolls

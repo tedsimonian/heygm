@@ -4,10 +4,10 @@ import { type LastRound, type LastTurn, lastTurnReplySchema } from "./lastTurn";
 import { throughSchema } from "./through";
 
 /**
- * The conversation (INF-6337's plan, the captain's Approve and build;
- * docs/composer.md "The conversation"): everything the captain did directly
- * and what came back, newest first. A round is one act of the captain's - a
- * message to the first mate, a press of a card's own button, or a line typed
+ * The conversation (a plan, the person's Approve and build;
+ * docs/composer.md "The conversation"): everything the person did directly
+ * and what came back, newest first. A round is one act of the person's - a
+ * message to the GM, a press of a card's own button, or a line typed
  * under a card - with what answered it. A choice a card's script made, a
  * card put aside or taken down, and anything an agent did alone are not
  * rounds.
@@ -24,14 +24,14 @@ export const conversationCardSchema = z.object({
   /** `cardPresentation`'s kind: the chip the card's head carries. */
   presentation: z.enum(["note", "decision", "attention"]),
   taskId: z.string().optional(),
-  /** The task's key, such as INF-12, when the card belongs to a task. */
+  /** The task's key, such as HGM-12, when the card belongs to a task. */
   taskKey: z.string().optional(),
 });
 export type ConversationCard = z.infer<typeof conversationCardSchema>;
 
-/** The card author's first line after the captain's, in the card's thread. */
+/** The card author's first line after the person's, in the card's thread. */
 export const conversationAnswerSchema = z.object({
-  who: z.enum(["firstmate", "crewmate"]),
+  who: z.enum(["gm", "helper"]),
   text: z.string(),
   at: z.number(),
 });
@@ -43,7 +43,7 @@ const roundBase = {
   at: z.number(),
 };
 
-/** What a round the captain typed carries of the files it sent (docs/composer.md, "Files you sent"). */
+/** What a round the person typed carries of the files it sent (docs/composer.md, "Files you sent"). */
 const sentFilesFields = {
   /** The text files it sent, pasted or dropped, by name and size. */
   files: sentFilesSchema.optional(),
@@ -56,24 +56,24 @@ const sentFilesFields = {
 };
 
 export const conversationRoundSchema = z.discriminatedUnion("kind", [
-  // A message to the first mate in the main message box.
+  // A message to the GM in the main message box.
   z.object({
     ...roundBase,
     kind: z.literal("message"),
-    /** The captain's words; empty for a message that was only pictures. */
+    /** The person's words; empty for a message that was only pictures. */
     you: z.string(),
-    /** The first mate's reply, as the strip keeps it; null while none was given. */
+    /** The GM's reply, as the strip keeps it; null while none was given. */
     reply: lastTurnReplySchema.nullable(),
     through: throughSchema.optional(),
-    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),
     /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent from an older core. */
     callTurn: z.string().optional(),
-    /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
+    /** The person took the message back (docs/task-capture.md, "Taking back a message"). */
     takenBack: z.literal(true).optional(),
-    /** The words of the message this one replaced, which the captain took back to send it. */
+    /** The words of the message this one replaced, which the person took back to send it. */
     replaces: z.string().optional(),
-    /** The pictures the message sent, each read with `inf:pictures:sent`. */
+    /** The pictures the message sent, each read with `gm:pictures:sent`. */
     sent: sentPicturesSchema.optional(),
     ...sentFilesFields,
   }),
@@ -84,24 +84,24 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     card: conversationCardSchema,
     /** The button's words. */
     label: z.string(),
-    /** Pressed by voice on a call with the first mate (docs/live-voice.md). */
+    /** Pressed by voice on a call with the GM (docs/live-voice.md). */
     spoken: z.literal(true).optional(),
     /** The pictures the card's field sent with the choice. */
     sent: sentPicturesSchema.optional(),
     /** The text files it sent, by name and size. */
     files: sentFilesSchema.optional(),
   }),
-  // A line the captain typed under a card.
+  // A line the person typed under a card.
   z.object({
     ...roundBase,
     kind: z.literal("reply"),
     card: conversationCardSchema,
     you: z.string(),
     answer: conversationAnswerSchema.nullable(),
-    /** Said on a call with the first mate (docs/live-voice.md), not typed. */
+    /** Said on a call with the GM (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),
     /**
-     * The first mate's reply line, for a line typed under its own card, which
+     * The GM's reply line, for a line typed under its own card, which
      * is also a message (null while none was given); absent on any other line.
      */
     reply: lastTurnReplySchema.nullable().optional(),
@@ -142,7 +142,7 @@ export function newerRound(a: ConversationCursor, b: ConversationCursor): number
   return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
 }
 
-/** A round the captain sent as a message, as the strip's rounds are: one typed under a card included. */
+/** A round the person sent as a message, as the strip's rounds are: one typed under a card included. */
 export function sentAsMessage(round: ConversationRound): boolean {
   return round.kind === "message" || (round.kind === "reply" && round.reply !== undefined);
 }
@@ -150,8 +150,8 @@ export function sentAsMessage(round: ConversationRound): boolean {
 /**
  * One round the strip above the message box draws (docs/composer.md "The
  * last turn"). A message keeps the window's live round - its reply line and
- * working mark - and, when it was typed under the first mate's own card,
- * that card. A press of a card's button or a line typed under a crewmate's
+ * working mark - and, when it was typed under the GM's own card,
+ * that card. A press of a card's button or a line typed under a helper's
  * card draws as one row with the card's name.
  */
 export type StripRound = {

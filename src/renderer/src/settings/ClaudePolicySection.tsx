@@ -1,13 +1,13 @@
-import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
+import type { ClaudeStudioMode } from "@shared/claudeStudioMode";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel, SettingRow } from "./settingRows";
 
 /**
  * Settings -> General's rows on a Claude Code policy (docs/harness-policies.md,
- * "In Settings"): the mode such a policy on the first mate's computer leaves
- * Claude crewmates and a Claude first mate there. Shown only when the policy
+ * "In Settings"): the mode such a policy on the GM's computer leaves
+ * Claude helpers and a Claude GM there. Shown only when the policy
  * turns permission bypass off, as read-only rows: HeyGM works within the
  * policy and never loosens it, so a person changes nothing here.
  */
@@ -24,9 +24,9 @@ function ModeValue({ value, words }: { value: string; words: string }) {
 }
 
 export function ClaudePolicySection() {
-  // The policy is the first mate's computer's Claude Code's, so another computer's window names it.
+  // The policy is the GM's computer's Claude Code's, so another computer's window names it.
   const here = useHereAs();
-  const [mode, setMode] = useState<ClaudeCrewMode | null>(null);
+  const [mode, setMode] = useState<ClaudeStudioMode | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -41,7 +41,7 @@ export function ClaudePolicySection() {
     };
   }, []);
 
-  if (!mode || mode.crew === "bypass") return null;
+  if (!mode || mode.studio === "bypass") return null;
   return (
     <section data-claude-policy-section="" style={{ marginTop: SECTION_GAP }}>
       <SectionLabel>{m.settingsClaudePolicyHeading()}</SectionLabel>
@@ -52,29 +52,29 @@ export function ClaudePolicySection() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         <SettingRow
-          id="claude-policy-crew"
-          title={m.settingsClaudePolicyCrew()}
+          id="claude-policy-studio"
+          title={m.settingsClaudePolicyStudio()}
           description={
-            mode.crew === "auto"
-              ? m.settingsClaudePolicyCrewAuto()
-              : m.settingsClaudePolicyCrewAskFirst()
+            mode.studio === "auto"
+              ? m.settingsClaudePolicyStudioAuto()
+              : m.settingsClaudePolicyStudioAskFirst()
           }
           control={
             <ModeValue
-              value={mode.crew}
+              value={mode.studio}
               words={
-                mode.crew === "auto"
+                mode.studio === "auto"
                   ? m.settingsClaudePolicyAutoMode()
                   : m.settingsClaudePolicyAskFirstMode()
               }
             />
           }
         />
-        {mode.firstMate === "stopped" && (
+        {mode.gm === "stopped" && (
           <SettingRow
-            id="claude-policy-first-mate"
-            title={m.settingsClaudePolicyFirstMate()}
-            description={m.settingsClaudePolicyFirstMateStopped()}
+            id="claude-policy-gm"
+            title={m.settingsClaudePolicyGm()}
+            description={m.settingsClaudePolicyGmStopped()}
             control={<ModeValue value="stopped" words={m.settingsClaudePolicyStopped()} />}
           />
         )}

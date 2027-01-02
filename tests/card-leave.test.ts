@@ -5,7 +5,7 @@ import { CARD_LEAVE } from "../src/shared/cardLeave";
 
 const docs = readFileSync("docs/card-authoring.md", "utf8");
 
-// INF-1879: future card work must use the same corner owner and dispatcher, not only the same glyph.
+// Future card work must use the same corner owner and dispatcher, not only the same glyph.
 it("accepts the current shared corner and rejects a caller-owned close button", () => {
   const owner = readFileSync("src/renderer/src/design/cards/CardSize.tsx", "utf8");
   expect(
@@ -49,7 +49,7 @@ it("rejects a second close caller and out-of-order documentation through the lin
   ).toEqual([expect.stringContaining("corner rows must match")]);
 });
 
-// INF-9684 part decline-words: decision Put aside rest words say it still waits; notes and attention keep theirs.
+// An earlier task part decline-words: decision Put aside rest words say it still waits; notes and attention keep theirs.
 it("gives decisions their own Put aside rest words while notes and app cards keep theirs", () => {
   expect(CARD_LEAVE.decision.restWords).toBe("Put aside · still waits on you");
   expect(CARD_LEAVE.note.restWords).toBe("Put aside · waits in Tasks, back when it changes");

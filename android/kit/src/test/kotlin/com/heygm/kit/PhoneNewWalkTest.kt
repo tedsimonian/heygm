@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * "N new" on Home's pager (INF-11813's goal; INF-7399 on the iPhone): it shows each new card once in the stack's order as
+ * "N new" on Home's pager (an earlier task's goal; an earlier task on the iPhone): it shows each new card once in the stack's order as
  * its count falls, goes away rather than going round when the computer refuses every sighting, and comes back once to a
  * card it passed before that card's body drew while shown at rest. Cards are the test home's `new-cards-fixture` notes.
  */
@@ -14,7 +14,7 @@ class PhoneNewWalkTest {
     private val titles = listOf("Alpha tide note", "Bravo crane note", "Charlie fees note", "Delta pilot note")
 
     private fun card(index: Int, update: Int = 1, seen: Boolean = false): PhoneCard = PhoneCard.read(json(mapOf(
-        "id" to "new-cards-1-${index + 1}", "title" to "${titles[index]} 1", "author" to "firstmate",
+        "id" to "new-cards-1-${index + 1}", "title" to "${titles[index]} 1", "author" to "gm",
         "body" to "<p>${titles[index]} 1.</p>", "actions" to emptyList<Any>(),
         "lifecycleId" to "new-cards-1-${index + 1}-life", "currentUpdateId" to "new-cards-1-${index + 1}-update-$update",
         "currentUpdateSeen" to seen,

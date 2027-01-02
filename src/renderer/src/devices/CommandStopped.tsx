@@ -13,7 +13,7 @@ import { motionEase, motionToken } from "../design/motion";
  * The notice over a window whose command stopped (design skill
  * `components/devices/CommandStopped.prompt.md`; docs/run.md, "When the
  * command stops"). The window was opened beside HeyGM started by a
- * command and holds no first mate of its own, so it says what happened
+ * command and holds no GM of its own, so it says what happened
  * over the whole window: it waits where the command will be started
  * again, and otherwise offers Start it here beside Quit. Over the program
  * this window started that runs and does not answer, it offers Restart it
@@ -42,7 +42,7 @@ export function CommandStopped({
   const root = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const lineId = useId();
-  // Focus starts on Quit, so Enter alone never starts a first mate here; Escape closes nothing.
+  // Focus starts on Quit, so Enter alone never starts a GM here; Escape closes nothing.
   useModalKeys(root, () => {});
   useLayoutEffect(() => {
     const el = root.current;

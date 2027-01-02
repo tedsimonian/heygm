@@ -3,9 +3,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { feedLineFrom } from "@shared/feed";
-import { joinHome } from "../../src/core/helper/join";
 import { SILENCE_RECORD_FILE } from "../../src/core/silence/record";
 import { silenceTimesAt } from "../../src/core/silence/rule";
+import { joinHome } from "../../src/core/workMode/join";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { runLabelOf } from "../../src/shared/codeNames";
 import { canPause, pausesOf } from "../helpers/pausedProcess";
@@ -32,7 +32,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * The guard outside a server (docs/run.md, "When the system pauses it";
- * INF-17278's approved plan, part "Wake or restart a first mate that goes
+ * an approved plan, part "Wake or restart a GM that goes
  * silent"): a server a Mac pauses whole is woken with its work going on,
  * one that stays paused is ended once and started again by its service
  * manager, and "a stuck main thread and a busy one must never be
@@ -130,7 +130,7 @@ async function picture(page: Page, name: string) {
   await test.info().attach(name, { path, contentType: "image/png" });
 }
 
-test("a first mate that stays paused is restarted once, and not again within the hour", async () => {
+test("a GM that stays paused is restarted once, and not again within the hour", async () => {
   test.skip(!canPause(), "freezing a control group takes an administrator, which this one lacks");
   test.setTimeout(180_000 + 12 * TIMES.endAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
@@ -154,7 +154,7 @@ test("a first mate that stays paused is restarted once, and not again within the
       pausesOf(holder(), await insideOf(() => manager.said(LABEL), nth));
     let pauses: ReturnType<typeof pausesOf> | undefined;
     try {
-      await test.step("a crewmate's turn is going as the first mate is paused", async () => {
+      await test.step("a helper's turn is going as the GM is paused", async () => {
         const input = promptInput(page);
         await expect(input).toBeEnabled({ timeout: 60_000 });
         await input.fill(`${SPAWN_PROMPT_MARKER} ${HELD_MOVE_TURN_MARKER} on the checklist`);
@@ -202,7 +202,7 @@ test("a first mate that stays paused is restarted once, and not again within the
   }
 });
 
-test("a first mate the system pauses once goes on in the same process with the turn it was in", {
+test("a GM the system pauses once goes on in the same process with the turn it was in", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(
@@ -235,8 +235,8 @@ test("a first mate the system pauses once goes on in the same process with the t
       // The model's stream the turn waits on stayed open through the pause: a turn begun again would ask anew.
       expect(provider.heldRequests()).toBe(1);
 
-      provider.releaseHeldCrew();
-      // The window drops a first mate it heard nothing from for 10 seconds, and its reads are
+      provider.releaseHeldStudio();
+      // The window drops a GM it heard nothing from for 10 seconds, and its reads are
       // refused until it has reached it again.
       await expect(async () => {
         const outcome = await page.evaluate(async (wanted) => {
@@ -257,12 +257,12 @@ test("a first mate the system pauses once goes on in the same process with the t
   }
 });
 
-/** What a first mate that runs but does not answer is doing, longer than a paused one would last. */
+/** What a GM that runs but does not answer is doing, longer than a paused one would last. */
 const NOT_ANSWERING = {
   stuck: `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ${PAST_THE_END})`,
   busy: `{ const until = Date.now() + ${PAST_THE_END}; while (Date.now() < until); }`,
 };
-test("a first mate whose main thread is stuck or busy is never restarted, and one stopped with a signal is not even woken", async () => {
+test("a GM whose main thread is stuck or busy is never restarted, and one stopped with a signal is not even woken", async () => {
   test.setTimeout(180_000 + 2 * PAST_THE_END);
   const start = async () => {
     const userDataDir = scratchDir("heygm-silence-runs-");

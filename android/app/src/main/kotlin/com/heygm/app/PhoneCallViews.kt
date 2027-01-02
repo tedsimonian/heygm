@@ -72,15 +72,15 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sin
 
-// A call with the first mate as the phone draws it (docs/live-voice.md, "From a phone"; the iPhone's
+// A call with the GM as the phone draws it (docs/live-voice.md, "From a phone"; the iPhone's
 // PhoneCallViews.swift): the Call button at the message box's end, the row the box grows by, the chip over every other
-// place, and the line that says why a call ended. The accent means the call, ember only that the first mate works, and
+// place, and the line that says why a call ended. The accent means the call, ember only that the GM works, and
 // red only End.
 
 /** The sound a call opens; a journey puts its own in, since an emulator's microphone hears nothing a test says. */
 internal var phoneCallSound: (Context, suspend () -> Boolean) -> PhoneCallAudio = ::PhoneCallSound
 
-/** Calls the first mate on the card in front, asking for the microphone the first time. */
+/** Calls the GM on the card in front, asking for the microphone the first time. */
 @Composable
 internal fun rememberPhoneCallDial(session: PhoneSession, card: () -> String?): () -> Unit {
     val context = LocalContext.current
@@ -118,7 +118,7 @@ private fun CallControl(icon: ImageVector, words: String, tag: String, tint: Col
     ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp)) }
 }
 
-/** Calls the first mate, where Send stands once there is something to send. */
+/** Calls the GM, where Send stands once there is something to send. */
 @Composable
 internal fun PhoneCallButton(press: () -> Unit) =
     CallControl(PhoneIcons.handset, PhoneMessages.`phoneCallStart`(), "call-start", LocalPalette.current.secondary, press = press)
@@ -163,9 +163,9 @@ private fun PhoneCallTimer(call: PhoneCall, liveAt: Long?, modifier: Modifier = 
 
 /** The levels as drawn: up fast, down slowly, kept across frames. */
 private class PhoneCallLevels {
-    var captain = 0.0; private set
-    var mate = 0.0; private set
-    fun step(call: PhoneCall) { captain = ease(captain, call.captainLevel); mate = ease(mate, call.mateLevel) }
+    var person = 0.0; private set
+    var gm = 0.0; private set
+    fun step(call: PhoneCall) { person = ease(person, call.personLevel); gm = ease(gm, call.gmLevel) }
     private fun ease(from: Double, to: Double) = from + (to - from) * (if (to > from) 0.35 else 0.1)
 }
 
@@ -182,7 +182,7 @@ private fun callFrames(step: () -> Unit): () -> Long {
 private const val HEARD = 0.05
 
 /**
- * Who speaks now: the first mate's smooth line, the captain's bars, or the flat ember line of work under way. With the
+ * Who speaks now: the GM's smooth line, the person's bars, or the flat ember line of work under way. With the
  * phone's animations off nothing moves: level bars, and the work line's dot rests at its middle.
  */
 @Composable
@@ -199,14 +199,14 @@ private fun PhoneCallWave(call: PhoneCall, working: Boolean, modifier: Modifier 
     ) {
         val now = clock().toDouble()
         when {
-            call.speaking && !still -> voiceLine(palette.accent, now, levels.mate)
-            working && (still || levels.captain < HEARD) -> workLine(palette.hot, now, still)
-            else -> captainBars(palette.accent, now, levels.captain)
+            call.speaking && !still -> voiceLine(palette.accent, now, levels.gm)
+            working && (still || levels.person < HEARD) -> workLine(palette.hot, now, still)
+            else -> personBars(palette.accent, now, levels.person)
         }
     }
 }
 
-private fun DrawScope.captainBars(color: Color, now: Double, level: Double) {
+private fun DrawScope.personBars(color: Color, now: Double, level: Double) {
     val count = (size.width / 5.dp.toPx()).toInt()
     val middle = count / 2.0
     val least = 2.dp.toPx()
@@ -300,7 +300,7 @@ private fun ChipBars(call: PhoneCall) {
     val clock = callFrames { levels.step(call) }
     Canvas(Modifier.size(width = 14.dp, height = 14.dp)) {
         clock()
-        val level = if (still) 0.0 else maxOf(levels.captain, levels.mate)
+        val level = if (still) 0.0 else maxOf(levels.person, levels.gm)
         CHIP_BARS.forEachIndexed { index, weight ->
             val height = (3 + 10 * min(1.0, level * weight * 1.6)).dp.toPx()
             drawRoundRect(color, Offset((index * 4).dp.toPx(), (size.height - height) / 2), Size(2.dp.toPx(), height), CornerRadius(1.dp.toPx()))
@@ -308,7 +308,7 @@ private fun ChipBars(call: PhoneCall) {
     }
 }
 
-/** The voice mark before words the captain said on a call. */
+/** The voice mark before words the person said on a call. */
 @Composable
 internal fun PhoneSpokenMark() {
     val words = PhoneMessages.`phoneCallSpoken`()
@@ -339,15 +339,15 @@ internal fun PhoneCallCaptionLines(caption: PhoneCallCaption, working: Boolean) 
             Box(Modifier.size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
             Spacer(Modifier.width(PhoneTheme.space2))
             // The newest words stay in sight as the reply grows past the line.
-            Text(caption.mate.ifEmpty { if (working) PhoneMessages.`phoneComposerWorking`() else "" }, style = PhoneFonts.subheadline.ownDirectionFromLeading(),
-                color = if (caption.mate.isEmpty()) palette.muted else palette.secondary, maxLines = 1, overflow = TextOverflow.StartEllipsis,
-                modifier = Modifier.testTag("call-caption-mate"))
+            Text(caption.gm.ifEmpty { if (working) PhoneMessages.`phoneComposerWorking`() else "" }, style = PhoneFonts.subheadline.ownDirectionFromLeading(),
+                color = if (caption.gm.isEmpty()) palette.muted else palette.secondary, maxLines = 1, overflow = TextOverflow.StartEllipsis,
+                modifier = Modifier.testTag("call-caption-gm"))
         }
     }
 }
 
 /**
- * The line under the message box after a call that ended without the captain, or could not start, with the one thing to
+ * The line under the message box after a call that ended without the person, or could not start, with the one thing to
  * do about it. It stays until they dismiss it, call again or send a message.
  */
 @Composable

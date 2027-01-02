@@ -10,7 +10,7 @@ import type { PluginInstallSource, PluginRecords } from "./pluginRecords";
 import { type PluginFetchRequest, PluginSourceError } from "./pluginSource";
 
 /**
- * The rule (approved plan INF-10462, part "policy-install-sources", and
+ * The rule (approved plan an earlier task, part "policy-install-sources", and
  * docs/managed-policy.md, "Install sources"): nothing is fetched or served
  * from a source no allowed entry matches. Under `allowedInstallSources` an
  * add is fetched, and an item added earlier serves, only when every policy

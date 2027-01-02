@@ -7,9 +7,9 @@ import { expectUpdateSeen, pagerAt, shownCard } from "./stack";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * INF-4541, the captain's approved plan for a user's two asks: "N new" takes
+ * The person's approved plan for a user's two asks: "N new" takes
  * you to the new cards, and the pager's arrows go round past either end.
- * Data: four ready first mate notes saved before launch, none of them seen.
+ * Data: four ready GM notes saved before launch, none of them seen.
  * Isolated Electron, no accounts or shared resources. Completion: each press
  * of the new-card key or the badge, made as soon as the window has seen the
  * card before it and before the owner's mark returns, brings up the next new card in the pager's order, ⇧⌘] on the last card shows the first and ⇧⌘[ on the first the last,
@@ -36,8 +36,8 @@ test("the new-card key and badge show each new card, and the arrows go round pas
         id: `ring-${index + 1}`,
         title,
         body: `<p>${title}.</p>`,
-        author: "firstmate",
-        meta: "firstmate",
+        author: "gm",
+        meta: "gm",
         priority: 20,
         status: "ready",
         actions: [],
@@ -55,7 +55,7 @@ test("the new-card key and badge show each new card, and the arrows go round pas
     await expectUpdateSeen(page, "ring-1");
     await expect(newBadge(page)).toHaveText("3 new");
 
-    // INF-4547 review, the captain's pick: each press reaches a new card it has not shown, never
+    // An earlier task review, the person's pick: each press reaches a new card it has not shown, never
     // waiting for the owner's seen mark of the one before. The count drops with the window's own
     // sighting (the shown card counts until then), so waiting for it keeps a press from leaving a
     // card before its sighting forms; presses with no sighting at all are stackNew.test.ts's.

@@ -15,10 +15,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
     SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
     LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
   },
-  // Half is a judgment: enough that a growing app never takes the crew's ceiling to nothing, so the
+  // Half is a judgment: enough that a growing app never takes the studio's ceiling to nothing, so the
   // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
-  "src/core/crewGroups.ts": {
-    APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
+  "src/core/studioGroups.ts": {
+    APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the studio half; if memory then runs out, the kernel stops a task program first, at its higher score",
   },
   // GitHub asks for growing waits while it keeps refusing but names no longest one; an hour is the
   // hourly allowance's window, chosen so a host that answers again is read within the hour.
@@ -36,7 +36,7 @@ export const BASELINE: Record<string, Record<string, string>> = {
   },
   // Three is a judgment: one or two copies no record knows are leftovers of a task that ended badly,
   // and several at once mean the record is the wrong or an empty one, whose copies are work to keep.
-  "src/core/orchestrator/crewWatch.ts": {
+  "src/core/orchestrator/studioWatch.ts": {
     UNKNOWN_COPIES_MIN: "every working copy stays and the feed names them; the person removes the ones they do not need",
   },
   "src/core/knowledge/access.ts": {
@@ -44,10 +44,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   },
   // 500 characters is a judgment: one added line stays readable in a run's prompt.
   "src/core/integrations/answerWatch.ts": {
-    LINE_MAX: "a longer added line is told cut with an ellipsis; the first mate makes the same read to see it whole",
+    LINE_MAX: "a longer added line is told cut with an ellipsis; the GM makes the same read to see it whole",
   },
   "src/core/orchestrator/reportPlausibility.ts": {
-    MIN_REPORT_WORDS: "refused naming the bound; the crewmate stays steerable to report again",
+    MIN_REPORT_WORDS: "refused naming the bound; the helper stays steerable to report again",
   },
   "src/core/orchestrator/runWatch.ts": {
     RUN_WATCH_LIMIT: "refused in words; read it with read_workflow once a slot is free",
@@ -62,7 +62,7 @@ export const BASELINE: Record<string, Record<string, string>> = {
     FLAGSHIP_RESERVE_FLOOR_PERCENT: "none needed: only quoted in the reason; the flagship goes last anyway",
   },
   "src/core/storage/inboxStore.ts": {
-    INBOX_ATTEMPT_MAX: "set aside; the first mate is told, with the guidance, to act on it",
+    INBOX_ATTEMPT_MAX: "set aside; the GM is told, with the guidance, to act on it",
     INBOX_PENDING_LIMIT: "batched: the rest stay due and go in the next delivery",
   },
   "src/core/storage/scheduleStore.ts": {
@@ -72,17 +72,17 @@ export const BASELINE: Record<string, Record<string, string>> = {
     MAX_DEMO_SECONDS: "refused in words naming 30 seconds; trim it to the action",
     MAX_DEMO_FRAME_RATE: "refused in words naming 30; re-encode at 30 or fewer",
   },
-  // INF-7063's plan: the card overlay's page has this long to send its unsent words before its panel, already out of sight, is destroyed.
+  // A plan: the card overlay's page has this long to send its unsent words before its panel, already out of sight, is destroyed.
   "src/main/cardOverlay.ts": {
     LEAVE_LIMIT_MS: "the panel is destroyed anyway; a draft not yet sent stays in the page's saved draft and goes from the window",
-    // The captain's open-speed choice: load the page on a card's notification and drop it later.
+    // The person's open-speed choice: load the page on a card's notification and drop it later.
     WARM_LIMIT_MS: "the hidden page is destroyed; the next key loads it again, about 400 ms slower",
   },
-  // INF-7222's plan: the card overlay opens with the window's unsent message, waiting no longer than a key press should.
+  // A plan: the card overlay opens with the window's unsent message, waiting no longer than a key press should.
   "src/main/overlayDraft.ts": {
     LEND_LIMIT_MS: "the overlay's message box opens with kept words or empty, and the window keeps its own; what the overlay holds as it goes is kept for the next opening or an empty window",
   },
-  // INF-8221's project files: the sizes a repository's own files may take before they reach a prompt or a row.
+  // An earlier task's project files: the sizes a repository's own files may take before they reach a prompt or a row.
   "src/shared/projectFiles.ts": {
     PROJECT_FILE_MAX_BYTES: "the file is a fault named by its path; what it declares keeps its last applied version",
     KEY_MAX: "the rule file is a fault named by its path; a shorter file name passes",
@@ -90,7 +90,7 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/shared/accounts.ts": {
     ACCOUNT_LABEL_MAX: "the rename field stops typing at 64; IPC refuses a longer label",
   },
-  // INF-8259's approved plan: a story's sections stay a few, and a declared one's data stays small
+  // An approved plan: a story's sections stay a few, and a declared one's data stays small
   // enough to save with the story.
   "src/shared/cardSections.ts": {
     CARD_SECTIONS_MAX: "story refused naming the bound; fold the rest into checked facts",
@@ -145,6 +145,6 @@ export const BASELINE: Record<string, Record<string, string>> = {
     TASK_BROWSER_REQUEST_MAX: "the card is refused in words naming 200; resend it shorter",
   },
   "src/shared/wordingMarks.ts": {
-    WORDING_MARKS_MIN_SHARED: "both wordings show whole and unmarked side by side; the captain reads them as written",
+    WORDING_MARKS_MIN_SHARED: "both wordings show whole and unmarked side by side; the person reads them as written",
   },
 };

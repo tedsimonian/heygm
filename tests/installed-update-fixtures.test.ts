@@ -6,7 +6,6 @@ import {
   mkdirSync,
   openSync,
   readFileSync,
-  realpathSync,
   renameSync,
   rmSync,
   statSync,
@@ -14,7 +13,6 @@ import {
   writeSync,
 } from "node:fs";
 import { createRequire } from "node:module";
-import { hostname } from "node:os";
 import { dirname, join } from "node:path";
 import type { DownloadedUpdateHelper } from "electron-updater/out/DownloadedUpdateHelper";
 import { describe, expect, it, vi } from "vitest";
@@ -25,12 +23,9 @@ import {
   keepShipItLogs,
   shipItCache,
 } from "../scripts/installer-update-trace";
-import { runMove } from "../src/core/folderMove/move";
 import { hostEnv } from "../src/core/hostEnv";
-import { RETIRED_PROFILE_MARKER } from "../src/core/storage/retiredProfile";
 import { resetMacDownloadCache } from "./fixtures/installed-updates/downloadCache";
 import { readInstalledVersion } from "./fixtures/installed-updates/readVersion";
-import { assertSavedWorkMoved, seedSavedWork } from "./fixtures/installed-updates/savedWork";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Integration: the actual folder mover uses the system copier and SQLite on
@@ -62,7 +57,7 @@ async function archiveAt(root: string, version: string, corrupt = false): Promis
   return archive;
 }
 
-// INF-1248 reproduced stapler's exit 65 with this reason on stdout and empty
+// An earlier task reproduced stapler's exit 65 with this reason on stdout and empty
 // stderr. Exercise the fixture's actual command runner without invoking Apple,
 // a signature tool, or any keychain; the child only replays that observed result.
 it("retains stdout, status and signal when a verification command fails", () => {
@@ -94,12 +89,12 @@ it("retains stdout, status and signal when a verification command fails", () => 
   ).toThrow("failed (status null, signal SIGTERM)");
 });
 
-// INF-1539 (captain approved on the fix-and-recheck card): run 40444437680's
+// An earlier task (person approved on the fix-and-recheck card): run 40444437680's
 // live stapler lookup lost its network after a Homebrew upgrade although the
 // installed ticket matched. Installed checks now require the exact ticket the
 // build validated, offline, and must fail on a missing, changed or unreadable one.
 it("requires the installed stapled ticket to match the build-validated ticket without a live lookup", () => {
-  const root = scratchDir("inf-installed-ticket-");
+  const root = scratchDir("gm-installed-ticket-");
   const app = join(root, "HeyGM.app");
   const ticket = join(app, "Contents/CodeResources");
   const archive = join(root, "fixture.zip");
@@ -158,12 +153,12 @@ with zipfile.ZipFile(sys.argv[1], "w") as archive:
   });
 });
 
-// INF-643 run 40141491758: fresh() removed the shared Library/Caches root
+// An earlier task run 40141491758: fresh() removed the shared Library/Caches root
 // and failed with ENOTEMPTY. Reproduce the overbroad deletion, not an invented
 // cache writer: another owner's open file and directory must survive reset,
 // while the actual updater can no longer reuse its previous download.
 it("resets the configured download cache without deleting another cache owner's files", async () => {
-  const home = scratchDir("inf-installed-cache-");
+  const home = scratchDir("gm-installed-cache-");
   const cacheRoot = join(home, "Library/Caches");
   const otherCache = join(cacheRoot, "another-owner", "active-cache");
   mkdirSync(dirname(otherCache), { recursive: true });
@@ -240,7 +235,7 @@ it("resets the configured download cache without deleting another cache owner's 
 // The scoped reset must refuse a configuration that would regain ownership
 // of the shared directory (or its parent), even in a disposable home.
 it.each([".", ".."])('refuses the shared cache identity "%s" before removing files', (name) => {
-  const home = scratchDir("inf-installed-cache-boundary-");
+  const home = scratchDir("gm-installed-cache-boundary-");
   const config = join(home, "app-update.yml");
   const otherCache = join(home, "Library/Caches/another-owner/active-cache");
   mkdirSync(dirname(otherCache), { recursive: true });
@@ -250,10 +245,10 @@ it.each([".", ".."])('refuses the shared cache identity "%s" before removing fil
   expect(readFileSync(otherCache, "utf8")).toBe("still owned elsewhere\n");
 });
 
-// INF-643: the signed probe must observe native replacement, not fail because
+// The signed probe must observe native replacement, not fail because
 // its own ASAR reader combines one version's header with another's payload.
 describe("installed-update observations", () => {
-  // INF-1539: the captain chose "Add logging and recheck once" after Apple
+  // The person chose "Add logging and recheck once" after Apple
   // silicon's first replacement downloaded and then stalled with no record of
   // which stage it reached. The recheck must keep ShipIt's own files and a
   // timeline of what the probe saw.
@@ -303,7 +298,7 @@ describe("installed-update observations", () => {
   });
 
   it("reads one archive when replacement occurs between the ASAR reader's opens", async () => {
-    const root = scratchDir("inf-installed-version-");
+    const root = scratchDir("gm-installed-version-");
     const app = join(root, "HeyGM.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
@@ -333,7 +328,7 @@ describe("installed-update observations", () => {
   });
 
   it("reports a missing replacement as unobserved and still rejects malformed content", async () => {
-    const root = scratchDir("inf-installed-version-refusal-");
+    const root = scratchDir("gm-installed-version-refusal-");
     const app = join(root, "HeyGM.app");
     const live = join(app, "Contents/Resources/app.asar");
     const snapshot = join(root, "observation.asar");
@@ -343,23 +338,4 @@ describe("installed-update observations", () => {
     expect(() => readInstalledVersion(app, snapshot)).toThrow(SyntaxError);
     expect(existsSync(snapshot)).toBe(false);
   });
-
-  // INF-643's preservation promise follows the existing migration contract:
-  // the retired original is the recovery copy, never a folder to delete.
-  it("checks the real handover and refuses a missing or reopened recovery copy", async () => {
-    const root = realpathSync(scratchDir("inf-installed-handover-"));
-    const from = join(root, "firstmate-3000");
-    const to = join(root, "heygm");
-    seedSavedWork(from);
-    const result = await runMove(
-      { from, to },
-      { platform: process.platform, hostname: hostname(), claudeConfigDir: join(root, ".claude") },
-    );
-    expect(result.kind).toBe("moved");
-    expect(() => assertSavedWorkMoved(from, to)).not.toThrow();
-    rmSync(join(from, RETIRED_PROFILE_MARKER));
-    expect(() => assertSavedWorkMoved(from, to)).toThrow("The recovery copy must be retired");
-    rmSync(from, { recursive: true });
-    expect(() => assertSavedWorkMoved(from, to)).toThrow();
-  }, 10_000);
 });

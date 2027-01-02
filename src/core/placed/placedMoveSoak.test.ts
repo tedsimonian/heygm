@@ -16,7 +16,7 @@ import {
   placedWorldHooks,
   world,
 } from "../../../tests/helpers/placedWorld";
-import { crewmateEvidenceDir } from "../paths";
+import { helperEvidenceDir } from "../paths";
 import type { ModelSession } from "../session/session";
 import { seedTask } from "../tasks/seedTask";
 import { git } from "../workspace/git";
@@ -24,7 +24,7 @@ import { WorkspaceService } from "../workspace/workspaceService";
 import { accountKeyOn } from "./accountKeys";
 import { NO_PLACED_TASK } from "./placedWork";
 
-// Intent: the approved whole-move check (INF-15289, docs/helper.md, “Moving a started task”).
+// Intent: the approved whole-move check (docs/work-mode.md, “Moving a started task”).
 // Check exclusive turn ownership, safe removal, one ending and its notices, restart recovery,
 // and refusal of stale state in the paired home and work computer with their real repositories.
 const SEED = 0x15289;
@@ -130,7 +130,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
   const pathOf = (task: Task, where: Computer) =>
     where === "work" ? at.folders(task).work : join(home.paths.worktreesDir, task);
   const evidenceOf = (task: Task, where: Computer) =>
-    where === "work" ? at.folders(task).evidence : crewmateEvidenceDir(home.paths, task);
+    where === "work" ? at.folders(task).evidence : helperEvidenceDir(home.paths, task);
   const conversations = (task: Task) => [...openSessions].filter(([, row]) => row.owner === task);
   const lineOf = (task: Task) =>
     home.tasks.timeline(task).flatMap((row) => (row.text ? [row.text] : []));
@@ -138,10 +138,10 @@ it("moves two tasks back and forth without losing their current copy or conversa
     home.supervisor.moves.requestComputerMove(
       task,
       where === "work" ? at.deviceId : RUNS_ON_THIS_MAC,
-      "captain",
+      "person",
     );
   const ended = (task: Task) => endings.filter(({ task: id }) => id === task);
-  const firstMateEnds = (task: Task) =>
+  const gmEnds = (task: Task) =>
     home.wakes.filter(
       ({ facts }) => facts.kind === "computer-move-unfinished" && facts.task.id === task,
     );
@@ -225,16 +225,13 @@ it("moves two tasks back and forth without losing their current copy or conversa
     const moves = home.supervisor.moves;
     switch (step) {
       case "steer":
-        await home.supervisor.steer.steerCrewmate(
-          task,
-          "Keep the original meter unit in the notes.",
-        );
+        await home.supervisor.steer.steerHelper(task, "Keep the original meter unit in the notes.");
         break;
       case "line wake":
         home.supervisor.watch.deliverJobResult(task, {
           facts: {
             kind: "job-exit",
-            to: "crewmate",
+            to: "helper",
             jobId: `${task}-line`,
             command: "pnpm test meter",
             exitCode: 1,
@@ -246,7 +243,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
         expect((await moveTo(task, to)).ok, context()).toBe(false);
         break;
       case "cancel":
-        expect((await moves.cancelComputerMove(task, "captain")).ok, context()).toBe(false);
+        expect((await moves.cancelComputerMove(task, "person")).ok, context()).toBe(false);
         break;
       case "model switch":
         expect(
@@ -284,7 +281,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
     const sourcePath = pathOf(task, from);
     const oldSession = record(task).sessionFile;
     const moveNotices = ended(task).length;
-    const mail = firstMateEnds(task).length;
+    const mail = gmEnds(task).length;
     const oldLines = lineOf(task).length;
     let boundary = false;
     const continueMove = gate();
@@ -337,7 +334,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
         ) as { seq: number };
         // Rule 1: what the computer the move leaves reports reaches a stay the move holds, so the conversation door refuses it.
         await expect(
-          home.placed.answer(at.deviceId, "inf:work:events", {
+          home.placed.answer(at.deviceId, "gm:work:events", {
             task,
             events: [{ seq: seq + 1, at: Date.now(), event: { type: "background_work_changed" } }],
           }),
@@ -363,7 +360,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
       expect(removals, context()).toBe(1);
       await checkCopy(task, to);
       expect(ended(task).slice(moveNotices), context()).toEqual([{ task }]);
-      expect(firstMateEnds(task), context()).toHaveLength(mail);
+      expect(gmEnds(task), context()).toHaveLength(mail);
       expect(
         lineOf(task)
           .slice(oldLines)
@@ -378,7 +375,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
       ).toBe(true);
       if (to === "home") {
         await expect(
-          home.placed.answer(at.deviceId, "inf:work:report", {
+          home.placed.answer(at.deviceId, "gm:work:report", {
             task,
             callId: `stale-${index}`,
             text: "I finished on my old copy.",
@@ -388,7 +385,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
         // Back on that computer, a report of its stay there before is refused by its number.
         const { stay } = home.tasks.placement.stayOf(task);
         await expect(
-          home.placed.answer(at.deviceId, "inf:work:report", {
+          home.placed.answer(at.deviceId, "gm:work:report", {
             task,
             callId: `stale-${index}`,
             stay: stay - 2,
@@ -426,7 +423,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
   checkSessions();
   expect(record(waiting).shape?.computer_move?.phase, context()).toBe("waiting");
   trace.push(`cancel ${waiting} after the restart`);
-  expect((await home.supervisor.moves.cancelComputerMove(waiting, "captain")).ok, context()).toBe(
+  expect((await home.supervisor.moves.cancelComputerMove(waiting, "person")).ok, context()).toBe(
     true,
   );
   await expect
@@ -450,7 +447,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
     shape: { kind: "review" },
   });
   const previous = ended(away).length;
-  const previousMail = firstMateEnds(away).length;
+  const previousMail = gmEnds(away).length;
   expect((await moveTo(away, "home")).ok, context()).toBe(true);
   await drain();
   trace.push(`disconnect the work computer with ${away} waiting`);
@@ -482,7 +479,7 @@ it("moves two tasks back and forth without losing their current copy or conversa
     expect(ended(away).slice(previous), context()).toEqual([
       { task: away, stayed: { to: "this computer", reason: noSpace } },
     ]);
-    expect(firstMateEnds(away).slice(previousMail), context()).toHaveLength(1);
+    expect(gmEnds(away).slice(previousMail), context()).toHaveLength(1);
   } finally {
     failLanding.mockRestore();
   }

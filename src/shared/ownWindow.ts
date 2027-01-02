@@ -3,16 +3,16 @@ import { CONNECTION_MAX_FRAME_BYTES } from "./connection";
 import { updateChannelSchema, updateStatusSchema } from "./update";
 
 /**
- * What a first mate a command started asks of this computer's window
- * (docs/run.md, "The window opened beside it"): that first mate keeps the
- * settings, the records and the crew but has no desktop for a file picker.
+ * What a GM a command started asks of this computer's window
+ * (docs/run.md, "The window opened beside it"): that GM keeps the
+ * settings, the records and the studio but has no desktop for a file picker.
  * A command with a starter manages its own start entry; only one without
  * a starter asks the window beside it about its native login item.
  */
 export const ownWindowAskSchema = z.discriminatedUnion("kind", [
   /** Reads Start at login, or changes it first when `set` is given. */
   z.strictObject({ kind: z.literal("start-at-login"), set: z.boolean().optional() }),
-  /** The file picker, for a page of a task's browser the captain holds. */
+  /** The file picker, for a page of a task's browser the person holds. */
   z.strictObject({ kind: z.literal("choose-files"), multiple: z.boolean() }),
   /**
    * This computer's own update, asked from a paired view (`home-update.md`):
@@ -33,7 +33,7 @@ export const ownWindowAskSchema = z.discriminatedUnion("kind", [
   /**
    * A picture of one panel as this computer's window draws it, in one token
    * theme (`window-panel-capture.md`): the window is the only program that
-   * draws the panels, so a crewmate's `capture_panel` is taken there.
+   * draws the panels, so a helper's `capture_panel` is taken there.
    */
   z.strictObject({
     kind: z.literal("capture-panel"),
@@ -43,7 +43,7 @@ export const ownWindowAskSchema = z.discriminatedUnion("kind", [
   /**
    * The file pickers for a Secrets backup or restore (`window-secret-recovery.md`):
    * `save` chooses the archive's and the key's new files, `restore` the two to
-   * read. Only the chosen paths come back; the first mate writes or reads the
+   * read. Only the chosen paths come back; the GM writes or reads the
    * files itself (docs/secrets.md, "Recovery boundary").
    */
   z.strictObject({ kind: z.literal("secrets-recovery"), step: z.enum(["save", "restore"]) }),
@@ -51,8 +51,8 @@ export const ownWindowAskSchema = z.discriminatedUnion("kind", [
    * Copy value's write or clear on this computer's own clipboard
    * (`window-secret-copy.md`; docs/secrets.md, "Copying a value"). The ask
    * reaches every connection, so a write names only a single-use `token`;
-   * the window takes the value with `inf:own-window:secret-copy`, which the
-   * first mate answers to its own window's connection alone.
+   * the window takes the value with `gm:own-window:secret-copy`, which the
+   * GM answers to its own window's connection alone.
    */
   z.strictObject({
     kind: z.literal("secret-copy"),
@@ -113,22 +113,22 @@ export const ownWindowAnswerSchema = z.discriminatedUnion("kind", [
 ]);
 export type OwnWindowAnswer = z.infer<typeof ownWindowAnswerSchema>;
 
-/** One ask on its way to the window (`inf:own-window:ask`); the answer names its id. */
+/** One ask on its way to the window (`gm:own-window:ask`); the answer names its id. */
 export const ownWindowAskedSchema = z.strictObject({
   id: z.string().min(1).max(64),
   ask: ownWindowAskSchema,
 });
 export type OwnWindowAsked = z.infer<typeof ownWindowAskedSchema>;
 
-/** A paired view started this computer's own update: the window says so and follows it (`inf:update:asked`). */
+/** A paired view started this computer's own update: the window says so and follows it (`gm:update:asked`). */
 export const updateAskedSchema = z.strictObject({ from: z.string().min(1).max(200) });
 export type UpdateAsked = z.infer<typeof updateAskedSchema>;
 
-/** Show in Dock as the first mate keeps it, for this computer's window to apply (`inf:presence:dock`). */
+/** Show in Dock as the GM keeps it, for this computer's window to apply (`gm:presence:dock`). */
 export const dockPresenceSchema = z.strictObject({ showInDock: z.boolean() });
 
 export const OWN_WINDOW_WORDS = {
-  /** Something asked of the window while none is open beside a first mate a command started. */
+  /** Something asked of the window while none is open beside a GM a command started. */
   noWindow: "HeyGM's window is not open on this computer. Open it, then try again.",
   noWindowForLogin:
     "Start at login is this computer's own setting, and only HeyGM's window can read or change it. Open HeyGM on this computer, then ask again.",

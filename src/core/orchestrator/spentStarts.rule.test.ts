@@ -1,20 +1,20 @@
 /**
- * The rule the captain's Run on choice makes (docs/routing.md, "A start a
- * spent allowance stops"; the plan behind it: the captain's answer holds for
+ * The rule the person's Run on choice makes (docs/routing.md, "A start a
+ * spent allowance stops"; the plan behind it: the person's answer holds for
  * later starts "until the reset", as a typed fact that ends there):
  *
- *   A task starts on the captain's held model only when that computer and
- *   level's spent allowance stopped it, after the captain chose that model on
+ *   A task starts on the person's held model only when that computer and
+ *   level's spent allowance stopped it, after the person chose that model on
  *   the card there and before the allowance resets; model selection is
  *   offered that model for a computer and level (`SpentStarts.held`) exactly
  *   then; and the card is gone once the allowance resets or the app restarts.
  *
- * And the rules INF-10769 adds, so a card never asks about work already
+ * And the rules an earlier task adds, so a card never asks about work already
  * running or an allowance already back:
  *
  *   A level's card is gone once every task it stopped has started by any
  *   path; and a reading that shows that level's allowance back before its
- *   reset ends the captain's held model there as the reset does, and takes
+ *   reset ends the person's held model there as the reset does, and takes
  *   the card down.
  *
  * A bounded check: every order of up to four events - two stops at one level,
@@ -28,8 +28,8 @@
  */
 import type { Slot } from "@shared/modelSlots";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { CrewCore } from "./crewCore";
 import { SpentStart, SpentStarts, spentStartCardId } from "./spentStarts";
+import type { StudioCore } from "./studioCore";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -97,7 +97,7 @@ function world(resetsAt: number) {
         withdrawHostCard: (id: string) => cards.delete(id),
       },
     },
-  } as unknown as CrewCore;
+  } as unknown as StudioCore;
   const stop = (key: Key) =>
     new SpentStart({
       deviceId: "local",
@@ -140,7 +140,7 @@ async function run(events: readonly Event[], resetIn: number): Promise<void> {
       await spent.allowanceRead("local");
       back.delete(KEYS[event.key]);
     } else if (event.kind === "run" || event.kind === "wait") {
-      // A click needs the card in front of the captain; the click takes it down.
+      // A click needs the card in front of the person; the click takes it down.
       if (cards.has(cardOf(event.key))) {
         cards.delete(cardOf(event.key));
         if (event.kind === "run" && now < resetsAt) chose[event.key] = now;
@@ -180,7 +180,7 @@ async function run(events: readonly Event[], resetIn: number): Promise<void> {
   }
 }
 
-describe("the captain's held model ends at the reset", () => {
+describe("the person's held model ends at the reset", () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
     vi.setSystemTime(Date.parse("2026-12-04T17:00:00Z"));

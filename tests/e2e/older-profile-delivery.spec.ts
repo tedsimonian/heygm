@@ -19,7 +19,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { asSavedByOlderRelease } from "./olderProfile";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { readSavedData } from "./savedData";
-import { firstmateFields, taskWriters } from "./scenarios/olderProfileReads";
+import { gmFields, taskWriters } from "./scenarios/olderProfileReads";
 import { upgradedRelationshipsRead } from "./scenarios/upgradedRelationshipsRead";
 
 // A profile an older release saved, opened in this build: the delivery half
@@ -27,7 +27,7 @@ import { upgradedRelationshipsRead } from "./scenarios/upgradedRelationshipsRead
 
 /** The tasks a profile's change evidence and permissions are seeded on, by role. */
 const DELIVERED = {
-  // Read only: what the window and the first mate read must not move.
+  // Read only: what the window and the GM read must not move.
   merged: "upgraded-merged-change",
   held: "upgraded-held-approval",
   // Effects: what a kept approval or a settle does at the upgraded boot.
@@ -55,7 +55,7 @@ function seedChartProject(userDataDir: string) {
     { branch: string; worktreeDir: string; first: string; head: string }
   >;
   for (const [role, id] of Object.entries(DELIVERED)) {
-    const branch = `fm/task-${id}`;
+    const branch = `heygm/task-${id}`;
     const worktreeDir = join(userDataDir, "worktrees", id);
     git("-C", repoDir, "worktree", "add", "-b", branch, worktreeDir);
     writeFileSync(join(worktreeDir, `${role}.txt`), `The ${role} change.\n`);
@@ -98,7 +98,7 @@ function seedChartProject(userDataDir: string) {
 
 type ChartProject = ReturnType<typeof seedChartProject>;
 
-/** The captain's kept merge approval of a task's pull request, at this version. */
+/** The person's kept merge approval of a task's pull request, at this version. */
 function keptApproval(
   project: ChartProject,
   role: keyof typeof DELIVERED,
@@ -109,7 +109,7 @@ function keptApproval(
     version: 1,
     id: `approval-${role}`,
     generation: 1,
-    issuer: "captain",
+    issuer: "person",
     at: Date.now() - 30 * 60_000,
     card: { id: `card-${role}`, offerId: `offer-${role}`, actionId: "merge" },
     target: {
@@ -128,7 +128,7 @@ function keptApproval(
   };
 }
 
-/** A task's change on GitHub as its crewmate opened it, its checks passed at this version. */
+/** A task's change on GitHub as its helper opened it, its checks passed at this version. */
 function changeOn(role: keyof typeof DELIVERED, head: string) {
   const number = CHART_PULLS[role];
   return {
@@ -147,7 +147,7 @@ function changeOn(role: keyof typeof DELIVERED, head: string) {
  * own writer, on two tasks nothing at boot acts on: a merged task with its
  * spent approval and receipt, its completion offer and risk, a Careful
  * live validation whose approved effect's outcome nobody knows, a sent
- * write ask, the captain's override and his confirmed required action;
+ * write ask, the person's override and his confirmed required action;
  * and an open task whose approval he withdrew, holding its merge, beside
  * an unsent write ask and a refused completion card.
  */
@@ -234,7 +234,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
         head: merged.head,
         actions: [requirement],
       },
-      captainAction: {
+      personAction: {
         requirements: [
           {
             source: DELIVERED.merged,
@@ -250,7 +250,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
         activatedAt: Date.now() - 20 * 60_000,
         completedAt: Date.now() - 10 * 60_000,
       },
-      // An override on the review hold, as a release before INF-1876
+      // An override on the review hold, as a release before an earlier task
       // retired that hold wrote it: the record keeps it and names it retired.
       override: {
         words: "Merge it, the review is late.",
@@ -304,7 +304,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
       } as unknown as TaskDelivery["liveValidation"],
       validationHead: merged.head,
     });
-    tasks.close(DELIVERED.merged, { status: "done", reason: "merged", actor: "captain" });
+    tasks.close(DELIVERED.merged, { status: "done", reason: "merged", actor: "person" });
 
     seedDelivery(tasks, DELIVERED.held, {
       ...changeOn("held", held.head),
@@ -354,7 +354,7 @@ function seedDeliveryReads(userDataDir: string, project: ChartProject) {
  * The tasks whose permissions act at boot, seeded while the app is stopped:
  * a kept merge whose request went out and whose answer never came, its
  * pull request merged by hand meanwhile; a kept merge of an earlier
- * version than the pull request now holds; and a merge the captain asked
+ * version than the pull request now holds; and a merge the person asked
  * for that a quit interrupted.
  */
 function seedDeliveryEffects(userDataDir: string, project: ChartProject): void {
@@ -389,7 +389,7 @@ function seedDeliveryEffects(userDataDir: string, project: ChartProject): void {
     seedDelivery(tasks, DELIVERED.pending, changeOn("pending", pending.head));
     tasks.delivery.setPendingSettle(DELIVERED.pending, {
       mode: "merge-pr",
-      actor: "captain",
+      actor: "person",
       requestedAt: Date.now() - 60_000,
       proceedWithOpen: false,
     });
@@ -446,13 +446,13 @@ function savedDelivery(userDataDir: string) {
   });
 }
 
-/** The delivery fields the first mate reads of each read-only task, by role. */
+/** The delivery fields the GM reads of each read-only task, by role. */
 const DELIVERY_FIELDS = {
   merged: ["status", "change", "required_action", "live_validation"],
   held: ["status", "change"],
 } as const;
 
-/** What the window and the first mate read of the read-only tasks' change and permissions. */
+/** What the window and the GM read of the read-only tasks' change and permissions. */
 async function deliveryAsRead(
   app: LaunchedApp,
   keys: Record<keyof typeof DELIVERY_FIELDS, string>,
@@ -477,26 +477,22 @@ async function deliveryAsRead(
       },
     ]),
   );
-  const firstmate: Record<string, Record<string, unknown>> = {};
+  const gm: Record<string, Record<string, unknown>> = {};
   for (const [role, fields] of Object.entries(DELIVERY_FIELDS))
-    firstmate[role] = await firstmateFields(
-      app,
-      keys[role as keyof typeof DELIVERY_FIELDS],
-      fields,
-    );
-  return { window: shown, firstmate };
+    gm[role] = await gmFields(app, keys[role as keyof typeof DELIVERY_FIELDS], fields);
+  return { window: shown, gm };
 }
 
 /**
- * INF-1296 piece 4, the captain's "i want to make sure this gets good e2e
+ * The person's "i want to make sure this gets good e2e
  * test coverage to ensure exsiting users don't get regressed during this
  * migration". Promised result: change evidence and permissions an older
  * release kept in a task's delivery facts and its settle that had not run
  * on the task row - a spent approval with its receipt, completion offers,
  * risk, live validation with an effect of unknown outcome, write asks, an
  * override, a required action, a withdrawn approval holding the merge and
- * a refused card - read the same in the window and through the first
- * mate's `tasks` reads after the upgrade moves them into their own records
+ * a refused card - read the same in the window and through the
+ * GM's `tasks` reads after the upgrade moves them into their own records
  * and after a restart; and at the upgraded boot a kept merge whose answer
  * never came is read back from GitHub and never sent again, a kept merge
  * of an earlier version than the pull request holds waits for its repair,
@@ -504,7 +500,7 @@ async function deliveryAsRead(
  * through the app's own writer on a real git project with a working copy
  * per task, rewritten into the older release's form
  * (`asSavedByOlderRelease`), and a disposable GitHub (`githubStub`).
- * Completion: the first mate's answers after its reads, the merges GitHub
+ * Completion: the GM's answers after its reads, the merges GitHub
  * recorded, and the saved rows read back after the app quits.
  * Prerequisites: the hermetic launcher and local git. Shared resources: none.
  */
@@ -542,10 +538,10 @@ test("change evidence and permissions an older release saved read the same after
       status: "done",
       requiredAction: { state: "confirmed" },
     });
-    expect(before.firstmate.merged?.live_validation).toMatchObject({
+    expect(before.gm.merged?.live_validation).toMatchObject({
       permissions: [{ state: "unknown" }],
     });
-    expect(before.firstmate.held?.change).toEqual({
+    expect(before.gm.held?.change).toEqual({
       label: `#${CHART_PULLS.held}`,
       url: `https://github.com/octo/chart/pull/${CHART_PULLS.held}`,
     });
@@ -582,7 +578,7 @@ test("change evidence and permissions an older release saved read the same after
       ),
     ).toMatchObject({ mode: "merge-pr" });
 
-    await test.step("upgrade: the window and the first mate read every change and permission as before", async () => {
+    await test.step("upgrade: the window and the GM read every change and permission as before", async () => {
       app = await launch();
       expect(await deliveryAsRead(app, keys)).toEqual(before);
     });

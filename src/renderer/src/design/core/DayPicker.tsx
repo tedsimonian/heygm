@@ -104,7 +104,7 @@ export function DayPicker({
     // biome-ignore lint/a11y/noStaticElementInteractions: the keys walk the days inside
     <div
       ref={root}
-      className="fm-day"
+      className="gm-day"
       onKeyDown={onKeyDown}
       onBlur={(event) => {
         if (event.relatedTarget && !root.current?.contains(event.relatedTarget)) setOpen(false);
@@ -133,8 +133,8 @@ export function DayPicker({
           : label}
       </Button>
       {open && (
-        <div role="dialog" aria-label={label} className="fm-day-month">
-          <div className="fm-day-head" data-day-month="">
+        <div role="dialog" aria-label={label} className="gm-day-month">
+          <div className="gm-day-head" data-day-month="">
             <IconButton
               label={m.uiDayMonthBefore()}
               disabled={first <= today}
@@ -147,7 +147,7 @@ export function DayPicker({
               {chevron("m9 6 6 6-6 6")}
             </IconButton>
           </div>
-          <div className="fm-day-grid">
+          <div className="gm-day-grid">
             {weeks[0]?.map((day) => (
               <span key={day.getDay()} aria-hidden="true">
                 {formatDate(day, { weekday: "narrow" })}

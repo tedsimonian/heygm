@@ -20,7 +20,7 @@ import { closedUnmerged, hostRemoved, readinessStop, readinessStops } from "./me
 import { guidanceOutcome, type PrOutcome, withdrawnOutcome } from "./mergeOutcome";
 import { settleFeedSaid } from "./settleService";
 
-// INF-7274's review: a local merge refused because the default branch is
+// A review: a local merge refused because the default branch is
 // open in another folder keeps its plain line as a fact, worded in the
 // language of whoever reads the feed, not the one the app spoke when it
 // refused.
@@ -44,7 +44,7 @@ describe("a refused local merge's feed line", () => {
   });
 });
 
-// The captain chose, on INF-4883's review, that the line after a merge past
+// The person chose, on a review, that the line after a merge past
 // the branch rules say what it went past in every shipped language. A merge
 // that keeps its task open shows its line through the task's note, so the
 // note keeps the merge's own fact, as a merged close does.
@@ -110,7 +110,7 @@ describe("the app's own merge of a pull request that a hold refuses", () => {
         world.cards.put({
           id: "card-question",
           taskId: TASK,
-          author: "crewmate",
+          author: "helper",
           priority: 1,
           title: "Which meter reads first?",
           meta: TASK,
@@ -204,7 +204,7 @@ describe("a refused merge's remaining reasons", () => {
     state: "open",
     merged: false,
     headSha: HEAD,
-    branch: "fm/task-meter",
+    branch: "heygm/task-meter",
     base: "main",
     readiness: "clean",
     ...patch,
@@ -233,7 +233,8 @@ describe("a refused merge's remaining reasons", () => {
     ],
     [
       "the host's merge queue removed it",
-      () => hostRemoved(forge, { number: PR, branch: "fm/task-meter", headSha: HEAD, url: null }),
+      () =>
+        hostRemoved(forge, { number: PR, branch: "heygm/task-meter", headSha: HEAD, url: null }),
       "Cannot merge: it was removed from the merge queue without merging",
       "Zusammenführen nicht möglich: sie wurde aus der Merge-Warteschlange entfernt, ohne zusammengeführt zu werden",
     ],
@@ -267,10 +268,10 @@ describe("a refused merge's remaining reasons", () => {
         placed({
           state: "waiting",
           place: "line",
-          loop: { path: ["INF-11400"] },
+          loop: { path: ["HGM-11400"] },
         }),
-      "Cannot merge: it waits on INF-11400, in a loop of changes that wait on each other",
-      "Zusammenführen nicht möglich: sie wartet auf INF-11400, in einem Kreis von Änderungen, die aufeinander warten",
+      "Cannot merge: it waits on HGM-11400, in a loop of changes that wait on each other",
+      "Zusammenführen nicht möglich: sie wartet auf HGM-11400, in einem Kreis von Änderungen, die aufeinander warten",
     ],
     [
       "the host could not be reached",
@@ -298,13 +299,13 @@ describe("a refused merge's remaining reasons", () => {
     const waiting = standingApproval({
       id: "approval-2",
       generation: 2,
-      target: { ...standing.target, prNumber: PR + 1, branch: "fm/task-meter-docs" },
+      target: { ...standing.target, prNumber: PR + 1, branch: "heygm/task-meter-docs" },
     });
     seedDelivery(world.tasks, TASK, { mergeAuthorization: { ...standing, queued: [waiting] } });
     world.merge = async (guard) => {
       world.approvals.revokeMergeAuthorization(
         TASK,
-        saidPart("recordNoteMergeWhyCaptainInterrupted"),
+        saidPart("recordNoteMergeWhyPersonInterrupted"),
       );
       const refusal = guard?.beforeDispatch(HEAD);
       return refusal ? withdrawnOutcome(refusal) : { ok: true, text: "Merged." };

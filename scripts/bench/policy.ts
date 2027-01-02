@@ -2,7 +2,7 @@
  * The attempt driver's policy, apart from the machinery so it reads (and is
  * tested) on its own: which rigor tier each rigor level asks for, which
  * state directories an attempt may never boot against, and what the
- * scripted captain does with a card.
+ * scripted person does with a card.
  */
 
 import { existsSync, readdirSync } from "node:fs";
@@ -10,7 +10,7 @@ import { homedir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import type { Card } from "@shared/cards";
 import type { Rigor } from "@shared/rigor";
-import { userDataFoldersNewestFirst } from "../../src/shared/userDataFolders.ts";
+import { USER_DATA_FOLDERS } from "../../src/shared/userDataFolders.ts";
 
 /** The benchmark's rigor levels, named as the chart names them. */
 export const CARE_LEVELS = ["quick", "default", "careful"] as const;
@@ -23,7 +23,7 @@ export const RIGOR_FOR_CARE: Readonly<Record<Care, Rigor>> = {
   careful: "reviewed",
 };
 
-/** The directories no attempt may ever boot against: the captain's own app data. */
+/** The directories no attempt may ever boot against: the person's own app data. */
 export function protectedStateDirs(home = homedir()): string[] {
   const appData =
     process.platform === "darwin"
@@ -31,17 +31,11 @@ export function protectedStateDirs(home = homedir()): string[] {
       : process.platform === "win32"
         ? (process.env.APPDATA ?? join(home, "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(home, ".config"));
-  // Every name the app's folders had, newest first, the release's before the
-  // dev run's: HeyGM's, and Firstmate 3000's, which stays on disk after
-  // the one-time move.
-  const devs = userDataFoldersNewestFirst("dev");
-  return userDataFoldersNewestFirst("release")
-    .flatMap((release, at) => [release, devs[at] as string])
-    .map((folder) => join(appData, folder));
+  return USER_DATA_FOLDERS.map((folder) => join(appData, folder));
 }
 
 /**
- * The state directory must be new, empty, and nowhere near the captain's
+ * The state directory must be new, empty, and nowhere near the person's
  * app data: an attempt shares nothing - no seat session, no task, no pin -
  * with any other run, and never with the app he uses.
  */
@@ -65,21 +59,21 @@ export function assertIsolatedStateDir(stateDir: string, home = homedir()): void
   }
 }
 
-export type CaptainMove =
+export type PersonMove =
   | { kind: "ready" }
   | { kind: "host" }
   | { kind: "answer"; actionId: string; label: string }
   | { kind: "none" };
 
 /**
- * The scripted captain's policy, from the card's typed actions only - it
+ * The scripted person's policy, from the card's typed actions only - it
  * never reads a card's words. A card offering to settle the work is the
  * finish line (never clicked: grading reads the tree, and a land would
  * only move it); a host attention card (a stall, a sign-in) stops the
  * attempt; any other decision takes the emitter's proposed step - the
  * action it marked default - else the first that is not destructive.
  */
-export function captainMove(card: Card): CaptainMove {
+export function personMove(card: Card): PersonMove {
   if (card.actions.length === 0 || card.status !== "ready" || card.awaiting)
     return { kind: "none" };
   if (

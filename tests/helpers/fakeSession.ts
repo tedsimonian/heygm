@@ -72,7 +72,7 @@ export type FakeSession = ModelSession & {
  * does; `closed()` resolves once the session is disposed.
  */
 export function fakeSession(options: FakeSessionOptions = {}): FakeSession {
-  const owner = options.owner ?? "firstmate";
+  const owner = options.owner ?? "gm";
   const listeners = new Set<(event: SessionEvent) => void>();
   let streaming = false;
   let holding = false;

@@ -14,7 +14,7 @@ import {
   WARM_LIMIT_MS,
 } from "./cardOverlay";
 
-// Intent: INF-7063's approved plan, built with the captain's choices - an
+// Intent: An approved plan, built with the person's choices - an
 // opt-in Mac shortcut, Control+Shift+O, that shows the card stack as a
 // nonactivating panel over a full-screen game: "Answer immediately; movement
 // keys pause", "Back to the game; reopen for another card", and the careful
@@ -148,7 +148,7 @@ describe("the card overlay's key", () => {
     expect(h.writes).toEqual([]);
   });
 
-  // Intent: the captain's answer to the review - "Also refuse the Mac's own shortcuts, like the
+  // Intent: the person's answer to the review - "Also refuse the Mac's own shortcuts, like the
   // screenshot key", since a Mac registers a key another program holds without complaint.
   it("refuses one of macOS's own shortcuts and keeps the one that works", () => {
     const screenshot: KeyChord = { key: "4", meta: true, shift: true };
@@ -297,7 +297,7 @@ describe("the card overlay's panel", () => {
   });
 });
 
-// Intent: the captain's open-speed choice, "Load the page when a card notice
+// Intent: the person's open-speed choice, "Load the page when a card notice
 // arrives, drop it later", so the key after a notification opens the card
 // without loading the page.
 describe("a panel loaded on a card's notification", () => {
@@ -367,7 +367,7 @@ describe("a panel loaded on a card's notification", () => {
   });
 });
 
-// Intent: INF-7335's approved plan, the captain's answer to its question 1 - over an exclusive
+// Intent: An approved plan, the person's answer to its question 1 - over an exclusive
 // full-screen game on Windows the key opens nothing, since a window over it knocks it out of full
 // screen ("Open nothing; Settings says to set the game to borderless").
 describe("the key over an exclusive full-screen program", () => {
@@ -425,7 +425,7 @@ describe("carriedKeys", () => {
   });
 });
 
-// Intent: the captain's mute_key answer on INF-15581's plan, "Yes: ⌃⇧M mutes
+// Intent: the person's mute_key answer on a plan, "Yes: ⌃⇧M mutes
 // and unmutes from any app during a call": a system-wide key held only while
 // a call is on and the overlay is switched on, refused like the overlay key.
 describe("the call's mute key", () => {

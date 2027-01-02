@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 /**
  * A card's viewers and sheets close on Back or Escape as their Done does (`docs/android.md`, "Cards and panels"). A tap
  * on a card's live map in its Card diagram cover puts the focus in the cover's web view, and from there the first Back
- * closed nothing (INF-11137): Compose spent it on moving the focus out to the viewer. Robolectric has no System WebView,
+ * closed nothing: Compose spent it on moving the focus out to the viewer. Robolectric has no System WebView,
  * so a plain focusable view stands in for it: Compose treats every view inside it the same.
  */
 @RunWith(RobolectricTestRunner::class)

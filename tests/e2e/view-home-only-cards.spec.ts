@@ -2,20 +2,20 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { changesWithout } from "../../src/core/connection/contractChanges";
-import { joinHome } from "../../src/core/helper/join";
+import { joinHome } from "../../src/core/workMode/join";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { type ConnectionClient, connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER } from "./deviceFixtures";
 import { handoverCard, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { pressKey } from "./windowKeys";
 
 /**
- * The handover rule for older computers (INF-5326) still holds when one side
+ * The handover rule for older computers still holds when one side
  * cannot show the move controls. With support on both sides, the same keyboard
  * press opens the chosen row and leaves the decision to its switches.
  */
@@ -62,7 +62,7 @@ for (const older of [true, false]) {
           .toBe(true);
         const devices = await listed();
         const offer = offeredCard("home-move", value, devices);
-        await askFirstmate(
+        await askGm(
           pro.page,
           APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action: "home-move", value }),
         );
@@ -107,7 +107,7 @@ for (const older of [true, false]) {
           expect((await cardIn(pro))?.status).toBe("ready");
         });
 
-        await test.step("a window that sends the click anyway is refused by the first mate, and the card stays up", async () => {
+        await test.step("a window that sends the click anyway is refused by the GM, and the card stays up", async () => {
           const shown = await cardIn(air as LaunchedApp);
           const open = shown?.actions.find((action) => action.default);
           // A current window knows the new control even when the welcome omits it.
@@ -127,7 +127,7 @@ for (const older of [true, false]) {
           });
           try {
             await expect(
-              client.invoke("inf:cards:act", [shown?.id ?? "", open?.id ?? "", "chrome"]),
+              client.invoke("gm:cards:act", [shown?.id ?? "", open?.id ?? "", "chrome"]),
             ).rejects.toThrow(m.viewFromHomeOnlyThere());
           } finally {
             await client.close();

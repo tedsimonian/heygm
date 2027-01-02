@@ -10,7 +10,7 @@ import { IdleLadder, type IdleLadderHost } from "./idleLadder";
 import { standingWork } from "./standingWork";
 
 export const HOUR = 60 * 60_000;
-/** Nov 17, 2026, 7:11 PM UTC: when INF-4734 was filed and parked. */
+/** Nov 17, 2026, 7:11 PM UTC: when an earlier task was filed and parked. */
 export const T0 = Date.UTC(2026, 10, 17, 19, 11);
 
 interface StandingWorkFixture {
@@ -63,14 +63,14 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
     deliverLane: readOnly,
     wakeDeadGate: readOnly,
     completeContainers: readOnly,
-    broadcastCrewCounts: readOnly,
+    broadcastStudioCounts: readOnly,
     ...ladder,
   });
   /** The projects the list reads batch lines from. */
   const projects: StandingWorkFixture["projects"] = [];
   const read = () =>
     standingWork({ tasks, inbox, waits, repos: { list: () => projects } }, clock.now);
-  /** A part filed on request that the first mate recorded the captain's stop on. */
+  /** A part filed on request that the GM recorded the person's stop on. */
   const parked = (id: string, title: string, parentId: string, blockedBy?: string[]) => {
     const record = seedTask(tasks, {
       id,
@@ -81,7 +81,7 @@ export function fixture(ladder: Partial<IdleLadderHost> = {}): StandingWorkFixtu
       createdAt: clock.now,
       ...(blockedBy ? { blockedBy } : {}),
     });
-    expect(tasks.starts.declareCaptainStop(id, "firstmate")).toEqual({ ok: true, changed: true });
+    expect(tasks.starts.declarePersonStop(id, "gm")).toEqual({ ok: true, changed: true });
     return record;
   };
   const merge = (id: string) =>

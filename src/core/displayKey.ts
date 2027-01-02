@@ -1,10 +1,9 @@
 /**
  * The key to a display of the app's own on Linux (src/main/ownDisplay.ts,
- * docs/helper.md, "No screen needed"): the file a work folder keeps, and the
+ * docs/work-mode.md, "No screen needed"): the file a work folder keeps, and the
  * app data folder of a run with no window, which lets whoever reads it look
  * at what that display draws, a task browser's signed-in pages among them.
- * The one-time move and a removal each name it by these
- * names (docs/files.md, "What is refused").
+ * A removal names it by these names (docs/files.md, "What is refused").
  */
 
 export const DISPLAY_KEY_FILE = "display.auth";

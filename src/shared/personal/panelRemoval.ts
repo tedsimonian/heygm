@@ -40,10 +40,10 @@ export function sameOffPanel(a: OffPanel, b: OffPanel): boolean {
 export type RemovablePanelSource = z.infer<typeof removablePanelSourceSchema>;
 
 /**
- * What removing one of the captain's panels answered (`inf:plugins:remove`,
+ * What removing one of the person's panels answered (`gm:plugins:remove`,
  * src/core/personal/panelRemoval.ts): removed, or why not. `unknown` is a
  * panel the core does not serve now, `runbook` one that leaves with its
- * runbook, and `building` one a crewmate's live turn is building, named by
+ * runbook, and `building` one a helper's live turn is building, named by
  * its task.
  */
 export const panelRemoveAnswerSchema = z.discriminatedUnion("removed", [

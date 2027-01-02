@@ -7,10 +7,10 @@ import { TaskEventStore } from "../storage/taskEventStore";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-2186: board posture witnesses and roster wait chains repeatedly read
+// Board posture witnesses and roster wait chains repeatedly read
 // and compose the same task records during one synchronous projection.
 describe("task projection reads", () => {
-  // INF-2255: posture's flags and the named waits must share the same
+  // Posture's flags and the named waits must share the same
   // marked incoming edges, not reread them for every witness.
   it("shares blocker reads across posture flags and wait facts, then sees a close", () => {
     const db = freshDatabase();
@@ -18,7 +18,7 @@ describe("task projection reads", () => {
     try {
       seedTask(tasks, { id: "builder", title: "Keep task refreshes responsive", status: "idle" });
       seedTask(tasks, { id: "fix", title: "Fix the blocking check", status: "idle" });
-      tasks.graph.link("fix", "builder", "blocks", "firstmate", true);
+      tasks.graph.link("fix", "builder", "blocks", "gm", true);
       tasks.readProjection(() => {
         tasks.listLive();
         const builder = tasks.get("builder")!;
@@ -28,7 +28,7 @@ describe("task projection reads", () => {
             expect(tasks.graph.waitsHolding(builder.id).map((task) => task.id)).toEqual(["fix"]);
           }
         });
-        console.info(JSON.stringify({ intent: "INF-2255 marked blockers", reads: 20, rows }));
+        console.info(JSON.stringify({ intent: "HGM-2255 marked blockers", reads: 20, rows }));
         expect(rows).toBe(tasks.graph.linksTo(builder.id).length);
         tasks.close("fix", { status: "done", reason: "settled", actor: "host" });
         expect(tasks.graph.flagsOf(builder).blocked).toBe(false);
@@ -39,13 +39,13 @@ describe("task projection reads", () => {
     }
   });
 
-  // INF-2186, captain's firstmateActedSince/listChildren posture sample.
-  it("answers a first-mate request from action times without decoding old timelines or child payloads", () => {
+  // Person's gmActedSince/listChildren posture sample.
+  it("answers a gm request from action times without decoding old timelines or child payloads", () => {
     const db = freshDatabase();
     let now = Date.now();
     const tasks = new TaskService({ db, now: () => now });
     const ladder = new IdleLadder({ tasks } as IdleLadderHost);
-    const retained = "Retained context unrelated to the first-mate action time.";
+    const retained = "Retained context unrelated to the gm action time.";
     const request = { at: now, request: "Check the fix." };
     try {
       seedTask(tasks, {
@@ -75,12 +75,12 @@ describe("task projection reads", () => {
         });
       }
       tasks.note("builder", retained, { news: false, data: { retained } });
-      seedDelivery(tasks, "builder", { needsFirstmate: request });
+      seedDelivery(tasks, "builder", { needsGm: request });
       now += 1;
       new TaskEventStore(db).insert({
         taskId: "builder",
         at: now,
-        actor: "firstmate",
+        actor: "gm",
         kind: "decided",
         text: "Read the request.",
         data: { retained },
@@ -106,7 +106,7 @@ describe("task projection reads", () => {
           timelines.mockRestore();
           children.mockRestore();
         }
-        console.info(JSON.stringify({ intent: "INF-2186 first-mate action metadata", parsed }));
+        console.info(JSON.stringify({ intent: "HGM-2186 gm action metadata", parsed }));
         expect(parsed).toBe(0);
         now += 1;
         seedTask(tasks, {
@@ -123,7 +123,7 @@ describe("task projection reads", () => {
     }
   });
 
-  // INF-2186, captain's dependencyWaits -> waitWitnesses sample.
+  // Person's dependencyWaits -> waitWitnesses sample.
   it("shares dependency witnesses until a graph write changes them", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -136,7 +136,7 @@ describe("task projection reads", () => {
         status: "queued",
         startPolicy: "on-request",
       });
-      tasks.graph.link("dependency", "builder", "blocks", "firstmate");
+      tasks.graph.link("dependency", "builder", "blocks", "gm");
       tasks.readProjection(() => {
         const record = tasks.get("builder");
         if (!record) throw new Error("Missing builder");
@@ -147,7 +147,7 @@ describe("task projection reads", () => {
             expect(ladder.underwayWaits(record)).toEqual([]);
           }
           expect(links.mock.calls.filter(([id]) => id === record.id)).toHaveLength(1);
-          tasks.graph.unlink("dependency", "builder", "blocks", "firstmate");
+          tasks.graph.unlink("dependency", "builder", "blocks", "gm");
           expect(ladder.unstartedWaits(record)).toEqual([]);
           expect(ladder.underwayWaits(record)).toEqual([]);
         } finally {
@@ -159,7 +159,7 @@ describe("task projection reads", () => {
     }
   });
 
-  // INF-2186, captain's heldOn -> sortReport sample: closed waiters are not
+  // Person's heldOn -> sortReport sample: closed waiters are not
   // report-sort witnesses and their retained delivery payloads need no decode.
   it("reads only active work held on a finding, not its closed waiters' payloads", () => {
     const db = freshDatabase();
@@ -169,7 +169,7 @@ describe("task projection reads", () => {
     try {
       seedTask(tasks, { id: "finding", title: "Fix the Tasks refresh", status: "idle" });
       seedTask(tasks, { id: "active", title: "Verify the finding", status: "idle" });
-      tasks.graph.link("finding", "active", "blocks", "firstmate");
+      tasks.graph.link("finding", "active", "blocks", "gm");
       for (let index = 0; index < 10; index += 1) {
         const id = `closed-${index}`;
         seedTask(tasks, { id, title: "An earlier verification", status: "cancelled" });
@@ -189,7 +189,7 @@ describe("task projection reads", () => {
             ],
           },
         });
-        tasks.graph.link("finding", id, "blocks", "firstmate");
+        tasks.graph.link("finding", id, "blocks", "gm");
       }
       const finding = tasks.get("finding");
       if (!finding) throw new Error("Missing finding");
@@ -205,7 +205,7 @@ describe("task projection reads", () => {
           parse.mockRestore();
         }
         console.info(
-          JSON.stringify({ intent: "INF-2186 held work", closedPayloadsDecoded: decoded }),
+          JSON.stringify({ intent: "HGM-2186 held work", closedPayloadsDecoded: decoded }),
         );
         expect(decoded).toBe(0);
       });
@@ -214,7 +214,7 @@ describe("task projection reads", () => {
     }
   });
 
-  // INF-2186: the turn-end sorter compares the current report with its predecessor.
+  // The turn-end sorter compares the current report with its predecessor.
   it("reads only the current and previous report for the report sorter", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -239,13 +239,13 @@ describe("task projection reads", () => {
       expect(recent).toEqual(all.slice(-2));
       expect(reads).toBe(recent.length);
       expect(reads).toBeLessThan(baseline);
-      console.info(JSON.stringify({ intent: "INF-2186 report sort", baseline, recent: reads }));
+      console.info(JSON.stringify({ intent: "HGM-2186 report sort", baseline, recent: reads }));
     } finally {
       db.close();
     }
   });
 
-  // INF-2186: openChains repeatedly decoded full timelines for ask attribution and escalation edges.
+  // openChains repeatedly decoded full timelines for ask attribution and escalation edges.
   it("reads ask coverage from typed edges without decoding unrelated timeline payloads", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -254,7 +254,7 @@ describe("task projection reads", () => {
       seedTask(tasks, { id: "waits", title: "Fix the waits", parentId: "builder", status: "idle" });
       tasks.capture.openAsk({ id: "refresh", text: "Fix the Tasks list refresh." });
       tasks.capture.attachAsk("refresh", "builder", "host:fallback");
-      tasks.capture.attachAsk("refresh", "waits", "tool:spawn_crewmate");
+      tasks.capture.attachAsk("refresh", "waits", "tool:spawn_helper");
       tasks.note("builder", "Compared the wait dates.", {
         news: false,
         data: { check: "blockedSince" },
@@ -263,7 +263,7 @@ describe("task projection reads", () => {
       new TaskEventStore(db).insert({
         taskId: "builder",
         at: Date.now(),
-        actor: "firstmate",
+        actor: "gm",
         kind: "escalated",
         text: "Continued the work on another model.",
         data: {
@@ -308,7 +308,7 @@ describe("task projection reads", () => {
     }
   });
 
-  // INF-2186: presentation publication only needs to test whether each row exists.
+  // Presentation publication only needs to test whether each row exists.
   it("republishes existing task ids without composing their records", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -331,7 +331,7 @@ describe("task projection reads", () => {
     }
   });
 
-  // Captain's 12:07:29 PM sample: roster restart facts decoded a whole event.
+  // Person's 12:07:29 PM sample: roster restart facts decoded a whole event.
   it("reads the latest restart line without decoding the event payload", () => {
     const db = freshDatabase();
     const tasks = new TaskService({ db });
@@ -360,7 +360,7 @@ describe("task projection reads", () => {
       db.close();
     }
   });
-  // INF-2341: each running crew row of the first mate's context reads its
+  // Each running studio row of the GM's context reads its
   // restart line, and SQLite chose to seek the task's notes by kind and test
   // every one, so the read grew with the task's own progress notes.
   it("seeks the latest restart line among restart notes alone, whatever the task's other notes", () => {
@@ -407,7 +407,7 @@ describe("task projection reads", () => {
           detail: string;
         }[]
       ).map((step) => step.detail);
-      console.info(JSON.stringify({ intent: "INF-2341 restart line", notes: 202, plan }));
+      console.info(JSON.stringify({ intent: "HGM-2341 restart line", notes: 202, plan }));
       expect(plan).toEqual([
         `SEARCH task_events USING INDEX ${restartIndexes[0]?.name} (task_id=?)`,
       ]);
@@ -427,7 +427,7 @@ describe("task projection reads", () => {
         status: "running",
         shape: { kind: "review", kind_source: "host:review" },
       });
-      tasks.graph.link("review", "builder", "blocks", "firstmate");
+      tasks.graph.link("review", "builder", "blocks", "gm");
       tasks.readProjection(() => {
         const live = tasks.listLive();
         const builder = live.find((row) => row.id === "builder");
@@ -442,16 +442,16 @@ describe("task projection reads", () => {
         });
         // The blocker edges cross SQLite once for the whole projection, not per witness.
         expect(reads).toBe(tasks.graph.linksTo("builder").length);
-        tasks.updateFields("builder", { title: "Keep the board responsive" }, "firstmate");
+        tasks.updateFields("builder", { title: "Keep the board responsive" }, "gm");
         expect(tasks.get("builder")?.title).toBe("Keep the board responsive");
         expect(tasks.get("builder")).not.toBe(builder);
         expect(tasks.listLive()).not.toBe(live);
         expect(tasks.graph.blockers("builder").map((row) => row.id)).toEqual(["review"]);
         seedTask(tasks, { id: "checks", title: "Verify the fix", status: "idle" });
-        tasks.graph.link("checks", "builder", "blocks", "firstmate");
+        tasks.graph.link("checks", "builder", "blocks", "gm");
         expect(tasks.graph.blockers("builder").map((row) => row.id)).toEqual(["review", "checks"]);
       });
-      tasks.updateFields("builder", { title: "The latest title" }, "firstmate");
+      tasks.updateFields("builder", { title: "The latest title" }, "gm");
       tasks.readProjection(() => expect(tasks.get("builder")?.title).toBe("The latest title"));
     } finally {
       db.close();
@@ -474,7 +474,7 @@ describe("task projection reads", () => {
         expect(() =>
           tasks.atomic(
             () => {
-              tasks.updateFields("builder", { title: "A rolled-back title" }, "firstmate");
+              tasks.updateFields("builder", { title: "A rolled-back title" }, "gm");
               throw new Error("rollback");
             },
             () => {},

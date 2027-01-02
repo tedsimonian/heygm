@@ -9,9 +9,9 @@ import type { RemoteAllows, RemoteKind } from "@shared/remoteAccess";
 export const GATE_TITLE = (): string => m.shellGateTitle();
 
 /**
- * The home computer's first screen (captain, INF-417): the exact heading,
+ * The home computer's first screen (person): the exact heading,
  * including the capital C. A connected subscription that still cannot answer
- * keeps the older heading, and a computer that controls another's first mate
+ * keeps the older heading, and a computer that controls another's GM
  * keeps `GATE_TITLE`. Worded as the module loads, in English before any
  * language is set, for a spec to read; the gate reads `gateHomeTitle`.
  */
@@ -27,16 +27,16 @@ export function gateRecoveryTitle(): string {
 }
 
 /**
- * The line under the first-screen heading, in the first mate's voice
- * (captain, INF-417); the always-on ask moved to the question under it.
+ * The line under the first-screen heading, in the GM's voice
+ * (person); the always-on ask moved to the question under it.
  */
 export function gateIntro(): string {
   return m.shellGateIntro();
 }
 
 /**
- * Where the first mate lives, asked before anything opens (captain's
- * approval of INF-6207: ask first, three equal choices).
+ * Where the GM lives, asked before anything opens (person's
+ * approval of an earlier task: ask first, three equal choices).
  */
 export function gateWhere(): string {
   return m.shellGateWhere();
@@ -49,7 +49,7 @@ export const GATE_CHOICES: readonly GateChoice[] = ["here", "another", "running"
 /**
  * The kind of remote access each choice needs (docs/managed-policy.md,
  * "Remote access by kind"). Another computer and One already running both
- * end with this app as another first mate's window, which the shell refuses
+ * end with this app as another GM's window, which the shell refuses
  * while `computer-windows` is closed (`src/main/shellJoin.ts`).
  */
 const CHOICE_KINDS: Record<GateChoice, RemoteKind | null> = {
@@ -66,7 +66,7 @@ export function gateChoicesOpen(allows: RemoteAllows): GateChoice[] {
   });
 }
 
-/** Whether the move-later line is true: moving the first mate needs `work-computers` (`src/core/homeMove/wiring.ts`). */
+/** Whether the move-later line is true: moving the GM needs `work-computers` (`src/core/homeMove/wiring.ts`). */
 export function gateMovesLater(allows: RemoteAllows): boolean {
   return allows("work-computers");
 }
@@ -113,7 +113,7 @@ export function gateStaysOn(): string {
 
 /**
  * While the gate asks for the fresh check of the custom connection the
- * Firstmate was chosen on (`FreshCheck`), it names that connection instead.
+ * GM was chosen on (`FreshCheck`), it names that connection instead.
  */
 export function freshCheckTitle(label: string): string {
   return m.shellGateFreshCheckTitle({ label });

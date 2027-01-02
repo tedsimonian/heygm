@@ -13,7 +13,7 @@ import {
 } from "./savedReset";
 
 /**
- * Using a saved Codex reset (INF-5478's accepted plan, piece 1;
+ * Using a saved Codex reset (an accepted plan, piece 1;
  * docs/codex-client.md) against a stand-in for Codex's app-server
  * (`tests/helpers/codexAppServer.ts`).
  */
@@ -209,7 +209,7 @@ describe("using a saved Codex reset", () => {
     await expect(redeemSavedReset(reach, USE)).rejects.toThrow(
       m.accountsSavedResetSignInAgain({ account: USE.account }),
     );
-    // A failed read may be only offline or an outage: the card and the first mate never sign Codex out.
+    // A failed read may be only offline or an outage: the card and the GM never sign Codex out.
     expect(stand.methods()).not.toContain("account/logout");
     expect(stand.methods()).not.toContain("account/login/start");
     expect(saves).toEqual([]);

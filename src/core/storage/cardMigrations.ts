@@ -16,11 +16,11 @@ import { askPictures } from "./sentPictureRead";
 /** The ids the host used for its own cards before P1 stamped an author. */
 const HOST_CARD_ID_PATTERNS = [
   "card-auth-%",
-  "card-fm-auth",
-  "card-fm-no-headroom",
-  "card-fm-flagship-move",
-  "card-fm-quiet",
-  "card-fm-turn-failure",
+  "card-gm-auth",
+  "card-gm-no-headroom",
+  "card-gm-flagship-move",
+  "card-gm-quiet",
+  "card-gm-turn-failure",
   "card-voice-%",
   "card-gate-%",
   "card-highwait-%",
@@ -30,7 +30,7 @@ const HOST_CARD_ID_PATTERNS = [
 
 export function migrateCardEffects(db: AppDatabase): void {
   db.exec(`
-    ALTER TABLE cards ADD COLUMN author TEXT NOT NULL DEFAULT 'crewmate';
+    ALTER TABLE cards ADD COLUMN author TEXT NOT NULL DEFAULT 'helper';
     CREATE TABLE card_effect_backfill (
       card_id TEXT PRIMARY KEY,
       actions_json TEXT NOT NULL,
@@ -40,7 +40,7 @@ export function migrateCardEffects(db: AppDatabase): void {
   const hostMatch = HOST_CARD_ID_PATTERNS.map(() => "id LIKE ?").join(" OR ");
   db.prepare(`UPDATE cards SET author = 'host' WHERE ${hostMatch}`).run(...HOST_CARD_ID_PATTERNS);
   db.prepare(
-    "UPDATE cards SET author = 'firstmate' WHERE author = 'crewmate' AND id LIKE 'card-fm-%'",
+    "UPDATE cards SET author = 'gm' WHERE author = 'helper' AND id LIKE 'card-gm-%'",
   ).run();
   const open = db
     .prepare("SELECT id, actions_json FROM cards WHERE resolved_at IS NULL ORDER BY created_at, id")
@@ -67,7 +67,7 @@ export function migrateCardEffects(db: AppDatabase): void {
 }
 
 /**
- * One merge effect (INF-2744): every open card's settle merge and
+ * One merge effect: every open card's settle merge and
  * `request_merge` become the merge they meant, each recorded in
  * `card_effect_backfill` first unless an earlier rewrite already kept it.
  */
@@ -97,7 +97,7 @@ export function migrateOneMergeEffect(db: AppDatabase): void {
 }
 
 /**
- * INF-3108 piece 1: the 0.6.4 upgrade (`migrateOneMergeEffect`) re-ran the
+ * The 0.6.4 upgrade (`migrateOneMergeEffect`) re-ran the
  * old mapping over every open card, which then still dropped the close
  * controls (`LEGACY_CLOSE_CONTROL_IDS`: Not now, Keep, Dismiss) as
  * duplicates of a × the corner no longer was, so those cards lost their
@@ -154,14 +154,14 @@ export function addCardAnswerer(db: AppDatabase): void {
   addColumn(db, "cards", "answered_by", "TEXT");
 }
 
-/** The after-merge steps a merge card draws from its saved story (INF-2796). */
+/** The after-merge steps a merge card draws from its saved story. */
 export function addCardAfterMerge(db: AppDatabase): void {
   addColumn(db, "cards", "after_merge_json", "TEXT");
 }
 
 /**
- * The files for the captain a card holds by reference (docs/card-authoring.md,
- * "Files for the captain"): name, size, sha256 and where the kept copy is,
+ * The files for the person a card holds by reference (docs/card-authoring.md,
+ * "Files for the person"): name, size, sha256 and where the kept copy is,
  * never the bytes. Dropping the column reverses it.
  */
 export function addCardFiles(db: AppDatabase): void {
@@ -169,7 +169,7 @@ export function addCardFiles(db: AppDatabase): void {
 }
 
 /**
- * The live reads and views a crewmate's card declared (docs/ui-plugins.md,
+ * The live reads and views a helper's card declared (docs/ui-plugins.md,
  * "A card's reads"), as `{ reads, sql }`: null on every existing card, which
  * draws as it always did. `CardStore` is the only writer; no published view
  * reads it. Dropping the column reverses it.
@@ -186,8 +186,8 @@ export function addCardWriterColumns(db: AppDatabase): void {
 }
 
 /**
- * Shared cards (INF-2225, docs/card-threads.md "Shared cards"): who actually
- * wrote a thread line on a card that is not theirs, which captain message a
+ * Shared cards (docs/card-threads.md "Shared cards"): who actually
+ * wrote a thread line on a card that is not theirs, which person message a
  * final answer ends, a closed card's dated clarification, the response a
  * card answer carries, and each contribution's operation identity with the
  * result it returned, so a repeated operation answers that result again.
@@ -212,12 +212,12 @@ export function addCardContributions(db: AppDatabase): void {
       result_json TEXT NOT NULL
     );
     CREATE INDEX card_contributions_card ON card_contributions (card_id, at);
-    ALTER TABLE crew_responses ADD COLUMN card_message_id INTEGER;
+    ALTER TABLE studio_responses ADD COLUMN card_message_id INTEGER;
   `);
 }
 
 /**
- * INF-2730: an author's interim line once kept the captain message it named
+ * An author's interim line once kept the person message it named
  * as its answer, though the line ended nothing, so the author's real answer
  * was saved as a comment and the question waited for good. Each line the
  * card evidence recorded as interim (its `message_ref` observation) answers
@@ -241,24 +241,24 @@ export function clearInterimAnswers(db: AppDatabase): void {
 /**
  * Pictures you sent (docs/composer.md, "Pictures you sent"): a line
  * typed under a card keeps the references of its pictures' kept copies.
- * A line typed under the first mate's own card before this was also saved
+ * A line typed under the GM's own card before this was also saved
  * as a message that names it (`typed_card_id`, `typed_line`), and that
  * message kept the references, so the line takes them from it. A reply to a
- * crewmate saved before has no record naming its copy and keeps none.
+ * helper saved before has no record naming its copy and keeps none.
  */
 export function addCardMessagePictures(db: AppDatabase): void {
   addColumn(db, "card_messages", "attachments_json", "TEXT");
   const rows = db
     .prepare(
       // i18n-exempt: SQL, never shown to a person
-      `SELECT typed_card_id, typed_line, images_json FROM captain_asks
+      `SELECT typed_card_id, typed_line, images_json FROM person_asks
         WHERE typed_card_id IS NOT NULL AND typed_line IS NOT NULL AND images_json IS NOT NULL`,
     )
     .all() as { typed_card_id: string; typed_line: number; images_json: string }[];
   const link = db.prepare(
     // i18n-exempt: SQL, never shown to a person
     `UPDATE card_messages SET attachments_json = ?
-      WHERE id = ? AND card_id = ? AND who = 'captain' AND attachments_json IS NULL`,
+      WHERE id = ? AND card_id = ? AND who = 'person' AND attachments_json IS NULL`,
   );
   for (const row of rows) {
     const refs = askPictures(row.images_json);
@@ -270,22 +270,22 @@ export function addCardMessagePictures(db: AppDatabase): void {
  * Files you sent (docs/composer.md, "Files you sent"): a line typed under a
  * card keeps its text files' names and sizes, never where their copies live,
  * so its thread draws a row for each in place of the preview its author read. An older line typed
- * under the first mate's own card takes them from the message that names it,
- * as its pictures do; an older reply to a crewmate keeps none.
+ * under the GM's own card takes them from the message that names it,
+ * as its pictures do; an older reply to a helper keeps none.
  */
 export function addCardMessageFiles(db: AppDatabase): void {
   addColumn(db, "card_messages", "files_json", "TEXT");
   const rows = db
     .prepare(
       // i18n-exempt: SQL, never shown to a person
-      `SELECT typed_card_id, typed_line, images_json FROM captain_asks
+      `SELECT typed_card_id, typed_line, images_json FROM person_asks
         WHERE typed_card_id IS NOT NULL AND typed_line IS NOT NULL AND images_json IS NOT NULL`,
     )
     .all() as { typed_card_id: string; typed_line: number; images_json: string }[];
   const link = db.prepare(
     // i18n-exempt: SQL, never shown to a person
     `UPDATE card_messages SET files_json = ?
-      WHERE id = ? AND card_id = ? AND who = 'captain' AND files_json IS NULL`,
+      WHERE id = ? AND card_id = ? AND who = 'person' AND files_json IS NULL`,
   );
   for (const row of rows) {
     const files = sentFilesOf(askFiles(row.images_json));
@@ -296,9 +296,9 @@ export function addCardMessageFiles(db: AppDatabase): void {
 
 /**
  * A message that sent text files before the receipt was kept gets one from
- * the words the captain typed, so every reader of its text (Edited, Ask
+ * the words the person typed, so every reader of its text (Edited, Ask
  * again, the notice, a task's excerpt) shows their words and the files'
- * names, never the preview the first mate read. A message whose words were
+ * names, never the preview the GM read. A message whose words were
  * never kept takes an empty receipt, which shows the files' names alone.
  */
 function addAskFileReceipts(db: AppDatabase): void {
@@ -306,9 +306,9 @@ function addAskFileReceipts(db: AppDatabase): void {
     .prepare(
       // i18n-exempt: SQL, never shown to a person
       `SELECT a.id, a.images_json, a.delivery_facts,
-         COALESCE(a.captain_text, (SELECT m.captain_text FROM card_messages AS m
-           WHERE m.id = a.typed_line AND m.card_id = a.typed_card_id AND m.who = 'captain')) AS typed
-       FROM captain_asks AS a WHERE a.images_json IS NOT NULL`,
+         COALESCE(a.person_text, (SELECT m.person_text FROM card_messages AS m
+           WHERE m.id = a.typed_line AND m.card_id = a.typed_card_id AND m.who = 'person')) AS typed
+       FROM person_asks AS a WHERE a.images_json IS NOT NULL`,
     )
     .all() as {
     id: string;
@@ -318,7 +318,7 @@ function addAskFileReceipts(db: AppDatabase): void {
   }[];
   const keep = db.prepare(
     // i18n-exempt: SQL, never shown to a person
-    "UPDATE captain_asks SET delivery_facts = ? WHERE id = ?",
+    "UPDATE person_asks SET delivery_facts = ? WHERE id = ?",
   );
   for (const row of rows) {
     if (!askFiles(row.images_json).length) continue;

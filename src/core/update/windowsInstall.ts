@@ -23,7 +23,7 @@ import {
  * channel's installer from the builds file, under `windows`, this PC's
  * chip and `exe`; this module installs it. It downloads the installer and
  * keeps it only when its bytes match the published SHA-256, lets the
- * crew's work be saved, and hands the installer to a hidden Windows
+ * studio's work be saved, and hands the installer to a hidden Windows
  * PowerShell outside the task that started a command, so it outlives this
  * program (`windowsHandOverScript`). It waits for this program to end and
  * runs the installer silently, as an update, and opens the new copy on the
@@ -119,7 +119,7 @@ export function windowsHandOverScript(values: {
    * Run once the installer ends, whatever it answered: Task Scheduler's
    * start of the work's entry on a PC whose work keeps its own copy, which an
    * installer that could not ask PowerShell for each program's path stops by
-   * name with the window (docs/helper.md, "A Windows PC's own copy").
+   * name with the window (docs/work-mode.md, "A Windows PC's own copy").
    */
   afterInstall?: readonly string[];
 }): string {

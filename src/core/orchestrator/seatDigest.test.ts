@@ -19,9 +19,9 @@ function turn(seat: string, index: number, extra: Partial<Parameters<typeof dige
   return digestEntry({
     seat,
     at: index,
-    trigger: "captain",
+    trigger: "person",
     asked: [`ask ${index}`],
-    tools: ["spawn_crewmate"],
+    tools: ["spawn_helper"],
     said: `said ${index}`,
     failed: false,
     ...extra,
@@ -33,7 +33,7 @@ describe("the seat digest (the owner's Q4 b)", () => {
     const entry = digestEntry({
       seat: PI,
       at: 1,
-      trigger: "captain",
+      trigger: "person",
       asked: ["x".repeat(2_000), "and more"],
       tools: Array.from({ length: 20 }, (_, index) => `tool_${index % 12}`),
       said: `  ${"y ".repeat(1_000)}  `,
@@ -54,15 +54,15 @@ describe("the seat digest (the owner's Q4 b)", () => {
   });
 
   it("keeps a long answer's closing question, so a reply to it still reads after a move (#1523)", () => {
-    // INF-13557's reproduction: a 353-character answer whose question the
-    // captain's next "yes" answers.
+    // An earlier task's reproduction: a 353-character answer whose question the
+    // person's next "yes" answers.
     const answer =
       "I read the three failing checks. The first is a flaky clock in the meter test, the second is the Linux package step that lost its network, and the third is a real regression in the composer's paste handling that came in with yesterday's change. I can fix the composer now and leave the other two to the batch repair. Should I start the composer fix now?";
     expect(answer).toHaveLength(353);
     const entry = digestEntry({
       seat: CLAUDE,
       at: 1,
-      trigger: "captain",
+      trigger: "person",
       asked: ["which checks failed on main?"],
       tools: [],
       said: answer,
@@ -94,7 +94,7 @@ describe("the seat digest (the owner's Q4 b)", () => {
     expect(digestFor(entries, PI).map((entry) => entry.asked)).toEqual(["ask 20"]);
   });
 
-  it("leaves out failed turns that used no tool, so six turns that did something ride (INF-8592 finding 4)", () => {
+  it("leaves out failed turns that used no tool, so six turns that did something ride", () => {
     let entries: SeatDigestEntry[] = [];
     for (let index = 0; index < 6; index += 1) entries = appendDigest(entries, turn(PI, index));
     for (let index = 6; index < 10; index += 1) {
@@ -111,7 +111,7 @@ describe("the seat digest (the owner's Q4 b)", () => {
       digestEntry({
         seat: PI,
         at: index,
-        trigger: "captain",
+        trigger: "person",
         asked: ["a".repeat(5_000)],
         tools: Array.from({ length: 30 }, (_, tool) => `a_long_tool_name_${tool}`),
         said: "b".repeat(5_000),
@@ -142,10 +142,10 @@ describe("the seat-moved wake", () => {
   it("says where the seat went and why, and that the conversation carried over when it did", () => {
     expect(
       renderWake({
-        facts: { kind: "seat-moved", from, to, by: "captain", carried: true, recent: [] },
+        facts: { kind: "seat-moved", from, to, by: "person", carried: true, recent: [] },
       }),
     ).toBe(
-      "[fm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus). This conversation carried over.",
+      "[gm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus). This conversation carried over.",
     );
   });
 
@@ -156,18 +156,18 @@ describe("the seat-moved wake", () => {
           kind: "seat-moved",
           from,
           to,
-          by: "captain",
+          by: "person",
           reason: "refused",
           carried: false,
           recent: [
-            { trigger: "captain", asked: "ship it", tools: ["settle_task"], said: "Merging." },
+            { trigger: "person", asked: "ship it", tools: ["settle_task"], said: "Merging." },
             { trigger: "operation", tools: [], failed: true },
           ],
         },
       }),
     ).toBe(
       [
-        "[fm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering. Your conversation there does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last 2 turns there, as the host recorded them, oldest first:",
+        "[gm-op] Your seat moved on the user's word: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which had stopped answering. Your conversation there does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last 2 turns there, as the host recorded them, oldest first:",
         '- the user said "ship it"; you used settle_task; you said "Merging."',
         "- operational updates; you used no tool; the turn failed",
       ].join("\n"),
@@ -181,7 +181,7 @@ describe("the seat-moved wake", () => {
     );
   });
 
-  // INF-11448: a wake an earlier version queued never recorded who moved the seat.
+  // A wake an earlier version queued never recorded who moved the seat.
   it("names nobody when the wake does not say who moved the seat", () => {
     expect(
       renderWake({
@@ -195,11 +195,11 @@ describe("the seat-moved wake", () => {
         },
       }),
     ).toBe(
-      "[fm-op] Your seat moved: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which was no longer available. This conversation carried over.",
+      "[gm-op] Your seat moved: you now answer on Codex (gpt-5.5); before, you answered on Claude (claude-opus), which was no longer available. This conversation carried over.",
     );
   });
 
-  it("says the instructions changed, not the captain's word, when a new conversation starts for them", () => {
+  it("says the instructions changed, not the person's word, when a new conversation starts for them", () => {
     const seat = { provider: "Claude", model: "claude-opus" };
     expect(
       renderWake({
@@ -209,12 +209,12 @@ describe("the seat-moved wake", () => {
           to: seat,
           reason: "instructions",
           carried: false,
-          recent: [{ trigger: "captain", asked: "remember cobalt", tools: [] }],
+          recent: [{ trigger: "person", asked: "remember cobalt", tools: [] }],
         },
       }),
     ).toBe(
       [
-        "[fm-op] Your instructions changed, so you now answer in a new conversation on Claude (claude-opus). Your conversation before the change does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last turn before the change, as the host recorded it:",
+        "[gm-op] Your instructions changed, so you now answer in a new conversation on Claude (claude-opus). Your conversation before the change does not carry over to this one: the context block is the host's truth about the helpers, tasks and cards. Your last turn before the change, as the host recorded it:",
         '- the user said "remember cobalt"; you used no tool',
       ].join("\n"),
     );

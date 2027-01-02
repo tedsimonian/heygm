@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type LongProcessList, longProcessList } from "./longProcessList";
 import { processTable } from "./processTable";
 
-// INF-16547: on a Mac mini running about 2,650 processes, `ps` printed 1.4 MB of commands, past
+// On a Mac mini running about 2,650 processes, `ps` printed 1.4 MB of commands, past
 // execFileSync's 1 MiB default, and every test that read the whole list threw ENOBUFS.
 describe("processTable", () => {
   let list: LongProcessList;

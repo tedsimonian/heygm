@@ -10,7 +10,7 @@ import {
   readMemoryRecord,
 } from "./memoryRecorder";
 
-// INF-2392: the main process held 9 GB, 6.6 GB of it native and cold, and an
+// The main process held 9 GB, 6.6 GB of it native and cold, and an
 // outside reading could not tell retained native objects from buffers
 // JavaScript still references. The plan's first step: a periodic reading in
 // the alpha freeze recorder that splits native from JavaScript memory.
@@ -87,7 +87,7 @@ describe("the freeze recorder's memory reading", () => {
     expect(readFileSync(recordPath, "utf8").trim().split("\n")).toHaveLength(lines.length);
   });
 
-  // INF-17278 could not say which programs took the memory before macOS paused
+  // An earlier task could not say which programs took the memory before macOS paused
   // the server, since the record kept only totals. Its approved plan, piece 1:
   // "When pressure first reads critical, memory.jsonl also keeps the ten
   // largest programs by name, size and task".
@@ -98,7 +98,7 @@ describe("the freeze recorder's memory reading", () => {
     });
 
     const programs = [
-      { name: "com.apple.Virtua", footprintBytes: 17_179_869_184, task: "INF-17277" },
+      { name: "com.apple.Virtua", footprintBytes: 17_179_869_184, task: "HGM-17277" },
       { name: "esbuild", footprintBytes: 4_418_699_264 },
     ];
     const at = (pressure: "normal" | "warn" | "critical") => ({
@@ -159,7 +159,7 @@ describe("the freeze recorder's memory reading", () => {
       ]);
     });
 
-    // INF-17473, for this read too: "keep memory readings coming when one
+    // For this read too: "keep memory readings coming when one
     // footprint read never answers".
     it("keeps the line and the next reading when the programs never answer", async () => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -180,7 +180,7 @@ describe("the freeze recorder's memory reading", () => {
     });
   });
 
-  // INF-16197: a merge batch's Linux run failed the alpha boot test's removal
+  // A merge batch's Linux run failed the alpha boot test's removal
   // of the app's folder with ENOTEMPTY after the core's dispose resolved;
   // nothing the recorder started may write there once its stop resolves.
   it("writes nothing once stopped, dropping a reading still being taken", async () => {
@@ -198,8 +198,8 @@ describe("the freeze recorder's memory reading", () => {
     expect(existsSync(recordPath)).toBe(false);
   });
 
-  // INF-17473: "keep memory readings coming when one footprint read never
-  // answers". A crashed run had no reading for its last 26 minutes (INF-17458).
+  // "keep memory readings coming when one footprint read never
+  // answers". A crashed run had no reading for its last 26 minutes.
   describe("with a footprint read that may not answer", () => {
     afterEach(() => {
       vi.useRealTimers();
@@ -256,7 +256,7 @@ describe("the freeze recorder's memory reading", () => {
     });
   });
 
-  // INF-17473: "with the highest heap total between readings".
+  // "with the highest heap total between readings".
   it("carries the highest heap total since the reading before, and starts over after it", async () => {
     const recordPath = join(scratchDir("heygm-memory-peak-"), "memory.jsonl");
     const recorder = new MemoryRecorder({ recordPath });

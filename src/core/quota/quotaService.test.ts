@@ -151,7 +151,7 @@ describe("QuotaService", () => {
     expect(fromBackground).toBeDefined();
     expect(fromDemand).toBeDefined();
   });
-  // INF-1079: after a switch of the machine's Claude login, the old login's
+  // After a switch of the machine's Claude login, the old login's
   // spent reading must not stand in for the new one's.
   it("takes a changed login's reading after one in flight, and never carries the old login's forward", async () => {
     const db = openInMemoryDatabase();
@@ -243,7 +243,7 @@ describe("mergeStaleProviders", () => {
     },
   );
 
-  // The captain's answer on INF-3449: an account that switches to access set
+  // The person's answer on an earlier task: an account that switches to access set
   // up for Claude Code on update has its allowance no longer measured, so the
   // subscription's last reading is not carried onto it.
   it("carries no subscription reading onto a Claude account now on access set up for Claude Code", () => {

@@ -56,8 +56,8 @@ export function secretBringRows(card: {
 }
 
 /**
- * The window's Bring on a bring card (`inf:secrets:bring`): its pass and the
- * ids of the rows the captain ticked. It carries no value; HeyGM runs
+ * The window's Bring on a bring card (`gm:secrets:bring`): its pass and the
+ * ids of the rows the person ticked. It carries no value; HeyGM runs
  * or reads the source itself and keeps only the ticked rows.
  */
 export const secretBringInputSchema = z.strictObject({
@@ -66,8 +66,8 @@ export const secretBringInputSchema = z.strictObject({
   /**
    * A bring that hands kept keys to its program, pressed in a paired view: the
    * Allow an enrolled phone, Mac or Windows PC signed with its approval key over the
-   * challenge `inf:secrets:approvals` lists for it (`brings`), in place of
-   * the first mate's computer's own confirmation (`secrets-bring-signed.md`).
+   * challenge `gm:secrets:approvals` lists for it (`brings`), in place of
+   * the GM's computer's own confirmation (`secrets-bring-signed.md`).
    */
   decision: z
     .strictObject({
@@ -133,7 +133,7 @@ export const SECRET_BRING_CARD_WORDS = {
     count === 0
       ? "HeyGM read it and found no secrets."
       : `HeyGM read it and found ${count === 1 ? "1 name" : `${count} names`}. Tick the ones to keep.`,
-  /** What the crewmate never gets; the window's rows say what the press does. */
+  /** What the helper never gets; the window's rows say what the press does. */
   fine: "The helper gets names and references, never a value, and the copy in the other tool stays as it is.",
   /** Shown only where the tick boxes cannot draw: a phone or window from before them. */
   elsewhere:

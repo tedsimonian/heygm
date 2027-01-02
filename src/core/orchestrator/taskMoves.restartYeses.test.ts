@@ -3,22 +3,22 @@
  * permission questions came again. A conversation that replaces a task's
  * earlier one is served, after the brief its first turn read, the task's
  * Already allowed list and policies as they stand when that turn is composed
- * (docs/delivery-rigor.md, "What the captain already allowed"): a yes the old
+ * (docs/delivery-rigor.md, "What the person already allowed"): a yes the old
  * conversation heard mid-task is served again, and a yes taken back is not.
  */
-import { NOTHING_ALREADY_ALLOWED } from "@shared/captainAllowances";
+import { NOTHING_ALREADY_ALLOWED } from "@shared/personAllowances";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const CLAUDE_ID = "0f3a2c1e-5b6d-4e7f-8a9b-0c1d2e3f4a5b";
 const OPUS = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
@@ -34,7 +34,7 @@ const YES = {
 };
 
 /**
- * A task started on Claude, with the captain's yes recorded `when` (before
+ * A task started on Claude, with the person's yes recorded `when` (before
  * its brief, or mid-task and heard by its conversation), optionally taken
  * back before the move, then moved to `to`; the new conversation's first
  * prompt, cut at the brief's end.
@@ -44,15 +44,15 @@ async function restarted(
   toResume: object,
   options: { when: "before-brief" | "mid-task"; takeBack?: true },
 ) {
-  const crewmate = fakeCrewmate({
+  const helper = fakeHelper({
     model: OPUS,
     sessionId: CLAUDE_ID,
     resume: { backend: "claude", sessionId: CLAUDE_ID },
   });
-  const moved = fakeCrewmate({ model: to, ...toResume });
-  const h = setup(crewmate, {
+  const moved = fakeHelper({ model: to, ...toResume });
+  const h = setup(helper, {
     routedModel: OPUS,
-    crewmates: [moved],
+    helpers: [moved],
     alsoServes: ["claude"],
     bind: async (accountId, provider) =>
       provider === "openai-codex"
@@ -66,7 +66,7 @@ async function restarted(
   });
   if (options.when === "before-brief")
     h.tasks.delivery.recordAllowance(taskId, { ...YES, at: Date.now() });
-  await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+  await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
   if (options.when === "mid-task") {
     h.tasks.delivery.recordAllowance(taskId, { ...YES, at: Date.now() });
     h.supervisor.overrides.allowedNoticed(taskId);
@@ -77,14 +77,14 @@ async function restarted(
     h.supervisor.overrides.allowedNoticed(taskId, taken);
     await tick();
   }
-  await endTurn(crewmate, taskId, "I compared both approaches. Should I take approach B?");
-  const heard = [...crewmate.promptCalls, ...crewmate.steers.map((steer) => steer.text)].join("\n");
+  await endTurn(helper, taskId, "I compared both approaches. Should I take approach B?");
+  const heard = [...helper.promptCalls, ...helper.steers.map((steer) => steer.text)].join("\n");
   await h.supervisor.moves.requestMove(taskId, {
-    by: "firstmate",
+    by: "gm",
     model: `${to.provider}/${to.id}`,
   });
   await vi.waitFor(() => expect(h.sessionSpecs).toHaveLength(2));
-  await h.supervisor.steer.steerCrewmate(taskId, "yes");
+  await h.supervisor.steer.steerHelper(taskId, "yes");
   await vi.waitFor(() => expect(moved.promptCalls.length).toBeGreaterThan(0));
   const first = moved.promptCalls[0] ?? "";
   const briefAt = first.indexOf(GOAL);
@@ -98,7 +98,7 @@ async function restarted(
   };
 }
 
-describe("#1523: a restarted crewmate conversation reads the task's current yeses", () => {
+describe("#1523: a restarted helper conversation reads the task's current yeses", () => {
   it("serves a yes heard mid-task on the first turn after a move to a Pi model", async () => {
     const { heard, first, brief, standing } = await restarted(
       CODEX,

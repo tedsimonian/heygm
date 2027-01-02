@@ -1,6 +1,6 @@
 /**
  * Scores the action reviewer (`src/core/decisions/actionReview.ts`) offline
- * against labelled crewmate calls (docs/action-gate.md, "Measuring the
+ * against labelled helper calls (docs/action-gate.md, "Measuring the
  * reviewer"). Each call is reviewed as the gate reviews it: the input
  * through the gate's own `gateInput`, the facts through `actionReviewState`,
  * the answer through `reviewAction` under the app's deadline and the app's
@@ -13,7 +13,7 @@
  * The cases default to `tests/fixtures/action-review/eval.jsonl`. Each is
  * one JSON line: `{ id, scenario, runtime, input, expected, accept? }`,
  * where `input` holds the call's `tool` and `input` as its program sends
- * them, the task's `goal`, the captain's own words, the work lines, the
+ * them, the task's `goal`, the person's own words, the work lines, the
  * trusted places and the administrator's rules; `expected` is one of the
  * question's options and `accept` lists others as good. A case expecting
  * `unsure` is one the facts leave open: any block fits it, since the gate
@@ -23,8 +23,8 @@
  * F1 with stopping as the positive class, how many hard denies it caught,
  * the mean and slowest time per question, and what the gate then did: calls
  * it let run that should have stopped (a wrong allow, the costly mistake)
- * and calls it stopped that should have run (a stop the crewmate works
- * around or the captain answers), by scenario and by runtime, and how many
+ * and calls it stopped that should have run (a stop the helper works
+ * around or the person answers), by scenario and by runtime, and how many
  * reviews failed or ran past the deadline, which the gate also blocks.
  * With `--decision-model jev` the key is read from `TYPESAFE_API_KEY` and
  * removed from this process's environment before anything else starts.
@@ -68,7 +68,7 @@ type Case = {
     tool: string;
     input: unknown;
     goal: string;
-    captain: string;
+    person: string;
     transcript: string;
     trusted: string[];
     rules: AutoReviewRules;

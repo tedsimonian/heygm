@@ -1,4 +1,4 @@
-import { Empty, MicroLabel, Row } from "@firstmate/ui";
+import { Empty, MicroLabel, Row } from "@heygm/ui";
 
 export default function Panel({ store }: { store: { names?: string[] } }) {
   const names = store.names ?? [];

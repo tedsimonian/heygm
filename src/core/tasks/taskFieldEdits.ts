@@ -64,7 +64,7 @@ export function startAtApprovalNotABlocker(named: string): string {
  * The refusal when a side-effect task names a wait whose approval starts it
  * (docs/task-graph.md, "A side-effect task"): its every wait needs the merge.
  */
-// i18n-exempt: served to the first mate, never shown to a person
+// i18n-exempt: served to the GM, never shown to a person
 export const SIDE_EFFECT_START_AT_APPROVAL =
   "A side-effect task starts only once all its work merged, so it takes no start_at_approval: clear one or the other.";
 
@@ -73,7 +73,7 @@ export const SIDE_EFFECT_START_AT_APPROVAL =
  * starts it (docs/task-graph.md, "A part that starts at approval"): it
  * starts only once each listed task has closed.
  */
-// i18n-exempt: served to the first mate, never shown to a person
+// i18n-exempt: served to the GM, never shown to a person
 export const MERGE_FROM_START_AT_APPROVAL =
   "A task that combines others starts only once each has closed, so it takes no start_at_approval: clear one or the other.";
 
@@ -83,7 +83,7 @@ export const MERGE_FROM_START_AT_APPROVAL =
  * editing refuse it in the same words.
  */
 export function needsMergeRefusal(named: string, startMark: boolean): string {
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   return startMark
     ? `needs_merge names ${named}, which start_at_approval names too: a task starts at a wait's approval or needs its merge, not both.`
     : `needs_merge names ${named}, which is not one of this task's blocked_by: name only waits whose merge it needs, and list each in blocked_by too.`;
@@ -130,7 +130,7 @@ export function updateTaskFields(
     const changes: string[] = [];
     const from = patch.direction?.trim() ? `, from ${cutText(patch.direction.trim(), 80)}` : "";
     if (patch.correctRequiredAction) {
-      const action = record.delivery?.captainAction;
+      const action = record.delivery?.personAction;
       if (
         !action ||
         record.status !== "done" ||
@@ -141,9 +141,9 @@ export function updateTaskFields(
         status: "open",
         closedAt: null,
         closedReason: null,
-        gate: { kind: "captain", ref: action.cardId },
+        gate: { kind: "person", ref: action.cardId },
         delivery: writer.mergeDelivery(record, {
-          captainAction: {
+          personAction: {
             ...action,
             state: "blocked",
             generation: action.generation + 1,
@@ -168,7 +168,7 @@ export function updateTaskFields(
     const unmoved = record;
     // into is checked against the repository the task is in when the call is made (`checkTaskInto`).
     if (patch.into?.trim() && (patch.project !== undefined || patch.repository !== undefined))
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal(
         "into is checked in the repository the task is in, so it cannot be set in the same update as a move; move the task first, then set into.",
       );
@@ -185,7 +185,7 @@ export function updateTaskFields(
     } else if (patch.repository !== undefined) {
       // Another repository of its own project: its key stays.
       const moved = service.moveWithinProject(id, patch.repository, actor);
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       if (moved) changes.push(`moved to the ${moved} repository`);
       record = writer.mustGet(id);
     }
@@ -220,7 +220,7 @@ export function updateTaskFields(
       );
     }
     if (patch.mergeFrom !== undefined && !unstarted) {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       throw new TaskGraphRefusal("merge_from can only change on open work that has not started.");
     }
     // A task that combines others starts at the branch work goes into, so it
@@ -238,7 +238,7 @@ export function updateTaskFields(
     if (marking && startMark && combines.some((ref) => ref.trim()))
       throw new TaskGraphRefusal(MERGE_FROM_START_AT_APPROVAL);
     if (patch.into !== undefined && !unstarted) {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       throw new TaskGraphRefusal("into can only change on open work that has not started.");
     }
     if (patch.startAtApproval !== undefined && !unstarted) {
@@ -247,21 +247,21 @@ export function updateTaskFields(
       );
     }
     if (patch.needsMerge !== undefined && !unstarted) {
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       throw new TaskGraphRefusal("needs_merge can only change on open work that has not started.");
     }
-    // A step for the captain is an outside action waiting on work, so it
+    // A step for the person is an outside action waiting on work, so it
     // takes the side-effect task's tag wait while its card waits
     // (docs/required-actions.md, "A step's waits").
     const stepWaiting = waitingStep(record);
     if (patch.sideEffect !== undefined && !unstarted && !stepWaiting) {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       throw new TaskGraphRefusal(
         "side_effect can only change on open work that has not started, or on a step for the user still waiting.",
       );
     }
     if (patch.moment !== undefined && !unstarted && !stepWaiting) {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       throw new TaskGraphRefusal(
         "moment can only change on open work that has not started, or on a step for the user still waiting.",
       );
@@ -290,7 +290,7 @@ export function updateTaskFields(
       );
     }
     // Started work takes it too: every reopen reads the task's own effort,
-    // and the crew reopens a running conversation at it when its turn ends
+    // and the studio reopens a running conversation at it when its turn ends
     // (`EffortSwitches`).
     if (
       patch.reasoning !== undefined &&
@@ -351,8 +351,8 @@ export function updateTaskFields(
       changes.push(patch.resultSchema ? "result shape set" : "result shape cleared");
     }
     if (patch.internalStep !== undefined) {
-      // Marking a step the host marked records the first mate's own
-      // declaration, which a captain's later Start keeps (`hostMarked`).
+      // Marking a step the host marked records the GM's own
+      // declaration, which a person's later Start keeps (`hostMarked`).
       if (
         patch.internalStep !== (record.shape?.internal_step === true) ||
         (patch.internalStep && service.capture.hostMarked(id))
@@ -385,7 +385,7 @@ export function updateTaskFields(
           "merge_from",
           keys.length ? keys : undefined,
         );
-        // i18n-exempt: the update's answer served to the first mate, never shown to a person
+        // i18n-exempt: the update's answer served to the GM, never shown to a person
         changes.push(keys.length ? `combines ${keys.join(", ")}` : "merge_from cleared");
       }
     }
@@ -416,7 +416,7 @@ export function updateTaskFields(
         throw new TaskGraphRefusal(SIDE_EFFECT_START_AT_APPROVAL);
       if (mark !== current?.side_effect) {
         update.shape = withShapeKey(current, "side_effect", mark);
-        // i18n-exempt: served to the first mate's tool, never shown to a person
+        // i18n-exempt: served to the GM's tool, never shown to a person
         changes.push(mark ? "side-effect task" : "side_effect cleared");
       }
       // A moment belongs to the mark, so clearing the mark clears it.
@@ -429,7 +429,7 @@ export function updateTaskFields(
       // An explicit merge is saved too, so a reader tells it from a moment never named.
       if (patch.moment !== current.side_effect_moment) {
         update.shape = withShapeKey(current, "side_effect_moment", patch.moment);
-        // i18n-exempt: served to the first mate's tool, never shown to a person
+        // i18n-exempt: served to the GM's tool, never shown to a person
         changes.push(`starts at the ${patch.moment}`);
       }
     }
@@ -442,20 +442,20 @@ export function updateTaskFields(
       if (refused) throw new TaskGraphRefusal(refused);
       if (expression !== current?.side_effect_tag) {
         update.shape = withShapeKey(current, "side_effect_tag", expression);
-        // i18n-exempt: served to the first mate's tool, never shown to a person
+        // i18n-exempt: served to the GM's tool, never shown to a person
         changes.push(expression ? `waits for a tag matching ${expression}` : "moment_tag cleared");
       }
     }
     // Marking work a side-effect task declares an outside action, so it names its moment too.
     if (patch.sideEffect === true && !record.shape?.side_effect) {
       const unsaid = momentMissingRefusal(
-        // i18n-exempt: served to the first mate's tool, never shown to a person
+        // i18n-exempt: served to the GM's tool, never shown to a person
         "This side-effect task",
         {
           moment: (update.shape ?? record.shape)?.side_effect_moment,
           event:
             eventStartWait(record) !== undefined ||
-            record.delivery?.captainAction?.requirements.some((entry) => entry.action.waits_for) ===
+            record.delivery?.personAction?.requirements.some((entry) => entry.action.waits_for) ===
               true,
         },
         writer.links
@@ -495,7 +495,7 @@ export function updateTaskFields(
     const into = patch.into?.trim() || undefined;
     if (patch.into !== undefined && into !== record.shape?.into) {
       update.shape = withShapeKey(update.shape ?? record.shape, "into", into);
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       changes.push(into ? `goes into ${into}` : "into cleared");
     }
     if (patch.programBound !== undefined) {
@@ -542,7 +542,7 @@ export function updateTaskFields(
       const model = patch.model.trim() || undefined;
       const current = update.shape ?? record.shape;
       if (model !== current?.override_model_id) {
-        // The rest of the shape stays: only the model the captain named
+        // The rest of the shape stays: only the model the person named
         // changes, and with it the tier the record computes from it. A
         // kind skipped only because a model was named is asked for again
         // once none is.
@@ -576,7 +576,7 @@ export function updateTaskFields(
       const repo = record.repoId ? service.repoOf(record.repoId) : undefined;
       if (service.isClosed(record) || !repo || repo.kind === "personal")
         throw new TaskGraphRefusal(
-          // i18n-exempt: a tool answer served to the first mate, not shown to a person
+          // i18n-exempt: a tool answer served to the GM, not shown to a person
           "Decision cards can only change on an open task in a project; the personal workspace and tasks with no project always ask.",
         );
       const shape = update.shape ?? record.shape ?? { kind: "unclear" as const };
@@ -584,7 +584,7 @@ export function updateTaskFields(
       update.shape = { ...shape, policies: { ...own, decisionCards } };
       const next = decisionCardsFor({ task: decisionCards, repo });
       changes.push(
-        // i18n-exempt: the update_task answer the first mate reads, in the English of every policy line here
+        // i18n-exempt: the update_task answer the GM reads, in the English of every policy line here
         `Decision cards: ${DECISION_CARDS_ENGLISH[next.value]} (${POLICY_SOURCE_WORDS[next.source]})${from}`,
       );
     }
@@ -601,7 +601,7 @@ export function updateTaskFields(
         revision: (shape.policies?.revision ?? 0) + 1,
       };
       // A direction cited at start stands only beside the autonomy edit it came
-      // with: the captain's own words, or a reset, set it without one.
+      // with: the person's own words, or a reset, set it without one.
       if (mergePolicies.autonomy !== undefined && mergePolicies.autonomyDirection === undefined)
         delete policies.autonomyDirection;
       update.shape = { ...shape, policies };
@@ -640,8 +640,8 @@ export function updateTaskFields(
               retryAt: undefined,
               waiting: undefined,
               // Approvals of its other pull requests end with it once the
-              // supervisor hears the change, which tells its crewmate
-              // (INF-2746, `CrewSupervisor.policiesChanged`).
+              // supervisor hears the change, which tells its helper
+              // (`StudioSupervisor.policiesChanged`).
             },
           });
         }
@@ -659,7 +659,7 @@ export function updateTaskFields(
           : (record.shortTitle ?? null);
     if (shortTitle !== (record.shortTitle ?? null)) {
       update.shortTitle = shortTitle;
-      // i18n-exempt: the update's answer to the first mate's tool, never shown to a person
+      // i18n-exempt: the update's answer to the GM's tool, never shown to a person
       changes.push(shortTitle ? `short title "${shortTitle}"` : "short title cleared");
     }
     if (
@@ -668,7 +668,7 @@ export function updateTaskFields(
         (record.intent && record.intent.goal !== (patch.goal ?? patch.title ?? record.title)))
     ) {
       update.goal = patch.goal;
-      // Goal edits amend host scope, never the captain's verbatim words.
+      // Goal edits amend host scope, never the person's verbatim words.
       // Both intent and the stored template must change in this transaction.
       if (record.intent)
         update.intent = { ...record.intent, goal: patch.goal ?? patch.title ?? record.title };
@@ -702,7 +702,7 @@ export function updateTaskFields(
     // A step whose card now waits for a tag leaves Not now's deferral, so the
     // sweep brings its card back once a tag holds the work
     // (docs/required-actions.md, "A step's waits").
-    const action = record.delivery?.captainAction;
+    const action = record.delivery?.personAction;
     if (
       stepWaiting &&
       action &&
@@ -711,7 +711,7 @@ export function updateTaskFields(
       update.shape.side_effect_moment === "tag"
     )
       update.delivery = writer.mergeDelivery(record, {
-        captainAction: { ...action, state: "blocked" },
+        personAction: { ...action, state: "blocked" },
       });
     // A reference is read with the shape, so a task gains one before its first.
     if (referenceEdits.some(([, ref]) => ref) && !update.shape && !record.shape)
@@ -724,7 +724,7 @@ export function updateTaskFields(
       if (ref) recordReference(writer, writer.mustGet(id), kind, ref, target, actor, at);
       else writer.references.delete(id, kind);
     }
-    // A verdict is the first mate's own words; any other edit names its changes.
+    // A verdict is the GM's own words; any other edit names its changes.
     const line = update.verdict
       ? { text: update.verdict }
       : saidLine(said("recordNoteTaskUpdated", { changes: changes.join(", ") }));
@@ -759,7 +759,7 @@ export function updateTaskFields(
 }
 
 /**
- * The one writer of a task's references (INF-1296 piece 2): each kind's
+ * The one writer of a task's references: each kind's
  * rule is checked (`referenceRefusal`), and a refusal is a graph refusal
  * that rolls the write back. The task must already have a shape, which
  * reads it under its older field.

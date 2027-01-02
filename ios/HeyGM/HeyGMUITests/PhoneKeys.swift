@@ -1,6 +1,6 @@
 import XCTest
 
-/// INF-82: a live, run-long log subscription can omit registrations after a relaunch.
+/// A live, run-long log subscription can omit registrations after a relaunch.
 /// Start a fresh observer before launch, so launch-time and attachment-time records are both covered.
 @MainActor func launchPhoneApp(_ app: XCUIApplication) async throws {
     let control = try XCTUnwrap(ProcessInfo.processInfo.environment["PHONE_TEST_HOME"])
@@ -25,7 +25,7 @@ import XCTest
 /// another language names its own `-AppleLanguages` first.
 let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
 
-/// INF-355: backboardd's registration of the chord for the current app process is the readiness witness.
+/// Backboardd's registration of the chord for the current app process is the readiness witness.
 /// UIKit publishes an app's key commands only while a hardware keyboard is attached when its deferred update
 /// runs after the next Core Animation commit, and XCTest's own keyboard detaches within a millisecond of a key
 /// press, so the test home attaches one to the owned simulator for this wait and detaches it afterwards.
@@ -66,7 +66,7 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     app.typeKey(canonicalKey == "\r" ? "\n" : canonicalKey == "\t" ? "\t" : key, modifierFlags: modifiers)
 }
 
-/// INF-6074: on a starved simulator the system's keyboard can take back the caret a key put in a text field. The
+/// On a starved simulator the system's keyboard can take back the caret a key put in a text field. The
 /// field's keyboard comes up, the keyboard arbiter's connection fails, and UIKit resigns the field, all while XCTest
 /// waits for the app to go idle after the key. The test home reads those lines from the app's own log since `since`,
 /// the runner's time before it asked for the key, on the simulator's clock in milliseconds; the proof is their lines
@@ -85,16 +85,16 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 }
 
-/// INF-1477 (the captain's choice "Allow a proven second tap"): XCTest gives each synthesized tap a virtual touch
+/// An earlier task (the person's choice "Allow a proven second tap"): XCTest gives each synthesized tap a virtual touch
 /// screen of its own. A starved simulator's backboardd can attach that screen as an accessory, or as a bad usage pair,
 /// and ignore its touches, and XCTest then confirms the tap after five seconds with no error. Every tap a phone journey
 /// sends goes through here: the test home reads backboardd's own lines for it, and a second tap goes once, only when
 /// they prove the first was ignored; delivered or unknown sends nothing more.
-/// INF-1541 piece 1: each tap first waits for its target to hold still (waitForSteadyTarget), since XCTest no longer waits
-/// for the app's animations. A crewmate in the scene orbits on the display clock and the Swipe to decide Undo capsule
+/// Each tap first waits for its target to hold still (waitForSteadyTarget), since XCTest no longer waits
+/// for the app's animations. A helper in the scene orbits on the display clock and the Swipe to decide Undo capsule
 /// redraws its draining ring at 30 fps for the whole 4-second hold, so neither holds still; those taps pass `orbiting`,
-/// and revealCrew reads a crewmate's frame against the scene's instead.
-/// INF-1735's single-press regression passes repeatDiscarded: false: even a proven discarded tap fails, never repeats.
+/// and revealStudio reads a helper's frame against the scene's instead.
+/// An earlier task's single-press regression passes repeatDiscarded: false: even a proven discarded tap fails, never repeats.
 /// A tap at a point waits on the element the point is read against, or on `steady` when that element holds moving
 /// drawings the tap does not touch, such as a window behind a sheet.
 @MainActor func tapOnPhone(_ element: XCUIElement, orbiting: Bool = false, repeatDiscarded: Bool = true) {
@@ -171,20 +171,20 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     XCTFail("The simulator ignored both taps on \(target): \(ignored)")
 }
 
-/// INF-6231: a list's pull down past its top, to what waits above it such as Tasks' search, as a slow drag that keeps
+/// A list's pull down past its top, to what waits above it such as Tasks' search, as a slow drag that keeps
 /// touching for two seconds or more and rests before the lift. Every touch first waits on SpringBoard, which decides
 /// whether it is a system gesture before the app's own gestures may act, and the list's pull counts only from then.
 /// XCTest's plain swipe moves 200 points in a fifth of a second, so a late decision leaves the list almost none of it:
 /// in phone run 45121433597 SpringBoard decided 0.18 s after the touch went down, the list began scrolling 10 ms before
 /// the lift, and the search, which opens past 48 points of pull, stayed hidden. This drag moves 40% of the list's height
-/// at 150 points a second, so it is still pulling long after SpringBoard decides, as INF-6073 opens a task row.
+/// at 150 points a second, so it is still pulling long after SpringBoard decides, as an earlier task opens a task row.
 @MainActor func pullDownOnPhone(_ list: XCUIElement) {
     let from = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
     let to = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
     from.press(forDuration: 0.05, thenDragTo: to, withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.3)
 }
 
-/// INF-1477: a part runs with continueAfterFailure off, and once it has recorded a failure XCTest sends no more events:
+/// A part runs with continueAfterFailure off, and once it has recorded a failure XCTest sends no more events:
 /// every later tap checks for interrupting elements and synthesizes nothing, as the phone journeys' logs show after each
 /// failure. No touch screen attaches, so a tap after a failure waits for no target and reads no outcome, which could only
 /// reach its failure deadline: ten minutes, on a busy Mac, for each tap left in the part.

@@ -79,7 +79,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.heygm.kit.PhoneChoice
 import com.heygm.kit.PhoneContract
-import com.heygm.kit.PhoneCrewGrouping
+import com.heygm.kit.PhoneStudioGrouping
 import com.heygm.kit.PhoneLook as LookChoice
 import com.heygm.kit.PhoneFormats
 import com.heygm.kit.PhoneGoogle
@@ -128,11 +128,11 @@ private sealed interface SettingsDetail : java.io.Serializable {
 }
 
 /**
- * Settings, the iPhone's `PhoneSettingsSheet`: a switch at the top shows one side at a time (INF-14041, the captain's
- * picks). First mate holds the computer's row, whose page is Your computer (Leave and Forget, what this phone may do,
+ * Settings, the iPhone's `PhoneSettingsSheet`: a switch at the top shows one side at a time (the person's
+ * picks). GM holds the computer's row, whose page is Your computer (Leave and Forget, what this phone may do,
  * the computer's own update and Tailscale in this app), the computer's own Projects, Intelligence, Runbooks, Usage and
  * Automation pages in its own words (`SettingsPages.kt`) and Integrations (Google's sign-in on the computer). This phone
- * holds Notifications, Appearance (this phone's own crew grouping, theme, text size, language), Secrets approvals while
+ * holds Notifications, Appearance (this phone's own studio grouping, theme, text size, language), Secrets approvals while
  * the computer offers them, and About: the version and the privacy policy. A page opens over the list and back, Escape
  * or its Back returns to it.
  */
@@ -263,7 +263,7 @@ fun SettingsSheet(
     val focusManager = LocalFocusManager.current
     // Ctrl+[ presses Back and Ctrl+, opens the list from any page, as Command-[ and Command-Comma do in the iPhone's sheet.
     // On the list the up and down arrows move among its rows, starting on the first of the side shown, Your computer on
-    // First mate's; the list holds no field, so no arrow a field needs is taken.
+    // GM's; the list holds no field, so no arrow a field needs is taken.
     val keys = { event: KeyEvent, itself: Boolean ->
         when {
             PhoneKeyCommand.Back.matches(event) -> (page != SettingsPage.List).also { if (it) back() }
@@ -415,7 +415,7 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
     val ownThemes by appearance.ownThemes.collectAsState()
     val device = deviceName(context)
 
-    CrewGrouping(session, appearance, device)
+    StudioGrouping(session, appearance, device)
     Text(PhoneMessages.`phoneSettingsTheme`(), style = PhoneFonts.headline, color = palette.text)
     ThemeTiles(look, ownThemes, appearance::choose, appearance::step)
     Text(PhoneMessages.`phoneSettingsThemeScope`(`computer` = computer, `device` = device), style = PhoneFonts.caption, color = palette.secondary)
@@ -542,30 +542,30 @@ private fun FoldSplit(prefs: PhoneFoldPrefs) {
 }
 
 /**
- * Group crew animation is this phone's own choice (docs/android.md, "Grouping the crew"), shown where the computer shows
+ * Group studio animation is this phone's own choice (docs/android.md, "Grouping the studio"), shown where the computer shows
  * its own, ahead of Theme: once the computer answers its grouping and two projects of the person's own are on its
  * board, or a second computer runs work, or the choice is other than By computer. A pick is kept on this phone alone.
  */
 @Composable
-private fun CrewGrouping(session: PhoneSession, appearance: PhoneAppearance, device: String) {
+private fun StudioGrouping(session: PhoneSession, appearance: PhoneAppearance, device: String) {
     val palette = LocalPalette.current
-    val groups by session.homeGroupsCrew.collectAsState()
-    val heard by session.crewGrouping.collectAsState()
-    val saved by appearance.crewGrouping.collectAsState()
+    val groups by session.homeGroupsStudio.collectAsState()
+    val heard by session.studioGrouping.collectAsState()
+    val saved by appearance.studioGrouping.collectAsState()
     val board by session.taskBoard.collectAsState()
     val computers by session.computers.collectAsState()
-    val grouping = PhoneCrewGrouping.drawn(saved, heard, groups)
+    val grouping = PhoneStudioGrouping.drawn(saved, heard, groups)
     val own = board?.projects.orEmpty().count { project -> project.archived != true && project.repo?.let { it.kind != "personal" } == true }
     if (!groups || (grouping == "computer" && computers.isEmpty() && own < 2)) return
     val choices = listOf(
-        PhoneChoice("computer", PhoneMessages.`settingsAppearanceCrewGroupingComputer`()),
-        PhoneChoice("project", PhoneMessages.`settingsAppearanceCrewGroupingProject`()),
-        PhoneChoice("none", PhoneMessages.`settingsAppearanceCrewGroupingNone`()),
+        PhoneChoice("computer", PhoneMessages.`settingsAppearanceStudioGroupingComputer`()),
+        PhoneChoice("project", PhoneMessages.`settingsAppearanceStudioGroupingProject`()),
+        PhoneChoice("none", PhoneMessages.`settingsAppearanceStudioGroupingNone`()),
     )
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        Text(PhoneMessages.`phoneSettingsCrewGrouping`(), style = PhoneFonts.headline, color = palette.text)
-        Pills(choices, grouping, tag = "phone-crew-grouping", choose = appearance::crewGrouping)
-        Text(PhoneMessages.`phoneSettingsCrewGroupingScope`(`device` = device), style = PhoneFonts.callout, color = palette.secondary)
+        Text(PhoneMessages.`phoneSettingsStudioGrouping`(), style = PhoneFonts.headline, color = palette.text)
+        Pills(choices, grouping, tag = "phone-studio-grouping", choose = appearance::studioGrouping)
+        Text(PhoneMessages.`phoneSettingsStudioGroupingScope`(`device` = device), style = PhoneFonts.callout, color = palette.secondary)
     }
     Spacer(Modifier.height(PhoneTheme.space2))
 }
@@ -671,7 +671,7 @@ private fun Window(palette: PhonePalette, shape: RoundedCornerShape, half: Boole
             if (!half) {
                 Box(Modifier.size(8.dp).background(palette.accent, CircleShape))
                 Box(Modifier.size(8.dp).background(palette.hot, CircleShape))
-                Box(Modifier.size(8.dp).background(palette.captain, CircleShape))
+                Box(Modifier.size(8.dp).background(palette.person, CircleShape))
             } else Box(Modifier.size(8.dp).background(palette.accent, CircleShape))
         }
     }
@@ -696,14 +696,14 @@ private fun PrivacyPolicyLink() {
 }
 
 /**
- * The switch at the top of the list: First mate, the computer's settings (the captain's name for that side rather than
+ * The switch at the top of the list: GM, the computer's settings (the person's name for that side rather than
  * the computer's own), and This phone. Each side is a button, so the arrows and Enter reach it as they reach a row.
  */
 @Composable
 private fun SideSwitch(phoneSide: Boolean, choose: (Boolean) -> Unit) {
     val palette = LocalPalette.current
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("settings-sides")) {
-        val sides = listOf(false to PhoneMessages.`phoneSettingsSideFirstMate`(), true to PhoneMessages.`phoneSettingsThisPhone`())
+        val sides = listOf(false to PhoneMessages.`phoneSettingsSideGm`(), true to PhoneMessages.`phoneSettingsThisPhone`())
         sides.forEachIndexed { index, (phone, label) ->
             SegmentedButton(
                 selected = phoneSide == phone, onClick = { choose(phone) },

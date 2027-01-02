@@ -16,7 +16,7 @@ export const LEFT_OVER_AFTER_MS = 60 * 60 * 1000;
  * Git makes a ref's lock empty and writes into it only to set a new value, so
  * a git stopped between making one and noting it for removal leaves it empty,
  * and every later command that takes that ref fails on it, the cleanup's
- * pass over every ref's history among them (INF-14069). A lock counts as left
+ * pass over every ref's history among them. A lock counts as left
  * over when it is a plain empty file at least `LEFT_OVER_AFTER_MS` old, at
  * `HEAD.lock` or under `refs/` or `logs/`, in the git folder or in a working
  * copy's own folder under `worktrees/`. The age is read without asking which

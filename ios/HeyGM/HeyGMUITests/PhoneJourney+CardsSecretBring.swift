@@ -2,7 +2,7 @@ import XCTest
 
 /// The cards-secret-bring part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-7282's approved plan, part 1, the captain: "let's plan how to allow phone to approve this". Result: a task's
+    /// An approved plan, part 1, the person: "let's plan how to allow phone to approve this". Result: a task's
     /// bring from another tool reaches the phone with one tick row per secret, the name Secrets already keeps unticked;
     /// Bring into Secrets waits for a tick, and keeps only the ticked rows. A .env file's bring offers Read it, then the
     /// names it found, and Don't bring ends it with nothing kept. The iPad's keyboard reaches the rows: Tab, the arrows,
@@ -25,7 +25,7 @@ extension PhoneJourney {
         XCTAssertTrue(token.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(token.value as? String, "1", "The new name arrives ticked")
         XCTAssertEqual(kept.value as? String, "0", "A name Secrets already keeps arrives unticked")
-        // The phone draws the rows, so the host leaves out the line sending the captain to the computer.
+        // The phone draws the rows, so the host leaves out the line sending the person to the computer.
         XCTAssertFalse(app.staticTexts[try XCTUnwrap(asked["elsewhere"] as? String)].exists, app.debugDescription)
         let bring = app.buttons["card-action-\(try XCTUnwrap(asked["go"] as? String))"]
         XCTAssertTrue(bring.exists, "Bring into Secrets is on the phone's face\n\(app.debugDescription)")
@@ -86,11 +86,11 @@ extension PhoneJourney {
         waitForShownBodyRevealed()
         XCTAssertFalse(app.switches["secret-bring-s1"].exists, "A read names nothing before Read it\n\(app.debugDescription)")
         let readIt = app.buttons["card-action-\(try XCTUnwrap(read["go"] as? String))"]
-        // INF-14163: a card's choice takes no press until its body stands at its drawn height, and the body drawing moves
+        // A card's choice takes no press until its body stands at its drawn height, and the body drawing moves
         // the foot down, so each choice waits for its press before it is brought into view and tapped.
         waitUntilEnabled(readIt); reveal(readIt); tapOnPhone(readIt)
         let found = try XCTUnwrap(read["found"] as? String)
-        // Read it leaves at the tap as every choice does (INF-2553), so the phone shows the next card; the bring comes
+        // Read it leaves at the tap as every choice does, so the phone shows the next card; the bring comes
         // back under its own id with what the read found, beside it in the pager.
         XCTAssertTrue(app.buttons["card-new"].waitForPresence(timeout: 20), app.debugDescription)
         showCard(found)

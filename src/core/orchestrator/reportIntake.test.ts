@@ -1,12 +1,12 @@
 /**
- * What a crewmate reports, as the crew's report intake takes it in
+ * What a helper reports, as the studio's report intake takes it in
  * (docs/report-sort.md, docs/card-threads.md "Shared cards",
  * docs/delivery-rigor.md; `ReportIntake`). These cases pin the behaviour no
  * other test reaches: a follow-up's refusals and the one already filed for a
  * failing test, a merge that completes the task naming what the record
  * holds, each refusal of a response on a card line, the validation records a
  * report may not carry, and the kept proof re-read before a draft is offered.
- * Each drives the crewmate's own tools or a public door of the supervisor or
+ * Each drives the helper's own tools or a public door of the supervisor or
  * its report intake and reads the receipt, the refusal and the record.
  */
 
@@ -14,26 +14,26 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   askedOn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   syncCardId,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { crewmateCardPicturesDir } from "../paths";
+} from "../../../tests/helpers/studioHarness";
+import { helperCardPicturesDir } from "../paths";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HEAD = "a".repeat(40);
 
 async function builder(delivery: "direct-pr" | "local-only" = "direct-pr") {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -52,7 +52,7 @@ async function builder(delivery: "direct-pr" | "local-only" = "direct-pr") {
     throw new Error("the helper's tools are not bound");
   return {
     ...h,
-    crewmate,
+    helper,
     taskId,
     report: spec.onReport,
     followup: spec.onFollowup,
@@ -61,7 +61,7 @@ async function builder(delivery: "direct-pr" | "local-only" = "direct-pr") {
   };
 }
 
-describe("what a crewmate reports", () => {
+describe("what a helper reports", () => {
   it("refuses a follow-up without a title, a goal or a reason, and names the one already filed for the same failing test", async () => {
     const h = await builder();
     expect(() => h.followup({ title: "  ", goal: "g", why: "w" })).toThrow("title is required.");
@@ -105,8 +105,8 @@ describe("what a crewmate reports", () => {
     if (!cardId) throw new Error("the card did not go up");
     h.supervisor.cardActions.replyToCard(cardId, "Why 8?");
     await tick();
-    const captainLine = askedOn(h.supervisor, cardId);
-    if (captainLine === undefined) throw new Error("the user's line is missing");
+    const personLine = askedOn(h.supervisor, cardId);
+    if (personLine === undefined) throw new Error("the user's line is missing");
     const lifecycle = h.cardStore.get(cardId)?.lifecycleId ?? "";
     const ask = (card: { id: string; lifecycle: string; messageId: number } | null) =>
       h.inbox.requestResponse(h.taskId, "Why 8?", card ? { card } : {}).request.id;
@@ -118,32 +118,32 @@ describe("what a crewmate reports", () => {
         response: { requestId, responseId, status: "answered" },
       });
 
-    expect(line("no-such-request", "r1", captainLine)).toContain(
+    expect(line("no-such-request", "r1", personLine)).toContain(
       "there is no response request no-such-request.",
     );
     const cancelled = ask(null);
     h.inbox.cancelResponse(cancelled);
-    expect(line(cancelled, "r2", captainLine)).toContain("that response request was cancelled.");
-    const elsewhere = ask({ id: "card-other", lifecycle: "life-other", messageId: captainLine });
-    expect(line(elsewhere, "r3", captainLine)).toContain(
+    expect(line(cancelled, "r2", personLine)).toContain("that response request was cancelled.");
+    const elsewhere = ask({ id: "card-other", lifecycle: "life-other", messageId: personLine });
+    expect(line(elsewhere, "r3", personLine)).toContain(
       `request ${elsewhere} is about card card-other in lifecycle life-other; answer it there.`,
     );
-    const otherCard = ask({ id: "card-other", lifecycle, messageId: captainLine });
-    expect(line(otherCard, "r3b", captainLine)).toContain(
+    const otherCard = ask({ id: "card-other", lifecycle, messageId: personLine });
+    expect(line(otherCard, "r3b", personLine)).toContain(
       `request ${otherCard} is about card card-other in lifecycle ${lifecycle}; answer it there.`,
     );
-    const otherMessage = ask({ id: cardId, lifecycle, messageId: captainLine + 100 });
-    expect(line(otherMessage, "r4", captainLine)).toContain(
-      `request ${otherMessage} asks about the user's message ${captainLine + 100}; name it in answers_message.`,
+    const otherMessage = ask({ id: cardId, lifecycle, messageId: personLine + 100 });
+    expect(line(otherMessage, "r4", personLine)).toContain(
+      `request ${otherMessage} asks about the user's message ${personLine + 100}; name it in answers_message.`,
     );
     expect(h.inbox.savedResponse("r1")).toBeUndefined();
 
     // The request about this card and this message is answered once.
-    const here = ask({ id: cardId, lifecycle, messageId: captainLine });
-    line(here, "r5", captainLine);
+    const here = ask({ id: cardId, lifecycle, messageId: personLine });
+    line(here, "r5", personLine);
     expect(h.inbox.savedResponse("r5")).toMatchObject({ requestId: here });
     const again = ask(null);
-    expect(line(again, "r5", captainLine)).toContain(
+    expect(line(again, "r5", personLine)).toContain(
       "response r5 is already saved; a corrected answer needs a new response identity.",
     );
     // A request about no card is answered from any card line.
@@ -151,9 +151,9 @@ describe("what a crewmate reports", () => {
     expect(h.inbox.savedResponse("r6")).toMatchObject({ requestId: again });
   });
 
-  it("names the line that already answers the captain's message when a card line's response would answer it again", async () => {
-    // A crewmate met the old refusal on an automation's run card: the first
-    // mate's line already answered the captain, and the refusal asked it to
+  it("names the line that already answers the person's message when a card line's response would answer it again", async () => {
+    // A helper met the old refusal on an automation's run card: the
+    // GM's line already answered the person, and the refusal asked it to
     // name in answers_message the message it had named.
     const h = await builder();
     const cardId = syncCardId(
@@ -169,39 +169,39 @@ describe("what a crewmate reports", () => {
     if (!cardId) throw new Error("the card did not go up");
     h.supervisor.cardActions.replyToCard(cardId, "Why 8?");
     await tick();
-    const captainLine = askedOn(h.supervisor, cardId);
-    if (captainLine === undefined) throw new Error("the user's line is missing");
+    const personLine = askedOn(h.supervisor, cardId);
+    if (personLine === undefined) throw new Error("the user's line is missing");
     const first = h.supervisor.cards.replyAs(
-      { actor: "firstmate" },
-      { cardId, text: "8 is where the meter stops missing presses.", answersMessage: captainLine },
+      { actor: "gm" },
+      { cardId, text: "8 is where the meter stops missing presses.", answersMessage: personLine },
     );
-    expect(first.answered).toBe(captainLine);
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Say why 8 on the card.", "firstmate", {
-      response: { mode: "expected", card: { id: cardId, messageId: captainLine } },
+    expect(first.answered).toBe(personLine);
+    await h.supervisor.steer.steerHelper(h.taskId, "Say why 8 on the card.", "gm", {
+      response: { mode: "expected", card: { id: cardId, messageId: personLine } },
     });
     const request = h.inbox.pendingResponses(h.taskId)[0];
     if (!request) throw new Error("the steer asked for no response");
     const response = { requestId: request.id, responseId: "why-8", status: "answered" as const };
     const text = "8 is the press count the meter misses.";
 
-    const refusal = `request ${request.id} asks about the user's message ${captainLine}, which message ${first.replyId} from your GM already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
-    expect(h.reply({ cardId, text, answersMessage: captainLine, response })).toContain(refusal);
+    const refusal = `request ${request.id} asks about the user's message ${personLine}, which message ${first.replyId} from your GM already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
+    expect(h.reply({ cardId, text, answersMessage: personLine, response })).toContain(refusal);
     expect(h.reply({ cardId, text, response })).toContain(refusal);
     expect(h.inbox.savedResponse("why-8")).toBeUndefined();
-    expect(h.cardStore.answerTo(cardId, captainLine)?.id).toBe(first.replyId);
+    expect(h.cardStore.answerTo(cardId, personLine)?.id).toBe(first.replyId);
 
     // What the refusal names passes: the line as a comment, then the
-    // response in the report, while the first mate's line keeps the answer.
-    expect(h.reply({ cardId, text, answersMessage: captainLine })).toContain(
-      `added as a comment: your GM had already answered the user's message ${captainLine}`,
+    // response in the report, while the GM's line keeps the answer.
+    expect(h.reply({ cardId, text, answersMessage: personLine })).toContain(
+      `added as a comment: your GM had already answered the user's message ${personLine}`,
     );
     await h.report("Said why 8 on the card.", undefined, { responses: [response] });
     expect(h.inbox.savedResponse("why-8")).toMatchObject({ requestId: request.id });
-    expect(h.cardStore.answerTo(cardId, captainLine)?.id).toBe(first.replyId);
+    expect(h.cardStore.answerTo(cardId, personLine)?.id).toBe(first.replyId);
   });
 
   it("keeps the validation plan of local-only work, whose Careful review comes before the local merge", async () => {
-    // The captain's choice on INF-7174: Careful on local-only work runs a
+    // The person's choice on an earlier task: Careful on local-only work runs a
     // real review, so the careful-change skill's first record is kept there
     // as on a pull request.
     const local = await builder("local-only");
@@ -255,7 +255,7 @@ describe("what a crewmate reports", () => {
       action: "Post the meter's count",
       destination: "The staging dashboard",
       audience: "Only the user",
-      visibility: "captain-only" as const,
+      visibility: "person-only" as const,
       persistent: false,
       purpose: "Show the count reaches the dashboard",
       lastingEffects: "None",
@@ -295,7 +295,7 @@ describe("what a crewmate reports", () => {
 
     const transcript = "pressed three times; the meter read 3\n";
     const file = `${h.taskId}-count.txt`;
-    const dir = crewmateCardPicturesDir(h.paths, h.taskId);
+    const dir = helperCardPicturesDir(h.paths, h.taskId);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, file), transcript);
     h.tasks.delivery.recordLiveValidation(
@@ -352,12 +352,12 @@ describe("what a crewmate reports", () => {
   });
 
   it("re-reads a carried observation's kept proof on the run that kept it", async () => {
-    // INF-11899 part F: a run carries an unchanged scenario by reference, and
+    // A run carries an unchanged scenario by reference, and
     // its evidence stays on the earlier run, which the draft's check re-reads.
     const h = await builder();
     const transcript = "pressed three times; the meter read 3\n";
     const file = `${h.taskId}-count.txt`;
-    const dir = crewmateCardPicturesDir(h.paths, h.taskId);
+    const dir = helperCardPicturesDir(h.paths, h.taskId);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, file), transcript);
     const scenario = {

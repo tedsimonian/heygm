@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { setCurrentLanguage } from "./current.ts";
 import * as m from "./messages.generated.ts";
 
-// The approved plan (INF-3674, piece 1): the catalog compiles to one typed
+// The approved plan: the catalog compiles to one typed
 // function per message that answers in the current language, and the
 // pseudo-languages mark every message so a word that skipped the catalog
 // stands out.

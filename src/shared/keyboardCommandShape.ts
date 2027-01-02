@@ -35,7 +35,7 @@ export type KeyBinding = KeyChord & {
 
 /**
  * Where a command works:
- * - `window`: anywhere in the focused Firstmate window, card and panel
+ * - `window`: anywhere in the focused GM window, card and panel
  *   frames included; the main process hears the key before the page does.
  * - `message-field`: in a message field, the main message or a card's reply.
  * - `main-message`: in the main message field only.
@@ -92,7 +92,7 @@ export type KeyboardCommand = {
    * The part of the app it acts in, which this build may not offer, such as
    * Devices behind the multi-machine gate (docs/devices.md), Secrets in a
    * build without protected storage (docs/secrets.md) or calls where the
-   * first mate's computer runs a stable build from before calls left alpha
+   * GM's computer runs a stable build from before calls left alpha
    * (docs/live-voice.md): command search and Keyboard settings list it only
    * where that part shows, and it is refused anywhere else.
    */

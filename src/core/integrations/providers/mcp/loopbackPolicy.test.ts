@@ -120,7 +120,7 @@ describe("a saved MCP server the loopback policy refuses", () => {
     expect(setup.binding.connections()).toEqual([]);
   });
 
-  it("tells the first mate and crew that the server is held, and why, before any call", async () => {
+  it("tells the GM and studio that the server is held, and why, before any call", async () => {
     const setup = await heldSetup();
     const service = new IntegrationsService({
       bindings: [setup.binding],

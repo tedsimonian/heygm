@@ -128,7 +128,7 @@ function chatServer(
 // docs/custom-api.md: try the reserved output budget first
 // for a custom summary; if the cap cuts the summary short or the attempt fails, try
 // once at the normal model limit so the cap cannot prevent that attempt. A capped attempt
-// refused as too large ends there (docs/firstmate-runaway-hardening.md, "A summary that
+// refused as too large ends there (docs/gm-runaway-hardening.md, "A summary that
 // cannot be written at the limit").
 it("keeps summary retries within the chosen request policy", async () => {
   const budgets = [
@@ -139,7 +139,7 @@ it("keeps summary retries within the chosen request policy", async () => {
     { available: 16_384, customLimit: 8_192 },
   ];
   for (const { available, customLimit } of budgets) {
-    for (const provider of ["fm-custom-0123456789abcdef", "openai"]) {
+    for (const provider of ["gm-custom-0123456789abcdef", "openai"]) {
       for (const summary of [false, true]) {
         const firstLimit = provider !== "openai" && summary ? customLimit : 8_192;
         for (const first of ["stop", "length", "refused", "too-large"] as const) {
@@ -188,7 +188,7 @@ it("does not start the fallback after the caller cancels the capped summary", as
   const { limits, runtime } = chatServer("length", "stop", cancel);
   const observed = observeRequests(runtime, () => 3_072);
   await observed.runtime.completeSimple(
-    { ...model, provider: "fm-custom-0123456789abcdef" },
+    { ...model, provider: "gm-custom-0123456789abcdef" },
     context,
     {
       cacheRetention: "none",
@@ -201,12 +201,12 @@ it("does not start the fallback after the caller cancels the capped summary", as
 
 it("caps a summary below the raised limit the summary guard asks for", async () => {
   // `guardSummaries` raises a summary to the connection's own output limit
-  // while the first mate's session model carries the seat's 8,192-token per-reply copy.
+  // while the GM's session model carries the seat's 8,192-token per-reply copy.
   const catalog = { ...model, maxTokens: 32_768 };
   const { runtime } = chatServer("length", "stop", undefined, catalog);
   const observed = observeRequests(runtime, () => 12_000);
   const guard = guardSummaries(observed.runtime);
-  const seat = { ...model, provider: "fm-custom-0123456789abcdef", maxTokens: 8_192 };
+  const seat = { ...model, provider: "gm-custom-0123456789abcdef", maxTokens: 8_192 };
   const result = await guard.runtime
     .streamSimple(seat, context, { cacheRetention: "none" })
     .result();
@@ -215,7 +215,7 @@ it("caps a summary below the raised limit the summary guard asks for", async () 
 });
 
 it("ends with a capped summary that ran out of time, with no second request", async () => {
-  // docs/firstmate-runaway-hardening.md: no request follows a summary call that ran out of time.
+  // docs/gm-runaway-hardening.md: no request follows a summary call that ran out of time.
   let sent = 0;
   const silent = {
     streamSimple: (served, _context, options) => {
@@ -250,7 +250,7 @@ it("ends with a capped summary that ran out of time, with no second request", as
   } satisfies Pick<ModelRuntime, "streamSimple">;
   const observed = observeRequests(silent as ModelRuntime, () => 3_072);
   const result = await observed.runtime
-    .streamSimple({ ...model, provider: "fm-custom-0123456789abcdef" }, context, {
+    .streamSimple({ ...model, provider: "gm-custom-0123456789abcdef" }, context, {
       cacheRetention: "none",
       timeoutMs: 20,
     })

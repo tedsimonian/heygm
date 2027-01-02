@@ -2,11 +2,11 @@
  * The rule the honest retry's held words keep (issue #703; docs/inbox.md,
  * "The honest retry"): through any order of provider failures, clean turns,
  * context-limit renewals, conversations replaced between turns, new rows and
- * prompts the session did or did not read, a crewmate's conversation receives
+ * prompts the session did or did not read, a helper's conversation receives
  * each lane row's words at most once, and every row a turn carries reaches
  * the conversation it goes to, as its words or as words that conversation
  * already holds. A bounded check run on the real `HeldWords`, driven the way
- * `CrewTurns.runTurn` and `endTurn` use it. A turn carries every due row, and
+ * `StudioTurns.runTurn` and `endTurn` use it. A turn carries every due row, and
  * each row's own backoff after a failure (`next_attempt_at`) can leave a row
  * off a turn: only the newest row, or only the older ones.
  */

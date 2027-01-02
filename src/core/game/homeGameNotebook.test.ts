@@ -34,7 +34,7 @@ beforeEach(async () => {
     repoId: GAME,
     repoDir: game,
     worktreeDir: join(scratchDir("heygm-home-notebook-copy-"), JOB),
-    branch: "fm/sword",
+    branch: "heygm/sword",
   });
   await notebook.answer(
     { repoId: GAME, taskId: JOB },
@@ -57,7 +57,7 @@ async function pages(): Promise<string[]> {
 describe("a job's words in this home's record", () => {
   it("stay out of the game while the job is open, and after it is discarded", async () => {
     expect(await pages()).toEqual([]);
-    tasks.close(JOB, { status: "dropped", reason: "discarded", actor: "captain" });
+    tasks.close(JOB, { status: "dropped", reason: "discarded", actor: "person" });
     expect(await pages()).toEqual([]);
   });
 
@@ -75,7 +75,7 @@ describe("a job's words in this home's record", () => {
     tasks.close(JOB, {
       status: "done",
       reason: "finished",
-      actor: "captain",
+      actor: "person",
       delivery: { unjoined: "waiting" },
     });
     expect(await pages()).toEqual([]);

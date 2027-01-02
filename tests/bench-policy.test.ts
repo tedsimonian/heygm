@@ -2,22 +2,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import {
-  assertIsolatedStateDir,
-  captainMove,
-  protectedStateDirs,
-} from "../scripts/bench/policy.ts";
+import { assertIsolatedStateDir, personMove, protectedStateDirs } from "../scripts/bench/policy.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
  * The headless attempt driver's policy (scripts/bench/): where an attempt may never boot, and what
- * the scripted captain does with a card - read from its typed actions only.
+ * the scripted person does with a card - read from its typed actions only.
  */
 
 function card(fields: Partial<Card>): Card {
   return {
     id: "c1",
-    author: "firstmate",
+    author: "gm",
     priority: 0,
     title: "A card",
     meta: "",
@@ -39,15 +35,8 @@ describe("the state directory guard", () => {
     }
   });
 
-  // The HeyGM rename (FI3-1780 step 10): the captain's data lives under
-  // HeyGM's folders, and Firstmate 3000's stay on disk as the recovery copy.
-  it("refuses the app's folders under both names", () => {
-    expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual([
-      "heygm",
-      "heygm-dev",
-      "firstmate-3000",
-      "firstmate-3000-dev",
-    ]);
+  it("refuses the app's folders for both builds", () => {
+    expect(protectedStateDirs(home).map((dir) => basename(dir))).toEqual(["heygm", "heygm-dev"]);
     for (const target of protectedStateDirs(home)) {
       expect(() => assertIsolatedStateDir(target, home)).toThrow(/overlaps the app's data/);
     }
@@ -55,7 +44,7 @@ describe("the state directory guard", () => {
 
   it("refuses a directory that already holds something", () => {
     const used = scratchDir("heygm-bench-policy-");
-    writeFileSync(join(used, "firstmate.db"), "");
+    writeFileSync(join(used, "gm.db"), "");
     expect(() => assertIsolatedStateDir(used, home)).toThrow(/starts empty/);
   });
 
@@ -68,11 +57,11 @@ describe("the state directory guard", () => {
   });
 });
 
-describe("the scripted captain", () => {
+describe("the scripted person", () => {
   it("takes a card offering to land the work as the finish line, never a click", () => {
-    const move = captainMove(
+    const move = personMove(
       card({
-        author: "crewmate",
+        author: "helper",
         actions: [
           { id: "land", label: "Put it in", effect: { kind: "merge", after: "close" } },
           { id: "later", label: "Later" },
@@ -87,7 +76,7 @@ describe("the scripted captain", () => {
       author: "host",
       actions: [{ id: "go", label: "Carry on", effect: { kind: "host", op: "continue-task" } }],
     });
-    expect(captainMove(stall)).toEqual({ kind: "host" });
+    expect(personMove(stall)).toEqual({ kind: "host" });
   });
 
   it("answers a decision with the step its emitter proposed", () => {
@@ -97,7 +86,7 @@ describe("the scripted captain", () => {
         { id: "go", label: "Go ahead", default: true },
       ],
     });
-    expect(captainMove(plan)).toEqual({ kind: "answer", actionId: "go", label: "Go ahead" });
+    expect(personMove(plan)).toEqual({ kind: "answer", actionId: "go", label: "Go ahead" });
   });
 
   it("without a proposed step, answers with the first choice that destroys nothing", () => {
@@ -108,7 +97,7 @@ describe("the scripted captain", () => {
         { id: "keep", label: "Keep going" },
       ],
     });
-    expect(captainMove(decision)).toEqual({
+    expect(personMove(decision)).toEqual({
       kind: "answer",
       actionId: "keep",
       label: "Keep going",
@@ -117,8 +106,8 @@ describe("the scripted captain", () => {
 
   it("leaves notes, streaming cards and cards off the stage alone", () => {
     const action = { id: "go", label: "Go", default: true };
-    expect(captainMove(card({}))).toEqual({ kind: "none" });
-    expect(captainMove(card({ status: "streaming", actions: [action] }))).toEqual({ kind: "none" });
-    expect(captainMove(card({ awaiting: "answer", actions: [action] }))).toEqual({ kind: "none" });
+    expect(personMove(card({}))).toEqual({ kind: "none" });
+    expect(personMove(card({ status: "streaming", actions: [action] }))).toEqual({ kind: "none" });
+    expect(personMove(card({ awaiting: "answer", actions: [action] }))).toEqual({ kind: "none" });
   });
 });

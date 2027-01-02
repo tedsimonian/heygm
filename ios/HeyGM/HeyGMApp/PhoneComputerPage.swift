@@ -3,7 +3,7 @@ import SwiftUI
 
 struct PhoneReach: View {
     let session: ReadOnlySession
-    /// INF-589 item 17: on one line the time it was last heard follows the state.
+    /// On one line the time it was last heard follows the state.
     var oneLine = false
     var body: some View {
         (oneLine ? AnyLayout(HStackLayout(spacing: PhoneTheme.space2)) : AnyLayout(VStackLayout(spacing: 2))) {
@@ -18,8 +18,8 @@ struct PhoneReach: View {
 }
 
 extension ReadOnlySession {
-    /// The reach, in the words the reach line and Settings' value share. INF-2668: they follow the patient
-    /// `reach`, so a redial the computer answers within the captain's 20 s says nothing. INF-4207 piece 2: Live once
+    /// The reach, in the words the reach line and Settings' value share. They follow the patient
+    /// `reach`, so a redial the computer answers within the person's 20 s says nothing. Live once
     /// every change is shown, and a catch-up says whether it replays what was missed or reads everything again.
     var reachWords: String {
         if isSample { return PhoneMessages.phoneSampleReach() }
@@ -38,15 +38,15 @@ extension ReadOnlySession {
         return PhoneFormats.since(heardAt)
     }
 
-    /// INF-1062: Settings' button in the top bar says the reach to VoiceOver, with its time while out of reach.
+    /// Settings' button in the top bar says the reach to VoiceOver, with its time while out of reach.
     var reachLine: String {
         guard let reachTime else { return reachWords }
         return PhoneMessages.phoneReachLineSince(reach: reachWords, time: reachTime)
     }
 
-    /// INF-589 item 11: the reach line says out of reach, so the one line where changes are made says only that
+    /// The reach line says out of reach, so the one line where changes are made says only that
     /// they are off, in the Mac's words (`changesOffWords`, src/renderer/src/devices/viewWords.ts). None while first reaching,
-    /// nor while the words still say In reach during a redial (INF-2668).
+    /// nor while the words still say In reach during a redial.
     var changesOffLine: String? {
         switch reach {
         case "in-reach": contact == "in-reach" ? changeRefusal : nil
@@ -57,15 +57,15 @@ extension ReadOnlySession {
     }
 }
 
-/// INF-1062: the computer's own page. INF-6131, the captain's pick: one list in the shared row look, the computer
+/// The computer's own page. the person's pick: one list in the shared row look, the computer
 /// shown first with its role, reach and address and a small plain Leave, or Forget while out of reach, at its trailing
-/// edge (the Mac draws Leave on its own device row this way); the other kept computers next (INF-5265); and Add another
+/// edge (the Mac draws Leave on its own device row this way); the other kept computers next; and Add another
 /// computer last. Leave stays the page's first control, so it is in view as the page opens at every Text Size.
-/// INF-2820 piece 1: it is Settings' first page, Your computer (`PhoneSettingsSheet`), and each choice closes Settings.
+/// It is Settings' first page, Your computer (`PhoneSettingsSheet`), and each choice closes Settings.
 struct PhoneComputerPage: View {
     let session: ReadOnlySession
     let model: PhoneModel
-    /// INF-5265: each acts on the computer its confirmation named, even when another shows by the time it is answered.
+    /// Each acts on the computer its confirmation named, even when another shows by the time it is answered.
     let leave: (ReadOnlySession) -> Void
     let forget: (String) -> Void
     /// Opens a way in to join one more computer, after Settings closes.
@@ -81,7 +81,7 @@ struct PhoneComputerPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space5) {
             computers
-            // INF-4207 piece 9: while the home is out of reach, a computer that keeps a copy can take over. It
+            // While the home is out of reach, a computer that keeps a copy can take over. It
             // stays through a reopen's Reaching, as Face ID makes, so a takeover under way keeps its row.
             if session.homeLost, let standbys = session.mac.standbys, !standbys.isEmpty {
                 PhoneTakeOverSection(session: session, standbys: standbys)
@@ -118,7 +118,7 @@ struct PhoneComputerPage: View {
     }
 
     /// The page's one list: the computer shown, the other kept computers, and Add another computer last. A tap on
-    /// another computer shows it: the phone never switches by itself (the captain's pick, Stay), so a mark only says
+    /// another computer shows it: the phone never switches by itself (the person's pick, Stay), so a mark only says
     /// which one answers now. On an iPad keyboard the arrows move among those rows, on to Add another computer, and
     /// Return or Space presses one; a press with Command held is left to the app's own commands.
     @ViewBuilder private var computers: some View {
@@ -253,7 +253,7 @@ struct PhoneComputerPage: View {
     }
 
     // Close Settings on confirmation so any failure remains visible in the root's problem notice.
-    // INF-6131: a fitted button in the hairline outline, since the row already names the computer and the alert says
+    // A fitted button in the hairline outline, since the row already names the computer and the alert says
     // what leaving costs in the danger color; it keeps the spoken name that names the computer.
     @ViewBuilder private var exitControl: some View {
         if session.isSample {
@@ -282,12 +282,12 @@ private extension VerticalAlignment {
     static let phoneNameLine = VerticalAlignment(PhoneNameLine.self)
 }
 
-/// INF-5265: the ways in Add another computer offers, the first screen's three.
+/// The ways in Add another computer offers, the first screen's three.
 enum PhoneAddWay { case scan, paste, address }
 
 extension View {
     /// A key pressed alone; with Command, Option or Control held it is left to the app's own commands, such as
-    /// Command-Return, which never presses a row behind it (INF-499).
+    /// Command-Return, which never presses a row behind it.
     func onPlainKey(_ key: KeyEquivalent, _ action: @escaping () -> Void) -> some View {
         onKeyPress(keys: [key], phases: .down) { press in
             guard press.modifiers.isDisjoint(with: [.command, .option, .control]) else { return .ignored }

@@ -8,13 +8,13 @@ import type {
 import { overridePasses, softHoldWords } from "@shared/holds";
 import { type Said, said, saidLine, saidPartSchema } from "@shared/i18n/said";
 import { TASK_CARD_VIA } from "@shared/provenance";
-import { assignedToFirstmate } from "@shared/routingPolicy";
+import { assignedToGm } from "@shared/routingPolicy";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { repairUnanswered } from "../batches/line";
 import type { ForgePull } from "../forge/forge";
 import { mergeResult } from "../storage/mergeReceipt";
 import type { TaskRecord } from "../storage/taskRecords";
-import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
+import { GM_TASK_CLOSE_WORDS } from "../tasks/gmTasks";
 import { type SettleRefusal, TaskGraphRefusal } from "../tasks/taskGraph";
 import { taskHolds } from "../tasks/taskHolds";
 import { carriedOnClose, TaskService } from "../tasks/taskService";
@@ -41,22 +41,22 @@ export type DoneCloseInput = {
   carriedBy?: string;
   /** For merged: a pull request number in the task's project, or a commit on the main branch. */
   deliveredIn?: string;
-  /** The release or result the first mate names, recorded as stated. */
+  /** The release or result the GM names, recorded as stated. */
   evidence?: string;
   /**
-   * The captain's own words asking this close, which the caller checked
+   * The person's own words asking this close, which the caller checked
    * are his: they pass every soft hold, and the close keeps them.
    */
-  captainWords?: string;
+  personWords?: string;
   /**
-   * The captain pressed Close as done on the task's record (INF-3169's
-   * plan, piece 3): the close is the captain's, from the task card, and the press is
+   * The person pressed Close as done on the task's record (an earlier task's
+   * plan, piece 3): the close is the person's, from the task card, and the press is
    * its words.
    */
   fromRecord?: true;
   /**
-   * Messages still waiting for its crewmate that the first mate judged it no
-   * longer needs, by the ids a refused close named (INF-4072, finding 4):
+   * Messages still waiting for its helper that the GM judged it no
+   * longer needs, by the ids a refused close named:
    * read as gone by the holds, and dropped from its lane, while it is idle,
    * only once the close goes through.
    */
@@ -67,12 +67,12 @@ export type DoneCloseInput = {
 // i18n-exempt: kept on the ask's outcome, which only agents read
 const CLOSED_PAGE_WHY = "Your task closed as done, so the app never opened this page.";
 
-/** The words a press of Close as done on the record carries as the captain's. */
+/** The words a press of Close as done on the record carries as the person's. */
 export const CLOSE_AS_DONE_PRESS = "Close as done, pressed on the task's record.";
 
-/** A required action is not crew work even when the captain asks to take it down. */
+/** A required action is not studio work even when the person asks to take it down. */
 export function refuseStepDone(record: TaskRecord): DoneCloseResult | undefined {
-  if (!record.delivery?.captainAction) return undefined;
+  if (!record.delivery?.personAction) return undefined;
   const handle = `${record.key || record.id} "${record.title}"`;
   return {
     ok: false,
@@ -111,36 +111,36 @@ function namedDelivery(
 
 /**
  * The way an unread answer's hold passes with no override, said before the
- * override sentence (INF-10365, the captain's pick "Stay soft; its refusal
- * names the carried-on close"), so the captain's reply under an answer
+ * override sentence (the person's pick "Stay soft; its refusal
+ * names the carried-on close"), so the person's reply under an answer
  * card is not spent as an override when the work it asked for, started
  * from that card, already passes the hold. A carrier the close named that
  * was not started from that card is said to be, since `from_card` is read
  * only at a spawn and a started task cannot take it later.
  */
 function carriedOnWay(cardId: string | undefined, carrier: TaskRecord | undefined): string {
-  // i18n-exempt: served to the first mate in a refusal; the captain's own close passes this hold
+  // i18n-exempt: served to the GM in a refusal; the person's own close passes this hold
   return [
-    `Work the user's reply under ${cardId ? `its card ${cardId}` : "its helper's card"} asks for, started with ${seatTool("spawn_crewmate")} from_card ${cardId ?? "naming that card"}, carries it on: closing this task with why carried_on and carried_by naming that task passes this hold with no override.`,
+    `Work the user's reply under ${cardId ? `its card ${cardId}` : "its helper's card"} asks for, started with ${seatTool("spawn_helper")} from_card ${cardId ?? "naming that card"}, carries it on: closing this task with why carried_on and carried_by naming that task passes this hold with no override.`,
     ...(carrier ? [`${carrier.key || carrier.id} was not started that way.`] : []),
   ].join(" ");
 }
 
 /**
  * The refusal for the task's own pull request still open, with the ways out
- * the first mate can take. A merge card with buttons already holds the close
+ * the GM can take. A merge card with buttons already holds the close
  * as an open decision, so none is up when this hold reads it unless an
  * override passed that one, and a contribution's pull request has none: its
  * original project's maintainers merge it.
  */
 function ownOpenWords(record: TaskRecord, number: number, upstream: boolean): string {
   const name = changeName(record, number);
-  // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
+  // i18n-exempt: served to the GM as the close's refusal, never shown to a person
   const carried = "When another task carries its work, close this one with why carried_on.";
-  // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
+  // i18n-exempt: served to the GM as the close's refusal, never shown to a person
   return upstream
     ? `its own pull request ${name} to the original project is still open, and that project's maintainers merge it: leave this task open while its helper follows their answer. ${carried}`
-    : `its own pull request ${name} is still open. Its merge card merges it: steer its helper with ${seatTool("steer_crewmate")} to show it. ${carried}`;
+    : `its own pull request ${name} is still open. Its merge card merges it: steer its helper with ${seatTool("steer_helper")} to show it. ${carried}`;
 }
 
 /** What the task's working copy holds, which the close saves. */
@@ -154,24 +154,24 @@ function copySaid(work: { dirty: boolean; unlandedCommits: number }): Said {
 }
 
 /**
- * One close as done (INF-3169's plan, piece 2; docs/task-record.md, "One
- * close as done"). The first mate names why the work is done - answered,
+ * One close as done (a plan, piece 2; docs/task-record.md, "One
+ * close as done"). The GM names why the work is done - answered,
  * finished, released, carried on, or merged in a pull request or commit -
  * and the close records each delivery fact beside it, checked by the app,
  * as stated, or unread.
  *
  * It refuses outright only the real limits: a task already closed,
  * another settle of the same task still running, and a missing carrier or
- * evidence. A close on the captain's words stops a working crewmate, and
+ * evidence. A close on the person's words stops a working helper, and
  * the commits and edits are saved as every close saves them; a copy that
  * cannot be saved stays on disk.
  *
- * Every other hold is soft, and the captain's words asking the close pass
+ * Every other hold is soft, and the person's words asking the close pass
  * them all: the open decisions (a card waiting on him, an answer he asked
  * for and has not read), the open parts, which stay planned, the waits,
- * and the delivery proof. The first mate closing on its own meets each,
+ * and the delivery proof. The GM closing on its own meets each,
  * unless his recorded override passes it. The delivery proof holds while
- * the crewmate has not reported, while the task's own pull request is
+ * the helper has not reported, while the task's own pull request is
  * still open, while it is a held batch's recorded repair and the batch
  * record holds no answer of its to the hold, or while its work is not
  * merged and the close names nowhere else it went.
@@ -199,15 +199,14 @@ export class DoneClose {
     // The real limits.
     const stepRefusal = refuseStepDone(record);
     if (stepRefusal) return stepRefusal;
-    if (assignedToFirstmate(record)) return this.closeFirstmateTask(record, input, refuse);
+    if (assignedToGm(record)) return this.closeGmTask(record, input, refuse);
     if (record.kind !== "work") return refuse("it is not helper work.");
     const pending = this.locks.holder(record.id);
     if (pending || record.pendingSettle)
       return refuse("another settle of it is already in progress. Wait for its outcome.");
     if (TaskService.isClosed(record)) return refuse(`it is already ${describeStatus(record)}.`);
 
-    const words =
-      input.captainWords?.trim() || (input.fromRecord ? CLOSE_AS_DONE_PRESS : undefined);
+    const words = input.personWords?.trim() || (input.fromRecord ? CLOSE_AS_DONE_PRESS : undefined);
     const why = input.why;
     if (!why && !words)
       return refuse("name why it is done with why, or pass the user's words that ask this close.");
@@ -234,12 +233,12 @@ export class DoneClose {
         "merged needs delivered_in, the pull request or the commit on the main branch that holds its work.",
       );
 
-    // The waiting messages the first mate names to drop: the holds read as
+    // The waiting messages the GM names to drop: the holds read as
     // if they were gone, and they are withdrawn only just before the close
     // goes through, so a close refused for anything else drops nothing.
     const drop = new Set(input.dropWaiting ?? []);
     const busy = (current: TaskRecord): DoneCloseResult | undefined =>
-      drop.size > 0 && this.crewmateWorking(current)
+      drop.size > 0 && this.helperWorking(current)
         ? refuse(
             "its helper is working, and a waiting message is dropped only while it is idle; wait for its report.",
           )
@@ -247,7 +246,7 @@ export class DoneClose {
     const working = busy(record);
     if (working) return working;
 
-    // The soft holds: the captain's words pass every one; the first mate
+    // The soft holds: the person's words pass every one; the GM
     // alone meets each its recorded override does not pass.
     const held = words ? undefined : this.heldOnRecord(record, input.why, carrier, drop);
     if (held) return held.refusal ? held : refuse(held.text);
@@ -274,7 +273,7 @@ export class DoneClose {
         const proof = overridePasses(current.delivery, "proof", current.delivery?.headSha)
           ? undefined
           : this.proofHeld(current, why, carrier, read);
-        if (proof) return refuse(`${proof} ${seatWords(softHoldWords("proof", "firstmate"))}`);
+        if (proof) return refuse(`${proof} ${seatWords(softHoldWords("proof", "gm"))}`);
       }
       const stillBusy = busy(this.host.tasks.get(record.id) ?? record);
       if (stillBusy) return stillBusy;
@@ -296,10 +295,10 @@ export class DoneClose {
   }
 
   /**
-   * The soft hold the record places on the first mate's own close, before
+   * The soft hold the record places on the GM's own close, before
    * the delivery is read: an open decision, an open part, a wait on another
-   * task or on a gate the captain does not own, or a crewmate that has not
-   * reported. Each passes on the captain's recorded
+   * task or on a gate the person does not own, or a helper that has not
+   * reported. Each passes on the person's recorded
    * override that names it. A refusal with ways out carries them.
    */
   private heldOnRecord(
@@ -318,24 +317,24 @@ export class DoneClose {
       ? undefined
       : this.openDecision(
           record,
-          gate?.owner === "captain" ? gate.text : undefined,
-          reading.captainWait ? undefined : reading.decision?.ref,
+          gate?.owner === "person" ? gate.text : undefined,
+          reading.personWait ? undefined : reading.decision?.ref,
           why === "carried_on" ? carrier : undefined,
         );
     if (decision)
       return {
         ok: false,
-        text: `${decision} ${seatWords(softHoldWords("decisions", "firstmate"))}`,
+        text: `${decision} ${seatWords(softHoldWords("decisions", "gm"))}`,
       };
     // A part of its own that carries the work on, at any depth, holds
-    // nothing; its open siblings still hold the first mate's own close.
+    // nothing; its open siblings still hold the GM's own close.
     const parts = overridePasses(record.delivery, "parts", record.delivery?.headSha)
       ? undefined
       : this.host.tasks.graph.closeRefusal(record.id, {
           carrierId: why === "carried_on" ? carrier?.id : undefined,
         });
     if (parts) {
-      const text = `${parts.text} ${seatWords(softHoldWords("parts", "firstmate"))}`;
+      const text = `${parts.text} ${seatWords(softHoldWords("parts", "gm"))}`;
       return { ok: false, text, refusal: { ...parts, text } };
     }
     const waits = reading.waitsPassed
@@ -344,35 +343,35 @@ export class DoneClose {
           carrierId: why === "carried_on" ? carrier?.id : undefined,
         });
     if (waits) {
-      const text = `${waits.text} ${seatWords(softHoldWords("waits", "firstmate"))}`;
+      const text = `${waits.text} ${seatWords(softHoldWords("waits", "gm"))}`;
       return { ok: false, text, refusal: { ...waits, text } };
     }
-    // A gate the captain does not own is a wait with an owner of its own
+    // A gate the person does not own is a wait with an owner of its own
     // (`gateOwnerWords`), never a decision of theirs.
     if (gate?.owner === "other")
-      return { ok: false, text: `${gate.text} ${seatWords(softHoldWords("waits", "firstmate"))}` };
+      return { ok: false, text: `${gate.text} ${seatWords(softHoldWords("waits", "gm"))}` };
     const unreported = overridePasses(record.delivery, "proof", record.delivery?.headSha)
       ? undefined
       : this.unreported(record, why, dropping);
     if (unreported)
-      return { ok: false, text: `${unreported} ${seatWords(softHoldWords("proof", "firstmate"))}` };
+      return { ok: false, text: `${unreported} ${seatWords(softHoldWords("proof", "gm"))}` };
     return undefined;
   }
 
   /**
-   * The open decision that holds the first mate's own close: a card on the
-   * task that still asks the captain something, a wait he owns, or an answer
-   * he asked for and has not read - its crewmate's card is still up, or he
+   * The open decision that holds the GM's own close: a card on the
+   * task that still asks the person something, a wait he owns, or an answer
+   * he asked for and has not read - its helper's card is still up, or he
    * has neither chosen on it nor seen it finished nor had it handed on.
-   * An answer carried on by the task the captain's own reply under its
-   * crewmate's card started is read and answered: his reply chose what
-   * follows (INF-4526). An unsafe data reader's card asking only to open
-   * pages is none, nor the captain gate that names it, since the close
+   * An answer carried on by the task the person's own reply under its
+   * helper's card started is read and answered: his reply chose what
+   * follows. An unsafe data reader's card asking only to open
+   * pages is none, nor the person gate that names it, since the close
    * retires those pages (`retirePages`).
    */
   private openDecision(
     record: TaskRecord,
-    captainGate: string | undefined,
+    personGate: string | undefined,
     decisionRef: string | undefined,
     carrier?: TaskRecord,
   ): string | undefined {
@@ -381,15 +380,15 @@ export class DoneClose {
     const cards = this.host.cards.snapshot().filter((card) => card.taskId === record.id);
     const asking = cards.find((card) => card.actions.length > 0 && !pagesOnly(card.id));
     if (asking) return `its card "${asking.title}" still asks the user.`;
-    if (captainGate && !pagesOnly(decisionRef)) return captainGate;
+    if (personGate && !pagesOnly(decisionRef)) return personGate;
     if (this.host.deliverableOf(record) !== "answer") return undefined;
     const startedFromItsCard =
       carrier !== undefined &&
       this.host.tasks.capture
         .startedFromCardsOf(carrier.id)
-        .some((cardId) => cardEmitter(cardId, record.id) === "crewmate");
+        .some((cardId) => cardEmitter(cardId, record.id) === "helper");
     if (startedFromItsCard) return undefined;
-    const note = cards.find((card) => cardEmitter(card.id, record.id) === "crewmate");
+    const note = cards.find((card) => cardEmitter(card.id, record.id) === "helper");
     if (note)
       return `its answer "${note.title}" is still up for the user to read. ${carriedOnWay(note.id, carrier)}`;
     const read =
@@ -403,7 +402,7 @@ export class DoneClose {
 
   /**
    * Withdraw the waiting messages the close named, just before it goes
-   * through, and write their words on the timeline as the first mate's.
+   * through, and write their words on the timeline as the GM's.
    * Answers the lead the close's answer opens with, or "" when none went.
    */
   private dropNamed(record: TaskRecord, drop: ReadonlySet<number>): string {
@@ -412,10 +411,10 @@ export class DoneClose {
     if (dropped.length === 0) return "";
     this.host.tasks.note(
       record.id,
-      said("recordNoteCrewGuidanceDropped", {
+      said("recordNoteStudioGuidanceDropped", {
         messages: dropped.map((message) => `"${message.excerpt}"`).join("; "),
       }),
-      { news: false, actor: "firstmate" },
+      { news: false, actor: "gm" },
     );
     return `Dropped ${dropped.map((message) => `message ${message.id}`).join(", ")} from its helper's lane. `;
   }
@@ -436,8 +435,8 @@ export class DoneClose {
     );
   }
 
-  /** Its crewmate's turn is running, or about to. */
-  private crewmateWorking(record: TaskRecord): boolean {
+  /** Its helper's turn is running, or about to. */
+  private helperWorking(record: TaskRecord): boolean {
     return this.locks.working(record.id) || Boolean(record.activity && record.activity !== "idle");
   }
 
@@ -446,21 +445,21 @@ export class DoneClose {
     why: DoneWhy | undefined,
     dropping: ReadonlySet<number>,
   ): string | undefined {
-    // Unstarted work has no crewmate to report: the proof is where the
+    // Unstarted work has no helper to report: the proof is where the
     // close says its work went (`proofHeld`).
     if (record.status === "open") return undefined;
     if (
-      this.crewmateWorking(record) ||
+      this.helperWorking(record) ||
       this.host.hasRunningJobs?.(record.id) ||
       record.delivery?.checkBack
     )
       return "its helper is still working; wait for its report.";
-    // Guidance still queued for the crewmate is work it has not done; work
+    // Guidance still queued for the helper is work it has not done; work
     // another task carries on leaves that guidance to the carrier. Guidance
-    // set aside after its refusals went to the first mate instead and is
-    // never delivered, so it holds nothing (INF-3307 audit). The refusal
-    // names each message, so the first mate can drop one the crewmate no
-    // longer needs (INF-4072, finding 4).
+    // set aside after its refusals went to the GM instead and is
+    // never delivered, so it holds nothing (an earlier task audit). The refusal
+    // names each message, so the GM can drop one the helper no
+    // longer needs.
     if (why !== "carried_on") {
       const waiting = waitingGuidance(this.host.inbox, record.id, this.host.now()).filter(
         (message) => !dropping.has(message.id),
@@ -626,7 +625,7 @@ export class DoneClose {
     const batch = this.batchOf(record);
     if (!batch?.open || !repairUnanswered(batch, record.id)) return undefined;
     const number = batch.open.number;
-    // i18n-exempt: served to the first mate inside the close's refusal, never shown to a person
+    // i18n-exempt: served to the GM inside the close's refusal, never shown to a person
     return number === undefined ? "the held batch" : `the batch held at pull request #${number}`;
   }
 
@@ -653,51 +652,50 @@ export class DoneClose {
   }
 
   /**
-   * A task assigned to the first mate (`WorkShape.doer`): the first mate did
+   * A task assigned to the GM (`WorkShape.doer`): the GM did
    * it with its own tools and says so with why finished, whose evidence and
-   * closing sentence name what it changed, or the captain closes it from its
-   * record. No crewmate, delivery or card holds it, so no merge proof
+   * closing sentence name what it changed, or the person closes it from its
+   * record. No helper, delivery or card holds it, so no merge proof
    * applies; another why is refused, since work another task covers is a
    * drop with a reason.
    */
-  private async closeFirstmateTask(
+  private async closeGmTask(
     record: TaskRecord,
     input: DoneCloseInput,
     refuse: (why: string) => DoneCloseResult,
   ): Promise<DoneCloseResult> {
-    // i18n-exempt: served to the first mate's settle_task, never shown to a person
+    // i18n-exempt: served to the GM's settle_task, never shown to a person
     if (TaskService.isClosed(record)) return refuse(`it is already ${describeStatus(record)}.`);
-    const words =
-      input.captainWords?.trim() || (input.fromRecord ? CLOSE_AS_DONE_PRESS : undefined);
+    const words = input.personWords?.trim() || (input.fromRecord ? CLOSE_AS_DONE_PRESS : undefined);
     const evidence = input.evidence?.trim();
     if (!words) {
       if (input.why !== "finished")
-        // i18n-exempt: served to the first mate's settle_task, never shown to a person
+        // i18n-exempt: served to the GM's settle_task, never shown to a person
         return refuse(
-          `it is assigned to you, so it closes as finished. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`,
+          `it is assigned to you, so it closes as finished. ${seatWords(GM_TASK_CLOSE_WORDS)}`,
         );
       if (!evidence)
-        // i18n-exempt: served to the first mate's settle_task, never shown to a person
+        // i18n-exempt: served to the GM's settle_task, never shown to a person
         return refuse("finished needs evidence: what you changed and what shows it.");
     }
     await this.closing.closeTask(record.id, {
       status: "done",
       reason: "finished",
-      actor: input.fromRecord ? "captain" : "firstmate",
+      actor: input.fromRecord ? "person" : "gm",
       said: said("recordClosedFinishedWith", { words: evidence ? evidence : `${words}` }),
       data: {
-        firstmateTask: true,
+        gmTask: true,
         ...(evidence ? { completionEvidence: evidence } : {}),
-        ...(words ? { captainWords: words } : {}),
+        ...(words ? { personWords: words } : {}),
         ...(input.fromRecord ? { via: TASK_CARD_VIA } : {}),
       },
     });
-    // i18n-exempt: served to the first mate's settle_task, never shown to a person
+    // i18n-exempt: served to the GM's settle_task, never shown to a person
     return { ok: true, text: `Closed ${record.key || record.id} "${record.title}" as finished.` };
   }
 
   /**
-   * The delivery proof the first mate's own close needs, after the reads:
+   * The delivery proof the GM's own close needs, after the reads:
    * its own pull request closed or merged, and its work merged or named
    * elsewhere - a merged pull request or commit, a release, a carrier, or
    * for an answer the task that builds on it or waits on it.
@@ -722,7 +720,7 @@ export class DoneClose {
       );
     const batch = why === "carried_on" ? undefined : this.unansweredBatch(record);
     if (batch)
-      // i18n-exempt: served to the first mate as the close's refusal, never shown to a person
+      // i18n-exempt: served to the GM as the close's refusal, never shown to a person
       return `it is the recorded repair of ${batch}, and the batch record holds no answer of its to that hold. Steer its helper to answer it with check_change's batch (a fix, a send-back, or a rerun that passed), or try the batch again with ${seatTool("app_change")}'s project-batch-answer; the hold also ends once its failed checks pass when run again. Closed now, it leaves the batch held with no repair.`;
     const unmerged = read.held && holdsUnmergedWork(read.held);
     const elsewhere = read.merged !== undefined || why === "released" || carrier !== undefined;
@@ -753,9 +751,9 @@ export class DoneClose {
   ): Promise<DoneCloseResult> {
     const { why, carrier, words, evidence, fromRecord } = asked;
     const { facts } = read;
-    // A press on the record is the captain's own close, from the task card.
-    const actor = fromRecord ? ("captain" as const) : ("firstmate" as const);
-    const byWord = words ? { captainWords: words, onWord: true } : {};
+    // A press on the record is the person's own close, from the task card.
+    const actor = fromRecord ? ("person" as const) : ("gm" as const);
+    const byWord = words ? { personWords: words, onWord: true } : {};
     const recorded = {
       why: why ?? "word",
       deliveryFacts: facts,
@@ -769,7 +767,7 @@ export class DoneClose {
     if (carrier) {
       // The replaced-by link first, so the waits on this task move to the
       // carrier (`TaskService.moveWaits`) before the close clears them.
-      this.host.tasks.graph.link(record.id, carrier.id, "replaced-by", "firstmate");
+      this.host.tasks.graph.link(record.id, carrier.id, "replaced-by", "gm");
       const end = this.host.tasks.graph.carrierOf(record.id);
       const shared = [carrier, end].some((next) => next && sameChange(record, next));
       const pullRequest = shared ? "" : (await this.closing.closeOpenPullRequest(record.id)).text;
@@ -799,7 +797,7 @@ export class DoneClose {
           ok: true,
           text: `Merged in ${name}.`,
           ...(linePart.success
-            ? { textSaid: said("recordClosedCrewMergedIn", { line: linePart.data }) }
+            ? { textSaid: said("recordClosedStudioMergedIn", { line: linePart.data }) }
             : {}),
           ...mergedIn,
           ...(sha
@@ -849,19 +847,19 @@ export class DoneClose {
       const on = this.answerCarrier(record);
       const handedOn = this.host.tasks.capture.resultHandoffOf(record.id);
       const line = on
-        ? said("recordClosedCrewAnswerCarriesOn", {
+        ? said("recordClosedStudioAnswerCarriesOn", {
             key: on.task.key || on.task.id,
             title: on.task.title,
           })
         : handedOn
-          ? said("recordClosedCrewResultHandedOn")
+          ? said("recordClosedStudioResultHandedOn")
           : record.outcome?.trim()
-            ? said("recordClosedCrewAnswerReported")
-            : said("recordClosedCrewNoAnswerReported");
+            ? said("recordClosedStudioAnswerReported")
+            : said("recordClosedStudioNoAnswerReported");
       return {
         status: "done",
         reason: "answered",
-        actor: "firstmate",
+        actor: "gm",
         said: line,
         data: on ? on.data : handedOn ? { handedOn: true } : { reported: !!record.outcome?.trim() },
       };
@@ -870,12 +868,12 @@ export class DoneClose {
       return {
         status: "done",
         reason: "released",
-        actor: "firstmate",
-        said: said("recordClosedCrewReleasedOutside", { evidence: evidence ?? "" }),
+        actor: "gm",
+        said: said("recordClosedStudioReleasedOutside", { evidence: evidence ?? "" }),
         data: { releaseEvidence: evidence },
         delivery: {},
       };
-    // Finished, or the captain's word alone: the personal workspace builds
+    // Finished, or the person's word alone: the personal workspace builds
     // in place, and a copy that held no change closed with nothing to deliver.
     const noChange =
       read.work !== undefined &&
@@ -887,9 +885,9 @@ export class DoneClose {
     return {
       status: "done",
       reason: "finished",
-      actor: "firstmate",
+      actor: "gm",
       said: onWord
-        ? said("recordClosedCrewFinishedOnWord")
+        ? said("recordClosedStudioFinishedOnWord")
         : evidence
           ? said("recordClosedFinishedWith", { words: evidence })
           : said("recordClosedFinished"),

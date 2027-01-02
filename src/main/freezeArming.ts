@@ -7,7 +7,7 @@ import { app } from "electron";
  * stall from its first heartbeat (docs/freeze-recorder.md, "At startup").
  * Only a program that starts a core calls this: a run at its entry
  * (./index.ts) and a window as it starts its own core (./app.ts). A window
- * beside a run, or viewing another computer's first mate, runs no recorder,
+ * beside a run, or viewing another computer's GM, runs no recorder,
  * so a watchdog armed there would only hold a thread no recorder takes.
  */
 export function armFreezeRecorder(): void {

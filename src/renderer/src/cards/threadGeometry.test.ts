@@ -22,7 +22,7 @@ import {
 
 /**
  * The binding evidence for the shell half of cards-as-threads phase 1: the
- * R3.1 ladder table, at the four window sizes the captain reviewed, with
+ * R3.1 ladder table, at the four window sizes the person reviewed, with
  * both docks, one dock and none.
  *
  * An expanded docked rail is max(300px, 20vw); a collapsed header reserves
@@ -104,8 +104,8 @@ describe("where a card's thread goes (R3.1)", () => {
 });
 
 /**
- * A card as wide as its content (the captain's Q5 to Q7 A of 2026-09-28,
- * proposal 2 of `fm3000-card-decisions-width-s1`): the report's window/dock
+ * A card as wide as its content (the person's Q5 to Q7 A of 2026-09-28,
+ * proposal 2 of `card-decisions-width-s1`): the report's window/dock
  * table, walked with the rails the shell really docks. The report drew it
  * with 300px rails; at 1728 a rail is 20vw (345.6px), so the docked stage
  * there is 1036.8 and a full card 1004.8.
@@ -238,7 +238,7 @@ describe("how wide a card is on the stage (Q5 to Q7)", () => {
     expect(cardWidthFor(full, 2560)).toBe(1040);
   });
 
-  it("takes the captain's drag over the host's size, between 480 and full", () => {
+  it("takes the person's drag over the host's size, between 480 and full", () => {
     expect(requestedCardWidth({ width: "wide", dragged: 640 })).toBe(640);
     // Narrower than the facts is his to choose; the hint alone could not.
     expect(requestedCardWidth({ width: "full", dragged: 500 })).toBe(500);
@@ -338,7 +338,7 @@ describe("how wide a card is on the stage (Q5 to Q7)", () => {
   });
 });
 
-describe("how wide a maximized card is (FI3-1133, extent A)", () => {
+describe("how wide a maximized card is (PI3-1133, extent A)", () => {
   it("takes the window less 16 px each side with no panel expanded, whatever width it asked for, and folds the rails' collapsed headers away", () => {
     for (const window of [960, 1200, 1440, 1728, 2560])
       expect(maximizedPlacement(window, NONE(), false)).toEqual({
@@ -451,8 +451,8 @@ describe("a maximized view beside the docked side panels (#362)", () => {
 });
 
 /**
- * The request docked beside a browser's page (the captain's approved
- * direction A on INF-4578: "the page keeps up to 1,040 px"; "Narrow window:
+ * The request docked beside a browser's page (the person's approved
+ * direction A on an earlier task: "the page keeps up to 1,040 px"; "Narrow window:
  * the column folds to its latest line, Command-backslash opens it"), at the
  * window sizes the thread ladder is walked at, with both docks and none.
  */
@@ -491,7 +491,7 @@ describe("where a browser's docked request goes", () => {
     });
   }
 
-  it("follows the captain's Command-backslash over the window's width", () => {
+  it("follows the person's Command-backslash over the window's width", () => {
     expect(requestPlacement(960, 0, page, "open")).toEqual({
       open: true,
       folded: false,
@@ -537,7 +537,7 @@ describe("where a browser's docked request goes", () => {
     expect(requestPlacement(960, 0, page, "open", true).open).toBe(true);
   });
 
-  it("keeps a page the captain dragged narrower at that width beside the column", () => {
+  it("keeps a page the person dragged narrower at that width beside the column", () => {
     expect(requestPlacement(1200, 0, { dragged: 700 }, undefined)).toEqual({
       open: true,
       folded: false,

@@ -180,18 +180,18 @@ describe("automatic tagging", () => {
       t.f.tasks.create({ id: "site", title: "Footer is broken", prompt: "", repoId: "r2" });
       await t.tagger.idle();
       expect(t.asked).toEqual([]);
-      t.f.tasks.moveToProject("site", t.projectId, "captain");
+      t.f.tasks.moveToProject("site", t.projectId, "person");
       await t.tagger.idle();
       expect(t.tagsOf("site")).toEqual(["bug:decision"]);
 
       await t.file("hand", "Write the setup guide");
-      t.f.tasks.setTags("hand", [{ tagId: t.bug, on: true }], "captain");
-      expect(t.tagsOf("hand")).toEqual(["bug:captain", "docs:decision"]);
-      t.f.tasks.updateFields("hand", { title: "Something broke in setup" }, "firstmate");
+      t.f.tasks.setTags("hand", [{ tagId: t.bug, on: true }], "person");
+      expect(t.tagsOf("hand")).toEqual(["bug:person", "docs:decision"]);
+      t.f.tasks.updateFields("hand", { title: "Something broke in setup" }, "gm");
       await t.tagger.idle();
       const last = t.asked.at(-1);
       expect(last).toMatchObject({ taskId: "hand", tags: ["docs"] });
-      expect(t.tagsOf("hand")).toEqual(["bug:captain"]);
+      expect(t.tagsOf("hand")).toEqual(["bug:person"]);
     } finally {
       t.done();
     }
@@ -205,7 +205,7 @@ describe("automatic tagging", () => {
       t.f.tick(10);
       t.f.tasks.create({ id: "retold", title: "Old words", prompt: "", repoId: "r1" });
       const pending = t.tagger.idle();
-      t.f.tasks.updateFields("retold", { title: "Write the setup guide" }, "firstmate");
+      t.f.tasks.updateFields("retold", { title: "Write the setup guide" }, "gm");
       t.release();
       await pending;
       await t.tagger.idle();
@@ -234,7 +234,7 @@ describe("automatic tagging", () => {
       });
       t.f.tasks.joinWithRepositories(
         { sources: [{ projectId: t.projectId, whole: true }], repos: [{ id: "r1", name: "app" }] },
-        "captain",
+        "person",
         () => ({ id: website, name: "website" }),
       );
       await t.tagger.idle();

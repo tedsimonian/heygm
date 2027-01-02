@@ -41,7 +41,7 @@ export type CopyStatus =
 
 /**
  * One task's working copy on the computer that holds it, the same facts on
- * every computer (docs/helper.md, "A task's working copy"), built by
+ * every computer (docs/work-mode.md, "A task's working copy"), built by
  * `copyShapeOf` from what that computer reads of its own copies.
  */
 export type CopyShape = {
@@ -170,7 +170,7 @@ export type CopyRetirement =
 
 /**
  * The one rule that removes a task's working copy on any computer
- * (docs/helper.md, "Its working copies"): what it holds that never merged
+ * (docs/work-mode.md, "Its working copies"): what it holds that never merged
  * is saved as one commit there, that commit is brought to the home's
  * repository `home` names, and only then is the copy removed, by a side
  * that checks first it holds nothing beyond the kept commit. No step

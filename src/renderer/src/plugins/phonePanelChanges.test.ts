@@ -11,14 +11,14 @@ import {
 
 /**
  * Intent: part 2 of the approved plan for the Batches panel's controls on the
- * phone (the captain asked why the Batches panel on their phone shows no Start
+ * phone (the person asked why the Batches panel on their phone shows no Start
  * or Pause buttons, and answered "Yes: start, stop, queue, drop and pin from a
  * panel, on your tap" for task moves): a panel's page on the phone declares
  * its granted setting change and its task moves, and sends either only while
- * the captain's own tap is in that page (the plan's rule 3).
+ * the person's own tap is in that page (the plan's rule 3).
  */
 
-/** Every setting a panel may be granted that lives with the first mate: what native code may hand a page. */
+/** Every setting a panel may be granted that lives with the GM: what native code may hand a page. */
 const SHARED = Object.keys(PANEL_CHANGES).filter((action) => panelChangePlace(action) === "shared");
 
 const panelOf = (overrides: Partial<PhonePagePanel>): PhonePagePanel => ({
@@ -73,7 +73,7 @@ describe("a panel's page on the phone", () => {
     expect(sent).toEqual([]);
   });
 
-  it("pauses the project's batches through the computer's change request, on the captain's tap", async () => {
+  it("pauses the project's batches through the computer's change request, on the person's tap", async () => {
     const { act, sent } = page(panelOf({ settings: ["project-batch-control"] }), true);
     await expect(
       act("settings.change", {
@@ -83,7 +83,7 @@ describe("a panel's page on the phone", () => {
     ).resolves.toEqual({ ok: true });
     expect(sent).toEqual([
       {
-        channel: "inf:plugins:settings:change",
+        channel: "gm:plugins:settings:change",
         args: [
           "batches-panel",
           "project-batch-control",
@@ -93,22 +93,22 @@ describe("a panel's page on the phone", () => {
     ]);
   });
 
-  it("names the captain's own panel on a task's record, and none for one of the app's own", async () => {
+  it("names the person's own panel on a task's record, and none for one of the app's own", async () => {
     const own = page(panelOf({ source: "yours", title: "Desk", moves: true }), true);
     await own.act("tasks.run", { taskId: "t-1", move: "queue-task" });
     await own.act("tasks.pin", { taskId: "t-1", pinned: true });
     expect(own.sent).toEqual([
-      { channel: "inf:task:run", args: ["t-1", "queue-task", null, { panel: "Desk" }] },
-      { channel: "inf:task:pin", args: ["t-1", true, { panel: "Desk" }] },
+      { channel: "gm:task:run", args: ["t-1", "queue-task", null, { panel: "Desk" }] },
+      { channel: "gm:task:pin", args: ["t-1", true, { panel: "Desk" }] },
     ]);
     const app = page(panelOf({ moves: true }), true);
     await app.act("tasks.run", { taskId: "t-1", move: "queue-task" });
-    expect(app.sent).toEqual([{ channel: "inf:task:run", args: ["t-1", "queue-task", null] }]);
+    expect(app.sent).toEqual([{ channel: "gm:task:run", args: ["t-1", "queue-task", null] }]);
   });
 
   // Rule 3, a bounded check: every shared setting, every move, both pins, from each kind of panel, with the tap
   // present and absent, run through the page's real handler.
-  it("sends a change or a move only while the captain's tap is in the page", async () => {
+  it("sends a change or a move only while the person's tap is in the page", async () => {
     expect(SHARED).toEqual(
       expect.arrayContaining(["project-batch-control", "project-batch-answer"]),
     );

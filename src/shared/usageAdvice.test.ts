@@ -29,7 +29,7 @@ const model = (name: string, usd: number): UsageModel => ({
   priceSources: ["claude"],
   amount: cost(usd),
   places: [],
-  where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+  where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
 });
 
 const summary = (over: Partial<UsageSummary> = {}): UsageSummary => ({
@@ -40,7 +40,7 @@ const summary = (over: Partial<UsageSummary> = {}): UsageSummary => ({
   total: cost(10),
   days: [],
   models: [model("Opus", 5), model("Haiku", 5)],
-  where: { firstmate: cost(1), projects: [], other: EMPTY_USAGE_AMOUNT },
+  where: { gm: cost(1), projects: [], other: EMPTY_USAGE_AMOUNT },
   finished: 0,
   finishedEver: 0,
   ...over,
@@ -82,14 +82,14 @@ describe("ways to spend less", () => {
   it("names a model, a task or the GM's chat past its share", () => {
     expect(kinds(summary({ models: [model("Opus", 6)] }), null, null)).toEqual(["model"]);
     expect(kinds(summary(), null, task(2.5))).toEqual(["task"]);
-    const chat = { firstmate: cost(4), projects: [], other: EMPTY_USAGE_AMOUNT };
-    expect(kinds(summary({ where: chat }), null, null)).toEqual(["firstmate"]);
+    const chat = { gm: cost(4), projects: [], other: EMPTY_USAGE_AMOUNT };
+    expect(kinds(summary({ where: chat }), null, null)).toEqual(["gm"]);
   });
 
   it("never names the GM's chat when only the chat is selected", () => {
     const only = summary({
-      query: { period: "30d", scope: "firstmate" },
-      where: { firstmate: cost(10), projects: [], other: EMPTY_USAGE_AMOUNT },
+      query: { period: "30d", scope: "gm" },
+      where: { gm: cost(10), projects: [], other: EMPTY_USAGE_AMOUNT },
     });
     expect(kinds(only, null, null)).toEqual([]);
   });
@@ -115,7 +115,7 @@ describe("ways to spend less", () => {
     const found = usageAdvice(
       summary({
         models: [model("Opus", 9)],
-        where: { firstmate: cost(5), projects: [], other: EMPTY_USAGE_AMOUNT },
+        where: { gm: cost(5), projects: [], other: EMPTY_USAGE_AMOUNT },
       }),
       tools([tool("bash", 700, 40, 20)]),
       task(3),

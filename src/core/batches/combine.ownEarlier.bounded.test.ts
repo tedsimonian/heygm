@@ -251,17 +251,17 @@ async function world(batch: BatchCase): Promise<World> {
 /** The legend change's next version, built on the batch version that carried its earlier one. */
 function approvedAgain({ at, batch, version }: World, work: Work): BatchChange {
   const own = WORKS[work];
-  run(at.work, "checkout", "--quiet", "-B", "fm/task-legend", version);
+  run(at.work, "checkout", "--quiet", "-B", "heygm/task-legend", version);
   if (own.legend === undefined) run(at.work, "rm", "--quiet", LEGEND);
   else if (!batch.edited) write(at.work, LEGEND, own.legend);
   write(at.work, LABELS, labels(own.label, "// export"));
   if (own.key) write(at.work, KEY, own.key);
   run(at.work, "add", "-A");
   run(at.work, "commit", "-m", "wip: legend, again");
-  run(at.work, "push", "--force", "origin", "HEAD:refs/heads/fm/task-legend");
+  run(at.work, "push", "--force", "origin", "HEAD:refs/heads/heygm/task-legend");
   return {
     taskId: "task-legend",
-    branch: "fm/task-legend",
+    branch: "heygm/task-legend",
     head: run(at.work, "rev-parse", "HEAD"),
     title: "feat(chart): add a legend with a key",
     body: "",

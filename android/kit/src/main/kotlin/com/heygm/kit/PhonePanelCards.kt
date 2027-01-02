@@ -38,7 +38,7 @@ data class PhonePanelCardEntry(
 
 /**
  * The panel cards Home holds, with the desktop's rules (`emitPanelCard` and its siblings in
- * src/renderer/src/app/stackActions.ts): a card the captain asked for comes to the front; one put up otherwise waits
+ * src/renderer/src/app/stackActions.ts): a card the person asked for comes to the front; one put up otherwise waits
  * behind the card being read, marked new; an open id is revised in place, keeping its place; and a panel may have
  * `PhonePanelWords.openCardsMax` cards open at once.
  */
@@ -83,7 +83,7 @@ class PhonePanelCards {
     }
 
     /**
-     * A card a header button names, put up by the app itself on the captain's tap, so it comes to the front. Its id is its
+     * A card a header button names, put up by the app itself on the person's tap, so it comes to the front. Its id is its
      * name, so a second press brings the same card forward; the button's data stands in for the card's own. One of the
      * app's own panels' cards is titled in the app's language, as the desktop words it (`PhonePanelWords.appCardTitle`), or
      * by the computer's English for one this app has no words for.

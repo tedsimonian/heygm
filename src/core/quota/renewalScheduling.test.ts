@@ -15,9 +15,9 @@ import { CLAUDE_HOLD_RENEW_INTERVAL_MS, createQuotaFetcher } from "../quota/fetc
 import { openInMemoryDatabase } from "../storage/db";
 import { QuotaService } from "./quotaService";
 
-// INF-2320, accepted INF-2308 step 4: sessions renew, the reader follows the
+// Accepted in an earlier task: sessions renew, the reader follows the
 // store, and only an idle vendor rejection asks the client: once, then again
-// on the held rejection's timer (INF-8807 part 1).
+// on the held rejection's timer.
 const databases: ReturnType<typeof openInMemoryDatabase>[] = [];
 
 function fixture(renewing = true) {
@@ -185,7 +185,7 @@ describe("session-owned Claude renewal", () => {
     expect(f.events).toEqual(["allowance: 401", "client usage read in the account's folder"]);
   });
 
-  // INF-8807 part 1, approved by the captain at a 30-minute interval: a held
+  // Approved by the person at a 30-minute interval: a held
   // account's renewal is tried again every 30 minutes from the last try,
   // never the request with the rejected sign-in.
   it("asks the idle client again every 30 minutes while held, and asks once when it renews", async () => {

@@ -3,12 +3,12 @@ import { readdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import type { SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
-import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
+import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX } from "./workspaceService";
 
 /**
  * Saved work named again (docs/task-record.md, "Saved work named again"): a
  * closed task's unmerged work is one commit that only its hidden ref names,
- * so a project folder without the ref - as a move of the first mate that
+ * so a project folder without the ref - as a move of the GM that
  * carried only branches and tags left it - still holds the work until git's
  * own cleanup deletes it, and nothing can start from it. At each launch the
  * refs the record names and a folder lacks are made again.
@@ -34,7 +34,7 @@ const CLEANUP_LOCKS = ["gc.pid", "objects/maintenance.lock"];
 const CLEANUP_LOCK_LEFT_MS = 12 * 60 * 60 * 1000;
 
 /** Where the record's saves live, and no other ref does. */
-const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
+const SAVED_WORK = [KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
 /** A task's id and, on an away copy's ref, the moment it moved. */
 const SAVE = /^[A-Za-z0-9_-]+(?:\/[0-9]+)?$/;
 const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;

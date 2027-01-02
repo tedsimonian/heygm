@@ -1,6 +1,6 @@
 /**
- * A task's title past its room (the captain's question why a card title
- * read cut off, when INF-3676 showed "...cards on a vi"; docs/task-record.md,
+ * A task's title past its room (the person's question why a card title
+ * read cut off, when an earlier task showed "...cards on a vi"; docs/task-record.md,
  * "A task's title"): an author's title is refused naming the room and its
  * length, and a title the host makes ends on its last whole word.
  */
@@ -17,8 +17,8 @@ import {
   taskTitleRefusal,
 } from "./taskTitle";
 
-// The words INF-3676 was filed with; the record saved their first 64, "...on a vi".
-const FILED = "Name the first mate's computer in its timeline and cards on a view";
+// The words an earlier task was filed with, past the 64 a record keeps.
+const FILED = "Name the GM's computer in its timeline and its cards on a narrow view";
 
 describe("a task's title", () => {
   it("refuses an author's title past the room, naming the room and its length", () => {
@@ -27,12 +27,12 @@ describe("a task's title", () => {
     expect(refusal).toContain(`${FILED.length} characters`);
     expect(refusal).toContain(`at most ${TASK_TITLE_MAX}`);
     expect(taskTitleRefusal(FILED.slice(0, TASK_TITLE_MAX))).toBeUndefined();
-    expect(taskTitleRefusal("Name the first mate's computer in timelines")).toBeUndefined();
+    expect(taskTitleRefusal("Name the GM's computer in timelines")).toBeUndefined();
   });
 
   it("ends a host title on its last whole word, marked, and leaves one that fits as it is", () => {
     const short = shortTaskTitle(FILED);
-    expect(short).toBe("Name the first mate's computer in its timeline and cards on a…");
+    expect(short).toBe("Name the GM's computer in its timeline and its cards on a…");
     expect(short.length).toBeLessThanOrEqual(TASK_TITLE_MAX);
     // What it keeps is FILED up to a space: no word is cut.
     const kept = short.slice(0, -1);
@@ -52,8 +52,8 @@ describe("a task's title", () => {
 });
 
 /**
- * A task's short title (the captain's ask for crew labels showing "a short
- * max-3-word desc of the task"; INF-13224's approved plan, part
+ * A task's short title (the person's ask for studio labels showing "a short
+ * max-3-word desc of the task"; an approved plan, part
  * task-short-title; docs/task-record.md, "A task's short title").
  */
 describe("a task's short title", () => {
@@ -67,12 +67,12 @@ describe("a task's short title", () => {
   });
 
   it("refuses one past its room naming the room and its length", () => {
-    expect(shortTitleRefusal("Crew label setting choice")).toBe(
-      "The short title is 4 words and 25 characters, and a short title holds at most 3 words and 24 characters: say it shorter and call again.",
+    expect(shortTitleRefusal("Studio label setting choice")).toBe(
+      "The short title is 4 words and 27 characters, and a short title holds at most 3 words and 24 characters: say it shorter and call again.",
     );
-    expect(shortTitleRefusal("Crew labels")).toBeUndefined();
-    expect(shortTitleRefusal("  Crew   labels  ")).toBeUndefined();
-    expect(savedShortTitle("  Crew   labels  ")).toBe("Crew labels");
+    expect(shortTitleRefusal("Studio labels")).toBeUndefined();
+    expect(shortTitleRefusal("  Studio   labels  ")).toBeUndefined();
+    expect(savedShortTitle("  Studio   labels  ")).toBe("Studio labels");
     expect(savedShortTitle("   ")).toBeUndefined();
   });
 
@@ -102,9 +102,9 @@ describe("a task's short title", () => {
     expect(taskShortTitle({ title: "Correct the meter", shortTitle: null })).toBe(
       "Correct the meter",
     );
-    expect(taskShortTitle({ title: "Choose what crew labels show" })).toBe("Choose what crew…");
+    expect(taskShortTitle({ title: "Choose what studio labels show" })).toBe("Choose what studio…");
     // A title the host made itself, a review's.
-    expect(taskShortTitle({ title: "Review: Choose what crew labels show" })).toBe(
+    expect(taskShortTitle({ title: "Review: Choose what studio labels show" })).toBe(
       "Review: Choose what…",
     );
     // A third word ending in punctuation keeps the word and drops the mark.
@@ -114,7 +114,7 @@ describe("a task's short title", () => {
     expect(taskShortTitle({ title: "Fix labels, then ship them" })).toBe("Fix labels, then…");
     expect(taskShortTitle({ title: "Fix the labels: all of them" })).toBe("Fix the labels…");
     // One word longer than the room stays whole: code never chooses words.
-    const path = "src/renderer/src/character/crew/crewSignal.ts";
+    const path = "src/renderer/src/character/studio/studioSignal.ts";
     expect(taskShortTitle({ title: path })).toBe(path);
   });
 
@@ -124,12 +124,12 @@ describe("a task's short title", () => {
     const VOCABULARY = [
       "Fix",
       "the",
-      "crew",
+      "studio",
       "labels",
       "Review:",
       "meter's",
       "Ship",
-      "INF-13224",
+      "HGM-13224",
       "über",
       "设置",
       "alpha",

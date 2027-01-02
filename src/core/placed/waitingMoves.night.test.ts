@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { replayNight } from "./waitingMovesTestKit";
 
 /**
- * INF-16603's plan, part 3, which the captain approved ("Yes, at its next
+ * A plan, part 3, which the person approved ("Yes, at its next
  * safe pause, unless you named or kept its computer"): "a replayed night with
  * 26 waiting runs on one computer and another opening at 2:00 AM. Moves start
  * by 2:15 AM." The runs declare the sizes this project's own checks ask for,

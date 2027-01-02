@@ -3,7 +3,7 @@ import Security
 import Testing
 @testable import HeyGMKit
 
-/// INF-4794, the phone's half of card pushes (docs/phone-push.md, INF-4774's approved plan): the notification part opens
+/// The phone's half of card pushes (docs/phone-push.md, an approved plan): the notification part opens
 /// what the computer sealed, the phone asks the relay for a grant only when it holds none that lasts for its address
 /// and service or its computer did not keep it, hands its grant on every welcome, and tells its computer to stop while
 /// notifications for HeyGM are off in the phone's Settings.
@@ -25,7 +25,7 @@ struct PhonePushTests {
         let glancedWithdrawal: Push
     }
 
-    /// INF-7419: the board and cards the computer read the `glanced` pushes' facts from (src/core/phoneGlance.test.ts).
+    /// The board and cards the computer read the `glanced` pushes' facts from (src/core/phoneGlance.test.ts).
     private struct Focus: Decodable { let board: PhoneBoard; let cards: [PhoneCard] }
 
     /// What the app writes to the widget's record for `focus` as of `at`, in seconds, which the push slot must match.
@@ -126,11 +126,11 @@ struct PhonePushTests {
         var delivered: [(id: String, cardID: String?, push: String?, computer: String?)] = []
         var removed: [String] = []
         var now = Date(timeIntervalSince1970: 1_795_000_000)
-        /// INF-5275: each letter posted to the relay's letter request, and its answers in turn (204 once they run out).
+        /// Each letter posted to the relay's letter request, and its answers in turn (204 once they run out).
         var letters: [[String: String]] = []
         var letterAnswers: [Int?] = []
         var waits: [TimeInterval] = []
-        /// INF-7419: each widget record a withdrawal handed on.
+        /// Each widget record a withdrawal handed on.
         var glances: [PhoneGlance] = []
 
         func pushes(_ environment: PhonePushEnvironment = .production) -> PhonePushes {
@@ -178,7 +178,7 @@ struct PhonePushTests {
     @MainActor @Test func asksTheRelayOnceAndHandsItsGrantOnEveryWelcome() async throws {
         let outside = Outside()
         let pushes = outside.pushes()
-        // INF-5265: the app hands the push record its computer before it opens; the address is asked for only then.
+        // The app hands the push record its computer before it opens; the address is asked for only then.
         await pushes.kept([studio])?.value
         await pushes.opened()
         #expect(outside.registered == 1)
@@ -299,7 +299,7 @@ struct PhonePushTests {
         #expect(session.pushOpens == 1)
     }
 
-    /// The captain's answer on INF-4794's review: "if i forget a computer, then the phone app should stop showing any
+    /// The person's answer on a review: "if i forget a computer, then the phone app should stop showing any
     /// push notifications from that home".
     @MainActor @Test func forgettingAComputerStopsItsNotifications() async throws {
         let outside = Outside()
@@ -336,7 +336,7 @@ struct PhonePushTests {
         #expect(outside.handed.last??.key == officeKey)
     }
 
-    /// The captain's answer on INF-4794's review: show the notification when HeyGM is open but out of reach.
+    /// The person's answer on a review: show the notification when HeyGM is open but out of reach.
     @Test func aPushShowsInFrontOnlyAwayFromItsComputer() {
         let card = "card-7f3a9c1e-plan-launch-week"
         #expect(!PhonePush.showsInFront(contact: "in-reach", cardID: card))
@@ -351,7 +351,7 @@ struct PhonePushTests {
     /// A withdrawal as the relay sends it to Apple (its contract, `POST /v1/withdraw`): silent, with only the sealed text.
     private func silent(_ sealed: String) -> [AnyHashable: Any] { ["aps": ["content-available": 1], "sealed": sealed] }
 
-    /// INF-5209's plan, piece 3: the computer's sealed withdrawal names the cards whose notifications go.
+    /// A plan, piece 3: the computer's sealed withdrawal names the cards whose notifications go.
     @Test func opensAWithdrawalTheComputerSealedForThisPhone() throws {
         let fixture = try sealed()
         #expect(PhonePush.withdrawal(inPush: silent(fixture.withdrawal.sealed), key: fixture.key)?.cards
@@ -383,7 +383,7 @@ struct PhonePushTests {
         #expect(outside.removed == ["n1", "n3", "n5"])
     }
 
-    /// INF-5235's review, and the captain's choice to clear only the original alert: Apple may deliver an author's newer
+    /// A review, and the person's choice to clear only the original alert: Apple may deliver an author's newer
     /// reply before an older, slower withdrawal that names its card; the reply's notification stays.
     @MainActor @Test func anOlderWithdrawalKeepsANewerNotificationOfItsCard() async throws {
         let fixture = try sealed()
@@ -396,7 +396,7 @@ struct PhonePushTests {
         #expect(outside.removed == ["n1"])
     }
 
-    /// INF-5235's review: what the notification part keeps on a notification it opened is what the app reads back,
+    /// A review: what the notification part keeps on a notification it opened is what the app reads back,
     /// so a withdrawal finds the push it names, and a newer reply's notification of the same card stays.
     @MainActor @Test func theNotificationPartKeepsWhichPushTheAppReadsBack() async throws {
         let fixture = try sealed()
@@ -429,11 +429,11 @@ struct PhonePushTests {
         #expect(outside.handed.last??.argument["withdrawals"] as? Bool == true)
     }
 
-    /// INF-5209's plan, piece 1: a card whose newest version was seen anywhere needs no notification left on the phone.
+    /// A plan, piece 1: a card whose newest version was seen anywhere needs no notification left on the phone.
     @MainActor @Test func clearsNotificationsForCardsSeenOrNoLongerOnTheStage() async throws {
         func card(_ id: String, title: String, seen: Bool) throws -> PhoneCard {
             try PhoneCard(.object([
-                "id": .string(id), "title": .string(title), "author": .string("firstmate"),
+                "id": .string(id), "title": .string(title), "author": .string("gm"),
                 "body": .string("<p>Three dates fit; pick one.</p>"), "actions": .array([]),
                 "lifecycleId": .string("\(id)-life"), "currentUpdateId": .string("\(id)-update"), "currentUpdateSeen": .bool(seen)
             ]))
@@ -451,11 +451,11 @@ struct PhonePushTests {
         #expect(outside.removed == ["n2", "n3", "n4"])
     }
 
-    // INF-5265 (docs/ios.md, "Several computers"): one phone keeps several computers, each sealing under its own key.
+    // An earlier task (docs/ios.md, "Several computers"): one phone keeps several computers, each sealing under its own key.
     private let office = (pin: "c2VwYXJhdGUtb2ZmaWNlLXBpbg", name: "Work computer")
     private let studio = (pin: "c2VwYXJhdGUtc3R1ZGlvLXBpbg", name: "Personal server")
 
-    /// INF-7419, piece 3 of INF-7404's approved plan: a card push carries the widget's facts of its computer, which the
+    /// Piece 3 of an approved plan: a card push carries the widget's facts of its computer, which the
     /// notification part writes as the push slot; they read as the app's own slot would for the same board.
     @Test func opensTheWidgetsFactsOfTheComputerThatSealedIt() throws {
         let fixture = try sealed()
@@ -526,7 +526,7 @@ struct PhonePushTests {
         #expect(outside.held?.computers?.first { $0.pin == office.pin } == PhonePushComputer(pin: office.pin, name: "Work laptop", key: officeKey))
     }
 
-    /// The captain's pick on INF-5265's review, "Keep keys separate": a computer added after another was forgotten gets a
+    /// The person's pick on a review, "Keep keys separate": a computer added after another was forgotten gets a
     /// new key, never the forgotten one's or the record's own.
     @MainActor @Test func aComputerAddedLaterNeverTakesAnotherComputersKey() async throws {
         let outside = Outside()
@@ -568,7 +568,7 @@ struct PhonePushTests {
         pushes.kept([studio])
         pushes.kept([studio, office])
         let stage = [try PhoneCard(.object([
-            "id": .string("card-7f3a9c1e-plan-launch-week"), "title": .string("Plan the launch week"), "author": .string("firstmate"),
+            "id": .string("card-7f3a9c1e-plan-launch-week"), "title": .string("Plan the launch week"), "author": .string("gm"),
             "body": .string("<p>Three dates fit; pick one.</p>"), "actions": .array([]),
             "lifecycleId": .string("plan-launch-week-life"), "currentUpdateId": .string("plan-launch-week-update"), "currentUpdateSeen": .bool(false)
         ]))]
@@ -584,7 +584,7 @@ struct PhonePushTests {
         #expect(outside.removed == ["n3"])
     }
 
-    /// INF-7419: a withdrawal arrives in the app, which hands its widget's facts on for the push slot, named for the
+    /// A withdrawal arrives in the app, which hands its widget's facts on for the push slot, named for the
     /// computer whose key opened it; one from an older computer hands none.
     @MainActor @Test func aWithdrawalHandsOnTheWidgetsFactsOfItsComputer() async throws {
         let fixture = try sealed()
@@ -636,7 +636,7 @@ struct PhonePushTests {
         #expect(pushes.owner(named: nil) == nil)
     }
 
-    /// The list the app read is the phone's own (INF-5265's review): a computer missing from it was forgotten even if
+    /// The list the app read is the phone's own (a review): a computer missing from it was forgotten even if
     /// the app stopped before it let go of that computer's key, so its key and its notifications go now; an empty list
     /// lets go of the push address too, as forgetting the last computer does, and once only.
     @MainActor @Test func aListReadAfterAForgetCutShortLetsGoOfTheForgottenKeys() async throws {
@@ -826,7 +826,7 @@ struct PhonePushTests {
         #expect(!PhonePush.showsInFront(contact: "in-reach", cardID: card, computer: nil, shown: studio.pin))
     }
 
-    // INF-5275's plan, piece 2 (docs/phone-push.md, "Letters"): the phone leaves each kept computer a sealed letter at
+    // A plan, piece 2 (docs/phone-push.md, "Letters"): the phone leaves each kept computer a sealed letter at
     // the relay, so a computer it does not show still learns a renewed grant or a new push address, or that it was
     // forgotten.
 

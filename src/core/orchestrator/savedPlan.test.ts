@@ -1,5 +1,5 @@
 /**
- * The saved plan a crewmate is handed back (INF-9143, INF-9157): a fold can
+ * The saved plan a helper is handed back: a fold can
  * drop the Progress list from its conversation, so the host words the list
  * it saved, and a note without a list, a report while an item is still to
  * be done, and the fold line hand it back.
@@ -8,21 +8,21 @@
 import { type PlanItem, planOf, type TaskPlan } from "@shared/taskPlan";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { savedPlanText } from "./savedPlan";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HOUR_MS = 60 * 60_000;
 
 describe("the saved plan's words", () => {
-  it("reads its age, the count and current item as the record shows them, and every item as JSON (INF-9143)", () => {
-    // Shaped like INF-8733's list, which read 0 of 8 at its review.
+  it("reads its age, the count and current item as the record shows them, and every item as JSON", () => {
+    // Shaped like an earlier task's list, which read 0 of 8 at its review.
     const items: PlanItem[] = [
       { label: "Brief, scenarios, Before pictures", short: "Brief", state: "current" },
       { label: "Read the fold path", short: "Read", state: "next" },
@@ -60,7 +60,7 @@ describe("the saved plan's words", () => {
 });
 
 async function plannedTask() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const { taskId } = await h.supervisor.intake.commission({
     title: "Fix the meter",
     intent: intentOf("Make the press meter count every press."),
@@ -77,7 +77,7 @@ describe("a report's answer while the saved plan has an item to do", () => {
     { label: "Open the pull request", short: "PR", state: second },
   ];
 
-  it("ends with the saved plan while an item reads current or next (INF-9143)", async () => {
+  it("ends with the saved plan while an item reads current or next", async () => {
     const { progress, report } = await plannedTask();
     progress("Briefed.", list("done", "current"));
     const answer = await report("The meter counts every press.");
@@ -165,7 +165,7 @@ describe("the list handed back round-trips unchanged", () => {
       // A second apart, as notes are: compaction folds whole milliseconds.
       vi.setSystemTime(Date.now() + 1_000);
       // The answer counts the list as sent: done items of those not skipped, and
-      // the first current item names the next note (INF-13427).
+      // the first current item names the next note.
       const tidy = (words: string) => words.replace(/\s+/g, " ").trim();
       const doneCount = sent.filter((item) => item.state === "done").length;
       const counted = sent.filter((item) => item.state !== "skipped").length;

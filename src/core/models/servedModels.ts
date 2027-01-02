@@ -1,13 +1,13 @@
 /**
- * The runtime catalog reads (lean model lists, captain 2026-09-23;
+ * The runtime catalog reads (lean model lists, person 2026-09-23;
  * docs/model-lists.md): what each signed-in account can actually serve,
  * read from the provider's own answer rather than a list HeyGM shipped.
  *
- * Two rules carry the whole module, both the captain's:
+ * Two rules carry the whole module, both the person's:
  *
  * - NOTHING WAITS ON A READ. `refresh` starts a read and returns; no user
  *   path - launch, the first-run gate, opening Settings, starting a
- *   crewmate, routing - ever awaits one. What is on screen until a read
+ *   helper, routing - ever awaits one. What is on screen until a read
  *   lands is the shipped catalog, and a read only ever updates the list
  *   after it finishes.
  * - A FAILED READ FALLS BACK TO OUR CATALOG. A timeout, a missing client, a
@@ -22,12 +22,12 @@
  * busy is DEFERRED, not failed: whatever was in hand stays in hand.
  */
 
-import { type CrewSpeed, SPEED_FRESH_MS } from "@shared/crewSpeed";
+import { SPEED_FRESH_MS, type StudioSpeed } from "@shared/studioSpeed";
 
 export type ServedModel = {
   id: string;
   name?: string;
-  speeds?: CrewSpeed[];
+  speeds?: StudioSpeed[];
   /** The account's list names OpenAI's Persistent reasoning level for it (`supported_reasoning_levels`). */
   persistent?: true;
   /**
@@ -98,7 +98,7 @@ export class ServedModels {
   >();
   private readonly speedMetadata = new Map<string, { models: ServedModel[]; at: number }>();
   /** Each account and model's last served faster-request tier, keyed `account\nmodel`. */
-  private readonly servedSpeeds = new Map<string, { speed: CrewSpeed; at: number }>();
+  private readonly servedSpeeds = new Map<string, { speed: StudioSpeed; at: number }>();
   private readonly inFlight = new Map<string, Promise<CatalogReadSettled>>();
   private readonly logged = new Map<string, string>();
   private readonly announced = new Map<string, string>();
@@ -177,7 +177,7 @@ export class ServedModels {
   }
 
   /** Independent of the listing rail: a fallback catalog never grants faster service. */
-  speeds(accountId: string, id: string): readonly CrewSpeed[] | undefined {
+  speeds(accountId: string, id: string): readonly StudioSpeed[] | undefined {
     const read = this.speedMetadata.get(accountId);
     if (!read || this.now() - read.at >= SPEED_FRESH_MS) return undefined;
     return read.models.find((model) => model.id === id)?.speeds;
@@ -211,11 +211,11 @@ export class ServedModels {
    * model, for a provider whose replies are its availability (Grok): kept as
    * long as list metadata, so a day-old reply says nothing.
    */
-  noteServedSpeed(accountId: string, id: string, speed: CrewSpeed): void {
+  noteServedSpeed(accountId: string, id: string, speed: StudioSpeed): void {
     this.servedSpeeds.set(`${accountId}\n${id}`, { speed, at: this.now() });
   }
 
-  servedSpeed(accountId: string, id: string): { speed: CrewSpeed; at: number } | undefined {
+  servedSpeed(accountId: string, id: string): { speed: StudioSpeed; at: number } | undefined {
     const served = this.servedSpeeds.get(`${accountId}\n${id}`);
     return served && this.now() - served.at < SPEED_FRESH_MS ? served : undefined;
   }

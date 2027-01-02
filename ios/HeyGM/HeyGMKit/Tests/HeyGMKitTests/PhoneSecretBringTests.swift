@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// The approved plan for letting the phone bring a secret, part 1 (the captain: "let's plan how to allow phone to approve
+/// The approved plan for letting the phone bring a secret, part 1 (the person: "let's plan how to allow phone to approve
 /// this"): the phone reads a bring card's rows off HeyGM's own Bring into Secrets button, as the Mac's
 /// `secretBringRows` does, and its Bring sends only the button's pass and the ticked rows' ids in their own request. The
 /// card is shaped as SecretBrings.raise raises it (src/core/secrets/bring.ts) for a bring of two names from an
@@ -54,7 +54,7 @@ import Testing
 
     /// An agent's own card cannot make the phone draw tick boxes or send a Bring.
     @Test func anAgentsCardOffersNothing() throws {
-        #expect(PhoneSecretBring.of(try Self.card(author: "crewmate")) == nil)
+        #expect(PhoneSecretBring.of(try Self.card(author: "helper")) == nil)
     }
 
     @Test func bringSendsOnlyThePassAndTheTickedRows() async throws {
@@ -72,7 +72,7 @@ import Testing
         #expect(input["picked"] as? [String] == ["s1", "s2"])
     }
 
-    /// INF-7282's plan, part 2: a bring that gives a kept key to its program carries the phone's signed Allow beside the
+    /// A plan, part 2: a bring that gives a kept key to its program carries the phone's signed Allow beside the
     /// pass and the ticks, in the one request, so the home never asks its own confirmation for the phone's press.
     @Test func aSignedBringCarriesItsDecisionBesideTheTicks() async throws {
         let bring = try #require(PhoneSecretBring.of(try Self.card()))
@@ -102,6 +102,6 @@ import Testing
         #expect(PhoneSecretBring.isDecision(dont, on: bring))
         #expect(!PhoneSecretBring.isDecision(try #require(bring.actions.last), on: bring))
         #expect(!PhoneSecretBring.isDecision(dont, on: try Self.card(id: "card-secrets-ask-t1-stripe")))
-        #expect(!PhoneSecretBring.isDecision(dont, on: try Self.card(author: "crewmate")))
+        #expect(!PhoneSecretBring.isDecision(dont, on: try Self.card(author: "helper")))
     }
 }

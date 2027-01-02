@@ -18,7 +18,7 @@ export const settleEffectSchema = z.object({
 export type SettleEffect = z.infer<typeof settleEffectSchema>;
 
 /**
- * The one merge request (INF-2744, the captain's "every request to merge a
+ * The one merge request (the person's "every request to merge a
  * PR should be raised through the exact same ... card"): every merge card
  * carries it, whichever change it merges and whoever asked. Declaring it
  * grants no approval and merges nothing; the merge gate decides
@@ -28,12 +28,12 @@ export type SettleEffect = z.infer<typeof settleEffectSchema>;
  *   request. Absent, it is the task's current change - its pull request, or
  *   its branch on a project that merges locally - which the host resolves
  *   from the task's delivery, so no agent learns merge-pr from land.
- * - `after` is what follows for the task, the crewmate's declaration: the
+ * - `after` is what follows for the task, the helper's declaration: the
  *   merge closes it, or it continues. An open question or another open pull
- *   request on the task keeps it open either way (INF-2525).
+ *   request on the task keeps it open either way.
  * - `asksFirst` keeps a task whose autonomy is on from merging on its own:
- *   the crewmate names the standing direction whose exception this merge
- *   is, and the card waits for the captain's click.
+ *   the helper names the standing direction whose exception this merge
+ *   is, and the card waits for the person's click.
  * - `proceedWithOpen` merges past open follow-ups (WI-11).
  */
 export const mergeEffectSchema = z.object({
@@ -46,10 +46,10 @@ export const mergeEffectSchema = z.object({
 export type MergeEffect = z.infer<typeof mergeEffectSchema>;
 
 /**
- * A request to send one write a crewmate asked for where a project lives
- * (FI3-1571 piece 4). Declaring it sends nothing. `ask` is the id
+ * A request to send one write a helper asked for where a project lives.
+ * Declaring it sends nothing. `ask` is the id
  * `github_write` kept; the host resolves the exact call from that record,
- * draws it on the card and names the button, and only the captain's click
+ * draws it on the card and names the button, and only the person's click
  * sends it, once.
  */
 export const requestWriteEffectSchema = z.object({
@@ -58,7 +58,7 @@ export const requestWriteEffectSchema = z.object({
   /**
    * Only the host's integration approval card declares the duration or
    * refusal; `task` allows it for the rest of the asking task, sent only to
-   * a view that lists `integration-task-allow` (INF-2993).
+   * a view that lists `integration-task-allow`.
    */
   integration: z.enum(["always", "task", "once", "deny"]).optional(),
   /**
@@ -69,9 +69,9 @@ export const requestWriteEffectSchema = z.object({
    */
   pick: z.string().min(1).max(256).optional(),
   /**
-   * The project direction's words the click also asks the first mate to
+   * The project direction's words the click also asks the GM to
    * keep, heard from this card: only the host's Yes, and make it standing
-   * beside a crewmate's kept write carries it (docs/forge.md, "A yes that
+   * beside a helper's kept write carries it (docs/forge.md, "A yes that
    * still stands").
    */
   standing: z.string().min(1).optional(),
@@ -83,10 +83,10 @@ export type RequestWriteEffect = z.infer<typeof requestWriteEffectSchema>;
  * whose sign-in Settings -> Projects starts on arrival (git integration
  * PR 1.2), so the code is already on screen when the section opens.
  * `make` and `remove` are what Settings -> Devices does on arrival
- * (docs/devices.md, "Asking the first mate"): make a link or a command there,
+ * (docs/devices.md, "Asking the GM"): make a link or a command there,
  * which the card never holds, or remove the device with that id. `signInOn` names a
  * computer that runs work and a subscription whose sign-in Settings ->
- * Intelligence starts there on arrival (docs/helper.md, "Its own
+ * Intelligence starts there on arrival (docs/work-mode.md, "Its own
  * sign-ins"). Only the host's own cards carry `devices` or `signInOn`; no
  * agent's tool offers either.
  */
@@ -115,7 +115,7 @@ export const forgeSignInOnSchema = z.object({
  * `point.openSettings` names it (a project's id in Projects, a computer's in
  * Devices, a page in Secrets, `kept:<id>` in Automation, `inbox` in
  * Integrations), and `phone` asks Devices to make a phone's link on
- * arrival. `fromHome` keeps an act on the first mate's own
+ * arrival. `fromHome` keeps an act on the GM's own
  * computer until both ends support its Settings controls in a view. Each is optional, so a
  * view from before opens the target's section as it did. An agent's card
  * carries only `section` and `item`, and only a place the shared list names
@@ -136,11 +136,11 @@ export const settingsPlaceShape = {
 
 /**
  * An open effect: Settings on a section, Usage's Wrapped view (`wrapped`, docs/usage.md, "The
- * December door"), or - on a crewmate's card that asks the captain to take
- * over its task's browser - that browser's view with the captain in control (`browser`,
+ * December door"), or - on a helper's card that asks the person to take
+ * over its task's browser - that browser's view with the person in control (`browser`,
  * docs/task-browser.md "Asking for help"), the card's own attachment naming which browser. With
- * `savedSignIn` the browser gets the captain's saved sign-in for its site instead and goes back to
- * its crewmate ("Signed-in sites"); only the host adds that action, with `savedSite`, the kept
+ * `savedSignIn` the browser gets the person's saved sign-in for its site instead and goes back to
+ * its helper ("Signed-in sites"); only the host adds that action, with `savedSite`, the kept
  * sign-in its button offered, so the click uses that one or none.
  */
 export const openEffectSchema = z.object({
@@ -153,17 +153,17 @@ export const openEffectSchema = z.object({
   make: deviceMakeSchema.optional(),
   remove: z.string().min(1).max(64).optional(),
   // The address, as the line's own value schema read it (`remoteLoginAddressSchema`);
-  // `inf:devices:add` reads it again before anything is reached.
+  // `gm:devices:add` reads it again before anything is reached.
   add: z.string().min(1).max(255).optional(),
-  // + A computer's address form, for a computer the captain names there
-  // (docs/devices.md, "Asking the first mate").
+  // + A computer's address form, for a computer the person names there
+  // (docs/devices.md, "Asking the GM").
   addressForm: z.literal(true).optional(),
-  // + A computer's form with only this switch on, for a computer the captain
+  // + A computer's form with only this switch on, for a computer the person
   // asked to only take work or only control (docs/devices.md, "Choosing what it
   // can do"). Its own field, so a view without the change opens Devices and makes nothing.
   addFormCan: deviceAbilitySchema.optional(),
   update: z.string().min(1).max(64).optional(),
-  // A computer's switch the first mate offered to turn (docs/devices.md, "What
+  // A computer's switch the GM offered to turn (docs/devices.md, "What
   // a computer can do"): Devices opens that row, and turning off asks there
   // first. A view without the `device-abilities` change opens Devices only.
   ability: z
@@ -219,7 +219,7 @@ export const taskLifecycleOpSchema = z.enum(TASK_LIFECYCLE_OPS);
 export type TaskLifecycleOp = z.infer<typeof taskLifecycleOpSchema>;
 
 /**
- * The graph effects the captain reviewed before Drop task. The host
+ * The graph effects the person reviewed before Drop task. The host
  * recomputes the same lists and writes only when they still match.
  * `parts` is empty when the drop may proceed: open parts are refused.
  */
@@ -231,8 +231,8 @@ export const dropTaskReviewSchema = z.object({
 export type DropTaskReview = z.infer<typeof dropTaskReviewSchema>;
 
 /**
- * Where a move on `inf:task:run` came from when a panel made it on the
- * captain's click or key (docs/ui-plugins.md, "A panel's cards"): the
+ * Where a move on `gm:task:run` came from when a panel made it on the
+ * person's click or key (docs/ui-plugins.md, "A panel's cards"): the
  * panel's title, which the task's record names beside the move. Absent for
  * the task record's own buttons and the task board.
  */
@@ -265,7 +265,7 @@ export const agentEffectSchema = z.discriminatedUnion("kind", [
 export type AgentEffect = z.infer<typeof agentEffectSchema>;
 
 /**
- * The merge a card action asks for, if any (INF-2744). A card saved before
+ * The merge a card action asks for, if any. A card saved before
  * the one merge effect reads as it: its settle merge as a merge of the
  * task's current change that closes it, its `request_merge` as a merge of
  * that review that continues it, as each one meant then.

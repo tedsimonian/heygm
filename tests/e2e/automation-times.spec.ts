@@ -7,7 +7,7 @@ import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
- * INF-7712 part 4: one automation runs at several times a day, so a job such
+ * One automation runs at several times a day, so a job such
  * as outside intake is one rule with one page of notes.
  *
  * - Promised result: by keys alone, a new automation that runs every day

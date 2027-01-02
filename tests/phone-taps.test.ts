@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { JOURNEYS, plainTaps, TAP_OWNER, tapProblem } from "../scripts/phone-taps";
 
 /**
- * The tap check (INF-2485: the choice card's Discard and close, sent as a plain
+ * The tap check (the choice card's Discard and close, sent as a plain
  * XCTest tap, reached the app while UIKit still ignored touches for the arriving
- * alert, and the close question stayed open; docs/ios.md's rule, from INF-1477 and
- * INF-1541's "checks each target itself", is that every journey tap goes through
+ * alert, and the close question stayed open; docs/ios.md's rule, from an earlier task and
+ * an earlier task's "checks each target itself", is that every journey tap goes through
  * tapOnPhone). `pnpm check` runs it over the tree; here, what it refuses. The owner
  * is the code's own file; the refused line is the one that dropped its tap.
  */

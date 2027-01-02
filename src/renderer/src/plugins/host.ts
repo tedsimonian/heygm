@@ -99,8 +99,8 @@ export class PluginHost {
    *
    * `firstParty` marks the host's own UI (the built-in plugin): its panels
    * carry no attribution, because the app never names itself in its own
-   * chrome. `unattributed` marks the captain's own panels, which name no
-   * maker either: they are the captain's. Every other plugin is attributed by its
+   * chrome. `unattributed` marks the person's own panels, which name no
+   * maker either: they are the person's. Every other plugin is attributed by its
    * manifest name.
    */
   registerPlugin(
@@ -226,7 +226,7 @@ export function knownArrangedPanels(registered: readonly SidePanelContribution[]
 }
 
 /**
- * Final placement (D5, INF-2344): every panel sits where the captain's one
+ * Final placement (D5): every panel sits where the person's one
  * saved arrangement lists it, slot by slot and in order
  * (`arrangePanels`, src/shared/panelArrangement.ts); a panel it does not
  * list yet lands in the slot its `preferredPlacement` asks for. A panel in
@@ -255,7 +255,7 @@ export function placeSidePanels(
 }
 
 /**
- * Every panel the studio's side place offers, in the captain's order: all but
+ * Every panel the studio's side place offers, in the person's order: all but
  * those switched off by name. The ones that only stand on a rail when kept
  * open (`QUIET_PANELS`) are among them, since nothing there shows until asked.
  */

@@ -6,7 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { sendSourceFile } from "./sourceFiles";
 import type { WorkDevices } from "./workDevices";
 
-// INF-8051's review: a picture is named by the digest its message recorded, so the other
+// A review: a picture is named by the digest its message recorded, so the other
 // computer verifies the bytes it receives against that digest, not one read as it is sent.
 describe("a file sent to another computer's hand-over folder", () => {
   it("is verified there against the digest its sender names", async () => {
@@ -25,7 +25,7 @@ describe("a file sent to another computer's hand-over folder", () => {
       undefined,
       recorded,
     );
-    expect(ask).toHaveBeenCalledWith("mini", "inf:session:source-file", [
+    expect(ask).toHaveBeenCalledWith("mini", "gm:session:source-file", [
       expect.objectContaining({ sha256: recorded, into: "handover" }),
     ]);
   });

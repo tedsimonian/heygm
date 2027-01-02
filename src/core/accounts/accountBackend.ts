@@ -20,7 +20,7 @@ import type { CredentialHealth, RenewalOutcome, RenewReason } from "./credential
  * Phase 7 registers the second backend (Claude) behind the first (Pi). The
  * shape is deliberately backend-neutral, but the set is closed: a supported
  * subscription runs through Pi, and Claude and Antigravity are the two
- * exceptions (captain, 2026-09-24 and 2026-11-11).
+ * exceptions (person, 2026-09-24 and 2026-11-11).
  */
 
 /**
@@ -96,7 +96,7 @@ export type AccountLoginRequest = AccountRef & {
   /**
    * The GitHub Enterprise host a Copilot sign-in goes to, as the person
    * chose it; absent is github.com, or the host the account signed in to
-   * before (INF-838). Other providers ignore it.
+   * before. Other providers ignore it.
    */
   enterpriseHost?: string;
   /**

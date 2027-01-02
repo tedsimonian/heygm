@@ -31,7 +31,7 @@ describe("migrations 24-25 (card lineage and the duplicate label, interaction P1
     atTwentyThree
       .prepare(
         `INSERT INTO cards (id, task_id, kind, priority, title, meta, body, actions_json, status, created_at)
-         VALUES ('card-old', NULL, 'note', 30, 'A card', 'crewmate 1', '<p>a</p>', '[]', 'ready', 1)`,
+         VALUES ('card-old', NULL, 'note', 30, 'A card', 'helper 1', '<p>a</p>', '[]', 'ready', 1)`,
       )
       .run();
     const before = columnNames(atTwentyThree, "cards");
@@ -148,7 +148,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
        VALUES (?, ?, ?, 30, ?, 'm', '<p>b</p>', ?, 'ready', ?, ?, ?)`,
     );
     const actions = (value: unknown) => JSON.stringify(value);
-    // An open crewmate completion card under the old protocol: keep, the
+    // An open helper completion card under the old protocol: keep, the
     // reserved merge id, and a discard.
     insert.run(
       "card-t1-1",
@@ -176,7 +176,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
       null,
     );
     insert.run(
-      "card-fm-plan",
+      "card-gm-plan",
       null,
       "decision",
       "Plan first",
@@ -190,7 +190,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
     );
     // The no-headroom host card.
     insert.run(
-      "card-fm-no-headroom",
+      "card-gm-no-headroom",
       null,
       "decision",
       "GM has used up its allowance",
@@ -212,30 +212,30 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
       6,
       "land",
     );
-    insert.run("card-fm-note", null, "note", "A fact", "[]", 7, null, null);
+    insert.run("card-gm-note", null, "note", "A fact", "[]", 7, null, null);
     atTwentyEight.close();
 
     const upgraded = openDatabase(dir);
     expect(appliedVersions(upgraded)).toEqual(ALL_VERSIONS);
     // The author is derived from the id: the host's own singletons, the
-    // Firstmate's prefix, and every other card a crewmate's.
+    // GM's prefix, and every other card a helper's.
     expect(
       upgraded.prepare("SELECT id, author, kind FROM cards ORDER BY created_at").all(),
     ).toEqual([
-      { id: "card-t1-1", author: "crewmate", kind: "decision" },
+      { id: "card-t1-1", author: "helper", kind: "decision" },
       { id: "card-auth-account-acct_1", author: "host", kind: "decision" },
-      { id: "card-fm-plan", author: "firstmate", kind: "decision" },
-      { id: "card-fm-no-headroom", author: "host", kind: "decision" },
-      { id: "card-t2-9", author: "crewmate", kind: "decision" },
-      { id: "card-fm-note", author: "firstmate", kind: "note" },
+      { id: "card-gm-plan", author: "gm", kind: "decision" },
+      { id: "card-gm-no-headroom", author: "host", kind: "decision" },
+      { id: "card-t2-9", author: "helper", kind: "decision" },
+      { id: "card-gm-note", author: "gm", kind: "note" },
     ]);
     // The real consumer reads every open card back as the one shape, with
     // the effects the old ids meant: a discard is danger, and the account
     // rides the host effect. Keep and Later stay the replies they were,
-    // since no corner closes a card any more (INF-3108's approved plan).
+    // since no corner closes a card any more (an approved plan).
     const open = new CardStore(upgraded).listOpen();
     const byId = (id: string) => open.find((card) => card.id === id);
-    expect(byId("card-t1-1")).toMatchObject({ author: "crewmate", taskId: "t1" });
+    expect(byId("card-t1-1")).toMatchObject({ author: "helper", taskId: "t1" });
     expect(byId("card-t1-1")?.actions).toEqual([
       { id: "keep", label: "Keep" },
       {
@@ -263,11 +263,11 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
         effect: { kind: "host", op: "restore-account", arg: "acct_1" },
       },
     ]);
-    expect(byId("card-fm-plan")?.actions).toEqual([
+    expect(byId("card-gm-plan")?.actions).toEqual([
       { id: "approve", label: "Go ahead", default: true },
       { id: "later", label: "Later" },
     ]);
-    expect(byId("card-fm-no-headroom")?.actions).toEqual([
+    expect(byId("card-gm-no-headroom")?.actions).toEqual([
       {
         id: "open-settings",
         label: "Open settings",
@@ -275,7 +275,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
         effect: { kind: "open", target: "settings" },
       },
     ]);
-    expect(byId("card-fm-note")?.actions).toEqual([]);
+    expect(byId("card-gm-note")?.actions).toEqual([]);
     for (const card of open) expect(card).not.toHaveProperty("kind");
     expect(
       (
@@ -297,7 +297,7 @@ describe("migration 29 (one card shape with effects, cards/tasks/agents P1)", ()
       .all() as { card_id: string; actions_json: string }[];
     expect(backfill.map((row) => row.card_id)).toEqual([
       "card-auth-account-acct_1",
-      "card-fm-no-headroom",
+      "card-gm-no-headroom",
       "card-t1-1",
     ]);
     const restore = upgraded.prepare("UPDATE cards SET actions_json = ? WHERE id = ?");
@@ -359,11 +359,11 @@ describe("migration 72 (revision thread associations)", () => {
   });
 });
 
-// INF-2744, the captain's approved plan: "one merge effect replaces settle
+// The person's approved plan: "one merge effect replaces settle
 // merge and request_merge; legacy cards read as it". Its migration
 // rewrites every open card once and keeps what it rewrote; a closed card is
 // history, left as saved and read as the merge it was.
-describe("the one merge effect (INF-2744)", () => {
+describe("the one merge effect", () => {
   it("rewrites an open card's settle merge and request_merge into the merge, keeps the originals, and reads a closed card's as the merge", () => {
     const dir = tmpUserData();
     // The database as it stood just before the one merge effect's migration,
@@ -371,7 +371,7 @@ describe("the one merge effect (INF-2744)", () => {
     const before = openDatabase(dir, MIGRATIONS.indexOf(migrateOneMergeEffect));
     const insert = before.prepare(
       `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at, resolved_at, chosen_action)
-       VALUES (?, 't1', 'decision', 'crewmate', 30, ?, 'crewmate 1', '<p>a</p>', ?, 'ready', 1, ?, ?)`,
+       VALUES (?, 't1', 'decision', 'helper', 30, ?, 'helper 1', '<p>a</p>', ?, 'ready', 1, ?, ?)`,
     );
     const own = JSON.stringify([
       { id: "merge", label: "Merge", default: true, effect: { kind: "settle", mode: "merge" } },
@@ -426,11 +426,11 @@ describe("the one merge effect (INF-2744)", () => {
   });
 });
 
-// INF-3108's approved plan, piece 1: a home the 0.6.4 upgrade rewrote gets
+// An approved plan, piece 1: a home the 0.6.4 upgrade rewrote gets
 // back the Not now, Keep and Dismiss buttons that upgrade dropped, on open
-// cards still exactly as it left them. The cards are the ones INF-3102
-// reproduced: a first mate question whose Not now was the old close id.
-describe("the close controls the 0.6.4 upgrade dropped (INF-3108)", () => {
+// cards still exactly as it left them. The cards are the ones an earlier task
+// reproduced: a GM question whose Not now was the old close id.
+describe("the close controls the 0.6.4 upgrade dropped", () => {
   it("gives them back to open cards unchanged since, leaves revised and closed cards, keeps them on a later upgrade, and reverses", () => {
     const dir = tmpUserData();
     // The database as 0.6.4 left it, read from the migration list so a later
@@ -444,21 +444,21 @@ describe("the close controls the 0.6.4 upgrade dropped (INF-3108)", () => {
     const asUpgraded = [{ id: "review", label: "Review now", default: true }];
     const insert = before.prepare(
       `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, body, actions_json, status, created_at, resolved_at, chosen_action)
-       VALUES (?, NULL, 'decision', 'firstmate', 30, ?, 'firstmate', '<p>The launch review can happen now or after the checklist is done.</p>', ?, 'ready', ?, ?, ?)`,
+       VALUES (?, NULL, 'decision', 'gm', 30, ?, 'gm', '<p>The launch review can happen now or after the checklist is done.</p>', ?, 'ready', ?, ?, ?)`,
     );
     const backup = before.prepare(
       "INSERT INTO card_effect_backfill (card_id, actions_json, migrated_at) VALUES (?, ?, 1)",
     );
     // Open and as the upgrade left it: the one to restore.
     insert.run(
-      "card-fm-review",
+      "card-gm-review",
       "Choose when to review the launch",
       JSON.stringify(asUpgraded),
       1,
       null,
       null,
     );
-    backup.run("card-fm-review", JSON.stringify(question));
+    backup.run("card-gm-review", JSON.stringify(question));
     // A merge card whose Keep the upgrade dropped beside its new merge effect.
     const kept = [
       { id: "keep", label: "Keep" },
@@ -482,77 +482,77 @@ describe("the close controls the 0.6.4 upgrade dropped (INF-3108)", () => {
       { id: "after", label: "After the checklist" },
     ];
     insert.run(
-      "card-fm-revised",
+      "card-gm-revised",
       "Choose when to review the docs",
       JSON.stringify(revised),
       3,
       null,
       null,
     );
-    backup.run("card-fm-revised", JSON.stringify(question));
+    backup.run("card-gm-revised", JSON.stringify(question));
     insert.run(
-      "card-fm-closed",
+      "card-gm-closed",
       "Choose when to review the site",
       JSON.stringify(asUpgraded),
       4,
       5,
       "review",
     );
-    backup.run("card-fm-closed", JSON.stringify(question));
+    backup.run("card-gm-closed", JSON.stringify(question));
     before.close();
 
     const upgraded = openDatabase(dir);
     expect(appliedVersions(upgraded)).toEqual(ALL_VERSIONS);
     const store = new CardStore(upgraded);
-    expect(store.get("card-fm-review")?.actions).toEqual(question);
+    expect(store.get("card-gm-review")?.actions).toEqual(question);
     expect(store.get("card-merge-keep")?.actions).toEqual([
       { id: "keep", label: "Keep" },
       keptUpgraded[0],
     ]);
-    expect(store.get("card-fm-revised")?.actions).toEqual(revised);
+    expect(store.get("card-gm-revised")?.actions).toEqual(revised);
     const saved = (id: string) =>
       (
         upgraded.prepare("SELECT actions_json FROM cards WHERE id = ?").get(id) as {
           actions_json: string;
         }
       ).actions_json;
-    expect(saved("card-fm-closed")).toBe(JSON.stringify(asUpgraded));
+    expect(saved("card-gm-closed")).toBe(JSON.stringify(asUpgraded));
 
     // A later upgrade that re-runs the mapping keeps them.
     migrateOneMergeEffect(upgraded);
-    expect(store.get("card-fm-review")?.actions).toEqual(question);
+    expect(store.get("card-gm-review")?.actions).toEqual(question);
     expect(store.get("card-merge-keep")?.actions[0]).toEqual({ id: "keep", label: "Keep" });
 
     const restored = upgraded
       .prepare("SELECT card_id, actions_json FROM card_close_control_restore ORDER BY card_id")
       .all() as { card_id: string; actions_json: string }[];
     expect(restored).toEqual([
-      { card_id: "card-fm-review", actions_json: JSON.stringify(asUpgraded) },
+      { card_id: "card-gm-review", actions_json: JSON.stringify(asUpgraded) },
       { card_id: "card-merge-keep", actions_json: JSON.stringify(keptUpgraded) },
     ]);
     const put = upgraded.prepare("UPDATE cards SET actions_json = ? WHERE id = ?");
     for (const row of restored) put.run(row.actions_json, row.card_id);
     upgraded.exec("DROP TABLE card_close_control_restore");
-    expect(saved("card-fm-review")).toBe(JSON.stringify(asUpgraded));
+    expect(saved("card-gm-review")).toBe(JSON.stringify(asUpgraded));
     upgraded.close();
   });
 });
 
 // The card-header plan leaves existing cards and older versions without invented writer facts.
-it("upgrades and reverses an older first mate card and its history without inferring attribution", () => {
+it("upgrades and reverses an older GM card and its history without inferring attribution", () => {
   const dir = tmpUserData();
   const older = openDatabase(dir, MIGRATIONS.indexOf(addCardWriterColumns));
   const columns = columnNames(older, "cards");
   const revisionColumns = columnNames(older, "card_revisions");
   older.exec(`INSERT INTO cards (id, kind, author, priority, title, meta, body, actions_json, status, created_at)
-    VALUES ('card-fm-panels', 'card', 'firstmate', 15, 'The panels plan', 'firstmate', '<p>Both panels are planned.</p>', '[]', 'ready', 2);
+    VALUES ('card-gm-panels', 'card', 'gm', 15, 'The panels plan', 'gm', '<p>Both panels are planned.</p>', '[]', 'ready', 2);
     INSERT INTO card_revisions (card_id, revision, kind, title, body, actions_json, created_at, replaced_at, replaced_by)
-    VALUES ('card-fm-panels', 1, 'card', 'The panels plan', '<p>One panel is planned.</p>', '[]', 1, 2, 'card-fm-panels');`);
+    VALUES ('card-gm-panels', 1, 'card', 'The panels plan', '<p>One panel is planned.</p>', '[]', 1, 2, 'card-gm-panels');`);
   older.close();
   const upgraded = openDatabase(dir);
   try {
     const store = new CardStore(upgraded);
-    const card = store.get("card-fm-panels");
+    const card = store.get("card-gm-panels");
     if (!card) throw new Error("The upgraded card is missing");
     const [revision] = store.history(card.id);
     expect(revision?.body).toBe("<p>One panel is planned.</p>");

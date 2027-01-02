@@ -1,11 +1,11 @@
 /**
- * A kept write passed by a yes that still stands (INF-6987's approved plan,
+ * A kept write passed by a yes that still stands (an approved plan,
  * piece A1; docs/forge.md, "A write that asks"): a write an answer or
  * side-effect task keeps on its own project, or any write through the
- * github.com sign-in, goes once with no card on a yes of the captain's the
- * crewmate names as its allowance. An unsafe data reader's write and a
+ * github.com sign-in, goes once with no card on a yes of the person's the
+ * helper names as its allowance. An unsafe data reader's write and a
  * write to another project through the project's own API stay kept for the
- * click whatever yes they name (the captain's pick: reader route A).
+ * click whatever yes they name (the person's pick: reader route A).
  */
 import type { ForgeWriteAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it } from "vitest";
@@ -19,7 +19,7 @@ afterEach(async () => {
 
 const METER = { id: "repo-1", name: "meter", path: "/projects/meter" };
 
-/** The example direction INF-6987's approved plan gives for an intake round's send tasks. */
+/** The example direction an approved plan gives for an intake round's send tasks. */
 const INTAKE_RULE =
   "Outside intake send tasks may post replies and approve runs that plainly follow docs/outside-intake.md, and nothing else; anything odd or ambiguous waits for my click.";
 
@@ -29,7 +29,7 @@ const REPLY = {
   body: '{"body":"Thanks for the report. We can reproduce the slow cold start, and a fix is in progress."}',
 };
 
-/** The sentence every kept-write answer ends with, as the crewmate reads it. */
+/** The sentence every kept-write answer ends with, as the helper reads it. */
 const KEPT_WRITE_WAY =
   "Soft hold kept-write: it passes when the user clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's helpers are served, heard from the user, by its d: id, a card on the task's Already allowed list, or standing for the user's standing override.";
 
@@ -128,7 +128,7 @@ describe("a kept write passed by a yes that still stands", () => {
     expect(sent()).toHaveLength(1);
   });
 
-  it("refuses a direction that was not heard from the captain, or was retired, keeping and sending nothing", async () => {
+  it("refuses a direction that was not heard from the person, or was retired, keeping and sending nothing", async () => {
     const { knowledge, writeAs, asks, sent } = await gateway();
     knowledge.directions.change({
       op: "add",
@@ -162,7 +162,7 @@ describe("a kept write passed by a yes that still stands", () => {
     expect(sent()).toEqual([]);
   });
 
-  it("sends on the captain's standing override while one stands, and refuses standing when none does", async () => {
+  it("sends on the person's standing override while one stands, and refuses standing when none does", async () => {
     const { writeAs, tasks, sent } = await gateway();
     const tell = writeAs("task-side-effect");
     expect((await tell.run({ ...REPLY, allowance: "standing" })).text).toContain(
@@ -183,10 +183,10 @@ describe("a kept write passed by a yes that still stands", () => {
     expect(sent()).toEqual(["POST /repos/octo/meter/issues/1/comments"]);
   });
 
-  it("sends a write through the github.com sign-in on an Already allowed card, and refuses the card once the captain takes it back", async () => {
+  it("sends a write through the github.com sign-in on an Already allowed card, and refuses the card once the person takes it back", async () => {
     const { writeAs, tasks, sent } = await gateway();
     seedDelivery(tasks, "task-4", {
-      captainAllowances: [
+      personAllowances: [
         {
           words: 'Post it, on the card "Post the reply on the meter issue?"',
           covers: "Posting the drafted reply on octo/meter issue #1",
@@ -207,7 +207,7 @@ describe("a kept write passed by a yes that still stands", () => {
     expect(sent()).toHaveLength(1);
   });
 
-  it("keeps a write that names no yes for the captain's click, saying which yes would pass it", async () => {
+  it("keeps a write that names no yes for the person's click, saying which yes would pass it", async () => {
     const { writeAs, asks, sent } = await gateway();
     const answer = (await writeAs("task-side-effect").run(REPLY)).text;
     expect(answer).toContain(
@@ -217,7 +217,7 @@ describe("a kept write passed by a yes that still stands", () => {
     expect(asks("task-side-effect")).toEqual([
       expect.not.objectContaining({ yes: expect.anything() }),
     ]);
-    // A standing yes rides only a write on the task's own repository (INF-7733).
+    // A standing yes rides only a write on the task's own repository.
     expect(asks("task-side-effect")[0]?.own).toBe(true);
     expect(sent()).toEqual([]);
   });

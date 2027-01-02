@@ -14,7 +14,7 @@ import { IntegrationSettingsStore } from "./store";
 import { USE_ON_ROSTER_WORDS } from "./useOn";
 
 /**
- * Use on for a connection (INF-14501's approved plan, part 4; the captain's
+ * Use on for a connection (an approved plan, part 4; the person's
  * "Each account gets Use on: all projects, or ones you pick";
  * docs/integrations.md, "Use on"). Which callers a limit refuses is owned
  * by useOn.bounded.test.ts; these own how the setting is kept and shown.
@@ -114,7 +114,7 @@ describe("Use on for a connection", () => {
   });
 
   it("takes none on the inbox, whose rule belongs to no project", () => {
-    // INF-14501's approved plan, part 4: the inbox stays untouched.
+    // An approved plan, part 4: the inbox stays untouched.
     const { service } = setup();
     const inbox = service.view().integrations.find((entry) => entry.kind === "inbox");
     expect(inbox?.takesUseOn).toBeUndefined();
@@ -138,7 +138,7 @@ describe("Use on for a connection", () => {
     expect(answer.text).toBe("Release checklist: three items left.");
   });
 
-  it("names a limited connection to the first mate with its note", () => {
+  it("names a limited connection to the GM with its note", () => {
     const { service, row } = setup();
     service.configure(row("Work notes").id, { useOn: ["acme-api"] });
     const entries = service.roster();
@@ -149,8 +149,8 @@ describe("Use on for a connection", () => {
     expect(line.split(USE_ON_ROSTER_WORDS)).toHaveLength(2);
   });
 
-  it("shows the first mate a connection's projects and leaves a trail for each Use on change", () => {
-    // The first mate reads the list before it replaces it, and each applied
+  it("shows the GM a connection's projects and leaves a trail for each Use on change", () => {
+    // The GM reads the list before it replaces it, and each applied
     // catalog change leaves a feed line (docs/orchestrator-contract.md).
     const { service, row } = setup();
     const line = integrationLines["integration-settings"];
@@ -218,7 +218,7 @@ describe("Use on for a connection", () => {
   });
 
   it("names no connection a task may not reach when its name matches nothing", async () => {
-    // INF-14501's approved plan, part 4: the crew's roster leaves out accounts its project may not use.
+    // An approved plan, part 4: the studio's roster leaves out accounts its project may not use.
     const { service, row } = setup();
     service.configure(row("Work notes").id, { useOn: ["acme-api"] });
     const home = await service.forTask("t-home").call("Calendar", "read_note", { title: "Today" });
@@ -228,7 +228,7 @@ describe("Use on for a connection", () => {
     expect(acme.text).toContain("Work notes");
   });
 
-  it("starts nothing when the captain clicks an ask kept before the limit", async () => {
+  it("starts nothing when the person clicks an ask kept before the limit", async () => {
     // docs/integrations.md, "Use on": checked before any rule, yes or start of the place, on a kept ask too.
     const { root, notes } = setup();
     const started: string[] = [];
@@ -243,7 +243,7 @@ describe("Use on for a connection", () => {
         keep: () => undefined,
         take: () => ({ refused: "not kept" }),
         record: () => {},
-        keepForFirstmate: (ask) => {
+        keepForGm: (ask) => {
           kept.push(ask);
           return `integration-ask-${ask.id}`;
         },
@@ -251,7 +251,7 @@ describe("Use on for a connection", () => {
     });
     const id = service.view().integrations.find((entry) => entry.name === "Work notes")?.id ?? "";
     const input = { title: "Release checklist" };
-    await service.call({ kind: "firstmate" }, "Work notes", "read_note", input, "Sam asked");
+    await service.call({ kind: "gm" }, "Work notes", "read_note", input, "Sam asked");
     expect(kept).toHaveLength(1);
     started.length = 0;
     service.configure(id, { useOn: ["acme-api"] });

@@ -30,7 +30,7 @@ export const LEFTOVER_SEAMS: LeftoverSeams = {
 
 /**
  * Ends every program of this account still holding a file or working folder
- * in the data folder once the first mate stopped (docs/reset.md, "Before it
+ * in the data folder once the GM stopped (docs/reset.md, "Before it
  * quits"): a server a task started that outlived its close, or a terminal
  * the person opened in a task's working copy. Each gets the wait to end by itself, then
  * an end request and a kill. Left running, one holding a file would stop

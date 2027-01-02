@@ -6,7 +6,7 @@ import { seedProject } from "../workspace/seedProject";
 import { createTasksQueryTool } from "./taskTools";
 
 /**
- * INF-9156: the first mate built an outside-intake round's list of waiting
+ * The GM built an outside-intake round's list of waiting
  * tasks from a `text` search whose 15 rows came to about 36 KB; its runtime
  * kept about 9.8 KB of a tool answer, from its start and end, and the waiting
  * tasks in the cut middle were missed. A list row is now compact, and
@@ -58,7 +58,7 @@ function setup() {
   return { db, tasks, waiting, tool };
 }
 
-describe("the tasks tool's list of waiting tasks (INF-9156)", () => {
+describe("the tasks tool's list of waiting tasks", () => {
   it("lists every waiting task and nothing else with side_effect true", async () => {
     const { db, tasks, waiting, tool } = setup();
     try {

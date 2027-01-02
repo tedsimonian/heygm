@@ -25,7 +25,7 @@ function claude(line: Line): Line {
     sessionId: SESSION,
     isSidechain: false,
     userType: "external",
-    cwd: "/app/firstmate/home",
+    cwd: "/app/gm/home",
     version: "2.1.234",
     ...line,
   };
@@ -125,7 +125,7 @@ describe("the one session reader (W1 S11)", () => {
             role: "assistant",
             model: "claude-opus-5-5",
             content: [
-              { type: "tool_use", id: "toolu_1", name: "mcp__heygm__crew_status", input: {} },
+              { type: "tool_use", id: "toolu_1", name: "mcp__heygm__studio_status", input: {} },
             ],
             stop_reason: "tool_use",
           },
@@ -141,7 +141,7 @@ describe("the one session reader (W1 S11)", () => {
               {
                 type: "tool_result",
                 tool_use_id: "toolu_1",
-                content: [{ type: "text", text: "No crew right now." }],
+                content: [{ type: "text", text: "No studio right now." }],
               },
             ],
           },
@@ -190,7 +190,7 @@ describe("the one session reader (W1 S11)", () => {
         role: "assistant",
         content: [
           { type: "text", text: "Looking." },
-          { type: "toolCall", id: "toolu_1", name: "crew_status", arguments: {} },
+          { type: "toolCall", id: "toolu_1", name: "studio_status", arguments: {} },
         ],
         provider: CLAUDE_PROVIDER_ID,
         model: "claude-opus-5-5",
@@ -199,8 +199,8 @@ describe("the one session reader (W1 S11)", () => {
       {
         role: "toolResult",
         toolCallId: "toolu_1",
-        toolName: "crew_status",
-        content: [{ type: "text", text: "No crew right now." }],
+        toolName: "studio_status",
+        content: [{ type: "text", text: "No studio right now." }],
         isError: false,
       },
       {
@@ -213,9 +213,7 @@ describe("the one session reader (W1 S11)", () => {
     ]);
   });
 
-  // The HeyGM rename (step 8 of FI3-1780's plan): a conversation
-  // recorded before it names the app's tools under its old server.
-  it("reads the app's tools by their own names under the server's name before the rename too", () => {
+  it("reads the app's tools by their own names without the server's prefix", () => {
     const call = (name: string) =>
       claudeSession(
         [
@@ -237,8 +235,7 @@ describe("the one session reader (W1 S11)", () => {
       );
     const named = (path: string) =>
       JSON.stringify(readSession(path).entries).match(/"name":"([^"]+)"/)?.[1];
-    expect(named(call("mcp__firstmate__crew_status"))).toBe("crew_status");
-    expect(named(call("mcp__heygm__crew_status"))).toBe("crew_status");
+    expect(named(call("mcp__heygm__studio_status"))).toBe("studio_status");
     expect(named(call("Bash"))).toBe("Bash");
   });
 

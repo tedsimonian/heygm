@@ -15,7 +15,7 @@ import { runFromSearch, someoneAtWindow } from "./windowKeys";
 /**
  * An app open on another computer follows the version of the computer it
  * controls (docs/view.md, "Following the home's version"; docs/devices.md,
- * "Updating the app open there"). The captain asked that it update "by
+ * "Updating the app open there"). The person asked that it update "by
  * itself" to "the home's version" while nobody uses it, and that "a manual
  * update flow in the devices view" stays, which starts the update at once
  * and the restart once words typed there are no longer unsent ("start the
@@ -24,7 +24,7 @@ import { runFromSearch, someoneAtWindow } from "./windowKeys";
  * its update stood in (`HEYGM_MAC_UPDATE_STAND_IN`,
  * src/main/host/macUpdateStandIn.ts), so nothing is downloaded or replaced
  * and its install never answers, as a release quitting to start again would
- * not. The first mate's computer runs this build's version. A window here
+ * not. The GM's computer runs this build's version. A window here
  * is never in front unless a test says it came there, so otherwise only
  * words not yet sent keep the app in use.
  */
@@ -100,7 +100,7 @@ const installed = (installs: string): string[] =>
   existsSync(installs) ? readFileSync(installs, "utf8").split("\n").filter(Boolean) : [];
 
 /**
- * The app's own installer got the first mate's computer's exact version, as
+ * The app's own installer got the GM's computer's exact version, as
  * many times as the app started again on it so far.
  */
 async function installing(installs: string, version: string, times: number): Promise<void> {
@@ -118,7 +118,7 @@ async function tabTo(page: Page, target: Locator): Promise<void> {
   throw new Error("Tab never reached the control");
 }
 
-/** Words typed here and not sent, while the first mate's computer is away. */
+/** Words typed here and not sent, while the GM's computer is away. */
 async function wordsLeft(page: Page): Promise<void> {
   const input = promptInput(page);
   await input.fill("check the harbour lights");
@@ -128,13 +128,13 @@ async function wordsLeft(page: Page): Promise<void> {
 const evidence = () =>
   test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
 
-test("an app on another computer gets the first mate's computer's version by itself while nobody uses it, and Update app on its row starts it again once its words are no longer unsent", async () => {
+test("an app on another computer gets the GM's computer's version by itself while nobody uses it, and Update app on its row starts it again once its words are no longer unsent", async () => {
   test.setTimeout(300_000);
   const opened: LaunchedApp[] = [];
   const provider = await startMockProvider();
   try {
     const homeDir = scratchDir("heygm-app-follows-home-");
-    // A first mate signed in, so the words typed there can be cleared.
+    // A GM signed in, so the words typed there can be cleared.
     const homeAgain = () =>
       launchApp({
         userDataDir: homeDir,
@@ -169,7 +169,7 @@ test("an app on another computer gets the first mate's computer's version by its
     await step(row, "waiting", m.devicesAppWaiting({ version }));
     // Ready, and nothing reaches the installer while the words wait there.
     expect(installed(installs)).toEqual([version]);
-    // INF-14651's plan: the first mate's computer's update names this app as a computer that
+    // A plan: the GM's computer's update names this app as a computer that
     // follows it, at the same step, marked as the window that asked.
     await expect
       .poll(async () =>
@@ -223,7 +223,7 @@ test("an app on another computer gets the first mate's computer's version by its
   }
 });
 
-// The captain's "why would it not go through by itself? ... we need to do a durable fix so all
+// The person's "why would it not go through by itself? ... we need to do a durable fix so all
 // users and future updates will go smoothly": one download that stopped partway raised the card.
 test("an app on another computer whose download stopped tries again by itself and starts on the version with no card", async () => {
   test.setTimeout(180_000);
@@ -266,8 +266,8 @@ test("an app on another computer whose download stopped tries again by itself an
   }
 });
 
-// INF-14651's plan, the captain's pick "A row for every computer, with its version and progress":
-// "you watch each one catch up without leaving General", on the first mate's own window and on a
+// A plan, the person's pick "A row for every computer, with its version and progress":
+// "you watch each one catch up without leaving General", on the GM's own window and on a
 // window that controls it.
 test("a computer's row in General moves from getting the version to the same version while General stays open", async () => {
   test.setTimeout(300_000);
@@ -347,7 +347,7 @@ test("an app on another computer that cannot update by itself says why on its ro
     const kept = evidence();
     if (kept) await regionShot(row, join(kept, "app-cannot-row.png"));
 
-    // The first mate's computer raises the card that says it is updated there.
+    // The GM's computer raises the card that says it is updated there.
     await home.page.getByRole("button", { name: "Back", exact: true }).click();
     const title = m.devicesAppCardTitle({ device: VIEW });
     await showCard(home.page, title);

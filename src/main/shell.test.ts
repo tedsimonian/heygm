@@ -5,15 +5,15 @@ import { join } from "node:path";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { claimLink } from "@core/devices/dial";
-import { FirstMates, OWN } from "@core/devices/firstMates";
+import { Gms, OWN } from "@core/devices/gms";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { lockFolder } from "@core/helper/lock";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
 import { CardNotifier } from "@core/notifications";
 import { restClock } from "@core/restClock";
 import { createClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import { PRIVATE_NETWORK_LOOK_MS } from "@core/tailscale/privateNetwork";
 import { upgradeCommandFor } from "@core/update/updateChannels";
+import { lockFolder } from "@core/workMode/lock";
 import type { Card } from "@shared/cards";
 import { HERE } from "@shared/deviceNames";
 import type { ThisMac } from "@shared/devices";
@@ -27,11 +27,11 @@ import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { claimedPort } from "../../tests/helpers/claimedPort";
 import {
   answerInOwnWords,
-  CAPTAIN,
   OWN_READS,
   ownCards,
   ownWords,
-} from "../../tests/helpers/firstMatesOwnWords";
+  PERSON,
+} from "../../tests/helpers/gmsOwnWords";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { OFFERED, otherMac, shown, stopEachTest, stops } from "../../tests/helpers/shellStandIns";
 import { writeTailscaleStandIn } from "../../tests/helpers/tailscaleStandIn";
@@ -39,35 +39,35 @@ import { viewShell as shell } from "../../tests/helpers/viewShell";
 import { namedHere } from "./view/namedHere";
 
 /**
- * What this app is, and the switch between holding Firstmate and controlling
+ * What this app is, and the switch between holding GM and controlling
  * it on another Mac (docs/view.md): the shell against a real other Mac - the
  * real connection and pairing over a stand-in core - with a stand-in for
- * this Mac's own core. The window on the first mate's own computer is
- * shell.localWindow.test.ts, the window beside a command's first mate
- * shell.beside.test.ts, and several first mates kept on one computer
- * shell.firstMates.test.ts.
+ * this Mac's own core. The window on the GM's own computer is
+ * shell.localWindow.test.ts, the window beside a command's GM
+ * shell.beside.test.ts, and several GMs kept on one computer
+ * shell.gms.test.ts.
  */
 
 stopEachTest();
 
 /**
  * What a view asked of the other Mac's settings, leaving out the one ask it
- * makes there on connect: joining its own styles and themes (INF-9312's plan,
+ * makes there on connect: joining its own styles and themes (a plan,
  * part 2), never its look.
  */
 const settingsAsks = (asked: readonly string[]) =>
   asked.filter(
-    (channel) => channel.startsWith("inf:settings:") && channel !== "inf:settings:own-list:join",
+    (channel) => channel.startsWith("gm:settings:") && channel !== "gm:settings:own-list:join",
   );
 
 describe("the app as a view of another Mac", () => {
-  it("joins with a pasted link: stops its own Firstmate and asks the other Mac instead", async () => {
+  it("joins with a pasted link: stops its own GM and asks the other Mac instead", async () => {
     const pro = await otherMac();
     const air = shell();
     await air.shell.start();
     expect(air.shell.thisMac()).toEqual({ role: "home", left: null });
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toEqual({
-      ownCore: "inf:app:healthcheck",
+    expect(await air.shell.dispatch("gm:app:healthcheck", [])).toEqual({
+      ownCore: "gm:app:healthcheck",
     });
     // The core reaches the computers that run work through the connection,
     // and keeps its own SSH connection to each it added by its address, paused in sleep.
@@ -81,21 +81,21 @@ describe("the app as a view of another Mac", () => {
     // Each device hears that this Mac goes to sleep (docs/devices.md, "Taking over").
     expect(air.own.goodbye).toHaveBeenCalledTimes(1);
     expect(air.own.ssh.resume).toHaveBeenCalledTimes(1);
-    // A shared card's owner connection opens again on wake (INF-14427's plan: input shows after the computer slept).
+    // A shared card's owner connection opens again on wake (a plan: input shows after the computer slept).
     expect(air.own.cardLinkInput.resumed).toHaveBeenCalledTimes(1);
 
-    // A size key asks its own core as the captain, as the Size picker does,
+    // A size key asks its own core as the person, as the Size picker does,
     // so the catalog leaves the step's trail.
     air.shell.size["size.larger"]();
     await air.until(() =>
-      air.own.dispatch.mock.calls.some(([channel]) => channel === "inf:settings:appearance:set"),
+      air.own.dispatch.mock.calls.some(([channel]) => channel === "gm:settings:appearance:set"),
     );
     expect(
-      air.own.dispatch.mock.calls.find(([channel]) => channel === "inf:settings:appearance:set"),
+      air.own.dispatch.mock.calls.find(([channel]) => channel === "gm:settings:appearance:set"),
     ).toEqual([
-      "inf:settings:appearance:set",
+      "gm:settings:appearance:set",
       [{ ...DEFAULT_SHELL_PREFERENCES.appearance, size: 110 }],
-      { kind: "captain" },
+      { kind: "person" },
       undefined,
     ]);
 
@@ -123,33 +123,33 @@ describe("the app as a view of another Mac", () => {
     expect(pro.pairing.list().map((device) => device.name)).toEqual(["MacBook Air"]);
 
     // What a view may ask goes to the other Mac.
-    expect(await air.shell.dispatch("inf:app:healthcheck", [])).toMatchObject({
+    expect(await air.shell.dispatch("gm:app:healthcheck", [])).toMatchObject({
       platform: "other-os",
     });
-    await expect(air.shell.dispatch("inf:voice:status", [])).resolves.toEqual({
+    await expect(air.shell.dispatch("gm:voice:status", [])).resolves.toEqual({
       modelReady: false,
       firstUse: true,
     });
-    expect(pro.asked).not.toContain("inf:voice:status");
-    // Its computers and phones are asked there (INF-1352's plan, piece 2).
-    await expect(air.shell.dispatch("inf:devices:list", [])).rejects.toThrow("malformed request");
-    expect(pro.asked).toContain("inf:devices:list");
+    expect(pro.asked).not.toContain("gm:voice:status");
+    // Its computers and phones are asked there (a plan, piece 2).
+    await expect(air.shell.dispatch("gm:devices:list", [])).rejects.toThrow("malformed request");
+    expect(pro.asked).toContain("gm:devices:list");
     // Its look starts from the other Mac's, then is its own.
-    expect((await air.shell.dispatch("inf:shell:preferences", [])).appearance).toMatchObject({
+    expect((await air.shell.dispatch("gm:shell:preferences", [])).appearance).toMatchObject({
       theme: "light",
       size: 125,
     });
-    await air.shell.dispatch("inf:settings:appearance:set", [{ theme: "dark", size: 110 }]);
+    await air.shell.dispatch("gm:settings:appearance:set", [{ theme: "dark", size: 110 }]);
     expect(air.shell.preferences.get().appearance).toEqual({ theme: "dark", size: 110 });
     expect(settingsAsks(pro.asked)).toEqual([]);
-    // INF-3660's plan, "Your panels, in every window": "the first mate would
+    // A plan, "Your panels, in every window": "the GM would
     // send each panel's built files over the window's connection, instead of
     // naming a folder", so this Mac asks there, and the panels switch it
-    // shows is the first mate's.
+    // shows is the GM's.
     pro.stage.panel = { builtFor: "9.9.9", files: [{ path: "panel.mjs", data: "ZXhwb3J0IHt9" }] };
     const notes = { source: "yours" as const, id: "notes", version: "0".repeat(16) };
     expect(await air.shell.panelFiles(notes)).toEqual(pro.stage.panel);
-    expect(pro.asked).toContain("inf:plugins:files");
+    expect(pro.asked).toContain("gm:plugins:files");
     await air.until(() => air.shell.preferences.get().panels.enabled);
     // Its keys are this Mac's own here too: a new profile's preset to start, kept in its own look.
     expect(air.shell.keymap.current().saved).toEqual(presetKeymap(NEW_PROFILE_PRESET));
@@ -160,27 +160,27 @@ describe("the app as a view of another Mac", () => {
     expect(pro.asked.filter((channel) => channel.includes("keyboard"))).toEqual([]);
 
     // A push the stage shows reaches the window; the other Mac's look never does.
-    pro.events.emit("inf:models:changed", { ok: true });
-    pro.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
-    pro.events.emit("inf:voice:progress", {
+    pro.events.emit("gm:models:changed", { ok: true });
+    pro.events.emit("gm:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    pro.events.emit("gm:voice:progress", {
       file: "model.onnx",
       fileIndex: 0,
       fileCount: 1,
       fraction: 0.5,
     });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
+    await air.until(() => air.pushes.some((push) => push.channel === "gm:models:changed"));
     // The look told here is this Mac's own; the one the other Mac just sent
     // (the catalog's size) never is, though its panels switch is followed.
     const looks = air.pushes
-      .filter((push) => push.channel === "inf:shell:preferences")
+      .filter((push) => push.channel === "gm:shell:preferences")
       .map((push) => (push.payload as ShellPreferences).appearance);
     expect(looks.at(-1)).toEqual({ theme: "dark", size: 110 });
     expect(looks.filter((look) => look.size === DEFAULT_SHELL_PREFERENCES.appearance.size)).toEqual(
       [],
     );
 
-    // INF-3660's plan: "Panels being built ... stay with a window on the first
-    // mate's computer", so this Mac hears the captain's panels and none being built.
+    // A plan: "Panels being built ... stay with a window on the
+    // GM's computer", so this Mac hears the person's panels and none being built.
     const panel: PersonalExtensionView = {
       id: "notes",
       source: "yours",
@@ -204,12 +204,12 @@ describe("the app as a view of another Mac", () => {
       commands: [],
       error: null,
     };
-    pro.events.emit("inf:plugins:personal", {
+    pro.events.emit("gm:plugins:personal", {
       extensions: [panel],
       drafts: [{ ...panel, id: "notes-being-built", running: true }],
     });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:plugins:personal"));
-    expect(air.pushes.find((push) => push.channel === "inf:plugins:personal")?.payload).toEqual({
+    await air.until(() => air.pushes.some((push) => push.channel === "gm:plugins:personal"));
+    expect(air.pushes.find((push) => push.channel === "gm:plugins:personal")?.payload).toEqual({
       extensions: [panel],
     });
 
@@ -219,7 +219,7 @@ describe("the app as a view of another Mac", () => {
     expect(settingsAsks(pro.asked)).toEqual([]);
   });
 
-  it("starts as a view after joining, with no core, and Leave brings its own Firstmate back in place", async () => {
+  it("starts as a view after joining, with no core, and Leave brings its own GM back in place", async () => {
     const pro = await otherMac();
     const dir = join(scratchDir("heygm-shell-"), "joined");
     new JoinedHome(dir).join(
@@ -233,7 +233,7 @@ describe("the app as a view of another Mac", () => {
 
     await air.shell.leave();
     expect(pro.pairing.list()).toEqual([]);
-    // This Mac's own Firstmate starts here, the first time this process runs it.
+    // This Mac's own GM starts here, the first time this process runs it.
     expect(air.startCore).toHaveBeenCalledTimes(1);
     expect(air.relaunch).not.toHaveBeenCalled();
     expect(air.restartWindows).toHaveBeenCalledTimes(1);
@@ -267,11 +267,11 @@ describe("the app as a view of another Mac", () => {
     await air.shell.start();
     expect(air.startCore).not.toHaveBeenCalled();
     // Its welcome says this computer's Tailscale standing, so the window follows its private network.
-    await air.until(() => pro.asked.includes("inf:view:tailscale"));
+    await air.until(() => pro.asked.includes("gm:view:tailscale"));
     expect(joins).not.toHaveBeenCalledWith(PRIVATE_NETWORK_LOOK_MS, expect.any(Function));
   });
 
-  it("starts the app again to bring its own Firstmate back when this process already ran it", async () => {
+  it("starts the app again to bring its own GM back when this process already ran it", async () => {
     const pro = await otherMac();
     const air = shell();
     await air.shell.start();
@@ -282,7 +282,7 @@ describe("the app as a view of another Mac", () => {
     expect(air.relaunch).toHaveBeenCalledTimes(1);
   });
 
-  // INF-3307's audit, row 10: two joins answered together each switched the
+  // An earlier task's audit, row 10: two joins answered together each switched the
   // window to a view, and the first view stayed open beside the second.
   it("joins once when two links are pasted together, and leaves no second view open", async () => {
     const pro = await otherMac();
@@ -319,11 +319,11 @@ describe("the app as a view of another Mac", () => {
     expect(air.joined.read()).toBeNull();
   });
 
-  it("steps down for a takeover it hears as its first mate starts only once it holds it: the record goes aside and the first mate stops", async () => {
+  it("steps down for a takeover it hears as its GM starts only once it holds it: the record goes aside and the GM stops", async () => {
     const pro = await otherMac();
     const grant = await claimLink(await pro.link(), { kind: "view", name: "MacBook Air" });
     const userData = scratchDir("heygm-shell-home-");
-    writeFileSync(join(userData, "firstmate.db"), "the record");
+    writeFileSync(join(userData, "gm.db"), "the record");
     const air = shell();
     (air.own.core.paths as { userData?: string }).userData = userData;
     // The copy that took over answers as the core starts, before this app holds it.
@@ -336,8 +336,8 @@ describe("the app as a view of another Mac", () => {
     await air.shell.start();
     await air.until(() => air.relaunch.mock.calls.length === 1);
     expect(air.own.dispose).toHaveBeenCalledTimes(1);
-    expect(existsSync(join(userData, "firstmate.db"))).toBe(false);
-    expect(readFileSync(join(userData, "moved-away", "took-over-1", "firstmate.db"), "utf8")).toBe(
+    expect(existsSync(join(userData, "gm.db"))).toBe(false);
+    expect(readFileSync(join(userData, "moved-away", "took-over-1", "gm.db"), "utf8")).toBe(
       "the record",
     );
     expect(air.joined.read()?.grant.deviceId).toBe(grant.deviceId);
@@ -353,21 +353,21 @@ describe("the app as a view of another Mac", () => {
     await pro.quit();
     await air.until(() => air.view().contact === "closed");
     expect(air.view().heardAt).not.toBeNull();
-    await expect(air.shell.dispatch("inf:cards:close", ["card-1"])).rejects.toThrow("out of reach");
-    expect(pro.asked).not.toContain("inf:cards:close");
+    await expect(air.shell.dispatch("gm:cards:close", ["card-1"])).rejects.toThrow("out of reach");
+    expect(pro.asked).not.toContain("gm:cards:close");
     expect(
       air.pushes.some(
         (push) =>
-          push.channel === "inf:devices:this-mac" &&
+          push.channel === "gm:devices:this-mac" &&
           (push.payload as ThisMac).role === "view" &&
           (push.payload as { contact: string }).contact === "closed",
       ),
     ).toBe(true);
   });
 
-  // INF-1352's plan, the captain's answer one_rule=every-view: this Mac does what the first
-  // mate's own window would, whatever started it.
-  it("asks what the first mate's own window would and opens the pages it sends", async () => {
+  // A plan, the person's answer one_rule=every-view: this Mac does what the
+  // GM's own window would, whatever started it.
+  it("asks what the GM's own window would and opens the pages it sends", async () => {
     const mini = await otherMac();
     const air = shell();
     await air.shell.start();
@@ -375,41 +375,41 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
 
     // Its Settings are asked there; the stand-in core's refusal is its answer.
-    await expect(air.shell.dispatch("inf:settings:routing:get", [])).rejects.toThrow(
+    await expect(air.shell.dispatch("gm:settings:routing:get", [])).rejects.toThrow(
       "malformed request",
     );
-    expect(mini.asked).toContain("inf:settings:routing:get");
-    await air.shell.dispatch("inf:settings:appearance:set", [{ theme: "dark", size: 110 }]);
+    expect(mini.asked).toContain("gm:settings:routing:get");
+    await air.shell.dispatch("gm:settings:appearance:set", [{ theme: "dark", size: 110 }]);
     expect(air.shell.preferences.get().appearance).toEqual({ theme: "dark", size: 110 });
     await expect(
-      air.shell.dispatch("inf:devices:invite", [{ kind: "view", at: "127.0.0.1:1" }]),
+      air.shell.dispatch("gm:devices:invite", [{ kind: "view", at: "127.0.0.1:1" }]),
     ).rejects.toThrow("malformed request");
     expect(mini.asked.filter((channel) => /appearance/.test(channel))).toEqual([]);
-    expect(mini.asked).toContain("inf:devices:invite");
+    expect(mini.asked).toContain("gm:devices:invite");
 
     const page = "https://auth.openai.com/oauth/authorize?client_id=app";
-    mini.events.emit("inf:auth:notice", {
+    mini.events.emit("gm:auth:notice", {
       providerId: "openai-codex",
       kind: "auth_url",
       message: "Finish signing in with your browser.",
       url: page,
     });
-    mini.events.emit("inf:app:open-page", { url: page });
+    mini.events.emit("gm:app:open-page", { url: page });
     await air.until(() => air.opened.length === 1);
     expect(air.opened).toEqual([page]);
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:auth:notice");
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:app:open-page");
+    expect(air.pushes.map((push) => push.channel)).toContain("gm:auth:notice");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("gm:app:open-page");
 
     // One sent while this Mac was away is old news when the welcome replays it.
     air.sockets.at(-1)?.terminate();
-    mini.events.emit("inf:app:open-page", { url: `${page}&again` });
-    mini.events.emit("inf:models:changed", { ok: true });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
+    mini.events.emit("gm:app:open-page", { url: `${page}&again` });
+    mini.events.emit("gm:models:changed", { ok: true });
+    await air.until(() => air.pushes.some((push) => push.channel === "gm:models:changed"));
     expect(air.opened).toEqual([page]);
   });
 
-  // INF-3486: a sentence the first mate's computer writes of itself as this computer names
-  // that computer on one that controls it, and the captain's own words stay as they are.
+  // A sentence the GM's computer writes of itself as this computer names
+  // that computer on one that controls it, and the person's own words stay as they are.
   it("names that Mac where its own refusals and feed lines say this computer", async () => {
     const mini = await otherMac();
     const air = shell();
@@ -418,40 +418,40 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
     const named = ownWords("MacBook Pro");
 
-    expect(await air.shell.dispatch("inf:feed:recent", [])).toEqual([
+    expect(await air.shell.dispatch("gm:feed:recent", [])).toEqual([
       { kind: "info", text: named.note, at: 1, taskKey: "HAR-1", event: "note", saidHere: true },
-      { ...CAPTAIN, at: 2 },
+      { ...PERSON, at: 2 },
     ]);
-    expect(await air.shell.dispatch("inf:cards:open-page", ["page-card"])).toEqual({
+    expect(await air.shell.dispatch("gm:cards:open-page", ["page-card"])).toEqual({
       refusal: named.openPage,
     });
-    expect(await air.shell.dispatch("inf:browser:reopen", ["sign-up"])).toEqual({
+    expect(await air.shell.dispatch("gm:browser:reopen", ["sign-up"])).toEqual({
       ok: false,
       text: named.reopen,
     });
-    const refused = await air.shell.dispatch("inf:browser:stop", ["sign-up"]).catch((e) => e);
+    const refused = await air.shell.dispatch("gm:browser:stop", ["sign-up"]).catch((e) => e);
     expect(refused).toBeInstanceOf(Error);
     expect(refused.message).toContain(named.stop);
     expect(refused.message).not.toContain(HERE.This);
 
-    // INF-3676: a task's record and the cards it wrote itself, read or pushed, are named too
-    // (`namedHere.test.ts` owns what each names); a crewmate's card stays as it was.
+    // A task's record and the cards it wrote itself, read or pushed, are named too
+    // (`namedHere.test.ts` owns what each names); a helper's card stays as it was.
     mini.show(ownCards());
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:cards"));
+    await air.until(() => air.pushes.some((push) => push.channel === "gm:cards"));
     for (const [channel, args] of OWN_READS) {
       const answer = await air.shell.dispatch(channel, [...args]);
       expect(answer).toEqual(namedHere(channel, answerInOwnWords(channel), () => "MacBook Pro"));
       expect(answer).not.toEqual(answerInOwnWords(channel));
     }
-    expect(air.pushes.find((push) => push.channel === "inf:cards")?.payload).toEqual(
-      namedHere("inf:cards:list", ownCards(), () => "MacBook Pro"),
+    expect(air.pushes.find((push) => push.channel === "gm:cards")?.payload).toEqual(
+      namedHere("gm:cards:list", ownCards(), () => "MacBook Pro"),
     );
   });
 
-  // The captain's answer on the review of one rule for every view: a home too old to list the
+  // The person's answer on the review of one rule for every view: a home too old to list the
   // change is told apart, so the window can say it needs an update instead of asking.
-  it("knows when the first mate there is too old to answer what every view asks", async () => {
-    // Major 16 folded these names in, so the older first mates here are on major 15.
+  it("knows when the GM there is too old to answer what every view asks", async () => {
+    // Major 16 folded these names in, so the older GMs here are on major 15.
     const older = await otherMac({ protocolVersion: "15.0.0", changes: [] });
     const air = shell();
     await air.shell.start();
@@ -465,7 +465,7 @@ describe("the app as a view of another Mac", () => {
       devicesNeedUpdateThere: true,
     });
 
-    // One that answers every view's settings but not yet its devices (INF-1352's plan, piece 2).
+    // One that answers every view's settings but not yet its devices (a plan, piece 2).
     const before = await otherMac({ protocolVersion: "15.0.0", changes: ["every-view-asks"] });
     const mini = shell();
     await mini.shell.start();
@@ -474,9 +474,9 @@ describe("the app as a view of another Mac", () => {
     await mini.until(() => mini.shell.thisMac().role === "view");
     expect(mini.shell.thisMac()).toMatchObject({ role: "view", devicesNeedUpdateThere: true });
     expect(mini.shell.thisMac()).not.toHaveProperty("needsUpdateThere");
-    // A first mate that sends no panel's files yet leaves the captain's
-    // panels off here, as before (INF-3660's plan, "Your panels, in every window").
-    await mini.until(() => before.asked.includes("inf:cards:list"));
+    // A GM that sends no panel's files yet leaves the person's
+    // panels off here, as before (a plan, "Your panels, in every window").
+    await mini.until(() => before.asked.includes("gm:cards:list"));
     expect(mini.shell.preferences.get().panels.enabled).toBe(false);
 
     const current = await otherMac();
@@ -489,7 +489,7 @@ describe("the app as a view of another Mac", () => {
     expect(pro.shell.thisMac()).not.toHaveProperty("returnsNeedUpdateThere");
   });
 
-  // INF-3454's plan, the captain's answer direction=catch-here: a sign-in page whose browser
+  // A plan, the person's answer direction=catch-here: a sign-in page whose browser
   // comes back to the other computer's loopback address is caught here at its port and
   // handed back; when the port is taken here, the window asks for the address instead.
   it("catches a sign-in's return at its port here and hands it to the other computer, once", async () => {
@@ -501,10 +501,10 @@ describe("the app as a view of another Mac", () => {
 
     const port = await claimedPort();
     const page = "https://accounts.google.com/o/oauth2/v2/auth?client_id=app";
-    pro.events.emit("inf:app:sign-in-page", { url: page, id: "return-1", port });
+    pro.events.emit("gm:app:sign-in-page", { url: page, id: "return-1", port });
     await air.until(() => air.opened.includes(page));
     expect(air.view().signInReturn).toEqual({ id: "return-1", caught: true });
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:app:sign-in-page");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("gm:app:sign-in-page");
 
     const back = await fetch(`http://127.0.0.1:${port}/?state=s1&code=4%2F0Aan&scope=gmail`);
     expect(back.status).toBe(200);
@@ -515,7 +515,7 @@ describe("the app as a view of another Mac", () => {
     await expect(fetch(`http://127.0.0.1:${port}/?state=s1&code=again`)).rejects.toThrow();
     expect(pro.returns).toHaveLength(1);
 
-    pro.events.emit("inf:app:sign-in-ended", { id: "return-1" });
+    pro.events.emit("gm:app:sign-in-ended", { id: "return-1" });
     await air.until(() => air.view().signInReturn === undefined);
   });
 
@@ -531,18 +531,18 @@ describe("the app as a view of another Mac", () => {
     await new Promise<void>((resolve) => holder.listen(port, "127.0.0.1", resolve));
     stops.push(() => new Promise<void>((resolve) => holder.close(() => resolve())));
     const page = "https://accounts.google.com/o/oauth2/v2/auth?client_id=app&taken";
-    pro.events.emit("inf:app:sign-in-page", { url: page, id: "return-2", port });
+    pro.events.emit("gm:app:sign-in-page", { url: page, id: "return-2", port });
     await air.until(() => air.opened.includes(page));
     expect(air.view().signInReturn).toEqual({ id: "return-2", caught: false });
     expect(await (await fetch(`http://127.0.0.1:${port}/`)).text()).toBe("someone else");
     expect(pro.returns).toEqual([]);
 
-    pro.events.emit("inf:app:sign-in-ended", { id: "return-2" });
+    pro.events.emit("gm:app:sign-in-ended", { id: "return-2" });
     await air.until(() => air.view().signInReturn === undefined);
   });
 
-  // INF-1352's plan, piece 3: any view watches a task's browser as pictures over the
-  // connection, and a view of an older first mate says to update it instead.
+  // A plan, piece 3: any view watches a task's browser as pictures over the
+  // connection, and a view of an older GM says to update it instead.
   it("shows a task's browser from the other Mac in each window that watches it, and watches again after a drop", async () => {
     const mini = await otherMac();
     const air = shell();
@@ -565,13 +565,13 @@ describe("the app as a view of another Mac", () => {
     };
     const first = window();
     const second = window();
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], first)).toEqual({
+    expect(await air.shell.dispatch("gm:browser:watch", ["t1"], first)).toEqual({
       watching: true,
     });
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], second)).toEqual({
+    expect(await air.shell.dispatch("gm:browser:watch", ["t1"], second)).toEqual({
       watching: true,
     });
-    expect(mini.asked.filter((channel) => channel === "inf:browser:watch")).toHaveLength(1);
+    expect(mini.asked.filter((channel) => channel === "gm:browser:watch")).toHaveLength(1);
     expect(mini.pages.watchers("t1")).toBe(1);
     mini.pages.paint("t1", "page-1");
     await air.until(() => first.seen.length === 1 && second.seen.length === 1);
@@ -579,8 +579,8 @@ describe("the app as a view of another Mac", () => {
 
     // Only a window that watches gives the page its room.
     const room = { width: 1200, height: 760 };
-    await air.shell.dispatch("inf:browser:size", ["t2", room], first);
-    await air.shell.dispatch("inf:browser:size", ["t1", room], first);
+    await air.shell.dispatch("gm:browser:size", ["t2", room], first);
+    await air.shell.dispatch("gm:browser:size", ["t1", room], first);
     await air.until(() => mini.pages.rooms.length === 1);
     expect(mini.pages.rooms).toEqual([{ taskId: "t1", size: room }]);
 
@@ -597,11 +597,11 @@ describe("the app as a view of another Mac", () => {
     mini.pages.paint("t1", "page-3");
     await air.until(() => second.seen.length === 3);
     expect(first.seen).toEqual(["t1:page-1", "t1:page-2"]);
-    await air.shell.dispatch("inf:browser:unwatch", ["t1"], second);
+    await air.shell.dispatch("gm:browser:unwatch", ["t1"], second);
     await air.until(() => mini.pages.watchers("t1") === 0);
   });
 
-  it("says to update an older first mate before it shows its task's browser here", async () => {
+  it("says to update an older GM before it shows its task's browser here", async () => {
     const older = await otherMac({ protocolVersion: "15.0.0", changes: [] });
     const air = shell();
     await air.shell.start();
@@ -609,10 +609,10 @@ describe("the app as a view of another Mac", () => {
     await air.until(() => air.view().contact === "in-reach");
     expect(air.shell.thisMac()).toMatchObject({ role: "view", browserNeedsUpdateThere: true });
     const viewer: BrowserViewer = { show: () => {}, onGone: () => {} };
-    expect(await air.shell.dispatch("inf:browser:watch", ["t1"], viewer)).toEqual({
+    expect(await air.shell.dispatch("gm:browser:watch", ["t1"], viewer)).toEqual({
       watching: false,
     });
-    expect(older.asked).not.toContain("inf:browser:watch");
+    expect(older.asked).not.toContain("gm:browser:watch");
   });
 
   // The other computer's look and voice are its own: they never reach this window.
@@ -622,31 +622,31 @@ describe("the app as a view of another Mac", () => {
     await air.shell.start();
     await air.shell.join(await pro.link());
     await air.until(() => air.view().contact === "in-reach");
-    pro.events.emit("inf:auth:notice", {
+    pro.events.emit("gm:auth:notice", {
       providerId: "openai-codex",
       kind: "info",
       message: "Signing in.",
     });
-    pro.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
-    pro.events.emit("inf:voice:progress", {
+    pro.events.emit("gm:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    pro.events.emit("gm:voice:progress", {
       file: "model.onnx",
       fileIndex: 0,
       fileCount: 1,
       fraction: 0.5,
     });
-    // Its computers and phones, which its Devices follows (INF-1352's plan, piece 2).
-    pro.events.emit("inf:devices", []);
-    pro.events.emit("inf:models:changed", { ok: true });
-    await air.until(() => air.pushes.some((push) => push.channel === "inf:models:changed"));
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:auth:notice");
-    expect(air.pushes.map((push) => push.channel)).toContain("inf:devices");
-    expect(air.pushes.map((push) => push.channel)).not.toContain("inf:voice:progress");
+    // Its computers and phones, which its Devices follows (a plan, piece 2).
+    pro.events.emit("gm:devices", []);
+    pro.events.emit("gm:models:changed", { ok: true });
+    await air.until(() => air.pushes.some((push) => push.channel === "gm:models:changed"));
+    expect(air.pushes.map((push) => push.channel)).toContain("gm:auth:notice");
+    expect(air.pushes.map((push) => push.channel)).toContain("gm:devices");
+    expect(air.pushes.map((push) => push.channel)).not.toContain("gm:voice:progress");
     // This view's look started from the other Mac's saved one (light), so a
     // push in the catalog's theme would be the look the other Mac just sent.
     expect(
       air.pushes.filter(
         (push) =>
-          push.channel === "inf:shell:preferences" &&
+          push.channel === "gm:shell:preferences" &&
           (push.payload as ShellPreferences).appearance.theme ===
             DEFAULT_SHELL_PREFERENCES.appearance.theme,
       ),
@@ -664,8 +664,8 @@ describe("the app as a view of another Mac", () => {
     await air.shell.join(await pro.link());
     await air.until(() => air.view().contact === "in-reach" && air.view().readOnly !== null);
     expect(air.view().readOnly).toBe("newer-there");
-    // The notice is this Mac's own installed app's, as the Mac where Firstmate lives shows its own.
-    expect(await air.shell.dispatch("inf:update:status", [])).toEqual({
+    // The notice is this Mac's own installed app's, as the Mac where GM lives shows its own.
+    expect(await air.shell.dispatch("gm:update:status", [])).toEqual({
       currentVersion: "0.1.28-alpha.3",
       channel: "alpha",
       latestVersion: "0.1.30-alpha.5",
@@ -674,12 +674,12 @@ describe("the app as a view of another Mac", () => {
       upgradeCommand: upgradeCommandFor("alpha"),
       checkedAt: expect.any(Number),
     });
-    expect(await air.shell.dispatch("inf:update:open-release", [])).toEqual({ ok: true });
+    expect(await air.shell.dispatch("gm:update:open-release", [])).toEqual({ ok: true });
     expect(air.ownApp.opened).toEqual([OFFERED.releaseUrl]);
-    await expect(air.shell.dispatch("inf:cards:close", ["card-1"])).rejects.toThrow(
+    await expect(air.shell.dispatch("gm:cards:close", ["card-1"])).rejects.toThrow(
       `only reads from a home on ${newerVersion}`,
     );
-    expect(pro.asked.filter((channel) => channel.startsWith("inf:update:"))).toEqual([]);
+    expect(pro.asked.filter((channel) => channel.startsWith("gm:update:"))).toEqual([]);
   });
 
   it("says why a pasted link did not join, and stays as it was", async () => {
@@ -703,13 +703,13 @@ describe("the app as a view of another Mac", () => {
 });
 
 /**
- * A Mac that both controls Firstmate on another and runs its work (docs/view.md, "A Mac that
+ * A Mac that both controls GM on another and runs its work (docs/view.md, "A Mac that
  * runs work"): one device on that Mac's list, whose window and work keep the same grant.
  */
-// A run asked to stop while its first mate is still starting (docs/run.md, "Quit and Stop") quits
+// A run asked to stop while its GM is still starting (docs/run.md, "Quit and Stop") quits
 // cleanly: its core and connection stop as a quit stops them, never left running as the app ends.
-describe("a quit while this computer's own first mate starts", () => {
-  it("stops that first mate once it started, before the quit goes on", async () => {
+describe("a quit while this computer's own GM starts", () => {
+  it("stops that GM once it started, before the quit goes on", async () => {
     const mini = shell(undefined, undefined, { headless: true });
     let started: () => void = () => {};
     const held = new Promise<void>((resolve) => {
@@ -763,7 +763,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect({ ...air.joined.read()?.grant, also: undefined }).toEqual(work);
   });
 
-  // The captain's ask (INF-4835): "Set it up again by itself, and say why when it still cannot".
+  // The person's ask: "Set it up again by itself, and say why when it still cannot".
   it("says why its work could not be set up, tells its home, and sets it up again on the home's Fix it", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
@@ -831,10 +831,10 @@ describe("a Mac that controls another and runs its work", () => {
     expect(await air.shell.join(await pro.link("mac"))).toEqual({ ok: true });
     await air.until(() => air.view().contact === "in-reach");
     await air.until(() => air.view().workSetup?.reason === "background-off");
-    expect(pro.asked).not.toContain("inf:devices:work-setup");
+    expect(pro.asked).not.toContain("gm:devices:work-setup");
   });
 
-  // INF-5468's plan, piece 2: a home from before the newer-work reason hears what it can read.
+  // A plan, piece 2: a home from before the newer-work reason hears what it can read.
   it("names work a newer HeyGM saved, and tells a home from before that reason only that its work is not reached", async () => {
     const pro = await otherMac(
       { changes: CONTRACT_CHANGES.names.filter((name) => name !== "work-setup-newer-work") },
@@ -881,7 +881,7 @@ describe("a Mac that controls another and runs its work", () => {
       .toEqual({ view: grant.deviceId, report: { state: "running" } });
   });
 
-  // The captain's pick on the review (INF-4850): "Wait for the first connection, then set the work up".
+  // The person's pick on the review: "Wait for the first connection, then set the work up".
   it("sets nothing up again at launch for a Mac its home removed while its app was closed", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
@@ -915,7 +915,7 @@ describe("a Mac that controls another and runs its work", () => {
     const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     const mini = shell(joinedDir, { dataDir });
     await mini.shell.start();
-    // It opens straight as the home's view: no first mate of its own starts here.
+    // It opens straight as the home's view: no GM of its own starts here.
     expect(mini.startCore).not.toHaveBeenCalled();
     expect(mini.shell.thisMac().role).toBe("view");
     await mini.until(() => mini.view().contact === "in-reach");
@@ -923,7 +923,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect({ ...mini.joined.read()?.grant, also: undefined }).toEqual(grant);
 
     await mini.shell.leave();
-    // Its work keeps the grant until it hears it was removed; Firstmate
+    // Its work keeps the grant until it hears it was removed; GM
     // opened here again is this Mac's own.
     expect(new JoinedHome(dataDir).read()?.grant.deviceId).toBe(grant.deviceId);
     const again = shell(joinedDir, { dataDir });
@@ -932,7 +932,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(again.shell.thisMac()).toMatchObject({ role: "home", left: { reason: "left" } });
   });
 
-  // INF-4835's plan, piece 3: "Removing an entry never returns a window to its first screen while
+  // A plan, piece 3: "Removing an entry never returns a window to its first screen while
   // that Mac's work still runs for the same main Mac under another entry."
   it("carries on as the entry its work keeps when the other Mac removes the one it held, and says so", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
@@ -963,7 +963,7 @@ describe("a Mac that controls another and runs its work", () => {
       show: (frame) => seen.push(`${frame.taskId}:${frame.data}`),
       onGone: () => {},
     };
-    await air.shell.dispatch("inf:browser:watch", ["t1"], viewer);
+    await air.shell.dispatch("gm:browser:watch", ["t1"], viewer);
     await air.until(() => pro.pages.watchers("t1") === 1);
 
     pro.pairing.remove(held.deviceId);
@@ -989,7 +989,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(air.shell.thisMac()).toMatchObject({ left: { reason: "removed" } });
   });
 
-  // INF-4931's plan, step 1: "while the gate is up and nothing has been done here, an address add
+  // A plan, step 1: "while the gate is up and nothing has been done here, an address add
   // from another home turns the window into a view without a relaunch".
   it("follows along when its home adds it by its address while its first launch is still up", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
@@ -997,14 +997,14 @@ describe("a Mac that controls another and runs its work", () => {
     const mini = shell(undefined, { dataDir });
     const firstRun = { gateOpen: true, firstTurnAt: null, untouched: true };
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run" ? firstRun : { ownCore: channel }) as never);
+      channel === "gm:app:first-run" ? firstRun : { ownCore: channel }) as never);
     await mini.shell.start();
     expect(mini.shell.thisMac().role).toBe("home");
     const asked = () =>
-      mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run").length;
+      mini.own.dispatch.mock.calls.filter(([channel]) => channel === "gm:app:first-run").length;
     const before = asked();
     // Nothing has been added yet: it stays this computer's own first launch, and a poll with no
-    // grant waiting asks its first mate nothing.
+    // grant waiting asks its GM nothing.
     expect(await mini.shell.followAdded()).toBe(false);
     expect(asked()).toBe(before);
     expect(mini.own.dispose).not.toHaveBeenCalled();
@@ -1020,7 +1020,7 @@ describe("a Mac that controls another and runs its work", () => {
     await mini.until(() => mini.shell.thisMac().role === "view");
     await mini.until(() => mini.view().contact === "in-reach");
     expect(mini.view()).toMatchObject({ name: "MacBook Pro", runsWork: true });
-    // The empty first mate beside it stops, and the window starts over with no relaunch.
+    // The empty GM beside it stops, and the window starts over with no relaunch.
     expect(mini.own.dispose).toHaveBeenCalledTimes(1);
     expect(mini.restartWindows).toHaveBeenCalled();
     expect(mini.relaunch).not.toHaveBeenCalled();
@@ -1039,7 +1039,7 @@ describe("a Mac that controls another and runs its work", () => {
     // The person saved a sign-in or a project here, though the first launch is still up: its core
     // answers the gate open with no turn yet, and without `untouched`.
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "gm:app:first-run"
         ? { gateOpen: true, firstTurnAt: null }
         : { ownCore: channel }) as never);
     await mini.shell.start();
@@ -1059,7 +1059,7 @@ describe("a Mac that controls another and runs its work", () => {
       outside: false,
     });
 
-    // The review of INF-5409: reopened with that grant still waiting, it stays its own first mate,
+    // The review of an earlier task: reopened with that grant still waiting, it stays its own GM,
     // and a poll asks nothing more of it.
     await mini.shell.dispose();
     const again = shell(joinedDir, { dataDir });
@@ -1068,14 +1068,14 @@ describe("a Mac that controls another and runs its work", () => {
     expect(again.startCore).toHaveBeenCalledTimes(1);
     expect(await again.shell.followAdded()).toBe(false);
     expect(
-      again.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+      again.own.dispatch.mock.calls.filter(([channel]) => channel === "gm:app:first-run"),
     ).toEqual([]);
   });
 
-  // The captain's choice on INF-4930: a grant that arrived while the window was closed opens it as
+  // The person's choice on an earlier task: a grant that arrived while the window was closed opens it as
   // that home's view, as it always has, whatever was done here; only a window that kept its own
-  // first mate beside that grant while it was open stays itself.
-  it("opens over a grant that waited while it was closed unless it kept its own first mate beside it", async () => {
+  // GM beside that grant while it was open stays itself.
+  it("opens over a grant that waited while it was closed unless it kept its own GM beside it", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     for (const note of ["none", "broken", "kept"] as const) {
       const dataDir = workDir();
@@ -1101,17 +1101,17 @@ describe("a Mac that controls another and runs its work", () => {
         expect(mini.joined.read()?.grant.deviceId).toBe(grant.deviceId);
         expect(mini.startCore).not.toHaveBeenCalled();
       }
-      // It never asks a first mate whether anything was done here at its start.
+      // It never asks a GM whether anything was done here at its start.
       expect(
-        mini.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+        mini.own.dispatch.mock.calls.filter(([channel]) => channel === "gm:app:first-run"),
       ).toEqual([]);
     }
   });
 
-  // docs/view.md, "A computer that cannot control": a window that kept its own first mate beside
-  // its work's grant still says that first mate refused its control, offers Control it from here
+  // docs/view.md, "A computer that cannot control": a window that kept its own GM beside
+  // its work's grant still says that GM refused its control, offers Control it from here
   // once it allows it again, and the button follows that grant though a launch would not.
-  it("offers Control it from here and follows the grant a window kept its own first mate beside", async () => {
+  it("offers Control it from here and follows the grant a window kept its own GM beside", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
     const grant = await claimLink(await pro.link("mac"), {
@@ -1154,14 +1154,14 @@ describe("a Mac that controls another and runs its work", () => {
     const joinedDir = join(scratchDir("heygm-shell-"), "joined");
     mkdirSync(joinedDir, { recursive: true });
     new JoinedHome(joinedDir).keepOwn(grant.deviceId);
-    const list = new FirstMates(joinedDir);
+    const list = new Gms(joinedDir);
     const workEntry = list.add(grant, Date.now());
     const other = await claimLink(await pro.link(), { kind: "view", name: "Mac mini" });
     const otherEntry = list.add(other, Date.now());
     expect(list.show(OWN, Date.now())).toBe(true);
     const mini = shell(joinedDir, { dataDir });
     await mini.shell.start();
-    const row = (id: string) => mini.shell.firstMatesView().rows.find((each) => each.id === id);
+    const row = (id: string) => mini.shell.gmsView().rows.find((each) => each.id === id);
     await mini.until(() => row(otherEntry)?.reach === "answers");
 
     work.ownAbilities({ control: false, work: true });
@@ -1169,7 +1169,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(row(otherEntry)).toMatchObject({ reach: "answers", runsWork: false });
   });
 
-  // The review of INF-5409: a command with no window never opens a grant waiting in the work
+  // The review of an earlier task: a command with no window never opens a grant waiting in the work
   // folder, which the window beside it opens by following along, so the two never both take it and
   // the command never ends as a view for its service manager to start again.
   it("leaves a grant waiting to the window when it runs with no window", async () => {
@@ -1183,7 +1183,7 @@ describe("a Mac that controls another and runs its work", () => {
     new JoinedHome(dataDir).join(grant, Date.now());
     const run = shell(undefined, { dataDir }, { headless: true });
     run.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "gm:app:first-run"
         ? { gateOpen: true, firstTurnAt: null, untouched: true }
         : { ownCore: channel }) as never);
     await run.shell.start();
@@ -1192,13 +1192,13 @@ describe("a Mac that controls another and runs its work", () => {
     expect(run.joined.read()).toBeNull();
     expect(run.own.dispose).not.toHaveBeenCalled();
     expect(
-      run.own.dispatch.mock.calls.filter(([channel]) => channel === "inf:app:first-run"),
+      run.own.dispatch.mock.calls.filter(([channel]) => channel === "gm:app:first-run"),
     ).toEqual([]);
   });
 
-  // The review of INF-5409: the grant is kept before the switch, so a first mate whose connection
+  // The review of an earlier task: the grant is kept before the switch, so a GM whose connection
   // does not close cleanly still stops, and the window starts as that home's view.
-  it("opens as the home's view when its own first mate does not stop cleanly", async () => {
+  it("opens as the home's view when its own GM does not stop cleanly", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
     const grant = await claimLink(await pro.link("mac"), {
@@ -1208,7 +1208,7 @@ describe("a Mac that controls another and runs its work", () => {
     });
     const mini = shell(undefined, { dataDir });
     mini.own.dispatch.mockImplementation((async (channel: string) =>
-      channel === "inf:app:first-run"
+      channel === "gm:app:first-run"
         ? { gateOpen: true, firstTurnAt: null, untouched: true }
         : { ownCore: channel }) as never);
     await mini.shell.start();
@@ -1223,7 +1223,7 @@ describe("a Mac that controls another and runs its work", () => {
     expect(mini.own.dispose).toHaveBeenCalledTimes(1);
   });
 
-  it("stays its own Firstmate when the work here only runs work", async () => {
+  it("stays its own GM when the work here only runs work", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
     const dataDir = workDir();
     // Another user on that Mac, or a Mac added before a Mac could do both.
@@ -1252,16 +1252,16 @@ describe("notifications on a view of another Mac", () => {
     await air.shell.start();
     await air.shell.join(await pro.link());
     await air.until(() => air.view().contact === "in-reach");
-    await air.until(() => pro.asked.includes("inf:cards:list"));
+    await air.until(() => pro.asked.includes("gm:cards:list"));
     // Asked after that read on the same connection, so answered after it too.
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.shell.dispatch("gm:app:healthcheck", []);
     return air;
   }
   const heard = (air: ReturnType<typeof shell>, id: string) =>
     air.until(() =>
       air.pushes.some(
         (push) =>
-          push.channel === "inf:cards" && (push.payload as Card[]).some((card) => card.id === id),
+          push.channel === "gm:cards" && (push.payload as Card[]).some((card) => card.id === id),
       ),
     );
 
@@ -1279,7 +1279,7 @@ describe("notifications on a view of another Mac", () => {
     });
     home.observe(pro.stage.cards);
     // What this Mac posts, beside what its click does first (`opening`), which only a computer
-    // keeping several first mates acts on (docs/view.md, "Several first mates").
+    // keeping several GMs acts on (docs/view.md, "Several GMs").
     const posted = () =>
       air.notified.map((notification) => {
         const { opening: _, ...shown } = notification as typeof notification & {
@@ -1293,7 +1293,7 @@ describe("notifications on a view of another Mac", () => {
       body: "<p>Mock the clock, or await the queue.</p><p>The second is smaller.</p>",
       actions: [{ id: "queue", label: "Await the queue", default: true }],
     });
-    // Its card rides along, so a click opens that card (INF-4243's plan, piece 5).
+    // Its card rides along, so a click opens that card (a plan, piece 5).
     // A view reads no task record: the card's own title names it, with no project.
     const decisionText = "Two ways to fix the flaky test\nMock the clock, or await the queue.";
     pro.show([old, decision]);
@@ -1322,7 +1322,7 @@ describe("notifications on a view of another Mac", () => {
     expect(posted()).toEqual(there);
     pro.show([old, decision, { ...report, body: "<p>All green, checked again.</p>" }]);
     home.observe(pro.stage.cards);
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.shell.dispatch("gm:app:healthcheck", []);
     expect(air.notified).toHaveLength(2);
     expect(posted()).toEqual(there);
 
@@ -1342,8 +1342,7 @@ describe("notifications on a view of another Mac", () => {
     pro.stage.notifications = false;
     pro.show([shown("quiet", { title: "Turned off there" })]);
     await air.until(
-      () =>
-        pro.asked.filter((channel) => channel === "inf:settings:notifications:get").length === 1,
+      () => pro.asked.filter((channel) => channel === "gm:settings:notifications:get").length === 1,
     );
     pro.stage.notifications = true;
     pro.show([...pro.stage.cards, shown("loud", { title: "Turned on there" })]);
@@ -1363,15 +1362,15 @@ describe("notifications on a view of another Mac", () => {
     await air.until(() => air.notified.length === 1);
     expect(air.notified[0]?.body.split("\n")[0]).toBe("Born while away");
 
-    // Firstmate restarts there with a card this Mac never heard: it reads
+    // GM restarts there with a card this Mac never heard: it reads
     // everything again, and what it reads is old news, as at the other Mac.
     await pro.quit();
     await air.until(() => air.view().contact === "closed");
     pro.stage.cards = [...pro.stage.cards, shown("restored", { title: "Restored there" })];
     pro.restart();
     await air.until(() => air.view().contact === "in-reach");
-    await air.until(() => pro.asked.filter((channel) => channel === "inf:cards:list").length === 2);
-    await air.shell.dispatch("inf:app:healthcheck", []);
+    await air.until(() => pro.asked.filter((channel) => channel === "gm:cards:list").length === 2);
+    await air.shell.dispatch("gm:app:healthcheck", []);
     pro.show([...pro.stage.cards, shown("after", { title: "After the restart" })]);
     await air.until(() => air.notified.length === 2);
     expect(air.notified.map((notification) => notification.body.split("\n")[0])).toEqual([

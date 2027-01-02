@@ -4,10 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PanelDrafts, panelDrafts } from "./PanelDrafts";
 
 /**
- * The stage a crewmate's capture photographs (docs/personal-panels.md,
+ * The stage a helper's capture photographs (docs/personal-panels.md,
  * "Built apart"): each draft in the chrome a rail gives it, under its
  * draft id, inert and hidden from assistive technology so nothing of the
- * captain's reaches it. Whether it is out of sight is the stylesheet's
+ * person's reaches it. Whether it is out of sight is the stylesheet's
  * (`[data-panel-draft]` in design/styles.css), and the capture of it is
  * tests/e2e/personal-panels.spec.ts's.
  */
@@ -55,7 +55,7 @@ describe("PanelDrafts", () => {
     expect(html).toContain('<div data-panel-draft="clock" aria-hidden="true" inert="">');
     expect(html).toContain('data-side-panel="clock.draft"');
     expect(html).toContain('aria-label="Tokyo clock"');
-    // The captain, on the panel status mark: remove the "yours" label; a draft of their own names no maker.
+    // The person, on the panel status mark: remove the "yours" label; a draft of their own names no maker.
     expect(html).not.toContain("data-side-panel-attribution");
     expect(html).not.toContain("data-side-panel-running");
   });

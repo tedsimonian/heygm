@@ -1,21 +1,21 @@
 import { cardSchema } from "@shared/cards";
-import type { CaptainAction } from "@shared/requiredActions";
+import type { PersonAction } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { REQUIRED_ACTION_TERMINAL, requiredActionCard } from "../orchestrator/requiredActionCard";
 import { CONTRACT_CHANGES, changesWithout } from "./contractChanges";
 
-// INF-15578's plan, part terminal-once: the home rewrites a push's terminal
+// A plan, part terminal-once: the home rewrites a push's terminal
 // steps once per set of reads instead of once per window, and what each
 // window reads stays as it was (docs/required-actions.md, "A step that runs
 // in your terminal"): Run in Terminal only in a window in front of a computer
 // the step names, and for a window from before the change, each step as one
-// the captain confirms by hand, its command the last instruction.
+// the person confirms by hand, its command the last instruction.
 
 const COMMAND = "sudo darwin-rebuild switch --flake .#my-mac";
 
-/** A crewmate's card asking for a step on `on`, as the card store keeps one. */
+/** A helper's card asking for a step on `on`, as the card store keeps one. */
 function terminalCard(on: string[]) {
   const action = {
     id: "rebuild",
@@ -28,7 +28,7 @@ function terminalCard(on: string[]) {
     completion: { kind: "terminal" as const },
     terminal: { command: COMMAND, on },
   };
-  const step: CaptainAction = {
+  const step: PersonAction = {
     requirements: [{ source: "source-1", offer: "offer-1", action }],
     generation: 3,
     state: "ready",
@@ -60,10 +60,10 @@ describe("a terminal step pushed to windows that read it differently", () => {
     const card = terminalCard([named.deviceId]);
     const cards = (client: typeof inFront, after = 0) =>
       client
-        .push((push) => push.channel === "inf:cards" && push.seq > after)
+        .push((push) => push.channel === "gm:cards" && push.seq > after)
         .then((push) => push.payload as Pushed[]);
 
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("gm:cards", [card]);
     const [inFrontRead, elsewhereRead, beforeRead] = await Promise.all([
       cards(inFront),
       cards(elsewhere),
@@ -83,7 +83,7 @@ describe("a terminal step pushed to windows that read it differently", () => {
     // The two that read it differently miss the next push and catch up on it.
     const cursors = [elsewhere.cursor(), before.cursor()] as const;
     await Promise.all([elsewhere.close(), before.close()]);
-    at.events.emit("inf:cards", [card]);
+    at.events.emit("gm:cards", [card]);
     expect(await cards(inFront, inFront.cursor().seq)).toEqual([card]);
     const [elsewhereBack, beforeBack] = await Promise.all([
       connectClient(other, { ...current, cursor: cursors[0] }),

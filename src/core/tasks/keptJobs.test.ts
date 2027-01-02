@@ -1,8 +1,8 @@
 /**
  * The home's record of the jobs a close kept running, and which closes keep
- * them (INF-4381's approved plan, piece 1, done criteria 3 and 4, and the
- * captain's answer that a discarded task's job is removed;
- * docs/leftover-programs.md, "A job the captain asked to keep").
+ * them (an approved plan, piece 1, done criteria 3 and 4, and the
+ * person's answer that a discarded task's job is removed;
+ * docs/leftover-programs.md, "A job the person asked to keep").
  */
 
 import { statSync } from "node:fs";
@@ -36,19 +36,19 @@ describe("kept jobs", () => {
     expect(keeping).toEqual([...KEEPING_CLOSES]);
     for (const reason of ["discarded", "cancelled", "failed", "superseded"] as const)
       expect(keepsAtClose(reason)).toBe("remove");
-    // A close whose reason is unknown keeps nothing the captain did not take.
+    // A close whose reason is unknown keeps nothing the person did not take.
     expect(keepsAtClose(null)).toBe("remove");
   });
 
   it("records each kept job once, readable only by the user, by computer and folder", () => {
-    const tasksDir = join(scratchDir("heygm-kept-jobs-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-kept-jobs-"), "helpers");
     const record = keptJobsAt(tasksDir, () => 1_700_000_000_000);
     expect(record.list()).toEqual([]);
-    expect(record.record([JOB], { computer: null, task: "task-7", key: "INF-7" })).toHaveLength(1);
+    expect(record.record([JOB], { computer: null, task: "task-7", key: "HGM-7" })).toHaveLength(1);
     // The same close order answered again carries the same job.
-    expect(record.record([JOB], { computer: null, task: "task-7", key: "INF-7" })).toEqual([]);
+    expect(record.record([JOB], { computer: null, task: "task-7", key: "HGM-7" })).toEqual([]);
     // The same folder on a computer that runs work is another job.
-    record.record([JOB], { computer: "device-mini", task: "task-8", key: "INF-8" });
+    record.record([JOB], { computer: "device-mini", task: "task-8", key: "HGM-8" });
     const file = join(keptRoot(tasksDir), KEPT_JOBS_FILE);
     expect(statSync(file).mode & 0o777).toBe(0o600);
     // A restart reads the same file.
@@ -61,10 +61,10 @@ describe("kept jobs", () => {
         remove: JOB.remove,
         folder: JOB.folder,
         task: "task-7",
-        key: "INF-7",
+        key: "HGM-7",
         at: 1_700_000_000_000,
       },
-      expect.objectContaining({ computer: "device-mini", task: "task-8", key: "INF-8" }),
+      expect.objectContaining({ computer: "device-mini", task: "task-8", key: "HGM-8" }),
     ]);
   });
 
@@ -85,8 +85,8 @@ describe("kept jobs", () => {
     ).toBe(
       'Leftovers at close: stop "scratch machine" ran; job "nightly photo backup" was removed; job "hourly sync" could not be removed (exit 3).',
     );
-    expect(leftoversLine({ ...base, handedTo: "INF-9", handedKeeps: 2 })).toBe(
-      "Leftovers at close: its 2 kept jobs went to INF-9.",
+    expect(leftoversLine({ ...base, handedTo: "HGM-9", handedKeeps: 2 })).toBe(
+      "Leftovers at close: its 2 kept jobs went to HGM-9.",
     );
   });
 });

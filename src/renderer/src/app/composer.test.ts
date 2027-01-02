@@ -27,7 +27,7 @@ describe("submit visible card id", () => {
       heygm: { conversation: { send } },
     });
     useShellStore.setState({
-      cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
+      cards: [card({ id: "card-gm-1", status: "ready", title: "Quota", body: "ok" })],
       records: [{ taskId: "task-1" }],
       cardIndex: 0,
       inputText: "how is this going?",
@@ -42,19 +42,19 @@ describe("submit visible card id", () => {
       visibleCardId: undefined,
       taskId: "task-1",
     });
-    useShellStore.getState().focusCard("card-fm-1");
+    useShellStore.getState().focusCard("card-gm-1");
     useShellStore.getState().setInputText("and this?");
     useShellStore.getState().submit();
     expect(send).toHaveBeenLastCalledWith({
       text: "and this?",
       images: undefined,
-      visibleCardId: "card-fm-1",
+      visibleCardId: "card-gm-1",
       taskId: undefined,
     });
   });
 });
 
-// INF-6860, the captain's "are you aware of the project filter i set at the top of the
+// The person's "are you aware of the project filter i set at the top of the
 // desktop app?": every main-box message says the window's filter, All projects included.
 describe("the project filter on a message", () => {
   const SITE = project("project-site", "SITE", "Website");
@@ -102,7 +102,7 @@ describe("the project filter on a message", () => {
   });
 });
 
-// INF-4012 piece 2: two versions apart, the first mate there still hears this window's plain
+// Two versions apart, the GM there still hears this window's plain
 // words, without the hints about what is on screen, and nothing with pictures leaves.
 describe("a view reading only", () => {
   afterEach(() => {
@@ -121,12 +121,12 @@ describe("a view reading only", () => {
     caughtUp: 0,
   };
 
-  it("sends plain words to a first mate that hears them, and keeps a turn with pictures", () => {
+  it("sends plain words to a GM that hears them, and keeps a turn with pictures", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", { heygm: { conversation: { send } } });
     useShellStore.setState({
       thisMac: { ...reading, messagesWhileReading: true },
-      cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
+      cards: [card({ id: "card-gm-1", status: "ready", title: "Quota", body: "ok" })],
       cardIndex: 0,
       inputText: "merge the harbour fix",
       attachments: [],
@@ -143,7 +143,7 @@ describe("a view reading only", () => {
     expect(useShellStore.getState().inputText).toBe("and this one");
   });
 
-  it("sends nothing to a first mate that does not hear them", () => {
+  it("sends nothing to a GM that does not hear them", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", { heygm: { conversation: { send } } });
     useShellStore.setState({ thisMac: reading, inputText: "merge it", attachments: [] });
@@ -174,12 +174,12 @@ describe("never lose a draft", () => {
     expect(state.attachments.map((a) => a.id)).toEqual(["a"]);
   });
 
-  // INF-8051's review: the window's measure leaves out the request's envelope, so the link
+  // A review: the window's measure leaves out the request's envelope, so the link
   // can still refuse a message as too long for one frame; the box then says why.
   it("puts back a turn the link refused as too long for one frame, saying why", async () => {
     const send = vi.fn(async () =>
       Promise.reject(
-        new Error(`Error invoking remote method 'inf:converse': Error: ${FRAME_REFUSAL}`),
+        new Error(`Error invoking remote method 'gm:converse': Error: ${FRAME_REFUSAL}`),
       ),
     );
     vi.stubGlobal("window", { heygm: { conversation: { send } } });
@@ -253,7 +253,7 @@ describe("never lose a draft", () => {
     data: "A".repeat((megabytes * 1024 * 1024 * 4) / 3),
   });
 
-  it("takes nine pictures where the first mate lives, and refuses one past 25 MB together", () => {
+  it("takes nine pictures where the GM lives, and refuses one past 25 MB together", () => {
     const nine = Array.from({ length: 9 }, (_, i) => weighing(`p${i}`, 2.5));
     useShellStore.getState().attachImages(nine);
     expect(useShellStore.getState().attachments).toHaveLength(9);
@@ -290,7 +290,7 @@ describe("never lose a draft", () => {
     vi.unstubAllGlobals();
   });
 
-  // INF-8051's review: a home that takes no message in parts takes one frame, so four
+  // A review: a home that takes no message in parts takes one frame, so four
   // pictures and four long pasted files past it are kept in the box with the reason, not sent.
   it("keeps a message past one frame to an older home whole, saying why", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
@@ -626,13 +626,13 @@ describe("the main input before the first read of the gate (docs/first-launch.md
     expect(tryInput()).toEqual({ recording: true, focused: true });
   });
 
-  // INF-2494: connecting Claude on the stage, the core published the welcome
+  // Connecting Claude on the stage, the core published the welcome
   // card and then answered this read, and the window got the answer first.
   // The answer the core gave then, read from that run.
   const welcomed: View = {
     welcomedAt: 1793958008360,
     welcomeState: "consumed",
-    welcomeCardId: "card-fm-a5076263-af3c-47e4-ba7a-4d27186e1b86",
+    welcomeCardId: "card-gm-a5076263-af3c-47e4-ba7a-4d27186e1b86",
     firstTurnAt: null,
     gateOpen: false,
   };
@@ -671,7 +671,7 @@ describe("the main input before the first read of the gate (docs/first-launch.md
   });
 });
 
-// INF-6763's approved plan, part 2 (docs/composer.md "Recall and a failed
+// An approved plan, part 2 (docs/composer.md "Recall and a failed
 // send"): Up inside the take-back minute marks the draft as replacing the
 // newest message, Enter sends the replacement, Esc drops the mark and keeps
 // the words, and nothing is marked past the minute or for a failed send.

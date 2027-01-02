@@ -3,7 +3,7 @@ import type { PanelMountKind } from "@shared/personal/mounts";
 /**
  * The panels the window would not mount, each with the refusal's own words
  * (docs/personal-panels.md, "Placed on the rail"): a real error at
- * registration, such as a panel of the captain's named after one of the
+ * registration, such as a panel of the person's named after one of the
  * app's, whose id the app's own panel already holds. The one place a
  * refusal is kept, so the window's answer about its panels
  * (./panelMounts.ts) can say why one is missing instead of a console line

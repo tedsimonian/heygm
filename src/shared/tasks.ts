@@ -2,7 +2,6 @@ import { z } from "zod";
 import type { taskLifecycleOpSchema } from "./cards";
 import { checkSnapshotSchema } from "./checkSnapshot";
 import { taskCostViewSchema } from "./costLimit";
-import { CREW_STOP_OWNERS } from "./crewStopOwners";
 import { decisionCardsSchema } from "./decisionCards";
 import { recordDeliveryFactSchema } from "./deliveryFacts";
 import { computerReachSchema } from "./devices";
@@ -16,10 +15,11 @@ import { personalReadSchema } from "./personalSet";
 import { placementSnapshotSchema } from "./placement";
 import { reasoningSchema } from "./reasoning";
 import { repoDeliverySchema, repoKindSchema } from "./repos";
-import { captainActionSchema, requiredActionStatusSchema } from "./requiredActions";
+import { personActionSchema, requiredActionStatusSchema } from "./requiredActions";
 import { reviewRiskSchema, reviewVerdictSchema, rigorSchema } from "./rigor";
 import { riskAssessmentSchema } from "./risk";
 import { deliverableSchema } from "./routingPolicy";
+import { STUDIO_STOP_OWNERS } from "./studioStopOwners";
 import { projectTagViewSchema, taskTagViewSchema } from "./tags";
 import { taskBrowserFactSchema } from "./taskBrowser";
 import { taskCardHoldsShape } from "./taskFiles";
@@ -35,11 +35,11 @@ import { workPostureSchema } from "./workPosture";
  * The task protocol's wire surface (task-system design section 9, P3).
  *
  * Everything a client learns about tasks crosses in these shapes: the
- * board (`inf:tasks` push, `inf:tasks:board` invoke) is the bounded LIVE set
+ * board (`gm:tasks` push, `gm:tasks:board` invoke) is the bounded LIVE set
  * rebuilt from SQLite after every commit and pushed, coalesced, as what
- * changed (`inf:tasks:delta`) after its first push;
- * `inf:tasks:detail` is one record in full; `inf:projects:list` is the
- * project index with counts. Two FmEvents ride beside them
+ * changed (`gm:tasks:delta`) after its first push;
+ * `gm:tasks:detail` is one record in full; `gm:projects:list` is the
+ * project index with counts. Two GmEvents ride beside them
  * (`src/shared/events.ts`): `task_changed` for per-task invalidation and
  * `task_event` as the feed's source.
  *
@@ -76,24 +76,18 @@ export type TaskClosedReason = z.infer<typeof taskClosedReasonSchema>;
 export const taskLinkTypeSchema = z.enum(["blocks", "related", "discovered-from", "replaced-by"]);
 export type TaskLinkType = z.infer<typeof taskLinkTypeSchema>;
 
-export const taskEventActorSchema = z.enum([
-  "captain",
-  "firstmate",
-  "crewmate",
-  "supervisor",
-  "host",
-]);
+export const taskEventActorSchema = z.enum(["person", "gm", "helper", "supervisor", "host"]);
 export type TaskEventActor = z.infer<typeof taskEventActorSchema>;
 
 /**
- * Whether what this writer says is in the first mate's computer's own words:
- * the host's, its own steering's and the first mate's, so its this computer
- * is that computer (docs/view.md, "The first mate's own words"). The
- * captain's words, and a crewmate's, whose this computer is wherever it ran,
+ * Whether what this writer says is in the GM's computer's own words:
+ * the host's, its own steering's and the GM's, so its this computer
+ * is that computer (docs/view.md, "The GM's own words"). The
+ * person's words, and a helper's, whose this computer is wherever it ran,
  * are not.
  */
-export function speaksAsFirstMatesComputer(actor: string | null | undefined): boolean {
-  return actor === "host" || actor === "firstmate" || actor === "supervisor";
+export function speaksAsGmsComputer(actor: string | null | undefined): boolean {
+  return actor === "host" || actor === "gm" || actor === "supervisor";
 }
 
 export const taskEventKindSchema = z.enum([
@@ -138,8 +132,8 @@ export const taskDeliveryModeSchema = z.enum([...repoDeliverySchema.options, "in
 export type TaskDeliveryMode = z.infer<typeof taskDeliveryModeSchema>;
 
 /**
- * The newest watched workflow run a task started outside a pull request
- * (INF-594), as the app last read it: its state, and when the host says it
+ * The newest watched workflow run a task started outside a pull request,
+ * as the app last read it: its state, and when the host says it
  * started and finished. It outlives the run's watch, so a finished run
  * still says how long it took.
  */
@@ -155,7 +149,7 @@ export const runChecksSchema = z.object({
 export type RunChecks = z.infer<typeof runChecksSchema>;
 
 /**
- * One pull request on a task (INF-2490): its number, its page where the app
+ * One pull request on a task: its number, its page where the app
  * holds it, the checks last read for it, whether it merged, and whether its
  * merge closes the task - true only for the change the open finishing card
  * was shown for.
@@ -171,7 +165,7 @@ export type TaskPullRequest = z.infer<typeof taskPullRequestSchema>;
 
 /**
  * The earlier task whose passed review a takeover carries, at the very
- * commit that review read (INF-6536 finding 3), and whether the proof
+ * commit that review read, and whether the proof
  * accepted there came with it.
  */
 export const reviewFromSchema = z.object({
@@ -184,13 +178,13 @@ export type ReviewFrom = z.infer<typeof reviewFromSchema>;
 
 /** Delivery facts as they become known (check_pr_ci, land, merge-pr, review). */
 export const taskDeliveryViewSchema = z.object({
-  captainAction: captainActionSchema.optional(),
+  personAction: personActionSchema.optional(),
   mode: taskDeliveryModeSchema,
   /** `prUrl`, `prNumber` and `changeLabel` name the task's current pull request. */
   prUrl: z.string().optional(),
   prNumber: z.number().optional(),
   /**
-   * Every pull request on the task, in number order (INF-2490). Only the
+   * Every pull request on the task, in number order. Only the
    * record's read carries it, from the changes the record keeps; absent on
    * a task with none, and on an older home.
    */
@@ -201,10 +195,10 @@ export const taskDeliveryViewSchema = z.object({
   headSha: z.string().optional(),
   ci: z.enum(["green", "red", "pending", "no-pr", "merged"]).optional(),
   ciAt: z.number().optional(),
-  /** Reported checks; a merge offer itself expresses the crew's judgment. */
+  /** Reported checks; a merge offer itself expresses the studio's judgment. */
   checks: checkSnapshotSchema.optional(),
   /**
-   * When the host says the first check on that head started (INF-587):
+   * When the host says the first check on that head started:
    * the checks cell counts from it. Absent until a check has started.
    */
   ciStartedAt: z.number().optional(),
@@ -237,12 +231,12 @@ export const taskDeliveryViewSchema = z.object({
    * Whether a passed review covers `headSha`, the version on offer, by the
    * home's coverage rule (exact version or the same change reading). Set
    * only when the review passed and both versions are known; absent from
-   * an older home (INF-3141).
+   * an older home.
    */
   reviewCovers: z.boolean().optional(),
   /**
    * Whether that pass covers `headSha` because it read another version with
-   * the same files (INF-7520). Absent from an older home.
+   * the same files. Absent from an older home.
    */
   reviewSameFiles: z.boolean().optional(),
   reviewRisk: reviewRiskSchema.optional(),
@@ -260,12 +254,12 @@ export const taskDeliveryViewSchema = z.object({
   /** The head the last COUNTED findings round read: a round is one per head. */
   reviewRoundSha: z.string().optional(),
   reviewCapAt: z.number().optional(),
-  reviewCapOwner: z.enum(["firstmate", "captain"]).optional(),
-  /** The captain answered a Firstmate decision card on the task since the cap. */
+  reviewCapOwner: z.enum(["gm", "person"]).optional(),
+  /** The person answered a GM decision card on the task since the cap. */
   capAnsweredAt: z.number().optional(),
   /**
    * The risk assessment on the task's newest completion card: the levels and
-   * lines its crewmate declared
+   * lines its helper declared
    * (docs/card-authoring.md "The risk chart"). No overall level exists.
    */
   risk: riskAssessmentSchema.optional(),
@@ -274,9 +268,9 @@ export type TaskDeliveryView = z.infer<typeof taskDeliveryViewSchema>;
 
 /**
  * What a Tasks row's delivery keeps from a home with `board-rows-slim`
- * (INF-15578's plan, part slim-board): the facts the crew summary, the peek
+ * (a plan, part slim-board): the facts the studio summary, the peek
  * and a phone's record draw from a row before the record's own read
- * answers - the change, its checks and its review. Evidence, captain
+ * answers - the change, its checks and its review. Evidence, person
  * actions, review lines and check records stay on the record's read: on a
  * copy of a real record they were 8.4 MB of a 22.0 MB board.
  */
@@ -331,9 +325,9 @@ export const notJoined = (
 export const taskFlagsSchema = z.object({
   /** An uncleared `blocks` edge points at it. */
   blocked: z.boolean(),
-  /** A gate (quota-reset, at-time, captain) holds it. */
+  /** A gate (quota-reset, at-time, person) holds it. */
   held: z.boolean(),
-  /** An open decision card on it, a captain hold, or a dead blocker. */
+  /** An open decision card on it, a person hold, or a dead blocker. */
   needsYou: z.boolean(),
   /** Open, unblocked, unheld work: dispatches when its start policy is when-ready. */
   ready: z.boolean(),
@@ -341,7 +335,7 @@ export const taskFlagsSchema = z.object({
 export type TaskFlags = z.infer<typeof taskFlagsSchema>;
 
 /**
- * A start the captain asked for, before the crewmate begins. Published on
+ * A start the person asked for, before the helper begins. Published on
  * the board so both task surfaces leave Backlog at once. Absent once the
  * attempt is claimed, refused, or known to have failed.
  */
@@ -375,7 +369,7 @@ const taskMoveAllowanceSchema = z.discriminatedUnion("ok", [
 
 /**
  * Where a task runs when that is a computer other than this Mac
- * (docs/helper.md, "Runs on"): where it started, or where it would start
+ * (docs/work-mode.md, "Runs on"): where it started, or where it would start
  * now. `name` is that computer as the feed names it ("Mac mini", "Running
  * as Builder"), `where` as the Tasks row reads it after the project ("on
  * Mac mini", "as Builder"), both in English. `said` carries the same two as
@@ -414,7 +408,7 @@ export const taskPlaceSchema = z.object({
 export type TaskPlace = z.infer<typeof taskPlaceSchema>;
 
 /**
- * A started task's move to another computer (docs/helper.md, "Moving a
+ * A started task's move to another computer (docs/work-mode.md, "Moving a
  * started task"): where it moves from and to, by name, and where the move
  * stands - `waiting` for a safe pause, `moving` while its work crosses and
  * the new computer takes it, `retiring` while the old working copy is
@@ -484,8 +478,8 @@ export const moveOptionsSchema = z.discriminatedUnion("ok", [
 export type MoveOptions = z.infer<typeof moveOptionsSchema>;
 
 /**
- * A stop the crew declared (INF-10347's plan, part crew-stop): the task's
- * own crewmate, or the review of its change (by that review's key), moved
+ * A stop the studio declared (a plan, part studio-stop): the task's
+ * own helper, or the review of its change (by that review's key), moved
  * it to the backlog with why it stopped and what it waits until. The host
  * keeps the words as written and acts on neither: only a recorded start
  * ends the stop.
@@ -494,38 +488,38 @@ export type MoveOptions = z.infer<typeof moveOptionsSchema>;
  * schema is strict, so an older phone or window would refuse a view whose
  * stop held a field it does not know, and no view reads the owner.
  */
-export const crewStopViewSchema = z.strictObject({
-  by: z.enum(["crewmate", "review"]),
+export const studioStopViewSchema = z.strictObject({
+  by: z.enum(["helper", "review"]),
   /** The review's key, when the review stopped the change it reads. */
   review: z.string().optional(),
   why: z.string(),
   until: z.string(),
 });
-export type CrewStopView = z.infer<typeof crewStopViewSchema>;
+export type StudioStopView = z.infer<typeof studioStopViewSchema>;
 
 /**
- * What only the captain gives (INF-15889's plan, part owner-first): the one
- * reason the first mate may leave standing work to the captain.
+ * What only the person gives (a plan, part owner-first): the one
+ * reason the GM may leave standing work to the person.
  */
-export const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"] as const;
-export type CaptainGives = (typeof CAPTAIN_GIVES)[number];
+export const PERSON_GIVES = ["choice", "consent", "sign-in", "money", "device"] as const;
+export type PersonGives = (typeof PERSON_GIVES)[number];
 
-/** A captain outcome on standing work: what only the captain gives, and the card asking it. */
-export const captainPartSchema = z.strictObject({
-  gives: z.enum(CAPTAIN_GIVES),
+/** A person outcome on standing work: what only the person gives, and the card asking it. */
+export const personPartSchema = z.strictObject({
+  gives: z.enum(PERSON_GIVES),
   card: z.string(),
 });
-export type CaptainPart = z.infer<typeof captainPartSchema>;
+export type PersonPart = z.infer<typeof personPartSchema>;
 
-/** The timeline ref of a captain outcome's line (`TaskStarts.declareCaptainPart`). */
-export const CAPTAIN_PART_REF = "captain-part";
+/** The timeline ref of a person outcome's line (`TaskStarts.declarePersonPart`). */
+export const PERSON_PART_REF = "person-part";
 
 /** The stop as its saved line holds it. */
-export const crewStopSchema = crewStopViewSchema.extend({
+export const studioStopSchema = studioStopViewSchema.extend({
   /** A stop saved before owners were typed has none. */
-  owner: z.enum(CREW_STOP_OWNERS).optional(),
+  owner: z.enum(STUDIO_STOP_OWNERS).optional(),
 });
-export type CrewStop = z.infer<typeof crewStopSchema>;
+export type StudioStop = z.infer<typeof studioStopSchema>;
 
 const taskViewShape = {
   id: z.string(),
@@ -544,12 +538,12 @@ const taskViewShape = {
    */
   program: z.literal(true).optional(),
   /**
-   * The task is assigned to the first mate (`WorkShape.doer`): `handed` once
+   * The task is assigned to the GM (`WorkShape.doer`): `handed` once
    * a start or its filing handed it over (docs/task-graph.md, "A task
-   * assigned to the first mate"), `assigned` before. Absent on every other
+   * assigned to the GM"), `assigned` before. Absent on every other
    * task, and on an older home, so the board draws such a task as any other.
    */
-  firstmate: z.enum(["assigned", "handed"]).optional(),
+  gm: z.enum(["assigned", "handed"]).optional(),
   /** Where it runs, in words, when another computer runs it; absent on this Mac. */
   place: taskPlaceSchema.optional(),
   /**
@@ -560,7 +554,7 @@ const taskViewShape = {
   computerMove: computerMoveViewSchema.optional(),
   /**
    * A switch of started work to another model that waits for its
-   * crewmate's turn to end or runs now (docs/task-record.md, "Switching a
+   * helper's turn to end or runs now (docs/task-record.md, "Switching a
    * started task to another model"). Absent otherwise, and on an older home.
    */
   modelSwitch: modelSwitchViewSchema.optional(),
@@ -571,7 +565,7 @@ const taskViewShape = {
   modelSwitchable: z.literal(true).optional(),
   /**
    * A change of started work's reasoning effort that waits for its
-   * crewmate's turn to end or reopens the conversation now
+   * helper's turn to end or reopens the conversation now
    * (docs/task-record.md, "Changing a started task's effort"). Absent
    * otherwise, and on an older home.
    */
@@ -588,7 +582,7 @@ const taskViewShape = {
    * The task's goal text. A home with `board-rows-slim` sends null on every
    * row it sends as a Tasks row (the board, its pushes, search and key
    * lookups, a record's parts), which keeps the published row shape, and the
-   * whole text on the record's own read (`inf:tasks:detail`); an older home
+   * whole text on the record's own read (`gm:tasks:detail`); an older home
    * sends it on every row.
    */
   goal: z.string().nullable(),
@@ -605,13 +599,13 @@ const taskViewShape = {
   /** Keys of live (open/active) blockers; closed edges remain graph history. */
   blockedBy: z.array(z.string()),
   /**
-   * When each wait in `blockedBy` was recorded, by blocker key (INF-38): a
+   * When each wait in `blockedBy` was recorded, by blocker key: a
    * key with no known time is absent, and so is the whole field on an older
-   * home. A recorded wait's time, never when the crewmate stopped working.
+   * home. A recorded wait's time, never when the helper stopped working.
    */
   blockedSince: z.record(z.string(), z.number()).optional(),
   /**
-   * Where a started task's wait on other work stops (INF-5578 finding 4):
+   * Where a started task's wait on other work stops:
    * the one task it waits on (`on`) - a lone wait in `blockedBy`, or the
    * change a review waits for - and, following each task's own lone wait,
    * the last task in that line (`end`, absent when it is `on` itself), with
@@ -633,7 +627,7 @@ const taskViewShape = {
    * order they closed, oldest first. `closedIds` is absent on an older home.
    * `tree` counts every task under it at any depth the same way, on a board
    * row one of whose parts has parts of its own (the Tasks panel's count and
-   * bar, INF-13436's plan, the captain's choice "Count and bar read the
+   * bar, a plan, the person's choice "Count and bar read the
    * whole tree"); absent on every other row, and from an older home.
    */
   children: z.object({
@@ -646,7 +640,7 @@ const taskViewShape = {
   }),
   /**
    * The most pressing status among its open parts, on a backlog parent that
-   * runs no program and nothing blocks (INF-6805's plan, piece 2): its parts
+   * runs no program and nothing blocks (a plan, piece 2): its parts
    * do its work, so its status word follows them. Absent on every other
    * task, on a row read without its parts, and from an older home.
    */
@@ -656,18 +650,18 @@ const taskViewShape = {
   assignee: z.string().nullable(),
   model: z.string().nullable(),
   /**
-   * The intelligence slot the task's crewmate is served on: its newest
+   * The intelligence slot the task's helper is served on: its newest
    * routing decision's served slot - the weaker one when the ladder fell
    * back - or, on a row routed before `served` was recorded, the slot it
-   * asked for. Null when the task never routed. The crew stage paints it
-   * as the crewmate's solid.
+   * asked for. Null when the task never routed. The studio stage paints it
+   * as the helper's solid.
    */
   tier: slotSchema.nullable(),
   /**
-   * The reasoning the crewmate's session opened at on that model, as its
-   * newest dispatch recorded it (FI3-439); absent when the record cannot say
-   * or the crewmate has since moved to another model.
-   * The crew stage paints it as the plus signs on the cartridge.
+   * The reasoning the helper's session opened at on that model, as its
+   * newest dispatch recorded it; absent when the record cannot say
+   * or the helper has since moved to another model.
+   * The studio stage paints it as the plus signs on the cartridge.
    */
   reasoning: reasoningSchema.optional(),
   repo: z
@@ -689,7 +683,7 @@ const taskViewShape = {
    */
   delivery: taskDeliveryViewSchema.nullable(),
   /**
-   * The latest report's one-line headline: the summary its crewmate gave,
+   * The latest report's one-line headline: the summary its helper gave,
    * else its first sentence past any Intent section.
    */
   outcomeSummary: z.string().nullable(),
@@ -697,11 +691,11 @@ const taskViewShape = {
   waitingCardId: z.string().nullable(),
   /**
    * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
-   * a plan"): off the stack and not the captain's turn, though opening it
-   * brings it forward now (`inf:cards:show`). Absent otherwise.
+   * a plan"): off the stack and not the person's turn, though opening it
+   * brings it forward now (`gm:cards:show`). Absent otherwise.
    */
   awayCardId: z.string().optional(),
-  /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
+  /** A saved answer note ready for the person’s explicit Done, even after reading it. */
   answerNoteId: z.string().optional(),
   answerSince: z.number().optional(),
   /** Desktop presentation only; not a decision, gate or task status. */
@@ -711,7 +705,7 @@ const taskViewShape = {
   /**
    * Open, underway or dropped work: which lifecycle moves (`TASK_LIFECYCLE_OPS`)
    * it allows now, and why not, by the task record's own rule
-   * (`taskMovesOf`, src/shared/taskMoves.ts). `inf:task:run` checks again.
+   * (`taskMovesOf`, src/shared/taskMoves.ts). `gm:task:run` checks again.
    */
   moves: z
     .object({
@@ -728,31 +722,31 @@ const taskViewShape = {
     } satisfies Record<z.infer<typeof taskLifecycleOpSchema>, z.ZodType>)
     .optional(),
   /**
-   * Its crewmate's last report declared that it waits on the captain
-   * (FI3-435), with or without a card up. Present only while that stands.
+   * Its helper's last report declared that it waits on the person,
+   * with or without a card up. Present only while that stands.
    */
-  captainWait: z.boolean().optional(),
+  personWait: z.boolean().optional(),
   requiredAction: requiredActionStatusSchema.optional(),
   /** Replacement key, including a stronger-model retry; absent when none replaced it. */
   replacedBy: z.string().optional(),
-  /** Origin key when a crewmate filed this row. Absent otherwise. */
+  /** Origin key when a helper filed this row. Absent otherwise. */
   foundOn: z.string().optional(),
-  /** Crew-filed, and the captain has not opened the record yet. */
+  /** Studio-filed, and the person has not opened the record yet. */
   filingNew: z.boolean().optional(),
   /**
-   * A crew filing waiting in the backlog (docs/task-graph.md, "The quiet
-   * ledger"), derived at read: `unread` before the first mate's verdict,
+   * A studio filing waiting in the backlog (docs/task-graph.md, "The quiet
+   * ledger"), derived at read: `unread` before the GM's verdict,
    * `yours` after it, with that verdict. Absent on any other row, and from
    * an older home.
    */
-  crewFiling: z
+  studioFiling: z
     .object({ state: z.enum(["unread", "yours"]), verdict: z.string().optional() })
     .optional(),
-  /** Accepted start, not yet a running crewmate. Absent otherwise. */
+  /** Accepted start, not yet a running helper. Absent otherwise. */
   startAttempt: startAttemptSchema.optional(),
   /** Confirmed manual start failure. Absent once cleared. */
   startNotice: startNoticeSchema.optional(),
-  /** One dated start wait, shared with the first mate. Absent after starting. */
+  /** One dated start wait, shared with the GM. Absent after starting. */
   queueWait: z
     .object({
       line: z.string(),
@@ -762,19 +756,19 @@ const taskViewShape = {
     })
     .optional(),
   /**
-   * Started work that went back to the backlog (INF-2062): when it went.
+   * Started work that went back to the backlog: when it went.
    * It waits there for Start with its work kept. Absent otherwise, and on an older home.
    */
   backlogSince: z.number().optional(),
   /**
-   * Who stopped it, when the crew did (INF-10347's plan, part crew-stop):
-   * its crewmate, or the review of its change, with why and what it waits
-   * until, as they wrote them. Absent when the captain or the first mate
+   * Who stopped it, when the studio did (a plan, part studio-stop):
+   * its helper, or the review of its change, with why and what it waits
+   * until, as they wrote them. Absent when the person or the GM
    * moved it, and on an older home.
    */
-  backlogStop: crewStopViewSchema.optional(),
+  backlogStop: studioStopViewSchema.optional(),
   /**
-   * When the captain pinned it to the top of Tasks (INF-3127): it lists in
+   * When the person pinned it to the top of Tasks: it lists in
    * Pinned whatever its state. Absent while it is not pinned, and on an older home.
    */
   pinnedAt: z.number().optional(),
@@ -799,7 +793,7 @@ const taskViewShape = {
 type TaskViewFields = typeof taskViewShape;
 export interface TaskViewShape extends TaskViewFields {}
 /**
- * How many keys one exact-key lookup carries (`inf:tasks:keys`): a bound on
+ * How many keys one exact-key lookup carries (`gm:tasks:keys`): a bound on
  * the request's size, well above the keys a window draws at once; a window
  * with more sends several.
  */
@@ -848,7 +842,7 @@ export const taskLinkViewSchema = z.object({
 export type TaskLinkView = z.infer<typeof taskLinkViewSchema>;
 
 const projectRepoViewSchema = z.object({
-  /** The repository's id, as `project-move` names it (INF-5005); an older home sends none. */
+  /** The repository's id, as `project-move` names it; an older home sends none. */
   id: z.string().optional(),
   name: z.string(),
   delivery: repoDeliverySchema,
@@ -867,7 +861,7 @@ export const projectViewSchema = z.object({
   /** The project's first repository, for a reader of one; null for Scratch. */
   repo: projectRepoViewSchema.nullable(),
   /**
-   * Every repository the project holds, first first (INF-4220); an older
+   * Every repository the project holds, first first; an older
    * home sends none, read as `repo` alone.
    */
   repos: z.array(projectRepoViewSchema).optional(),
@@ -893,7 +887,7 @@ export type ProjectView = z.infer<typeof projectViewSchema>;
 /**
  * The live board: open and active rows, rows closed within
  * `BOARD_RECENT_MS`, and the parents of every row shown, plus every pinned
- * row whatever its age (INF-3127), which brings no old parent along. Other
+ * row whatever its age, which brings no old parent along. Other
  * history never rides the push (design section 9.1); it is read one task at a time.
  */
 export const taskBoardSchema = z.object({
@@ -906,7 +900,7 @@ export const taskBoardSchema = z.object({
   links: z.array(taskLinkViewSchema),
   /**
    * Present when this board was read without the closed rows
-   * (`inf:tasks:board` with `{ closed: false }`, `boardWithoutClosed`): it
+   * (`gm:tasks:board` with `{ closed: false }`, `boardWithoutClosed`): it
    * left out every closed row that is not pinned, not a parent of a row it
    * keeps, not a part of live work and not the task of a card on the stack.
    * `done` lists the ids of the rows it left out that Tasks shows under Done,
@@ -919,7 +913,7 @@ export const taskBoardSchema = z.object({
 export type TaskBoard = z.infer<typeof taskBoardSchema>;
 
 /**
- * How a client asks for the board (`inf:tasks:board`): `closed: false` reads it
+ * How a client asks for the board (`gm:tasks:board`): `closed: false` reads it
  * without the closed rows, the first read a view makes when it comes back, so
  * a week of closed work never holds up its catch-up; no argument reads it whole.
  */
@@ -927,7 +921,7 @@ export const taskBoardReadSchema = z.object({ closed: z.boolean() });
 export type TaskBoardRead = z.infer<typeof taskBoardReadSchema>;
 
 /**
- * How a reader asks `inf:tasks:search` (`board-rows-slim`): `board: true`
+ * How a reader asks `gm:tasks:search` (`board-rows-slim`): `board: true`
  * also lists, first, the board's rows whose goal holds the text, for a
  * reader that matched goals on board rows before they left the goal off.
  */
@@ -941,8 +935,8 @@ export const BOARD_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
  * Whether a closed task closed before the board's seven days, `at` being
  * when the board was read. The board still holds such a task as the parent
  * of open or recently closed work, for a put-aside card, or as a pin; it lists
- * in no Done or Dropped lane and no "done · 7d" group or count (the captain's
- * answer on INF-11309's review: "Take closed plans out of Done after seven
+ * in no Done or Dropped lane and no "done · 7d" group or count (the person's
+ * answer on a review: "Take closed plans out of Done after seven
  * days unless pinned"), while a put-aside card keeps it in Waiting on you.
  */
 export function closedPastWeek(
@@ -960,7 +954,7 @@ export const taskEventViewSchema = z.object({
   at: z.number(),
   actor: taskEventActorSchema,
   kind: taskEventKindSchema,
-  /** The captain-facing event line; the saved event remains the exact source record. */
+  /** The person-facing event line; the saved event remains the exact source record. */
   text: z.string(),
   data: z.record(z.string(), z.unknown()).nullable(),
   ref: z.string().nullable(),
@@ -989,10 +983,10 @@ export const taskActivityLineSchema = z.object({
    */
   change: z.object({ url: z.string(), from: z.number(), to: z.number() }).optional(),
   /**
-   * The line is in the first mate's computer's own words (what the host, its
-   * own steering or the first mate wrote), so a computer that controls the
-   * first mate names that computer where it says this computer (docs/view.md,
-   * "The first mate's own words"). Absent on the captain's and a crewmate's
+   * The line is in the GM's computer's own words (what the host, its
+   * own steering or the GM wrote), so a computer that controls the
+   * GM names that computer where it says this computer (docs/view.md,
+   * "The GM's own words"). Absent on the person's and a helper's
    * words, and from an older home.
    */
   saidHere: z.literal(true).optional(),
@@ -1007,9 +1001,9 @@ export const taskActivityLineSchema = z.object({
 export type TaskActivityLine = z.infer<typeof taskActivityLineSchema>;
 
 /**
- * One thing a crewmate did, read from the session the app keeps for its
- * task, never from the task table (docs/task-record.md, "A crewmate's
- * actions"): the line the crewmate wrote to say what a call does, or a
+ * One thing a helper did, read from the session the app keeps for its
+ * task, never from the task table (docs/task-record.md, "A helper's
+ * actions"): the line the helper wrote to say what a call does, or a
  * plain reading of the call when it wrote none.
  */
 export const taskActionLineSchema = z.object({
@@ -1022,7 +1016,7 @@ export type TaskActionLine = z.infer<typeof taskActionLineSchema>;
  * One row of a record's Activity, with the minor events folded under it
  * (docs/task-record.md, "What Activity holds"): the ones that led to it,
  * oldest first, and for the newest row the ones since. Absent when none.
- * `actions` folds what the crewmate did the same way.
+ * `actions` folds what the helper did the same way.
  */
 export const taskActivityRowSchema = taskActivityLineSchema.extend({
   folded: z.array(taskActivityLineSchema).optional(),
@@ -1067,9 +1061,9 @@ export const taskIntentViewSchema = z.object({
 });
 
 /**
- * One card a task showed, for the record's Cards row (FI3-579 piece 1): the
- * kind the captain knows it by, its title (the version last seen once it has
- * closed), and how it ended in the captain's words. An `open` card is still on
+ * One card a task showed, for the record's Cards row: the
+ * kind the person knows it by, its title (the version last seen once it has
+ * closed), and how it ended in the person's words. An `open` card is still on
  * the stage (a folded seen note included), so the row points at the live card;
  * a `closed` one opens as the read-only past card.
  */
@@ -1078,7 +1072,7 @@ export const taskCardRowSchema = z.strictObject({
   kind: z.enum(["decision", "note"]),
   title: z.string(),
   state: z.enum(["open", "closed"]),
-  /** Open but taken off the Mac stack by the captain. */
+  /** Open but taken off the Mac stack by the person. */
   minimized: z.literal(true).optional(),
   /** How a closed card ended, in English (`endingSaid`'s); absent while it is open. */
   ending: z.string().optional(),
@@ -1103,7 +1097,7 @@ const taskDetailObject = taskViewSchema.extend({
   cost: taskCostViewSchema.optional(),
   /**
    * Its parts, each as its Tasks row reads it, in the order they were filed
-   * (INF-6805's plan, item 1). Absent on a task with none, and from an
+   * (a plan, item 1). Absent on a task with none, and from an
    * older home.
    */
   parts: z.array(taskViewSchema).optional(),
@@ -1111,7 +1105,7 @@ const taskDetailObject = taskViewSchema.extend({
    * The open work under its finished parts, each as its Tasks row reads it:
    * down each line from a finished part, the nearest open task. Its parts
    * sentence counts these beside its open parts, as its status word reads
-   * them (INF-13436's plan). Absent when there is none, and from an older
+   * them (a plan). Absent when there is none, and from an older
    * home.
    */
   partsUnderFinished: z.array(taskViewSchema).optional(),
@@ -1119,7 +1113,7 @@ const taskDetailObject = taskViewSchema.extend({
   /** Current policies, separate from dispatch and published delivery history. */
   policies: effectiveTaskPoliciesSchema.nullable().optional(),
   /**
-   * Who answers its crewmate's decision cards, when it is not Ask me
+   * Who answers its helper's decision cards, when it is not Ask me
    * (docs/fleet.md, "Decision cards"), and whether the task or its project
    * set it. Absent on Ask me, and from an older home.
    */
@@ -1143,7 +1137,7 @@ const taskDetailObject = taskViewSchema.extend({
   /** Dispatch-time care; current care lives in policies. */
   rigor: rigorSchema.nullable(),
   /**
-   * What the host derived this task DELIVERS (Task B of the crew-posture
+   * What the host derived this task DELIVERS (Task B of the studio-posture
    * rationalization); null on a row shaped before the axis existed, which
    * shipped as a change.
    */
@@ -1154,23 +1148,23 @@ const taskDetailObject = taskViewSchema.extend({
    * stored. Null when no basis was named.
    */
   basis: z.object({ ref: z.string(), verified: z.boolean() }).nullable(),
-  /** Firstmate's declared reason for building without a plan, if any. */
+  /** GM's declared reason for building without a plan, if any. */
   skippedPlanBecause: z.string().nullable(),
-  /** The rendered brief the crewmate ran from. */
+  /** The rendered brief the helper ran from. */
   brief: z.string(),
   /** The latest complete report; an answer given on a card reads as the card's words. */
   outcome: z.string().nullable(),
-  /** The assigned model as the captain knows it ("GPT-6 Sol"); null when none. */
+  /** The assigned model as the person knows it ("GPT-6 Sol"); null when none. */
   modelLabel: z.string().nullable(),
   /**
-   * Why the crewmate runs on that model, off its routing decision's typed
+   * Why the helper runs on that model, off its routing decision's typed
    * columns; absent when the task never routed or the record cannot say.
    */
   modelReason: modelReasonSchema.optional(),
   /**
-   * How the routing decision behind that model compared it with the others
-   * (INF-1714), as saved when it was made; absent before INF-1714 or when the
-   * crewmate runs on another model than the decision chose.
+   * How the routing decision behind that model compared it with the others,
+   * as saved when it was made; absent before an earlier task or when the
+   * helper runs on another model than the decision chose.
    */
   modelChoice: modelChoiceSchema.optional(),
   /** Every card the task showed, open and past, newest first. */
@@ -1188,13 +1182,13 @@ const taskDetailObject = taskViewSchema.extend({
    */
   time: taskTimeSchema.optional(),
   /**
-   * The last sentence the crewmate wrote in its session, with its time
-   * (`CrewActions.said`): its Now line between its notes (INF-557). Absent
+   * The last sentence the helper wrote in its session, with its time
+   * (`StudioActions.said`): its Now line between its notes. Absent
    * or null when it wrote none, or nothing reads its sessions.
    */
   said: taskActionLineSchema.nullable().optional(),
   /**
-   * The latest plan the crewmate reported with a progress note (FI3-734):
+   * The latest plan the helper reported with a progress note:
    * the whole list as declared, with its time; null when it never sent one.
    */
   plan: taskPlanSchema.nullable(),
@@ -1202,7 +1196,7 @@ const taskDetailObject = taskViewSchema.extend({
    * How a closed row closed: when, and the words recorded with the close
    * (a drop's reason) when there were any beyond the reason's own word.
    * A close as done adds the delivery facts it recorded (`facts`), and
-   * `onWord` when the captain's own word asked it (INF-3169's plan, piece
+   * `onWord` when the person's own word asked it (a plan, piece
    * 3); both are absent on any other close, and from an older home.
    */
   closing: z
@@ -1220,13 +1214,13 @@ const taskDetailObject = taskViewSchema.extend({
    */
   problem: z.string().nullable(),
   /**
-   * Why a gate holds open work and what ends the wait, in the captain's
+   * Why a gate holds open work and what ends the wait, in the person's
    * words (`taskHoldWords`, src/shared/taskHold.ts), read from its gate and
-   * its own ask; absent when no gate holds it, or the captain's own does.
+   * its own ask; absent when no gate holds it, or the person's own does.
    */
   hold: z.object({ title: z.string(), text: z.string() }).optional(),
   asks: z.array(taskAskViewSchema),
-  /** The filing, in the open on the record. Absent when this row was not crew-filed. */
+  /** The filing, in the open on the record. Absent when this row was not studio-filed. */
   filing: z
     .object({
       why: z.string(),
@@ -1243,7 +1237,7 @@ const taskDetailObject = taskViewSchema.extend({
   /** Present only while Drop task applies. The footer confirms these lists. */
   dropEffects: dropEffectsSchema.optional(),
   /**
-   * The task's own browser on this Mac, as the captain reads it
+   * The task's own browser on this Mac, as the person reads it
    * (docs/task-browser.md, "The view"); absent while it never had one, and
    * on another computer.
    */
@@ -1260,12 +1254,12 @@ export const taskDetailSchema: z.ZodType<TaskDetail> = taskDetailObject;
 
 /**
  * What changed between two boards: every board push after the first, at any
- * size, rides `inf:tasks:delta`; the first push and the first after rows
- * vanish ride `inf:tasks` whole. No size keeps a board whole: a whole board
+ * size, rides `gm:tasks:delta`; the first push and the first after rows
+ * vanish ride `gm:tasks` whole. No size keeps a board whole: a whole board
  * of thirty rows is about 30 KiB, and a view on a slow link that takes it on
  * every write has its clicks wait behind it (#356). `baseSeq` is the seq of the board
  * the delta applies to; a client whose board carries any other seq has
- * missed a push and resyncs from `inf:tasks:board`. `projects` ride whole:
+ * missed a push and resyncs from `gm:tasks:board`. `projects` ride whole:
  * the index is one row per managed repo, and its counts move on most writes.
  */
 export const taskBoardDeltaSchema = z.object({

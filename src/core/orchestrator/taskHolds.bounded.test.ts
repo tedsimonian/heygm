@@ -1,8 +1,8 @@
 import { HOLDS } from "@shared/holds";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
@@ -15,18 +15,18 @@ import { gateHoldWords } from "./settleService";
 import { IDLE_ROW_MS, standingWork } from "./standingWork";
 
 /**
- * The rule (INF-15889's plan, part refusal-ways, and INF-16161): for every
+ * The rule (a plan, part refusal-ways, and an earlier task): for every
  * live task and every gate it can carry, the owner a close refusal names is
- * the one that really ends the wait - the captain for a parked decision or
- * a crewmate's wait on them, the app for a time, an outside event its rule
+ * the one that really ends the wait - the person for a parked decision or
+ * a helper's wait on them, the app for a time, an outside event its rule
  * watches, an app update, a running job's check-back or an allowance reset
  * on open work, and no one for an allowance reset on started work, since
  * only open work's start sweep ends one (docs/task-graph.md, "Gates on
  * active rows").
  * The approved hold-owner plan extends this to readiness, explicit Start,
- * crew status, next move and merge. A matching check-back holds close but
+ * studio status, next move and merge. A matching check-back holds close but
  * never merge; a card waiting for that merge never holds it either.
- * Bound: two live statuses, thirteen gate shapes and both captain-wait states.
+ * Bound: two live statuses, thirteen gate shapes and both person-wait states.
  */
 
 const UNTIL = Date.UTC(2026, 11, 20, 23, 0);
@@ -35,16 +35,16 @@ type Shape = {
   name: string;
   gate: TaskGate | null;
   checkBack?: true;
-  ends: "captain" | "app" | "allowance" | "none";
+  ends: "person" | "app" | "allowance" | "none";
 };
 
 /** Each gate as the writer named beside it sets it. */
 const SHAPES: Shape[] = [
   { name: "no gate", gate: null, ends: "none" },
-  // `IdleLadder.syncCaptainGate` and a parked decision.
-  { name: "a parked decision", gate: { kind: "captain", ref: "card-meter-park" }, ends: "captain" },
-  { name: "an unnamed user gate", gate: { kind: "captain" }, ends: "captain" },
-  { name: "the merge story", gate: { kind: "captain", ref: "card-meter-story" }, ends: "captain" },
+  // `IdleLadder.syncPersonGate` and a parked decision.
+  { name: "a parked decision", gate: { kind: "person", ref: "card-meter-park" }, ends: "person" },
+  { name: "an unnamed user gate", gate: { kind: "person" }, ends: "person" },
+  { name: "the merge story", gate: { kind: "person", ref: "card-meter-story" }, ends: "person" },
   {
     name: "a later continuation",
     gate: { kind: "at-time", until: UNTIL + 3600000 },
@@ -98,17 +98,17 @@ const SHAPES: Shape[] = [
 
 const STATUSES = ["open", "active"] as const;
 
-type Case = { status: (typeof STATUSES)[number]; shape: Shape; captainWait: boolean };
+type Case = { status: (typeof STATUSES)[number]; shape: Shape; personWait: boolean };
 
 function everyCase(): Case[] {
   return STATUSES.flatMap((status) =>
-    SHAPES.flatMap((shape) => [false, true].map((captainWait) => ({ status, shape, captainWait }))),
+    SHAPES.flatMap((shape) => [false, true].map((personWait) => ({ status, shape, personWait }))),
   );
 }
 
 /** The owner the rule names, worked out from the case. */
-function expectedOwner({ status, shape, captainWait }: Case): "captain" | "other" | undefined {
-  if (captainWait || shape.ends === "captain") return "captain";
+function expectedOwner({ status, shape, personWait }: Case): "person" | "other" | undefined {
+  if (personWait || shape.ends === "person") return "person";
   if (shape.ends === "app") return "other";
   if (shape.ends === "allowance") return status === "open" ? "other" : undefined;
   return undefined;
@@ -117,7 +117,7 @@ function expectedOwner({ status, shape, captainWait }: Case): "captain" | "other
 function recordOf({
   status,
   shape,
-  captainWait,
+  personWait,
 }: Case): Pick<TaskRecord, "gate" | "status" | "delivery"> {
   return {
     status,
@@ -127,8 +127,8 @@ function recordOf({
       ...(shape.checkBack
         ? { checkBack: { at: UNTIL - 3_600_000, until: UNTIL, waitingFor: "the nightly build" } }
         : {}),
-      ...(captainWait
-        ? { captainWait: { at: UNTIL - 7_200_000, reason: "which meter vendor to keep" } }
+      ...(personWait
+        ? { personWait: { at: UNTIL - 7_200_000, reason: "which meter vendor to keep" } }
         : {}),
     },
   };
@@ -142,18 +142,18 @@ function registered(action: Parameters<typeof taskHolds>[1], result: ReturnType<
   return result;
 }
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the task hold owner across readers", () => {
   it("names each live gate, leaves started work free of allowance gates and passes the calls it offers", () => {
-    const { tasks, supervisor } = setup(fakeCrewmate());
+    const { tasks, supervisor } = setup(fakeHelper());
     const cases = everyCase();
     expect(cases).toHaveLength(52);
     const passed = new Set(["card-meter-story"]);
     for (const [index, c] of cases.entries()) {
-      const { status, shape, captainWait } = c;
+      const { status, shape, personWait } = c;
       const id = `meter-${index}`;
-      const label = `${status}, ${shape.name}, user wait ${captainWait}`;
+      const label = `${status}, ${shape.name}, user wait ${personWait}`;
       const open = status === "open";
       seedTask(tasks, { id, title: "Check the meter reading", status: open ? "queued" : "idle" });
       tasks.placement.setGate(id, shape.gate);
@@ -161,7 +161,7 @@ describe("the task hold owner across readers", () => {
       const record = tasks.get(id);
       if (!record) throw new Error(label);
       const held =
-        shape.ends === "app" || shape.ends === "captain" || (shape.ends === "allowance" && open);
+        shape.ends === "app" || shape.ends === "person" || (shape.ends === "allowance" && open);
       const merge = held && shape.name !== "a check-back" && shape.name !== "the merge story";
       expect(gateOwnerWords(record, () => true)?.owner, label).toBe(expectedOwner(c));
       expect(Boolean(gateHoldWords(record, passed)), label).toBe(merge);
@@ -174,7 +174,7 @@ describe("the task hold owner across readers", () => {
         Boolean(registered("move", taskHolds(record, "move", { onStack: () => true })).gate),
         label,
       ).toBe(held);
-      const line = supervisor.facts.crewStatus(id)[0]?.gate;
+      const line = supervisor.facts.studioStatus(id)[0]?.gate;
       if (!open) expect(line, label).toBeUndefined();
       else if (!held) expect(line, label).toContain("Waiting for a computer to start it");
       else {
@@ -193,13 +193,13 @@ describe("the task hold owner across readers", () => {
       for (const action of ["close", "merge"] as const) {
         const result = registered(action, taskHolds(record, action, { passed }));
         expect(result.holds.length, label).toBe(
-          Number(captainWait) + Number(action === "merge" ? merge : held),
+          Number(personWait) + Number(action === "merge" ? merge : held),
         );
         for (const hold of result.holds) {
-          const decision = hold.reason === "captain-wait" || shape.ends === "captain";
-          expect(hold.endedBy, label).toBe(decision ? "captain" : "outside");
+          const decision = hold.reason === "person-wait" || shape.ends === "person";
+          expect(hold.endedBy, label).toBe(decision ? "person" : "outside");
           for (const call of hold.calls) {
-            if (call === "steer_crewmate") {
+            if (call === "steer_helper") {
               expect(tasks.turns.clearDeclaration(id), label).toBe(true);
             } else if (call === "override.waits" || call === "override.decisions") {
               tasks.delivery.recordPermissionRecords(id, {
@@ -229,7 +229,7 @@ describe("the task hold owner across readers", () => {
 
   // The standing list must still find idle work after the start sweep stopped watching its allowance.
   it("lists idle work behind an old allowance gate but not a live timer", () => {
-    const { tasks, supervisor, inbox } = setup(fakeCrewmate());
+    const { tasks, supervisor, inbox } = setup(fakeHelper());
     const host = { tasks, inbox, waits: supervisor.waits, repos: { list: () => [] } };
     for (const kind of ["quota-reset", "at-time"] as const) {
       seedTask(tasks, { id: kind, title: "Review the meter readings", status: "idle" });
@@ -248,13 +248,13 @@ describe("the task hold owner across readers", () => {
   });
 
   // A start waits for unfinished and dropped work except for an approved base on open
-  // work or the captain's backlog Start. Only live work holds close and merge.
+  // work or the person's backlog Start. Only live work holds close and merge.
   it("agrees on the same dependency in the queue, backlog, next move and settlement", () => {
-    const { tasks, supervisor, db } = setup(fakeCrewmate());
+    const { tasks, supervisor, db } = setup(fakeHelper());
     seedProject(db, {
       id: "meter",
       name: "Meter",
-      path: scratchDir("inf-hold-base-"),
+      path: scratchDir("gm-hold-base-"),
       origin: "https://github.com/o/meter.git",
       delivery: "queue-pr",
     });
@@ -278,10 +278,10 @@ describe("the task hold owner across readers", () => {
           repoId: "meter",
           startPolicy: "when-ready",
         });
-        tasks.graph.link(base, id, "blocks", "firstmate");
+        tasks.graph.link(base, id, "blocks", "gm");
         // The host move also starts every ready row from earlier cases in the background.
         if (!open)
-          expect(tasks.starts.setQueued(id, "unqueue-task", { actor: "firstmate" }), id).toEqual({
+          expect(tasks.starts.setQueued(id, "unqueue-task", { actor: "gm" }), id).toEqual({
             ok: true,
             changed: true,
           });
@@ -312,7 +312,7 @@ describe("the task hold owner across readers", () => {
           id,
         ).toEqual(blocked ? [base] : []);
         expect(Boolean(supervisor.hostOps.startRefusal(record, "tool")), id).toBe(blocked);
-        expect(Boolean(supervisor.hostOps.startRefusal(record, "captain")), id).toBe(
+        expect(Boolean(supervisor.hostOps.startRefusal(record, "person")), id).toBe(
           open && blocked,
         );
         if (open) {
@@ -327,7 +327,7 @@ describe("the task hold owner across readers", () => {
           });
           const line = queryTasks(tasks, { key: id }).rows[0]?.waiting;
           expect(view.queueWait?.line, id).toBe(line);
-          expect(supervisor.facts.crewStatus(id)[0]?.gate, id).toBe(line);
+          expect(supervisor.facts.studioStatus(id)[0]?.gate, id).toBe(line);
           expect(view.flags.blocked, id).toBe(blocked);
           expect(
             tasks.graph.listReady().some((row) => row.id === id),
@@ -366,7 +366,7 @@ describe("the task hold owner across readers", () => {
             start.holds.flatMap((h) => h.calls),
             id,
           ).toEqual(["link_tasks.remove"]);
-          tasks.graph.unlink(base, id, "blocks", "firstmate");
+          tasks.graph.unlink(base, id, "blocks", "gm");
           expect(supervisor.hostOps.startRefusal(record, "tool"), id).toBeUndefined();
         }
       }

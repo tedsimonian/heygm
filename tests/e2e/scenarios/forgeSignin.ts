@@ -7,7 +7,7 @@ export const WORKFLOW_DISPATCH_MARKER = "request the project verification workfl
 export const WORKFLOW_EVIDENCE_MARKER = "inspect the hosted measurement evidence";
 
 /**
- * locate_project's listing from the app's own sign-in (PR 1.2): a Firstmate
+ * locate_project's listing from the app's own sign-in (PR 1.2): a GM
  * turn carrying this marker calls locate_project with the name that
  * follows it, then lands one note listing what the tool answered from
  * where the projects live.
@@ -17,7 +17,7 @@ export const LOCATE_PROJECTS_PROMPT_MARKER = "which of my projects is ";
 export const MOCK_LOCATED_CARD_TITLE = "Your projects where they live";
 
 /**
- * The context's `lives` fact (git integration PR 1.3): a Firstmate turn
+ * The context's `lives` fact (git integration PR 1.3): a GM turn
  * carrying this marker lands one note listing each project's `lives` as the
  * served context block carried it - what the model was told, decoded from
  * the request itself.
@@ -27,14 +27,14 @@ export const PROJECT_LIVES_PROMPT_MARKER = "say where each of my projects lives"
 export const MOCK_PROJECT_LIVES_CARD_TITLE = "Where each project lives";
 
 /**
- * A project on GitHub through the app's own sign-in: the first mate says
- * where each project lives and locates one by name, and a crewmate requests
+ * A project on GitHub through the app's own sign-in: the GM says
+ * where each project lives and locates one by name, and a helper requests
  * the verification workflow and inspects its hosted evidence.
  */
 export const forgeSignin: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate && wantsStream) {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm && wantsStream) {
       if (latestUserTail.includes(PROJECT_LIVES_PROMPT_MARKER)) {
         if (hasToolResults) {
           return { text: "done" };
@@ -55,7 +55,7 @@ export const forgeSignin: Scenario =
         };
       }
     }
-    if (isFirstmate && wantsStream) {
+    if (isGm && wantsStream) {
       if (latestUserTail.includes(LOCATE_PROJECTS_PROMPT_MARKER)) {
         if (!hasToolResults) {
           const name = latestUserTail
@@ -86,7 +86,7 @@ export const forgeSignin: Scenario =
         };
       }
     }
-    if (!isFirstmate && latestUserTail.includes(WORKFLOW_DISPATCH_MARKER) && wantsStream) {
+    if (!isGm && latestUserTail.includes(WORKFLOW_DISPATCH_MARKER) && wantsStream) {
       const { results } = sinceLastUser(body);
       const call = <N extends ScriptedCall["name"]>(name: N, args: ScriptedArgs<N>) => ({
         calls: [{ name, args } as ScriptedCall],
@@ -132,7 +132,7 @@ export const forgeSignin: Scenario =
       }
       return { text: "Workflow operations reported." };
     }
-    if (!isFirstmate && latestUserTail.includes(WORKFLOW_EVIDENCE_MARKER) && wantsStream) {
+    if (!isGm && latestUserTail.includes(WORKFLOW_EVIDENCE_MARKER) && wantsStream) {
       const { results } = sinceLastUser(body);
       const call = <N extends ScriptedCall["name"]>(name: N, args: ScriptedArgs<N>) => ({
         calls: [{ name, args } as ScriptedCall],

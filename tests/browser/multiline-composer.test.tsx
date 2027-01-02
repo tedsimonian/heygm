@@ -6,12 +6,12 @@ import { messageBox, messageBoxLocator, pasteText } from "./prompt";
 import { openSize, openWindow } from "./window";
 
 /**
- * The multi-line composer (fm3000-multiline-input-s1, PR 2; docs/composer.md).
+ * The multi-line composer (multiline-input-s1, PR 2; docs/composer.md).
  * The test drives the real field and reads what the window sent the core:
  * the keys add lines or send, text that arrives without a key moves the
  * code-block hint too, a short paste goes inline, Up brings the last turn
  * back, and Cmd+Z takes back what was typed a run at a time. One window, as
- * the captain keeps one: each part leaves the box empty.
+ * the person keeps one: each part leaves the box empty.
  *
  * The window in a page has no platform mark, so it keeps a Mac's keys
  * (src/renderer/src/design/core/desktop.ts): ⌘ is Meta on every computer.
@@ -20,7 +20,7 @@ import { openSize, openWindow } from "./window";
 /** The words of every turn the window sent, as sent. */
 function sentTexts(bridge: FakeBridge): string[] {
   return bridge
-    .requests("inf:converse")
+    .requests("gm:converse")
     .map(([turn]) => (typeof turn === "string" ? turn : (turn.text ?? "")));
 }
 
@@ -43,9 +43,9 @@ async function typeLines(lines: string[], newline = "{Shift>}{Enter}{/Shift}"): 
 const hint = (kind: string) => document.querySelector(`[data-voice-input-hint="${kind}"]`);
 const pasteChips = () => document.querySelectorAll("[data-voice-input-paste]");
 
-test("the message box adds lines, pastes, recalls and undoes as the captain types, and sends the words as typed", async () => {
+test("the message box adds lines, pastes, recalls and undoes as the person types, and sends the words as typed", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:converse", { ok: true });
+  bridge.answer("gm:converse", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);

@@ -4,7 +4,7 @@ import {
   APPROVAL_MODES,
   type ApprovalMode,
   allowedApprovalModes,
-  crewApprovalMode,
+  studioApprovalMode,
 } from "./approvalMode";
 import {
   type EffectiveOf,
@@ -29,7 +29,7 @@ import {
 /**
  * The rule (docs/managed-policy.md, "The strictest value wins", from the
  * approved enterprise controls plan, its policy lists part and the
- * captain's answer "unreadable"): each key comes to the strictest value of
+ * person's answer "unreadable"): each key comes to the strictest value of
  * every source by its kind - a switch is on once any source turns it on, an
  * allow list holds only what every source naming it lists, a block list
  * holds what any source lists - and an unreadable source turns every switch
@@ -362,7 +362,7 @@ describeShippedSwitches("the skill switches", [
 /**
  * `disableBuiltInBrowserEngine` holds to the switch rule (docs/managed-policy.md,
  * "Keys"): true from any source wins, and an unreadable source turns it on, so
- * the crew's browser never falls back to the built-in engine once any source
+ * the studio's browser never falls back to the built-in engine once any source
  * asks for installed browsers only. A bounded check on the shipped key table:
  * every list of up to three sources, each read or unreadable with this key and
  * the first two switches each absent, false or true, in every order; and a
@@ -437,10 +437,10 @@ describe("the built-in browser engine switch", () => {
 });
 
 /**
- * The approved approval-modes-policy part of INF-10461's plan: "allowed
+ * The approved approval-modes-policy part of a plan: "allowed
  * modes are the intersection of every source; an empty intersection or an
  * unreadable source allows only ask, following the fail-closed answer on
- * INF-10427; review lists are the union of every source", and "the crew's
+ * an earlier task; review lists are the union of every source", and "the studio's
  * mode is the person's pick within what HeyGM's policy allows". A
  * bounded check on the shipped keys: every list of up to three sources, each
  * unreadable or naming `allowedApprovalModes` as any subset of the three
@@ -451,10 +451,10 @@ describe("the built-in browser engine switch", () => {
  * mode chosen is one every source allows, or Ask first alone. That the
  * session then asks its client for that mode, and lets go when it changes, is
  * checked in claudeBypassPolicy.integration.test.ts,
- * useOnHold.approval.test.ts and crewSessions.approvalChange.test.ts, not
+ * useOnHold.approval.test.ts and studioSessions.approvalChange.test.ts, not
  * here.
  */
-describe("the crew's approval modes and review rules", () => {
+describe("the studio's approval modes and review rules", () => {
   const base = {
     kind: "file",
     location: "/policy",
@@ -524,8 +524,8 @@ describe("the crew's approval modes and review rules", () => {
             ),
           ),
         ) ||
-        // Whatever the person picks, the crew runs a mode the policy allows.
-        APPROVAL_MODES.some((pick) => !allowed.includes(crewApprovalMode(pick, allowed)));
+        // Whatever the person picks, the studio runs a mode the policy allows.
+        APPROVAL_MODES.some((pick) => !allowed.includes(studioApprovalMode(pick, allowed)));
       if (fault && wrong.length < 5) wrong.push(JSON.stringify(list.map((s) => s.values)));
     }
     return wrong;

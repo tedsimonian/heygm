@@ -11,7 +11,7 @@ import type { ProcessPass } from "./processResources";
 import { type CpuWindow, type ProcessWindow, ResourceSampler } from "./resourceSampler";
 
 /**
- * INF-213: the memory seam is asynchronous because a Mac sample reads its
+ * The memory seam is asynchronous because a Mac sample reads its
  * pages, pressure and swap on worker threads, or from vm_stat and sysctl. The observation must carry what that promise returns.
  */
 describe("ResourceSampler awaits the memory read", () => {
@@ -44,7 +44,7 @@ describe("ResourceSampler awaits the memory read", () => {
       },
     });
     try {
-      // INF-8106's daemon sensor is optional: a blocked probe must not hold the resource sample.
+      // An earlier task's daemon sensor is optional: a blocked probe must not hold the resource sample.
       expect(await sampler.read()).toMatchObject({ status: "sampled", memory });
     } finally {
       completeProbe();
@@ -53,7 +53,7 @@ describe("ResourceSampler awaits the memory read", () => {
 });
 
 /**
- * INF-14679: whether someone is using a computer travels with its sample, so
+ * Whether someone is using a computer travels with its sample, so
  * the home's computer question reads it for every computer that runs work;
  * one whose host cannot tell sends none, read as unknown.
  */
@@ -91,8 +91,8 @@ describe("ResourceSampler carries whether someone is using the computer", () => 
   });
 });
 
-/** INF-1685: cover every refresh interval, retaining the short window after a quiet spell.
- * The CPU delta is a recorded available core from placementCpu.ts (INF-1129).
+/** Cover every refresh interval, retaining the short window after a quiet spell.
+ * The CPU delta is a recorded available core from placementCpu.ts.
  * A manual clock makes skipped windows and wrong reported spans deterministic.
  */
 describe("accepted CPU refresh windows", () => {
@@ -100,7 +100,7 @@ describe("accepted CPU refresh windows", () => {
     let clock = 0;
     let reads = 0;
     const pauses: number[] = [];
-    const intervals: CpuWindow[] = []; // INF-2228: expose actual reused CPU endpoints, not request start.
+    const intervals: CpuWindow[] = []; // Expose actual reused CPU endpoints, not request start.
 
     const sampler = new ResourceSampler({
       observed: (observation, _processes, _started, _window, cpuWindow) => {
@@ -219,7 +219,7 @@ describe("accepted CPU refresh windows", () => {
 });
 
 /**
- * The captain's ruling on the automatic file change service restart: while the
+ * The person's ruling on the automatic file change service restart: while the
  * Computer cleanup runbook is off, a computer does not check fseventsd at all.
  */
 describe("a read that skips the file change service", () => {
@@ -262,7 +262,7 @@ describe("a read that skips the file change service", () => {
 });
 
 /**
- * The captain's choice on this change: the disk pause ships on a Mac, and stays
+ * The person's choice on this change: the disk pause ships on a Mac, and stays
  * off on Linux until Linux has its own task.
  */
 describe("which computers check writers at the disk floor", () => {
@@ -295,7 +295,7 @@ describe("which computers check writers at the disk floor", () => {
   ): Promise<string[]> {
     vi.spyOn(platform, "hostPlatform").mockReturnValue(on);
     vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
-    dataDir = mkdtempSync(join(tmpdir(), "inf-sampler-brake-"));
+    dataDir = mkdtempSync(join(tmpdir(), "gm-sampler-brake-"));
     const read: string[] = [];
     sampler = new ResourceSampler({
       disk: {
@@ -317,7 +317,7 @@ describe("which computers check writers at the disk floor", () => {
     expect(await readsAfterOneScan("darwin")).toEqual(["/work", ...taskFolders]);
   });
 
-  // INF-9323's approved plan, part disk-once-per-volume: the watch and the floor pause share one reader.
+  // An approved plan, part disk-once-per-volume: the watch and the floor pause share one reader.
   it("a Mac's scan reuses what the disk watch's reading already found", async () => {
     expect(await readsAfterOneScan("darwin", true)).toEqual(["/work", ...taskFolders]);
   });
@@ -332,7 +332,7 @@ describe("which computers check writers at the disk floor", () => {
 });
 
 /**
- * #740 (INF-10486): a shared process table pass may begin well after the
+ * #740: a shared process table pass may begin well after the
  * sample asked for it and end well before the sample hears back, so the
  * process window is measured from each pass's own begin and end. Fixture: two
  * passes of one real-shaped program whose processor time grew by 500 ms.

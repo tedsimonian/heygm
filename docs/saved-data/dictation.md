@@ -1,6 +1,6 @@
 # Dictation on each computer
 
-Each desktop keeps `dictation.json` in its data folder, outside the first mate's travelling record and the grants replaced on a move.
+Each desktop keeps `dictation.json` in its data folder, outside the GM's travelling record and the grants replaced on a move.
 `SettingsStore.openDictation` takes the saved `dictation` and `flag:voice-mic-primed` rows into that file on local core startup,
 preferring a choice already on this computer,
 before removing the old rows.

@@ -9,7 +9,7 @@ import { answerStack, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * Keep cards maximized (the captain's ask, INF-3152: "if the user last
+ * Keep cards maximized (the person's ask, an earlier task: "if the user last
  * maximized a card, then other cards should reveal maximized by default
  * (including cards already in the stack)", made a separate switch beside
  * Default card size): turned on in Settings → Appearance by Tab and Space,
@@ -33,12 +33,12 @@ test("Keep cards maximized carries a maximize and a restore to every card in the
   const home = subscribed(await seededHome({ titles: TITLES }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const read = home["inf:settings:appearance:get"];
+  const read = home["gm:settings:appearance:get"];
   if (!read || typeof read === "function") throw new Error("The home reads no appearance");
   let saved: Appearance = read;
   const saves: Appearance[] = [];
-  bridge.answer("inf:settings:appearance:get", () => saved);
-  bridge.answer("inf:settings:appearance:set", (appearance) => {
+  bridge.answer("gm:settings:appearance:get", () => saved);
+  bridge.answer("gm:settings:appearance:set", (appearance) => {
     saves.push(appearance);
     saved = appearance;
     return saved;

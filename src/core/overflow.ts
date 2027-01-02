@@ -9,12 +9,13 @@ import {
   safeDisplayName,
   stripControlChars,
 } from "@shared/attachments";
+import { OLDER_GM_NAME } from "@shared/olderWords";
 import { cutText, cutTextEnd } from "@shared/textCut";
 
 /**
- * The shared message-length ceiling (captain decision, 2026-09-04, following
- * the 400-char crewmate-report truncation that hid outcomes from Firstmate):
- * every excerpt a crewmate report, supervision wake, or job output feeds
+ * The shared message-length ceiling (person decision, 2026-09-04, following
+ * the 400-char helper-report truncation that hid outcomes from GM):
+ * every excerpt a helper report, supervision wake, or job output feeds
  * into an agent's context caps here. Text within the limit rides whole.
  * Text past it is never just cut - the full text is spilled to a file under
  * the overflow dir and the excerpt carries a pointer, so nothing an agent
@@ -99,7 +100,7 @@ export function appendOverflow(file: string, chunk: string): void {
   appendFileSync(file, chunk, { encoding: "utf8", mode: 0o600 });
 }
 
-/** What a text the captain pasted or dropped is named by, whose message names it by its sha256 too. */
+/** What a text the person pasted or dropped is named by, whose message names it by its sha256 too. */
 export const PASTED_TEXT_TAG = "pasted-text";
 
 /** What a long command output's file is named by, before its job's id. */
@@ -179,41 +180,44 @@ export type MessageFile =
     };
 
 /**
- * The line under a cut file's pointer in the first mate's copy only: the
- * first mate has no file reads (docs/architecture.md), and a crewmate it
+ * The line under a cut file's pointer in the GM's copy only: the
+ * GM has no file reads (docs/architecture.md), and a helper it
  * starts from the message gets the whole file through the hand-over.
- * This line is the rule's one home in what the first mate is served; the
- * vocative keeps it harmless when it rides on into a crewmate's brief.
+ * This line is the rule's one home in what the GM is served; the
+ * vocative keeps it harmless when it rides on into a helper's brief.
  * Served to a model, so English.
  */
-export const CUT_FILE_FIRSTMATE_HINT =
+export const CUT_FILE_GM_HINT =
   "[GM: only the part above reached you. If the ask needs the rest, start a helper from this message; it gets the whole file. Do not ask for the text again.]";
 
 /**
- * The line under attached non-text or >5 MB files in the first mate's copy
- * only: the first mate cannot open files, and a crewmate started or steered
+ * The line under attached non-text or >5 MB files in the GM's copy
+ * only: the GM cannot open files, and a helper started or steered
  * from the message gets the kept copy through the verified hand-over.
  * Served to a model, so English.
  */
 // i18n-exempt: served to a model, never shown to a person
-export const ATTACHED_FILE_FIRSTMATE_HINT =
+export const ATTACHED_FILE_GM_HINT =
   "[GM: you cannot open attached files. If the ask needs this file, start or steer a helper from this message; it gets the copy. Do not ask for the file again.]";
 
 /**
- * The line under referenced >25 MB files in the first mate's copy only:
- * nothing was copied at send, and a crewmate started or steered from the
+ * The line under referenced >25 MB files in the GM's copy only:
+ * nothing was copied at send, and a helper started or steered from the
  * message gets instructions in its brief to copy the file from its computer.
  * Served to a model, so English.
  */
 // i18n-exempt: served to a model, never shown to a person
-export const REFERENCED_FILE_FIRSTMATE_HINT =
+export const REFERENCED_FILE_GM_HINT =
   "[GM: you cannot open attached files. If the ask needs a file that stays on its computer, start or steer a helper from this message; its brief tells it how to copy the file. Do not ask for the file again.]";
 
-/** A first mate's copy of cut or attached files as a crewmate reads it: without the hint lines. */
-export function withoutFirstmateHint(files: string): string {
-  // Messages saved before the GM had its name open with "First mate".
+/** A GM's copy of cut or attached files as a helper reads it: without the hint lines. */
+export function withoutGmHint(files: string): string {
   return files.replace(
-    /\n\[(?:GM|First mate): (?:only the part above reached you|you cannot open attached files)\.[^\]\n]*\]/g,
+    // i18n-exempt: matched in a model's text, never shown to a person
+    new RegExp(
+      `\\n\\[(?:GM|${OLDER_GM_NAME}): (?:only the part above reached you|you cannot open attached files)\\.[^\\]\\n]*\\]`,
+      "g",
+    ),
     "",
   );
 }
@@ -222,12 +226,12 @@ export function withoutFirstmateHint(files: string): string {
  * Format kept non-text / >5 MB files and >25 MB referenced files into the message's words:
  * - kept files: `[attached file: name, size]` (never the original's local path)
  * - referenced files: `[attached file: name, size, stays on <computer>: <path>]`
- * The first mate's copy adds the matching served hint line(s).
+ * The GM's copy adds the matching served hint line(s).
  */
 export function withKeptFiles(
   text: string,
   files: readonly MessageFile[],
-  reader: "firstmate" | "crewmate" = "crewmate",
+  reader: "gm" | "helper" = "helper",
 ): string {
   const kept = files.filter((file) => file.kind === "file");
   const referenced = files.filter(
@@ -243,9 +247,9 @@ export function withKeptFiles(
     ),
   ];
   const hints: string[] = [];
-  if (reader === "firstmate") {
-    if (kept.length > 0) hints.push(ATTACHED_FILE_FIRSTMATE_HINT);
-    if (referenced.length > 0) hints.push(REFERENCED_FILE_FIRSTMATE_HINT);
+  if (reader === "gm") {
+    if (kept.length > 0) hints.push(ATTACHED_FILE_GM_HINT);
+    if (referenced.length > 0) hints.push(REFERENCED_FILE_GM_HINT);
   }
   const block = [...lines, ...hints].join("\n");
   return [text, block].filter(Boolean).join("\n\n");
@@ -255,7 +259,7 @@ export function withPastedFiles(
   text: string,
   files: readonly { text: string; name?: string }[] = [],
   kept?: MessageFile[],
-  reader: "firstmate" | "crewmate" = "crewmate",
+  reader: "gm" | "helper" = "helper",
 ): string {
   const preview = 2000;
   return [
@@ -277,9 +281,7 @@ export function withPastedFiles(
       });
       // A short many-line paste is written to a file too, with nothing cut.
       const spilled =
-        reader === "firstmate" && file.text.length > preview
-          ? `${capped}\n${CUT_FILE_FIRSTMATE_HINT}`
-          : capped;
+        reader === "gm" && file.text.length > preview ? `${capped}\n${CUT_FILE_GM_HINT}` : capped;
       return name ? `[attached file: ${name}]\n${spilled}` : spilled;
     }),
   ]

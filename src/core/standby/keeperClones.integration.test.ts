@@ -15,7 +15,7 @@ import { unsharedBytes } from "../workspace/macFiles";
 import { CopySender } from "./copyPacks";
 import { STANDBY_COPY, STANDBY_DIR, StandbyKeeper } from "./keeper";
 
-// Outside issue #1061 (INF-12550): on a Mac each file of a full copy was
+// Outside issue #1061: on a Mac each file of a full copy was
 // written twice, since Node's clone flag makes a full copy there. APFS itself
 // says which of a file's bytes no clone shares.
 describe.runIf(process.platform === "darwin")("a full copy on a Mac's own disk", () => {

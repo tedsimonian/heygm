@@ -46,7 +46,7 @@ export function figuresGiveBack(followsCards: boolean): boolean {
 }
 
 /**
- * Gives back a canvas's pixels while `figuresGiveBack` holds: the crew's two
+ * Gives back a canvas's pixels while `figuresGiveBack` holds: the studio's two
  * layers are each about the size of the window, and their pictures would
  * otherwise stay in the page and the GPU process unseen. Its first frame
  * seen sizes the canvas again and draws whole; that frame is an animation

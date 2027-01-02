@@ -12,7 +12,7 @@ import { ProtectedSecrets } from "./protected";
 import { openRecovery, type RecoveryFiles } from "./recoveryArchive";
 import { SecretsSettings } from "./settings";
 
-// Intent: the captain on INF-1109, "remove the discovery link concept
+// Intent: the person on an earlier task, "remove the discovery link concept
 // altogether. it should just be global discovery", with its spec's limit: a
 // home an earlier version sealed with project/computer links stays readable
 // without rewriting its authenticated bytes, its links are ignored once the
@@ -115,7 +115,7 @@ const earlier = Object.fromEntries(
 );
 
 describe("a Secrets home sealed with discovery links", () => {
-  it("stays readable and unrewritten, and every crewmate lists it without its links", async () => {
+  it("stays readable and unrewritten, and every helper lists it without its links", async () => {
     const f = await fixture();
     // The earlier records do carry links, inside their authenticated bytes.
     expect(Object.values(earlier).some((record) => record.includes('"links"'))).toBe(true);

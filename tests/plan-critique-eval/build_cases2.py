@@ -1,6 +1,6 @@
-"""Build critic inputs for the captain-corrections eval, read-only from the app's record.
+"""Build critic inputs for the person-corrections eval, read-only from the app's record.
 
-Correction cases: the plan card version the captain replied under, the task's brief words plus the card's thread
+Correction cases: the plan card version the person replied under, the task's brief words plus the card's thread
 before that reply, the planner's last report before the reply, and the code at main when that version went up.
 Clean cases: plan cards approved with no message in their thread, as first shown.
 """
@@ -13,17 +13,17 @@ TEMP = os.environ["PLAN_CRITIQUE_EVAL_DIR"]
 REPO = os.environ["PLAN_CRITIQUE_EVAL_REPO"]
 OLD_MAIN = "backup/main-before-heygm-sync"
 
-CORRECTIONS = {  # case id: captain message id
+CORRECTIONS = {  # case id: person message id
     "k01": 9124, "k02": 8904, "k03": 8155, "k04": 8098, "k05": 8076, "k06": 7260, "k07": 6811,
     "k08": 6696, "k09": 6347, "k10": 6313, "k11": 5824, "k12": 7235, "k13": 4884, "k14": 7053,
 }
 CLEAN = {
     "n1": "card-d21e28cf-plan-one-project-across-computers", "n2": "card-85d27dfc-overlay-windows-linux-plan",
-    "n3": "card-df8ce714-plan-merge-card-files", "n4": "card-decb365c-inf-7877-keyboard-gaps-plan",
+    "n3": "card-df8ce714-plan-merge-card-files", "n4": "card-decb365c-hgm-7877-keyboard-gaps-plan",
     "n5": "card-6fbbbdc8-decision-models-plan",
 }
 
-db = sqlite3.connect(f"file:{APP}/firstmate.db?mode=ro", uri=True)
+db = sqlite3.connect(f"file:{APP}/gm.db?mode=ro", uri=True)
 
 
 def main_at(ms):
@@ -55,7 +55,7 @@ def build(cid, card, task_id, body, shown_at, before, thread):
     words = words_of(task_id)
     if thread:
         words += "\n\nThe thread on this plan card so far, oldest first:\n" + "\n".join(thread)
-    open(d + "/critique/captain-words.md", "w").write(words + "\n")
+    open(d + "/critique/person-words.md", "w").write(words + "\n")
     open(d + "/critique/plan-card.html", "w").write(body)
     open(d + "/critique/planner-report.md", "w").write(rep[1] if rep else "(The planner sent no report before this card.)\n")
     os.makedirs(d + "/repo")
@@ -85,11 +85,11 @@ def main():
             prev = db.execute("select max(replaced_at) from card_revisions where card_id=?", (card,)).fetchone()
         shown_at = prev[0] if prev and prev[0] else created
         thread = []
-        for who, text in db.execute("select who, text from card_messages where card_id=? and id < ? and who in ('captain','crewmate') order by id",
+        for who, text in db.execute("select who, text from card_messages where card_id=? and id < ? and who in ('person','helper') order by id",
                                     (card, mid)):
             text = text.split("\nCurrent settings")[0].strip()
             if text:
-                thread.append(f"- {'The person' if who == 'captain' else 'The planner'}: {text}")
+                thread.append(f"- {'The person' if who == 'person' else 'The planner'}: {text}")
         meta[cid] = build(cid, card, task_id, body, shown_at, at, thread) | {"message": mid}
         print(cid, meta[cid]["commit"], meta[cid]["card_bytes"], len(thread))
     for cid, card in CLEAN.items():

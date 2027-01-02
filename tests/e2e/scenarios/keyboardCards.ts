@@ -2,7 +2,7 @@ import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 
 /**
- * Marker prompt: the mock crewmate emits two notes that each hold a text
+ * Marker prompt: the mock helper emits two notes that each hold a text
  * field, one drawn inline (no script) and one served at a host of its own (a
  * script), so a key can be pressed with focus inside either kind of card
  * frame (tests/e2e/keyboard-routing.spec.ts).
@@ -30,8 +30,8 @@ function keyboardCardToolCalls(): ScriptedCall[] {
 
 export const keyboardCards: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream || hasToolResults) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream || hasToolResults) return undefined;
     return latestUserTail.includes(KEYBOARD_CARDS_PROMPT_MARKER)
       ? { calls: keyboardCardToolCalls() }
       : undefined;

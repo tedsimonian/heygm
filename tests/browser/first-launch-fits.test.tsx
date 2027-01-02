@@ -6,7 +6,7 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * First launch fits the window (INF-17677): the message box, which nobody can
+ * First launch fits the window: the message box, which nobody can
  * type in yet, waits until a subscription is connected, so at the window's
  * opening size every line of the welcome shows with nothing to scroll, and the
  * box comes back once a subscription can answer.
@@ -47,10 +47,10 @@ test("the welcome fits the opening window without the message box, which returns
   expect(overflow()).toBeLessThanOrEqual(0);
 
   // Section: a subscription that can answer closes the gate, and the box opens.
-  const ready = subscribed(home)["inf:app:first-run"];
+  const ready = subscribed(home)["gm:app:first-run"];
   if (!ready) throw new Error("The subscribed home answers no first run");
-  bridge.answer("inf:app:first-run", ready);
-  bridge.push("inf:models:changed", { ok: true });
+  bridge.answer("gm:app:first-run", ready);
+  bridge.push("gm:models:changed", { ok: true });
   await expect.poll(() => seen(messageBox())).toBe(true);
   expect(messageBox()).toHaveProperty("disabled", false);
 });

@@ -6,10 +6,10 @@ import type { WorkShape, WorkShapeAsk } from "@shared/routingPolicy";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import type { HostChildProcess, HostChildSpawner } from "../host";
-import type { CrewSupervisorOptions, FirstmateHooks } from "../orchestrator/crewSupervisorOptions";
 import type { TaskIntake } from "../orchestrator/intake";
 import { parseSpawnIntent, renderIntentBrief, type SpawnIntent } from "../orchestrator/intentBrief";
 import type { SettleOwners } from "../orchestrator/settleOwners";
+import type { GmHooks, StudioSupervisorOptions } from "../orchestrator/studioSupervisorOptions";
 import type { TypedWake } from "../orchestrator/wakes";
 import {
   areaOf,
@@ -27,19 +27,19 @@ import type { ProgramChildMessage, ProgramParentMessage } from "./programProtoco
 import {
   callDigest,
   namedPremiumUnasked,
-  programCaptainModel,
+  programPersonModel,
   programRefusal,
 } from "./programScript";
 
 /**
- * The program runner (INF-799 piece 2, docs/programs.md). A program is a
+ * The program runner (docs/programs.md). A program is a
  * task whose shape carries a script; the host runs it here, never through
  * a model. Each running program has one process of its own
  * (./programProcess.ts) that evaluates the script; every host function the
  * script calls arrives as one call:
  *
  * - task(prompt, options) files a part, a child task of the program, and
- *   answers with the part's checked result once its crewmate reports it,
+ *   answers with the part's checked result once its helper reports it,
  *   its report text when it declared no shape, or null when it was dropped;
  * - ask(prompt, schema) answers through the one-question session with JSON
  *   the host checks against the schema, or null;
@@ -55,15 +55,15 @@ import {
  *
  * Two bounds, neither a number the host made up. The parts open at once
  * follow this Mac's processors, Claude's own rule. The total rests on the
- * captain's consent: the crewmate that starts the program proposes it, and a
+ * person's consent: the helper that starts the program proposes it, and a
  * call past it is held - nothing filed - until it is raised on the
- * captain's words, by that crewmate while its task is active or else by the
- * first mate, or the program is dropped (the `program-bound` hold).
+ * person's words, by that helper while its task is active or else by the
+ * GM, or the program is dropped (the `program-bound` hold).
  *
- * The crew's side lives here too: `programShape` checks the program a new
- * task declares, and `CrewPrograms` is the host this runner calls - it
+ * The studio's side lives here too: `programShape` checks the program a new
+ * task declares, and `StudioPrograms` is the host this runner calls - it
  * files and closes parts, answers ask(), holds a call at the bound and
- * records how a program ended. The crew supervisor composes both.
+ * records how a program ended. The studio supervisor composes both.
  */
 
 function errorText(caught: unknown): string {
@@ -82,10 +82,10 @@ function fromLabels(from: unknown): { labels: string[] } | { refused: string } {
   const labels: string[] = [];
   for (const label of listed) {
     if (typeof label !== "string" || !label)
-      // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
+      // i18n-exempt: a refusal the script's await throws, read by the helper's model.
       return { refused: "task()'s from names an earlier part's label, or a list of labels." };
     if (labels.includes(label))
-      // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
+      // i18n-exempt: a refusal the script's await throws, read by the helper's model.
       return { refused: `task()'s from names "${label}" twice.` };
     labels.push(label);
   }
@@ -103,7 +103,7 @@ export type ProgramPartAsk = {
   schema?: Record<string, unknown>;
   /** The script's requested slot; absent keeps ordinary kind-based routing. */
   intelligence?: IntelligenceBucket;
-  /** The model the captain named for this part, an id or provider/model key; routed as R0. */
+  /** The model the person named for this part, an id or provider/model key; routed as R0. */
   model?: string;
   /** The part, by id, whose last commit its working copy starts at. */
   from?: string;
@@ -135,9 +135,9 @@ export type ProgramHost = {
     prompt: string,
     schema: Record<string, unknown> | null,
   ): Promise<unknown>;
-  /** The program ended: the host records it, drops what is still open and tells its starter, else the first mate. */
+  /** The program ended: the host records it, drops what is still open and tells its starter, else the GM. */
   finish(program: TaskRecord, end: ProgramEnd): Promise<void>;
-  /** A call reached the program's bound and is held; its starter, else the first mate, hears it once per bound. */
+  /** A call reached the program's bound and is held; its starter, else the GM, hears it once per bound. */
   bounded(program: TaskRecord, calls: number): void;
   /** Parts one program keeps open at once, when not this computer's processors (`PROGRAM_PARTS_CAP`). */
   partsAtOnce?: number;
@@ -293,14 +293,14 @@ class RunningProgram {
       return;
     }
     if (opts.model !== undefined && (typeof opts.model !== "string" || !opts.model.trim())) {
-      // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
+      // i18n-exempt: a refusal the script's await throws, read by the helper's model.
       this.refuse(call, "task()'s model must name a model as a string: its id or provider/model.");
       return;
     }
     const model = typeof opts.model === "string" ? opts.model.trim() : undefined;
     // A named model wins over any level (R0), so a call asking for both asks two things.
     if (model && intelligence.data) {
-      // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
+      // i18n-exempt: a refusal the script's await throws, read by the helper's model.
       this.refuse(call, "task() takes model or intelligence, not both.");
       return;
     }
@@ -432,7 +432,7 @@ class RunningProgram {
       .at(-1)?.data;
     if (!last || last.checkBack !== undefined) return false;
     if (part.shape?.result_schema) return last.result !== undefined;
-    return last.waitingOnCaptain === undefined && last.needsFirstmate === undefined;
+    return last.waitingOnPerson === undefined && last.needsGm === undefined;
   }
 
   private settledValue(part: TaskRecord): { value: unknown } | undefined {
@@ -626,7 +626,7 @@ export class ProgramRunner {
 }
 
 /**
- * The program a new task declares (INF-799 piece 2, docs/programs.md):
+ * The program a new task declares (docs/programs.md):
  * its script checked for imports and that it compiles, its bound a
  * positive whole number, and a program process to run it on. A refusal
  * is words, nothing filed. A program's parts run in working copies of
@@ -643,7 +643,7 @@ export function programShape(
   if (!program) return "No program was given.";
   if (!spawner) return "This app cannot run a program.";
   // A task with no project runs its parts in working copies of the default
-  // workspace (INF-8592 finding 3); the personal workspace builds in one
+  // workspace; the personal workspace builds in one
   // shared folder, where parts would edit the same files at once.
   if (personal)
     return "A program runs its parts in working copies of their own, which the personal workspace does not have: give it a repo_id, or none for the default workspace.";
@@ -659,7 +659,7 @@ export function programShape(
 }
 
 /**
- * The branches of the finished programs this task's crewmate started
+ * The branches of the finished programs this task's helper started
  * (docs/programs.md, "Starting a program"): each program by key and title,
  * and the part whose saved work a shipping task branches from. Its
  * starter's report wake names them, so shipping one rests on this typed
@@ -670,7 +670,7 @@ export function startedProgramBranches(
   taskId: string,
 ): { key: string; title: string; branch: string }[] {
   return tasks.graph.linksTo(taskId).flatMap((link) => {
-    if (link.type !== "discovered-from" || link.actor !== "crewmate") return [];
+    if (link.type !== "discovered-from" || link.actor !== "helper") return [];
     const program = tasks.get(link.fromId);
     if (program?.status !== "done" || !program.shape?.program) return [];
     const label = tasks.latestResult(program.id)?.value.branch;
@@ -698,17 +698,17 @@ function programReportText(
   ].join(" ");
 }
 
-/** What the crew's program side reaches of the crew supervisor beyond its options. */
-export type CrewProgramsHost = {
+/** What the studio's program side reaches of the studio supervisor beyond its options. */
+export type StudioProgramsHost = {
   now(): number;
   /** Settling and closing: a part's close and a dropped part's teardown. */
   readonly settling: SettleOwners;
   /** Where a filed part runs and how it delivers (`TaskIntake.resolveGraphPlacement`). */
   resolveGraphPlacement: TaskIntake["resolveGraphPlacement"];
-  notifyOp: FirstmateHooks["notifyOp"];
-  broadcastCrewCounts(): void;
+  notifyOp: GmHooks["notifyOp"];
+  broadcastStudioCounts(): void;
   sweepGates(now: number): Promise<void>;
-  /** Steer a task's crewmate: the one that started a program hears it first. */
+  /** Steer a task's helper: the one that started a program hears it first. */
   steer(taskId: string, wake: TypedWake): Promise<unknown>;
   /**
    * Take a closed task's open cards down, as every close through `TaskClose`
@@ -732,27 +732,27 @@ function partWaits(tasks: TaskService, part: ProgramPartAsk): string[] {
 }
 
 /**
- * The crew's side of a running program (INF-799 piece 2, docs/programs.md):
- * the `ProgramHost` callbacks the runner calls. The crew supervisor
+ * The studio's side of a running program (docs/programs.md):
+ * the `ProgramHost` callbacks the runner calls. The studio supervisor
  * composes it and wires the runner to it.
  */
-export class CrewPrograms {
+export class StudioPrograms {
   /** The bound each program last told of reaching, so it is heard once per bound. */
   private readonly boundTold = new Map<string, number>();
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
-    private readonly host: CrewProgramsHost,
+    private readonly options: StudioSupervisorOptions,
+    private readonly host: StudioProgramsHost,
   ) {}
 
   /**
-   * One task() call of a program, filed as a part (INF-799 piece 2): a
+   * One task() call of a program, filed as a part: a
    * child of the program, when-ready, an internal step that delivers its
    * branch and its result (local-only, never a pull request), with the
    * script's schema as its result shape, the part it starts from as its
    * branch_from, or the parts it combines as its merge_from, and a `blocks`
    * link from each of those parts and each part whose result it builds on
-   * (`partWaits`). It carries the captain's words the program was filed with.
+   * (`partWaits`). It carries the person's words the program was filed with.
    */
   fileProgramPart(program: TaskRecord, part: ProgramPartAsk): TaskRecord | { refused: string } {
     if (part.intelligence === "premium" && !program.shape?.premium_ask) {
@@ -765,11 +765,11 @@ export class CrewPrograms {
         this.options.router,
         { model: part.model, override_model_id: part.model },
         program,
-        programCaptainModel(this.options.tasks, program),
+        programPersonModel(this.options.tasks, program),
       )
     ) {
       return {
-        // i18n-exempt: a refusal the script's await throws, read by the crewmate's model.
+        // i18n-exempt: a refusal the script's await throws, read by the helper's model.
         refused: `This part names ${part.model}, which is placed at premium; the user must request premium for the program first.`,
       };
     }
@@ -790,8 +790,8 @@ export class CrewPrograms {
     if (merging && "refused" in merging) return { refused: merging.refused };
     let intent: SpawnIntent;
     try {
-      // A part carries no words of the captain's: the script's prompt is its
-      // ask (INF-1939 friction 5, the captain's pick "Parts get no words").
+      // A part carries no words of the person's: the script's prompt is its
+      // ask (the person's pick "Parts get no words").
       intent = parseSpawnIntent({
         goal: part.prompt,
         ...(program.intent?.constraints ? { constraints: program.intent.constraints } : {}),
@@ -839,10 +839,10 @@ export class CrewPrograms {
       status: "open",
     });
     this.options.broadcastEvent({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `The program "${program.title}" (${program.key}) filed part ${record.key}: "${title}".`,
     });
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     void this.host.sweepGates(this.host.now());
     return record;
   }
@@ -893,21 +893,21 @@ export class CrewPrograms {
   }
 
   /**
-   * The crewmate that started a program, while its task is active, hears
-   * the program's bound and end first (INF-3022, the captain's answer
-   * "crewmate-then-first-mate"). A started task back in the backlog, or a
-   * closed one, leaves them to the first mate.
+   * The helper that started a program, while its task is active, hears
+   * the program's bound and end first (the person's answer
+   * "helper-then-gm"). A started task back in the backlog, or a
+   * closed one, leaves them to the GM.
    */
   private starter(program: TaskRecord): TaskRecord | undefined {
-    const origin = this.options.tasks.crewFilingOrigin(program.id);
+    const origin = this.options.tasks.studioFilingOrigin(program.id);
     return origin?.status === "active" && origin.backlogSince == null ? origin : undefined;
   }
 
   /**
    * A program's call reached its bound (the `program-bound` hold, resting
-   * on the captain's consent): nothing more is filed, and it is heard once
-   * per bound, to ask the captain - by the crewmate that started it while
-   * its task is active, else by the first mate.
+   * on the person's consent): nothing more is filed, and it is heard once
+   * per bound, to ask the person - by the helper that started it while
+   * its task is active, else by the GM.
    */
   programBounded(program: TaskRecord, calls: number): void {
     const bound = program.shape?.program?.bound ?? 0;
@@ -925,26 +925,24 @@ export class CrewPrograms {
       bound,
       calls,
     };
-    const toFirstmate = () => {
+    const toGm = () => {
       this.host.notifyOp({ facts }, "agent", program.id);
     };
     const starter = this.starter(program);
     if (!starter) {
-      toFirstmate();
+      toGm();
       return;
     }
-    this.host
-      .steer(starter.id, { facts: { ...facts, to: "crewmate" } })
-      .catch((caught: unknown) => {
-        console.warn("[program] its starter did not hear the bound:", caught);
-        toFirstmate();
-      });
+    this.host.steer(starter.id, { facts: { ...facts, to: "helper" } }).catch((caught: unknown) => {
+      console.warn("[program] its starter did not hear the bound:", caught);
+      toGm();
+    });
   }
 
   /**
-   * A program's script ended (INF-799 piece 2). Parts it never waited for
+   * A program's script ended. Parts it never waited for
    * are dropped; a task filed under it that is not one of its parts is not
-   * the script's, and keeps running (INF-2037). A returned value is its
+   * the script's, and keeps running. A returned value is its
    * typed result - checked against the program's own result shape when it
    * declared one - recorded as its
    * report, and the program closes done. Its branch is only the part its
@@ -952,8 +950,8 @@ export class CrewPrograms {
    * work a shipping task branches from; a script that names none - or an
    * empty one, null or "" - leaves nothing to ship. A thrown error, a result that does not fit, or a
    * `branch` naming no part that finished done closes it dropped as failed.
-   * Either way it is heard once: by the active crewmate whose task waits on
-   * it, as that wait's end, else by the first mate.
+   * Either way it is heard once: by the active helper whose task waits on
+   * it, as that wait's end, else by the GM.
    */
   async finishProgram(program: TaskRecord, end: ProgramEnd): Promise<void> {
     const tasks = this.options.tasks;
@@ -977,7 +975,7 @@ export class CrewPrograms {
     const misfit = schema && "value" in end ? resultRefusal(schema, value) : undefined;
     const returned =
       value && typeof value === "object" ? (value as { branch?: unknown }).branch : undefined;
-    // An empty branch is no branch: nothing to ship (the captain's N2 answer).
+    // An empty branch is no branch: nothing to ship (the person's N2 answer).
     const named =
       returned === null || (typeof returned === "string" && !returned.trim())
         ? undefined
@@ -1026,8 +1024,8 @@ export class CrewPrograms {
       this.host.retireCards(program.id, "finished", { keepNotes: true });
     }
     this.boundTold.delete(program.id);
-    this.host.broadcastCrewCounts();
-    // The crewmate whose task waits on it hears its close as that wait's end (always-wait).
+    this.host.broadcastStudioCounts();
+    // The helper whose task waits on it hears its close as that wait's end (always-wait).
     const starter = this.starter(program);
     if (
       starter &&

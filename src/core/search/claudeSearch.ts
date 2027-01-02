@@ -1,5 +1,5 @@
 import { parse } from "node:path";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import {
   WEB_SEARCH_INSTRUCTION,
   WEB_SEARCH_MAX_SOURCES,
@@ -9,8 +9,8 @@ import {
 import type { ModelSession, SessionFactory, SessionSpec } from "../session/session";
 
 /**
- * Claude's row of the Web search list for a crewmate that is not Claude
- * (docs/web-search.md, "Claude for other crewmates"): a one-shot Claude
+ * Claude's row of the Web search list for a helper that is not Claude
+ * (docs/web-search.md, "Claude for other helpers"): a one-shot Claude
  * session on a plan account whose only tool is the client's WebSearch, its
  * query the one prompt, its pages read off WebSearch's own output.
  */
@@ -28,7 +28,7 @@ export type ClaudeSearchOutcome = {
   sources: WebSource[];
   failure?: string;
   /** What the session's requests spent, as the client reported them. */
-  usage?: FmUsage;
+  usage?: GmUsage;
 };
 
 type JsonRecord = Record<string, unknown>;
@@ -62,7 +62,7 @@ export function claudeSearchSpec(
   return {
     machine: input.machine,
     owner: input.owner,
-    // Its drive's root folder: no path of the crewmate's goes with the query.
+    // Its drive's root folder: no path of the helper's goes with the query.
     cwd: parse(input.cwd).root || "/",
     binding: { backend: "claude", accountId: input.accountId },
     ...(input.model ? { model: input.model } : {}),
@@ -84,7 +84,7 @@ export async function runClaudeSearch(
   signal?: AbortSignal,
 ): Promise<ClaudeSearchOutcome> {
   const outputs: unknown[] = [];
-  let usage: FmUsage | undefined;
+  let usage: GmUsage | undefined;
   const outcome = (failure?: string): ClaudeSearchOutcome => {
     const sources = claudeSearchSources({
       results: outputs.flatMap((output) => {
@@ -99,7 +99,7 @@ export async function runClaudeSearch(
       ...(usage ? { usage } : {}),
     };
   };
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   if (signal?.aborted) return outcome("the search was stopped before it began");
   let session: ModelSession | undefined;
   let failure: string | undefined;
@@ -108,11 +108,11 @@ export async function runClaudeSearch(
     ended ??= reason;
     void session?.abort().catch(() => {});
   };
-  // i18n-exempt: served to a crewmate model
+  // i18n-exempt: served to a helper model
   const onAbort = () => stop("the search was stopped");
   signal?.addEventListener("abort", onAbort, { once: true });
   const timer = setTimeout(
-    // i18n-exempt: served to a crewmate model
+    // i18n-exempt: served to a helper model
     () => stop(`the search took longer than ${WEB_SEARCH_TIMEOUT_MS / 1000} seconds`),
     WEB_SEARCH_TIMEOUT_MS,
   );

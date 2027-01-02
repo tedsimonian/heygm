@@ -15,13 +15,13 @@ import { TaskTempFiles } from "./taskTemp";
 import { TIMELINE_CAP } from "./timelineCompaction";
 
 /**
- * The captain's ask of Dec 25, 2026, after a held merge card's note was
+ * The person's ask of Dec 25, 2026, after a held merge card's note was
  * folded and written again without end (#1784): "check other hasNoteWith
  * guards for the same fault". Each case runs a guard's own owner, over a task
  * whose reports alone hold its timeline past the cap, where compaction folds
  * every line it may in the write that adds it. The held card's own case is in
- * crewmateCards.reworkHold.test.ts, a wait for a model's in
- * crewSessions.leftModel.test.ts, and main's unread checks' in
+ * helperCards.reworkHold.test.ts, a wait for a model's in
+ * studioSessions.leftModel.test.ts, and main's unread checks' in
  * mainCheckWake.test.ts.
  */
 
@@ -49,7 +49,7 @@ function longTask(options: { closed?: "done" | "dropped"; there?: boolean } = {}
     tasks.close(TASK, {
       status: options.closed,
       reason: options.closed === "done" ? "answered" : "discarded",
-      actor: "captain",
+      actor: "person",
     });
   return {
     tasks,
@@ -146,7 +146,7 @@ describe("a once-only line on a timeline past the compaction cap", () => {
           ask: async () => ({ ok: true, leftovers: report }),
         } as unknown as WorkDevices,
         listsStops: () => true,
-        keptJobs: new KeptJobs(join(paths.crewmatesDir, "kept", "jobs.json"), () => 1),
+        keptJobs: new KeptJobs(join(paths.helpersDir, "kept", "jobs.json"), () => 1),
         log: () => {},
       });
       await closes.closeThere(COMPUTER, TASK);
@@ -161,7 +161,7 @@ describe("a once-only line on a timeline past the compaction cap", () => {
     const fresh = tasks.starts.startAgain(TASK, {
       id: "t-nightly-again",
       shape: { kind: "unclear" },
-      actor: "captain",
+      actor: "person",
     });
     expect(tasks.graph.startedAgainFrom(fresh)?.id).toBe(TASK);
   });
@@ -178,8 +178,8 @@ describe("a once-only line on a timeline past the compaction cap", () => {
   it("attaches a message once, and keeps the answer the message asked for", () => {
     const { tasks, lines } = longTask();
     tasks.capture.openAsk({ id: "m-1", text: "Did the nightly build pass?" });
-    expect(tasks.capture.attachAsk("m-1", TASK, "tool:steer_crewmate")).toBe(true);
-    expect(tasks.capture.attachAsk("m-1", TASK, "tool:steer_crewmate")).toBe(false);
+    expect(tasks.capture.attachAsk("m-1", TASK, "tool:steer_helper")).toBe(true);
+    expect(tasks.capture.attachAsk("m-1", TASK, "tool:steer_helper")).toBe(false);
     tasks.capture.tieRequest("m-1", TASK, "request-1");
     const attached = lines((event) => event.kind === "ask");
     expect(attached).toHaveLength(1);

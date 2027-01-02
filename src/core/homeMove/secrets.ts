@@ -82,7 +82,7 @@ function sealedApprovers(
 
 /**
  * What a move's sealed file says it was made of: never what the copies'
- * sealing makes (`StandbySecrets`), so a first mate started here again seals
+ * sealing makes (`StandbySecrets`), so a GM started here again seals
  * the values afresh, without the move's lock, at its first chance.
  */
 function moveMade(move: string): string {
@@ -92,8 +92,8 @@ function moveMade(move: string): string {
 /**
  * Seals the Secrets for a move (docs/devices.md, "Secrets in a move"), after
  * the stop and before the record's last pass: the protected owner spends the
- * captain's pass and hands the archive's fresh key, which is sealed to the
- * one lock the captain confirmed and again to each copy's lock, in the file
+ * person's pass and hands the archive's fresh key, which is sealed to the
+ * one lock the person confirmed and again to each copy's lock, in the file
  * the copies' Secrets already live in. The approving devices go beside the
  * values, sealed for that one lock. Answers whether it was written.
  */
@@ -132,7 +132,7 @@ export async function sealSecretsForMove(
 /**
  * A move that did not happen: the destination's key leaves the file a move
  * sealed, so the record here never again opens to that lock. The copies'
- * keys stay until the first mate here seals the values afresh.
+ * keys stay until the GM here seals the values afresh.
  */
 export function dropSecretsMoveKey(userData: string, move: string, deviceId: string): void {
   const sealed = readSealedSecrets(userData);

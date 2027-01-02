@@ -25,7 +25,7 @@ describe("an approved child on an earlier parent", () => {
     const own = change(at, {
       taskId: "csv",
       title: "feat: export CSV",
-      author: "Grace Crew",
+      author: "Grace Studio",
       from: original.head,
       approvedAt: 3000,
       files: csv,
@@ -105,7 +105,7 @@ describe("an approved child on an earlier parent", () => {
           if (accepted) {
             const commit = combined.members.find((m) => m.head === child.head)?.commit ?? "";
             expect(run(at.home, "show", "--format=%an", "--name-only", commit)).toBe(
-              "Grace Crew\n\nsrc/csv.ts",
+              "Grace Studio\n\nsrc/csv.ts",
             );
             expect(run(at.home, "show", `${commit}:src/csv.ts`)).toBe(csv["src/csv.ts"].trim());
             expect(run(at.home, "rev-parse", `${commit}^`)).toBe(
@@ -163,7 +163,7 @@ it("aborts an interrupted carrier read instead of reporting a changed ref", asyn
   });
 });
 
-// Intent: INF-9159's approved plan (positions 2, 4 and 24/29 of PR #545): separate a mixed-base
+// Intent: An approved plan (positions 2, 4 and 24/29 of PR #545): separate a mixed-base
 // child's own authored range from its older-batch carrier constraints, verifying both in Git.
 describe("mixed-base child descending from an older batch and its approved parent", () => {
   it("reproduces 0 -> 1 -> 10 conflicts across parent, kept-files and translation positions, keeping own credit", async () => {
@@ -242,7 +242,7 @@ describe("mixed-base child descending from an older batch and its approved paren
       ...change(at, {
         taskId: "child-8756",
         title: "feat: antigravity child",
-        author: "Grace Crew",
+        author: "Grace Studio",
         from: cleanParent.head,
         approvedAt: 300,
         files: childFiles,
@@ -306,7 +306,7 @@ describe("mixed-base child descending from an older batch and its approved paren
       childOnCleanParent.taskId,
     ]);
     const childCommit = pos2.members[2]?.commit ?? "";
-    expect(run(at.home, "show", "--format=%an", "--no-patch", childCommit)).toBe("Grace Crew");
+    expect(run(at.home, "show", "--format=%an", "--no-patch", childCommit)).toBe("Grace Studio");
     const changedAtPos2 = run(at.home, "diff", "--name-only", `${childCommit}^`, childCommit).split(
       "\n",
     );
@@ -367,7 +367,7 @@ describe("mixed-base child descending from an older batch and its approved paren
     expect(conflictsAt(pos24.head, cleanParent.head)).toHaveLength(10);
 
     // An unmet carrier constraint (m0 neither ahead nor merged) no longer refuses the child when
-    // its own difference from the parent still combines (INF-10199): it goes as that difference
+    // its own difference from the parent still combines: it goes as that difference
     // alone, carrying nothing of m0's.
     const missingCarrier = await combine({
       repoDir: at.home,
@@ -422,17 +422,17 @@ describe("mixed-base child descending from an older batch and its approved paren
       base: parent.branch,
     };
     // Child merges parent and oldBatch (incomparable bases), plus adds its own file.
-    run(at.work, "checkout", "--quiet", "-B", "fm/incomparable", oldBatch.head);
+    run(at.work, "checkout", "--quiet", "-B", "heygm/incomparable", oldBatch.head);
     run(at.work, "merge", "--quiet", "--no-ff", parent.head, "-m", "merge parent");
     const { writeFileSync } = await import("node:fs");
     writeFileSync(`${at.work}/src/child.ts`, "export const child = 1;\n");
     run(at.work, "add", "src/child.ts");
     run(at.work, "commit", "-qm", "feat: child work");
-    run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/fm/incomparable");
+    run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/heygm/incomparable");
     const childHead = run(at.work, "rev-parse", "HEAD");
     const child = {
       taskId: "child-incomp",
-      branch: "fm/incomparable",
+      branch: "heygm/incomparable",
       head: childHead,
       title: "feat: child on incomparable bases",
       body: "",
@@ -462,7 +462,7 @@ describe("mixed-base child descending from an older batch and its approved paren
 
 // Intent: docs/forge.md, "a batch carries it only once that base is already in", and
 // BatchChange.base: a stacked pull request never goes without its stacked branch's work, whether
-// or not it was rebuilt on a batch version (INF-10927's review of INF-10875's fix A).
+// or not it was rebuilt on a batch version (a review of an earlier task).
 describe("a stacked pull request in a batch", () => {
   it("goes only while the batch holds its stacked branch, for every base place and rebuilt or not", async () => {
     const at = host();

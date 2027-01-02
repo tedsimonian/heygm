@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import {
   IMAGE_GENERATION_ROWS,
   type ImageAccount,
@@ -26,10 +26,10 @@ import {
 
 /**
  * The home's image generation (docs/image-generation.md): the Image
- * generation switches are the home's, a crewmate here makes pictures on
- * this home's Codex and Grok accounts, and a crewmate on a computer that
+ * generation switches are the home's, a helper here makes pictures on
+ * this home's Codex and Grok accounts, and a helper on a computer that
  * runs work makes them there, on that computer's accounts, asking the home
- * only the switches and the model (`inf:work:image-choice`).
+ * only the switches and the model (`gm:work:image-choice`).
  */
 
 export type HomeImagesOptions = {
@@ -56,7 +56,7 @@ export type HomeImagesOptions = {
     taskId: string;
     accountId?: string;
     model?: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }): void;
   now?: () => number;
 };
@@ -80,7 +80,7 @@ export class HomeImages {
   }
 
   /**
-   * Whether a crewmate session opening now on a computer is served
+   * Whether a helper session opening now on a computer is served
    * `generate_image`: that computer has an account that is on, whose row's
    * switch is on and, for Codex, whose plan is not Free. `rows` names the
    * rows that computer can make pictures for: a computer that runs work
@@ -121,7 +121,7 @@ export class HomeImages {
     return model && { provider: model.provider, id: model.id };
   }
 
-  /** A picture for a crewmate here, on this home's Codex and Grok accounts. */
+  /** A picture for a helper here, on this home's Codex and Grok accounts. */
   generate(
     caller: ImageCaller,
     input: GenerateImageInput,
@@ -150,7 +150,7 @@ export class HomeImages {
 
   /**
    * What a computer that runs work is answered before each call
-   * (`inf:work:image-choice`): every row's switch spelled out, since that
+   * (`gm:work:image-choice`): every row's switch spelled out, since that
    * computer reads a row its home left out as off (`besideImages`).
    */
   answer(): { choice: ImageGenerationChoice; model?: { provider: string; id: string } } {
@@ -169,7 +169,7 @@ export class HomeImages {
     taskId: string;
     accountId: string;
     model: { provider: string; id: string };
-    usage: FmUsage;
+    usage: GmUsage;
   }): void {
     this.options.recordUsage(input);
   }

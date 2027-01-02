@@ -89,7 +89,7 @@ export const customApiFileViewSchema = z.object({
 export type CustomApiFileView = z.infer<typeof customApiFileViewSchema>;
 
 /**
- * A connection of the first mate's computer as it sends it: a file's
+ * A connection of the GM's computer as it sends it: a file's
  * definition, with each model line saying what that computer's own check of
  * it says (`homeCheck`). An older computer drops `homeCheck`.
  */
@@ -99,7 +99,7 @@ export const customHomeConnectionSchema = customFileDefinitionSchema.extend({
 export type CustomHomeConnection = z.infer<typeof customHomeConnectionSchema>;
 
 /**
- * One connection of the first mate's computer as a computer that runs work
+ * One connection of the GM's computer as a computer that runs work
  * follows it: its account id there, and what it says now, with no key, no
  * secret header value and no check's fingerprint.
  */

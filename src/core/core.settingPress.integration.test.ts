@@ -7,8 +7,8 @@ import { type Core, startCore } from "./index";
 import { keptRoot } from "./tasks/taskStops";
 
 /**
- * The approved plan's "Make each a card the first mate puts up when the captain
- * asks, whose press runs the change under the captain's own consent", through
+ * The approved plan's "Make each a card the GM puts up when the person
+ * asks, whose press runs the change under the person's own consent", through
  * the home's own card stack and dispatcher.
  */
 
@@ -34,7 +34,7 @@ function offerScheduler(on: boolean) {
   return { card, button };
 }
 
-it("turns the scheduler on by the captain's press, and by neither a card's script nor a call", async () => {
+it("turns the scheduler on by the person's press, and by neither a card's script nor a call", async () => {
   const { card, button } = offerScheduler(true);
   const { cardActions } = core.services.supervisor;
   for (const source of ["frame", "voice"] as const)
@@ -43,7 +43,7 @@ it("turns the scheduler on by the captain's press, and by neither a card's scrip
 
   cardActions.act(card.id, button.id);
   const lines = async () =>
-    (await core.dispatch("inf:feed:recent", [])).filter((line) =>
+    (await core.dispatch("gm:feed:recent", [])).filter((line) =>
       line.text.includes("System resource scheduler"),
     );
   // The switch reads on before its file is saved, and the line comes only after that.
@@ -52,10 +52,10 @@ it("turns the scheduler on by the captain's press, and by neither a card's scrip
 });
 
 it("changes nothing when an earlier change in line made the press's facts untrue", async () => {
-  await core.dispatch("inf:devices:set-scheduler", [null, true, true]);
+  await core.dispatch("gm:devices:set-scheduler", [null, true, true]);
   const { card, button } = offerScheduler(false);
-  // In line first, and not yet run as the captain presses.
-  const first = core.dispatch("inf:devices:set-scheduler", [null, false, true]);
+  // In line first, and not yet run as the person presses.
+  const first = core.dispatch("gm:devices:set-scheduler", [null, false, true]);
   core.services.supervisor.cardActions.act(card.id, button.id);
   await first;
   const now = () => core.services.supervisor.cards.snapshot().find((each) => each.id === card.id);
@@ -63,9 +63,9 @@ it("changes nothing when an earlier change in line made the press's facts untrue
   expect(isOn()).toBe(false);
 });
 
-it("forgets a kept job by the captain's press", async () => {
+it("forgets a kept job by the person's press", async () => {
   const jobs = core.services.leftovers.keptJobs;
-  const folder = join(keptRoot(core.services.paths.crewmatesDir), "task-8-s1");
+  const folder = join(keptRoot(core.services.paths.helpersDir), "task-8-s1");
   mkdirSync(folder, { recursive: true });
   jobs.record(
     [
@@ -75,15 +75,15 @@ it("forgets a kept job by the captain's press", async () => {
         check: "true",
         remove: "exit 3",
         folder,
-        account: "captain",
+        account: "person",
       },
     ],
-    { computer: null, task: "task-8", key: "INF-8" },
+    { computer: null, task: "task-8", key: "HGM-8" },
   );
   const forget = () => core.services.settingPress.propose("kept-job-forget", { id: "task-8-s1" });
   // Its remove was never tried, so Settings offers no Forget either.
   expect(forget).toThrow();
-  await core.dispatch("inf:automation:kept-remove", ["task-8-s1"]);
+  await core.dispatch("gm:automation:kept-remove", ["task-8-s1"]);
   const { cardId } = forget();
   const card = core.services.supervisor.cards.snapshot().find((each) => each.id === cardId);
   const button = card?.actions.find((action) => action.default);

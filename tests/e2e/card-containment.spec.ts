@@ -34,7 +34,7 @@ import { type StunStandIn, startStunStandIn } from "./stunStandIn";
 
 /**
  * The containment corpus. There is no card-body sanitizer since the
- * captain's 2026-09-15 decision (direction C, `docs/live-prototype-security.md`):
+ * person's 2026-09-15 decision (direction C, `docs/live-prototype-security.md`):
  * a body renders exactly as its author wrote it, and the boundary is the
  * `<iframe sandbox="allow-scripts">`, the frame CSP (`default-src 'none'`,
  * every script by hash) and the host's validation of every bridge message.
@@ -208,7 +208,7 @@ test("a body's own data: image renders, and it is the only image source there is
   expect(mockProvider?.cardFetchProbeHits()).toBe(0);
 });
 
-// INF-128's plan, approved by the captain with "Yes: a project font draws, a
+// A plan, approved by the person with "Yes: a project font draws, a
 // broken one is refused at send, and the card still loads nothing else".
 test("a preview draws its project's own font file, a damaged one is refused when sent, and nothing else loads", async () => {
   const { page, mockProvider } = launched;
@@ -216,7 +216,7 @@ test("a preview draws its project's own font file, a damaged one is refused when
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${PROJECT_FONT_PROMPT_MARKER}`);
   await input.press("Enter");
-  // The crewmate first names a copy damaged inside its compressed data,
+  // The helper first names a copy damaged inside its compressed data,
   // which the host's font engine refuses with what to fix; only reading that
   // refusal does it send the preview again, naming the real file.
   await expect(() => showCard(page, PROJECT_FONT_CARD_TITLE)).toPass({ timeout: 60_000 });
@@ -255,7 +255,7 @@ test("a preview draws its project's own font file, a damaged one is refused when
   // The same sheet's face named by a web address reached nothing.
   expect(mockProvider?.cardFetchProbeHits()).toBe(0);
 
-  // INF-145's review, decided for the captain's security ask: a body on the
+  // A review, decided for the person's security ask: a body on the
   // srcdoc vehicle draws the app's own typefaces and loads no kept font,
   // however a body comes to name its address.
   await showCard(page, ATTACK_CARD_TITLES.srcdoc);
@@ -274,7 +274,7 @@ test("a preview draws its project's own font file, a damaged one is refused when
   expect(await loads(kept as string)).toBe("refused");
 });
 
-// INF-14667 and INF-14701: no frame policy covers WebRTC, and the window's
+// No frame policy covers WebRTC, and the window's
 // WebRTC setting still lets a connection reach a TURN server over TCP with
 // words the card chose, so a card's own scripts must find no RTCPeerConnection
 // by any way they can run, in the card's frame or a frame they make.
@@ -296,7 +296,7 @@ test("a card's scripts reach no STUN or TURN server they name through WebRTC", a
   expect(stun.requests()).toEqual([]);
 });
 
-// INF-14667: the window's WebRTC setting holds for every web contents, the
+// The window's WebRTC setting holds for every web contents, the
 // app's own page included, which keeps its RTCPeerConnection; card and panel
 // scripts lose theirs, so this page is where the setting alone shows.
 test("the app's own page sends no WebRTC UDP, reaching a TURN server only over TCP", async () => {
@@ -353,7 +353,7 @@ test("the app's own page sends no WebRTC UDP, reaching a TURN server only over T
   }
 });
 
-// The ask that a card's script makes no sound until the captain presses
+// The ask that a card's script makes no sound until the person presses
 // something in it: Web Audio, a generated track and speech, tried as the
 // card arrives in its own frame and in a frame its script makes, are each
 // held for a press; a press on the card's own button lets its sound start.
@@ -378,9 +378,9 @@ test("a card's scripts start no sound as it arrives, in its frame or one they ma
 // The app's own sound, ambient music and a call's audio, starts with no
 // press in the window (docs/live-prototype-security.md, "Sound"), so its
 // page holds a press from its first script, which it spent at once: the
-// window's gates never take it for the captain's. A reload is a page no
+// window's gates never take it for the person's. A reload is a page no
 // press reached, and the main process reads it with none of its own.
-test("the app's own page may start sound with no press, and holds no press of the captain's", async () => {
+test("the app's own page may start sound with no press, and holds no press of the person's", async () => {
   const { app, page } = launched;
   await page.reload();
   const reading = await app.evaluate(

@@ -26,7 +26,7 @@ function watch(db: AppDatabase): Pass {
   const pass: Pass = { version: -1, active: false, reads: new Map() };
   // Like the feed projection, watch the connection, not just one store's
   // writes. A rollback may evict a fact but can never populate one.
-  db.function("fm_presentation_drop", (source: Source, id: string | null) => {
+  db.function("gm_presentation_drop", (source: Source, id: string | null) => {
     if (id !== null) pass.reads.get(source)?.delete(id);
     if (source === "cards") pass.reads.get(source)?.delete("");
     return null;
@@ -34,14 +34,14 @@ function watch(db: AppDatabase): Pass {
   for (const [source, column] of Object.entries(columns)) {
     for (const action of ["INSERT", "UPDATE", "DELETE"]) {
       // i18n-exempt: SQL for connection-local triggers
-      const drop = (side: string) => `SELECT fm_presentation_drop('${source}', ${side}.${column});`;
+      const drop = (side: string) => `SELECT gm_presentation_drop('${source}', ${side}.${column});`;
       const sides = action === "INSERT" ? ["NEW"] : action === "DELETE" ? ["OLD"] : ["OLD", "NEW"];
       // i18n-exempt: SQL for connection-local triggers
       const affected = sides.map((side) =>
         source === "task_events" ? `${side}.kind = 'report'` : `${side}.${column} IS NOT NULL`,
       );
       // i18n-exempt: SQL for connection-local triggers
-      db.exec(`CREATE TEMP TRIGGER IF NOT EXISTS fm_presentation_${source}_${action} AFTER ${action} ON ${source}
+      db.exec(`CREATE TEMP TRIGGER IF NOT EXISTS gm_presentation_${source}_${action} AFTER ${action} ON ${source}
         WHEN ${affected.join(" OR ")} BEGIN ${sides.map(drop).join(" ")} END`);
     }
   }

@@ -26,9 +26,9 @@ export type PlacedClosesOptions = {
   listsStops: (deviceId: string) => boolean;
   /**
    * A close there of a task that is still open, so it runs elsewhere now,
-   * did something its crewmate should hear: what ran or ended there and
+   * did something its helper should hear: what ran or ended there and
    * what keeps running (`TaskMoves.tellLeftComputer`). `order` names the
-   * close order, which the crewmate hears once.
+   * close order, which the helper hears once.
    */
   leftComputer?: (task: string, deviceId: string, report: LeftoversReport, order: string) => void;
   /**
@@ -55,21 +55,21 @@ export class PlacedCloses {
   async removeClosedTaskFiles(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-files">> {
+  ): Promise<WorkOrderResponse<"gm:session:clean-files">> {
     if (!record.deviceId || !TaskService.isClosed(record))
       throw new Error("This task is not closed on another computer.");
     const deviceId = record.deviceId;
     if (!this.options.devices.inReach(deviceId))
       throw new Error("This task's computer is out of reach.");
     await this.closeThere(deviceId, record.id);
-    const result = await this.options.devices.ask(deviceId, "inf:session:clean-files", [
+    const result = await this.options.devices.ask(deviceId, "gm:session:clean-files", [
       {
         orderId: `clean-files:${record.id}:${record.closedAt}`,
         task: record.id,
         ...(keep ? { keep } : {}),
       },
     ]);
-    return workOrders["inf:session:clean-files"].response.parse(result);
+    return workOrders["gm:session:clean-files"].response.parse(result);
   }
 
   /**
@@ -80,7 +80,7 @@ export class PlacedCloses {
   async removeClosedTaskTemp(
     record: TaskRetentionFields,
     keep?: KeptFilesKeep,
-  ): Promise<WorkOrderResponse<"inf:session:clean-temp">> {
+  ): Promise<WorkOrderResponse<"gm:session:clean-temp">> {
     if (!record.deviceId || !TaskService.isClosed(record))
       throw new Error("This task is not closed on another computer.");
     const deviceId = record.deviceId;
@@ -90,14 +90,14 @@ export class PlacedCloses {
     if (!speaksTempCleanup(version))
       throw new Error("This computer needs an update before temporary files can be removed.");
     await this.closeThere(deviceId, record.id);
-    const result = await this.options.devices.ask(deviceId, "inf:session:clean-temp", [
+    const result = await this.options.devices.ask(deviceId, "gm:session:clean-temp", [
       {
         orderId: `clean-temp:${record.id}:${record.closedAt}`,
         task: record.id,
         ...(keep ? { keep } : {}),
       },
     ]);
-    return workOrders["inf:session:clean-temp"].response.parse(result);
+    return workOrders["gm:session:clean-temp"].response.parse(result);
   }
 
   /**
@@ -109,7 +109,7 @@ export class PlacedCloses {
    * work on, and its answer's report goes on the task's timeline once
    * (docs/leftover-programs.md, "On a computer that runs work"). A task
    * still open, as after a move off that computer, keeps its kept jobs
-   * running there until its own close decides them, and its crewmate hears
+   * running there until its own close decides them, and its helper hears
    * what the close did there.
    */
   async closeThere(deviceId: string, task: string, orderId = `close:${task}`): Promise<unknown> {
@@ -124,7 +124,7 @@ export class PlacedCloses {
     // close, or one whose record is gone, removes them, as the computer
     // does when the order says nothing.
     const keeps = open || (record !== undefined && keepsAtClose(record.closedReason) === "keep");
-    const answer = await this.options.devices.ask(deviceId, "inf:session:close", [
+    const answer = await this.options.devices.ask(deviceId, "gm:session:close", [
       {
         orderId,
         task,
@@ -133,7 +133,7 @@ export class PlacedCloses {
         ...(keeps ? { keeps: "keep" as const } : {}),
       },
     ]);
-    const parsed = workOrders["inf:session:close"].response.safeParse(answer);
+    const parsed = workOrders["gm:session:close"].response.safeParse(answer);
     const report = parsed.success ? parsed.data.leftovers : undefined;
     // An order asked again is answered as it was: its report is noted once.
     const noted = `${deviceId}:${orderId}`;
@@ -173,7 +173,7 @@ export class PlacedCloses {
           `could not record the kept jobs of ${task}: ${caught instanceof Error ? caught.message : String(caught)}`,
         );
       }
-    if (open && report && toldToCrewmate(report))
+    if (open && report && toldToHelper(report))
       this.options.leftComputer?.(task, deviceId, report, orderId);
     return answer;
   }
@@ -188,12 +188,12 @@ export class PlacedCloses {
 }
 
 /**
- * What a close there did that the crewmate of a task running elsewhere now
+ * What a close there did that the helper of a task running elsewhere now
  * should hear: a stop that ran or did not, a program it ended or that
  * survived, or a job that keeps running. Whether its folders could be read
  * says nothing about its work.
  */
-function toldToCrewmate(report: LeftoversReport): boolean {
+function toldToHelper(report: LeftoversReport): boolean {
   return (
     report.stops.length > 0 ||
     report.programs.length > 0 ||

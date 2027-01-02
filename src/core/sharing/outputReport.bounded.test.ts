@@ -9,7 +9,7 @@ import { type OutputReportReads, OutputReports } from "./outputReport";
 import { SharingService } from "./sharingService";
 
 /**
- * The captain's choice on INF-14415 ("Privately to HeyGM contributors, typed
+ * The person's choice on an earlier task ("Privately to HeyGM contributors, typed
  * facts only, no words"; docs/sharing.md, "A report of a model's words"), as
  * one sentence: whatever the Diagnostics switch, the notice, other events,
  * a phone's events and the order they come in, pressing Send puts exactly one
@@ -46,12 +46,12 @@ async function settle(): Promise<void> {
   for (let index = 0; index < 40; index += 1) await Promise.resolve();
 }
 
-/** A crewmate's card whose task ran on Codex, as the card and task records read. */
+/** A helper's card whose task ran on Codex, as the card and task records read. */
 const READS: OutputReportReads = {
   card: (cardId) =>
-    cardId === "card-launch-week" ? { author: "crewmate", taskId: "INF-4821" } : null,
-  taskProvider: (taskId) => (taskId === "INF-4821" ? "openai-codex" : null),
-  firstmateProvider: () => "anthropic-claude",
+    cardId === "card-launch-week" ? { author: "helper", taskId: "HGM-4821" } : null,
+  taskProvider: (taskId) => (taskId === "HGM-4821" ? "openai-codex" : null),
+  gmProvider: () => "anthropic-claude",
 };
 const REPORT: OutputReportRequest = {
   target: { place: "card", cardId: "card-launch-week" },
@@ -63,7 +63,7 @@ const REPORT_DATA = {
   device: "android_phone",
   reason: "offensive",
   place: "card",
-  writer: "crewmate",
+  writer: "helper",
   provider: "openai_codex",
   version: VERSION,
 };
@@ -110,7 +110,7 @@ describe("a report goes once, as typed facts only, whatever Diagnostics says, un
           settings,
           emit: () => undefined,
           raw: wire,
-          telemetryConfig: { websiteID: SITE, app: "firstmate-3000", version: VERSION },
+          telemetryConfig: { websiteID: SITE, app: "heygm", version: VERSION },
           destination,
           decisions: { list: () => [], count: () => 0 },
           newInstallId: () => `00000000-0000-4000-8000-${String(++minted).padStart(12, "0")}`,
@@ -137,7 +137,7 @@ describe("a report goes once, as typed facts only, whatever Diagnostics says, un
               outcome = (await reports.send(REPORT)).outcome;
               break;
             case "record":
-              sharing.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+              sharing.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
               break;
             case "phone":
               sharing.recordPhone(

@@ -34,8 +34,8 @@ import {
 import { type PushRights, pushVerdicts, type RepositoryFacts } from "./refRule";
 
 /**
- * The app's git endpoint (`docs/forge.md`, "Crew git through the app"): a
- * git smart-HTTP server on this computer's loopback that crew git, and the
+ * The app's git endpoint (`docs/forge.md`, "Studio git through the app"): a
+ * git smart-HTTP server on this computer's loopback that studio git, and the
  * app's own, reach instead of a code host the app signs in to. Git sends
  * its requests here because each child's settings map the host onto
  * `/forge/<host>/` (`gitRouteParameters`), and sends a key the shipped
@@ -69,7 +69,7 @@ export type GitEndpointOptions = {
   hosts: () => readonly string[];
   /**
    * The one function that says which sign-in serves this key's owner on
-   * this host; never "the host's only sign-in" (INF-14553 gives a task one
+   * this host; never "the host's only sign-in" (an earlier task gives a task one
    * of several).
    */
   /**
@@ -104,7 +104,7 @@ const HEAD_TTL_MS = 30_000;
 const LINK_TTL_MS = 60 * 60_000;
 const LINK_PREFIX = ".heygm-lfs/";
 
-// i18n-exempt: git's own replies and the health log, read by crewmates and in English
+// i18n-exempt: git's own replies and the health log, read by helpers and in English
 const FETCH_ONLY_LFS =
   "This key fetches only: it uploads no Git LFS objects and makes or removes no locks.";
 
@@ -387,7 +387,7 @@ export class GitEndpoint {
       writeFileSync(scratch, JSON.stringify(this.created), { mode: 0o600 });
       renameSync(scratch, this.options.createdFile);
     } catch (error) {
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(
         `git endpoint: could not keep the branches tasks created (${(error as Error).message})`,
       );
@@ -412,9 +412,9 @@ export class GitEndpoint {
 
   private failed(response: ServerResponse, error: unknown): void {
     const message = error instanceof Error ? error.message : String(error);
-    // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+    // i18n-exempt: git's own replies and the health log, read by helpers and in English
     this.options.log(`git endpoint: a request failed (${message})`);
-    // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+    // i18n-exempt: git's own replies and the health log, read by helpers and in English
     this.refuse(response, 502, `HeyGM's git route could not reach the host: ${message}`);
   }
 
@@ -427,7 +427,7 @@ export class GitEndpoint {
       request.headers.origin !== undefined
     ) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 403, "This is not a request git makes.");
       return;
     }
@@ -444,18 +444,18 @@ export class GitEndpoint {
       (request.url ?? "").split("?")[0]?.includes("%")
     ) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 404, "HeyGM's git route serves only hosts the app signs in to.");
       return;
     }
     const route = routeOf(request.method ?? "GET", match[2] ?? "", url.search);
     if (!route) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(
         `git endpoint: refused ${request.method} on ${host}: not a path git or Git LFS uses`,
       );
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 403, "HeyGM's git route passes only git's and Git LFS's own requests.");
       return;
     }
@@ -474,7 +474,7 @@ export class GitEndpoint {
         response.end();
         return;
       }
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 401, "HeyGM's git route needs the shell's key.", {
         // i18n-exempt: an HTTP header value
         "www-authenticate": 'Basic realm="HeyGM"',
@@ -484,9 +484,9 @@ export class GitEndpoint {
     const owner = this.keys.owner(key);
     if (!owner) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(`git endpoint: refused a request on ${host}: its key opens nothing`);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 403, "This key opens nothing: run git in the task's own shell.");
       return;
     }
@@ -497,11 +497,11 @@ export class GitEndpoint {
     const signIn = await this.options.signInFor(owner, host, route.repository);
     if (!signIn) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(`git endpoint: no sign-in serves ${host} now`);
       // A refused sign-in, as git reads one, so the task waits for the
       // account its project uses (`forgeAuthRequired`); never another one.
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 401, `HeyGM has no sign-in to ${host} that serves this project.`, {
         // i18n-exempt: an HTTP header value
         "www-authenticate": 'Basic realm="HeyGM"',
@@ -525,7 +525,7 @@ export class GitEndpoint {
         // may lead off the host, where the endpoint never sees them used.
         const body = owner.kind === "fetch" ? await this.downloadOnly(request) : undefined;
         if (typeof body === "string") {
-          // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+          // i18n-exempt: git's own replies and the health log, read by helpers and in English
           this.refuse(response, 403, body);
           return;
         }
@@ -540,7 +540,7 @@ export class GitEndpoint {
       case "lfs-locks":
         if (owner.kind === "fetch" && request.method !== "GET") {
           request.resume();
-          // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+          // i18n-exempt: git's own replies and the health log, read by helpers and in English
           this.refuse(response, 403, FETCH_ONLY_LFS);
           return;
         }
@@ -646,7 +646,7 @@ export class GitEndpoint {
     for (const [name, value] of Object.entries(reply.headers)) {
       if (value === undefined || HOP.has(name)) continue;
       const text = Array.isArray(value) ? value.join("\n") : String(value);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       if (holdsSignIn(text, forms))
         return `the host's reply carried the sign-in in its ${name} header`;
       out[name] = value;
@@ -656,7 +656,7 @@ export class GitEndpoint {
       const upstream = this.upstreamOf(host);
       const resolved = new URL(location, upstream.origin);
       if (resolved.origin !== new URL(upstream.origin).origin)
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         return `the host redirected to another host (${resolved.host})`;
       out.location = `${this.address}/forge/${host}${resolved.pathname}${resolved.search}`;
     }
@@ -665,7 +665,7 @@ export class GitEndpoint {
 
   private rejectedBy(host: string, reply: IncomingMessage, signIn: GitSignIn): void {
     if (reply.statusCode === 401) {
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(`git endpoint: ${host} turned the sign-in away`);
       this.options.onRejected?.(signIn.key ?? host);
     }
@@ -699,16 +699,16 @@ export class GitEndpoint {
     const headers = this.replyHeaders(host, answer, forms);
     if (typeof headers === "string") {
       answer.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(`git endpoint: refused a reply from ${host}: ${headers}`);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 502, `HeyGM's git route refused the host's reply: ${headers}.`);
       return;
     }
     const ok = answer.statusCode === 200;
     if (how.reply === "advertisement" && ok) {
       const whole = await readWhole(answer, READ_WHOLE_MAX);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       if (!whole)
         return this.refuse(response, 502, "The host's push advertisement is too large to read.");
       let body: Buffer;
@@ -717,11 +717,11 @@ export class GitEndpoint {
           decode(whole, answer.headers["content-encoding"] as string | undefined),
         );
       } catch (error) {
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         this.options.log(
           `git endpoint: could not read ${host}'s push advertisement (${(error as Error).message})`,
         );
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         return this.refuse(
           response,
           502,
@@ -736,7 +736,7 @@ export class GitEndpoint {
     }
     if (how.reply === "lfs" && ok && how.owner) {
       const whole = await readWhole(answer, READ_WHOLE_MAX);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       if (!whole)
         return this.refuse(response, 502, "The host's Git LFS reply is too large to read.");
       let text: string;
@@ -754,11 +754,11 @@ export class GitEndpoint {
         );
         text = JSON.stringify(reply);
       } catch (error) {
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         this.options.log(
           `git endpoint: could not read ${host}'s Git LFS reply (${(error as Error).message})`,
         );
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         return this.refuse(
           response,
           502,
@@ -766,9 +766,9 @@ export class GitEndpoint {
         );
       }
       if (holdsSignIn(text, forms)) {
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         this.options.log(`git endpoint: refused ${host}'s Git LFS reply: it carried the sign-in`);
-        // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+        // i18n-exempt: git's own replies and the health log, read by helpers and in English
         return this.refuse(
           response,
           502,
@@ -810,7 +810,7 @@ export class GitEndpoint {
       JSON.stringify(kept.owner) !== JSON.stringify(owner)
     ) {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(
         response,
         404,
@@ -834,7 +834,7 @@ export class GitEndpoint {
     const replyHeaders = this.replyHeaders(host, answer, forms);
     if (typeof replyHeaders === "string") {
       answer.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       return this.refuse(
         response,
         502,
@@ -909,7 +909,7 @@ export class GitEndpoint {
     const encoding = String(request.headers["content-encoding"] ?? "identity").toLowerCase();
     const inflater =
       encoding === "gzip" ? createGunzip() : encoding === "deflate" ? createInflate() : undefined;
-    // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+    // i18n-exempt: git's own replies and the health log, read by helpers and in English
     if (!inflater && encoding !== "identity") return `a push body in ${encoding}`;
     if (inflater)
       inflater.on("data", (chunk: Buffer) => {
@@ -927,11 +927,11 @@ export class GitEndpoint {
       }
       if (opening) return { opening, raw, rest: iterator };
       const next = await iterator.next();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       if (next.done) return "a push that ends before its ref commands";
       raw.push(next.value);
       size += next.value.length;
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       if (size > PUSH_OPENING_MAX) return "ref commands longer than the endpoint reads";
       if (inflater) {
         inflater.write(next.value);
@@ -949,7 +949,7 @@ export class GitEndpoint {
     request: IncomingMessage,
     response: ServerResponse,
   ): Promise<void> {
-    // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+    // i18n-exempt: git's own replies and the health log, read by helpers and in English
     const who =
       owner.kind === "task"
         ? `task ${owner.taskId}`
@@ -959,9 +959,9 @@ export class GitEndpoint {
     const read = await this.opening(request);
     if (typeof read === "string") {
       request.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.options.log(`git endpoint: refused a push by ${who} to ${host}/${repository}: ${read}`);
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       this.refuse(response, 403, `HeyGM's git route pushes only what it can read: ${read}.`);
       return;
     }
@@ -984,7 +984,7 @@ export class GitEndpoint {
     if (verdicts.some((verdict) => !verdict.allowed)) {
       // Git expects its whole request read before the answer.
       for (;;) if ((await rest.next()).done) break;
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       for (const verdict of verdicts)
         this.options.log(
           `git endpoint: refused ${verdict.ref} in a push by ${who} to ${host}/${repository}: ${verdict.reason}`,
@@ -1029,7 +1029,7 @@ export class GitEndpoint {
     const headers = this.replyHeaders(host, answer, forms);
     if (typeof headers === "string") {
       answer.resume();
-      // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+      // i18n-exempt: git's own replies and the health log, read by helpers and in English
       return this.refuse(response, 502, `HeyGM's git route refused the host's reply: ${headers}.`);
     }
     response.writeHead(answer.statusCode ?? 502, answer.statusMessage, headers);

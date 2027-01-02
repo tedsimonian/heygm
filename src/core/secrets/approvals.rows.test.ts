@@ -4,7 +4,7 @@ import { RemoteApprovals, type RowsDecision, rowsDecisionMessage } from "./appro
 import type { ApprovalDevice } from "./authority";
 
 /**
- * INF-10968's approved plan, part 2, for the outside request #901: the rule
+ * An approved plan, part 2, for the outside request #901: the rule
  * "one signature allows exactly the uses its signed list names, each once,
  * all or none; a changed list, a reused nonce or a use outside the list
  * allows nothing" (docs/secrets.md, "Remote decisions").
@@ -243,7 +243,7 @@ describe("one signature over a list of uses (bounded: 3 waiting uses, lists of u
   });
 });
 
-// INF-10968's approved plan, part 3, for the outside request #901: a device's
+// An approved plan, part 3, for the outside request #901: a device's
 // Allow for this task signs the same list with `decision:allow-task` as its
 // last line. A signature of one kind allows nothing as the other, and its
 // proofs spend only as the kind it signed: a task proof never runs a use as

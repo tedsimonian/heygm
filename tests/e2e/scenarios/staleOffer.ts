@@ -2,7 +2,7 @@ import type { Scenario } from "../mockProvider";
 import { calledTool } from "../providerRequest";
 
 /**
- * Card evidence (docs/card-evidence.md, "The stage"): a crewmate that puts
+ * Card evidence (docs/card-evidence.md, "The stage"): a helper that puts
  * its card up with its report, then revises the same card in the same turn
  * and keeps working, held until the spec releases it or the app closes. The
  * stage keeps showing the first offer while the stored head is the second,
@@ -22,9 +22,9 @@ export const STALE_OFFER_BODY_LINE =
 
 export const staleOffer: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
-    if (!isFirstmate && body.includes(STALE_OFFER_PROMPT_MARKER) && wantsStream) {
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
+    if (!isGm && body.includes(STALE_OFFER_PROMPT_MARKER) && wantsStream) {
       if (latestUserTail.includes('the user chose \\"')) {
         return { text: "Retrying on the queue flush, as chosen." };
       }

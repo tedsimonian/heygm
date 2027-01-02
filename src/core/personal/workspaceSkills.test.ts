@@ -16,7 +16,7 @@ import {
  * The seeder runs against the REAL repository tree (the checkout is the
  * dev self-source), so these tests fail if a skill is renamed, moved or
  * deleted - which is exactly what would silently leave the personalizing
- * crewmate without its rules.
+ * helper without its rules.
  */
 
 const REPO_ROOT = join(__dirname, "../../..");
@@ -53,7 +53,7 @@ describe("seeding the workspace skills", () => {
   });
 
   it("seeds the unchanged lesson panel as an inert authoring part, ready for a deliberate panel copy", async () => {
-    // Intent: the captain's INF-1483 repair keeps real Lessons copy admission and panel behavior unchanged.
+    // Intent: the person's an earlier task repair keeps real Lessons copy admission and panel behavior unchanged.
     const dir = workspace();
     await seedWorkspaceSkills({ sourceDir: REPO_ROOT, workspaceDir: dir });
     const template = skillPath(dir, "personal-panel", "parts", "lesson");
@@ -98,13 +98,11 @@ describe("seeding the workspace skills", () => {
     expect(readdirSync(skillPath(dir, "github-prs"))).toEqual(["SKILL.md"]);
   });
 
-  // The HeyGM rename (step 9) moved the design skill's folder: a
-  // workspace seeded before it keeps one design skill, the new one.
-  it("takes away the design skill's copy under its name before the rename", async () => {
+  it("takes away a skill the app no longer ships", async () => {
     const dir = workspace();
     const [retired] = RETIRED_SKILL_IDS;
     mkdirSync(skillPath(dir, retired, "tokens"), { recursive: true });
-    writeFileSync(skillPath(dir, retired, "readme.md"), "Firstmate 3000 — Design System\n");
+    writeFileSync(skillPath(dir, retired, "readme.md"), "HeyGM — Design System\n");
 
     const result = await seedWorkspaceSkills({ sourceDir: REPO_ROOT, workspaceDir: dir });
     expect(result.healed).toContain(join(WORKSPACE_SKILLS_DIR, retired));
@@ -115,14 +113,14 @@ describe("seeding the workspace skills", () => {
     const dir = workspace();
     await seedWorkspaceSkills({ sourceDir: REPO_ROOT, workspaceDir: dir });
 
-    const captain = join(dir, WORKSPACE_SKILLS_DIR, "captain");
-    mkdirSync(captain, { recursive: true });
-    writeFileSync(join(captain, "SKILL.md"), "Always use compact rows.\n");
+    const person = join(dir, WORKSPACE_SKILLS_DIR, "person");
+    mkdirSync(person, { recursive: true });
+    writeFileSync(join(person, "SKILL.md"), "Always use compact rows.\n");
     mkdirSync(join(dir, "open-prs"), { recursive: true });
     writeFileSync(join(dir, "open-prs", "panel.tsx"), "export default function Panel() {}\n");
 
     await seedWorkspaceSkills({ sourceDir: REPO_ROOT, workspaceDir: dir });
-    expect(readFileSync(join(captain, "SKILL.md"), "utf8")).toContain("compact rows");
+    expect(readFileSync(join(person, "SKILL.md"), "utf8")).toContain("compact rows");
     expect(readFileSync(join(dir, "open-prs", "panel.tsx"), "utf8")).toContain("Panel");
   });
 

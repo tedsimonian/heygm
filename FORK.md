@@ -7,8 +7,9 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## What changed
 
 - **Name.** Every use of the original name became HeyGM, except in the license files.
+- **Words.** The original's words for its agents and their person became the GM, a helper, the studio and the person, in code, file names, developer pages and the text the AI reads. `scripts/old-names.ts` keeps them out. Saved work with the older names opens and takes the new ones (`docs/saved-data-compatibility.md`).
 - **Web addresses.** The original addresses became addresses that end in `.invalid`, which can never open. So this app cannot call the original developer's servers by mistake.
-- **Import from the First Mate terminal tool.** Removed.
+- **Import from the GM terminal tool.** Removed.
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
 - **Old release history.** The original's release notes, their pictures, its changelog and its readme pictures are removed. `release-notes/` holds only HeyGM's own. The first commit still has them.
 - **Contributor agreement.** Removed, because it was an agreement with Infinitary Labs.
@@ -17,7 +18,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 - **Requests from outside.** The original's tools that answered strangers' issues and pull requests are removed. Our own rules are in `CONTRIBUTING.md`.
 - **Docs website.** `website/` is new and belongs to HeyGM. The original's own docs website is removed.
 - **Words and links.** The agents that work for the GM are called helpers wherever a person reads about them. Settings, Community shows our GitHub page; its Discord and X rows are kept in the code and appear once `src/shared/releaseTracking.ts` has an address for them.
-- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`look/cartridge.json`, `docs/crew-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
+- **Look.** Our own: colors, fonts, buttons and the Home table with the GM's console and its cartridges (`look/cartridge.json`, `docs/studio-stage.md`, "The cartridge table"). All of its pictures come from our own Blender scenes. The logo, the app icon and the picture behind the Mac installer are our own drawings.
 - **Game craft.** Added a runbook with our own game skills and a guide for the GM. Parts of the guide are adapted from gamedev-craft.
 - **Game notebook.** Added a notebook for each game, kept in the game's own folder. Helpers read the newest version, and a change is told only to those at work on that part (`docs/game-notebook.md`).
 - **Story.** Added a Story screen where people write and approve their game's story, a tool the AI helpers read it with, and a setting for the model that writes (`docs/story.md`). Parts are adapted from Story Boarder.
@@ -39,15 +40,13 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## Not changed yet
 
 - The phone apps' icons are still the original ones. They must be replaced before any public download.
-- The words "first mate", "crewmate" and "captain" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "helper" and "you", in every language.
-- Short code names such as `inf:` and `fm:`, and task numbers such as `INF-1` in comments.
 
 ## Tests that still fail
 
 Some tests make a file or folder unreadable, then check what the app does. The root user can read everything, so these fail when tests run as root, here and in the original. Run tests as an ordinary user to avoid this. Files with such tests include:
 
 - `src/core/claude/claudeFolderMove.test.ts` and `claudeRollingSession.test.ts`
-- `src/core/crewReportFiles.test.ts` and `overflow.test.ts`
+- `src/core/studioReportFiles.test.ts` and `overflow.test.ts`
 - `src/core/integrations/savedOutsideData.test.ts`
 - `src/core/homeMove/handOverJournal.test.ts` and `outsideWordsSetAside.test.ts`
 - `src/core/placed/loadLine.test.ts`, `loadLine.stopped.test.ts` and `schedulerSwitches.test.ts`
@@ -59,7 +58,7 @@ Some tests make a file or folder unreadable, then check what the app does. The r
 These fail the same way on the original in our Linux container:
 
 - One test each in `src/core/pi/modelRuntime.test.ts` and `src/core/models/accountStore.test.ts`.
-- `card-block-copy.test.ts`, `card-head-narrow.test.tsx`, `crew-under-rail.test.tsx`, `language-window.test.tsx` and `thread-settings-caret.test.tsx` in `tests/browser/`.
+- `card-block-copy.test.ts`, `card-head-narrow.test.tsx`, `studio-under-rail.test.tsx`, `language-window.test.tsx` and `thread-settings-caret.test.tsx` in `tests/browser/`.
 - `tests/e2e/card-minimize.spec.ts`, which never finishes there.
 
 The quick tests and the `tests/browser/` tests have each run once in full. Of the real-window tests in `tests/e2e/`, 12 of about 600 files have run.

@@ -1,15 +1,15 @@
 /**
- * A put-off card comes back with what the captain left on it (#578: a way
+ * A put-off card comes back with what the person left on it (#578: a way
  * to put any card off and have it come back "keeping the answers they had
- * started"; INF-13176's approved plan, part put-off-keeps-picks). Before,
+ * started"; an approved plan, part put-off-keeps-picks). Before,
  * the write that resolved the card deleted its draft and the raise opened
  * the card anew, so it came back empty. Each case drives a real
- * CrewSupervisor through the crew harness with the drafts' real writer
+ * StudioSupervisor through the studio harness with the drafts' real writer
  * (`CardDrafts`) on the same database, beside a real Scheduler wired as the
  * app wires it, and reads the draft every window and phone reads
- * (`inf:cards:drafts`) once the card is back. The model picked on a review
+ * (`gm:cards:drafts`) once the card is back. The model picked on a review
  * button comes back too: "The pick stays with the card's unsent answers"
- * (INF-17040's approved plan, part review-model-menu).
+ * (an approved plan, part review-model-menu).
  */
 
 import type { CardNote } from "@shared/cardNotes";
@@ -17,42 +17,42 @@ import type { Card } from "@shared/cards";
 import type { StoredReviewModelPick } from "@shared/reviewModelPick";
 import { describe, expect, it } from "vitest";
 import {
-  askedOn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-} from "../../../tests/helpers/crewHarness";
-import {
   idleLadderHarness,
   minutes,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import {
+  askedOn,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
-import { REPLY_TOOL } from "../pi/crewmateTaskTools";
+import { REPLY_TOOL } from "../pi/helperTaskTools";
 import { bindTool } from "../session/tools";
 import { ScheduleStore } from "../storage/scheduleStore";
-import type { CrewmateSpec } from "./crewSession";
 import { waitThroughAutomation } from "./putOffs";
 import { Scheduler } from "./scheduler";
+import type { HelperSpec } from "./studioSession";
 import { withTaskEvents } from "./taskEvents";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const QUESTION = {
   id: "release-day",
   title: "Which day should the release go out?",
   body: `<fieldset><legend>Release day</legend>
-<label><input type="radio" name="day" value="tuesday" data-inf-recommended> Tuesday</label>
+<label><input type="radio" name="day" value="tuesday" data-gm-recommended> Tuesday</label>
 <label><input type="radio" name="day" value="thursday"> Thursday</label>
-<label><input type="radio" name="day" value="other" data-inf-write-in> Something else</label>
+<label><input type="radio" name="day" value="other" data-gm-write-in> Something else</label>
 </fieldset>`,
   asking: true,
   continues: true,
 };
 const SHIP = { id: "ship", label: "Ship on that day", default: true };
 const HOLD = { id: "hold", label: "Hold the release", declines: true };
-/** The captain picked Thursday, not the recommended Tuesday. */
+/** The person picked Thursday, not the recommended Tuesday. */
 const THURSDAY = { name: "day", values: ["thursday"], labels: ["Thursday"], changed: true };
 const WORDS = "Check the translations are in first";
 const NOTE: CardNote = {
@@ -71,18 +71,18 @@ const MODEL_PICK: StoredReviewModelPick = {
   level: "high",
 };
 
-describe("a put-off card comes back with what the captain left on it", () => {
+describe("a put-off card comes back with what the person left on it", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
   async function cardUp(actions: object[]) {
-    const crewmate = fakeCrewmate();
-    const h = wakesThroughInbox(clockedSetup(crewmate));
+    const helper = fakeHelper();
+    const h = wakesThroughInbox(clockedSetup(helper));
     const { taskId } = await h.supervisor.intake.commission({
       title: "Ship the release",
       intent: intentOf("ship the release on the day I pick"),
     });
     await settle();
-    const spec = h.specs.at(-1) as CrewmateSpec;
+    const spec = h.specs.at(-1) as HelperSpec;
     const reply = bindTool(REPLY_TOOL, spec);
     const putOffs = h.supervisor.cards.putOffs;
     const scheduler = new Scheduler({
@@ -102,8 +102,8 @@ describe("a put-off card comes back with what the captain left on it", () => {
       await scheduler.settled();
     };
     await bindTool(EMIT_CARD_TOOL, spec).run({ ...QUESTION, actions });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await settle();
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId) as Card;
     const shown = () => h.supervisor.cards.snapshot().find((entry) => entry.id === card.id);
@@ -112,9 +112,9 @@ describe("a put-off card comes back with what the captain left on it", () => {
     return { ...h, taskId, card, reply, tick, shown, read };
   }
 
-  it("brings back the picks, field words and notes when its crewmate put it off on the captain's words", async () => {
+  it("brings back the picks, field words and notes when its helper put it off on the person's words", async () => {
     const h = await cardUp([SHIP, HOLD]);
-    // The captain picks, writes in the card's field and leaves a note, as a window sends them.
+    // The person picks, writes in the card's field and leaves a note, as a window sends them.
     h.cardDrafts.change(h.card.id, {
       since: 0,
       ...(h.card.lifecycleId ? { lifecycle: h.card.lifecycleId } : {}),
@@ -150,7 +150,7 @@ describe("a put-off card comes back with what the captain left on it", () => {
     });
   });
 
-  it("brings back a put-off on the captain's word with its picks when the first mate raises it", async () => {
+  it("brings back a put-off on the person's word with its picks when the GM raises it", async () => {
     const h = await cardUp([SHIP, HOLD]);
     h.cardDrafts.change(h.card.id, {
       since: 0,

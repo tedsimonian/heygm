@@ -7,23 +7,23 @@ import com.heygm.kit.StandInComputer.Companion.json
 import kotlinx.serialization.json.JsonElement
 
 /**
- * A crewmate's revised merge card as the computer sends it to a phone, in the shape the phone test home's `merge-card`
- * writes it (tests/helpers/phoneHome.ts): its task's key and place, its risk, the harbour office step only the captain can
- * take and the crew's step after the merge, the revision, the captain's message it answers and a browser its crewmate
- * holds. Its thread holds the captain's question with the settings they sent, the crewmate's answer naming an address,
- * and a line another task's crewmate wrote. Times are in UTC on 2025-11-30.
+ * A helper's revised merge card as the computer sends it to a phone, in the shape the phone test home's `merge-card`
+ * writes it (tests/helpers/phoneHome.ts): its task's key and place, its risk, the harbour office step only the person can
+ * take and the studio's step after the merge, the revision, the person's message it answers and a browser its helper
+ * holds. Its thread holds the person's question with the settings they sent, the helper's answer naming an address,
+ * and a line another task's helper wrote. Times are in UTC on 2025-11-30.
  */
 internal object MergeCardFixture {
     const val TASK_ID = "phone-merge"
-    const val KEY = "INF-4821"
+    const val KEY = "HGM-4821"
     const val TITLE = "Merge the north entrance chart"
     const val CARD_ID = "harbour-merge"
-    const val SURVEY_LABEL = "INF-4830 crewmate"
+    const val SURVEY_LABEL = "HGM-4830 helper"
     const val CHART_ADDRESS = "https://charts.example.org/north-entrance"
     private const val AT = 1_764_500_000_000L
 
     val card: Map<String, Any?> = mapOf(
-        "id" to CARD_ID, "title" to TITLE, "author" to "crewmate", "taskId" to TASK_ID,
+        "id" to CARD_ID, "title" to TITLE, "author" to "helper", "taskId" to TASK_ID,
         "model" to "Sonnet 5.5", "place" to "on Mac mini",
         "body" to "<h3>Why</h3><p>You asked for the north entrance to stay clear on the next chart.</p>",
         "lifecycleId" to "life-merge-1", "offerId" to "offer-merge-2",
@@ -34,7 +34,7 @@ internal object MergeCardFixture {
         "requiredActions" to listOf(mapOf(
             "id" to "harbour-notice", "target" to "Harbour office", "title" to "Post the new chart at the harbour office",
             "consequence" to "Skippers keep reading the old chart until it is posted.",
-            "whyOnlyYou" to "The crew cannot reach the noticeboard inside the harbour office.",
+            "whyOnlyYou" to "The studio cannot reach the noticeboard inside the harbour office.",
         )),
         "afterMerge" to listOf(mapOf(
             "title" to "Continue: Send the new chart to the pilot boats",
@@ -61,17 +61,17 @@ internal object MergeCardFixture {
         "waitingCardId" to CARD_ID,
     )
 
-    /** The task's record: the browser its crewmate opened on the chart's page, held by nobody between turns. */
+    /** The task's record: the browser its helper opened on the chart's page, held by nobody between turns. */
     val detail: Map<String, Any?> = task + mapOf(
         "browser" to mapOf("session" to "browser-1", "generation" to 2, "site" to "charts.example.org", "state" to "open"),
         "workPosture" to mapOf("state" to "idle"),
     )
 
     val thread: Map<String, Any?> = mapOf("cardId" to CARD_ID, "messages" to listOf(
-        mapOf("who" to "captain", "text" to "Does it cover the evening tide too?", "at" to AT + 60_000,
+        mapOf("who" to "person", "text" to "Does it cover the evening tide too?", "at" to AT + 60_000,
             "answers" to listOf(mapOf("name" to "tides", "values" to listOf("evening"), "labels" to listOf("The evening tide")))),
-        mapOf("who" to "crewmate", "text" to "Yes: the chart keeps it clear at every tide. The tide table is at $CHART_ADDRESS.", "at" to AT + 300_000),
-        mapOf("who" to "crewmate", "text" to "The survey boat checked the evening tide marks; they match the chart.", "at" to AT + 420_000,
+        mapOf("who" to "helper", "text" to "Yes: the chart keeps it clear at every tide. The tide table is at $CHART_ADDRESS.", "at" to AT + 300_000),
+        mapOf("who" to "helper", "text" to "The survey boat checked the evening tide marks; they match the chart.", "at" to AT + 420_000,
             "contributor" to mapOf("label" to SURVEY_LABEL)),
     ))
 

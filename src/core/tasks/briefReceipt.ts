@@ -4,7 +4,7 @@ import type { BriefPart } from "../orchestrator/intentBrief";
 
 /**
  * The `briefed` receipt (`TaskService.recordBrief`) pins the brief a
- * crewmate's first turn served. Most of a grounded builder's
+ * helper's first turn served. Most of a grounded builder's
  * brief is report text copied off another task's timeline, and report
  * events are kept whole and never compacted, so the receipt stores each
  * such copy as a reference to its event wherever the reference is the

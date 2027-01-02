@@ -20,11 +20,11 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { browserView, closeSite, pageCookieNames } from "./taskBrowser";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
-// Approved INF-920 direction C, with INF-4585's kept profile. Fixture: a
+// Approved in an earlier task, with an earlier task's kept profile. Fixture: a
 // disposable club whose cookie is its session, signed in once in this
-// computer's kept profile. Signal: the real Electron page and the crewmate's
+// computer's kept profile. Signal: the real Electron page and the helper's
 // actual reading. Desktop prerequisites only; its server, task homes and
-// kept profile are private. INF-1493's approved direction A: with protected
+// kept profile are private. With protected
 // storage on (disposable custody), the sign-ins sit last in Settings →
 // Secrets, and Manage opens them there.
 test("a site's rule survives restart, signs future tasks in by itself, and Ask me each time leaves an open browser signed in until Remove", async () => {
@@ -39,7 +39,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
   const site = new URL(url).host;
   const userDataDir = scratchDir("heygm-trusted-site-");
-  // The captain signed in to the club in the kept profile once, under Ask me each time.
+  // The person signed in to the club in the kept profile once, under Ask me each time.
   new WebSignIns(join(userDataDir, "web-sign-ins")).record(site, { automatic: false });
   let launched = await launchSecrets({ userDataDir, scenarios: [savedSiteVisit] });
   try {
@@ -60,7 +60,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
     const row = () =>
       settingsSection(launched.page, "secrets").locator(`[data-website-sign-in="${site}"]`);
     const rule = () => row().getByRole("combobox", { name: SIGN_IN_RULE_LABEL });
-    // INF-4867: the site shows its saved rule before opening the editor.
+    // The site shows its saved rule before opening the editor.
     // Answers whether its Enter showed the site's address, which stays shown.
     const openSiteRule = async (label: string) => {
       const disclosure = row().locator("details");
@@ -110,7 +110,7 @@ test("a site's rule survives restart, signs future tasks in by itself, and Ask m
       return task;
     };
     const first = await visit("first-task");
-    // The rule outlived the restart, and the crewmate's own open used the kept sign-in.
+    // The rule outlived the restart, and the helper's own open used the kept sign-in.
     expect(first.outcome).toContain("Signed in as Sam");
     expect(first.browser).toMatchObject({ saved: [site], kept: true });
     expect(

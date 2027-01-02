@@ -8,7 +8,7 @@ import { answerStack, bodyDrawn, shownEntry, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-3924 (docs/keyboard.md, "Where focus lands"): leaving Settings lands
+ * An earlier task (docs/keyboard.md, "Where focus lands"): leaving Settings lands
  * by whether the person was typing before it opened. The main message is
  * drawn anew then, and it answered the last request to focus it a second
  * time, so a person on the shown card came back in the message box.
@@ -26,7 +26,7 @@ test("closing Settings gives focus back to the card or the main message, whichev
   answerStack(bridge, home);
   let refuseSend = () => {};
   bridge.answer(
-    "inf:converse",
+    "gm:converse",
     () =>
       new Promise((_resolve, reject) => {
         refuseSend = () => reject(new Error("the core refused it"));

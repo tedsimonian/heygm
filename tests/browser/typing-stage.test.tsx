@@ -6,9 +6,9 @@ import { messageBox } from "./prompt";
 import { openWindow } from "./window";
 
 /**
- * INF-1073: the captain still saw keystrokes lag in the message box, and
+ * The person still saw keystrokes lag in the message box, and
  * the study found each key rendering the whole stage behind it - the
- * character and its crew - once per key. The captain asked for
+ * character and its studio - once per key. The person asked for
  * a guard "that doesn't create a flaky test that would fail on busy mac".
  *
  * So this test counts, and never times: the browser's own call counters
@@ -20,7 +20,7 @@ import { openWindow } from "./window";
  */
 
 /** The stage's components, by the names they render under. */
-const STAGE = ["HomeMate", "CartridgeGm"] as const;
+const STAGE = ["HomeGm", "CartridgeGm"] as const;
 type Runs = Record<(typeof STAGE)[number], number>;
 
 type Coverage = {
@@ -42,7 +42,7 @@ async function stageRuns(act: () => Promise<void>): Promise<Runs> {
   const runs = Object.fromEntries(STAGE.map((name) => [name, [] as number[]]));
   for (const script of result)
     for (const fn of script.functions) {
-      // The bundler numbers a name it had to rename (HomeMate2); any other match is a mix-up.
+      // The bundler numbers a name it had to rename (HomeGm2); any other match is a mix-up.
       const name = fn.functionName.replace(/\$?\d+$/, "");
       runs[name]?.push(fn.ranges[0]?.count ?? 0);
     }
@@ -61,7 +61,7 @@ test("typing a sentence in the message box does not render the stage again for e
   // A home whose person connected a subscription: the message box is open.
   await openWindow(fakeBridge(subscribed(freshHome())));
   await expect.poll(() => messageBox()?.disabled).toBe(false);
-  // The stage HomeMate draws, with the character in it.
+  // The stage HomeGm draws, with the character in it.
   await expect.element(page.getByRole("img", { name: /^GM - / })).toBeVisible();
   const session = cdp();
   await session.send("Profiler.enable");
@@ -75,7 +75,7 @@ test("typing a sentence in the message box does not render the stage again for e
     await userEvent.keyboard("p");
     await expect.poll(() => messageBox()?.value).toBe("p");
   });
-  expect(draft.HomeMate).toBeGreaterThan(0);
+  expect(draft.HomeGm).toBeGreaterThan(0);
   expect(draft.CartridgeGm).toBeGreaterThan(0);
 
   // The rest of the sentence only reaches the character's own frames, as each key's count.
@@ -84,7 +84,7 @@ test("typing a sentence in the message box does not render the stage again for e
     await userEvent.keyboard(rest);
     await expect.poll(() => messageBox()?.value).toBe(`p${rest}`);
   });
-  // Before INF-1073 each key rendered both, once per key. Something else on
+  // Before an earlier task each key rendered both, once per key. Something else on
   // the stage may still move in the meantime, which is a handful of renders
   // at most; a quarter of the keys leaves room for that and none for a
   // render per key.

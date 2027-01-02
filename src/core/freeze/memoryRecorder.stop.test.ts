@@ -16,7 +16,7 @@ vi.mock("node:fs/promises", async () => {
   };
 });
 
-// INF-16197: a merge batch's Linux run failed the alpha boot test's removal
+// A merge batch's Linux run failed the alpha boot test's removal
 // of the app's folder with ENOTEMPTY after the core's dispose resolved;
 // nothing the recorder started may write there once its stop resolves.
 describe("stopping the freeze recorder's memory reading", () => {

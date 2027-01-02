@@ -1,4 +1,4 @@
-// The app's git on a crewmate's search path (git integration phase 2,
+// The app's git on a helper's search path (git integration phase 2,
 // docs/forge.md "The app's own git"): scripts/git-launcher.c, compiled.
 //
 // On a Mac, `pnpm install` (through scripts/ensure-bundled-git.ts) builds it

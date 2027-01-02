@@ -16,18 +16,18 @@ type Input = {
 };
 
 /** The card's thread, read when it shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
-/** The first mate's own card, with the recommended picks already in its draft. */
+/** The GM's own card, with the recommended picks already in its draft. */
 export default function seed(userDataDir: string, { title, body, actions, answers }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
       title,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
-      meta: "firstmate",
+      meta: "gm",
       body,
       status: "ready",
       createdAt: Date.now(),

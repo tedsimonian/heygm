@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { ObserveLive } from "@shared/observe";
 import { cutTextEnd } from "@shared/textCut";
 import { shortCallId } from "../session/shortCallId";
@@ -29,7 +29,7 @@ export class ObserveLiveBuffer {
   }
 
   /** Feeds one broadcast event; events without a session are ignored. */
-  apply(event: FmEvent): void {
+  apply(event: GmEvent): void {
     switch (event.type) {
       case "assistant_delta": {
         const current = this.sessions.get(event.taskId) ?? EMPTY;

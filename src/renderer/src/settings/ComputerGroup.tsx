@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  * `components/devices/SignInOnAMac`): a hairline, the computer's name as a
  * micro label, one line on what its sign-ins do, a row per code host with
  * its Commits as row, and a foot of chips for the hosts it is not signed in
- * to yet. The first mate's computer and every other computer draw through
+ * to yet. The GM's computer and every other computer draw through
  * this one component, so no computer is a special case of the layout.
  */
 export function ComputerGroup({
@@ -17,7 +17,7 @@ export function ComputerGroup({
   foot,
   quiet,
 }: {
-  /** "home" for the first mate's computer, otherwise its device id. */
+  /** "home" for the GM's computer, otherwise its device id. */
   id: string;
   label: string;
   line: string;
@@ -29,20 +29,20 @@ export function ComputerGroup({
 }) {
   return (
     <section
-      className="fm-forges-group"
+      className="gm-forges-group"
       data-forge-group={id}
       data-quiet={quiet ? "" : undefined}
       aria-label={label}
     >
-      <div className="fm-forges-group-head">
-        <div className="fm-forges-group-label" data-forge-group-label="">
+      <div className="gm-forges-group-head">
+        <div className="gm-forges-group-label" data-forge-group-label="">
           {label}
         </div>
-        <p className="fm-forges-group-line">{line}</p>
+        <p className="gm-forges-group-line">{line}</p>
       </div>
       {children}
       {foot && (
-        <div className="fm-forges-add" data-forge-group-foot={id}>
+        <div className="gm-forges-add" data-forge-group-foot={id}>
           {foot}
         </div>
       )}

@@ -1,11 +1,11 @@
 /**
  * The runbook scan behind the offers is kept
- * (INF-10016's answer, which the captain chose to fix: batch offers and
+ * (an answer, which the person chose to fix: batch offers and
  * every child's git environment walked each runbook folder synchronously,
  * and a busy disk held a walk for 1.5 s on the core's main thread).
  * Repeated reads walk nothing; an added runbook, a replaced one and an
  * edit to a person's own are each read again. Issue #1145 asked the same of
- * listing runbooks and finding a story's sections (INF-12719 reproduced it).
+ * listing runbooks and finding a story's sections (an earlier task reproduced it).
  */
 import * as fs from "node:fs";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,9 +21,9 @@ import {
 } from "../../../tests/helpers/cardSectionRunbook";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { programsWithheld } from "../orchestrator/crewmatePrograms";
-import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
+import { programsWithheld } from "../orchestrator/helperPrograms";
 import { SettleFacts } from "../orchestrator/settleCardFacts";
+import type { StudioSupervisorOptions } from "../orchestrator/studioSupervisorOptions";
 import { appPanelGates } from "../personal/appPanelsServed";
 import { plainSettingsChannels } from "../settingsChannels";
 import { openInMemoryDatabase } from "../storage/db";
@@ -97,7 +97,7 @@ afterEach(() => {
 
 describe("the kept runbook scan", () => {
   it("walks the runbook folders once for repeated offer reads", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const added = offerBookAt(join(home, "plugins", "team-names"), "team-names", "Team names");
     const books = runbooksWith(() => [added], join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual(["cleanup-look"]);
@@ -110,7 +110,7 @@ describe("the kept runbook scan", () => {
   });
 
   it("reads again when a runbook is added, replaced or edited by hand", async () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const installed: string[] = [];
     const books = runbooksWith(() => installed, join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual([]);
@@ -135,7 +135,7 @@ describe("the kept runbook scan", () => {
   });
 
   it("hears a person's runbooks folder made by hand when it did not exist yet", async () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const personal = join(home, "runbooks");
     const books = runbooksWith(() => [], personal, false);
     expect(Array.from(books.offers())).toEqual([]);
@@ -157,12 +157,12 @@ describe("the kept runbook scan", () => {
     });
   });
 
-  // INF-12193, the main-thread stalls the captain asked to find and fix: the
+  // The main-thread stalls the person asked to find and fix: the
   // merge card's fact strip is drawn again for every open card on each
   // refresh, and each draw walked every added and personal runbook to find
   // the sections it counts.
   it("finds a person's redrawn section in the last walk each time the merge cards' strips are drawn again", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const personal = join(home, "runbooks");
     const own = join(personal, "short-validation");
     const counted = {
@@ -234,7 +234,7 @@ describe("the kept runbook scan", () => {
         tasks,
         repos: { get: () => undefined },
         runbooks: books,
-      } as unknown as CrewSupervisorOptions,
+      } as unknown as StudioSupervisorOptions,
       { now: () => 0, taskDelivery: () => "local-only", reviewOpen: () => false },
     );
     // A walk reads each runbook's manifest; drawing the section reads only the section's own files.
@@ -252,18 +252,18 @@ describe("the kept runbook scan", () => {
   });
 
   // #1145: the app panels' gates are read again on every feed line and
-  // project event, the Programs switch in every crew brief, the comment wake
+  // project event, the Programs switch in every studio brief, the comment wake
   // on every pull request read and a story's sections each time it is drawn,
   // and each read walked every added and personal runbook again.
   it("answers the panel gates, the Programs switch, the comment wake and a story's sections from the last walk", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const personal = join(home, "runbooks");
     const own = join(personal, SHORT_VALIDATION_MANIFEST.id);
     mkdirSync(personal, { recursive: true });
     cpSync(writeShortValidationRunbook(), own, { recursive: true });
     const books = runbooksWith(() => [], personal);
     const withheld = { repos: { get: () => undefined }, runbooks: books } as unknown as Pick<
-      CrewSupervisorOptions,
+      StudioSupervisorOptions,
       "repos" | "runbooks"
     >;
     const sources = {
@@ -296,7 +296,7 @@ describe("the kept runbook scan", () => {
   // #1145's fix keeps a fresh read where a person looks right after editing:
   // Settings, Runbooks lists a folder made by hand before the watch hears it.
   it("lists a runbook a person just made in Settings at once, and keeps that walk", () => {
-    const home = scratchDir("inf-runbook-reads-");
+    const home = scratchDir("gm-runbook-reads-");
     const personal = join(home, "runbooks");
     const books = runbooksWith(() => [], personal);
     const settings = plainSettingsChannels({ runbooks: books } as unknown as Parameters<
@@ -306,7 +306,7 @@ describe("the kept runbook scan", () => {
     expect(listed(books.list({ kept: true }))).toBe(false);
     offerBookAt(join(personal, "my-names"), "my-names", "My names");
     expect(listed(books.list({ kept: true }))).toBe(false);
-    expect(listed(settings["inf:settings:runbooks:get"]())).toBe(true);
+    expect(listed(settings["gm:settings:runbooks:get"]())).toBe(true);
     expect(listed(books.list({ kept: true }))).toBe(true);
   });
 });

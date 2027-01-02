@@ -1,6 +1,6 @@
 // AudioWorklet processor: forwards mono microphone frames to the main
 // thread from the audio thread, so capture never drops samples when the UI
-// is busy (the Firstmate animation, React, GC). It batches into
+// is busy (the GM animation, React, GC). It batches into
 // ~1024-sample chunks and transfers them (zero-copy) to keep message volume
 // low.
 //

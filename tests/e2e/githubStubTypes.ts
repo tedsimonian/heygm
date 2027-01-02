@@ -10,7 +10,7 @@ export type StubPull = {
    * How many reads of the change by its number GitHub answers `mergeable:
    * null` with `mergeable_state: unknown` before `mergeableState`: what it
    * answered PR #94 just after main moved, while it worked out a fresh test
-   * merge (INF-456).
+   * merge.
    */
   undecidedReads?: number;
   number: number;
@@ -28,7 +28,7 @@ export type StubPull = {
   checksHead?: string;
   /** A draft: GitHub reads it `draft` until it is marked ready for review. */
   draft?: boolean;
-  /** Who opened it, as GitHub's `user`; `octo-crew` with no number unless a spec names one. */
+  /** Who opened it, as GitHub's `user`; `octo-studio` with no number unless a spec names one. */
   author?: { login: string; id: number };
   /** The paths it changes, as GitHub lists its files. */
   files?: string[];
@@ -249,10 +249,10 @@ export type GitHubStub = {
    * status lists them: one per context, the newest kept.
    */
   statuses: (sha: string) => { context: string; state: string; description?: string }[];
-  /** INF-1555 F14: refuse the version's workflow metadata list, not its sign-in or registered checks. */
+  /** An earlier task F14: refuse the version's workflow metadata list, not its sign-in or registered checks. */
   setWorkflowReadFailure: (failure: { status: number; message: string } | undefined) => void;
   /**
-   * INF-2546 R8: GitHub fails to read pull request N by its number with this
+   * GitHub fails to read pull request N by its number with this
    * answer, until it is cleared (undefined); every other request reads as usual.
    */
   setPullReadFailure: (

@@ -8,6 +8,7 @@ import { CLAUDE_ACCESS_REFUSED_LINE, type ClaudeAccessSource } from "./claudeAcc
 import { type HoldKind, holdNamedIn } from "./holds";
 import { formatTime } from "./i18n/format";
 import { englishOf, type Said, type SaidPart, said, saidPart } from "./i18n/said.ts";
+import { inTodaysWords } from "./olderWords";
 
 /**
  * What a failure means for the person, in the vocabulary's words (roadmap
@@ -122,7 +123,7 @@ export type TypedFailure = {
   bypassWithheld?: true;
   /**
    * The turn failed on the model's context limit (`turn_failed`'s
-   * `contextOverflow`): its crewmate goes on in a new conversation, whatever
+   * `contextOverflow`): its helper goes on in a new conversation, whatever
    * words the provider used.
    */
   contextOverflow?: true;
@@ -217,7 +218,7 @@ const GIT_RULES: readonly WordedRule[] = [
 /**
  * The review refresh's own refusals (`WorkspaceService.createTaskWorktree`),
  * keyed on the sentences it throws. Each ends the review's turn, which closes
- * the task and tells the first mate (`CrewSessions.finish`), so none asks the
+ * the task and tells the GM (`StudioSessions.finish`), so none asks the
  * person to try again.
  */
 const REVIEW_COPY_RULES: readonly Rule[] = [
@@ -236,7 +237,7 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
 ];
 
 /**
- * The merge boundary's refusals of a merge the captain did not click
+ * The merge boundary's refusals of a merge the person did not click
  * (`SettleService`'s last look), in the words each opens with. A local merge
  * throws the refusal from inside the land (`landTaskWork`), so it reaches the
  * feed as a problem; a merge where the project lives answers it as its text.
@@ -244,9 +245,9 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
  * to try a merge that would be held again (#1408). The settle owners build
  * each refusal from these, so the rule and the refusal cannot drift apart.
  */
-// i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
+// i18n-exempt: the refusal is served to the GM and stays English; Activity reads the rules' catalog lines
 export const MERGE_HOLD_REFUSAL = {
-  captainWait: (reason: string) => `the helper is waiting on the user: ${reason}`,
+  personWait: (reason: string) => `the helper is waiting on the user: ${reason}`,
   openQuestion: (title: string) => `the open question "${title}" needs an answer`,
   storyNotReady: "the newest story is not ready at this version.",
   commitAfterCard: "another commit came after the merge card.",
@@ -257,10 +258,10 @@ export const MERGE_HOLD_REFUSAL = {
   closed: "the task closed",
   settingsChanged: "its policies changed; recheck the current requirements before trying again",
   destinationChanged: "the requested destination does not match its current delivery policy",
-  crewmateWorking: "its helper is still working",
-  crewmateWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
+  helperWorking: "its helper is still working",
+  helperWorkingWait: "the helper is still working; wait for its report or interrupt it first.",
   offerChecking: "The current merge offer is being checked.",
-  /** After whose approval it was, such as "the captain's". */
+  /** After whose approval it was, such as "the person's". */
   approvalEnded: "merge approval ended",
   otherVersion: "the pull request is not at the version the approval covers",
   /** After the name of where the project lives. */
@@ -288,8 +289,8 @@ const wordedBy = (line: SaidPart): WordedRule => ({
 /** The specific reasons come first; a refusal none of them opens is named by the hold its sentence ends with. */
 const MERGE_HOLD_RULES: readonly WordedRule[] = [
   {
-    test: opensWith(MERGE_HOLD_REFUSAL.captainWait("")),
-    line: saidPart("settleHoldCrewmateWaiting"),
+    test: opensWith(MERGE_HOLD_REFUSAL.personWait("")),
+    line: saidPart("settleHoldHelperWaiting"),
   },
   {
     test: (error) => /^the open question "[\s\S]*" needs an answer\./.test(error),
@@ -314,8 +315,8 @@ const MERGE_HOLD_RULES: readonly WordedRule[] = [
     line: saidPart("settleHoldSettingsChanged"),
   },
   {
-    test: opensWith(MERGE_HOLD_REFUSAL.crewmateWorking, MERGE_HOLD_REFUSAL.crewmateWorkingWait),
-    line: saidPart("settleHoldCrewmateWorking"),
+    test: opensWith(MERGE_HOLD_REFUSAL.helperWorking, MERGE_HOLD_REFUSAL.helperWorkingWait),
+    line: saidPart("settleHoldHelperWorking"),
   },
   { test: opensWith(MERGE_HOLD_REFUSAL.offerChecking), line: saidPart("settleHoldOfferChecking") },
   {
@@ -345,24 +346,19 @@ const MERGE_HOLD_RULES: readonly WordedRule[] = [
 
 /** The hold a refused merge's own text names (`SettleOutcome.text`), as a catalog line, or undefined when it names none. */
 export function mergeHoldSaid(text: string): SaidPart | undefined {
-  // A refusal saved before the words changed names the captain and the crewmate.
-  // i18n-exempt: read back from a saved refusal, never shown to a person
-  const refusal = text
-    .replace(/^Cannot merge(?: yet)?: /, "")
-    .replace(/\b(the|its) crewmate\b/g, "$1 helper")
-    .replace(/\bthe captain\b/g, "the user");
+  const refusal = inTodaysWords(text.replace(/^Cannot merge(?: yet)?: /, ""));
   return MERGE_HOLD_RULES.find((rule) => rule.test(refusal))?.line;
 }
 
-/** The model's context limit, as the first mate's own failure reads it. */
+/** The model's context limit, as the GM's own failure reads it. */
 const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
 
 /**
- * The same limit for a crewmate's turn, which never goes again into that
+ * The same limit for a helper's turn, which never goes again into that
  * conversation: whatever wakes it next opens a new one
- * (`CrewTurns.deliverPendingToTask`).
+ * (`StudioTurns.deliverPendingToTask`).
  */
-const CREW_CONVERSATION_FULL_LINE =
+const STUDIO_CONVERSATION_FULL_LINE =
   "the conversation grew too long for the model - it goes on in a new conversation";
 
 /** A failure of the computer or of the work itself, whoever it was talking to. */
@@ -391,8 +387,7 @@ const RULES: readonly Rule[] = [
   },
   {
     test: (error) => commandWaitedOn(error) !== undefined,
-    line: (error) =>
-      saidPart("feedFirstmateWaitedOnCommand", { command: commandWaitedOn(error) ?? "" }),
+    line: (error) => saidPart("feedGmWaitedOnCommand", { command: commandWaitedOn(error) ?? "" }),
   },
   { test: isRunawayProviderError, line: "the model ran out of time on its answer - try again" },
   {
@@ -448,7 +443,7 @@ export function isConnectionFailure(error: string): boolean {
 /**
  * The fold a provider outage's feed lines share (`data.feedOnce`): one
  * line per outage, named by when it began, which each new failure and the
- * crewmate answering again update (docs/inbox.md, "The honest retry").
+ * helper answering again update (docs/inbox.md, "The honest retry").
  */
 export function providerOutageFold(since: number): string {
   return `provider-outage:${since}`;
@@ -468,7 +463,7 @@ function withoutTryAgain(line: string): string {
  * The feed line of a failure the honest retry takes (`data.retry`): what
  * happened, that the app tries again itself - never asking the person to -
  * and how many tries failed since when; or, once the same refusal stopped
- * the retry, that the task is stuck at its provider and its first mate is
+ * the retry, that the task is stuck at its provider and its GM is
  * choosing what to do (docs/inbox.md, "Stuck at its provider").
  */
 export function retriedProblemLine(
@@ -482,9 +477,9 @@ export function retriedProblemLine(
     : `Problem: ${what} - the app tries again on its own (${tries} failed since ${feedClock(retry.since)})`;
 }
 
-/** The feed line when the crewmate answers again after an outage, as a fact. */
+/** The feed line when the helper answers again after an outage, as a fact. */
 export function answeringAgainSaid(failures: number): Said {
-  return said("recordNoteCrewAnsweringAgain", { count: failures });
+  return said("recordNoteStudioAnsweringAgain", { count: failures });
 }
 
 /** The fallback when no known shape matches: plain, and still true. */
@@ -570,33 +565,33 @@ const MODEL_REFUSAL =
   /\bmodels?\b[^\n]{0,120}?\b(?:is not supported|not found|does not exist)\b|\bmodel_not_found\b|\b(?:no|not have|n't have) access to (?:the |this )?model\b/i;
 
 /**
- * The plain line for a crewmate's failed turn at its provider: `plainProblem`'s,
+ * The plain line for a helper's failed turn at its provider: `plainProblem`'s,
  * except that a request the provider refused (a 4xx no other rule names, or
  * its words that the model is not available to the account)
- * reads as the provider refusing the crewmate's request, which the app retries
- * on its own (INF-3714), and so does a model's typed refusal of the
- * conversation; and the model's context limit says the crewmate goes on in
+ * reads as the provider refusing the helper's request, which the app retries
+ * on its own, and so does a model's typed refusal of the
+ * conversation; and the model's context limit says the helper goes on in
  * a new conversation, since its full one is never prompted again. Only a
- * crewmate's turn reads it: the first mate's own failure, which keeps its
+ * helper's turn reads it: the GM's own failure, which keeps its
  * full conversation after a second overflow, and a forge's answer keep
  * `plainProblem`'s words.
  */
-export function crewProblem(error: string | undefined, typed?: TypedFailure): string {
-  const line = crewProblemSaid(error, typed);
+export function studioProblem(error: string | undefined, typed?: TypedFailure): string {
+  const line = studioProblemSaid(error, typed);
   return typeof line === "string" ? line : englishOf(line);
 }
 
-/** `crewProblem`'s line, a catalog line still a fact, for a saved fact to fill a blank with. */
-export function crewProblemSaid(
+/** `studioProblem`'s line, a catalog line still a fact, for a saved fact to fill a blank with. */
+export function studioProblemSaid(
   error: string | undefined,
   typed?: TypedFailure,
 ): string | SaidPart {
   // Many providers word the limit in ways no rule below names (Pi's
   // `isContextOverflow` reads dozens), and a 400 beside them would read as a refusal.
-  if (typed?.contextOverflow) return CREW_CONVERSATION_FULL_LINE;
+  if (typed?.contextOverflow) return STUDIO_CONVERSATION_FULL_LINE;
   if (typed?.refused && !typed.cutOff && !typed.bypassWithheld) return PROVIDER_REFUSED_LINE;
   const line = plainProblemSaid(error, typed);
-  if (line === CONVERSATION_FULL_LINE) return CREW_CONVERSATION_FULL_LINE;
+  if (line === CONVERSATION_FULL_LINE) return STUDIO_CONVERSATION_FULL_LINE;
   const raw = error ?? "";
   return line === PLAIN_PROBLEM_FALLBACK &&
     !typed?.cutOff &&
@@ -611,25 +606,25 @@ const TRY_AGAIN_ENDING = / - try again(?: shortly)?$/;
 /**
  * The line of a failure the app does not try again on its own, which leaves
  * nobody anything to try again: a shape no rule names says who hears it
- * instead. A crewmate's task that closed, or that lives on after a turn the
- * honest retry did not take, tells the first mate (`CrewSessions.finish`,
- * `CrewTurns.turnComplete`); a program has no crewmate, and its end goes to
- * the task waiting on it or to the first mate (`ProgramRunner`), so its
+ * instead. A helper's task that closed, or that lives on after a turn the
+ * honest retry did not take, tells the GM (`StudioSessions.finish`,
+ * `StudioTurns.turnComplete`); a program has no helper, and its end goes to
+ * the task waiting on it or to the GM (`ProgramRunner`), so its
  * line names neither.
  */
 export function unretriedProblemSaid(
   error: string | undefined,
   typed: TypedFailure | undefined,
-  crewmate: boolean,
+  helper: boolean,
 ): string | SaidPart {
-  const line = crewProblemSaid(error, typed);
+  const line = studioProblemSaid(error, typed);
   if (line === PLAIN_PROBLEM_FALLBACK)
-    return saidPart(crewmate ? "feedProblemFirstMateTold" : "feedProblemUnnamed");
+    return saidPart(helper ? "feedProblemGmTold" : "feedProblemUnnamed");
   // A named line keeps what happened and drops its ask in the same way.
   const english = typeof line === "string" ? line : englishOf(line);
   if (!TRY_AGAIN_ENDING.test(english)) return line;
   const what = english.replace(TRY_AGAIN_ENDING, "");
-  return crewmate ? saidPart("feedProblemNamedFirstMateTold", { problem: what }) : what;
+  return helper ? saidPart("feedProblemNamedGmTold", { problem: what }) : what;
 }
 
 /** The honest retry's outage a failed row recorded (`TaskTurns.recordTurnFailure`'s `retry`). */
@@ -643,48 +638,48 @@ export function failureRetryOf(
 }
 
 /**
- * A crewmate's failed row as a sentence that says what happens next, the
+ * A helper's failed row as a sentence that says what happens next, the
  * same choice its Activity line makes (`taskFeedLine`): the honest retry's
- * failure says the app tries again, or that it stopped and the first mate
+ * failure says the app tries again, or that it stopped and the GM
  * chooses; any other says who hears it (`unretriedProblemSaid`). The task's
  * detail and its stall card read it, so neither asks anyone to try again.
  */
 export function failureProblem(
   data: Record<string, unknown> | null | undefined,
   text: string,
-  crewmate: boolean,
+  helper: boolean,
 ): string {
   const error = typeof data?.error === "string" ? data.error : text;
   const typed = typedFailureOf(data ?? {});
   const retry = failureRetryOf(data?.retry);
   if (retry) {
-    const problem = withoutTryAgain(crewProblem(error, typed));
+    const problem = withoutTryAgain(studioProblem(error, typed));
     return englishOf(
       saidPart(retry.stuck ? "feedProblemRetryStopped" : "feedProblemRetriedOnItsOwn", { problem }),
     );
   }
-  const line = unretriedProblemSaid(error, typed, crewmate);
+  const line = unretriedProblemSaid(error, typed, helper);
   return typeof line === "string" ? line : englishOf(line);
 }
 
 /**
- * Whether a crewmate's provider failure is a refusal, the one failure the
- * stuck count reads (INF-3714: "stop the retry after three identical
+ * Whether a helper's provider failure is a refusal, the one failure the
+ * stuck count reads ("stop the retry after three identical
  * refusals"); an outage, such as an overloaded provider, keeps the honest
  * retry however often it repeats.
  */
 export function isProviderRefusal(error: string | undefined): boolean {
-  return crewProblem(error) === PROVIDER_REFUSED_LINE;
+  return studioProblem(error) === PROVIDER_REFUSED_LINE;
 }
 
 /**
- * Whether a crewmate's provider failure is its plan's allowance running out,
+ * Whether a helper's provider failure is its plan's allowance running out,
  * by the feed line's own reading: it waits for the reset, so the honest
- * retry's still-down wake would tell the first mate nothing its first wake
+ * retry's still-down wake would tell the GM nothing its first wake
  * did not (outside issue #2037).
  */
 export function isSpentAllowance(error: string | undefined, typed?: TypedFailure): boolean {
-  return crewProblem(error, typed) === ALLOWANCE_LINE;
+  return studioProblem(error, typed) === ALLOWANCE_LINE;
 }
 
 /**
@@ -712,7 +707,7 @@ export function modelRefusalWords(refused: { category?: string }): string {
 }
 
 /**
- * The words a crewmate's failed turn counts toward its lane being stuck
+ * The words a helper's failed turn counts toward its lane being stuck
  * (docs/inbox.md, "Stuck at its provider"), or none for a failure that keeps
  * the honest retry: a policy that leaves the client in neither permission
  * bypass nor auto mode, which stops every turn alike until someone changes

@@ -5,7 +5,7 @@
  * document also tags the pictures and draws the demos a change adds
  * (./framePictureScript.ts).
  *
- * A card body's TASK KEYS are the bridge's to link (FI3-594, FI3-1271; the
+ * A card body's TASK KEYS are the bridge's to link (the
  * design skill's core rule "Task keys"). The host scans the body - or a
  * task's record, its read - for text shaped like a key, finds which are
  * recorded tasks, a record's own task aside, and tells the document those -
@@ -13,24 +13,24 @@
  * wraps each one where text writes it, outside links, controls (a toggle's
  * summary, a role=button element and a draft button among them), scripts,
  * styles and drawings - but inside a choice's label, whose click on the key
- * opens the task and leaves the choice as it was (INF-3945) - in
- * `<span data-inf-key>` holding its two parts (#311), each an
- * `<a data-inf-task data-inf-key-part>` (role link, in the tab order, named by
- * the whole key): the project part, `INF` of `INF-9854`, and the number
+ * opens the task and leaves the choice as it was - in
+ * `<span data-gm-key>` holding its two parts (#311), each an
+ * `<a data-gm-task data-gm-key-part>` (role link, in the tab order, named by
+ * the whole key): the project part, `HGM` of `HGM-9854`, and the number
  * part, `-9854` - again whenever the document changes. It posts the one-way
  * `task` message with the key and the part: `rest` with that part's box when
  * the pointer lands on one, `leave` when it goes or on a press, Esc or a
  * scroll (after a press or Esc, the same part rests again only once the
  * pointer has left it), and `open` on a click or Enter. Moving between the
  * two parts of one key rests on the next part without a leave between. A
- * link the author wrote with `data-inf-task` and no part is the number
+ * link the author wrote with `data-gm-task` and no part is the number
  * part. The keyboard rests on a part as the pointer does: a part the
  * keyboard moves focus to posts `rest` once the window has brought it into
  * view, and losing focus posts `leave`. Linking moves no text, so it is not
  * a live change. The host also tells the document which of its keys a rest
- * elsewhere in the window lights - a Tasks row, a crewmate, another key
- * (INF-237) - in a `lit` message with the key or null: the bridge marks
- * `data-inf-lit` on every key with that key, again on keys it links later,
+ * elsewhere in the window lights - a Tasks row, a helper, another key
+ * - in a `lit` message with the key or null: the bridge marks
+ * `data-gm-lit` on every key with that key, again on keys it links later,
  * and the frame stylesheet draws it as the hover mark on the number part,
  * the part that is the task. Marking moves no text either.
  *
@@ -38,31 +38,31 @@
  * "References in an answer"): the host tells the document which entry ids
  * the body writes name entries the window reads - an `entries` message,
  * with the words each reference is read by and the mark its standing takes
- * - and the bridge wraps each where text writes it in `<a data-inf-entry>`
+ * - and the bridge wraps each where text writes it in `<a data-gm-entry>`
  * (role link, in the tab order), and posts the one-way `entry` message on a
  * click or Enter. A reference only opens: it has no rest.
  *
  * Its ADDRESSES written as words are linked on a card's mount alone, once the
- * host's `keys` message says `addresses` (INF-7045): each https address, and
+ * host's `keys` message says `addresses`: each https address, and
  * each http one to this computer, that src/shared/linkify.ts counts and the
  * safe opener takes, and that the bridge's `link` message can carry
- * (`ADDRESS_MAX`), becomes `<a href data-inf-address>` with the address as
+ * (`ADDRESS_MAX`), becomes `<a href data-gm-address>` with the address as
  * written for its words, its trailing punctuation left outside. An address
  * longer than that stays words, and a link the author already wrote with
  * such an address is unwrapped to its words, so a press never posts a
  * message the bridge drops. Addresses link first, so a key inside an address
  * stays part of it, and where keys do (the same skip list, a choice's label
  * included). A press on one is any link's: the bridge's click handler posts
- * `link`, and the host opens it only from the captain's own press.
+ * `link`, and the host opens it only from the person's own press.
  *
  * Nothing is linked or unwrapped until the browser has read the whole body
  * (`rewriteLinks`), and it is done again whenever the document changes.
  */
 export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
-    return target && target.closest ? target.closest("a[data-inf-task]") : null;
+    return target && target.closest ? target.closest("a[data-gm-task]") : null;
   }
   function entryLink(target) {
-    return target && target.closest ? target.closest("a[data-inf-entry]") : null;
+    return target && target.closest ? target.closest("a[data-gm-entry]") : null;
   }
   // The address the words start with, its trailing punctuation and any
   // closing bracket it did not open left out (linkify's trimTrailingUrlPunctuation).
@@ -109,7 +109,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
       if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
       var link = document.createElement("a");
       link.setAttribute("href", address);
-      link.setAttribute("data-inf-address", "");
+      link.setAttribute("data-gm-address", "");
       link.textContent = address;
       parts.appendChild(link);
       at = match.index + address.length;
@@ -137,8 +137,8 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
         continue;
       }
       var link = document.createElement("a");
-      link.setAttribute("data-inf-entry", match[0]);
-      link.setAttribute("data-inf-standing", entry.tone);
+      link.setAttribute("data-gm-entry", match[0]);
+      link.setAttribute("data-gm-standing", entry.tone);
       link.setAttribute("aria-label", entry.label);
       link.setAttribute("title", entry.label);
       link.setAttribute("role", "link");
@@ -156,12 +156,12 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   // Tab stop reads as the key; the span keeps the parts on one line.
   function keyParts(key) {
     var whole = document.createElement("span");
-    whole.setAttribute("data-inf-key", key);
+    whole.setAttribute("data-gm-key", key);
     var cut = key.indexOf("-");
     [["project", key.slice(0, cut)], ["number", key.slice(cut)]].forEach(function (pair) {
       var part = document.createElement("a");
-      part.setAttribute("data-inf-task", key);
-      part.setAttribute("data-inf-key-part", pair[0]);
+      part.setAttribute("data-gm-task", key);
+      part.setAttribute("data-gm-key-part", pair[0]);
       part.setAttribute("role", "link");
       part.setAttribute("tabindex", "0");
       part.setAttribute("aria-label", key);
@@ -174,12 +174,12 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   function refreshEntries() {
     if (!entries.known || !document.body) return;
     var changed = false;
-    document.querySelectorAll("a[data-inf-entry]").forEach(function (link) {
-      var id = link.getAttribute("data-inf-entry");
+    document.querySelectorAll("a[data-gm-entry]").forEach(function (link) {
+      var id = link.getAttribute("data-gm-entry");
       var entry = Object.prototype.hasOwnProperty.call(entries.known, id) ? entries.known[id] : null;
       if (!entry) return;
-      if (link.getAttribute("data-inf-standing") !== entry.tone) {
-        link.setAttribute("data-inf-standing", entry.tone);
+      if (link.getAttribute("data-gm-standing") !== entry.tone) {
+        link.setAttribute("data-gm-standing", entry.tone);
         changed = true;
       }
       if (link.getAttribute("aria-label") !== entry.label) {
@@ -191,14 +191,14 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     // The same words in the same place: a mark is not the body changing.
     if (changed) sizeWatch.takeRecords();
   }
-  // The key lit by a rest elsewhere in the window (INF-237) takes the hover mark,
+  // The key lit by a rest elsewhere in the window takes the hover mark,
   // everywhere it is written: a split key, or an author's own link to it.
   function markLit() {
-    document.querySelectorAll("[data-inf-key], a[data-inf-task]:not([data-inf-key-part])").forEach(function (link) {
-      var on = keys.lit !== null && (link.getAttribute("data-inf-key") || link.getAttribute("data-inf-task")) === keys.lit;
-      if (on === link.hasAttribute("data-inf-lit")) return;
-      if (on) link.setAttribute("data-inf-lit", "");
-      else link.removeAttribute("data-inf-lit");
+    document.querySelectorAll("[data-gm-key], a[data-gm-task]:not([data-gm-key-part])").forEach(function (link) {
+      var on = keys.lit !== null && (link.getAttribute("data-gm-key") || link.getAttribute("data-gm-task")) === keys.lit;
+      if (on === link.hasAttribute("data-gm-lit")) return;
+      if (on) link.setAttribute("data-gm-lit", "");
+      else link.removeAttribute("data-gm-lit");
     });
     // A mark is not the body changing.
     sizeWatch.takeRecords();
@@ -268,11 +268,11 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   else decorateBody();
   keyWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   function keyOf(link) {
-    return link.getAttribute("data-inf-task");
+    return link.getAttribute("data-gm-task");
   }
   // Only the two parts the window knows; an author's own link is the number part.
   function partOf(link) {
-    return link.getAttribute("data-inf-key-part") === "project" ? "project" : "number";
+    return link.getAttribute("data-gm-key-part") === "project" ? "project" : "number";
   }
   function sameKey(one, other) {
     return !!one && !!other && one !== other && keyOf(one) === keyOf(other) && one.parentNode === other.parentNode;
@@ -281,7 +281,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     post({ type: "task", gesture: "open", key: keyOf(link), part: partOf(link) });
   }
   function openEntry(link) {
-    post({ type: "entry", id: link.getAttribute("data-inf-entry") });
+    post({ type: "entry", id: link.getAttribute("data-gm-entry") });
   }
   function leaveKey() {
     var link = keys.rested;

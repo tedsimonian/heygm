@@ -1,6 +1,5 @@
 import { homedir, userInfo } from "node:os";
 import { basename, join } from "node:path";
-import { readInstalled, type ServiceManager, stopInBackground } from "@core/helper/background";
 import { hostPlatform } from "@core/platform";
 import { createManagedPolicy } from "@core/policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "@core/policy/policyAddress";
@@ -8,7 +7,7 @@ import type { ResetOutsideKind } from "@core/reset/mark";
 import { withinMs } from "@core/reset/prepare";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { readStandIns } from "@core/standIns";
-import type { Spelling } from "@shared/codeNames";
+import { readInstalled, type ServiceManager, stopInBackground } from "@core/workMode/background";
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BuildFlavor } from "@shared/userDataFolders";
@@ -35,8 +34,8 @@ import { leaveWorkHome } from "./workHome";
 
 /**
  * Where a reset runs and what it reaches outside the folder: shared by the
- * window's own reset and by a reset with no first mate running (the screens
- * shown when HeyGM cannot open, and the command; ./withoutFirstMate.ts).
+ * window's own reset and by a reset with no GM running (the screens
+ * shown when HeyGM cannot open, and the command; ./withoutGm.ts).
  */
 export type ResetPlace = {
   dataDir: string;
@@ -47,7 +46,6 @@ export type ResetPlace = {
   work: {
     dataDir: string;
     flavor: BuildFlavor;
-    spelling: Spelling;
     serviceManager: ServiceManager | null;
   };
   /**
@@ -111,15 +109,15 @@ export function resetInApp(
   return (ask = { kind: "here" }) =>
     runReset({
       // A computer that controls this one asks only once its person
-      // confirmed there; this one's own first mate runs nowhere else.
+      // confirmed there; this one's own GM runs nowhere else.
       prepare: () =>
         ask.kind === "of-home"
           ? Promise.resolve()
-          : input.shell.dispatch("inf:app:reset-prepare", []),
+          : input.shell.dispatch("gm:app:reset-prepare", []),
       ...(ask.kind === "of-home"
         ? {
             askHome: async () => {
-              await input.shell.dispatch("inf:home-reset:start", []);
+              await input.shell.dispatch("gm:home-reset:start", []);
               return true;
             },
           }
@@ -129,7 +127,7 @@ export function resetInApp(
         ? [...outsideAtStart(input.choice), ...(input.inRun ? ["start-entries" as const] : [])]
         : [],
       dataDir: input.dataDir,
-      stopFirstMate: () => input.shell.stopForReset(),
+      stopGm: () => input.shell.stopForReset(),
       endLeftovers: () =>
         endLeftoverPrograms(
           input.dataDir,
@@ -148,7 +146,7 @@ export function resetInApp(
 /**
  * Who asked a reset (docs/reset.md): the person at this computer, in its
  * own row; a computer that controls this one, whose person confirmed it
- * there; or, on such a computer, its row, which asks the first mate's
+ * there; or, on such a computer, its row, which asks the GM's
  * computer `home` before this computer resets itself.
  */
 export type ResetAsk =
@@ -261,7 +259,6 @@ async function clearStartEntries(
     ? {
         flavor: input.work.flavor,
         dataDir: input.work.dataDir,
-        spelling: input.work.spelling,
         homeDir: homedir(),
         uid: process.getuid?.() ?? userInfo().uid,
         ...serviceManager,

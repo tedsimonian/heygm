@@ -5,7 +5,7 @@ import { inLanguage } from "./i18n/current";
 import { wordSaid } from "./i18n/said";
 
 // Intent: a merge card's strip shows its checks' one state in the reader's
-// language (INF-16965), while the crew keeps reading it in English: each state
+// language, while the studio keeps reading it in English: each state
 // the checks can read names the same words both ways. The readings are the
 // shapes this project's own pull requests read.
 describe("the checks' one state as a fact", () => {

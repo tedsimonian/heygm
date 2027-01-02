@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { projectKeyInUseWords } from "../../src/core/tasks/projectKey";
 import {
   ADD_PROJECT_WORDS,
@@ -12,7 +12,6 @@ import {
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { redirectGitClone } from "./homeFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -21,6 +20,7 @@ import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { assertReadableSettingsFeedback, assertSettingsFits } from "./settings";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 // Optional task evidence export is outside the working copy, like the host's evidence folder.
@@ -40,7 +40,7 @@ async function backToAddProject(page: Page): Promise<void> {
   await openAddProject(page);
 }
 
-test("adds folders and new projects in Settings without waking Firstmate, opens duplicates and reports refusals", async () => {
+test("adds folders and new projects in Settings without waking GM, opens duplicates and reports refusals", async () => {
   const home = scratchDir("heygm-add-local-home-");
   const missing = join(home, "missing-private-project");
   redirectGitClone(home, "https://github.com/octo/private-notes.git", missing);
@@ -133,7 +133,7 @@ test("adds folders and new projects in Settings without waking Firstmate, opens 
     await assertReadableSettingsFeedback(add.getByRole("status"), "name");
     await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
     await expect(add.getByText("Your GitHub repos", { exact: true })).toHaveCount(0);
-    // INF-1007: a signed-out project host opens its sign-in in Integrations.
+    // A signed-out project host opens its sign-in in Integrations.
     await expect(add.getByRole("button", { name: "Sign in to GitHub", exact: true })).toBeVisible();
     await add.getByLabel("Paste a GitHub link").fill("https://gitlab.com/octo/notes");
     await add.getByRole("button", { name: "Add", exact: true }).click();
@@ -292,12 +292,12 @@ test("clones a project from a GitHub Enterprise host the app is signed in to, as
   }
 });
 
-/** The captain's words, answered by a Firstmate turn that makes `calls`; the tools' results. */
+/** The person's words, answered by a GM turn that makes `calls`; the tools' results. */
 async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!launched.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(launched.page);
-  const answer = launched.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(launched.page);
+  const answer = launched.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(launched.page);
@@ -312,7 +312,7 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
 }
 
 /**
- * The captain's ask on INF-4220: a project may hold several repositories.
+ * The person's ask on an earlier task: a project may hold several repositories.
  * In Settings, by keys alone, a person adds a second repository to a project
  * from that project's own page; the two become one project whose panel holds
  * a tab for each, and a task filed in the new repository takes the project's
@@ -374,7 +374,7 @@ test("adds a second repository to a project by keys, and a task filed in it take
     await assertSettingsFits(page);
     expect((await projectOf("wallet-api"))?.id).toBe(walletProject.id);
 
-    // The project's own name and tags are in the tab after its repositories' (INF-17677, candidate 17).
+    // The project's own name and tags are in the tab after its repositories' (candidate 17).
     await pressKey(apiTab, "End");
     const wholeTab = panel.locator("[data-whole-project-tab]");
     await expect(wholeTab).toBeFocused();

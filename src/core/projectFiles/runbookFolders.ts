@@ -6,6 +6,7 @@ import {
   type ProjectFileFault,
 } from "@shared/projectFiles";
 import {
+  manifestInTodaysNames,
   PROJECT_RUNBOOK_CHANGE_TEXT,
   PROJECT_RUNBOOK_CHANGED_FILES,
   type ProjectRunbookView,
@@ -200,7 +201,7 @@ export async function checkProjectRunbook(
       // i18n-exempt: an unreadable runbook's reason, as an added one's is shown (docs/runbooks.md)
       `${path} names ${refused.join(", ")}, which a project's runbook may not declare.`,
     );
-  const named = { ...(raw as Record<string, unknown>), ...identity };
+  const named = { ...manifestInTodaysNames(raw as object), ...identity };
   const parsed = runbookManifestSchema.safeParse(named);
   if (!parsed.success)
     return fault(

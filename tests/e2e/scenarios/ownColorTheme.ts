@@ -10,7 +10,7 @@ export const OWN_THEME_ORANGE_PROMPT = "make it all orange like a pumpkin";
 /** Their ask to remove it. */
 export const OWN_THEME_REMOVE_PROMPT = "remove my old terminal theme";
 
-/** The old green terminal the plan's trial first mate wrote from one sentence. */
+/** The old green terminal the plan's trial GM wrote from one sentence. */
 export const TERMINAL: OwnThemeAsk = {
   name: "Old terminal",
   colors: {
@@ -33,13 +33,13 @@ export const PUMPKIN: OwnThemeAsk = {
 };
 
 /**
- * The first mate saves, changes, is refused, and removes the person's own theme, each with one
+ * The GM saves, changes, is refused, and removes the person's own theme, each with one
  * call; a new theme is then worn in a second call, since saving keeps it in the list alone.
  */
 export const ownColorTheme: Scenario = () => {
   let wear: string | undefined;
-  return ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  return ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (hasToolResults) {
       const theme = wear;
       wear = undefined;

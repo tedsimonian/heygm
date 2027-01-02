@@ -1,12 +1,12 @@
 /**
- * A call's voice pressing a card button for the captain (INF-15546, part
- * voice-held-presses of INF-15533's approved plan): every gate in
- * `CardActions.act` that reads the captain's source either lets the voice
+ * A call's voice pressing a card button for the person (part
+ * voice-held-presses of an approved plan): every gate in
+ * `CardActions.act` that reads the person's source either lets the voice
  * through explicitly or keeps it refused, with a test per gate. Let through,
- * a voice's press does what the captain's click does; kept refused
+ * a voice's press does what the person's click does; kept refused
  * (`clickOnlyForVoice`), it throws before anything runs and the card stays.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts), presses as production does - inside
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts), presses as production does - inside
  * `asTheVoice`, with the submission `voiceCardActs` builds from the card in
  * front - and reads the record, the task and what was called.
  */
@@ -14,7 +14,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import { FSEVENTSD_AUTO_OFF_OP } from "@shared/hostOps";
 import { checkYesCovers, type ValidationScenario } from "@shared/liveValidation";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
@@ -22,23 +22,23 @@ import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 
 import { buildRowAlwaysFieldOf, type IntegrationAsk, type WriteAsk } from "@shared/writeAsk";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   completionBody,
   endTurn,
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_DISCARD,
   SETTLE_MERGE,
   type SetupExtras,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { asTheVoice } from "../askedFromTheCommand";
-import { crewmateCardPicturesDir } from "../paths";
+import { helperCardPicturesDir } from "../paths";
 import { BROWSER_SIGN_IN_STEP, EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import type { TaskDelivery } from "../storage/taskRecords";
@@ -46,11 +46,11 @@ import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { CardChoiceUnavailableError } from "./cardActions";
 import { STANDING_YES_ACTION_ID } from "./cardYeses";
-import type { CrewmateSpec } from "./crewSession";
 import { integrationApprovalCard } from "./integrationApprovalCard";
 import { REQUIRED_ACTION_TERMINAL } from "./requiredActionCard";
+import type { HelperSpec } from "./studioSession";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 type Supervisor = ReturnType<typeof setup>["supervisor"];
 
@@ -78,10 +78,10 @@ function pressByVoice(supervisor: Supervisor, cardId: string, actionId: string) 
   );
 }
 
-/** A crewmate's done card with Land locally and Discard, waiting for the captain. */
+/** A helper's done card with Land locally and Discard, waiting for the person. */
 async function settleCard() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   (h.workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
     dirty: false,
     unlandedCommits: 1,
@@ -95,7 +95,7 @@ async function settleCard() {
   vi.spyOn(h.supervisor.facts, "taskAutonomy").mockReturnValue(false);
   h.specs[0]?.onCard?.({
     requiredActions: [],
-    title: "firstmate-3000 fm/task-ready is done",
+    title: "heygm heygm/task-ready is done",
     body: completionBody(
       "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
     ),
@@ -104,10 +104,10 @@ async function settleCard() {
       { id: "discard", label: "Discard", danger: true, effect: SETTLE_DISCARD },
     ],
   });
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   const card = h.cards().find((entry) => entry.title.includes("is done")) as Card;
-  return { ...h, crewmate, taskId, card };
+  return { ...h, helper, taskId, card };
 }
 
 const ASK: WriteAsk = {
@@ -133,10 +133,10 @@ function sentWrite(ask: WriteAsk) {
   };
 }
 
-/** A crewmate's card asking to send its kept write (cardActions.test.ts `askedWrite`). */
+/** A helper's card asking to send its kept write (cardActions.test.ts `askedWrite`). */
 async function askedWrite(extras: SetupExtras = {}) {
-  const crewmate: FakeCrewmate = fakeCrewmate();
-  const h = setup(crewmate, extras);
+  const helper: FakeHelper = fakeHelper();
+  const h = setup(helper, extras);
   const { taskId } = await h.supervisor.intake.commission({
     title: "File the meter bug",
     intent: intentOf("file the meter bug upstream"),
@@ -151,9 +151,9 @@ async function askedWrite(extras: SetupExtras = {}) {
       { id: "not-now", label: "Not now" },
     ],
   });
-  await endTurn(crewmate, taskId, "The bug report is ready to file.");
+  await endTurn(helper, taskId, "The bug report is ready to file.");
   const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId) as Card;
-  return { ...h, crewmate, taskId, card };
+  return { ...h, helper, taskId, card };
 }
 
 const REPLY: WriteAsk = {
@@ -164,10 +164,10 @@ const REPLY: WriteAsk = {
   body: '{"body":"Thanks for the report. The fix is in the next alpha."}',
 };
 
-/** A crewmate's kept write offering Yes, and make it standing (cardActions.test.ts `askedStanding`). */
+/** A helper's kept write offering Yes, and make it standing (cardActions.test.ts `askedStanding`). */
 async function askedStanding(sendWriteAsk: SetupExtras["sendWriteAsk"]) {
-  const crewmate: FakeCrewmate = fakeCrewmate();
-  const h = setup(crewmate, { sendWriteAsk });
+  const helper: FakeHelper = fakeHelper();
+  const h = setup(helper, { sendWriteAsk });
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -191,7 +191,7 @@ async function askedStanding(sendWriteAsk: SetupExtras["sendWriteAsk"]) {
     ],
     standing: { covers: "Post replies to reporters on this project's issues" },
   });
-  await endTurn(crewmate, taskId, "The reply waits on your click.");
+  await endTurn(helper, taskId, "The reply waits on your click.");
   const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId) as Card;
   return { ...h, taskId, card };
 }
@@ -224,7 +224,7 @@ function integrationAsk(id: string): IntegrationAsk {
   };
 }
 
-/** A crewmate's integration approval card (cardActions.test.ts, INF-2993), with its runs recorded. */
+/** A helper's integration approval card (cardActions.test.ts), with its runs recorded. */
 async function integrationCard() {
   const send = vi.fn(async (_taskId: string, taken: { ask?: IntegrationAsk }, _choice: string) => {
     const ask = taken.ask as IntegrationAsk;
@@ -237,8 +237,8 @@ async function integrationCard() {
       answer: `{"opened":"${ask.id}"}`,
     };
   });
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, {
+  const helper = fakeHelper();
+  const h = setup(helper, {
     sendTakenIntegrationAsk: send as unknown as SetupExtras["sendTakenIntegrationAsk"],
   });
   const { taskId } = await h.supervisor.intake.commission({
@@ -251,7 +251,7 @@ async function integrationCard() {
   h.supervisor.cards.put(
     integrationApprovalCard(ask, { id: taskId, title: "Open the proof pull request" }),
   );
-  await endTurn(crewmate, taskId, "The proof pull request waits on the user's click.");
+  await endTurn(helper, taskId, "The proof pull request waits on the user's click.");
   const ran = () => send.mock.calls.map(([, taken, choice]) => `${taken.ask?.id ?? "-"} ${choice}`);
   return { ...h, taskId, cardId: "integration-ask-pr-a", send, ran };
 }
@@ -273,10 +273,10 @@ const OWN_ACCOUNT: ValidationScenario = {
   cost: "One sign-in check; it changes nothing on the account",
 };
 
-/** A started task (captainAllowances.test.ts `startedTask`); with `change`, a pull request's. */
+/** A started task (personAllowances.test.ts `startedTask`); with `change`, a pull request's. */
 async function startedTask(change = false) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   if (change)
     seedProject(h.db, {
       id: "sign-in",
@@ -290,11 +290,11 @@ async function startedTask(change = false) {
     intent: intentOf("fix the sign-in check"),
     ...(change ? { repoId: "sign-in" } : {}),
   });
-  await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-  return { ...h, crewmate, taskId };
+  await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+  return { ...h, helper, taskId };
 }
 
-/** The crewmate's planned live check and its request for the captain's approval. */
+/** The helper's planned live check and its request for the person's approval. */
 async function requestedCheck(h: Awaited<ReturnType<typeof startedTask>>, request: string) {
   const head = "a".repeat(40);
   vi.mocked(h.workspace.branchHead).mockResolvedValue(head);
@@ -309,7 +309,7 @@ async function requestedCheck(h: Awaited<ReturnType<typeof startedTask>>, reques
     },
   });
   const transcript = "signed in as the account's owner\n";
-  const dir = crewmateCardPicturesDir(h.paths, h.taskId);
+  const dir = helperCardPicturesDir(h.paths, h.taskId);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${h.taskId}-sign-in.txt`), transcript);
   await report("The check's approval.", undefined, {
@@ -320,9 +320,9 @@ async function requestedCheck(h: Awaited<ReturnType<typeof startedTask>>, reques
   });
 }
 
-/** A step only the captain can do, and its card (cardActions.settle.test.ts `withRequiredAction`). */
+/** A step only the person can do, and its card (cardActions.settle.test.ts `withRequiredAction`). */
 function withRequiredAction(terminal = false) {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   seedTask(h.tasks, {
     id: "required-source",
     title: "Update the setup files",
@@ -358,15 +358,15 @@ function withRequiredAction(terminal = false) {
     },
     true,
   );
-  const row = h.tasks.listOpen().find((task) => task.delivery?.captainAction);
+  const row = h.tasks.listOpen().find((task) => task.delivery?.personAction);
   const taskId = row?.id ?? "missing";
   h.supervisor.cards.presentRequiredAction(taskId);
   const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId) as Card;
   return { h, taskId, card };
 }
 
-describe("a call's voice pressing for the captain: the gates it passes", () => {
-  it("lands from a crewmate merge card, the resolution marked through the voice", async () => {
+describe("a call's voice pressing for the person: the gates it passes", () => {
+  it("lands from a helper merge card, the resolution marked through the voice", async () => {
     const h = await settleCard();
     expect(h.workspace.landTaskWork).not.toHaveBeenCalled();
 
@@ -376,10 +376,10 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     expect(h.workspace.landTaskWork).toHaveBeenCalled();
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "done", closedReason: "landed" });
     expect(h.cardStore.resolutionOf(h.card.id)).toMatchObject({ through: "voice" });
-    expect(h.crewmate.steer).not.toHaveBeenCalled();
+    expect(h.helper.steer).not.toHaveBeenCalled();
   });
 
-  it("discards from a crewmate settle card", async () => {
+  it("discards from a helper settle card", async () => {
     const h = await settleCard();
 
     pressByVoice(h.supervisor, h.card.id, "discard");
@@ -390,7 +390,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
   });
 
-  it("sends a crewmate's kept write once", async () => {
+  it("sends a helper's kept write once", async () => {
     const sendWriteAsk = vi.fn(async () => sentWrite(ASK));
     const h = await askedWrite({ sendWriteAsk });
 
@@ -401,9 +401,9 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     expect(sendWriteAsk).toHaveBeenCalledWith(h.taskId, "ask-1");
   });
 
-  it("brings a first mate decision's answer to the first mate as the captain's words", async () => {
-    const h = setup(fakeCrewmate());
-    const id = h.supervisor.addFirstmateCard({
+  it("brings a GM decision's answer to the GM as the person's words", async () => {
+    const h = setup(fakeHelper());
+    const id = h.supervisor.addGmCard({
       title: "Which project?",
       body: "Two match.",
       actions: [
@@ -420,8 +420,8 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
   });
 
   it("puts a card off on its put-off button, which a body's script cannot press", async () => {
-    const h = setup(fakeCrewmate());
-    const id = h.supervisor.addFirstmateCard({
+    const h = setup(fakeHelper());
+    const id = h.supervisor.addGmCard({
       title: "Turn protected storage on?",
       body: "<p>Moving the secrets needs protected storage on.</p>",
       actions: [
@@ -444,7 +444,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     expect(h.cardStore.resolutionOf(id)).toMatchObject({ action: "later", through: "voice" });
   });
 
-  it("keeps a crewmate's marked yes as what the captain allowed", async () => {
+  it("keeps a helper's marked yes as what the person allowed", async () => {
     const h = await startedTask();
     await h.specs[0]?.onCard?.({
       title: "Run the sign-in check on your account",
@@ -455,18 +455,18 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
       ],
       allows: { action: "yes", covers: CONSENT_COVERS },
     });
-    await endTurn(h.crewmate, h.taskId, "The sign-in check waits on your consent.");
+    await endTurn(h.helper, h.taskId, "The sign-in check waits on your consent.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === h.taskId) as Card;
 
     pressByVoice(h.supervisor, card.id, "yes");
     await tick();
 
-    expect(h.tasks.get(h.taskId)?.delivery?.captainAllowances).toEqual([
+    expect(h.tasks.get(h.taskId)?.delivery?.personAllowances).toEqual([
       expect.objectContaining({ covers: CONSENT_COVERS, card: card.id }),
     ]);
   });
 
-  it("records the captain's approval of a live check on its validation card", async () => {
+  it("records the person's approval of a live check on its validation card", async () => {
     const h = await startedTask(true);
     await requestedCheck(h, "own-account-ask");
     const title = "Approve the sign-in check on your account?";
@@ -479,13 +479,13 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
       ],
       validationDecision: { request: "own-account-ask", action: "approve" },
     });
-    await endTurn(h.crewmate, h.taskId, "The sign-in check waits on your approval.");
+    await endTurn(h.helper, h.taskId, "The sign-in check waits on your approval.");
     const card = h.supervisor.cards.snapshot().find((entry) => entry.title === title) as Card;
 
     pressByVoice(h.supervisor, card.id, "approve");
     await tick();
 
-    expect(h.tasks.get(h.taskId)?.delivery?.captainAllowances).toEqual([
+    expect(h.tasks.get(h.taskId)?.delivery?.personAllowances).toEqual([
       expect.objectContaining({ covers: checkYesCovers(OWN_ACCOUNT), card: card.id }),
     ]);
     expect(
@@ -496,28 +496,28 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     ).not.toBe("requested");
   });
 
-  it("drops a step only the captain can do on the app's Decline, closing its card", async () => {
+  it("drops a step only the person can do on the app's Decline, closing its card", async () => {
     const { h, taskId, card } = withRequiredAction();
 
     pressByVoice(h.supervisor, card.id, DECLINE_ACTION_ID);
 
     expect(h.supervisor.cards.snapshot().find((entry) => entry.id === card.id)).toBeUndefined();
     expect(h.tasks.get(taskId)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
-    expect(h.tasks.get(taskId)?.delivery?.captainAction?.state).toBe("cancelled");
+    expect(h.tasks.get(taskId)?.delivery?.personAction?.state).toBe("cancelled");
     await tick();
   });
 
-  it("confirms a step only the captain can do", async () => {
+  it("confirms a step only the person can do", async () => {
     const { h, taskId, card } = withRequiredAction();
 
     pressByVoice(h.supervisor, card.id, "confirm");
 
-    expect(h.tasks.get(taskId)?.delivery?.captainAction?.state).toBe("confirmed");
+    expect(h.tasks.get(taskId)?.delivery?.personAction?.state).toBe("confirmed");
     await tick();
   });
 
   it("hands a Secrets use card's Allow once to the same Secrets decision a click reaches", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const decide = vi.fn(async () => {});
     h.supervisor.hostOps.setSecretsDecision(decide);
     const offer = `allow-once:${randomUUID()}`;
@@ -526,7 +526,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
       id: cardId,
       title: "Allow this use of your secrets?",
       body: "<p>Give the staging key to the checked deployment recipient once?</p>",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       actions: [
         {
           id: "allow",
@@ -542,7 +542,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
   });
 
   it("turns off fseventsd's automatic restart from its host card, which a body's script cannot press", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const check = vi.fn();
     const start = vi.fn();
     h.supervisor.hostOps.setFseventsdOff({ check, start });
@@ -551,7 +551,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
       id: cardId,
       title: "Turn off fseventsd's automatic restart?",
       body: "<p>HeyGM restarts fseventsd by itself when it uses too much processor time.</p>",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       actions: [
         {
           id: "off",
@@ -583,7 +583,7 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
   });
 });
 
-describe("a call's voice pressing for the captain: a request card's browser hand-off", () => {
+describe("a call's voice pressing for the person: a request card's browser hand-off", () => {
   let hostNow = 0;
   beforeEach(() => {
     vi.useRealTimers();
@@ -605,7 +605,7 @@ describe("a call's voice pressing for the captain: a request card's browser hand
   };
 
   it("opens the browser beside the card and leaves the card up (cardActions.browser.test.ts)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const held = { current: false };
     const browsers = {
       forTask: () => ({
@@ -617,7 +617,7 @@ describe("a call's voice pressing for the captain: a request card's browser hand
         pages: vi.fn(async () => ({ text: "one page" })),
       }),
       fact: () => OPEN,
-      withCaptain: () => held.current,
+      withPerson: () => held.current,
       requestHelp: vi.fn(async () => {
         held.current = true;
         return { ok: true as const, handle: { session: "run-1", generation: 2 } };
@@ -631,13 +631,13 @@ describe("a call's voice pressing for the captain: a request card's browser hand
         async (): Promise<{ ok: true } | { ok: false; text: string }> => ({ ok: true }),
       ),
     };
-    const h = setup(crewmate, { now: () => hostNow, browsers });
+    const h = setup(helper, { now: () => hostNow, browsers });
     const { taskId } = await h.supervisor.intake.commission({
       title: "Help me book a flight to Lisbon",
       intent: intentOf("help me book a flight to Lisbon"),
     });
     await settle();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     await emitCard.run({
       title: "Sign in to aurora.example to continue the booking",
       body: "<p>Aurora needs your account to hold the fare, so I paused the browser on its sign-in page.</p>",
@@ -652,8 +652,8 @@ describe("a call's voice pressing for the captain: a request card's browser hand
         },
       ],
     });
-    crewmate.emit({ type: "turn_end", taskId });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId });
+    helper.finishPrompt();
     await settle();
     const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
 
@@ -667,11 +667,11 @@ describe("a call's voice pressing for the captain: a request card's browser hand
     expect(browsers.takeControl).toHaveBeenCalledWith(taskId, { session: "run-1", generation: 2 });
     await settle();
     expect(h.supervisor.cards.snapshot().map((shown) => shown.id)).toContain(card.id);
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
   });
 });
 
-describe("a call's voice pressing for the captain: the buttons held for the click", () => {
+describe("a call's voice pressing for the person: the buttons held for the click", () => {
   it("refuses an integration approval card's Always allow and runs nothing", async () => {
     const h = await integrationCard();
 
@@ -683,7 +683,7 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
     expect(h.cardStore.resolutionOf(h.cardId)).toBeUndefined();
   });
 
-  it("refuses Yes, and make it standing on a crewmate's kept write and sends nothing", async () => {
+  it("refuses Yes, and make it standing on a helper's kept write and sends nothing", async () => {
     const sendWriteAsk = vi.fn(async () => sentWrite(REPLY));
     const h = await askedStanding(sendWriteAsk);
     expect(h.card.actions.some((action) => action.id === STANDING_YES_ACTION_ID)).toBe(true);
@@ -696,14 +696,14 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
   });
 
   it("refuses a merge past the branch rules, naming a merge review that skips them", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     seedTask(h.tasks, { id: "skipping", title: "Ship past the rules", status: "idle" });
     seedDelivery(h.tasks, "skipping", {
       mergeReviews: [
         { id: "review-skips", skips: { rules: ["Require a review"] } },
       ] as unknown as TaskDelivery["mergeReviews"],
     });
-    const id = h.supervisor.addFirstmateCard({
+    const id = h.supervisor.addGmCard({
       taskId: "skipping",
       requiredActions: [],
       title: "Merge past the branch rules",
@@ -728,8 +728,8 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
   });
 
   it("refuses a button that opens Settings, which a voice has no window to open in", async () => {
-    const h = setup(fakeCrewmate());
-    const id = h.supervisor.addFirstmateCard({
+    const h = setup(fakeHelper());
+    const id = h.supervisor.addGmCard({
       title: "Choose",
       body: "<p>Choose one.</p>",
       actions: [
@@ -754,7 +754,7 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
     ["Always allow", "allow-always", "which keeps a rule until removed in Settings"],
     ["one Allow on a hand-over", "allow-give", "which gives a connection its key at every start"],
   ])("refuses a Secrets use card's %s (%s), %s", async (label, answer) => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const decide = vi.fn(async () => {});
     h.supervisor.hostOps.setSecretsDecision(decide);
     const cardId = "card-secrets-use-lasting";
@@ -762,7 +762,7 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
       id: cardId,
       title: "Allow this use of your secrets?",
       body: "<p>Give the staging key to the checked deployment recipient?</p>",
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       actions: [
         {
           id: "deny",
@@ -807,14 +807,14 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
     expect(h.supervisor.cards.shown(h.cardId)).toBeDefined();
   });
 
-  it("refuses Run in Terminal on a step only the captain can do", async () => {
+  it("refuses Run in Terminal on a step only the person can do", async () => {
     const { h, taskId, card } = withRequiredAction(true);
     const run = card.actions.find((action) => action.id === REQUIRED_ACTION_TERMINAL);
     expect(run?.effect).toMatchObject({ kind: "host", op: TERMINAL_STEP_OP });
 
     expect(() => pressByVoice(h.supervisor, card.id, REQUIRED_ACTION_TERMINAL)).toThrow(CLICK_ONLY);
 
-    expect(h.tasks.get(taskId)?.delivery?.captainAction?.state).toBe("ready");
+    expect(h.tasks.get(taskId)?.delivery?.personAction?.state).toBe("ready");
     expect(h.supervisor.cards.shown(card.id)).toBeDefined();
     await tick();
   });

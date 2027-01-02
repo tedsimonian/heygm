@@ -12,7 +12,7 @@ const { extractFile, uncache } = require(
 };
 
 /**
- * INF-643: observe one complete installed archive while native replacement
+ * HGM-643: observe one complete installed archive while native replacement
  * changes its path. ASAR opens the header and payload separately; a private
  * hard link pins both reads to one file without copying the whole application.
  * The disposable probe owns snapshot, on the same volume as Applications.

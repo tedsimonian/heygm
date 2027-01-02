@@ -21,7 +21,7 @@ import type { SpeechDetector } from "./speechDetector";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-14725, from the captain's words: "when the user is not talking at all,
+ * From the person's words: "when the user is not talking at all,
  * we pause the stream to avoid cost", and "it should cover all voice models in
  * the same way". These run the real call service, the quiet layer and the Grok
  * Voice adapter against a stand-in for xAI's realtime address; the detector is
@@ -95,7 +95,7 @@ beforeEach(async () => {
   models = voiceModels(300);
   calls = new Calls({
     voices: models,
-    firstMate: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
+    gm: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
     card: () => undefined,
     onEvent: () => () => {},
     recordUsage: () => {},
@@ -158,7 +158,7 @@ describe("a quiet call", () => {
     standIn.takesTurn("item_Ew8OrnhX4YI3Y5ISdwbAy");
     standIn.say("OK.");
     standIn.hears(person, "item_Ew8OrnhX4YI3Y5ISdwbAy");
-    await until(() => words.some((w) => w.who === "captain"), "the person's transcript");
+    await until(() => words.some((w) => w.who === "person"), "the person's transcript");
 
     calls.audio(started.callId, piece(false));
     await until(() => standIn.closes === 1, "the quiet session closed");
@@ -201,7 +201,7 @@ async function traceLines(dir: string): Promise<Record<string, unknown>[]> {
 }
 
 describe("a call's start trace", () => {
-  // INF-15549, from the captain's choice on INF-15531's card: "Loudness, turn
+  // From the person's choice on an earlier task's card: "Loudness, turn
   // times and word counts, no words", for each call's start and each session
   // a quiet call reopens (`callTrace.test.ts` owns each line's shape).
   it("writes the call's start and its reopened session, with the card's cut and word counts but no words", async () => {
@@ -211,7 +211,7 @@ describe("a call's start trace", () => {
       id: "card-review-sandbox",
       title: "Review of the sandbox policy change",
       body: `<p>${"The reviewer read each helper command under the sandbox policy and found the paths it allows. ".repeat(40)}</p>`,
-      author: "crewmate",
+      author: "helper",
       meta: "Review",
       priority: 1,
       status: "ready",
@@ -223,7 +223,7 @@ describe("a call's start trace", () => {
     });
     const traced = new Calls({
       voices: models,
-      firstMate: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
+      gm: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
       card: (id) => (id === review.id ? review : undefined),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -286,7 +286,7 @@ describe("a call's start trace", () => {
 });
 
 describe("a call's end in its trace", () => {
-  // INF-16639: a call that dropped eight minutes in left no line saying how
+  // A call that dropped eight minutes in left no line saying how
   // it ended, since its trace wrote only 20 s from each session's start.
   let dir: string;
   /** The trace's clock, which a test moves on past the traced stretch. */
@@ -304,7 +304,7 @@ describe("a call's end in its trace", () => {
   const tracedCalls = (voices: LiveVoiceModels) =>
     new Calls({
       voices,
-      firstMate: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
+      gm: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
       card: () => undefined,
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -340,7 +340,7 @@ describe("a call's end in its trace", () => {
     });
   });
 
-  // INF-16701: the error a provider sends before it closes says why the call dropped.
+  // The error a provider sends before it closes says why the call dropped.
   it("keeps the error the provider sent before it closed the call eight minutes in", async () => {
     const traced = tracedCalls(voiceModels(60_000));
     const started = await traced.start({}, listener);

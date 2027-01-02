@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { namedModelFor, namedModelOf, namedModelWords } from "./namedModel";
 
 /**
- * Which model took a task its user named one for (FI3-444): matched the way
+ * Which model took a task its user named one for: matched the way
  * the router matches a pin, so a start's answer never claims the named model
  * when routing fell back.
  */
@@ -28,9 +28,9 @@ describe("the model that took a task its user named one for", () => {
     expect(
       namedModelWords({
         named: "claude/claude-haiku-5-5",
-        took: "fm-custom-0123456789abcdef/claude/claude-haiku-5-5",
+        took: "gm-custom-0123456789abcdef/claude/claude-haiku-5-5",
       }),
-    ).toBe("on fm-custom-0123456789abcdef/claude/claude-haiku-5-5");
+    ).toBe("on gm-custom-0123456789abcdef/claude/claude-haiku-5-5");
   });
 
   it("says the named one was not available when another model took it", () => {
@@ -54,7 +54,7 @@ describe("the model that took a task its user named one for", () => {
   // another provider's model whose own id is that key, so the text alone would match it.
   it("follows routing's own answer over the text when another provider's own id is the named key", () => {
     const named = "anthropic-claude/claude-fable-5";
-    const took = "fm-custom-0123456789abcdef/anthropic-claude/claude-fable-5";
+    const took = "gm-custom-0123456789abcdef/anthropic-claude/claude-fable-5";
     const routed = { model: { provider: "anthropic-claude", id: "claude-fable-5" }, named: true };
     expect(namedModelWords(namedModelFor(named, took, routed))).toBe(
       `on ${took}: ${named} was not available`,
@@ -73,11 +73,11 @@ describe("the model that took a task its user named one for", () => {
   it("reads the named model off the record's shape, and nothing when none was named", () => {
     expect(
       namedModelOf({
-        model: "fm-mock/mock-1",
+        model: "gm-mock/mock-1",
         shape: { kind: "unclear", override_model_id: " mock-1 " },
       }),
-    ).toEqual({ named: "mock-1", took: "fm-mock/mock-1" });
-    expect(namedModelOf({ model: "fm-mock/mock-1", shape: null })).toBeUndefined();
-    expect(namedModelOf({ model: "fm-mock/mock-1", shape: { kind: "implement" } })).toBeUndefined();
+    ).toEqual({ named: "mock-1", took: "gm-mock/mock-1" });
+    expect(namedModelOf({ model: "gm-mock/mock-1", shape: null })).toBeUndefined();
+    expect(namedModelOf({ model: "gm-mock/mock-1", shape: { kind: "implement" } })).toBeUndefined();
   });
 });

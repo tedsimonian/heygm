@@ -1,7 +1,7 @@
-import { type CrewSpeed, SPEED_NAMES } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
 import { offeringKey, type SlotModelView } from "@shared/modelSlots";
 import { catalogEntry, type SpeedOffer, speedOfferFor } from "@shared/providers";
+import { SPEED_NAMES, type StudioSpeed } from "@shared/studioSpeed";
 import { useEffect, useRef, useState } from "react";
 import { focusWithRing } from "../design/focus";
 
@@ -17,7 +17,7 @@ export function SpeedControl({
   onSave,
 }: {
   model: SlotModelView;
-  onSave?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  onSave?: (key: string, speed: StudioSpeed) => Promise<boolean>;
 }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -34,8 +34,8 @@ export function SpeedControl({
   const provider = catalogEntry(model.provider)?.name ?? model.providerLabel;
   const chosen = model.speed ?? "standard";
   const offered = model.speeds;
-  const speeds: CrewSpeed[] = ["standard", ...offer.speeds];
-  const save = async (speed: CrewSpeed) => {
+  const speeds: StudioSpeed[] = ["standard", ...offer.speeds];
+  const save = async (speed: StudioSpeed) => {
     if (saving) return;
     restore.current = document.activeElement === select.current;
     setSaving(true);
@@ -49,16 +49,16 @@ export function SpeedControl({
     }
   };
   return (
-    <div className="fm-models-speed">
+    <div className="gm-models-speed">
       <label>
-        <span>{m.settingsSpeedCrewSpeed()}</span>
+        <span>{m.settingsSpeedStudioSpeed()}</span>
         <select
           ref={select}
           aria-label={m.settingsSpeedLabel({ model: model.label })}
           aria-busy={saving}
           disabled={saving}
           value={chosen}
-          onChange={(event) => void save(event.currentTarget.value as CrewSpeed)}
+          onChange={(event) => void save(event.currentTarget.value as StudioSpeed)}
         >
           {speeds.map((speed) => (
             <option

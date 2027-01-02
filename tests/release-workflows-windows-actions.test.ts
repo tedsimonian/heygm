@@ -65,7 +65,7 @@ describe("windows.yml's local actions in a stable built from an older alpha", ()
   });
 });
 
-// INF-17300's approved part: one file per Windows test, so two changes that
+// An earlier task's approved part: one file per Windows test, so two changes that
 // each add one never edit the same lines, and behaving as one step each did.
 describe("windows.yml's listed Windows tests", () => {
   const listedRun = jobs.tests?.steps.find((step) => step.name === "Run each Windows-only test");

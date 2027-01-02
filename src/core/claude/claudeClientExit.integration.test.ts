@@ -18,7 +18,7 @@ import { createClaudeSessionFactory } from "./session";
  * Intent: the session contract's `closed()` ("Resolves once the backend's
  * client is gone and its store is free", src/core/session/session.ts) and
  * docs/claude-client.md's lease, handed back when the client has exited, for
- * a Claude session stopped outright (INF-3500).
+ * a Claude session stopped outright.
  *
  * The SDK's close ends the client's input, sends SIGTERM 2 s on and SIGKILL
  * 5 s after that, but ends its message stream after at most 2 s, whether the
@@ -37,7 +37,7 @@ vi.setConfig({ testTimeout: 30_000 });
 const MODEL = "claude-haiku-4-5";
 const INSTRUCTION = "You are checking how a stopped Claude client leaves.";
 
-/** Each case's own stub of the model's API, so no client reaches another case's (INF-3499). */
+/** Each case's own stub of the model's API, so no client reaches another case's. */
 const apis: StubApi[] = [];
 
 afterAll(async () => {
@@ -135,7 +135,7 @@ describe("a Claude session stopped outright, with a client slow to leave", () =>
     expect(hasActiveSession(at.configDir)).toBe(false);
   });
 
-  it("closes a crewmate's session stopped a tick after its input ended only once its client has exited", async () => {
+  it("closes a helper's session stopped a tick after its input ended only once its client has exited", async () => {
     const at = await boxedClaude();
     const session = await at.factory.open(
       codingSpec({
@@ -156,7 +156,7 @@ describe("a Claude session stopped outright, with a client slow to leave", () =>
     session.dispose();
     at.clock.advance(TICK_PERIOD_MS);
     await session.closed();
-    traceClose("crewmate", client, stoppedAt);
+    traceClose("helper", client, stoppedAt);
 
     expect(processRunning(client)).toBe(false);
     expect(hasActiveSession(at.configDir)).toBe(false);

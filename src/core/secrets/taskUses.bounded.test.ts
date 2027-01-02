@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { type TaskUse, type TaskUseSecret, TaskUses } from "./taskUses";
 
-// Intent: INF-15946's approved plan, part 2, its formal verification, which
-// the captain asked for: "an allowance covers a run exactly when the task,
+// Intent: An approved plan, part 2, its formal verification, which
+// the person asked for: "an allowance covers a run exactly when the task,
 // the computer and every key's record match" (docs/secrets.md, "Allow for
 // this task"). It binds no program, so any program in the task is covered.
 // A bounded check: every allowance and every run over the domain below, on

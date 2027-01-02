@@ -6,18 +6,18 @@ import type { TaskDelivery } from "../storage/taskRecords";
 import {
   type AuthorRecordStanding,
   authorRecordCovers,
-  type CrewReviewStanding,
   reviewSlot,
+  type StudioReviewStanding,
   theirChangeOf,
 } from "./theirChange";
 
-// Intent: INF-16705's approved plan, part 1, from the captain: "I want to be
+// Intent: An approved plan, part 1, from the person: "I want to be
 // able to very easily tell this is someone else's PR, not mine, and then
 // everything else should render as if it's my PR."
 
 const HOST = "github.com";
 const ELSEWHERE = "gitlab.com";
-// GitHub's own numbers: the captain's sign-in, and the contributor who opened the pull request.
+// GitHub's own numbers: the person's sign-in, and the contributor who opened the pull request.
 const MINE = "583231";
 const THEIRS = "9919";
 
@@ -77,25 +77,25 @@ describe("whether a pull request is someone else's", () => {
 });
 
 describe("what fills the Review slot (bounded check)", () => {
-  const crews: CrewReviewStanding[] = ["none", "covers", "earlier", "other"];
+  const studios: StudioReviewStanding[] = ["none", "covers", "earlier", "other"];
   const records: AuthorRecordStanding[] = ["none", "covers", "earlier"];
-  // Rule, from the plan: the slot takes the first that holds - the crew's own
-  // review covering the version (or a crew verdict that is not a pass, which
+  // Rule, from the plan: the slot takes the first that holds - the studio's own
+  // review covering the version (or a studio verdict that is not a pass, which
   // is never hidden); their record covering it; an earlier version, the
-  // crew's before theirs; for someone else's, "none recorded". The author's
-  // record never shows on the captain's own pull request.
+  // studio's before theirs; for someone else's, "none recorded". The author's
+  // record never shows on the person's own pull request.
   it("follows the order for all 48 cases", () => {
     let cases = 0;
-    for (const crew of crews)
+    for (const studio of studios)
       for (const record of records)
         for (const open of [false, true])
           for (const theirs of [false, true]) {
             cases += 1;
-            const slot = reviewSlot({ crew, record, open, theirs });
-            const label = JSON.stringify({ crew, record, open, theirs });
-            if (crew === "covers" || crew === "other") expect(slot, label).toBe("crew");
+            const slot = reviewSlot({ studio, record, open, theirs });
+            const label = JSON.stringify({ studio, record, open, theirs });
+            if (studio === "covers" || studio === "other") expect(slot, label).toBe("studio");
             else if (theirs && record === "covers") expect(slot, label).toBe("record");
-            else if (crew === "earlier") expect(slot, label).toBe("crew-earlier");
+            else if (studio === "earlier") expect(slot, label).toBe("studio-earlier");
             else if (theirs && record === "earlier") expect(slot, label).toBe("record-earlier");
             else if (open) expect(slot, label).toBe("open");
             else expect(slot, label).toBe(theirs ? "none-recorded" : "empty");
@@ -120,21 +120,21 @@ describe("whether the author's record covers the version on offer (bounded check
   const sameFiles = (a: string, b: string) => a === b || (a !== C && b !== C);
 
   // Rule: the record covers a version only when it names it or one with
-  // the same files; the crew's own review, carry or change reading never
-  // stretch it, and the crew's finding never shrinks it.
-  it("holds for every record head, offered version and crew review", () => {
-    const crewReviews: Partial<TaskDelivery>[] = [
+  // the same files; the studio's own review, carry or change reading never
+  // stretch it, and the studio's finding never shrinks it.
+  it("holds for every record head, offered version and studio review", () => {
+    const studioReviews: Partial<TaskDelivery>[] = [
       {},
       { reviewVerdict: "pass", reviewSha: C, reviewCarrySha: A, reviewChange: "reading-1" },
       { reviewVerdict: "findings", reviewSha: A },
       { reviewVerdict: "pass", reviewSha: B, reviewCarrySha: C, reviewChange: "reading-3" },
     ];
-    for (const crew of crewReviews)
+    for (const studio of studioReviews)
       for (const head of [A, B, C])
         for (const offered of [A, B, C])
           expect(
-            authorRecordCovers({ ...base, ...crew }, { head }, offered),
-            JSON.stringify({ crew, head: head[0], offered: offered[0] }),
+            authorRecordCovers({ ...base, ...studio }, { head }, offered),
+            JSON.stringify({ studio, head: head[0], offered: offered[0] }),
           ).toBe(sameFiles(head, offered));
   });
 
@@ -168,19 +168,19 @@ describe("someone else's pull request a card is about", () => {
       mode: "direct-pr",
       mergeReviews: [
         review({
-          author: { id: THEIRS, handle: "octo-crew" },
+          author: { id: THEIRS, handle: "octo-studio" },
           authorRecord: { head: "c".repeat(40) },
         }),
       ],
     } as TaskDelivery;
     expect(theirChangeOf(delivery, "r1", held)).toMatchObject({
-      author: { id: THEIRS, handle: "octo-crew" },
+      author: { id: THEIRS, handle: "octo-studio" },
       record: { covers: true },
     });
     expect(theirChangeOf(delivery, "r1", held, "d".repeat(40))?.record?.covers).toBe(false);
   });
 
-  it("is nothing for the captain's own pull request or one read before authors were kept", () => {
+  it("is nothing for the person's own pull request or one read before authors were kept", () => {
     const own = { mode: "direct-pr", checkTarget: review({ author: { id: MINE, handle: "me" } }) };
     expect(theirChangeOf(own as TaskDelivery, undefined, held)).toBeUndefined();
     const older = { mode: "direct-pr", checkTarget: review({}) };

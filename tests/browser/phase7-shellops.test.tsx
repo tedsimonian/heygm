@@ -20,8 +20,8 @@ test("the update indicator opens with the cask upgrade command", async () => {
   const home = freshHome();
   const bridge = fakeBridge({
     ...home,
-    "inf:update:status": {
-      ...(home["inf:update:status"] as UpdateStatus),
+    "gm:update:status": {
+      ...(home["gm:update:status"] as UpdateStatus),
       latestVersion: "99.0.0",
       updateAvailable: true,
     },
@@ -35,7 +35,7 @@ test("the update indicator opens with the cask upgrade command", async () => {
   expect(latestVersion).toBeTruthy();
   expect(channel).toBe("stable");
   expect(upgradeCommand).toBeTruthy();
-  // INF-2670: the notice's line names the offer and the step a package manager's copy takes.
+  // The notice's line names the offer and the step a package manager's copy takes.
   const offered = () => document.querySelector("[data-update-channel] [data-update-line]");
   await expect.poll(() => offered()?.textContent).toContain(latestVersion as string);
   expect(document.querySelector("[data-update-channel]")?.getAttribute("data-update-channel")).toBe(
@@ -44,7 +44,7 @@ test("the update indicator opens with the cask upgrade command", async () => {
   await expect.element(page.getByText(upgradeCommand, { exact: true })).toBeVisible();
   // The release page and another check wait one press deeper.
   await userEvent.click(page.getByText(m.settingsAutomationDetails(), { exact: true }));
-  // INF-3405, the captain's direction B: the offered version links to its release page, and
+  // The person's direction B: the offered version links to its release page, and
   // Check for updates sits under it.
   await expect
     .element(page.getByRole("button", { name: latestVersion as string, exact: true }))

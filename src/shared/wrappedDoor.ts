@@ -1,6 +1,6 @@
 /**
- * The top bar's Wrapped door (docs/usage.md, "The December door"; INF-9541's
- * approved plan, part 1, with the captain's answer "In December only"). Pure,
+ * The top bar's Wrapped door (docs/usage.md, "The December door"; an earlier task's
+ * approved plan, part 1, with the person's answer "In December only"). Pure,
  * so the window and its tests read the same rule.
  *
  * Days are local calendar days, as Usage's are: December runs from local

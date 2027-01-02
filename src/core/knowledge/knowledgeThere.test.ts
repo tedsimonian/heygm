@@ -3,15 +3,15 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { copiesThere, THERE } from "../../../tests/helpers/copiesThere";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { WorkingCopies } from "../helper/workingCopies";
 import { KnowledgeStore } from "../storage/knowledgeStore";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { KnowledgeService } from "./knowledgeService";
 import { knowledgeBinding } from "./knowledgeTools";
 import { sha256 } from "./sources";
 
 /**
- * A kept source naming a file, read by a crewmate whose task runs on a
- * computer that runs work (docs/knowledge.md, "Reading"; INF-11366's plan,
+ * A kept source naming a file, read by a helper whose task runs on a
+ * computer that runs work (docs/knowledge.md, "Reading"; a plan,
  * part copy-shape): the file is checked in that task's working copy there,
  * never in the home's checkout of the project.
  */
@@ -20,13 +20,13 @@ const ALPHA = { id: "repo-alpha", name: "alpha" };
 const KEPT = "export const retries = 3;\n";
 
 function world(options: { changes?: readonly string[] } = {}) {
-  const checkout = scratchDir("fm-knowledge-there-checkout-");
+  const checkout = scratchDir("gm-knowledge-there-checkout-");
   // The home's checkout still holds the file as it was kept.
   writeFileSync(join(checkout, "retry.ts"), KEPT);
   const store = KnowledgeStore.inMemory();
   store.insertSource({
     id: "s-file01",
-    scope: "captain",
+    scope: "person",
     kind: "file",
     origin: {
       kind: "file",
@@ -53,8 +53,8 @@ function world(options: { changes?: readonly string[] } = {}) {
     now: () => 1_792_000_000_000,
     newId: (prefix) => `${prefix}-pin001`,
   });
-  // The task's working copy on that computer, where its crewmate changed the file.
-  const dataDir = scratchDir("fm-knowledge-there-computer-");
+  // The task's working copy on that computer, where its helper changed the file.
+  const dataDir = scratchDir("gm-knowledge-there-computer-");
   const copies = new WorkingCopies(dataDir, { pool: false });
   mkdirSync(join(copies.worktreesDir, "task-a"), { recursive: true });
   writeFileSync(join(copies.worktreesDir, "task-a", "retry.ts"), "export const retries = 5;\n");
@@ -65,14 +65,14 @@ function world(options: { changes?: readonly string[] } = {}) {
   });
   const binding = knowledgeBinding(
     service,
-    () => ({ kind: "crewmate", taskId: "task-a", repoId: ALPHA.id }),
+    () => ({ kind: "helper", taskId: "task-a", repoId: ALPHA.id }),
     undefined,
     (files) => placed.checkFiles(THERE, "task-a", files),
   );
   return { binding };
 }
 
-describe("a file source read by a crewmate on a computer that runs work", () => {
+describe("a file source read by a helper on a computer that runs work", () => {
   it("is checked in the task's working copy there, not in the home's checkout", async () => {
     const { binding } = world();
 

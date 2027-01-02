@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-14427, the captain's ask that the iPhone and iPad share cards and read what came in from the link as the Mac does
+/// The person's ask that the iPhone and iPad share cards and read what came in from the link as the Mac does
 /// (docs/card-links.md, "Sharing from the app"): the phone reads the computer's shapes, names viewers and quotes their
 /// notes with the Mac's rules, and lets only the days the allowance gives be picked.
 struct PhoneCardLinksTests {
@@ -48,7 +48,7 @@ struct PhoneCardLinksTests {
         #expect(PhoneCardLinks.hide((1...50).map { "word \($0)" }, "one more") == nil)
     }
 
-    /// INF-15953, the captain's ask "there's only 7 days max for expiry? there should be a 30 days option", and their
+    /// The person's ask "there's only 7 days max for expiry? there should be a 30 days option", and their
     /// answer on the card that followed: keep 7 days in a sharer's first week, and list 14 and 30 days unavailable with
     /// the date they open.
     @Test func theDaysPastTheAllowanceAreListedWithTheDayTheyOpen() {
@@ -79,7 +79,7 @@ struct PhoneCardLinksTests {
                 == "0 of 3 free links in use. Until December 24, links last up to 7 days and 3 can be open; then 10 links of up to 30 days.")
     }
 
-    /// INF-17263, the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?":
+    /// The person's ask "can we grandfather my own GM instance in, to have unlimited card shares?":
     /// the sheet says no number where the computer says the service counts none, as `cardLinksViewSchema` sends it.
     @Test func theAllowanceSaysNoLimitWhereTheComputerSaysNone() throws {
         let words = { (allowance: String) in

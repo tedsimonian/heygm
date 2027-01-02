@@ -1,5 +1,5 @@
 import type { Card } from "../../../src/shared/cards";
-import type { FmEvent } from "../../../src/shared/events";
+import type { GmEvent } from "../../../src/shared/events";
 import type { FeedLine } from "../../../src/shared/feed";
 import { wordedLine } from "../../../src/shared/i18n/said";
 import type { CorePushChannel } from "../../../src/shared/ipc";
@@ -14,7 +14,7 @@ import type { PersonalStoreChange, PersonalStoreRequest, PersonalStoreResponse }
 
 /**
  * The reads a page on the phone runs (docs/ios.md, "Panels" and "Cards on the phone"): the desktop window's read api
- * (`firstmateReadApi`) over the phone's connection instead of the window's bridge, under the desktop's own
+ * (`gmReadApi`) over the phone's connection instead of the window's bridge, under the desktop's own
  * `ReadExecutor` and read catalog. A panel's page and a card's page each hold one; every ask crosses to native code,
  * which passes only the channels that page may ask, and every push and reload native code hands the page reaches it
  * through `push` and `resync`.
@@ -62,17 +62,17 @@ export function phoneReads(ask: PhoneAsk): PhoneReads {
   }
   async function askCards(): Promise<void> {
     const before = stacks;
-    const value = await ask("inf:cards:list", []).catch(() => undefined);
+    const value = await ask("gm:cards:list", []).catch(() => undefined);
     if (stacks === before) holdCards(value);
   }
   function needCards(): void {
     if (cardsAsked) return;
     cardsAsked = true;
-    listen("inf:cards", holdCards);
+    listen("gm:cards", holdCards);
     void askCards();
   }
 
-  /** The board a project list's waiting counts are read against, kept as the desktop window keeps it (`firstmateReadApi`). */
+  /** The board a project list's waiting counts are read against, kept as the desktop window keeps it (`gmReadApi`). */
   let board: TaskBoard | undefined;
   function rememberBoard(next: TaskBoard): void {
     // A newer board, or as new a board with its closed rows where one without them is held.
@@ -119,8 +119,8 @@ export function phoneReads(ask: PhoneAsk): PhoneReads {
       return value;
     },
     onPresentation: (listener) => { presentations.add(listener); return () => { presentations.delete(listener); }; },
-    onEvent: (listener) => listen("inf:event", (payload) => listener(payload as FmEvent)),
-    onPush: (channel: Exclude<CorePushChannel, "inf:event">, listener) => listen(channel, listener),
+    onEvent: (listener) => listen("gm:event", (payload) => listener(payload as GmEvent)),
+    onPush: (channel: Exclude<CorePushChannel, "gm:event">, listener) => listen(channel, listener),
     onResync,
   };
 
@@ -142,13 +142,13 @@ export function phoneReads(ask: PhoneAsk): PhoneReads {
 
 /**
  * A panel page's store (docs/ios.md, "Panels"): each request asks the computer, each change is the computer's
- * `inf:plugins:db` push, and each reload of what the phone held tells the frame controller to catch its frame up on
+ * `gm:plugins:db` push, and each reload of what the phone held tells the frame controller to catch its frame up on
  * the changes no push brought meanwhile.
  */
 export function phonePanelStore(ask: PhoneAsk, reads: PhoneReads): FrameStoreDeps {
   return {
-    request: (request: PersonalStoreRequest) => ask("inf:plugins:db", [request]) as Promise<PersonalStoreResponse>,
-    onChange: (listener) => reads.listen("inf:plugins:db", (payload) => listener(payload as PersonalStoreChange)),
+    request: (request: PersonalStoreRequest) => ask("gm:plugins:db", [request]) as Promise<PersonalStoreResponse>,
+    onChange: (listener) => reads.listen("gm:plugins:db", (payload) => listener(payload as PersonalStoreChange)),
     onResync: reads.onResync,
   };
 }

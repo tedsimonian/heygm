@@ -1,33 +1,33 @@
 /**
- * The host's own work in a project's folder, as the crew's in-place work files
- * and closes it (INF-549 a folder a merge left behind, INF-572 a folder
+ * The host's own work in a project's folder, as the studio's in-place work files
+ * and closes it (an earlier task a folder a merge left behind, an earlier task a folder
  * missing or behind at start, the pull request an abandoned task left open;
  * `InPlaceWork`). These cases pin the behaviour the real-git journeys beside
  * it do not reach: a start check that cannot read a folder, a project with no
  * address, a folder found missing twice, a later refusal on a standing
  * repair, one pull repair per pull request, and what keeps a repair open - a
- * crewmate still working, a card of its own up, a read that fails, a close
+ * helper still working, a card of its own up, a read that fails, a close
  * that came first. Each drives a public door of the supervisor or its
  * in-place work over the stand-in workspace and reads the record, the feed
  * and the words.
  */
 
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   type SetupExtras,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { FOLDER_REPAIR_TITLE, PULL_REPAIR_TITLE } from "./intentBrief";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const ORIGIN = "https://github.com/octo/shop.git";
 
@@ -39,8 +39,8 @@ const ORIGIN = "https://github.com/octo/shop.git";
 function shop(
   options: { origin?: string | null; folder?: string; readPull?: SetupExtras["readPull"] } = {},
 ) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, options.readPull ? { readPull: options.readPull } : {});
+  const helper = fakeHelper();
+  const h = setup(helper, options.readPull ? { readPull: options.readPull } : {});
   const folder = options.folder ?? `${scratchDir("heygm-shop-")}/shop`;
   seedProject(h.db, {
     id: "shop",
@@ -57,11 +57,11 @@ function shop(
   Object.assign(h.workspace, reads);
   const repairs = () =>
     h.tasks.list().filter((row) => row.repoId === "shop" && row.shape?.in_place);
-  return { ...h, crewmate, folder, reads, repairs };
+  return { ...h, helper, folder, reads, repairs };
 }
 
-function feed(events: FmEvent[]): string[] {
-  return events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+function feed(events: GmEvent[]): string[] {
+  return events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
 }
 
 /** The task a merge into shop left behind, as the settle reads it. */
@@ -84,7 +84,7 @@ async function pullRepair(h: ReturnType<typeof shop>): Promise<string> {
   if (!abandoned) throw new Error("the dropped task was not seeded");
   const id = h.supervisor.inPlaceWork.filePullRepair(abandoned, undefined)?.record.id;
   if (!id) throw new Error("no pull repair was filed");
-  await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1));
+  await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(1));
   return id;
 }
 
@@ -108,7 +108,7 @@ describe("the host's own work in a project's folder", () => {
     expect(local.repairs()).toEqual([]);
   });
 
-  it("at start files a repair again after the captain closed one when where the project lives was not read", async () => {
+  it("at start files a repair again after the person closed one when where the project lives was not read", async () => {
     const h = shop();
     h.reads.refreshAtStart.mockResolvedValue({
       outcome: "refused",
@@ -118,7 +118,7 @@ describe("the host's own work in a project's folder", () => {
     const [closed] = h.repairs();
     if (!closed) throw new Error("no repair task was filed");
     expect(closed.shape?.in_place).toEqual({ cause: "fetch-failed", noticed: "app-start" });
-    h.tasks.close(closed.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    h.tasks.close(closed.id, { status: "dropped", reason: "cancelled", actor: "person" });
 
     await h.supervisor.inPlaceWork.checkFoldersAtStart();
     expect(h.repairs().filter((row) => row.id !== closed.id)).toHaveLength(1);
@@ -155,12 +155,12 @@ describe("the host's own work in a project's folder", () => {
     );
   });
 
-  it("a later refusal updates the standing repair's facts, keeps where it started, and tells its crewmate; a merge outside any project files nothing", async () => {
+  it("a later refusal updates the standing repair's facts, keeps where it started, and tells its helper; a merge outside any project files nothing", async () => {
     const h = shop();
     h.supervisor.inPlaceWork.folderMissing("shop", "start");
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(1));
     const startedIn = h.tasks.get(repair.id)?.shape?.in_place;
     expect(startedIn).toMatchObject({ started_in: expect.any(String) });
 
@@ -184,7 +184,7 @@ describe("the host's own work in a project's folder", () => {
       expect.stringContaining(update),
     );
     await vi.waitFor(() =>
-      expect(h.crewmate.steers.map((steer) => steer.text).join("\n")).toContain(update),
+      expect(h.helper.steers.map((steer) => steer.text).join("\n")).toContain(update),
     );
 
     seedTask(h.tasks, { id: "loose", title: "Outside", status: "idle", repoId: null });
@@ -235,7 +235,7 @@ describe("the host's own work in a project's folder", () => {
     expect(h.supervisor.inPlaceWork.filePullRepair(loose, undefined)).toBeUndefined();
   });
 
-  it("closes a pull repair once its pull request is merged, and keeps it open while its crewmate works, a card of its own is up, the pull request cannot be read or was not closed", async () => {
+  it("closes a pull repair once its pull request is merged, and keeps it open while its helper works, a card of its own is up, the pull request cannot be read or was not closed", async () => {
     let answer: "open" | "fails" | "merged" = "open";
     const readPull = vi.fn(async () => {
       if (answer === "fails") throw new Error("offline");
@@ -250,15 +250,15 @@ describe("the host's own work in a project's folder", () => {
     });
     const id = await pullRepair(h);
 
-    // Its crewmate is mid-turn: not even read.
+    // Its helper is mid-turn: not even read.
     answer = "merged";
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(readPull).not.toHaveBeenCalled();
     expect(h.tasks.get(id)?.status).toBe("active");
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(id)?.activity).toBe("idle"));
 
-    const card = h.supervisor.cards.addFirstmateCard({
+    const card = h.supervisor.cards.addGmCard({
       title: "Close #12?",
       body: "<p>Close it?</p>",
       taskId: id,
@@ -266,7 +266,7 @@ describe("the host's own work in a project's folder", () => {
     });
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(id)?.status).toBe("active");
-    h.supervisor.cards.close(card, { kind: "firstmate" });
+    h.supervisor.cards.close(card, { kind: "gm" });
 
     answer = "open";
     await h.supervisor.inPlaceWork.closeCurrentFolders();
@@ -285,22 +285,22 @@ describe("the host's own work in a project's folder", () => {
   it("leaves a pull repair alone with no way to read pull requests, and a repair closed during its read stays as it was closed", async () => {
     const unread = shop({ folder: scratchDir("heygm-shop-here-") });
     const unreadId = await pullRepair(unread);
-    unread.crewmate.finishPrompt();
+    unread.helper.finishPrompt();
     await tick();
     await unread.supervisor.inPlaceWork.closeCurrentFolders();
     expect(unread.tasks.get(unreadId)?.status).toBe("active");
 
-    // The captain drops the repair while the host reads the pull request.
+    // The person drops the repair while the host reads the pull request.
     let repairId = "";
     const h = shop({
       folder: scratchDir("heygm-shop-here-"),
       readPull: async () => {
-        h.tasks.close(repairId, { status: "dropped", reason: "cancelled", actor: "captain" });
+        h.tasks.close(repairId, { status: "dropped", reason: "cancelled", actor: "person" });
         return { state: "closed", merged: false } as never;
       },
     });
     repairId = await pullRepair(h);
-    h.crewmate.finishPrompt();
+    h.helper.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(repairId)?.activity).toBe("idle"));
     await h.supervisor.inPlaceWork.closeCurrentFolders();
     expect(h.tasks.get(repairId)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
@@ -319,8 +319,8 @@ describe("the host's own work in a project's folder", () => {
     });
     const [repair] = h.repairs();
     if (!repair) throw new Error("no repair task was filed");
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1));
-    h.crewmate.finishPrompt();
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(1));
+    h.helper.finishPrompt();
     await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"));
 
     h.reads.folderDefaultBranch.mockRejectedValueOnce(new Error("no HEAD"));

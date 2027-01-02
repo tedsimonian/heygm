@@ -22,7 +22,7 @@ import { AccountRow } from "./AccountRow";
 import { OutOfReachNote } from "./DeviceSignIns";
 
 /**
- * A sign-in on a computer that runs work, as the captain reads it in
+ * A sign-in on a computer that runs work, as the person reads it in
  * Settings -> Intelligence (design skill components/devices/SignInOnAMac):
  * a key or a code typed here and where it goes, a code to read, and the
  * ways it ends.
@@ -120,7 +120,7 @@ describe("a sign-in on a computer that runs work", () => {
     expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Send to Builder<\/button>/);
   });
 
-  /** A browser sign-in waiting for what the captain pastes, after `link` opened here. */
+  /** A browser sign-in waiting for what the person pastes, after `link` opened here. */
   const pasteBack = (link: string, place = MINI, providerName = "Codex") =>
     render(
       {
@@ -213,7 +213,7 @@ describe("a sign-in on a computer that runs work", () => {
       "Open the link in your browser here and enter this code. Mac mini finishes the sign-in itself.",
     );
     expect(html).toContain("WXYZ-1234");
-    // INF-8661's plan, part 5: the code step this computer uses, Copy code and all.
+    // A plan, part 5: the code step this computer uses, Copy code and all.
     expect(html).toContain("Enter this code on");
     expect(html).toContain("Copy code and open");
     expect(html).not.toContain("This computer keeps no copy.");
@@ -309,7 +309,7 @@ describe("a computer's Claude account row", () => {
     expect(html).not.toContain(">Retry<");
   });
 
-  // INF-7876: a computer that runs work from before its Claude accounts had folders has one
+  // A computer that runs work from before its Claude accounts had folders has one
   // Claude sign-in, which its terminal shares, so its row and its dimmed Claude chip say so,
   // and the chip names the account in use.
   it("says it is that computer's one Claude sign-in, on its row and its Claude chip", () => {
@@ -342,7 +342,7 @@ describe("a computer's Claude account row", () => {
     );
   });
 
-  // INF-8204, the captain's claude-folder answer: every Claude account on a newer computer
+  // The person's claude-folder answer: every Claude account on a newer computer
   // that runs work signs in into a folder of its own there, so its row names that login,
   // its Claude chip adds another account, and one still on the terminal's login says so.
   it("names an account's own login there, and offers another Claude account", () => {

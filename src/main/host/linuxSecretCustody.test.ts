@@ -28,7 +28,7 @@ import type { LibsecretApi } from "./linuxSecretCustody";
 /**
  * Secrets custody on a REAL Linux Secret Service (a probe, docs/test-cohorts.md).
  *
- * Intent: INF-1105 - prove native custody on Linux before production Secrets
+ * Intent: Prove native custody on Linux before production Secrets
  * access (docs/secrets.md, "Native custody"). Each test starts its own
  * session bus and gnome-keyring under a scratch HOME, unlocked with an
  * invented password sent on its standard input, and drives the app's
@@ -328,7 +328,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
       expect(readFileSync(file).includes(root.toString("base64"))).toBe(false);
   });
 
-  // Intent: INF-1109's explicit no-implicit-unlock instruction, and the live
+  // Intent: An earlier task's explicit no-implicit-unlock instruction, and the live
   // proof's stale-session defect after the private keeper restarts. A real
   // Get Locked reading owns the state assertion, independent of our adapter.
   it("leaves locked native items locked and reads them again after the private keeper restarts", async () => {
@@ -372,7 +372,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     expect(prompters(home)).toEqual([]);
   });
 
-  // Intent: INF-16357 - Reset deletes the key Chromium keeps for the window's
+  // Intent: Reset deletes the key Chromium keeps for the window's
   // saved data (docs/reset.md, "Outside the folder"). A keyring loaded locked
   // hides each item's schema, and the removal answered absent while the key
   // stayed; it reads locked, starts no prompt, and removes the key once
@@ -398,7 +398,7 @@ describe.skipIf(!runs)("Linux Secret Service custody", () => {
     expect(prompters(home)).toEqual([]);
   });
 
-  // Intent: INF-10161 - a home with no screen opens or makes GNOME Keyring's
+  // Intent: A home with no screen opens or makes GNOME Keyring's
   // login keyring with a password typed in a window elsewhere, through the
   // keyring's own password methods and never a prompt, and a wrong password
   // leaves it locked (docs/secrets.md, "Opening GNOME Keyring with its password").

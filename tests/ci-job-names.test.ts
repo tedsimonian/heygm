@@ -6,7 +6,7 @@ import { legacyJobName, splitLevel, TRIGGERS } from "../scripts/ci-job-names.mjs
 import { runJobNames, type Scenario } from "./helpers/ciJobNames";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
-// INF-2410's approved scheme (the captain: "i want to distinguish what
+// An earlier task's approved scheme (the person: "i want to distinguish what
 // triggered the job and what they check"; scheme "A. Trigger first"): every
 // job's name is `Trigger · Purpose (platform or device; group or round)`, and
 // a called workflow's jobs carry their caller's trigger on every level.
@@ -249,7 +249,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
   },
 ];
 
-describe("CI job names (INF-2410 scheme A, trigger first)", () => {
+describe("CI job names (HGM-2410 scheme A, trigger first)", () => {
   const workflows = readdirSync(
     fileURLToPath(new URL("../.github/upstream-workflows/", import.meta.url)),
   ).filter((file) => file.endsWith(".yml"));
@@ -278,7 +278,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     expect(new Set(SCENARIOS.map((each) => each.file))).toEqual(new Set(files));
   });
 
-  // INF-2539's audit: a called workflow's trigger is its caller's to say, on
+  // An earlier task's audit: a called workflow's trigger is its caller's to say, on
   // one path. A workflow only a caller starts requires it, with no fallback
   // of its own to drift from the caller's; every call passes it.
   it("takes a called workflow's trigger from its caller alone", () => {

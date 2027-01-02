@@ -19,8 +19,8 @@ import {
  * Mac's address.
  *
  * What rides the SSH session between the home and the controller it runs
- * there (`work connect --from-home`, docs/helper.md "Through the home's
- * SSH") is one JSON object a line, each typed by `firstmate`, versioned by
+ * there (`work connect --from-home`, docs/work-mode.md "Through the home's
+ * SSH") is one JSON object a line, each typed by `gm`, versioned by
  * `v` and at most `SSH_MESSAGE_MAX_BYTES`: never a word a shell reads.
  */
 
@@ -36,9 +36,9 @@ const socketPathSchema = z.string().min(2).max(1024).startsWith("/");
  * check the home and publish its route; and, every 15 seconds, that the home
  * is still there, which renews the route's lease.
  */
-export const homeSaysSchema = z.discriminatedUnion("firstmate", [
-  z.strictObject({ firstmate: z.literal("forwarded"), v: z.literal(SSH_MESSAGE_VERSION) }),
-  z.strictObject({ firstmate: z.literal("beat"), v: z.literal(SSH_MESSAGE_VERSION) }),
+export const homeSaysSchema = z.discriminatedUnion("gm", [
+  z.strictObject({ gm: z.literal("forwarded"), v: z.literal(SSH_MESSAGE_VERSION) }),
+  z.strictObject({ gm: z.literal("beat"), v: z.literal(SSH_MESSAGE_VERSION) }),
 ]);
 export type HomeSays = z.infer<typeof homeSaysSchema>;
 
@@ -65,24 +65,24 @@ export type SshAgentState = z.infer<typeof sshAgentStateSchema>;
  * there and published its route; whether the work there runs; or that it
  * stopped, with why (`connectRefusalSchema`).
  */
-export const controllerSaysSchema = z.discriminatedUnion("firstmate", [
+export const controllerSaysSchema = z.discriminatedUnion("gm", [
   z.strictObject({
-    firstmate: z.literal("socket"),
+    gm: z.literal("socket"),
     v: z.literal(SSH_MESSAGE_VERSION),
     socket: socketPathSchema,
   }),
   z.strictObject({
-    firstmate: z.literal("route"),
+    gm: z.literal("route"),
     v: z.literal(SSH_MESSAGE_VERSION),
     agent: sshAgentStateSchema,
   }),
   z.strictObject({
-    firstmate: z.literal("agent"),
+    gm: z.literal("agent"),
     v: z.literal(SSH_MESSAGE_VERSION),
     agent: sshAgentStateSchema,
   }),
   z.strictObject({
-    firstmate: z.literal("refused"),
+    gm: z.literal("refused"),
     reason: z.string().min(1).max(64),
   }),
 ]);
@@ -92,12 +92,12 @@ export type ControllerSays = z.infer<typeof controllerSaysSchema>;
  * What a join the home starts over SSH reads on its input, its first line:
  * the one-use link, and the private socket the home's SSH session forwards
  * there for this join alone. Never in an argument, where that Mac's other
- * users could read it. `leave`: the home's captain agreed to leave another
- * home this user runs work for, should it not answer (docs/helper.md,
+ * users could read it. `leave`: the home's person agreed to leave another
+ * home this user runs work for, should it not answer (docs/work-mode.md,
  * "Leaving a home that is gone"); nobody there is asked.
  */
 export const sshJoinSchema = z.strictObject({
-  firstmate: z.literal("join"),
+  gm: z.literal("join"),
   v: z.literal(SSH_MESSAGE_VERSION),
   link: z.string().min(1).max(2048),
   socket: socketPathSchema.optional(),
@@ -143,11 +143,11 @@ export type ExpectedHome = z.infer<typeof expectedHomeSchema>;
 type Named = Pick<DeviceView, "name" | "user" | "onThisMac">;
 
 /**
- * Whether this Mac stopped trying a computer because Firstmate there runs
- * work for another Firstmate now (`other-home`): it is not coming back, so
+ * Whether this Mac stopped trying a computer because GM there runs
+ * work for another GM now (`other-home`): it is not coming back, so
  * neither it nor its work is waited for, and removing it here is the way on.
  */
-export function runsForAnotherFirstmate(ssh: DeviceSsh | undefined): boolean {
+export function runsForAnotherGm(ssh: DeviceSsh | undefined): boolean {
   return ssh?.state === "stopped" && ssh.reason === "other-home";
 }
 
@@ -230,7 +230,7 @@ export const sshConnectionWords = {
       case "not-set-up":
         return [`HeyGM is not set up on ${name} any more.`, "Remove it, then add it again."];
       // SSH checked it answers as the Mac this Mac reached before, so it is
-      // that Mac, which left this Firstmate for another; the words name the
+      // that Mac, which left this GM for another; the words name the
       // address, which holds whichever Mac answers there.
       case "other-home":
         return [
@@ -251,7 +251,7 @@ export const sshConnectionWords = {
 
   /**
    * A removed computer this Mac could not reach for thirty days to remove
-   * what Firstmate set up there: it stops trying, and says so once.
+   * what GM set up there: it stops trying, and says so once.
    */
   gaveUp: (cleanup: { name: string; address: string }): [string, string] => [
     `Could not remove what HeyGM set up on ${cleanup.name}: ${HERE.this} has not reached ${cleanup.address} in thirty days.`,

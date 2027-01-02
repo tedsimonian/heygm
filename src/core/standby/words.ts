@@ -7,7 +7,7 @@ function list(items: readonly string[]): string {
 
 /**
  * What keeping a copy on another computer says (docs/devices.md, "Keeping
- * a copy on another computer"): the answers to the captain's clicks and the
+ * a copy on another computer"): the answers to the person's clicks and the
  * copy's own lines at the top of each Ready to take over list, with whether
  * it reaches each other copy.
  */
@@ -97,8 +97,8 @@ export const TAKE_OVER_WORDS = {
   homeNeverTold:
     "Your GM's computer never told this one what taking over needs. Update HeyGM there first.",
   notJoined: "This computer does not run work for your GM, so it cannot take over.",
-  get firstMateHere() {
-    return m.settingsTakeOverFirstMateHere();
+  get gmHere() {
+    return m.settingsTakeOverGmHere();
   },
   started: (name: string) => `Your GM runs here now, from the copy of ${name}'s record.`,
   startedNewer: (name: string, other: string) =>

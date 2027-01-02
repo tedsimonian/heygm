@@ -5,12 +5,12 @@ import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
 import type { TaskDetail } from "@shared/tasks";
 import { BROWSER_COMMAND } from "../../src/core/browser/commandWords";
-import { HIDDEN_PAGE_WORDS } from "../../src/core/browser/crewmateCommands";
+import { HIDDEN_PAGE_WORDS } from "../../src/core/browser/helperCommands";
 import { REF_FROM_BEFORE_HANDBACK } from "../../src/core/browser/outline";
 import {
   BROWSER_RETURNED_OPENING,
   BROWSER_RETURNED_WORDS_LEAD,
-} from "../../src/core/orchestrator/captainWakes";
+} from "../../src/core/orchestrator/personWakes";
 import { CARD_SIZES } from "../../src/renderer/src/cards/cardGeometry";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { helperName } from "../../src/shared/helperNames";
@@ -73,14 +73,14 @@ import { setThemeViaSettings } from "./theme";
 import { focusOn, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * A task's browser handed between its crewmate and the captain
+ * A task's browser handed between its helper and the person
  * (docs/task-browser.md, "Taking control" and "Asking for help"). A
- * crewmate asks the captain to sign in, and the captain takes its browser,
- * signs in and hands it back; and the captain takes a task's browser while
- * its crewmate's command runs, and nothing the captain types is kept. Each
+ * helper asks the person to sign in, and the person takes its browser,
+ * signs in and hands it back; and the person takes a task's browser while
+ * its helper's command runs, and nothing the person types is kept. Each
  * journey serves its own account page on this Mac.
  *
- * The crewmate is the mock provider's script (`taskBrowserJourneys`): it
+ * The helper is the mock provider's script (`taskBrowserJourneys`): it
  * acts only on refs the real outline gave it and reports what the real page
  * said, so the report is the page's own words passed through the product.
  */
@@ -103,14 +103,14 @@ test.afterAll(async () => {
 });
 
 /**
- * The account page a crewmate cannot sign in to itself: blue, so its own
+ * The account page a helper cannot sign in to itself: blue, so its own
  * pixels show in the view; its Email field takes the page's focus on load,
  * as a sign-in page's first field does; it signs in only on a real click, keeps who
  * signed in in its site data, clears its form as a sign-in that moves on
  * does, and at that moment logs a private line and asks a tracker on the
- * internet for a picture - both while the captain holds the page, so
- * neither may reach the crewmate. It says "Ready to go on" only once the
- * spec tells its server so, which keeps the crewmate's fresh look - its
+ * internet for a picture - both while the person holds the page, so
+ * neither may reach the helper. It says "Ready to go on" only once the
+ * spec tells its server so, which keeps the helper's fresh look - its
  * driving - running until then.
  */
 const ACCOUNT_PAGE = `<!doctype html>
@@ -149,8 +149,8 @@ const ACCOUNT_PAGE = `<!doctype html>
   </body>
 </html>`;
 
-test("a crewmate asks the captain to sign in, and he takes its browser, signs in and hands it back", async () => {
-  // One journey across two crewmate turns and the captain's own sign-in.
+test("a helper asks the person to sign in, and he takes its browser, signs in and hands it back", async () => {
+  // One journey across two helper turns and the person's own sign-in.
   test.setTimeout(180_000);
   const { page, app } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -188,13 +188,13 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       (await page.evaluate(() => window.heygm.cards.list())).find(
         (card) => card.title === MOCK_HANDOFF_CARD_TITLE,
       );
-    /** The crewmate's own model calls: none may go out while the captain holds its browser. */
-    const crewmateCalls = () =>
+    /** The helper's own model calls: none may go out while the person holds its browser. */
+    const helperCalls = () =>
       (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
     const strip = page.locator(`${SHOWN_ENTRY} [data-card-attachment="browser"]`);
     const cardRegion = shownCard(page, MOCK_HANDOFF_CARD_TITLE);
     const task =
-      await test.step("the crewmate asks on an ordinary decision, and its browser pauses first", async () => {
+      await test.step("the helper asks on an ordinary decision, and its browser pauses first", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
         await expect
@@ -210,7 +210,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
           control: "waiting",
           request: { reason: MOCK_HANDOFF_REASON },
         });
-        // The host names the browser and the site; the crewmate only asked.
+        // The host names the browser and the site; the helper only asked.
         expect(await savedCard()).toMatchObject({
           taskId: current.id,
           attachment: {
@@ -238,7 +238,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       });
 
     await test.step("the card's line has no door beside its action, and the record shows the paused page on an ember row", async () => {
-      // The captain's words on INF-155's sign-in card: "there are two "open
+      // The person's words on an earlier task's sign-in card: "there are two "open
       // browser" buttons here, so it's confusing". The card's action is its one way in.
       await expect(strip).toHaveAttribute("data-attachment-handoff", "waiting");
       await expect(strip.getByRole("button")).toHaveCount(0);
@@ -271,20 +271,20 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
     });
 
     const calls =
-      await test.step("Open browser and sign in hands him the page, and the crewmate hears nothing", async () => {
+      await test.step("Open browser and sign in hands him the page, and the helper hears nothing", async () => {
         await showCard(page, MOCK_HANDOFF_CARD_TITLE);
         await cardRegion.getByRole("button", { name: MOCK_HANDOFF_ACTION }).click();
-        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
+        await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
         // The control button at the address's start names who holds the page.
         await expect(
           view(page, task.id)
             .locator("[data-browser-status]")
             .getByRole("button", { name: m.cardPageGive() }),
         ).toHaveAccessibleName(new RegExp(`^${m.cardPageWhoYou()}\\. `, "i"));
-        // The captain's ask: the page a hand-over opens holds the keys with no click first.
+        // The person's ask: the page a hand-over opens holds the keys with no click first.
         await expect(view(page, task.id).locator("[data-browser-page]")).toBeFocused();
         // The click answers nothing: the request docks beside the page, its
-        // words and its field in reach while he works (INF-4578).
+        // words and its field in reach while he works.
         expect((await savedCard())?.status).toBe("ready");
         const docked = view(page, task.id).locator("[data-browser-request]");
         await expect(docked).toHaveAttribute("data-browser-request", (await savedCard())?.id ?? "");
@@ -298,8 +298,8 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
             '[data-browser-chrome] button:is(:disabled, [aria-disabled="true"])',
           ),
         ).toHaveCount(0);
-        await shoot(view(page, task.id), "view-captain-dark.png");
-        return crewmateCalls().length;
+        await shoot(view(page, task.id), "view-person-dark.png");
+        return helperCalls().length;
       });
 
     await test.step("he signs in on the page itself, and nothing he types is kept", async () => {
@@ -322,45 +322,45 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(1);
       await shoot(view(page, task.id), "view-signed-in-dark.png");
       const current = (await detail()) as TaskDetail;
-      // No line names what he typed, the crewmate's last action still stands, and no file holds his password.
+      // No line names what he typed, the helper's last action still stands, and no file holds his password.
       expect(JSON.stringify(current)).not.toContain(PASSWORD);
       expect(JSON.stringify(current)).not.toContain("sam@example.com");
-      expect(current.browser).toMatchObject({ control: "captain" });
+      expect(current.browser).toMatchObject({ control: "person" });
       expect(filesHolding(launched.userDataDir, PASSWORD)).toEqual([]);
-      expect(crewmateCalls()).toHaveLength(calls);
+      expect(helperCalls()).toHaveLength(calls);
       if (evidence) {
         await setThemeViaSettings(page, "light");
-        await shoot(view(page, task.id), "view-captain-light.png");
+        await shoot(view(page, task.id), "view-person-light.png");
         await setThemeViaSettings(page, "dark");
       }
     });
 
     await test.step("Hide resumes nothing; the sharing notice appears before the one-click return", async () => {
       await view(page, task.id).getByRole("button", { name: "Hide" }).click();
-      expect((await detail())?.browser).toMatchObject({ control: "captain" });
-      expect(crewmateCalls()).toHaveLength(calls);
+      expect((await detail())?.browser).toMatchObject({ control: "person" });
+      expect(helperCalls()).toHaveLength(calls);
       // The request is still up, so the stack shows it again, its line
       // saying the page is his; its key opens the task's record.
       await showCard(page, MOCK_HANDOFF_CARD_TITLE);
-      await expect(strip).toHaveAttribute("data-attachment-handoff", "captain");
+      await expect(strip).toHaveAttribute("data-attachment-handoff", "person");
       await cardRegion.locator("[data-card-key] [data-card-task]").click();
       await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
       await expectRecordBody(page);
       const line = taskFact(recordCard(page), "browser");
-      await expect(line).toContainText(viewDriverWords("captain", helperName("random")));
+      await expect(line).toContainText(viewDriverWords("person", helperName("random")));
       await line.locator("[data-browser-open]").click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
       const sharing = view(page, task.id).locator("[data-browser-sharing]");
       await expect(sharing).toContainText(m.cardPageGiveNotice({ helper: helperName("random") }));
       await expect(view(page, task.id).locator("[data-browser-request]")).toContainText(
         MOCK_HANDOFF_CARD_TITLE,
       );
       await shoot(view(page, task.id), "view-sharing-notice-dark.png");
-      expect((await detail())?.browser).toMatchObject({ control: "captain" });
-      expect(crewmateCalls()).toHaveLength(calls);
+      expect((await detail())?.browser).toMatchObject({ control: "person" });
+      expect(helperCalls()).toHaveLength(calls);
     });
 
-    await test.step("returning wakes the crewmate once, for a fresh look with every old ref gone", async () => {
+    await test.step("returning wakes the helper once, for a fresh look with every old ref gone", async () => {
       const returnControl = view(page, task.id)
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() });
@@ -376,7 +376,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await pressWindowKey(launched.app, "l", ["meta", "shift"]);
       await expect(field).toBeFocused();
       // Each reply from the field lands in the request's thread beside the
-      // page, and the crewmate's answer paints under it while the page stays his.
+      // page, and the helper's answer paints under it while the page stays his.
       const thread = view(page, task.id).locator("[data-browser-request] [data-card-thread]");
       for (const [round, words] of DOCKED_REPLIES.entries()) {
         await field.fill(words);
@@ -386,7 +386,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
           timeout: 30_000,
         });
       }
-      expect((await detail())?.browser).toMatchObject({ control: "captain" });
+      expect((await detail())?.browser).toMatchObject({ control: "person" });
       await shoot(view(page, task.id), "view-thread-rounds-dark.png");
       if (evidence) {
         await setThemeViaSettings(page, "light");
@@ -397,7 +397,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       // back on the page beside the column.
       await runFromSearch(launched.app, page, "browser.page");
       await expect(view(page, task.id).locator("[data-browser-page]")).toBeFocused();
-      // INF-4578's direction A: on a narrow window the request folds to its
+      // On a narrow window the request folds to its
       // latest line, Command-backslash opens and folds it, and the page
       // keeps up to 1,040px, the column added beside it.
       const pageArea = view(page, task.id).locator("[data-browser-page]");
@@ -432,7 +432,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await expect(pageArea).toBeFocused();
       await expect.poll(pageWidth).toBe(alone);
       await resizeWindow(app, page, { width: 1280, height: 900 });
-      // A reply that waits on the crewmate goes aside with the view, as a
+      // A reply that waits on the helper goes aside with the view, as a
       // replied-under card does, and the request comes back with its answer;
       // the page is still his.
       const mock = launched.mockProvider;
@@ -444,7 +444,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await view(page, task.id).getByRole("button", { name: "Hide" }).click();
       await expect(page.locator(`[data-task-browser="${task.id}"]`)).toBeHidden();
       await expect.poll(async () => (await savedCard())?.minimized ?? false).toBe(true);
-      expect((await detail())?.browser).toMatchObject({ control: "captain" });
+      expect((await detail())?.browser).toMatchObject({ control: "person" });
       mock.releaseThreadAnswer();
       await expect
         .poll(async () => (await savedCard())?.minimized ?? false, { timeout: 30_000 })
@@ -457,7 +457,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await cardRegion.locator("[data-card-key] [data-card-task]").click();
       await expectRecordBody(page);
       await taskFact(recordCard(page), "browser").locator("[data-browser-open]").click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
       await expect(view(page, task.id).locator("[data-browser-request]")).toContainText(
         MOCK_HANDOFF_CARD_TITLE,
       );
@@ -472,7 +472,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
       await expect(view(page, task.id).locator("[data-browser-request]")).toHaveCount(0);
       await expect.poll(async () => (await savedCard())?.status ?? "gone").not.toBe("ready");
       const status = view(page, task.id).locator("[data-browser-status]");
-      await expect(status).toHaveAttribute("data-browser-driver", "crewmate", { timeout: 30_000 });
+      await expect(status).toHaveAttribute("data-browser-driver", "helper", { timeout: 30_000 });
       await expect(status.getByRole("button", { name: m.cardPageTake() })).toHaveAccessibleName(
         new RegExp(`^${m.cardPageWhoHelper({ helper: helperName("random") })}\\. `, "i"),
       );
@@ -505,7 +505,7 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
         existsSync(
           join(
             launched.userDataDir,
-            "crewmates",
+            "helpers",
             task.id,
             "evidence",
             `${MOCK_SIGNED_IN_PICTURE}.png`,
@@ -513,12 +513,12 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
         ),
       ).toBe(true);
       // One wake, through its lane: the steer is in the conversation once.
-      const woken = providerMessages(crewmateCalls().at(-1) ?? "{}").filter((message) =>
+      const woken = providerMessages(helperCalls().at(-1) ?? "{}").filter((message) =>
         message.text.startsWith(BROWSER_RETURNED_OPENING),
       );
       expect(woken).toHaveLength(1);
       expect(woken[0]?.text).toContain(`${BROWSER_RETURNED_WORDS_LEAD}\n${RETURN_WORDS}`);
-      expect(crewmateCalls().some((body) => body.includes(PASSWORD))).toBe(false);
+      expect(helperCalls().some((body) => body.includes(PASSWORD))).toBe(false);
       const lines = ((await detail())?.events ?? []).map((event) => event.text);
       expect(lines).toEqual(
         expect.arrayContaining([
@@ -535,10 +535,10 @@ test("a crewmate asks the captain to sign in, and he takes its browser, signs in
   }
 });
 
-// The captain's choice on INF-4587's review: "Both: the plain limit line and
+// The person's choice on a review: "Both: the plain limit line and
 // pictures sent as a reply". A return carries words alone, so a picture in
 // the docked field goes first as an ordinary reply, words and all.
-test("a picture left in the docked request's field goes to the crewmate as a reply before Return control", async () => {
+test("a picture left in the docked request's field goes to the helper as a reply before Return control", async () => {
   test.setTimeout(180_000);
   const { page } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -555,12 +555,12 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
   const accountUrl = `http://127.0.0.1:${(account.address() as AddressInfo).port}/`;
   const title = `${TASK_BROWSER_HANDOFF_MARKER}${accountUrl}`;
   const WORDS = "This is the form I see after signing in.";
-  const crewmateCalls = () =>
+  const helperCalls = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
   try {
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await promptInput(page).press("Enter");
-    // Its crewmate asks and pauses its browser, as in the journey above.
+    // Its helper asks and pauses its browser, as in the journey above.
     let taskId = "";
     await expect
       .poll(
@@ -594,7 +594,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
     await shownCard(page, MOCK_HANDOFF_CARD_TITLE)
       .getByRole("button", { name: MOCK_HANDOFF_ACTION })
       .click();
-    await expect(view(page, taskId)).toHaveAttribute("data-browser-state", "captain");
+    await expect(view(page, taskId)).toHaveAttribute("data-browser-state", "person");
     const field = view(page, taskId).locator("[data-browser-request] [data-card-reply] textarea");
     await field.fill(WORDS);
     await pastePictures(field, [{ name: "form.png" }]);
@@ -609,12 +609,12 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
     await expect
       .poll(async () =>
         (await page.evaluate((id) => window.heygm.cards.thread(id), request.id)).messages.some(
-          (message) => message.who === "captain" && message.text.startsWith(WORDS),
+          (message) => message.who === "person" && message.text.startsWith(WORDS),
         ),
       )
       .toBe(true);
     await expect
-      .poll(() => crewmateCalls().some((body) => body.includes(PASTE_PICTURE_PNG_BASE64)), {
+      .poll(() => helperCalls().some((body) => body.includes(PASTE_PICTURE_PNG_BASE64)), {
         timeout: 30_000,
       })
       .toBe(true);
@@ -622,7 +622,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
     await expect
       .poll(
         () =>
-          crewmateCalls().flatMap((body) =>
+          helperCalls().flatMap((body) =>
             providerMessages(body).filter((message) =>
               message.text.startsWith(BROWSER_RETURNED_OPENING),
             ),
@@ -630,7 +630,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
         { timeout: 30_000 },
       )
       .toBeGreaterThan(0);
-    const woken = crewmateCalls()
+    const woken = helperCalls()
       .flatMap((body) => providerMessages(body))
       .filter((message) => message.text.startsWith(BROWSER_RETURNED_OPENING));
     expect(woken.some((message) => message.text.includes(BROWSER_RETURNED_WORDS_LEAD))).toBe(false);
@@ -645,11 +645,11 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
   }
 });
 
-test("the captain takes a task's browser while its crewmate's command runs, and nothing he types is kept", async () => {
-  // One journey across two crewmate turns and the captain's own sign-in.
+test("the person takes a task's browser while its helper's command runs, and nothing he types is kept", async () => {
+  // One journey across two helper turns and the person's own sign-in.
   test.setTimeout(180_000);
   const { page, app } = launched;
-  // The account page never says it is ready: the crewmate keeps waiting on it.
+  // The account page never says it is ready: the helper keeps waiting on it.
   const account = createServer((request, response) => {
     if (request.url === "/ready") {
       response.writeHead(200, { "content-type": "text/plain" });
@@ -668,7 +668,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
       return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
-  const crewmateCalls = () =>
+  const helperCalls = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
   const openView = async (task: TaskDetail): Promise<void> => {
     await expandDock(page, "now");
@@ -680,18 +680,17 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     await stopTaskBrowsers(page);
-    const task =
-      await test.step("its crewmate waits on the page, a command in flight", async () => {
-        await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-        await promptInput(page).press("Enter");
-        await expect
-          .poll(async () => (await detail().catch(() => null))?.browser, { timeout: 60_000 })
-          .toMatchObject({
-            state: "open",
-            did: `waited for "${TASK_BROWSER_HANDOFF_READY_WORDS}"`,
-          });
-        return detail();
-      });
+    const task = await test.step("its helper waits on the page, a command in flight", async () => {
+      await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
+      await promptInput(page).press("Enter");
+      await expect
+        .poll(async () => (await detail().catch(() => null))?.browser, { timeout: 60_000 })
+        .toMatchObject({
+          state: "open",
+          did: `waited for "${TASK_BROWSER_HANDOFF_READY_WORDS}"`,
+        });
+      return detail();
+    });
 
     await test.step("Take control lets that command finish, refuses the next, then hands him the page", async () => {
       await openView(task);
@@ -700,7 +699,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageTake() })
         .click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       await expect
@@ -715,12 +714,12 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
         `${MOCK_BROWSER_SAID.refusal} "The user has control of this task's browser:`,
       );
       // The wait ran past its Pi shell's 3-second limit: the command said it
-      // was still running, the crewmate's next looks read its answer, and no
+      // was still running, the helper's next looks read its answer, and no
       // look ran it again - its only waits are that one and the one refused.
-      // What the crewmate heard is read the way it reads it: on a loaded Mac
+      // What the helper heard is read the way it reads it: on a loaded Mac
       // a look may itself pass the shell's limit, and its answer then arrives
-      // as a background job's message rather than a tool result (INF-1597).
-      const last = crewmateCalls().at(-1) ?? "{}";
+      // as a background job's message rather than a tool result.
+      const last = helperCalls().at(-1) ?? "{}";
       const heard = browserShellMessages(providerMessages(last))
         .readings.filter((message) => message.role === "tool")
         .map((message) => message.text);
@@ -746,23 +745,23 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       expect(await pageFillsView(page, app, task.id, accountUrl)).not.toBe(
         `${TASK_BROWSER_PAGE.width}x${TASK_BROWSER_PAGE.height}`,
       );
-      const calls = crewmateCalls().length;
+      const calls = helperCalls().length;
       await typeOnPage(launched.app, page, task.id, accountUrl, "email", "sam@example.com");
       await typeOnPage(launched.app, page, task.id, accountUrl, "password", PASSWORD);
       await clickOnPage(launched.app, page, task.id, accountUrl, "sign-in");
       await expect
         .poll(() => pageSays(launched.app, accountUrl, "state").catch(() => null))
         .toBe("Signed in as sam@example.com");
-      expect(crewmateCalls()).toHaveLength(calls);
+      expect(helperCalls()).toHaveLength(calls);
       expect(filesHolding(launched.userDataDir, PASSWORD)).toEqual([]);
       expect(JSON.stringify(await detail())).not.toContain(PASSWORD);
       expect(JSON.stringify(await detail())).not.toContain("sam@example.com");
     });
 
-    // The captain's words (INF-1742): "dropdown inputs can't actually show the
+    // The person's words: "dropdown inputs can't actually show the
     // dropdown... when clicked, they do nothing", and "i can't paste text in
     // clipboard into the task browser".
-    await test.step("he opens a dropdown on the picture and picks from its list, and pastes words from the captain's own computer", async () => {
+    await test.step("he opens a dropdown on the picture and picks from its list, and pastes words from the person's own computer", async () => {
       await clickOnPage(launched.app, page, task.id, accountUrl, "plan");
       // The list is drawn in the page, so its option has a place to press.
       await expect
@@ -773,7 +772,7 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       await clickOnPage(launched.app, page, task.id, accountUrl, "plan-yearly");
       await expect.poll(() => pageSays(launched.app, accountUrl, "plan", "value")).toBe("yearly");
 
-      // The paste carries the captain's own computer's words, which need not
+      // The paste carries the person's own computer's words, which need not
       // be on the clipboard of the computer the page runs on.
       const words = "pasted from the user's own computer";
       await clickOnPage(launched.app, page, task.id, accountUrl, "note");
@@ -784,11 +783,11 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       await expect.poll(() => pageSays(launched.app, accountUrl, "note", "value")).toBe(words);
     });
 
-    await test.step("Hide resumes nothing, and Return control wakes the crewmate once", async () => {
-      const calls = crewmateCalls().length;
+    await test.step("Hide resumes nothing, and Return control wakes the helper once", async () => {
+      const calls = helperCalls().length;
       await view(page, task.id).getByRole("button", { name: "Hide" }).click();
-      expect((await detail()).browser).toMatchObject({ control: "captain" });
-      expect(crewmateCalls()).toHaveLength(calls);
+      expect((await detail()).browser).toMatchObject({ control: "person" });
+      expect(helperCalls()).toHaveLength(calls);
       await openView(await detail());
       await view(page, task.id)
         .locator("[data-browser-chrome]")
@@ -802,16 +801,16 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
         `${MOCK_BROWSER_SAID.freshLook} "The user returned control of this browser:`,
       );
       expect(outcome).toContain(`${MOCK_BROWSER_SAID.page} "Signed in as sam@example.com"`);
-      const woken = providerMessages(crewmateCalls().at(-1) ?? "{}").filter(
+      const woken = providerMessages(helperCalls().at(-1) ?? "{}").filter(
         (message) => message.role === "user" && message.text.includes(BROWSER_RETURNED_OPENING),
       );
       expect(woken).toHaveLength(1);
-      expect(crewmateCalls().some((body) => body.includes(PASSWORD))).toBe(false);
+      expect(helperCalls().some((body) => body.includes(PASSWORD))).toBe(false);
     });
 
-    // Piece 2 of INF-4121's approved plan: "Ticked, the crewmate reads nothing
+    // Piece 2 of an approved plan: "Ticked, the helper reads nothing
     // of that page until it reloads it or goes to another page."
-    await test.step("taken again, he ticks Hide this page from the crewmate by keys, and the crewmate reads nothing of it", async () => {
+    await test.step("taken again, he ticks Hide this page from the helper by keys, and the helper reads nothing of it", async () => {
       const chrome = view(page, task.id).locator("[data-browser-chrome]");
       await chrome.getByRole("button", { name: m.cardPageTake() }).click();
       const giveBack = chrome.getByRole("button", { name: m.cardPageGive() });
@@ -830,17 +829,17 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
       await expect(tick).toBeFocused();
       await page.keyboard.press("Space");
       await expect(tick).toBeChecked();
-      const calls = crewmateCalls().length;
+      const calls = helperCalls().length;
       await giveBack.press("Enter");
       const heard = () => {
-        const messages = providerMessages(crewmateCalls().at(-1) ?? "{}");
+        const messages = providerMessages(helperCalls().at(-1) ?? "{}");
         const woken = messages.findLastIndex(
           (message) => message.role === "user" && message.text.includes(BROWSER_RETURNED_OPENING),
         );
         return messages.slice(woken).map((message) => message.text);
       };
       await expect
-        .poll(() => crewmateCalls().length > calls && heard().join("\n"), { timeout: 60_000 })
+        .poll(() => helperCalls().length > calls && heard().join("\n"), { timeout: 60_000 })
         .toContain(HIDDEN_PAGE_WORDS);
       expect(heard().join("\n")).not.toContain("sam@example.com");
       expect((await detail()).browser).toMatchObject({ state: "open", returned: true });
@@ -851,14 +850,14 @@ test("the captain takes a task's browser while its crewmate's command runs, and 
   }
 });
 
-// INF-5578's audit, finding 2: a sign-in the captain made ended on a
-// program's address on this computer the crewmate never opened, the page
-// read only the browser's own "is blocked", and the captain signed in three
-// times. The captain then chose ("yeah we should do that") to let a page's
+// An earlier task's audit, finding 2: a sign-in the person made ended on a
+// program's address on this computer the helper never opened, the page
+// read only the browser's own "is blocked", and the person signed in three
+// times. The person then chose ("yeah we should do that") to let a page's
 // own move open a local address, while a website's hidden requests to this
 // computer stay refused.
 test("a sign-in that returns to a program on this computer reaches it on the first try, and a website's hidden request does not", async () => {
-  // One journey across two crewmate turns and the captain's own sign-in.
+  // One journey across two helper turns and the person's own sign-in.
   test.setTimeout(180_000);
   const { page, app } = launched;
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -914,7 +913,7 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     await stopTaskBrowsers(page);
-    const task = await test.step("its crewmate asks the captain to sign in", async () => {
+    const task = await test.step("its helper asks the person to sign in", async () => {
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
       await expect
@@ -928,11 +927,11 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
       await shownCard(page, MOCK_LOCAL_RETURN_CARD_TITLE)
         .getByRole("button", { name: MOCK_HANDOFF_ACTION })
         .click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
       await clickOnPage(app, page, task.id, accountUrl, "sign-in");
       await expect
         .poll(async () => (await detail()).browser, { timeout: 30_000 })
-        .toMatchObject({ state: "open", site: programSite, control: "captain", title: "Program" });
+        .toMatchObject({ state: "open", site: programSite, control: "person", title: "Program" });
       expect((await detail()).browser).not.toHaveProperty("blocked");
       await expect(view(page, task.id).locator('[data-browser-notice="blocked"]')).toHaveCount(0);
       // The program's page loaded its own part; the sign-in page's hidden request never reached it.
@@ -946,7 +945,7 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
       }
     });
 
-    await test.step("Return control: the crewmate's first look reads the signed-in program", async () => {
+    await test.step("Return control: the helper's first look reads the signed-in program", async () => {
       await view(page, task.id)
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() })
@@ -955,7 +954,7 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
         .poll(async () => (await detail()).outcome ?? "", { timeout: 60_000 })
         .toContain(MOCK_LOCAL_RETURN_REPORT);
       expect((await detail()).outcome).toContain(`${MOCK_LOCAL_RETURN_SAID} "${SIGNED_IN}"`);
-      // The crewmate opened the sign-in page again after the program was
+      // The helper opened the sign-in page again after the program was
       // reached, so its hidden request was asked when only the program's own
       // page may reach the program.
       expect(accountLoads.filter((load) => load === "/")).toHaveLength(2);
@@ -971,11 +970,11 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
   }
 });
 
-// The captain's approved address bar (docs/task-browser.md, "Typing an
-// address"): a sign-in link from an email reaches the page by the captain
+// The person's approved address bar (docs/task-browser.md, "Typing an
+// address"): a sign-in link from an email reaches the page by the person
 // typing or pasting it, never through a reply, and "words that are not an
 // address" get a line saying to type a web address.
-test("the captain types an address by keys while holding a task's browser, and it opens with nothing kept", async () => {
+test("the person types an address by keys while holding a task's browser, and it opens with nothing kept", async () => {
   test.setTimeout(180_000);
   const { page, app } = launched;
   const serve = (html: string) =>
@@ -1003,7 +1002,7 @@ test("the captain types an address by keys while holding a task's browser, and i
       const row = (await window.heygm.tasks.board()).tasks.find((task) => task.title === wanted);
       return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
-  const crewmateCalls = () =>
+  const helperCalls = () =>
     (launched.mockProvider?.requestBodies() ?? []).filter((body) => isTaskRequest(body, title));
   try {
     await stopTaskBrowsers(page);
@@ -1020,7 +1019,7 @@ test("the captain types an address by keys while holding a task's browser, and i
     const chrome = view(page, task.id).locator("[data-browser-chrome]");
     const field = chrome.getByRole("textbox", { name: m.cardBrowserAddress() });
 
-    await test.step("while the crewmate drives, the address is read-only and the key goes nowhere", async () => {
+    await test.step("while the helper drives, the address is read-only and the key goes nowhere", async () => {
       await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "watching", {
         timeout: 30_000,
       });
@@ -1029,12 +1028,12 @@ test("the captain types an address by keys while holding a task's browser, and i
       await expect(field).not.toBeFocused();
     });
 
-    await test.step("the captain takes control and the key selects the whole address", async () => {
+    await test.step("the person takes control and the key selects the whole address", async () => {
       await chrome.getByRole("button", { name: m.cardPageTake() }).click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
-      // The crewmate's turn ends on the refusal its next command met, so it asks nothing after.
+      // The helper's turn ends on the refusal its next command met, so it asks nothing after.
       await expect
         .poll(async () => (await detail()).outcome ?? "", { timeout: 60_000 })
         .toContain(MOCK_TAKE_REFUSED_REPORT);
@@ -1058,8 +1057,8 @@ test("the captain types an address by keys while holding a task's browser, and i
       await expect(field).toBeFocused();
     });
 
-    const calls = crewmateCalls().length;
-    await test.step("the link the captain types opens, the page takes the keys again, and nothing keeps it", async () => {
+    const calls = helperCalls().length;
+    await test.step("the link the person types opens, the page takes the keys again, and nothing keeps it", async () => {
       await pressWindowKey(app, "l", ["alt", "meta"]);
       await typeInto(field, typed);
       await page.keyboard.press("Enter");
@@ -1071,8 +1070,8 @@ test("the captain types an address by keys while holding a task's browser, and i
       await expect(view(page, task.id).locator('[data-browser-notice="address"]')).toHaveCount(0);
       await expect(view(page, task.id).locator("[data-browser-page]")).toBeFocused();
       await expect(field).toHaveValue(`http://${typed}`);
-      // The crewmate hears nothing while the captain holds the page, and the task's record keeps no address.
-      expect(crewmateCalls()).toHaveLength(calls);
+      // The helper hears nothing while the person holds the page, and the task's record keeps no address.
+      expect(helperCalls()).toHaveLength(calls);
       expect(JSON.stringify((await detail()).events)).not.toContain("address-bar-code");
     });
   } finally {
@@ -1082,8 +1081,8 @@ test("the captain types an address by keys while holding a task's browser, and i
   }
 });
 
-// The captain's approved Open over http (INF-8676, part 2; docs/task-browser.md,
-// "Open over http"): a page the captain holds that stops on a plain-http address,
+// The person's approved Open over http (docs/task-browser.md,
+// "Open over http"): a page the person holds that stops on a plain-http address,
 // or a typed address whose https does not answer, offers Open over http, and the
 // click allows that site over http until Return control - but the guard still
 // reaches a public answer alone. Here the name leads only to this computer, so the
@@ -1140,14 +1139,14 @@ test("Open over http lets a held page move to a plain-http site, never to a priv
       timeout: 30_000,
     });
     await chrome.getByRole("button", { name: m.cardPageTake() }).click();
-    await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+    await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
       timeout: 30_000,
     });
     await expect
       .poll(async () => (await detail()).outcome ?? "", { timeout: 60_000 })
       .toContain(MOCK_TAKE_REFUSED_REPORT);
 
-    await test.step("a page the captain holds stops on a plain-http address, and the line offers Open over http", async () => {
+    await test.step("a page the person holds stops on a plain-http address, and the line offers Open over http", async () => {
       await clickOnPage(app, page, task.id, mailUrl, "go");
       await expect(notice).toHaveAttribute("data-browser-notice", "blocked", { timeout: 30_000 });
       await expect(notice).toContainText(m.cardBrowserBlockedInsecureHeld({ site: plain }));
@@ -1200,12 +1199,12 @@ test("Open over http lets a held page move to a plain-http site, never to a priv
       await page.keyboard.press("Enter");
       await expect(field).toHaveValue(mailUrl, { timeout: 30_000 });
       await chrome.getByRole("button", { name: m.cardPageGive() }).press("Enter");
-      await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       // Held again, the same link stops on the same line: the click allowed nothing past Return control.
       await chrome.getByRole("button", { name: m.cardPageTake() }).click();
-      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       await clickOnPage(app, page, task.id, mailUrl, "go");

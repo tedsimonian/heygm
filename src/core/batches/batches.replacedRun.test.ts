@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/batchesHarness";
 import { stub } from "../../../tests/helpers/githubForgeStub";
 
-// Intent: INF-17475. The app pushed a batch's version and rewrote its pull request's
+// Intent: The app pushed a batch's version and rewrote its pull request's
 // description 25 seconds later; the Careful review check starts on both and its newer run
 // cancelled the older. GitHub had not listed the newer run when the app read the checks, so
 // the app held the batch and woke a repair though nothing had failed. The rule: a check
@@ -63,7 +63,7 @@ const REPLACED =
 
 const change = (taskId: string, head: string): BatchChange => ({
   taskId,
-  branch: `fm/${taskId}`,
+  branch: `heygm/${taskId}`,
   head,
   title: `fix(${taskId}): read dates with a time zone`,
   body: "- Dates with a time zone are read as written.",

@@ -27,13 +27,13 @@ import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn } from "./windowKeys";
 
 /**
- * INF-16179's goal: "A validation write's reviewer clearance and the
- * captain's approval survive a new commit or scenario revision that leaves
- * the write's request, body and scenario unchanged, so the captain is not
+ * An earlier task's goal: "A validation write's reviewer clearance and the
+ * person's approval survive a new commit or scenario revision that leaves
+ * the write's request, body and scenario unchanged, so the person is not
  * asked again."
  *
  * 1. A Careful builder's card asking for an exact GitHub write the reviewer
- *    cleared keeps the captain's click through a fix and another check's
+ *    cleared keeps the person's click through a fix and another check's
  *    rewording; the write then waits for a review of the fix's version and
  *    sends once there, with no new request or card.
  * 2. A rewording of the write's own check under the waiting card still asks
@@ -41,7 +41,7 @@ import { focusOn } from "./windowKeys";
  *
  * Real: the repository, each task's working copy and commits, the
  * validation record and its one writer, the review handoffs, the card frame,
- * the captain's chrome click and the forge write gate. Stand-ins: the models
+ * the person's chrome click and the forge write gate. Stand-ins: the models
  * (`carriedWrite`) and GitHub (`./githubStub.ts`).
  */
 
@@ -131,7 +131,7 @@ async function cardAfterRewording(page: Page, title: string, marker: string): Pr
   return id;
 }
 
-test("the captain's click on a cleared write counts after a fix, and the write sends once its new version is reviewed", async () => {
+test("the person's click on a cleared write counts after a fix, and the write sends once its new version is reviewed", async () => {
   const { page } = launched;
   await start(page, KEEP_TITLE);
   const id = await cardAfterRewording(page, KEEP_CARD, KEEP_MARKER);

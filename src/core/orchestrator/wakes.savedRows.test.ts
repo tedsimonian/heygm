@@ -1,34 +1,34 @@
 /**
  * The words of rows an earlier build saved in the inbox, of kinds the host no
- * longer queues (INF-2625's plan, the wakes row: "saved rows of removed kinds
+ * longer queues (a plan, the wakes row: "saved rows of removed kinds
  * are frozen"). A lane can still hold such a row after an update, and its
  * drain serves it; these rows are written to the column as JSON, the way the
  * build that queued them wrote them, so they hold whatever `WakeFacts` declares.
  */
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { drainWakes } from "./wakes";
 
-/** A first mate lane holding one saved payload, drained as the next turn serves it. */
+/** A GM lane holding one saved payload, drained as the next turn serves it. */
 function drained(payload: object): string | undefined {
   const db = openInMemoryDatabase();
   db.prepare(
     "INSERT INTO inbox (recipient, payload, created_at, ref, content_hash, origin) VALUES (?, ?, ?, ?, ?, ?)",
-  ).run(FIRSTMATE_RECIPIENT, JSON.stringify(payload), 1_000, "479823ee", "h", "crewmate-report");
-  return drainWakes(new InboxStore(db).pending(FIRSTMATE_RECIPIENT, 2_000))[0]?.body;
+  ).run(GM_RECIPIENT, JSON.stringify(payload), 1_000, "479823ee", "h", "helper-report");
+  return drainWakes(new InboxStore(db).pending(GM_RECIPIENT, 2_000))[0]?.body;
 }
 
 const TASK = { id: "479823ee", title: "Restructure the wakes file" };
 
 const RETIRED_COUNT_HOLD =
-  '[fm-op] An earlier version recorded a count hold on task 479823ee "Restructure the wakes file". Repair, re-review and rerun count holds are retired. This record places no hold and grants no authorization. Read current facts and judge the next action from your delivery guidance.';
+  '[gm-op] An earlier version recorded a count hold on task 479823ee "Restructure the wakes file". Repair, re-review and rerun count holds are retired. This record places no hold and grants no authorization. Read current facts and judge the next action from your delivery guidance.';
 
 /** The ways a saved count hold carried, which its words no longer name. */
 const SAVED_WAYS = [
   {
     label: "Retry with the user's guidance",
-    tool: "steer_crewmate",
+    tool: "steer_helper",
     args: { task_id: TASK.id },
   },
 ];
@@ -50,7 +50,7 @@ describe("saved rows of wakes the host no longer queues", () => {
         v: 1,
         facts: {
           kind: "review-cap",
-          owner: "captain",
+          owner: "person",
           task: TASK,
           rounds: 3,
           cap: 2,
@@ -58,19 +58,19 @@ describe("saved rows of wakes the host no longer queues", () => {
             kind: "review-verdict",
             task: { id: "b9299a73", title: "Review: Restructure the wakes file" },
             builder: TASK,
-            crewmate: "helper 62",
+            helper: "helper 62",
             verdict: "findings",
             excerpt: "One wake kind lost its trailing sentence.",
             findings: [
               "F1 error src/core/orchestrator/wakes.ts:2147 the outage words lost a clause",
             ],
-            cards: [{ id: "card-r", word: "decision", title: "Review of INF-2696" }],
+            cards: [{ id: "card-r", word: "decision", title: "Review of HGM-2696" }],
           },
         },
         ways: SAVED_WAYS,
       }),
     ).toBe(
-      `${RETIRED_COUNT_HOLD} [fm-op] helper 62 reported on review task b9299a73 "Review: Restructure the wakes file" - the review of task 479823ee "Restructure the wakes file" - with verdict findings: One wake kind lost its trailing sentence.\nFindings:\n- F1 error src/core/orchestrator/wakes.ts:2147 the outage words lost a clause Its card on the user's screen: card-r (decision) "Review of INF-2696".`,
+      `${RETIRED_COUNT_HOLD} [gm-op] helper 62 reported on review task b9299a73 "Review: Restructure the wakes file" - the review of task 479823ee "Restructure the wakes file" - with verdict findings: One wake kind lost its trailing sentence.\nFindings:\n- F1 error src/core/orchestrator/wakes.ts:2147 the outage words lost a clause Its card on the user's screen: card-r (decision) "Review of HGM-2696".`,
     );
   });
 
@@ -80,7 +80,7 @@ describe("saved rows of wakes the host no longer queues", () => {
     expect(
       drained({
         v: 1,
-        facts: { kind: "review-cap", owner: "firstmate", task: TASK, rounds: 3, cap: 2 },
+        facts: { kind: "review-cap", owner: "gm", task: TASK, rounds: 3, cap: 2 },
       }),
     ).toBe(RETIRED_COUNT_HOLD);
   });

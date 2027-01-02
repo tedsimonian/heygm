@@ -54,7 +54,7 @@ describe("installed browser compatibility", () => {
   });
 });
 
-// INF-16035: on a Mac, and on Linux under ~/.config, Chrome kept a profile's
+// On a Mac, and on Linux under ~/.config, Chrome kept a profile's
 // disk cache in the cache folder, outside the profile the files command
 // refuses, and a fresh profile's stayed there after its folder went.
 describe("the disk cache Chrome keeps outside a profile", () => {
@@ -132,7 +132,7 @@ describe("the disk cache Chrome keeps outside a profile", () => {
         "index",
       ),
       git: join(caches, "bundled-git", "git"),
-      other: join(caches, "crewmates", "5d0c2e7b", "notes"),
+      other: join(caches, "helpers", "5d0c2e7b", "notes"),
     };
     for (const file of Object.values(files)) {
       mkdirSync(join(file, ".."), { recursive: true });
@@ -143,7 +143,7 @@ describe("the disk cache Chrome keeps outside a profile", () => {
       "darwin",
       { CFFIXED_USER_HOME: home },
     );
-    expect(readdirSync(caches).sort()).toEqual(["bundled-git", "crewmates"]);
+    expect(readdirSync(caches).sort()).toEqual(["bundled-git", "helpers"]);
     expect(existsSync(files.git)).toBe(true);
     expect(existsSync(files.other)).toBe(true);
   });

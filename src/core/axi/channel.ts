@@ -20,7 +20,7 @@ import { RESOURCE_REFRESH_MS } from "@shared/resources";
 import { HERE } from "../../shared/deviceNames";
 import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
-import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { HelperBrowser } from "../browser/taskBrowsers";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
 import type { HostChildProcess, HostChildSpawner } from "../host";
@@ -76,8 +76,7 @@ import {
   AXI_BASH_ENV,
   AXI_KEY_ENV,
   AXI_VERSION_ENV,
-  CREW_SHELL_PROGRAM,
-  ownTaskCommand,
+  STUDIO_SHELL_PROGRAM,
 } from "./names";
 import { ownPlaceCommands } from "./ownPlace";
 import {
@@ -85,13 +84,13 @@ import {
   type AxiCallMessage,
   type AxiChildMessage,
   type BrowserOp,
-  type CaptainOp,
-  type CaptainOpInput,
   type ChannelAnswer,
   type ChannelReply,
   type InboxOpInput,
   type IntegrationChannelAnswer,
   type IntegrationOpInput,
+  type PersonOp,
+  type PersonOpInput,
 } from "./protocol";
 import type { SecretsAnswer } from "./secretsCommands";
 import type { StopsOpInput } from "./stopCommands";
@@ -102,7 +101,7 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
 };
 
 /**
- * The task channel (docs/axi-commands.md, "The channel"): how a crewmate's
+ * The task channel (docs/axi-commands.md, "The channel"): how a helper's
  * `heygm-<tool>-axi` command reaches its own task's tools in the app.
  *
  * The app listens on a port of this Mac's loopback for the run. Each task
@@ -126,7 +125,7 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
  * requests are the exception: the host answers them itself
  * (`answerTaskAxiCommand`), because a line of waiting runs asks often, every
  * started run asks for its peak as it ends, and a process per ask cost
- * processors the line then lacked (INF-8835).
+ * processors the line then lacked.
  *
  * A shell that answers within a limit (Pi's, 3 seconds, which it names in
  * `HEYGM_SHELL_CAP_MS`) gets its answer within that limit, counted from
@@ -148,13 +147,13 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
 export type { TaskShell } from "../session/session";
 
 /**
- * The tools a task was granted: its browser, the integrations its crewmate
+ * The tools a task was granted: its browser, the integrations its helper
  * reaches (`heygm-integrations-axi`, docs/integrations.md), and the
- * files on the captain's other computers (`heygm-files-axi`,
+ * files on the person's other computers (`heygm-files-axi`,
  * docs/files.md).
  */
 export type TaskTools = {
-  browser?: CrewmateBrowser;
+  browser?: HelperBrowser;
   integrations?: TaskIntegrations;
   files?: TaskFiles;
   secrets?: SecretsCommand;
@@ -181,30 +180,30 @@ export type TaskTools = {
   secretsCatalog?: SecretsCatalog;
   /**
    * The inbox's door (docs/integrations.md, "The inbox"): only the
-   * captain's own command reaches it (`person`), never a task's.
+   * person's own command reaches it (`person`), never a task's.
    */
   inbox?: InboxDoor;
   /**
-   * What `heygm-axi` asks as the captain (`CommandDoor`,
+   * What `heygm-axi` asks as the person (`CommandDoor`,
    * docs/axi-commands.md, "HeyGM from your terminal"): only a request
    * the connection's local door admitted reaches it (`person`).
    */
-  captain?: CaptainTool;
+  person?: PersonTool;
   /**
-   * The session's bound crewmate app tools (after `openReads.serve` and
-   * `serveAnswerFiles`), bridged onto the six task commands (INF-9584 part 1).
+   * The session's bound helper app tools (after `openReads.serve` and
+   * `serveAnswerFiles`), bridged onto the six task commands.
    */
   appTools?: readonly BoundTool[];
   /** Optional read-only state provider for each bare app-tool command's home view. */
   appHome?: (command: string) => Record<string, unknown> | Promise<Record<string, unknown>>;
 };
 
-/** A captain's ask the contract refuses as it is written: the command exits 2. */
-export class CaptainInvalid extends Error {}
+/** A person's ask the contract refuses as it is written: the command exits 2. */
+export class PersonInvalid extends Error {}
 
-/** The captain's reads, the contract's channels and the changes pushed, as `CommandDoor` answers them. */
-export type CaptainTool = {
-  [Op in CaptainOp]: (input: CaptainOpInput[Op]) => Promise<Record<string, unknown>>;
+/** The person's reads, the contract's channels and the changes pushed, as `CommandDoor` answers them. */
+export type PersonTool = {
+  [Op in PersonOp]: (input: PersonOpInput[Op]) => Promise<Record<string, unknown>>;
 };
 
 type OpAnswer =
@@ -234,8 +233,8 @@ export type AxiChannelOptions = {
    */
   answering?: (shell: string) => void;
   /**
-   * Where a crewmate's shell that names itself is kept
-   * (`CREW_SHELL_PROGRAM`), so the command door refuses what it leaves
+   * Where a helper's shell that names itself is kept
+   * (`STUDIO_SHELL_PROGRAM`), so the command door refuses what it leaves
    * running until its task closes. Without it, nothing is kept.
    */
   shellGroups?: Pick<ShellGroups, "add">;
@@ -388,7 +387,7 @@ function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
 /**
  * A refused use's --id answers its refusal again and asks no one (#505). The
  * same run's check, from the same folder, says whether a new --id would raise
- * the captain's card; only then do the words say so, since under a saved
+ * the person's card; only then do the words say so, since under a saved
  * Never, an allow or a failed check a new --id raises none.
  */
 async function refusalAnswer(
@@ -499,7 +498,7 @@ export class AxiChannel {
   }
 
   /**
-   * Grants the session's bound crewmate app tools (and optional bare-command
+   * Grants the session's bound helper app tools (and optional bare-command
    * state reader) to `taskId`, preserving any existing tools already granted
    * on that task.
    */
@@ -517,14 +516,14 @@ export class AxiChannel {
   }
 
   /**
-   * One request of the captain's own command, `heygm-axi` or its old
+   * One request of the person's own command, `heygm-axi` or its old
    * name, which the connection's local door admitted by its key
    * (docs/axi-commands.md, "HeyGM from your terminal"). It reaches the
    * tools it is given and no task's. A request that also carries a task's
-   * key came from a crewmate's shell and is refused: the command is the
-   * captain's, never the crew's. The door refuses one from a program the
+   * key came from a helper's shell and is refused: the command is the
+   * person's, never the studio's. The door refuses one from a program the
    * app started before it gets here (`CommandDoor`), as the refusal it
-   * passes. No shell's limit applies: the captain's program waits for its
+   * passes. No shell's limit applies: the person's program waits for its
    * answer.
    */
   async person(
@@ -570,7 +569,7 @@ export class AxiChannel {
     answer(
       await this.run(
         {
-          taskId: "person:captain",
+          taskId: "person:person",
           keyFile: "",
           digest: "",
           tools,
@@ -658,10 +657,10 @@ export class AxiChannel {
       return;
     }
     const form = new URLSearchParams(body);
-    // A crewmate's shell (Claude's prefix or a Windows `.cmd` launcher) naming
+    // A helper's shell (Claude's prefix or a Windows `.cmd` launcher) naming
     // its process number: no command runs, and its answer says nothing either
     // way, so the command it runs next starts as it would have.
-    if (form.get("tool") === CREW_SHELL_PROGRAM) {
+    if (form.get("tool") === STUDIO_SHELL_PROGRAM) {
       const pid = Number(form.get("pid"));
       const groups = this.options.shellGroups;
       if (groups && Number.isSafeInteger(pid) && pid > 0) {
@@ -677,8 +676,7 @@ export class AxiChannel {
     // Every answer from here comes back through the shell, a refusal too.
     const shell = form.get("shell");
     if (shell) this.options.answering?.(shell);
-    // Firstmate 3000's name for a command is the same command.
-    const tool = ownTaskCommand(form.get("tool") ?? "");
+    const tool = form.get("tool") ?? "";
     const deadline = shellDeadline(received, form.get("cap"), form.get("started"));
     const appSpecs = isAppToolCommand(tool) ? this.appSpecsFor(grant, tool) : undefined;
     if (tool === BROWSER_COMMAND && this.options.browserDisabled?.(grant.taskId)) {
@@ -866,7 +864,7 @@ export class AxiChannel {
       const settled = await within(parked.work, deadline);
       if (settled === TIMEOUT) return { kind: "busy", command: parked.command };
       if (grant.parked.get(parkedKey) === parked) grant.parked.delete(parkedKey);
-      // A browser command refused only because the captain held the browser
+      // A browser command refused only because the person held the browser
       // did nothing, and its words go stale once he returns control: this
       // command runs in its place and reads who holds the browser now.
       if (!(tool === BROWSER_COMMAND && "held" in settled && settled.held)) {
@@ -888,7 +886,7 @@ export class AxiChannel {
             : tool === HEYGM_COMMAND || tool === INBOX_COMMAND
               ? message.op.startsWith("inbox.")
                 ? this.inbox(grant, message)
-                : this.captain(grant, message)
+                : this.readForPerson(grant, message)
               : tool === FILES_COMMAND
                 ? this.files(grant, message)
                 : tool === STOPS_COMMAND
@@ -932,12 +930,12 @@ export class AxiChannel {
       if (message.op === "load.cancel") {
         const hold = (message.input as { hold?: unknown } | undefined)?.hold;
         if (typeof hold !== "string" || !hold)
-          // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+          // i18n-exempt: a refusal the helper's command reads, served to a model in English
           return { text: "Name the run to cancel by its id.", refused: "invalid" };
         if (load.stopJob && JOB_ID.test(hold)) {
           const stop = await load.stopJob(hold);
           if (!stop)
-            // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+            // i18n-exempt: a refusal the helper's command reads, served to a model in English
             return {
               text: `This task has no running background job ${hold}; nothing was stopped.`,
               refused: "refused",
@@ -949,7 +947,7 @@ export class AxiChannel {
       if (message.op === "load.peak") {
         const caller = (message.input as { caller?: unknown } | undefined)?.caller;
         if (typeof caller !== "number" || !Number.isSafeInteger(caller) || caller <= 0)
-          // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+          // i18n-exempt: a refusal the helper's command reads, served to a model in English
           return { text: "Name the run's caller by its process number.", refused: "invalid" };
         return { data: await load.peak(caller) };
       }
@@ -1047,7 +1045,7 @@ export class AxiChannel {
           const { rows } = (message.input ?? {}) as IntegrationOpInput["integrations.ahead"];
           if (!integrations.ahead)
             return {
-              // i18n-exempt: words served to the crew, which stay English
+              // i18n-exempt: words served to the studio, which stay English
               text: "Refused: asking ahead is not open to this task. Call each action when it is needed.",
               refused: "refused",
             };
@@ -1100,14 +1098,14 @@ export class AxiChannel {
   /** Where this task's game files are, and the person's limit on paid jobs. */
   private async assets(grant: Grant, message: AxiCallMessage): Promise<AssetsAnswer> {
     const place = message.op === "assets.place" ? grant.tools.assets?.place() : undefined;
-    // i18n-exempt: the assets command's answers are read by a crewmate, in English
+    // i18n-exempt: the assets command's answers are read by a helper, in English
     if (!place) return { text: "This task has no working copy here.", refused: "refused" };
     return { data: place };
   }
 
   /**
    * One of the feedback command's operations, for this task alone: a
-   * draft's body is read from the file the crewmate named, relative to the
+   * draft's body is read from the file the helper named, relative to the
    * folder its shell was in.
    */
   private async feedback(
@@ -1116,7 +1114,7 @@ export class AxiChannel {
     cwd: string,
   ): Promise<FeedbackAnswer> {
     const feedback = grant.tools.feedback;
-    // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+    // i18n-exempt: the feedback command's answers are read by a helper, in English
     if (!feedback) return { text: "This task has no feedback command.", refused: "refused" };
     try {
       switch (message.op) {
@@ -1135,11 +1133,11 @@ export class AxiChannel {
           let body: string;
           try {
             if (statSync(path).size > FEEDBACK_BODY_FILE_MAX)
-              // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+              // i18n-exempt: the feedback command's answers are read by a helper, in English
               return { text: "The body file is too long for an issue.", refused: "invalid" };
             body = readFileSync(path, "utf8");
           } catch {
-            // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+            // i18n-exempt: the feedback command's answers are read by a helper, in English
             return { text: `Cannot read the body file ${named}.`, refused: "invalid" };
           }
           return await feedback.draft({
@@ -1151,7 +1149,7 @@ export class AxiChannel {
           });
         }
         default:
-          // i18n-exempt: the feedback command's answers are read by a crewmate, in English
+          // i18n-exempt: the feedback command's answers are read by a helper, in English
           return { text: "The feedback command does not do that.", refused: "invalid" };
       }
     } catch (caught) {
@@ -1228,16 +1226,19 @@ export class AxiChannel {
     }
   }
 
-  /** One of the captain's reads, as `CommandDoor` answers it. */
-  private async captain(grant: Grant, message: AxiCallMessage): Promise<IntegrationChannelAnswer> {
-    const captain = grant.tools.captain;
-    const op = message.op as CaptainOp;
-    if (!captain || !Object.hasOwn(captain, op))
+  /** One of the person's reads, as `CommandDoor` answers it. */
+  private async readForPerson(
+    grant: Grant,
+    message: AxiCallMessage,
+  ): Promise<IntegrationChannelAnswer> {
+    const person = grant.tools.person;
+    const op = message.op as PersonOp;
+    if (!person || !Object.hasOwn(person, op))
       return { text: "That is not an heygm-axi operation.", refused: "invalid" };
     try {
-      return { data: await captain[op]((message.input ?? {}) as never) };
+      return { data: await person[op]((message.input ?? {}) as never) };
     } catch (error) {
-      const invalid = error instanceof CaptainInvalid;
+      const invalid = error instanceof PersonInvalid;
       return {
         text: error instanceof Error ? error.message : String(error),
         refused: invalid ? "invalid" : "refused",
@@ -1245,7 +1246,7 @@ export class AxiChannel {
     }
   }
 
-  /** One of the inbox's operations, through the door the captain's command holds. */
+  /** One of the inbox's operations, through the door the person's command holds. */
   private async inbox(grant: Grant, message: AxiCallMessage): Promise<IntegrationChannelAnswer> {
     const inbox = grant.tools.inbox;
     if (!inbox) return { text: "This key has no inbox.", refused: "refused" };

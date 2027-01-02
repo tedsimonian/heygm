@@ -37,10 +37,10 @@ import { mediaResponse, requestedRange } from "./mediaResponse";
  * - `app-frame://fonts/<file>`: the design system's typefaces, served with
  *   CORS so an opaque-origin frame may load them - the fonts-in-frames fix.
  * - `app-frame://images/<taskId>-<32 hex>.<ext>`: a picture a card names,
- *   the host's own copy of a file it verified in a crewmate's working copy
+ *   the host's own copy of a file it verified in a helper's working copy
  *   (card pictures, phase 2). One segment, parsed by the one module that
  *   mints it (`@shared/cardPictures`) and located from it under
- *   `crewmates/<taskId>/cards/` - no other path, no listing. On an app
+ *   `helpers/<taskId>/cards/` - no other path, no listing. On an app
  *   controlling another Mac the same name is asked of that Mac.
  * - `app-frame://media/<taskId>-<32 hex>.mp4` (or `.gif`): a demo recording
  *   a card's poster stands for, located the same way beside the pictures,
@@ -62,12 +62,12 @@ import { mediaResponse, requestedRange } from "./mediaResponse";
  *   runtime, the design library, the runtime, the app's own panels), served
  *   from the bundle only while each file's bytes match the pin this build
  *   baked into main. No other file under the host exists.
- * - `app-frame://lib-<16 hex>/<file>`: the first mate's panel library at
+ * - `app-frame://lib-<16 hex>/<file>`: the GM's panel library at
  *   another version, for a panel built for it (docs/view.md, "Panels in
  *   every window"): exactly the files the mount registry checked against
  *   their pins and holds in memory while a mount draws from it.
  * - `app-frame://view-<32 hex>/`: one open view of the app's own file viewer
- *   (`./fileViews`), minted when the captain pressed View and gone on Close:
+ *   (`./fileViews`), minted when the person pressed View and gone on Close:
  *   its document at the root, and at `file` the one recording, sound or
  *   picture it shows, a byte range at a time. No other path under it exists.
  *
@@ -88,7 +88,7 @@ export const MEDIA_PIECE_BYTES = CARD_MEDIA_PIECE_BYTES;
 
 /**
  * Where a card picture's, recording's, project font's or code library's bytes come from:
- * `userData/crewmates` on the Mac that holds Firstmate, each task's copies in
+ * `userData/helpers` on the Mac that holds GM, each task's copies in
  * its `cards/`; or, on an app controlling another Mac, that Mac's answer for
  * the name (docs/view.md) - a recording or a library a piece at a time.
  */

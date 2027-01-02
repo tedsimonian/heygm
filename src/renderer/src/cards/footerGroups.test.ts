@@ -7,7 +7,7 @@ import { choiceOrder, choicePlaces, footerGroups, footerVariant } from "./footer
 
 const labels = (actions: readonly CardAction[]) => choiceOrder(actions).map((a) => a.label);
 
-// The captain's words: "the default should always be cmd+1, and the number
+// The person's words: "the default should always be cmd+1, and the number
 // should grow from the right to the left", so ⌘1 is always the recommended step.
 describe("the order the choice keys press a card's buttons", () => {
   it("starts at the default on the right edge and counts leftward", () => {
@@ -57,7 +57,7 @@ const drawn = (actions: readonly CardAction[]) =>
 
 // The design skill's footer rule (ResponseCard): the other choices, then the
 // default at the right edge, on every card, including the ones the app writes
-// itself, which list their default first (INF-404).
+// itself, which list their default first.
 describe("the order a card's footer draws its buttons", () => {
   it("draws the default last on a card the app lists default first", () => {
     // The stuck-task card, as the idle ladder lists it.
@@ -108,7 +108,7 @@ const looks = (actions: readonly CardAction[]) =>
     group.actions.map((action) => [action.label, footerVariant(action)]),
   );
 
-// The design skill's rules for the app's own device cards (INF-407):
+// The design skill's rules for the app's own device cards:
 // FinishSetup's buttons, "the first as the primary", beside "a ghost Not now";
 // AddAMac's update card, "a ghost "Not now" and a primary "Update it"".
 describe("the button a card's footer draws for each action", () => {

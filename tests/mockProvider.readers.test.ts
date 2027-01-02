@@ -1,6 +1,6 @@
 /**
- * The journey stand-in's readers (INF-2625's plan, the journey stand-ins
- * piece): what the scenarios read of a request and of a crewmate's tool
+ * The journey stand-in's readers (a plan, the journey stand-ins
+ * piece): what the scenarios read of a request and of a helper's tool
  * answers. The split moves these out of `mockProvider.ts` and rebases the
  * request readers on `providerRequest.ts`; these tests hold what each one
  * returns for the requests and answers the app's clients actually send, so
@@ -19,7 +19,7 @@ import {
 import { IN_TURN } from "../src/core/orchestrator/openWork";
 import { renderWake } from "../src/core/orchestrator/wakes";
 import { backgroundJobReceipt } from "../src/core/pi/bashWords";
-import { type CrewDelegate, createCrewTools } from "../src/core/pi/crewTools";
+import { createStudioTools, type StudioDelegate } from "../src/core/pi/studioTools";
 import { createTasksQueryTool } from "../src/core/pi/taskTools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../src/core/storage/sessionReader";
 import type { TaskQueryRow } from "../src/core/tasks/taskQuery";
@@ -41,7 +41,7 @@ import {
 import { newestOpenAsk } from "./e2e/mockProvider";
 import {
   calledTool,
-  firstmateToolNames,
+  gmToolNames,
   indexTaskId,
   lookUpTask,
   providerMessages,
@@ -51,7 +51,7 @@ import {
   spawnedTaskOf,
   toolCallCount,
 } from "./e2e/providerRequest";
-import { firstmateTools } from "./helpers/firstmateTools";
+import { gmTools } from "./helpers/gmTools";
 
 /** A chat-completions tool loop's two legs, as Pi sends them. */
 const chatCall = (name: string, args: unknown, id = "call_1") => ({
@@ -104,7 +104,7 @@ describe("calledTool reads a call of a tool, never its definition", () => {
   });
 
   // Pi 1.8.0 puts a status between a call's name and its arguments; the
-  // critical path's crewmate repeated its commit forever while this read none.
+  // critical path's helper repeated its commit forever while this read none.
   it("on the Responses wire, as Pi 1.8.0 sends a finished call", () => {
     const tools = [
       { type: "function", name: "bash", description: 'Run a "shell" command.', parameters: {} },
@@ -157,13 +157,13 @@ describe("calledTool reads a call of a tool, never its definition", () => {
   });
 });
 
-// Intent: INF-10069's approved plan, part `firstmate-commands`, "nobody should notice": a first
-// mate served commands calls a tool by running its command, and a scenario that waits for that
+// Intent: An approved plan, part `gm-commands`, "nobody should notice": a
+// GM served commands calls a tool by running its command, and a scenario that waits for that
 // tool's call has to see it. A stand-in that reads no `record_knowledge` call in the command it
 // has just sent repeats it until the turn's request cap, as the knowledge gate's does on an alpha
 // build.
-describe("calledTool reads a first mate's command as a call of the tool it runs", () => {
-  /** The knowledge gate scenario's call, as the stand-in sends it to a first mate served commands. */
+describe("calledTool reads a GM's command as a call of the tool it runs", () => {
+  /** The knowledge gate scenario's call, as the stand-in sends it to a GM served commands. */
   const record =
     'heygm-knowledge-axi record --input \'{"action":"publish","request_id":"deploy-day","kind":"concept","title":"Deploy day","text":"Deploys happen on Tuesdays."}\'';
   const ask = { role: "user", content: "remember that deploys happen on tuesdays" };
@@ -240,10 +240,10 @@ describe("calledTool reads a first mate's command as a call of the tool it runs"
   });
 });
 
-// Intent: INF-15554's brief: "Make providerToolCalls in tests/e2e/providerRequest.ts read a first
-// mate's command lines as the calls they run, as firstmateToolNames and calledTool do", since a
+// Intent: An earlier task's brief: "Make providerToolCalls in tests/e2e/providerRequest.ts read a
+// GM's command lines as the calls they run, as gmToolNames and calledTool do", since a
 // release build now serves a Claude GM commands (docs/axi-commands.md, "The switch").
-describe("providerToolCalls reads a first mate's command as the call it runs", () => {
+describe("providerToolCalls reads a GM's command as the call it runs", () => {
   const ask = { role: "user", content: "file the gauge repair" };
   const line = (command: string, id: string) => [
     chatCall(SEAT_COMMAND_TOOL_NAME, { command }, id),
@@ -255,7 +255,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
       messages: [
         ask,
         ...line(
-          `heygm-card-axi emit --input '{"title":"Mock answer","body":"<p>Filed.</p>"}' && heygm-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --blocked-by-json '["INF-7"]'`,
+          `heygm-card-axi emit --input '{"title":"Mock answer","body":"<p>Filed.</p>"}' && heygm-task-axi create --title 'Repair the gauge' --short-title 'Gauge repair' --blocked-by-json '["HGM-7"]'`,
           "call_1",
         ),
       ],
@@ -264,7 +264,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
       { name: "emit_card", args: { title: "Mock answer", body: "<p>Filed.</p>" } },
       {
         name: "create_task",
-        args: { title: "Repair the gauge", short_title: "Gauge repair", blocked_by: ["INF-7"] },
+        args: { title: "Repair the gauge", short_title: "Gauge repair", blocked_by: ["HGM-7"] },
       },
     ]);
   });
@@ -300,7 +300,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
           "heygm-card-axi close --card-id card-1 && heygm-card-axi emit --input '{\"title\": '",
           "call_3",
         ),
-        ...line("heygm-card-axi close --card-id card-1 && rm -rf crew", "call_4"),
+        ...line("heygm-card-axi close --card-id card-1 && rm -rf studio", "call_4"),
       ],
     });
     expect(providerToolCalls(body)).toEqual([]);
@@ -313,7 +313,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
       ["heygm-card-axi close --card-id card-1", 1],
       ["heygm-card-axi close --card-id card-1; heygm-card-axi close --card-id card-2", 2],
       ["heygm-card-axi close --help", 0],
-      ["heygm-card-axi close --card-id card-1 && rm -rf crew", 0],
+      ["heygm-card-axi close --card-id card-1 && rm -rf studio", 0],
       ["heygm-card-axi close --card-id card-1 && heygm-card-axi emit --input '{'", 0],
       ["heygm-card-axi close --card-id card-1 | tee card.txt", 0],
     ];
@@ -326,7 +326,7 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
     }
   });
 
-  it("keeps a line that names no first mate command, and a typed call, as they were made", () => {
+  it("keeps a line that names no GM command, and a typed call, as they were made", () => {
     const report = "heygm-task-axi report --text 'Counted the bolts.'";
     const body = JSON.stringify({
       messages: [
@@ -344,10 +344,10 @@ describe("providerToolCalls reads a first mate's command as the call it runs", (
 });
 
 // Intent: the knowledge gate's "stable and alpha share Knowledge reads, tools, citations and
-// purge" (docs/knowledge.md, "Who has it"): the journey reads which tools an alpha's first mate
+// purge" (docs/knowledge.md, "Who has it"): the journey reads which tools an alpha's GM
 // holds, and it holds them as commands its instructions list. The reader reads that list only
 // where the request offers the command tool, so it never reports a tool a typed request lacks.
-describe("firstmateToolNames reads the tools a first mate holds, typed or as commands", () => {
+describe("gmToolNames reads the tools a GM holds, typed or as commands", () => {
   it("reads the typed tools a request offers", () => {
     const body = JSON.stringify({
       tools: [
@@ -356,7 +356,7 @@ describe("firstmateToolNames reads the tools a first mate holds, typed or as com
       ],
       messages: [{ role: "system", content: "Be brief." }],
     });
-    expect(firstmateToolNames(body)).toEqual(["knowledge", "record_knowledge"]);
+    expect(gmToolNames(body)).toEqual(["knowledge", "record_knowledge"]);
   });
 
   it.each([
@@ -367,13 +367,13 @@ describe("firstmateToolNames reads the tools a first mate holds, typed or as com
       (text: string) => ({ system: [{ type: "text", text }], messages: [] }),
     ],
   ])("reads the listed tools behind the command tool on %s", async (_, prefix, instructions) => {
-    const held = await firstmateTools();
+    const held = await gmTools();
     const offered = [`${prefix}${SEAT_COMMAND_TOOL_NAME}`, `${prefix}read_more`];
     const body = JSON.stringify({
       tools: offered.map((name) => ({ name, input_schema: { type: "object" } })),
       ...instructions(`You are the GM.\n\n${seatCommandsNote(held)}\n\n- Stay brief.`),
     });
-    const names = firstmateToolNames(body);
+    const names = gmToolNames(body);
     expect(names).toEqual(expect.arrayContaining(["knowledge", "record_knowledge"]));
     expect([...names].sort()).toEqual(
       [...offered, ...held.map((tool) => tool.name).filter((name) => name !== "read_more")].sort(),
@@ -383,9 +383,9 @@ describe("firstmateToolNames reads the tools a first mate holds, typed or as com
   it("reads no tool off a list while the request offers the typed tools", async () => {
     const body = JSON.stringify({
       tools: [{ type: "function", function: { name: "tasks", parameters: {} } }],
-      messages: [{ role: "system", content: seatCommandsNote(await firstmateTools()) }],
+      messages: [{ role: "system", content: seatCommandsNote(await gmTools()) }],
     });
-    expect(firstmateToolNames(body)).toEqual(["tasks"]);
+    expect(gmToolNames(body)).toEqual(["tasks"]);
   });
 });
 
@@ -488,8 +488,8 @@ describe("servedInstructions reads the instructions in any dialect", () => {
   });
 });
 
-describe("a task's id, read the way a first mate finds it", () => {
-  const crew = [
+describe("a task's id, read the way a GM finds it", () => {
+  const studio = [
     { task_id: "task-1", title: "Steady the meter", status: "idle" },
     { task_id: "task-2", title: "Steady the meter twice", status: "idle" },
   ];
@@ -500,15 +500,15 @@ describe("a task's id, read the way a first mate finds it", () => {
         content: frameServedInput([
           {
             kind: "context",
-            body: `[fm-op] context (not the user)\n${encode({ delivery: DELIVERY_COMPLETE, repos: [], crew })}`,
+            body: `[gm-op] context (not the user)\n${encode({ delivery: DELIVERY_COMPLETE, repos: [], studio })}`,
           },
-          { kind: "user", origin: "captain", body: "[user]\nhello" },
+          { kind: "user", origin: "person", body: "[user]\nhello" },
         ]).text,
       },
     ],
   });
 
-  it("off the context's crew, by its exact title", () => {
+  it("off the context's studio, by its exact title", () => {
     expect(indexTaskId(body, "Steady the meter twice")).toBe("task-2");
     expect(indexTaskId(body, "Steady")).toBeUndefined();
   });
@@ -528,21 +528,21 @@ describe("a task's id, read the way a first mate finds it", () => {
       kind: "work",
       status: "open",
       title,
-      project: "INF",
+      project: "HGM",
       priority: 2,
       waiting: "Waiting for the GM’s go · since Dec 5, 9:39 AM",
       updated_at: "2026-12-05T17:39:12.418Z",
     });
     const tasks = createTasksQueryTool(() => ({
       rows: [
-        planned("5b9e21c4", "INF-9", "Fix the gauge twice"),
-        planned("7c3e9a1f", "INF-8", "Fix the gauge"),
+        planned("5b9e21c4", "HGM-9", "Fix the gauge twice"),
+        planned("7c3e9a1f", "HGM-8", "Fix the gauge"),
       ],
       total: 2,
     }));
     const read = (await tasks.run({ text: "Fix the gauge" })).text;
     expect(lookUpTask("Fix the gauge", [read], (task) => [...start(task)])).toEqual({
-      calls: [...start("INF-8")],
+      calls: [...start("HGM-8")],
     });
     expect(lookUpTask("Fix the gauge", ["No tasks match."], (task) => [...start(task)])).toEqual({
       calls: [...start("missing")],
@@ -553,19 +553,19 @@ describe("a task's id, read the way a first mate finds it", () => {
   });
 });
 
-describe("a started task's id, read off spawn_crewmate's own answer", () => {
+describe("a started task's id, read off spawn_helper's own answer", () => {
   // Scenarios link, steer and file behind the task a spawn names, so this
   // reads the tool's real answer, where the record's key and title follow the id.
-  const answer = async (crewmate: "starting" | "queued") => {
+  const answer = async (helper: "starting" | "queued") => {
     const delegate = {
       commission: async () => ({
         taskId: "7c3e9a1f",
-        crewmate,
-        key: "INF-8592",
+        helper,
+        key: "HGM-8592",
         title: "Ship the gauge",
       }),
-    } as unknown as CrewDelegate;
-    const spawn = createCrewTools(delegate).find((tool) => tool.name === "spawn_crewmate");
+    } as unknown as StudioDelegate;
+    const spawn = createStudioTools(delegate).find((tool) => tool.name === "spawn_helper");
     const result = await spawn?.run({
       title: "Ship the gauge",
       goal: "Ship the gauge.",
@@ -583,11 +583,11 @@ describe("a started task's id, read off spawn_crewmate's own answer", () => {
   });
 
   it("reads nothing of another tool's answer", () => {
-    expect(spawnedTaskOf('Planned INF-8593 "Ship the gauge" (task_id 7c3e9a20)')).toBeUndefined();
+    expect(spawnedTaskOf('Planned HGM-8593 "Ship the gauge" (task_id 7c3e9a20)')).toBeUndefined();
   });
 });
 
-describe("a crewmate's browser answers, as the browser scripts read them", () => {
+describe("a helper's browser answers, as the browser scripts read them", () => {
   const page =
     'page: Sign in\nrefs: g2\noutline: lines 1-2 of 2\nheading "Sign in" (level 1)\nbutton "Send now" [g2:e4]';
 
@@ -659,7 +659,7 @@ describe("a crewmate's browser answers, as the browser scripts read them", () =>
           body: renderWake({
             facts: {
               kind: "job-exit",
-              to: "crewmate",
+              to: "helper",
               jobId: id,
               command: "make build",
               exitCode: 0,
@@ -685,7 +685,7 @@ describe("a crewmate's browser answers, as the browser scripts read them", () =>
       renderWake({
         facts: {
           kind: "job-exit",
-          to: "crewmate",
+          to: "helper",
           jobId,
           command,
           durationMs: 4000,
@@ -740,12 +740,12 @@ describe("the models.json a journey points the app at the stand-in with", () => 
   });
 });
 
-// The stand-in first mate names the captain's message its turn carries on its
-// own calls, as the served ask_id sentence asks beside any wake (INF-11307). A
+// The stand-in GM names the person's message its turn carries on its
+// own calls, as the served ask_id sentence asks beside any wake. A
 // form it cannot read, or an earlier message it takes for the turn's, leaves
 // its calls unnamed or naming the wrong message.
 describe("newestOpenAsk names the message the served turn carries", () => {
-  // The rows and note as a first mate context served them on a journey run.
+  // The rows and note as a GM context served them on a journey run.
   const inTurn = { ask_id: "5ca3c26b", sent: "2026-12-10T21:16:35.896Z", state: IN_TURN };
   const earlier = { ask_id: "63871d90", sent: "2026-12-10T21:16:34.792Z", state: "working" };
   const earlierRunning = { ...earlier, running: ["SCR-1: Read the gas meter"] };
@@ -756,7 +756,7 @@ describe("newestOpenAsk names the message the served turn carries", () => {
     JSON.stringify({
       messages: contexts.map((fields) => ({
         role: "user",
-        content: `[fm-op] context (not the user)\n${encode({ ...fields, as_of: "2026-12-10T21:16:36.499Z" })}`,
+        content: `[gm-op] context (not the user)\n${encode({ ...fields, as_of: "2026-12-10T21:16:36.499Z" })}`,
       })),
     });
   const complete = (rows: unknown[]) => ({
@@ -782,7 +782,7 @@ describe("newestOpenAsk names the message the served turn carries", () => {
     // The journey's conversation: the reader's start, answered and gone; the
     // carry question and the meter message; then only the carry row changes.
     const started = { ask_id: "aa009ef0", sent: "2026-12-10T21:16:30.112Z", state: IN_TURN };
-    const waiting = { ...earlier, state: "waiting on the user: card card-fm-1-07831d" };
+    const waiting = { ...earlier, state: "waiting on the user: card card-gm-1-07831d" };
     expect(
       newestOpenAsk(
         served(
@@ -794,7 +794,7 @@ describe("newestOpenAsk names the message the served turn carries", () => {
     ).toBe("5ca3c26b");
   });
 
-  // INF-16820: a fold's complete context lists the messages as lines, in their own section.
+  // A fold's complete context lists the messages as lines, in their own section.
   it("reads the lines a context after a fold lists, until a row takes a line's place", () => {
     const words = "Read the gas meter, then the water meter";
     const line = { ask_id: "5ca3c26b", words, state: IN_TURN };

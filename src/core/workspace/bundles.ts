@@ -6,7 +6,7 @@ import { git } from "./git";
 
 /**
  * Work that crosses between two Macs as a git bundle over the connection
- * (docs/helper.md, "Its working copies"), never through where the project
+ * (docs/work-mode.md, "Its working copies"), never through where the project
  * lives: a task's branch, before the home's own git reads it, and the
  * commit a closed task's work was kept in, before the computer that ran it
  * deletes its working copy. One side bundles a ref, leaving out the commits

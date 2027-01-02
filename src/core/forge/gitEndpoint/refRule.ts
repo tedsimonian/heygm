@@ -1,10 +1,10 @@
 import { isZeroOid, type RefCommand } from "./pktLine";
 
 /**
- * Which refs a push through the endpoint may move (`docs/forge.md`, "Crew
+ * Which refs a push through the endpoint may move (`docs/forge.md`, "Studio
  * git through the app"). The rule, in one sentence each:
  *
- * - A crewmate's push may create, update, force or delete only a branch
+ * - A helper's push may create, update, force or delete only a branch
  *   (`refs/heads/`), never the repository's default branch or a project's
  *   working branch, and only one its task owns: its recorded branch, a
  *   branch it declared through the app, or one it created through the
@@ -33,7 +33,7 @@ export type RepositoryFacts = {
   /**
    * The repository's default branch as the host names it; "" for an empty
    * repository that names none yet; null where it could not be read, which
-   * refuses every crew ref.
+   * refuses every studio ref.
    */
   defaultBranch: string | null;
   /** The working branches of the projects the app manages, which only a merge moves. */
@@ -50,22 +50,22 @@ function refusalOf(
   rights: PushRights,
   repo: RepositoryFacts,
 ): string | undefined {
-  // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+  // i18n-exempt: git's report for a refused ref, read by helpers and in English
   if (rights.kind === "fetch") return "refused: this key fetches only, it pushes nothing";
   if (rights.kind === "app") {
     return rights.refs === "any" || rights.refs.has(command.ref)
       ? undefined
-      : // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+      : // i18n-exempt: git's report for a refused ref, read by helpers and in English
         "refused: not a ref this operation of the app pushes";
   }
   if (command.ref.startsWith("refs/tags/"))
-    // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+    // i18n-exempt: git's report for a refused ref, read by helpers and in English
     return "refused: a tag is made through a write the person approves, never a helper's push";
-  // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+  // i18n-exempt: git's report for a refused ref, read by helpers and in English
   if (!command.ref.startsWith(BRANCH)) return "refused: a helper pushes branches only";
   const branch = command.ref.slice(BRANCH.length);
   if (repo.defaultBranch === null)
-    // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+    // i18n-exempt: git's report for a refused ref, read by helpers and in English
     return "refused: the endpoint could not read this repository's default branch";
   if (branch === repo.defaultBranch)
     return `refused: ${branch} is the default branch; changes reach it through the merge card`;
@@ -87,7 +87,7 @@ export function pushVerdicts(
   return alone.map(({ command, refusal }) => ({
     ref: command.ref,
     allowed: !anyRefused,
-    // i18n-exempt: git's report for a refused ref, read by crewmates and in English
+    // i18n-exempt: git's report for a refused ref, read by helpers and in English
     reason: refusal ?? (anyRefused ? "not pushed: another ref in this push was refused" : ""),
     creates: isZeroOid(command.old) && !isZeroOid(command.new),
   }));

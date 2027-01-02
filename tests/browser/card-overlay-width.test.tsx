@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 
 /**
  * A card in the overlay opens at its window width, hugging the panel's
- * trailing edge (docs/card-overlay.md, "The panel"). The captain saw a
+ * trailing edge (docs/card-overlay.md, "The panel"). The person saw a
  * tradeoff card the window shows at 800 px squeezed to 506 px over a game;
  * the approved plan lets the panel take up to half the screen and every
  * card keep the width it has in the window, with the panel's spare room on
@@ -22,17 +22,17 @@ const CHART = `
   <fieldset>
     <legend>How much of the screen may one card take?</legend>
     <label><input type="radio" name="share" value="third"> A third</label>
-    <label><input type="radio" name="share" value="half" data-inf-recommended> Half</label>
+    <label><input type="radio" name="share" value="half" data-gm-recommended> Half</label>
     <label><input type="radio" name="share" value="window"> As wide as in the window</label>
-    <label><input type="radio" name="share" value="other" data-inf-write-in> Something else</label>
-    <table data-inf-tradeoff>
+    <label><input type="radio" name="share" value="other" data-gm-write-in> Something else</label>
+    <table data-gm-tradeoff>
       <tr><td></td><th>Game in view</th><th>Room for the card</th><th>Laptops</th><th>Ship fast</th></tr>
-      <tr data-inf-option="third"><td>A third</td><td data-inf-level="high">most</td>
-        <td data-inf-level="medium">some</td><td data-inf-level="low">stay small</td><td data-inf-level="high">small</td></tr>
-      <tr data-inf-option="half"><td>Half</td><td data-inf-level="medium">less</td>
-        <td data-inf-level="high">most</td><td data-inf-level="high">wider</td><td data-inf-level="high">small</td></tr>
-      <tr data-inf-option="window"><td>As in the window</td><td data-inf-level="low">least</td>
-        <td data-inf-level="high">all of it</td><td data-inf-level="high">wider</td><td data-inf-level="medium">a cap</td></tr>
+      <tr data-gm-option="third"><td>A third</td><td data-gm-level="high">most</td>
+        <td data-gm-level="medium">some</td><td data-gm-level="low">stay small</td><td data-gm-level="high">small</td></tr>
+      <tr data-gm-option="half"><td>Half</td><td data-gm-level="medium">less</td>
+        <td data-gm-level="high">most</td><td data-gm-level="high">wider</td><td data-gm-level="high">small</td></tr>
+      <tr data-gm-option="window"><td>As in the window</td><td data-gm-level="low">least</td>
+        <td data-gm-level="high">all of it</td><td data-gm-level="high">wider</td><td data-gm-level="medium">a cap</td></tr>
     </table>
   </fieldset>`;
 const NOTES = [
@@ -42,7 +42,7 @@ const NOTES = [
 /** The stage's air between the card and the panel's trailing edge: half its 32 px margin. */
 const TRAILING_AIR = 16;
 /**
- * A 2560-point display at a 110% Size setting, the captain's: half the
+ * A 2560-point display at a 110% Size setting, the person's: half the
  * screen is a 1280-point panel, 1164 of the page's own pixels, and the
  * work area's 1415 points under the menu bar are 1286 of them.
  */
@@ -66,11 +66,11 @@ function expectPlace(card: HTMLElement, width: number, rightToLeft: boolean, whi
 test("each card opens in the overlay at its window width, hugging the panel's trailing edge", async () => {
   const home = await seededHome({ notes: NOTES });
   const bridge = fakeBridge(home);
-  bridge.answer("inf:overlay:start", { cardId: null });
-  bridge.answer("inf:overlay:ready", { ok: true });
-  bridge.answer("inf:overlay:pointer", { ok: true });
-  bridge.answer("inf:overlay:wide", { ok: true });
-  bridge.answer("inf:overlay:hide", { ok: true });
+  bridge.answer("gm:overlay:start", { cardId: null });
+  bridge.answer("gm:overlay:ready", { ok: true });
+  bridge.answer("gm:overlay:pointer", { ok: true });
+  bridge.answer("gm:overlay:wide", { ok: true });
+  bridge.answer("gm:overlay:hide", { ok: true });
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);

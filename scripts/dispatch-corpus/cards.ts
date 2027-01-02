@@ -1,7 +1,7 @@
 /**
  * The dispatch extractor's cards (`scripts/extract-dispatch-corpus.ts`):
  * the version of a card that was shown, what its resolution says, and what
- * the captain's chosen action declared - read off the card's own actions,
+ * the person's chosen action declared - read off the card's own actions,
  * never a table of reserved ids.
  */
 
@@ -51,8 +51,8 @@ export function declaredActionsOf(actionsJson: string | null | undefined): JsonR
   }
 }
 
-/** The captain's own dismissal id (`CrewSupervisor.dismissCard`). */
-const CAPTAIN_DISMISS = "close";
+/** The person's own dismissal id (`StudioSupervisor.dismissCard`). */
+const PERSON_DISMISS = "close";
 
 /**
  * Whether an id that names no declared action was one of the pre-P1 CLOSE
@@ -70,8 +70,8 @@ function wasCloseControl(id: string): boolean {
  * the stack without anyone choosing anything: an emitter's `close_card`
  * default, the duplicate label, a recovered credential, resumed activity,
  * and the closed-task reasons a settle retires its cards with
- * (`CrewSupervisor.retireTaskCards`, `taskClosedReasonSchema`). None of
- * them is a captain answer.
+ * (`StudioSupervisor.retireTaskCards`, `taskClosedReasonSchema`). None of
+ * them is a person answer.
  */
 const HOST_WITHDRAWALS = new Set([
   "closed",
@@ -96,15 +96,15 @@ const HOST_WITHDRAWALS = new Set([
  * it reads off the card's OWN actions rather than a table of reserved ids:
  *
  * - the stored `chosen_action` naming one of the card's declared actions is
- *   the captain choosing it;
- * - `close` is the captain's dismissal (the X control);
+ *   the person choosing it;
+ * - `close` is the person's dismissal (the X control);
  * - anything else is a host or emitter withdrawal - `closed` (close_card),
  *   `duplicate`, `recovered`, `activity-resumed`, a settled task retiring
- *   its cards - and is NOT a captain answer, so it must never read as one.
+ *   its cards - and is NOT a person answer, so it must never read as one.
  *
  * The reserved-id table this replaces mislabelled every current card: real
  * ids are free-form since P1, so "not one of the ids I know" had become
- * "the captain answered".
+ * "the person answered".
  */
 export function resolutionOf(
   card: {
@@ -131,7 +131,7 @@ export function resolutionOf(
     resolved_by: card.resolved_by,
   });
   if (typed) return resolutionOfEnding(typed);
-  if (event && event.actor !== "captain") return "retired";
+  if (event && event.actor !== "person") return "retired";
   const chosen = card.chosen_action;
   const declared = declaredActionsOf(card.actions_json);
   if (
@@ -145,13 +145,13 @@ export function resolutionOf(
   if (event?.action === "dismissed") return "dismissed";
   if (event?.action === "withdrawn" || event?.action === "closed") return "retired";
   if (options.legacy) {
-    if (!chosen || chosen === CAPTAIN_DISMISS || wasCloseControl(chosen)) return "dismissed";
+    if (!chosen || chosen === PERSON_DISMISS || wasCloseControl(chosen)) return "dismissed";
     if (HOST_WITHDRAWALS.has(chosen)) return "retired";
     if (declared.some((action) => action.id === chosen)) return "acted";
     return "acted";
   }
   if (chosen && declared.some((action) => action.id === chosen)) return "acted";
-  if (!chosen || chosen === CAPTAIN_DISMISS) return "dismissed";
+  if (!chosen || chosen === PERSON_DISMISS) return "dismissed";
   return "retired";
 }
 
@@ -159,13 +159,13 @@ export function resolutionOf(
  * A typed ending, which says who ended the card and how, so no spelling of
  * `chosen_action` decides it: an author may declare an id spelled `close`,
  * `duplicate` or like a withdrawal reason. A reply that settled a decision
- * is the captain's answer in their words; a sign-off under a saved answer
- * is its author's close, which the captain never chose.
+ * is the person's answer in their words; a sign-off under a saved answer
+ * is its author's close, which the person never chose.
  */
 function resolutionOfEnding(ending: CardRowEnding): "acted" | "dismissed" | "retired" {
   switch (ending.how) {
     case "chose":
-      return ending.by === "captain" ? "acted" : "retired";
+      return ending.by === "person" ? "acted" : "retired";
     case "settled":
       return "acted";
     case "note-read":
@@ -179,10 +179,10 @@ function resolutionOfEnding(ending: CardRowEnding): "acted" | "dismissed" | "ret
 /**
  * The effect the chosen action declared, and what the click therefore did.
  * A `settle` effect is host-owned teardown (`CardActions.act`): the
- * crewmate is never steered by it, so recording one as a steer invents
- * captain contact that never happened.
+ * helper is never steered by it, so recording one as a steer invents
+ * person contact that never happened.
  */
-/** A merge (INF-2744's one effect, or a record's older request_merge) or a discard settles the task. */
+/** A merge (an earlier task's one effect, or a record's older request_merge) or a discard settles the task. */
 function settles(kind: unknown): boolean {
   return kind === "settle" || kind === "merge" || kind === "request_merge";
 }
@@ -195,14 +195,14 @@ export function chosenEffectOf(
 ): {
   chosen_effect: JsonRecord | null;
   effect_source: "declared" | "legacy-id" | null;
-  captain_contact: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
+  person_contact: "steer" | "settle" | "open" | "dismissed" | "withdrawn" | "none";
 } {
   if (resolution === "open" || resolution === "unknown")
-    return { chosen_effect: null, effect_source: null, captain_contact: "none" };
+    return { chosen_effect: null, effect_source: null, person_contact: "none" };
   if (resolution === "dismissed")
-    return { chosen_effect: null, effect_source: null, captain_contact: "dismissed" };
+    return { chosen_effect: null, effect_source: null, person_contact: "dismissed" };
   if (resolution === "retired")
-    return { chosen_effect: null, effect_source: null, captain_contact: "withdrawn" };
+    return { chosen_effect: null, effect_source: null, person_contact: "withdrawn" };
   const action = actions.find((entry) => entry.id === chosen);
   const declared = action?.effect;
   if (declared && typeof declared === "object") {
@@ -210,7 +210,7 @@ export function chosenEffectOf(
     return {
       chosen_effect: effect,
       effect_source: options.legacy ? "legacy-id" : "declared",
-      captain_contact: settles(effect.kind) ? "settle" : effect.kind === "open" ? "open" : "none",
+      person_contact: settles(effect.kind) ? "settle" : effect.kind === "open" ? "open" : "none",
     };
   }
   const legacyShape = action ?? (chosen ? { id: chosen, label: chosen } : undefined);
@@ -221,14 +221,14 @@ export function chosenEffectOf(
     return {
       chosen_effect: legacy,
       effect_source: "legacy-id",
-      captain_contact: settles(legacy.kind) ? "settle" : legacy.kind === "open" ? "open" : "none",
+      person_contact: settles(legacy.kind) ? "settle" : legacy.kind === "open" ? "open" : "none",
     };
   }
-  const author = options.author ?? (options.cardId?.startsWith("card-fm-") ? "firstmate" : "crewmate");
+  const author = options.author ?? (options.cardId?.startsWith("card-gm-") ? "gm" : "helper");
   return {
     chosen_effect: null,
     effect_source: null,
-    captain_contact: author === "crewmate" ? "steer" : "none",
+    person_contact: author === "helper" ? "steer" : "none",
   };
 }
 

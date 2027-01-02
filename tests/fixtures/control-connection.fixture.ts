@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { keepControlConnection } from "../helpers/budgets.ts";
 
-// INF-886: the phone baseline lost its second keyboard-before-launch POST when
+// HGM-886: the phone baseline lost its second keyboard-before-launch POST when
 // the frozen disposable home expired a reused connection before reading it.
 let requests = 0;
 const server = createServer((_request, response) => {

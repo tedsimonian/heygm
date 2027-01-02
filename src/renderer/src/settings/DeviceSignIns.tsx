@@ -23,7 +23,7 @@ import { choicesForUseOn, type UseOnProject, useUseOnProjects } from "../account
 import "../accounts/customApi.css";
 import { useShellStore } from "../app/store";
 import { type StripTab, TabStrip } from "../design/core/TabStrip";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import {
   type AccountActions,
   AccountGroup,
@@ -40,16 +40,16 @@ import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /**
  * Settings -> Intelligence, grouped by computer (design skill
- * `components/devices/SignInOnAMac`; docs/helper.md, "Its own sign-ins"):
+ * `components/devices/SignInOnAMac`; docs/work-mode.md, "Its own sign-ins"):
  * beside this computer's own list, one group per computer that runs work on
  * a tab of its own, drawn by the same account group (`AccountGroup`), with its own sign-ins,
  * the allowance it read, and an "Add account" foot whose chips start the
  * sign-in there. The flow runs on that computer and is drawn here, under the
- * row or foot that started it; what the captain types goes to that computer
+ * row or foot that started it; what the person types goes to that computer
  * once and this window keeps it only while the box shows it.
  *
- * A computer that controls the first mate draws it the same way, for that
- * first mate's computers (docs/view.md, "Settings on a view").
+ * A computer that controls the GM draws it the same way, for that
+ * GM's computers (docs/view.md, "Settings on a view").
  */
 
 const LINE_STYLE = { fontSize: "var(--text-sm)", color: "var(--fg-2)" } as const;
@@ -129,7 +129,7 @@ function computerActions(
 }
 
 /**
- * The first mate's computer's own panel on the computer tabs, which
+ * The GM's computer's own panel on the computer tabs, which
  * `SubscriptionsTab` draws: its tab's name, why its tab is marked, and its
  * panel, told whether the tabs' box draws the list's edge.
  */
@@ -140,10 +140,10 @@ export type HomeComputerTab = {
 };
 
 /**
- * Settings -> Intelligence's accounts, one computer at a time (INF-16373's
- * plan, computer tabs): one list box whose top edge is a tab strip, the first
- * mate's computer first, then each computer that runs work in Devices order.
- * With no computer that runs work there is no strip and the first mate's
+ * Settings -> Intelligence's accounts, one computer at a time (an earlier task's
+ * plan, computer tabs): one list box whose top edge is a tab strip, the
+ * GM's computer first, then each computer that runs work in Devices order.
+ * With no computer that runs work there is no strip and the GM's
  * computer's panel draws as it always did. Every panel stays mounted and the
  * others are hidden, so a sign-in step, a rename or a refusal open in one
  * survives a switch. A card's landing on a row or Add account foot, a saved
@@ -251,7 +251,7 @@ export function ComputerAccountGroups({ home }: { home?: HomeComputerTab }) {
           role: "tabpanel",
           "aria-labelledby": tabIdOf(id),
           hidden: id !== shown,
-          className: "fm-computer-panel",
+          className: "gm-computer-panel",
         }
       : {};
   return (
@@ -301,7 +301,7 @@ const panelIdOf = (id: string) => `computer-panel-${id}`;
 /**
  * The computer whose tab a landing shows: a card's sign-in by its group, or
  * a computer's saved reset's use by its key (`accountId@deviceId`; one with
- * no computer is the first mate's own). `token` is the request itself, so
+ * no computer is the GM's own). `token` is the request itself, so
  * the same request shows its tab once and a new one again. Null until the
  * computer it names is listed.
  */
@@ -332,7 +332,7 @@ function landingOf(
   return reader ? { token: `reader:${pending.reader}`, group: reader } : null;
 }
 
-/** The group an account is listed in: a computer's by its own accounts, else the first mate's computer's. */
+/** The group an account is listed in: a computer's by its own accounts, else the GM's computer's. */
 function groupOfAccount(
   accountId: string,
   groups: readonly DeviceSignIns[],
@@ -362,7 +362,7 @@ function ComputerGroup({
   customOpen: boolean;
   onCustom: (open: boolean) => void;
 }) {
-  const home = useFirstMatePlace();
+  const home = useGmPlace();
   const place = wordedPlace(signInPlace(device));
   // A saved reset's use runs beside a sign-in there, each under its own account's row.
   const own = device.flows?.filter((entry) => entry.target === "account") ?? [];
@@ -399,7 +399,7 @@ function ComputerGroup({
   };
   return (
     <section data-device-sign-ins={device.deviceId}>
-      <div className="fm-computer-head">
+      <div className="gm-computer-head">
         <div style={LINE_STYLE}>{DEVICE_SIGN_INS_WORDS.own(place.where)}</div>
         {device.signIns && <OutOfReachNote device={device} />}
       </div>
@@ -485,7 +485,7 @@ function ComputerGroup({
           ))}
           {device.signIns && listedAccounts.length === 0 && custom.length === 0 && (
             <div
-              className="fm-subs-row"
+              className="gm-subs-row"
               data-device-no-sign-ins=""
               style={{
                 display: "block",

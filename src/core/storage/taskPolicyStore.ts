@@ -21,7 +21,7 @@ const POLICY_SCHEMAS = {
 
 /**
  * A shape split into what the shape column keeps and the policy row it
- * names (INF-1296 piece 3). A value of another type than the field
+ * names. A value of another type than the field
  * declares is not a policy input: it stays in the shape as it was saved,
  * where every reader met it before. Each moved value is kept exactly as
  * saved, so a live edit keeps any field this build does not know.

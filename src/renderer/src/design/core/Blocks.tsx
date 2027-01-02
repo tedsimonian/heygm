@@ -22,7 +22,7 @@ export function Blocks({
 }) {
   return (
     <div
-      className="fm-blocks"
+      className="gm-blocks"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

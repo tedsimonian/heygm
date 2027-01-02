@@ -36,7 +36,7 @@ export type WrapperInput = {
 /**
  * A line a person reads in the terminal, with every character that could
  * move the cursor or reorder text replaced: the words and the step's title
- * come from a catalog and a crewmate, never from the declaration's checks.
+ * come from a catalog and a helper, never from the declaration's checks.
  */
 export function printable(text: string): string {
   let out = "";

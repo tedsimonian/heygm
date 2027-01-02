@@ -1,7 +1,7 @@
 // The task browser's address field (docs/task-browser.md, "Typing an
-// address"), from the captain's approved address bar: the host in mono with
-// the rest quieter, what the crewmate did after it, read-only with its reason
-// while the crewmate drives, and open to typing while the captain holds the page.
+// address"), from the person's approved address bar: the host in mono with
+// the rest quieter, what the helper did after it, read-only with its reason
+// while the helper drives, and open to typing while the person holds the page.
 
 import { notSecureAddress, onTypedHttps } from "@shared/taskBrowser";
 import { ElementType, parseDocument } from "htmlparser2";
@@ -58,14 +58,14 @@ function field(props: {
 }
 
 describe("the task browser's address field", () => {
-  it("draws the host alone, then the rest of the address, then what the crewmate did", () => {
+  it("draws the host alone, then the rest of the address, then what the helper did", () => {
     const { site, did, wrapper } = field({ typable: false, did: "clicked Sign in" });
     expect(textOf(site)).toBe("mail.example.com");
     expect(textOf(wrapper)).toBe("mail.example.com/inbox/42?view=all· clicked Sign in");
     expect(textOf(did)).toBe("· clicked Sign in");
   });
 
-  it("is read-only with its reason while the crewmate drives", () => {
+  it("is read-only with its reason while the helper drives", () => {
     const { input, wrapper } = field({ typable: false, readOnlyWhy: "the helper is driving" });
     expect(wrapper?.attribs?.["data-browser-address-state"]).toBe("read-only");
     expect(input?.attribs).toHaveProperty("readonly");
@@ -74,8 +74,8 @@ describe("the task browser's address field", () => {
     expect(input?.attribs?.value).toBe(URL_SHOWN);
   });
 
-  // Review: what the crewmate did sits in a drawing screen readers skip, so the field says it too.
-  it("tells a screen reader what the crewmate did, then why the field is read-only", () => {
+  // Review: what the helper did sits in a drawing screen readers skip, so the field says it too.
+  it("tells a screen reader what the helper did, then why the field is read-only", () => {
     const { input } = field({
       typable: false,
       did: "clicked Sign in",
@@ -85,7 +85,7 @@ describe("the task browser's address field", () => {
     expect(field({ typable: true })?.input?.attribs).not.toHaveProperty("aria-description");
   });
 
-  it("takes typing while the captain holds the page", () => {
+  it("takes typing while the person holds the page", () => {
     const { input, wrapper } = field({ typable: true });
     expect(wrapper?.attribs?.["data-browser-address-state"]).toBe("yours");
     expect(input?.attribs).not.toHaveProperty("readonly");
@@ -99,7 +99,7 @@ describe("the task browser's address field", () => {
     expect(addressRest("not an address")).toBe("");
   });
 
-  // The captain's approved Open over http (INF-8676, part 2): the field shows Not secure on such a site.
+  // The person's approved Open over http: the field shows Not secure on such a site.
   it("says Not secure before the host on a website over plain http, and tells a screen reader", () => {
     const { wrapper, input } = field({ typable: true, notSecure: true });
     expect(textOf(wrapper)).toBe("Not securemail.example.com/inbox/42?view=all");

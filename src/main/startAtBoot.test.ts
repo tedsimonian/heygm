@@ -8,10 +8,10 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { RUN_AGENT_ENV } from "@core/helper/background";
-import { loginAgentFile, sessionAgentFile } from "@core/helper/runAgent";
-import type { Launchctl } from "@core/helper/serviceLifecycle";
-import { readRunTask, runTaskFile } from "@core/helper/windowsTask";
+import { RUN_AGENT_ENV } from "@core/workMode/background";
+import { loginAgentFile, sessionAgentFile } from "@core/workMode/runAgent";
+import type { Launchctl } from "@core/workMode/serviceLifecycle";
+import { readRunTask, runTaskFile } from "@core/workMode/windowsTask";
 import * as m from "@shared/i18n/messages.generated";
 import { ALLOW_UPDATES, ALLOW_UPDATES_LINE } from "@shared/passwordFreeUpdates";
 import { describe, expect, it } from "vitest";
@@ -28,10 +28,10 @@ import {
 } from "./startAtBoot";
 
 /**
- * `heygm start-at-boot` (docs/run.md, "Starting at boot"): INF-1228's
+ * `heygm start-at-boot` (docs/run.md, "Starting at boot"): An earlier task's
  * answer boot=both, "start-at-boot writes what the account may and prints
- * the one administrator line", carried unchanged as piece 5 of INF-1352's
- * plan; on a Mac, the captain's choice on INF-1659 below.
+ * the one administrator line", carried unchanged as piece 5 of an earlier task's
+ * plan; on a Mac, the person's choice on an earlier task below.
  */
 
 const LABEL = "com.heygm.heygm.run";
@@ -42,7 +42,7 @@ const SERVICE = `${LABEL}.service`;
  * already on. `manager` is this user's own systemd as `systemctl --user`
  * finds it: answering, or not reached, as Ubuntu 24.04 answers with
  * systemctl installed and no systemd running, or a shell with no login of
- * the user's own (INF-1575's container; this change's own transcript).
+ * the user's own (an earlier task's container; this change's own transcript).
  */
 function system(options: {
   linger: "allowed" | "refused" | "on";
@@ -91,7 +91,7 @@ function context(
   const fake = system({ linger, mainPid, manager, stop });
   const value: BootContext = {
     platform: "linux",
-    user: "fm",
+    user: "gm",
     uid: 501,
     homeDir: join(root, "home"),
     unitsDir: join(root, "config", "systemd", "user"),
@@ -164,7 +164,7 @@ describe("starting at boot on Linux", () => {
 
     expect(result.code).toBe(0);
     expect(lines(result.out)).toEqual([
-      ...BOOT_WORDS.set("fm", true),
+      ...BOOT_WORDS.set("gm", true),
       BOOT_WORDS.startedNow,
       BOOT_WORDS.log(SERVICE),
     ]);
@@ -178,8 +178,8 @@ describe("starting at boot on Linux", () => {
     expect(readlinkSync(join(c.unitsDir, "default.target.wants", SERVICE))).toBe(unit);
     expect(calls).toEqual([
       "systemctl --user show-environment",
-      "loginctl show-user fm --property=Linger --value",
-      "loginctl enable-linger --no-ask-password fm",
+      "loginctl show-user gm --property=Linger --value",
+      "loginctl enable-linger --no-ask-password gm",
       "systemctl --user daemon-reload",
       `systemctl --user restart ${SERVICE}`,
     ]);
@@ -190,15 +190,15 @@ describe("starting at boot on Linux", () => {
     const result = await runStartAtBoot({ off: false }, c);
 
     expect(result.code).toBe(0);
-    expect(lines(result.out)).toContain("sudo loginctl enable-linger fm");
-    expect(lines(result.out)[0]).toBe(BOOT_WORDS.set("fm", false)[0]);
+    expect(lines(result.out)).toContain("sudo loginctl enable-linger gm");
+    expect(lines(result.out)[0]).toBe(BOOT_WORDS.set("gm", false)[0]);
     expect(existsSync(unit)).toBe(true);
   });
 
   it("asks for no linger when the user already lingers", async () => {
     const { calls, context: c } = context("on");
     await runStartAtBoot({ off: false }, c);
-    expect(calls).not.toContain("loginctl enable-linger --no-ask-password fm");
+    expect(calls).not.toContain("loginctl enable-linger --no-ask-password gm");
   });
 
   it("leaves an HeyGM open here alone, and restarts its own run with a new file", async () => {
@@ -238,18 +238,18 @@ describe("starting at boot on Linux", () => {
     await runStartAtBoot({ off: false }, c);
     const off = await runStartAtBoot({ off: true }, c);
     expect(off.code).toBe(0);
-    expect(lines(off.out)[0]).toBe(BOOT_WORDS.off("fm")[0]);
+    expect(lines(off.out)[0]).toBe(BOOT_WORDS.off("gm")[0]);
     // Linger was on, so it says how an administrator turns that off.
-    expect(lines(off.out)).toContain("sudo loginctl disable-linger fm");
+    expect(lines(off.out)).toContain("sudo loginctl disable-linger gm");
     expect(existsSync(unit)).toBe(false);
     expect(existsSync(join(c.unitsDir, "default.target.wants", SERVICE))).toBe(false);
     expect(calls).toContain(`systemctl --user stop ${SERVICE}`);
 
     const again = await runStartAtBoot({ off: true }, c);
-    expect(lines(again.out)[0]).toBe(BOOT_WORDS.wasOff("fm")[0]);
+    expect(lines(again.out)[0]).toBe(BOOT_WORDS.wasOff("gm")[0]);
   });
 
-  // INF-8426's reproduction: a refused stop exited 0 and said the run was gone.
+  // An earlier task's reproduction: a refused stop exited 0 and said the run was gone.
   it("fails --off while systemd refuses to stop the running service, and a retry stops it", async () => {
     const stop = { refuses: true };
     const { calls, context: c, unit } = context("refused", { stop });
@@ -258,7 +258,7 @@ describe("starting at boot on Linux", () => {
     expect(refused.code).toBe(1);
     expect(refused.out).toBe("");
     expect(lines(refused.error)).toEqual([
-      ...BOOT_WORDS.linuxStopRefused("fm", `Failed to stop ${SERVICE}: Access denied`),
+      ...BOOT_WORDS.linuxStopRefused("gm", `Failed to stop ${SERVICE}: Access denied`),
     ]);
     // The service and its link are gone, so it no longer starts at the next login or boot.
     expect(existsSync(unit)).toBe(false);
@@ -282,7 +282,7 @@ describe("starting at boot on Linux", () => {
     expect(existsSync(unit)).toBe(false);
   });
 
-  // INF-1601: with systemctl installed and systemd not running, as in a
+  // With systemctl installed and systemd not running, as in a
   // container, no login and no linger ever starts the service.
   it("sets nothing up and asks for no linger where systemctl is installed but systemd does not run", async () => {
     const {
@@ -317,9 +317,9 @@ describe("starting at boot on Linux", () => {
     const result = await runStartAtBoot({ off: false }, c);
 
     expect(result.code).toBe(0);
-    expect(lines(result.out)).toEqual([...BOOT_WORDS.set("fm", false), BOOT_WORDS.log(SERVICE)]);
+    expect(lines(result.out)).toEqual([...BOOT_WORDS.set("gm", false), BOOT_WORDS.log(SERVICE)]);
     expect(readlinkSync(join(c.unitsDir, "default.target.wants", SERVICE))).toBe(unit);
-    expect(calls).toContain("loginctl enable-linger --no-ask-password fm");
+    expect(calls).toContain("loginctl enable-linger --no-ask-password gm");
   });
 
   it("promises nothing and sets nothing up when whether systemd runs cannot be read", async () => {
@@ -335,7 +335,7 @@ describe("starting at boot on Linux", () => {
 
     expect(result.code).toBe(1);
     expect(result.out).toBe("");
-    expect(lines(result.error)).toEqual([...BOOT_WORDS.systemdUnknown("fm")]);
+    expect(lines(result.error)).toEqual([...BOOT_WORDS.systemdUnknown("gm")]);
     expect(existsSync(unit)).toBe(false);
     expect(calls).toEqual(["systemctl --user show-environment"]);
   });
@@ -376,7 +376,7 @@ function launchd(options: {
 }
 
 describe("starting at boot on a Mac", () => {
-  // The captain's choice on INF-1659 (aqua-run-now): a login agent in the
+  // The person's choice on an earlier task (aqua-run-now): a login agent in the
   // person's own session with automatic log in, never a system job, so the
   // run started at boot sees the login keychain unlocked and can use Secrets.
   const MAC = { executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM", args: [] };
@@ -409,7 +409,7 @@ describe("starting at boot on a Mac", () => {
 
     expect(result.code).toBe(0);
     expect(lines(result.out)).toEqual([
-      ...BOOT_WORDS.macSet("fm"),
+      ...BOOT_WORDS.macSet("gm"),
       BOOT_WORDS.startedNow,
       BOOT_WORDS.macLog(log),
     ]);
@@ -442,7 +442,7 @@ describe("starting at boot on a Mac", () => {
     expect(existsSync(dirname(log))).toBe(true);
   });
 
-  // The reviewer's finding on INF-1352's piece 7: an agent the window left would start a second
+  // The reviewer's finding on an earlier task: an agent the window left would start a second
   // run beside the boot entry's. On a Mac the boot entry is the window's login agent itself.
   it("takes the window's own agent's place with one login agent", async () => {
     const { context: c, log } = mac();
@@ -460,8 +460,8 @@ describe("starting at boot on a Mac", () => {
     const away = mac({}, { session: false });
     const out = lines((await runStartAtBoot({ off: false }, away.context)).out);
     expect(out).toEqual([
-      ...BOOT_WORDS.macSet("fm"),
-      BOOT_WORDS.macNextLogIn("fm"),
+      ...BOOT_WORDS.macSet("gm"),
+      BOOT_WORDS.macNextLogIn("gm"),
       BOOT_WORDS.macLog(away.log),
     ]);
     expect(away.launchd).toEqual(["launchctl print gui/501"]);
@@ -469,7 +469,7 @@ describe("starting at boot on a Mac", () => {
 
     const refused = mac({}, { session: true, starts: false });
     const words = lines((await runStartAtBoot({ off: false }, refused.context)).out);
-    expect(words).toContain(BOOT_WORDS.macNextLogIn("fm"));
+    expect(words).toContain(BOOT_WORDS.macNextLogIn("gm"));
     expect(words).not.toContain(BOOT_WORDS.startedNow);
   });
 
@@ -511,7 +511,7 @@ describe("starting at boot on a Mac", () => {
   });
 
   it("says when a login agent saved by hand from an earlier help run also starts it, and leaves that file alone", async () => {
-    // The captain's answer on the review (help-run-duplicate-agent=c): help
+    // The person's answer on the review (help-run-duplicate-agent=c): help
     // run no longer shows that file, and start-at-boot says when it is there.
     const { context: c } = mac();
     const hand = macHandAgentFile(c.homeDir);
@@ -522,7 +522,7 @@ describe("starting at boot on a Mac", () => {
       BOOT_WORDS.macHandAgent(hand),
     );
     expect(lines((await runStartAtBoot({ off: true }, c)).out)).toEqual([
-      ...BOOT_WORDS.off("fm"),
+      ...BOOT_WORDS.off("gm"),
       BOOT_WORDS.macHandAgentOff(hand),
     ]);
     expect(existsSync(hand)).toBe(true);
@@ -562,10 +562,10 @@ describe("starting at boot on a Mac", () => {
   });
 
   it("carries a development run's stand-ins", async () => {
-    const { context: c, agent } = mac({ env: { HEYGM_USER_DATA_DIR: "/tmp/fm data" } });
+    const { context: c, agent } = mac({ env: { HEYGM_USER_DATA_DIR: "/tmp/gm data" } });
     await runStartAtBoot({ off: false }, c);
     expect(parsePlist(readFileSync(agent, "utf8")).EnvironmentVariables).toEqual({
-      HEYGM_USER_DATA_DIR: "/tmp/fm data",
+      HEYGM_USER_DATA_DIR: "/tmp/gm data",
       [RUN_AGENT_ENV]: LABEL,
     });
   });
@@ -575,14 +575,14 @@ describe("starting at boot on a Mac", () => {
     await runStartAtBoot({ off: false }, c);
     const off = await runStartAtBoot({ off: true }, c);
     expect(off.code).toBe(0);
-    expect(lines(off.out)).toEqual([...BOOT_WORDS.off("fm")]);
+    expect(lines(off.out)).toEqual([...BOOT_WORDS.off("gm")]);
     expect(existsSync(agent)).toBe(false);
     expect(asked.at(-1)).toBe(`launchctl bootout gui/501/${LABEL}`);
     // With no agent in place, a run under the same label, as the window's own
     // agent in the data folder starts, keeps running.
     const before = asked.length;
     expect(lines((await runStartAtBoot({ off: true }, c)).out)).toEqual([
-      ...BOOT_WORDS.wasOff("fm"),
+      ...BOOT_WORDS.wasOff("gm"),
     ]);
     expect(asked.slice(before)).toEqual([]);
 
@@ -594,7 +594,7 @@ describe("starting at boot on a Mac", () => {
     const placedOff = await runStartAtBoot({ off: true }, c);
     expect(lines(placedOff.out)).toEqual([
       ...BOOT_WORDS.macOff(
-        "fm",
+        "gm",
         `sudo launchctl bootout system/${LABEL} 2>/dev/null; sudo rm -f ${placed}`,
       ),
     ]);
@@ -603,7 +603,7 @@ describe("starting at boot on a Mac", () => {
 });
 
 describe("a Mac's --off when launchd refuses the stop", () => {
-  // INF-8426's reproduction: launchd refused the bootout, --off exited 0 and
+  // An earlier task's reproduction: launchd refused the bootout, --off exited 0 and
   // took the agent away, so a retry asked launchd nothing and the run went on.
   it("fails, keeps the agent so it is still said to start, and a retry stops the run", async () => {
     const stop = { refuses: true };
@@ -621,7 +621,7 @@ describe("a Mac's --off when launchd refuses the stop", () => {
     expect(refused.code).toBe(1);
     expect(refused.out).toBe("");
     expect(lines(refused.error)).toEqual([
-      ...BOOT_WORDS.macStopRefused("fm", "Boot-out failed: 5: Input/output error"),
+      ...BOOT_WORDS.macStopRefused("gm", "Boot-out failed: 5: Input/output error"),
     ]);
     expect(existsSync(agent)).toBe(true);
     expect((await fake.launchctl(["print", job])).ok).toBe(true);
@@ -629,7 +629,7 @@ describe("a Mac's --off when launchd refuses the stop", () => {
     stop.refuses = false;
     const retry = await runStartAtBoot({ off: true }, c);
     expect(retry.code).toBe(0);
-    expect(lines(retry.out)).toEqual([...BOOT_WORDS.off("fm")]);
+    expect(lines(retry.out)).toEqual([...BOOT_WORDS.off("gm")]);
     expect(existsSync(agent)).toBe(false);
     expect((await fake.launchctl(["print", job])).code).toBe(113);
   });
@@ -644,7 +644,7 @@ describe("a Mac's --off when launchd refuses the stop", () => {
     await runStartAtBoot({ off: false }, c);
     const off = await runStartAtBoot({ off: true }, c);
     expect(off.code).toBe(0);
-    expect(lines(off.out)).toEqual([...BOOT_WORDS.off("fm")]);
+    expect(lines(off.out)).toEqual([...BOOT_WORDS.off("gm")]);
     expect(existsSync(loginAgentFile(c))).toBe(false);
   });
 });
@@ -679,7 +679,7 @@ function windows(options: { creates?: boolean; runs?: boolean; removes?: boolean
   return { root, calls: fake.calls, context: c, file: runTaskFile(c.dataDir) };
 }
 
-// INF-4243's plan, piece 5: "<app> run is registered at your login through Windows' Task Scheduler".
+// A plan, piece 5: "<app> run is registered at your login through Windows' Task Scheduler".
 describe("starting at sign-in on Windows", () => {
   it("registers a task that runs it at this user's sign-in, and starts it now", async () => {
     const { calls, context: c, file } = windows();
@@ -740,7 +740,7 @@ describe("starting at sign-in on Windows", () => {
     expect(lines(again.out)[0]).toBe(BOOT_WORDS.wasOff("ada")[0]);
   });
 
-  // The review of INF-5409: a task Task Scheduler keeps is still registered, so --off says so.
+  // The review of an earlier task: a task Task Scheduler keeps is still registered, so --off says so.
   it("fails --off and keeps the task file where Task Scheduler keeps the task", async () => {
     const { context: c, file } = windows({ removes: false });
     await runStartAtBoot({ off: false }, c);
@@ -790,7 +790,7 @@ describe("the words of the command", () => {
     expect(helpWords(["nope"], mac, "darwin").code).toBe(2);
   });
 
-  // INF-12012: a deb or rpm that ships its own updater names, in help run,
+  // A deb or rpm that ships its own updater names, in help run,
   // the one line that lets its updates install with no password.
   it("help run names the one line for updates with no password only when the package ships its updater", () => {
     const deb = { executable: "/opt/heygm/heygm", args: [] };
@@ -803,7 +803,7 @@ describe("the words of the command", () => {
   });
 
   it("help run on Windows prints lines PowerShell runs, for a per-user install's path", () => {
-    // INF-8511: PowerShell refused the POSIX-quoted path followed by a bare word.
+    // PowerShell refused the POSIX-quoted path followed by a bare word.
     const perUser = {
       executable: "C:\\Users\\person\\AppData\\Local\\Programs\\HeyGM\\HeyGM.exe",
       args: [],

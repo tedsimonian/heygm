@@ -19,7 +19,7 @@
     {
       "id": "space-animations-removed",
       "kind": "removal",
-      "area": "crewmates",
+      "area": "helpers",
       "title": "Helpers no longer circle",
       "body": "The old spinning character, the circling helpers, and their galaxies, black holes and meteors are gone from the desktop app. A helper now moves only when something happens to its work.",
       "noPicture": "The new table that takes their place is pictured in \"HeyGM looks like a game studio\".",

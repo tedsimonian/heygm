@@ -16,10 +16,10 @@ import {
 } from "@shared/update";
 import { UPDATE_LATER, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { PublishedBuilds } from "../devices/publishedBuilds";
-import { firstCopyOnTrial } from "../helper/firstCopyTrial";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
+import { firstCopyOnTrial } from "../workMode/firstCopyTrial";
 import { ACTIVE_MARK_HEADER, type ActiveMarks, createActiveMarks } from "./activeMark";
 import { type ChannelPolicy, lockedChannel } from "./channelLock";
 import { DEV_STARTER_SETTING, readStarterSession } from "./devStarter";
@@ -47,7 +47,6 @@ import {
   parseUpdateTargets,
   releasesPageFor,
   resolveUpdateChannel,
-  resolveUpdateTap,
   TAP,
   type TapNames,
   targetsUrlOf,
@@ -55,8 +54,8 @@ import {
 } from "./updateChannels";
 import { chooseUpdateChannel, UpdateInstallProblem } from "./updateDownload";
 import {
-  type CrewWorkForUpdate,
   createUpdateSaving,
+  type StudioWorkForUpdate,
   type UpdateSaving,
   withUpdateWork,
 } from "./updateWork";
@@ -85,10 +84,6 @@ import {
 // A Windows installation reads the same builds file, under `windows`, its
 // chip and `exe`, and installs its channel's installer itself after
 // checking the published checksum (docs/alpha.md "Updates on Windows").
-//
-// A Mac that came to HeyGM through Firstmate 3000's cask (the old-cask
-// switch) reads that tap instead, and its notice names that cask's command,
-// so it is offered only what the command it uses installs.
 const withQuery = (url: string, name: string, value: string) => {
   const named = new URL(url);
   named.searchParams.set(name, value);
@@ -120,7 +115,7 @@ export type UpdateChecker = {
   install: (asked?: UpdateInstallOptions) => Promise<UpdateInstallResult>;
   /**
    * Update later (docs/alpha.md, "Saving work before an update"): lets an
-   * update go while it saves the crew's work, so nothing is replaced and
+   * update go while it saves the studio's work, so nothing is replaced and
    * the work carries on; nothing happens once the copy is being replaced.
    */
   later?: () => Promise<UpdateStatus>;
@@ -140,7 +135,7 @@ export type UpdateChecker = {
   follow?: (version: string) => Promise<AppFollowResult>;
   /**
    * Installs the version `follow` got ready, and refuses when this copy no
-   * longer follows that version. `stillWanted` is asked once the crew's
+   * longer follows that version. `stillWanted` is asked once the studio's
    * work is saved, again before native staging and again once staged,
    * before the app quits: false keeps the app running and answers `later`,
    * with nothing staged or, past staging, staged for the next start.
@@ -173,7 +168,7 @@ export type CreateUpdateCheckerOptions = {
   channel: () => UpdateChannel;
   /**
    * The tap the installation updates through, asked on every check:
-   * this build's own unless its installer came through the old cask.
+   * this build's own by default.
    */
   tap?: () => TapNames;
   /** The published targets file; the public tap's by default. */
@@ -212,7 +207,7 @@ export type CreateUpdateCheckerOptions = {
   /**
    * How a Windows window follows its home's version by its installer
    * (docs/view.md, "Following the home's version"): only while the work on
-   * this PC keeps a copy of its own (`keepsOwnCopy`, docs/helper.md, "A
+   * this PC keeps a copy of its own (`keepsOwnCopy`, docs/work-mode.md, "A
    * Windows PC's own copy"), which the installer never ends; one exact
    * version's installer (`versionDownload`), and what runs it (`install`).
    * Absent, a Windows copy cannot follow.
@@ -236,7 +231,7 @@ export type CreateUpdateCheckerOptions = {
    * again until the next install starts.
    */
   windowsHandOverProblem?: string;
-  /** Saves the crew's work before an installed build replaces this copy. */
+  /** Saves the studio's work before an installed build replaces this copy. */
   saving?: UpdateSaving;
   /**
    * Saves the channel a person chose in Settings, which `channel` reads
@@ -478,7 +473,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       });
       if (response.ok) mark?.answered();
     } catch (error) {
-      // INF-1613: before the bucket/domain exists, newly released Linux copies still read the tap.
+      // Before the bucket/domain exists, newly released Linux copies still read the tap.
       if (options.buildsUrl) throw error;
       fromTap = true;
       response = await fetchImpl(BUILDS_URL, {
@@ -773,7 +768,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   }
 
   /**
-   * Installs the version `follow` got ready, and only it. The crew's work
+   * Installs the version `follow` got ready, and only it. The studio's work
    * is saved first; `stillWanted` false then keeps the app running and
    * answers `later`, with nothing replaced.
    */
@@ -823,7 +818,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
           },
           async () => {
             await beforeReplace();
-            // The work may have let its copy go while the crew's work was saved.
+            // The work may have let its copy go while the studio's work was saved.
             if (!followWindows.keepsOwnCopy())
               throw new UpdateInstallProblem(m.updateNotFollowed());
           },
@@ -953,7 +948,7 @@ export type InstalledUpdateCheckerOptions = {
   /**
    * Ends this program for a Windows installer, whose hand-over opens the
    * new copy; absent, a Windows installation names its update and installs
-   * nothing. Only the copy's own first mate is handed one: a window
+   * nothing. Only the copy's own GM is handed one: a window
    * controlling another computer also runs that computer's work, which the
    * installer would end mid-run. A copy run by `pnpm dev`'s starter ends
    * the same way for the starter, which starts it again; absent, it offers
@@ -984,11 +979,11 @@ export type InstalledUpdateCheckerOptions = {
   runCask?: (command: string, options: CaskUpgradeOptions) => Promise<void>;
   fetchImpl?: typeof fetch;
   /**
-   * The crew's work on this computer, saved before an update replaces the
+   * The studio's work on this computer, saved before an update replaces the
    * copy (docs/alpha.md, "Saving work before an update"); an app with no
-   * crew of its own has none.
+   * studio of its own has none.
    */
-  work?: CrewWorkForUpdate;
+  work?: StudioWorkForUpdate;
   /**
    * This computer's administrator policy, whose `updateChannel` locks the
    * channel every kind of copy reads (docs/managed-policy.md, "The update
@@ -1016,7 +1011,7 @@ export function openedOnSwitch(argv: readonly string[]): boolean {
  * The update checker for the app installed on this computer: its version,
  * the installer's channel marker in its own data root and, on Linux, the
  * package it was installed from. The core makes one, and so does an app
- * controlling Firstmate on another computer, which runs no core and still
+ * controlling GM on another computer, which runs no core and still
  * answers its own update notice (docs/view.md).
  */
 export function createInstalledUpdateChecker(
@@ -1220,10 +1215,7 @@ export function createInstalledUpdateChecker(
         ? installation.channel
         : resolveUpdateChannel(app.userDataDir, currentVersion, linux ? resourcesDir : undefined),
     // The running copy's receipt takes priority over another copy's saved subscription.
-    tap: () =>
-      installation?.kind === "homebrew"
-        ? installation.tap
-        : resolveUpdateTap(app.userDataDir, currentVersion),
+    tap: () => (installation?.kind === "homebrew" ? installation.tap : TAP),
     ...(overrides.targetsUrl ? { targetsUrl: overrides.targetsUrl } : {}),
     ...(overrides.releasesUrl ? { releasesUrl: overrides.releasesUrl } : {}),
     ...(policy ? { policy } : {}),

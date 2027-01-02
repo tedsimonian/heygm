@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { antigravityAppFound, resolveAgyExecutable } from "./agyExecutable";
 
 /**
- * INF-9314 part 1 (windows-find-and-hide-agy): Windows checks
+ * An earlier task (windows-find-and-hide-agy): Windows checks
  * `%LOCALAPPDATA%\agy\bin` before the search path and never checks the Mac and
  * Linux folders (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`);
  * macOS and Linux check `~/.local/bin`, `/opt/homebrew/bin` and
@@ -95,7 +95,7 @@ describe("resolveAgyExecutable on macOS and Linux", () => {
 });
 
 /**
- * Intent: the captain's ask after a person with Google's Antigravity app
+ * Intent: the person's ask after a person with Google's Antigravity app
  * could not add Antigravity - say so when the app or IDE is there without
  * `agy`. Google's install page puts the app in Applications on macOS
  * (`Antigravity.dmg`, `Antigravity IDE.dmg`) and names no folder on Windows

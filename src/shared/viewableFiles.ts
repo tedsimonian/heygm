@@ -1,6 +1,6 @@
 /**
  * What the app's own file viewer shows (docs/card-authoring.md, "Files for
- * the captain"; the design skill's FileViewer): a card's file whose own
+ * the person"; the design skill's FileViewer): a card's file whose own
  * bytes say it is a PDF, a video, a picture or a sound. The file's name is
  * never the judge: a `.pdf` whose bytes are text is not a PDF, and a PDF
  * named `.bin` is one.

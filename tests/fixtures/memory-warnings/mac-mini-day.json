@@ -1,5 +1,5 @@
 {
-  "source": "A Mac mini's memory level over one day (Nov 13, 2026, 3:00 AM to 3:00 AM Pacific): each heavy-run journal line that stamped macOS's level, and each memory notice the first mate received, with the task ids it named. Rows are [utc, level] or [utc, level, task ids].",
+  "source": "A Mac mini's memory level over one day (Nov 13, 2026, 3:00 AM to 3:00 AM Pacific): each heavy-run journal line that stamped macOS's level, and each memory notice the GM received, with the task ids it named. Rows are [utc, level] or [utc, level, task ids].",
   "readings": [
     ["2026-11-13T11:02:16.410000Z", "normal"],
     ["2026-11-13T11:05:59.377000Z", "normal"],

@@ -2,7 +2,6 @@ import { connect as plainConnect } from "node:net";
 import { join } from "node:path";
 import { connect, createServer as createTlsServer } from "node:tls";
 import { cardMessageSchema, cardSchema, cardThreadSchema, pastCardSchema } from "@shared/cards";
-import { ownChannel } from "@shared/codeNames";
 import { CONNECTION_CLOSE, REMOVAL_NOTICE, REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { SHARED_CARDS_SINCE } from "@shared/contractFeatures";
 import { parsePairingLink } from "@shared/devices";
@@ -61,7 +60,7 @@ function manualClock() {
   };
 }
 
-// INF-1156: the existing real TLS handshake carries optional authenticated alternatives.
+// The existing real TLS handshake carries optional authenticated alternatives.
 it("refreshes dial alternatives in a welcome without changing the paired identity", async () => {
   const at = await home();
   const grant = await at.join();
@@ -84,7 +83,7 @@ describe("the home's connection", () => {
     const quiet = await pausedDevice(await at.join(), false);
     const gone: WorkDeviceContact[] = [];
     at.connection.onWorkDevice((contact) => gone.push(contact));
-    const asked = at.connection.ask(workGrant.deviceId, "inf:session:roster", []);
+    const asked = at.connection.ask(workGrant.deviceId, "gm:session:roster", []);
     void asked.catch(() => {});
     let finished = false;
     let repeatedFinished = false;
@@ -381,18 +380,18 @@ describe("the home's connection", () => {
     const b = await connectClient(kept);
 
     // A request already on its way when the device is removed is never answered.
-    void a.invoke("inf:app:healthcheck", []).catch(() => {});
+    void a.invoke("gm:app:healthcheck", []).catch(() => {});
     at.pairing.remove(gone.deviceId);
     // A push made right after Remove returns reaches only the device that stays.
     changed(at.events);
-    await b.push((push) => push.channel === "inf:models:changed");
+    await b.push((push) => push.channel === "gm:models:changed");
     expect(await a.closed).toBe(CONNECTION_CLOSE.unpaired);
     expect(a.pushes).toEqual([]);
     expect(at.asked).toEqual([]);
     await expect(connectClient(gone)).rejects.toThrow("refused: 401");
   });
 
-  // INF-7084: a phone's socket loses the `unpaired` close when its own read is still being sent as the close arrives.
+  // A phone's socket loses the `unpaired` close when its own read is still being sent as the close arrives.
   it("tells a removed device that lists removal-notice in a frame, and waits for it to close itself", async () => {
     const at = await home({ removalGraceMs: 60_000 });
     const gone = await at.join("view", "Phone");
@@ -403,7 +402,7 @@ describe("the home's connection", () => {
     await phone.unpaired;
     // A push made after Remove returns reaches only the device that stays.
     changed(at.events);
-    await kept.push((push) => push.channel === "inf:models:changed");
+    await kept.push((push) => push.channel === "gm:models:changed");
     expect(phone.pushes).toEqual([]);
     // Its own close, which the home echoes, ends the connection; the home closed nothing first.
     expect(await phone.close()).toBe(1005);
@@ -509,15 +508,15 @@ describe("the home's connection", () => {
     expect(a.welcome.catchUp).toBe("reload");
 
     changed(at.events);
-    at.events.emit("inf:cards", []);
-    const seen = (push: { channel: string }) => push.channel === "inf:cards";
+    at.events.emit("gm:cards", []);
+    const seen = (push: { channel: string }) => push.channel === "gm:cards";
     const [fromA, fromB] = await Promise.all([a.push(seen), b.push(seen)]);
     expect(fromA).toEqual(fromB);
     expect(a.pushes.map((push) => push.seq)).toEqual([1, 2]);
     expect(b.pushes).toEqual(a.pushes);
   });
 
-  // INF-17629, alpha 257's stalls: a card list of 164 cards runs to 2.4 MB, and the home read all of it
+  // Alpha 257's stalls: a card list of 164 cards runs to 2.4 MB, and the home read all of it
   // again for each window it was sent to and three times more for its length.
   it("encodes and measures a card list once, however many windows it goes to", async () => {
     const at = await home();
@@ -528,16 +527,16 @@ describe("the home's connection", () => {
     ];
     const encoding = vi.spyOn(Buffer, "from");
     const measuring = vi.spyOn(Buffer, "byteLength");
-    at.events.emit("inf:cards", []);
+    at.events.emit("gm:cards", []);
     const reads = (calls: readonly (readonly unknown[])[]) =>
-      calls.filter(([text]) => typeof text === "string" && text.includes('"inf:cards"')).length;
+      calls.filter(([text]) => typeof text === "string" && text.includes('"gm:cards"')).length;
     const encoded = reads(encoding.mock.calls);
     const measured = reads(measuring.mock.calls);
     encoding.mockRestore();
     measuring.mockRestore();
 
     const heard = await Promise.all(windows.map((one) => one.push(() => true)));
-    expect(heard).toEqual(Array(3).fill({ seq: 1, channel: "inf:cards", payload: [] }));
+    expect(heard).toEqual(Array(3).fill({ seq: 1, channel: "gm:cards", payload: [] }));
     expect({ encoded, measured }).toEqual({ encoded: 1, measured: 1 });
   });
 
@@ -551,20 +550,20 @@ describe("the home's connection", () => {
     await first.close();
 
     changed(at.events);
-    at.events.emit("inf:cards", []);
+    at.events.emit("gm:cards", []);
     const back = await connectClient(grant, { cursor, protocolVersion: "12.0.0", viewFloor: 11 });
     expect(back.welcome.catchUp).toBe("replay");
     expect(back.welcome.seq).toBe(cursor.seq + 2);
     expect(back.pushes.map((push) => [push.seq, push.channel])).toEqual([
-      [cursor.seq + 1, "inf:models:changed"],
-      [cursor.seq + 2, "inf:cards"],
+      [cursor.seq + 1, "gm:models:changed"],
+      [cursor.seq + 2, "gm:cards"],
     ]);
     changed(at.events);
     await back.push((push) => push.seq === cursor.seq + 3);
     expect(back.pushes).toHaveLength(3);
   });
 
-  // INF-16773's fix 3, the captain's "the computer marks which events refresh
+  // The person's "the computer marks which events refresh
   // Activity, so phones keep no list of their own": the stamp comes from the
   // computer's own rule, live and on a replay.
   it("stamps the event pushes that change Activity, live and on a replay", async () => {
@@ -576,13 +575,13 @@ describe("the home's connection", () => {
     const cursor = first.cursor();
     const step = {
       type: "personalized",
-      actor: "captain",
+      actor: "person",
       text: "window wash 48% → 76%",
       run: { id: "run-1" },
     } as const;
-    at.events.emit("inf:event", step);
-    at.events.emit("inf:event", { ...step, run: { id: "run-1", withdrawn: true } });
-    at.events.emit("inf:event", { type: "past_card_shown", cardId: "card-1" });
+    at.events.emit("gm:event", step);
+    at.events.emit("gm:event", { ...step, run: { id: "run-1", withdrawn: true } });
+    at.events.emit("gm:event", { type: "past_card_shown", cardId: "card-1" });
     await first.push((push) => push.seq === cursor.seq + 3);
     const stamps = (pushes: { seq: number; changesFeed?: true }[]) =>
       pushes.filter((push) => push.seq > cursor.seq).map((push) => push.changesFeed ?? false);
@@ -594,14 +593,14 @@ describe("the home's connection", () => {
     expect(stamps(back.pushes)).toEqual([true, true, false]);
   });
 
-  // INF-3750's option C, the captain's "Start all four": a returning view is sent only the
+  // The person's "Start all four": a returning view is sent only the
   // newest whole card list, or reads everything again when that weighs less than the replay.
   describe("catching up on what a whole list replaces", () => {
     const card = (id: string, title: string) =>
       cardSchema.parse({
         id,
         title,
-        author: "firstmate",
+        author: "gm",
         priority: 15,
         meta: "GM",
         body: `<p>${title}: the sampler has finished.</p>`,
@@ -617,22 +616,22 @@ describe("the home's connection", () => {
     const review = card("card-review", "Review of the catch-up");
     /** What a view reads first on a reload, as a home with these three cards answers it. */
     const reloads = [
-      "inf:cards:list",
-      "inf:feed:recent",
-      "inf:tasks:board",
-      "inf:conversation:last-turn",
-      "inf:conversation:state",
-      "inf:computers:presence",
+      "gm:cards:list",
+      "gm:feed:recent",
+      "gm:tasks:board",
+      "gm:conversation:last-turn",
+      "gm:conversation:state",
+      "gm:computers:presence",
     ] as const;
     const reloadReads = (async (channel) => {
-      if (channel === "inf:cards:list") return [findings, plan, review];
-      if (channel === "inf:feed:recent")
-        return [{ kind: "info", text: "INF-3750 reported the catch-up findings", at: 2000 }];
-      if (channel === "inf:tasks:board")
+      if (channel === "gm:cards:list") return [findings, plan, review];
+      if (channel === "gm:feed:recent")
+        return [{ kind: "info", text: "HGM-3750 reported the catch-up findings", at: 2000 }];
+      if (channel === "gm:tasks:board")
         return { seq: 7, at: 2000, projects: [], tasks: [], links: [] };
-      if (channel === "inf:conversation:last-turn") return null;
-      if (channel === "inf:conversation:state") return { busy: false };
-      if (channel === "inf:computers:presence") return [];
+      if (channel === "gm:conversation:last-turn") return null;
+      if (channel === "gm:conversation:state") return { busy: false };
+      if (channel === "gm:computers:presence") return [];
       throw new Error(`Unexpected request ${channel}`);
     }) as CoreDispatch;
 
@@ -646,25 +645,20 @@ describe("the home's connection", () => {
       const cursor = first.cursor();
       await first.close();
 
-      at.events.emit("inf:cards", [findings]);
-      at.events.emit("inf:cards", [findings, plan]);
+      at.events.emit("gm:cards", [findings]);
+      at.events.emit("gm:cards", [findings, plan]);
       changed(at.events);
-      at.events.emit("inf:cards", [findings, plan, review]);
+      at.events.emit("gm:cards", [findings, plan, review]);
       const back = await connectClient(grant, { cursor });
       expect(back.welcome.catchUp).toBe("replay");
       expect(back.pushes.map((push) => [push.seq - cursor.seq, push.channel])).toEqual([
         [1, REPLACED_PUSH_CHANNEL],
         [2, REPLACED_PUSH_CHANNEL],
-        [3, "inf:models:changed"],
-        [4, "inf:cards"],
+        [3, "gm:models:changed"],
+        [4, "gm:cards"],
       ]);
       expect(back.pushes.at(-1)?.payload).toEqual([findings, plan, review]);
-      // A device on the old spelling hears the empty push in its own.
-      const old = await connectClient(grant, { cursor, spellings: null });
-      expect(old.pushes[0]?.channel).not.toBe(REPLACED_PUSH_CHANNEL);
-      expect(ownChannel(old.pushes[0]?.channel ?? "")).toBe(REPLACED_PUSH_CHANNEL);
       await back.close();
-      await old.close();
     });
 
     it("reads everything again when the replay would weigh more than a reload", async () => {
@@ -678,13 +672,12 @@ describe("the home's connection", () => {
       await first.close();
 
       // A short gap, one reply line, is lighter than a reload. Streamed pieces of a reply take no number at all
-      // (docs/connection.md, "Live pushes"), so the missed pushes here are the first mate's reply lines.
-      const reply = (text: string) =>
-        at.events.emit("inf:event", { type: "firstmate_reply", text });
+      // (docs/connection.md, "Live pushes"), so the missed pushes here are the GM's reply lines.
+      const reply = (text: string) => at.events.emit("gm:event", { type: "gm_reply", text });
       reply("The board is most of the wait.");
       const short = await connectClient(grant, { cursor });
       expect(short.welcome.catchUp).toBe("replay");
-      expect(short.pushes.map((push) => push.channel)).toEqual(["inf:event"]);
+      expect(short.pushes.map((push) => push.channel)).toEqual(["gm:event"]);
       await short.close();
 
       // Many reply lines outweigh reading the three cards, Activity and the board again.
@@ -697,13 +690,13 @@ describe("the home's connection", () => {
     });
   });
 
-  // INF-2022: the previous desktop card decoder is strict, so capability projection applies to
+  // The previous desktop card decoder is strict, so capability projection applies to
   // list, live pushes and replay; the phone's extensible reader can receive the optional fields.
   it("keeps old desktop card decoding and actions compatible across lists, pushes and reconnect replay", async () => {
     const card = cardSchema.parse({
       id: "card-findings",
       title: "Latency findings",
-      author: "firstmate",
+      author: "gm",
       priority: 15,
       meta: "GM",
       body: "<p>The sampler has finished.</p>",
@@ -718,8 +711,8 @@ describe("the home's connection", () => {
     });
     const at = await home({
       dispatch: (async (channel) => {
-        if (channel === "inf:cards:list") return [card];
-        if (channel === "inf:cards:minimize") return { ok: true };
+        if (channel === "gm:cards:list") return [card];
+        if (channel === "gm:cards:minimize") return { ok: true };
         throw new Error("Unexpected request");
       }) as CoreDispatch,
     });
@@ -736,27 +729,27 @@ describe("the home's connection", () => {
     const phone = await connectClient(grant, { system: { system: "ios" } });
     const legacyDecoder = cardSchema.omit({ currentUpdateId: true, currentUpdateSeen: true });
     expect(old.welcome.access).toBe("read");
-    const listed = await old.invoke("inf:cards:list", []);
+    const listed = await old.invoke("gm:cards:list", []);
     expect(legacyDecoder.parse(listed[0])).toMatchObject({ id: card.id, seen: true });
     expect(listed[0]?.currentUpdateId).toBeUndefined();
-    expect((await newer.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await newer.invoke("gm:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect((await current.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await current.invoke("gm:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect((await phone.invoke("inf:cards:list", []))[0]?.currentUpdateId).toBe(
+    expect((await phone.invoke("gm:cards:list", []))[0]?.currentUpdateId).toBe(
       card.currentUpdateId,
     );
-    expect(await current.invoke("inf:cards:minimize", [card.id, true])).toEqual({ ok: true });
-    expect(await phone.invoke("inf:cards:minimize", [card.id, false])).toEqual({ ok: true });
-    at.events.emit("inf:cards", [card]);
-    const oldPush = await old.push((push) => push.channel === "inf:cards");
+    expect(await current.invoke("gm:cards:minimize", [card.id, true])).toEqual({ ok: true });
+    expect(await phone.invoke("gm:cards:minimize", [card.id, false])).toEqual({ ok: true });
+    at.events.emit("gm:cards", [card]);
+    const oldPush = await old.push((push) => push.channel === "gm:cards");
     expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-    expect((await newer.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    expect((await newer.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
     const cursor = old.cursor();
     await old.close();
-    at.events.emit("inf:cards", [{ ...card, currentUpdateSeen: true }]);
+    at.events.emit("gm:cards", [{ ...card, currentUpdateSeen: true }]);
     const back = await connectClient(grant, { cursor, protocolVersion: "12.0.0", viewFloor: 11 });
     expect(back.welcome.catchUp).toBe("replay");
     const replay = await back.push((push) => push.seq > cursor.seq);
@@ -768,10 +761,10 @@ describe("the home's connection", () => {
     await phone.close();
   });
 
-  // INF-3071's ended cards: a major-14 desktop from before them decodes a
+  // An earlier task's ended cards: a major-14 desktop from before them decodes a
   // card strictly, so it gets an ended card without `ended`, as the note
   // whose one Close closes it; a desktop listing the change and the phone read it.
-  // INF-3206: the Secrets major absorbs the name; its desktops read ended cards without it.
+  // The Secrets major absorbs the name; its desktops read ended cards without it.
   it.each([
     { protocolVersion: PROTOCOL_VERSION, changes: [] },
     { protocolVersion: "14.0.0", changes: ["ended-cards"] },
@@ -780,11 +773,11 @@ describe("the home's connection", () => {
     async (peer) => {
       const card = cardSchema.parse({
         id: "card-program-starts-plan",
-        taskId: "inf3020",
+        taskId: "hgm3020",
         title: "Plan: how a program starts its helpers",
-        author: "crewmate",
+        author: "helper",
         priority: 15,
-        meta: "Crewmate",
+        meta: "Helper",
         body: "<p>I recommend a program start each helper through the GM.</p>",
         actions: [],
         status: "ready",
@@ -795,15 +788,15 @@ describe("the home's connection", () => {
         noteDone: endedCloseOf(),
         corner: endedCornerOf(),
         ended: {
-          by: "crewmate",
+          by: "helper",
           reason: "Your words went to the GM, who starts planning helpers.",
           at: 2000,
-          ...endedLineOf("crewmate", "Your words went to the GM, who starts planning helpers."),
+          ...endedLineOf("helper", "Your words went to the GM, who starts planning helpers."),
         },
       });
       const at = await home({
         dispatch: (async (channel) => {
-          if (channel === "inf:cards:list") return [card];
+          if (channel === "gm:cards:list") return [card];
           throw new Error("Unexpected request");
         }) as CoreDispatch,
       });
@@ -812,21 +805,21 @@ describe("the home's connection", () => {
       const current = await connectClient(grant, peer);
       const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
       const legacyDecoder = cardSchema.omit({ ended: true });
-      const listed = await old.invoke("inf:cards:list", []);
+      const listed = await old.invoke("gm:cards:list", []);
       expect(legacyDecoder.parse(listed[0])).toMatchObject({
         id: card.id,
         noteDone: endedCloseOf(),
       });
-      expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-      expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-      at.events.emit("inf:cards", [card]);
-      const oldPush = await old.push((push) => push.channel === "inf:cards");
+      expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+      expect((await phone.invoke("gm:cards:list", []))[0]).toEqual(card);
+      at.events.emit("gm:cards", [card]);
+      const oldPush = await old.push((push) => push.channel === "gm:cards");
       expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-      expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-      expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+      expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
+      expect((await phone.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
       const cursor = old.cursor();
       await old.close();
-      at.events.emit("inf:cards", [{ ...card, seen: true }]);
+      at.events.emit("gm:cards", [{ ...card, seen: true }]);
       const back = await connectClient(grant, { cursor, protocolVersion: "14.0.0", changes: [] });
       expect(back.welcome.catchUp).toBe("replay");
       const replay = await back.push((push) => push.seq > cursor.seq);
@@ -837,36 +830,36 @@ describe("the home's connection", () => {
     },
   );
 
-  // INF-3757's files for the captain: a desktop from before them decodes a
+  // An earlier task's files for the person: a desktop from before them decodes a
   // card strictly, so its copy leaves out `files`; a desktop listing the
   // change saves them, and the phone, which ignores a field it does not
   // know, gets them as they are. The card carries only the reference.
   it("keeps an older desktop's card decoding while a desktop listing card files reads them", async () => {
     const card = cardSchema.parse({
-      id: "card-inf3753-letter",
-      taskId: "inf3753",
+      id: "card-hgm3753-letter",
+      taskId: "hgm3753",
       title: "The letter is ready",
-      author: "crewmate",
+      author: "helper",
       priority: 30,
-      meta: "Crewmate",
+      meta: "Helper",
       body: "<p>The letter to the landlord is ready to send.</p>",
       actions: [],
       status: "ready",
       createdAt: 1000,
       files: [
         {
-          id: `inf3753-${"a".repeat(32)}`,
+          id: `hgm3753-${"a".repeat(32)}`,
           name: "letter to the landlord.docx",
           bytes: 18_432,
           sha256: "a".repeat(64),
-          path: `/work/tasks/inf3753/cards/inf3753-${"a".repeat(32)}.file`,
+          path: `/work/tasks/hgm3753/cards/hgm3753-${"a".repeat(32)}.file`,
           computer: "device-mac-mini",
         },
       ],
     });
     const at = await home({
       dispatch: (async (channel) => {
-        if (channel === "inf:cards:list") return [card];
+        if (channel === "gm:cards:list") return [card];
         throw new Error("Unexpected request");
       }) as CoreDispatch,
     });
@@ -880,24 +873,24 @@ describe("the home's connection", () => {
     const current = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
     const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
     const legacyDecoder = cardSchema.omit({ files: true }).strict();
-    expect(legacyDecoder.parse((await old.invoke("inf:cards:list", []))[0])).toMatchObject({
+    expect(legacyDecoder.parse((await old.invoke("gm:cards:list", []))[0])).toMatchObject({
       id: card.id,
     });
-    expect((await named.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-    at.events.emit("inf:cards", [card]);
-    const oldPush = await old.push((push) => push.channel === "inf:cards");
+    expect((await named.invoke("gm:cards:list", []))[0]).toEqual(card);
+    expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+    expect((await phone.invoke("gm:cards:list", []))[0]).toEqual(card);
+    at.events.emit("gm:cards", [card]);
+    const oldPush = await old.push((push) => push.channel === "gm:cards");
     expect(legacyDecoder.parse((oldPush.payload as unknown[])[0])).toMatchObject({ id: card.id });
-    expect((await named.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-    expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+    expect((await named.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
+    expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
     await old.close();
     await named.close();
     await current.close();
     await phone.close();
   });
 
-  // INF-2225, INF-2214's approved shared cards: a desktop from before shared
+  // An earlier task's approved shared cards: a desktop from before shared
   // cards decodes thread lines strictly, so its copy leaves out who
   // contributed a line, what it answers and whether it is a clarification;
   // a current desktop and the phone read them.
@@ -906,7 +899,7 @@ describe("the home's connection", () => {
   it.each([false, true])(
     "keeps an older desktop's thread decoding while supported views read who wrote each line (historical home: %s)",
     async (historical) => {
-      // INF-2555: every answer or push a view reads that carries card lines,
+      // Every answer or push a view reads that carries card lines,
       // read from the published contract, so a channel added later that
       // carries them fails here until an older desktop gets them translated.
       const contract = publishedContract();
@@ -922,21 +915,21 @@ describe("the home's connection", () => {
         .filter(([, declared]) => carriesLines(declared.payload))
         .map(([channel]) => channel);
 
-      const contributor = { actor: "crewmate", taskId: "dop208", label: "the helper on DOP-208" };
+      const contributor = { actor: "helper", taskId: "dop208", label: "the helper on DOP-208" };
       const thread = cardThreadSchema.parse({
-        cardId: "card-fm-required-action-op1",
+        cardId: "card-gm-required-action-op1",
         messages: [
           {
             id: 1,
-            cardId: "card-fm-required-action-op1",
-            who: "captain",
+            cardId: "card-gm-required-action-op1",
+            who: "person",
             text: "Where is it?",
             at: 1,
           },
           {
             id: 2,
-            cardId: "card-fm-required-action-op1",
-            who: "crewmate",
+            cardId: "card-gm-required-action-op1",
+            who: "helper",
             text: "It is at C:\\FleetCheckSetup\\shell-pc-job-host-remove.cmd.",
             at: 2,
             contributor,
@@ -945,27 +938,27 @@ describe("the home's connection", () => {
         ],
       });
       const past = pastCardSchema.parse({
-        id: "card-fm-old",
-        author: "firstmate",
+        id: "card-gm-old",
+        author: "gm",
         title: "Remove the job host",
         meta: "GM",
         body: "<p>Done.</p>",
         actions: [],
         ending: { how: "dismissed", at: 3 },
         answers: [],
-        messages: [{ ...thread.messages[1], id: 3, cardId: "card-fm-old", clarification: true }],
+        messages: [{ ...thread.messages[1], id: 3, cardId: "card-gm-old", clarification: true }],
       });
       // What each channel answers, with the arguments a view sends it: a
       // reply answers the card's thread, and showing a closed card its past.
       const answers: Record<string, { args: unknown[]; value: unknown }> = {
-        "inf:cards:past": { args: [past.id], value: past },
-        "inf:cards:reply": { args: [thread.cardId, "Thanks."], value: thread },
-        "inf:cards:show": { args: [past.id], value: past },
-        "inf:cards:show-past": { args: [past.id], value: past },
-        "inf:cards:thread": { args: [thread.cardId], value: thread },
+        "gm:cards:past": { args: [past.id], value: past },
+        "gm:cards:reply": { args: [thread.cardId, "Thanks."], value: thread },
+        "gm:cards:show": { args: [past.id], value: past },
+        "gm:cards:show-past": { args: [past.id], value: past },
+        "gm:cards:thread": { args: [thread.cardId], value: thread },
       };
       expect(asked).toEqual(Object.keys(answers).sort());
-      expect(heard).toEqual(["inf:cards:thread"]);
+      expect(heard).toEqual(["gm:cards:thread"]);
 
       const prior = `${Number(SHARED_CARDS_SINCE.split(".")[0]) - 1}.0.0`;
       const at = await home({
@@ -1014,7 +1007,7 @@ describe("the home's connection", () => {
         expect(await named.invoke(channel, args), channel).toEqual(value);
       }
       for (const channel of heard) {
-        at.events.emit(channel as "inf:cards:thread", thread);
+        at.events.emit(channel as "gm:cards:thread", thread);
         const pushed = await old.push((push) => push.channel === channel);
         expect(linesOf(pushed.payload).map((line) => legacyLine.parse(line).id)).toEqual([1, 2]);
         expect((await newer.push((push) => push.channel === channel)).payload).toEqual(thread);
@@ -1034,10 +1027,10 @@ describe("the home's connection", () => {
         {
           id: 1,
           cardId: "card-required-action",
-          who: "crewmate",
+          who: "helper",
           text: "The remover is in the setup folder.",
           at: 1,
-          contributor: { actor: "crewmate", taskId: "remover", label: "the helper" },
+          contributor: { actor: "helper", taskId: "remover", label: "the helper" },
           answersMessage: 1,
         },
       ],
@@ -1045,9 +1038,9 @@ describe("the home's connection", () => {
     const at = await home({ dispatch: (async () => thread) as CoreDispatch });
     const grant = await at.join();
     const current = await connectClient(grant, { changes: [] });
-    expect(await current.invoke("inf:cards:thread", [thread.cardId])).toEqual(thread);
-    at.events.emit("inf:cards:thread", thread);
-    expect((await current.push((push) => push.channel === "inf:cards:thread")).payload).toEqual(
+    expect(await current.invoke("gm:cards:thread", [thread.cardId])).toEqual(thread);
+    at.events.emit("gm:cards:thread", thread);
+    expect((await current.push((push) => push.channel === "gm:cards:thread")).payload).toEqual(
       thread,
     );
     await current.close();
@@ -1085,35 +1078,35 @@ describe("the home's connection", () => {
     const heard: WorkDeviceContact[] = [];
     at.connection.onWorkDevice((contact) => heard.push(contact));
     // Not connected: refused at once, nothing queued.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "gm:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
 
     const answering = await connectClient(grant, {
       answer: (channel) => {
-        if (channel === "inf:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
+        if (channel === "gm:session:roster") return { tasksDir: "/w/tasks", tasks: [] };
         throw new Error(`${channel} is not a request this computer answers.`);
       },
     });
     await expect.poll(() => heard).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
-    expect(await at.connection.ask(grant.deviceId, "inf:session:roster", [])).toEqual({
+    expect(await at.connection.ask(grant.deviceId, "gm:session:roster", [])).toEqual({
       tasksDir: "/w/tasks",
       tasks: [],
     });
     // The device's refusal is the answer.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:launch", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "gm:session:launch", [])).rejects.toThrow(
       "not a request this computer answers",
     );
     expect(answering.asked.map((ask) => ask.channel)).toEqual([
-      "inf:session:roster",
-      "inf:session:launch",
+      "gm:session:roster",
+      "gm:session:launch",
     ]);
     await answering.close();
     await expect.poll(() => heard.at(-1)).toEqual({ deviceId: grant.deviceId, contact: "gone" });
 
     // One that goes before it answers: refused, and never asked again here.
     const silent = await connectClient(grant);
-    const waiting = at.connection.ask(grant.deviceId, "inf:session:roster", []);
+    const waiting = at.connection.ask(grant.deviceId, "gm:session:roster", []);
     // Observe rejection when the ask is created, before either socket can close.
     // Keep the original promise rejected for the refusal assertion below.
     void waiting.catch(() => {});
@@ -1124,18 +1117,18 @@ describe("the home's connection", () => {
     // Handling it must not depend on which end observes the socket close first.
     await new Promise<void>((resolve) => setImmediate(resolve));
     await expect(waiting).rejects.toThrow(DeviceOutOfReachError);
-    expect(silent.asked).toEqual([{ channel: "inf:session:roster", args: [] }]);
+    expect(silent.asked).toEqual([{ channel: "gm:session:roster", args: [] }]);
 
     // A view is never asked anything.
     const viewGrant = await at.join("view");
     const view = await connectClient(viewGrant);
-    await expect(at.connection.ask(viewGrant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(viewGrant.deviceId, "gm:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
     expect(view.asked).toEqual([]);
   });
 
-  it("hears a Mac that controls this Firstmate connect, and go only once its last connection goes", async () => {
+  it("hears a Mac that controls this GM connect, and go only once its last connection goes", async () => {
     const at = await home();
     const air = await at.join("view", "MacBook Air");
     const heard: ViewDeviceContact[] = [];
@@ -1154,7 +1147,7 @@ describe("the home's connection", () => {
     await first.close();
     await second.close();
     await expect.poll(() => heard.at(-1)?.contact).toBe("gone");
-    // The first one's going is told as still in reach: its version no longer counts (INF-17219).
+    // The first one's going is told as still in reach: its version no longer counts.
     expect(heard.map((contact) => contact.contact)).toEqual([
       "in-reach",
       "in-reach",
@@ -1177,7 +1170,7 @@ describe("the home's connection", () => {
     const grant = await at.join();
 
     const early = await connectClient(grant, { hello: false });
-    early.sendRaw(JSON.stringify({ t: "invoke", id: 1, channel: "inf:app:healthcheck", args: [] }));
+    early.sendRaw(JSON.stringify({ t: "invoke", id: 1, channel: "gm:app:healthcheck", args: [] }));
     expect(await early.closed).toBe(CONNECTION_CLOSE.protocol);
 
     const garbled = await connectClient(grant);
@@ -1223,7 +1216,7 @@ describe("the home's connection", () => {
     at.link();
     await at.connection.settled();
     expect(at.connection.listening()).toEqual([`127.0.0.1:${at.port}`]);
-    expect(await a.invoke("inf:app:healthcheck", [])).toMatchObject({
+    expect(await a.invoke("gm:app:healthcheck", [])).toMatchObject({
       protocolVersion: PROTOCOL_VERSION,
     });
   });

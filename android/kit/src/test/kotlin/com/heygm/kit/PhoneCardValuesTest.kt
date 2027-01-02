@@ -15,11 +15,11 @@ class PhoneCardValuesTest {
     @Before fun words() = EnglishWords.use()
 
     /**
-     * INF-14374's approved plan, its phone part, as the iPhone's `namesTheComputerInTheCardsItWroteItself`: a computer from
+     * An approved plan, its phone part, as the iPhone's `namesTheComputerInTheCardsItWroteItself`: a computer from
      * before it named itself on the phone sends the cards it wrote itself saying this computer, and the phone names that
      * computer there, as the Mac's window on another computer does (src/main/view/namedHere.test.ts). The cards are that
-     * test's (tests/helpers/firstMatesOwnWords.ts): the device update card with its second paragraph marked new, and the
-     * first mate's pause card.
+     * test's (tests/helpers/gmsOwnWords.ts): the device update card with its second paragraph marked new, and the
+     * GM's pause card.
      */
     @Test fun namesTheComputerInTheCardsItWroteItself() {
         val body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's HeyGM to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
@@ -36,12 +36,12 @@ class PhoneCardValuesTest {
         assertEquals(233.0, update.value["changes"]["marks"].list.single().numeric)
         assertTrue(update.body.substring(233).startsWith("<p>Update it sends R&amp;D Mac mini"))
         val pause = PhoneCard.read(
-            sent("card-fm-no-headroom", "host", "Your first mate cannot run on this computer right now", "<p>Claude Code stopped answering.</p>"),
+            sent("card-gm-no-headroom", "host", "Your GM cannot run on this computer right now", "<p>Claude Code stopped answering.</p>"),
             "R&D Mac mini",
         )
-        assertEquals("Your first mate cannot run on R&D Mac mini right now", pause.title)
-        // A crewmate's words stay as written, and a card read with no computer's name stays as sent.
-        val soundings = sent("card-soundings", "crewmate", "Soundings", "<p>Checked the soundings on this computer.</p>")
+        assertEquals("Your GM cannot run on R&D Mac mini right now", pause.title)
+        // A helper's words stay as written, and a card read with no computer's name stays as sent.
+        val soundings = sent("card-soundings", "helper", "Soundings", "<p>Checked the soundings on this computer.</p>")
         assertSame(soundings, PhoneCard.read(soundings, "R&D Mac mini").value)
         assertEquals(body, PhoneCard.read(sent("card-device-update-old-studio", "host", "Update HeyGM on Mac Studio", body)).body)
     }
@@ -54,7 +54,7 @@ class PhoneCardValuesTest {
 
     private fun card(mark: String, ending: JsonElement? = null) = PhoneCard.read(PhoneJson.obj(
         "id" to JsonPrimitive("card-project-change-project-move-p1"), "title" to JsonPrimitive("Move shop-kit to shop-web?"),
-        "author" to JsonPrimitive("firstmate"),
+        "author" to JsonPrimitive("gm"),
         "body" to JsonPrimitive("<template ${PhoneContract.cardWordsMark}=\"$mark\"></template><p>shop-kit moves.</p>"),
         "actions" to JsonArray(listOf(
             PhoneJson.obj("id" to JsonPrimitive("apply"), "label" to JsonPrimitive("Apply")),
@@ -64,7 +64,7 @@ class PhoneCardValuesTest {
     ))
 
     /**
-     * INF-11882, as the iPhone's INF-5005 review: a card the Mac saved with the facts its title and buttons were worded
+     * As the iPhone's an earlier task review: a card the Mac saved with the facts its title and buttons were worded
      * from (`cardWordsMark`) reads them in the app's words, as the Mac's `wordedCardText`. The words shown can only come
      * from the fact, since the saved English differs; a label with no fact, and a mark the phone cannot read, keep the
      * words as saved.
@@ -84,27 +84,27 @@ class PhoneCardValuesTest {
         assertEquals(listOf("Apply", "Keep it"), unreadable.actions.map(unreadable::label))
     }
 
-    /** The iPhone's INF-499 #2: a choice the card's own page made names the card's author, and the saved ending keeps "frame". */
+    /** The iPhone's an earlier task #2: a choice the card's own page made names the card's author, and the saved ending keeps "frame". */
     @Test fun aFrameChoiceNamesItsAuthorWithoutRewritingTheEnding() {
         val card = PhoneCard.read(PhoneJson.obj(
-            "id" to JsonPrimitive("card-fm-phone-conversation"), "title" to JsonPrimitive("Read the harbour chart"),
-            "author" to JsonPrimitive("firstmate"), "body" to JsonPrimitive("<p>The survey is ready for your reply.</p>"),
+            "id" to JsonPrimitive("card-gm-phone-conversation"), "title" to JsonPrimitive("Read the harbour chart"),
+            "author" to JsonPrimitive("gm"), "body" to JsonPrimitive("<p>The survey is ready for your reply.</p>"),
             "actions" to JsonArray(emptyList()), "ending" to PhoneJson.obj(
                 "how" to JsonPrimitive("chose"), "actionId" to JsonPrimitive("body"), "label" to JsonPrimitive("Keep this chart"),
                 "by" to JsonPrimitive("frame"),
             ),
         ))
-        assertEquals("firstmate", card.endingForWords["by"].text)
+        assertEquals("gm", card.endingForWords["by"].text)
         assertEquals("frame", card.value["ending"]["by"].text)
     }
 
     /**
-     * INF-15161, as the iPhone's: a decision its crewmate or its first mate marked settled by the captain's reply reads
+     * As the iPhone's: a decision its helper or its GM marked settled by the person's reply reads
      * "Settled by your reply", as the Mac's pastEndingWords says it, never as its author's choice. The ending is as
      * `CardThreads.settle` saves it: a choice under the settled action, credited to the author, with the settled words as
      * its label.
      */
-    @Test fun aCardSettledByTheCaptainsReplyReadsAsSettled() {
+    @Test fun aCardSettledByThePersonsReplyReadsAsSettled() {
         fun settled(author: String) = PhoneCard.read(PhoneJson.obj(
             "id" to JsonPrimitive("card-meter-units"), "title" to JsonPrimitive("Should the meter read kWh or MWh?"),
             "author" to JsonPrimitive(author), "body" to JsonPrimitive("<p>The meter page reads kWh.</p>"),
@@ -113,8 +113,8 @@ class PhoneCardValuesTest {
                 "label" to JsonPrimitive("Settled by your reply"), "by" to JsonPrimitive(author),
             ),
         )).endingWords
-        assertEquals("Settled by your reply", settled("crewmate"))
-        assertEquals("Settled by your reply", settled("firstmate"))
+        assertEquals("Settled by your reply", settled("helper"))
+        assertEquals("Settled by your reply", settled("gm"))
     }
 
     /** A card list as the computer pushes it, each card under its id with a title and one button its body has the fact of. */
@@ -122,16 +122,16 @@ class PhoneCardValuesTest {
         val mark = escaped("""[{"text":"Apply","said":{"m":"projectsMoveApply"}}]""")
         val cards = titles.map { (id, title) ->
             PhoneJson.obj(
-                "id" to JsonPrimitive(id), "title" to JsonPrimitive(title), "author" to JsonPrimitive("firstmate"),
+                "id" to JsonPrimitive(id), "title" to JsonPrimitive(title), "author" to JsonPrimitive("gm"),
                 "body" to JsonPrimitive("<template ${PhoneContract.cardWordsMark}=\"$mark\"></template>" + "<p>shop-kit moves.</p>".repeat(400)),
                 "actions" to JsonArray(listOf(PhoneJson.obj("id" to JsonPrimitive("apply"), "label" to JsonPrimitive("Apply")))),
             )
         }
-        return PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("push"), "seq" to JsonPrimitive(4), "channel" to JsonPrimitive("inf:cards"), "payload" to JsonArray(cards)))
+        return PhoneJson.write(PhoneJson.obj("t" to JsonPrimitive("push"), "seq" to JsonPrimitive(4), "channel" to JsonPrimitive("gm:cards"), "payload" to JsonArray(cards)))
     }
 
     /**
-     * INF-17652's approved plan, as the iPhone's `aPushedCardsWordsAreWorkedOutOnceAndOffTheMainThread`: "work out card
+     * An approved plan, as the iPhone's `aPushedCardsWordsAreWorkedOutOnceAndOffTheMainThread`: "work out card
      * titles, buttons and endings once per card value and language". Finding them searches the card's whole body, so the
      * frame's own decoding, off the UI thread, does it, and a page only reads them back.
      */

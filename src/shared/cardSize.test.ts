@@ -8,9 +8,9 @@ import { servedNumber } from "./i18n/format";
 import { cardFrameMountRequestSchema, FRAME_TEMPLATE_MAX_BYTES } from "./plugins/frameDocument";
 
 /**
- * INF-3887 (captain: "prevent cards from being too large in the first
+ * An earlier task (person: "prevent cards from being too large in the first
  * place"): the size check refuses exactly the cards the window would refuse,
- * so no card reaches the captain that cannot open, and none is refused that
+ * so no card reaches the person that cannot open, and none is refused that
  * would. The window is the card frame's mount schema; the body is real prose,
  * this project's card-authoring guide, under a scripted figure that sends the
  * card down the mounted path.
@@ -62,7 +62,7 @@ const windowOpens = (body: string) =>
     },
   }).success;
 
-describe("the card size check (INF-3887)", () => {
+describe("the card size check", () => {
   it("opens a card at the window's limit and refuses one character more, as the window does", () => {
     const atLimit = cardOf(FRAME_TEMPLATE_MAX_BYTES);
     expect(cardWindowLength(atLimit)).toBe(FRAME_TEMPLATE_MAX_BYTES);

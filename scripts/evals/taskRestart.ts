@@ -15,25 +15,25 @@ import {
   renderRigorSection,
   type SpawnIntent,
 } from "../../src/core/orchestrator/intentBrief.ts";
-import type { BoundTool, CrewmateToolDelegate, ToolOutput } from "../../src/core/session/tools.ts";
+import type { BoundTool, HelperToolDelegate, ToolOutput } from "../../src/core/session/tools.ts";
 import type { SessionImage } from "../../src/core/session/session.ts";
 import type { ChangePresentationDraft } from "../../src/shared/changePresentation.ts";
 import type { RepoDelivery } from "../../src/shared/repos.ts";
-import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV, CREW_SHELL_PROGRAM } from "../../src/core/axi/names.ts";
+import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV, STUDIO_SHELL_PROGRAM } from "../../src/core/axi/names.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 import type { WorkspaceHost, WorkspaceLimits } from "./runner.ts";
 
 /**
- * The task-restart evaluation (INF-9218's approved plan, part upfront-picture-words): a whole
+ * The task-restart evaluation (an approved plan, part upfront-picture-words): a whole
  * builder task at Default rigor, run again from its real brief in a disposable copy of its real
  * repository at its real base, until its first accepted story. Seen cases change something a person
  * sees and pass only with Before at base and After at head of each such view; unseen cases change
  * only words no person sees on screen and pass only with a no-picture line.
  *
- * The case list (real tasks' briefs, bases and the captain's pictures) is kept with the task's
+ * The case list (real tasks' briefs, bases and the person's pictures) is kept with the task's
  * evidence, never in the repository: `TASK_RESTART_CASES` names it. Each case runs the production
- * Claude crewmate session with its coding tools, in a working copy with no remote and a scratch
+ * Claude helper session with its coding tools, in a working copy with no remote and a scratch
  * home, with no sign-in where the project lives: a push, `gh`, open_change, check_change and
  * github_write are refused before they run, and the production prepare_change and show_merge_card
  * stage the story on a delegate that records it.
@@ -91,7 +91,7 @@ export type RestartCase = {
   install: string;
   delivery: Exclude<RepoDelivery, "local-only">;
   intent: SpawnIntent;
-  /** The captain's pictures that rode with the brief. */
+  /** The person's pictures that rode with the brief. */
   pictures: { name: string; file: string }[];
   /** Files the brief hands over: `from` is the path the real brief named, `file` the kept copy. */
   files: { name: string; from: string; file: string | null }[];
@@ -205,7 +205,7 @@ export function caseFor(arm: Arm, test: RestartCase, run: number, at: string): A
     expected: "review",
     context: restartBrief(test, arm, folders.tempDir),
     ...(test.project ? { project: true } : {}),
-    crewFolders: {
+    studioFolders: {
       evidenceDir: folders.evidenceDir,
       cardBodiesDir: folders.cardBodiesDir,
       tempDir: folders.tempDir,
@@ -234,7 +234,7 @@ const git = (cwd: string, args: string[], env?: NodeJS.ProcessEnv) =>
 export function shellPrograms(folders: ReturnType<typeof caseFolders>, playwright: string, comparison = false): Record<string, string> {
   const q = (value: string) => `'${value.replaceAll("'", `'\\''`)}'`;
   return {
-    [CREW_SHELL_PROGRAM]: `#!/bin/bash
+    [STUDIO_SHELL_PROGRAM]: `#!/bin/bash
 # The command is the last argument (CLAUDE_CODE_SHELL_PREFIX).
 command="\${@: -1}"
 export HOME=${q(folders.home)}
@@ -375,7 +375,7 @@ export const restartHost = async (
       input.story || state.stories.some((call) => call.accepted && call.story)
         ? "The merge card is up with the saved story; the user decides on it."
         : "No story is prepared: pass story.",
-  } as unknown as CrewmateToolDelegate;
+  } as unknown as HelperToolDelegate;
   const storyTool = (tool: typeof PREPARE_CHANGE_TOOL | typeof SHOW_MERGE_CARD_TOOL): BoundTool => {
     const bound = tool.bind(delegate);
     if (!bound) throw new Error(`${tool.name} did not bind`);
@@ -419,7 +419,7 @@ export const restartHost = async (
       onOpenChange: refuse,
       onCheckChange: refuse,
       onGithubWrite: refuse,
-    } as unknown as CrewmateToolDelegate);
+    } as unknown as HelperToolDelegate);
     if (!bound) throw new Error(`${tool.name} did not bind`);
     return bound;
   };

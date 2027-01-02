@@ -85,7 +85,7 @@ export function XSetup({
 
   const appFields = (
     <>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-id`}>{m.integrationsXSetupClientId()}</label>
         <Input
           mono
@@ -99,7 +99,7 @@ export function XSetup({
           onChange={(event) => setClientId(event.target.value)}
         />
       </div>
-      <div className="fm-forges-field">
+      <div className="gm-forges-field">
         <label htmlFor={`${ids}-secret`}>{m.integrationsXSetupClientSecret()}</label>
         <Input
           mono
@@ -124,7 +124,7 @@ export function XSetup({
   );
 
   const nameField = (
-    <div className="fm-forges-field">
+    <div className="gm-forges-field">
       <label htmlFor={`${ids}-name`}>{m.integrationsSlackSetupName()}</label>
       <Input
         id={`${ids}-name`}
@@ -148,19 +148,19 @@ export function XSetup({
   );
 
   return (
-    <div className="fm-connect-aside fm-forges-aside">
+    <div className="gm-connect-aside gm-forges-aside">
       <form
         ref={box}
         tabIndex={-1}
-        className="fm-integrations-notice"
+        className="gm-integrations-notice"
         data-integration-x-setup=""
         aria-labelledby={`${ids}-title`}
         onSubmit={(event) => void connect(event)}
       >
-        <div id={`${ids}-title`} className="fm-integrations-notice-title">
+        <div id={`${ids}-title`} className="gm-integrations-notice-title">
           {m.integrationsXSetupTitle()}
         </div>
-        <p className="fm-integrations-notice-lead">{m.integrationsXSetupLead()}</p>
+        <p className="gm-integrations-notice-lead">{m.integrationsXSetupLead()}</p>
         {kept.length > 0 && (
           <fieldset
             data-integration-x-kept=""
@@ -205,12 +205,12 @@ export function XSetup({
           </fieldset>
         )}
         {reusing && nameField}
-        <ol className="fm-integrations-setup-steps">
+        <ol className="gm-integrations-setup-steps">
           {!reusing && (
             <>
               <li>
                 <p>{m.integrationsXSetupStepPage()}</p>
-                <div className="fm-forges-aside-actions">
+                <div className="gm-forges-aside-actions">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -224,7 +224,7 @@ export function XSetup({
               <li>
                 <p>{m.integrationsXSetupStepApp()}</p>
                 <div>
-                  <code className="inf-mono" data-integration-x-return="">
+                  <code className="gm-mono" data-integration-x-return="">
                     {address}
                   </code>
                   <Button
@@ -253,18 +253,18 @@ export function XSetup({
             <p>{m.integrationsXSetupStepConnect()}</p>
           </li>
         </ol>
-        <span role="alert" data-integration-x-problem="" className="fm-integrations-setup-problem">
+        <span role="alert" data-integration-x-problem="" className="gm-integrations-setup-problem">
           {problem}
         </span>
-        <p className="fm-integrations-notice-closing">{m.integrationsXSetupStays()}</p>
-        <p className="fm-integrations-notice-closing" data-integration-x-rules="">
+        <p className="gm-integrations-notice-closing">{m.integrationsXSetupStays()}</p>
+        <p className="gm-integrations-notice-closing" data-integration-x-rules="">
           {m.integrationsXSetupRules()}
         </p>
-        <p className="fm-integrations-notice-closing" data-integration-x-training="">
+        <p className="gm-integrations-notice-closing" data-integration-x-training="">
           {m.integrationsXSetupTraining()}
         </p>
         {waiting || (
-          <div className="fm-forges-aside-actions">
+          <div className="gm-forges-aside-actions">
             <Button
               type="submit"
               variant="primary"

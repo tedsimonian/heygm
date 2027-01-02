@@ -12,7 +12,7 @@ import { TaskService } from "../tasks/taskService";
 import { httpSecretBroker } from "./httpBroker";
 import { startSecrets } from "./wiring";
 
-// Intent: INF-12938. After HeyGM restarts, a "Let <device> approve
+// Intent: After HeyGM restarts, a "Let <device> approve
 // Secrets uses?" card from the earlier run is taken down or works again: a
 // Confirm and allow pressed on it never closes as chosen while nothing is
 // saved. Its passes lived only in the earlier run's memory, and so did a use
@@ -183,7 +183,7 @@ describe("Secrets cards across a restart", () => {
     expect((await after.secrets.approvals(PHONE.device)).device?.generation).toBe(1);
   });
 
-  // Intent: INF-17050, the captain's choice "Keep the yes through restarts,
+  // Intent: The person's choice "Keep the yes through restarts,
   // saved on disk until the task closes". The task record's own history tells
   // Secrets of a close it could not hear, even once the task is open again.
   it("asks again for a task that closed and opened again while Secrets were locked, and not for one that stayed open", async () => {

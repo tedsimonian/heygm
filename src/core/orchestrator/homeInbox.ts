@@ -2,7 +2,7 @@ import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "../decisions/correctionC
 import type { RunNote } from "../runNote";
 import type { StandIns } from "../standIns";
 import type { AppDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
 
 /** The home's durable inbox (design A), with the recipients that are no task reserved. */
@@ -39,7 +39,7 @@ export function recoverHomeInbox(
   runNote: Pick<RunNote, "endedUnexpectedly">,
 ): void {
   // A lane whose turn runs on a computer that runs work stays in flight:
-  // that turn went on without this process (docs/helper.md).
+  // that turn went on without this process (docs/work-mode.md).
   inbox.resetInFlight(
     tasks
       .listActive()
@@ -48,5 +48,5 @@ export function recoverHomeInbox(
     { unexpected: runNote.endedUnexpectedly },
   );
   // Retire only the obsolete typed composition request, not prose or other work.
-  inbox.retireTypedWakes(FIRSTMATE_RECIPIENT, ["welcome"]);
+  inbox.retireTypedWakes(GM_RECIPIENT, ["welcome"]);
 }

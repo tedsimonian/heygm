@@ -7,7 +7,6 @@ import { YOUR_PANELS_WORDS } from "../../src/renderer/src/settings/generalWords"
 import * as m from "../../src/shared/i18n/messages.generated";
 import { viewWords } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody, frameIn, panelBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
@@ -17,12 +16,13 @@ import { PERSONAL_REMOVE_PROMPT_MARKER, personalPanels } from "./scenarios/perso
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { runFromSearch } from "./windowKeys";
 
 /**
  * Install by talking, end to end (one plugin vehicle, Phase A items 2, 3
- * and 5; the captain's A2a and A3a): the captain asks the Firstmate to add
- * a panel someone else made from a folder on his Mac; the real Firstmate
+ * and 5; the person's A2a and A3a): the person asks the GM to add
+ * a panel someone else made from a folder on his Mac; the real GM
  * session makes ONE install_plugin call through the mock provider; the host
  * fetches, pins and checks the folder and puts its own consent card up -
  * nothing is added until his click on "Add it"; then the panel docks,
@@ -37,7 +37,7 @@ import { runFromSearch } from "./windowKeys";
  * (Phase A item 4) draws it in a sandboxed frame, reading the one view it
  * was consented through the host.
  */
-type Snapshot = Awaited<ReturnType<Window["firstmate"]["plugins"]["personal"]["list"]>>;
+type Snapshot = Awaited<ReturnType<Window["heygm"]["plugins"]["personal"]["list"]>>;
 
 const PANEL_TITLE = "Token meter";
 const MAKER = "Acme";
@@ -89,7 +89,7 @@ test.describe
 
     test("the ask, the consent card, Add it, the one switch, and remove my panel", async () => {
       const { page, userDataDir } = launched;
-      await test.step("the ask becomes one consent card from the host, and nothing is added before the captain says yes", async () => {
+      await test.step("the ask becomes one consent card from the host, and nothing is added before the person says yes", async () => {
         await say(page, `${ADD_PANEL_PROMPT_MARKER}${source}`);
         await expect(shownCard(page, CARD_TITLE)).toBeVisible({ timeout: 30_000 });
         const body = cardBody(page, CARD_TITLE);
@@ -103,7 +103,7 @@ test.describe
         );
         await page.screenshot({ path: test.info().outputPath("installed-panels-consent.png") });
 
-        // The host's card is the only one about it: the Firstmate authored none.
+        // The host's card is the only one about it: the GM authored none.
         const cards = await page.evaluate(() => window.heygm.cards.list());
         expect(cards.filter((card) => card.author === "host").map((card) => card.title)).toEqual([
           CARD_TITLE,
@@ -116,8 +116,8 @@ test.describe
         expect((await snapshot(page)).extensions).toEqual([]);
         expect(existsSync(join(userDataDir, "plugins", "token-meter"))).toBe(false);
         await expect(page.locator('[data-side-panel="token-meter"]')).toHaveCount(0);
-        // The Firstmate's turn has ended; the consent card hides its frame.
-        await waitForFirstmateIdle(page);
+        // The GM's turn has ended; the consent card hides its frame.
+        await waitForGmIdle(page);
       });
 
       await test.step("Add it docks the panel, attributed by its author's name, with one feed line", async () => {
@@ -133,11 +133,11 @@ test.describe
         await expect(panel.locator("[data-side-panel-attribution]")).toHaveText(MAKER);
         // Its code never runs in the app's window: the frame realm draws it, in
         // a sandboxed frame at a host of its own, from the app's own components
-        // and the one view the captain agreed to.
+        // and the one view the person agreed to.
         await expect(frameIn(panel)).toHaveAttribute("src", /^app-frame:\/\/panel-[0-9a-f-]+\/$/);
         const drawn = panelBody(page, "token-meter");
         await expect(drawn.getByText("Tokens · last hour")).toBeVisible({ timeout: 15_000 });
-        await expect(drawn.getByText("Firstmate", { exact: true })).toBeVisible({
+        await expect(drawn.getByText("GM", { exact: true })).toBeVisible({
           timeout: 15_000,
         });
         await page.screenshot({ path: test.info().outputPath("installed-panels-docked.png") });
@@ -157,7 +157,7 @@ test.describe
         expect(existsSync(join(userDataDir, "plugins", "token-meter", "tokens.ts"))).toBe(true);
       });
 
-      await test.step("the one switch takes it back with the captain's own panels, and brings it back", async () => {
+      await test.step("the one switch takes it back with the person's own panels, and brings it back", async () => {
         const panel = page.locator('[data-side-panel="token-meter"]');
         await page.getByRole("button", { name: "Settings", exact: true }).click();
         await openSettingsPlace(page, "general", { item: "your-panels" });
@@ -196,7 +196,7 @@ test.describe
       await test.step("adding it again asks again, with the host's consent card", async () => {
         await say(page, `${ADD_PANEL_PROMPT_MARKER}${source}`);
         await expect(shownCard(page, CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-        await waitForFirstmateIdle(page);
+        await waitForGmIdle(page);
         await page.getByRole("button", { name: "Add it", exact: true }).click();
         await expect(page.locator('[data-side-panel="token-meter"]')).toBeVisible({
           timeout: 30_000,

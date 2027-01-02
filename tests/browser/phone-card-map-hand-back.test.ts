@@ -6,7 +6,7 @@ import { fillMapPart, MAP_DATA } from "../helpers/architectureMap";
 /**
  * Done on a part's cover hands the last place back to the card's map, which goes there (docs/android.md). Android
  * draws the card's body under the cover again after a turn or a change to dark, so Done can reach that body before
- * its frame is ready; the place was dropped and the card's map stayed at its top (INF-13199). The phone's own card
+ * its frame is ready; the place was dropped and the card's map stayed at its top. The phone's own card
  * page (`cardHost.ts`) mounts the runbook's map part in this page, as the phone's web view holds it, beside a stand-in
  * for the phone's native code.
  */

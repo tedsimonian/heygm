@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readForCaller } from "./fixtures/read-recorder/helper.ts";
 import { whileLoading } from "./fixtures/read-recorder/importer.ts";
 
-// Intent: INF-17597. The ledger said tests/helpers/adherenceRule.ts read 411 files, because
+// Intent: The ledger said tests/helpers/adherenceRule.ts read 411 files, because
 // tests/input-adherence.test.ts calls it while loading, so a change to any of them ran every
 // test importing that helper. The stacks here are Vitest's own.
 const inThisTest = readForCaller();

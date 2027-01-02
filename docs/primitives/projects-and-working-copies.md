@@ -11,7 +11,7 @@ Read a project's repositories through `ProjectStore.repositoriesOf` and a reposi
 Give each task that changes code its own git worktree and branch, started from the default branch fetched at dispatch, so tasks never share a checkout.
 Name the branch once,
 when the working copy is first made,
-from the first mate's written name or the task's title with a short code from its id,
+from the GM's written name or the task's title with a short code from its id,
 and read it from the task's record from then on,
 never rebuilt from the id ([architecture](../architecture.md),
 "A task's branch").
@@ -57,10 +57,10 @@ Work that changes no files (an answer, a question) needs no working copy.
   `removeTaskWorktree`,
   `KEPT_REF_PREFIX`),
   with the warm pool `WorktreePool` in [`../src/core/workspace/worktreePool.ts`](../../src/core/workspace/worktreePool.ts).
-- Proposals the captain approves:
+- Proposals the person approves:
   `ProjectSetups` in [`../src/core/workspace/projectSetups.ts`](../../src/core/workspace/projectSetups.ts) and `ProjectChanges` in [`../src/core/workspace/projectChanges.ts`](../../src/core/workspace/projectChanges.ts).
 - The forge seam: `createForgeResolver` in [`../src/core/forge/index.ts`](../../src/core/forge/index.ts); `forgeOf` in [`../src/shared/forge.ts`](../../src/shared/forge.ts).
-- On a computer that runs work: `WorkingCopies` in [`../src/core/helper/workingCopies.ts`](../../src/core/helper/workingCopies.ts).
+- On a computer that runs work: `WorkingCopies` in [`../src/core/workMode/workingCopies.ts`](../../src/core/workMode/workingCopies.ts).
 
 ## Operations and lifecycle
 
@@ -75,8 +75,8 @@ and so are Scratch,
 the personal workspace and an unknown key,
 before anything is cloned,
 created or linked.
-A project of one repository is named with that repository; one of several has a name of its own, which `RepoRegistry.renameProject` changes (`inf:projects:rename`).
-A repository moves to another project with `project-move` (`inf:repos:move`),
+A project of one repository is named with that repository; one of several has a name of its own, which `RepoRegistry.renameProject` changes (`gm:projects:rename`).
+A repository moves to another project with `project-move` (`gm:repos:move`),
 keeping its id,
 name,
 folder and settings and its tasks' keys;
@@ -88,9 +88,9 @@ autonomy is a flag (on means the agent may land green work itself);
 rigor is `quick`,
 `standard` or `reviewed`,
 with `standard` every project's standing value ([delivery rigor](../delivery-rigor.md)).
-Each of the three is a repository default with a per-task ask on the captain's own words, derived live by its one function, so changing a project's default reaches work already in flight.
+Each of the three is a repository default with a per-task ask on the person's own words, derived live by its one function, so changing a project's default reaches work already in flight.
 Each ordinary project may carry nullable scope text describing what work belongs there, saved by `RepoRegistry.configure`; the personal workspace takes none.
-The first mate receives the scopes only when changed or after context loss (compaction or session attachment), and makes the routing judgment itself.
+The GM receives the scopes only when changed or after context loss (compaction or session attachment), and makes the routing judgment itself.
 A dispatch starts the task's worktree from `origin`'s default branch fetched at dispatch,
 from the last fetched commit when the fetch fails,
 and from the repository's own commit when it has no `origin`.
@@ -126,12 +126,12 @@ removes the same locks and fetches once more when it removed one,
 so such a lock beside a branch the app fetches does not fail that fetch for good (`git` in `src/core/workspace/git.ts`).
 While a launch names kept work again, no command the app runs starts a cleanup, since one deletes a save no ref names; the project's next fetch, commit or merge does.
 A repository whose `maintenance.auto` is off, and a fetch that passes `--no-auto-maintenance` as a hand-over's does, get no cleanup.
-Outside that time the app's own commits and merges keep Git's own cleanup, and a crewmate's shell always does: neither runs under such a limit.
+Outside that time the app's own commits and merges keep Git's own cleanup, and a helper's shell always does: neither runs under such a limit.
 A personal-workspace task has no worktree (its directory is the workspace), takes no rigor tier, refuses every settle mode, and closes as "built in place" when its report is committed.
 
 Verified operations close `done/finished` from reported evidence through the existing settle owner, retiring an isolated working copy when one exists.
 Verified folder work can close `done/finished` through the existing settle owner with completion evidence; it has no task working copy to retire and its project folder stays untouched.
-A done/dropped close always retires the task's worktree and branch (captain: "cleaned up period. no exceptions"), saving unlanded work to `refs/heygm/kept/<task-id>` first.
+A done/dropped close always retires the task's worktree and branch (person: "cleaned up period. no exceptions"), saving unlanded work to `refs/heygm/kept/<task-id>` first.
 Git ancestry decides only whether a save is needed, never whether the tree goes, because a squash-merged change reads as unlanded forever.
 The one exception is a save that fails, which keeps the tree exactly as it was and says so in the feed.
 Retiring a worktree never happens on the settle path:
@@ -141,16 +141,16 @@ and deleting its files runs in the background and at boot (`sweepPool`,
 `sweepTrash`).
 Boot hygiene applies the same rule to closed rows still holding a tree and to record-less directories under `userData/worktrees`,
 and deletes each leftover task branch no live task explains,
-marked as a task's or named `fm/task-*`,
+marked as a task's or named `heygm/task-*`,
 its work saved on the kept ref first.
 A task on a computer that runs work keeps its working copy there;
-its close saves the same commit there and brings it home as a bundle before deleting the copy ([running work for another Mac](../helper.md),
+its close saves the same commit there and brings it home as a bundle before deleting the copy ([running work for another Mac](../work-mode.md),
 "Its working copies").
 
 ## Authority
 
 **Settings → Projects (2026-09-19)** may expose scope, delivery, autonomy, and standing rigor, each project on a page of its own opened from a one-line list.
-Setup and removal are shared by Settings and `app_change` (`project-setup`, `project-remove`); the first mate removes a project only on the captain's own words.
+Setup and removal are shared by Settings and `app_change` (`project-setup`, `project-remove`); the GM removes a project only on the person's own words.
 The personal workspace's row is locked and reads "builds in place".
 Every project's page in Settings → Projects holds its Name,
 then one Repositories panel with a tab for each repository and an Add a repository button after the last tab,
@@ -158,35 +158,35 @@ for a project of one or several.
 Delivery, autonomy, rigor and scope stay with each repository; directions reach every repository in the project.
 Settings writes through the same action-catalog dispatcher as `app_change` ([app-actions.md](app-actions.md)).
 Fleet management is agent-operated (`docs/fleet.md`): Settings may add and remove projects through `app_change`'s dispatcher (`project-setup`, `project-remove`); removal never deletes repo data.
-The first mate's `project-setup` only proposes:
-the host's setup card adds a project only on the captain's Add project click,
-and a proposed settings change that is not the captain's exact words applies only from its own card.
+The GM's `project-setup` only proposes:
+the host's setup card adds a project only on the person's Add project click,
+and a proposed settings change that is not the person's exact words applies only from its own card.
 Removal is refused while tasks are planned or working on the project, naming them by key.
 The host enforces autonomy on merges:
-`SettleService` refuses a first-mate `merge-pr` or `land` on an autonomy-off task with the `autonomy-off` `SettleRefusal`,
+`SettleService` refuses a gm `merge-pr` or `land` on an autonomy-off task with the `autonomy-off` `SettleRefusal`,
 whose one way out is the open merge card's merge action,
-and a captain click is never refused.
+and a person click is never refused.
 Observing a confirmed merge of the task's recorded pull request grants no merge permission and does not declare the task finished.
 The shared check watcher records the merge,
 then closes only for a matching open merge card that declared `after: close`,
 with no active work,
 queued instructions,
 unfinished required children or dependency holds;
-otherwise it wakes the crewmate once and leaves its work intact.
+otherwise it wakes the helper once and leaves its work intact.
 An unreachable computer delays only its working-copy retirement, never recording the confirmed merge; the existing placed-copy owner saves and removes it on reconnection.
 Forge providers are fenced to `src/core/forge/index.ts`:
 the provider files under `src/core/forge/providers/` are importable only from `src/core/forge/` itself,
 the seam and its home wiring (`homeForges.ts`) among it (Biome `noRestrictedImports`).
 The app never runs `gh` or reads another program's sign-in; forge work goes through the forge seam and the app's own sign-in (`docs/forge.md`).
-When the captain's own words ask a crewmate to run a program, that rule is in the crewmate prompt, not a reason to refuse.
-Crewmate isolation is social (system prompt + git worktree), not a filesystem jail.
-It is a captain KEEP call (`docs/architecture.md` §4;
+When the person's own words ask a helper to run a program, that rule is in the helper prompt, not a reason to refuse.
+Helper isolation is social (system prompt + git worktree), not a filesystem jail.
+It is a person KEEP call (`docs/architecture.md` §4;
 the 2026-08-14 architecture review):
-a crewmate's stock tools,
+a helper's stock tools,
 `bash` included,
 run with its worktree as `cwd` and can leave it,
-and crewmates are not to be over-rigidified.
-The first mate's steer-only turns, the other half of that call, stay with the model sessions foundation (`docs/architecture.md` §2, "The first mate's turns are steer-only").
+and helpers are not to be over-rigidified.
+The GM's steer-only turns, the other half of that call, stay with the model sessions foundation (`docs/architecture.md` §2, "The GM's turns are steer-only").
 
 ## Compositions
 
@@ -194,7 +194,7 @@ The first mate's steer-only turns, the other half of that call, stay with the mo
 - Project setup, settings, Runs on and removal are app actions with feed lines and operations ([app-actions.md](app-actions.md)).
 - Pull and merge requests, their checks and the merge are forge operations over the seam, gated by the green rule ([forge](../forge.md), "The green rule").
 - Panels built in the personal workspace ([panels.md](panels.md)).
-- Placement on another computer through Runs on ([running work for another Mac](../helper.md), "Runs on").
+- Placement on another computer through Runs on ([running work for another Mac](../work-mode.md), "Runs on").
 
 ## Failure and recovery
 
@@ -211,7 +211,7 @@ and one that is there is never moved ([the task record](../task-record.md),
 
 - Every code task's worktree and branch, and its pull request through the forge seam (`direct-pr`) or its local land (`local-only`).
 - The personal workspace (`RepoRegistry.ensurePersonal`), where personal panels build in place.
-- The first mate's setup card and Settings → Projects' Add project, sharing one dispatcher ([fleet](../fleet.md)).
+- The GM's setup card and Settings → Projects' Add project, sharing one dispatcher ([fleet](../fleet.md)).
 - Tasks placed on a computer that runs work, whose working copies `WorkingCopies` holds there.
 
 ## Checks
@@ -237,8 +237,8 @@ and one that is there is never moved ([the task record](../task-record.md),
 
 ## Where the detail lives
 
-- [Fleet management](../fleet.md): "Asking the first mate to add a project", "Choosing a task key", "Changing a project", "Notes".
+- [Fleet management](../fleet.md): "Asking the GM to add a project", "Choosing a task key", "Changing a project", "Notes".
 - [The forge seam](../forge.md): "What it is", "The app's own sign-in (PR 1.2)", "The green rule", "The fence".
-- [Architecture](../architecture.md) §4 "Process and security model" (crewmate isolation) and §7 "Work substrate and persistence".
+- [Architecture](../architecture.md) §4 "Process and security model" (helper isolation) and §7 "Work substrate and persistence".
 - [Delivery rigor](../delivery-rigor.md): "The three care names", "How a task's care is derived".
-- [The task record](../task-record.md): "Notes" (fleet hygiene); [running work for another Mac](../helper.md): "Its working copies".
+- [The task record](../task-record.md): "Notes" (fleet hygiene); [running work for another Mac](../work-mode.md): "Its working copies".

@@ -23,10 +23,10 @@ export const press = (say: string, expected: ExpectedPress): SpokenRequest => ({
   press: expected,
 });
 
-/** A turn that runs past the captain's next words, as one that reads the board first can. */
+/** A turn that runs past the person's next words, as one that reads the board first can. */
 export const LONG_TURN_MS = 8_000;
 
-/** A request the captain finishes after the voice started work on its first part. */
+/** A request the person finishes after the voice started work on its first part. */
 export const twoParts = (say: string, rest: string, reply: string): SpokenRequest => ({
   ...work(say, reply),
   rest,

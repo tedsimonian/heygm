@@ -6,7 +6,7 @@ import type { BrowserNode } from "./outline";
 
 /**
  * Words shaped like a key, which a signed-in task browser keeps from its
- * crewmate (docs/task-browser.md, "A signed-in page"), judged on made-up
+ * helper (docs/task-browser.md, "A signed-in page"), judged on made-up
  * keys only (tests/helpers/madeUpKeys.ts).
  */
 
@@ -127,7 +127,7 @@ describe("a key's label", () => {
   });
 });
 
-// Intent: the approved plan's page source for a bring (INF-17633): "Only a
+// Intent: the approved plan's page source for a bring: "Only a
 // hidden key qualifies", and what moves is the whole key, never a part of one.
 describe("the one key a line hides", () => {
   const key = KEYS.consumerSecret;

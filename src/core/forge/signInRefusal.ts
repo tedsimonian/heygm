@@ -4,15 +4,15 @@ import { notSignedInText } from "@shared/forges";
 
 /**
  * "Not signed in to <host>" as an OUTCOME with ways out (git integration
- * PR 1.2), the way a close refusal (`SettleRefusal`) and a crew hold
+ * PR 1.2), the way a close refusal (`SettleRefusal`) and a studio hold
  * (`orchestrator/holds.ts`) are: the host does not raise a card for it -
- * the Firstmate raises one decision in its own words - but the host names
+ * the GM raises one decision in its own words - but the host names
  * the typed ways, so the card carries them as they are:
  *
  * - sign in: an `open` effect that lands on Settings -> Projects with the
  *   host's sign-in already started, so the code is on screen;
  * - keep it on this Mac: `app_change project-settings delivery local-only`, the
- *   captain's standing other way out - a forge is never required, and once
+ *   person's standing other way out - a forge is never required, and once
  *   a project is kept here nothing asks for a sign-in for it again. Only
  *   offered where there is a project to keep.
  */

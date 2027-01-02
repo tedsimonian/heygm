@@ -64,7 +64,7 @@ const registrationRest = {
 };
 
 /**
- * What a paired phone hands its computer (`inf:devices:push`): its push
+ * What a paired phone hands its computer (`gm:devices:push`): its push
  * address and which service it belongs to, the grant the relay sent that
  * address, and the AES-256-GCM key it seals with, 32 random bytes in
  * base64url. The computer keeps it beside the phone's device entry and

@@ -1,11 +1,11 @@
 /**
- * The captain's card actions on merge, settle and decision cards
+ * The person's card actions on merge, settle and decision cards
  * (docs/card-threads.md): a git or GitHub failure said plainly, merges and
- * discards from a crewmate's settle card, a refused pull request merge, the
- * first mate's decisions and their declared actions, and the admission of a
+ * discards from a helper's settle card, a refused pull request merge, the
+ * GM's decisions and their declared actions, and the admission of a
  * ready card's choice.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 import { DECLINE_ACTION_ID, NEW_CHOICES_LABEL } from "@shared/cardLeave";
 import { opensSettings } from "@shared/cardShellClicks";
@@ -16,12 +16,13 @@ import {
   cardPresentation,
 } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import {
   answersPastBound,
   completionBody,
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   SETTLE_DISCARD,
   SETTLE_MERGE,
@@ -31,24 +32,23 @@ import {
   setup,
   syncCardId,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { deferred } from "../../../tests/helpers/deferred";
+} from "../../../tests/helpers/studioHarness";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
-import { isCardClosedSteer } from "./captainWakes";
 import type { CardService } from "./cardService";
 import type { PrOutcome } from "./changeMerge";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { UNSEEN_STOP_WORDS } from "./deliveryWakes";
 import { PROVIDER_SIGN_IN_TITLE } from "./hostCards";
 import { MERGE_CHECKS_HOLD_REASON } from "./mergeAuthorization";
+import { isCardClosedSteer } from "./personWakes";
+import type { StudioSupervisor } from "./studioSupervisor";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("CrewSupervisor", () => {
+describe("StudioSupervisor", () => {
   it("rejects a stale merge control for a send-only offer even after the draft is ready", () => {
-    const { supervisor, tasks } = setup(fakeCrewmate());
+    const { supervisor, tasks } = setup(fakeHelper());
     seedTask(tasks, { id: "draft", title: "Send the meter for review", status: "idle" });
-    const id = supervisor.addFirstmateCard({
+    const id = supervisor.addGmCard({
       taskId: "draft",
       requiredActions: [],
       title: "Meter change",
@@ -70,7 +70,7 @@ describe("CrewSupervisor", () => {
     expect(() => supervisor.cardActions.act(id, "merge")).toThrow("This action changed");
     expect(tasks.get("draft")?.delivery?.mergeAuthorization).toBeUndefined();
   });
-  it("says a git or GitHub failure plainly in the feed and hands the Firstmate the raw words", async () => {
+  it("says a git or GitHub failure plainly in the feed and hands the GM the raw words", async () => {
     const signedOut =
       "fatal: could not read Username for 'https://github.com': terminal prompts disabled";
     const mergePullRequest = vi.fn(
@@ -85,14 +85,14 @@ describe("CrewSupervisor", () => {
       text: "Could not close PR: Could not resolve host: github.com",
       problem: "Could not resolve host: github.com",
     }));
-    const { supervisor, tasks, events, ops } = setup(fakeCrewmate(), {
+    const { supervisor, tasks, events, ops } = setup(fakeHelper(), {
       mergePullRequest,
       closePullRequest,
     });
     seedTask(tasks, { id: "merge", title: "Ship the fix", status: "idle", worktreeDir: "/pr" });
     seedTask(tasks, { id: "gone", title: "Old idea", status: "idle", worktreeDir: "/old" });
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    const id = supervisor.addFirstmateCard({
+    const id = supervisor.addGmCard({
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
@@ -111,7 +111,7 @@ describe("CrewSupervisor", () => {
     );
     const feed = [...settleLines(tasks, "merge"), ...settleLines(tasks, "gone")].join("\n");
     expect(feed).not.toMatch(/fatal:|Could not resolve host|PR merge blocked/);
-    // The Firstmate still reads exactly what git said, and so does the record.
+    // The GM still reads exactly what git said, and so does the record.
     await vi.waitFor(() => expect(settleWakes(ops)).toHaveLength(2));
     expect(settleWakes(ops).join("\n")).toContain(signedOut);
     expect(settleWakes(ops).join("\n")).toContain("Could not resolve host: github.com");
@@ -126,7 +126,7 @@ describe("CrewSupervisor", () => {
       text: `Cannot merge yet - ${MERGE_CHECKS_HOLD_REASON}. overall: red\n- linux-checks: completed / failure`,
       plain: "the checks failed",
     });
-    const again = supervisor.addFirstmateCard({
+    const again = supervisor.addGmCard({
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
@@ -141,11 +141,11 @@ describe("CrewSupervisor", () => {
     expect(settleWakes(ops).at(-1)).toContain("linux-checks: completed / failure");
   });
 
-  // INF-2744: with autonomy on, the app merges from the crewmate's merge
-  // card itself as it goes up - no click, no steer and no first mate turn.
-  it("lands from a crewmate merge card on its own with autonomy on, without steering (INF-2744)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, workspace, tasks, specs, ops } = setup(crewmate);
+  // With autonomy on, the app merges from the helper's merge
+  // card itself as it goes up - no click, no steer and no GM turn.
+  it("lands from a helper merge card on its own with autonomy on, without steering", async () => {
+    const helper = fakeHelper();
+    const { supervisor, workspace, tasks, specs, ops } = setup(helper);
     (workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
       dirty: false,
       unlandedCommits: 1,
@@ -159,27 +159,27 @@ describe("CrewSupervisor", () => {
     expect(supervisor.facts.taskAutonomy(taskId)).toBe(true);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "firstmate-3000 fm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
       actions: [{ id: "land", label: "Land locally", default: true, effect: SETTLE_MERGE }],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
 
     await vi.waitFor(() => expect(workspace.landTaskWork).toHaveBeenCalled());
     await vi.waitFor(() =>
       expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "landed" }),
     );
-    expect(crewmate.steer).not.toHaveBeenCalled();
-    expect(crewmate.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
+    expect(helper.steer).not.toHaveBeenCalled();
+    expect(helper.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
     expect(ops.some((line) => line.includes("the user chose"))).toBe(false);
   });
 
-  it("lands from a crewmate merge card on the captain's click with autonomy off, without steering (INF-2744)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, workspace, tasks, specs, cards, ops } = setup(crewmate);
+  it("lands from a helper merge card on the person's click with autonomy off, without steering", async () => {
+    const helper = fakeHelper();
+    const { supervisor, workspace, tasks, specs, cards, ops } = setup(helper);
     (workspace.taskWorkStatus as ReturnType<typeof vi.fn>).mockResolvedValue({
       dirty: false,
       unlandedCommits: 1,
@@ -193,7 +193,7 @@ describe("CrewSupervisor", () => {
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "firstmate-3000 fm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -202,7 +202,7 @@ describe("CrewSupervisor", () => {
         { id: "discard", label: "Discard", danger: true, effect: SETTLE_DISCARD },
       ],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title.includes("is done")) as Card;
     expect(settle.taskId).toBe(taskId);
@@ -213,18 +213,18 @@ describe("CrewSupervisor", () => {
 
     expect(workspace.landTaskWork).toHaveBeenCalled();
     expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "landed" });
-    expect(crewmate.steer).not.toHaveBeenCalled();
-    expect(crewmate.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
+    expect(helper.steer).not.toHaveBeenCalled();
+    expect(helper.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
     expect(ops.some((line) => line.includes("the user chose"))).toBe(false);
   });
 
   it("merges a direct-PR card on GitHub without locally landing or steering", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const mergePullRequest = vi.fn(async () => ({
       ok: true,
       text: "Merged #23 on GitHub.",
     }));
-    const { supervisor, workspace, tasks, specs, cards, ops } = setup(crewmate, {
+    const { supervisor, workspace, tasks, specs, cards, ops } = setup(helper, {
       mergePullRequest,
     });
     const { taskId } = await supervisor.intake.commission({
@@ -234,7 +234,7 @@ describe("CrewSupervisor", () => {
     });
     await tick();
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    // INF-2744: autonomy off, so the merge card waits for the captain's click.
+    // Autonomy off, so the merge card waits for the person's click.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
@@ -247,7 +247,7 @@ describe("CrewSupervisor", () => {
         { id: "discard", label: "Discard worktree", danger: true, effect: SETTLE_DISCARD },
       ],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title === "The PR is ready") as Card;
 
@@ -266,18 +266,18 @@ describe("CrewSupervisor", () => {
       delivery: { landedMode: "pr" },
     });
     expect(tasks.timeline(taskId).find((event) => event.kind === "merged")).toMatchObject({
-      actor: "captain",
+      actor: "person",
       text: "Merged #23 on GitHub.",
     });
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
     expect(ops.some((line) => line.includes("the user chose"))).toBe(false);
   });
 
   it("refuses a settle card whose action id only looks like merge-pr", async () => {
     // The live regression: cards offered "merge-pr55", which act() cannot
     // dispatch, so the click degraded to a steer and the PR stayed open.
-    const crewmate = fakeCrewmate();
-    const { supervisor, specs } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, specs } = setup(helper);
     await supervisor.intake.commission({ title: "Ship the PR", intent: intentOf("done work") });
     await tick();
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
@@ -295,11 +295,11 @@ describe("CrewSupervisor", () => {
   });
 
   it("refuses a merge offer that names no task", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor } = setup(helper);
 
     expect(() =>
-      supervisor.addFirstmateCard({
+      supervisor.addGmCard({
         requiredActions: [],
         title: "The PR is ready",
         body: "Merge the GitHub PR. https://github.com/x/y/pull/55",
@@ -309,12 +309,12 @@ describe("CrewSupervisor", () => {
   });
 
   it("reports a blocked PR merge to the feed instead of failing silently", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const mergePullRequest = vi.fn(async () => ({
       ok: false,
       text: "PR merge blocked: CI is not fully green.",
     }));
-    const { supervisor, tasks, specs, cards, events } = setup(crewmate, {
+    const { supervisor, tasks, specs, cards, events } = setup(helper, {
       mergePullRequest,
     });
     const { taskId } = await supervisor.intake.commission({
@@ -324,7 +324,7 @@ describe("CrewSupervisor", () => {
     });
     await tick();
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    // INF-2744: autonomy off, so the merge card waits for the captain's click.
+    // Autonomy off, so the merge card waits for the person's click.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
@@ -334,7 +334,7 @@ describe("CrewSupervisor", () => {
       ),
       actions: [{ id: "merge-pr", label: "Merge PR", default: true, effect: SETTLE_MERGE }],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title === "The PR is ready") as Card;
 
@@ -351,13 +351,13 @@ describe("CrewSupervisor", () => {
     expect(settleLines(tasks, taskId).some((line) => /not fully green/.test(line))).toBe(true);
   });
 
-  it("wakes with the refusal on a refused PR merge and raises no retry card; the Firstmate re-settles", async () => {
-    const crewmate = fakeCrewmate();
+  it("wakes with the refusal on a refused PR merge and raises no retry card; the GM re-settles", async () => {
+    const helper = fakeHelper();
     const mergePullRequest = vi
       .fn()
       .mockResolvedValueOnce({ ok: false, text: "PR merge blocked: CI is not fully green." })
       .mockResolvedValueOnce({ ok: true, text: "Merged #23 on GitHub." });
-    const { supervisor, tasks, specs, cards, ops } = setup(crewmate, { mergePullRequest });
+    const { supervisor, tasks, specs, cards, ops } = setup(helper, { mergePullRequest });
     const { taskId } = await supervisor.intake.commission({
       title: "Ship the PR",
       intent: intentOf("done work"),
@@ -365,7 +365,7 @@ describe("CrewSupervisor", () => {
     });
     await tick();
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    // INF-2744: autonomy off, so the merge card waits for the captain's click.
+    // Autonomy off, so the merge card waits for the person's click.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
@@ -375,7 +375,7 @@ describe("CrewSupervisor", () => {
       ),
       actions: [{ id: "merge-pr", label: "Merge PR", default: true, effect: SETTLE_MERGE }],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title === "The PR is ready") as Card;
 
@@ -383,9 +383,9 @@ describe("CrewSupervisor", () => {
     await tick();
 
     // The host raises no retry card (cards/tasks/agents P0, WI-3) and no note
-    // of its own (INF-2913, the captain: "only show a card if the merge went
+    // of its own (the person: "only show a card if the merge went
     // wrong and needs the user's decision"): the refusal is one feed line and
-    // one wake carrying it, which tells the Firstmate the captain saw no card.
+    // one wake carrying it, which tells the GM the person saw no card.
     expect(cards()).toEqual([]);
     expect(settleWakes(ops)).toHaveLength(1);
     expect(settleWakes(ops)[0]).toContain("not fully green");
@@ -393,7 +393,7 @@ describe("CrewSupervisor", () => {
     expect(tasks.get(taskId)?.status).toBe("active");
 
     expect(
-      await supervisor.settling.settle.settleTask(taskId, "merge-pr", undefined, "captain"),
+      await supervisor.settling.settle.settleTask(taskId, "merge-pr", undefined, "person"),
     ).toContain("Merged #23");
     expect(mergePullRequest).toHaveBeenCalledTimes(2);
     expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "merged" });
@@ -401,7 +401,7 @@ describe("CrewSupervisor", () => {
     await vi.waitFor(() => expect(cards()).toEqual([]));
   });
 
-  // INF-2913 beside the host's sign-in card: a click refused because the
+  // An earlier task beside the host's sign-in card: a click refused because the
   // sign-in no longer works leaves that card as the one thing to do.
   it("raises no card of its own beside the sign-in when a clicked merge is refused for it", async () => {
     const mergePullRequest = vi.fn(async () => ({
@@ -410,7 +410,7 @@ describe("CrewSupervisor", () => {
       problem: "Not signed in to GitHub (github.com)",
       signIn: { host: "github.com", name: "GitHub", repoId: "repo-1" },
     }));
-    const { supervisor, tasks, cards } = setup(fakeCrewmate(), { mergePullRequest });
+    const { supervisor, tasks, cards } = setup(fakeHelper(), { mergePullRequest });
     seedTask(tasks, {
       id: "signin",
       title: "Ship the fix",
@@ -418,7 +418,7 @@ describe("CrewSupervisor", () => {
       worktreeDir: "/signin",
     });
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    const offer = supervisor.addFirstmateCard({
+    const offer = supervisor.addGmCard({
       requiredActions: [],
       taskId: "signin",
       title: "Settle",
@@ -435,17 +435,17 @@ describe("CrewSupervisor", () => {
   it("a contention refusal (another settle already in flight) wakes nobody; the real attempt does", async () => {
     const operation = deferred<{ ok: boolean; text: string }>();
     const mergePullRequest = vi.fn(() => operation.promise);
-    const { supervisor, tasks, cards, ops } = setup(fakeCrewmate(), { mergePullRequest });
+    const { supervisor, tasks, cards, ops } = setup(fakeHelper(), { mergePullRequest });
     seedTask(tasks, { id: "merge", title: "PR", status: "idle", worktreeDir: "/pr" });
     vi.spyOn(supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
-    const first = supervisor.addFirstmateCard({
+    const first = supervisor.addGmCard({
       requiredActions: [],
       taskId: "merge",
       title: "Settle",
       body: "Choose.",
       actions: [{ id: "merge-pr", label: "Merge PR", effect: SETTLE_MERGE }],
     });
-    const second = supervisor.addFirstmateCard({
+    const second = supervisor.addGmCard({
       requiredActions: [],
       taskId: "merge",
       title: "Settle again",
@@ -459,27 +459,27 @@ describe("CrewSupervisor", () => {
     expect(settleWakes(ops)).toEqual([]);
     operation.resolve({ ok: false, text: "PR merge blocked: CI is not fully green." });
     await tick();
-    // Only the real (first) attempt's refusal reaches the Firstmate, and no
-    // card reaches the captain (INF-2913).
+    // Only the real (first) attempt's refusal reaches the GM, and no
+    // card reaches the person.
     expect(settleWakes(ops)).toHaveLength(1);
     expect(settleWakes(ops)[0]).toContain("not fully green");
     expect(cards()).toEqual([]);
   });
 
-  it("discards from a crewmate settle card without steering", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, workspace, tasks, specs, cards, ops } = setup(crewmate);
+  it("discards from a helper settle card without steering", async () => {
+    const helper = fakeHelper();
+    const { supervisor, workspace, tasks, specs, cards, ops } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Drop it",
       intent: intentOf("done work"),
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card waits for the captain.
+    // Autonomy off, so the merge card waits for the person.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "firstmate-3000 fm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -488,7 +488,7 @@ describe("CrewSupervisor", () => {
         { id: "discard", label: "Discard", danger: true, effect: SETTLE_DISCARD },
       ],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title.includes("is done")) as Card;
 
@@ -498,27 +498,27 @@ describe("CrewSupervisor", () => {
     expect(workspace.removeTaskWorktree).toHaveBeenCalled();
     expect(workspace.landTaskWork).not.toHaveBeenCalled();
     expect(tasks.get(taskId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
-    expect(crewmate.steer).not.toHaveBeenCalled();
-    expect(crewmate.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
+    expect(helper.steer).not.toHaveBeenCalled();
+    expect(helper.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
     expect(ops.filter((line) => line.includes("the user chose"))).toEqual([
-      expect.stringMatching(/^\[fm-op\] the user chose discard for task .*Discarded\.$/),
+      expect.stringMatching(/^\[gm-op\] the user chose discard for task .*Discarded\.$/),
     ]);
   });
 
-  it("closing a settle card reaches its crewmate, lands nothing, and wakes no Firstmate", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, workspace, tasks, specs, cards, ops } = setup(crewmate);
+  it("closing a settle card reaches its helper, lands nothing, and wakes no GM", async () => {
+    const helper = fakeHelper();
+    const { supervisor, workspace, tasks, specs, cards, ops } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Stay",
       intent: intentOf("done work"),
       shape: { rigor_ask: "quick" },
     });
     await tick();
-    // INF-2744: autonomy off, so the merge card waits for the captain.
+    // Autonomy off, so the merge card waits for the person.
     vi.spyOn(supervisor.facts, "taskAutonomy").mockReturnValue(false);
     specs[0]?.onCard?.({
       requiredActions: [],
-      title: "firstmate-3000 fm/task-ready is done",
+      title: "heygm heygm/task-ready is done",
       body: completionBody(
         "<p>The work is ready to land.</p><p>Keep leaves the worktree; discard drops it.</p>",
       ),
@@ -527,7 +527,7 @@ describe("CrewSupervisor", () => {
         { id: "discard", label: "Discard", danger: true, effect: SETTLE_DISCARD },
       ],
     });
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const settle = cards().find((card) => card.title.includes("is done")) as Card;
 
@@ -545,22 +545,22 @@ describe("CrewSupervisor", () => {
     await tick();
 
     expect(cards().find((card) => card.id === settle.id)).toMatchObject({ minimized: true });
-    // INF-1879: putting away is not a choice, turn or end.
-    expect(crewmate.promptCalls.some(isCardClosedSteer)).toBe(false);
-    crewmate.finishPrompt();
+    // Putting away is not a choice, turn or end.
+    expect(helper.promptCalls.some(isCardClosedSteer)).toBe(false);
+    helper.finishPrompt();
     await tick();
     expect(legacyStateOf(tasks.get(taskId))).toBe("idle");
     expect(workspace.landTaskWork).not.toHaveBeenCalled();
     expect(workspace.removeTaskWorktree).not.toHaveBeenCalled();
-    expect(crewmate.dispose).not.toHaveBeenCalled();
-    expect(crewmate.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
+    expect(helper.dispose).not.toHaveBeenCalled();
+    expect(helper.promptCalls.some((text) => text.includes("the user chose"))).toBe(false);
     expect(ops.some((line) => line.includes("the user chose"))).toBe(false);
   });
 
-  it("routes firstmate card answers back through the hooks", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cards, ops } = setup(crewmate);
-    supervisor.addFirstmateCard({
+  it("routes gm card answers back through the hooks", async () => {
+    const helper = fakeHelper();
+    const { supervisor, cards, ops } = setup(helper);
+    supervisor.addGmCard({
       title: "Which project?",
       body: "Two match.",
       actions: [
@@ -569,18 +569,18 @@ describe("CrewSupervisor", () => {
       ],
     });
     await tick();
-    const card = cards().find((entry) => entry.meta === "firstmate") as Card;
+    const card = cards().find((entry) => entry.meta === "gm") as Card;
     expect(cardPresentation(card)).toBe("decision");
     supervisor.cardActions.act(card.id, "meter-scan");
     await tick();
     expect(ops.at(-1)).toContain('[user]\nmeter-scan\nChoice on card "Which project?"');
   });
 
-  // INF-2794: the minus only puts the note aside; its Got it reads it.
-  it("INF-1879: reads a note on its Got it without ending work, a feed line or a wake", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cards, ops, cardStore, specs, events } = setup(crewmate);
-    supervisor.addFirstmateCard({
+  // The minus only puts the note aside; its Got it reads it.
+  it("reads a note on its Got it without ending work, a feed line or a wake", async () => {
+    const helper = fakeHelper();
+    const { supervisor, cards, ops, cardStore, specs, events } = setup(helper);
+    supervisor.addGmCard({
       title: "Quota note",
       body: "All steady.",
       actions: [],
@@ -599,17 +599,17 @@ describe("CrewSupervisor", () => {
     expect(cards().find((entry) => entry.id === note.id)).toBeUndefined();
     expect(cardStore.chosenAction(note.id)).toBe("close");
     expect(ops).toHaveLength(opsBefore);
-    expect(events.filter((event) => event.type === "firstmate_note")).toEqual([]);
-    expect(supervisor.cards.captainResolutionsSince(0, 8)).toEqual([
+    expect(events.filter((event) => event.type === "gm_note")).toEqual([]);
+    expect(supervisor.cards.personResolutionsSince(0, 8)).toEqual([
       expect.objectContaining({ action: "close", card: expect.objectContaining({ id: note.id }) }),
     ]);
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
     expect(specs).toEqual([]);
   });
 
-  it("INF-1879: putting a decision away preserves it and sends no turn", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cards, ops, cardStore, specs, tasks, events } = setup(crewmate);
+  it("putting a decision away preserves it and sends no turn", async () => {
+    const helper = fakeHelper();
+    const { supervisor, cards, ops, cardStore, specs, tasks, events } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "cards",
       intent: intentOf("show a decision"),
@@ -638,20 +638,18 @@ describe("CrewSupervisor", () => {
     expect(cardStore.chosenAction(decision.id)).toBeUndefined();
     expect(ops).toHaveLength(opsBefore);
     expect(
-      events.filter(
-        (event) => event.type === "firstmate_note" && /closed|dismissed/.test(event.text),
-      ),
+      events.filter((event) => event.type === "gm_note" && /closed|dismissed/.test(event.text)),
     ).toEqual([]);
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
     expect(tasks.get(taskId)?.status).toBe("active");
   });
 });
 
 describe("the task graph (R1)", () => {
-  it("a Firstmate decision carries exactly its declared actions and nothing parks (P0, WI-1)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, ops, events } = setup(crewmate);
-    supervisor.addFirstmateCard({
+  it("a GM decision carries exactly its declared actions and nothing parks (P0, WI-1)", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, ops, events } = setup(helper);
+    supervisor.addGmCard({
       title: "Which course?",
       body: "<p>Plotting a new course is the faster route.</p><p>Holding course waits out the storm.</p>",
       actions: [
@@ -660,8 +658,8 @@ describe("the task graph (R1)", () => {
       ],
     });
     await tick();
-    const card = cards().find((entry) => entry.meta === "firstmate") as Card;
-    // Its declared actions, then the app's Decline (INF-3108).
+    const card = cards().find((entry) => entry.meta === "gm") as Card;
+    // Its declared actions, then the app's Decline.
     expect(card.actions.map((action) => action.id)).toEqual(["a", "b", DECLINE_ACTION_ID]);
 
     // Every click returns to its author: the card leaves the stack, no row
@@ -672,14 +670,14 @@ describe("the task graph (R1)", () => {
     expect(tasks.list().filter((record) => record.kind === "decision")).toEqual([]);
     expect(tasks.list().filter((record) => record.id.startsWith("park-"))).toEqual([]);
     expect(ops.some((line) => line.includes("deferred your card"))).toBe(false);
-    expect(supervisor.facts.crewCounts()).toEqual({ working: 0, idle: 0, queued: 0 });
-    expect(events.filter((e) => e.type === "crew_counts").every((e) => !("waiting" in e))).toBe(
+    expect(supervisor.facts.studioCounts()).toEqual({ working: 0, idle: 0, queued: 0 });
+    expect(events.filter((e) => e.type === "studio_counts").every((e) => !("waiting" in e))).toBe(
       true,
     );
   });
 
-  it("sends a blocked task's premium choice to Firstmate as the captain's words without escalating on the report", async () => {
-    const { supervisor, tasks, cards, ops, specs } = setup(fakeCrewmate());
+  it("sends a blocked task's premium choice to GM as the person's words without escalating on the report", async () => {
+    const { supervisor, tasks, cards, ops, specs } = setup(fakeHelper());
     const { taskId } = await supervisor.intake.commission({
       title: "Finish the build",
       intent: intentOf("finish the build"),
@@ -687,7 +685,7 @@ describe("the task graph (R1)", () => {
     await tick();
     specs[0]?.onReport?.("Could not finish the build; the test run failed.");
     await tick();
-    const id = supervisor.addFirstmateCard({
+    const id = supervisor.addGmCard({
       taskId,
       title: "The build is blocked",
       body: "<p>The first attempt could not finish.</p>",
@@ -714,14 +712,14 @@ describe("the task graph (R1)", () => {
     ).toBeFalsy();
     expect(tasks.list().filter((task) => task.shape?.escalate_from)).toEqual([]);
     const clicks: { origin: string; ref?: string }[] = [];
-    supervisor.setFirstmateHooks({
+    supervisor.setGmHooks({
       notifyOp: (wake, origin, ref) => {
         ops.push(served(wake));
         clicks.push({ origin, ...(ref ? { ref } : {}) });
       },
-      notifyCaptainChoice: (wake, ref) => {
+      notifyPersonChoice: (wake, ref) => {
         ops.push(served(wake));
-        clicks.push({ origin: "captain", ...(ref ? { ref } : {}) });
+        clicks.push({ origin: "person", ...(ref ? { ref } : {}) });
       },
       retryConverse: vi.fn(),
     });
@@ -734,9 +732,9 @@ describe("the task graph (R1)", () => {
         `[user]\nTry an on demand model\nChoice on card "The build is blocked" (${id}) on task ${taskId}.`,
       ),
     ]);
-    expect(clicks).toContainEqual({ origin: "captain", ref: taskId });
+    expect(clicks).toContainEqual({ origin: "person", ref: taskId });
     expect(tasks.list().filter((task) => task.shape?.escalate_from)).toEqual([]);
-    const scripted = supervisor.addFirstmateCard({
+    const scripted = supervisor.addGmCard({
       title: "The build is still blocked",
       body: "<p>Retry?</p>",
       taskId,
@@ -745,29 +743,29 @@ describe("the task graph (R1)", () => {
     supervisor.cardActions.act(scripted, "premium", "frame");
     await tick();
     expect(clicks.at(-1)).toEqual({ origin: "agent", ref: taskId });
-    expect(ops.at(-1)).toContain('[fm-op] a script chose "Try an on demand model"');
+    expect(ops.at(-1)).toContain('[gm-op] a script chose "Try an on demand model"');
   });
 
   it("the sweep closes a decision row whose card is off the stack, and brings nothing back", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, cardStore, ops } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, cardStore, ops } = setup(helper);
     // A row a park from before P0 left behind: open, gated on a card id
     // that is no longer on the stack.
     tasks.create({
-      id: "park-card-fm-old",
+      id: "park-card-gm-old",
       kind: "decision",
       title: "Which course?",
       prompt: "",
       repoId: null,
       difficulty: null,
-      gate: { kind: "captain", ref: "card-fm-old" },
+      gate: { kind: "person", ref: "card-gm-old" },
       status: "open",
       actor: "host",
     });
     await supervisor.watch.sweepGates(Date.now() + 25 * 60 * 60 * 1000);
     await tick();
 
-    expect(tasks.get("park-card-fm-old")).toMatchObject({
+    expect(tasks.get("park-card-gm-old")).toMatchObject({
       status: "dropped",
       closedReason: "superseded",
     });
@@ -777,7 +775,7 @@ describe("the task graph (R1)", () => {
   });
 
   it("opens Settings on exactly the clicks `opensSettings` names, so a Mac controlling this one can tell before it asks (docs/view.md)", async () => {
-    const { supervisor, cards } = setup(fakeCrewmate());
+    const { supervisor, cards } = setup(fakeHelper());
     supervisor.cards.hostCards.addAuthDecisionCard(
       "auth-restore",
       "Codex",
@@ -791,7 +789,7 @@ describe("the task graph (R1)", () => {
       "Codex",
       `${PROVIDER_SIGN_IN_TITLE}.`,
     );
-    supervisor.cards.hostCards.addFirstmateMoveBackCard({
+    supervisor.cards.hostCards.addGmMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
       body: "Codex serves again.",
@@ -803,7 +801,7 @@ describe("the task graph (R1)", () => {
       undefined,
     ];
     for (const effect of effects) {
-      supervisor.addFirstmateCard({
+      supervisor.addGmCard({
         title: "Choose",
         body: "<p>Choose one.</p>",
         actions: [
@@ -829,23 +827,23 @@ describe("the task graph (R1)", () => {
   });
 
   it("the agent-down singletons keep their host card, with only their own way out", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards } = setup(crewmate);
-    supervisor.cards.hostCards.addFirstmatePauseCard({
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards } = setup(helper);
+    supervisor.cards.hostCards.addGmPauseCard({
       pause: "no_headroom",
       body: "No headroom anywhere.",
       providerName: "Codex",
     });
     await tick();
-    const benched = cards().find((entry) => entry.id === "card-fm-no-headroom") as Card;
+    const benched = cards().find((entry) => entry.id === "card-gm-no-headroom") as Card;
     expect(benched.actions.map((action) => action.id)).toEqual(["open-settings"]);
 
-    expect(supervisor.cardActions.act("card-fm-no-headroom", "open-settings").effect).toEqual({
+    expect(supervisor.cardActions.act("card-gm-no-headroom", "open-settings").effect).toEqual({
       kind: "open",
       target: "settings",
     });
     await tick();
-    expect(cards().find((entry) => entry.id === "card-fm-no-headroom")).toBeUndefined();
+    expect(cards().find((entry) => entry.id === "card-gm-no-headroom")).toBeUndefined();
     expect(tasks.list().filter((record) => record.kind === "decision")).toEqual([]);
   });
 });
@@ -854,8 +852,8 @@ describe("decision actions", () => {
   const BODY =
     "<p>Awaiting the job queue removes the race.</p><ul><li>Mocking the clock is faster.</li></ul>";
 
-  async function decisionOnScreen(crewmate: FakeCrewmate) {
-    const harness = setup(crewmate);
+  async function decisionOnScreen(helper: FakeHelper) {
+    const harness = setup(helper);
     const { taskId } = await harness.supervisor.intake.commission({
       title: "Fix the flaky test",
       intent: intentOf("fix the flaky test"),
@@ -872,14 +870,14 @@ describe("decision actions", () => {
         ],
       }),
     );
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     return { ...harness, taskId, cardId: cardId ?? "", onCard };
   }
 
   it("marks the default primary and orders the footer: the choices, then the default, then the app's quiet Other choices", async () => {
-    const crewmate = fakeCrewmate();
-    const { cards, cardId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { cards, cardId } = await decisionOnScreen(helper);
     const card = cards().find((entry) => entry.id === cardId) as Card;
     expect(card.actions).toEqual([
       { id: "mock-clock", label: "Mock the clock", variant: "secondary" },
@@ -895,50 +893,50 @@ describe("decision actions", () => {
   });
 
   it("captures frame settings once in the author turn and durable task history", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cardStore, cardId, tasks, taskId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, cardStore, cardId, tasks, taskId } = await decisionOnScreen(helper);
     const value = { planes: [{ name: "inner", speed: 0.5, tiltDeg: 42 }], paused: false };
     const json = JSON.stringify(value);
     supervisor.cardActions.act(cardId, "mock-clock", "frame", value);
     // The choice closed the card: a second dispatch finds nothing to choose.
     expect(supervisor.cardActions.act(cardId, "mock-clock", "frame", value)).toEqual({});
     await tick();
-    expect(crewmate.promptCalls.filter((text) => text.includes(json))).toHaveLength(1);
+    expect(helper.promptCalls.filter((text) => text.includes(json))).toHaveLength(1);
     expect(
       tasks
         .timeline(taskId)
         .filter((event) => event.kind === "steered" && event.text.includes(json)),
     ).toHaveLength(1);
-    // A script's choice is recorded as the script's, never as the captain's.
+    // A script's choice is recorded as the script's, never as the person's.
     expect(cardStore.chosenAction(cardId)).toBe("script:mock-clock");
   });
 
   it.each([null, false, 0, ""])("preserves a falsy frame value %j", async (value) => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cardId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, cardId } = await decisionOnScreen(helper);
     supervisor.cardActions.act(cardId, "mock-clock", "frame", value);
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toContain(
+    expect(helper.promptCalls.at(-1)).toContain(
       `Card action value (JSON): ${JSON.stringify(value)}`,
     );
   });
 
   it("rejects oversized frame values before changing the card and ignores chrome values", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cards, cardId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, cards, cardId } = await decisionOnScreen(helper);
     expect(() =>
       supervisor.cardActions.act(cardId, "mock-clock", "frame", "界".repeat(1400)),
     ).toThrow("4,096 bytes");
     expect(cards().find((card) => card.id === cardId)?.status).toBe("ready");
     supervisor.cardActions.act(cardId, "mock-clock", "chrome", { ignored: true });
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toContain('the user chose "Mock the clock"');
-    expect(crewmate.promptCalls.at(-1)).not.toContain("Card action value");
+    expect(helper.promptCalls.at(-1)).toContain('the user chose "Mock the clock"');
+    expect(helper.promptCalls.at(-1)).not.toContain("Card action value");
   });
 
   it("carries a footer click's answers to the author in words, and records them on the close (contract 4.22)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cardStore, cardId, tasks, taskId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, cardStore, cardId, tasks, taskId } = await decisionOnScreen(helper);
     const answers = [
       { name: "runner", values: ["ci"], labels: ["On the checks only"], changed: true },
       { name: "notes", values: [], changed: false },
@@ -946,11 +944,11 @@ describe("decision actions", () => {
 
     supervisor.cardActions.act(cardId, "mock-clock", "chrome", { answers });
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toContain(
+    expect(helper.promptCalls.at(-1)).toContain(
       `Card "Two ways to fix the flaky test": the user chose "Mock the clock" (mock-clock).\nThe user's answers to the card's questions:\n- runner: "On the checks only" (ci), changed\n- notes: no answer, as proposed`,
     );
     const resolved = tasks.timeline(taskId).find((event) => event.kind === "card_resolved");
-    // INF-1296: the event names the card evidence's record of the same choice.
+    // The event names the card evidence's record of the same choice.
     const choice = cardStore.observations(cardId).find((entry) => entry.kind === "action");
     expect(resolved?.data).toEqual({
       cardId,
@@ -962,8 +960,8 @@ describe("decision actions", () => {
   });
 
   it("refuses a footer click whose answers do not parse or pass the value bound, leaving the card up", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, cards, cardId } = await decisionOnScreen(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, cards, cardId } = await decisionOnScreen(helper);
     expect(() =>
       supervisor.cardActions.act(cardId, "mock-clock", "chrome", { answers: [{ name: "x" }] }),
     ).toThrow("could not be read");
@@ -976,8 +974,8 @@ describe("decision actions", () => {
   });
 
   it("closes a flagged duplicate with resolution duplicate and one feed line (WI-14)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, specs, cards, cardStore, events } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, specs, cards, cardStore, events } = setup(helper);
     await supervisor.intake.commission({ title: "Explain", intent: intentOf("explain delivered") });
     await tick();
     const first = syncCardId(
@@ -1005,7 +1003,7 @@ describe("decision actions", () => {
     expect(cards().some((card) => card.id === second)).toBe(false);
     expect(cardStore.chosenAction(second ?? "")).toBe("duplicate");
     expect(events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: 'Closed "What delivered means" as a duplicate of "Delivered means the helper stopped".',
     });
     const eventsBefore = events.length;
@@ -1022,8 +1020,8 @@ describe("ready-card choice admission", () => {
   for (const source of ["chrome", "frame"] as const)
     for (const deliverable of ["answer", "change"] as const)
       it(`refuses an undeclared ${source} choice without changing its ${deliverable} task or running an effect`, async () => {
-        const crewmate = fakeCrewmate();
-        const { supervisor, specs, tasks, cardStore, workspace, ops } = setup(crewmate);
+        const helper = fakeHelper();
+        const { supervisor, specs, tasks, cardStore, workspace, ops } = setup(helper);
         const { taskId } = await supervisor.intake.commission({
           title: "Validate the choice",
           intent: {
@@ -1065,22 +1063,22 @@ describe("ready-card choice admission", () => {
         expect(cardStore.observations(id)).toEqual(observations);
         expect(tasks.get(taskId)).toEqual(record);
         expect(tasks.timeline(taskId)).toEqual(timeline);
-        expect(crewmate.steer).not.toHaveBeenCalled();
+        expect(helper.steer).not.toHaveBeenCalled();
         expect(workspace.landTaskWork).not.toHaveBeenCalled();
         expect(workspace.retireTaskWorktree).not.toHaveBeenCalled();
         expect(ops).toEqual(wakes);
-        // Refusal must not consume the offer: the captain can still choose it.
+        // Refusal must not consume the offer: the person can still choose it.
         expect(supervisor.cardActions.act(id, "open")).toEqual({
           effect: { kind: "open", target: "settings" },
         });
         expect(cardStore.chosenAction(id)).toBe("open");
-        crewmate.finishPrompt();
+        helper.finishPrompt();
         await tick();
       });
 
   it("refuses hidden choices before resolution, steer or an effect, then uses the shown revision", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, specs, cardStore, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, specs, cardStore, tasks } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Choice safety",
       intent: intentOf("choose"),
@@ -1107,7 +1105,7 @@ describe("ready-card choice admission", () => {
     expect(() => supervisor.cardActions.act(id, "open")).toThrow("This choice is not ready");
     expect(cardStore.chosenAction(id)).toBeUndefined();
     expect(tasks.timeline(taskId)).toEqual(before);
-    expect(crewmate.steer).not.toHaveBeenCalled();
+    expect(helper.steer).not.toHaveBeenCalled();
     specs[0]?.onCard?.({
       id,
       title: "Choose a route",
@@ -1124,8 +1122,8 @@ describe("ready-card choice admission", () => {
     });
     specs[0]?.onReport?.("The decision is ready.");
     // A pending revision must neither remove a shown choice nor admit an
-    // unseen one, and a later report does not show it while the crewmate
-    // works on (INF-926).
+    // unseen one, and a later report does not show it while the helper
+    // works on.
     specs[0]?.onCard?.({
       id,
       title: "A new route",
@@ -1156,7 +1154,7 @@ describe("ready-card choice admission", () => {
     // Advance logical time on each clock read so equality cannot hide that ordering.
     let time = Date.now();
     const clock = vi.spyOn(Date, "now").mockImplementation(() => ++time);
-    let result: ReturnType<CrewSupervisor["cardActions"]["act"]>;
+    let result: ReturnType<StudioSupervisor["cardActions"]["act"]>;
     let saved: ReturnType<CardService["newestResolutionForTask"]>;
     try {
       result = supervisor.cardActions.act(id, "open");
@@ -1173,14 +1171,14 @@ describe("ready-card choice admission", () => {
     // The stored newest revision is a note; recovery must use the dispatched offer.
     expect(saved?.card.title).toBe("Now a note");
 
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
   });
 
   for (const byGate of [false, true])
     it(`refuses choices associated with a closed task (${byGate ? "gate-backed" : "direct"})`, () => {
-      const { supervisor, tasks, cardStore, ops } = setup(fakeCrewmate());
-      const id = supervisor.addFirstmateCard({
+      const { supervisor, tasks, cardStore, ops } = setup(fakeHelper());
+      const id = supervisor.addGmCard({
         ...(byGate ? {} : { taskId: "closed" }),
         title: "Choose a route",
         body: "Choose a route.",
@@ -1190,7 +1188,7 @@ describe("ready-card choice admission", () => {
       });
       if (byGate) tasks.capture.fileDecision({ id: "closed", title: "Route", cardId: id });
       else seedTask(tasks, { id: "closed", title: "Route", status: "idle" });
-      tasks.close("closed", { status: "done", reason: "answered", actor: "captain" });
+      tasks.close("closed", { status: "done", reason: "answered", actor: "person" });
       const timeline = tasks.timeline("closed");
       expect(() => supervisor.cardActions.act(id, "open")).toThrow("Its task is no longer open");
       expect(supervisor.cards.snapshot().some((card) => card.id === id)).toBe(true);

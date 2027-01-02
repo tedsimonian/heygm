@@ -37,7 +37,7 @@ export class CardFactsRefresh {
     let changed = false;
     const fellBehind = new Map<string, MergeBehind>();
     const refreshed = (card: Card): Card => {
-      // A reviewer's own Review finding card draws its builder's facts (INF-4338).
+      // A reviewer's own Review finding card draws its builder's facts.
       const taskId = reviewedTaskOf(card, this.host.tasks) ?? card.taskId;
       if (!taskId || (taskIds && !taskIds.includes(taskId))) return card;
       const line = this.host.mergedLine?.(card);

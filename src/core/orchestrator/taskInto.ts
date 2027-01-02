@@ -1,20 +1,20 @@
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
 import type { RepoView } from "@shared/repos";
 import { isWorkingBranchName } from "@shared/workingBranch";
-import type { IntoChecker } from "../pi/crewTools";
+import type { IntoChecker } from "../pi/studioTools";
 import { branchWhereProjectLives } from "../workspace/branchWhereProjectLives";
 import { defaultBranchName } from "../workspace/changeReading";
 
-// i18n-exempt: served to the first mate's tool, never shown to a person
+// i18n-exempt: served to the GM's tool, never shown to a person
 export const INTO_PERSONAL_REFUSAL =
   "into does not apply to the personal workspace, which builds in place on no branch of its own. Leave into out.";
 
-/** What the tool call keeps of an `into` the first mate wrote, or why it refuses it. */
+/** What the tool call keeps of an `into` the GM wrote, or why it refuses it. */
 export type IntoCheck = { refused: string } | { into?: string; note?: string };
 
 /**
  * Checks the branch a task starts from and its change goes into, as the
- * first mate wrote it on create_task, spawn_crewmate or update_task
+ * GM wrote it on create_task, spawn_helper or update_task
  * (docs/forge.md, "A task's own branch"). It refuses a task with no project
  * or on the personal workspace, a name git takes as no branch, one under
  * the app's batch branches, the task's own branch, and a branch that is not
@@ -35,28 +35,28 @@ export async function checkTaskInto(input: {
   const repo = input.repo;
   if (!repo)
     return {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       refused: `into needs a project: a task with none has no branch where a project lives to start from. Pass repo_id, or leave into out.`,
     };
   if (repo.kind === "personal") return { refused: INTO_PERSONAL_REFUSAL };
   if (!isWorkingBranchName(into))
-    // i18n-exempt: served to the first mate's tool, never shown to a person
+    // i18n-exempt: served to the GM's tool, never shown to a person
     return { refused: `into "${into}" is not a branch name git takes.` };
   if (into.startsWith(BATCH_BRANCH_PREFIX))
     return {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       refused: `into "${into}" starts with ${BATCH_BRANCH_PREFIX}, which the app keeps for its batches; work never goes into one.`,
     };
   const own = input.ownBranches?.map((name) => name?.trim()).filter(Boolean) ?? [];
   if (own.includes(into))
     return {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       refused: `into "${into}" is this task's own branch, where its change is made; name the branch its change goes into.`,
     };
   const found = await branchWhereProjectLives(repo.path, into).catch(() => false);
   if (!found)
     return {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       refused: `into "${into}" is not a branch where ${repo.name} lives. Name a branch that is there, or leave into out to use the project's own.`,
     };
   const project =
@@ -64,7 +64,7 @@ export async function checkTaskInto(input: {
     (await (input.hostDefault ?? defaultBranchName)(repo.path).catch(() => undefined));
   if (project === into)
     return {
-      // i18n-exempt: served to the first mate's tool, never shown to a person
+      // i18n-exempt: served to the GM's tool, never shown to a person
       note: `${into} is already ${repo.name}'s branch, so the task follows its project and nothing was kept for into.`,
     };
   return { into };
@@ -104,6 +104,6 @@ export function intoChecker(deps: {
  * the project's own also hears that it ships alone.
  */
 export function renderIntoLine(input: { into: string; alone: boolean }): string {
-  // i18n-exempt: served to the crewmate in its brief, stays English
+  // i18n-exempt: served to the helper in its brief, stays English
   return `Your work goes into \`${input.into}\`, the branch set for this task: your working copy started there, bring your branch up to date with it, and offer your change onto it, never onto the project's own branch.${input.alone ? " Your change opens its own pull request onto it and merges alone at the user's click, never in a batch." : ""}`;
 }

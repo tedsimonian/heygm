@@ -191,7 +191,7 @@ object PhoneWords {
                 // A number in a blank that is not a count shows as the Mac's template writes it.
                 is PhoneSaid.Fill.count -> if (fill.count % 1.0 == 0.0) fill.count.toLong().toString() else fill.count.toString()
                 is PhoneSaid.Fill.time -> PhoneFormats.time(fill.time)
-                // The app's own wording stays bare: a part such as "INF-12: " would otherwise take its colon with the key.
+                // The app's own wording stays bare: a part such as "HGM-12: " would otherwise take its colon with the key.
                 is PhoneSaid.Fill.part -> when (fill.part.m) {
                     PhoneContract.saidList -> list(fill.part)
                     PhoneContract.saidTally -> tally(fill.part)

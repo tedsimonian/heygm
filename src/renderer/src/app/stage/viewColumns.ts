@@ -10,7 +10,7 @@ import {
 } from "../stack";
 
 /**
- * The stage's views side by side on a wide window (INF-10197's approved
+ * The stage's views side by side on a wide window (an earlier task's approved
  * plan, part 3, and its question 3, "All three once the room beside the
  * card would otherwise sit empty"; docs/renderer.md, "Side-by-side views").
  * The arithmetic lives here, away from the DOM, so
@@ -56,7 +56,7 @@ export function columnBand(stage: number, most: 2 | 3 = 3): ColumnBand {
 /** What decides the columns besides the band: the stack's length and whether the conversation is open. */
 export type ColumnFacts = {
   band: ColumnBand;
-  /** Entries on the stack; none shows the first mate alone. */
+  /** Entries on the stack; none shows the GM alone. */
   count: number;
   /** The conversation is open, in front or behind a card a tile opened. */
   conversation: boolean;

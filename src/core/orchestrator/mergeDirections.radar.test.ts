@@ -1,8 +1,8 @@
 import type { RiskDeclaration } from "@shared/cards";
 import type { DecisionAnswer, DecisionState } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -14,7 +14,7 @@ import { MergeDirections } from "./mergeDirections";
 
 const HEAD = "5d41402abc4b2a76b9719d911017c592ae0b7d21";
 
-/** A reading as a crewmate declares it on a merge card, high on Undo alone. */
+/** A reading as a helper declares it on a merge card, high on Undo alone. */
 const READING: RiskDeclaration = {
   blast: { level: "low", why: "Only the meter's export path changes" },
   behavior: { level: "medium", why: "Adds an export a person opts into" },
@@ -26,15 +26,15 @@ const READING: RiskDeclaration = {
 };
 
 /**
- * INF-11293, the captain's written-in answer: "user should also be able to
+ * The person's written-in answer: "user should also be able to
  * set direction based on risk radar that affects whether the PR can merge
  * without asking or not". The existing merge question reads the risk radar
- * the crewmate declared on the offered card as its own fact, grouped by
+ * the helper declared on the offered card as its own fact, grouped by
  * level, and says none declared without one; a question asked again at the
  * same version reads the same reading.
  */
 it("serves the declared risk radar to the merge question, says none declared without one, and keeps it when asked again", async () => {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -46,7 +46,7 @@ it("serves the declared risk radar to the merge question, says none declared wit
     id: "d-meter-undo",
     text: "In meter, a change rated high on Undo asks me before it merges.",
     revision: 1,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: project.id,
   };
@@ -54,7 +54,7 @@ it("serves the declared risk radar to the merge question, says none declared wit
     id: "d-meter-low",
     text: "In meter, a change rated low on every risk dimension merges on its own once all checks pass.",
     revision: 1,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: project.id,
   };
@@ -158,19 +158,19 @@ it("serves the declared risk radar to the merge question, says none declared wit
   expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toMatchObject({ high: ["undo"] });
 });
 
-/** A reading low on every dimension, as a crewmate declares it on a merge card. */
+/** A reading low on every dimension, as a helper declares it on a merge card. */
 const ALL_LOW: RiskDeclaration = Object.fromEntries(
   Object.entries(READING).map(([dimension, rating]) => [dimension, { ...rating, level: "low" }]),
 ) as RiskDeclaration;
 
 /**
- * INF-14691's review: a reading the model failed to give must not be kept as
+ * A review: a reading the model failed to give must not be kept as
  * the offer's answer. The first offer's reading fails, so it asks; the second
  * offer at the same version asks the model again and merges under the
  * direction its reading now permits.
  */
 it("asks again at the same version when the direction's reading failed", async () => {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -182,7 +182,7 @@ it("asks again at the same version when the direction's reading failed", async (
     id: "d-meter-low",
     text: "In meter, a change rated low on every risk dimension merges on its own once all checks pass.",
     revision: 1,
-    origin: "captain-turn",
+    origin: "person-turn",
     heard: { from: "turn" },
     scope: project.id,
   };

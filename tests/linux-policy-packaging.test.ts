@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { expect, it } from "vitest";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1109: the installed policy rejected group-write permission. Fix its package input,
+// The installed policy rejected group-write permission. Fix its package input,
 // never the installed ownership/mode assertion. This exercises the real configured hook
 // and policy bytes; the Linux installed-package journey owns root ownership and defaults.
 it("stages both package inputs without inheriting group-write permission", async () => {

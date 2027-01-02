@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { crewSpeedSchema } from "./crewSpeed";
 import { catalogEntry } from "./providers";
 import { reasoningSchema } from "./reasoning";
+import { studioSpeedSchema } from "./studioSpeed";
 
 /**
  * User-assigned intelligence slots. The catalog no longer stamps a
@@ -15,16 +15,16 @@ export const slotSchema = z.enum(["premium", "high", "medium", "low"]);
 export type Slot = z.infer<typeof slotSchema>;
 export const SLOTS: ReadonlyArray<Slot> = ["premium", "high", "medium", "low"];
 
-/** The slot automatic crewmate routing may never reach for. */
+/** The slot automatic helper routing may never reach for. */
 export const PREMIUM_SLOT = "premium" as const;
 
 /**
- * The slots automatic crewmate routing operates over, strongest first.
- * Firstmate Auto has a separate high → medium → premium → low ladder.
+ * The slots automatic helper routing operates over, strongest first.
+ * GM Auto has a separate high → medium → premium → low ladder.
  */
 export const AUTO_ROUTABLE_SLOTS: ReadonlyArray<Slot> = ["high", "medium", "low"];
 
-/** True when a crewmate slot may be chosen without the user naming the model. */
+/** True when a helper slot may be chosen without the user naming the model. */
 export function isAutoRoutableSlot(slot: Slot): boolean {
   return slot !== PREMIUM_SLOT;
 }
@@ -116,7 +116,7 @@ export const modelSlotsStateSchema = z.object({
   /** Choices survive membership changes; absent means inherit. */
   reasoning: reasoningOverridesSchema.optional(),
   /** Per offering, shared by every account; absent means Standard. */
-  speed: z.record(z.string(), crewSpeedSchema).optional(),
+  speed: z.record(z.string(), studioSpeedSchema).optional(),
   /**
    * offering → the levels whose reasoning choice is Persistent. Each such
    * level's `reasoning` choice is Max, so a version that knows no Persistent
@@ -148,30 +148,30 @@ export const servedBaselinesSchema = z.record(z.string(), z.array(z.string()));
 export type ServedBaselines = z.infer<typeof servedBaselinesSchema>;
 
 /**
- * The settled starter map (captain, 2026-09-10). Today's default-approved
- * entries with their slot attached, plus the captain's anchors. A row for
+ * The settled starter map (person, 2026-09-10). Today's default-approved
+ * entries with their slot attached, plus the person's anchors. A row for
  * an id the provider never ships is inert: seeding only runs over offerings
  * in the pool, which is why an id has to be the one its provider actually
  * serves. Fable sat here under guessed spellings before anything checked
- * them (FI3-74), so each Fable row below is the id its provider's own
+ * them, so each Fable row below is the id its provider's own
  * catalog answers with, and the Claude one moves when the model probe
  * (docs/claude-model-probe.md) says the installed client's answer moved.
  */
 export const STARTER_SLOTS: StarterMap = {
   // GPT-6.1 Sol takes high (2026-09-29), and GPT-6.1 Terra, which Pi
-  // bundles from 1.5.0, replaces it in medium (captain, 2026-11-02: "it
+  // bundles from 1.5.0, replaces it in medium (person, 2026-11-02: "it
   // should replace 6.1 sol in the default medium bucket"). GPT-6 Astra stays
   // premium and GPT-6 Luna stays low. Existing saved picks remain the
   // person's choices; migration 39 only moved earlier GPT-5.6 picks.
   // GPT-6.2 Sol and Astra start in no level: Sol 6.1 and Astra 6 are in
-  // HELD_BACK below until the captain moves them.
+  // HELD_BACK below until the person moves them.
   "openai-codex": {
     "gpt-6-astra": ["premium"],
     "gpt-6.1-sol": ["high"],
     "gpt-6.1-terra": ["medium"],
     "gpt-6-luna": ["low"],
   },
-  // Grok 4.7 is medium on every provider that serves it (captain, 2026-09-23).
+  // Grok 4.7 is medium on every provider that serves it (person, 2026-09-23).
   xai: { "grok-4.7": ["medium"] },
   "anthropic-claude": {
     // The id Claude's own client serves Fable under, which is what the model
@@ -194,34 +194,34 @@ export const STARTER_SLOTS: StarterMap = {
     "us.anthropic.claude-sonnet-5-5": ["medium"],
     "us.anthropic.claude-haiku-5-5": ["low"],
   },
-  // Kimi Code starts with these two only (captain, 2026-10-19): "k3 high,
+  // Kimi Code starts with these two only (person, 2026-10-19): "k3 high,
   // kimi-for-coding medium only".
   "kimi-coding": {
     k3: ["high"],
     "kimi-for-coding": ["medium"],
   },
-  // Claude's rows as Copilot serves them, without a low row: the captain
-  // took the plan's mirror of Claude but left out Haiku 4.5 (INF-560,
+  // Claude's rows as Copilot serves them, without a low row: the person
+  // took the plan's mirror of Claude but left out Haiku 4.5 (an earlier task,
   // 2026-10-19). Pi lists only what the account may use.
   "github-copilot": {
     "claude-fable-5.1": ["premium"],
     "claude-opus-5.5": ["high"],
     "claude-sonnet-5.5": ["medium"],
   },
-  // Antigravity's Gemini 4 models start one per crewmate level (captain,
-  // INF-9032: "hydrogen on simple, neon on normal, carbon on hard"). A
+  // Antigravity's Gemini 4 models start one per helper level (person,
+  // an earlier task: "hydrogen on simple, neon on normal, carbon on hard"). A
   // plan that offers only Hydrogen seeds only that row; the Orchestrator
   // models are never offered. The Claude and GPT models a paid Google AI
-  // plan offers start in no level, so a person's crew spends that group's
-  // limit only once they place one (captain, #982: "default assignments
+  // plan offers start in no level, so a person's studio spends that group's
+  // limit only once they place one (person, #982: "default assignments
   // from antigravity should be just the gemini models").
   "google-antigravity": {
     "gemini-4-carbon": ["high"],
     "gemini-4-neon": ["medium"],
     "gemini-4-hydrogen": ["low"],
   },
-  // OpenCode Go starts each model where the captain already placed it
-  // elsewhere, and nothing in premium (INF-6873): Kimi Code's K3 high, Grok
+  // OpenCode Go starts each model where the person already placed it
+  // elsewhere, and nothing in premium: Kimi Code's K3 high, Grok
   // 4.7 medium on every provider, GPT-6 Luna and Claude Haiku 5.5 low.
   "opencode-go": {
     "kimi-k3": ["high"],
@@ -232,13 +232,13 @@ export const STARTER_SLOTS: StarterMap = {
 };
 
 /**
- * How much of each provider's catalog gets a row (lean model lists, captain
+ * How much of each provider's catalog gets a row (lean model lists, person
  * 2026-09-23, docs/model-lists.md). `every` lists the newest generation of
  * every family the provider serves - Claude, Codex and Grok serve a handful,
  * and a new family there is news. An `ids` table names exact rows.
  * Everything else a provider serves stays reachable by name only: it is
  * never listed, announced or picked on its own. Starter rows and anything
- * the user kept (slotted, pinned, or chosen as the Firstmate model) are
+ * the user kept (slotted, pinned, or chosen as the GM model) are
  * always listed besides.
  */
 export const TRACKED_FAMILIES: Readonly<
@@ -467,15 +467,15 @@ export const slotModelViewSchema = z.object({
   /** empty = off (in no slot); may carry more than one. */
   slots: z.array(slotSchema),
   reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
-  speed: crewSpeedSchema.optional(),
+  speed: studioSpeedSchema.optional(),
   /** Union of fresh account capabilities, not a promise about a routed account. */
-  speeds: z.array(crewSpeedSchema).optional(),
+  speeds: z.array(studioSpeedSchema).optional(),
   /**
-   * The speed this model's newest reply to a faster crew request served, on
+   * The speed this model's newest reply to a faster studio request served, on
    * any account, within the last 24 hours, for a provider whose replies are
    * its speed availability (Grok). Absent: no such reply is fresh.
    */
-  servedSpeed: crewSpeedSchema.optional(),
+  servedSpeed: studioSpeedSchema.optional(),
   reasoning: z
     .partialRecord(
       slotSchema,

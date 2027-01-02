@@ -5,7 +5,7 @@ import { reportSummary } from "../../src/shared/feed";
 import type { TaskDetail, TaskView } from "../../src/shared/tasks";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import { launchClaudeCrew } from "./claudeCrew";
+import { launchClaudeStudio } from "./claudeStudio";
 import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
@@ -61,14 +61,14 @@ import {
 } from "./stack";
 
 /**
- * The deliverable axis (crew-posture rationalization Task B, captain
+ * The deliverable axis (studio-posture rationalization Task B, person
  * rulings F1-F4 of 2026-09-20). An answer task is a first-class fact on the
  * record: derived by the host from the typed `read-only` constraint, told
  * the truth in its brief - no delivery line, no rigor tier, a worktree it
- * commits nothing from - and CLOSED `done/answered` when the captain
+ * commits nothing from - and CLOSED `done/answered` when the person
  * resolves the one card that is its deliverable.
  *
- * Everything here runs through the real Firstmate turn, a real crewmate
+ * Everything here runs through the real GM turn, a real helper
  * session, the real emit -> lint -> frame path and a real card click; the
  * mock provider supplies only the two models' words.
  */
@@ -122,7 +122,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     rigor: null,
   });
 
-  // The brief the crewmate was actually SERVED says it ships nothing and its
+  // The brief the helper was actually SERVED says it ships nothing and its
   // worktree is scratch, with no rigor tier anywhere in it.
   const served = await expect
     .poll(
@@ -143,7 +143,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   expect(servedBrief).toContain(renderAnswerShapeSection());
 
   // The answer lands as ONE decision card whose actions are exactly the two
-  // the crewmate declared - never a host-attached merge/discard pair, which
+  // the helper declared - never a host-attached merge/discard pair, which
   // the card boundary refuses on an answer task.
   await expect(shownCard(page, MOCK_ANSWER_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: MOCK_ANSWER_ACTION_LABEL })).toBeVisible();
@@ -156,7 +156,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
     reportLine(page, row.key).filter({ hasText: reportSummary(MOCK_ANSWER_REPORT) }),
   ).toBeVisible({ timeout: 30_000 });
 
-  // The now panel has it waiting on the captain while the card is up. The
+  // The now panel has it waiting on the person while the card is up. The
   // open panel carries no counts line (the filter moved into its header),
   // so the waiting group itself is the evidence: this task is reachable there.
   await expandDock(page, "now");
@@ -165,7 +165,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   await expect(waiting.locator(`[data-now-key="${row.key}"]`)).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: test.info().outputPath("answer-task-waiting.png") });
 
-  // The captain's choice IS the close (F2 A): the deliverable was produced
+  // The person's choice IS the close (F2 A): the deliverable was produced
   // and reading it is the acknowledgement.
   await page.getByRole("button", { name: MOCK_ANSWER_ACTION_LABEL }).click();
   await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
@@ -197,7 +197,7 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
   // window (`paneGeometry.ts`: a row near the bottom of a tall panel must
   // not push the pane off the window). Wait for that measurement to settle,
   // so the assertion reads the clamp rather than a mid-measure frame - and
-  // so the evidence image shows what the captain sees.
+  // so the evidence image shows what the person sees.
   let settled = { top: -1, bottom: -1 };
   await expect
     .poll(
@@ -221,12 +221,12 @@ test("an answer task is briefed as shipping nothing, waits on its card, and clos
 });
 
 /**
- * INF-1879: putting the answer plan away neither chooses for the captain
+ * Putting the answer plan away neither chooses for the person
  * nor ends its task. Reopening it preserves the explicit choice, whose
- * completion still writes the task's own answered line (INF-1845).
+ * completion still writes the task's own answered line.
  * Its own app owns every prerequisite.
  */
-test("INF-1879: putting an answer plan away keeps its choices and task alive until an explicit choice", async () => {
+test("putting an answer plan away keeps its choices and task alive until an explicit choice", async () => {
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerTask],
@@ -259,7 +259,7 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
     await expect
       .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), card.taskId!))
       .toMatchObject({ status: "done", closedReason: "answered" });
-    // INF-1845: an explicit choice closes with its chosen label; plain Answered is for a close without a choice.
+    // An explicit choice closes with its chosen label; plain Answered is for a close without a choice.
     await expect(
       statusLine(page, detail.key).filter({ hasText: MOCK_ANSWER_ACTION_LABEL }),
     ).toBeVisible({ timeout: 30_000 });
@@ -282,14 +282,14 @@ test("INF-1879: putting an answer plan away keeps its choices and task alive unt
 });
 
 /**
- * INF-1226: INF-1220 asked the captain's consent to sign a test app, and
- * the captain's allow closed the task answered before anything was signed.
- * A choice on a card its crewmate declared `continues` is not the task's
- * answer: it reaches the crewmate, which goes on to its answer, and the
+ * An earlier task asked the person's consent to sign a test app, and
+ * the person's allow closed the task answered before anything was signed.
+ * A choice on a card its helper declared `continues` is not the task's
+ * answer: it reaches the helper, which goes on to its answer, and the
  * choice on the answer card closes the task. Its own app, so it owns every
  * prerequisite.
  */
-test("a choice on an answer task's consent card resumes its crewmate, and the answer card's choice closes it", async () => {
+test("a choice on an answer task's consent card resumes its helper, and the answer card's choice closes it", async () => {
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [answerConsent],
@@ -406,7 +406,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
       timeout: 30_000,
     });
 
-    // The first mate hears that one close, about the answer, never the consent.
+    // The GM hears that one close, about the answer, never the consent.
     const told = renderWake({
       facts: {
         kind: "answer-closed",
@@ -416,7 +416,7 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
           task: { id: taskId, key, title },
           card: { id: answer.id, title: SIGNED_CARD_TITLE },
           choice: { ...SIGNED_CHOICE, effect: null },
-          close: { status: "done", reason: "answered", actor: "captain" },
+          close: { status: "done", reason: "answered", actor: "person" },
         },
       },
     });
@@ -436,11 +436,11 @@ test("a choice on an answer task's consent card resumes its crewmate, and the an
 });
 
 /**
- * FI3-1581: the captain acknowledges the answer in its thread. Firstmate
+ * The person acknowledges the answer in its thread. GM
  * puts a note on that task and, in the same turn, settles it answered. The
- * note stays because the captain has not read it; the corner ends no task.
+ * note stays because the person has not read it; the corner ends no task.
  */
-test("a Firstmate note on an answer task stays up after settle_task answered", async () => {
+test("a GM note on an answer task stays up after settle_task answered", async () => {
   const own = await launchApp({
     withMockProvider: true,
     scenarios: [ownRentAnswer, answerTask],
@@ -463,8 +463,8 @@ test("a Firstmate note on an answer task stays up after settle_task answered", a
     await expectCardSeen(page, MOCK_ANSWER_CARD_TITLE);
     await cardReply(page).field.fill(ANSWER_READ_MARKER);
     await cardReply(page).send.click();
-    // Its crewmate ends the answer card the captain had read: it stays,
-    // ended, until they close it (INF-3071).
+    // Its helper ends the answer card the person had read: it stays,
+    // ended, until they close it.
     await closeEndedCard(page, MOCK_ANSWER_CARD_TITLE, { timeout: 30_000 });
     await expect(shownCard(page, OWN_RENT_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
     await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
@@ -485,15 +485,15 @@ test("a Firstmate note on an answer task stays up after settle_task answered", a
 });
 
 /**
- * INF-721 friction 1: the captain chooses on an answer task's card while its
- * crewmate is still working. The choice stops that turn to close the task,
+ * The person chooses on an answer task's card while its
+ * helper is still working. The choice stops that turn to close the task,
  * and the stopped turn's end is not a cancel: the task closes answered and
- * the first mate hears the choice, once. INF-648's 11:21 AM choice closed
- * cancelled and never reached the first mate. Its own app, on the Claude
- * crew, whose stand-in holds the crewmate's next step open.
+ * the GM hears the choice, once. An earlier task's 11:21 AM choice closed
+ * cancelled and never reached the GM. Its own app, on the Claude
+ * studio, whose stand-in holds the helper's next step open.
  */
-test("a choice on an answer card while its crewmate works closes it answered and reaches the first mate", async () => {
-  const own = await launchClaudeCrew({ scenarios: [answerMidTurn, answerTask] });
+test("a choice on an answer card while its helper works closes it answered and reaches the GM", async () => {
+  const own = await launchClaudeStudio({ scenarios: [answerMidTurn, answerTask] });
   let taskId: string | undefined;
   try {
     const { page, mockProvider } = own;
@@ -503,7 +503,7 @@ test("a choice on an answer card while its crewmate works closes it answered and
     await input.fill(`${ANSWER_MID_TURN_MARKER} ${ANSWER_MID_TURN_TITLE}`);
     await input.press("Enter");
 
-    // The card is up and the crewmate's turn still runs: its next step
+    // The card is up and the helper's turn still runs: its next step
     // waits on the model.
     await expect(shownCard(page, ANSWER_MID_TURN_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
@@ -541,7 +541,7 @@ test("a choice on an answer card while its crewmate works closes it answered and
           task: { id: card.taskId, key, title },
           card: { id: card.id, title: card.title },
           choice: { id: "free-and-restart", label: ANSWER_MID_TURN_CHOICE, effect: null },
-          close: { status: "done", reason: "answered", actor: "captain" },
+          close: { status: "done", reason: "answered", actor: "person" },
         },
       },
     });

@@ -75,7 +75,7 @@ function startJob(body: string): ScenarioAnswer | undefined {
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: "The lamp shines.",
@@ -93,9 +93,9 @@ function startJob(body: string): ScenarioAnswer | undefined {
 
 export const gameOpens: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
+  ({ body, isGm, wantsStream }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) return startJob(body);
+    if (isGm) return startJob(body);
     const kind = body.includes(GAME_OPENS_MARKER)
       ? "web"
       : body.includes(ENGINE_GAME_MARKER)

@@ -11,7 +11,7 @@ import { pressKey } from "./windowKeys";
 
 /**
  * The Automation panel's Open Automation (docs/automation.md, "The
- * Automation panel"), the captain's ask: "the automation panel should also
+ * Automation panel"), the person's ask: "the automation panel should also
  * have an expand button that takes me to the full set of automations in the
  * settings page".
  *

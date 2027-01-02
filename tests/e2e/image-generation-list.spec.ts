@@ -14,12 +14,12 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
- * INF-11689's approved plan, part 1: the Image generation list in Settings >
+ * An approved plan, part 1: the Image generation list in Settings >
  * Intelligence (docs/image-generation.md). Its Codex row shows after Web
- * search while a Codex account is connected, starts on (the captain's
+ * search while a Codex account is connected, starts on (the person's
  * `image_default` answer, "On, like the Web search rows"), turns off by
  * keyboard and stays off after a restart; with no Codex account the list is
- * not there. INF-12002's approved plan adds a Grok row after Codex while a
+ * not there. An approved plan adds a Grok row after Codex while a
  * Grok subscription sign-in is connected, on until switched off; a Grok API
  * key shows no row.
  */

@@ -9,7 +9,7 @@ import { openSize, openWindow } from "./window";
 /**
  * The conversation's Everything view leaves the reader where their own
  * scroll put them (issue #1412: scrolled up with the trackpad while the
- * crew worked, it went back to the newest round with no click and no new
+ * studio worked, it went back to the newest round with no click and no new
  * message; docs/renderer.md, "Long lists": the list stays at its end as
  * rows are measured and arrive, unless the scroller moved up). A trackpad's
  * stroke reaches the view as a stream of small steps, one a frame, and none
@@ -50,7 +50,7 @@ test("a reader's small upward scroll steps stay, and a new round follows only at
   /** Every round, newest first, as the core pages them. */
   let rounds = Array.from({ length: ROUNDS }, (_, i) => roundOf(ROUNDS - i));
   const bridge = fakeBridge(subscribed(freshHome()));
-  bridge.answer("inf:conversation:thread", async (request?: ConversationPageRequest) => {
+  bridge.answer("gm:conversation:thread", async (request?: ConversationPageRequest) => {
     const from = request?.before ? rounds.findIndex((r) => r.id === request.before?.id) + 1 : 0;
     return { rounds: rounds.slice(from, from + PAGE), more: from + PAGE < rounds.length };
   });
@@ -86,13 +86,13 @@ test("a reader's small upward scroll steps stay, and a new round follows only at
       top: round.getBoundingClientRect().top - box.top,
     };
   };
-  /** A new round at the foot, as the captain's message brings one: the core reads it, the window reads again. */
+  /** A new round at the foot, as the person's message brings one: the core reads it, the window reads again. */
   let newest = ROUNDS;
   const newRound = async () => {
     newest += 1;
     rounds = [roundOf(newest), ...rounds];
     const read = roundsRead();
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "user_turn",
       text: `What did the gauge read at berth ${newest}?`,
     });

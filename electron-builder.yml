@@ -42,7 +42,7 @@ files:
   - package.json
   - "!**/*.map"
   - "!**/*.md"
-  # The app ships no Claude client (F14, captain lock 2026-09-20): a Claude
+  # The app ships no Claude client (F14, person lock 2026-09-20): a Claude
   # account runs the Claude Code the person installed, the same install that
   # holds the machine's default login. The SDK's platform packages (one
   # ~300 MB binary per platform, its optionalDependencies) stay in
@@ -118,7 +118,7 @@ extraResources:
   # hash, and `pnpm build` leaves the folder empty.
   - from: packaging/generated/release-notes
     to: release-notes
-  # The app's own git credential helper (docs/forge.md, "Crew git through
+  # The app's own git credential helper (docs/forge.md, "Studio git through
   # the app"): git runs it by path for the app's git endpoint, so it ships
   # outside the archive, where a spawn can execute it, with its executable mode.
   - from: resources/git-credential-heygm
@@ -130,13 +130,13 @@ extraResources:
   # outside the archive, with its symlinks and executable modes.
   - from: vendor/git
     to: git
-  # The one-file directory that puts that git first on a crewmate's search
+  # The one-file directory that puts that git first on a helper's search
   # path (src/core/hostEnv.ts): scripts/git-launcher.c, compiled for both
   # chips in one file by scripts/build-git-launcher.ts (postinstall), so the
   # universal merge takes it as it is.
   - from: vendor/git-bin
     to: git-bin
-  # The computer app's built-in Tailscale helper (INF-9620 part 1): Go program
+  # The computer app's built-in Tailscale helper: Go program
   # on tsnet built by scripts/build-tailscale.ts, shipped outside app.asar
   # beside bundled git and signed with the app.
   - from: vendor/tailscale
@@ -225,7 +225,7 @@ mac:
     # (docs/devices.md, "Macs nearby"). It adds no permission: listing Macs
     # nearby needs no entitlement and no Bonjour service list on macOS.
     NSLocalNetworkUsageDescription: HeyGM lists the computers on your network that have Remote Login on, so you can add one, reaches the computers you added, and lets your phone find this Mac.
-    # The sentence macOS shows when a crewmate's search reaches another
+    # The sentence macOS shows when a helper's search reaches another
     # app's data (docs/macos-privacy.md). macOS shows one sentence for every
     # such question, so it cannot name the task; the task's own record does.
     NSAppDataUsageDescription: A helper's search reached files that another app keeps. HeyGM's work rarely needs them, so Don't Allow is usually fine.

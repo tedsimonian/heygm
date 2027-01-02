@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { useEffect } from "react";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { GM_SELECT_STYLE } from "./GeneralTab";
 import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 import {
   SUMMARY_POINT_WORDS,
@@ -12,8 +12,8 @@ import {
 import { useSettingSave } from "./useSettingSave";
 
 /**
- * Where the first mate's and the crew's long conversations summarize
- * (docs/firstmate-runaway-hardening.md, "Conversation length"): Automatic,
+ * Where the GM's and the studio's long conversations summarize
+ * (docs/gm-runaway-hardening.md, "Conversation length"): Automatic,
  * a number of tokens, or each model's own limit. A native select, so Tab
  * reaches it and the arrows or a first letter pick a point.
  */
@@ -57,7 +57,7 @@ export function SummaryPointRow() {
               }),
             );
           }}
-          style={FIRSTMATE_SELECT_STYLE}
+          style={GM_SELECT_STYLE}
         >
           {view === null ? <option value="" /> : null}
           {summaryPointChoices().map((choice) => (

@@ -1,35 +1,35 @@
 /**
- * INF-7549's approved plan: the captain asked that when a file is cut, the
- * copy the first mate sees hints that "it needs to pass to a crewmate if full
- * read is needed". The first mate reads a cut file on three paths - the main
+ * An approved plan: the person asked that when a file is cut, the
+ * copy the GM sees hints that "it needs to pass to a helper if full
+ * read is needed". The GM reads a cut file on three paths - the main
  * message box, a reply on its own card and the files a choice on its own card
- * carries - and each gets the hint under the pointer. A crewmate, which can
- * open the file, gets none. On a crewmate's card the files go where the
- * choice goes: a choice the app carries out tells the first mate. A builder
- * grounded on such a task reads the crewmate's copy in its brief. Each case
- * drives the real composer or a real CrewSupervisor through the crew harness.
+ * carries - and each gets the hint under the pointer. A helper, which can
+ * open the file, gets none. On a helper's card the files go where the
+ * choice goes: a choice the app carries out tells the GM. A builder
+ * grounded on such a task reads the helper's copy in its brief. Each case
+ * drives the real composer or a real StudioSupervisor through the studio harness.
  */
 import type { Card } from "@shared/cards";
 import { withAnythingElse } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initAttachmentsDir } from "../attachments";
 import { prepareComposerTurn } from "../composerTurn";
-import { CUT_FILE_FIRSTMATE_HINT, initOverflowDir } from "../overflow";
+import { CUT_FILE_GM_HINT, initOverflowDir } from "../overflow";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
-import type { CrewmateSpec } from "./crewSession";
+import { GM_RECIPIENT } from "../storage/inboxStore";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 /** A build log of about 4,700 characters, past the 2,000 a reader gets inline. */
 const LOG = Array.from(
@@ -40,7 +40,7 @@ const LOG = Array.from(
 
 /** The pointer line and the hint after it, as one reader receives them. */
 const POINTER_THEN_HINT = new RegExp(
-  `\\[truncated \\d+ more characters; full text: \\S+\\.txt\\]\\n${CUT_FILE_FIRSTMATE_HINT.replace(/[[\].?]/g, "\\$&")}`,
+  `\\[truncated \\d+ more characters; full text: \\S+\\.txt\\]\\n${CUT_FILE_GM_HINT.replace(/[[\].?]/g, "\\$&")}`,
 );
 
 function prepared() {
@@ -48,9 +48,9 @@ function prepared() {
   initOverflowDir(scratchDir("cut-hint-overflow-"));
 }
 
-function firstmateCard(h: ReturnType<typeof setup>): string {
-  const id = h.supervisor.cards.addFirstmateCard({
-    id: "fm-build",
+function gmCard(h: ReturnType<typeof setup>): string {
+  const id = h.supervisor.cards.addGmCard({
+    id: "gm-build",
     title: "Why did the build slow down",
     body: "<p>Paste the build log and I will look.</p>",
     actions: [
@@ -58,7 +58,7 @@ function firstmateCard(h: ReturnType<typeof setup>): string {
       { id: "skip", label: "Skip it" },
     ],
   });
-  h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
   return id;
 }
 
@@ -69,35 +69,35 @@ const LOOK_OR_SKIP: Action[] = [
   { id: "skip", label: "Skip it" },
 ];
 
-async function crewmateCard(actions: Action[] = LOOK_OR_SKIP) {
+async function helperCard(actions: Action[] = LOOK_OR_SKIP) {
   prepared();
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Speed up the build",
     intent: intentOf("speed up the build"),
   });
   await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
   await emitCard.run({
     title: "Which module should I look at first",
     body: "<p>Paste the build log and I will pick.</p>",
     actions,
   });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
+  helper.emit({ type: "turn_end", taskId });
+  helper.finishPrompt();
   await tick();
   const card = h.cardStore.listOpen().find((entry) => entry.taskId === taskId) as Card;
-  return { ...h, crewmate, card };
+  return { ...h, helper, card };
 }
 
-/** An answer task's crewmate, and a builder grounded on that task once it closes. */
+/** An answer task's helper, and a builder grounded on that task once it closes. */
 function answerAndBuilder() {
   prepared();
-  const answerCrew = fakeCrewmate();
-  const builderCrew = fakeCrewmate();
-  const h = setup(answerCrew, {
-    crewmates: [builderCrew],
+  const answerStudio = fakeHelper();
+  const builderStudio = fakeHelper();
+  const h = setup(answerStudio, {
+    helpers: [builderStudio],
     classifier: {
       classify: async (input) =>
         input.title.startsWith("Why")
@@ -122,16 +122,16 @@ function answerAndBuilder() {
         shape: { basis: h.tasks.get(basis)?.key ?? basis },
       });
       await tick();
-      return builderCrew.promptCalls[0] ?? "";
+      return builderStudio.promptCalls[0] ?? "";
     },
   };
 }
 
-function lastHeard(crewmate: ReturnType<typeof fakeCrewmate>): string {
-  return crewmate.steer.mock.calls.at(-1)?.[0] ?? crewmate.promptCalls.at(-1) ?? "";
+function lastHeard(helper: ReturnType<typeof fakeHelper>): string {
+  return helper.steer.mock.calls.at(-1)?.[0] ?? helper.promptCalls.at(-1) ?? "";
 }
 
-describe("a cut file's hint goes to the first mate only", () => {
+describe("a cut file's hint goes to the GM only", () => {
   it("follows the pointer in a message from the main box", () => {
     prepared();
     const turn = prepareComposerTurn({
@@ -141,12 +141,12 @@ describe("a cut file's hint goes to the first mate only", () => {
     expect(turn.text).toMatch(POINTER_THEN_HINT);
   });
 
-  it("follows the pointer in a reply on a first mate card", () => {
+  it("follows the pointer in a reply on a GM card", () => {
     prepared();
-    const h = setup(fakeCrewmate());
-    const id = firstmateCard(h);
+    const h = setup(fakeHelper());
+    const id = gmCard(h);
     const converse = vi.fn();
-    h.supervisor.setFirstmateHooks({
+    h.supervisor.setGmHooks({
       notifyOp: vi.fn(),
       retryConverse: vi.fn(),
       converseAboutCard: converse,
@@ -158,10 +158,10 @@ describe("a cut file's hint goes to the first mate only", () => {
     expect(converse.mock.calls[0]?.[1]).toMatch(POINTER_THEN_HINT);
   });
 
-  it("follows the pointer in the files a choice on a first mate card carries", () => {
+  it("follows the pointer in the files a choice on a GM card carries", () => {
     prepared();
-    const h = setup(fakeCrewmate());
-    const id = firstmateCard(h);
+    const h = setup(fakeHelper());
+    const id = gmCard(h);
     const before = h.ops.length;
     h.supervisor.cardActions.act(id, "look", "chrome", {
       answers: withAnythingElse([], "Here it is"),
@@ -172,31 +172,31 @@ describe("a cut file's hint goes to the first mate only", () => {
     expect(told[0]).toMatch(POINTER_THEN_HINT);
   });
 
-  it("is not in a reply a crewmate hears", async () => {
-    const h = await crewmateCard();
+  it("is not in a reply a helper hears", async () => {
+    const h = await helperCard();
     h.supervisor.cardActions.replyToCard(h.card.id, "Here it is", undefined, undefined, undefined, [
       { name: "build.log", text: LOG },
     ]);
     await tick();
-    const heard = lastHeard(h.crewmate);
+    const heard = lastHeard(h.helper);
     expect(heard).toContain("[truncated ");
-    expect(heard).not.toContain(CUT_FILE_FIRSTMATE_HINT);
+    expect(heard).not.toContain(CUT_FILE_GM_HINT);
   });
 
-  it("is not in a choice's files a crewmate hears", async () => {
-    const h = await crewmateCard();
+  it("is not in a choice's files a helper hears", async () => {
+    const h = await helperCard();
     h.supervisor.cardActions.act(h.card.id, "look", "chrome", {
       answers: withAnythingElse([], "Here it is"),
       files: [{ name: "build.log", text: LOG }],
     });
     await tick();
-    const heard = lastHeard(h.crewmate);
+    const heard = lastHeard(h.helper);
     expect(heard).toContain("[truncated ");
-    expect(heard).not.toContain(CUT_FILE_FIRSTMATE_HINT);
+    expect(heard).not.toContain(CUT_FILE_GM_HINT);
   });
 
-  it("follows the pointer when a crewmate card's choice the app carries out tells the first mate", async () => {
-    const h = await crewmateCard([
+  it("follows the pointer when a helper card's choice the app carries out tells the GM", async () => {
+    const h = await helperCard([
       {
         id: "settings",
         label: "Open settings",
@@ -205,7 +205,7 @@ describe("a cut file's hint goes to the first mate only", () => {
       },
       { id: "skip", label: "Skip it" },
     ]);
-    const steers = h.crewmate.steer.mock.calls.length;
+    const steers = h.helper.steer.mock.calls.length;
     const before = h.ops.length;
     h.supervisor.cardActions.act(h.card.id, "settings", "chrome", {
       answers: withAnythingElse([], "Here it is"),
@@ -215,7 +215,7 @@ describe("a cut file's hint goes to the first mate only", () => {
     const told = h.ops.slice(before);
     expect(told).toHaveLength(1);
     expect(told[0]).toMatch(POINTER_THEN_HINT);
-    expect(h.crewmate.steer.mock.calls.length).toBe(steers);
+    expect(h.helper.steer.mock.calls.length).toBe(steers);
   });
 
   it("is not in the brief of a builder grounded on an answer task whose closing choice carried a cut file", async () => {
@@ -238,12 +238,12 @@ describe("a cut file's hint goes to the first mate only", () => {
     });
     await tick();
     expect(h.tasks.get(answer)).toMatchObject({ status: "done", closedReason: "answered" });
-    // The answer-closed notice is where the first mate reads the files.
-    const closed = h.inbox.pending(FIRSTMATE_RECIPIENT).map((wake) => renderWake(wake));
+    // The answer-closed notice is where the GM reads the files.
+    const closed = h.inbox.pending(GM_RECIPIENT).map((wake) => renderWake(wake));
     expect(closed.join("\n")).toMatch(POINTER_THEN_HINT);
     const brief = await h.build(answer);
     expect(brief).toMatch(/\[truncated \d+ more characters; full text: /);
-    expect(brief).not.toContain(CUT_FILE_FIRSTMATE_HINT);
+    expect(brief).not.toContain(CUT_FILE_GM_HINT);
   });
 
   it("is not in the brief of a builder grounded on an answer task whose closed card took a cut file", async () => {
@@ -256,11 +256,11 @@ describe("a cut file's hint goes to the first mate only", () => {
     });
     await tick();
     const card = h.cardStore.listOpen().find((entry) => entry.taskId === answer) as Card;
-    h.tasks.close(answer, { status: "done", reason: "answered", actor: "captain" });
+    h.tasks.close(answer, { status: "done", reason: "answered", actor: "person" });
     await tick();
-    // The closed task's card is the first mate's to answer.
+    // The closed task's card is the GM's to answer.
     const converse = vi.fn();
-    h.supervisor.setFirstmateHooks({
+    h.supervisor.setGmHooks({
       notifyOp: vi.fn(),
       retryConverse: vi.fn(),
       converseAboutCard: converse,
@@ -276,6 +276,6 @@ describe("a cut file's hint goes to the first mate only", () => {
     expect(converse.mock.calls[0]?.[1]).toMatch(POINTER_THEN_HINT);
     const brief = await h.build(answer);
     expect(brief).toMatch(/\[truncated \d+ more characters; full text: /);
-    expect(brief).not.toContain(CUT_FILE_FIRSTMATE_HINT);
+    expect(brief).not.toContain(CUT_FILE_GM_HINT);
   });
 });

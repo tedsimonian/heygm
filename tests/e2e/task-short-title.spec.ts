@@ -1,20 +1,20 @@
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import { waitForFirstmateIdle } from "./crew";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * A task's short title (docs/task-record.md, "A task's short title"): the
- * captain asked for crew labels that can show a description of at most
- * three words, so the first mate writes one with every title it files.
+ * person asked for studio labels that can show a description of at most
+ * three words, so the GM writes one with every title it files.
  * The running app saves it on the record and serves it on the board and the
  * task's detail; one over the room is refused and nothing is filed.
  * Its data is one disposable project in the launcher's private home.
@@ -22,9 +22,9 @@ import { pressWindowKey, typeInto } from "./windowKeys";
 
 async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<string[]> {
   if (!app.mockProvider) throw new Error("Asking GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -75,8 +75,8 @@ test("a task filed with a short title keeps it on the board and in its detail, a
     });
 
     await test.step("a short title over three words is refused, naming its room, and nothing is filed", async () => {
-      const title = "Let crew labels show a short description";
-      const [refused] = await file(title, "Crew label setting choice");
+      const title = "Let studio labels show a short description";
+      const [refused] = await file(title, "Studio label setting choice");
       expect(refused).toContain("The short title is 4 words and 25 characters");
       const board = await page.evaluate(() => window.heygm.tasks.board());
       expect(board.tasks.some((task) => task.title === title)).toBe(false);

@@ -9,11 +9,11 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-17566: Settings, Devices said in English, whatever language the window
+ * Settings, Devices said in English, whatever language the window
  * spoke, what another user on the computer can read of the person's home
  * folder. The goal: that sentence "is worded from the catalog in every
- * language, on macOS, Linux and Windows". A computer that controls the first
- * mate shows a sentence of its own there, which names the first mate's
+ * language, on macOS, Linux and Windows". A computer that controls the
+ * GM shows a sentence of its own there, which names the GM's
  * computer.
  */
 
@@ -41,17 +41,17 @@ const FRENCH_ON_A_VIEW =
 
 test("Settings, Devices says in the window's language what another user can read of the home folder", async () => {
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: "fr" },
     },
   });
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:sign-ins", []);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:list", []);
+  bridge.answer("gm:devices:sign-ins", []);
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => document.documentElement.lang).toBe("fr");

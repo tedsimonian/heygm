@@ -8,13 +8,13 @@ export const UNREGISTER_REPO_PROMPT_MARKER = "unregister the repository ";
 
 export const AMBIGUOUS_PROMPT_MARKER = "which project should take this";
 
-/** The one decision card the mock Firstmate asks with on an ambiguous request. */
+/** The one decision card the mock GM asks with on an ambiguous request. */
 export const MOCK_WHICH_PROJECT_TITLE = "Which project?";
 
 export const workspaceInference: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (!hasToolResults && latestUserTail.includes(UNREGISTER_REPO_PROMPT_MARKER)) {
       const named = latestUserTail.match(/unregister the repository ([\w][\w.-]*)/)?.[1] as string;
       const repo = contextRepos(body).find(([name]) => name === named);

@@ -15,11 +15,11 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * The first launch starts on this computer, and asks where the first mate
+ * The first launch starts on this computer, and asks where the GM
  * lives once Use another computer is pressed (docs/first-launch.md): three
  * equal choices and the move-later line. Driven by keys as a person does:
  * the arrows move between the choices and Enter opens one. Another computer
- * sets the first mate up there over SSH (tests/browser/welcome-set-up-there),
+ * sets the GM up there over SSH (tests/browser/welcome-set-up-there),
  * or by its Set it up with commands lists the commands to run there, ending
  * at One already running's paste box; Back comes back to the three choices,
  * then to the start.
@@ -27,9 +27,9 @@ import { openSize, openWindow } from "./window";
 
 const CHOICES = "[data-gate-choices]";
 
-test("the welcome asks where the first mate lives, and each choice opens its own way in", async () => {
+test("the welcome asks where the GM lives, and each choice opens its own way in", async () => {
   // Another computer's address form looks for computers nearby, and hears none.
-  const bridge = fakeBridge({ ...freshHome(), "inf:devices:nearby": NEARBY_OFF });
+  const bridge = fakeBridge({ ...freshHome(), "gm:devices:nearby": NEARBY_OFF });
   const copied = clipboard();
   await openSize();
   await openWindow(bridge);

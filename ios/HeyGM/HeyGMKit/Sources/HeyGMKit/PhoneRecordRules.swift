@@ -1,15 +1,15 @@
 import Foundation
 
-/// INF-2935 (INF-2928 piece 2): the Mac's task record, read the way its record reads it - the bar (`recordBarOf`,
+/// The Mac's task record, read the way its record reads it - the bar (`recordBarOf`,
 /// src/shared/recordBar.ts), the pill's tone and status reason (src/renderer/src/cards/recordFooter.ts, RecordCard.tsx,
 /// src/shared/taskWaits.ts), the tabs (src/renderer/src/cards/taskTabs.ts), the attention sentence and closed line
-/// (src/shared/recordAttention.ts), the captain's words folded under the goal (RecordHead.tsx), Drop task's question
-/// (src/shared/recordDrop.ts), the Crewmate tab's state (crewmateState.ts) and the More row (the record frame's
+/// (src/shared/recordAttention.ts), the person's words folded under the goal (RecordHead.tsx), Drop task's question
+/// (src/shared/recordDrop.ts), the Helper tab's state (helperState.ts) and the More row (the record frame's
 /// `paintFacts`). PhoneRecordRulesTests replays the Mac's own readings, recorded by scripts/generate-phone-scene.ts.
 public enum PhoneRecord {
     // MARK: The bar
 
-    /// The end slot, at the bar's leading edge: Drop task in every state, or Dismiss on the first mate's question.
+    /// The end slot, at the bar's leading edge: Drop task in every state, or Dismiss on the GM's question.
     public enum End: String, Sendable { case dropTask = "drop-task", stopTask = "stop-task", dismissQuestion = "dismiss-question" }
     /// The next slot, at the bar's trailing edge.
     public enum Next: String, Sendable {
@@ -34,7 +34,7 @@ public enum PhoneRecord {
         public let blocked: Bool
     }
 
-    /// The record's Project fact, as the Mac's record writes it (INF-4220): the project's name, with the repository
+    /// The record's Project fact, as the Mac's record writes it: the project's name, with the repository
     /// beside it in a project of several; the repository alone while the board has not named the project.
     public static func projectFact(_ task: PhoneTask, board: PhoneBoard?) -> String? {
         let project = board?.projects.first(where: { $0.id == task.projectId })
@@ -70,7 +70,7 @@ public enum PhoneRecord {
         // The bar acts on this task, never on its parts, so it reads the parent's own status (`recordBarOf`).
         let mark = PhoneTaskFacts.status(task, followParts: false).mark
         let parent = task.status == "open" && parts > 0
-        // Start picks started work up from the backlog whatever it waits on: its crewmate goes on waiting.
+        // Start picks started work up from the backlog whatever it waits on: its helper goes on waiting.
         let backlog = task.status == "active" && task.backlogSince != nil
         let blocked = !backlog && (!task.blockedBy.isEmpty || task.flags?.blocked == true)
         let startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked))
@@ -89,7 +89,7 @@ public enum PhoneRecord {
 
     // MARK: The top row
 
-    /// The pill's tone: accent while the task waits on the captain, danger on an interruption or a failure.
+    /// The pill's tone: accent while the task waits on the person, danger on an interruption or a failure.
     public static func pillTone(_ task: PhoneTask) -> String {
         let mark = PhoneTaskFacts.status(task).mark
         if mark == "waiting" { return "accent" }
@@ -142,7 +142,7 @@ public enum PhoneRecord {
         if reading.mark == "waiting" && remaining.contains(where: { $0.kind == "decision" }) { return reading.with(reason: reason) }
         let posture = task.workPosture?.reason
         let represented = reading.reason.isEmpty || posture == "checks" || posture == "job" || posture == "dependency"
-            || (posture == "captain" && waits.contains { owned.contains($0.id) && $0.kind == "decision" })
+            || (posture == "person" && waits.contains { owned.contains($0.id) && $0.kind == "decision" })
             || posture == "timed-wait" || (posture == "access" && task.workPosture?.hold?.class == "no_headroom")
             || task.status == "open"
         let warning = reading.outOfReach || ["starting", "interrupted", "waiting"].contains(reading.mark) || task.startNotice != nil
@@ -210,7 +210,7 @@ public enum PhoneRecord {
     // MARK: The tabs
 
     public enum Tab: Hashable, Sendable {
-        case info, timeline, cards(Int), files(Int), activity, crewmate
+        case info, timeline, cards(Int), files(Int), activity, helper
         public var label: String {
             switch self {
             case .info: PhoneRecordWords.info
@@ -218,7 +218,7 @@ public enum PhoneRecord {
             case .cards: PhoneRecordWords.cards
             case .files: PhoneMessages.taskTabFiles()
             case .activity: PhoneRecordWords.activity
-            case .crewmate: PhoneRecordWords.crewmate
+            case .helper: PhoneRecordWords.helper
             }
         }
         public var id: String {
@@ -228,7 +228,7 @@ public enum PhoneRecord {
             case .cards: "cards"
             case .files: "files"
             case .activity: "activity"
-            case .crewmate: "crewmate"
+            case .helper: "helper"
             }
         }
         /// The number beside a tab's name: Cards' and Files'.
@@ -242,8 +242,8 @@ public enum PhoneRecord {
 
     /// Info, then Timeline once the record has an Activity line and the computer sent where its time went, Cards with
     /// its count once the task showed one, Files with its count once a card held a file, picture, recording or sound
-    /// clip, Activity once it has a line, Crewmate once a crewmate ran it; none while there is only Info. The captain
-    /// placed Files on INF-9315: "Info, Cards, Files, Activity, Crewmate, Browser", and Timeline next to Info on the
+    /// clip, Activity once it has a line, Helper once a helper ran it; none while there is only Info. The person
+    /// placed Files on an earlier task: "Info, Cards, Files, Activity, Helper, Browser", and Timeline next to Info on the
     /// plan for outside request #457. A computer on an older app sends no time, so its records show no Timeline.
     public static func tabs(_ task: PhoneTask) -> [Tab] {
         var tabs: [Tab] = [.info]
@@ -252,7 +252,7 @@ public enum PhoneRecord {
         if let count = task.cards?.count, count > 0 { tabs.append(.cards(count)) }
         if case let count = PhoneTaskFiles.list(task.cards ?? []).count, count > 0 { tabs.append(.files(count)) }
         if activity { tabs.append(.activity) }
-        if task.startedAt != nil { tabs.append(.crewmate) }
+        if task.startedAt != nil { tabs.append(.helper) }
         return tabs.count > 1 ? tabs : []
     }
 
@@ -299,11 +299,11 @@ public enum PhoneRecord {
             guidance = PhoneMessages.taskRecordCrashHeldGuidance()
             urgent = true
         } else if live && task.workPosture?.state == "active" {
-            // Checks, jobs and replies still move without the captain.
+            // Checks, jobs and replies still move without the person.
         } else if live, let hold = task.hold {
             title = hold.title
             guidance = hold.text
-        } else if live && (task.flags?.needsYou == true || task.flags?.held == true || task.captainWait == true) {
+        } else if live && (task.flags?.needsYou == true || task.flags?.held == true || task.personWait == true) {
             title = PhoneMessages.phoneRecordAttentionPaused()
             guidance = task.outcomeSummary.flatMap { $0.isEmpty ? nil : $0 } ?? PhoneMessages.phoneRecordAttentionPausedGuidance()
         } else if task.status == "open", let children = task.children, children.total > 0 {
@@ -432,13 +432,13 @@ public enum PhoneRecord {
         return ClosedLine(lead: .closed(word: word, note: details.isEmpty ? nil : details), at: at, change: nil)
     }
 
-    /// The captain's messages on the task besides the words that started it.
+    /// The person's messages on the task besides the words that started it.
     public static func asks(_ task: PhoneTask) -> [PhoneTask.Ask] {
         let words = task.intent?.userWords ?? ""
         return (task.asks ?? []).filter { $0.text != words }
     }
 
-    /// The fold under the goal, named by what it holds with how many of the captain's messages are in it.
+    /// The fold under the goal, named by what it holds with how many of the person's messages are in it.
     public static func wordsFoldName(_ task: PhoneTask) -> String? {
         let words = task.intent?.userWords ?? ""
         let count = asks(task).count + (words.isEmpty ? 0 : 1)
@@ -491,7 +491,7 @@ public enum PhoneRecord {
          "local-only": PhoneMessages.phoneRecordModeLocal(), "in-place": PhoneMessages.phoneRecordModeInPlace()]
     }
 
-    /// The record's one closed More row: the crewmate, the branch and the task's policies with where each came from.
+    /// The record's one closed More row: the helper, the branch and the task's policies with where each came from.
     public static func more(_ task: PhoneTask) -> More? {
         var facts: [Fact] = []
         func fact(_ id: String, _ term: String, _ value: String, _ source: String? = nil) {
@@ -501,8 +501,8 @@ public enum PhoneRecord {
             fact("deliverable", PhoneMessages.phoneRecordFactResult(), PhoneMessages.phoneRecordFactOperation())
         }
         if let assignee = task.assignee {
-            fact("crewmate", PhoneMessages.phoneRecordFactCrewmate(),
-                 task.modelLabel.map { PhoneMessages.phoneRecordFactCrewmateOn(crewmate: assignee, model: $0) } ?? assignee)
+            fact("helper", PhoneMessages.phoneRecordFactHelper(),
+                 task.modelLabel.map { PhoneMessages.phoneRecordFactHelperOn(helper: assignee, model: $0) } ?? assignee)
         }
         if let branch = task.repo?.branch, !branch.isEmpty { fact("branch", PhoneMessages.phoneRecordFactBranch(), branch) }
         if let into = task.repo?.into, !into.isEmpty { fact("into", PhoneMessages.recordFactGoesInto(), into) }
@@ -582,38 +582,38 @@ public enum PhoneRecord {
         return lines.joined(separator: " ")
     }
 
-    // MARK: The Crewmate tab
+    // MARK: The Helper tab
 
     // MARK: A card's browser strip
 
-    /// INF-4578 piece 2: when a card's browser strip reads its task's record again for who is driving. The request
-    /// stays up while the captain holds its page on the computer, so the strip must follow the take and the return,
-    /// which the Mac notes on the record and so moves the board row's `updatedAt`, as well as the crewmate's turn,
+    /// When a card's browser strip reads its task's record again for who is driving. The request
+    /// stays up while the person holds its page on the computer, so the strip must follow the take and the return,
+    /// which the Mac notes on the record and so moves the board row's `updatedAt`, as well as the helper's turn,
     /// which moves its `activity`; a row with neither moved reads nothing again.
     public static func browserLineRead(_ task: PhoneTask?) -> String {
         "\(task?.activity ?? "")|\(task?.updatedAt.map { String($0) } ?? "")"
     }
 
-    public enum CrewState: String, Sendable { case working, paused, waiting, idle, closed }
+    public enum StudioState: String, Sendable { case working, paused, waiting, idle, closed }
 
-    /// Where the crewmate stands: its turn running, the captain holding its browser, a card of its waiting on the
-    /// captain, idle, or the task closed.
-    public static func crewState(_ task: PhoneTask, live: PhoneCrewLive?) -> CrewState {
+    /// Where the helper stands: its turn running, the person holding its browser, a card of its waiting on the
+    /// person, idle, or the task closed.
+    public static func studioState(_ task: PhoneTask, live: PhoneStudioLive?) -> StudioState {
         if task.status == "done" || task.status == "dropped" { return .closed }
-        if task.browser?.state == "open" && task.browser?.control == "captain" { return .paused }
+        if task.browser?.state == "open" && task.browser?.control == "person" { return .paused }
         // A Stop the computer still holds keeps the line on Working, its button saying Stopping, as the Mac's does.
         if task.activity == "running" || task.activity == "starting" || task.activity == "stopping" || live?.since != nil { return .working }
-        if task.waitingCardId != nil || task.flags?.needsYou == true || task.captainWait == true { return .waiting }
+        if task.waitingCardId != nil || task.flags?.needsYou == true || task.personWait == true { return .waiting }
         return .idle
     }
 
     /// The status line's words for each state; none while the task is closed.
-    public static func crewWords(_ state: CrewState) -> String? {
+    public static func studioWords(_ state: StudioState) -> String? {
         switch state {
-        case .working: PhoneRecordWords.crewWorking
-        case .paused: PhoneRecordWords.crewPaused
-        case .waiting: PhoneRecordWords.crewWaiting
-        case .idle: PhoneRecordWords.crewIdle
+        case .working: PhoneRecordWords.studioWorking
+        case .paused: PhoneRecordWords.studioPaused
+        case .waiting: PhoneRecordWords.studioWaiting
+        case .idle: PhoneRecordWords.studioIdle
         case .closed: nil
         }
     }

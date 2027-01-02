@@ -12,7 +12,7 @@ import {
 import type { ThisMac } from "@shared/devices";
 import { parseRemoteLoginAddress } from "@shared/remoteLogin";
 
-/** Capture the connection, not a dispatcher that might point at another first mate after a switch. */
+/** Capture the connection, not a dispatcher that might point at another GM after a switch. */
 export type AdminConnection = {
   current: () => ThisMac | null;
   ask: (request: AdminRequest) => Promise<AdminAnswer>;

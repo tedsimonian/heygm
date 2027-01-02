@@ -83,42 +83,42 @@ async function closeLeftBehind(adb: string): Promise<void> {
   }
 }
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 async function sdkAndPhone(): Promise<{ sdk: AndroidSdk; name: string }> {
   const sdk = await findAndroidSdk();
   if (!sdk)
     throw new NotTested(
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       "Android games are tested on the Android emulator, and this computer has none. Settings, Game tests says how to get it.",
     );
   const name = (await virtualPhones(sdk))[0];
   if (!name)
     throw new NotTested(
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       "The Android emulator has no virtual phone yet. Settings, Game tests says how to make one.",
     );
   return { sdk, name };
 }
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 export function whyClosed(said: string[]): string {
   const text = said.join("\n");
   if (/another emulator instance is running|running multiple emulators/i.test(text))
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     return "The virtual phone is already open on this computer. Close the Android emulator, then test again.";
   const last = said.findLast((line) => /\b(ERROR|FATAL|PANIC)\b/.test(line)) ?? "";
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   return `The Android emulator closed. ${last.replace(/^\w+\s*\|\s*/, "")}`.trim();
 }
 
-// i18n-exempt: the report, served to the crew (docs/playtest.md)
+// i18n-exempt: the report, served to the studio (docs/playtest.md)
 export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhone> {
   const { sdk, name } = await sdkAndPhone();
   // Without the processor's help a phone takes many minutes to start, and every game in it looks frozen.
   await call(sdk.emulator, ["-accel-check"], 30_000).catch((error: { stdout?: Buffer }) => {
     const said = error.stdout?.toString("utf8").replaceAll(/\s+/g, " ").trim().slice(0, 300) ?? "";
     throw new NotTested(
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       `This computer cannot run the Android emulator at a useful speed until virtualization is on: ${said}`,
     );
   });
@@ -136,7 +136,7 @@ export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhon
   let port: number | undefined;
   for (const each of PORTS)
     if (port === undefined && (await free(each)) && (await free(each + 1))) port = each;
-  // i18n-exempt: the report, served to the crew (docs/playtest.md)
+  // i18n-exempt: the report, served to the studio (docs/playtest.md)
   if (port === undefined) throw new NotTested("No room is left for another Android emulator.");
 
   const windows = hostPlatform() === "win32";
@@ -152,7 +152,7 @@ export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhon
   child.stdout?.on("data", (chunk: Buffer) => log.add(chunk.toString("utf8")));
   child.stderr?.on("data", (chunk: Buffer) => log.add(chunk.toString("utf8")));
   child.once("error", (error) => {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     gone ??= `The Android emulator did not start: ${error.message}.`;
   });
   child.once("exit", () => {
@@ -196,10 +196,10 @@ export async function openAndroidPhone(signal: AbortSignal): Promise<AndroidPhon
     while ((await phone.shell("getprop sys.boot_completed")) !== "1") {
       const why = phone.closed();
       if (why !== null) throw new NotTested(why);
-      // i18n-exempt: the report, served to the crew (docs/playtest.md)
+      // i18n-exempt: the report, served to the studio (docs/playtest.md)
       if (signal.aborted) throw new NotTested("The test was stopped before it began.");
       if (now() > until)
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         throw new NotTested(`The Android emulator did not start in ${BOOT_MS / 60_000} minutes.`);
       await pause(500);
     }

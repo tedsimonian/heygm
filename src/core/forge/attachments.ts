@@ -18,7 +18,7 @@ export type UploadAttachment = {
 };
 
 /**
- * After an upload's 401 (INF-290 F5): the owning forge asks the host whether it
+ * After an upload's 401 (an earlier task F5): the owning forge asks the host whether it
  * still answers for the key - `permission` when it does - and only a refused key
  * is `sign-in`, which asks the health service to look again.
  */

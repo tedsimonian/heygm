@@ -27,7 +27,7 @@ import { settingsSection } from "./settings";
 import { focusOn, pressKey, pressKeyTakingFrame, runFromSearch } from "./windowKeys";
 
 /**
- * The Batches panel (docs/forge.md, "The Batches panel"), the captain's ask
+ * The Batches panel (docs/forge.md, "The Batches panel"), the person's ask
  * for a panel on the Batched pull requests runbook, "similar to my rolling
  * alpha panel but only scoped to batched PRs", built from the approved plan.
  *
@@ -135,7 +135,7 @@ async function launchHeld({
       status: "idle",
       startPolicy: "on-request",
     }).key;
-    // The captain's merge click kept each change's approval at its version, as the
+    // The person's merge click kept each change's approval at its version, as the
     // batch's members and the change in line carry it; the left-out one's is spent.
     if (id !== "axis")
       seedDelivery(tasks, `t-${id}`, {
@@ -143,7 +143,7 @@ async function launchHeld({
           version: 1,
           id: `approval-${id}`,
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: now - 3 * 60 * 60_000,
           card: { id: `card-${id}`, offerId: `offer-${id}`, actionId: "merge" },
           target: {
@@ -174,7 +174,7 @@ async function launchHeld({
       status: "idle",
       startPolicy: "on-request",
       outcome: REPAIR_REPORT,
-      // A crewmate without its working copy is put back to open at launch.
+      // A helper without its working copy is put back to open at launch.
       worktreeDir: repairCopy,
     }).key;
     if (refusal?.notCarried)
@@ -183,7 +183,7 @@ async function launchHeld({
           version: 1,
           id: "approval-repair",
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: now - 2 * 60_000,
           card: { id: "card-repair", offerId: "offer-repair", actionId: "merge" },
           target: {
@@ -460,10 +460,10 @@ test("the Batches panel shows a held batch, its line and its last day, and point
   }
 });
 
-// The captain's ask that the panel make a held batch's actual state clear "and don't
+// The person's ask that the panel make a held batch's actual state clear "and don't
 // mislead users into thinking they have to answer the hold": while a repair works on it,
 // the panel names that repair and offers no answer, and Settings folds the answers away.
-test("a held batch whose repair is working names it and asks nothing of the captain", async () => {
+test("a held batch whose repair is working names it and asks nothing of the person", async () => {
   test.setTimeout(3 * 60_000);
   const evidence =
     test.info().repeatEachIndex === 0 ? process.env.HEYGM_TASK_EVIDENCE_DIR : undefined;
@@ -547,7 +547,7 @@ test("a held batch whose repair is working names it and asks nothing of the capt
   }
 });
 
-// INF-9564's approved part 2, from batch #611: a held batch whose repair stopped, with no check
+// From batch #611: a held batch whose repair stopped, with no check
 // running, no fix joining and a rerun declaration that names another check than the one the hold
 // names now, reads stuck in red, names the repair and leads with Try again, in the panel and
 // Settings, instead of saying it merges once the other checks pass.
@@ -623,7 +623,7 @@ test("a held batch that nothing moves reads stuck and leads with Try again", asy
   }
 });
 
-// The captain's approved plan for a held batch's fix (docs/forge.md, "A held batch"): the
+// The person's approved plan for a held batch's fix (docs/forge.md, "A held batch"): the
 // Batches panel's details card and Settings say the fix is being checked before approval. The
 // panel itself says only who has the hold: the approved plan for a calmer Batches panel moved the
 // fix lines to the details card ("way too much information displayed in the batches panel").
@@ -644,7 +644,7 @@ test("a held batch whose checks run with its fix before approval says so in the 
 
     await test.step("the panel names the repair, and its details card the fix the checks run with", async () => {
       // The run with the fix is under way, so the panel says its checks run with it now and its
-      // header counts that run (the captain's ask after INF-10855).
+      // header counts that run (the person's ask after an earlier task).
       await expect(body.locator('[data-batches-who="fixing"]')).toHaveText(
         words.batchesPanelWhoFixRunning({ key: repairKey }),
       );
@@ -678,7 +678,7 @@ test("a held batch whose checks run with its fix before approval says so in the 
   }
 });
 
-// INF-5323 / INF-9435 part 2: a held batch whose repair set recorded a refusal shows the
+// A held batch whose repair set recorded a refusal shows the
 // refusal line inside Settings → Projects' hold box.
 test("Settings hold box shows a repair-set refusal line when a fix could not be carried", async () => {
   test.setTimeout(3 * 60_000);

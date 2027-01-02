@@ -21,7 +21,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Message your first mate's ends over every order of reach, answer, loss and limit (part android-shortcuts of INF-10381's
+ * Message your GM's ends over every order of reach, answer, loss and limit (part android-shortcuts of an earlier task's
  * approved plan: "Check the send's ends over every order of answer, loss and limit with a bounded check"). Each case runs
  * the real `PhoneShortcut.send` on virtual time against a computer that comes in reach at one moment and answers the one
  * send in one way after one delay. The expected answer of each case is worked out from the brief's words:

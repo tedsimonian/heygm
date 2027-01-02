@@ -9,10 +9,10 @@ import {
 } from "./ownWindow";
 import type { SecretClipboard } from "./secrets/clipboard";
 
-// INF-3660's plan, the rule the captain approved: a first mate a command started keeps the
+// A plan, the rule the person approved: a GM a command started keeps the
 // settings, and only this computer's window touches the desktop (docs/run.md, "The window
 // opened beside it").
-describe("this computer's window, as a first mate a command started asks it", () => {
+describe("this computer's window, as a GM a command started asks it", () => {
   function connection(changes?: readonly string[]) {
     const gone: (() => void)[] = [];
     const viewer: BrowserViewer = {
@@ -28,20 +28,20 @@ describe("this computer's window, as a first mate a command started asks it", ()
     };
   }
 
-  function firstMate() {
+  function gm() {
     const sent: OwnWindowAsked[] = [];
     return { sent, own: new OwnWindow((asked) => sent.push(asked)) };
   }
 
   it("says plainly that no window is open to ask", async () => {
-    const { own, sent } = firstMate();
+    const { own, sent } = gm();
     expect(own.open()).toBe(false);
     await expect(own.ask({ kind: "start-at-login" })).rejects.toThrow(OWN_WINDOW_WORDS.noWindow);
     expect(sent).toEqual([]);
   });
 
   it("asks the window that said it is open, and hears its answer", async () => {
-    const { own, sent } = firstMate();
+    const { own, sent } = gm();
     own.here(connection().viewer);
     expect(own.open()).toBe(true);
     const asked = own.ask({ kind: "start-at-login", set: true });
@@ -55,7 +55,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
   });
 
   it("passes on what the window could not do, in the window's words", async () => {
-    const { own, sent } = firstMate();
+    const { own, sent } = gm();
     own.here(connection().viewer);
     const asked = own.ask({ kind: "choose-files", multiple: false });
     own.answer(sent[0]?.id ?? "", { kind: "failed", message: "The picker could not open." });
@@ -63,7 +63,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
   });
 
   it("forgets a window whose connection dropped, and ends what it was asked", async () => {
-    const { own } = firstMate();
+    const { own } = gm();
     const window = connection();
     own.here(window.viewer);
     const asked = own.ask({ kind: "choose-files", multiple: true });
@@ -82,7 +82,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
   it("lets a confirmation go on without a window that never answers", async () => {
     vi.useFakeTimers();
     try {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["window-confirmation-owner"]).viewer);
       const over: string[] = [];
       const confirmation = own.confirmation({
@@ -106,19 +106,19 @@ describe("this computer's window, as a first mate a command started asks it", ()
     }
   });
 
-  // Outside issue #654: beside a command the first mate's program draws no
-  // panel, so a crewmate's capture_panel is the window's to take.
+  // Outside issue #654: beside a command the GM's program draws no
+  // panel, so a helper's capture_panel is the window's to take.
   describe("a panel's picture", () => {
     const panel = { panelId: "tokyo-clock", theme: "dark" } as const;
 
     it("finds no window when none is open, and asks nobody", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       await expect(own.capturePanel(panel)).resolves.toBe("no-window");
       expect(sent).toEqual([]);
     });
 
     it("refuses in plain words a window from before the ask, which would never answer it", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["message-picture-sets"]).viewer);
       await expect(own.capturePanel(panel)).rejects.toThrow(
         "HeyGM's window on this computer is older than its GM and cannot photograph a panel; quit HeyGM and open it again",
@@ -127,7 +127,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("asks the window for the picture and reads its PNG back", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["window-panel-capture"]).viewer);
       const png = Buffer.from("89504e470d0a1a0a", "hex");
       const asked = own.capturePanel(panel);
@@ -149,7 +149,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
       // nothing at all, such as one from before that bound, is bounded here.
       vi.useFakeTimers();
       try {
-        const { own, sent } = firstMate();
+        const { own, sent } = gm();
         own.here(connection(["window-panel-capture"]).viewer);
         const asked = own.capturePanel(panel);
         let settled = false;
@@ -172,7 +172,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("hears from the window that it draws no such panel, or has no window of its own", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["window-panel-capture"]).viewer);
       const none = own.capturePanel(panel);
       own.answer(sent[0]?.id ?? "", { kind: "capture-panel", picture: "no-panel" });
@@ -183,7 +183,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
   });
 
-  // Outside issue #2132: beside a command the first mate's program has no window, so a
+  // Outside issue #2132: beside a command the GM's program has no window, so a
   // Secrets backup's and restore's pickers are the window's to show, and only paths come back.
   describe("a Secrets recovery's file pickers", () => {
     const chosen = {
@@ -192,20 +192,20 @@ describe("this computer's window, as a first mate a command started asks it", ()
     };
 
     it("finds no window when none is open, and asks nobody", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       await expect(own.chooseRecoveryPaths("save")).resolves.toBe("no-window");
       expect(sent).toEqual([]);
     });
 
     it("asks no window from before the ask, which would never answer it", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["window-panel-capture"]).viewer);
       await expect(own.chooseRecoveryPaths("restore")).resolves.toBe("old-window");
       expect(sent).toEqual([]);
     });
 
     it("asks the window for the step and hears the paths its pickers chose", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       own.here(connection(["window-secret-recovery"]).viewer);
       const save = own.chooseRecoveryPaths("save");
       expect(sent[0]?.ask).toEqual({ kind: "secrets-recovery", step: "save" });
@@ -218,7 +218,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("reads a window that left, or had no window to show them over, as none open", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       const window = connection(["window-secret-recovery"]);
       own.here(window.viewer);
       const closed = own.chooseRecoveryPaths("save");
@@ -230,7 +230,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
   });
 
-  // Outside issue #873, reproduced in INF-12339: beside a command on Linux, Copy value
+  // Outside issue #873, reproduced in an earlier task: beside a command on Linux, Copy value
   // reached only the command's hidden display, so no desktop app could paste it. The
   // window opened beside it writes the value with its own writer instead.
   describe("a Copy value's write", () => {
@@ -252,16 +252,16 @@ describe("this computer's window, as a first mate a command started asks it", ()
       return { writer, writes, clears: () => clears };
     }
 
-    it("leaves the first mate's own writer as it is on a Mac and a Windows PC", () => {
-      const { own } = firstMate();
+    it("leaves the GM's own writer as it is on a Mac and a Windows PC", () => {
+      const { own } = gm();
       own.here(connection(["window-secret-copy"]).viewer);
       const mine = ownWriter();
       expect(own.secretClipboard(mine.writer, "darwin")).toBe(mine.writer);
       expect(own.secretClipboard(mine.writer, "win32")).toBe(mine.writer);
     });
 
-    it("writes with the first mate's own writer when no window is open, or one from before", async () => {
-      const { own, sent } = firstMate();
+    it("writes with the GM's own writer when no window is open, or one from before", async () => {
+      const { own, sent } = gm();
       const mine = ownWriter();
       const clipboard = own.secretClipboard(mine.writer, "linux");
       await expect(clipboard.write(Buffer.from(VALUE))).resolves.toBe(true);
@@ -272,7 +272,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("asks the window with a token alone, and gives the value once, to that window only", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       const mine = ownWriter();
       const window = connection(["window-secret-copy"]);
       own.here(window.viewer);
@@ -297,7 +297,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("gives nothing for a write that already ended, and says when the window wrote nothing", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       const window = connection(["window-secret-copy"]);
       own.here(window.viewer);
       const written = own.secretClipboard(ownWriter().writer, "linux").write(Buffer.from(VALUE));
@@ -311,7 +311,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     it("ends a write the window never answers, so the copy reads as unknown", async () => {
       vi.useFakeTimers();
       try {
-        const { own } = firstMate();
+        const { own } = gm();
         own.here(connection(["window-secret-copy"]).viewer);
         const written = own.secretClipboard(ownWriter().writer, "linux").write(Buffer.from(VALUE));
         const ended = expect(written).rejects.toThrow("did not copy the value within 15 seconds");
@@ -323,7 +323,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
     });
 
     it("clears on the window and with its own writer, each of which clears only its own write", async () => {
-      const { own, sent } = firstMate();
+      const { own, sent } = gm();
       const mine = ownWriter();
       const window = connection(["window-secret-copy"]);
       own.here(window.viewer);
@@ -332,7 +332,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
       own.answer(sent[0]?.id ?? "", { kind: "secret-copy", written: false });
       await cleared;
       expect(mine.clears()).toBe(1);
-      // A window that left still clears its own write; the first mate's own clear runs.
+      // A window that left still clears its own write; the GM's own clear runs.
       const again = own.secretClipboard(mine.writer, "linux").clear();
       window.drop();
       await again;
@@ -354,7 +354,7 @@ describe("this computer's window, as a first mate a command started asks it", ()
         for (let step = 0; step < 10; step++) await Promise.resolve();
       };
       for (const order of orders) {
-        const { own, sent } = firstMate();
+        const { own, sent } = gm();
         let current: ReturnType<typeof connection> | null = connection(["window-secret-copy"]);
         const former: ReturnType<typeof connection>[] = [];
         own.here(current.viewer);

@@ -60,7 +60,7 @@ describe("Save for an unchanged rule that waits", () => {
       revision: 2,
       nextFire: null,
       lastFired: null,
-      captainRequested: true,
+      personRequested: true,
       stopped,
       stoppedBy,
     });
@@ -99,9 +99,9 @@ describe("Save for an unchanged rule that waits", () => {
   });
 });
 
-// INF-11295 part 2: Setup's When says what a clock rule costs in first mate
+// Setup's When says what a clock rule costs in GM
 // turns under its caption; the words themselves are automationWords.test.ts's.
-it("says a clock rule's first mate turns under When", () => {
+it("says a clock rule's GM turns under When", () => {
   const rule = automationRuleSchema.parse({
     id: "build-check",
     name: "Check the build",
@@ -111,7 +111,7 @@ it("says a clock rule's first mate turns under When", () => {
     revision: 1,
     nextFire: null,
     lastFired: null,
-    captainRequested: true,
+    personRequested: true,
   });
   const markup = renderToStaticMarkup(
     <AutomationSetup

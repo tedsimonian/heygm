@@ -1,5 +1,5 @@
 /**
- * Lane rows whose words a crewmate's conversation already holds from a turn
+ * Lane rows whose words a helper's conversation already holds from a turn
  * its provider failed (docs/inbox.md, "The honest retry"). A conversation
  * keeps a failed turn's input - Pi drops only the failed reply when it next
  * sends - so the retry leaves those words out and says the provider failed

@@ -9,10 +9,10 @@ import {
   type BarContext,
   type Bus,
   type Chord,
-  type CrewLevel,
   clamp,
   LAYERS,
   type Layer,
+  type StudioLevel,
 } from "./composer";
 import type { Style, Voice } from "./player";
 import { STYLES } from "./styles/catalog";
@@ -263,10 +263,10 @@ export function ownNeedsBalance(own: OwnStyle): boolean {
   return own.voices !== undefined;
 }
 
-/** The crew level where a layer plays loudest, so its measure hears it. */
-export function loudestLevel(style: Style, layer: Layer): CrewLevel | null {
-  let best: CrewLevel | null = null;
-  for (const L of [2, 1, 0] as CrewLevel[])
+/** The studio level where a layer plays loudest, so its measure hears it. */
+export function loudestLevel(style: Style, layer: Layer): StudioLevel | null {
+  let best: StudioLevel | null = null;
+  for (const L of [2, 1, 0] as StudioLevel[])
     if (style.levels[L].layers[layer] > (best === null ? 0 : style.levels[best].layers[layer]))
       best = L;
   return best;

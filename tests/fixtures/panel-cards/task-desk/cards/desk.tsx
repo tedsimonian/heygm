@@ -1,12 +1,12 @@
-import type { PanelProps, PanelTaskBoard } from "@firstmate/contracts";
-import { Empty, Input } from "@firstmate/ui";
+import type { PanelProps, PanelTaskBoard } from "@heygm/contracts";
+import { Empty, Input } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import styles from "../desk.css";
 import { liveWork } from "../rows";
 
 /**
  * The desk's card: a find field whose words the card keeps while the
- * captain pages away, and a row per task that aims his next message at it -
+ * person pages away, and a row per task that aims his next message at it -
  * the shown entry's task, as the app tells it, is the one aimed at.
  */
 export default function Desk({ card, reads, point, view }: PanelProps) {

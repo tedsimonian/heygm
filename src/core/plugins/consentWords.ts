@@ -16,7 +16,7 @@ import type { LeftOut } from "./borrowedPlugin";
 /**
  * The consent cards' bodies (`pluginInstaller.ts`, A2a): a runbook's add
  * card and a panel's own card say what is added in the same labeled rows
- * (`dl.inf-grants`), one quiet line of what holds for every panel, and the
+ * (`dl.gm-grants`), one quiet line of what holds for every panel, and the
  * exact names, each integration's rule and reason, the moves and settings
  * fine print and what a panel keeps under Full details. Every word is a catalog message
  * placed with `saidMark`, so each reader words it in its own language.
@@ -48,13 +48,13 @@ export function runbookConsentBody(input: {
   projects: boolean;
   /**
    * The project a runbook from its repository's own folder serves, alone
-   * (docs/project-files.md, "Runbooks"): it reaches the first mate's guides
+   * (docs/project-files.md, "Runbooks"): it reaches the GM's guides
    * and that project's tasks, and turns its replaced built-in off there only.
    */
   project?: string;
   replacement?: string;
   panels: readonly ConsentPanel[];
-  /** What it gives the crew, and what that costs each conversation. */
+  /** What it gives the studio, and what that costs each conversation. */
   brings?: RunbookBrings;
   /** What a plugin made for another tool holds that the app does not take. */
   leftOut?: LeftOut;
@@ -87,7 +87,7 @@ export function runbookConsentBody(input: {
                 ? said("cardConsentTurnsOffInProject", { project: input.project })
                 : said("cardConsentTurnBackOn"),
               "span",
-              'class="inf-grants-quiet"',
+              'class="gm-grants-quiet"',
             )}</dd>`,
           ),
         ]
@@ -97,7 +97,7 @@ export function runbookConsentBody(input: {
           `${saidMark(said("cardConsentShowsPanels", { count }), "dt")}${panels
             .map(
               (panel) =>
-                `<dd><b>${escapeHtml(panel.title)}</b><span class="inf-grants-lines">${permissionLines(panel.summary).join("")}</span></dd>`,
+                `<dd><b>${escapeHtml(panel.title)}</b><span class="gm-grants-lines">${permissionLines(panel.summary).join("")}</span></dd>`,
             )
             .join("")}`,
         ]
@@ -115,14 +115,14 @@ export function runbookConsentBody(input: {
         : said("cardConsentRunbookPanels", { count, here: PLACE_SAID.this });
   return (
     (input.description.trim() ? `<p>${escapeHtml(input.description)}</p>` : "") +
-    `<dl class="inf-grants">${rows.join("")}</dl>` +
+    `<dl class="gm-grants">${rows.join("")}</dl>` +
     // A skill is followed as guidance, and what it says to run is run, so its card says so too.
     (input.source.listing || input.brings?.skills.length
-      ? saidMark(said("cardConsentListedGuidance"), "p", 'class="inf-grants-note"')
+      ? saidMark(said("cardConsentListedGuidance"), "p", 'class="gm-grants-note"')
       : "") +
-    saidMark(note, "p", 'class="inf-grants-note"') +
+    saidMark(note, "p", 'class="gm-grants-note"') +
     (count > 0 && input.brings?.programs.length
-      ? saidMark(said("cardConsentProgramsNote"), "p", 'class="inf-grants-note"')
+      ? saidMark(said("cardConsentProgramsNote"), "p", 'class="gm-grants-note"')
       : "") +
     (count > 0
       ? fullDetails(
@@ -238,7 +238,7 @@ export function panelConsentBody(input: {
     ...(summary.moves
       ? [row(said("cardConsentMoves"), saidMark(said("cardConsentMovesValue"), "dd"))]
       : []),
-    // Each setting it may change, one value each, named in the captain's language.
+    // Each setting it may change, one value each, named in the person's language.
     ...(changesOf(summary).length > 0
       ? [
           row(
@@ -257,8 +257,8 @@ export function panelConsentBody(input: {
     (input.update
       ? `<p>A new version of <b>${escapeHtml(input.update.title)}</b>, a panel by ${escapeHtml(input.source.author)}, asks for something different from what you agreed to. Version ${escapeHtml(input.update.version)}.</p>`
       : "") +
-    `<dl class="inf-grants">${rows.join("")}</dl>` +
-    saidMark(note, "p", 'class="inf-grants-note"') +
+    `<dl class="gm-grants">${rows.join("")}</dl>` +
+    saidMark(note, "p", 'class="gm-grants-note"') +
     fullDetails(detailRows(summary))
   );
 }
@@ -274,7 +274,7 @@ function fromRow(source: ConsentSource): string {
         : escapeHtml(source.spec);
   return row(
     said("cardConsentFrom"),
-    `<dd><b>${escapeHtml(source.author)}</b> <code class="inf-grants-source">${spec}</code>${
+    `<dd><b>${escapeHtml(source.author)}</b> <code class="gm-grants-source">${spec}</code>${
       source.listing
         ? saidMark(
             said("cardConsentListed", {
@@ -282,7 +282,7 @@ function fromRow(source: ConsentSource): string {
               version: source.listing.version,
             }),
             "span",
-            'class="inf-grants-quiet"',
+            'class="gm-grants-quiet"',
           )
         : ""
     }</dd>`,
@@ -310,7 +310,7 @@ function permissionLines(summary: ConsentSummary): string[] {
   ];
 }
 
-/** What a panel reads, in the captain's words, as one English list: the words are the vocabulary's. */
+/** What a panel reads, in the person's words, as one English list: the words are the vocabulary's. */
 function readList(summary: ConsentSummary): string | null {
   const words = [
     ...summary.reads.map((name) => READ_WORDS[name] ?? name),
@@ -390,11 +390,11 @@ function detailRows(summary: ConsentSummary): string {
       ),
     ),
   ];
-  return `<dl class="inf-grants">${rows.join("")}</dl>`;
+  return `<dl class="gm-grants">${rows.join("")}</dl>`;
 }
 
 function fullDetails(inner: string): string {
-  return `<details class="inf-grants-more">${saidMark(said("cardConsentFullDetails"), "summary")}${inner}</details>`;
+  return `<details class="gm-grants-more">${saidMark(said("cardConsentFullDetails"), "summary")}${inner}</details>`;
 }
 
 function codes(names: readonly string[]): string {

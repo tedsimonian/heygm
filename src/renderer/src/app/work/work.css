@@ -1,21 +1,21 @@
 /* The three facts, the lists they open, and All work (docs/renderer.md, "The three facts"). */
-.fm-lamp {
+.gm-lamp {
   flex: none;
   width: 8px;
   height: 8px;
   border-radius: 2px;
   background: var(--idle);
 }
-.fm-lamp[data-tone="need"] {
+.gm-lamp[data-tone="need"] {
   background: var(--warn);
 }
-.fm-lamp[data-tone="bad"] {
+.gm-lamp[data-tone="bad"] {
   background: var(--danger);
 }
-.fm-lamp[data-tone="done"] {
+.gm-lamp[data-tone="done"] {
   background: var(--ok);
 }
-.fm-lamp[data-tone="work"] {
+.gm-lamp[data-tone="work"] {
   background: var(--hot);
 }
 
@@ -55,7 +55,7 @@
 }
 
 /* A list over the studio, which goes dim; the message box stays in front. */
-.fm-tray-room {
+.gm-tray-room {
   position: absolute;
   inset: 0;
   display: grid;
@@ -64,17 +64,17 @@
   padding: 64px var(--space-4) calc(var(--prompt-floor) + 120px);
   background: color-mix(in srgb, var(--bg-0) 72%, transparent);
   pointer-events: auto;
-  animation: fm-tray-dim var(--dur-fade) linear;
+  animation: gm-tray-dim var(--dur-fade) linear;
 }
 /* The row that goes on with a game stands between the facts and the message box. */
-body:has([data-game-go-on]) .fm-tray-room {
+body:has([data-game-go-on]) .gm-tray-room {
   padding-bottom: calc(var(--prompt-floor) + 172px);
 }
 /* The game's sheet has the one main button of the screen while it is open. */
-:has(> .fm-tray-room [data-studio-tray="game"]) .fm-go-on {
+:has(> .gm-tray-room [data-studio-tray="game"]) .gm-go-on {
   visibility: hidden;
 }
-.fm-tray {
+.gm-tray {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--space-3);
@@ -87,38 +87,38 @@ body:has([data-game-go-on]) .fm-tray-room {
   background: var(--bg-2);
   box-shadow: var(--shadow-card);
   color: var(--fg-1);
-  animation: fm-tray-rise var(--dur-arrive) var(--ease-out);
+  animation: gm-tray-rise var(--dur-arrive) var(--ease-out);
 }
-.fm-tray-head {
+.gm-tray-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.fm-tray-head h2 {
+.gm-tray-head h2 {
   margin: 0;
   font: 400 var(--text-lg) / 1.2 var(--font-title);
   font-variant-ligatures: none;
 }
-.fm-tray-rows {
+.gm-tray-rows {
   min-height: 0;
   overflow-y: auto;
   /* The room a focus ring takes round the first and the last row. */
   margin: 0 -13px;
   padding: 3px;
 }
-@keyframes fm-tray-rise {
+@keyframes gm-tray-rise {
   from {
     opacity: 0;
     transform: translateY(28px);
   }
 }
-@keyframes fm-tray-dim {
+@keyframes gm-tray-dim {
   from {
     opacity: 0;
   }
 }
 
-.fm-work-row {
+.gm-work-row {
   display: grid;
   grid-template-columns: 8px minmax(0, 1fr) auto;
   align-items: center;
@@ -134,36 +134,36 @@ body:has([data-game-go-on]) .fm-tray-room {
   text-align: start;
   cursor: pointer;
 }
-.fm-work-row:hover,
-.fm-work-row[aria-expanded="true"] {
+.gm-work-row:hover,
+.gm-work-row[aria-expanded="true"] {
   background: var(--bg-3);
 }
-.fm-work-row b {
+.gm-work-row b {
   display: block;
   font-weight: 550;
   overflow-wrap: anywhere;
 }
-.fm-work-row small,
-.fm-work-row time {
+.gm-work-row small,
+.gm-work-row time {
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-work-acts {
+.gm-work-acts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.fm-play-problem {
+.gm-play-problem {
   align-self: center;
   font-size: var(--text-sm);
   color: var(--danger);
 }
-.fm-work-soft {
+.gm-work-soft {
   margin: 0 10px;
   color: var(--fg-2);
 }
 
-.fm-work {
+.gm-work {
   position: absolute;
   inset: 52px 0 0;
   overflow-y: auto;
@@ -172,50 +172,50 @@ body:has([data-game-go-on]) .fm-tray-room {
   color: var(--fg-1);
   font: 400 var(--text-base) / 1.5 var(--font-ui);
 }
-.fm-work-page {
+.gm-work-page {
   display: grid;
   gap: var(--space-5);
   width: min(760px, 100%);
   margin: 0 auto;
 }
-.fm-work header {
+.gm-work header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
-.fm-work h1,
-.fm-work h2 {
+.gm-work h1,
+.gm-work h2 {
   margin: 0;
   font-family: var(--font-title);
   font-weight: 400;
   font-variant-ligatures: none;
 }
-.fm-work h1 {
+.gm-work h1 {
   font-size: var(--text-xl);
 }
-.fm-work h2 {
+.gm-work h2 {
   margin-bottom: 4px;
   font-size: var(--text-lg);
 }
-.fm-work header select {
+.gm-work header select {
   width: 200px;
 }
-.fm-work-detail {
+.gm-work-detail {
   display: grid;
   gap: var(--space-3);
   padding: 4px 10px 14px 32px;
   color: var(--fg-2);
 }
-.fm-work-detail p {
+.gm-work-detail p {
   margin: 0;
   max-width: 68ch;
   max-height: 9em;
   overflow-y: auto;
   white-space: pre-line;
 }
-.fm-work-detail ul {
+.gm-work-detail ul {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
@@ -223,12 +223,12 @@ body:has([data-game-go-on]) .fm-tray-room {
   padding: 0;
   list-style: none;
 }
-.fm-work-detail li {
+.gm-work-detail li {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.fm-work-detail li::before {
+.gm-work-detail li::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -236,7 +236,7 @@ body:has([data-game-go-on]) .fm-tray-room {
   background: var(--ok);
 }
 /* Finished work the game does not have yet, and the two ways on (NotJoined.tsx). */
-.fm-not-joined {
+.gm-not-joined {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-3);
@@ -244,25 +244,25 @@ body:has([data-game-go-on]) .fm-tray-room {
   border: 2px solid var(--control-line);
   border-radius: var(--radius-m);
 }
-.fm-not-joined p {
+.gm-not-joined p {
   margin: 0;
   color: var(--fg-1);
 }
-.fm-not-joined p:empty {
+.gm-not-joined p:empty {
   display: none;
 }
-.fm-work-none {
+.gm-work-none {
   display: grid;
   justify-items: center;
   gap: var(--space-3);
   padding: var(--space-8) 0;
   text-align: center;
 }
-.fm-work-none p {
+.gm-work-none p {
   margin: 0;
   color: var(--fg-2);
 }
-.fm-work footer {
+.gm-work footer {
   display: flex;
   flex-wrap: wrap;
   align-items: start;
@@ -270,25 +270,25 @@ body:has([data-game-go-on]) .fm-tray-room {
   padding-top: var(--space-4);
   border-top: 2px solid var(--line-1);
 }
-.fm-work details {
+.gm-work details {
   flex: 1;
   min-width: min(320px, 100%);
 }
-.fm-work summary {
+.gm-work summary {
   padding: 8px 10px;
   border-radius: var(--radius-m);
   cursor: pointer;
   font-weight: 550;
 }
-.fm-work summary:hover {
+.gm-work summary:hover {
   background: var(--bg-3);
 }
-.fm-work-log {
+.gm-work-log {
   max-height: 420px;
   overflow-y: auto;
   padding: 8px 10px;
 }
-.fm-work-log p {
+.gm-work-log p {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   margin: 0;
@@ -296,14 +296,14 @@ body:has([data-game-go-on]) .fm-tray-room {
   color: var(--fg-2);
   overflow-wrap: anywhere;
 }
-.fm-work-log time {
+.gm-work-log time {
   white-space: nowrap;
 }
-.fm-work-log b {
+.gm-work-log b {
   color: var(--fg-1);
   font-weight: 550;
 }
-.fm-work-log p[data-day]:not(:first-child) {
+.gm-work-log p[data-day]:not(:first-child) {
   margin-top: 6px;
   padding-top: 9px;
   border-top: 2px solid var(--line-1);

@@ -159,7 +159,7 @@ function textsOf(card: Card, nodes: readonly Node[]): string[] {
   return texts;
 }
 
-/** The card's markup as its frame draws it, with the words the captain's own language put in it. */
+/** The card's markup as its frame draws it, with the words the person's own language put in it. */
 function framedMarkup(card: Card): string {
   return cardBodyMarkup(wordSaidBody(card.body).body).html;
 }
@@ -311,7 +311,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
     files: (card.files ?? []).map((file) => file.name),
     recordings:
       Boolean(card.pictures?.some((picture) => picture.demo)) ||
-      /data-inf-(?:demo|sound)/.test(card.body),
+      /data-gm-(?:demo|sound)/.test(card.body),
     scripts: cardCarriesScripts(sharedHtml),
     choices: kept,
   };

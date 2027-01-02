@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { chatFrame, customChatCall, customChatText } from "../../../tests/helpers/customApiDialect";
 import { fixture, input, vault } from "./customApiAccountsFixture";
 
-// INF-8364's plan, part 1: a custom model's saved check keeps counting across
+// A plan, part 1: a custom model's saved check keeps counting across
 // a Save until something it checked changes.
 
 type Model = CustomApiInput["models"][number];
@@ -314,7 +314,7 @@ it("counts a model's saved check after an edit exactly when its line and the con
   expect(await keptChecks(api, saved, 8364)).toBeGreaterThan(400);
 });
 
-// INF-8894's plan, part 2: an allowance reader on a connection with a token
+// A plan, part 2: an allowance reader on a connection with a token
 // command; changing only the reader asks again and checks no model.
 it("counts a token command connection's saved checks the same way while its allowance reader changes (300 Saves, about half retried from their draft, seed 8894)", async () => {
   const api = await fixture();
@@ -348,7 +348,7 @@ it("keeps the reasoning a failed Save's check discovered when Save retries from 
         return;
       }
       res.writeHead(200, { "Content-Type": "text/event-stream" });
-      const token = "FIRSTMATE_CUSTOM_API_OK";
+      const token = "GM_CUSTOM_API_OK";
       // This model reasons only when a request sets reasoning_effort.
       const thinking =
         body.reasoning_effort !== undefined
@@ -358,7 +358,7 @@ it("keeps the reasoning a failed Save's check discovered when Save retries from 
         thinking +
           (raw.includes('"role":"tool"')
             ? customChatText(token)
-            : customChatCall("firstmate_echo", JSON.stringify({ text: token }))),
+            : customChatCall("gm_echo", JSON.stringify({ text: token }))),
       );
     });
   });

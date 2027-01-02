@@ -7,7 +7,7 @@ import {
   PHONE_FTUE_MILESTONES,
   type PhoneDiagnosticEventName,
 } from "@shared/diagnostics";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { PolicyLocked } from "@shared/managedPolicy";
 import type { OutputReportOutcome, OutputReportSends } from "@shared/outputReport";
 import {
@@ -63,8 +63,8 @@ import { buildDiagnosticBody, type DiagnosticsConfig, type TelemetryClient } fro
  *   choice, so once the policy lets go it is followed again, under a new
  *   install ID.
  *
- * Every write pushes the whole view as `inf:sharing`, the same way the
- * captain's preferences travel.
+ * Every write pushes the whole view as `gm:sharing`, the same way the
+ * person's preferences travel.
  */
 
 /** How many sent events stay inspectable in the viewer. */
@@ -384,7 +384,7 @@ export class SharingService {
     this.sentDiagnostics = [...this.sentDiagnostics, { at, name: event.name, body }].slice(
       -DIAGNOSTICS_SENT_KEEP,
     );
-    this.emit("inf:sharing", this.get());
+    this.emit("gm:sharing", this.get());
     return "sent";
   }
 
@@ -412,7 +412,7 @@ export class SharingService {
    */
   policyChanged(): void {
     this.followPolicy();
-    this.emit("inf:sharing", this.get());
+    this.emit("gm:sharing", this.get());
     this.flushDiagnostics();
   }
 
@@ -550,18 +550,18 @@ export class SharingService {
 
   private write(next: Sharing): void {
     this.settings.setSharing(next);
-    this.emit("inf:sharing", this.get());
+    this.emit("gm:sharing", this.get());
   }
 }
 
 /**
- * The crew half of the first-run funnel, read off the events every task
+ * The studio half of the first-run funnel, read off the events every task
  * change already broadcasts (the `broadcastEvent` seam in
- * `src/core/eventSeam.ts`): a crewmate starting, its first report, and its
+ * `src/core/eventSeam.ts`): a helper starting, its first report, and its
  * task closing. `record` keeps each once per install, so this names the
  * step every time and the first one is what goes.
  */
-export function crewMilestoneFor(event: FmEvent): DiagnosticEvent | null {
+export function studioMilestoneFor(event: GmEvent): DiagnosticEvent | null {
   switch (event.type) {
     case "task_started":
       return { name: "ftue_first_spawn_started", data: {} };

@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { joinHome } from "../../src/core/workMode/join";
 import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
@@ -15,9 +15,8 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { computerMemory, computerTaskChannel } from "./computerTaskChannel";
-import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -37,10 +36,11 @@ import { homeSchedulerOn, LOAD_RUN_READY, LOAD_RUN_RELEASE } from "./scenarios/l
 import { MOVED_RUN_MARKER, movedLoadRun } from "./scenarios/movedLoadRun";
 import { WAITING_RUN_GOES_ON, WAITING_RUN_MARKER, waitingRun } from "./scenarios/waitingRun";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * INF-16603's plan, part 3, on which the captain chose "Yes, at its next safe
+ * A plan, part 3, on which the person chose "Yes, at its next safe
  * pause, unless you named or kept its computer": a task whose heavy run has
  * waited 30 minutes in a full line moves by itself to the computer with room,
  * runs there, and Activity names the wait and both computers. A task whose
@@ -49,7 +49,7 @@ import { pressWindowKey, typeInto } from "./windowKeys";
  * Real: both starts, the heavy-run line and its command, the sweep on the
  * app's own readings, the move to a computer that runs work (the helper as
  * the work mode composes it, joined as another macOS user on this Mac) and
- * the Activity lines. Stand-ins: the crew's model (`mockProvider`), both
+ * the Activity lines. Stand-ins: the studio's model (`mockProvider`), both
  * computers' processor readings (`placementCpu.ts`), this computer's memory
  * reading, which fails so its line starts nothing, and the half hour, which
  * the app's own clock is moved past.
@@ -60,7 +60,7 @@ const MINI = "Mac mini";
 const GROK = starterFor("xai", "medium");
 const MINUTE = 60_000;
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 const restores: (() => void)[] = [];
 test.afterEach(async () => {
@@ -84,16 +84,16 @@ function projectWithOrigin(name: string): string {
   return copy;
 }
 
-/** A Grok key, the crew's one account, which both computers hold, so either may run the task. */
+/** A Grok key, the studio's one account, which both computers hold, so either may run the task. */
 function seedGrokKey(dir: string): void {
-  seedAccountStore(dir, "xai", "acct_crew");
-  seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
+  seedAccountStore(dir, "xai", "acct_studio");
+  seedAccountAuth(dir, "xai", "acct_studio", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
     {
-      id: "acct_crew",
+      id: "acct_studio",
       providerId: "xai",
       kind: "api_key",
-      label: "Crew",
+      label: "Studio",
       enabled: true,
       createdAt: 1,
     },
@@ -152,7 +152,7 @@ async function homeAndMini() {
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -172,7 +172,7 @@ async function homeAndMini() {
   return { app, page, deviceId, dataDir };
 }
 
-/** One task of a project of its own, started by the first mate as the captain asks for it. */
+/** One task of a project of its own, started by the GM as the person asks for it. */
 async function start(
   app: LaunchedApp,
   options: { project: string; runsOn: string | null; title: string; words: string },
@@ -193,7 +193,7 @@ async function start(
   );
   const calls: ScriptedCall[] = [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title: options.title,
         goal: options.words,
@@ -203,12 +203,12 @@ async function start(
       },
     },
   ];
-  await waitForFirstmateIdle(page);
-  const answer = mockProvider.scriptFirstmateTurn(
+  await waitForGmIdle(page);
+  const answer = mockProvider.scriptGmTurn(
     served({
       kind: "user",
-      origin: "captain",
-      body: renderWake(captainTurn(options.words, false)),
+      origin: "person",
+      body: renderWake(personTurn(options.words, false)),
     }),
     calls,
   );
@@ -324,7 +324,7 @@ test("a heavy run that waited half an hour in a full line moves its task to the 
   try {
     await test.step("both runs wait in this computer's line, the named one longer", async () => {
       await expect.poll(() => lineHere(page, named.id), { timeout: 60_000 }).toEqual(["waiting"]);
-      mock.releaseHeldCrew();
+      mock.releaseHeldStudio();
       await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
       await page.evaluate((id) => window.heygm.devices.setHours(id, null), deviceId);
     });
@@ -420,7 +420,7 @@ test("a move asked for a wait ends where its task is when the other computer's h
   const restore = await failHomeReading(app);
   const here = join(app.userDataDir, "worktrees", task.id);
   try {
-    mock.releaseHeldCrew();
+    mock.releaseHeldStudio();
     await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);
     await expect.poll(() => mock.heldRequests(), { timeout: 60_000 }).toBe(1);
     await hours(null);
@@ -430,7 +430,7 @@ test("a move asked for a wait ends where its task is when the other computer's h
       .toBeDefined();
 
     await hours(closed);
-    mock.releaseHeldCrew();
+    mock.releaseHeldStudio();
     await expect
       .poll(async () => (await view(page, task.id))?.computerMove, { timeout: 90_000 })
       .toBeUndefined();
@@ -438,7 +438,7 @@ test("a move asked for a wait ends where its task is when the other computer's h
     const entry = (await page.evaluate(() => window.heygm.devices.list())).find(
       (each) => each.id === deviceId,
     );
-    const reason = m.crewmateMoveRefusedNoLonger({ computer: entry?.name ?? "" });
+    const reason = m.helperMoveRefusedNoLonger({ computer: entry?.name ?? "" });
     expect((await activity(page, task.id)).some((line) => line.includes(reason))).toBe(true);
     // Its run has its place back in this computer's line.
     await expect.poll(() => lineHere(page, task.id), { timeout: 60_000 }).toEqual(["waiting"]);

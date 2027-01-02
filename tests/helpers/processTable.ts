@@ -5,7 +5,7 @@ export type ProcessRow = { pid: number; ppid: number; pgid: number; command: str
 /** Every process `ps` lists now, each with its parent, its process group and its whole command (`-ww`), never one cut to a terminal's width. */
 export function processTable(): ProcessRow[] {
   // A busy computer's list outgrows execFileSync's 1 MiB default, which throws ENOBUFS: a Mac mini
-  // running about 2,650 processes printed 1.4 MB (INF-16547).
+  // running about 2,650 processes printed 1.4 MB.
   const listing = execFileSync("ps", ["-A", "-ww", "-o", "pid=,ppid=,pgid=,command="], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,

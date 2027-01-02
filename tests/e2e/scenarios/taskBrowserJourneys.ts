@@ -1,7 +1,7 @@
 import {
   BROWSER_RETURNED_OPENING,
   THREAD_BROWSER_HELD,
-} from "../../../src/core/orchestrator/captainWakes";
+} from "../../../src/core/orchestrator/personWakes";
 import { BROWSER_SIGN_IN_STEP } from "../../../src/core/pi/cardTool";
 import { PAGE_UNANSWERED_OPENING } from "../../../src/core/prompts/pageUnanswered";
 import { HERE } from "../../../src/shared/deviceNames";
@@ -55,21 +55,13 @@ function taskBrowserReadingStep(body: string): ScriptedCall[] | undefined {
     case 0:
       return [browser("open", url)];
     case 1: {
-      const ref = refOf(
-        answers[0],
-        "link",
-        "Firstmate 3000 0.2.1-alpha.52 (private alpha, alpha channel)",
-      );
+      const ref = refOf(answers[0], "link", "HeyGM 0.2.1-alpha.52 (private alpha, alpha channel)");
       return ref ? [browser("click", `@${ref}`)] : missing("the release link");
     }
     case 2: {
       // The release link's ref from before the page moved, used where a
       // stale ref would do least: a scroll.
-      const ref = refOf(
-        answers[0],
-        "link",
-        "Firstmate 3000 0.2.1-alpha.52 (private alpha, alpha channel)",
-      );
+      const ref = refOf(answers[0], "link", "HeyGM 0.2.1-alpha.52 (private alpha, alpha channel)");
       return ref ? [browser("scroll", `@${ref}`)] : missing("the release link");
     }
     case 3: {
@@ -94,9 +86,7 @@ function taskBrowserReadingStep(body: string): ScriptedCall[] | undefined {
       const feed = answers[6] ?? "";
       const [movedOk, titleOk, timeOk, tipOk, tailOk, atomOk] = MOCK_BROWSER_READING_PASSES;
       const moved = click.includes("/reading/one") ? movedOk : "stayed";
-      const title = click.includes('heading "Firstmate 3000 0.2.1-alpha.52"')
-        ? titleOk
-        : "old title";
+      const title = click.includes('heading "HeyGM 0.2.1-alpha.52"') ? titleOk : "old title";
       const time = listed.includes("2026-10-08T21:52:52Z") ? timeOk : "no time";
       const tip = listed.includes("Oct 8, 2026, 2:52 PM PDT") ? tipOk : "no tooltip";
       const tail = notes.includes("anything stays secret in the notes") ? tailOk : "notes cut";
@@ -126,7 +116,7 @@ export const TASK_BROWSER_LONG_MARKER = "read the long changelog at ";
 export const MOCK_BROWSER_LONG_REPORT_PREFIX = "The long changelog said";
 /** Words only the changelog's last section holds. */
 export const TASK_BROWSER_LONG_LAST_WORDS = "the last release ends here";
-/** The picture of the visible page taken after the scroll (INF-2375). */
+/** The picture of the visible page taken after the scroll. */
 export const MOCK_BROWSER_LONG_PICTURE = "scrolled-changelog";
 /** What the long changelog report says when every check holds, in its order. */
 export const MOCK_BROWSER_LONG_PASSES = [
@@ -201,10 +191,10 @@ function taskBrowserLongStep(body: string): ScriptedCall[] | undefined {
  * brief carrying this marker, a shop and a bank this Mac serves, and a
  * site whose certificate does not verify ("pay at the shop page at
  * http://127.0.0.1:A/ with the bank at http://localhost:B/ after
- * https://localhost:C/") drives the task's own browser the way a crewmate
+ * https://localhost:C/") drives the task's own browser the way a helper
  * would: it opens the untrusted site first and reads the refusal, opens the
  * bank (so the shop's page may reach it), then the shop, and clicks Pay.
- * The shop opens the bank's check as a second page; the crewmate waits on
+ * The shop opens the bank's check as a second page; the helper waits on
  * it for the bank to say "Ready to approve" - which it does once the spec
  * tells its server so, keeping the turn and both pages up meanwhile -
  * clicks Approve, waits for the shop to say it was paid once the check has
@@ -215,7 +205,7 @@ export const TASK_BROWSER_PAGES_MARKER = "pay at the shop page at ";
 export const MOCK_PAGES_REPORT_PREFIX = "The shop and its bank said";
 /** The words the shop report puts before what it read of the bank's check and the shop. */
 export const MOCK_PAGES_SAID = { check: "The check:", shop: "The shop:" } as const;
-/** The words the bank's check shows once the spec lets the crewmate approve. */
+/** The words the bank's check shows once the spec lets the helper approve. */
 export const TASK_BROWSER_APPROVE_WORDS = "Ready to approve";
 
 function taskBrowserPagesStep(body: string): ScriptedCall[] | undefined {
@@ -269,17 +259,17 @@ function taskBrowserPagesStep(body: string): ScriptedCall[] | undefined {
 }
 
 /**
- * The captain watches a task's browser (docs/task-browser.md, "The view").
+ * The person watches a task's browser (docs/task-browser.md, "The view").
  * A brief carrying this marker, a page this Mac serves and a name ("watch
  * the sign-up page at http://127.0.0.1:PORT/ as Sam") opens the task's
  * browser there and types the name, then keeps its turn running - the
- * crewmate driving - by waiting for the page to say "Ready to send", which
+ * helper driving - by waiting for the page to say "Ready to send", which
  * it does once the spec tells the server so. Then it clicks Send and
  * reports what the page said, leaving its browser open: nobody drives it.
  */
 export const TASK_BROWSER_WATCH_MARKER = "watch the sign-up page at ";
 export const MOCK_BROWSER_WATCH_REPORT_PREFIX = "The watched sign-up page said";
-/** The words the watched page shows once the spec lets the crewmate go on. */
+/** The words the watched page shows once the spec lets the helper go on. */
 export const TASK_BROWSER_READY_WORDS = "Ready to send";
 
 function taskBrowserWatchStep(body: string): ScriptedCall[] | undefined {
@@ -323,7 +313,7 @@ function taskBrowserWatchStep(body: string): ScriptedCall[] | undefined {
  * ("show the sign-up page at http://127.0.0.1:PORT/ as Sam") opens the
  * task's browser there, types the name and clicks Send by the outline's
  * refs, then emits a decision whose browser button reads "Try it" and
- * reports, leaving its browser open for the captain to try. Asked a
+ * reports, leaving its browser open for the person to try. Asked a
  * question under that card, it answers with a new card.
  */
 export const TASK_BROWSER_CARD_MARKER = "show the sign-up page at ";
@@ -332,16 +322,16 @@ export const MOCK_BROWSER_BUTTON = "Try it";
 export const MOCK_BROWSER_CARD_REPORT = "I left the sign-up page open for the user to try.";
 /** The sign-up card's default choice. */
 export const MOCK_BROWSER_CARD_DEFAULT = "Looks right";
-/** The sign-up card's checklist, what the captain reads beside the page. */
+/** The sign-up card's checklist, what the person reads beside the page. */
 export const MOCK_BROWSER_CARD_STEPS = [
   "Type a name into Name.",
   "Press Send.",
   "Check that the thanks line names you.",
 ] as const;
 /**
- * The captain's question from beside the page (INF-4578's direction A,
- * piece 3): the crewmate answers in the original thread, then raises a
- * new card only after the captain reads the answer and asks for the choice.
+ * The person's question from beside the page (an earlier task,
+ * piece 3): the helper answers in the original thread, then raises a
+ * new card only after the person reads the answer and asks for the choice.
  */
 export const MOCK_BROWSER_CARD_QUESTION = "Should the thanks line name the page too?";
 export const MOCK_BROWSER_CARD_ANSWER = "Yes, it can. I can put that choice on a new card.";
@@ -352,11 +342,11 @@ export const MOCK_BROWSER_RAISED_DEFAULT = "Name the page";
 /**
  * What it reports when woken because nothing answers at its page
  * (docs/task-browser.md, "When nothing answers"): the journey brings the
- * site back itself, standing in for the crewmate starting its build.
+ * site back itself, standing in for the helper starting its build.
  */
 export const MOCK_UNANSWERED_REPORT = "Nothing answered at the sign-up page, so I start it again.";
 
-/** Separate captain messages put the answer and replacement in a deliberate order. */
+/** Separate person messages put the answer and replacement in a deliberate order. */
 function browserCardExchange(
   body: string,
   messages: ReturnType<typeof providerMessages>,
@@ -412,20 +402,20 @@ function browserCardExchange(
 }
 
 /**
- * A crewmate asks the captain to sign in (docs/task-browser.md, "Asking for
+ * A helper asks the person to sign in (docs/task-browser.md, "Asking for
  * help"). A brief carrying this marker and a page this Mac serves ("sign in
  * to the account page at http://127.0.0.1:PORT/") opens the task's browser
- * there, emits an ordinary decision that asks the captain to take the
+ * there, emits an ordinary decision that asks the person to take the
  * browser over - the site, why, what it does after - then tries to read the
  * page once more and reports what its browser answered. Woken by the
- * captain's Return control, it clicks Sign in by its ref from before the
+ * person's Return control, it clicks Sign in by its ref from before the
  * handoff, takes a fresh look - waiting for the page to say "Ready to go
  * on", which it does once the spec tells the server so - and reports what
  * each answer said, read off the tool results, never assumed.
  */
 export const TASK_BROWSER_HANDOFF_MARKER = "sign in to the account page at ";
 export const MOCK_HANDOFF_CARD_TITLE = "Sign in to the account page to continue";
-/** Why the crewmate asks the captain to take its browser: its card's words and its request's reason. */
+/** Why the helper asks the person to take its browser: its card's words and its request's reason. */
 export const MOCK_HANDOFF_REASON = "The account page needs your sign-in";
 export const MOCK_HANDOFF_ACTION = BROWSER_SIGN_IN_STEP;
 export const MOCK_HANDOFF_ASKED_REPORT = "I asked the user to sign in.";
@@ -447,9 +437,9 @@ export const MOCK_SIGNED_IN_PICTURE = "signed-in-account";
 export const MOCK_SIGNED_IN_PICTURE_REASON = "the task needs to show which account is signed in";
 
 /**
- * The crewmate's answers, in order, to the captain's lines under its docked
+ * The helper's answers, in order, to the person's lines under its docked
  * request while he holds its browser: it answers each from what it knows,
- * since it cannot see the page (INF-4578).
+ * since it cannot see the page.
  */
 export const MOCK_HANDOFF_THREAD_ANSWERS = [
   "Pick the second workspace, the one named Team: the task's account lives there.",
@@ -458,8 +448,8 @@ export const MOCK_HANDOFF_THREAD_ANSWERS = [
 ] as const;
 /**
  * A line whose answer the stand-in keeps back until the spec lets it go
- * (`releaseThreadAnswer`), so the reply waits on the crewmate while the
- * captain puts the view aside.
+ * (`releaseThreadAnswer`), so the reply waits on the helper while the
+ * person puts the view aside.
  */
 export const MOCK_HANDOFF_HELD_QUESTION = "Should I fill in the Note field too?";
 
@@ -474,7 +464,7 @@ function answerWaits(body: string): boolean {
   );
 }
 
-/** Its answer to the newest line the captain wrote beside the held page, once per line. */
+/** Its answer to the newest line the person wrote beside the held page, once per line. */
 function heldThreadAnswer(
   body: string,
   messages: ReturnType<typeof providerMessages>,
@@ -565,7 +555,7 @@ function taskBrowserHandoffStep(body: string): ScriptedCall[] | undefined {
   if (looked === -1) {
     return [browser("wait", TASK_BROWSER_HANDOFF_READY_WORDS)];
   }
-  // The page may show the captain's account now: a picture only with a reason.
+  // The page may show the person's account now: a picture only with a reason.
   const refused = after.find((text) =>
     text.includes("a picture is taken only when the task needs one"),
   );
@@ -593,7 +583,7 @@ function taskBrowserHandoffStep(body: string): ScriptedCall[] | undefined {
  * A sign-in that returns to a program on this computer (docs/task-browser.md,
  * "Where a page may go"). A brief carrying this marker and an account page
  * this Mac serves ("sign in for a program at http://127.0.0.1:PORT/") opens
- * the task's browser there and asks the captain to sign in, never opening
+ * the task's browser there and asks the person to sign in, never opening
  * the program's own address first. Woken by Return control, it takes its
  * fresh look, opens the sign-in page again, and reports what the program's
  * page said, read off that look, never assumed.
@@ -665,14 +655,14 @@ function taskBrowserLocalReturnStep(body: string): ScriptedCall[] | undefined {
  * A sign-in kept on this Mac reaches a later task (docs/task-browser.md,
  * "Signed-in sites"). A brief carrying this marker and a club page this Mac
  * serves ("use the club page at http://127.0.0.1:PORT/ as ...") opens the
- * task's browser there and asks the captain to sign in on an ordinary
+ * task's browser there and asks the person to sign in on an ordinary
  * decision marked as a sign-in (`browser_sign_in`) - the host may add the
  * kept sign-in beside its own action - and reports that it asked. Woken, by
  * Return control or by the kept sign-in, it opens the page again, so the
  * club's server sees its sign-in, and reports the wake's first sentence and
  * what the page said, read off the tool results, never assumed. When a kept
  * sign-in left the page signed out, it asks again on a card that says so
- * (`saved_failed`, INF-1849) and reports what that card's answer said.
+ * (`saved_failed`) and reports what that card's answer said.
  */
 export const TASK_BROWSER_SAVED_MARKER = "use the club page at ";
 export const MOCK_SAVED_CARD_TITLE = "Sign in to the club page to continue";
@@ -840,7 +830,7 @@ function taskBrowserCardStep(body: string): ScriptedCall[] | undefined {
 }
 
 /**
- * A crewmate saves its page's start (docs/task-browser.md, "Starting a page
+ * A helper saves its page's start (docs/task-browser.md, "Starting a page
  * again"; task-browser-start.spec.ts). A brief carrying this marker, the
  * page this Mac serves ("start the build page at http://127.0.0.1:PORT/
  * then") opens its browser there with `--start` and the command that
@@ -928,7 +918,7 @@ function taskBrowserStartStep(body: string): ScriptedCall[] | undefined {
 }
 
 /**
- * The captain takes a task's browser while its crewmate's command runs
+ * The person takes a task's browser while its helper's command runs
  * (docs/task-browser.md, "Taking control"; task-browser-handoff.spec.ts). A brief
  * carrying this marker and the account page this Mac serves ("keep the
  * account page at http://127.0.0.1:PORT/ open") opens its browser there and
@@ -976,9 +966,9 @@ function taskBrowserTakeStep(body: string): ScriptedCall[] | undefined {
  * redirect leads to (docs/task-browser.md, "Where a page may go";
  * task-browser.spec.ts). A brief carrying this marker and a page this Mac
  * serves, "for task A", opens it twice and reports what it says. With
- * "beside" a second page's address, the crewmate opens its own page - which
+ * "beside" a second page's address, the helper opens its own page - which
  * asks the other task's server for data and a picture - then asks the
- * captain to take over the other task's site, follows two redirects of its
+ * person to take over the other task's site, follows two redirects of its
  * own page's, one to a public name that leads to this Mac and one to a
  * private address, opens the other task's page itself, and reports what each
  * answer said, read off the tool results.
@@ -1077,11 +1067,11 @@ const JOURNEYS: ReadonlyArray<
   [TASK_BROWSER_START_MARKER, taskBrowserStartStep, false],
 ];
 
-/** The task browser's journeys past the plain sign-up page, for the crewmate whose brief names one. */
+/** The task browser's journeys past the plain sign-up page, for the helper whose brief names one. */
 export const taskBrowserJourneys: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream) return undefined;
     const journey = JOURNEYS.find(([marker]) => body.includes(marker));
     if (!journey) return undefined;
     const [, step, endsAtReport] = journey;

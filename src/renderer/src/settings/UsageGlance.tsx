@@ -87,7 +87,7 @@ export function UsageGlance({
   if (!week) return null;
   if (week.total.records === 0)
     return (
-      <p className="fm-usage-muted" data-usage-glance="none">
+      <p className="gm-usage-muted" data-usage-glance="none">
         {m.settingsUsageWeekNone()}
       </p>
     );
@@ -103,8 +103,8 @@ export function UsageGlance({
   );
   const shown = offered.includes(by) ? by : "game";
   return (
-    <section className="fm-usage-glance" aria-label={m.settingsUsageWeek()} data-usage-glance="">
-      <p className="fm-usage-week">
+    <section className="gm-usage-glance" aria-label={m.settingsUsageWeek()} data-usage-glance="">
+      <p className="gm-usage-week">
         <strong data-usage-week="">{formatUsage(total, unit)}</strong>
         <span>
           {before > 0
@@ -122,7 +122,7 @@ export function UsageGlance({
       />
       <Bars rows={breakdown(shown, { week, dearest, tools, unit, total })} unit={unit} by={shown} />
       {way && (
-        <div className="fm-usage-way" data-usage-way={way.kind}>
+        <div className="gm-usage-way" data-usage-way={way.kind}>
           <h3>{m.settingsUsageOneWay()}</h3>
           <Way advice={way} canAsk={canAsk} onAction={act} />
         </div>
@@ -175,7 +175,7 @@ export function breakdown(
 function Bars({ rows, unit, by }: { rows: readonly Bar[]; unit: UsageUnit; by: Breakdown }) {
   const most = Math.max(...rows.map((row) => row.value), 0);
   return (
-    <ul className="fm-usage-bars" data-usage-by={by}>
+    <ul className="gm-usage-bars" data-usage-by={by}>
       {rows.map((row) => (
         <li key={row.key}>
           <b>{row.name}</b>
@@ -195,7 +195,7 @@ function Days({ days, unit }: { days: readonly UsageDay[]; unit: UsageUnit }) {
   const most = Math.max(...values, 0);
   const top = values.indexOf(most);
   return (
-    <ol className="fm-usage-days" aria-label={m.settingsUsageEachDay()}>
+    <ol className="gm-usage-days" aria-label={m.settingsUsageEachDay()}>
       {days.map((day, index) => (
         <li key={day.date} data-top={most > 0 && index === top ? "" : undefined}>
           <span>{formatUsage(values[index] ?? 0, unit)}</span>

@@ -1,4 +1,4 @@
-// Intent: outside issue #352, claim 6 (INF-9929's plan, part cache-reasons): the
+// Intent: outside issue #352, claim 6 (a plan, part cache-reasons): the
 // line under Cache retention names why its off options are off.
 import type { CustomApiView } from "@shared/customApi";
 import { renderToStaticMarkup } from "react-dom/server";

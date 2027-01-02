@@ -1,5 +1,5 @@
 import { isHostAssessment } from "@shared/planCritique";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import { openedByTask, otherChangeNumbers, otherChangeRepoId } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
@@ -9,7 +9,7 @@ import { unpushedCommits } from "./checkedOutHead";
 /**
  * Whether a task is an independent review of the builder it is a part of:
  * its working copy starts at the builder's version it was assigned, never
- * at the main branch (`CrewStarts`, `ReviewReads.refreshReview`).
+ * at the main branch (`StudioStarts`, `ReviewReads.refreshReview`).
  */
 export function readsBuilder(
   record:
@@ -35,7 +35,7 @@ export function startedVersion(record: TaskRecord): string | undefined {
 type PullRead = { tasks: Pick<TaskService, "changeFor" | "changesFor">; batch: number | undefined };
 
 /**
- * What a task's working copy holds of its own (#1112, INF-15700). A copy
+ * What a task's working copy holds of its own (#1112). A copy
  * that starts on another task's version (`startedVersion`) holds each of
  * that task's commits not yet on the main branch too, though that task
  * carries them on. Its own work is its edits and the commits its checkout
@@ -48,7 +48,7 @@ type PullRead = { tasks: Pick<TaskService, "changeFor" | "changesFor">; batch: n
 export async function ownWork(
   record: TaskRecord,
   work: UnmergedWork,
-  machines?: Pick<CrewMachines, "unpushed">,
+  machines?: Pick<StudioMachines, "unpushed">,
 ): Promise<UnmergedWork> {
   const started = startedVersion(record);
   // While its checks follow a change it selected, `headSha` is that change's
@@ -67,7 +67,7 @@ export async function ownWork(
  * its own branch's, which its record names while it is the current change
  * and its own change keeps after, and one its `open_change` opened on
  * another branch (`openedByTask`) or in another project the app manages,
- * where nothing else opens one (INF-2510). A pull request it only reviewed
+ * where nothing else opens one. A pull request it only reviewed
  * or checked is someone else's, even while it is the current change. The
  * open batch's pull request in its project is the batch's, whichever task
  * read it: a close sends nothing to it, and only the batch's recorded

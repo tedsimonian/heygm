@@ -1,12 +1,12 @@
 import type { Card, CardAction, CardEffect } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { lintCardShape } from "../pi/cardLint";
 import { CardStore } from "../storage/cardStore";
 import { seedTask } from "../tasks/seedTask";
 
 /**
- * The rules, from issue #3161, where a card sent both the captain's answers
+ * The rules, from issue #3161, where a card sent both the person's answers
  * and their Not now into a discard with no question:
  *
  * 1. Every button that discards a task asks before it is sent, whoever wrote
@@ -17,17 +17,17 @@ import { seedTask } from "../tasks/seedTask";
  *
  * Bounded checks: every combination of the facts below, on the real code.
  */
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const DISCARD: CardEffect = { kind: "settle", mode: "discard" };
 const QUESTIONS = {
   none: "",
   radio: `<fieldset><legend>Which depth unit?</legend>
-<label><input type="radio" name="unit" value="metres" required data-inf-recommended> Metres</label>
+<label><input type="radio" name="unit" value="metres" required data-gm-recommended> Metres</label>
 <label><input type="radio" name="unit" value="fathoms"> Fathoms</label>
-<label><input type="radio" name="unit" value="else" data-inf-write-in> Something else</label></fieldset>`,
+<label><input type="radio" name="unit" value="else" data-gm-write-in> Something else</label></fieldset>`,
   checkbox: `<label><input type="checkbox" name="legend" value="yes"> Draw a legend too</label>`,
-  select: `<label for="unit">Which depth unit?</label><select id="unit" name="unit" required><option value="">Choose</option><option value="metres">Metres</option><option value="else" data-inf-write-in>Something else</option></select>`,
+  select: `<label for="unit">Which depth unit?</label><select id="unit" name="unit" required><option value="">Choose</option><option value="metres">Metres</option><option value="else" data-gm-write-in>Something else</option></select>`,
   text: `<label for="name">What is the chart called?</label><input id="name" name="chart-name">`,
   textarea: `<label for="note">What should the note say?</label><textarea id="note" name="note"></textarea>`,
 } as const;
@@ -81,14 +81,14 @@ describe("a discard asks before it is sent (#3161)", () => {
     host: { kind: "host", op: "continue-task", arg: "chart" },
   };
 
-  const cases = (["crewmate", "firstmate", "host"] as const).flatMap((author) =>
+  const cases = (["helper", "gm", "host"] as const).flatMap((author) =>
     (["written", "revised", "saved before the mark"] as const).map((shown) => ({ author, shown })),
   );
 
   it.each(cases)(
     "$author's card, $shown: marks each discard and nothing else",
     ({ author, shown }) => {
-      const { supervisor, tasks, cardStore, db } = setup(fakeCrewmate());
+      const { supervisor, tasks, cardStore, db } = setup(fakeHelper());
       seedTask(tasks, { id: "chart", title: "Chart the harbour", status: "idle" });
       const actions = Object.entries(EFFECTS).map(
         ([id, effect]): CardAction => ({ id, label: id, ...(effect ? { effect } : {}) }),

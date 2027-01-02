@@ -16,23 +16,23 @@ import { bringTaskFolders } from "./handOverCopies";
 import { HandOverJournal } from "./handOverJournal";
 
 /**
- * INF-14422: handing a computer's work over to the first mate walked through
- * a staged skill's link and renamed the linked folder's files into the first
- * mate's task folder, emptying working copies and people's own skill folders.
+ * Handing a computer's work over to the GM walked through
+ * a staged skill's link and renamed the linked folder's files into the
+ * GM's task folder, emptying working copies and people's own skill folders.
  * The hand-over moves nothing outside the task folders and their aside folder.
  */
 
 const STAGED_SKILLS = ["sessions", "staged", "s1", "project-skills", "skills"];
 
-/** A service task folder and the first mate's folder for the same task, each holding one staged session. */
+/** A service task folder and the GM's folder for the same task, each holding one staged session. */
 function taskFolders(root: string) {
   const work = join(root, "work", "tasks", "t1");
-  const home = join(root, "home", "crewmates", "t1");
+  const home = join(root, "home", "helpers", "t1");
   for (const task of [work, home]) {
     mkdirSync(join(task, ...STAGED_SKILLS), { recursive: true });
     writeFileSync(join(task, "sessions", "s1.jsonl"), "{}\n");
   }
-  return { work, home, aside: join(root, "aside", "crewmates", "t1") };
+  return { work, home, aside: join(root, "aside", "helpers", "t1") };
 }
 
 async function handOver(root: string, folders: ReturnType<typeof taskFolders>): Promise<void> {
@@ -40,8 +40,8 @@ async function handOver(root: string, folders: ReturnType<typeof taskFolders>): 
   await bringTaskFolders(folders.work, folders.home, folders.aside, journal);
 }
 
-describe("handing a task's folders over to the first mate", () => {
-  it("moves the service's staged skill link as a link, the first mate's copy going aside", async () => {
+describe("handing a task's folders over to the GM", () => {
+  it("moves the service's staged skill link as a link, the GM's copy going aside", async () => {
     const root = scratchDir("heygm-hand-over-links-");
     const skill = join(root, "work", "worktrees", "t1", ".claude", "skills", "design");
     writeFiles(skill, ["SKILL.md", "assets/fonts/latin.woff2"]);
@@ -119,10 +119,10 @@ describe("handing a task's folders over to the first mate", () => {
   });
 
   /**
-   * Bounded check: every pair of what the service's side and the first
-   * mate's side can hold at one path: nothing, a file, a folder, or each
+   * Bounded check: every pair of what the service's side and the
+   * GM's side can hold at one path: nothing, a file, a folder, or each
    * row of the round-trip fixture. Folders outside the task folders read the
-   * same after as before, and the service's entry lands at the first mate's
+   * same after as before, and the service's entry lands at the GM's
    * path as it was.
    */
   const KINDS = ["none", "file", "folder", ...LINK_ROWS.map(({ row }) => row)] as const;
@@ -137,7 +137,7 @@ describe("handing a task's folders over to the first mate", () => {
 
   for (const workKind of KINDS)
     for (const homeKind of KINDS)
-      it(`moves nothing outside the task folders: service ${workKind}, first mate ${homeKind}`, async () => {
+      it(`moves nothing outside the task folders: service ${workKind}, GM ${homeKind}`, async () => {
         const root = scratchDir("heygm-hand-over-bounded-");
         const outsides = [outside(join(root, "work-side")), outside(join(root, "home-side"))];
         const before = outsides.map((dir) => snapshot(dir));

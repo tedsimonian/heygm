@@ -9,7 +9,7 @@ import { phoneActivityDirectory } from "../scripts/phone-activity";
 import { hostEnv } from "../src/core/hostEnv";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-869: the captain's exact phone-activity contract protects standalone gates
+// The person's exact phone-activity contract protects standalone gates
 // from the watchdog without serializing checks or expiring slow activity.
 function liveRun(root: string, folder: string, name: string) {
   const env = {

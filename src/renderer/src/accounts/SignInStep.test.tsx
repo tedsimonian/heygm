@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SignInStep } from "./SignInStep";
 
-// INF-8661's plan, part 5: the home's sign-in step loses nothing it showed.
+// A plan, part 5: the home's sign-in step loses nothing it showed.
 // Claude's own sign-in here sends its page and a box for the code that page
 // shows in one go; the page's link is the only way back to a closed tab.
 
@@ -137,7 +137,7 @@ describe("this computer's sign-in that sends a page and a paste box together", (
   });
 });
 
-// INF-17677, "Codex sign-in in plain words": the question Pi asks for Codex
+// "Codex sign-in in plain words": the question Pi asks for Codex
 // (`openai-codex.js`) shows in the app's words, and one button is filled.
 describe("a sign-in that offers more than one way in", () => {
   const ask = (options: { id: string; label: string }[]) =>

@@ -8,7 +8,7 @@ import type { IdleReading, LayoutProbe, LayoutReading } from "./browserProvided"
  * layer's Chromium, with no Electron and no app (docs/testing.md, "The
  * browser layer"). A helper that takes a Playwright `Page` is checked here
  * on the inputs its own test builds, where a journey launched the whole app
- * only to replace its page (INF-2456, repairing INF-2417's ledger rows for
+ * only to replace its page (repairing an earlier task's ledger rows for
  * helper tests that launched the app). Each command opens its own page in
  * the test's browser and closes it, so the test's window is left as it was.
  */
@@ -77,20 +77,20 @@ export async function layoutReadings(
 }
 
 /**
- * Drives the opening order the first mate's character goes through at
- * launch on a stand-in canvas, and reads `waitForFirstmateIdle` of
- * `tests/e2e/crew.ts` after each step: an undrawn idle, a drawn greet, then
+ * Drives the opening order the GM's character goes through at
+ * launch on a stand-in canvas, and reads `waitForGmIdle` of
+ * `tests/e2e/studio.ts` after each step: an undrawn idle, a drawn greet, then
  * an idle on a hidden canvas, drawn or, with `released`, given back as the
  * character does while it cannot be seen (0 x 0). Each reading waits until
  * the helper has read the step's label, so whether it resolved is read after
  * it looked.
  */
-export async function firstmateIdleReadings(
+export async function gmIdleReadings(
   context: BrowserCommandContext,
   released = false,
 ): Promise<IdleReading[]> {
-  const { waitForFirstmateIdle } = await context.project.import<typeof import("../e2e/crew")>(
-    join(context.project.config.root, "tests/e2e/crew.ts"),
+  const { waitForGmIdle } = await context.project.import<typeof import("../e2e/studio")>(
+    join(context.project.config.root, "tests/e2e/studio.ts"),
   );
   return onPlainPage(context, async (page) => {
     await page.setContent('<canvas role="img" aria-label="GM - idle" hidden></canvas>');
@@ -105,7 +105,7 @@ export async function firstmateIdleReadings(
     });
     const character = page.getByRole("img", { name: /^GM - /, includeHidden: true });
     let resolved = false;
-    const idle = waitForFirstmateIdle(page).then(() => {
+    const idle = waitForGmIdle(page).then(() => {
       resolved = true;
     });
     const readings: IdleReading[] = [];

@@ -26,7 +26,7 @@ import type { KeySystem } from "./platform";
 import { parseSuggestedKey } from "./plugins/panelCards";
 
 /**
- * INF-3547's accepted plan, piece 4: "Every preset key passes the same rules
+ * An accepted plan, piece 4: "Every preset key passes the same rules
  * as a person's key (Legacy's are grandfathered), and a test holds each
  * preset to 'no two commands that can work in the same place share a key'".
  */
@@ -85,7 +85,7 @@ describe("each preset", () => {
       });
     }
 
-  // The captain, on Vim: "most of the tooltip i'm seeing across the app still
+  // The person, on Vim: "most of the tooltip i'm seeing across the app still
   // tell me the legacy bindings", then the pick "Show each preset's own keys
   // first". A hint shows a command's first key, so a preset lists its own key
   // before any it keeps from Legacy.
@@ -108,7 +108,7 @@ describe("each preset", () => {
       });
     }
 
-  // INF-8998's plan: in Vim and tmux, n and ⇧N step through a card's matches
+  // A plan: in Vim and tmux, n and ⇧N step through a card's matches
   // outside a text field, beside ⌘G and ⇧⌘G, and / finds in the shown card or
   // a task while Find a task keeps ⇧⌘F; the other presets keep their keys.
   it("gives Vim and tmux n, ⇧N and / for finding, and no other preset", () => {
@@ -135,7 +135,7 @@ describe("each preset", () => {
         expect(presetKeys(preset, id)).toEqual(DEFAULT_BINDINGS[id]);
   });
 
-  // INF-9001's plan: in Vim and tmux, v picks words in the shown card and ⇧V
+  // A plan: in Vim and tmux, v picks words in the shown card and ⇧V
   // is Point at beside ⇧⌘A, outside a text field; the other presets keep theirs.
   it("gives Vim and tmux v and ⇧V for picking words in a card, and no other preset", () => {
     for (const preset of ["vim", "tmux"] as const) {
@@ -151,7 +151,7 @@ describe("each preset", () => {
         expect(presetKeys(preset, id)).toEqual(DEFAULT_BINDINGS[id]);
   });
 
-  // INF-9440's plan: tmux prefix [ goes to cards.cursor, while g c keeps focus.card-body.
+  // A plan: tmux prefix [ goes to cards.cursor, while g c keeps focus.card-body.
   it("gives tmux prefix [ to cards.cursor while keeping g c on focus.card-body", () => {
     const bindings = resolveBindings(presetKeymap("tmux"), panels);
     expect(keysOf(bindings, "cards.cursor")).toEqual([{ ...TMUX_PREFIX, second: { key: "[" } }]);
@@ -183,7 +183,7 @@ describe("each preset", () => {
 });
 
 /**
- * INF-3547's accepted plan, piece 6: "a tmux preset of Vim's plain keys plus
+ * An accepted plan, piece 6: "a tmux preset of Vim's plain keys plus
  * a Ctrl+B prefix layer that works anywhere", where "Ctrl+B stops being page
  * up because it is the prefix".
  */

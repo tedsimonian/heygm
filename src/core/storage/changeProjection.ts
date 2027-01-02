@@ -19,9 +19,9 @@ import type { MergeAuthorization, TaskDelivery, TaskRecord } from "./taskRecords
 
 /**
  * What a task's delivery slot says about its changes, read as the change
- * record (INF-1868 piece 1, `docs/task-record.md` "A task's change"): the
+ * record (`docs/task-record.md` "A task's change"): the
  * task's own change, on its own branch, and one change for every other pull
- * request it names, whoever opened it (INF-2490). Pure: every value comes
+ * request it names, whoever opened it. Pure: every value comes
  * from the record and the project's row, and a fact the slot does not name
  * is left out, never made up.
  */
@@ -63,7 +63,7 @@ export function mergingClose(reason: string | null | undefined): boolean {
 }
 
 /**
- * The task's current change (INF-2490, `docs/primitives/changes.md`): the pull
+ * The task's current change (`docs/primitives/changes.md`): the pull
  * request a review selected on another branch, else the task's own. The
  * slot's readings follow it, and every merge card is shown for it and
  * merges it.
@@ -105,7 +105,7 @@ export function storyNumberOf(ledger: ChangePresentationRecord): number | undefi
 }
 
 /**
- * The story ledgers of the changes on `branch` (INF-2490): each change keeps
+ * The story ledgers of the changes on `branch`: each change keeps
  * its own. A ledger saved before then names no branch and is the task's own
  * branch's.
  */
@@ -140,7 +140,7 @@ export function storyKeptFor(
 }
 
 /**
- * The story ledger `branch` answers with (INF-2490): the one kept for the request named, else
+ * The story ledger `branch` answers with: the one kept for the request named, else
  * the branch's first, which is the current change's where it is on this branch (`placeStories`).
  */
 export function storyLedgerOf(
@@ -155,7 +155,7 @@ export function storyLedgerOf(
 }
 
 /**
- * A story ledger nothing of which has left this computer (INF-3995): no
+ * A story ledger nothing of which has left this computer: no
  * publication claimed, published, reconciled or confirmed on a pushed
  * branch, and no attachment sent. Only such a story can move to another
  * change's branch.
@@ -199,7 +199,7 @@ function reviewsOf(delivery: TaskDelivery): MergeReview[] {
 
 /**
  * The pull requests the slot records that are not on the task's own branch,
- * by number: each is a change of its own (INF-2490). A review saved before
+ * by number: each is a change of its own. A review saved before
  * then also names whose it was; its branch says the same.
  */
 function referencedNumbers(delivery: TaskDelivery, branch: string): Set<number> {
@@ -240,7 +240,7 @@ function ownFacts(delivery: TaskDelivery, branch: string): TaskDelivery {
   const own: TaskDelivery = { ...delivery };
   const numberReferenced = delivery.prNumber !== undefined && referenced.has(delivery.prNumber);
   // A completion offer names the change that was current when it went up,
-  // which may be another branch's pull request (INF-2490).
+  // which may be another branch's pull request.
   own.completionOffers = delivery.completionOffers?.filter(
     (offer) => offer.prNumber === undefined || !referenced.has(offer.prNumber),
   );
@@ -269,7 +269,7 @@ function ownFacts(delivery: TaskDelivery, branch: string): TaskDelivery {
     delete own.mergeAuthorization;
   own.mergeReviews = delivery.mergeReviews?.filter((review) => !referenced.has(review.number));
   if (delivery.checkTarget && referenced.has(delivery.checkTarget.number)) delete own.checkTarget;
-  // Each change keeps its own story (INF-2490): this change's is the ledger
+  // Each change keeps its own story: this change's is the ledger
   // kept for its branch, while it was not published on another's pull request.
   const story = storyLedgerOf(delivery, branch, branch, undefined, { number: own.prNumber });
   const storyNumber = story?.published?.number ?? story?.publication?.number;
@@ -372,7 +372,7 @@ function overrideOf(delivery: TaskDelivery | null): {
 
 /**
  * The heads the project's host saw, oldest first - a version is a head
- * pushed (the captain's plan): a check read, an owned merge review, a
+ * pushed (the person's plan): a check read, an owned merge review, a
  * published story, a merge click and the repairs it was carried to, a
  * completion offer, and an override given for one version (`pushed`, as
  * `overrideOf` binds it). A review, a lines reading or a story prepared at a
@@ -469,7 +469,7 @@ function checksAt(delivery: TaskDelivery, head: string): ChangeChecks | null {
 
 function reviewAt(delivery: TaskDelivery, head: string): ChangeReview | null {
   if (delivery.reviewSha !== head || !delivery.reviewVerdict) return null;
-  // The typed review record at this version (INF-1875) carries the findings
+  // The typed review record at this version carries the findings
   // the verdict rests on; an older record without one carries none.
   const findings = delivery.liveValidation?.reviews.findLast(
     (review) => review.head === head && review.findings !== undefined,
@@ -630,15 +630,15 @@ function receiptOf(
       ...(head ? { head } : {}),
       ...(sha ? { sha } : {}),
       ...(from ? { from } : {}),
-      // The app's own merge under autonomy is not the captain's (INF-2744).
-      ...((authorization?.receipt && authorization.issuer === "captain") ||
-      reviewed?.by === "captain" ||
-      (sha && finished?.landedBy === "captain")
-        ? { by: "captain" as const }
+      // The app's own merge under autonomy is not the person's.
+      ...((authorization?.receipt && authorization.issuer === "person") ||
+      reviewed?.by === "person" ||
+      (sha && finished?.landedBy === "person")
+        ? { by: "person" as const }
         : {}),
-      // A merge the app made counts as the captain's for project files,
-      // whoever sent it (INF-14974), only when the host put in the version
-      // it was approved to merge (INF-15113): an approval's receipt the app
+      // A merge the app made counts as the person's for project files,
+      // whoever sent it, only when the host put in the version
+      // it was approved to merge: an approval's receipt the app
       // sent, at its approved head or a repair's; a review the app merged at
       // the version it sent; a pull request merge the app sent that put in
       // the version it sent; or a local land that brought this commit in. A
@@ -649,12 +649,11 @@ function receiptOf(
         (authorization?.receipt &&
           !authorization.receipt.already &&
           approvalCovers(authorization, authorization.receipt.head)) ||
-          (reviewed && (reviewed.approved ?? reviewed.by === "captain")) ||
+          (reviewed && (reviewed.approved ?? reviewed.by === "person")) ||
           (sha && finished?.mergedSha === sha && (finished.landedFrom || finished.mergedByApp)),
       ),
       // A merge that kept its task open has no merging close: the reading
-      // that saw it merged keeps its time, even after a later close
-      // (INF-2678).
+      // that saw it merged keeps its time, even after a later close.
       at:
         authorization?.receipt?.at ??
         reviewed?.at ??
@@ -742,8 +741,8 @@ function projected(
 
 /**
  * The pull requests a task names besides its own change, by number: every
- * one it reviewed, selected or was approved to merge on another branch
- * (INF-2490). Each is a change of its own.
+ * one it reviewed, selected or was approved to merge on another branch.
+ * Each is a change of its own.
  */
 export function otherChangeNumbers(record: TaskRecord): number[] {
   return record.delivery ? [...referencedNumbers(record.delivery, record.branch)] : [];
@@ -769,7 +768,7 @@ export function openedByTask(
 }
 
 /**
- * The slot's facts about one other pull request the task names (INF-2490):
+ * The slot's facts about one other pull request the task names:
  * each fact that names that number, by the same stamps `ownFacts` reads -
  * its reviews, the approval that targets it, the offers and the override
  * given for it, the reading stamped with its number, the review verdict
@@ -833,7 +832,7 @@ function factsFor(
 }
 
 /**
- * One other pull request the task names, as a change of its own (INF-2490):
+ * One other pull request the task names, as a change of its own:
  * on the branch its reviews name, raised on this task's record. It is
  * merged once a merge of it is on the record; the task's close is its own
  * only when it was the current change then.
@@ -947,7 +946,7 @@ export function projectOtherChange(
 
 /**
  * The managed project another pull request the task names is in, as its
- * newest review says (INF-2510): another project open_change opened it in,
+ * newest review says: another project open_change opened it in,
  * else undefined for the task's own.
  */
 export function otherChangeRepoId(record: TaskRecord, number: number): string | undefined {
@@ -999,7 +998,7 @@ function otherBranchOf(delivery: TaskDelivery, number: number): string {
 
 /**
  * Every pull request on the task, as its record's Info tab lists them
- * (INF-2490 round two, `docs/task-record.md`): one line for each change the
+ * (an earlier task round two, `docs/task-record.md`): one line for each change the
  * record keeps with a pull request, in number order, with the checks last
  * read last, whichever version they were read at, and whether it merged. Merging
  * closes the task only for the change the open finishing card was shown for
@@ -1023,7 +1022,7 @@ export function taskPullRequestsOf(
     if (number === undefined) continue;
     const merged = change.receipt?.outcome === "merged";
     // Versions keep the order the host first saw them, so the newest
-    // reading is the one read last, never the last version's (INF-2490).
+    // reading is the one read last, never the last version's.
     const ci = change.versions.reduce<ChangeVersion | undefined>(
       (latest, version) =>
         version.checks?.state &&

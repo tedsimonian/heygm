@@ -17,7 +17,7 @@ import { checkedOutBranch } from "./changePublication";
 import { standingAuthorization } from "./mergeAuthorization";
 import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 
-// i18n-exempt: every answer below is served to the crewmate in check_change's answer, never shown to a person
+// i18n-exempt: every answer below is served to the helper in check_change's answer, never shown to a person
 export const REBUILD_WORDS = {
   beside: (fields: readonly string[]) =>
     `Rebuild declaration refused: send rebuild on its own, not beside ${fields.join(", ")}. Nothing moved.`,
@@ -76,7 +76,7 @@ export async function declareRebuild(
   const { record: read, repo } = located;
   const own = read.branch;
   const named = branchNameRefusal(branch);
-  // i18n-exempt: served to the crewmate in check_change's answer, never shown to a person
+  // i18n-exempt: served to the helper in check_change's answer, never shown to a person
   if (named) return { refused: `Rebuild declaration refused: ${named} Nothing moved.` };
   if (branch === own) return { refused: REBUILD_WORDS.same(branch) };
   // Every read that waits comes first, so the guards below and the writes

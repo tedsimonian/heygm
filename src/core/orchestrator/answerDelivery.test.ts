@@ -16,7 +16,7 @@ const did = (
   kind: Extract<DeliveryEntry, { outcome: "action" }>["kind"],
   tool = "tool",
 ): DeliveryEntry => ({ outcome: "action", kind, tool, at });
-const refusedCard = (reason: "crewmate-owns" | "card-refused" = "card-refused"): DeliveryEntry => ({
+const refusedCard = (reason: "helper-owns" | "card-refused" = "card-refused"): DeliveryEntry => ({
   outcome: "refused",
   tool: "emit_card",
   reason,
@@ -27,8 +27,8 @@ describe("what took effect after a message", () => {
   it.each([
     ["a card shown or revised", [did("card", "emit_card")]],
     ["closing words written in a card's replies", [did("reply")]],
-    ["work started", [did("work", "spawn_crewmate")]],
-    ["work steered, including a steer saved for a held account", [did("work", "steer_crewmate")]],
+    ["work started", [did("work", "spawn_helper")]],
+    ["work steered, including a steer saved for a held account", [did("work", "steer_helper")]],
     ["a setting or operation recorded", [did("record", "update_task")]],
     ["a card closed", [did("close", "close_card")]],
     ["a reaction", [did("reaction", "emote")]],
@@ -42,7 +42,7 @@ describe("what took effect after a message", () => {
   it.each([
     ["nothing at all", []],
     ["a refused card", [refusedCard()]],
-    ["a reaction after a refused card", [refusedCard("crewmate-owns"), did("reaction", "emote")]],
+    ["a reaction after a refused card", [refusedCard("helper-owns"), did("reaction", "emote")]],
   ])("does not count %s", (_name, entries) => {
     expect(actionTookEffect(entries)).toBe(false);
   });
@@ -71,7 +71,7 @@ describe("the verdict for one message", () => {
 describe("the saved facts", () => {
   it("reads back what it wrote, and unreadable facts as none", () => {
     const facts = {
-      entries: [did("card", "emit_card"), refusedCard("crewmate-owns")],
+      entries: [did("card", "emit_card"), refusedCard("helper-owns")],
       retryOf: "abc12345",
     };
     expect(parseDeliveryFacts(JSON.stringify(facts))).toEqual(facts);
@@ -86,9 +86,9 @@ describe("the saved facts", () => {
 describe("the output-only retry", () => {
   it("refuses every tool that changes work or settings, and none that only shows or looks", () => {
     for (const name of [
-      "spawn_crewmate",
-      "steer_crewmate",
-      "interrupt_crewmate",
+      "spawn_helper",
+      "steer_helper",
+      "interrupt_helper",
       "settle_task",
       "create_task",
       "update_task",
@@ -107,7 +107,7 @@ describe("the output-only retry", () => {
     for (const name of [
       "emit_card",
       "close_card",
-      "crew_status",
+      "studio_status",
       "tasks",
       "locate_project",
       "app_state",
@@ -119,7 +119,7 @@ describe("the output-only retry", () => {
 });
 
 describe("the one notice", () => {
-  // 9:58 AM in the test's time zone, as the captain's message was sent.
+  // 9:58 AM in the test's time zone, as the person's message was sent.
   const sent = new Date(2026, 10, 23, 9, 58).getTime();
   const words = (body: string) =>
     body
@@ -128,7 +128,7 @@ describe("the one notice", () => {
       .split("\n")
       .filter(Boolean);
 
-  it("quotes only the captain's words, escaped, under a fixed id, with Ask again as the default", () => {
+  it("quotes only the person's words, escaped, under a fixed id, with Ask again as the default", () => {
     const card = noticeCard(
       "abc12345",
       'ship it <script>alert("x")</script> & go',
@@ -153,12 +153,12 @@ describe("the one notice", () => {
     ]);
   });
 
-  it("lights the captain's message with when they sent it, then one reason and the way out", () => {
+  it("lights the person's message with when they sent it, then one reason and the way out", () => {
     const card = noticeCard("a", "for the apps repo", [did("card", "emit_card")], {
       at: sent,
       withdrawnCard: "The panels plan is already in the apps repo",
     });
-    expect(card.body.startsWith('<blockquote class="inf-lit">')).toBe(true);
+    expect(card.body.startsWith('<blockquote class="gm-lit">')).toBe(true);
     expect(words(card.body)).toEqual([
       "Your message, 9:58 AM",
       "for the apps repo",
@@ -168,11 +168,7 @@ describe("the one notice", () => {
   });
 
   it.each([
-    [
-      "a typed refusal",
-      [refusedCard("crewmate-owns")],
-      "helper working on it already owns the card",
-    ],
+    ["a typed refusal", [refusedCard("helper-owns")], "helper working on it already owns the card"],
     [
       "no card or reply at all",
       [did("close", "close_card")],

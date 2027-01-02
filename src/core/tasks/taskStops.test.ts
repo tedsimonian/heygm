@@ -1,5 +1,5 @@
 /**
- * A task's registered stops (INF-3447's approved plan, piece 1, done
+ * A task's registered stops (an approved plan, piece 1, done
  * criterion 1; docs/leftover-programs.md, "Registering a stop"): a task
  * command adds, lists and drops them; they are saved readable only by the
  * user and read back after a restart; the close takes them newest first,
@@ -26,7 +26,7 @@ import {
 
 const TART_STOP = {
   label: "scratch macOS machine",
-  command: "tart stop inf-scratch && tart delete inf-scratch",
+  command: "tart stop gm-scratch && tart delete gm-scratch",
 };
 const SIM_STOP = {
   label: "booted iPhone simulator",
@@ -92,9 +92,9 @@ describe("task stops", () => {
 });
 
 /**
- * A job the captain asked to keep running past the close (INF-4381's
+ * A job the person asked to keep running past the close (an earlier task's
  * approved plan, piece 1, done criteria 1, 2, 5 and 7;
- * docs/leftover-programs.md, "A job the captain asked to keep").
+ * docs/leftover-programs.md, "A job the person asked to keep").
  */
 const BACKUP = {
   label: "nightly photo backup",
@@ -105,7 +105,7 @@ const BACKUP = {
 
 describe("task keeps", () => {
   it("records a keep with a kept folder outside the task's folders, saved across a restart", () => {
-    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "helpers");
     const folder = join(tasksDir, "task-7");
     const command = taskStopsCommand(folder, () => 1_700_000_000_000);
     command.add(TART_STOP);
@@ -133,7 +133,7 @@ describe("task keeps", () => {
   });
 
   it("drops a keep without running its remove, and refuses one with a missing part", () => {
-    const folder = join(scratchDir("heygm-keeps-"), "crewmates", "task");
+    const folder = join(scratchDir("heygm-keeps-"), "helpers", "task");
     const command = taskStopsCommand(folder, () => 0);
     expect(command.keep({ ...BACKUP, check: "" })).toMatchObject({ refused: "invalid" });
     expect(command.keep({ ...BACKUP, remove: " " })).toMatchObject({ refused: "invalid" });
@@ -158,10 +158,10 @@ describe("task keeps", () => {
     ).toBe(BACKUP.label);
   });
 
-  // INF-15290: a task that moved off a computer leaves the job it kept running there, and
+  // A task that moved off a computer leaves the job it kept running there, and
   // the folder of its stops goes; back on that computer it counts its ids from 1 again.
   it("gives a task back on a computer it left a new kept folder, never the one its earlier job keeps", () => {
-    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "helpers");
     const folder = join(tasksDir, "task-7");
     const earlier = taskStopsCommand(folder, () => 0).keep(BACKUP).kept;
     expect(earlier?.folder).toBe(join(keptRoot(tasksDir), "task-7-s1"));
@@ -174,12 +174,12 @@ describe("task keeps", () => {
     expect(existsSync(earlier?.folder ?? "")).toBe(true);
   });
 
-  // After a first mate's move, one computer lists the jobs kept in its first mate's kept
+  // After a GM's move, one computer lists the jobs kept in its GM's kept
   // folders and in its work's under one entry, each by its folder's name (`keptJobId`;
-  // docs/leftover-programs.md, "A first mate's move"), so two of one task never share a name.
-  it("gives a new kept folder a name that neither the first mate's nor the work's kept folders there hold", () => {
+  // docs/leftover-programs.md, "A GM's move"), so two of one task never share a name.
+  it("gives a new kept folder a name that neither the GM's nor the work's kept folders there hold", () => {
     const data = scratchDir("heygm-keeps-");
-    const asHome = join(data, "crewmates", "task-7");
+    const asHome = join(data, "helpers", "task-7");
     const first = taskStopsCommand(asHome, () => 0).keep(BACKUP).kept;
     expect(first?.folder).toBe(join(data, "kept", "task-7-s1"));
 
@@ -193,7 +193,7 @@ describe("task keeps", () => {
   });
 
   it("hands its keeps to the task that carries the work on, its kept folder unmoved", () => {
-    const tasksDir = join(scratchDir("heygm-keeps-"), "crewmates");
+    const tasksDir = join(scratchDir("heygm-keeps-"), "helpers");
     const from = join(tasksDir, "first");
     const to = join(tasksDir, "successor");
     taskStopsCommand(from, () => 0).add(TART_STOP);

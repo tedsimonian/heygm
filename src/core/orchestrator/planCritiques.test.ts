@@ -1,12 +1,12 @@
 /**
  * Critique on a ready plan card (#426's plan, part critique-button;
- * docs/delivery-rigor.md, "Critiquing a plan"). The captain's words: the app
+ * docs/delivery-rigor.md, "Critiquing a plan"). The person's words: the app
  * adds Critique to a ready plan card while no critique is open on the version
  * shown, left of the default so it takes the 2 key, and Critique again once
  * the plan changed; the press closes, approves and files nothing; it starts
  * a review child of the planner; the findings go to the planner once; and
- * the card carries one Critique line. INF-16580's part
- * critique-sends-card-away, the captain's words: "dismiss the plan card and
+ * the card carries one Critique line. An earlier task's part
+ * critique-sends-card-away, the person's words: "dismiss the plan card and
  * let it come back when critique is done" - the press takes the card off
  * the stack, says so in its thread and on the feed, and the card comes back
  * once the critique is in.
@@ -22,17 +22,17 @@ import {
 import { asksTheSame } from "@shared/quietRevision";
 import { workPostureLabel } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   askedOn,
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initOverflowDir } from "../overflow";
 import { lintCardShape } from "../pi/cardLint";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -55,7 +55,7 @@ const NO_FACTS: LiveFacts = {
   startAttempt: undefined,
 };
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 // The plan card a critique reads is kept where pasted files are.
 initOverflowDir(scratchDir("plan-critique-overflow-"));
 
@@ -90,7 +90,7 @@ const VERDICT: PlanCritiqueVerdict = {
       where: "section Why",
       sentence: "The ask names only the dash, not a docs page.",
       instead: "Ask whether the page is wanted.",
-      way: "ask-captain",
+      way: "ask-person",
       evidence: "The user's words.",
     },
   ],
@@ -104,7 +104,7 @@ const VERDICT: PlanCritiqueVerdict = {
  * (`hrtime`, which the fake timers leave alone), while the fake clock moves at
  * most 40 ticks, as far as the start's own timers need.
  */
-async function briefed(critic: ReturnType<typeof fakeCrewmate>): Promise<void> {
+async function briefed(critic: ReturnType<typeof fakeHelper>): Promise<void> {
   const deadline = process.hrtime.bigint() + 20_000_000_000n;
   for (let round = 0, ticks = 0; critic.promptCalls.length === 0; round += 1) {
     if (process.hrtime.bigint() > deadline) break;
@@ -120,12 +120,12 @@ async function briefed(critic: ReturnType<typeof fakeCrewmate>): Promise<void> {
 async function planned(
   card: Record<string, unknown> = PLAN,
   routing: Parameters<typeof setup>[1] = {
-    routedModel: { provider: "fm-mock", id: CRITIC_MODEL },
+    routedModel: { provider: "gm-mock", id: CRITIC_MODEL },
   },
-  critic = fakeCrewmate(),
+  critic = fakeHelper(),
 ) {
-  const planner = fakeCrewmate();
-  const h = setup(planner, { crewmates: [critic], ...routing });
+  const planner = fakeHelper();
+  const h = setup(planner, { helpers: [critic], ...routing });
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -221,7 +221,7 @@ describe("Critique on a ready plan card", () => {
     expect(critique?.prompt ?? "").toContain("Look hard at part two");
     // While it runs, the card offers no Critique and says it runs.
     expect(h.shown()?.actions.some((action) => action.critique)).toBe(false);
-    expect(h.shown()?.body).toContain("data-inf-plan-critique");
+    expect(h.shown()?.body).toContain("data-gm-plan-critique");
   });
 
   it("writes one started line, with the press's words, in the card's thread and on the feed", async () => {
@@ -274,7 +274,7 @@ describe("Critique on a ready plan card", () => {
     expect(h.shown()?.seen).toBe(false);
     const back = h.raised().slice(arrivals);
     expect(back).toHaveLength(1);
-    // Back from its critique, it is the captain's to answer: Decide automatically never takes it.
+    // Back from its critique, it is the person's to answer: Decide automatically never takes it.
     expect(back[0]?.data).toMatchObject({ cardId: h.shown()?.id, returned: true });
     expect(h.resolved()).toBe(0);
   });
@@ -294,7 +294,7 @@ describe("Critique on a ready plan card", () => {
     const h = await planned();
     h.press();
     await briefed(h.critic);
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Carry on.", "firstmate");
+    await h.supervisor.steer.steerHelper(h.taskId, "Carry on.", "gm");
     await tick();
     await endTurn(h.planner, h.taskId, "Carried on.");
     await tick();
@@ -387,7 +387,7 @@ describe("Critique on a ready plan card", () => {
     expect(view().flags.needsYou).toBe(true);
   });
 
-  it("leaves Waiting on you while away even when the planner reported waiting on the captain for the card", async () => {
+  it("leaves Waiting on you while away even when the planner reported waiting on the person for the card", async () => {
     const h = await planned();
     const options = {
       tasks: h.tasks,
@@ -402,14 +402,14 @@ describe("Critique on a ready plan card", () => {
       return viewOf(options, record, graphFor(options, [record]), new Map(), NO_FACTS);
     };
     const cardId = h.shown()?.id as string;
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Report where the plan stands.", "firstmate");
+    await h.supervisor.steer.steerHelper(h.taskId, "Report where the plan stands.", "gm");
     await tick();
     await h.specs[0]?.onReport?.("The plan is up.", undefined, {
       wait: { reason: "The plan card waits on the user.", cardId },
     });
     await endTurn(h.planner, h.taskId, "The plan is up.");
     await tick();
-    expect(h.tasks.get(h.taskId)?.delivery?.captainWait?.cardId).toBe(cardId);
+    expect(h.tasks.get(h.taskId)?.delivery?.personWait?.cardId).toBe(cardId);
     h.press();
     await briefed(h.critic);
     expect(view().flags.needsYou).toBe(false);
@@ -439,7 +439,7 @@ describe("Critique on a ready plan card", () => {
     expect(brief).not.toContain("your review assignment carries");
   });
 
-  // INF-16549: the captain's words a first mate's review_of start carried
+  // The person's words a GM's review_of start carried
   // reached no critic, while a code review's start keeps its own.
   it("serves the words a review_of start carried to its critic under their own line, never as press words", async () => {
     const h = await planned();
@@ -519,9 +519,9 @@ describe("Critique on a ready plan card", () => {
     if (!card) throw new Error("no plan card");
     const record = h.tasks.get(h.taskId);
     expect(
-      taskResultResponse(card, record, { how: "chose", action: PLAN_CRITIQUE_ACTION }, "captain"),
+      taskResultResponse(card, record, { how: "chose", action: PLAN_CRITIQUE_ACTION }, "person"),
     ).toBe(false);
-    expect(taskResultResponse(card, record, { how: "chose", action: "build" }, "captain")).toBe(
+    expect(taskResultResponse(card, record, { how: "chose", action: "build" }, "person")).toBe(
       true,
     );
     const choice = automaticChoice(card, {
@@ -573,7 +573,7 @@ describe("Critique on a ready plan card", () => {
     const run = { cardId: PLAN.id, version: "v1", at: 0, model: CRITIC_MODEL };
     const running = critiqueLine({ ...run, state: "running" }, "v1");
     expect(running).toContain('data-state="running"');
-    expect(running).toContain('class="inf-fact-dot"');
+    expect(running).toContain('class="gm-fact-dot"');
     const done = critiqueLine(
       { ...run, state: "done", counts: { serious: 1, worthRaising: 0 } },
       "v1",
@@ -643,7 +643,7 @@ describe("Critique on a ready plan card", () => {
     const h = await planned();
     const start = vi
       .spyOn(h.supervisor.intake, "commissionCritique")
-      .mockResolvedValue({ taskId: "never", crewmate: "none" });
+      .mockResolvedValue({ taskId: "never", helper: "none" });
     h.press();
     await tick();
     expect(start).toHaveBeenCalledOnce();
@@ -779,7 +779,7 @@ describe("Critique on a ready plan card", () => {
     const h = await planned(
       PLAN,
       { ...UNROUTED, accountlessServes: () => true },
-      fakeCrewmate({ model: { provider: "fm-mock", id: CRITIC_MODEL } }),
+      fakeHelper({ model: { provider: "gm-mock", id: CRITIC_MODEL } }),
     );
     h.press();
     await briefed(h.critic);

@@ -188,7 +188,7 @@ describe("PiAccountBackend login hang", () => {
   });
 
   it("an aborted sign-in leaves no orphaned account store once its runtime work settles", async () => {
-    // The leak (fm3000-devmode-auth-message-s1): the login rejects while
+    // The leak (devmode-auth-message-s1): the login rejects while
     // runtime creation is still running, the vault's cleanup deletes the
     // store dir, and the runaway creation then writes it back - two empty
     // store files with no registry entry, forever.
@@ -216,7 +216,7 @@ describe("PiAccountBackend login hang", () => {
     expect(v.list()).toEqual([]);
   });
 
-  // Intent: issue #616 (INF-9630) - when opening the Codex authorize URL fails,
+  // Intent: issue #616 - when opening the Codex authorize URL fails,
   // keep the login alive and notify openFailed so the person can copy the URL
   // or cancel and switch to Device code login (headless).
   it("keeps Codex sign-in alive and notifies openFailed when opening the authorize url fails", async () => {
@@ -259,9 +259,9 @@ describe("PiAccountBackend login hang", () => {
   });
 });
 
-// The captain's answers on INF-838: assume github.com, never ask what the
+// The person's answers on an earlier task: assume github.com, never ask what the
 // app already knows, and let GitHub's own expiry end the code.
-describe("PiAccountBackend code sign-in (INF-842)", () => {
+describe("PiAccountBackend code sign-in", () => {
   afterEach(() => {
     vi.useRealTimers();
     fakes.login = undefined;
@@ -333,7 +333,7 @@ describe("PiAccountBackend code sign-in (INF-842)", () => {
   });
 });
 
-describe("PiAccountBackend Copilot account name (INF-838)", () => {
+describe("PiAccountBackend Copilot account name", () => {
   afterEach(() => {
     fakes.login = undefined;
   });

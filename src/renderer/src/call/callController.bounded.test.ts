@@ -22,21 +22,21 @@ import {
 /**
  * The call's microphone and speakers rule (docs/live-voice.md, "Audio" and
  * "Mute"; the asks: "the microphone's release at hang-up", the approved
- * look's "Mute stops the window sending your voice", and INF-17105's "Make
+ * look's "Mute stops the window sending your voice", and an earlier task's "Make
  * sure the audio can actually be heard before saying the call has started"):
  *
  * 1. Whenever the window shows no call, every microphone it opened is
- *    released, and no call is left on at the first mate's computer.
- * 2. Nothing the captain says is sent unless the window shows a call that is
+ *    released, and no call is left on at the GM's computer.
+ * 2. Nothing the person says is sent unless the window shows a call that is
  *    on and not muted, or the dictation key holds its microphone open.
  * 3. The window shows a call on only while its speakers play.
- * 4. While a game holds exclusive full screen on Windows, nothing the captain
+ * 4. While a game holds exclusive full screen on Windows, nothing the person
  *    says is sent, whatever Mute says (the approved plan of calls in the card
- *    overlay, INF-15581: "the microphone mutes; when the game lets go the mute
+ *    overlay, an earlier task: "the microphone mutes; when the game lets go the mute
  *    goes back to how the person left it").
  *
  * A bounded check: every order of up to 9 of the events below on the real
- * controller, capture and playback, over a first mate's computer that holds
+ * controller, capture and playback, over a GM's computer that holds
  * one call at a time, a microphone that opens when the order says so, and
  * speakers that reach the sound device when the order says so. Rule 4 is
  * tried in orders of their own, over the events that open the microphone.

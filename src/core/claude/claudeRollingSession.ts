@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { type Query, query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import { FULL_ACCESS } from "@shared/approvalMode";
-import { type FmUsage, PROGRESS_TOOL_NAMES } from "@shared/events";
+import { type GmUsage, PROGRESS_TOOL_NAMES } from "@shared/events";
 import type { Reasoning } from "@shared/reasoning";
-import { sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { sandboxedStudioSpec } from "../axi/studioCommandTool";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { TICK_PERIOD_MS } from "../orchestrator/ticker";
 import { fseventsdGeneration } from "../placed/fseventsdReading";
@@ -92,7 +92,7 @@ const [FOLD_TOOL] = PROGRESS_TOOL_NAMES;
 
 /**
  * The rolling Claude session: one conversation across prompts, steers and
- * client attachments, for the seat and the crewmate (`session.ts` says how
+ * client attachments, for the seat and the helper (`session.ts` says how
  * the shape is served). Its durable record is `ClaudeSessionRecord`, its
  * safe stop `ClaudeSafeStop`, and the options each attachment hands the
  * client `claudeSessionOptions`.
@@ -147,7 +147,7 @@ type Questioned = {
   answer: (taken: boolean) => void;
 };
 /**
- * `withheld`: the cut is the client's mode refusing a crewmate's work
+ * `withheld`: the cut is the client's mode refusing a helper's work
  * (`notePermissionMode`), because a Claude Code policy left it there.
  */
 type Interrupt = { at: number; cut?: string; withheld?: "policy" };
@@ -724,7 +724,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   /**
    * One tick of the host's clock. The client writes its transcript on its
    * own schedule, so the tail of a turn can land after the idle boundary
-   * copied it; while a client stays attached (a crewmate's does, between
+   * copied it; while a client stays attached (a helper's does, between
    * prompts), each tick brings the app's copy up to it. Then the client's
    * hygiene.
    */
@@ -881,7 +881,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       const folder = recorded ? this.shellFolder() : undefined;
       const read = await readClaudeWorkSettings(this.deps.resolveWorkSettings, configDir);
       const policy = this.bypassRefused ? { ...read, bypassOff: true } : read;
-      const role: ClaudeModeRole = this.spec.builtins === "coding" ? "crew" : "app-tools";
+      const role: ClaudeModeRole = this.spec.builtins === "coding" ? "studio" : "app-tools";
       const approval = this.spec.approval?.() ?? FULL_ACCESS;
       const requested = claudeRequestedMode(policy, role);
       const permission: PermissionRead = { requested, role, policy };
@@ -911,10 +911,12 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         this.stillServing(mine);
       }
       const options = claudeSessionOptions({
-        // Under a policy whose sandbox no command leaves, the crew's commands ride the app's tool,
+        // Under a policy whose sandbox no command leaves, the studio's commands ride the app's tool,
         // and none of its tools starts a program outside the sandbox.
         spec:
-          role === "crew" && policy.sandboxesCommands ? sandboxedCrewSpec(this.spec) : this.spec,
+          role === "studio" && policy.sandboxesCommands
+            ? sandboxedStudioSpec(this.spec)
+            : this.spec,
         env,
         configDir,
         executable: resolveClaudeExecutable(env),
@@ -930,8 +932,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
           ...(project ? { project } : {}),
           toolGate: this.safeStop.toolGate,
           ...(folder ? { shellFolder: shellFolderRestore(folder) } : {}),
-          // Every crewmate call passes the action gate (docs/action-gate.md, "Claude").
-          ...(role === "crew"
+          // Every helper call passes the action gate (docs/action-gate.md, "Claude").
+          ...(role === "studio"
             ? {
                 actionGate: claudeActionGate({
                   cwd: this.spec.cwd,
@@ -1146,7 +1148,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * (`writingModel`), where every model share in it is that conversation's
    * model: a subagent's own model may run at another level.
    */
-  private withEffort(usage: FmUsage): FmUsage {
+  private withEffort(usage: GmUsage): GmUsage {
     const effort = this.writingModel()?.modelEffort;
     const main = this.replyModel && canonicalClaudeModelId({ value: this.replyModel });
     if (!effort || !main || usage.models?.some((part) => part.model !== main)) return usage;
@@ -1275,14 +1277,14 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * A Claude Code policy can put the session in another mode with no word
    * on the client's error output, and a client that does not run auto mode
    * on its model drops to ask-first mode the same way (docs/claude-client.md,
-   * "A policy that turns bypass off"). A crewmate works in bypass, auto and
+   * "A policy that turns bypass off"). A helper works in bypass, auto and
    * ask-first mode, since its action gate answers each prompt, unless it
    * asked for bypass, which hands the client no prompt answerer. A session
    * that asked for bypass and runs in another mode met a policy the read
    * before its start did not hold (`bypassTurnedOff`). In any other mode a
-   * crewmate's turn stops with the reason, and its next prompt starts a
+   * helper's turn stops with the reason, and its next prompt starts a
    * client that reads the mode again. The app's own tools carry an allow
-   * rule (`CLAUDE_TOOL_SERVER_RULE`), so the first mate goes on in
+   * rule (`CLAUDE_TOOL_SERVER_RULE`), so the GM goes on in
    * ask-first mode unless the policy ignores that rule, and then reports
    * the policy.
    */
@@ -1294,7 +1296,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     if (mode === "bypassPermissions") return;
     const permission = this.permission ?? {
       requested: "bypassPermissions" as const,
-      role: this.spec.builtins === "coding" ? ("crew" as const) : ("app-tools" as const),
+      role: this.spec.builtins === "coding" ? ("studio" as const) : ("app-tools" as const),
       policy: OPEN_CLAUDE_MODE_POLICY,
     };
     // i18n-exempt: a line of the session's log, never shown.
@@ -1324,11 +1326,11 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * as a server-managed one it fetched as it started and kept no copy of
    * (docs/claude-client.md, "A policy that turns bypass off"). Every later
    * client of this session asks for what a policy turning bypass off
-   * allows, from the next prompt. A crewmate's client has no prompt
+   * allows, from the next prompt. A helper's client has no prompt
    * answerer, so it moves to auto mode now and the turn goes on; a client
    * that will not move, or leaves auto mode again, stops the turn, and the
-   * crewmate's retry starts a client whose prompts the action gate answers.
-   * A fenced crewmate's reads and the app's own tools run in ask-first mode
+   * helper's retry starts a client whose prompts the action gate answers.
+   * A fenced helper's reads and the app's own tools run in ask-first mode
    * as they are.
    */
   private bypassTurnedOff(permission: PermissionRead): void {

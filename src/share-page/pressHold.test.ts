@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { pressHold } from "./pressHold";
 
-// INF-18443: a person's press on a card's button is never lost to what others send while it is under way. The presses
+// A person's press on a card's button is never lost to what others send while it is under way. The presses
 // themselves are made for real in tests/share-page/press.spec.ts; these are the ends no test there can time or make: a
 // finger's click that comes late or never, and a press whose release the page never hears.
 

@@ -1,5 +1,5 @@
 # Kezia, 17
-Sixth-former who collects trolleys in a supermarket car park at weekends. Never made a game, cannot code. Plays on a school laptop with the arrow keys, sound on, with two mates leaning over her shoulders waiting for a go. Types in lower case, laughs at her own jokes, gets bored in seconds. Loves slapstick, hates anything cute that is trying to be cute.
+Sixth-former who collects trolleys in a supermarket car park at weekends. Never made a game, cannot code. Plays on a school laptop with the arrow keys, sound on, with two gms leaning over her shoulders waiting for a go. Types in lower case, laughs at her own jokes, gets bored in seconds. Loves slapstick, hates anything cute that is trying to be cute.
 
 What she hopes for (she only says a point when somebody asks about it):
 1. The trolley has one wonky wheel, so it always drags to one side and you have to keep fighting it. Let go of the keys and it visibly veers off by itself.
@@ -11,4 +11,4 @@ What she hopes for (she only says a point when somebody asks about it):
 7. When it ends there is a big daft crash, and then a till receipt that prints out listing what was still in the trolley or lost on the way, with the score as the total.
 8. You are rolling again within about a second of pressing one key. No menu, no story, no "are you sure".
 9. The hill changes as you go down it, with at least three places you can tell apart, such as houses, a market and roadworks, and the obstacles come in a different order each run, but there is always a gap you could have got through.
-10. It keeps the best score with three letters typed in beside it, like an old arcade machine, so her mates can fight over it, and it is still there after the page is closed.
+10. It keeps the best score with three letters typed in beside it, like an old arcade machine, so her gms can fight over it, and it is still there after the page is closed.

@@ -26,7 +26,7 @@ function roundAfter(sentAt: number | null, seq: number, turn: LastTurn | null): 
 }
 
 /**
- * The first mate's message box in the card overlay (docs/card-overlay.md,
+ * The GM's message box in the card overlay (docs/card-overlay.md,
  * "The message box"): the window's own main message - its words, chips,
  * recall and send - typed only, under the pager, or alone when no card
  * waits. After a send from it, the newest round shows above the field; it
@@ -52,7 +52,7 @@ export function OverlayMessage({ alone }: { alone: boolean }) {
   const showComposerNotice = useShellStore((s) => s.showComposerNotice);
   const firstRun = useShellStore((s) => s.firstRun);
   const held = useShellStore(mainInputHeld);
-  const busy = useShellStore((s) => s.firstmateBusy);
+  const busy = useShellStore((s) => s.gmBusy);
   const lastTurn = useShellStore((s) => s.lastTurn);
   const lastTurnSeq = useShellStore((s) => s.lastTurnSeq);
   const focusRequest = useShellStore((s) => s.focusRequest);

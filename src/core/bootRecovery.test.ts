@@ -1,13 +1,13 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { afterDueTimers, interruptedJobNote, recoverAtBoot } from "./bootRecovery";
 import { PANELS_SAFE_MODE_NOTE } from "./personal/panelLines";
 import { openInMemoryDatabase } from "./storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore, SUPERVISION_RECIPIENT } from "./storage/inboxStore";
+import { GM_RECIPIENT, InboxStore, SUPERVISION_RECIPIENT } from "./storage/inboxStore";
 
 /**
  * Boot recovery (src/core/bootRecovery.ts), held at the unit layer when the
- * app wiring was split into its owners (INF-2625's plan): the one line a
+ * app wiring was split into its owners (a plan): the one line a
  * stranded job that wakes nobody gets (WI-13), owned here word for word, and
  * the order boot says and sweeps what the last launch left.
  */
@@ -16,26 +16,23 @@ const titles: Record<string, string> = { "task-1": "Fix the login page" };
 const titleOf = (taskId: string) => titles[taskId];
 
 describe("interruptedJobNote", () => {
-  it("says the first mate's job was stopped when the app quit, as a line with no task", () => {
+  it("says the GM's job was stopped when the app quit, as a line with no task", () => {
     expect(
-      interruptedJobNote(
-        { ownerId: "firstmate", command: "pnpm test", interrupted: "quit" },
-        titleOf,
-      ),
+      interruptedJobNote({ ownerId: "gm", command: "pnpm test", interrupted: "quit" }, titleOf),
     ).toEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: 'Your GM\'s background job "pnpm test" was stopped when the app quit.',
     });
   });
 
-  it("names a crewmate's task by its title and puts the line on that task", () => {
+  it("names a helper's task by its title and puts the line on that task", () => {
     expect(
       interruptedJobNote(
         { ownerId: "task-1", command: "pnpm build", interrupted: "crash" },
         titleOf,
       ),
     ).toEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: '"Fix the login page"\'s background job "pnpm build" was running when the app quit unexpectedly. It may have kept running, even to the end.',
       taskId: "task-1",
     });
@@ -51,12 +48,12 @@ describe("interruptedJobNote", () => {
   });
 });
 
-/** A boot with the crew's sweeps recorded in the order they ran. */
+/** A boot with the studio's sweeps recorded in the order they ran. */
 function boot(options: { enteredSafeMode: boolean; sweepRead?: Promise<void>; jobPages?: number }) {
   const db = openInMemoryDatabase();
   const inbox = new InboxStore(db, { now: () => 5_000 });
   const happened: string[] = [];
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   return {
     inbox,
     happened,
@@ -94,7 +91,7 @@ function boot(options: { enteredSafeMode: boolean; sweepRead?: Promise<void>; jo
         now: () => 5_000,
         broadcastEvent: (event) => {
           events.push(event);
-          happened.push(`line: ${event.type === "firstmate_note" ? event.text : event.type}`);
+          happened.push(`line: ${event.type === "gm_note" ? event.text : event.type}`);
         },
       }),
   };
@@ -104,8 +101,8 @@ describe("recoverAtBoot", () => {
   it("says safe mode, holds lanes whose copies were cut off, tells the job ends the last run left, then hears cut-offs before the sweeps", async () => {
     const { happened, run } = boot({ enteredSafeMode: true });
     await run();
-    // A crewmate's job end must be on its lane before the inbox sweep delivers it. A steer's
-    // copies the last run cut off hold its lane before either can serve it (INF-8095).
+    // A helper's job end must be on its lane before the inbox sweep delivers it. A steer's
+    // copies the last run cut off hold its lane before either can serve it.
     expect(happened).toEqual([
       `line: ${PANELS_SAFE_MODE_NOTE}`,
       "cut-off copies",
@@ -139,22 +136,22 @@ describe("recoverAtBoot", () => {
     ]);
   });
 
-  it("hands wakes parked on the retired supervision lane to the first mate", async () => {
+  it("hands wakes parked on the retired supervision lane to the GM", async () => {
     const { inbox, run } = boot({ enteredSafeMode: false });
     const first = inbox.enqueue(SUPERVISION_RECIPIENT, "a helper reported");
     const second = inbox.enqueue(SUPERVISION_RECIPIENT, "a check finished");
-    const own = inbox.enqueue(FIRSTMATE_RECIPIENT, "the user asked");
+    const own = inbox.enqueue(GM_RECIPIENT, "the user asked");
     await run();
     expect(inbox.allFor(SUPERVISION_RECIPIENT)).toEqual([]);
     expect(
       inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .map((row) => row.id)
         .sort((a, b) => a - b),
     ).toEqual([first, second, own].sort((a, b) => a - b));
   });
 
-  // INF-15995: with the idle sweep in it, the start's one stretch of the main
+  // With the idle sweep in it, the start's one stretch of the main
   // thread came near the freeze line on a slow processor. The freeze recorder's
   // beat is a timer set before recovery, due later than one recovery sets but
   // overdue once the rest of the start has run, which is when its turn comes.
@@ -169,7 +166,7 @@ describe("recoverAtBoot", () => {
     expect(happened.slice(-2)).toEqual(["beat", "idle sweep at 5000"]);
   });
 
-  // INF-17511: told in one stretch, the last run's job ends made alpha
+  // Told in one stretch, the last run's job ends made alpha
   // 0.8.21-alpha.263's longest freeze at its start, 612 ms. The freeze
   // recorder's beat that came due meanwhile runs between their pages.
   it("tells the job ends a page per turn, with a beat that came due between pages, and delivers them after the last", async () => {
@@ -196,7 +193,7 @@ describe("recoverAtBoot", () => {
     ]);
   });
 
-  // INF-17647: with none of the record in the system's file cache, the sweep
+  // With none of the record in the system's file cache, the sweep
   // waited for the disk on the main thread, so the database thread reads its
   // rows first.
   it("waits with the idle sweep until the rows it reads are read ahead", async () => {

@@ -14,11 +14,11 @@ import { openSize, openWindow } from "./window";
 test("the notice about a missing Windows password comes down on the way back from setting one", async () => {
   await openSize();
   const home = subscribed(freshHome());
-  const able = { ...(home["inf:secrets:view"] as SecretsView), availability: "available" } as const;
+  const able = { ...(home["gm:secrets:view"] as SecretsView), availability: "available" } as const;
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true, crewOff: true },
-    "inf:secrets:view": { ...able, allows: "nowhere", install: "other", noPassword: true },
+    "gm:secrets:shown": { shown: true, studioOff: true },
+    "gm:secrets:view": { ...able, allows: "nowhere", install: "other", noPassword: true },
   });
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
@@ -26,10 +26,10 @@ test("the notice about a missing Windows password comes down on the way back fro
   const move = () => document.querySelector<HTMLElement>("[data-secrets-move]");
   await expect.poll(() => move()?.getAttribute("aria-disabled")).toBe("true");
 
-  bridge.answer("inf:secrets:shown", { shown: true });
-  bridge.answer("inf:secrets:view", { ...able, allows: "here", install: "other" });
+  bridge.answer("gm:secrets:shown", { shown: true });
+  bridge.answer("gm:secrets:view", { ...able, allows: "here", install: "other" });
   window.dispatchEvent(new Event("focus"));
-  await expect.poll(() => document.querySelector("[data-secrets-crew-off]")).toBeNull();
+  await expect.poll(() => document.querySelector("[data-secrets-studio-off]")).toBeNull();
   expect(move()?.getAttribute("aria-disabled")).not.toBe("true");
   await userEvent.click(move() as HTMLElement);
   await expect.poll(() => messageBox()?.value).toBe(m.settingsSecretsMoveDraft());

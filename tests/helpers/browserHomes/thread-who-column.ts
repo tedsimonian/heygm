@@ -6,9 +6,9 @@ import type { HomeRead } from "../browserFreshHome";
 
 const CARD_ID = "thread-who-column";
 
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
-type Words = { title: string; captain: string; crewmate: string[]; firstmate: string };
+type Words = { title: string; person: string; helper: string[]; gm: string };
 
 export default function seed(userDataDir: string, words: Words): void {
   const db = openDatabase(userDataDir);
@@ -23,8 +23,8 @@ export default function seed(userDataDir: string, words: Words): void {
     cards.upsert({
       id: CARD_ID,
       taskId: task.id,
-      author: "crewmate",
-      meta: "crewmate",
+      author: "helper",
+      meta: "helper",
       priority: 30,
       title: words.title,
       body: "<p>La página de ajustes carga en menos de un segundo.</p>",
@@ -35,10 +35,9 @@ export default function seed(userDataDir: string, words: Words): void {
         { id: "go", label: "Seguir", variant: "primary", default: true },
       ],
     });
-    cards.appendMessage({ cardId: CARD_ID, who: "captain", text: words.captain });
-    cards.appendMessage({ cardId: CARD_ID, who: "firstmate", text: words.firstmate });
-    for (const text of words.crewmate)
-      cards.appendMessage({ cardId: CARD_ID, who: "crewmate", text });
+    cards.appendMessage({ cardId: CARD_ID, who: "person", text: words.person });
+    cards.appendMessage({ cardId: CARD_ID, who: "gm", text: words.gm });
+    for (const text of words.helper) cards.appendMessage({ cardId: CARD_ID, who: "helper", text });
   } finally {
     db.close();
   }

@@ -7,7 +7,7 @@ import type { SizeCommandHandlers } from "./keyboard";
 
 /**
  * Where the window's size, theme and keys come from: the core's preferences
- * on the Mac that holds Firstmate, this Mac's own look on one that controls
+ * on the Mac that holds GM, this Mac's own look on one that controls
  * it (docs/view.md, docs/keyboard.md).
  */
 export type PreferenceSource = Pick<
@@ -17,7 +17,7 @@ export type PreferenceSource = Pick<
 
 /**
  * The window's one door for a choice (./shell.ts): this Mac's core as the
- * captain, or the view's own look. The Size picker writes through it too.
+ * person, or the view's own look. The Size picker writes through it too.
  */
 export type SizeDoor = {
   preferences: Pick<PreferenceSource, "get">;
@@ -34,7 +34,7 @@ function steppedSize(current: UiSize, direction: SizeDirection): UiSize {
 
 /**
  * The keys, the View menu and command search all make the `window-size`
- * catalog change the picker and Firstmate make, so each step leaves one
+ * catalog change the picker and GM make, so each step leaves one
  * trail (src/shared/actions.ts). Steps run one at a time, each from the size
  * the one before it saved, so a held key still climbs.
  */
@@ -49,7 +49,7 @@ function sizeChanger(door: SizeDoor) {
         const size = steppedSize(current, direction);
         if (size === current || !line.change) return;
         await door.dispatch(
-          line.change as "inf:settings:appearance:set",
+          line.change as "gm:settings:appearance:set",
           line.toRequest({ size }, appearance, (path) => path),
         );
       })

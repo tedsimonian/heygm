@@ -53,7 +53,7 @@ const grokLine: AccountModels = {
 
 /**
  * The Gemini models HeyGM serves from a Google AI plan's Antigravity
- * offer (INF-8670, with Orchestrators hidden per INF-9508).
+ * offer (with Orchestrators hidden per an earlier task).
  */
 const ANTIGRAVITY_OFFERED = ["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen"];
 
@@ -85,7 +85,7 @@ describe("the starter map", () => {
 });
 
 describe("ModelSlots.reconcile - first activation only", () => {
-  // Captain's approved Fable 5.2 catalog update keeps each Claude starter in its level.
+  // Person's approved Fable 5.2 catalog update keeps each Claude starter in its level.
   it("seeds Claude's current starters in their levels", () => {
     const { slots } = build([claude]);
     slots.reconcile();
@@ -140,7 +140,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     const { slots } = build([codex, grok]);
     expect(slots.reconcile()).toEqual([]);
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6-astra" })).toEqual(["premium"]);
-    // GPT-6.1 Terra replaces Sol in medium (captain, 2026-11-02: "it should
+    // GPT-6.1 Terra replaces Sol in medium (person, 2026-11-02: "it should
     // replace 6.1 sol in the default medium bucket").
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-sol" })).toEqual(["high"]);
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-terra" })).toEqual(["medium"]);
@@ -150,7 +150,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(slots.slotsOf({ provider: "xai", id: "grok-4.7" })).toEqual(["medium"]);
   });
 
-  // The captain's words on INF-9032: "hydrogen on simple, neon on normal,
+  // The person's words on an earlier task: "hydrogen on simple, neon on normal,
   // carbon on hard".
   it("seeds an Antigravity account with Hydrogen low, Neon medium and Carbon high", () => {
     const { slots } = build([antigravity(ANTIGRAVITY_OFFERED)]);
@@ -161,7 +161,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(at("gemini-4-carbon")).toEqual(["high"]);
   });
 
-  // The captain on #982: "don't put non-gemini models from antigravity into
+  // The person on #982: "don't put non-gemini models from antigravity into
   // the difficulty buckets by default. they should remain unused."
   it("seeds a Claude-offering Antigravity account with its Gemini rows only", () => {
     const offered = [...ANTIGRAVITY_OFFERED, "claude-opus-5-5", "claude-sonnet-5-5"];
@@ -185,7 +185,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(at("claude-sonnet-5-5")).toEqual([]);
   });
 
-  // INF-9508: saved Orchestrator placements stay untouched on disk but unused.
+  // Saved Orchestrator placements stay untouched on disk but unused.
   it("leaves a saved Orchestrator placement on disk untouched and unused", () => {
     const { slots, settings } = build([antigravity(ANTIGRAVITY_OFFERED)]);
     settings.setModelSlots({
@@ -319,7 +319,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6-luna" })).toEqual([]);
   });
 
-  // INF-408: every Pi runtime also lists the person's own models.json
+  // Every Pi runtime also lists the person's own models.json
   // providers, and the feed said "Grok added mock-1" for the mock
   // provider's model because the Grok account's runtime reached it first.
   it("credits a models.json model to its own provider, never the account that listed it", () => {
@@ -349,7 +349,7 @@ describe("ModelSlots.reconcile - first activation only", () => {
   });
 });
 
-// INF-94: the board's "new" mark lived in memory and the next catalog read
+// The board's "new" mark lived in memory and the next catalog read
 // (the quota refresh at start) cleared it, so a person opening Settings did
 // not see it. It is saved with the slots now, for a week or until the person
 // changes the model's levels.
@@ -453,9 +453,9 @@ describe("ModelSlots.setSlotMembership - add, remove, and multi-bucket", () => {
   });
 });
 
-// INF-7694 piece 2: a program part's named model is refused at premium without the ask,
+// A program part's named model is refused at premium without the ask,
 // so its levels are read as R0 reads the name, from the record and not this computer's pool.
-describe("ModelSlots.namedSlots - a model named as the captain names it", () => {
+describe("ModelSlots.namedSlots - a model named as the person names it", () => {
   it("reads a provider/model key exactly and a bare id on any provider", () => {
     const { slots } = build([codex]);
     slots.reconcile();
@@ -472,23 +472,23 @@ describe("ModelSlots.namedSlots - a model named as the captain names it", () => 
     const custom: AccountModels = {
       accountId: "acct-custom",
       accountLabel: "lab server",
-      providerId: "fm-custom-0123456789abcdef",
+      providerId: "gm-custom-0123456789abcdef",
       models: [
-        { provider: "fm-custom-0123456789abcdef", id: "claude/claude-haiku-5-5" },
-        { provider: "fm-custom-0123456789abcdef", id: "openai-codex/gemini-3.6-flash" },
+        { provider: "gm-custom-0123456789abcdef", id: "claude/claude-haiku-5-5" },
+        { provider: "gm-custom-0123456789abcdef", id: "openai-codex/gemini-3.6-flash" },
       ],
     };
     const { slots } = build([codex, custom]);
     slots.reconcile();
-    slots.setSlotMembership("fm-custom-0123456789abcdef/claude/claude-haiku-5-5", "high", true);
+    slots.setSlotMembership("gm-custom-0123456789abcdef/claude/claude-haiku-5-5", "high", true);
     slots.setSlotMembership("openai-codex/gemini-3.6-flash", "low", true);
     slots.setSlotMembership(
-      "fm-custom-0123456789abcdef/openai-codex/gemini-3.6-flash",
+      "gm-custom-0123456789abcdef/openai-codex/gemini-3.6-flash",
       "premium",
       true,
     );
     expect(slots.namedSlots("claude/claude-haiku-5-5")).toEqual(["high"]);
-    expect(slots.namedSlots("fm-custom-0123456789abcdef/claude/claude-haiku-5-5")).toEqual([
+    expect(slots.namedSlots("gm-custom-0123456789abcdef/claude/claude-haiku-5-5")).toEqual([
       "high",
     ]);
     expect(slots.namedSlots("openai-codex/gemini-3.6-flash")).toEqual(["low"]);
@@ -502,12 +502,12 @@ describe("ModelSlots.namedSlots - a model named as the captain names it", () => 
     const odd: AccountModels = {
       accountId: "acct-custom",
       accountLabel: "lab server",
-      providerId: "fm-custom-0123456789abcdef",
-      models: [{ provider: "fm-custom-0123456789abcdef", id: "constructor" }],
+      providerId: "gm-custom-0123456789abcdef",
+      models: [{ provider: "gm-custom-0123456789abcdef", id: "constructor" }],
     };
     const { slots } = build([odd]);
     slots.reconcile();
-    slots.setSlotMembership("fm-custom-0123456789abcdef/constructor", "medium", true);
+    slots.setSlotMembership("gm-custom-0123456789abcdef/constructor", "medium", true);
     expect(slots.namedSlots("constructor")).toEqual(["medium"]);
     expect(slots.namedSlots("toString")).toEqual([]);
   });
@@ -602,9 +602,9 @@ describe("ModelSlots.routable - the fallback ladder", () => {
     );
   });
 
-  // INF-11256's plan: Antigravity runs crewmates only, and the first mate takes the Auto
+  // A plan: Antigravity runs helpers only, and the GM takes the Auto
   // pick among the other connected subscriptions; an OpenRouter key has no starter rows.
-  it("walks the first mate's ladder past Antigravity's starter rows to an OpenRouter key", () => {
+  it("walks the GM's ladder past Antigravity's starter rows to an OpenRouter key", () => {
     const openrouter: AccountModels = {
       accountId: "acct-or",
       accountLabel: "Key",
@@ -620,7 +620,7 @@ describe("ModelSlots.routable - the fallback ladder", () => {
     expect(slots.routable(available).models).toEqual([
       { provider: "google-antigravity", id: "gemini-4-hydrogen", slot: "low" },
     ]);
-    expect(slots.firstmateRoutable(available).models).toEqual([
+    expect(slots.gmRoutable(available).models).toEqual([
       { provider: "openrouter", id: "~anthropic/claude-sonnet-latest", slot: "medium" },
     ]);
   });
@@ -727,12 +727,12 @@ describe("ModelSlots.nameOf - the one model-name lookup", () => {
     expect(slots.nameOf({ provider: "openai-codex", id: "gpt-6.1-sol" })).toBe("GPT-6.1 Sol");
     expect(slots.nameOf({ provider: "openai-codex", id: "gpt-6-sol" })).toBe("GPT-6 Sol");
     // No account serves it: the bare id, never the provider-prefixed key.
-    expect(slots.nameOf({ provider: "fm-mock", id: "mock-1" })).toBe("mock-1");
+    expect(slots.nameOf({ provider: "gm-mock", id: "mock-1" })).toBe("mock-1");
   });
 
   it("names a model the quota catalog does not know by its own name, maker prefix dropped", () => {
     // OpenRouter has no quota catalog: before the one lookup the record
-    // named this model by its raw id while the crew summary named it.
+    // named this model by its raw id while the studio summary named it.
     const openrouter: AccountModels = {
       accountId: "acct-or",
       accountLabel: "router",
@@ -751,7 +751,7 @@ describe("ModelSlots.nameOf - the one model-name lookup", () => {
     );
   });
 
-  // INF-2420, approved on its card: naming one model built the whole board,
+  // Approved on its card: naming one model built the whole board,
   // reading every model's speeds and reasoning, on each merge card and steer.
   it("gives every row the board's own name, reading only that row", () => {
     const openrouter: AccountModels = {
@@ -770,9 +770,9 @@ describe("ModelSlots.nameOf - the one model-name lookup", () => {
     const custom: AccountModels = {
       accountId: "acct-custom",
       accountLabel: "Studio box",
-      providerId: "fm-custom-4f1c2a9b7d3e5f60",
+      providerId: "gm-custom-4f1c2a9b7d3e5f60",
       models: [
-        { provider: "fm-custom-4f1c2a9b7d3e5f60", id: "qwen3-coder-30b", name: "Qwen3 Coder 30B" },
+        { provider: "gm-custom-4f1c2a9b7d3e5f60", id: "qwen3-coder-30b", name: "Qwen3 Coder 30B" },
       ],
     };
     const side: AccountModels = { ...codex, accountId: "acct-codex-2", accountLabel: "side" };
@@ -823,7 +823,7 @@ describe("ModelSlots listing - kept models stay listed", () => {
     expect(view.byName.map((model) => model.id)).not.toContain("grok-4.6");
   });
 
-  it("keeps a pinned or Firstmate model listed", () => {
+  it("keeps a pinned or GM model listed", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
     const kept = [{ provider: "xai", id: "grok-4.6" }];
     const slots = new ModelSlots({
@@ -913,7 +913,7 @@ describe("ModelSlots.departures - only successful reads say a model left", () =>
     expect(slots.departures([snapshot(["grok-build-0.1"])])).toEqual([]);
   });
 
-  // INF-9508: installs whose baseline previously held Orchestrators get no departure feed line.
+  // Installs whose baseline previously held Orchestrators get no departure feed line.
   it("stays silent when Antigravity Orchestrator models leave a saved baseline", () => {
     const { slots, settings } = build([antigravity(ANTIGRAVITY_OFFERED)]);
     settings.setModelSlots({
@@ -964,9 +964,9 @@ describe("ModelSlots.departures - only successful reads say a model left", () =>
       {
         accountId: "mini:acct",
         accountLabel: "Studio",
-        providerId: "fm-custom-0123456789abcdef",
+        providerId: "gm-custom-0123456789abcdef",
         place: "Mac mini",
-        models: [{ provider: "fm-custom-0123456789abcdef", id: "qwen" }],
+        models: [{ provider: "gm-custom-0123456789abcdef", id: "qwen" }],
       },
     ]);
     const row = slots.view().models.find((model) => model.id === "qwen");
@@ -1057,7 +1057,7 @@ describe("per-offering, served-level reasoning choices", () => {
 });
 
 /**
- * OpenAI's Persistent level (INF-16713's approved plan, part persistent-level,
+ * OpenAI's Persistent level (an approved plan, part persistent-level,
  * items 1-3: a model whose list names persistent offers it after Max, per
  * level; an older version reads a saved Persistent as Max).
  */
@@ -1117,12 +1117,12 @@ describe("the Persistent reasoning choice", () => {
 });
 
 /**
- * Crew speed reads each provider's speed offer (INF-13274's approved plan,
+ * Studio speed reads each provider's speed offer (an approved plan,
  * "support fast mode for grok models from grok subscription"): Codex keeps
  * its list-advertised speeds, Grok offers Standard and Fast on every model,
  * and a provider with no offer has no speed to save.
  */
-describe("ModelSlots - crew speed by provider", () => {
+describe("ModelSlots - studio speed by provider", () => {
   const kimi: AccountModels = {
     accountId: "acct-kimi",
     accountLabel: "kimi",

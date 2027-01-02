@@ -10,8 +10,8 @@ import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-8894's approved plan, part 3, extended to custom connections with a
- * token command (INF-9086; docs/quota.md, "Offering a reader"): a crewmate's
+ * An approved plan, part 3, extended to custom connections with a
+ * token command (docs/quota.md, "Offering a reader"): a helper's
  * card opens that connection's Edit dialog with its Allowance reader field
  * filled in, and only the person's Save sets the reader.
  *
@@ -24,7 +24,7 @@ const COMMAND = '/bin/sh "$HOME/Library/Application Support/heygm/kept/hub-reade
 
 const CUSTOM_ACCOUNT: AccountView = {
   id: "acct_custom_hub",
-  providerId: "fm-custom-0123456789abcdef",
+  providerId: "gm-custom-0123456789abcdef",
   kind: "api_key",
   label: "Team hub",
   enabled: true,
@@ -52,10 +52,10 @@ const CUSTOM_SAVED: CustomApiView = {
 const CARD: Card = {
   id: "card-custom-hub-reader",
   status: "ready",
-  author: "crewmate",
+  author: "helper",
   priority: 10,
   title: "Team hub reports 62% of its weekly allowance left", // i18n-exempt: test data
-  meta: "crewmate",
+  meta: "helper",
   body: "<p>The reader read one weekly window, 62% left.</p>", // i18n-exempt: test data
   actions: [{ id: "review", label: "Review the reader", default: true }], // i18n-exempt: test data
   createdAt: 0,
@@ -64,7 +64,7 @@ const CARD: Card = {
 const customReaderField = () => document.querySelector<HTMLInputElement>("[data-custom-reader]");
 const customApproval = () =>
   document.querySelector<HTMLElement>("[data-custom-reader-approval] pre");
-const customDialog = () => document.querySelector<HTMLElement>(".fm-custom-dialog");
+const customDialog = () => document.querySelector<HTMLElement>(".gm-custom-dialog");
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const CUSTOM_PRESSES = {
@@ -94,18 +94,18 @@ function customSequences(length: number): CustomPress[][] {
   return customSequences(length - 1).flatMap((rest) => names.map((name) => [...rest, name]));
 }
 
-test("a crewmate's card opens a custom connection's Edit dialog filled in, and only Save sets the reader", async () => {
+test("a helper's card opens a custom connection's Edit dialog filled in, and only Save sets the reader", async () => {
   let connectedReader: string | undefined;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", [CUSTOM_ACCOUNT]);
-  bridge.answer("inf:accounts:custom:list", [CUSTOM_SAVED]);
-  bridge.answer("inf:accounts:custom:file", { path: null, connections: [] });
-  bridge.answer("inf:accounts:custom:profiles", []);
-  bridge.answer("inf:accounts:custom:address", {
+  bridge.answer("gm:accounts:list", [CUSTOM_ACCOUNT]);
+  bridge.answer("gm:accounts:custom:list", [CUSTOM_SAVED]);
+  bridge.answer("gm:accounts:custom:file", { path: null, connections: [] });
+  bridge.answer("gm:accounts:custom:profiles", []);
+  bridge.answer("gm:accounts:custom:address", {
     destination: CUSTOM_SAVED.baseUrl,
     network: "public",
   });
-  bridge.answer("inf:accounts:custom:connect", (input: CustomApiConnectInput) => {
+  bridge.answer("gm:accounts:custom:connect", (input: CustomApiConnectInput) => {
     connectedReader = input.allowanceReader;
     return {
       view: {
@@ -117,18 +117,18 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
       listed: [{ id: "hub-model", context: 200_000, output: 4096 }],
     };
   });
-  bridge.answer("inf:accounts:custom:save", () => ({
+  bridge.answer("gm:accounts:custom:save", () => ({
     ...CUSTOM_SAVED,
     allowanceReader: connectedReader,
   }));
-  bridge.answer("inf:accounts:custom:cancel", { ok: true });
-  bridge.answer("inf:quota:snapshot", {
+  bridge.answer("gm:accounts:custom:cancel", { ok: true });
+  bridge.answer("gm:quota:snapshot", {
     generatedAt: new Date().toISOString(),
     fetchedAt: Date.now(),
     providers: [],
   });
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:cards:act", {
+  bridge.answer("gm:quota:opened", null);
+  bridge.answer("gm:cards:act", {
     effect: {
       kind: "open",
       target: "subscriptions",
@@ -161,7 +161,7 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
     .toBeVisible();
   expect(document.activeElement).toBe(customReaderField());
   expect(customApproval()?.textContent).toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:custom:save")).toEqual([]);
+  expect(bridge.requests("gm:accounts:custom:save")).toEqual([]);
 
   // Section: bounded check over every sequence of up to two other presses (12 runs)
   // leaves the custom connection unsaved.
@@ -174,17 +174,17 @@ test("a crewmate's card opens a custom connection's Edit dialog filled in, and o
         await settle();
       }
       tried += 1;
-      expect(bridge.requests("inf:accounts:custom:save"), run.join(" ")).toEqual([]);
+      expect(bridge.requests("gm:accounts:custom:save"), run.join(" ")).toEqual([]);
     }
   expect(tried).toBe(3 + 9);
 
-  // Section: Save sends the crewmate's reader command and closes the dialog.
+  // Section: Save sends the helper's reader command and closes the dialog.
   await pressCard();
   const dialog = customDialog();
   expect(dialog).toBeTruthy();
   await userEvent.click(button(dialog as HTMLElement, "Save"));
   await expect.poll(customDialog).toBeNull();
   expect(connectedReader).toBe(COMMAND);
-  expect(bridge.requests("inf:accounts:custom:save")).toHaveLength(1);
+  expect(bridge.requests("gm:accounts:custom:save")).toHaveLength(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 120_000);

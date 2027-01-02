@@ -132,12 +132,12 @@ export function peakLine(peak: LoadPeak): string {
       "summed memory, graphics and compressed memory included,"
     : // i18n-exempt: part of the wrapper's answer served to a model in English
       "summed resident memory";
-  // i18n-exempt: a line the crewmate's shell reads, served to a model in English
+  // i18n-exempt: a line the helper's shell reads, served to a model in English
   const measured =
     peak.peakBytes === undefined || peak.readings === 0
       ? `peak memory not measured: the run ended before the line's first reading of it (${every}); ${declared}`
       : `peak memory ${Math.ceil(peak.peakBytes / MIB)} MiB measured of ${declared} (${counted} of the run's processes, highest of ${peak.readings} ${peak.readings === 1 ? "reading" : "readings"}, ${every})`;
-  // i18n-exempt: a line the crewmate's shell reads, served to a model in English
+  // i18n-exempt: a line the helper's shell reads, served to a model in English
   return peak.ended
     ? measured
     : `${measured}; processes its program left still run in its group, so its peak may still rise and the run stays in this computer's line until they end; ${LOAD_COMMAND} cancel ${peak.id} stops them`;
@@ -162,7 +162,7 @@ export function loadAxi(
       "This task's declared heavy runs, in this computer's line. The line never kills, pauses or slows running work; only cancel stops a run, and only one of this task's own.",
     version,
     connect,
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     bare: "this task's declared runs with each run's id, command and folder",
     // i18n-exempt: command help served to a model in English
     home: async (connection) => {

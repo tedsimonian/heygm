@@ -48,7 +48,7 @@ import { cardLibraryTexts } from "./cardLibraries";
  * its own cap, so cards the agent emits can never crowd out the app's panels.
  *
  * The markup is served as it arrived but for the WebRTC guard at the start
- * of each script it runs - there is no sanitizer since the captain's
+ * of each script it runs - there is no sanitizer since the person's
  * 2026-09-15 decision. In a card mount, inline scripts stay where their
  * author put them, and this registry makes them run by hashing each inline
  * `<script>` that has no `src` and is not a data block, guard included, into
@@ -112,11 +112,11 @@ export function bytesHash(bytes: Uint8Array): string {
 /**
  * Where the registry finds what a panel mount draws (the frame realm): the
  * lib's pins, this build's own version, and the built files of one of the
- * captain's own panels (or its draft) or of one he added - asked of the
- * first mate, which answers only for a panel it serves from that source at
- * exactly that version, so a mount can never reach a graph the captain did
- * not agree to, one he has since removed, or another source's. The first
- * mate names no folder (docs/view.md, "Panels in every window"): a window
+ * person's own panels (or its draft) or of one he added - asked of the
+ * GM, which answers only for a panel it serves from that source at
+ * exactly that version, so a mount can never reach a graph the person did
+ * not agree to, one he has since removed, or another source's. The
+ * GM names no folder (docs/view.md, "Panels in every window"): a window
  * on its own computer and one on another draw from the same answer.
  */
 export type PanelSources = {
@@ -125,7 +125,7 @@ export type PanelSources = {
   version: string;
   panelFiles: (request: PanelFilesRequest) => Promise<PanelFiles>;
   /**
-   * The first mate's panel library at the version a panel's files were
+   * The GM's panel library at the version a panel's files were
    * built for, when that is not this build's; absent, such a panel is
    * refused as `other-version`.
    */
@@ -136,7 +136,7 @@ type HeldDocument = ServedFrameDocument & {
   kind: Kind;
   /** A panel mount's own modules, by path under its host, read and hashed at mount. */
   files?: ReadonlyMap<string, Uint8Array>;
-  /** The version of the first mate's panel library this mount draws from, when not this build's. */
+  /** The version of the GM's panel library this mount draws from, when not this build's. */
   library?: string;
 };
 
@@ -155,7 +155,7 @@ export function frameLibVersionHost(version: string): string {
 }
 
 /**
- * The first mate's library as it answered it, held only whole: every file
+ * The GM's library as it answered it, held only whole: every file
  * a lib path, each one's bytes matching the pin the answer named, the boot
  * among them, and within the bounds a panel's own files keep, since the
  * window holds it in memory. One file that fails refuses all of it, so a
@@ -180,7 +180,7 @@ function heldLibrary(answer: NonNullable<PanelLibrary>, version: string): HeldLi
 }
 
 /**
- * A panel's built files as the first mate answered them, by path: the
+ * A panel's built files as the GM answered them, by path: the
  * same bounds its own read keeps, held again here, since the window serves
  * whatever it holds. Null past those bounds.
  */
@@ -200,7 +200,7 @@ export class FrameMountRegistry {
   private readonly documents = new Map<string, HeldDocument>();
   /** Other versions' libraries, by version: one copy each, while a mount draws from it. */
   private readonly libraries = new Map<string, HeldLibrary>();
-  /** A library still being asked for, so mounts at once ask the first mate once. */
+  /** A library still being asked for, so mounts at once ask the GM once. */
   private readonly asking = new Map<string, Promise<HeldLibrary | null>>();
 
   constructor(
@@ -319,7 +319,7 @@ export class FrameMountRegistry {
    * only bytes the mount will ever serve.
    *
    * Files built for another version import that version's library: the
-   * window asks the first mate for it, holds it whole and serves it at that
+   * window asks the GM for it, holds it whole and serves it at that
    * version's own host, which then takes `lib/`'s place in the document,
    * its policy and its import map (docs/view.md, "Panels in every window").
    */
@@ -351,11 +351,8 @@ export class FrameMountRegistry {
         });
       } catch (error) {
         // The window words the reason; the detail is for whoever reads the log.
-        console.warn(
-          `panel "${request.panel.id}": asking the first mate for its files failed:`,
-          error,
-        );
-        return { refused: "first-mate-out-of-reach" };
+        console.warn(`panel "${request.panel.id}": asking the GM for its files failed:`, error);
+        return { refused: "gm-out-of-reach" };
       }
       if (!answer) return { refused: "not-served-now" };
       const held = heldPanelFiles(answer);
@@ -382,7 +379,7 @@ export class FrameMountRegistry {
       integrity[frameLibUrl(file, libHost)] = pin;
       // The compiler rewrote the panel's imports to `lib/`. Each file needs
       // an exact key: a `lib/` prefix key does not remap this scheme's URLs
-      // in Chromium (INF-7113's lab).
+      // in Chromium (an earlier task's lab).
       if (library) imports[frameLibUrl(file)] = frameLibUrl(file, libHost);
     }
     for (const [path, bytes] of files ?? []) {
@@ -412,7 +409,7 @@ export class FrameMountRegistry {
     return { mountId, url: panelMountUrl(mountId) };
   }
 
-  /** The library at a version, held already or asked of the first mate; null when it cannot be had. */
+  /** The library at a version, held already or asked of the GM; null when it cannot be had. */
   private libraryAt(version: string): Promise<HeldLibrary | null> {
     const held = this.libraries.get(version);
     if (held) return Promise.resolve(held);
@@ -432,7 +429,7 @@ export class FrameMountRegistry {
       return answer ? heldLibrary(answer, version) : null;
     } catch (error) {
       // The window words the reason as other-version; the detail is for the log.
-      console.warn(`asking the first mate for its panel library at ${version} failed:`, error);
+      console.warn(`asking the GM for its panel library at ${version} failed:`, error);
       return null;
     }
   }

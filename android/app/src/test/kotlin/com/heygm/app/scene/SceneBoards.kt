@@ -25,7 +25,7 @@ object SceneBoards {
         else -> error("Not JSON: $value")
     }
 
-    /** A running crewmate's task row, as the board carries one. */
+    /** A running helper's task row, as the board carries one. */
     fun task(id: String, project: String = "p", createdAt: Double = 0.0, vararg extra: Pair<String, Any?>): MutableMap<String, Any?> =
         mutableMapOf<String, Any?>(
             "id" to id, "key" to id, "projectId" to project, "kind" to "work", "title" to id, "status" to "active",
@@ -37,8 +37,8 @@ object SceneBoards {
 
     val studio = listOf(PhoneComputerPresence("studio", "Studio", true))
 
-    /** `home` crew on the Mac (`home-1`...) and `remote` on the Studio (`studio-1`...), read as the scene's cache reads them. */
-    fun crew(home: Int, remote: Int): PhoneSceneRoster {
+    /** `home` studio on the Mac (`home-1`...) and `remote` on the Studio (`studio-1`...), read as the scene's cache reads them. */
+    fun studio(home: Int, remote: Int): PhoneSceneRoster {
         val tasks = (1..home).map { task("home-$it") } + (1..remote).map { task("studio-$it", extra = arrayOf("executionDeviceId" to "studio")) }
         return PhoneSceneRoster.Cache().read(board(1, tasks), studio, "Mac", true, 1, 1)
     }

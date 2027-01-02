@@ -12,7 +12,7 @@ import {
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
 import { useFileDrop } from "../design/core/FileControls";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { messageOf } from "./automationParts";
 
 /**
@@ -37,7 +37,7 @@ export function GoogleClientSetup({
   onCancel: () => void;
 }) {
   const ids = useId();
-  // Secrets are the first mate's computer's, so another computer's window names it.
+  // Secrets are the GM's computer's, so another computer's window names it.
   const here = useHereAs();
   const box = useRef<HTMLElement>(null);
   const field = useRef<SecretFieldHandle>(null);
@@ -92,27 +92,27 @@ export function GoogleClientSetup({
   };
 
   return (
-    <div className="fm-connect-aside fm-forges-aside">
+    <div className="gm-connect-aside gm-forges-aside">
       <form
         ref={(node) => {
           box.current = node;
         }}
         tabIndex={-1}
-        className="fm-integrations-notice"
+        className="gm-integrations-notice"
         data-integration-setup="google"
         aria-labelledby={`${ids}-title`}
         onSubmit={(event) => void keep(event)}
       >
-        <div id={`${ids}-title`} className="fm-integrations-notice-title">
+        <div id={`${ids}-title`} className="gm-integrations-notice-title">
           {m.integrationsGoogleSetupTitle()}
         </div>
         {refused && (
-          <p className="fm-integrations-notice-lead" data-integration-setup-refused="">
+          <p className="gm-integrations-notice-lead" data-integration-setup-refused="">
             {m.integrationsGoogleStoppedDetail()}
           </p>
         )}
-        <p className="fm-integrations-notice-lead">{m.integrationsGoogleSetupLead()}</p>
-        <ol className="fm-integrations-setup-steps">
+        <p className="gm-integrations-notice-lead">{m.integrationsGoogleSetupLead()}</p>
+        <ol className="gm-integrations-setup-steps">
           <li>
             <p>{m.integrationsGoogleSetupStepPage()}</p>
             <ul data-integration-setup-page-steps="">
@@ -121,7 +121,7 @@ export function GoogleClientSetup({
               <li>{m.integrationsGoogleSetupStepContinue()}</li>
             </ul>
             <p>{m.integrationsGoogleSetupStepLeave()}</p>
-            <div className="fm-forges-aside-actions">
+            <div className="gm-forges-aside-actions">
               <Button
                 variant="secondary"
                 size="sm"
@@ -135,15 +135,15 @@ export function GoogleClientSetup({
           <li>
             <p>{m.integrationsGoogleSetupStepFile()}</p>
             <div
-              className="fm-integrations-setup-drop"
+              className="gm-integrations-setup-drop"
               data-integration-setup-drop=""
               data-over={drop.over ? "" : undefined}
               {...drop.handlers}
             >
-              <span className="fm-integrations-setup-drop-words">
+              <span className="gm-integrations-setup-drop-words">
                 {m.integrationsGoogleSetupDrop()}
               </span>
-              <div className="fm-forges-field">
+              <div className="gm-forges-field">
                 <label htmlFor={`${ids}-file`}>{m.integrationsGoogleSetupField()}</label>
                 <SecretField
                   id={`${ids}-file`}
@@ -156,7 +156,7 @@ export function GoogleClientSetup({
                   }}
                 />
               </div>
-              <div className="fm-forges-aside-actions">
+              <div className="gm-forges-aside-actions">
                 <Button
                   variant="secondary"
                   size="sm"
@@ -185,19 +185,19 @@ export function GoogleClientSetup({
           aria-live="polite"
           aria-atomic="true"
           data-integration-setup-status=""
-          className="fm-integrations-notice-closing fm-integrations-setup-status"
+          className="gm-integrations-notice-closing gm-integrations-setup-status"
         >
           {chosen ? m.integrationsGoogleSetupChosen({ name: chosen }) : ""}
         </span>
         <span
           role="alert"
           data-integration-setup-problem=""
-          className="fm-integrations-setup-problem"
+          className="gm-integrations-setup-problem"
         >
           {problem}
         </span>
-        <p className="fm-integrations-notice-closing">{here(m.integrationsGoogleSetupStays())}</p>
-        <div className="fm-forges-aside-actions">
+        <p className="gm-integrations-notice-closing">{here(m.integrationsGoogleSetupStays())}</p>
+        <div className="gm-forges-aside-actions">
           <Button
             type="submit"
             variant="primary"
@@ -260,7 +260,7 @@ export function sentences(parts: readonly string[]): string {
 }
 
 /**
- * The Google row's state from its client facts (INF-5549's plan): a refused
+ * The Google row's state from its client facts (a plan): a refused
  * client first, then a refused sign-in as every row shows it, then a client
  * Google's MCP servers refused or a service turned off, then one that ends,
  * then a sign-in that left Drive out. Undefined, the row shows its health as

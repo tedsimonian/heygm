@@ -1,6 +1,6 @@
 /**
  * The real gateway over the home's own forge wiring (`startHomeForges`),
- * sharing what each host's answers say is left (INF-18500's approved plan,
+ * sharing what each host's answers say is left (an approved plan,
  * part 3; docs/forge.md, "Sharing the calls that are left"). Only the hosts
  * are stand-ins: each counts its calls and names them in the headers that
  * host documents.
@@ -10,7 +10,7 @@ import { join } from "node:path";
 import type { HostCapabilities } from "@core/host";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { afterEach, expect, it, vi } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import {
   forgeHostIntegration,
   IntegrationSettingsStore,
@@ -22,7 +22,7 @@ import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { startHomeForges } from "./homeForges";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MINUTE = 60_000;
 
@@ -36,7 +36,7 @@ type Count = { used: number; limit: number; resetAt: number };
 const secondsOf = (ms: number) => String(Math.floor(ms / 1000));
 
 /**
- * GitHub's two REST counts, both named core, as INF-18500 read them live:
+ * GitHub's two REST counts, both named core, as an earlier task read them live:
  * runs, jobs and issues on one, pull requests on the other. A read sent with
  * its tag is a 304 that counts nothing, and GraphQL has a count of its own.
  */
@@ -111,7 +111,7 @@ async function home(
       return answer(path, init);
     }),
   );
-  const ctx = setup(fakeCrewmate());
+  const ctx = setup(fakeHelper());
   const forges = startHomeForges({
     host: {
       app: { packaged: false, appDir: ctx.paths.fleetDir, resourcesDir: ctx.paths.fleetDir },
@@ -132,7 +132,13 @@ async function home(
   ).toMatchObject({ ok: true });
   const ids = Array.from({ length: tasks }, (_, index) => `task-${index + 1}`);
   for (const id of ids)
-    seedTask(ctx.tasks, { id, title: "Fix", status: "idle", repoId: "repo-1", branch: `fm/${id}` });
+    seedTask(ctx.tasks, {
+      id,
+      title: "Fix",
+      status: "idle",
+      repoId: "repo-1",
+      branch: `heygm/${id}`,
+    });
   const gateway = new GithubGatewayService({
     tasks: ctx.tasks,
     repos: ctx.repos,
@@ -199,7 +205,7 @@ it("gives each of sixty tasks headed past the limit an even share, and keeps the
   const started = await gateway.write("task-1", {
     method: "POST",
     path: "/repos/octo/meter/actions/workflows/verify.yml/dispatches",
-    body: '{"ref":"fm/task-1","return_run_details":true}',
+    body: '{"ref":"heygm/task-1","return_run_details":true}',
   });
   expect(started).toContain('"status": 200');
   expect(sent).toEqual(["POST /repos/octo/meter/actions/workflows/verify.yml/dispatches"]);
@@ -214,7 +220,7 @@ it("gives each of sixty tasks headed past the limit an even share, and keeps the
   expect((await read("task-1", RUNS)).went).toBe(true);
 });
 
-it("sends a panel's read in the last tenth, while the first mate's own read waits", async () => {
+it("sends a panel's read in the last tenth, while the GM's own read waits", async () => {
   const counts = { runs: count(4600, 50), pulls: count(0, 60), graphql: count(0, 60) };
   const { gateway, read, sent } = await home("github", github(counts));
   // The first answer places the path on the count that has run low.
@@ -236,7 +242,7 @@ const comment = (repo: string) => ({
 async function lastTenth() {
   const counts = { runs: count(4600, 50), pulls: count(0, 60), graphql: count(0, 60) };
   const { ctx, gateway, forges, sent } = await home("github", github(counts));
-  const firstmateAsks: IntegrationAsk[] = [];
+  const gmAsks: IntegrationAsk[] = [];
   const { delivery } = ctx.tasks;
   const integrations = new IntegrationsService({
     bindings: [
@@ -249,8 +255,8 @@ async function lastTenth() {
     store: new IntegrationSettingsStore(join(ctx.paths.fleetDir, "integration-settings")),
     asks: {
       keep: (taskId, ask) => delivery.keepWriteAsk(taskId, ask),
-      keepForFirstmate: (ask) => {
-        firstmateAsks.push(ask);
+      keepForGm: (ask) => {
+        gmAsks.push(ask);
         return `integration-ask-${ask.id}`;
       },
       take: (taskId, askId) => delivery.takeWriteAsk(taskId, askId),
@@ -268,11 +274,11 @@ async function lastTenth() {
   seedTask(ctx.tasks, { id: "task-2", title: "Answer", status: "idle" });
   const newestAsk = (id = "task-1") => ctx.tasks.get(id)?.delivery?.writeAsks?.at(-1)?.id ?? "";
   const row = integrations.view().integrations[0]?.id ?? "";
-  return { gateway, integrations, row, firstmateAsks, newestAsk, sent };
+  return { gateway, integrations, row, gmAsks, newestAsk, sent };
 }
 
-// INF-18690: a click passes through each of these doors, so each keeps its word that one was made.
-it("sends a kept write the captain clicks in the last tenth", async () => {
+// A click passes through each of these doors, so each keeps its word that one was made.
+it("sends a kept write the person clicks in the last tenth", async () => {
   const { gateway, newestAsk, sent } = await lastTenth();
   await gateway.write("task-1", comment("gauge"));
   expect(sent).toEqual([]);
@@ -280,48 +286,48 @@ it("sends a kept write the captain clicks in the last tenth", async () => {
   expect(sent).toEqual([`POST ${comment("gauge").path}`]);
 });
 
-it("sends a task's integration call the captain clicks in the last tenth", async () => {
+it("sends a task's integration call the person clicks in the last tenth", async () => {
   const { integrations, row, newestAsk, sent } = await lastTenth();
-  const crew = integrations.forTask("task-1");
-  await crew.call(row, "write", comment("gauge"), undefined, "To answer the issue.");
+  const studio = integrations.forTask("task-1");
+  await studio.call(row, "write", comment("gauge"), undefined, "To answer the issue.");
   expect(sent).toEqual([]);
   expect(await integrations.sendAsk("task-1", newestAsk())).toMatchObject({ ok: true });
   expect(sent).toEqual([`POST ${comment("gauge").path}`]);
 });
 
-it("sends the first mate's integration call the captain clicks in the last tenth", async () => {
-  const { integrations, row, firstmateAsks, sent } = await lastTenth();
+it("sends the GM's integration call the person clicks in the last tenth", async () => {
+  const { integrations, row, gmAsks, sent } = await lastTenth();
   const why = "To answer the issue.";
-  await integrations.call({ kind: "firstmate" }, row, "write", comment("gauge"), why);
+  await integrations.call({ kind: "gm" }, row, "write", comment("gauge"), why);
   expect(sent).toEqual([]);
-  const [ask] = firstmateAsks;
+  const [ask] = gmAsks;
   if (!ask) throw new Error("the GM's ask was not kept");
   expect(await integrations.sendTaken("", { ask })).toMatchObject({ ok: true });
   expect(sent).toEqual([`POST ${comment("gauge").path}`]);
 });
 
-it("sends a task's integration read the captain clicks in the last tenth", async () => {
+it("sends a task's integration read the person clicks in the last tenth", async () => {
   const { integrations, row, newestAsk, sent } = await lastTenth();
-  const crew = integrations.forTask("task-2");
-  await crew.call(row, "read", { path: RUNS }, undefined, "To see the runs.");
+  const studio = integrations.forTask("task-2");
+  await studio.call(row, "read", { path: RUNS }, undefined, "To see the runs.");
   expect(sent).toEqual([]);
   expect(await integrations.sendAsk("task-2", newestAsk("task-2"))).toMatchObject({ ok: true });
   expect(sent).toEqual([`GET ${RUNS}`]);
 });
 
-it("sends the first mate's integration read the captain clicks in the last tenth", async () => {
-  const { integrations, row, firstmateAsks, sent } = await lastTenth();
+it("sends the GM's integration read the person clicks in the last tenth", async () => {
+  const { integrations, row, gmAsks, sent } = await lastTenth();
   const why = "To see the runs.";
-  await integrations.call({ kind: "firstmate" }, row, "read", { path: RUNS }, why);
+  await integrations.call({ kind: "gm" }, row, "read", { path: RUNS }, why);
   expect(sent).toEqual([]);
-  const [ask] = firstmateAsks;
+  const [ask] = gmAsks;
   if (!ask) throw new Error("the GM's ask was not kept");
   expect(await integrations.sendTaken("", { ask })).toMatchObject({ ok: true });
   expect(sent).toEqual([`GET ${RUNS}`]);
 });
 
-it("starts and reruns a project's checks for the first mate in the last tenth, with no click", async () => {
-  // INF-18690: the first mate has no project of its own, so its start is told by its path alone.
+it("starts and reruns a project's checks for the GM in the last tenth, with no click", async () => {
+  // The GM has no project of its own, so its start is told by its path alone.
   const { gateway, sent } = await lastTenth();
   const dispatch = "/repos/octo/meter/actions/workflows/verify.yml/dispatches";
   const rerun = "/repos/octo/meter/actions/runs/39631227000/rerun";
@@ -368,7 +374,7 @@ it("hears a 304 and GraphQL, and keeps each hour's highest count per limit in th
 });
 
 it("tells a project's two counts apart on next pages that name it by number", async () => {
-  // INF-18690: GitHub's next page is /repositories/{number}/..., one shape for runs and another for pulls.
+  // GitHub's next page is /repositories/{number}/..., one shape for runs and another for pulls.
   const counts = { runs: count(4600, 50), pulls: count(0, 60), graphql: count(0, 60) };
   const { read } = await home("github", github(counts));
   await read("task-1", "/repositories/7701/pulls");
@@ -380,7 +386,7 @@ it("tells a project's two counts apart on next pages that name it by number", as
 });
 
 it("shares a GitLab server's whole hour, though its limit header is scaled to a minute", async () => {
-  // INF-18690: the server's default, 7,200 calls in 3,600 seconds, names a limit of 120.
+  // The server's default, 7,200 calls in 3,600 seconds, names a limit of 120.
   const hour = count(6000, 50, 7200);
   const { read } = await home("gitlab", (path) => {
     if (path !== "/user") hour.used += 1;

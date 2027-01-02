@@ -46,7 +46,7 @@ async function discordWorld(options: Parameters<typeof serveDiscord>[0] = {}) {
     version: "0.8.21-test",
     reach: discord.url,
   });
-  const caller = { kind: "firstmate" as const };
+  const caller = { kind: "gm" as const };
   const call = (action: string, input: unknown) => {
     const spec = DISCORD_ACTIONS.find((each) => each.name === action);
     if (!spec) throw new Error(`no ${action}`);
@@ -217,7 +217,7 @@ async function discordService() {
       keep: (_taskId, ask) => {
         kept.set(ask.id, ask);
       },
-      keepForFirstmate: (ask) => {
+      keepForGm: (ask) => {
         kept.set(ask.id, ask);
         return `integration-ask-${ask.id}`;
       },
@@ -318,18 +318,18 @@ describe("Discord through the integrations service", () => {
     ]);
   });
 
-  it("hands a read's answer to the crew fenced as discord-data", async () => {
+  it("hands a read's answer to the studio fenced as discord-data", async () => {
     const f = await discordService();
     const look = () =>
       f.service.call(
-        { kind: "firstmate" },
+        { kind: "gm" },
         "Discord",
         "read_messages",
         { channel: S.general },
         "Read the channel.",
       );
     await look();
-    expect((await f.service.sendAsk("firstmate", f.latest().id, "always")).outcome).toEqual({
+    expect((await f.service.sendAsk("gm", f.latest().id, "always")).outcome).toEqual({
       kind: "ran",
     });
     const read = await look();
@@ -725,7 +725,7 @@ describe("a Discord row", () => {
   });
 
   // The channel's server is read after the send already went, so a failed read must not
-  // report a posted message as not sent (INF-17107's review of the link repair).
+  // report a posted message as not sent (a review of the link repair).
   it("answers a sent message without its link when Discord fails the channel's read", async () => {
     const world = await discordWorld();
     await world.binding.add({ token: world.discord.token });

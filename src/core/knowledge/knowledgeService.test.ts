@@ -7,7 +7,7 @@ import { type KnowledgeProject, KnowledgeService } from "./knowledgeService";
 import type { RecordInput } from "./writes";
 
 /**
- * The knowledge owner through its own interface: what a crewmate records
+ * The knowledge owner through its own interface: what a helper records
  * is what the next one finds, scoped, checked against its source, and
  * never overwritten behind anyone's back.
  */
@@ -16,8 +16,8 @@ const ALPHA = { id: "repo-alpha", name: "alpha" };
 const BETA = { id: "repo-beta", name: "beta" };
 
 function fixture(options: { dir?: string; newId?: (prefix: string) => string } = {}) {
-  const alphaRoot = scratchDir("fm-knowledge-alpha-");
-  const betaRoot = scratchDir("fm-knowledge-beta-");
+  const alphaRoot = scratchDir("gm-knowledge-alpha-");
+  const betaRoot = scratchDir("gm-knowledge-beta-");
   const projects: KnowledgeProject[] = [
     { ...ALPHA, path: alphaRoot },
     { ...BETA, path: betaRoot },
@@ -38,19 +38,19 @@ function fixture(options: { dir?: string; newId?: (prefix: string) => string } =
     now: () => (clock += 1000),
     ...(options.newId ? { newId: options.newId } : {}),
   });
-  const crew = (taskId: string, repo = ALPHA.id, cwd = alphaRoot): KnowledgeActor => ({
-    kind: "crewmate",
+  const studio = (taskId: string, repo = ALPHA.id, cwd = alphaRoot): KnowledgeActor => ({
+    kind: "helper",
     taskId,
     repoId: repo,
     cwd,
   });
   const importer = (taskId: string, repo = ALPHA.id): KnowledgeActor => ({
-    kind: "crewmate",
+    kind: "helper",
     taskId,
     repoId: repo,
   });
-  const firstmate = (origin: "captain-turn" | "agent" = "captain-turn", canCreate = true) =>
-    ({ kind: "firstmate", origin, canCreate }) as const;
+  const gm = (origin: "person-turn" | "agent" = "person-turn", canCreate = true) =>
+    ({ kind: "gm", origin, canCreate }) as const;
   let request = 0;
   const nextRequest = () => {
     request += 1;
@@ -66,15 +66,15 @@ function fixture(options: { dir?: string; newId?: (prefix: string) => string } =
     betaRoot,
     reports,
     tasks,
-    crew,
+    studio,
     importer,
-    firstmate,
+    gm,
     record,
   };
 }
 
 async function seedConcepts(f: ReturnType<typeof fixture>) {
-  const writer = f.firstmate();
+  const writer = f.gm();
   const inbox = await f.record(writer, {
     action: "publish",
     kind: "concept",
@@ -94,7 +94,7 @@ async function seedConcepts(f: ReturnType<typeof fixture>) {
 }
 
 describe("KnowledgeService", () => {
-  it("lets the next crewmate find a finding by another word, follow its link and read its evidence", async () => {
+  it("lets the next helper find a finding by another word, follow its link and read its evidence", async () => {
     const f = fixture();
     writeFileSync(
       join(f.alphaRoot, "inbox.ts"),
@@ -122,7 +122,7 @@ describe("KnowledgeService", () => {
     expect(finding.committed).toBe(true);
     const findingId = finding.ids[0] as string;
 
-    const reader = f.crew("task-b");
+    const reader = f.studio("task-b");
     const found = f.service.search(reader, { query: "wake queue retries" });
     expect(found.hits.map((hit) => hit.id)).toContain(inboxId);
     const concept = found.hits.find((hit) => hit.id === inboxId);
@@ -148,10 +148,10 @@ describe("KnowledgeService", () => {
     expect(view.sources[0]?.check.state).toBe("kept");
   });
 
-  it("refuses project collections but gives all crewmates equal access to captain entries", async () => {
+  it("refuses project collections but gives all helpers equal access to person entries", async () => {
     const f = fixture();
     const { inboxId } = await seedConcepts(f);
-    const secret = await f.record(f.firstmate(), {
+    const secret = await f.record(f.gm(), {
       action: "publish",
       kind: "concept",
       title: "User's travel plans",
@@ -161,7 +161,7 @@ describe("KnowledgeService", () => {
     expect(secret.committed).toBe(true);
     const secretId = secret.ids[0] as string;
 
-    const outsider = f.crew("task-beta", BETA.id, f.betaRoot);
+    const outsider = f.studio("task-beta", BETA.id, f.betaRoot);
     expect(() => f.service.get(outsider, "c-zzzzzz")).toThrow(
       "No entry c-zzzzzz in a collection you can read.",
     );
@@ -174,15 +174,15 @@ describe("KnowledgeService", () => {
     });
     expect(crossWrite.text).toContain("user's collection");
 
-    const crewmate = f.crew("task-b");
-    expect(f.service.search(crewmate, { query: "travel plans" }).total).toBe(1);
-    expect(f.service.get(crewmate, secretId).summary.id).toBe(secretId);
-    expect(f.service.search(crewmate, { query: "inbox delivery" }).hits[0]?.id).toBe(inboxId);
+    const helper = f.studio("task-b");
+    expect(f.service.search(helper, { query: "travel plans" }).total).toBe(1);
+    expect(f.service.get(helper, secretId).summary.id).toBe(secretId);
+    expect(f.service.search(helper, { query: "inbox delivery" }).hits[0]?.id).toBe(inboxId);
     expect(f.service.get(outsider, secretId).summary.id).toBe(secretId);
 
-    expect(f.service.search(f.firstmate(), { query: "travel" }).hits[0]?.id).toBe(secretId);
-    expect(f.service.search(f.firstmate(), { query: "inbox" }).hits[0]?.id).toBe(inboxId);
-    expect(scopesFor(f.firstmate())).toEqual([PRIVATE_SCOPE]);
+    expect(f.service.search(f.gm(), { query: "travel" }).hits[0]?.id).toBe(secretId);
+    expect(f.service.search(f.gm(), { query: "inbox" }).hits[0]?.id).toBe(inboxId);
+    expect(scopesFor(f.gm())).toEqual([PRIVATE_SCOPE]);
   });
 
   it("answers a repeated request once and refuses a request id reused for another write", async () => {
@@ -270,7 +270,7 @@ describe("KnowledgeService", () => {
 
   it("checks a finding only with evidence, disputes it on contrary evidence and forgets checks of older revisions", async () => {
     const f = fixture();
-    f.tasks.set("t-9", { id: "t-9", key: "FI3-9", repoId: ALPHA.id });
+    f.tasks.set("t-9", { id: "t-9", key: "PI3-9", repoId: ALPHA.id });
     f.reports.set("t-9", [{ id: 41, text: "Verified: pnpm test inbox passes; rows retried." }]);
     const { writer, inboxId } = await seedConcepts(f);
     const finding = await f.record(writer, {
@@ -299,12 +299,12 @@ describe("KnowledgeService", () => {
       verdict: "supports",
       method: "pnpm test inbox",
       conditions: "main at a1b2c3d",
-      sources: [{ kind: "report", task: "FI3-9" }],
+      sources: [{ kind: "report", task: "PI3-9" }],
     });
     const checked = f.service.get(checker, id);
     expect(checked.summary.status).toMatchObject({ state: "checked" });
     expect(checked.assessments.at(-1)?.sources[0]).toMatchObject({
-      origin: { kind: "report", key: "FI3-9", event: 41 },
+      origin: { kind: "report", key: "PI3-9", event: 41 },
       check: { state: "unchanged" },
     });
 
@@ -314,11 +314,11 @@ describe("KnowledgeService", () => {
       verdict: "contradicts",
       method: "reran on a cut-off account",
       conditions: "account cut off",
-      sources: [{ kind: "quote", text: "the row stayed pending", citation: "FI3-10 transcript" }],
+      sources: [{ kind: "quote", text: "the row stayed pending", citation: "PI3-10 transcript" }],
     });
     expect(f.service.get(checker, id).summary.status).toMatchObject({
       state: "disputed",
-      disputedBy: ["firstmate"],
+      disputedBy: ["gm"],
     });
 
     await f.record(writer, {
@@ -361,7 +361,7 @@ describe("KnowledgeService", () => {
       reason: "the inbox made rows durable",
     });
     expect(related.committed).toBe(true);
-    const reader = f.crew("task-c");
+    const reader = f.studio("task-c");
     expect(f.service.get(reader, oldId).summary.status).toMatchObject({
       state: "superseded",
       supersededBy: freshId,
@@ -398,24 +398,24 @@ describe("KnowledgeService", () => {
     expect(mixed.text).toContain("relates two findings");
   });
 
-  it("retires only on its author's or the captain's word, and keeps the history", async () => {
+  it("retires only on its author's or the person's word, and keeps the history", async () => {
     const f = fixture();
     const { writer, inboxId } = await seedConcepts(f);
-    const refused = await f.record(f.crew("task-b"), {
+    const refused = await f.record(f.studio("task-b"), {
       action: "retire",
       id: inboxId,
       expectedRevision: 1,
       reason: "not mine",
     });
-    expect(refused.text).toContain("with needs_firstmate");
-    const scheduled = await f.record(f.firstmate("agent"), {
+    expect(refused.text).toContain("with needs_gm");
+    const scheduled = await f.record(f.gm("agent"), {
       action: "retire",
       id: inboxId,
       expectedRevision: 1,
       reason: "tidy",
     });
     expect(scheduled.committed).toBe(false);
-    const retired = await f.record(f.firstmate("captain-turn"), {
+    const retired = await f.record(f.gm("person-turn"), {
       action: "retire",
       id: inboxId,
       expectedRevision: 1,
@@ -449,7 +449,7 @@ describe("KnowledgeService", () => {
       sources: [{ kind: "quote", text: "one\ntwo", citation: "a.ts" }],
     });
     const id = finding.ids[0] as string;
-    const used = await f.record(f.crew("task-b"), {
+    const used = await f.record(f.studio("task-b"), {
       action: "use",
       id,
       purpose: "sized the buffer",
@@ -499,16 +499,16 @@ describe("KnowledgeService", () => {
     expect(first.inboxId).not.toBe(second.inboxId);
   });
 
-  it("holds Firstmate to captain-carried turns for new entries and to quotes and reports for evidence", async () => {
+  it("holds GM to person-carried turns for new entries and to quotes and reports for evidence", async () => {
     const f = fixture();
-    const scheduled = await f.record(f.firstmate("agent", false), {
+    const scheduled = await f.record(f.gm("agent", false), {
       action: "publish",
       kind: "concept",
       title: "Scheduled idea",
       explanation: "From a timer.",
     });
     expect(scheduled.text).toContain("only on the user's words");
-    const file = await f.record(f.firstmate(), {
+    const file = await f.record(f.gm(), {
       action: "publish",
       kind: "concept",
       title: "From a file",
@@ -516,7 +516,7 @@ describe("KnowledgeService", () => {
       sources: [{ kind: "file", path: "/etc/passwd" }],
     });
     expect(file.text).toContain("stays with the project");
-    const observation = await f.record(f.firstmate(), {
+    const observation = await f.record(f.gm(), {
       action: "publish",
       kind: "concept",
       title: "User prefers mornings",
@@ -526,7 +526,7 @@ describe("KnowledgeService", () => {
     expect(observation.text).toContain("How a project works stays in its code");
   });
 
-  it("cites only plain files inside the crewmate's own working copy", async () => {
+  it("cites only plain files inside the helper's own working copy", async () => {
     const f = fixture();
     const { writer, inboxId } = await seedConcepts(f);
     writeFileSync(join(f.betaRoot, "outside.txt"), "beta secret\n");
@@ -547,7 +547,7 @@ describe("KnowledgeService", () => {
 
   it("refuses a write over its bound before anything is kept", async () => {
     const f = fixture();
-    const big = await f.record(f.crew("task-a"), {
+    const big = await f.record(f.studio("task-a"), {
       action: "publish",
       kind: "concept",
       title: "Huge",
@@ -558,7 +558,7 @@ describe("KnowledgeService", () => {
   });
 
   it("leaves a collection a newer version wrote untouched and refuses knowledge alone", async () => {
-    const dir = scratchDir("fm-knowledge-newer-");
+    const dir = scratchDir("gm-knowledge-newer-");
     const writer = fixture({ dir });
     await seedConcepts(writer);
     writer.service.close();
@@ -573,7 +573,7 @@ describe("KnowledgeService", () => {
     const before = snapshot();
     const reader = fixture({ dir });
     expect(reader.service.availability()).toMatchObject({ state: "unavailable" });
-    const write = await reader.record(reader.crew("task-a"), {
+    const write = await reader.record(reader.studio("task-a"), {
       action: "publish",
       kind: "concept",
       title: "Later",
@@ -585,7 +585,7 @@ describe("KnowledgeService", () => {
   });
 
   it("purges the whole collection, its folder included", async () => {
-    const dir = scratchDir("fm-knowledge-purge-");
+    const dir = scratchDir("gm-knowledge-purge-");
     const f = fixture({ dir: join(dir, "knowledge") });
     await seedConcepts(f);
     expect(readdirSync(join(dir, "knowledge"))).toContain("knowledge.db");
@@ -621,7 +621,7 @@ describe("KnowledgeService", () => {
   });
 
   it("removes conditions from existing indexes without changing saved entries or sources", async () => {
-    const dir = scratchDir("fm-knowledge-index-upgrade-");
+    const dir = scratchDir("gm-knowledge-index-upgrade-");
     const f = fixture({ dir });
     const { writer, inboxId } = await seedConcepts(f);
     const finding = await f.record(writer, {
@@ -653,15 +653,16 @@ describe("KnowledgeService", () => {
     raw.close();
     const reader = fixture({ dir });
     expect(
-      reader.service.search(reader.crew("reader"), { query: "promote latest alpha stable release" })
-        .hits,
+      reader.service.search(reader.studio("reader"), {
+        query: "promote latest alpha stable release",
+      }).hits,
     ).toEqual([]);
     expect(
       reader.service
-        .search(reader.crew("reader"), { query: "galaxies nebulae" })
+        .search(reader.studio("reader"), { query: "galaxies nebulae" })
         .hits.map((hit) => hit.id),
     ).toEqual([findingId]);
-    const view = reader.service.get(reader.crew("reader"), findingId);
+    const view = reader.service.get(reader.studio("reader"), findingId);
     expect(view.sources[0]?.text).toBe("original evidence");
     reader.service.close();
     const after = new Database(join(dir, "knowledge.db"), { readonly: true });
@@ -675,13 +676,13 @@ describe("KnowledgeService", () => {
 });
 
 /**
- * INF-638. On INF-626's card the captain chose the fixes, one of them a
- * standing direction; the first mate, woken by the crewmate's report, was
+ * On an earlier task's card the person chose the fixes, one of them a
+ * standing direction; the GM, woken by the helper's report, was
  * refused, and only his third typed message saved it (d:d-9yi5fx). His
- * ruling: "why not just give first mate a tool to freely read and write
+ * ruling: "why not just give GM a tool to freely read and write
  * standing directions, and then rely on the agent's judgment on when/how to
  * do it?" A direction now changes through the app action catalog's
- * `direction` line, the one path the captain's window and the first mate's
+ * `direction` line, the one path the person's window and the GM's
  * app_change share; `StandingDirections.change` is what that line runs.
  */
 describe("a standing direction changes through the app action catalog", () => {
@@ -694,20 +695,20 @@ describe("a standing direction changes through the app action catalog", () => {
       projects: { get: () => undefined, list: () => [] },
       now: () => (clock += 1000),
     });
-  const scheduled: KnowledgeActor = { kind: "firstmate", origin: "agent", canCreate: false };
+  const scheduled: KnowledgeActor = { kind: "gm", origin: "agent", canCreate: false };
 
-  it("adds, revises and retires a direction as the captain's instruction, keeping each reason", () => {
+  it("adds, revises and retires a direction as the person's instruction, keeping each reason", () => {
     const knowledge = service();
     const saved = knowledge.directions.change({
       op: "add",
       id: "fix-merge",
       text: RULE,
-      reason: "The user checked Fix 3 on INF-626's card.",
+      reason: "The user checked Fix 3 on HGM-626's card.",
     });
     expect(saved).toMatchObject({ op: "add", direction: { id: "fix-merge", revision: 1 } });
-    // His instruction, not the first mate's advice.
+    // His instruction, not the GM's advice.
     expect(knowledge.directions.standing(scheduled)).toMatchObject([
-      { id: "fix-merge", text: RULE, origin: "captain-turn", authority: "instruction" },
+      { id: "fix-merge", text: RULE, origin: "person-turn", authority: "instruction" },
     ]);
     knowledge.directions.change({
       op: "revise",
@@ -735,7 +736,7 @@ describe("a standing direction changes through the app action catalog", () => {
     expect(read.state === "ready" && read.direction.history.map((row) => row.evidence)).toEqual([
       "The user chose to stop it.",
       "Fix 3 keeps product changes ask-first.",
-      "The user checked Fix 3 on INF-626's card.",
+      "The user checked Fix 3 on HGM-626's card.",
     ]);
   });
 
@@ -752,26 +753,26 @@ describe("a standing direction changes through the app action catalog", () => {
 
   it("refuses a direction through record_knowledge, pointing each caller at its own way", async () => {
     const knowledge = service();
-    const crewmate: KnowledgeActor = { kind: "crewmate", taskId: "82437b56", repoId: "heygm" };
-    const refused = await knowledge.record(crewmate, {
+    const helper: KnowledgeActor = { kind: "helper", taskId: "82437b56", repoId: "heygm" };
+    const refused = await knowledge.record(helper, {
       action: "publish",
-      requestId: "crew",
+      requestId: "studio",
       kind: "direction",
       statement: RULE,
       reason: "The user checked Fix 3.",
     });
-    expect(refused.text).toContain("needs_firstmate");
-    const firstmate = await knowledge.record(
-      { kind: "firstmate", origin: "captain-turn", canCreate: true },
+    expect(refused.text).toContain("needs_gm");
+    const gm = await knowledge.record(
+      { kind: "gm", origin: "person-turn", canCreate: true },
       {
         action: "publish",
-        requestId: "firstmate",
+        requestId: "gm",
         kind: "direction",
         statement: RULE,
         reason: "The user checked Fix 3.",
       },
     );
-    expect(firstmate.text).toContain("app_change direction");
+    expect(gm.text).toContain("app_change direction");
     expect(knowledge.directions.standing(scheduled)).toEqual([]);
   });
 });

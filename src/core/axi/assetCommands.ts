@@ -67,7 +67,7 @@ export type AssetsConnection = {
   ) => Promise<AssetsReply>;
 };
 
-// i18n-exempt: every sentence below is read by a crewmate, in English
+// i18n-exempt: every sentence below is read by a helper, in English
 
 const DESCRIPTION =
   "A game's art and sound: one folder for every engine, a record of each file's source and license, checks that measure the files, a price before a paid job, and a copy into the game's engine.";
@@ -364,14 +364,14 @@ function commands(cwd: string): Record<string, AxiCommand<AssetsConnection>> {
         };
       },
     },
-    // i18n-exempt: the assets command's answers are read by a crewmate, in English
+    // i18n-exempt: the assets command's answers are read by a helper, in English
     lineup: {
       usage: "lineup <name> <name> [...]",
       description:
         "Draw a set of sprites as plain shapes in one flat color, side by side at play size, into your evidence folder, and name pairs whose shapes nearly match. A sheet shows its first frame. It advises and changes no asset.",
       run: async (args, connection) => {
         const names = args.positional;
-        // i18n-exempt: the assets command's answers are read by a crewmate, in English
+        // i18n-exempt: the assets command's answers are read by a helper, in English
         if (names.length < 2) invalid(`Usage: ${ASSETS_COMMAND} lineup <name> <name> [...]`);
         const done = await inGame(connection, "lineup", cwd, (root, place) =>
           drawLineup(root, names, join(place.taskFolder, "evidence")),
@@ -380,7 +380,7 @@ function commands(cwd: string): Record<string, AxiCommand<AssetsConnection>> {
           picture: done.picture,
           rowsLeftToRight: done.rows.map((row) => row.join(", ")),
           alike: done.alike.length ? listedRows(done.alike) : 0,
-          // i18n-exempt: the assets command's answers are read by a crewmate, in English
+          // i18n-exempt: the assets command's answers are read by a helper, in English
           say: "Look at the sheet yourself: a pair can pass the measure and still look alike.",
         };
       },

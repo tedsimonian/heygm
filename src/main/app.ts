@@ -1,6 +1,5 @@
 import { randomBytes } from "node:crypto";
 import { existsSync, writeFileSync } from "node:fs";
-import { rm } from "node:fs/promises";
 import { homedir, tmpdir, userInfo } from "node:os";
 import { basename, join } from "node:path";
 import { changesWithout } from "@core/connection/contractChanges";
@@ -8,14 +7,6 @@ import { shellSignIn } from "@core/devices/addressSignIn";
 import { ownComputerName } from "@core/devices/computerName";
 import { homeFinder } from "@core/devices/findHome";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { dueMove, type FolderMove } from "@core/folderMove/due";
-import {
-  pauseInBackground,
-  readInstalled,
-  resumeInBackground,
-  startInBackground,
-} from "@core/helper/background";
-import { grantFollowed } from "@core/helper/fromWindow";
 import { JoinHeldError } from "@core/homeMove/joinHeld";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import type { Core } from "@core/index";
@@ -37,9 +28,16 @@ import { computerTrustSettled, trustComputerRootsInBackground } from "@core/trus
 import { channelPolicyOf } from "@core/update/channelLock";
 import { DEV_STARTER_SETTING, markStarted } from "@core/update/devStarter";
 import { createInstalledUpdateChecker } from "@core/update/updateChecker";
-import { crewWorkHeldThere } from "@core/update/updateHold";
+import { studioWorkHeldThere } from "@core/update/updateHold";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
-import { APP_IDENTITIES, OWN_IDENTITY, readSpellings } from "@shared/codeNames";
+import {
+  pauseInBackground,
+  readInstalled,
+  resumeInBackground,
+  startInBackground,
+} from "@core/workMode/background";
+import { grantFollowed } from "@core/workMode/fromWindow";
+import { APP_IDENTITY, readSpellings } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { computerLanguagesArgument } from "@shared/fonts";
 import { setComputerLocale } from "@shared/i18n/current";
@@ -91,14 +89,7 @@ import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
 import { armFreezeRecorder } from "./freezeArming";
 import { NO_GIT_SETUP_SCREEN, openGitSetupWindow } from "./gitSetupWindow";
-import { handOverProfileDir, runHandOver } from "./handOver";
-import { handOverNames, handOverReach } from "./handOverReach";
-import {
-  createElectronHost,
-  type ElectronHostOptions,
-  forgetAutostart,
-  startAtLoginFor,
-} from "./host/electronHost";
+import { createElectronHost, type ElectronHostOptions } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
 import {
   approverCustodyForMoves,
@@ -141,7 +132,6 @@ import {
   stopRunningCommand,
   windowProfileDir,
 } from "./runCommand";
-import { handOverInRun, type RunHandOver } from "./runHandOver";
 import { endRun, RunLife } from "./runLife";
 import { bundleOf, openNewCopy, openWindowOnReopen } from "./runReopen";
 import { readRunStatus } from "./runStatus";
@@ -155,7 +145,6 @@ import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
   chooseUserDataDir,
-  folderSpellingFor,
   packagedFlavor,
   readPackageJsonAt,
   windowStaysHidden,
@@ -184,10 +173,10 @@ import { workContext, workEntryStart, workKeepsOwnCopy } from "./workContext";
  * The Electron host (daemon study D1): the window, the security lockdown,
  * the voice plumbing, and the IPC adapter. Everything the app DOES lives in
  * src/core/, which this process starts as its first client - or, when this
- * app controls Firstmate on another Mac, does not start at all, and asks
+ * app controls GM on another Mac, does not start at all, and asks
  * that Mac instead (./shell.ts, docs/view.md). The main entry (./index.ts)
  * loads this module only when the app starts as itself, never when it runs
- * work for another Mac (./work.ts, docs/helper.md).
+ * work for another Mac (./work.ts, docs/work-mode.md).
  */
 
 const isDev = !app.isPackaged;
@@ -208,18 +197,6 @@ const isRelease = !isDev && packagedFlavor(readPackageJsonAt(app.getAppPath())) 
 // Windows files the app's windows and notifications under the identity its
 // Start menu entry carries (./windowsStartup.ts).
 if (hostPlatform() === "win32") app.setAppUserModelId(windowsAppUserModelId(isRelease));
-
-/**
- * Turns start at login on for this app once the work is in, as the older
- * app had it, and forgets the older app's own entry, which would start the
- * same program again. A development run's rehearsal leaves this computer's
- * login items alone.
- */
-function carryStartAtLogin(move: FolderMove): void {
-  if (isDev) return;
-  startAtLoginFor(basename(move.to)).set(true);
-  forgetAutostart(basename(move.from));
-}
 
 // This desktop's conventions (design skill readme, "Linux desktop
 // conventions"): a Mac keeps its inset window buttons, menu and Dock.
@@ -316,7 +293,7 @@ export async function startApp(
   // calls this once.
   registerPrivilegedSchemes();
 
-  // A card's or a panel's frame takes focus only from the captain's own
+  // A card's or a panel's frame takes focus only from the person's own
   // click or key (FRAME_ALLOW, docs/ui-plugins.md "Focus and the frames"):
   // Chromium honours that policy only with this feature on, and every
   // renderer, each frame's own included, reads it from the switches it
@@ -338,54 +315,14 @@ export async function startApp(
   // data; the local dev bundle opens <appData>/heygm-dev. In dev, an
   // isolated dir can be requested via HEYGM_USER_DATA_DIR so e2e runs
   // get fresh state without touching real data; packaged builds ignore it.
-  const folderSpelling = folderSpellingFor({ packaged: app.isPackaged, env: process.env });
   const userDataChoice = chooseUserDataDir({
     packaged: app.isPackaged,
     env: process.env,
     hasUserDataDirSwitch: app.commandLine.hasSwitch("user-data-dir"),
     appData: app.getPath("appData"),
     readAppPackageJson: readPackageJsonAt(app.getAppPath()),
-    spelling: folderSpelling,
   });
-  // The one-time move (src/core/folderMove/move.ts): an app with a new
-  // identity that finds an older app's folder of its flavor brings that work
-  // into its own before anything opens either: this build is HeyGM, so
-  // it moves Firstmate 3000's folder of its flavor. An isolated or switched
-  // folder never moves. While a move is due, Chromium runs on a
-  // throwaway profile beside the folders (./handOver.ts).
-  let move =
-    userDataChoice.kind === "flavor"
-      ? dueMove({
-          appData: app.getPath("appData"),
-          spelling: folderSpelling,
-          flavor: userDataChoice.flavor,
-        })
-      : null;
-  // A run hands over in its terminal before Chromium opens either folder,
-  // taking over from an older copy with no window that still holds the
-  // older one, and then goes on from its own (./runHandOver.ts).
-  if (move && windowless) {
-    const moving = move;
-    let handed: RunHandOver;
-    try {
-      handed = await handOverInRun(moving, workContext(), () => carryStartAtLogin(moving));
-    } catch (error) {
-      endRun(1, RUN_WORDS.couldNotStart(error instanceof Error ? error.message : String(error)));
-      return;
-    }
-    if (handed.kind === "ended") {
-      const { end } = handed;
-      // A stop ends cleanly, as a run's stop does; anything else ends as a start that failed.
-      if (end.reason === "signal")
-        process.stdout.write(`${end.lines.join("\n")}\n`, () => app.exit(end.exitCode));
-      else endRun(end.exitCode, end.lines);
-      return;
-    }
-    move = null;
-  }
-  if (move) {
-    app.setPath("userData", handOverProfileDir(move.to));
-  } else if (userDataChoice.kind !== "switch") {
+  if (userDataChoice.kind !== "switch") {
     app.setPath("userData", userDataChoice.dir);
   }
   const isolatedUserDataDir = userDataChoice.kind === "isolated" ? userDataChoice.dir : undefined;
@@ -459,14 +396,14 @@ export async function startApp(
     }
   }
 
-  // A Mac keeps Firstmate in its Dock with the window closed; another
+  // A Mac keeps GM in its Dock with the window closed; another
   // desktop keeps it working with its icon in the top bar (./trayIcon.ts).
   const keepsWorkingClosed = hostPlatform() === "darwin" || desktop.closeToIcon;
-  // Opens the window again where closing it left Firstmate working with none.
+  // Opens the window again where closing it left GM working with none.
   let reopen: () => void = () => {};
 
-  // The data folder: the record and everything a first mate keeps. Beside a
-  // run the window joins it as a view of its first mate (docs/run.md, "The
+  // The data folder: the record and everything a GM keeps. Beside a
+  // run the window joins it as a view of its GM (docs/run.md, "The
   // window opened beside it") and keeps a browser profile of its own, since
   // the run's holds the folder's; it asks before it asks for the lock.
   const dataDir = app.getPath("userData");
@@ -474,21 +411,19 @@ export async function startApp(
   // anything writes it, or is refused as an unsafe place; a system temporary
   // folder another account can read gives way to one inside it
   // (src/core/storage/ownerOnly.ts, docs/windows-private-files.md).
-  const privacy = move
-    ? null
-    : await keepDataFolderPrivate({
-        platform: hostPlatform(),
-        dataDir,
-        env: process.env,
-        tempDir: tmpdir(),
-      });
+  const privacy = await keepDataFolderPrivate({
+    platform: hostPlatform(),
+    dataDir,
+    env: process.env,
+    tempDir: tmpdir(),
+  });
   if (privacy?.refused) {
     const { why, detail } = privacy.refused;
     console.warn(`[data folder] not kept private (${why})${detail ? `: ${detail}` : ""}`);
   }
   // It joins too when it opens between two commands, where a start entry
   // will start the next: it waits for that one, under its notice, and
-  // starts no first mate of its own unless the person chose Start it here
+  // starts no GM of its own unless the person chose Start it here
   // (docs/run.md, "When the command stops").
   // The start entry's own restart wait; a development run may stand in a shorter one.
   const restartWaitMs =
@@ -500,7 +435,7 @@ export async function startApp(
     isDev && Number(settingFrom(process.env, "RUN_ANSWER_WAIT_MS")) > 0
       ? Number(settingFrom(process.env, "RUN_ANSWER_WAIT_MS"))
       : undefined;
-  // Start it here: the person chose this window's own first mate over waiting
+  // Start it here: the person chose this window's own GM over waiting
   // for the command that ended, which no later launch waits for again.
   const startsHere = !windowless && process.argv.includes(START_HERE_ARG);
   if (startsHere) noteStartedHere(dataDir, readRunStatus(dataDir));
@@ -509,7 +444,7 @@ export async function startApp(
   // home with the grant its work keeps (docs/view.md, "A Mac that runs work").
   const work = workContext(isolatedUserDataDir);
   // The window starts the command itself (docs/run.md, "The window starts
-  // it"; the captain's answer on INF-1352's plan, starter=login-agent): with
+  // it"; the person's answer on a plan, starter=login-agent): with
   // none running, it sets `<app> run` up with this account's service manager
   // and opens beside it. Never where that run would not open the folder or
   // would control another computer, beside an earlier version's system job
@@ -521,7 +456,7 @@ export async function startApp(
   // starter away while no command runs, so the window opens as that home's
   // view as it always has; beside the command this app's own agent started it
   // keeps that agent, so the window opens beside the command and follows
-  // along. A grant the window kept its own first mate beside counts as none.
+  // along. A grant the window kept its own GM beside counts as none.
   // A command the person started by hand keeps running, with no starter
   // beside it (docs/view.md, "Following along").
   const starterOptions = {
@@ -546,7 +481,6 @@ export async function startApp(
   const unknownHolder = holding.running && !holding.known;
   const starter =
     windowless ||
-    move ||
     (startsHere && holding.owned === null && !unknownHolder) ||
     ownStartEntry(dataDir) === "mac-daemon" ||
     dataFolderRefusal(dataDir, privacy) ||
@@ -557,7 +491,7 @@ export async function startApp(
   let besideRun = !windowless && holding.running && holding.known;
   // When this window started the command it opens beside, until that one welcomes it.
   let startedAt: number | undefined;
-  // A window already running its first mate here holds the folder's lock:
+  // A window already running its GM here holds the folder's lock:
   // this launch only focuses it, and a command started now could not open it.
   // Where the lock names no holder (Windows' own lock), a held one is a window's too.
   const holder = lockHolder(dataDir);
@@ -567,7 +501,7 @@ export async function startApp(
       : typeof holder === "number" && processAlive(holder);
   // An installed app on a Windows PC with no Git yet offers it first
   // (./windowsGitSetup.ts), which a run cannot: this window runs its own
-  // first mate, and the next window starts the command once Git is there.
+  // GM, and the next window starts the command once Git is there.
   const gitForRun =
     hostPlatform() !== "win32" ||
     !app.isPackaged ||
@@ -580,7 +514,7 @@ export async function startApp(
   // Start it here never starts the command: its starter only keeps the run it opens beside.
   if (!besideRun && starter && !startsHere && !heldByWindow && gitForRun) {
     // Where the service manager cannot be asked at all, as a Linux computer with no user systemd,
-    // this window runs its own first mate rather than open beside a start that fails every launch.
+    // this window runs its own GM rather than open beside a start that fails every launch.
     if ((await starter.startable?.()) ?? true) {
       startedAt = Date.now();
       besideRun = true;
@@ -596,9 +530,8 @@ export async function startApp(
   // A window launch on the folder's own lock that opens beside no run asks a window that holds the
   // lock to answer, which a run never does (`lockHolderKind`), so a refused launch knows a window is
   // there before it quits: a run may hold the lock before it notes itself, or with a note this
-  // launch cannot tell, and ignores a second launch. Never during a folder move, whose lock is a
-  // throwaway profile's.
-  const answerAsk = !windowless && !move && !besideRun ? randomBytes(8).toString("hex") : null;
+  // launch cannot tell, and ignores a second launch.
+  const answerAsk = !windowless && !besideRun ? randomBytes(8).toString("hex") : null;
   const lockAsk = answerAsk ? { windowAnswers: answerAsk, asker: process.pid } : undefined;
   /** The live program the folder's lock names, by its link: null for none, undefined unnamed. */
   const lockHolderNow = () => {
@@ -610,7 +543,7 @@ export async function startApp(
   const askedHolder = answerAsk ? lockHolderNow() : undefined;
   const onWindows = hostPlatform() === "win32";
   // Single instance: a second launch focuses the existing window instead,
-  // or, where closing kept Firstmate working with no window, opens it again.
+  // or, where closing kept GM working with no window, opens it again.
   // A second run says so and exits.
   if (!app.requestSingleInstanceLock(lockAsk)) {
     if (windowless) endRun(1, RUN_WORDS.alreadyOpen);
@@ -651,13 +584,12 @@ export async function startApp(
     }
   } else {
     watchThroughShippedProgram();
-    // A folder move's profile is thrown away, its crash files with it.
-    if (!move) keepCrashFile();
+    keepCrashFile();
     // On a Windows PC, whose lock names no holder, a command holds a pipe of its own from once it
     // holds the lock until it ends, so a window launch refused the lock tells it from a window
     // (`commandPipe`); a command refused the lock holds none, so it is never taken for the holder.
-    // Never during a folder move, nor on a folder it would refuse.
-    if (windowless && !move && onWindows && !dataFolderRefusal(dataDir, privacy))
+    // Never on a folder it would refuse.
+    if (windowless && onWindows && !dataFolderRefusal(dataDir, privacy))
       holdCommandPipe(commandPipe(dataDir));
     // The launch that holds the folder clears what earlier ones left in its
     // own temporary folder; a window beside a run leaves it to the run, and
@@ -666,7 +598,7 @@ export async function startApp(
     if (privacy?.temp && !besideRun && !windowless) await clearPrivateTemp(privacy.temp);
     const resets = resetsFor({
       ...{ dataDir, choice: userDataChoice, starter, work, isolated: Boolean(isolatedUserDataDir) },
-      countsStarts: !windowless && !move && !besideRun && app.getPath("userData") === dataDir,
+      countsStarts: !windowless && !besideRun && app.getPath("userData") === dataDir,
       relaunch: (args) => relaunchWith(args, besideRun ? process.env.APPIMAGE : undefined),
       quit: () => app.quit(),
       ...(windowless ? { endRun: () => life.endForGood(RUN_WORDS.reset()) } : {}),
@@ -679,14 +611,13 @@ export async function startApp(
     // the same reason a quit from here on waits for the read to settle.
     void trustComputerRootsInBackground();
     deferCoreDisposal(app, () => computerTrustSettled().then(() => {}));
-    // The folder's own start, never a window beside a run, which holds it, or a folder move's
-    // throwaway profile.
-    if (!besideRun && !move) void removeOldCompileCache(dataDir);
-    // What a launch on an accepted folder recovers once it is known to open its own first mate there
+    // The folder's own start, never a window beside a run, which holds it.
+    if (!besideRun) void removeOldCompileCache(dataDir);
+    // What a launch on an accepted folder recovers once it is known to open its own GM there
     // (`recover`, below).
     const recoveries: (() => void)[] = [];
     // The stop and force stop a run reads once its folder and saved data are accepted, before its
-    // first mate finishes starting (`read`, below).
+    // GM finishes starting (`read`, below).
     const readers: (() => void)[] = [];
     // Start it here over a run that did not answer ended that run alone and asked its service
     // manager nothing, so its job may start the run again (`stopRunAgent`'s force). Now that this
@@ -694,14 +625,13 @@ export async function startApp(
     // let go and stops starting one; the agent stays in place for the next login.
     // Only after a force stop of the agent's own run, and only on the folder's own lock: never during
     // a folder move, whose lock is a throwaway profile's. A job that refuses to let go is reported;
-    // the window goes on as this computer's first mate either way.
+    // the window goes on as this computer's GM either way.
     // Only once the folder was accepted, saved data included, which a refused launch opens nothing
     // on (`recover`, below).
     if (
       startsHere &&
       process.argv.includes(LET_GO_JOB_ARG) &&
       !besideRun &&
-      !move &&
       app.getPath("userData") === dataDir
     )
       recoveries.push(() =>
@@ -779,7 +709,7 @@ export async function startApp(
       if (hostPlatform() === "darwin")
         nameAppMenu({
           electron: app.name,
-          app: APP_IDENTITIES[OWN_IDENTITY].app[isRelease ? "release" : "dev"],
+          app: APP_IDENTITY.app[isRelease ? "release" : "dev"],
         });
       // An installed Linux app with no git, or with its sandbox off (an
       // AppImage promises neither), asks before it opens (./linuxStartup.ts).
@@ -854,40 +784,20 @@ export async function startApp(
         address: {
           folder: join(dataDir, POLICY_ADDRESS_FOLDER),
           userAgent: policyUserAgent(app.getVersion()),
-          loadOnly: besideRun || move !== null,
+          loadOnly: besideRun,
         },
       });
       app.once("will-quit", () => policy.stop());
-      // This app as a view of another first mate is a window on another computer.
+      // This app as a view of another GM is a window on another computer.
       const remoteAccessDisabled = () =>
         !remoteAllowed(policy.current().effective, "computer-windows");
-      if (move) {
-        await runHandOver(move, {
-          names: handOverNames(move),
-          hidden: hideWindow,
-          ...handOverReach(move, work),
-          startAtLogin: () => carryStartAtLogin(move),
-          relaunch: () => {
-            app.relaunch();
-            app.quit();
-          },
-          quit: () => app.quit(),
-        });
-        return;
-      }
-      // A hand-over that finished left its throwaway profile behind.
-      if (userDataChoice.kind === "flavor")
-        void rm(handOverProfileDir(userDataChoice.dir), {
-          recursive: true,
-          force: true,
-        });
       // A desktop with no menu bar has no app menu either: the window takes
       // the menu's keys itself (./keyboard.ts) and Settings is the top bar's
       // gear, so no window carries Electron's default menu or its keys.
       if (!desktop.menuBar) Menu.setApplicationMenu(null);
       installCsp(session.defaultSession, rendererSource);
       // The frame realm's lib this build made (out/frame-lib, beside
-      // out/main), which the shell serves its own frames and the first mate
+      // out/main), which the shell serves its own frames and the GM
       // answers a phone (docs/view.md, "Panels on the phone").
       const frameLib = { dir: join(mainDir, "../frame-lib"), pins: frameLibPins };
       const ownSecrets = nativeSecrets({
@@ -899,7 +809,7 @@ export async function startApp(
         window: confirmationWindow,
         screen: desktopScreen,
       });
-      // This computer's own lock, should the first mate start here from a
+      // This computer's own lock, should the GM start here from a
       // copy it kept (docs/devices.md, "Secrets on a computer that keeps a copy").
       const standbyLock =
         ownSecrets &&
@@ -924,22 +834,22 @@ export async function startApp(
         });
       const host = createElectronHost({
         resetForController: resets.forController,
-        // Beside a command's first mate, that first mate ends first, with its
-        // crew's work saved, before this window's update replaces the copy.
+        // Beside a command's GM, that GM ends first, with its
+        // studio's work saved, before this window's update replaces the copy.
         prepareUpdateRestart: async () => {
           await shell.updateReplacing();
           await shell.dispose();
         },
         // A run has no window to reopen: it ends for its starter to start the new copy.
         ...(windowless ? { relaunch: life.endUpdated } : {}),
-        // The keys the window installed, which the first mate reads as Keyboard
+        // The keys the window installed, which the GM reads as Keyboard
         // settings shows them, asked at each read: with no main window open now,
         // as in a run or after the last one closed, it reads the saved keys; a
         // hidden helper window, such as a panel's capture, installs no keys.
         installedKeys: () => (mainWindowOpen() ? shell.keymap.current() : null),
         // A paired view's update needs the window on a Mac: the run opens it
         // beside itself, as a click on the app does (docs/view.md, "Updating
-        // the first mate's computer").
+        // the GM's computer").
         // A development or test run may stand in that opening (./host/openWindowStandIn.ts).
         ...(() => {
           if (!windowless) return {};
@@ -1021,7 +931,7 @@ export async function startApp(
       // Follows each release note shown once the window's menu is there (./mainWindow.ts).
       let followReleaseNotes: (view: ReleaseNotesView) => void = () => {};
       // A development run may stand in another contract version for the Mac
-      // where Firstmate lives, so a view on this build reads the two as too
+      // where GM lives, so a view on this build reads the two as too
       // far apart (docs/view.md); a packaged app ignores it.
       const standInContract = isDev
         ? settingFrom(process.env, "CONTRACT_VERSION")?.trim() || undefined
@@ -1041,7 +951,7 @@ export async function startApp(
         : undefined;
       // ...and the loopback address a view catches a sign-in's return on, so
       // two development runs on one Linux PC each play a computer of their
-      // own (docs/view.md, "A sign-in that returns to the first mate's
+      // own (docs/view.md, "A sign-in that returns to the GM's
       // computer"); a packaged app ignores it.
       const standInReturnHost = isDev
         ? settingFrom(process.env, "SIGN_IN_RETURN_HOST")?.trim() || undefined
@@ -1055,16 +965,15 @@ export async function startApp(
       );
       const { serviceManager } = work;
       // This user's own work service, as an update pauses and resumes it
-      // (`pauseInBackground`), for a first mate that joins its work at its
-      // start (docs/devices.md, "Work a move left beside the first mate"). None
-      // where its folder is not the first mate's own `work` folder, which is
-      // where a move put it beside the first mate.
+      // (`pauseInBackground`), for a GM that joins its work at its
+      // start (docs/devices.md, "Work a move left beside the GM"). None
+      // where its folder is not the GM's own `work` folder, which is
+      // where a move put it beside the GM.
       const ownWorkService = () => {
         if (!serviceManager || work.place.dataDir !== join(dataDir, "work")) return null;
         const background = {
           flavor: work.place.flavor,
           dataDir: work.place.dataDir,
-          spelling: work.place.folderSpelling,
           homeDir: homedir(),
           uid: process.getuid?.() ?? userInfo().uid,
           ...serviceManager,
@@ -1114,7 +1023,7 @@ export async function startApp(
           ? {
               beside: {
                 door: appPathsFor(dataDir).localDoorDir,
-                crewmatesDir: appPathsFor(dataDir).crewmatesDir,
+                helpersDir: appPathsFor(dataDir).helpersDir,
                 look: new JoinedHome(join(app.getPath("userData"), "look")),
                 status: () => readRunStatus(dataDir),
                 resetAsked: resets.resetWaiting,
@@ -1160,7 +1069,6 @@ export async function startApp(
                     {
                       flavor: work.place.flavor,
                       dataDir: work.place.dataDir,
-                      spelling: work.place.folderSpelling,
                       homeDir: homedir(),
                       uid: process.getuid?.() ?? userInfo().uid,
                       ...serviceManager,
@@ -1170,10 +1078,10 @@ export async function startApp(
               }
             : {}),
         },
-        // A run whose first mate moved to another computer ends for good:
+        // A run whose GM moved to another computer ends for good:
         // nothing here starts it again, at login or after (docs/devices.md,
-        // "Moving the first mate"). One whose move failed, or that the
-        // captain started here again, ends for its starter to start again.
+        // "Moving the GM"). One whose move failed, or that the
+        // person started here again, ends for its starter to start again.
         // A run never opens a grant waiting in the work folder; the window beside it does.
         ...(windowless ? { headless: true } : {}),
         ...(windowless
@@ -1206,7 +1114,7 @@ export async function startApp(
             }
           };
           // A development run may hold its core's start back while a file it names is there, so a
-          // journey stops it while its first mate starts (tests/e2e/run-command.spec.ts); it marks
+          // journey stops it while its GM starts (tests/e2e/run-command.spec.ts); it marks
           // the hold reached beside that file, its stops already listened for.
           await devHold("RUN_START_HOLD");
           // The core's first request trusts this computer's certificates (above).
@@ -1222,8 +1130,8 @@ export async function startApp(
           const core = await coreCode.startCore(coreHost, {
             policy,
             startedByCommand: windowless,
-            // A run reads the stops asked of it once its saved data is accepted, before its first
-            // mate starts; one a stop already reached starts nothing.
+            // A run reads the stops asked of it once its saved data is accepted, before its
+            // GM starts; one a stop already reached starts nothing.
             ...(windowless
               ? {
                   ...(life.progress ? { progress: life.progress } : {}),
@@ -1250,13 +1158,13 @@ export async function startApp(
           // while a file it names is there, so a journey stops it after its saved data was
           // accepted (tests/e2e/run-command.spec.ts), marked reached as the start's hold is.
           await devHold("RUN_STARTED_HOLD");
-          // A source build lets its journeys ask for a game test as the crew's
+          // A source build lets its journeys ask for a game test as the studio's
           // checks do (docs/playtest.md, "Tests"); a packaged app publishes nothing.
           if (!app.isPackaged) Reflect.set(globalThis, PLAYTESTS, core.services.playtests);
           capabilities.started?.(core);
           life.guardTells(core.services.broadcastEvent);
-          // A window that runs its own first mate is connected to it once its core started.
-          if (!windowless) launchMarks.mark("firstMateConnected");
+          // A window that runs its own GM is connected to it once its core started.
+          if (!windowless) launchMarks.mark("gmConnected");
           return core;
         },
         // The same core for paired devices (docs/connection.md). It listens
@@ -1277,12 +1185,12 @@ export async function startApp(
             appVersion: app.getVersion(),
           });
         },
-        // The window here reaches its first mate through that door, as a
+        // The window here reaches its GM through that door, as a
         // view of it (docs/view.md); a command's run has no window to.
         ...(windowless ? {} : { localDoor: (core: Core) => core.paths.localDoorDir }),
         broadcast: (channel, payload) => {
           broadcast(channel, payload as never);
-          if (channel === "inf:release-notes") followReleaseNotes(payload as ReleaseNotesView);
+          if (channel === "gm:release-notes") followReleaseNotes(payload as ReleaseNotesView);
           voiceOnDictation(channel, payload);
         },
         notifications: host.notifications,
@@ -1307,7 +1215,7 @@ export async function startApp(
           relaunchWith(args, besideRun ? process.env.APPIMAGE : undefined);
           app.quit();
         },
-        // A page the first mate would open for this view opens here, where
+        // A page the GM would open for this view opens here, where
         // the person is (docs/view.md, "Pages it would open").
         openPage: async (url) => {
           if (isAllowedOpenExternalUrl(url)) await host.openExternal(url);
@@ -1344,11 +1252,11 @@ export async function startApp(
                 },
               }
             : {}),
-          // Beside a command's first mate, an update this window installs waits for
-          // that first mate to save its crew's work, and holds it saved meanwhile.
+          // Beside a command's GM, an update this window installs waits for
+          // that GM to save its studio's work, and holds it saved meanwhile.
           ...(besideRun && host.macUpdates
             ? {
-                work: crewWorkHeldThere((step) => shell.dispatch("inf:update:hold", [step])),
+                work: studioWorkHeldThere((step) => shell.dispatch("gm:update:hold", [step])),
               }
             : {}),
           // This computer's own policy locks the channel this copy reads
@@ -1363,30 +1271,40 @@ export async function startApp(
       configurePermissions(
         session.defaultSession,
         rendererSource,
-        // A call hears the microphone too, wherever the first mate lives (docs/live-voice.md).
+        // A call hears the microphone too, wherever the GM lives (docs/live-voice.md).
         () => shell.dictationEnabled() || callsHere.live,
       );
       // A folder that moved to HeyGM, or one a move holds, is never opened
       // here: nothing is started on it (./savedDataRefusal.ts).
-      const startOver = resets.withoutFirstMate(secrets?.authentication);
+      const startOver = resets.withoutGm(secrets?.authentication);
       const refusal = dataFolderRefusal(dataDir, privacy);
       if (refusal) {
-        if (windowless) endRun(refusal.forGood ? RUN_REFUSED_EXIT : 1, RUN_WORDS.refusal(refusal));
+        if (windowless) endRun(1, RUN_WORDS.refusal(refusal));
         else await showDataRefusal(hideWindow, refusal, startOver);
         return;
       }
       // A run quits cleanly from here on: its core's disposal waits for a start still going on
-      // (`Shell.dispose`), so a stop asked while it starts ends it once its first mate stops as a
+      // (`Shell.dispose`), so a stop asked while it starts ends it once its GM stops as a
       // quit stops it. It reads a stop or force stop asked of it as soon as its core accepted its
-      // saved data (`accepted`, above), not only once its first mate started; one that controls
+      // saved data (`accepted`, above), not only once its GM started; one that controls
       // another computer reads none, and ends below. Once a stop was asked, the stop alone ends
       // the run, with its own reason, after that disposal.
       if (windowless) deferCoreDisposal(app, () => shell.dispose());
+      // Saved work from before today's names takes them before anything here reads it; beside a
+      // command, the command's GM did. Work it cannot bring over is refused as the core opens it.
+      if (!besideRun) {
+        try {
+          const { bringOlderNames } = await import("@core/folderMove/olderNames");
+          bringOlderNames(dataDir);
+        } catch (error) {
+          console.error("The saved work's older names stay:", error);
+        }
+      }
       // Before a run from source first opens the person's own record, and
       // before any run whose build would migrate it past what the installed
       // app opens, it keeps a copy to go back to
       // (src/core/storage/sourceRunCopy.ts); beside a command,
-      // the command's first mate holds the record and this window opens none.
+      // the command's GM holds the record and this window opens none.
       if (sourceOnOwnData && !besideRun) {
         try {
           // Loaded here alone: it opens the record, which a window beside a run never does.
@@ -1426,7 +1344,7 @@ export async function startApp(
         return;
       }
       if (windowless && life.stopping) return;
-      // A run is this computer's own first mate: an app that controls one
+      // A run is this computer's own GM: an app that controls one
       // elsewhere has nothing to run with no window.
       if (windowless && !shell.core()) {
         life.endControls();
@@ -1436,12 +1354,12 @@ export async function startApp(
       // that a grant left while it was closed kept in place, so no login starts a run here again.
       if (!windowless && !besideRun && !shell.core())
         void letViewAgentGo(starter ?? commandStarter(starterOptions));
-      // Only now, this computer's own first mate started on the accepted folder, does Start it here
+      // Only now, this computer's own GM started on the accepted folder, does Start it here
       // let the job go: a refused launch ends above, and a window that opened as a view of another
       // computer started nothing here and let the job go only through `letViewAgentGo` above.
       if (shell.core()) for (const recover of recoveries.splice(0)) recover();
-      // The language the captain chose in Settings → Appearance, or the
-      // computer's own: the menus, the tray, the dialogs and the crew follow
+      // The language the person chose in Settings → Appearance, or the
+      // computer's own: the menus, the tray, the dialogs and the studio follow
       // each change (docs/i18n.md, "The language choice"), and a window
       // follows it from the same saved look.
       await speakLanguage(
@@ -1452,9 +1370,9 @@ export async function startApp(
       });
       // The host serves model files; download policy and the trail run through core dispatch.
       // A panel drawn in the frame realm reads the lib this build made
-      // (out/frame-lib, beside out/main) and, for one of the captain's own or
-      // one he added, the built files the first mate answers at exactly the
-      // version asked for, whichever computer it is on - with the first mate's
+      // (out/frame-lib, beside out/main) and, for one of the person's own or
+      // one he added, the built files the GM answers at exactly the
+      // version asked for, whichever computer it is on - with the GM's
       // panel library when those files were built for another version.
       const frameMounts = new FrameMountRegistry({
         panels: {
@@ -1468,7 +1386,7 @@ export async function startApp(
       const fileViews = windowFileViews(shell, frameLib.pins);
       const reminders = new KeyReminderStore(join(app.getPath("userData"), "key-reminders.json"));
       keyReminders = reminders;
-      reminders.subscribe((value) => broadcast("inf:keyboard:reminders", value));
+      reminders.subscribe((value) => broadcast("gm:keyboard:reminders", value));
       // The card overlay (docs/card-overlay.md): a Mac's and a Windows PC's, and never a run's, which has no window.
       const overlayMarks = settingFrom(process.env, "OVERLAY_MARKS");
       const cardOverlay: CardOverlayHost = startCardOverlay({
@@ -1487,7 +1405,7 @@ export async function startApp(
         devTools: !isRelease,
         ...(overlayMarks ? { mark: (line: string) => console.info(`[card overlay] ${line}`) } : {}),
       });
-      cardOverlay.controller.subscribe((value) => broadcast("inf:overlay:settings", value));
+      cardOverlay.controller.subscribe((value) => broadcast("gm:overlay:settings", value));
       // The call's chip over other apps (docs/live-voice/chip-over-other-apps.md).
       const callChip = startCallChip({
         mainDir,
@@ -1504,10 +1422,10 @@ export async function startApp(
         cardOverlay.controller.calling(on);
         callChip.calling(on);
       });
-      // The yes of the work this computer runs for another first mate, read and answered here.
+      // The yes of the work this computer runs for another GM, read and answered here.
       const workLocalYes = new WorkLocalYes({
         workDir: work.place.dataDir,
-        broadcast: (state) => broadcast("inf:local-yes:work", state),
+        broadcast: (state) => broadcast("gm:local-yes:work", state),
       });
       workLocalYes.start();
       registerIpc({
@@ -1548,7 +1466,7 @@ export async function startApp(
       }
       const ownCore = shell.core();
       if (ownCore) host.presence.setShowInDock(ownCore.services.settings.getShowInDock());
-      // The window material follows the window's appearance, so the captain's
+      // The window material follows the window's appearance, so the person's
       // theme is also the window's: a dark material under dark tokens, light
       // under light. Seeded before the window exists, then kept in step.
       nativeTheme.themeSource = shell.preferences.get().appearance.theme;
@@ -1560,7 +1478,7 @@ export async function startApp(
       // slow processor. Waiting for a timer turn between them runs every
       // timer that came due during the core's start before the window is
       // made, not after it; an immediate would run in the same turn as the
-      // input that finished the start, with no timer between (INF-2338).
+      // input that finished the start, with no timer between.
       await new Promise<void>((resolve) => setTimeout(resolve, 0));
       const opened = openMainWindow({
         mainDir,

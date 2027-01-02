@@ -9,7 +9,7 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
  * It names the newest generation of every family the subscription serves,
  * and the live probe (claudeModelProbe.test.ts, docs/claude-model-probe.md)
  * holds it to that: a family whose newest generation is missing here fails
- * (Fable's absence was FI3-74), as does an id the client no longer serves
+ * (Fable's absence was an earlier task), as does an id the client no longer serves
  * (Fable 5.1 replacing Fable 5 on Claude Code 2.1.278; Opus 5.5 replacing
  * Opus 5 on 2.1.280). It also names every Claude starter, since seeding
  * runs only over the models served: Opus 5.5 and Sonnet 5.5 stay here

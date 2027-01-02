@@ -1,4 +1,4 @@
-import type { PanelProps } from "@firstmate/contracts";
+import type { PanelProps } from "@heygm/contracts";
 import { useEffect, useState } from "react";
 
 /**

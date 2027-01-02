@@ -1,6 +1,6 @@
 import { lstat, open } from "node:fs/promises";
 import { join } from "node:path";
-import { RUN_AGENT_LOG } from "@core/helper/runAgent";
+import { RUN_AGENT_LOG } from "@core/workMode/runAgent";
 import type { CommandNotice } from "@shared/commandNotice";
 import { STAR_PROJECT } from "@shared/releaseTracking";
 

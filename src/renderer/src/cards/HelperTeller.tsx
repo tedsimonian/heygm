@@ -14,7 +14,7 @@ import "./helperTeller.css";
  */
 export function HelperTeller({ task }: { task: TaskView | undefined }) {
   return (
-    <div className="fm-teller" data-card-teller={task ? "helper" : "gm"}>
+    <div className="gm-teller" data-card-teller={task ? "helper" : "gm"}>
       {task ? (
         <SmallCartridge place={jobPlaceOf(task)} look="asking" model="" think={0} width={60} />
       ) : (

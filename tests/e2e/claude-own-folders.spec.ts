@@ -20,7 +20,7 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * Two Claude accounts on this computer, each signed in inside a Claude Code
- * folder of its own beside the Terminal's (the captain's claude-folder and
+ * folder of its own beside the Terminal's (the person's claude-folder and
  * claude-meter answers, docs/claude-client.md "Each Claude account's own
  * folder"). Each row names who and which plan from its own folder, each
  * allowance reading is asked with that folder's own login and no other, and

@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 
 /**
- * INF-14680, from INF-14670's approved plan: "on the Windows runner `powercfg
+ * From an approved plan: "on the Windows runner `powercfg
  * /requests` does the same" as a Mac's `pmset`, listing the hold while work
  * runs and not after. Windows' own list is what it sleeps by, so the
  * product's hold runs in a real Electron here. Windows lists every program's

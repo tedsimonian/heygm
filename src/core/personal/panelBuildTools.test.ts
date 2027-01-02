@@ -12,7 +12,7 @@ type View = PersonalSnapshot["extensions"][number];
 // Outside issue #654: a panel the window said was drawn on its rail came back
 // from capture_panel as "not on screen: drawn on the left rail" when the
 // capture had found no window at all, as beside a command with its window's
-// program out of reach. The crewmate is told what the capture found.
+// program out of reach. The helper is told what the capture found.
 describe("capture_panel's words when the capture finds no picture", () => {
   const view = {
     id: "tokyo-clock",
@@ -76,7 +76,7 @@ describe("capture_panel's words when the capture finds no picture", () => {
   });
 
   it("passes on why the window could not take the picture, its words ended once", async () => {
-    // INF-12575 read the crewmate's line end "Open it, then try again.." (outside issue #1111).
+    // An earlier task read the helper's line end "Open it, then try again.." (outside issue #1111).
     const result = await tools(async () => {
       throw new Error(OWN_WINDOW_WORDS.windowLeft);
     }, "docked").capture("tokyo-clock", "t-1");

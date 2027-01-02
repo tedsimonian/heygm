@@ -6,13 +6,13 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { resetWatch } from "./ownReset";
 import { runReset } from "./running";
 
-// The review of a reset asked of a first mate with no window (docs/reset.md,
-// "A first mate with no window"): the window beside a run starts again once
+// The review of a reset asked of a GM with no window (docs/reset.md,
+// "A GM with no window"): the window beside a run starts again once
 // the run ended only for a reset another program took, never on a plain stop
 // and never partway through its own reset, whose clearer ends the run.
 
 function folder(): string {
-  const dataDir = join(scratchDir("inf-reset-watch-"), "HeyGM");
+  const dataDir = join(scratchDir("gm-reset-watch-"), "HeyGM");
   mkdirSync(dataDir);
   return dataDir;
 }
@@ -56,7 +56,7 @@ describe("whether a reset waits for the window beside a run", () => {
             return true;
           },
         },
-        stopFirstMate: async () => look("stop"),
+        stopGm: async () => look("stop"),
         endLeftovers: async () => look("end leftovers"),
         restart: () => {
           restarts++;

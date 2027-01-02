@@ -15,7 +15,7 @@ import kotlin.math.abs
 /**
  * The phone's character greets when the app opens or joins and nods when a reply is sent, with the desktop character's
  * own rules (src/renderer/src/character/machine.ts), as the iPhone's PhoneCharacterTests check them. Inputs replay what
- * the phone hears in a real turn: firstmate_state busy, the first mate's firstmate_emote nod during the turn, then busy
+ * the phone hears in a real turn: gm_state busy, the GM's gm_emote nod during the turn, then busy
  * ending.
  */
 class CharacterTest {
@@ -82,12 +82,12 @@ class CharacterTest {
         assertFalse("No emote plays over listening", machine.request(Mode.NOD, 3.3))
     }
 
-    /** The captain's ask: closing the last card plays a random fidget, on the phone as on the desktop (machine.ts stageCleared). */
+    /** The person's ask: closing the last card plays a random fidget, on the phone as on the desktop (machine.ts stageCleared). */
     @Test
     fun stageClearedFidgetsNowOrRightAfterAnEmoteAndAttentionWins() {
         val machine = CharacterMachine(0.0) { 0.5 }
         assertTrue(machine.stageCleared(1.0))
-        assertEquals("An idle first mate fidgets at once", Mode.FIDGET, machine.update(1.0).first)
+        assertEquals("An idle GM fidgets at once", Mode.FIDGET, machine.update(1.0).first)
         assertNotNull(machine.variant)
 
         val greeting = CharacterMachine(0.0)
@@ -98,7 +98,7 @@ class CharacterTest {
 
         val typing = CharacterMachine(0.0)
         typing.setInputs(listening = true, busy = false, now = 0.0)
-        assertFalse("Nothing plays while the captain types", typing.stageCleared(0.1))
+        assertFalse("Nothing plays while the person types", typing.stageCleared(0.1))
         typing.setInputs(listening = false, busy = false, now = 0.2)
         typing.request(Mode.GREET, 0.2)
         typing.stageCleared(0.3)
@@ -112,7 +112,7 @@ class CharacterTest {
     fun thisPhonesPressOnTheLastCardFidgetsTheNextSceneAfterAnyGreeting() {
         val now = System.currentTimeMillis() / 1000.0
         CharacterReactions.pressed("last", now)
-        assertTrue("A card leaving within 15 s is the captain's", CharacterReactions.clearedByPress(listOf("last"), now + 15))
+        assertTrue("A card leaving within 15 s is the person's", CharacterReactions.clearedByPress(listOf("last"), now + 15))
         assertFalse(CharacterReactions.clearedByPress(listOf("last"), now + 15.1))
         assertFalse("A card withdrawn or closed elsewhere stays still", CharacterReactions.clearedByPress(listOf("withdrawn"), now))
         assertFalse("A stage that held no card stays still", CharacterReactions.clearedByPress(emptyList(), now))
@@ -162,7 +162,7 @@ class CharacterTest {
         }
     }
 
-    /** The cinch the captain picked plays for the whole shortening over working, as the desktop's does. */
+    /** The cinch the person picked plays for the whole shortening over working, as the desktop's does. */
     @Test
     fun shorteningDrawsTheWorkingBodyTightWithoutChangingItsState() {
         CharacterReactions.greetingPending = false
@@ -214,13 +214,13 @@ class CharacterTest {
     }
 
     /**
-     * People feel unwell watching the first mate spin while it listens, and the captain asked for the spin to become the
+     * People feel unwell watching the GM spin while it listens, and the person asked for the spin to become the
      * calm slow breath. The rings hold the app icon's pose, so the drawing four seconds in and nine seconds in differ only
      * by the slow breath's light. The iPhone compares pixels; this compares what the pen records for the graphics chip,
      * which is every shape, place and colour the frame draws.
      */
     @Test
-    fun theFirstMateListensInTheIconsPose() {
+    fun theGmListensInTheIconsPose() {
         CharacterReactions.greetingPending = false
         val motion = CharacterMotion()
         var early: CharacterPose? = null
@@ -242,11 +242,11 @@ class CharacterTest {
     }
 
     /**
-     * The approved call plan's "it should feel like a phone call with the first mate", and the desktop's own rule for its
+     * The approved call plan's "it should feel like a phone call with the GM", and the desktop's own rule for its
      * character: it listens while a call is on, its ember burns while its turn runs, and both end with their cause.
      */
     @Test
-    fun onACallTheFirstMateListensAndItsTurnLightsTheEmber() {
+    fun onACallTheGmListensAndItsTurnLightsTheEmber() {
         CharacterReactions.greetingPending = false
         val motion = CharacterMotion()
         var time = 0.0
@@ -258,7 +258,7 @@ class CharacterTest {
         assertEquals(Mode.LISTENING, quiet.mode)
         assertEquals(0.0, quiet.heat, 0.01)
         val answering = run(onCall = true, busy = true)
-        assertEquals("A turn on a call never spins the first mate", Mode.LISTENING, answering.mode)
+        assertEquals("A turn on a call never spins the GM", Mode.LISTENING, answering.mode)
         assertEquals(1.0, answering.heat, 0.01)
         val after = run(onCall = false, busy = true)
         assertEquals("A turn still running when the call ends shows as work", Mode.WORKING, after.mode)

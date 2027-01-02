@@ -12,7 +12,7 @@ import type { FreshAuthentication } from "./secrets/approvals";
 import type { SecretCustody } from "./secrets/custody";
 import type { MacUpdateDriver } from "./update/macUpdates";
 /**
- * The host seam (daemon study D0, data/fm3000-daemon-process-study-s1
+ * The host seam (daemon study D0, data/daemon-process-study-s1
  * sections 1.6 and 4.5).
  *
  * Everything the application core needs FROM the desktop shell is named
@@ -71,12 +71,12 @@ export type HostNotifications = {
   /**
    * Shows one; a click opens the window with `cardId`'s card in front. A
    * click runs `opening` first, which answers true when the windows start
-   * over, as they do for a switch to another first mate: each takes the card
-   * as it starts (docs/view.md, "Several first mates").
+   * over, as they do for a switch to another GM: each takes the card
+   * as it starts (docs/view.md, "Several GMs").
    */
   show: (notification: {
     title: string;
-    /** Which first mate it is from, while this computer keeps more than one (docs/view.md, "Notifications"). */
+    /** Which GM it is from, while this computer keeps more than one (docs/view.md, "Notifications"). */
     subtitle?: string;
     body: string;
     cardId?: string;
@@ -113,7 +113,7 @@ export type HostPresence = {
  * The core never shells out to `/usr/bin/security`; the host prefers it only
  * when the exact item already permits it. Explicit native fallback grants
  * belong to the utility executable, not the app's main process.
- * INF-2308/INF-2321 amend CD-5=B's in-process-first order, not this seam.
+ * Earlier tasks amend CD-5=B's in-process-first order, not this seam.
  *
  * Effects only: the host reports what the framework returned. Classification
  * (locked / absent / no-interactive-session) stays in the core.
@@ -128,7 +128,7 @@ export type HostKeychainQuery = {
   /**
    * When true, the host may raise the one-time grant dialog. Sign-in and an
    * explicit Retry set this; background ticks omit it so a missing grant
-   * cannot surprise the captain mid-refresh.
+   * cannot surprise the person mid-refresh.
    */
   readonly interactive?: boolean;
 };
@@ -174,11 +174,11 @@ export const absentKeychain: HostKeychain = {
 export type HostPanelShot = { png: Buffer; width: number; height: number };
 
 /**
- * A picture of one docked side panel as the captain sees it (talk-to-
+ * A picture of one docked side panel as the person sees it (talk-to-
  * personalize Step 4, `capture_panel`): the host finds `[data-side-panel]`
  * with that id and photographs a hidden copy in the asked-for token theme.
  * The live window's theme is not changed. Null when the window draws no such
- * panel; `no-window` when there is no window to look in, such as a first mate
+ * panel; `no-window` when there is no window to look in, such as a GM
  * a command started with no window open beside it. An effect, not a policy:
  * what to capture and when is the core's. The signal is the caller's stop:
  * once it aborts, the capture rejects with its reason at once.
@@ -218,8 +218,8 @@ export type HostBrowserNetwork =
   | { kind: "failed"; id: string };
 
 /**
- * One page's own doings, which the core reports to the crewmate
- * (docs/task-browser.md, "What a crewmate reads"): the first page's, and
+ * One page's own doings, which the core reports to the helper
+ * (docs/task-browser.md, "What a helper reads"): the first page's, and
  * each second page's that a page opened.
  */
 export type HostPageEvents = {
@@ -331,7 +331,7 @@ export type HostBrowserViewport = { width: number; height: number };
 
 /**
  * Something a page asked of the browser that it refused on its own and
- * the core tells the crewmate: a certificate that did not verify, a site's
+ * the core tells the helper: a certificate that did not verify, a site's
  * sign-in box (HTTP authentication), a request for a client certificate,
  * or a request for a passkey, which the host answers at once as not
  * allowed so the site offers its other ways (`url` is the asking
@@ -356,12 +356,12 @@ export type HostBrowserProxy = { host: string; port: number; username: string; p
  * is the core's: `allow` decides every request its pages make before it
  * leaves, top level or not, and the host refuses whatever it says no to;
  * every connection to the internet goes through `proxy`. The events are
- * the first page's own doings the core reports to the crewmate.
+ * the first page's own doings the core reports to the helper.
  */
 export type HostBrowserOpen = HostPageEvents & {
   /**
    * The size the first page lays out at: the check's own, or the room the
-   * captain's maximized view gives it (docs/task-browser.md, "The view").
+   * person's maximized view gives it (docs/task-browser.md, "The view").
    */
   viewport: HostBrowserViewport;
   /**
@@ -426,7 +426,7 @@ export class HostEngineRefused extends Error {
 
 /**
  * A computer's kept profiles, one per engine it has (docs/task-browser.md,
- * "Signed-in sites"): the core signs the captain out of sites there, a
+ * "Signed-in sites"): the core signs the person out of sites there, a
  * browser in it open or not.
  */
 export type HostKeptProfiles = {
@@ -518,16 +518,16 @@ export type HostBrowserPage = {
     target?: number;
   }) => Promise<{ png: Uint8Array; width: number; height: number } | null>;
   /**
-   * Pictures of the page while the captain watches it: one now, then one
+   * Pictures of the page while the person watches it: one now, then one
    * each time it changes, until the answered stop is called. Watching sends
    * the page nothing.
    */
   watch: (onFrame: (frame: HostBrowserFrame) => void) => () => void;
   /**
-   * The captain's own input while he has control (docs/task-browser.md,
+   * The person's own input while he has control (docs/task-browser.md,
    * "Taking control"): a pointer, a wheel or a key, sent to the page as it
    * came. The core decides whether it may; the host keeps none. With
-   * `carry`, the captain's window is on another computer: the words a copy
+   * `carry`, the person's window is on another computer: the words a copy
    * or cut, or the page's own write, put on this computer's clipboard come
    * back as `copied` (docs/task-browser.md, "Copy"). `menu` says a right
    * click was left to the browser, which shows no menu of its own.
@@ -537,9 +537,9 @@ export type HostBrowserPage = {
     options?: { carry?: boolean },
   ) => Promise<HostBrowserInputAnswer>;
   /**
-   * The captain holds the browser (docs/task-browser.md, "Copy"): from now
+   * The person holds the browser (docs/task-browser.md, "Copy"): from now
    * until `revokeAsks`, the page's copy commands run and a site of the page
-   * may write the clipboard once the captain's input reached it, as a site's
+   * may write the clipboard once the person's input reached it, as a site's
    * copy button does in a person's browser. Until then, the page's guard
    * refuses both. The write grant is by site: in Chrome's kept profile it
    * covers that site in every browser of the profile until `revokeAsks`, and
@@ -667,13 +667,13 @@ export type HostPageStorage = {
   clear: (origin: string) => Promise<void>;
 };
 
-/** The captain's input as the host sends it to a page: the shared shape, less navigation, page picks and dialog answers. */
+/** The person's input as the host sends it to a page: the shared shape, less navigation, page picks and dialog answers. */
 export type HostBrowserInput = Exclude<
   TaskBrowserInput,
   { kind: "go" } | { kind: "page" } | { kind: "open" } | { kind: "http" } | { kind: "dialog" }
 >;
 
-/** What the captain's input did that his view acts on (`HostBrowserPage.input`). */
+/** What the person's input did that his view acts on (`HostBrowserPage.input`). */
 export type HostBrowserInputAnswer = { copied?: string; menu?: true };
 
 /** One picture of a watched page: a JPEG as base64, at the page's own size. */
@@ -683,7 +683,7 @@ export type HostBrowserFrame = { data: string; width: number; height: number };
 export type HostTaskBrowser = {
   open: (input: HostBrowserOpen) => Promise<HostBrowserPage>;
   /**
-   * The captain's own pick of files for a page they hold, in the app's own
+   * The person's own pick of files for a page they hold, in the app's own
    * picker over the app's window: the files' paths, or none when they
    * cancelled. Absent on a computer with no window of the app's, which
    * runs work for another Mac.
@@ -694,7 +694,7 @@ export type HostTaskBrowser = {
   /**
    * Opens an app link a task's page moved to, such as `msauth:` or
    * `com-okta-authenticator:`, in the app the system gives it, on the
-   * captain's Allow once (docs/task-browser.md, "A program on the browser's
+   * person's Allow once (docs/task-browser.md, "A program on the browser's
    * computer"). Absent on a host that cannot, where the page is only told no.
    */
   openApp?: (url: string) => Promise<void>;
@@ -706,7 +706,7 @@ export type RecoveryPaths = { archive: string; key: string };
 /**
  * Why no picker opened: `no-window` when no window of the app's is open on
  * this computer to show one over, `old-window` when the window beside a
- * first mate a command started is from before it could show them
+ * GM a command started is from before it could show them
  * (`window-secret-recovery.md`).
  */
 export type RecoveryNoPicker = "no-window" | "old-window";
@@ -717,7 +717,7 @@ type RecoveryWriter = (
 
 /**
  * Private native file choices. Contents never cross renderer, task or general
- * IPC channels; paths cross only from the window beside a first mate a
+ * IPC channels; paths cross only from the window beside a GM a
  * command started, on its own connection (docs/secrets.md, "Recovery boundary").
  * `undefined` is the person closing a picker.
  */
@@ -728,7 +728,7 @@ export type HostSecretsRecovery = {
   >;
   /**
    * The same private file owner, for paths another program's pickers chose:
-   * a first mate a command started has no window, so the window beside it
+   * a GM a command started has no window, so the window beside it
    * chooses and this program writes and reads (docs/run.md, "What only a
    * window can do"). Absent where the host keeps no such owner.
    */
@@ -768,7 +768,7 @@ export type HostCapabilities = {
   /**
    * Opens a sign-in's already-vetted page whose provider sends the browser
    * back to this computer's loopback address, at the port `to` names
-   * (docs/view.md, "A sign-in that returns to the first mate's computer").
+   * (docs/view.md, "A sign-in that returns to the GM's computer").
    * The core sets it; absent, the page opens as `openExternal` opens one.
    */
   openSignInPage?: (url: string, to: import("./signInReturns").SignInReturnTo) => Promise<void>;
@@ -785,7 +785,7 @@ export type HostCapabilities = {
    */
   endForInstaller?: () => void;
   /**
-   * Opens this computer's window beside a first mate a command started, as a
+   * Opens this computer's window beside a GM a command started, as a
    * click on the app does (docs/run.md, "Opened while it runs"), so a paired
    * view's update has a window to install it. Absent where none can open.
    */
@@ -793,7 +793,7 @@ export type HostCapabilities = {
   /**
    * Resets this computer's HeyGM for a computer that controls it, whose
    * person confirmed it there (docs/reset.md, "From a computer that controls
-   * the first mate"): the program that holds this first mate runs its own
+   * the GM"): the program that holds this GM runs its own
    * reset on a later tick, so the answer reaches that computer first.
    * Resolves once the reset is set to start. Absent where no program can.
    */
@@ -850,9 +850,9 @@ export type HostCapabilities = {
      */
     clipboard?: import("./secrets/clipboard").SecretClipboard;
     /**
-     * This computer's own lock for the secrets kept with a copy of the first
-     * mate (docs/devices.md, "Secrets on a computer that keeps a copy"): read
-     * when the first mate starts here from that copy; never written here.
+     * This computer's own lock for the secrets kept with a copy of the
+     * GM (docs/devices.md, "Secrets on a computer that keeps a copy"): read
+     * when the GM starts here from that copy; never written here.
      */
     standbyLock?: SecretCustody;
     /**
@@ -916,14 +916,14 @@ export type HostCapabilities = {
   readonly windowState?: () => "focused" | "visible" | "hidden" | "none";
   /**
    * The keys the window has installed (docs/keyboard.md, "The installed
-   * map"), as Keyboard settings shows them: the first mate's `keyboard.keys`
+   * map"), as Keyboard settings shows them: the GM's `keyboard.keys`
    * read answers these. Null while the app has no window, as after its last
    * one closed, and absent where the process never has one: either reads the
    * saved keys instead.
    */
   readonly installedKeys?: () => KeymapSnapshot | null;
   /**
-   * Each task's own browser page (docs/task-browser.md). Absent, crewmates
+   * Each task's own browser page (docs/task-browser.md). Absent, helpers
    * have no browser tools.
    */
   readonly browser?: HostTaskBrowser;
@@ -939,7 +939,7 @@ export type HostCapabilities = {
   readonly recordProcess?: HostChildSpawner;
   readonly diskDiscovery?: import("./placed/diskVolumes").DiskDiscovery;
   /**
-   * This computer's own way to stay awake while its crew works (docs/helper.md,
+   * This computer's own way to stay awake while its studio works (docs/work-mode.md,
    * "Staying awake while it works"); absent where nothing holds, as in a test.
    */
   readonly awake?: import("./placed/stayAwake").AwakePort;
@@ -948,7 +948,7 @@ export type HostCapabilities = {
    * src/core/axi/axiProcess.ts): axi-sdk-js writes `process.exitCode`, so
    * each command runs in a process of its own. Electron spawns a utility
    * process; a test forks the same entry with Node. Absent, no task is
-   * given a command, and so no crewmate has a browser.
+   * given a command, and so no helper has a browser.
    */
   readonly axiProcess?: HostChildSpawner;
   /**

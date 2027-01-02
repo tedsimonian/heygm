@@ -15,7 +15,7 @@ import {
 } from "./decisionModel";
 
 /**
- * Two rules (INF-8891, check on pick; docs/decision-models.md, "The test
+ * Two rules (check on pick; docs/decision-models.md, "The test
  * question"):
  * 1. A provider decision model becomes the answerer only after its test
  *    question came back a choice.

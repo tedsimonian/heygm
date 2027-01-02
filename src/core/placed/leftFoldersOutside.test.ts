@@ -27,14 +27,14 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { READ_HOUR_MS } from "../integrations";
-import { crewmateSessionsDir, crewmateTempDir } from "../paths";
+import { helperSessionsDir, helperTempDir } from "../paths";
 
 /**
- * INF-18755: Google content past its days, or deleted by the person, "also
+ * Google content past its days, or deleted by the person, "also
  * goes from the task folders a move leaves behind: the hand-over folder on
- * the first mate's computer after a task moves to another one, and the copy
+ * the GM's computer after a task moves to another one, and the copy
  * kept on a computer that was out of reach when the task moved off it, whose
- * words must not come back into the first mate's copy". Each case runs over a
+ * words must not come back into the GM's copy". Each case runs over a
  * real connection between a home and a computer that runs work.
  */
 
@@ -73,7 +73,7 @@ const LENA = {
 };
 
 /**
- * A task whose crewmate, `where` it starts, saved the invoice Lena sent and
+ * A task whose helper, `where` it starts, saved the invoice Lena sent and
  * read her message in its shell, and ended its turn.
  */
 async function answeredLena(where: "here" | "there") {
@@ -121,7 +121,7 @@ async function answeredLena(where: "here" | "there") {
   read.open();
   await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
 
-  const here = crewmateSessionsDir(home.paths, TASK);
+  const here = helperSessionsDir(home.paths, TASK);
   await expect.poll(() => filesHolding(here, LENA.subject)).not.toEqual([]);
   if (where === "there")
     await expect.poll(() => home.tasks.get(TASK)?.shape?.home_copy?.sha).toBeDefined();
@@ -131,7 +131,7 @@ async function answeredLena(where: "here" | "there") {
     outsideData,
     here,
     there: at.folders(TASK).sessions,
-    handoverHere: join(crewmateTempDir(home.paths, TASK), "handover"),
+    handoverHere: join(helperTempDir(home.paths, TASK), "handover"),
     handoverThere: join(at.folders(TASK).temp, "handover"),
   };
 }
@@ -151,14 +151,14 @@ async function landed({ home }: Answered, on: string): Promise<void> {
   expect(home.tasks.get(TASK)?.deviceId ?? RUNS_ON_THIS_MAC).toBe(on);
 }
 
-/** The computer drops out of reach and the captain moves its task here from what this Mac holds. */
+/** The computer drops out of reach and the person moves its task here from what this Mac holds. */
 async function movedHomeWhileAway(world: Answered): Promise<void> {
   const { at, home } = world;
   await home.drop();
   await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
   model([{ text: "Carrying on here." }]);
   const { moves } = home.supervisor;
-  const asked = await moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain", [], true);
+  const asked = await moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "person", [], true);
   expect(asked.ok, JSON.stringify(asked)).toBe(true);
   await landed(world, RUNS_ON_THIS_MAC);
   await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
@@ -182,7 +182,7 @@ it.each([
     const [invoice = "missing"] = readdirSync(handoverHere);
     writeFileSync(join(handoverHere, "00112233445566aa-brief.pdf"), "from the user");
     model([{ text: "Carrying on there." }]);
-    await home.supervisor.moves.requestComputerMove(TASK, at.deviceId, "captain");
+    await home.supervisor.moves.requestComputerMove(TASK, at.deviceId, "person");
     await landed(world, at.deviceId);
     await expect.poll(() => home.tasks.get(TASK)?.activity).toBe("idle");
     expect(existsSync(join(handoverHere, invoice))).toBe(true);
@@ -243,7 +243,7 @@ it("brings the record of a copy left there home without the words deleted meanwh
   const since = JSON.stringify({ type: "note", text: "written after the last copy" });
   appendFileSync(join(there, transcript), `${since}\n`);
 
-  await home.supervisor.sessions.interruptCrewmate(TASK, "cancel");
+  await home.supervisor.sessions.interruptHelper(TASK, "cancel");
   await home.listen();
   await expect.poll(() => left(world)?.kept?.removed, { timeout: 15_000 }).toBeDefined();
 

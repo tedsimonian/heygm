@@ -121,11 +121,11 @@ const ENROLL_CARD = "card-secrets-enroll-";
 const CONFIRM_HERE = "secret-enroll-confirm-here";
 
 /**
- * A Mac or Windows PC that approves Secrets uses for the first mate's
+ * A Mac or Windows PC that approves Secrets uses for the GM's
  * computer, as a phone does (docs/secrets.md, "Remote decisions"). A Mac's
  * P-256 key is made and kept here, in this Mac's own custody; a Windows PC's
  * RSA-2048 key is held by Windows Hello. The home learns only its public
- * half, once the captain compares the code on both screens and confirms it
+ * half, once the person compares the code on both screens and confirms it
  * on the home or in this window (`confirmSetUp`). Each Allow on a use
  * card in this window asks for this Mac's
  * Touch ID or password, or for Windows Hello on a PC, then signs that one
@@ -197,7 +197,7 @@ export class MacApprover {
   }
 
   /**
-   * Read this Mac's standing on the home and offer its key once the captain
+   * Read this Mac's standing on the home and offer its key once the person
    * asked for it, and read which waiting brings hand kept keys to their
    * program, in a window with no approver too. Settles once a read that
    * started after this call has ended.
@@ -226,7 +226,7 @@ export class MacApprover {
       if (!this.approver()) {
         // No approver here, but a key bring's card still says where to approve it.
         this.bringing(
-          (await this.options.invoke("inf:secrets:approvals", [
+          (await this.options.invoke("gm:secrets:approvals", [
             { device: "unenrolled" },
           ])) as SecretApprovals,
         );
@@ -234,7 +234,7 @@ export class MacApprover {
       }
       const existing = await this.key(false);
       const device = existing?.device ?? randomUUID();
-      const approvals = (await this.options.invoke("inf:secrets:approvals", [
+      const approvals = (await this.options.invoke("gm:secrets:approvals", [
         { device },
       ])) as SecretApprovals;
       this.bringing(approvals);
@@ -255,7 +255,7 @@ export class MacApprover {
       const label = (await this.options.label()).slice(0, 64);
       // A PC without Windows Hello keeps no key and never falls back to a password; its row says so.
       if (lacks) {
-        await this.options.invoke("inf:secrets:enroll", [{ device, label, cannot: lacks }]);
+        await this.options.invoke("gm:secrets:enroll", [{ device, label, cannot: lacks }]);
         return;
       }
       if (this.declined) return;
@@ -264,7 +264,7 @@ export class MacApprover {
         this.declined = this.held === null ? "declined" : false;
         return;
       }
-      await this.options.invoke("inf:secrets:enroll", [
+      await this.options.invoke("gm:secrets:enroll", [
         { device: held.device, label, key: held.publicKey },
       ]);
     } catch {
@@ -426,7 +426,7 @@ export class MacApprover {
         ? ""
         : this.notApproving(home);
     const note = words
-      ? `<p class="inf-muted secret-request-window">${escapeCardText(words)}</p>`
+      ? `<p class="gm-muted secret-request-window">${escapeCardText(words)}</p>`
       : "";
     return `<style>${hidden} .secret-request-window { max-width:44rem; }</style>${note}`;
   }
@@ -434,7 +434,7 @@ export class MacApprover {
   /**
    * Why this window offers no Allow: where to set it up, or, with no approver
    * here at all, where to answer. An enrolled device may already be able
-   * to sign this request when the first mate cannot confirm locally.
+   * to sign this request when the GM cannot confirm locally.
    */
   private notApproving(home: string): string {
     if (this.approvers?.length) return SECRET_MAC_WORDS.homeCannotConfirm(home, this.approvers);
@@ -479,7 +479,7 @@ export class MacApprover {
     if (!this.approver()) return { refusal: this.notApproving(home) };
     const held = await this.key(false).catch(() => undefined);
     if (!held) return { refusal: this.notApproving(home) };
-    const approvals = (await this.options.invoke("inf:secrets:approvals", [
+    const approvals = (await this.options.invoke("gm:secrets:approvals", [
       { device: held.device },
     ])) as SecretApprovals;
     if (!approvals.device || approvals.device.key !== held.publicKey || !approvals.home)
@@ -487,7 +487,7 @@ export class MacApprover {
     const answers = rowAnswers(value);
     const rows = approvals.waiting.filter((use) => use.card === card);
     // Allow for this task is signed here only for a home that reads it, over
-    // every ticked row of the card, one or several (INF-10968's plan, part 3).
+    // every ticked row of the card, one or several (a plan, part 3).
     if (lasting || answer === "allow-task") {
       const kind = answer === "allow-task" ? "task" : answer === "allow-short" ? "short" : "always";
       if (
@@ -550,7 +550,7 @@ export class MacApprover {
       answer === "allow-give" ? SECRET_GIVE_WORDS.confirm : SECRET_MAC_WORDS.confirm(home),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
-    const decision = (await this.options.invoke("inf:secrets:decide", [
+    const decision = (await this.options.invoke("gm:secrets:decide", [
       {
         kind: "allow",
         request,
@@ -622,7 +622,7 @@ export class MacApprover {
             : SECRET_MAC_WORDS.confirmRows(home, uses.length),
     );
     if (!signature) return { refusal: this.words().notConfirmed };
-    const decision = (await this.options.invoke("inf:secrets:decide", [
+    const decision = (await this.options.invoke("gm:secrets:decide", [
       {
         kind: "allow-rows",
         card,
@@ -667,7 +667,7 @@ export class MacApprover {
         return refused;
       }
     }
-    const answer = (await this.options.invoke("inf:secrets:enroll-confirm", [
+    const answer = (await this.options.invoke("gm:secrets:enroll-confirm", [
       { pass: offered.pass, ...(proof ? { proof } : {}) },
     ])) as SecretEnrollConfirm;
     return answer.saved ? {} : refused;
@@ -688,7 +688,7 @@ export class MacApprover {
         return undefined;
       generation = signer.generation;
     } else {
-      const approvals = (await this.options.invoke("inf:secrets:approvals", [
+      const approvals = (await this.options.invoke("gm:secrets:approvals", [
         { device: held.device },
       ])) as SecretApprovals;
       if (approvals.home !== challenge.home || approvals.device?.key !== held.publicKey)
@@ -746,7 +746,7 @@ export class MacApprover {
     const home = this.options.home();
     const refused = (words: string) => ({ answer: { brought: false, words } });
     const held = this.approver() ? await this.key(false).catch(() => undefined) : undefined;
-    const approvals = (await this.options.invoke("inf:secrets:approvals", [
+    const approvals = (await this.options.invoke("gm:secrets:approvals", [
       { device: held?.device ?? "unenrolled" },
     ])) as SecretApprovals;
     const waiting = approvals.brings?.find((bring) => bring.pass === input.pass);
@@ -836,7 +836,7 @@ export class MacApprover {
   async answerRemoval(
     input: Extract<SecretAction, { kind: "answer" }>,
   ): Promise<SecretsView | undefined> {
-    const view = (await this.options.invoke("inf:secrets:view", [])) as SecretsView;
+    const view = (await this.options.invoke("gm:secrets:view", [])) as SecretsView;
     const question = view.question;
     if (!question?.removal || question.confirm.pass !== input.pass) return undefined;
     const held = this.signer() ? await this.key(false).catch(() => undefined) : undefined;
@@ -853,7 +853,7 @@ export class MacApprover {
     // An unsigned answer closes this removal question without saving. The home
     // owns the resulting status so a simultaneous refresh cannot erase it.
     if (!signature) return undefined;
-    return (await this.options.invoke("inf:secrets:action", [
+    return (await this.options.invoke("gm:secrets:action", [
       {
         kind: "answer",
         pass: input.pass,
@@ -901,7 +901,7 @@ export class MacApprover {
       signature: string;
     }) =>
       pairedCopyAnswerSchema.parse(
-        await this.options.invoke("inf:secrets:paired-copy", [{ ...row, ...(proof && { proof }) }]),
+        await this.options.invoke("gm:secrets:paired-copy", [{ ...row, ...(proof && { proof }) }]),
       );
     const challenge = await ask();
     if (challenge.state !== "confirm")

@@ -65,13 +65,13 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
         jobExitWake(
           {
             jobId: "5e1f0a2b",
-            ownerId: "crewmate",
+            ownerId: "helper",
             command,
             exitCode: 0,
             durationMs: SYNC_CAP_MS + 1,
             tail: output,
           },
-          "crewmate",
+          "helper",
         ),
       ),
     );
@@ -98,7 +98,7 @@ for (const order of ["left out, then base moved", "base moved, then left out"] a
 }
 
 /**
- * The journey's first two parts in real git, as its crewmates leave them when
+ * The journey's first two parts in real git, as its helpers leave them when
  * the first part's repair is accepted: the first part approved, the second
  * built and approved on it, then the default branch moved and the first part
  * brought onto it with its own words changed. The second part's checkout is
@@ -172,7 +172,7 @@ function repairConversation() {
       });
       return answer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body,
         hasToolResults: messages.some((message) => message.role === "tool"),
@@ -189,7 +189,7 @@ function callOf(answer: ScenarioAnswer | undefined): ScriptedCall {
   return answer.calls[0] as ScriptedCall;
 }
 
-/** Why the conversation is new: a repair of the approved second part, with the brief the first mate filed it with. */
+/** Why the conversation is new: a repair of the approved second part, with the brief the GM filed it with. */
 function restart(approved: string): TypedWake {
   return {
     facts: {

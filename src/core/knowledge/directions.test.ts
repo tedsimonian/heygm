@@ -11,7 +11,7 @@ import { KnowledgeService } from "./knowledgeService";
  * record's active preferences cross, once, and a quit between the two
  * databases retries the same rows without a second history line; a
  * conflicting destination stops startup and removes nothing. The browser
- * pages the current set, the captain's instructions first, and reads one
+ * pages the current set, the person's instructions first, and reads one
  * direction only where its project still exists and the reader may see it.
  */
 
@@ -34,7 +34,7 @@ const NOTES: Note[] = [
     id: "keep-harbor-green",
     kind: "preference",
     scope: HARBOR.id,
-    origin: "captain-turn",
+    origin: "person-turn",
     text: "Keep harbor's main check green before any release.",
     status: "active",
     at: 300,
@@ -51,8 +51,8 @@ const NOTES: Note[] = [
   {
     id: "mornings",
     kind: "preference",
-    scope: "captain",
-    origin: "captain-turn",
+    scope: "person",
+    origin: "person-turn",
     text: "Plan reviews for the morning.",
     status: "active",
     at: 200,
@@ -60,8 +60,8 @@ const NOTES: Note[] = [
   {
     id: "old-rule",
     kind: "preference",
-    scope: "captain",
-    origin: "captain-turn",
+    scope: "person",
+    origin: "person-turn",
     text: "A rule the user retired.",
     status: "retired",
     at: 50,
@@ -69,8 +69,8 @@ const NOTES: Note[] = [
   {
     id: "a-fact",
     kind: "fact",
-    scope: "captain",
-    origin: "captain-turn",
+    scope: "person",
+    origin: "person-turn",
     text: "The user works on a Mac.",
     status: "active",
     at: 60,
@@ -102,7 +102,7 @@ const notesTables = (db: ReturnType<typeof openInMemoryDatabase>) =>
     )
     .all();
 
-/** `together`: the repositories that share one project (INF-4220); each alone when absent. */
+/** `together`: the repositories that share one project; each alone when absent. */
 function fixture(together: string[][] = []) {
   const projects = [HARBOR, DOCK];
   let clock = 1_792_000_000_000;
@@ -123,8 +123,8 @@ function fixture(together: string[][] = []) {
   return { knowledge, removeProject };
 }
 
-const FIRSTMATE: KnowledgeActor = { kind: "firstmate", origin: "agent", canCreate: false };
-const crewOn = (repoId: string): KnowledgeActor => ({ kind: "crewmate", taskId: "t1", repoId });
+const GM: KnowledgeActor = { kind: "gm", origin: "agent", canCreate: false };
+const studioOn = (repoId: string): KnowledgeActor => ({ kind: "helper", taskId: "t1", repoId });
 
 describe("carrying the older record's directions", () => {
   it("carries each active preference once, and a retry after a quit adds no second history line", () => {
@@ -134,7 +134,7 @@ describe("carrying the older record's directions", () => {
     expect(notesTables(first)).toEqual([]);
     const carried = () =>
       knowledge.directions
-        .standing(FIRSTMATE)
+        .standing(GM)
         .map(({ id, scope, origin, revision, updatedAt }) => ({
           id,
           scope,
@@ -148,11 +148,11 @@ describe("carrying the older record's directions", () => {
       {
         id: "keep-harbor-green",
         scope: HARBOR.id,
-        origin: "captain-turn",
+        origin: "person-turn",
         revision: 1,
         updatedAt: 301,
       },
-      { id: "mornings", scope: "captain", origin: "captain-turn", revision: 1, updatedAt: 201 },
+      { id: "mornings", scope: "person", origin: "person-turn", revision: 1, updatedAt: 201 },
       { id: "suggest-small-prs", scope: HARBOR.id, origin: "agent", revision: 1, updatedAt: 401 },
     ]);
     // The app quit after the knowledge write and before the old tables went.
@@ -165,8 +165,8 @@ describe("carrying the older record's directions", () => {
       {
         revision: 1,
         text: "Plan reviews for the morning.",
-        origin: "captain-turn",
-        scope: "captain",
+        origin: "person-turn",
+        scope: "person",
         op: "publish",
         evidence: "Carried from the active direction at notes retirement.",
         at: 201,
@@ -177,7 +177,7 @@ describe("carrying the older record's directions", () => {
   it("stops at a conflicting direction and removes nothing on either side", () => {
     const { knowledge } = fixture();
     knowledge.directions.carry(notesDatabase(NOTES));
-    const before = knowledge.directions.standing(FIRSTMATE);
+    const before = knowledge.directions.standing(GM);
     const conflicting = notesDatabase(
       NOTES.map((note) =>
         note.id === "mornings" ? { ...note, text: "Plan reviews for the evening." } : note,
@@ -187,7 +187,7 @@ describe("carrying the older record's directions", () => {
       "A standing direction conflicts with Knowledge. No original direction was removed.",
     );
     expect(notesTables(conflicting)).toEqual([{ name: "memories" }, { name: "memory_revisions" }]);
-    expect(knowledge.directions.standing(FIRSTMATE)).toEqual(before);
+    expect(knowledge.directions.standing(GM)).toEqual(before);
   });
 
   it("leaves a record with no notes tables alone", () => {
@@ -196,12 +196,12 @@ describe("carrying the older record's directions", () => {
     knowledge.directions.carry(db);
     expect(notesTables(db)).toEqual([]);
     knowledge.directions.carry(db);
-    expect(knowledge.directions.standing(FIRSTMATE)).toEqual([]);
+    expect(knowledge.directions.standing(GM)).toEqual([]);
   });
 });
 
 describe("the browser's directions", () => {
-  it("pages the captain's instructions first, newest first, narrowed by scope and words", () => {
+  it("pages the person's instructions first, newest first, narrowed by scope and words", () => {
     const { knowledge } = fixture();
     knowledge.directions.carry(notesDatabase(NOTES));
     knowledge.directions.change({
@@ -226,7 +226,7 @@ describe("the browser's directions", () => {
       total: 2,
       ids: ["keep-harbor-green", "suggest-small-prs"],
     });
-    expect(ids({ scope: "captain" })).toEqual({ scope: "captain", total: 1, ids: ["mornings"] });
+    expect(ids({ scope: "person" })).toEqual({ scope: "person", total: 1, ids: ["mornings"] });
     expect(ids({ scope: "all", query: "  KEEP " })).toEqual({
       scope: "all",
       total: 1,
@@ -239,16 +239,16 @@ describe("the browser's directions", () => {
       ["harbor", "instruction"],
       ["harbor", "advice"],
     ]);
-    const captain = knowledge.directions.page({ scope: "captain" });
-    // The captain's rename: "i would consider renaming the current
-    // \"everywhere\" to \"first mate only\" to clarify".
-    expect(captain.state === "ready" && captain.rows[0]?.scopeName).toBe("GM only");
+    const person = knowledge.directions.page({ scope: "person" });
+    // The person's rename: "i would consider renaming the current
+    // \"everywhere\" to \"GM only\" to clarify".
+    expect(person.state === "ready" && person.rows[0]?.scopeName).toBe("GM only");
     const counted = knowledge.window.collections();
     expect(
       counted.state === "ready" &&
         counted.collections.map(({ scope, directions }) => [scope, directions]),
     ).toEqual([
-      ["captain", 1],
+      ["person", 1],
       [DOCK.id, 1],
       [HARBOR.id, 2],
     ]);
@@ -260,13 +260,13 @@ describe("the browser's directions", () => {
   it("reads one direction only where its project remains and the reader may see it", () => {
     const { knowledge, removeProject } = fixture();
     knowledge.directions.carry(notesDatabase(NOTES));
-    expect(knowledge.directions.read({ id: "keep-harbor-green" }, crewOn(HARBOR.id)).state).toBe(
+    expect(knowledge.directions.read({ id: "keep-harbor-green" }, studioOn(HARBOR.id)).state).toBe(
       "ready",
     );
-    expect(knowledge.directions.read({ id: "keep-harbor-green" }, crewOn(DOCK.id))).toEqual({
+    expect(knowledge.directions.read({ id: "keep-harbor-green" }, studioOn(DOCK.id))).toEqual({
       state: "missing",
     });
-    expect(knowledge.directions.read({ id: "mornings" }, crewOn(HARBOR.id))).toEqual({
+    expect(knowledge.directions.read({ id: "mornings" }, studioOn(HARBOR.id))).toEqual({
       state: "missing",
     });
     expect(knowledge.directions.read({ id: "nothing" })).toEqual({ state: "missing" });
@@ -274,14 +274,14 @@ describe("the browser's directions", () => {
     expect(knowledge.directions.read({ id: "keep-harbor-green" })).toEqual({ state: "missing" });
     const all = knowledge.directions.page({ scope: "all" });
     expect(all.state === "ready" && all.rows.map((row) => row.id)).toEqual(["mornings"]);
-    expect(knowledge.directions.standing(crewOn(HARBOR.id))).toEqual([]);
+    expect(knowledge.directions.standing(studioOn(HARBOR.id))).toEqual([]);
   });
 });
 
 describe("the directions an agent is served", () => {
-  // INF-3170, the captain: "no record grants permission beyond the task, and
+  // The person: "no record grants permission beyond the task, and
   // your direction that a step needs no consent is that consent".
-  it("says no record grants permission beyond its task, and a captain's no-consent direction is that consent", () => {
+  it("says no record grants permission beyond its task, and a person's no-consent direction is that consent", () => {
     const served =
       renderDirections([
         {
@@ -290,7 +290,7 @@ describe("the directions an agent is served", () => {
           text: "In harbor, local development signing needs no consent from the user.",
           scope: HARBOR.id,
           scopeName: HARBOR.name,
-          origin: "captain-turn",
+          origin: "person-turn",
           authority: "instruction",
           revision: 1,
           updatedAt: 1_762_400_000_000,
@@ -305,10 +305,10 @@ describe("the directions an agent is served", () => {
     expect(served).toContain("local development signing needs no consent");
   });
 
-  // INF-6987's approved plan, piece P: an agent reads on each direction
-  // whether its current revision was heard from the captain and where, and
+  // An approved plan, piece P: an agent reads on each direction
+  // whether its current revision was heard from the person and where, and
   // only a heard one is a yes.
-  it("marks each direction heard where the captain's words were, or heard false", () => {
+  it("marks each direction heard where the person's words were, or heard false", () => {
     const { knowledge } = fixture([[HARBOR.id]]);
     knowledge.directions.change({
       op: "add",
@@ -325,7 +325,7 @@ describe("the directions an agent is served", () => {
       text: "In harbor, plan reviews for the morning.",
       reason: "The GM's own reading.",
     });
-    const served = (renderDirections(knowledge.directions.standing(crewOn(HARBOR.id))) ?? "")
+    const served = (renderDirections(knowledge.directions.standing(studioOn(HARBOR.id))) ?? "")
       .split("\n")
       .slice(1)
       .map((line) => JSON.parse(line));
@@ -342,8 +342,8 @@ describe("the directions an agent is served", () => {
   });
 });
 
-// INF-4220 piece 1, the captain's answer "Every repository in the project":
-// a direction saved for one repository reaches crew in every repository of
+// The person's answer "Every repository in the project":
+// a direction saved for one repository reaches studio in every repository of
 // its project, and no further.
 describe("directions across a project's repositories", () => {
   const dockTests = {
@@ -355,11 +355,11 @@ describe("directions across a project's repositories", () => {
   } as const;
   const standingIds = (knowledge: KnowledgeService, repoId: string) =>
     knowledge.directions
-      .standing(crewOn(repoId))
+      .standing(studioOn(repoId))
       .map((row) => row.id)
       .sort();
 
-  it("reaches a crewmate in another repository of the same project", () => {
+  it("reaches a helper in another repository of the same project", () => {
     const { knowledge } = fixture([[HARBOR.id, DOCK.id]]);
     knowledge.directions.carry(notesDatabase(NOTES));
     knowledge.directions.change(dockTests);
@@ -387,7 +387,7 @@ describe("directions across a project's repositories", () => {
   });
 });
 
-// INF-9366 finding 3, the captain's pick "Start a task now to build it": a
+// The person's pick "Start a task now to build it": a
 // correction offer's 36-character id named by its first 8 characters was not
 // found, so a duplicate was saved. Ids here are shaped as those offers made them.
 describe("a direction named by a start of its id", () => {
@@ -406,7 +406,7 @@ describe("a direction named by a start of its id", () => {
       reason: "Widened.",
     });
     expect(changed.direction).toMatchObject({ id: RUNNERS, revision: 2 });
-    expect(knowledge.directions.standing(FIRSTMATE).map((row) => row.id)).toEqual([RUNNERS]);
+    expect(knowledge.directions.standing(GM).map((row) => row.id)).toEqual([RUNNERS]);
   });
 
   it("refuses a start two directions share, naming both whole ids", () => {
@@ -433,11 +433,11 @@ describe("a direction named by a start of its id", () => {
   it("matches only directions the reader may see", () => {
     const { knowledge } = fixture();
     add(knowledge, RUNNERS, DOCK.id, "Run checks on self-hosted runners without asking.");
-    expect(knowledge.directions.resolveId("d:04f0b74c", crewOn(DOCK.id))).toEqual({
+    expect(knowledge.directions.resolveId("d:04f0b74c", studioOn(DOCK.id))).toEqual({
       ok: true,
       id: RUNNERS,
     });
-    expect(knowledge.directions.resolveId("d:04f0b74c", crewOn(HARBOR.id))).toMatchObject({
+    expect(knowledge.directions.resolveId("d:04f0b74c", studioOn(HARBOR.id))).toMatchObject({
       ok: false,
       why: "missing",
     });
@@ -456,7 +456,7 @@ describe("a direction named by a start of its id", () => {
   });
 });
 
-// INF-17122: the merge question reads a project's applying directions for every approved change
+// The merge question reads a project's applying directions for every approved change
 // on each pass over its batch. One pass reads them from the collection once per project, and a
 // direction changed during the pass reads changed at once.
 describe("the directions one pass shares", () => {

@@ -3,13 +3,13 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-14068: once the computer is in reach, a card's browser strip shows what its task's record says, whatever order
+/// Once the computer is in reach, a card's browser strip shows what its task's record says, whatever order
 /// the first reads answer in. Home draws the strip from the first cards read, while a read of the record is refused until
 /// the computer is in reach, so a board that answered before the last read that reach waits on left the line blank until
 /// the task next changed. Here the computer holds one such read until the board has answered, as a busy one can; Android's
 /// `CardBrowserLineTest` runs every order. Runs against the disposable real-core home, as `PhoneReopenTests` does.
 /// It reads the text SwiftUI laid out in the strip, as `PhoneBrowserRowTests` does: the line's size is its room whatever
-/// its words (INF-14070), so only the laid-out text shows the words land.
+/// its words, so only the laid-out text shows the words land.
 @MainActor final class PhoneBrowserStripTests: XCTestCase {
     @MainActor private final class Drawn {
         var texts: [Text.Layout] = []

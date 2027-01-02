@@ -8,7 +8,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-1926, the captain's pick of the desktop's summary in a sheet: the phone says each task's facts in the desktop's
+ * The person's pick of the desktop's summary in a sheet: the phone says each task's facts in the desktop's
  * words. scripts/generate-phone-scene.ts records `taskFactsOf` and the summary's line for rows in each state it reads.
  * The iPhone's `PhoneTaskFactsTests`, on the same recording.
  */
@@ -18,18 +18,18 @@ class PhoneTaskFactsTest {
     private val fixture: JsonElement by lazy { iosFixture("PhoneTaskFacts.generated.json") }
     private fun case(name: String): JsonElement = fixture["cases"].list.first { it["name"].text == name }
 
-    // INF-8452: the captain's answer "Show it under Working, marked first mate, Start off". The row's short state and its
-    // group say Working for a task handed to the first mate; one only assigned waits in the backlog for Start. Either
-    // row's dim word is the Mac's `wordOf`: first mate.
-    @Test fun aTaskHandedToTheFirstMateReadsWorking() {
-        val handed = PhoneTask.read(case("handed to the first mate")["row"]!!)
-        assertEquals("Working · With your first mate", handed.state)
+    // The person's answer "Show it under Working, marked GM, Start off". The row's short state and its
+    // group say Working for a task handed to the GM; one only assigned waits in the backlog for Start. Either
+    // row's dim word is the Mac's `wordOf`: GM.
+    @Test fun aTaskHandedToTheGmReadsWorking() {
+        val handed = PhoneTask.read(case("handed to the GM")["row"]!!)
+        assertEquals("Working · With your GM", handed.state)
         assertEquals(PhoneTaskGroup.working, handed.group)
-        assertEquals("first mate", PhoneTaskList.word(handed))
-        val assigned = PhoneTask.read(case("assigned to the first mate")["row"]!!)
+        assertEquals("GM", PhoneTaskList.word(handed))
+        val assigned = PhoneTask.read(case("assigned to the GM")["row"]!!)
         assertEquals("Backlog", assigned.state)
         assertEquals(PhoneTaskGroup.backlog, assigned.group)
-        assertEquals("first mate", PhoneTaskList.word(assigned))
+        assertEquals("GM", PhoneTaskList.word(assigned))
     }
 
     @Test fun saysEachTaskAsTheDesktopSummaryDoes() {
@@ -66,7 +66,7 @@ class PhoneTaskFactsTest {
             assertEquals(named, want["tier"].text, facts.tier)
             assertEquals(named, want["reasoningWords"].text, facts.reasoning)
             assertEquals(named, want["reason"].text, facts.reason)
-            // The record's Priority word, null at normal (INF-10593).
+            // The record's Priority word, null at normal.
             assertEquals(named, want["priority"].text, facts.priority)
             val delivery = want["delivery"]?.takeUnless { it.isNull }
             assertEquals(named, delivery == null, facts.delivery == null)

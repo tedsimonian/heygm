@@ -14,7 +14,7 @@ import { hostEnv } from "../src/core/hostEnv";
 import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-16590, the captain's package_checks pick (offline-image): a fill downloads what a check installs into an image,
+// The person's package_checks pick (offline-image): a fill downloads what a check installs into an image,
 // the check installs from it with nothing left to download, and a fill that fails leaves the last good image.
 
 const FILL = ".github/actions/linux-check-image/fill.sh";
@@ -30,11 +30,11 @@ function stand(root: string, programs: Record<string, string>) {
   return bin;
 }
 
-// INF-16777: apt-get --no-download takes only what apt's archives folder holds under apt's own name, so in the
+// Apt-get --no-download takes only what apt's archives folder holds under apt's own name, so in the
 // filled Ubuntu images it refused the package file itself ("Internal Error, Pathname to install is not absolute
 // 'heygm_0.8.21~alpha.247_amd64.deb'", exit 100) after installing every dependency.
 it("installs a store case's packages with nothing left to download", () => {
-  const root = scratchDir("inf-store-case-");
+  const root = scratchDir("gm-store-case-");
   const calls = join(root, "calls");
   const installed = join(root, "installed");
   const archives = join(root, "archives");
@@ -81,7 +81,7 @@ it("installs a store case's packages with nothing left to download", () => {
 });
 
 function fill(failOn: string | null) {
-  const root = scratchDir("inf-fill-");
+  const root = scratchDir("gm-fill-");
   const calls = join(root, "calls");
   const packages = join(root, "packages");
   mkdirSync(packages);
@@ -131,7 +131,7 @@ it("saves nothing when a download fails, so the last good image stays", () => {
   ).toBe(false);
 });
 
-// INF-17503: main's fill read alpha.257's packages after the packaging files had begun to recommend the TPM libraries,
+// Main's fill read alpha.257's packages after the packaging files had begun to recommend the TPM libraries,
 // and kept those images under the new files' key, so alpha run 254's Ubuntu checks, which download nothing, stopped on
 // "Unable to fetch some archives" (exit 100).
 type FillStep = { id?: string; if?: string; uses?: string; run?: string };
@@ -143,7 +143,7 @@ const fillSteps = (
 
 /** Runs the daily fill's fetch on main, `change` committed since the newest alpha, 0.8.21-alpha.257. */
 function dailyFill(change: { file: string; text: string }) {
-  const root = scratchDir("inf-daily-fill-");
+  const root = scratchDir("gm-daily-fill-");
   const main = join(root, "main");
   const checkout = join(root, "checkout");
   const temp = join(root, "temp");

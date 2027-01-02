@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { consoleKeys, HEX_DIGITS, madeUpKeys } from "../../../tests/helpers/madeUpKeys";
 import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
 import { KEY_HIDDEN } from "../keyFormats";
-import { KEYS_HIDDEN_WORDS } from "./crewmateCommands";
+import { KEYS_HIDDEN_WORDS } from "./helperCommands";
 import type { BrowserNode } from "./outline";
 
 /**
- * A key the page shows after the captain handed the browser back, such as
- * one he just made on a provider's site, never reaches the crewmate in a
+ * A key the page shows after the person handed the browser back, such as
+ * one he just made on a provider's site, never reaches the helper in a
  * known format (docs/task-browser.md, "A signed-in page"), against the
  * stand-in host (tests/helpers/taskBrowserStandIn.ts).
  */
@@ -55,7 +55,7 @@ function keyNodes(key = KEY): BrowserNode[] {
   ];
 }
 
-/** The page shows a new key; with `handBack` the captain held the browser while it appeared. */
+/** The page shows a new key; with `handBack` the person held the browser while it appeared. */
 async function shownKey(handBack = true, key = KEY) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
@@ -91,7 +91,7 @@ describe('a key the page shows after a handback (docs/task-browser.md, "A signed
     expect(clicked.text).not.toContain(KEY);
   });
 
-  // Intent: the approved plan (INF-17633): "the crewmate points at a place its own task browser shows as [key hidden]".
+  // Intent: the approved plan: "the helper points at a place its own task browser shows as [key hidden]".
   it("gives a line of plain text a ref once it hides a key, and no other line one", async () => {
     const { browser, page } = await shownKey();
     page.nodeList = page.nodeList.map((one) => (one.id === "3" ? { ...one, target: 33 } : one));
@@ -122,7 +122,7 @@ describe('a key the page shows after a handback (docs/task-browser.md, "A signed
   it("never finds the key in a search", async () => {
     const { browser } = await shownKey();
     const found = await browser.inspect({ find: KEY });
-    // Only the crewmate's own words name it, in saying no line holds them.
+    // Only the helper's own words name it, in saying no line holds them.
     expect(found.text).toContain(`No line holds ${JSON.stringify(KEY)}.`);
     expect(found.text.replace(JSON.stringify(KEY), "")).not.toContain(KEY);
   });
@@ -297,7 +297,7 @@ describe.each(GOOGLE_KEYS)("Google's $issued shown after a handback", ({ key }) 
  * The keys a developer console shows once, as plain text in no issuer's
  * format, when an app is made: made-up keys in the shapes X's console uses
  * (tests/helpers/madeUpKeys.ts), each under its label, beside a part of
- * the page whose words a crewmate still reads.
+ * the page whose words a helper still reads.
  */
 const CONSOLE = consoleKeys(14_557);
 const ORDINARY = [
@@ -370,7 +370,7 @@ function consoleNodes(): BrowserNode[] {
   ];
 }
 
-/** The console shows its new app's keys; with `handBack` the captain held the browser while it did. */
+/** The console shows its new app's keys; with `handBack` the person held the browser while it did. */
 async function shownConsole(handBack = true) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
@@ -417,7 +417,7 @@ describe('a console\'s one-time keys after a handback (docs/task-browser.md, "A 
     expect(page.effects.some((effect) => effect.startsWith("capture"))).toBe(false);
   });
 
-  it("names each key as hidden to the captain's Point at, as the crewmate reads it", async () => {
+  it("names each key as hidden to the person's Point at, as the helper reads it", async () => {
     const { browsers } = await shownConsole();
     const read = await browsers.places("t1");
     const names = read.ok ? read.places.map((place) => place.name) : [];
@@ -436,7 +436,7 @@ describe('a console\'s one-time keys after a handback (docs/task-browser.md, "A 
     for (const key of EVERY_KEY) expect(read.text).not.toContain(key);
   });
 
-  it("reads a key the crewmate typed itself as its own, with the key hidden", async () => {
+  it("reads a key the helper typed itself as its own, with the key hidden", async () => {
     const { browser, page } = await shownConsole();
     const field: BrowserNode = {
       id: "f1",
@@ -471,8 +471,8 @@ describe('a console\'s one-time keys after a handback (docs/task-browser.md, "A 
 /**
  * A site's recovery codes, made up (tests/helpers/madeUpKeys.ts), as the
  * page that shows them once lays them out: words about them, a list with a
- * button to copy each, and a button to save them all. The captain names a
- * recovery code as something to keep from the crewmate (INF-4121).
+ * button to copy each, and a button to save them all. The person names a
+ * recovery code as something to keep from the helper.
  */
 const drawCode = madeUpKeys(17_760);
 const CODES = Array.from(
@@ -514,7 +514,7 @@ function codesNodes(): BrowserNode[] {
   ];
 }
 
-/** The site shows its codes; with `handBack` the captain held the browser while it did. */
+/** The site shows its codes; with `handBack` the person held the browser while it did. */
 async function shownCodes(handBack = true) {
   const h = harness();
   const browser = h.browsers.forTask("t1");

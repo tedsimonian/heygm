@@ -22,8 +22,8 @@ import { saveThereFor } from "./saveThere";
 /**
  * A joined Linux computer whose update order over the connection may meet a
  * system package with no copy of its own to replace (docs/devices.md,
- * "Updating"): nothing saves its crew's work or asks it anything before the
- * captain's click, and only the package route over Remote Login updates a
+ * "Updating"): nothing saves its studio's work or asks it anything before the
+ * person's click, and only the package route over Remote Login updates a
  * known package, on Ubuntu, which may ask for the password of its account there.
  */
 
@@ -58,7 +58,7 @@ describe("a joined Linux computer on its system package", () => {
     expect(at.nudged.updates).toEqual([]);
     expect(at.view()?.systemPackage).toBe(true);
     expect(at.nudged.raised[0]?.body).toContain(m.devicesPackageOnlyCard());
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(orders).toEqual([]);
   });
 
@@ -69,10 +69,10 @@ describe("a joined Linux computer on its system package", () => {
     await expect.poll(() => at.nudged.raised.length).toBe(1);
     expect(at.view()?.systemPackage).toBe(true);
     expect(at.nudged.updates).toEqual([]);
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
   });
 
-  it("is refused at once without the package route, and offered it at once with it, its crew never paused and nothing asked of it", async () => {
+  it("is refused at once without the package route, and offered it at once with it, its studio never paused and nothing asked of it", async () => {
     const prepare = vi.fn(async () => null);
     const at = await world({ fromAnotherMac: true, prepare });
     const orders: string[] = [];
@@ -95,7 +95,7 @@ describe("a joined Linux computer on its system package", () => {
     expect(await at.computers.update(at.deviceId, { packageFallback: true })).toEqual({
       asks: "package-address",
     });
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(orders).toEqual([]);
     expect(prepare).not.toHaveBeenCalled();
   });
@@ -121,9 +121,9 @@ describe("a joined Linux computer on its system package", () => {
   });
 });
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): a package whose
+// An earlier task (an earlier task's approved allowed-once route, part C): a package whose
 // own updater the person allowed once updates by itself, with no password and
-// no card; without that yes it stays the card's, as above. The captain's rule
+// no card; without that yes it stays the card's, as above. The person's rule
 // for every update: the home updates first, on a click, and every other
 // computer catches up to the home's version, never one of its own choosing.
 describe("a joined Ubuntu package computer whose updates need no password", () => {
@@ -252,7 +252,7 @@ describe("a joined Ubuntu package computer whose updates need no password", () =
 });
 
 describe("an older joined Linux computer that does not say whether it keeps a copy", () => {
-  it("waits for a click, with its crew left alone and a card that names both routes", async () => {
+  it("waits for a click, with its studio left alone and a card that names both routes", async () => {
     const at = await world({ fromAnotherMac: true, nudge: true });
     const orders: string[] = [];
     at.start({
@@ -268,7 +268,7 @@ describe("an older joined Linux computer that does not say whether it keeps a co
     expect(at.view()?.systemPackage).toBe("maybe");
     expect(at.nudged.updates).toEqual([]);
     expect(at.nudged.raised[0]?.body).toContain(m.devicesPackageMaybeCard());
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(orders).toEqual([]);
   });
 });
@@ -299,7 +299,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
       (answer) => answer,
       (error: unknown) => error,
     );
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     // Updated by hand there while its work is saved, and its work started again.
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, update });
@@ -312,7 +312,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
     expect(at.feed().at(-1)).toBe(
       remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
     );
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 
   // The save there runs as the home runs it (`saveThereFor`); only its first
@@ -372,7 +372,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
       expect(at.feed().at(-1)).toBe(
         remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
       );
-      expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+      expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     },
   );
 
@@ -390,7 +390,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
       (answer) => answer,
       (error: unknown) => error,
     );
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, update });
     await expect.poll(() => updated.state().contact).toBe("in-reach");
@@ -413,7 +413,7 @@ describe("a computer brought to this Mac's version while its work is saved", () 
       (answer) => answer,
       (error: unknown) => error,
     );
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, system: mac });
     await expect.poll(() => updated.state().contact).toBe("in-reach");
@@ -486,7 +486,7 @@ describe("a joined Linux computer answering its package route's question", () =>
       id: at.deviceId,
     });
     expect(installs).toEqual([]);
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
   });
 
   it("finishes as updated, opening no address form, while a restart runs there from another window", async () => {
@@ -560,7 +560,7 @@ describe("a joined Linux computer answering its package route's question", () =>
     const old = at.start({ appVersion: "0.1.20", system: LINUX, systemPackage: true });
     await expect.poll(() => old.state().contact).toBe("in-reach");
     const updating = at.computers.update(at.deviceId, { address: ADDRESS });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, system: LINUX });
     await expect.poll(() => updated.state().contact).toBe("in-reach");
@@ -571,7 +571,7 @@ describe("a joined Linux computer answering its package route's question", () =>
     expect(at.feed().at(-1)).toBe(
       remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
     );
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 
   it("still installs when the run back during its save names no app version", async () => {
@@ -589,7 +589,7 @@ describe("a joined Linux computer answering its package route's question", () =>
     const old = at.start({ appVersion: "0.1.20", system: LINUX, systemPackage: true });
     await expect.poll(() => old.state().contact).toBe("in-reach");
     const updating = at.computers.update(at.deviceId, { address: ADDRESS });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     // Its hello speaks this Mac's connection version but names no app version.
     const back = at.start({ system: LINUX, systemPackage: true });
@@ -615,7 +615,7 @@ describe("a joined Linux computer answering its package route's question", () =>
     const old = at.start({ appVersion: "0.1.20", system: LINUX, systemPackage: true });
     await expect.poll(() => old.state().contact).toBe("in-reach");
     const updating = at.computers.update(at.deviceId, { address: ADDRESS });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     const back = at.start({
       appVersion: HOME_APP,
@@ -658,7 +658,7 @@ describe("a joined Linux computer answering its package route's question", () =>
 
     expect(await updating).toMatchObject({ id: at.deviceId });
     expect(installs).toEqual([]);
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
     expect(at.feed().at(-1)).toBe(
       remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
     );
@@ -680,7 +680,7 @@ describe("a joined Linux computer answering its package route's question", () =>
     const old = at.start({ appVersion: "0.1.20", system: LINUX, systemPackage: true });
     await expect.poll(() => old.state().contact).toBe("in-reach");
     const updating = at.computers.update(at.deviceId, { address: ADDRESS });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`]);
     await old.stop();
     const updated = at.start({ appVersion: HOME_APP, system: LINUX });
     await expect.poll(() => updated.state().contact).toBe("in-reach");
@@ -691,6 +691,6 @@ describe("a joined Linux computer answering its package route's question", () =>
     expect(at.feed().at(-1)).toBe(
       remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
     );
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 });

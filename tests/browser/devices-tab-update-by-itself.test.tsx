@@ -19,7 +19,7 @@ import { openSize, openWindow } from "./window";
 
 const row = (id: string) => document.querySelector<HTMLElement>(`[data-device-row="${id}"]`);
 
-// INF-2115, the captain's "The work computer installs the update the home
+// The person's "The work computer installs the update the home
 // installed on its own, with no card to click" (docs/devices.md, "Updating
 // by itself"): an update this Mac started by itself reads in its row as a
 // click's does, from its first count until it is done, and offers no Match
@@ -28,10 +28,10 @@ const row = (id: string) => document.querySelector<HTMLElement>(`[data-device-ro
 test("a computer this Mac updates by itself reads as updating in its row until it is done", async () => {
   const home = freshHome();
   const bridge = fakeBridge(home);
-  bridge.answer("inf:devices:list", () => [AIR, MINI, STUDIO]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", (watching) => ({
+  bridge.answer("gm:devices:list", () => [AIR, MINI, STUDIO]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", (watching) => ({
     state: watching ? "looking" : "off",
     user: null,
     macs: [],
@@ -48,7 +48,7 @@ test("a computer this Mac updates by itself reads as updating in its row until i
     text: string,
     copy?: { state: "sending"; sent: number },
   ) =>
-    bridge.push("inf:event", {
+    bridge.push("gm:event", {
       type: "device_setup",
       address: "sam@mini.local",
       doing: "update",

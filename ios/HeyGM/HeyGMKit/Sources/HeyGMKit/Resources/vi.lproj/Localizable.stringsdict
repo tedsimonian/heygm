@@ -1207,90 +1207,6 @@
       <string>Thay đổi %2$@ sẽ ảnh hưởng đến %1$ld thứ khác.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%2$@, %1$ld người giúp</string>
-    </dict>
-  </dict>
-  <key>crewShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Hiện tất cả %1$ld</string>
-    </dict>
-  </dict>
-  <key>crewmateCut</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Còn %1$ld ký tự không được hiển thị.</string>
-    </dict>
-  </dict>
-  <key>crewmateEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Có %1$ld dòng trước đó không được hiển thị.</string>
-    </dict>
-  </dict>
-  <key>crewmateMoreLines</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>+%1$ld dòng</string>
-    </dict>
-  </dict>
-  <key>crewmatePicturesMissing</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Tin nhắn gửi %2$@ đã được giữ lại, nhưng %1$ld ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.</string>
-    </dict>
-  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1597,6 +1513,62 @@
       <string>ld</string>
       <key>other</key>
       <string>Giám khảo thấy %1$ld phần trái với dòng này trong tầm nhìn của bạn. Tôi có thể thêm một lượt kiểm tra để lần sau tự tìm ra.</string>
+    </dict>
+  </dict>
+  <key>helperCut</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Còn %1$ld ký tự không được hiển thị.</string>
+    </dict>
+  </dict>
+  <key>helperEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Có %1$ld dòng trước đó không được hiển thị.</string>
+    </dict>
+  </dict>
+  <key>helperMoreLines</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>+%1$ld dòng</string>
+    </dict>
+  </dict>
+  <key>helperPicturesMissing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Tin nhắn gửi %2$@ đã được giữ lại, nhưng %1$ld ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2215,20 +2187,6 @@
       <string>%2$@ / %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld mục trước đó không được hiển thị.</string>
-    </dict>
-  </dict>
   <key>phoneRecordDropPartsPlanned</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2381,6 +2339,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld dòng · %2$@</string>
+    </dict>
+  </dict>
+  <key>phoneRecordStudioEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld mục trước đó không được hiển thị.</string>
     </dict>
   </dict>
   <key>phoneRowMoveMustFinishFirst</key>
@@ -3027,48 +2999,6 @@
       <string>%1$ld phút trước</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>Đang trả lời lại sau %1$ld lần thử không thành công ở nhà cung cấp của nó</string>
-    </dict>
-  </dict>
-  <key>recordNoteCrewLintAtCommit</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>lint khi commit: %1$ld phát hiện - %2$@</string>
-    </dict>
-  </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld lượt điều hướng chưa đọc</string>
-    </dict>
-  </dict>
   <key>recordNoteHostKeptCommits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3123,6 +3053,48 @@
       <string>ld</string>
       <key>other</key>
       <string>Đã gửi trả lại %1$ld thay đổi từ lô đang tạm giữ và khai báo thay đổi của tác vụ này là bản sửa cho lô: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đang trả lời lại sau %1$ld lần thử không thành công ở nhà cung cấp của nó</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>lint khi commit: %1$ld phát hiện - %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld lượt điều hướng chưa đọc</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoverKeepsHanded</key>
@@ -4831,6 +4803,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld mục chờ bạn duyệt</string>
+    </dict>
+  </dict>
+  <key>studioAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@, %1$ld người giúp</string>
+    </dict>
+  </dict>
+  <key>studioShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Hiện tất cả %1$ld</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

@@ -2,7 +2,7 @@ import XCTest
 
 /// The homes part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-5265, the captain's approved plan on INF-5264 (docs/ios.md, "Several computers"). Intent: one phone keeps two
+    /// The person's approved plan on an earlier task (docs/ios.md, "Several computers"). Intent: one phone keeps two
     /// computers it joined, shows one at a time and switches with one tap, never by itself, and each computer pushes
     /// under its own key; a notification from the one not shown shows it and opens its card. Data: the test home and a
     /// second real home in a process of its own (tests/helpers/phoneSecondHome.ts), each with its own key, port, link and
@@ -36,7 +36,7 @@ extension PhoneJourney {
         XCTAssertEqual(first["registered"] as? Bool, true, "\(first)")
         let firstKeys = try XCTUnwrap(first["keys"] as? [String])
         XCTAssertEqual(firstKeys.count, 1, "\(first)")
-        // INF-2820 piece 2: Settings names the computer shown, "<computer> · <reach>", in the computer button's place.
+        // Settings names the computer shown, "<computer> · <reach>", in the computer button's place.
         let computer = settingsButton
         XCTAssertTrue((computer.value as? String)?.hasPrefix("Test Mac mini · ") == true, "Settings names the one computer kept: \(computer.value ?? "")")
 
@@ -116,7 +116,7 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading("Your phone is reading your Mac").waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertFalse(cardHeading("Review the phone connection finding").exists, "The second computer's card is not the first's")
 
-        // The captain's choice on the review of own themes on the phone (docs/ios.md, "Settings"): each computer's own
+        // The person's choice on the review of own themes on the phone (docs/ios.md, "Settings"): each computer's own
         // themes are kept by the phone, so an own theme from the first computer, worn, survives showing the second one,
         // which lists none, and a relaunch, and goes back to its base only once the first computer removes it.
         _ = try await home("own-theme-save")

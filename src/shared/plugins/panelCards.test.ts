@@ -53,7 +53,7 @@ describe("what a manifest declares about its cards", () => {
     expect(panelCommandDeclarationSchema.safeParse({ id: "none", label: "None" }).success).toBe(
       false,
     );
-    // A command may ask its panel by a name of its own, with no button (INF-3823's
+    // A command may ask its panel by a name of its own, with no button (an earlier task's
     // Collapse all parts), but still names exactly one thing it does.
     const asks = { id: "fold", label: "Collapse all parts", asks: "collapse-parts" };
     expect(panelCommandDeclarationSchema.safeParse(asks).success).toBe(true);
@@ -123,9 +123,9 @@ describe("a card a panel puts up", () => {
   it("takes a view, a title, and bounded JSON data, and an id only of plain characters", () => {
     expect(
       panelCardEmitSchema.safeParse({
-        id: "notes-FI3-12",
+        id: "notes-PI3-12",
         view: "notes",
-        title: "Notes on FI3-12",
+        title: "Notes on PI3-12",
         width: "wide",
         data: { taskId: "t1" },
       }).success,

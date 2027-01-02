@@ -15,7 +15,7 @@
     {
       "name": "character",
       "path": "src/renderer/src/character",
-      "about": "The first mate's character and the crew orbit"
+      "about": "The GM's character and the studio orbit"
     },
     {
       "name": "design",
@@ -40,7 +40,7 @@
     {
       "name": "call",
       "path": "src/renderer/src/call",
-      "about": "The spoken call with the first mate: its microphone, its sound and its words"
+      "about": "The spoken call with the GM: its microphone, its sound and its words"
     },
     {
       "name": "personal",
@@ -104,7 +104,7 @@
     {
       "from": "app",
       "to": "character",
-      "why": "draws the first mate and the crew orbit"
+      "why": "draws the GM and the studio orbit"
     },
     {
       "from": "app",
@@ -164,7 +164,7 @@
     {
       "from": "accounts",
       "to": "devices",
-      "why": "reads where the first mate runs and names the installation target"
+      "why": "reads where the GM runs and names the installation target"
     },
     {
       "from": "attachments",
@@ -194,7 +194,7 @@
     {
       "from": "cards",
       "to": "character",
-      "why": "reads the crew board and reduced motion"
+      "why": "reads the studio board and reduced motion"
     },
     {
       "from": "cards",
@@ -239,7 +239,7 @@
     {
       "from": "design",
       "to": "devices",
-      "why": "reads where the first mate runs"
+      "why": "reads where the GM runs"
     },
     {
       "from": "design",
@@ -309,7 +309,7 @@
     {
       "from": "plugins",
       "to": "character",
-      "why": "shows the crew summary on a peek"
+      "why": "shows the studio summary on a peek"
     },
     {
       "from": "plugins",
@@ -494,7 +494,7 @@
     {
       "from": "settings",
       "to": "character",
-      "why": "reads the crew board's open rows"
+      "why": "reads the studio board's open rows"
     },
     {
       "from": "voice",
@@ -534,9 +534,9 @@
   ],
   "machines": [
     {
-      "name": "the first mate's character",
+      "name": "the GM's character",
       "in": "character",
-      "about": "Which pose the first mate's character holds, each move one clip",
+      "about": "Which pose the GM's character holds, each move one clip",
       "states": ["idle", "listening", "working", "an emote"],
       "moves": [
         {
@@ -572,7 +572,7 @@
         {
           "from": "idle",
           "to": "working",
-          "why": "engage: the first mate's own turn begins",
+          "why": "engage: the GM's own turn begins",
           "by": "character"
         },
         {

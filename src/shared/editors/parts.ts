@@ -11,7 +11,7 @@ import { z } from "zod";
 
 // These words are read by a helper, in English.
 
-// i18n-exempt: the parts page and its refusals, served to a crewmate in English
+// i18n-exempt: the parts page and its refusals, served to a helper in English
 const id = z
   .string()
   .regex(/^[A-Za-z][\w-]{0,63}$/, "a name of letters, digits, _ and -")
@@ -20,7 +20,7 @@ const id = z
 const words = z.string().min(1).max(200);
 /** A key in a record; `effect/damage` reaches a value inside another. */
 const key = z.string().min(1).max(120);
-// i18n-exempt: the parts page and its refusals, served to a crewmate in English
+// i18n-exempt: the parts page and its refusals, served to a helper in English
 const bound = z.strictObject({
   "@path": z.string().regex(/^\/[^/]/, "a place that starts with / and a name under data"),
 });
@@ -98,7 +98,7 @@ const unreached = words.optional();
  * (`EditorSurface.test.ts`). Left out are the parts that call an agent, load
  * something from the web, or would write a number as words.
  */
-// i18n-exempt: the parts page and its refusals, served to a crewmate in English
+// i18n-exempt: the parts page and its refusals, served to a helper in English
 const GOOGLE_SCHEMAS = {
   Column: z.strictObject({ children }).meta(about("Its children, one under another.")),
   Row: z.strictObject({ children }).meta(about("Its children, side by side; they wrap.")),
@@ -141,7 +141,7 @@ const GOOGLE_SCHEMAS = {
 } as const;
 
 /** Our own parts, for what games have and Google's catalog does not. */
-// i18n-exempt: the parts page and its refusals, served to a crewmate in English
+// i18n-exempt: the parts page and its refusals, served to a helper in English
 const GAME_SCHEMAS = {
   Stat: z
     .strictObject({
@@ -251,7 +251,7 @@ const GAME_SCHEMAS = {
     ),
   Try: z
     .strictObject({
-      // i18n-exempt: the parts page and its refusals, served to a crewmate in English
+      // i18n-exempt: the parts page and its refusals, served to a helper in English
       run: z.string().regex(/^[\w-]{1,60}\.[jt]s$/, "a file beside the editor, such as drops.js"),
       button: words,
       label: words,
@@ -309,12 +309,12 @@ export const childrenOf = (part: EditorComponent): string[] =>
 /** A component read from a file, or what is wrong with it. */
 export function readComponent(raw: unknown): { part: EditorComponent } | { problem: string } {
   const named = z.looseObject({ id, component: z.string() }).safeParse(raw);
-  // i18n-exempt: served to a crewmate in English
+  // i18n-exempt: served to a helper in English
   if (!named.success) return { problem: "every component needs an id and a component" };
   const { id: own, component, ...props } = named.data;
   if (!Object.hasOwn(PART_SCHEMAS, component))
     return {
-      // i18n-exempt: served to a crewmate in English
+      // i18n-exempt: served to a helper in English
       problem: `"${own}": there is no part named ${component}. The parts are ${PART_NAMES.join(", ")}`,
     };
   const read = PART_SCHEMAS[component as PartName].safeParse(props);
@@ -368,7 +368,7 @@ export function partsPage(names: readonly PartName[] = PART_NAMES): string {
     const shape = shapeOf(PART_SCHEMAS[name]);
     return `${name} {${propWords(shape)}}\n  ${shape.description ?? ""}`;
   });
-  // i18n-exempt: served to a crewmate in English
+  // i18n-exempt: served to a helper in English
   return [
     ...rows,
     `Field {${propWords(shapeOf(fieldSchema))}}\n  With optional a record may lack the key, and the person switches it on or off for each: only where the game copes without it.

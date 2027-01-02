@@ -3,7 +3,7 @@ import { settingFrom } from "@shared/envSettings";
 /**
  * Who HeyGM is to Google, and where Google answers (docs/integrations.md,
  * "Google"). Each person signs in as their own Google client, made in
- * Google's Personal mode (INF-5549's plan). HeyGM ships no client of its
+ * Google's Personal mode (a plan). HeyGM ships no client of its
  * own: only a development run names one (`googleSetup`), for tests.
  *
  * A desktop client is public: Google gives it an id, and a secret that an
@@ -17,7 +17,7 @@ export const GMAIL_SCOPE = "https://www.googleapis.com/auth/gmail.modify";
 
 /**
  * All of Drive: read, search, download and place files in any folder (the
- * captain's answer C on INF-6447, "All of Drive, including folders"). The
+ * person's answer C on an earlier task, "All of Drive, including folders"). The
  * one permission that also reaches Docs and Sheets.
  */
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
@@ -25,7 +25,7 @@ export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
 /**
  * The permissions a sign-in must grant to be kept: Gmail's and Calendar's.
  * Drive is asked in the same sign-in but may be left unticked (the
- * captain's answer 2a on INF-6447): the sign-in keeps Gmail and Calendar,
+ * person's answer 2a on an earlier task): the sign-in keeps Gmail and Calendar,
  * and Drive waits for a new sign-in.
  */
 export const GOOGLE_REQUIRED_SCOPES: readonly string[] = [
@@ -36,13 +36,13 @@ export const GOOGLE_REQUIRED_SCOPES: readonly string[] = [
 ];
 
 /**
- * Every permission the one Google row asks, up front (the captain's q8:
+ * Every permission the one Google row asks, up front (the person's q8:
  * "One Google row that signs in once for both, asking every permission up
  * front"): Gmail's, Calendar's for its events, its calendar list and
  * availability, and Drive's, since an installed app cannot add a permission
  * later.
  * The calendar list and availability take the narrowest scope Google
- * accepts for `calendarList.list` and `freeBusy.query` (INF-953), in place
+ * accepts for `calendarList.list` and `freeBusy.query`, in place
  * of `calendar.readonly`; a sign-in that granted `calendar.readonly` keeps
  * working, since Google accepts it for both calls.
  */

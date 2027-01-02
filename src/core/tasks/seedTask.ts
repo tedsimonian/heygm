@@ -11,10 +11,10 @@ import type { TaskService } from "./taskService";
  * cancelled, failed), driven through the one writer so fixtures take the
  * same transitions the app does. Never used by the product.
  *
- * `completed` is a crewmate that finished its work and went idle. Since
+ * `completed` is a helper that finished its work and went idle. Since
  * WI-11 retired the `delivered` status and the `finish` mode, that is not a
  * close: the row stays `active` and idle (its worktree and report intact),
- * resumable until the captain merges, lands, or discards it.
+ * resumable until the person merges, lands, or discards it.
  */
 
 export type LegacyTaskStatus =
@@ -43,7 +43,7 @@ export type TaskSeed = {
   branch?: string;
   sessionFile?: string | null;
   accountId?: string | null;
-  /** The computer that runs work holding its crewmate's conversation; this Mac when absent. */
+  /** The computer that runs work holding its helper's conversation; this Mac when absent. */
   deviceId?: string;
   difficulty?: TaskRecord["difficulty"];
   shape?: WorkShape;
@@ -58,7 +58,7 @@ export type TaskSeed = {
   /** The reasoning its session opened at on that model. */
   reasoning?: Reasoning;
   status: LegacyTaskStatus;
-  /** The last report the crewmate gave, when the state implies one. */
+  /** The last report the helper gave, when the state implies one. */
   outcome?: string;
   createdAt?: number;
 };
@@ -94,7 +94,7 @@ export function seedTask(tasks: TaskService, seed: TaskSeed): TaskRecord {
       branch: seed.branch ?? "",
     },
     accountId: seed.accountId ?? null,
-    assignee: "crewmate",
+    assignee: "helper",
     ...(seed.model ? { model: seed.model } : {}),
     ...(seed.reasoning ? { reasoning: seed.reasoning } : {}),
   });
@@ -107,7 +107,7 @@ export function seedTask(tasks: TaskService, seed: TaskSeed): TaskRecord {
       break;
     case "idle":
     case "completed":
-      // A finished crewmate is idle and resumable, not closed (WI-11).
+      // A finished helper is idle and resumable, not closed (WI-11).
       tasks.turns.setActivity(seed.id, "idle");
       break;
     case "cancelled":

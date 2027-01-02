@@ -1,19 +1,19 @@
 /**
- * The short instructions a small job's crewmate is served (docs/orchestrator-contract.md,
+ * The short instructions a small job's helper is served (docs/orchestrator-contract.md,
  * "A small job's short instructions"). The whole prompt is about 18,000 tokens
  * and most of it is about pull requests, other computers and free-form cards,
  * which a small change on a local branch never meets. Those rules are not
  * dropped: the session writes the whole prompt to a file, and this text says
- * which moments send the crewmate there first.
+ * which moments send the helper there first.
  */
 
 import { RISK_DIMENSIONS, RISK_LEVELS, RISK_WORDS } from "@shared/risk";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { CrewmateProcedureFacts } from "./piResources";
+import type { HelperProcedureFacts } from "./piResources";
 
 export type SmallJobFacts = {
-  /** Its first line, which names who it works for (`crewmateOpening`). */
+  /** Its first line, which names who it works for (`helperOpening`). */
   opening: string;
   /** Where the whole instructions are. */
   rulesFile: string;
@@ -24,12 +24,12 @@ export type SmallJobFacts = {
 };
 
 /**
- * Closed facts alone: the first mate skipped the plan and said why, the work
+ * Closed facts alone: the GM skipped the plan and said why, the work
  * stays on this computer, and nobody asked for a Careful change.
  */
 export function isSmallJob(
   shape: WorkShape | null | undefined,
-  procedure: CrewmateProcedureFacts,
+  procedure: HelperProcedureFacts,
 ): boolean {
   return (
     Boolean(shape?.skipped_plan_because?.trim()) &&
@@ -56,7 +56,7 @@ const RISK_SCALE = RISK_DIMENSIONS.map((dimension) => {
   return `   - ${dimension}, ${ask}: ${RISK_LEVELS.map((level) => `${level} = ${levels[level]}`).join("; ")}.`;
 }).join("\n");
 
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 export function smallJobPrompt(facts: SmallJobFacts): string {
   const { rulesFile, evidenceDir, tempDir, cardBodiesDir } = facts;
   return `${facts.opening}
@@ -95,7 +95,7 @@ The app's whole instructions are in ${rulesFile}. They still hold. Do not read t
  */
 export function isPlainJob(
   task: Pick<TaskRecord, "shape" | "intent"> | null | undefined,
-  procedure: CrewmateProcedureFacts,
+  procedure: HelperProcedureFacts,
 ): boolean {
   return (
     isSmallJob(task?.shape, procedure) &&
@@ -107,7 +107,7 @@ export function isPlainJob(
 
 /** The whole served text of a plain job: where to work, and what needs the person's yes. */
 export function plainJobPrompt(tempDir: string): string {
-  // i18n-exempt: served to a crewmate model, not shown to a person
+  // i18n-exempt: served to a helper model, not shown to a person
   return `You are helping a person with their project, in your working directory. Do the work there yourself, start to finish, and commit it on the branch you are on.
 Keep temporary files in ${tempDir}. Never push, merge, publish, sign in, spend money, or change anything outside these two folders: if the work needs that, say so and stop.
 Your last message is what the person reads. Keep it short, in plain words, in their language, with no headings.`;
@@ -115,7 +115,7 @@ Your last message is what the person reads. Keep it short, in plain words, in th
 
 /** The person's own words about how their game must play (docs/game-path.md, "The first version"). */
 const VISION_PAGE = "game/vision.md";
-// i18n-exempt: served to a crewmate model, not shown to a person
+// i18n-exempt: served to a helper model, not shown to a person
 const VISION_LINE = `What they want from this game is in ${VISION_PAGE}. Keep to it.`;
 
 /** What a plain job is asked: the person's words, the goal where it says more, and their game's vision page by name. */

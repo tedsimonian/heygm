@@ -7,9 +7,9 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 
 /**
  * Writes the careful-change skill's validation-shape.json, the JSON Schema of
- * a crewmate's typed validation record, rendered from the schema the host
+ * a helper's typed validation record, rendered from the schema the host
  * parses it with, which the report tool points at instead of serving it to
- * every crewmate. With `--check`,
+ * every helper. With `--check`,
  * which `pnpm check` runs, it writes nothing and fails when the file differs.
  */
 const FILE = "resources/runbooks/care/skills/careful-change/validation-shape.json";

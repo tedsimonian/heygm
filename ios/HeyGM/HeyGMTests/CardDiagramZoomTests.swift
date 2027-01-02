@@ -24,7 +24,7 @@ import XCTest
         return CardDrawing.prefix + (svg.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")
     }()
 
-    /// The captain's report: "full screen view of diagrams seem to render incorrectly when zoomed out". While a diagram is
+    /// The person's report: "full screen view of diagrams seem to render incorrectly when zoomed out". While a diagram is
     /// zoomed, WebKit keeps a copy of the whole page drawn at the fitted size under the sharp tiles of the current zoom.
     /// The viewer page drew no background of its own, so wherever the sharp tiles were empty that fitted copy, stretched to
     /// the zoom, showed through: every line and word grew a blurred edge after a pinch to the deepest zoom and back out.
@@ -62,7 +62,7 @@ import XCTest
         defer { window.isHidden = true; window.rootViewController = nil }
         let background = UIColor(PhoneTheme.background).resolvedColor(with: window.traitCollection)
         let scroll = viewer.scrollView
-        // The reported route: the deepest pinch first, then out to about the captain's 3.6 times fitted.
+        // The reported route: the deepest pinch first, then out to about the person's 3.6 times fitted.
         try await hold(viewer, at: scroll.minimumZoomScale * CardMediaZoom.deepest)
         let zoom: CGFloat = 3.6
         try await hold(viewer, at: scroll.minimumZoomScale * zoom)

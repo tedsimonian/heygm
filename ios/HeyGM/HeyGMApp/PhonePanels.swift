@@ -2,10 +2,10 @@ import HeyGMKit
 import Observation
 import SwiftUI
 
-/// INF-3830 piece 2, the captain's answers entry=tab and layout=column: the computer's panels on their own tab, drawn
+/// The person's answers entry=tab and layout=column: the computer's panels on their own tab, drawn
 /// one under another in the order its rails hold them (docs/ios.md, "Panels"). The tab shows only while the computer
 /// serves panels to a phone (`panels-on-the-phone`) and has one a rail would draw. A panel whose own code decides whether
-/// it shows (`rail.show`) runs out of sight and counts only once it says it shows (the captain's answer W3 (c)), so the
+/// it shows (`rail.show`) runs out of sight and counts only once it says it shows (the person's answer W3 (c)), so the
 /// tab never opens on an empty column.
 /// Piece 3: the model also holds the panels' cards on Home (`PhonePanelCards`), presses their header buttons, and turns a
 /// panel's pointing into the phone's own ways of opening a task, a card or Settings, or starting a message
@@ -22,7 +22,7 @@ import SwiftUI
     /// sight is drawn afresh once it shows (`PhonePanelStops`).
     var active = false { didSet { if active != oldValue { tellStates() } } }
     var homeVisible = false { didSet { if homeVisible != oldValue { tellStates() } } }
-    /// INF-2820 piece 2: the phone's project focus, which every page hears in its view as a Mac window's panels do. A
+    /// The phone's project focus, which every page hears in its view as a Mac window's panels do. A
     /// panel set to other projects leaves the column under it (`PhonePanelOrder.offForFocus`) and its page runs on out of
     /// sight, as a folded one's does, so All projects brings it back in its place with its fold.
     var focus: String? {
@@ -40,7 +40,7 @@ import SwiftUI
 
     private let session: ReadOnlySession
     private let context: PhoneMessageContext
-    /// The captain's panels and the app's own the computer shows (INF-6295 piece A), as the column and the cards read them.
+    /// The person's panels and the app's own the computer shows, as the column and the cards read them.
     private var all: [PhonePanel] { personal + app }
     private var personal: [PhonePanel] = []
     private var app: [PhonePanel] = []
@@ -89,7 +89,7 @@ import SwiftUI
         guard session.servesPanels else { apply(panels: [], app: [], layout: PhonePanelLayout()); return }
         async let list = try? session.panelAsk(.pluginsPersonalList, [])
         async let preferences = try? session.panelAsk(.shellPreferences, [])
-        // An older computer serves only the captain's panels: none of the app's own.
+        // An older computer serves only the person's panels: none of the app's own.
         async let appList = session.servesAppPanels ? try? session.panelAsk(.pluginsAppPanels, []) : PhoneJSON.null
         let (snapshot, prefs, shownApp) = await (list, preferences, appList)
         let next = snapshot.map(PhonePanelList.decode) ?? personal
@@ -121,13 +121,13 @@ import SwiftUI
 
     private func heardList(_ channel: String, _ payload: PhoneJSON) {
         switch channel {
-        case "inf:plugins:personal":
+        case "gm:plugins:personal":
             let next = PhonePanelList.decode(payload)
             apply(panels: next, app: app.filter { panel in !next.contains { $0.id == panel.id } }, layout: layout)
-            // A panel of the captain's that leaves gives an app panel of its id back: the computer's list says it.
+            // A panel of the person's that leaves gives an app panel of its id back: the computer's list says it.
             if session.servesAppPanels { Task { await readApp() } }
-        case "inf:plugins:app-panels": apply(panels: personal, app: PhoneAppPanelList.decode(payload, besides: personal), layout: layout)
-        case "inf:shell:preferences": apply(panels: personal, app: app, layout: PhonePanelLayout.of(preferences: payload))
+        case "gm:plugins:app-panels": apply(panels: personal, app: PhoneAppPanelList.decode(payload, besides: personal), layout: layout)
+        case "gm:shell:preferences": apply(panels: personal, app: app, layout: PhonePanelLayout.of(preferences: payload))
         default: break
         }
     }
@@ -204,7 +204,7 @@ import SwiftUI
         syncCardPages()
     }
 
-    /// A header button's press, the captain's own tap: its named card at the front of Home, or an ask into the panel.
+    /// A header button's press, the person's own tap: its named card at the front of Home, or an ask into the panel.
     func press(_ button: PhonePanelHeaderButton, of panel: PhonePanel) {
         if let name = button.emits {
             guard let entryID = cards.emitNamed(panel, name: name, data: button.data) else { return }
@@ -240,7 +240,7 @@ import SwiftUI
         }
     }
 
-    /// A page's pointing, from the captain's own tap in it: a task opens as a Tasks row's tap opens it, or straight to its
+    /// A page's pointing, from the person's own tap in it: a task opens as a Tasks row's tap opens it, or straight to its
     /// record; a waiting card comes forward on Home; words start the message on Home, unsent; Settings opens at a section
     /// the phone has. Each names something the phone holds, or does nothing.
     private func point(_ payload: PhoneJSON) -> Bool {
@@ -336,7 +336,7 @@ import SwiftUI
     }
 
     /// A button in a panel's status mark, sent once as the desktop's details send it: Retry lifts a stop, Update panel
-    /// and Ask the first mate tell the first mate, Ask again shows an integration's approval card again.
+    /// and Ask the GM tell the GM, Ask again shows an integration's approval card again.
     func statusPress(_ press: PhonePanelStatusPress, of panel: PhonePanel) {
         let key = press.key(panel.id)
         guard !pressing.contains(key) else { return }
@@ -348,7 +348,7 @@ import SwiftUI
             case .update: _ = try? await session.panelAsk(.pluginsUpdate, [.string(panel.id)])
             // A project panel's newer version asks for more: the computer puts up its add card.
             case .allow: _ = try? await session.panelAsk(.pluginsAllow, [.string(panel.id)])
-            case .askFirstmate: _ = try? await session.panelAsk(.pluginsAskFirstmate, [.string(panel.id)])
+            case .askGm: _ = try? await session.panelAsk(.pluginsAskGm, [.string(panel.id)])
             case .askAgain(let integration, let action):
                 _ = try? await session.panelAsk(.pluginsAskAgain, [.string(panel.id), .string(integration), .string(action)])
             }
@@ -405,7 +405,7 @@ struct PhonePanelsColumn: View {
             .frame(maxWidth: PhoneColumn.inside + 2 * PhoneTheme.space4).frame(maxWidth: .infinity)
         }
         .contentMargins(.top, top.margin, for: .automatic)
-        // The captain's full-screen reading: the column's scroll steps the top bar aside (`PhoneMessageContext.panelsScrolled`).
+        // The person's full-screen reading: the column's scroll steps the top bar aside (`PhoneMessageContext.panelsScrolled`).
         .onScrollGeometryChange(for: [Double].self) { geometry in
             [geometry.fromTop, geometry.travel, geometry.contentInsets.top]
         } action: { _, reading in messageContext?.panelsScrolled(offset: reading[0], travel: reading[1], inset: reading[2]) }
@@ -432,7 +432,7 @@ private struct PhonePanelSection: View {
     let fillHeight: CGFloat
     let fold: () -> Void
     let statusPress: (PhonePanelStatusPress) -> Void
-    /// INF-3830 piece 3: a title-row button's press.
+    /// A title-row button's press.
     let press: (PhonePanelHeaderButton) -> Void
     @Environment(\.colorScheme) private var scheme
 
@@ -492,7 +492,7 @@ private struct PhonePanelSection: View {
                 if !folded {
                     PanelWebView(host: host, theme: scheme == .dark ? "dark" : "light")
                         .id(host.generation)
-                        // The captain: typing in a panel's field on a foldable's pages brings the panel above the fold.
+                        // The person: typing in a panel's field on a foldable's pages brings the panel above the fold.
                         .phonePanelField(host.typing)
                         .frame(height: panel.size == "fill" ? fillHeight : host.contentHeight)
                         .opacity(host.stand != .drawn ? 0 : 1)

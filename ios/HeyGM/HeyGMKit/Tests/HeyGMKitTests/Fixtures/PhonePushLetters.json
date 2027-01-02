@@ -17,7 +17,7 @@
     },
     "sealed": "eaeULFFcq6CRojonB-aVpxyxDdS2xIOYzi2cZU7t3T6rTsG4WO_a48eIYA_uAcce4YlXrt6gZ4kPMcHiBrixW28VKCvIMPg-eF7h5TeQ9rvUnQdYTmllhxYRJyt2GUAR2bxLrqr1Wj7plk6EQeRwZNuLpnGYE8GiC8zqBVTRT_7KJ1VnGGUhX9xPKn3SKjlGWGlO8IIMKrEqEnqtb3iQF7sdINrP7TjMLkdpbpjMdgCgDHf_a20JbUNv2z2Grh7S2gX02O9YJUpww8Yspj3Gju9RuRmhnVjZLA97F8GsYrF362ca0S59OoPAgtU"
   },
-  "source": "Sealed by PhonePush.sealLetter in HeyGMKit, the phone's own sealing (INF-5275): renew and stop under `key`, otherKeyRenew under `otherKey`, with each key's box from PhonePush.letterBox. computerSealed is renew's letter sealed by sealLetter in src/core/phoneLetters.ts, so the phone opens the computer's sealing too.",
+  "source": "Sealed by PhonePush.sealLetter in HeyGMKit, the phone's own sealing (HGM-5275): renew and stop under `key`, otherKeyRenew under `otherKey`, with each key's box from PhonePush.letterBox. computerSealed is renew's letter sealed by sealLetter in src/core/phoneLetters.ts, so the phone opens the computer's sealing too.",
   "stop": {
     "opens": {
       "at": 1795000060456,

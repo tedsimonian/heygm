@@ -69,7 +69,7 @@ export function IntegrationActions({
     <>
       <AskerLine integration={integration} />
       <ul
-        className="fm-integrations-actions"
+        className="gm-integrations-actions"
         aria-label={m.settingsIntegrationsActionsLabel({ name: integration.name })}
         data-integration-actions={integration.id}
       >
@@ -84,7 +84,7 @@ export function IntegrationActions({
         )}
         {integration.events?.map((event) => (
           <li key={`event-${event.name}`} data-integration-event={event.name}>
-            <span className="fm-integrations-action-label">
+            <span className="gm-integrations-action-label">
               {integrationEventLabel(integration, event)}
             </span>
             <Badge tone="outline">{INTEGRATIONS_MCP_WORDS.events}</Badge>
@@ -137,11 +137,11 @@ const IntegrationActionLine = memo(function IntegrationActionLine({
   return (
     <>
       <li data-integration-action={action.name}>
-        <span className="fm-integrations-action-label">
+        <span className="gm-integrations-action-label">
           {action.label}
           {action.destructive && (
             <span
-              className="fm-integrations-action-destructive"
+              className="gm-integrations-action-destructive"
               data-integration-action-destructive={action.name}
             >
               <Badge tone="danger">{m.settingsIntegrationsDestructive()}</Badge>
@@ -149,7 +149,7 @@ const IntegrationActionLine = memo(function IntegrationActionLine({
           )}
           {action.paid && (
             <span
-              className="fm-integrations-action-paid"
+              className="gm-integrations-action-paid"
               data-integration-action-paid={action.name}
             >
               <Badge tone="warn">{m.settingsIntegrationsPaid()}</Badge>
@@ -157,7 +157,7 @@ const IntegrationActionLine = memo(function IntegrationActionLine({
           )}
           {action.blocked && (
             <span
-              className="fm-integrations-action-blocked"
+              className="gm-integrations-action-blocked"
               data-integration-action-blocked={action.name}
             >
               {m.integrationsMcpBlocked()}

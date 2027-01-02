@@ -26,7 +26,7 @@ Escape and Not now close it and change nothing: no switch moves, no pick is made
 Closing gives focus back to what opened it: the switch, the menu's button, or the picked model's row.
 
 **On a card.**
-A consent the app raises as a card, adding a runbook or a panel someone else made, takes the same rows inside the card's body (`dl.inf-grants`), not the dialog.
+A consent the app raises as a card, adding a runbook or a panel someone else made, takes the same rows inside the card's body (`dl.gm-grants`), not the dialog.
 The card's title says the act ("Add Studio workflows?", "Add the PR checks panel by Acme?"); its body never repeats it.
 A runbook's description leads, then the rows: From (the author, then the whole source in mono on its own line at `--text-sm` / `--fg-3`, a folder's own name lit in `--fg-1`), Reaches, Turns off (only when it replaces a built-in) and Shows a panel or Shows panels, one value for each panel: its name, then one `--text-sm` line for each thing it may do.
 A panel's own card has From, Reads, Uses, Moves and Changes, the settings it may change, one value each.

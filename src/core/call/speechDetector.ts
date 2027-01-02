@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { VOICE_INPUT_RATE } from "./voiceSession";
 
 /**
- * Whether the person is speaking, on the first mate's computer
+ * Whether the person is speaking, on the GM's computer
  * (docs/live-voice.md, "A quiet call"): Silero's speech detector on the ONNX
  * Runtime the app already ships for dictation, read piece by piece from what
  * the window sends. A quiet call's session closes and reopens on what it says,

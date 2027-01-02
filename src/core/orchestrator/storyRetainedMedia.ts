@@ -12,7 +12,7 @@ export const hash = (text: string | Uint8Array) => createHash("sha256").update(t
  * What to do when the app's stored copy of a story picture is gone and no
  * identical copy is left to keep again: the view and side it showed, and
  * preparing again from the picture's original file, whose bytes still pass
- * the kept Before comparison (INF-3672).
+ * the kept Before comparison.
  */
 function missingMediaWords(story: ChangePresentation, asset: PresentationAsset): string {
   for (const view of story.views)
@@ -41,7 +41,7 @@ export async function readAsset(
   const dir = mediaDir(story.taskId);
   if (!asset.id.startsWith(`${story.taskId}-`))
     throw new Error("The retained media belongs to another task.");
-  // A lost copy comes back from an identical one, or the refusal says what to do (INF-3672).
+  // A lost copy comes back from an identical one, or the refusal says what to do.
   if (
     !restoreKeptCopy(dir, asset.file, {
       taskId: story.taskId,

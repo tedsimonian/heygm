@@ -5,7 +5,7 @@ import type { SavedResetReach } from "./savedReset";
 import { SavedResets, type SavedResetVault, setOwnUseSavedResets } from "./savedResets";
 
 /**
- * The home's saved-reset use (INF-5478's accepted plan, piece 1;
+ * The home's saved-reset use (an accepted plan, piece 1;
  * docs/codex-client.md): after a use it says the outcome in the feed and
  * reads the allowance again, so the spent account serves at once.
  */
@@ -61,7 +61,7 @@ describe("the home's saved-reset use", () => {
   });
 });
 
-// INF-5478's plan, piece 2: turning on Use saved resets on their own checks
+// A plan, piece 2: turning on Use saved resets on their own checks
 // Codex's sign-in first and uses nothing.
 describe("turning on Use saved resets on their own", () => {
   function vaultOf(codexSignedIn: boolean) {

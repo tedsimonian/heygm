@@ -1,13 +1,13 @@
-import type { PanelForgeChange, PanelForgeChanges, PanelProps } from "@firstmate/contracts";
-import { Empty, Row } from "@firstmate/ui";
+import type { PanelForgeChange, PanelForgeChanges, PanelProps } from "@heygm/contracts";
+import { Empty, Row } from "@heygm/ui";
 import { useEffect, useState } from "react";
 
 /**
- * The `github-prs` skill's fixture: the captain's open proposed changes
+ * The `github-prs` skill's fixture: the person's open proposed changes
  * through the app's own `forge.changes` read, one row each, the checks as
  * the row's one status dot, the host's own name for it (`#186`, `!4`) in
  * mono at the end. The app reads
- * them with the captain's own sign-in; the panel never reaches the network
+ * them with the person's own sign-in; the panel never reaches the network
  * and never holds a sign-in. No heading of its own - the host's title
  * already says what this is.
  */

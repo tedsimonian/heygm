@@ -5,19 +5,19 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-8811, the captain: "the ios app i’m running right now jitters slightly almost every couple of seconds. this is
+/// The person: "the ios app i’m running right now jitters slightly almost every couple of seconds. this is
 /// most obvious when scrolling a card body up and down, but also noticeable when panning center animation left and right
-/// too." Each task board the computer pushed while its crew worked drew Home again from its root, because Home's
+/// too." Each task board the computer pushed while its studio worked drew Home again from its root, because Home's
 /// readings of the session read the whole board. A board update that changes nothing Home shows changes none of them
-/// (`docs/ios.md`, "Smooth while the crew works"). Runs against the disposable real-core home, as `PhoneReopenTests` does.
+/// (`docs/ios.md`, "Smooth while the studio works"). Runs against the disposable real-core home, as `PhoneReopenTests` does.
 ///
-/// INF-16763, the captain: "my ios app is quite jittery - it feels like something is frequently competing on UI thread
+/// The person: "my ios app is quite jittery - it feels like something is frequently competing on UI thread
 /// causing short freezes all the time." The widget's watch, always on screen, read the board too, and worked out the
 /// widget's record over every task at each push on the main thread; a board update the widget does not show now changes
 /// nothing the watch reads either. Each push also wrote the session's changes still on their way, which Home's root
 /// reads, so all of Home drew again at every push; a push that settles none of them leaves them unwritten.
 ///
-/// INF-17652's approved plan, from the captain's "when something new arrives in the background": every arrival drew the
+/// An approved plan, from the person's "when something new arrives in the background": every arrival drew the
 /// shown card again, 4 or 5 times for a new one; what arrives now draws it only when it changes it.
 @MainActor final class PhoneHomeStillTests: XCTestCase {
     private func home(_ command: String, body: String? = nil) async throws -> [String: Any] {
@@ -183,7 +183,7 @@ import XCTest
         let session = try await joined()
         defer { session.stop() }
 
-        // A crewmate's card about its own task, so Home's card reads that task's row of the board.
+        // A helper's card about its own task, so Home's card reads that task's row of the board.
         let fixture = try await home("answer-note-fixture")
         let task = try XCTUnwrap(fixture["taskId"] as? String)
         var failure: Error?
@@ -207,7 +207,7 @@ import XCTest
     }
 
     private func boardUpdates(_ session: ReadOnlySession, task: String) async throws {
-        try await until("the crewmate's card on Home with its task") {
+        try await until("the helper's card on Home with its task") {
             session.stack.contains { $0.value["taskId"].text == task } && session.cardTask(task)?.key.isEmpty == false
         }
         // One board update the phone took after the card's own pushes, which arrive in order before it.

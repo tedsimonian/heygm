@@ -5,7 +5,7 @@ import {
   type AppToolTable,
   appCommandForTool,
   appToolCommandSpec,
-  CREW_COMMAND_TABLE,
+  STUDIO_COMMAND_TABLE,
 } from "./appToolRegistry";
 
 /** What a task's grant holds for its bridged app-tool commands (docs/axi-commands.md). */
@@ -18,7 +18,7 @@ export type AppToolGrant = {
  * One bridged app-tool operation, dispatched to the session's bound
  * `BoundTool.run` so every refusal stays with its owner. The task channel
  * answers every bridged command with it, and the evaluations' shell stand-in
- * (scripts/evals/commandShell.ts) and the first mate's command tool
+ * (scripts/evals/commandShell.ts) and the GM's command tool
  * (seatCommands.ts) answer through it too, so all run the same checks.
  */
 export async function answerAppToolOp(
@@ -26,12 +26,12 @@ export async function answerAppToolOp(
   commandName: string,
   op: string,
   input: unknown,
-  table: AppToolTable = CREW_COMMAND_TABLE,
+  table: AppToolTable = STUDIO_COMMAND_TABLE,
 ): Promise<AppToolAnswer> {
   const def = appToolCommandSpec(commandName, table);
   const bound = grant.appTools;
   if (!def || !bound || bound.length === 0) {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     return { text: `This task has no ${commandName} command.`, refused: "refused" };
   }
   if (op === "app.home") {
@@ -47,14 +47,14 @@ export async function answerAppToolOp(
     };
   }
   if (op !== "app.call") {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     return { text: "That is not an app-tool operation.", refused: "invalid" };
   }
   const { tool: toolName, params } = (input ?? {}) as AppToolOpInput["app.call"];
   const owner = typeof toolName === "string" ? appCommandForTool(toolName, table) : undefined;
   if (!owner || owner.command !== commandName) {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       text: `${toolName || "That tool"} does not belong to ${commandName}.`,
       refused: "invalid",
     };
@@ -62,7 +62,7 @@ export async function answerAppToolOp(
   const target = bound.find((t) => t.name === toolName);
   if (!target) {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       text: `This task does not have the ${toolName} tool.`,
       refused: "refused",
     };

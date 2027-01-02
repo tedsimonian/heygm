@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { createSdkMcpServer, type Options, query, tool } from "@anthropic-ai/claude-agent-sdk";
 
 /**
- * One fold summary written by the installed Claude client, the way the first
- * mate's own conversation folds: the client resumes a conversation from its
+ * One fold summary written by the installed Claude client, the way the 
+ * GM's own conversation folds: the client resumes a conversation from its
  * transcript and summarizes it with its own summary prompt, under the system
  * prompt it is handed. Only `/compact` is sent, or one short message under a
  * window the conversation already fills (`automatic`); the client builds the summary
@@ -136,7 +136,7 @@ export async function summarizeOnClient(input: ClientSummaryInput): Promise<Clie
         strictMcpConfig: true,
         mcpServers: toolStandIns(input.lines),
         tools: [],
-        // The first mate's operational turns, which most folds fall in, run at low effort.
+        // The GM's operational turns, which most folds fall in, run at low effort.
         effort: "low",
         settings: input.automatic
           ? { autoCompactEnabled: true, autoCompactWindow: fullWindow(input.lines) }

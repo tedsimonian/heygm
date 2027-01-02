@@ -15,11 +15,11 @@ import {
 } from "../../../tests/helpers/scriptedClaudeContract";
 import {
   CONTRACT_TOOL,
-  CREWMATE_TASK,
   describeSessionContract,
+  HELPER_TASK,
   startContractApi,
 } from "../../../tests/helpers/sessionContract";
-import { runningCalls } from "../../renderer/src/cards/crewmateState";
+import { runningCalls } from "../../renderer/src/cards/helperState";
 import { PROTOCOL_VERSION } from "../../shared/ipc";
 import {
   placedTaskFolders,
@@ -28,12 +28,12 @@ import {
   workOrders,
 } from "../../shared/work";
 import { changesWithout } from "../connection/contractChanges";
-import { createCrewmateTranscriptResolver } from "../observe/transcriptSource";
-import { crewmateSessionSpec } from "../orchestrator/crewSession";
-import { crewmateSessionsDir } from "../paths";
+import { createHelperTranscriptResolver } from "../observe/transcriptSource";
+import { helperSessionSpec } from "../orchestrator/studioSession";
+import { helperSessionsDir } from "../paths";
 import type { SessionEvent } from "../session/session";
 import { boundTool } from "../session/tools";
-import { CrewTranscripts } from "../tasks/crewTranscript";
+import { StudioTranscripts } from "../tasks/studioTranscript";
 import { RecordCopy } from "./recordCopy";
 
 /**
@@ -74,16 +74,16 @@ function homeCopies() {
 }
 
 /**
- * The session contract for a crewmate's conversation held on a computer that
+ * The session contract for a helper's conversation held on a computer that
  * runs work (`placedContractWorld`): Claude's factory on the scripted client,
  * held by the computer's `SessionHost` and driven from the home's
  * `PlacedSessions` over the real connection. A placed conversation is only
- * ever a crewmate's, so the crewmate's cases are the ones it passes.
+ * ever a helper's, so the helper's cases are the ones it passes.
  */
 
 /**
  * Every folder listing, file-size read and file read made through node:fs
- * or node:fs/promises, told to a case that listens (INF-3705, INF-3719);
+ * or node:fs/promises, told to a case that listens;
  * every other case reads straight through. A read of an open file is told
  * by the path it was opened at, with the bytes it took.
  *
@@ -191,16 +191,16 @@ afterEach(async () => {
   await scriptedClaudeCleanup();
 });
 
-// INF-40 / review F1: a Claude prompt has many tool steps but only one turn_end.
-it("shows a placed Claude tool result in the Crewmate tab before its prompt ends", async () => {
+// An earlier task / review F1: a Claude prompt has many tool steps but only one turn_end.
+it("shows a placed Claude tool result in the Helper tab before its prompt ends", async () => {
   const inner = await scriptedClaudeWorld();
   const world = await placedContractWorld(inner);
   const { tasks, paths } = world.placement;
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
       {
-        taskId: CREWMATE_TASK,
+        taskId: HELPER_TASK,
         machineId: world.machine,
         cwd: world.homeDir,
         model: world.model,
@@ -220,7 +220,7 @@ it("shows a placed Claude tool result in the Crewmate tab before its prompt ends
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => events.push(event.type));
   inner.answer({ tool: CONTRACT_TOOL, answer: "Not reached while held." });
@@ -229,23 +229,23 @@ it("shows a placed Claude tool result in the Crewmate tab before its prompt ends
     await expect.poll(() => inner.served().length).toBe(2);
     // The client serves its next request in the computer's own process, and
     // tool_end reaches the home over the connection after that, so wait for
-    // the home to hear it (INF-435).
+    // the home to hear it.
     await expect.poll(() => events).toContain("tool_end");
     expect(events).not.toContain("turn_end");
-    const recordDirOf = (id: string) => crewmateSessionsDir(paths, id);
-    const resolver = createCrewmateTranscriptResolver({
+    const recordDirOf = (id: string) => helperSessionsDir(paths, id);
+    const resolver = createHelperTranscriptResolver({
       recordDirOf,
       backendOf: () => undefined,
       configDirOf: () => undefined,
     });
-    const reader = new CrewTranscripts({
+    const reader = new StudioTranscripts({
       recordDirOf,
       currentSession: (task) => resolver(task).path,
     });
     const read = () => {
-      const task = tasks.get(CREWMATE_TASK);
+      const task = tasks.get(HELPER_TASK);
       if (!task) throw new Error("The placed Claude task is missing.");
-      return reader.of(task, tasks.timeline(CREWMATE_TASK), false);
+      return reader.of(task, tasks.timeline(HELPER_TASK), false);
     };
     await expect
       .poll(() => read().lines.some((line) => line.kind === "tool" && line.result !== null), {
@@ -262,7 +262,7 @@ it("shows a placed Claude tool result in the Crewmate tab before its prompt ends
   }
 });
 
-// INF-40 / review G1: a long check must appear while its tool is still running.
+// An earlier task / review G1: a long check must appear while its tool is still running.
 it("shows a placed Claude call as running before its tool_end", async () => {
   let startTool!: () => void;
   const beforeTool = new Promise<void>((resolve) => {
@@ -276,10 +276,10 @@ it("shows a placed Claude call as running before its tool_end", async () => {
   const world = await placedContractWorld(inner);
   const { tasks, paths } = world.placement;
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
       {
-        taskId: CREWMATE_TASK,
+        taskId: HELPER_TASK,
         machineId: world.machine,
         cwd: world.homeDir,
         model: world.model,
@@ -299,23 +299,23 @@ it("shows a placed Claude call as running before its tool_end", async () => {
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => events.push(event.type));
-  const recordDirOf = (id: string) => crewmateSessionsDir(paths, id);
-  const resolver = createCrewmateTranscriptResolver({
+  const recordDirOf = (id: string) => helperSessionsDir(paths, id);
+  const resolver = createHelperTranscriptResolver({
     recordDirOf,
     backendOf: () => undefined,
     configDirOf: () => undefined,
   });
-  const reader = new CrewTranscripts({
+  const reader = new StudioTranscripts({
     recordDirOf,
     currentSession: (task) => resolver(task).path,
   });
   const read = () => {
-    const task = tasks.get(CREWMATE_TASK);
+    const task = tasks.get(HELPER_TASK);
     if (!task) throw new Error("The placed Claude task is missing.");
-    return reader.of(task, tasks.timeline(CREWMATE_TASK), false);
+    return reader.of(task, tasks.timeline(HELPER_TASK), false);
   };
   inner.answer({ tool: CONTRACT_TOOL, answer: "The check finished." });
   const asking = session.prompt("Run the long footer check on Mac mini.");
@@ -344,7 +344,7 @@ it("shows a placed Claude call as running before its tool_end", async () => {
   }
 });
 
-// INF-40 / review H1 and INF-341 F1/G1: owner endings stop repeats but preserve the final tail.
+// An earlier task / review H1 and an earlier task F1/G1: owner endings stop repeats but preserve the final tail.
 it.each([
   "tool-end",
   "turn-end",
@@ -392,20 +392,20 @@ it.each([
   const copiedAt: number[] = [];
   let copying = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "gm:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") copiedAt.push(now);
+      if (channel === "gm:session:copy") copiedAt.push(now);
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "gm:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
       {
-        taskId: CREWMATE_TASK,
+        taskId: HELPER_TASK,
         machineId: world.machine,
         cwd: world.homeDir,
         model: world.model,
@@ -426,25 +426,25 @@ it.each([
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => {
     events.push(event.type);
   });
-  const recordDirOf = (id: string) => crewmateSessionsDir(paths, id);
-  const resolver = createCrewmateTranscriptResolver({
+  const recordDirOf = (id: string) => helperSessionsDir(paths, id);
+  const resolver = createHelperTranscriptResolver({
     recordDirOf,
     backendOf: () => undefined,
     configDirOf: () => undefined,
   });
-  const reader = new CrewTranscripts({
+  const reader = new StudioTranscripts({
     recordDirOf,
     currentSession: (task) => resolver(task).path,
   });
   const read = () => {
-    const task = tasks.get(CREWMATE_TASK);
+    const task = tasks.get(HELPER_TASK);
     if (!task) throw new Error("The placed Claude task is missing.");
-    return reader.of(task, tasks.timeline(CREWMATE_TASK), false);
+    return reader.of(task, tasks.timeline(HELPER_TASK), false);
   };
   const continuation =
     ending === "continuation-end" ||
@@ -506,7 +506,7 @@ it.each([
       // The last call ended and the next request hangs, so no event follows:
       // once a copy brings the result home, the loop runs out with no copy on
       // its way and none armed. Read the loop before firing: right after firing
-      // an armed copy the schedule is empty whether or not the loop stops (INF-454).
+      // an armed copy the schedule is empty whether or not the loop stops.
       await expect
         .poll(() => {
           const loop = { copying, armed: scheduled.size };
@@ -543,7 +543,7 @@ it.each([
       // G1: the last coalesced copy survives the ending, then no repeat is armed.
       // The ending can arrive while a copy asked before it is still on its way,
       // and that copy may lack the tail, so the home arms the final copy once it
-      // answers: wait for that copy to be armed before firing it (INF-445).
+      // answers: wait for that copy to be armed before firing it.
       await expect.poll(() => scheduled.size).toBe(1);
       const copiesBeforeTail = copiedAt.length;
       fireNext();
@@ -570,8 +570,8 @@ it.each([
   }
 });
 
-// INF-3612: the real client wrote a call's result after its tool_end and its
-// next request, so the copy loop stopped first and the Crewmate tab showed the
+// The real client wrote a call's result after its tool_end and its
+// next request, so the copy loop stopped first and the Helper tab showed the
 // finished call as running until another event came (placedClaudeCost's wait).
 it("keeps copying after a placed Claude call ends until its late result reaches the home", async () => {
   let now = 0;
@@ -602,20 +602,20 @@ it("keeps copying after a placed Claude call ends until its late result reaches 
   const copiedAt: number[] = [];
   let copying = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "gm:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") copiedAt.push(now);
+      if (channel === "gm:session:copy") copiedAt.push(now);
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "gm:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
       {
-        taskId: CREWMATE_TASK,
+        taskId: HELPER_TASK,
         machineId: world.machine,
         cwd: world.homeDir,
         model: world.model,
@@ -635,25 +635,25 @@ it("keeps copying after a placed Claude call ends until its late result reaches 
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => {
     events.push(event.type);
   });
-  const recordDirOf = (id: string) => crewmateSessionsDir(paths, id);
-  const resolver = createCrewmateTranscriptResolver({
+  const recordDirOf = (id: string) => helperSessionsDir(paths, id);
+  const resolver = createHelperTranscriptResolver({
     recordDirOf,
     backendOf: () => undefined,
     configDirOf: () => undefined,
   });
-  const reader = new CrewTranscripts({
+  const reader = new StudioTranscripts({
     recordDirOf,
     currentSession: (task) => resolver(task).path,
   });
   const read = () => {
-    const task = tasks.get(CREWMATE_TASK);
+    const task = tasks.get(HELPER_TASK);
     if (!task) throw new Error("The placed Claude task is missing.");
-    return reader.of(task, tasks.timeline(CREWMATE_TASK), false);
+    return reader.of(task, tasks.timeline(HELPER_TASK), false);
   };
   const resultHome = () =>
     read().lines.some((line) => line.kind === "tool" && line.result !== null);
@@ -681,7 +681,7 @@ it("keeps copying after a placed Claude call ends until its late result reaches 
     expect(events).not.toContain("turn_end");
     writeResult();
     // Once a copy brings the result home, the loop runs out with no copy on
-    // its way and none armed. Read the loop before firing (INF-454).
+    // its way and none armed. Read the loop before firing.
     await expect
       .poll(() => {
         const loop = { copying, armed: scheduled.size };
@@ -700,7 +700,7 @@ it("keeps copying after a placed Claude call ends until its late result reaches 
   }
 });
 
-// INF-3705: Claude crewmates running long turns on another computer froze
+// Claude helpers running long turns on another computer froze
 // the home's main thread: after every copy of the record, the check for a
 // call still missing its result listed the record's folder and read the size
 // of every file in it, staged skill copies included, once for each call the
@@ -747,7 +747,7 @@ it("reads a placed Claude record's own files once per check however many calls i
     join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
-  const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
+  const recordDir = helperSessionsDir(paths, HELPER_TASK);
   const stagedDir = join(recordDir, "staged");
   // What the check after a copy reads: whatever was read since the copy's last answer.
   let sinceAnswer = { listings: 0, stagedReads: 0 };
@@ -759,23 +759,23 @@ it("reads a placed Claude record's own files once per check however many calls i
   let copying = 0;
   let copies = 0;
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel === "inf:session:copy") copying += 1;
+    if (channel === "gm:session:copy") copying += 1;
     try {
       const answer = await ask(device, channel, args);
-      if (channel === "inf:session:copy") {
+      if (channel === "gm:session:copy") {
         copies += 1;
         sinceAnswer = { listings: 0, stagedReads: 0 };
       }
       return answer;
     } finally {
-      if (channel === "inf:session:copy") copying -= 1;
+      if (channel === "gm:session:copy") copying -= 1;
     }
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
       {
-        taskId: CREWMATE_TASK,
+        taskId: HELPER_TASK,
         machineId: world.machine,
         cwd: world.homeDir,
         model: world.model,
@@ -792,7 +792,7 @@ it("reads a placed Claude record's own files once per check however many calls i
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => {
     events.push(event.type);
@@ -878,10 +878,10 @@ async function homeReadsOverOneStep(calls: number) {
     join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
-  const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
-  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
+  const recordDir = helperSessionsDir(paths, HELPER_TASK);
+  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), HELPER_TASK).sessions;
   // The computer runs in this process too, and its reads are its own work:
-  // its folders, its client's, and on a Linux runner its crew memory watch's
+  // its folders, its client's, and on a Linux runner its studio memory watch's
   // cgroup files, read on a real-time timer that a step can land on.
   const inHome = (path: string) =>
     path === paths.userData || path.startsWith(`${paths.userData}${sep}`);
@@ -906,15 +906,15 @@ async function homeReadsOverOneStep(calls: number) {
   const home = homeCopies();
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
     const answer = await ask(device, channel, args);
-    if (channel === "inf:session:copy")
-      for (const file of (answer as WorkOrderResponse<"inf:session:copy">).files)
+    if (channel === "gm:session:copy")
+      for (const file of (answer as WorkOrderResponse<"gm:session:copy">).files)
         if (reads) bytesCopied += Buffer.byteLength(file.data, "base64");
     return answer;
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
-      { taskId: CREWMATE_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
+      { taskId: HELPER_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
       world.binding,
     ),
     tools: [
@@ -927,7 +927,7 @@ async function homeReadsOverOneStep(calls: number) {
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   sessionId = session.sessionId;
   const events: string[] = [];
   session.subscribe((event) => {
@@ -986,9 +986,9 @@ async function homeReadsOverOneStep(calls: number) {
   }
 }
 
-// INF-3719: a step of a placed crewmate's turn must cost the home the same
+// A step of a placed helper's turn must cost the home the same
 // disk work early in a turn as late in it, whichever function does the reading;
-// INF-3705's freeze was a check that read once more for every call the turn
+// an earlier task's freeze was a check that read once more for every call the turn
 // had ended.
 it("reads the same from disk for a step of a placed Claude turn however many calls it ended", async () => {
   const early = await homeReadsOverOneStep(25);
@@ -1004,7 +1004,7 @@ it("reads the same from disk for a step of a placed Claude turn however many cal
   }
 });
 
-// INF-4224: the home walked every staged skill file of a record before each
+// The home walked every staged skill file of a record before each
 // copy of it, 97% of what a walk read, and dozens of walks in one turn of the
 // event loop stalled the app; a step's copy lists the staged folder once.
 it("reads none of the record's staged skills for a step of a placed Claude turn", async () => {
@@ -1040,7 +1040,7 @@ function plainNamesOf(dir: string, under = ""): string[] {
   return found.sort();
 }
 
-// INF-4240: the home's copy of a task's record kept the staged skills of
+// The home's copy of a task's record kept the staged skills of
 // every earlier session after that computer had removed them, until it held
 // 1,030 files. Each copy named them all, past what one copy may name, so the
 // computer refused every copy and the home's transcript stopped short of its own.
@@ -1079,14 +1079,14 @@ it("keeps a placed record's copy home up to date however many files the home's c
     join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
-  const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
+  const recordDir = helperSessionsDir(paths, HELPER_TASK);
   const stagedDir = join(recordDir, "staged");
-  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
+  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), HELPER_TASK).sessions;
   const ask = devices.ask.bind(devices);
   let copying = 0;
   const copies: ("answered" | "refused")[] = [];
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel !== "inf:session:copy") return ask(device, channel, args);
+    if (channel !== "gm:session:copy") return ask(device, channel, args);
     copying += 1;
     try {
       const answer = await ask(device, channel, args);
@@ -1100,9 +1100,9 @@ it("keeps a placed record's copy home up to date however many files the home's c
     }
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
-      { taskId: CREWMATE_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
+      { taskId: HELPER_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
       world.binding,
     ),
     tools: [
@@ -1115,7 +1115,7 @@ it("keeps a placed record's copy home up to date however many files the home's c
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => {
     events.push(event.type);
@@ -1208,8 +1208,8 @@ it("brings a placed record home without the skills its session staged there", as
     join(world.homeDir, ".claude", "skills", "heygm-design"),
     { recursive: true },
   );
-  const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
-  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
+  const recordDir = helperSessionsDir(paths, HELPER_TASK);
+  const theirs = placedTaskFolders(join(world.computerDir, "tasks"), HELPER_TASK).sessions;
   // What an earlier version's copies left here: a session's staged skills and the shared folder before those.
   const leftSession = join(recordDir, "staged", randomUUID(), "project-skills", "heygm-design");
   cpSync(join(process.cwd(), ".claude", "skills", "heygm-design"), leftSession, {
@@ -1224,15 +1224,15 @@ it("brings a placed record home without the skills its session staged there", as
   const home = homeCopies();
   const copied: string[] = [];
   const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-    if (channel !== "inf:session:copy") return ask(device, channel, args);
-    const answer = (await ask(device, channel, args)) as WorkOrderResponse<"inf:session:copy">;
+    if (channel !== "gm:session:copy") return ask(device, channel, args);
+    const answer = (await ask(device, channel, args)) as WorkOrderResponse<"gm:session:copy">;
     copied.push(...answer.files.map((file) => file.name));
     return answer;
   });
   const session = await world.factory.open({
-    ...crewmateSessionSpec(
+    ...helperSessionSpec(
       paths,
-      { taskId: CREWMATE_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
+      { taskId: HELPER_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
       world.binding,
     ),
     tools: [
@@ -1245,7 +1245,7 @@ it("brings a placed record home without the skills its session staged there", as
       }),
     ],
   });
-  tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+  tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
   const events: string[] = [];
   session.subscribe((event) => {
     events.push(event.type);
@@ -1283,7 +1283,7 @@ it("brings a placed record home without the skills its session staged there", as
   }
 });
 
-// INF-4240: a copy that computer refused was asked again every second while
+// A copy that computer refused was asked again every second while
 // a call's result was still missing here: 858 refusals in one six-hour run.
 it.skipIf(process.getuid?.() === 0)(
   "asks a refused copy of a placed record again at the turn's end, not every second",
@@ -1322,12 +1322,12 @@ it.skipIf(process.getuid?.() === 0)(
       join(world.homeDir, ".claude", "skills", "heygm-design"),
       { recursive: true },
     );
-    const theirs = placedTaskFolders(join(world.computerDir, "tasks"), CREWMATE_TASK).sessions;
+    const theirs = placedTaskFolders(join(world.computerDir, "tasks"), HELPER_TASK).sessions;
     const ask = devices.ask.bind(devices);
     let copying = 0;
     const copies: ("answered" | "refused")[] = [];
     const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-      if (channel !== "inf:session:copy") return ask(device, channel, args);
+      if (channel !== "gm:session:copy") return ask(device, channel, args);
       copying += 1;
       try {
         const answer = await ask(device, channel, args);
@@ -1341,9 +1341,9 @@ it.skipIf(process.getuid?.() === 0)(
       }
     });
     const session = await world.factory.open({
-      ...crewmateSessionSpec(
+      ...helperSessionSpec(
         paths,
-        { taskId: CREWMATE_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
+        { taskId: HELPER_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
         world.binding,
       ),
       tools: [
@@ -1359,26 +1359,26 @@ it.skipIf(process.getuid?.() === 0)(
         }),
       ],
     });
-    tasks.turns.setSessionFile(CREWMATE_TASK, session.sessionId);
+    tasks.turns.setSessionFile(HELPER_TASK, session.sessionId);
     const events: string[] = [];
     session.subscribe((event) => {
       events.push(event.type);
     });
-    const recordDirOf = (id: string) => crewmateSessionsDir(paths, id);
-    const resolver = createCrewmateTranscriptResolver({
+    const recordDirOf = (id: string) => helperSessionsDir(paths, id);
+    const resolver = createHelperTranscriptResolver({
       recordDirOf,
       backendOf: () => undefined,
       configDirOf: () => undefined,
     });
-    const reader = new CrewTranscripts({
+    const reader = new StudioTranscripts({
       recordDirOf,
       currentSession: (task) => resolver(task).path,
     });
     const calls = () => {
-      const task = tasks.get(CREWMATE_TASK);
+      const task = tasks.get(HELPER_TASK);
       if (!task) throw new Error("The placed Claude task is missing.");
       return reader
-        .of(task, tasks.timeline(CREWMATE_TASK), false)
+        .of(task, tasks.timeline(HELPER_TASK), false)
         .lines.filter((line) => line.kind === "tool");
     };
     inner.answer({ tool: CONTRACT_TOOL, answer: "Not reached while held." });
@@ -1436,7 +1436,7 @@ it.skipIf(process.getuid?.() === 0)(
   },
 );
 
-// INF-341 F2: only refresh-capable Claude needs eventless open-call polling.
+// An earlier task F2: only refresh-capable Claude needs eventless open-call polling.
 it.each([
   { backend: "claude", protocolVersion: "8.14.0" },
   { backend: "pi", protocolVersion: PROTOCOL_VERSION },
@@ -1470,19 +1470,19 @@ it.each([
     let copies = 0;
     let copying = 0;
     const sent = vi.spyOn(devices, "ask").mockImplementation(async (device, channel, args) => {
-      if (channel === "inf:session:copy") copying += 1;
+      if (channel === "gm:session:copy") copying += 1;
       try {
         const answer = await ask(device, channel, args);
-        if (channel === "inf:session:copy") copies += 1;
+        if (channel === "gm:session:copy") copies += 1;
         return answer;
       } finally {
-        if (channel === "inf:session:copy") copying -= 1;
+        if (channel === "gm:session:copy") copying -= 1;
       }
     });
     const session = await world.factory.open({
-      ...crewmateSessionSpec(
+      ...helperSessionSpec(
         paths,
-        { taskId: CREWMATE_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
+        { taskId: HELPER_TASK, machineId: world.machine, cwd: world.homeDir, model: world.model },
         world.binding,
       ),
       tools: [
@@ -1533,14 +1533,14 @@ it.each([
   },
 );
 
-// INF-40 / review F1: an older helper must receive the copy request it knows.
+// An earlier task / review F1: an older helper must receive the copy request it knows.
 it.each([
   { protocolVersion: "8.14.0", refresh: false },
   { protocolVersion: PROTOCOL_VERSION, refresh: true },
 ])(
   "gates record refresh for a computer speaking $protocolVersion",
   async ({ protocolVersion, refresh }) => {
-    // INF-416 L: the historical minor boundary needs a same-major home;
+    // An earlier task L: the historical minor boundary needs a same-major home;
     // a protocol 9 home correctly gives an 8.x worker no work.
     const world = await placedContractWorld(await scriptedClaudeWorld(), {
       protocolVersion,
@@ -1549,10 +1549,10 @@ it.each([
     const { devices, deviceId, paths } = world.placement;
     const sent = vi.spyOn(devices, "ask");
     const session = await world.factory.open(
-      crewmateSessionSpec(
+      helperSessionSpec(
         paths,
         {
-          taskId: CREWMATE_TASK,
+          taskId: HELPER_TASK,
           machineId: deviceId,
           cwd: world.homeDir,
           model: world.model,
@@ -1562,10 +1562,10 @@ it.each([
     );
     try {
       await session.prompt("Read the footer.");
-      const requests = sent.mock.calls.filter((call) => call[1] === "inf:session:copy");
+      const requests = sent.mock.calls.filter((call) => call[1] === "gm:session:copy");
       expect(requests.length).toBeGreaterThan(0);
       for (const call of requests) {
-        const [request] = workOrders["inf:session:copy"].request.parse(call[2]);
+        const [request] = workOrders["gm:session:copy"].request.parse(call[2]);
         if (refresh) expect(request.refresh).toBe(true);
         else expect(request).not.toHaveProperty("refresh");
       }
@@ -1577,18 +1577,18 @@ it.each([
   },
 );
 
-// INF-2599 (the captain: "Send a crewmate its directions once, and again only
-// when they change"): the crew sends a crewmate its directions again after a
-// fold, so a fold where its conversation is held reaches the crew's session
+// An earlier task (the person: "Send a helper its directions once, and again only
+// when they change"): the studio sends a helper its directions again after a
+// fold, so a fold where its conversation is held reaches the studio's session
 // at home, through the home's own reading of the computer's events.
 it("tells the home's session when the placed Claude conversation folds", async () => {
   const claude = await scriptedClaudeWorld();
   const world = await placedContractWorld(claude);
   const { paths, deviceId } = world.placement;
   const session = await world.factory.open(
-    crewmateSessionSpec(
+    helperSessionSpec(
       paths,
-      { taskId: CREWMATE_TASK, machineId: deviceId, cwd: world.homeDir, model: world.model },
+      { taskId: HELPER_TASK, machineId: deviceId, cwd: world.homeDir, model: world.model },
       world.binding,
     ),
   );
@@ -1605,7 +1605,7 @@ it("tells the home's session when the placed Claude conversation folds", async (
   }
 });
 
-// INF-8738 (INF-8661's plan, disagreement 14): the crew steers a fold into a
+// An earlier task (a plan, disagreement 14): the studio steers a fold into a
 // turn that goes on, or whose backend cannot tell, at once, wherever the
 // conversation is held - so the home's session hears what the computer's
 // session said of the turn, as it hears its own.
@@ -1614,9 +1614,9 @@ it("tells the home's session whether the turn goes on after a placed fold", asyn
   const world = await placedContractWorld(claude);
   const { paths, deviceId } = world.placement;
   const session = await world.factory.open(
-    crewmateSessionSpec(
+    helperSessionSpec(
       paths,
-      { taskId: CREWMATE_TASK, machineId: deviceId, cwd: world.homeDir, model: world.model },
+      { taskId: HELPER_TASK, machineId: deviceId, cwd: world.homeDir, model: world.model },
       world.binding,
     ),
   );
@@ -1638,7 +1638,7 @@ it("tells the home's session whether the turn goes on after a placed fold", asyn
 describeSessionContract({
   name: "Claude, scripted, held on a computer that runs work",
   backend: "claude",
-  roles: ["crewmate"],
+  roles: ["helper"],
   stopsSafely: false,
   world: async () => placedContractWorld(await scriptedClaudeWorld()),
   cleanup: async () => {

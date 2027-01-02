@@ -6,11 +6,11 @@ import { answerStack, SHOWN_ENTRY } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * An address a card's thread reply writes as words is a link (INF-7045's
- * plan, part 2: the captain picked "Card bodies and the card's thread
+ * An address a card's thread reply writes as words is a link (an earlier task's
+ * plan, part 2: the person picked "Card bodies and the card's thread
  * replies" after a Secrets ask's step "Open https://openrouter.ai/settings/keys
  * and sign in." showed its address as plain text). A click and an Enter, the
- * captain's own, ask the opener for exactly the address; a script's click
+ * person's own, ask the opener for exactly the address; a script's click
  * asks nothing. The opener's rule decides what links: a public http address
  * and words with no scheme stay text, and the reply's task key still links.
  */
@@ -24,14 +24,14 @@ const REPLY =
 const shown = (selector: string) => [
   ...document.querySelectorAll<HTMLElement>(`${SHOWN_ENTRY} ${selector}`),
 ];
-const answerLinks = () => shown('[data-thread-message="firstmate"] a[href]');
-const replyLine = () => shown('[data-thread-message="captain"]')[0];
+const answerLinks = () => shown('[data-thread-message="gm"] a[href]');
+const replyLine = () => shown('[data-thread-message="person"]')[0];
 
-test("an address in a card's thread reply opens on the captain's own press, and only what the opener takes links", async () => {
+test("an address in a card's thread reply opens on the person's own press, and only what the opener takes links", async () => {
   const home = subscribed(await seededHome({ title: TITLE, answer: ANSWER, reply: REPLY }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:app:open-external", { ok: true });
+  bridge.answer("gm:app:open-external", { ok: true });
   await page.viewport(1280, 820);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -52,6 +52,6 @@ test("an address in a card's thread reply opens on the captain's own press, and 
   await userEvent.click(link);
   link.focus();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:app:open-external")).toEqual([[ADDRESS], [ADDRESS]]);
+  await expect.poll(() => bridge.requests("gm:app:open-external")).toEqual([[ADDRESS], [ADDRESS]]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

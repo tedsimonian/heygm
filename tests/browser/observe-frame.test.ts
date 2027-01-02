@@ -7,7 +7,7 @@ import typography from "../../.claude/skills/heygm-design/tokens/typography.css?
 import script from "../../src/renderer/src/plugins/builtin/observe/observe.frame.js?raw";
 import html from "../../src/renderer/src/plugins/builtin/observe/observe.html?raw";
 import {
-  FIRSTMATE_SESSION_ID,
+  GM_SESSION_ID,
   type ObserveSessionDetail,
   type ObserveSessionSummary,
   type ObserveTurn,
@@ -27,16 +27,16 @@ import type { ReadName, ReadResult } from "../../src/shared/reads";
  * What the test publishes as the host has the Observe reads' own shapes
  * (`src/shared/observe.ts`, through `ReadResult`), so a session, turn or
  * usage field the host changes fails the typecheck here instead of leaving
- * the frame read a shape the host no longer sends (INF-2456, repairing the
- * hand-built stand-ins INF-2417's ledger found).
+ * the frame read a shape the host no longer sends (repairing the
+ * hand-built stand-ins an earlier task's ledger found).
  */
 
 const tokens = [colors, typography, spacing, effects].join("\n");
 const main: ObserveSessionSummary = {
-  id: FIRSTMATE_SESSION_ID,
+  id: GM_SESSION_ID,
   kind: "orchestrator",
   title: "GM",
-  taskId: "firstmate",
+  taskId: "gm",
   repo: null,
   model: null,
   status: "streaming",
@@ -49,12 +49,12 @@ const main: ObserveSessionSummary = {
   transcriptNote: null,
   routing: null,
 };
-const crew = (id: string): ObserveSessionSummary => ({
+const studio = (id: string): ObserveSessionSummary => ({
   ...main,
   id,
   taskId: id,
-  title: `Crew ${id}`,
-  kind: "crewmate",
+  title: `Studio ${id}`,
+  kind: "helper",
 });
 const turns = (count: number): ObserveTurn[] =>
   Array.from({ length: count }, (_, i) => ({
@@ -72,7 +72,7 @@ const detailOf = (session: ObserveSessionSummary, of: ObserveTurn[]): ObserveSes
 type Callback = (value: unknown) => void;
 /** The frame's world as this test plays the host: each read's newest callback, and the one it replaced for a session. */
 type ObserveWindow = Window & {
-  inf: unknown;
+  gm: unknown;
   callbacks: Record<string, Callback>;
   oldDetail: Callback | undefined;
 };
@@ -140,7 +140,7 @@ beforeEach(async () => {
   await loaded;
   const win = view();
   win.callbacks = {};
-  win.inf = {
+  win.gm = {
     subscribe(read: string, _args: unknown, onNext: Callback) {
       if (read === "observe.session") win.oldDetail = win.callbacks[read];
       win.callbacks[read] = onNext;
@@ -200,7 +200,7 @@ test("keeps the reading anchor on resize, replaces history on compaction, and ig
   );
   await expect.poll(() => words(scroller())).toContain("Compacted history");
   expect(doc().querySelectorAll("[data-observe-turn]")).toHaveLength(1);
-  await publish("observe.sessions", [main, crew("other")]);
+  await publish("observe.sessions", [main, studio("other")]);
   // Switch while a replacement of the OLD transcript is queued for paint.
   // No old node or late read may survive under the new session's header.
   view().callbacks["observe.session"]?.(detailOf(main, turns(10)));
@@ -209,13 +209,13 @@ test("keeps the reading anchor on resize, replaces history on compaction, and ig
   await expect.poll(() => words(scroller())).toContain("Loading the transcript");
   view().oldDetail?.(detailOf(main, turns(10)));
   await expect.poll(() => words(scroller())).not.toContain("Message");
-  await publish("observe.session", detailOf(crew("other"), []));
+  await publish("observe.session", detailOf(studio("other"), []));
   await expect.poll(() => words(scroller())).toContain("No turns recorded yet");
   expect(scroller().querySelectorAll("[data-observe-turn]")).toHaveLength(0);
 });
 
-test("keeps the visible crew in view across prepends, and the keyboard reaches crew rows offscreen", async () => {
-  const fleet = Array.from({ length: 500 }, (_, i) => crew(String(i)));
+test("keeps the visible studio in view across prepends, and the keyboard reaches studio rows offscreen", async () => {
+  const fleet = Array.from({ length: 500 }, (_, i) => studio(String(i)));
   await publish("observe.sessions", [main, ...fleet]);
   list().scrollTop = list().scrollHeight / 2;
   await settle();
@@ -223,8 +223,8 @@ test("keeps the visible crew in view across prepends, and the keyboard reaches c
   const read = [...list().querySelectorAll("[data-observe-session]")]
     .find((row) => row.getBoundingClientRect().bottom > top)
     ?.getAttribute("data-observe-session");
-  await publish("observe.sessions", [main, crew("new"), ...fleet]);
-  // A crewmate joining above leaves the row the reader was at in view.
+  await publish("observe.sessions", [main, studio("new"), ...fleet]);
+  // A helper joining above leaves the row the reader was at in view.
   const current = () => one(`[data-observe-session="${read}"]`);
   await expect.poll(() => inViewport(current())).toBe(true);
   current()?.focus();
@@ -233,17 +233,17 @@ test("keeps the visible crew in view across prepends, and the keyboard reaches c
   await settle();
   await expect.poll(() => doc().activeElement?.getAttribute("data-observe-session")).toBe("499");
   // Select, then navigate in the SAME frame. The explicit Home must win
-  // over the selected-row update's queued reading anchor in the crew group.
+  // over the selected-row update's queued reading anchor in the studio group.
   const last = one('[data-observe-session="499"]') as HTMLButtonElement;
   last.click();
   // A key event of the frame's own realm, as the frame's own key would be.
   const { KeyboardEvent: FrameKeyboardEvent } = view() as unknown as typeof globalThis;
   last.dispatchEvent(new FrameKeyboardEvent("keydown", { key: "Home", bubbles: true }));
-  await expect.poll(() => words(one("[data-observe-detail-header]"))).toContain("Crew 499");
+  await expect.poll(() => words(one("[data-observe-detail-header]"))).toContain("Studio 499");
   await settle();
   await expect
     .poll(() => doc().activeElement?.getAttribute("data-observe-session"))
-    .toBe(FIRSTMATE_SESSION_ID);
+    .toBe(GM_SESSION_ID);
 });
 
 test("unchanged pushes and unrelated summary changes leave the reader's text selection intact", async () => {
@@ -259,7 +259,7 @@ test("unchanged pushes and unrelated summary changes leave the reader's text sel
   const selected = view().getSelection()?.toString();
   expect(selected).not.toBe("");
   for (let i = 0; i < 3; i++) {
-    await publish("observe.sessions", [main, { ...crew("one"), title: `Changed ${i}` }]);
+    await publish("observe.sessions", [main, { ...studio("one"), title: `Changed ${i}` }]);
     await publish("observe.session", detail);
   }
   expect(view().getSelection()?.toString()).toBe(selected);
@@ -298,7 +298,7 @@ test("discloses category and price coverage without turning ledger rows into tur
   await publish("observe.sessions", [session]);
   await publish("observe.session", detailOf(session, []));
   const header = () => words(one("[data-observe-detail-header]"));
-  const row = () => words(one(`[data-observe-session="${FIRSTMATE_SESSION_ID}"]`));
+  const row = () => words(one(`[data-observe-session="${GM_SESSION_ID}"]`));
   for (const region of [header, row]) {
     await expect.poll(region).toContain("47 in (2/3 records)");
     expect(region()).toContain("0 out (1/3 records)");
@@ -370,9 +370,9 @@ test("discloses category and price coverage without turning ledger rows into tur
   expect(header()).not.toContain("3 turns");
 });
 
-// The captain's ask: long crewmate sessions pay again to re-read their conversation.
+// The person's ask: long helper sessions pay again to re-read their conversation.
 test("shows a session's requests by kind and its re-reads after a pause by what woke the task", async () => {
-  const session = crew("long-task");
+  const session = studio("long-task");
   const at = new Date(2026, 10, 29, 18, 41, 2).getTime();
   const record = (input: number, cacheRead: number | undefined, cost?: number) => ({
     records: 1,
@@ -474,7 +474,7 @@ test("shows a session's requests by kind and its re-reads after a pause by what 
 
 test("keeps the transcript in view beside a session's twenty newest re-reads, whose lines the keyboard scrolls", async () => {
   size(900, 600);
-  const session = crew("long-task");
+  const session = studio("long-task");
   const at = new Date(2026, 10, 29, 18, 41, 2).getTime();
   const reread = (i: number) => ({
     records: 1,

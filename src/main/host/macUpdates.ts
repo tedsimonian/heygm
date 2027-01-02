@@ -67,7 +67,7 @@ function versionProvider(base: typeof Provider) {
   };
 }
 
-/** Electron/Squirrel owns signed app replacement; core owns subscription and consent (INF-640). */
+/** Electron/Squirrel owns signed app replacement; core owns subscription and consent. */
 export function createMacUpdateDriver(prepareRestart: () => Promise<void>): MacUpdateDriver {
   // The library's own place for it this run; nothing reads it any more.
   void rm(join(app.getPath("userData"), UPDATER_ID_FILE), { force: true }).catch(() => {});

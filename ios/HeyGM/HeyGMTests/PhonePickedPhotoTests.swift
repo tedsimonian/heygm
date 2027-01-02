@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 import XCTest
 @testable import HeyGM
 
-/// INF-13217: adding a library photo to a card's field ended the iPhone app inside Photos' own code (phone run
+/// Adding a library photo to a card's field ended the iPhone app inside Photos' own code (phone run
 /// 49214976038, NSRangeException from `-[PUPhotosFileProviderItemProvider _completeProgressWithUUID:success:...]`).
 /// Photos' item provider watches a load's file progress in its data, file and in-place file loads, and in
 /// `loadObject(ofClass:)` for UIImage and PHLivePhoto, and that watch can remove its observer before adding it. A box

@@ -7,8 +7,8 @@ import { workKindSchema } from "../../shared/routingPolicy";
 import type { RunbookFacts } from "../../shared/runbooks";
 import { type ProjectRunbookSource, Runbooks } from "./runbooks";
 
-// Intent: INF-17678's approved plan - "the runbook should not add overhead to every
-// user, only users whose crew need to work on UI". The fixtures are the bundled
+// Intent: An approved plan - "the runbook should not add overhead to every
+// user, only users whose studio need to work on UI". The fixtures are the bundled
 // runbooks and the file names of the project shapes they meet.
 const root = join(__dirname, "../../../resources/runbooks");
 const SKILL = "clean-ui";
@@ -40,7 +40,9 @@ function books(personal?: string) {
 }
 const bundled = books();
 const skills = (from: Runbooks, projectFiles?: readonly string[]) =>
-  from.crew({ ...task, ...(projectFiles ? { projectFiles } : {}) }).skills.map(({ name }) => name);
+  from
+    .studio({ ...task, ...(projectFiles ? { projectFiles } : {}) })
+    .skills.map(({ name }) => name);
 
 function write(dir: string, manifest: object) {
   mkdirSync(dir, { recursive: true });
@@ -48,7 +50,7 @@ function write(dir: string, manifest: object) {
     join(dir, "runbook.json"),
     JSON.stringify({ author: "You", version: "1.0.0", description: "House rules.", ...manifest }),
   );
-  writeFileSync(join(dir, "crew.md"), "HOUSE-RULES\n");
+  writeFileSync(join(dir, "studio.md"), "HOUSE-RULES\n");
 }
 
 describe("Clean UI's reach", () => {
@@ -59,7 +61,7 @@ describe("Clean UI's reach", () => {
     let cases = 0;
     const answer = (from: Runbooks, facts: RunbookFacts) => {
       // `sha` covers the served text and every skill file.
-      const { sha, served, wakes, sectionAsks } = from.crew(facts);
+      const { sha, served, wakes, sectionAsks } = from.studio(facts);
       return JSON.stringify([sha, served, wakes, sectionAsks]);
     };
     for (const kind of workKindSchema.options)
@@ -89,8 +91,8 @@ describe("Clean UI's reach", () => {
     ["a Unity game", "Assets/UI/Menu.uxml"],
   ])("offers %s's helpers the skill and adds no words to their prompt", (_shape, screen) => {
     expect(skills(bundled, [...service, screen])).toContain(SKILL);
-    expect(bundled.crew({ ...task, projectFiles: [...service, screen] }).text).toBe(
-      bundled.crew({ ...task, projectFiles: service }).text,
+    expect(bundled.studio({ ...task, projectFiles: [...service, screen] }).text).toBe(
+      bundled.studio({ ...task, projectFiles: service }).text,
     );
   });
 
@@ -113,7 +115,7 @@ describe("Clean UI's reach", () => {
       bundled.reviewSections({ ...at, projectFiles: service, changes: ["docs/demo/App.tsx"] }),
     ).toEqual([]);
     // The prompt itself never carries it, since the change under review moves.
-    expect(bundled.crew(at).text).not.toContain(SECTION);
+    expect(bundled.studio(at).text).not.toContain(SECTION);
   });
 });
 
@@ -122,27 +124,27 @@ describe("a runbook of your own that names files", () => {
     id: "house-rules",
     name: "House rules",
     files: ["*.sql"],
-    crew: [
-      { file: "crew.md", when: { kind: ["implement"] } },
-      { file: "crew.md", when: { kind: ["review"], changes: ["migrations/**"] } },
+    studio: [
+      { file: "studio.md", when: { kind: ["implement"] } },
+      { file: "studio.md", when: { kind: ["review"], changes: ["migrations/**"] } },
     ],
   };
 
-  it("reaches by both fields as a personal runbook, and its crew part shows them", () => {
-    const personal = join(scratchDir("inf-reach-personal-"), "runbooks");
+  it("reaches by both fields as a personal runbook, and its studio part shows them", () => {
+    const personal = join(scratchDir("gm-reach-personal-"), "runbooks");
     write(join(personal, "house-rules"), manifest);
     const own = books(personal);
     const other = service.filter((file) => file !== "store/schema.sql").concat("api/x.go");
-    expect(own.crew({ ...task, projectFiles: service }).text).toContain("HOUSE-RULES");
-    expect(own.crew({ ...task, projectFiles: other }).text).not.toContain("HOUSE-RULES");
+    expect(own.studio({ ...task, projectFiles: service }).text).toContain("HOUSE-RULES");
+    expect(own.studio({ ...task, projectFiles: other }).text).not.toContain("HOUSE-RULES");
     const review = { ...task, kind: "review", projectFiles: service };
     expect(own.reviewSections({ ...review, changes: ["store/migrations/1.sql"] })).toEqual([
       "HOUSE-RULES",
     ]);
     expect(own.reviewSections({ ...review, changes: ["store/orders.go"] })).toEqual([]);
     // A computer's policy judges a session by the runbooks it names, before any round serves the section.
-    expect(own.crew(review).served).toContainEqual({ id: "house-rules", source: "personal" });
-    expect(own.crewPart("House rules")).toMatchObject({
+    expect(own.studio(review).served).toContainEqual({ id: "house-rules", source: "personal" });
+    expect(own.studioPart("House rules")).toMatchObject({
       files: ["*.sql"],
       sections: [
         { when: { kind: ["implement"] } },
@@ -152,14 +154,14 @@ describe("a runbook of your own that names files", () => {
   });
 
   it("reaches the same way as a copy of Clean UI and as a project's own runbook", () => {
-    const personal = join(scratchDir("inf-reach-copy-"), "runbooks");
+    const personal = join(scratchDir("gm-reach-copy-"), "runbooks");
     const own = books(personal);
     own.copy("clean-ui", "my-clean-ui", "My clean UI");
     own.set("my-clean-ui", true);
     expect(skills(own, [...service, "web/App.tsx"])).toContain(SKILL);
     expect(skills(own, service)).not.toContain(SKILL);
 
-    const dir = join(scratchDir("inf-reach-project-"), "house-rules");
+    const dir = join(scratchDir("gm-reach-project-"), "house-rules");
     write(dir, manifest);
     const project = { id: "p", name: "Shop" };
     const theirs = books();
@@ -174,14 +176,14 @@ describe("a runbook of your own that names files", () => {
       } as unknown as ProjectRunbookSource,
       () => true,
     );
-    expect(theirs.crew({ ...task, projectFiles: service }).text).toContain("HOUSE-RULES");
+    expect(theirs.studio({ ...task, projectFiles: service }).text).toContain("HOUSE-RULES");
     expect(
-      theirs.crew({ ...task, projectFiles: ["a.go", ...service.slice(0, 9), "b.go"] }).text,
+      theirs.studio({ ...task, projectFiles: ["a.go", ...service.slice(0, 9), "b.go"] }).text,
     ).not.toContain("HOUSE-RULES");
   });
 
   it("is listed with a reason when a pattern names no file", () => {
-    const personal = join(scratchDir("inf-reach-broken-"), "runbooks");
+    const personal = join(scratchDir("gm-reach-broken-"), "runbooks");
     write(join(personal, "house-rules"), { ...manifest, files: ["/index.html"] });
     const row = books(personal)
       .list()

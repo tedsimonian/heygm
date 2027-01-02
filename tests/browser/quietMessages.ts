@@ -9,8 +9,8 @@ import { stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * Intent: the captain's C selection on INF-1968 and the newer upper-round
- * hover bug report (INF-2217): hover and focus light only their own round.
+ * Intent: the person's C selection on an earlier task and the newer upper-round
+ * hover bug report: hover and focus light only their own round.
  * Fixture: a conversation of two finished turns, in each look
  * (quiet-messages-dark.test.tsx, quiet-messages-light.test.tsx). Failure: a
  * sibling lighting up, unreadable hovered older type, moving geometry or lost
@@ -37,7 +37,7 @@ function part(selector: string): HTMLElement {
 }
 
 const you = (round = NEWEST) => part(`${round} [data-last-turn-bubble="you"]`);
-const mate = (round = NEWEST) => part(`${round} [data-last-turn-bubble="firstmate"]`);
+const gm = (round = NEWEST) => part(`${round} [data-last-turn-bubble="gm"]`);
 const olderOpacity = () => getComputedStyle(part(OLDER)).opacity;
 
 /** Returns once nothing that moves or recolors `element`, or a box holding it, is still running. */
@@ -88,8 +88,8 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   await expect.poll(() => document.body.dataset.theme).toBe(theme);
   await expect.poll(() => document.querySelector(OLDER)).not.toBeNull();
   const lane = part("[data-last-turn]");
-  const reply = mate();
-  const older = mate(OLDER);
+  const reply = gm();
+  const older = gm(OLDER);
   expect(reply.getAttribute("data-state")).toBe("reply");
   const mark = part(`${NEWEST} [data-last-turn-mark]`);
   expect(mark.hasAttribute("data-working")).toBe(false);
@@ -101,7 +101,7 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   // At rest: both newest bubbles share one quiet colour, quieter than the
   // lane's own, and the older round is half seen. The page's pointer stays
   // where an earlier file left it, which can be over a round, so the story
-  // moves it off every bubble first, as a captain at rest has it.
+  // moves it off every bubble first, as a person at rest has it.
   await pointerAway();
   focusMessageBox();
   const resting = { you: await paint(you()), reply: await paint(reply) };
@@ -140,7 +140,7 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   expect(await paint(reply)).toEqual(resting.reply);
   expect(await paint(you())).toEqual(resting.you);
 
-  // Section: INF-2217's live reproduction hit the upper reply but lit the
+  // Section: An earlier task's live reproduction hit the upper reply but lit the
   // lower one. Each older bubble lights its own round alone.
   for (const target of [older, you(OLDER)]) {
     await userEvent.hover(target);
@@ -164,9 +164,9 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   expect(await paint(you())).toEqual(resting.you);
 
   // Section: each reply opens the conversation with its whole words, by key
-  // and by press, and Escape lets it go (INF-6337's plan, the captain's
+  // and by press, and Escape lets it go (a plan, the person's
   // Approve and build: "clicking would open up a full card").
-  const kept = home["inf:conversation:last-turn"];
+  const kept = home["gm:conversation:last-turn"];
   if (!kept || typeof kept === "function") throw new Error("The home kept no last turn");
   const words = {
     newest: kept.reply?.words ?? kept.reply?.text,
@@ -177,20 +177,20 @@ export async function quietMessagesStory(theme: Theme): Promise<void> {
   await userEvent.keyboard("{Enter}");
   const conversation = () => document.querySelector("[data-conversation]");
   const replies = () =>
-    [...document.querySelectorAll("[data-conversation-mate] [data-conversation-words]")].map(
+    [...document.querySelectorAll("[data-conversation-gm] [data-conversation-words]")].map(
       (words) => words.textContent,
     );
   await expect.poll(() => replies().at(-1)).toBe(words.newest);
   await stageAtRest();
   await userEvent.keyboard("{Escape}");
   await expect.poll(conversation).toBeNull();
-  await userEvent.click(mate(OLDER));
+  await userEvent.click(gm(OLDER));
   await expect.poll(() => replies().at(-2)).toBe(words.older);
   await stageAtRest();
   await userEvent.keyboard("{Escape}");
   await expect.poll(conversation).toBeNull();
 
-  // Section: the narrowest window keeps the captain's words whole, with no
+  // Section: the narrowest window keeps the person's words whole, with no
   // sideways scroll.
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await expect.element(you()).toBeVisible();

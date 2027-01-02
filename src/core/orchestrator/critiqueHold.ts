@@ -4,7 +4,7 @@ import { TaskService } from "../tasks/taskService";
 import { JOB_BOUND_MS } from "./jobBound";
 
 /**
- * Whether a plan card the captain's Critique press sent away still waits
+ * Whether a plan card the person's Critique press sent away still waits
  * for its critique (docs/delivery-rigor.md, "Critiquing a plan"): while the
  * critique runs, and once its verdict is in until the planner's close-out
  * after it, which is the turn that answers the findings. A critique that

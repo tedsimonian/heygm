@@ -41,7 +41,7 @@ import {
   isPhone,
   isPhoneSystem,
 } from "@shared/devices";
-import { type FmEvent, isStreamedEvent } from "@shared/events";
+import { type GmEvent, isStreamedEvent } from "@shared/events";
 import { changesFeed } from "@shared/feed";
 import { HOME_MOVED_LIVE } from "@shared/homeMove";
 import {
@@ -73,7 +73,7 @@ import { isLoopback, listenAddresses, listenOn } from "./addresses";
 import { callLiveAbout } from "./callFrames";
 import {
   CARD_ANSWER_SKIPPED,
-  CARD_ANSWERED_BY_CREWMATE,
+  CARD_ANSWERED_BY_HELPER,
   CARD_APP_NOTE,
   CARD_ASKED_REPLIED,
   CARD_DRAFTS_CHANGE,
@@ -82,9 +82,9 @@ import {
   CARD_NOTE_PLACES,
   CARD_VOICE_PRESSES,
   cardPushFor,
-  FIRSTMATE_CARD_EFFORT,
   FSEVENTSD_AUTO_RESTART,
   FSEVENTSD_RESOURCE_READING,
+  GM_CARD_EFFORT,
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
   REVISION_LINK_SAID,
@@ -145,11 +145,11 @@ const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const ADMIN_STEPS = contractChange("admin-steps");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:secrets:shown",
-  "inf:secrets:view",
-  "inf:secrets:entry",
-  "inf:secrets:action",
-  "inf:secrets:history",
+  "gm:secrets:shown",
+  "gm:secrets:view",
+  "gm:secrets:entry",
+  "gm:secrets:action",
+  "gm:secrets:history",
 ]);
 
 /** The name on the local door's own certificate. */
@@ -184,7 +184,7 @@ export { LOCAL_CLIENT } from "./connectionTypes";
 export type { HomeSource } from "./homeSource";
 
 /** The push the computers' readings ride (`COMPUTER_READINGS_LIVE`). */
-const READINGS_CHANNEL = "inf:computers:resources";
+const READINGS_CHANNEL = "gm:computers:resources";
 
 /**
  * The push a card's draft rides (`CARD_DRAFTS_CHANGE`): a window reads every
@@ -192,7 +192,7 @@ const READINGS_CHANNEL = "inf:computers:resources";
  * replayed, and a stream of picks and words never pushes a dropped view's
  * place out of the journal.
  */
-const DRAFTS_CHANNEL = "inf:cards:draft";
+const DRAFTS_CHANNEL = "gm:cards:draft";
 
 const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 
@@ -221,7 +221,7 @@ function terminalReadsOf(client: {
 
 /**
  * What a connection in each role may ask (docs/devices.md): a view the
- * channels whose reach is `views`, as the captain at another Mac, naming the
+ * channels whose reach is `views`, as the person at another Mac, naming the
  * device so a phone's own usage events go under its own ID; a computer's work
  * the channels whose reach is `work`, as itself, about a conversation it
  * holds for this home (src/shared/work.ts).
@@ -235,17 +235,17 @@ function askerOf(
   phone: boolean,
 ): CoreActor | null {
   if (
-    (channel === "inf:secrets:paired-copy" || channel === "inf:admin-step:home") &&
+    (channel === "gm:secrets:paired-copy" || channel === "gm:admin-step:home") &&
     (role !== "view" ||
       device === LOCAL_DEVICE ||
       phone ||
-      !listsChange(changes, channel === "inf:admin-step:home" ? ADMIN_STEPS : PAIRED_SECRET_COPY))
+      !listsChange(changes, channel === "gm:admin-step:home" ? ADMIN_STEPS : PAIRED_SECRET_COPY))
   )
     return null;
   // A client of the local door asks as the window on this computer always
-  // has: everything but the work requests, as the captain himself.
+  // has: everything but the work requests, as the person himself.
   if (role === "view" && device === LOCAL_DEVICE)
-    return isWorkInvokeChannel(channel) ? null : { kind: "captain" };
+    return isWorkInvokeChannel(channel) ? null : { kind: "person" };
   if (
     role === "view" &&
     SECRETS_PAGE.has(channel) &&
@@ -255,7 +255,7 @@ function askerOf(
   if (role === "view")
     return isViewInvokeChannel(channel)
       ? {
-          kind: "captain",
+          kind: "person",
           view: device.id,
           viewVersion: version,
           ...(changes ? { viewChanges: changes } : {}),
@@ -270,7 +270,7 @@ function askerOf(
  * Nothing says whether it did the work, so the home asks again under the
  * same order id once it is back (src/shared/work.ts). A caller that knows
  * which computer it was names it (`deviceId`), so a start that lost it
- * waits for that computer (docs/helper.md, "Waiting").
+ * waits for that computer (docs/work-mode.md, "Waiting").
  */
 export class DeviceOutOfReachError extends Error {
   readonly deviceId: string | undefined;
@@ -290,19 +290,19 @@ export class DeviceOutOfReachError extends Error {
  * state and the computers in reach. A computer's window reads more besides.
  */
 export const RELOAD_READS = [
-  "inf:cards:list",
-  "inf:feed:recent",
-  "inf:tasks:board",
-  "inf:conversation:last-turn",
-  "inf:conversation:state",
-  "inf:computers:presence",
+  "gm:cards:list",
+  "gm:feed:recent",
+  "gm:tasks:board",
+  "gm:conversation:last-turn",
+  "gm:conversation:state",
+  "gm:computers:presence",
 ] as const satisfies CoreInvokeChannel[];
 const RELOAD_READ_SET: ReadonlySet<string> = new Set(RELOAD_READS);
 
 /** The read of a reload whose answer a whole list's push is, as it would be read now. */
 const WHOLE_LIST_READS: Partial<Record<string, (typeof RELOAD_READS)[number]>> = {
-  "inf:cards": "inf:cards:list",
-  "inf:tasks": "inf:tasks:board",
+  "gm:cards": "gm:cards:list",
+  "gm:tasks": "gm:tasks:board",
 };
 
 /** Whether a board read asks for it without its closed rows, as a phone's reload does (`tasks.board` in src/shared/reads.ts). */
@@ -324,7 +324,7 @@ function beatOnWallClock(beat: () => void, ms: number): () => void {
  * The home's side of the connection (docs/connection.md): the core's
  * requests and pushes served to paired devices over WebSocket. Like the
  * desktop adapter it names no channel - it forwards whatever the contract
- * lets a view ask to `dispatch`, as the captain, and numbers every push from
+ * lets a view ask to `dispatch`, as the person, and numbers every push from
  * `events` once, so every device sees the same push under the same number.
  */
 export function startConnection(options: ConnectionOptions): HomeConnection {
@@ -370,7 +370,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   let closed = false;
   let tail = Promise.resolve();
   let nextAsk = FIRST_REQUEST_ID;
-  /** Why changes wait while the first mate moves to another computer; null otherwise. */
+  /** Why changes wait while the GM moves to another computer; null otherwise. */
   let moving: string | null = null;
   const windowAsked = heldAsks<Client>();
   const workListeners = new Set<(contact: WorkDeviceContact) => void>();
@@ -627,7 +627,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     // leave every device with a hole it cannot see, so they all start over.
     const detach = events.subscribe((channel, payload) => {
       const unnumbered =
-        channel === "inf:event" && isStreamedEvent(payload as FmEvent)
+        channel === "gm:event" && isStreamedEvent(payload as GmEvent)
           ? (client: Client) => client.streamed
           : channel === READINGS_CHANNEL
             ? (client: Client) => client.readings
@@ -648,7 +648,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // one that dropped reads everything again (docs/connection.md).
         // The phones read Activity again on this stamp alone (`feed-push-stamp.md`).
         const stamp =
-          channel === "inf:event" && changesFeed(payload as FmEvent)
+          channel === "gm:event" && changesFeed(payload as GmEvent)
             ? ({ changesFeed: true } as const)
             : {};
         const entry = journal.record(
@@ -711,7 +711,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.pictures.set(frame.taskId, slot);
       const text = JSON.stringify({
         t: "live",
-        channel: channelIn("inf:browser:frame", client.spelling),
+        channel: channelIn("gm:browser:frame", client.spelling),
         payload: frame,
       });
       client.out.live(text, () => {
@@ -734,7 +734,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client.out.send(
             JSON.stringify({
               t: "live",
-              channel: channelIn("inf:call:live", client.spelling),
+              channel: channelIn("gm:call:live", client.spelling),
               payload: live,
             }),
             undefined,
@@ -779,7 +779,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       let total = 0;
       for (const channel of RELOAD_READS) {
         const bytes =
-          phone && channel === "inf:tasks:board" ? lightBoardWeight : reloadWeights.get(channel);
+          phone && channel === "gm:tasks:board" ? lightBoardWeight : reloadWeights.get(channel);
         if (bytes === undefined) return undefined;
         total += bytes;
       }
@@ -846,7 +846,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // An older desktop reads a card strictly; a phone ignores the lists until it answers them.
         liveReads: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_LIVE_READS),
         // An older view reads who answers as a closed set, or draws a plain field beside a masked one.
-        answeredByCrewmate: listsChange(hello.changes, CARD_ANSWERED_BY_CREWMATE),
+        answeredByHelper: listsChange(hello.changes, CARD_ANSWERED_BY_HELPER),
         // An older desktop reads a thread line strictly; a phone gets the pictures once it lists them.
         sent: listsChange(hello.changes, SENT_PICTURES),
         sentFiles: listsChange(hello.changes, SENT_FILES),
@@ -857,8 +857,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
         fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
         fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
-        modelEffort:
-          isPhoneSystem(hello.system) || listsChange(hello.changes, FIRSTMATE_CARD_EFFORT),
+        modelEffort: isPhoneSystem(hello.system) || listsChange(hello.changes, GM_CARD_EFFORT),
         askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
         // An older desktop reads a card strictly; a phone ignores the mark.
         appNote: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_APP_NOTE),
@@ -875,8 +874,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       if (phone) client.out.longestPart = PHONE_PART_BYTES;
       // A view changes things across majors its floor allows; work only on this home's own.
       // A computer viewing from before the floor (its hello says none) reads closed lists
-      // strictly, so like work it changes things only on this home's major (INF-1649 review
-      // R4, the captain's "Keep version-11 views read-only"); a phone reads them as text.
+      // strictly, so like work it changes things only on this home's major (an earlier task review
+      // R4, the person's "Keep version-11 views read-only"); a phone reads them as text.
       const floored =
         role === "view" && (hello.viewFloor !== undefined || isPhoneSystem(hello.system));
       // A local client is this computer's own build at this computer's own
@@ -930,7 +929,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           ...(takeOverId ? { takeOver: takeOverId } : {}),
           ...(client.phone && devices.phoneStandbys ? { standbys: devices.phoneStandbys() } : {}),
           // A computer that runs work takes new work only on this home's own
-          // major (docs/helper.md); a view is never sent work.
+          // major (docs/work-mode.md); a view is never sent work.
           ...(role === "work" ? { takesWork: takes } : {}),
           // An update there asks its person, naming both versions (`local-yes`).
           ...(role === "work" && options.appVersion ? { appVersion: options.appVersion } : {}),
@@ -1003,7 +1002,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     // An answer's bytes, kept toward what a reload reads first (`reloadBytes`).
     const weigh = (channel: string, args: unknown, wholeBytes: number) => {
       if (RELOAD_READ_SET.has(channel)) reloadWeights.set(channel, wholeBytes);
-      if (channel === "inf:tasks:board" && asksLightBoard(args)) lightBoardWeight = wholeBytes;
+      if (channel === "gm:tasks:board" && asksLightBoard(args)) lightBoardWeight = wholeBytes;
     };
     const requestSeams: RequestAnswerSeams = {
       dispatch,
@@ -1072,7 +1071,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           skipped: false,
           places: false,
           liveReads: false,
-          answeredByCrewmate: false,
+          answeredByHelper: false,
           sent: false,
           planSteps: false,
           askedReplied: false,
@@ -1143,7 +1142,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           // One app fewer may move what its apps say together, such as the older of two versions.
           tellView({ deviceId: client.device.id, contact: stillViewing ? "in-reach" : "gone" });
           if (stillViewing && listsChange(client.changes, SIGNED_SECRET_REMOVALS))
-            events.emit("inf:secrets:changed", {});
+            events.emit("gm:secrets:changed", {});
         }
         // What it said of its version holds while any connection of it does.
         if (client.welcomed && client.role === "work" && !client.nameOnly) {
@@ -1274,7 +1273,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       );
     };
 
-    // The captain's own command on the door's listener: by the door's key
+    // The person's own command on the door's listener: by the door's key
     // alone, as an upgrade is, and never from a web page.
     const command = (
       request: IncomingMessage,

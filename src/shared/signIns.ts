@@ -8,7 +8,6 @@ import {
 import { useOnSchema } from "./accountUseOn";
 import { allowanceReaderCheckSchema, allowanceReaderCommandSchema } from "./allowanceReader";
 import { missingClientsSchema, setupClient } from "./clientSetup";
-import { crewSpeedSchema } from "./crewSpeed";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -47,10 +46,11 @@ import { reasoningCapabilitiesSchema } from "./modelSlots";
 import { authNoticeSchema, authPromptSchema, providerViewSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { savedResetResultSchema } from "./savedResets";
+import { studioSpeedSchema } from "./studioSpeed";
 import { deviceWorkSetupSchema } from "./workSetup";
 
 /**
- * Sign-ins owned by a computer that runs work (piece 9, docs/helper.md
+ * Sign-ins owned by a computer that runs work (piece 9, docs/work-mode.md
  * "Its own sign-ins"): that computer signs in to its own subscriptions, the
  * flow runs there, and the home draws it in Settings -> Intelligence. Nothing
  * here is a new kind of message: both directions ride the connection's own
@@ -59,7 +59,7 @@ import { deviceWorkSetupSchema } from "./workSetup";
  *
  * - **Orders**, asked by the home of the computer: what it is signed in to,
  *   start a sign-in, answer one of its prompts, stop it, and sign out. The
- *   answer is what the captain typed - a pasted code or a key - and it
+ *   answer is what the person typed - a pasted code or a key - and it
  *   crosses once, inside that order's arguments: the home keeps no copy, and
  *   no answer, event or saved file at home holds it.
  * - **Work requests**, asked by the computer of its home: one step of a
@@ -76,7 +76,7 @@ import { deviceWorkSetupSchema } from "./workSetup";
  * window draws, never a store.
  */
 
-/** A sign-in's id, minted at the home when the captain starts it; it names nothing on disk. */
+/** A sign-in's id, minted at the home when the person starts it; it names nothing on disk. */
 export const signInIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
 
 /** The longest answer a sign-in prompt takes: room for a pasted redirect address or a key. */
@@ -147,15 +147,15 @@ export const computerForgesSchema = z.object({
   ),
   /**
    * The kinds of server it signs in to by an address there, with a key or,
-   * for GitLab, a browser code (`inf:sign-ins:forge-key`,
-   * `inf:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
+   * for GitLab, a browser code (`gm:sign-ins:forge-key`,
+   * `gm:sign-ins:forge-browser`): GitHub Enterprise and GitLab. Absent from
    * a computer without `computer-forge-servers`, which signs in to
    * github.com alone.
    */
   servers: z.array(forgeServerViewSchema).optional(),
   /**
    * GitHub CLI is installed there, so its GitHub row offers "Use GitHub CLI"
-   * (`inf:sign-ins:forge-cli`). An older computer that leaves it out
+   * (`gm:sign-ins:forge-cli`). An older computer that leaves it out
    * offers the code alone; major 15 includes this capability.
    */
   githubCli: z.boolean().optional(),
@@ -164,14 +164,14 @@ export type ComputerForges = z.infer<typeof computerForgesSchema>;
 
 /** One model an account on a computer can serve, as that computer read it. Never a credential. */
 export const computerServedModelSchema = z.object({
-  speeds: z.array(crewSpeedSchema).optional(),
+  speeds: z.array(studioSpeedSchema).optional(),
   speedsUntil: z.number().int().nonnegative().optional(),
   /**
-   * The speed a reply to a faster crew request last served on this account
+   * The speed a reply to a faster studio request last served on this account
    * and model, and when, for a provider whose replies are its speed
-   * availability (Grok, `grok-crew-speed.md`). An older computer sends none.
+   * availability (Grok, `grok-studio-speed.md`). An older computer sends none.
    */
-  servedSpeed: crewSpeedSchema.optional(),
+  servedSpeed: studioSpeedSchema.optional(),
   servedSpeedAt: z.number().int().nonnegative().optional(),
   /**
    * Until when the account's own list, as that computer read it, names
@@ -202,7 +202,7 @@ export const computerServedAccountSchema = z.object({
    * The ids a Codex or Grok account's own model list named in its last
    * successful read there; `models` is Pi's catalog for it, unnarrowed. The
    * home narrows `models` by it behind its own rail, which protects the
-   * models the captain kept (`narrowServedThere`). Absent before a read,
+   * models the person kept (`narrowServedThere`). Absent before a read,
    * after a failed one, and from a computer older than protocol 8.7.
    */
   accountList: z
@@ -290,7 +290,7 @@ export const computerSignInsSchema = z.object({
   /**
    * Each of its accounts a turn there was refused for its limit on while
    * that computer's run lasts, with when (`OwnAllowance.refusedForLimit`),
-   * for the first mate's allowance line. Absent from a computer older than
+   * for the GM's allowance line. Absent from a computer older than
    * `reported-limit-refusals`, and when none was refused.
    */
   limitRefused: z.array(limitRefusalSchema).max(LIMIT_REFUSALS_MAX).optional(),
@@ -305,7 +305,7 @@ export const computerSignInsSchema = z.object({
 export type ComputerSignIns = z.infer<typeof computerSignInsSchema>;
 
 export const signInStepSchema = z.discriminatedUnion("kind", [
-  /** It waits for the captain: a choice, a code to paste back, or a key. */
+  /** It waits for the person: a choice, a code to paste back, or a key. */
   z.object({ kind: z.literal("prompt"), prompt: authPromptSchema }),
   /** Where it is: a link to open, a code to read, progress. */
   z.object({ kind: z.literal("notice"), notice: authNoticeSchema }),
@@ -322,7 +322,7 @@ export const signInStepSchema = z.discriminatedUnion("kind", [
     accountId: z.string().optional(),
     /**
      * What using one of the account's saved Codex resets came to
-     * (`inf:sign-ins:use-saved-reset`), on a use that ended with a clear
+     * (`gm:sign-ins:use-saved-reset`), on a use that ended with a clear
      * answer; its outcome is then `signed-in`, which an older view reads as
      * a flow that ended as asked.
      */
@@ -335,17 +335,17 @@ export type SignInStep = z.infer<typeof signInStepSchema>;
 
 /** The orders a home asks a computer that runs work about its sign-ins. */
 export const signInOrders = {
-  "inf:sign-ins:missing-clients": {
+  "gm:sign-ins:missing-clients": {
     effect: "read",
     request: z.tuple([]),
     response: missingClientsSchema,
   },
-  "inf:sign-ins:install-client": {
+  "gm:sign-ins:install-client": {
     effect: "change",
     request: z.tuple([setupClient]),
     response: z.boolean(),
   },
-  "inf:sign-ins:list": {
+  "gm:sign-ins:list": {
     effect: "read",
     request: z.tuple([]),
     response: computerSignInsSchema,
@@ -354,9 +354,9 @@ export const signInOrders = {
    * Starts a sign-in there: a new account, or `accountId` again, with
    * `another` with another account of its provider's
    * (`computer-sign-in-another.md`). It answers
-   * once it has started; its steps and its end come as `inf:work:sign-in`.
+   * once it has started; its steps and its end come as `gm:work:sign-in`.
    */
-  "inf:sign-ins:start": {
+  "gm:sign-ins:start": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -370,8 +370,8 @@ export const signInOrders = {
     ]),
     response: okSchema,
   },
-  /** What the captain typed or chose for one prompt, sent once; `null` stops the sign-in. */
-  "inf:sign-ins:answer": {
+  /** What the person typed or chose for one prompt, sent once; `null` stops the sign-in. */
+  "gm:sign-ins:answer": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -382,7 +382,7 @@ export const signInOrders = {
     ]),
     response: okSchema,
   },
-  "inf:sign-ins:cancel": {
+  "gm:sign-ins:cancel": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema })]),
     response: okSchema,
@@ -390,11 +390,11 @@ export const signInOrders = {
   /**
    * Signs that computer out of one account: its store there is deleted.
    * For a Claude account it answers what became of that computer's own
-   * Claude login (`login`): signed out when Firstmate made it there from a
+   * Claude login (`login`): signed out when GM made it there from a
    * pasted code, kept when it did not. A computer older than this answers
    * without it.
    */
-  "inf:sign-ins:remove": {
+  "gm:sign-ins:remove": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema.extend({ login: machineLoginOutcomeSchema.optional() }),
@@ -403,9 +403,9 @@ export const signInOrders = {
    * Starts the computer's own sign-in where projects live (GitHub's device
    * flow), there, from `FORGE_SIGN_INS_SINCE`. Its code to read comes as a
    * `notice` step and its end as `ended`; nothing is typed, and
-   * `inf:sign-ins:cancel` stops it.
+   * `gm:sign-ins:cancel` stops it.
    */
-  "inf:sign-ins:forge": {
+  "gm:sign-ins:forge": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })]),
     response: okSchema,
@@ -417,7 +417,7 @@ export const signInOrders = {
    * program's path. No token crosses; the answer says only whether it was
    * kept. Offered where its forges say `githubCli`.
    */
-  "inf:sign-ins:forge-cli": {
+  "gm:sign-ins:forge-cli": {
     effect: "change",
     request: z.tuple([z.object({ host: forgeHostSchema })]),
     response: forgeCliSignInResultSchema,
@@ -429,7 +429,7 @@ export const signInOrders = {
    * in that computer's store; the answer says whether the host answered for
    * it, never the key.
    */
-  "inf:sign-ins:forge-key": {
+  "gm:sign-ins:forge-key": {
     effect: "change",
     request: z.tuple([forgeKeySignInSchema]),
     response: forgeKeySignInResultSchema,
@@ -438,14 +438,14 @@ export const signInOrders = {
    * Starts GitLab's browser code sign-in there with a public application the
    * person registered on that host, from `computer-forge-servers`. Its code
    * to read comes as a `notice` step and its end as `ended`, as
-   * `inf:sign-ins:forge`'s do.
+   * `gm:sign-ins:forge`'s do.
    */
-  "inf:sign-ins:forge-browser": {
+  "gm:sign-ins:forge-browser": {
     effect: "change",
     request: z.tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })]),
     response: okSchema,
   },
-  "inf:sign-ins:commit-identity": {
+  "gm:sign-ins:commit-identity": {
     effect: "change",
     request: z.tuple([
       forgeSignInTargetSchema,
@@ -455,7 +455,7 @@ export const signInOrders = {
     response: okSchema,
   },
   /** Signs that computer out where a project lives: its sign-in there is deleted. */
-  "inf:sign-ins:forge-out": {
+  "gm:sign-ins:forge-out": {
     effect: "change",
     request: z.tuple([z.object({ host: forgeSignInTargetSchema })]),
     response: okSchema,
@@ -465,19 +465,19 @@ export const signInOrders = {
    * from `CUSTOM_API_SIGN_INS_SINCE`. The address is read here, so localhost
    * is this computer. The key and headers ride once inside `custom-connect`
    * and are kept only in this computer's store. Disconnect reuses
-   * `inf:sign-ins:remove`.
+   * `gm:sign-ins:remove`.
    */
-  "inf:sign-ins:custom-address": {
+  "gm:sign-ins:custom-address": {
     effect: "read",
     request: z.tuple([z.string().max(4096)]),
     response: customApiAddressSchema,
   },
-  "inf:sign-ins:custom-profiles": {
+  "gm:sign-ins:custom-profiles": {
     effect: "read",
     request: z.tuple([]),
     response: z.array(customCapabilityProfileSchema),
   },
-  "inf:sign-ins:custom-review": {
+  "gm:sign-ins:custom-review": {
     effect: "read",
     request: z.tuple([
       z.string().max(4096),
@@ -486,32 +486,32 @@ export const signInOrders = {
     ]),
     response: customApiReviewSchema,
   },
-  "inf:sign-ins:custom-connect": {
+  "gm:sign-ins:custom-connect": {
     effect: "change",
     request: z.tuple([customApiConnectInputSchema]),
     response: customApiConnectResultSchema,
   },
-  "inf:sign-ins:custom-check": {
+  "gm:sign-ins:custom-check": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128), z.string().min(1).max(256)]),
     response: customApiViewSchema,
   },
-  "inf:sign-ins:custom-discover": {
+  "gm:sign-ins:custom-discover": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128)]),
     response: z.array(customListedModelSchema),
   },
-  "inf:sign-ins:custom-cancel": {
+  "gm:sign-ins:custom-cancel": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128)]),
     response: okSchema,
   },
-  "inf:sign-ins:custom-save": {
+  "gm:sign-ins:custom-save": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(128), z.boolean()]),
     response: customApiViewSchema,
   },
-  "inf:sign-ins:custom-recheck": {
+  "gm:sign-ins:custom-recheck": {
     effect: "change",
     request: z.tuple([z.string().min(1).max(256)]),
     response: customApiViewSchema,
@@ -522,7 +522,7 @@ export const signInOrders = {
    * `custom-connection-from-home`: whole each time, so one left out is gone
    * from the home. No key or secret header value crosses.
    */
-  "inf:sign-ins:custom-definitions": {
+  "gm:sign-ins:custom-definitions": {
     effect: "change",
     request: z.tuple([z.array(customHomeDefinitionSchema).max(32)]),
     response: okSchema,
@@ -533,7 +533,7 @@ export const signInOrders = {
    * `computer-keep-going`. Only the account id and the switch cross; its
    * rows reach the home as that computer's sign-ins, whole.
    */
-  "inf:sign-ins:keep-going": {
+  "gm:sign-ins:keep-going": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256), on: z.boolean() })]),
     response: okSchema,
@@ -545,7 +545,7 @@ export const signInOrders = {
    * the person's Save, and its rows reach the home as that computer's
    * sign-ins, whole.
    */
-  "inf:sign-ins:allowance-reader": {
+  "gm:sign-ins:allowance-reader": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -562,7 +562,7 @@ export const signInOrders = {
    * projects. Its rows reach the home as that computer's sign-ins, whole,
    * and the home's routing reads the limit from them.
    */
-  "inf:sign-ins:use-on": {
+  "gm:sign-ins:use-on": {
     effect: "change",
     request: z.tuple([
       z.object({ accountId: z.string().min(1).max(256), projects: useOnSchema.nullable() }),
@@ -572,17 +572,17 @@ export const signInOrders = {
   /**
    * Records that the provider refused one of that computer's own accounts
    * (`AccountVault.noteCutOff` with `refused`), saved only there, from the
-   * contract change `computer-account-refusal`: the first mate read a
-   * crewmate's report as its provider's refusal. Its rows reach the home as
-   * that computer's sign-ins, whole, so the home routes no crew work there.
+   * contract change `computer-account-refusal`: the GM read a
+   * helper's report as its provider's refusal. Its rows reach the home as
+   * that computer's sign-ins, whole, so the home routes no studio work there.
    */
-  "inf:sign-ins:hold-refused": {
+  "gm:sign-ins:hold-refused": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema,
   },
-  /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
-  "inf:sign-ins:try-again": {
+  /** Ends a refusal on one of that computer's own accounts on the person's word (`AccountVault.tryAgain`). */
+  "gm:sign-ins:try-again": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: okSchema,
@@ -592,7 +592,7 @@ export const signInOrders = {
    * own accounts: runs the command once there and answers what it read,
    * saving nothing (the contract change `allowance-reader`).
    */
-  "inf:sign-ins:allowance-reader-check": {
+  "gm:sign-ins:allowance-reader-check": {
     effect: "change",
     request: z.tuple([z.object({ command: allowanceReaderCommandSchema })]),
     response: allowanceReaderCheckSchema,
@@ -605,13 +605,13 @@ export const signInOrders = {
    * `model-check-on-computers`. That computer keeps no Models board, so the
    * home adds the models its board marks new.
    */
-  "inf:sign-ins:model-check": {
+  "gm:sign-ins:model-check": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
     response: modelCheckSchema,
   },
   /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
-  "inf:sign-ins:allow-new-project": {
+  "gm:sign-ins:allow-new-project": {
     effect: "change",
     request: z.tuple([
       z.strictObject({
@@ -627,7 +627,7 @@ export const signInOrders = {
    * `computer-account-settings`. Its rows reach the home as that computer's
    * sign-ins, whole, so its routing there reads the same switch and pin.
    */
-  "inf:sign-ins:rename": {
+  "gm:sign-ins:rename": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -637,13 +637,13 @@ export const signInOrders = {
     ]),
     response: okSchema,
   },
-  "inf:sign-ins:set-enabled": {
+  "gm:sign-ins:set-enabled": {
     effect: "change",
     request: z.tuple([z.object({ accountId: z.string().min(1).max(256), enabled: z.boolean() })]),
     response: okSchema,
   },
-  /** One account per provider crew work prefers there; null clears it. */
-  "inf:sign-ins:pin": {
+  /** One account per provider studio work prefers there; null clears it. */
+  "gm:sign-ins:pin": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -657,10 +657,10 @@ export const signInOrders = {
    * Uses one of that computer's own Codex accounts' saved resets there
    * (docs/codex-client.md), from the contract change `use-saved-reset`. It
    * answers once it has started; with `signIn`, Codex may sign in to the
-   * account, its link and paste-back prompt coming as `inf:work:sign-in`
+   * account, its link and paste-back prompt coming as `gm:work:sign-in`
    * steps, and the end is a `signed-in` step carrying `savedReset`.
    */
-  "inf:sign-ins:use-saved-reset": {
+  "gm:sign-ins:use-saved-reset": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -676,10 +676,10 @@ export const signInOrders = {
    * on or off there (docs/quota.md, "Saved resets on their own"), from the
    * contract change `auto-saved-resets`. It answers once it has started;
    * turning it on with `signIn` lets Codex sign in to the account first, its
-   * link and paste-back prompt coming as `inf:work:sign-in` steps, and the
+   * link and paste-back prompt coming as `gm:work:sign-in` steps, and the
    * end is a `signed-in` step once the switch is saved.
    */
-  "inf:sign-ins:use-saved-resets": {
+  "gm:sign-ins:use-saved-resets": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -696,13 +696,13 @@ export const signInOrders = {
    * tick (`computer-account-settings`); the reading reaches the home as
    * that computer's sign-ins, whole, and this answers once it is read.
    */
-  "inf:sign-ins:read-allowance": {
+  "gm:sign-ins:read-allowance": {
     effect: "change",
     request: z.tuple([]),
     response: okSchema,
   },
 } as const satisfies Record<
-  `inf:sign-ins:${string}`,
+  `gm:sign-ins:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
@@ -724,18 +724,18 @@ export function isSignInOrderChannel(channel: string): channel is SignInOrderCha
  * into `invokeContract` (src/shared/channels/work.ts) with `reach: "work"`.
  */
 export const signInWorkRequests = {
-  "inf:work:sign-in": {
+  "gm:work:sign-in": {
     effect: "change",
     request: z.tuple([z.object({ signInId: signInIdSchema, step: signInStepSchema })]),
     response: okSchema,
   },
-  "inf:work:sign-ins": {
+  "gm:work:sign-ins": {
     effect: "change",
     request: z.tuple([computerSignInsSchema]),
     response: okSchema,
   },
 } as const satisfies Record<
-  `inf:work:${string}`,
+  `gm:work:${string}`,
   { effect: "read" | "change"; request: z.ZodType; response: z.ZodType }
 >;
 
@@ -986,7 +986,7 @@ export function wordedPlace(place: SignInPlace): PlaceWords {
  * (Codex's `localhost:1455`, OpenRouter's own): the flow waits for that
  * return on the computer that runs it, so from another Mac the page the
  * browser ends on cannot be reached, and its address, which carries what the
- * sign-in needs, is what the captain pastes back. Claude's link sends the
+ * sign-in needs, is what the person pastes back. Claude's link sends the
  * browser to a page that shows a code instead.
  */
 export function returnsToLoopback(
@@ -1021,10 +1021,10 @@ export function returnsToLoopback(
 }
 
 /**
- * The feed's line when the captain signs a computer that runs work out of
+ * The feed's line when the person signs a computer that runs work out of
  * one of its own subscriptions (`device_signed_out`): for Claude, what became
- * of that computer's own Claude login, which Firstmate signs out only when it
- * made it there (docs/helper.md, "Its own sign-ins").
+ * of that computer's own Claude login, which GM signs out only when it
+ * made it there (docs/work-mode.md, "Its own sign-ins").
  */
 export function deviceSignedOutLine(event: {
   who: string;

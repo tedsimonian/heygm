@@ -74,7 +74,7 @@ function run(
 }
 
 /**
- * INF-16387's approved plan: with a computer's System resource scheduler off, a declared run
+ * An approved plan: with a computer's System resource scheduler off, a declared run
  * starts at its first claim through the real native wrapper, keeping its id, cancel, peak line
  * and journal record. Fixture: real wrappers, task channel and supervisor on a recorded busy
  * Mac reading under critical pressure, which would hold the second run with the line on.

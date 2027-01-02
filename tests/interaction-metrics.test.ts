@@ -70,7 +70,7 @@ function card(overrides: Partial<ObservedCard> & { id: string }): ObservedCard {
     title: "",
     body: "",
     createdAt: 0,
-    author: "crewmate",
+    author: "helper",
     visual: false,
     resolvedAt: null,
     resolution: "open",
@@ -91,7 +91,7 @@ function card(overrides: Partial<ObservedCard> & { id: string }): ObservedCard {
 
 function observation(overrides: Partial<SessionObservation> = {}): SessionObservation {
   return {
-    captainTurns: 0,
+    personTurns: 0,
     questions: [],
     cards: [],
     opWakes: 0,
@@ -114,10 +114,10 @@ describe("the metric catalog", () => {
     expect(section4).toEqual([
       "questions_answered_in_turn",
       "answer_cards_with_default",
-      "captain_reasks_10min",
-      "firstmate_cards_dismissed_60s",
+      "person_reasks_10min",
+      "gm_cards_dismissed_60s",
       "duplicate_card_pairs",
-      "op_wakes_per_captain_turn",
+      "op_wakes_per_person_turn",
       "escalation_precision",
       "lock_refusals",
       "closed_rows_with_worktree",
@@ -156,12 +156,12 @@ describe("the metric catalog", () => {
     for (const metric of routing) expect(metric.sep14.value).toBeNull();
   });
 
-  it("records the measured Sep 14 baseline and the captain's targets as data", () => {
+  it("records the measured Sep 14 baseline and the person's targets as data", () => {
     const byId = Object.fromEntries(METRICS.map((metric) => [metric.id, metric]));
     expect(byId.questions_answered_in_turn?.sep14.value).toBeCloseTo(8 / 25);
     expect(byId.questions_answered_in_turn?.target).toMatchObject({ op: ">=", value: 0.7 });
     expect(byId.lock_refusals?.sep14.value).toBe(21);
-    expect(byId.op_wakes_per_captain_turn?.sep14.value).toBe(3.7);
+    expect(byId.op_wakes_per_person_turn?.sep14.value).toBe(3.7);
     expect(byId.duplicate_card_pairs?.target).toMatchObject({ op: "=", value: 0 });
     // Not a number in the report: stays null rather than being invented.
     expect(byId.escalation_precision?.sep14.value).toBeNull();
@@ -170,7 +170,7 @@ describe("the metric catalog", () => {
   it("judges targets by their operator", () => {
     expect(meetsTarget("questions_answered_in_turn", 0.7)).toBe(true);
     expect(meetsTarget("questions_answered_in_turn", 0.69)).toBe(false);
-    expect(meetsTarget("op_wakes_per_captain_turn", 1)).toBe(false);
+    expect(meetsTarget("op_wakes_per_person_turn", 1)).toBe(false);
     expect(meetsTarget("lock_refusals", 0)).toBe(true);
     expect(meetsTarget("lock_refusals", null)).toBeNull();
   });
@@ -201,7 +201,7 @@ describe("duplicate pairs", () => {
   });
 });
 
-describe("captain questions", () => {
+describe("person questions", () => {
   it("recognizes a question by its mark or its lead word", () => {
     expect(isQuestion("why I'm seeing 6 idle helpers?")).toBe(true);
     expect(isQuestion("is this consistent with the board")).toBe(true);
@@ -261,15 +261,15 @@ describe("scoring a session", () => {
   it("computes every metric from one observation", () => {
     const scores = scoreSession(
       observation({
-        captainTurns: 4,
+        personTurns: 4,
         questions: [
-          { at: 0, text: "what is delivered?", answeredInTurn: true, answerCardIds: ["card-fm-1"] },
+          { at: 0, text: "what is delivered?", answeredInTurn: true, answerCardIds: ["card-gm-1"] },
           { at: MIN, text: "who sets delivered?", answeredInTurn: false, answerCardIds: [] },
         ],
         cards: [
           card({
-            id: "card-fm-1",
-            author: "firstmate",
+            id: "card-gm-1",
+            author: "gm",
             hasDefault: true,
             createdAt: 0,
             resolvedAt: 30_000,
@@ -278,8 +278,8 @@ describe("scoring a session", () => {
             visual: true,
           }),
           card({
-            id: "card-fm-2",
-            author: "firstmate",
+            id: "card-gm-2",
+            author: "gm",
             createdAt: 0,
             resolvedAt: 5 * MIN,
             resolution: "dismissed",
@@ -304,13 +304,13 @@ describe("scoring a session", () => {
     );
     expect(scores.questions_answered_in_turn).toEqual({ value: 0.5, numerator: 1, denominator: 2 });
     expect(scores.answer_cards_with_default.value).toBe(1);
-    expect(scores.captain_reasks_10min.value).toBe(1);
-    expect(scores.firstmate_cards_dismissed_60s).toEqual({
+    expect(scores.person_reasks_10min.value).toBe(1);
+    expect(scores.gm_cards_dismissed_60s).toEqual({
       value: 0.5,
       numerator: 1,
       denominator: 2,
     });
-    expect(scores.op_wakes_per_captain_turn.value).toBe(1.5);
+    expect(scores.op_wakes_per_person_turn.value).toBe(1.5);
     expect(scores.escalation_precision.value).toBe(0.75);
     expect(scores.lock_refusals.value).toBe(3);
     expect(scores.closed_rows_with_worktree.value).toBe(1);
@@ -329,7 +329,7 @@ describe("scoring a session", () => {
     expect(metricDef("asks_without_action").direction).toBe("either");
   });
 
-  // INF-3749, the captain: long text should "be hidden in an expand", so the
+  // The person: long text should "be hidden in an expand", so the
   // report counts the words a reader meets before opening anything.
   it("counts a card's open words, leaving out folded text, drawings and scripts, and grades nothing", () => {
     const body = [
@@ -353,7 +353,7 @@ describe("scoring a session", () => {
     expect(scores.mean_card_body_chars.value).toBeNull();
   });
 
-  it("counts a captain stamp once, whether or not the overlap detector also found the pair", () => {
+  it("counts a person stamp once, whether or not the overlap detector also found the pair", () => {
     const same = { title: "Delivered keeps its worktree", body: "<p>same</p>" };
     const scores = scoreSession(
       observation({
@@ -408,8 +408,8 @@ describe("the hand-scored copy sample", () => {
     );
   });
 
-  it("scores the change-effect rule only on the cards about a change (INF-2326)", () => {
-    // INF-2326's card rule: a card about a change says near its start what
+  it("scores the change-effect rule only on the cards about a change", () => {
+    // An earlier task's card rule: a card about a change says near its start what
     // people will notice, measured by the replay check. A card about no
     // change is out of the denominator.
     const scores = scoreSession(
@@ -433,8 +433,8 @@ describe("the hand-scored copy sample", () => {
     );
   });
 
-  it("scores the stakes rule only on the cards recommending for or against a change (INF-13270)", () => {
-    // INF-13270's approved plan: a card recommending for or against a change
+  it("scores the stakes rule only on the cards recommending for or against a change", () => {
+    // An approved plan: a card recommending for or against a change
     // says in the open how serious the problem is and what people would
     // notice, lose or risk, measured by the replay check. A card recommending
     // no change is out of the denominator, whatever its change-effect verdict.
@@ -459,8 +459,8 @@ describe("the hand-scored copy sample", () => {
     );
   });
 
-  it("scores orientation and the next step apart on the cards read for them (INF-16227)", () => {
-    // INF-16227's approved plan: every card opens by orienting a captain who
+  it("scores orientation and the next step apart on the cards read for them", () => {
+    // An approved plan: every card opens by orienting a person who
     // has forgotten the work and ends with what happens next, measured by the
     // replay check. A card no one has read for a reading is out of its
     // denominator.
@@ -490,8 +490,8 @@ describe("the hand-scored copy sample", () => {
     );
   });
 
-  it("scores the two decision rules apart, each only on the cards it applies to (INF-2715)", () => {
-    // INF-2715's approved plan: each question in the section it is about, and
+  it("scores the two decision rules apart, each only on the cards it applies to", () => {
+    // An approved plan: each question in the section it is about, and
     // file only for the backlog, measured by the replay check. A card that is
     // no decision across sections, or names no task's start, is out of that
     // reading's denominator.
@@ -570,7 +570,7 @@ describe("the hand-scored copy sample", () => {
       rows.filter((entry) => entry.from === undefined).map((entry) => entry.key),
     );
     const keys = new Set<string>();
-    for (const name of ["fleet-mixed", "fleet-captain-only", "sep14", "sep04", "sep26-claude"]) {
+    for (const name of ["fleet-mixed", "fleet-person-only", "sep14", "sep04", "sep26-claude"]) {
       const tables = JSON.parse(
         readFileSync(join(FIXTURES, "replay", name, "tables.json"), "utf8"),
       ) as { cards?: { title?: string; body?: string }[] };
@@ -585,16 +585,16 @@ describe("the hand-scored copy sample", () => {
     for (const row of rows.filter((entry) => entry.from === undefined)) {
       expect(typeof row.clear, row.key).toBe("boolean");
       if (row.clear === false) expect(row.clear_note?.trim(), row.key).toBeTruthy();
-      // A change-effect verdict (INF-2326) names the opening it read.
+      // A change-effect verdict names the opening it read.
       if (row.affects !== undefined) expect(row.affects_note?.trim(), row.key).toBeTruthy();
-      // A change-stakes verdict (INF-13270) names the words it read.
+      // A change-stakes verdict names the words it read.
       if (row.stakes !== undefined) expect(row.stakes_note?.trim(), row.key).toBeTruthy();
-      // Every recorded card is read for orientation and the next step (INF-16227), naming the words.
+      // Every recorded card is read for orientation and the next step, naming the words.
       expect(typeof row.oriented, row.key).toBe("boolean");
       expect(row.oriented_note?.trim(), row.key).toBeTruthy();
       expect(typeof row.next_step, row.key).toBe("boolean");
       expect(row.next_step_note?.trim(), row.key).toBeTruthy();
-      // A decision-rule verdict (INF-2715) names the placement or the words it read.
+      // A decision-rule verdict names the placement or the words it read.
       if (row.sections !== undefined) expect(row.sections_note?.trim(), row.key).toBeTruthy();
       if (row.task_words !== undefined) expect(row.task_words_note?.trim(), row.key).toBeTruthy();
     }
@@ -654,9 +654,9 @@ describe("the plan-to-build handoff (hand-labelled choices)", () => {
     ).toThrow("without a card, a choice, a verdict or a reason");
   });
 
-  it("files every committed label under a choice a committed recording shows the captain making", () => {
+  it("files every committed label under a choice a committed recording shows the person making", () => {
     // A label is read against the fixtures it was written for: a row naming
-    // a card no recording resolved, or an action the captain did not choose
+    // a card no recording resolved, or an action the person did not choose
     // there, is a label that drifted.
     const rows = parseApprovalLabelRows(
       readFileSync(join(FIXTURES, "approval-labels", "labels.jsonl"), "utf8"),
@@ -834,7 +834,7 @@ describe("the regression gate", () => {
 
   it("fails a metric that moved in its bad direction and passes an improvement", () => {
     const baseline = {
-      sep14: { lock_refusals: 0, questions_answered_in_turn: 0.5, op_wakes_per_captain_turn: 1 },
+      sep14: { lock_refusals: 0, questions_answered_in_turn: 0.5, op_wakes_per_person_turn: 1 },
     };
     expect(
       compareToBaseline(
@@ -842,7 +842,7 @@ describe("the regression gate", () => {
           sep14: scores({
             lock_refusals: 0,
             questions_answered_in_turn: 0.9,
-            op_wakes_per_captain_turn: 0.5,
+            op_wakes_per_person_turn: 0.5,
           }),
         },
         baseline,
@@ -853,7 +853,7 @@ describe("the regression gate", () => {
         sep14: scores({
           lock_refusals: 2,
           questions_answered_in_turn: 0.25,
-          op_wakes_per_captain_turn: 1,
+          op_wakes_per_person_turn: 1,
         }),
       },
       baseline,

@@ -14,9 +14,9 @@ import {
   spentAllowanceOf,
 } from "./spentAllowance";
 
-// INF-443 piece 1: an xAI 402 names no reset, so the hold takes the limiting
+// An xAI 402 names no reset, so the hold takes the limiting
 // window of the sign-in's own latest reading. The shape is Grok's saved
-// reading on INF-438's Mac mini: 19% left, credits resetting Monday 8:59 PM
+// reading on an earlier task's Mac mini: 19% left, credits resetting Monday 8:59 PM
 // Pacific (2026-10-20T03:59Z).
 const NOW = Date.parse("2026-10-18T18:48:00Z");
 const RESET = Date.parse("2026-10-20T03:59:00Z");

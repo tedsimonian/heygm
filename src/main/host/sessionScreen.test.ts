@@ -1,4 +1,4 @@
-import type { Systemctl } from "@core/helper/serviceLifecycle";
+import type { Systemctl } from "@core/workMode/serviceLifecycle";
 import { describe, expect, it } from "vitest";
 import { sessionScreen } from "./sessionScreen";
 
@@ -28,7 +28,7 @@ function manager(answer: { ok: boolean; output: string }) {
   return { asked, systemctl: () => systemctl };
 }
 
-// Intent: INF-10221's review of the approved plan for a first mate's computer
+// Intent: A review of the approved plan for a GM's computer
 // with no screen (keyring-from-window): only a home with no display says so on
 // its own Unlock. A run its systemd unit started at login or boot may start
 // before the desktop session hands systemd its display, and the unit drops

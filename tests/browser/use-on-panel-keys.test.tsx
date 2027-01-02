@@ -95,7 +95,7 @@ test("the Use on picker takes focus, picks and saves by keys, and Escape gives f
   }
 });
 
-// The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"): a save this Mac's
+// The person's account Use on ask (docs/subscriptions-tab.md, "Use on"): a save this Mac's
 // account refused keeps the picker open with the refusal's words and reads no list; a save
 // that went through closes it and reads the account list again.
 test("a refused save keeps the picker open with its words, and a saved one reads the list again", async () => {
@@ -153,7 +153,7 @@ test("a refused save keeps the picker open with its words, and a saved one reads
   }
 });
 
-// Use on moves onto the shared projects picker (INF-12223's plan, piece 4, from the captain's
+// Use on moves onto the shared projects picker (a plan, piece 4, from the person's
 // reply "we should assume people can have 50-100 projects, so the UI needs to be more scalable
 // than a dropdown"): with a hundred projects, a search and Select all shown pick a group of
 // them, and Save sends Use on's own list, keeping an archived project the account names while

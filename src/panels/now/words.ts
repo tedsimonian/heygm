@@ -8,7 +8,7 @@ import * as m from "./messages.generated";
  * the panel's language.
  */
 
-/** A backlog row's Start (INF-1663): the task record's own, Start, and Try again after a start that failed. */
+/** A backlog row's Start: the task record's own, Start, and Try again after a start that failed. */
 export const ROW_START_LABEL = m.nowPanelRowStart();
 export const ROW_TRY_AGAIN_LABEL = m.nowPanelRowTryAgain();
 
@@ -41,12 +41,12 @@ export const ROW_WORDS = {
   get putOff() {
     return m.nowPanelRowPutOff();
   },
-  get firstmate() {
-    return m.nowPanelRowFirstmate();
+  get gm() {
+    return m.nowPanelRowGm();
   },
 };
 
-/** The word of a row a crewmate filed while working on another task. */
+/** The word of a row a helper filed while working on another task. */
 export function foundOnWords(key: string): string {
   return m.nowPanelRowFoundOn({ key });
 }
@@ -77,7 +77,7 @@ export const ROW_REACH_WORDS = {
  */
 export const ROW_CATCHING_UP = "catching up";
 
-/** What a folding group's header adds after its count: crew filings not yet opened. */
+/** What a folding group's header adds after its count: studio filings not yet opened. */
 export function newCountWords(count: number): string {
   return ` · ${m.nowPanelRowNewCount({ count })}`;
 }
@@ -90,11 +90,11 @@ export function failedCountWords(count: number): string {
 /** The search's own group of older closed work. */
 export const EARLIER_LABEL = m.nowPanelGroupEarlier();
 
-/** The panel's own group at its top: the tasks the captain pinned, whatever their state (INF-3127). */
+/** The panel's own group at its top: the tasks the person pinned, whatever their state. */
 export const PINNED_LABEL = m.nowPanelGroupPinned();
 
 /**
- * A task's parts (INF-3823's plan): how many are finished, in words, for
+ * A task's parts (a plan): how many are finished, in words, for
  * the row's accessible label; the row shows them as `3/7`.
  */
 export function partsCountWords(closed: number, total: number): string {

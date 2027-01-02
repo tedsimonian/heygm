@@ -14,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The approved Android plan's keyboard part (INF-10381, part 8): the commands Android lacked against docs/keyboard.md and
+ * The approved Android plan's keyboard part: the commands Android lacked against docs/keyboard.md and
  * the iPhone, and Android's own shortcut list filled from the same table the app's keys read.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -51,7 +51,7 @@ class PhoneKeyCommandTest {
 
     @Test fun noTwoCommandsShareAChord() {
         val chords = PhoneKeyCommand.entries.groupBy { listOf(it.key, it.shift, it.alt) }.filterValues { it.size > 1 }
-        // Stop's Ctrl+C and Browse crew's Ctrl+Shift+C differ by Shift, so only a chord named twice would show here.
+        // Stop's Ctrl+C and Browse studio's Ctrl+Shift+C differ by Shift, so only a chord named twice would show here.
         assertEquals(emptyMap<Any, Any>(), chords)
     }
 

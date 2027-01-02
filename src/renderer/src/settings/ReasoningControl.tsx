@@ -29,7 +29,7 @@ export function ReasoningControl({
       ) {
         const target =
           root.current?.querySelector<HTMLElement>("select,button") ??
-          root.current?.parentElement?.querySelector<HTMLElement>(".fm-models-chip-name");
+          root.current?.parentElement?.querySelector<HTMLElement>(".gm-models-chip-name");
         if (target) focusWithRing(target);
       }
     }
@@ -58,7 +58,7 @@ export function ReasoningControl({
   ];
   const unavailable = chosen && !offered.includes(chosen);
   return (
-    <span ref={root} className="fm-models-reasoning">
+    <span ref={root} className="gm-models-reasoning">
       {offered.length > 0 ? (
         <select
           aria-label={reasoningLabel(model, slot)}
@@ -91,7 +91,7 @@ export function ReasoningControl({
         </Button>
       )}
       {error && (
-        <span role="alert" className="fm-models-hint">
+        <span role="alert" className="gm-models-hint">
           {m.settingsReasoningSaveFailed()}
         </span>
       )}

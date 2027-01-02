@@ -34,22 +34,22 @@ describe("Settings column", () => {
       } as const;
       expect(sectionsFor(sections, { role: "home", left: null })).toEqual(sections);
       expect(sectionsFor(sections, null)).toEqual(sections);
-      // INF-1352's plan, the captain's answer one_rule=every-view: every first mate's Settings
+      // A plan, the person's answer one_rule=every-view: every GM's Settings
       // are opened from here, beside this computer's own look and keys.
       expect(sectionsFor(sections, view).map((section) => section.id)).toEqual([
         "general",
         "appearance",
-        "panels", // INF-2344: the arrangement is the first mate's, arranged from here.
+        "panels", // The arrangement is the GM's, arranged from here.
         "keyboard",
         "projects",
         "subscriptions",
-        "runbooks", // INF-1988: the approved dedicated Runbooks tab.
+        "runbooks", // The approved dedicated Runbooks tab.
         "usage",
         "automation",
         "integrations",
-        "secrets", // INF-7970's approved plan, part 1: Secrets at the same bar as there.
+        "secrets", // An approved plan, part 1: Secrets at the same bar as there.
         "devices",
-        "community", // INF-17153's approved plan: its pages open from every window.
+        "community", // An approved plan: its pages open from every window.
       ]);
     } finally {
       remove();
@@ -59,7 +59,7 @@ describe("Settings column", () => {
 
 describe("Settings tabs from the keyboard", () => {
   it("move to the next and previous tab with the arrows, wrapping around, and to the ends with Home and End", () => {
-    // The captain's words on INF-2344: "change the tabs to be a vertical column on the left".
+    // The person's words on an earlier task: "change the tabs to be a vertical column on the left".
     expect(tabStep("ArrowDown", 0, 7)).toBe(1);
     expect(tabStep("ArrowDown", 6, 7)).toBe(0);
     expect(tabStep("ArrowUp", 0, 7)).toBe(6);

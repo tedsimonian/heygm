@@ -1,24 +1,23 @@
 /**
- * A put-off choice ("Not until…", INF-3846 piece 3, the captain's approved
+ * A put-off choice ("Not until…", an earlier task, the person's approved
  * plan: "A card can offer Not until…, naming a merge, a date or your word.
  * The app keeps it and shows the same card again at that moment."). On the
- * merge card the captain ruled the awaited moment a task's close, "the more
+ * merge card the person ruled the awaited moment a task's close, "the more
  * common primitive for communicating dependency", in place of a merge. The
  * defect it answers: a choice "Decide after PR #496 merges" was a plain
  * button, the reminder lived in a note, and nobody asked again for two days
- * after the merge. The captain then ruled it rides Automation ("our
+ * after the merge. The person then ruled it rides Automation ("our
  * automation system already has an event driven design - aren't we
  * supposed to just listen to those events and support all of them as
  * moments?"), with "a task closes" as a new event. Each case drives a real
- * CrewSupervisor through the crew harness on the host's one clock
+ * StudioSupervisor through the studio harness on the host's one clock
  * (tests/helpers/idleLadderHarness.ts) beside a real Scheduler wired as the
- * app wires it: the crewmate emits its card through its own tool, the
- * captain clicks it, and the test reads the stack, the rules, the record
- * and what the crewmate and first mate heard.
+ * app wires it: the helper emits its card through its own tool, the
+ * person clicks it, and the test reads the stack, the rules, the record
+ * and what the helper and GM heard.
  */
 import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, intentOf } from "../../../tests/helpers/crewHarness";
 import {
   idleLadderHarness,
   idleWakes,
@@ -26,17 +25,22 @@ import {
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+} from "../../../tests/helpers/studioHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
 import { ScheduleStore } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
-import type { CrewmateSpec } from "./crewSession";
 import { waitThroughAutomation } from "./putOffs";
 import { Scheduler } from "./scheduler";
+import type { HelperSpec } from "./studioSession";
 import { TASK_CLOSED_EVENT, TASK_EVENTS_ID, withTaskEvents } from "./taskEvents";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const STORAGE_QUESTION = {
   id: "storage-on",
@@ -47,11 +51,11 @@ const STORAGE_QUESTION = {
 describe("a put-off choice the app keeps (Not until…)", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
-  /** A started crewmate task, the awaited secrets settings task beside it, and its emit_card. */
-  async function crewmateWithQuestion(readOnly = false, looks: "answer" | "fail" = "answer") {
-    const crewmate = fakeCrewmate();
+  /** A started helper task, the awaited secrets settings task beside it, and its emit_card. */
+  async function helperWithQuestion(readOnly = false, looks: "answer" | "fail" = "answer") {
+    const helper = fakeHelper();
     const h = wakesThroughInbox(
-      clockedSetup(crewmate, {
+      clockedSetup(helper, {
         ...(readOnly
           ? {
               classifier: {
@@ -77,15 +81,15 @@ describe("a put-off choice the app keeps (Not until…)", () => {
         : intentOf("move integration secrets into the secret manager"),
     });
     await settle();
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     const endTurn = async () => {
-      crewmate.emit({ type: "turn_end", taskId });
-      crewmate.finishPrompt();
+      helper.emit({ type: "turn_end", taskId });
+      helper.finishPrompt();
       await settle();
     };
     const shown = () =>
       h.supervisor.cards.snapshot().find((card) => card.taskId === taskId) as Card | undefined;
-    const heard = () => crewmate.promptCalls.join("\n");
+    const heard = () => helper.promptCalls.join("\n");
     // Automation as services.ts builds it, with the task events and a
     // put-off rule's run raising its card.
     const putOffs = h.supervisor.cards.putOffs;
@@ -95,7 +99,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
       store: rules,
       notify: () => null,
       broadcastEvent: (event) => {
-        if (event.type === "firstmate_note") feed.push(event.text);
+        if (event.type === "gm_note") feed.push(event.text);
       },
       now: () => clock.now,
       events:
@@ -120,7 +124,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     };
     return {
       ...h,
-      crewmate,
+      helper,
       taskId,
       settings,
       emitCard,
@@ -135,7 +139,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   }
 
   it("keeps the card until the task it names closes, quiet and nobody's to move, then raises the same card", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
       actions: [
@@ -149,7 +153,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     });
     await h.endTurn();
     const card = h.shown() as Card;
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
 
     h.supervisor.cardActions.act(card.id, "after-settings");
     await settle();
@@ -157,9 +161,9 @@ describe("a put-off choice the app keeps (Not until…)", () => {
 
     // The card is off the stack, its author heard the choice like any other,
     // and the task stays open and unanswered. An Automation rule, turned on
-    // since the click was the captain's, waits for the task's close.
+    // since the click was the person's, waits for the task's close.
     expect(h.shown()).toBeUndefined();
-    expect(h.crewmate.promptCalls.slice(prompts).join("\n")).toContain(
+    expect(h.helper.promptCalls.slice(prompts).join("\n")).toContain(
       `Not until ${h.settings.key} closes`,
     );
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
@@ -188,8 +192,8 @@ describe("a put-off choice the app keeps (Not until…)", () => {
       }),
     ]);
 
-    // Hours of idle with the task stopped by the captain: no nudge, no wake
-    // to the first mate and no stall card.
+    // Hours of idle with the task stopped by the person: no nudge, no wake
+    // to the GM and no stall card.
     await h.endTurn();
     const idleSince = h.tasks.get(h.taskId)?.idleSince ?? clock.now;
     for (const at of [10, 30, 60, 120, 240]) {
@@ -208,8 +212,8 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     expect(h.shown()).toBeUndefined();
 
     // The awaited task closes, here dropped without merging: any close brings
-    // the same card back at once, waiting on the captain, before any tick.
-    h.tasks.close(h.settings.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    // the same card back at once, waiting on the person, before any tick.
+    h.tasks.close(h.settings.id, { status: "dropped", reason: "cancelled", actor: "person" });
     await h.scheduler.settled();
     await settle();
     const back = h.shown() as Card;
@@ -217,7 +221,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     expect(back.actions.map((action) => action.id)).toEqual(
       card.actions.map((action) => action.id),
     );
-    expect(h.tasks.get(h.taskId)?.gate).toMatchObject({ kind: "captain", ref: card.id });
+    expect(h.tasks.get(h.taskId)?.gate).toMatchObject({ kind: "person", ref: card.id });
     expect(h.supervisor.cards.putOffs.forTask(h.taskId)).toEqual([]);
     // The rule ran once, raising the card, and leaves Automation finished.
     await h.tick();
@@ -230,7 +234,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("raises a put-off on a date when that time comes, and not before", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     const at = new Date(clock.now + minutes(90)).toISOString();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
@@ -247,7 +251,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
       expect.objectContaining({ card: card.id, spec: { kind: "once", at: Date.parse(at) } }),
     ]);
     // A rule brings it back at that time, so the task reads as a timed
-    // wait, never another task's (INF-7344: "waits on a clock should count").
+    // wait, never another task's ("waits on a clock should count").
     await h.endTurn();
     expect(h.supervisor.postures.workPosture(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       state: "idle",
@@ -265,7 +269,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("still raises a put-off on its date after the task moved on its own (#346)", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     const at = new Date(clock.now + minutes(90)).toISOString();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
@@ -280,7 +284,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     await settle();
     await h.endTurn();
     clock.now += minutes(10);
-    await h.supervisor.steer.steerCrewmate(h.taskId, "Write the migration's test meanwhile.");
+    await h.supervisor.steer.steerHelper(h.taskId, "Write the migration's test meanwhile.");
     await settle();
     await h.endTurn();
     // The task moved on its own: the put-off no longer holds it, but stays kept.
@@ -296,8 +300,8 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     expect(h.supervisor.cards.putOffs.forTask(h.taskId)).toEqual([]);
   });
 
-  it("keeps a put-off until the captain's word, which the first mate passes on", async () => {
-    const h = await crewmateWithQuestion();
+  it("keeps a put-off until the person's word, which the GM passes on", async () => {
+    const h = await helperWithQuestion();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
       actions: [
@@ -310,12 +314,12 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     h.supervisor.cardActions.act(card.id, "ask-me");
     await settle();
     expect(h.rules.list()).toEqual([]);
-    // Only the captain brings it back, so the task waits on the captain's
-    // own put-off, which leaves the Working count (INF-7344).
+    // Only the person brings it back, so the task waits on the person's
+    // own put-off, which leaves the Working count.
     await h.endTurn();
     expect(h.supervisor.postures.workPosture(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       state: "idle",
-      reason: "captain",
+      reason: "person",
       putOff: "word",
     });
 
@@ -328,7 +332,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("waits for any event an Automation rule can wait for, named as a rule names it", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
       actions: [
@@ -354,7 +358,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
       expect.objectContaining({ card: card.id, spec: expect.objectContaining({ kind: "event" }) }),
     ]);
     // An event the app tells of another task waits on that task, not on
-    // someone outside (INF-7344).
+    // someone outside.
     await h.endTurn();
     expect(h.supervisor.postures.workPosture(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       state: "idle",
@@ -363,14 +367,14 @@ describe("a put-off choice the app keeps (Not until…)", () => {
 
     await h.tick();
     expect(h.shown()).toBeUndefined();
-    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "captain" });
+    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "person" });
     await h.scheduler.settled();
     await settle();
     expect(h.shown()?.id).toBe(card.id);
   });
 
   it("brings the card back at once when its rule cannot take its place in the event", async () => {
-    const h = await crewmateWithQuestion(false, "fail");
+    const h = await helperWithQuestion(false, "fail");
     await h.emitCard.run({
       ...STORAGE_QUESTION,
       actions: [
@@ -393,7 +397,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("does not close an answer task: its answer is only put off", async () => {
-    const h = await crewmateWithQuestion(true);
+    const h = await helperWithQuestion(true);
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({ deliverable: "answer" });
     await h.emitCard.run({
       ...STORAGE_QUESTION,
@@ -409,7 +413,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("lets go of a put-off whose own task closed, raising nothing", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     await h.emitCard.run({
       ...STORAGE_QUESTION,
       actions: [
@@ -426,13 +430,13 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     await settle();
     expect(h.rules.list()).toHaveLength(1);
     const made = h.feed.length;
-    h.tasks.close(h.taskId, { status: "dropped", reason: "cancelled", actor: "captain" });
+    h.tasks.close(h.taskId, { status: "dropped", reason: "cancelled", actor: "person" });
     expect(h.rules.list()).toEqual([]);
     // Taking the rule away says so in the feed, as any rule's deletion does.
     expect(h.feed.slice(made)).toEqual([
       expect.stringContaining(`Show the card "${STORAGE_QUESTION.title}" again`),
     ]);
-    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "captain" });
+    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "person" });
     await h.tick();
     expect(h.supervisor.cards.snapshot().some((card) => card.taskId === h.taskId)).toBe(false);
     expect(h.cardStore.listPutOff()).toEqual([]);
@@ -442,7 +446,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     // The careful review of the rebuild: a card with no task of its own
     // belongs to the row its click left open, and closing that row must let
     // the put-off and its rule go, not raise the card later with no row.
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     const cardId = "host-storage";
     h.supervisor.cards.hostCards.raiseHostCard({
       id: cardId,
@@ -467,19 +471,19 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     expect(h.supervisor.cards.putOffs.forTask(row?.id ?? "")).toHaveLength(1);
     expect(h.rules.list()).toHaveLength(1);
 
-    h.tasks.close(row?.id ?? "", { status: "dropped", reason: "cancelled", actor: "captain" });
+    h.tasks.close(row?.id ?? "", { status: "dropped", reason: "cancelled", actor: "person" });
     expect(h.supervisor.cards.putOffs.kept(cardId)).toBeUndefined();
     expect(h.rules.list()).toEqual([]);
-    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "captain" });
+    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "person" });
     await h.tick();
     expect(h.supervisor.cards.snapshot().map((card) => card.id)).not.toContain(cardId);
   });
 
-  it("wakes the first mate to start the task a close put-off awaits while nobody has started it", async () => {
+  it("wakes the GM to start the task a close put-off awaits while nobody has started it", async () => {
     // The careful review of the rebuild: a put-off waiting on a task nobody
     // started would wait forever, so that task counts among the waits, as a
-    // declared wait on unstarted work does, and the first mate hears it.
-    const h = await crewmateWithQuestion();
+    // declared wait on unstarted work does, and the GM hears it.
+    const h = await helperWithQuestion();
     const rotation = seedTask(h.tasks, {
       id: "rotation",
       title: "Rotate the integration keys",
@@ -501,7 +505,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     h.supervisor.cardActions.act((h.shown() as Card).id, "after-rotation");
     await settle();
 
-    h.crewmate.emit({
+    h.helper.emit({
       type: "assistant_delta",
       taskId: h.taskId,
       text: "Waiting on the key rotation.",
@@ -509,7 +513,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
     await h.endTurn();
     expect(h.sorts.at(-1)).toEqual({
       taskId: h.taskId,
-      verdict: "captain",
+      verdict: "person",
       rule: "waits-unstarted",
     });
     expect(h.ops.filter((line) => line.includes("reported on task")).at(-1)).toContain(
@@ -522,7 +526,7 @@ describe("a put-off choice the app keeps (Not until…)", () => {
   });
 
   it("refuses a put-off the app could never see come true, naming the fix", async () => {
-    const h = await crewmateWithQuestion();
+    const h = await helperWithQuestion();
     const offer = (until: {
       kind: "close" | "date" | "event" | "word";
       task?: string;
@@ -538,8 +542,8 @@ describe("a put-off choice the app keeps (Not until…)", () => {
           { id: "later", label: "Not until then", until },
         ],
       });
-    await expect(offer({ kind: "close", task: "INF-999999" })).rejects.toThrow(
-      'until task "INF-999999" names no task',
+    await expect(offer({ kind: "close", task: "HGM-999999" })).rejects.toThrow(
+      'until task "HGM-999999" names no task',
     );
     await expect(
       offer({ kind: "date", at: new Date(clock.now - minutes(1)).toISOString() }),
@@ -555,10 +559,10 @@ describe("a put-off choice the app keeps (Not until…)", () => {
         kind: "event",
         integration: TASK_EVENTS_ID,
         event: TASK_CLOSED_EVENT,
-        filter: { task: "INF-999999" },
+        filter: { task: "HGM-999999" },
       }),
-    ).rejects.toThrow('No task is named "INF-999999"');
-    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "captain" });
+    ).rejects.toThrow('No task is named "HGM-999999"');
+    h.tasks.close(h.settings.id, { status: "done", reason: "merged", actor: "person" });
     await expect(offer({ kind: "close", task: h.settings.key })).rejects.toThrow(
       "has already closed",
     );

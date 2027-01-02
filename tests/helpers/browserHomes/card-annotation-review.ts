@@ -11,7 +11,7 @@ import {
 import type { HomeRead } from "../browserFreshHome";
 
 const ID = "card-annotation-review";
-export const asked: HomeRead[] = [["inf:cards:thread", [ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [ID]]];
 
 /** Review f3/f4/f5: the same real card fixture used by the approved annotation journey. */
 export default async function seed(
@@ -33,8 +33,8 @@ export default async function seed(
     }
     new CardStore(db).upsert({
       id: ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: ANNOTATION_TITLE,
       ...(input?.repeatedMerge ? { taskId: ID } : {}),
       body:

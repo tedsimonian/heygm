@@ -1,6 +1,6 @@
 import Foundation
 
-/// An open card's unsent draft as the first mate's computer keeps it for every screen that shows the card
+/// An open card's unsent draft as the GM's computer keeps it for every screen that shows the card
 /// (docs/card-authoring.md, "Unsent picks follow you"; `CardDraft` in src/shared/cardDrafts.ts): the body's answers by
 /// question, the words in the card's own field and the notes waiting to go with them.
 public struct PhoneCardDraft: Equatable, Sendable {
@@ -68,12 +68,12 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     public var local: @MainActor (String) -> PhoneDraftLocal
     public var opening: @MainActor (String) -> PhoneDraftOpening
     public var apply: @MainActor (String, PhoneDraftParts) -> Void
-    /// Sends one change (`inf:cards:draft`) and returns the computer's answer; throws when it did not go or its answer
+    /// Sends one change (`gm:cards:draft`) and returns the computer's answer; throws when it did not go or its answer
     /// was lost.
     public var send: @MainActor (String, PhoneJSON) async throws -> PhoneJSON
-    /// Whether a change can reach the first mate's computer now.
+    /// Whether a change can reach the GM's computer now.
     public var canSend: @MainActor () -> Bool
-    /// Runs the closure once the captain has paused for `PhoneContract.draftQuietMs`.
+    /// Runs the closure once the person has paused for `PhoneContract.draftQuietMs`.
     public var later: @MainActor (@escaping @MainActor () -> Void) -> PhoneDraftTimer
 
     public init(local: @escaping @MainActor (String) -> PhoneDraftLocal, opening: @escaping @MainActor (String) -> PhoneDraftOpening,
@@ -96,9 +96,9 @@ public struct PhoneDraftLocal: Equatable, Sendable {
 
 /// The phone's side of each open card's draft: the rules of the Mac's `DraftSync` (src/renderer/src/app/draftSync.ts),
 /// which every window shares, without its saved revisions. The phone reads every draft at each welcome, sends what the
-/// captain changed here once they pause (`PhoneContract.draftQuietMs`), so words typed into the field never go key by
+/// person changed here once they pause (`PhoneContract.draftQuietMs`), so words typed into the field never go key by
 /// key, one request per card at a time with the newest change waiting behind it, and takes what another screen changed
-/// from the `inf:cards:draft` live frame. A part changed here and not yet sent is never overwritten by another screen's
+/// from the `gm:cards:draft` live frame. A part changed here and not yet sent is never overwritten by another screen's
 /// change: it goes next and is the later change. A part changed while the computer is out of reach keeps the revision
 /// the phone had then, in memory only, so it goes on return unless another screen changed the same part meanwhile.
 @MainActor public final class PhoneDraftSync {
@@ -125,7 +125,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     /// Parts changed here and not yet sent, with the revision each goes against, by card.
     private var dirty: [String: [String: Base]] = [:]
     /// Questions the phone's reading moved from no pick to a pick, by card. A pick of the option the card recommends
-    /// reads unchanged, as the card proposed it, yet it is the captain's own and worth a draft; a question another
+    /// reads unchanged, as the card proposed it, yet it is the person's own and worth a draft; a question another
     /// screen's draft filled in is here too, but the draft already holds it, so it sends nothing.
     private var picked: [String: Set<String>] = [:]
     private var flying: [String: Flight] = [:]
@@ -214,7 +214,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
         }
     }
 
-    /// Sends what changed here, one request per card at a time and never before the captain pauses. One request carries
+    /// Sends what changed here, one request per card at a time and never before the person pauses. One request carries
     /// the parts changed at the oldest revision, naming it; parts changed later go next with their own.
     private func flush(_ cardID: String) {
         guard welcomed, timers[cardID] == nil, flying[cardID] == nil, deps.canSend() else { return }
@@ -290,7 +290,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     }
 
     /// Takes a draft the computer said: each part another screen changed, or that refused what the phone sent, shows
-    /// here, unless the captain changed it here since and that change has yet to go.
+    /// here, unless the person changed it here since and that change has yet to go.
     private func adopt(_ draft: PhoneCardDraft, sent: Parts? = nil) {
         let cardID = draft.cardID
         let before = heard[cardID]
@@ -341,7 +341,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
 
     private func localParts(_ cardID: String, presentOnly: Bool) -> Parts { Self.parts(deps.local(cardID), presentOnly: presentOnly) }
 
-    /// An answer worth a draft where the draft holds none for its question: the captain's own.
+    /// An answer worth a draft where the draft holds none for its question: the person's own.
     static func ownAnswer(_ answer: PhoneJSON) -> Bool {
         !answer["skipped"].flag && (answer["changed"].flag || answer["written"].text != nil)
     }
@@ -351,7 +351,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
         !answer["skipped"].flag && (!answer["values"].list.isEmpty || answer["written"].text != nil)
     }
 
-    /// Whether a value here is worth sending against the draft's; `own` marks the captain's pick.
+    /// Whether a value here is worth sending against the draft's; `own` marks the person's pick.
     private static func differs(_ part: String, _ value: PhoneJSON, _ heard: Parts, own: Bool = false) -> Bool {
         guard let there = heard[part] else { return own || ownAnswer(value) }
         return there != value

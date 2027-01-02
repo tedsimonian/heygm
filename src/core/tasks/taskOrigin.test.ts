@@ -8,12 +8,12 @@ import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
 /**
- * The line under a card's title (INF-2326, the captain's words on INF-2299
- * and INF-2326: "Give the You asked line the nearest-starting-message rule,
+ * The line under a card's title (the person's words on an earlier task
+ * and an earlier task: "Give the You asked line the nearest-starting-message rule,
  * with automations, follow-ups, chain names and recorded clicks" and "when
  * it comes from an automation, it should just say it's ran by an automation
  * and name which one"). Each chain below has the shape of one of the six
- * real cards INF-2299 replayed; the walk reads saved messages and origins
+ * real cards an earlier task replayed; the walk reads saved messages and origins
  * through the task graph, nearest first.
  */
 
@@ -40,10 +40,10 @@ function setup() {
     cards.upsert({
       id,
       ...(taskId ? { taskId } : {}),
-      author: taskId ? "crewmate" : "firstmate",
+      author: taskId ? "helper" : "gm",
       priority: 0,
       title,
-      meta: taskId ? "crewmate" : "firstmate",
+      meta: taskId ? "helper" : "gm",
       body: "<p>Body.</p>",
       actions: [],
       status: "ready",
@@ -52,13 +52,13 @@ function setup() {
   };
   const addReply = (cardId: string, text: string) => {
     now += 1;
-    return cards.appendMessage({ cardId, who: "captain", text, at: now });
+    return cards.appendMessage({ cardId, who: "person", text, at: now });
   };
   return { db, tasks, cards, addCard, addReply, said, tick: () => (now += 1) };
 }
 
 /**
- * INF-6115: the thread a message ends on and the You asked line read one
+ * The thread a message ends on and the You asked line read one
  * origin. The messages whose thread reaches a task through the work it came
  * from are exactly the one its line quotes from beyond it, and none when the
  * line names an automation, a click, a task or a message on the task itself.
@@ -81,14 +81,14 @@ function threadAgrees(tasks: TaskService, ...ids: string[]) {
 
 describe("where a card's work came from", () => {
   it("skips a part's own later steer and reads the message that started its parent", () => {
-    // INF-2229's card quoted a 2:17 PM steer instead of the message that started the work.
+    // An earlier task's card quoted a 2:17 PM steer instead of the message that started the work.
     const { tasks, said } = setup();
     seedTask(tasks, { id: "assess", title: "Assess the journey checks", status: "idle" });
     said(
       "start",
       "recently we removed journey checks and phone checks from our PR checks. i want an assessment",
       "assess",
-      "tool:spawn_crewmate",
+      "tool:spawn_helper",
       true,
     );
     seedTask(tasks, {
@@ -97,7 +97,7 @@ describe("where a card's work came from", () => {
       status: "idle",
       parentId: "assess",
     });
-    said("steer", "also look at the phone lane", "compare", "tool:steer_crewmate");
+    said("steer", "also look at the phone lane", "compare", "tool:steer_helper");
     expect(tasks.capture.originAbout("compare")).toMatchObject({
       kind: "asked",
       text: expect.stringContaining("i want an assessment"),
@@ -132,9 +132,9 @@ describe("where a card's work came from", () => {
     });
     seedTask(tasks, { id: "fix", title: "Fix the story", status: "completed", parentId: "build" });
     seedTask(tasks, { id: "again", title: "Fix the story again", status: "idle" });
-    tasks.graph.link("fix", "again", "replaced-by", "firstmate");
+    tasks.graph.link("fix", "again", "replaced-by", "gm");
     said("merge", "merge it", "again", "tool:settle_task");
-    said("stop", "stop that", "again", "tool:interrupt_crewmate");
+    said("stop", "stop that", "again", "tool:interrupt_helper");
     expect(tasks.capture.originAbout("again")).toMatchObject({
       kind: "asked",
       text: expect.stringContaining("merged on its own"),
@@ -170,8 +170,8 @@ describe("where a card's work came from", () => {
     threadAgrees(tasks, "audit", "part");
   });
 
-  it("reads a click the work was filed from, with the button's words and what the captain wrote", () => {
-    // INF-2326's own cards: the captain's click on INF-2299's card, with what they wrote.
+  it("reads a click the work was filed from, with the button's words and what the person wrote", () => {
+    // An earlier task's own cards: the person's click on an earlier task's card, with what they wrote.
     const { tasks, said } = setup();
     seedTask(tasks, { id: "file", title: "File card improvements", status: "idle" });
     tasks.capture.saveOrigin("file", {
@@ -183,8 +183,8 @@ describe("where a card's work came from", () => {
     });
     // A message that came later and swept several tasks is never the source.
     seedTask(tasks, { id: "other", title: "Another task", status: "idle" });
-    said("sweep", "how are these going?", "file", "tool:steer_crewmate");
-    said("sweep2", "and these?", "other", "tool:steer_crewmate");
+    said("sweep", "how are these going?", "file", "tool:steer_helper");
+    said("sweep2", "and these?", "other", "tool:steer_helper");
     expect(tasks.capture.originAbout("file")).toMatchObject({
       kind: "chose",
       choice: "File the picked improvements",
@@ -201,7 +201,7 @@ describe("where a card's work came from", () => {
       "cut",
       "cut an alpha tonight and tell me what is slow",
       "alpha",
-      "tool:spawn_crewmate",
+      "tool:spawn_helper",
       true,
     );
     seedTask(tasks, { id: "slow", title: "Fix the slow journey", status: "idle" });
@@ -214,11 +214,11 @@ describe("where a card's work came from", () => {
   });
 
   it("quotes the words a report passed on, counting back to the task they were typed on", () => {
-    // INF-3202 replays INF-3192's line, which read "You asked · 1:57 PM ·
-    // through 2 tasks" with INF-3106's first message. The captain had typed
-    // message 4280 under INF-3106's plan card at 5:53 PM; its crewmate passed
-    // it on, and INF-3188 was filed from that report, INF-3192 after
-    // INF-3188's own report.
+    // An earlier task replays an earlier task's line, which read "You asked · 1:57 PM ·
+    // through 2 tasks" with an earlier task's first message. The person had typed
+    // message 4280 under a plan card at 5:53 PM; its helper passed
+    // it on, and an earlier task was filed from that report, an earlier task after
+    // an earlier task's own report.
     const { tasks } = setup();
     const started = 1_794_175_020_000; // 1:57 PM, the day of message 4280
     const typed = 1_794_189_223_422; // message 4280, 5:53 PM
@@ -226,38 +226,38 @@ describe("where a card's work came from", () => {
       "two pieces of feedback for ios heygm app. let's plan them in parallel, and don't constrain the solution to exactly what the user asked. understand their pain point and design a thoughtful solution for each: 1) Keyboard trap: replying to a card";
     const relayed =
       "ask GM to separately investigate and fix this stale picture problem. that was super confusing";
-    seedTask(tasks, { id: "inf-3106", title: "Plan the keyboard trap fix", status: "idle" });
+    seedTask(tasks, { id: "hgm-3106", title: "Plan the keyboard trap fix", status: "idle" });
     tasks.capture.openAsk({ id: "m-first", text: first, at: started });
-    tasks.capture.attachAsk("m-first", "inf-3106", "tool:spawn_crewmate", true);
+    tasks.capture.attachAsk("m-first", "hgm-3106", "tool:spawn_helper", true);
     tasks.capture.closeAsk("m-first", "closed");
-    seedTask(tasks, { id: "inf-3188", title: "Fix stale card pictures", status: "completed" });
+    seedTask(tasks, { id: "hgm-3188", title: "Fix stale card pictures", status: "completed" });
     expect(
-      tasks.capture.saveOrigin("inf-3188", {
+      tasks.capture.saveOrigin("hgm-3188", {
         kind: "report",
-        taskId: "inf-3106",
+        taskId: "hgm-3106",
         words: { text: relayed, at: typed },
       }),
     ).toBe(true);
     seedTask(tasks, {
-      id: "inf-3192",
+      id: "hgm-3192",
       title: "Show the user when a card's pictures did not change",
       status: "idle",
     });
-    tasks.capture.saveOrigin("inf-3192", { kind: "report", taskId: "inf-3188" });
-    expect(tasks.capture.originAbout("inf-3192")).toEqual({
+    tasks.capture.saveOrigin("hgm-3192", { kind: "report", taskId: "hgm-3188" });
+    expect(tasks.capture.originAbout("hgm-3192")).toEqual({
       kind: "asked",
       at: typed,
       text: relayed,
       through: 2,
     });
-    expect(tasks.capture.originAbout("inf-3188")).toMatchObject({ at: typed, through: 1 });
-    expect(tasks.timeline("inf-3188").at(-1)?.text).toBe(
-      `Filed after ${tasks.get("inf-3106")?.key}'s report, which passed on your words`,
+    expect(tasks.capture.originAbout("hgm-3188")).toMatchObject({ at: typed, through: 1 });
+    expect(tasks.timeline("hgm-3188").at(-1)?.text).toBe(
+      `Filed after ${tasks.get("hgm-3106")?.key}'s report, which passed on your words`,
     );
     // A report that named no words still leads on to the reporting task's own origin.
-    seedTask(tasks, { id: "inf-3187", title: "Plan the stale picture fix", status: "idle" });
-    tasks.capture.saveOrigin("inf-3187", { kind: "report", taskId: "inf-3106" });
-    expect(tasks.capture.originAbout("inf-3187")).toEqual({
+    seedTask(tasks, { id: "hgm-3187", title: "Plan the stale picture fix", status: "idle" });
+    tasks.capture.saveOrigin("hgm-3187", { kind: "report", taskId: "hgm-3106" });
+    expect(tasks.capture.originAbout("hgm-3187")).toEqual({
       kind: "asked",
       at: started,
       text: first,
@@ -265,11 +265,11 @@ describe("where a card's work came from", () => {
     });
   });
 
-  it("names the task a change the first mate marked its own came from, never quoting its message", () => {
-    // INF-3653 replays INF-3650's merge card, which read "You asked · Nov 9,
-    // 10:39 AM · through 1 task" with INF-3323's lavish-axi message, though
-    // the first mate started INF-3650 itself after INF-3323's report. The
-    // captain's rule A: "work the first mate marked its own reads "From" its task".
+  it("names the task a change the GM marked its own came from, never quoting its message", () => {
+    // An earlier task replays an earlier task's merge card, which read "You asked · Nov 9,
+    // 10:39 AM · through 1 task" with an earlier task's lavish-axi message, though
+    // the GM started an earlier task itself after a report. The
+    // person's rule A: "work the GM marked its own reads "From" its task".
     const { tasks, said } = setup();
     const lavish =
       "i want a fable helper to look into my OSS project lavish-axi, and specifically it allows user the select elements on the page and annotate it with comments that get sent back to the agent";
@@ -305,7 +305,7 @@ describe("where a card's work came from", () => {
       key: tasks.get("52bdee35")?.key,
     });
     // An answer step of a sequence carries the same mark and still reads the
-    // captain's message it answers; so does the same work not marked its own.
+    // person's message it answers; so does the same work not marked its own.
     seedTask(tasks, {
       id: "step",
       title: "Read the annotation code",
@@ -325,7 +325,7 @@ describe("where a card's work came from", () => {
   });
 
   it("falls back to a message aimed at this work alone, then to the nearest task it came from", () => {
-    // INF-2112's card had no line: its work came from a task nobody asked for in words.
+    // An earlier task's card had no line: its work came from a task nobody asked for in words.
     const { tasks, said } = setup();
     seedTask(tasks, {
       id: "alpha",
@@ -345,7 +345,7 @@ describe("where a card's work came from", () => {
       key: alpha?.key,
       title: "Cut tonight's alpha and report slow and new failures",
     });
-    said("note", "keep the timeout as it is", "slow", "tool:steer_crewmate");
+    said("note", "keep the timeout as it is", "slow", "tool:steer_helper");
     expect(tasks.capture.originAbout("slow")).toMatchObject({
       kind: "said",
       text: "keep the timeout as it is",
@@ -357,7 +357,7 @@ describe("where a card's work came from", () => {
   it("reads no task beyond the nearest one that holds the origin", () => {
     // The card stack draws this line for every open card each time it
     // rebuilds; a walk that read every task a card's work follows up on
-    // paused the window while a checks reading redrew one card (INF-6958).
+    // paused the window while a checks reading redrew one card.
     const { tasks, said } = setup();
     const chain = ["older", "old", "start"];
     chain.forEach((id, index) => {
@@ -374,7 +374,7 @@ describe("where a card's work came from", () => {
         true,
       );
       const earlier = chain[index - 1];
-      if (earlier) tasks.graph.link(id, earlier, "discovered-from", "firstmate");
+      if (earlier) tasks.graph.link(id, earlier, "discovered-from", "gm");
     });
     seedTask(tasks, { id: "part", title: "Time the journey", status: "idle", parentId: "start" });
     const read = vi.spyOn(TaskEventStore.prototype, "listOriginEvents");
@@ -392,32 +392,32 @@ describe("where a card's work came from", () => {
     }
   });
 
-  // INF-9278: INF-9268 (review) -> INF-9066 (build) -> INF-9049 (plan with a
-  // wordless report origin to INF-8785 and a startedFromCard note) -> INF-8785
-  // -> INF-8768 (Dec 3 listening animation ask). The walk reads the
+  // An earlier task (review) -> an earlier task (build) -> an earlier task (plan with a
+  // wordless report origin to an earlier task and a startedFromCard note) -> an earlier task
+  // -> an earlier task (Dec 3 listening animation ask). The walk reads the
   // started-from-card note ahead of the wordless report and quotes the reply
   // 2 tasks away without reopening the closed ask's thread.
   it("quotes a started-from-card reply ahead of a wordless report without reopening the ask's thread", () => {
     const { db, tasks, addCard, addReply, said } = setup();
     try {
       seedTask(tasks, {
-        id: "inf-8768",
+        id: "hgm-8768",
         title: "Prototype non-spinning listening",
         status: "completed",
       });
       said(
         "dec3",
         "let's prototype some variants of the listening animation",
-        "inf-8768",
-        "tool:spawn_crewmate",
+        "hgm-8768",
+        "tool:spawn_helper",
         true,
       );
-      const inf8768 = tasks.get("inf-8768");
+      const hgm8768 = tasks.get("hgm-8768");
       seedTask(tasks, {
-        id: "inf-8785",
+        id: "hgm-8785",
         title: "Make calm GM the default",
         status: "completed",
-        shape: { kind: "implement", basis: inf8768?.key },
+        shape: { kind: "implement", basis: hgm8768?.key },
       });
 
       const cardId = "card-run-91e2cfe0";
@@ -443,26 +443,26 @@ describe("where a card's work came from", () => {
       const answeredAt = tasks.capture.getAsk("64c3eecf")?.answeredAt;
       expect(answeredAt).toEqual(expect.any(Number));
 
-      seedTask(tasks, { id: "inf-9049", title: "Plan for issue #287", status: "completed" });
-      tasks.capture.saveOrigin("inf-9049", { kind: "report", taskId: "inf-8785" });
-      tasks.capture.recordStartedFromCard("inf-9049", { cardId, reply: reply.id });
+      seedTask(tasks, { id: "hgm-9049", title: "Plan for issue #287", status: "completed" });
+      tasks.capture.saveOrigin("hgm-9049", { kind: "report", taskId: "hgm-8785" });
+      tasks.capture.recordStartedFromCard("hgm-9049", { cardId, reply: reply.id });
 
-      const inf9049 = tasks.get("inf-9049");
+      const hgm9049 = tasks.get("hgm-9049");
       seedTask(tasks, {
-        id: "inf-9066",
+        id: "hgm-9066",
         title: "Decision cards setting per repository",
         status: "idle",
-        shape: { kind: "implement", basis: inf9049?.key },
+        shape: { kind: "implement", basis: hgm9049?.key },
       });
       seedTask(tasks, {
-        id: "inf-9268",
+        id: "hgm-9268",
         title: "Review of the Decision cards setting",
         status: "idle",
-        parentId: "inf-9066",
+        parentId: "hgm-9066",
         shape: { kind: "review", kind_source: "host:review" },
       });
 
-      expect(tasks.capture.originAbout("inf-9268")).toEqual({
+      expect(tasks.capture.originAbout("hgm-9268")).toEqual({
         kind: "replied",
         at: replyAskAt,
         text: "actually i'd like to plan this one",
@@ -470,7 +470,7 @@ describe("where a card's work came from", () => {
         card: "Outside intake: issue #287",
         through: 2,
       });
-      expect(tasks.capture.originAbout("inf-9066")).toEqual({
+      expect(tasks.capture.originAbout("hgm-9066")).toEqual({
         kind: "replied",
         at: replyAskAt,
         text: "actually i'd like to plan this one",
@@ -478,7 +478,7 @@ describe("where a card's work came from", () => {
         card: "Outside intake: issue #287",
         through: 1,
       });
-      expect(tasks.capture.originAbout("inf-9049")).toEqual({
+      expect(tasks.capture.originAbout("hgm-9049")).toEqual({
         kind: "replied",
         at: replyAskAt,
         text: "actually i'd like to plan this one",
@@ -489,25 +489,25 @@ describe("where a card's work came from", () => {
       // The closed ask stays answered and never reopens into open threads or asksAbove.
       expect(tasks.capture.getAsk("64c3eecf")?.answeredAt).toBe(answeredAt);
       expect(tasks.capture.openThreadAsks().some((ask) => ask.id === "64c3eecf")).toBe(false);
-      expect(tasks.capture.asksAbove("inf-9268").some((ask) => ask.id === "64c3eecf")).toBe(false);
-      expect(tasks.capture.asksAbove("inf-9049").some((ask) => ask.id === "64c3eecf")).toBe(false);
+      expect(tasks.capture.asksAbove("hgm-9268").some((ask) => ask.id === "64c3eecf")).toBe(false);
+      expect(tasks.capture.asksAbove("hgm-9049").some((ask) => ask.id === "64c3eecf")).toBe(false);
     } finally {
       db.close();
     }
   });
 
-  // INF-10811 replays INF-9444's card, which read "You asked · Dec 4, 1:52 AM ·
-  // through 1 task" with INF-8917's TestFlight message, though INF-8917's
-  // crewmate filed INF-9444 as a defect it found on main (the captain's words:
+  // An earlier task replays an earlier task's card, which read "You asked · Dec 4, 1:52 AM ·
+  // through 1 task" with an earlier task's TestFlight message, though an earlier task's
+  // helper filed an earlier task as a defect it found on main (the person's words:
   // "this "you asked" line is completely wrong").
-  it("names the task a crewmate found a follow-up on, never quoting the message that started it", () => {
+  it("names the task a helper found a follow-up on, never quoting the message that started it", () => {
     const { db, tasks, said } = setup();
     try {
       const title = "Cut a TestFlight release after active iOS work merges";
       const testflight =
         "once all current active ongoing ios heygm work all merged, cut a testflight";
       seedTask(tasks, { id: "0f2238c4", title, status: "completed" });
-      said("6c1d0a2e", testflight, "0f2238c4", "tool:spawn_crewmate", true);
+      said("6c1d0a2e", testflight, "0f2238c4", "tool:spawn_helper", true);
       const follow = (id: string, followTitle: string) =>
         tasks.fileFollowup({
           id,
@@ -516,24 +516,24 @@ describe("where a card's work came from", () => {
           goal: "The iOS journey passes on main again.",
           why: "testJoinAndRead timed out waiting for Appearance on main.",
           prompt: "Investigate the timeout.",
-          actor: "crewmate",
+          actor: "helper",
         }).record;
       const found = follow("c73b4b28", "Investigate testJoinAndRead Appearance timeout on main");
       const origin = tasks.get("0f2238c4");
       const from = { kind: "from", at: origin?.createdAt, key: origin?.key, title };
       expect(tasks.capture.originAbout(found.id)).toEqual(from);
-      // The first mate starting it on the finder's report names the same task.
+      // The GM starting it on the finder's report names the same task.
       expect(tasks.capture.saveOrigin(found.id, { kind: "report", taskId: "0f2238c4" })).toBe(true);
       expect(tasks.capture.originAbout(found.id)).toEqual(from);
-      // A message aimed at the follow-up alone still reads as the captain's.
-      said("4b7e9f10", "look at the Settings shortcut first", found.id, "tool:steer_crewmate");
+      // A message aimed at the follow-up alone still reads as the person's.
+      said("4b7e9f10", "look at the Settings shortcut first", found.id, "tool:steer_helper");
       expect(tasks.capture.originAbout(found.id)).toMatchObject({
         kind: "said",
         text: "look at the Settings shortcut first",
         through: 0,
       });
 
-      // A program the crewmate started for its own work, and its part, still
+      // A program the helper started for its own work, and its part, still
       // read the message that started that work.
       seedTask(tasks, {
         id: "program",
@@ -541,7 +541,7 @@ describe("where a card's work came from", () => {
         status: "running",
         shape: { kind: "research", program: { script: "return null;", bound: 4 } },
       });
-      tasks.graph.link("program", "0f2238c4", "discovered-from", "crewmate");
+      tasks.graph.link("program", "0f2238c4", "discovered-from", "helper");
       seedTask(tasks, {
         id: "program-part",
         title: "Read the last build's log",
@@ -558,9 +558,9 @@ describe("where a card's work came from", () => {
         text: testflight,
         through: 2,
       });
-      // So does a takeover the crewmate filed, branched from the work it continues.
+      // So does a takeover the helper filed, branched from the work it continues.
       const takeover = follow("takeover", "Take over: my branch");
-      tasks.updateFields(takeover.id, { branchFrom: origin?.key }, "firstmate");
+      tasks.updateFields(takeover.id, { branchFrom: origin?.key }, "gm");
       expect(tasks.capture.originAbout(takeover.id)).toMatchObject({
         kind: "asked",
         text: testflight,
@@ -571,12 +571,12 @@ describe("where a card's work came from", () => {
     }
   });
 
-  // Bounded check for INF-10811's rule: the line quotes the message that
+  // Bounded check for an earlier task's rule: the line quotes the message that
   // started a chain only when no hop between it and the card is a follow-up a
-  // crewmate found; across one, it reads "From" the task beside the card's.
-  it("quotes a chain's starting message unless a crewmate follow-up sits between, across every chain of up to three hops", () => {
+  // helper found; across one, it reads "From" the task beside the card's.
+  it("quotes a chain's starting message unless a helper follow-up sits between, across every chain of up to three hops", () => {
     const { db, tasks, said } = setup();
-    const kinds = ["parent", "basis", "handed", "report", "found", "program", "firstmate"] as const;
+    const kinds = ["parent", "basis", "handed", "report", "found", "program", "gm"] as const;
     type Hop = (typeof kinds)[number];
     const chains: Hop[][] = [];
     const extend = (chain: Hop[]): void => {
@@ -593,7 +593,7 @@ describe("where a card's work came from", () => {
           title: `Chain ${index} start`,
           status: "completed",
         });
-        said(`c${index}-ask`, text, ids[0] as string, "tool:spawn_crewmate", true);
+        said(`c${index}-ask`, text, ids[0] as string, "tool:spawn_helper", true);
         chain.forEach((hop, at) => {
           const [earlier, id] = [ids[at] as string, ids[at + 1] as string];
           const title = `Chain ${index} hop ${at + 1}`;
@@ -605,7 +605,7 @@ describe("where a card's work came from", () => {
               goal: "The defect is fixed.",
               why: "Found outside the task's work.",
               prompt: "Fix it.",
-              actor: "crewmate",
+              actor: "helper",
             });
             return;
           }
@@ -626,10 +626,10 @@ describe("where a card's work came from", () => {
                 }
               : {}),
           });
-          if (hop === "handed") tasks.graph.link(earlier, id, "replaced-by", "firstmate");
+          if (hop === "handed") tasks.graph.link(earlier, id, "replaced-by", "gm");
           if (hop === "report") tasks.capture.saveOrigin(id, { kind: "report", taskId: earlier });
-          if (hop === "program") tasks.graph.link(id, earlier, "discovered-from", "crewmate");
-          if (hop === "firstmate") tasks.graph.link(id, earlier, "discovered-from", "firstmate");
+          if (hop === "program") tasks.graph.link(id, earlier, "discovered-from", "helper");
+          if (hop === "gm") tasks.graph.link(id, earlier, "discovered-from", "gm");
         });
         const card = ids[chain.length] as string;
         const label = `chain ${chain.join(" > ")}`;
@@ -660,7 +660,7 @@ describe("where a card's work came from", () => {
     const { db, tasks, addCard, addReply } = setup();
     try {
       seedTask(tasks, { id: "reporter", title: "Reporter task", status: "completed" });
-      const cardId = "card-crew-1";
+      const cardId = "card-studio-1";
       addCard(cardId, "Helper card", "reporter");
       const reply = addReply(cardId, "split that into a follow-up");
       seedTask(tasks, { id: "follow", title: "Follow-up task", status: "idle" });
@@ -709,7 +709,7 @@ describe("where a card's work came from", () => {
     }
   });
 
-  // Bounded check for INF-9278's walk rule: across every combination of earlier
+  // Bounded check for an earlier task's walk rule: across every combination of earlier
   // origin (none, starting ask, automation, wordless report), startedFromCard
   // presence (absent, present), and resolution state (typed ask + card reply,
   // card reply only, neither) on the real TaskService and CardStore.
@@ -718,7 +718,7 @@ describe("where a card's work came from", () => {
     let cases = 0;
     try {
       seedTask(tasks, { id: "upstream", title: "Upstream task", status: "completed" });
-      said("upstream-ask", "upstream request", "upstream", "tool:spawn_crewmate", true);
+      said("upstream-ask", "upstream request", "upstream", "tool:spawn_helper", true);
 
       for (const earlier of ["none", "starting-ask", "automation", "wordless-report"] as const)
         for (const hasFromCard of [false, true])
@@ -729,7 +729,7 @@ describe("where a card's work came from", () => {
             seedTask(tasks, { id: taskId, title: `Task ${cases}`, status: "idle" });
 
             if (earlier === "starting-ask") {
-              said(`ask-${cases}`, `direct ask ${cases}`, taskId, "tool:spawn_crewmate", true);
+              said(`ask-${cases}`, `direct ask ${cases}`, taskId, "tool:spawn_helper", true);
             } else if (earlier === "automation") {
               tasks.capture.saveOrigin(taskId, {
                 kind: "automation",
@@ -818,7 +818,7 @@ describe("where a card's work came from", () => {
     }
   });
 
-  // Issue #618 / INF-9632: a reply typed under an older card that starts new
+  // Issue #618 / an earlier task: a reply typed under an older card that starts new
   // work names that card and keeps its id, and a click origin also keeps cardId.
   it("names and links the source card for a typed-under-card ask and keeps cardId on chose", () => {
     const { db, tasks, addCard, addReply } = setup();
@@ -834,7 +834,7 @@ describe("where a card's work came from", () => {
         at: 2_000,
         typedUnder: { cardId: draftCardId, line: reply.id },
       });
-      tasks.capture.attachAsk("ask-reply", "reply-work", "tool:spawn_crewmate", true);
+      tasks.capture.attachAsk("ask-reply", "reply-work", "tool:spawn_helper", true);
       tasks.capture.closeAsk("ask-reply", "closed");
 
       expect(tasks.capture.originAbout("reply-work")).toEqual({

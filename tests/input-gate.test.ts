@@ -9,7 +9,7 @@ import { type InputGate, startInputGate } from "../scripts/evals/inputGate.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: the approved paired comparison's input ceiling holds before a request leaves the
-// computer, through a route that leaves what the client sends unchanged (INF-16004's goal:
+// computer, through a route that leaves what the client sends unchanged (an earlier task's goal:
 // "enforce a fresh, cache-read and cache-write input ceiling before dispatch ... without changing
 // the plain comparison prompt").
 

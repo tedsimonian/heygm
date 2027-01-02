@@ -15,7 +15,7 @@ import { deriveProjectKey } from "../tasks/projectKey";
 export type MoveSource = { id: string; key: string; name: string; empties: boolean };
 
 /**
- * A checked move of repositories into one project (INF-5005), read before
+ * A checked move of repositories into one project, read before
  * anything is written: the repositories, the projects they leave, and the
  * project they join - an existing one, the removed project a repository
  * was made with brought back, or a new one.
@@ -176,7 +176,7 @@ export type MoveImpact = {
 };
 
 /**
- * What a move of repositories takes along (INF-5005), read before anything
+ * What a move of repositories takes along, read before anything
  * is written: the tasks that join (`TaskService.tasksJoining`) and how many
  * automations move: those about a project it empties, and the rules a
  * moving repository's own files declare (docs/project-files.md), which
@@ -223,10 +223,10 @@ export const STALE_MOVE_CARD =
   "The projects changed since this card was written. Ask for a new card.";
 
 /**
- * One digest of everything a move card promises (INF-5005): the
+ * One digest of everything a move card promises: the
  * repositories, the projects they leave and join (less the id a new
  * project would take), and the tasks and automations that go with them.
- * `inf:repos:move` compares it in the same synchronous run as its write, so
+ * `gm:repos:move` compares it in the same synchronous run as its write, so
  * a click never applies a move other than the one its card showed.
  */
 export function moveFingerprint(move: RepositoryMove, impact: MoveImpact): string {

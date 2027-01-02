@@ -2,22 +2,22 @@
  * Accepted session-audit finding: a Starting feed line names every finished
  * prerequisite by title and key, rather than its internal id.
  * The real supervisor dispatches stored task dependencies; only the model
- * session and workspace use the shared crew harness stand-ins.
+ * session and workspace use the shared studio harness stand-ins.
  */
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("completed prerequisites in the start feed", () => {
   it.each([1, 3])("names all %i finished tasks by title and key", async (count) => {
-    const { supervisor, tasks, events, sessions } = setup(fakeCrewmate());
+    const { supervisor, tasks, events, sessions } = setup(fakeHelper());
     const prerequisites = ["Split card handling", "Check saved answers", "Review task delivery"]
       .slice(0, count)
       .map((title) => supervisor.intake.plan({ title, intent: intentOf(title) }));
@@ -37,11 +37,11 @@ describe("completed prerequisites in the start feed", () => {
     expect(tasks.get(dependent.id)?.status).toBe("active");
     expect(sessions.open).toHaveBeenCalledTimes(1);
     const starts = events.filter(
-      (event) => event.type === "firstmate_note" && event.text.startsWith("Starting "),
+      (event) => event.type === "gm_note" && event.text.startsWith("Starting "),
     );
     expect(starts).toEqual([
       {
-        type: "firstmate_note",
+        type: "gm_note",
         text: `Starting "${dependent.title}" - ${prerequisites
           .map((task) => `"${task.title}" (${task.key})`)
           .join(" and ")} finished.`,

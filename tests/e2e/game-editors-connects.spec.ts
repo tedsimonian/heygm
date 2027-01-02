@@ -131,7 +131,7 @@ const LOOT: Files = {
     { ...all("/stats", [name, num("base", "At the start")]), id: "stats", component: "Table" },
   ),
 };
-// A race has one cup, plain words to pick from, and cars and crew that lead to each other.
+// A race has one cup, plain words to pick from, and cars and studio that lead to each other.
 const RACE: Files = {
   "race.json": {
     laps: 3,
@@ -142,7 +142,7 @@ const RACE: Files = {
       { id: 1, name: "Comet", driver: "ada", tire: "soft" },
       { id: 2, name: "Bolt", driver: "bo", tire: "hard" },
     ],
-    crew: [
+    studio: [
       { id: "ada", name: "Ada", rival: "bo" },
       { id: "bo", name: "Bo", rival: "ada", dream: 1 },
     ],
@@ -166,22 +166,22 @@ const RACE: Files = {
       value: at("/race/cup"),
       fields: [pick("track", "Track", "/race/tracks"), pick("tire", "Tires", "/race/tires")],
     },
-    { id: "garage", component: "Column", children: ["cars", "crew"] },
+    { id: "garage", component: "Column", children: ["cars", "studio"] },
     {
       ...all("/race/cars", [
         name,
-        pick("driver", "Driver", "/race/crew"),
+        pick("driver", "Driver", "/race/studio"),
         pick("tire", "Tires", "/race/tires"),
       ]),
       id: "cars",
     },
     {
-      ...all("/race/crew", [
+      ...all("/race/studio", [
         name,
-        pick("rival", "Rival", "/race/crew"),
+        pick("rival", "Rival", "/race/studio"),
         pick("dream", "Dream car", "/race/cars", { optional: true }),
       ]),
-      id: "crew",
+      id: "studio",
       component: "Table",
     },
   ),

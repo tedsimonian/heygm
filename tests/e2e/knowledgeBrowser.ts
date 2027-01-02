@@ -136,7 +136,7 @@ export async function focusInBrowser(page: Page): Promise<string | null> {
  * Holds the animation frames the browser's page asks for until `release`
  * runs them, in the order they were asked for (`holdFrames`): a virtual
  * Mac's hidden window drew the frame a tab's key had asked for after focus
- * had moved on to a finding row (INF-699).
+ * had moved on to a finding row.
  */
 export function holdBrowserFrames(page: Page): Promise<{ release: () => Promise<void> }> {
   return holdFrames(browser(page));
@@ -253,7 +253,7 @@ export async function pressIn(control: Locator): Promise<void> {
 }
 
 /**
- * Presses the Graph link in the Knowledge panel as the captain's click
+ * Presses the Graph link in the Knowledge panel as the person's click
  * does: the click gives the panel's page the window's focus - a card the
  * panel puts up comes to the front only from his own click or key in it -
  * and presses the link, dispatched in the page itself.
@@ -270,7 +270,7 @@ export function knowledgeSummary(page: Page): Locator {
   return knowledgePanel(page).locator("[data-panel-summary]");
 }
 
-/** Project applicability filters only Directions; the graph stays captain-owned. */
+/** Project applicability filters only Directions; the graph stays person-owned. */
 export async function filterDirections(page: Page, scope: string): Promise<void> {
   await pressIn(tab(page, "directions"));
   await browser(page).locator("[data-knowledge-scope-select]").selectOption(scope);
@@ -278,11 +278,11 @@ export async function filterDirections(page: Page, scope: string): Promise<void>
 
 /** The knowledge references a card body's frame linked, in the order the body writes them. */
 export function linkedReferences(frame: FrameLocator): Locator {
-  return frame.locator("a[data-inf-entry]");
+  return frame.locator("a[data-gm-entry]");
 }
 
 export function reference(frame: FrameLocator, id: string): Locator {
-  return frame.locator(`a[data-inf-entry="${id}"]`);
+  return frame.locator(`a[data-gm-entry="${id}"]`);
 }
 
 export function askAboutThis(page: Page): Locator {

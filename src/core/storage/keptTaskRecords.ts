@@ -10,7 +10,7 @@ import type { TaskRecord } from "./taskRecordTypes";
  * pass reads each waiting task's closed blocker and that blocker's parts
  * every minute, and a bound smaller than that walk evicts each record before
  * the next pass reads it again, so every pass would rebuild them all from
- * SQLite (INF-8306, INF-12444). The live
+ * SQLite. The live
  * count is the kept live records', which a drop of everything empties until
  * the next live list reads them again.
  */

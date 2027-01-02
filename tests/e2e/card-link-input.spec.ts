@@ -9,7 +9,7 @@ import { launchApp } from "./launch";
 import { cardReply, showCard, shownEntry, stageAtRest } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
-// INF-14427's plan, part share-input: the captain's "author should be able to view other people's inputs in their
+// A plan, part share-input: the person's "author should be able to view other people's inputs in their
 // heygm app". A shared card counts the votes and notes from its link in its corner, beside each option and
 // button with nothing picked; From the link lists every note as text, with Use in my reply and Remove; new input
 // raises no card; it all stays after the link ends. The viewer is the page's own protocol over the stand-in; a real
@@ -28,8 +28,8 @@ function seedCard(userDataDir: string): void {
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body:
@@ -96,7 +96,7 @@ test("a shared card shows what came in from its link, and From the link lists it
         m.cardLinkInputOpen({ counts: counted(2, 1) }),
       );
       const body = cardBody(page, TITLE);
-      await expect(body.locator("[data-inf-vote-count]")).toHaveText(["0", "1"]);
+      await expect(body.locator("[data-gm-vote-count]")).toHaveText(["0", "1"]);
       await expect(body.locator("input:checked")).toHaveCount(0);
       await expect(
         shownEntry(page).locator('[data-link-button-votes="wait"] [aria-hidden="true"]'),

@@ -17,7 +17,7 @@ struct CharacterMachine {
     private var fidgetAfter: Double
     private var heldReply: Emote?
     private var listening = false
-    /// The captain's press cleared the stage while another emote played: the fidget it plays next.
+    /// The person's press cleared the stage while another emote played: the fidget it plays next.
     private var heldClearFidget = false
     private let random: () -> Double
 
@@ -57,7 +57,7 @@ struct CharacterMachine {
         }
         go(emote, now); return true
     }
-    /// The captain's own press took the last card off the stage: one fidget, after any emote playing; attention wins.
+    /// The person's own press took the last card off the stage: one fidget, after any emote playing; attention wins.
     @discardableResult mutating func stageCleared(now: Double) -> Bool {
         if listening { return false }
         if request(.fidget, now: now) { return true }

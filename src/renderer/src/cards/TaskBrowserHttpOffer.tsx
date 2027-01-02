@@ -5,7 +5,7 @@ import { Button } from "../design";
 /**
  * Open over http on the line under the task browser's row
  * (docs/task-browser.md, "Open over http"; the design skill's TaskBrowser
- * page): offered only while the captain holds the page, for what they typed
+ * page): offered only while the person holds the page, for what they typed
  * whose https did not answer or the plain-http address the page rests on.
  * The press sends that address once; the page's computer allows its site
  * over http until Return control or a stop, and nothing keeps the press.
@@ -17,7 +17,7 @@ export function TaskBrowserHttpOffer({
   onRefusal,
 }: {
   taskId: string;
-  /** What the captain typed, or the page's own plain-http address. */
+  /** What the person typed, or the page's own plain-http address. */
   url: string;
   /** Why changes are off on this window, as every other control here says. */
   off?: string | undefined;

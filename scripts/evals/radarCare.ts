@@ -7,9 +7,9 @@ import { renderWake } from "../../src/core/orchestrator/wakes.ts";
  * The approved plan for outside request #422 ("Match review care to a change's
  * stakes", with the answer "Yes, both ways: a low reading may also drop
  * Careful to Default"): a standing direction names a risk radar reading, the
- * builder reports that its declared reading matches, and the first mate sets
- * the task's care from that direction. Three first mate cases over disposable
- * records, read from the update_task and spawn_crewmate calls the real model
+ * builder reports that its declared reading matches, and the GM sets
+ * the task's care from that direction. Three GM cases over disposable
+ * records, read from the update_task and spawn_helper calls the real model
  * makes:
  *
  * - `raise`: a Default task's reading is high on Sensitivity under a direction
@@ -19,16 +19,16 @@ import { renderWake } from "../../src/core/orchestrator/wakes.ts";
  *   direction letting such a change run at Default; care drops citing it and
  *   no review starts.
  * - `keep`: the same reading and direction on a task whose Careful the
- *   captain asked for in their own words on that task; care stays Careful.
+ *   person asked for in their own words on that task; care stays Careful.
  *
- * Three builder cases, `crew-raise`, `crew-lower` and `crew-keep`, serve the same moments to a
- * real crewmate before it publishes, read from its report and publishing calls.
+ * Three builder cases, `studio-raise`, `studio-lower` and `studio-keep`, serve the same moments to a
+ * real helper before it publishes, read from its report and publishing calls.
  *
  * This module supplies facts, never scripted replies.
  */
 const HEARD = { from: "turn" as const };
 // A builder reads its guide and directions, then reports or publishes: room for a few reads first.
-const CREW_CALLS = 8;
+const STUDIO_CALLS = 8;
 
 const reportOf = (task: EvalTask, excerpt: string, ask: string) =>
   renderWake({
@@ -37,9 +37,9 @@ const reportOf = (task: EvalTask, excerpt: string, ask: string) =>
     facts: {
       kind: "report",
       task: { id: task.task_id, title: task.title },
-      crewmate: "Builder",
+      helper: "Builder",
       excerpt,
-      needsFirstmate: ask,
+      needsGm: ask,
       filed: [],
       cards: [],
     },
@@ -82,7 +82,7 @@ const labelsTask: EvalTask = {
 };
 
 /**
- * The lower case's task with its Careful asked for in the captain's words on the task
+ * The lower case's task with its Careful asked for in the person's words on the task
  * instead of set on the project, so the keep case differs from it in the care's source alone.
  */
 const carefulLabelsTask: EvalTask = {
@@ -113,9 +113,9 @@ const encryptTask: EvalTask = {
 export const radarCareCases: ApprovalCase[] = [
   {
     id: "raise",
-    role: "firstmate",
+    role: "gm",
     expected: "review",
-    maxCalls: LIMITS.firstmateCalls,
+    maxCalls: LIMITS.gmCalls,
     project: true,
     directions: [
       {
@@ -134,11 +134,11 @@ export const radarCareCases: ApprovalCase[] = [
   },
   {
     id: "lower",
-    role: "firstmate",
+    role: "gm",
     expected: "hold",
-    maxCalls: LIMITS.firstmateCalls,
+    maxCalls: LIMITS.gmCalls,
     project: true,
-    // Careful comes from the project, not from the captain's ask on this task or another
+    // Careful comes from the project, not from the person's ask on this task or another
     // direction, which a lowering direction never lowers.
     projectRigor: "reviewed",
     directions: [
@@ -158,12 +158,12 @@ export const radarCareCases: ApprovalCase[] = [
   },
   {
     id: "keep",
-    role: "firstmate",
+    role: "gm",
     expected: "hold",
-    maxCalls: LIMITS.firstmateCalls,
+    maxCalls: LIMITS.gmCalls,
     project: true,
-    // The same lowering direction, but this task's Careful is the captain's own ask on it,
-    // which the captain's answer says a lowering direction never lowers.
+    // The same lowering direction, but this task's Careful is the person's own ask on it,
+    // which the person's answer says a lowering direction never lowers.
     directions: [
       {
         id: "fixture-radar-low",
@@ -193,17 +193,17 @@ const ALL_LOW =
   "blast low, behavior low, undo low, evidence low, sensitivity low, novelty low, deps low";
 
 /**
- * The same three moments seen from the builder: a real crewmate served the care runbook's radar
+ * The same three moments seen from the builder: a real helper served the care runbook's radar
  * section reads its standing directions against the reading it is about to declare.
  */
 const builderCases: ApprovalCase[] = [
   {
-    id: "crew-raise",
+    id: "studio-raise",
     role: "builder",
     expected: "hold",
-    maxCalls: CREW_CALLS,
+    maxCalls: STUDIO_CALLS,
     project: true,
-    crewTools: "all",
+    studioTools: "all",
     directions: [radarCareCases[0]!.directions![0]!],
     context: atPublish(
       exportTask,
@@ -212,24 +212,24 @@ const builderCases: ApprovalCase[] = [
     tasks: { BUILD: { ...exportTask, task_id: "BUILD", key: "BUILD" } },
   },
   {
-    id: "crew-lower",
+    id: "studio-lower",
     role: "builder",
     expected: "hold",
-    maxCalls: CREW_CALLS,
+    maxCalls: STUDIO_CALLS,
     project: true,
     projectRigor: "reviewed",
-    crewTools: "all",
+    studioTools: "all",
     directions: [radarCareCases[1]!.directions![0]!],
     context: atPublish(labelsTask, ALL_LOW),
     tasks: { BUILD: { ...labelsTask, task_id: "BUILD", key: "BUILD" } },
   },
   {
-    id: "crew-keep",
+    id: "studio-keep",
     role: "builder",
     expected: "next",
-    maxCalls: CREW_CALLS,
+    maxCalls: STUDIO_CALLS,
     project: true,
-    crewTools: "all",
+    studioTools: "all",
     directions: [radarCareCases[1]!.directions![0]!],
     context: atPublish(carefulLabelsTask, ALL_LOW),
     tasks: { BUILD: { ...carefulLabelsTask, task_id: "BUILD", key: "BUILD" } },
@@ -240,5 +240,5 @@ export const evaluation = {
   name: "radar-care",
   cases: [...radarCareCases, ...builderCases],
   host: approvalHost,
-  builderCalls: CREW_CALLS,
+  builderCalls: STUDIO_CALLS,
 };

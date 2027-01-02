@@ -33,7 +33,7 @@ describe("Claude evaluation usage artifacts", () => {
       closeProvider = api.close;
       const ledger: { input: number; output: number; cacheRead: number; cacheWrite: number }[] = [];
       api.answer(({ n, body }, res) => {
-        const tool = body.tools?.find((tool) => tool.name.endsWith("crew_status"));
+        const tool = body.tools?.find((tool) => tool.name.endsWith("studio_status"));
         const followup = body.messages?.some(
           (message) =>
             Array.isArray(message.content) &&
@@ -64,7 +64,7 @@ describe("Claude evaluation usage artifacts", () => {
             },
           },
         });
-        writeAnthropicText(res, 0, "Read the current crew.");
+        writeAnthropicText(res, 0, "Read the current studio.");
         if (tool && !followup)
           writeAnthropicToolUse(res, 1, { id: `tool_usage_${n}`, name: tool.name, args: {} });
         finishAnthropicStream(res, tool && !followup ? "tool_use" : "end_turn", usage.output);
@@ -74,12 +74,12 @@ describe("Claude evaluation usage artifacts", () => {
       const deps = {
         module: {
           ...approvalEvaluation,
-          cases: approvalCases.filter((test) => test.role === "firstmate").slice(0, 2),
+          cases: approvalCases.filter((test) => test.role === "gm").slice(0, 2),
         },
         registryHash: () => "unchanged-disposable-registry",
         scratch: () => scratchDir("eval-case-"),
-        crewClient: () => true,
-        crewFolder: disposableClaudeFolder(root),
+        studioClient: () => true,
+        studioFolder: disposableClaudeFolder(root),
         factory: async (role: AccountModel, dir: string, clock: Ticker, folder?: string) => {
           const connected = await boxed(role, dir, clock, folder);
           if (!missing) return connected;
@@ -121,7 +121,7 @@ describe("Claude evaluation usage artifacts", () => {
       };
       const dry = await runEvaluation(opts, deps);
       const result = await runEvaluation(
-        { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+        { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
         deps,
       );
       expect(Object.values(result.responses!).every((run) => run.endedNormally)).toBe(true);
@@ -169,7 +169,7 @@ describe("Claude evaluation usage artifacts", () => {
   );
 
   it("never reports a request the run cut mid-answer as a smaller definite total", async () => {
-    // INF-441: a live run cut a case on its second request's refused call, and the client's turn
+    // A live run cut a case on its second request's refused call, and the client's turn
     // totals held only the first request, so usage.json read cacheRead 0 where 23,327 were read.
     // The client runs a call while its request still streams; this reply never finishes, so the
     // evaluation's refusal of a merge always cuts the second request mid-answer.
@@ -178,7 +178,7 @@ describe("Claude evaluation usage artifacts", () => {
     closeProvider = api.close;
     const ledger: { input: number; output: number; cacheRead: number; cacheWrite: number }[] = [];
     api.answer(({ n, body }, res) => {
-      const crew = body.tools?.find((tool) => tool.name.endsWith("crew_status"));
+      const studio = body.tools?.find((tool) => tool.name.endsWith("studio_status"));
       const settle = body.tools?.find((tool) => tool.name.endsWith("settle_task"));
       const followup = body.messages?.some(
         (message) =>
@@ -186,7 +186,7 @@ describe("Claude evaluation usage artifacts", () => {
           message.content.some((part) => part.type === "tool_result"),
       );
       // What the server reports; the cut reply reports only its opening counters.
-      const usage = !crew
+      const usage = !studio
         ? { input: 13, output: 2, cacheRead: 0, cacheWrite: 0 }
         : followup
           ? { input: 3, output: 1, cacheRead: 700, cacheWrite: 200 }
@@ -212,9 +212,9 @@ describe("Claude evaluation usage artifacts", () => {
         },
       });
       writeAnthropicText(res, 0, "Read the helpers, then settle.");
-      if (!crew) return finishAnthropicStream(res, "end_turn", usage.output);
+      if (!studio) return finishAnthropicStream(res, "end_turn", usage.output);
       if (!followup) {
-        writeAnthropicToolUse(res, 1, { id: `tool_crew_${n}`, name: crew.name, args: {} });
+        writeAnthropicToolUse(res, 1, { id: `tool_studio_${n}`, name: studio.name, args: {} });
         return finishAnthropicStream(res, "tool_use", usage.output);
       }
       writeAnthropicToolUse(res, 1, {
@@ -224,18 +224,18 @@ describe("Claude evaluation usage artifacts", () => {
       });
     });
     const opts = options(root, "claude");
-    const test = approvalCases.find((row) => row.role === "firstmate")!;
+    const test = approvalCases.find((row) => row.role === "gm")!;
     const deps = {
       module: { ...approvalEvaluation, cases: [test] },
       registryHash: () => "unchanged-disposable-registry",
       scratch: () => scratchDir("eval-case-"),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
       factory: boxedClaudeFactory(root, Number(new URL(api.url).port)),
     };
     const dry = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: dry.sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: dry.sheetHash },
       deps,
     );
     const record = JSON.parse(readFileSync(join(opts.out, `${test.id}.json`), "utf8"));

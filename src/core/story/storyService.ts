@@ -261,7 +261,7 @@ export class StoryService {
     return this.approved(projectId).pages.length;
   }
 
-  /** The project the first mate names by id or name; the only one there is when it names none. */
+  /** The project the GM names by id or name; the only one there is when it names none. */
   projectNamed(name: string | undefined): string | undefined {
     const projects = this.options.projects();
     if (name === undefined) return projects.length === 1 ? projects[0]?.id : undefined;

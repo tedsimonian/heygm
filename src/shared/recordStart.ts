@@ -18,9 +18,9 @@ export type RecordStartInput = Pick<
  *   one failed; null where the shared status's own reason stands.
  * - `inFlight`: `reason` says a start is still under way (checking whether
  *   it began, or still starting), which the title row draws plain rather than
- *   quiet. A typed fact, so the tone holds in every language (INF-6912).
+ *   quiet. A typed fact, so the tone holds in every language.
  * - `notice`: why a start could not begin, which the bar says between Drop
- *   task and Try again. It is never said in the title row (INF-3362), so a
+ *   task and Try again. It is never said in the title row, so a
  *   failed start leaves the pill's reason empty.
  */
 export type RecordStart = { reason: string | null; inFlight: boolean; notice: string | null };

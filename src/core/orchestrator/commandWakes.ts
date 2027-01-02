@@ -14,7 +14,7 @@ export const leftCommandSchema = z.object({
 export type LeftCommand = z.infer<typeof leftCommandSchema>;
 
 /**
- * The answer of a command that outlived the first mate's turn
+ * The answer of a command that outlived the GM's turn
  * (`commandWaits.ts`).
  *
  * The wake envelope, `renderWake` and `WAKE_WORDS`, the map of every
@@ -28,7 +28,7 @@ export type CommandAnsweredFacts = {
   command: string;
   /** What it was called with, as JSON cut to an excerpt. */
   given: string;
-  /** The captain's messages it was run for, which its answer brings back. */
+  /** The person's messages it was run for, which its answer brings back. */
   asks: string[];
   /** `lost` when the app closed before it answered. */
   outcome: "answered" | "refused" | "lost";
@@ -44,7 +44,7 @@ export const COMMAND_ANSWERED_REF = "command-answered";
 
 /** Says which of the answer's pictures are missing from a saved answer, which holds text alone. */
 export function picturesLine({ pictures }: CommandAnsweredFacts): string {
-  // i18n-exempt: served to the first mate in English
+  // i18n-exempt: served to the GM in English
   return pictures
     ? `\n(${pictures} ${pictures === 1 ? "picture" : "pictures"} of the answer could not be carried here.)`
     : "";
@@ -52,12 +52,12 @@ export function picturesLine({ pictures }: CommandAnsweredFacts): string {
 
 export const COMMAND_WORDS: KindWords<CommandAnsweredFacts> = {
   "command-answered": (facts) => {
-    // i18n-exempt: a wake served to the first mate, never shown to a person
+    // i18n-exempt: a wake served to the GM, never shown to a person
     const named = `your command ${facts.command}, called with ${facts.given},`;
     if (facts.outcome === "lost")
-      // i18n-exempt: a wake served to the first mate, never shown to a person
-      return `[fm-op] HeyGM closed before ${named} answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.`;
-    // i18n-exempt: a wake served to the first mate, never shown to a person
-    return `[fm-op] The answer you were told to wait for: ${named} ${facts.outcome === "refused" ? "was refused" : "answered"} after ${facts.seconds ?? 0} seconds. It ran once; do not run it again for this answer.\n${facts.answer ?? ""}${picturesLine(facts)}`;
+      // i18n-exempt: a wake served to the GM, never shown to a person
+      return `[gm-op] HeyGM closed before ${named} answered, so its answer is lost. It may have taken effect whole, in part or not at all: check what took effect before you run it again.`;
+    // i18n-exempt: a wake served to the GM, never shown to a person
+    return `[gm-op] The answer you were told to wait for: ${named} ${facts.outcome === "refused" ? "was refused" : "answered"} after ${facts.seconds ?? 0} seconds. It ran once; do not run it again for this answer.\n${facts.answer ?? ""}${picturesLine(facts)}`;
   },
 };

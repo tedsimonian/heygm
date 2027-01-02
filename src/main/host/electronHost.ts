@@ -1,7 +1,7 @@
-import { packageLauncher } from "@core/helper/launcher";
 import type { HostCapabilities } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import type { SecretClipboard } from "@core/secrets/clipboard";
+import { packageLauncher } from "@core/workMode/launcher";
 import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import {
@@ -78,7 +78,7 @@ export type ElectronHostOptions = {
    * ends for its starter to start the new copy (docs/run.md, "After an update").
    */
   relaunch?: (execPath?: string) => void;
-  /** Opens this computer's window beside a first mate a command started (`HostCapabilities.openOwnWindow`). */
+  /** Opens this computer's window beside a GM a command started (`HostCapabilities.openOwnWindow`). */
   openOwnWindow?: () => void;
   /** Resets this computer for a computer that controls it (`HostCapabilities.resetForController`). */
   resetForController?: HostCapabilities["resetForController"];
@@ -89,7 +89,7 @@ export type ElectronHostOptions = {
   /**
    * Set for dev/e2e runs against an isolated userData dir. Those windows
    * stay hidden and unfocused, so notifications are suppressed entirely
-   * rather than pinging the captain's desktop mid-suite.
+   * rather than pinging the person's desktop mid-suite.
    */
   isolatedUserDataDir?: string | undefined;
   /** The built disposable Keychain reader entry; no native access runs in main. */
@@ -113,7 +113,7 @@ export type ElectronHostOptions = {
   /** A run from source on the person's own data folder (`HostAppInfo.sourceOnOwnData`). */
   sourceOnOwnData?: boolean | undefined;
   /**
-   * Opens the window again where closing it kept Firstmate working with
+   * Opens the window again where closing it kept GM working with
    * none (./trayIcon.ts): a notification's click reopens it.
    */
   openWindow?: (() => void) | undefined;
@@ -122,7 +122,7 @@ export type ElectronHostOptions = {
 /**
  * This app's autostart entry on a Linux desktop (./autostartEntry.ts): one
  * per data folder, named as that folder is, starting this AppImage, the
- * Ubuntu, Fedora or Arch package's launcher (src/core/helper/launcher.ts),
+ * Ubuntu, Fedora or Arch package's launcher (src/core/workMode/launcher.ts),
  * this installed program, or in development Electron with this app.
  */
 function autostartEntry(name: string): AutostartEntry {
@@ -177,15 +177,6 @@ export function startAtLoginFor(autostartName: string): {
       else if (hostDesktop().autostartEntry) writeAutostart(autostartEntry(autostartName), enabled);
     },
   };
-}
-
-/**
- * Removes another app's Linux autostart entry by its name: after the
- * one-time move, Firstmate 3000's entry would start the program that now is
- * HeyGM a second time at login (src/main/handOver.ts).
- */
-export function forgetAutostart(name: string): void {
-  if (hostDesktop().autostartEntry) writeAutostart(autostartEntry(name), false);
 }
 
 /** Presence (D-17): dock on by default; off keeps the window-only presence. */
@@ -339,7 +330,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
             if (win.isMinimized()) win.restore();
             win.show();
             win.focus();
-            if (cardId && !restarted) win.webContents.send("inf:cards:notified", {});
+            if (cardId && !restarted) win.webContents.send("gm:cards:notified", {});
           } else {
             openWindow?.();
           }
@@ -387,7 +378,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       if (windows.some((win) => win.isVisible() && !win.isMinimized())) return "visible";
       return "hidden";
     },
-    // A page the captain holds that asks for a file gets it from the app's own
+    // A page the person holds that asks for a file gets it from the app's own
     // picker, a sheet over the app's window, never one on the page's hidden
     // window (docs/task-browser.md, "A page that asks for a file").
     playtestPages: createPlaytestPages(),
@@ -402,7 +393,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
       return picked.canceled ? [] : picked.filePaths;
     }, openExternal),
     ...(diskVolumeProcessPath ? { diskDiscovery: diskDiscovery(diskVolumeProcessPath) } : {}),
-    // Staying awake while this computer's crew works (docs/helper.md, "Staying awake while it works").
+    // Staying awake while this computer's studio works (docs/work-mode.md, "Staying awake while it works").
     awake: electronAwakePort({
       electron: { powerSaveBlocker, powerMonitor },
       platform: hostPlatform(),

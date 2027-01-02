@@ -1,14 +1,14 @@
 import { Type } from "typebox";
-import { callWithSignal, crewmateTool } from "../session/tools";
+import { callWithSignal, helperTool } from "../session/tools";
 
 /**
  * The app's routed web search (docs/web-search.md): the query goes to the
  * first row of the Web search list that is on, read at the call, and the
  * pages come back marked as data from outside, naming the row that answered.
- * Served only while a row the crewmate may reach is on when its session opens.
+ * Served only while a row the helper may reach is on when its session opens.
  */
-// i18n-exempt: a tool definition served to the crewmate's model
-export const WEB_SEARCH_TOOL = crewmateTool({
+// i18n-exempt: a tool definition served to the helper's model
+export const WEB_SEARCH_TOOL = helperTool({
   name: "web_search",
   label: "Search the web",
   description:

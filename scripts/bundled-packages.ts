@@ -6,7 +6,7 @@ import type { Plugin } from "vite";
  * The packages the main build bundles into its own chunks instead of leaving
  * them for Node to load file by file at start (docs/architecture.md, "Loading
  * the main code"). Each brings hundreds of small files the app reads before
- * its window or first mate can start, and one bundled chunk loads in a
+ * its window or GM can start, and one bundled chunk loads in a
  * fraction of the time. Their own dependencies come along, except a package
  * the app itself depends on, which stays one shared copy outside.
  *
@@ -192,22 +192,22 @@ export function carryPlace(
 function carryBody(code: string, at: string, commonJs: boolean): string {
   if (commonJs) {
     const head =
-      `var __infLocated = require(${JSON.stringify(LOCATED_VIRTUAL_ID)});` +
-      `var __infFilename = __infLocated.path(${at}), __infDirname = __infLocated.dir(${at});`;
+      `var __gmLocated = require(${JSON.stringify(LOCATED_VIRTUAL_ID)});` +
+      `var __gmFilename = __gmLocated.path(${at}), __gmDirname = __gmLocated.dir(${at});`;
     return (
       head +
       code
-        .replace(FREE_DIRNAME, "__infDirname")
-        .replace(FREE_FILENAME, "__infFilename")
-        .replace(/import\.meta\.url\b/g, `__infLocated.url(${at})`)
+        .replace(FREE_DIRNAME, "__gmDirname")
+        .replace(FREE_FILENAME, "__gmFilename")
+        .replace(/import\.meta\.url\b/g, `__gmLocated.url(${at})`)
     );
   }
   return (
-    `import * as __infLocated from ${JSON.stringify(LOCATED_VIRTUAL_ID)};` +
+    `import * as __gmLocated from ${JSON.stringify(LOCATED_VIRTUAL_ID)};` +
     code
-      .replace(/import\.meta\.url\b/g, `__infLocated.url(${at})`)
-      .replace(/import\.meta\.dirname\b/g, `__infLocated.dir(${at})`)
-      .replace(/import\.meta\.filename\b/g, `__infLocated.path(${at})`)
+      .replace(/import\.meta\.url\b/g, `__gmLocated.url(${at})`)
+      .replace(/import\.meta\.dirname\b/g, `__gmLocated.dir(${at})`)
+      .replace(/import\.meta\.filename\b/g, `__gmLocated.path(${at})`)
   );
 }
 
@@ -229,7 +229,7 @@ export function bundledPackagesPlugin(appRoot: string): Plugin {
   const appJson = readJson(join(appRoot, "package.json"));
   const shared = new Set(Object.keys(appJson.dependencies ?? {}));
   return {
-    name: "inf-bundled-packages",
+    name: "gm-bundled-packages",
     enforce: "pre",
     resolveId(source, importer) {
       if (source === LOCATED_VIRTUAL_ID) return source;

@@ -1,17 +1,17 @@
 import type { Scenario } from "../mockProvider";
 
-/** INF-447: a service refusal the client must compact or renew out of, once per stand-in. */
+/** A service refusal the client must compact or renew out of, once per stand-in. */
 export const CONTEXT_OVERFLOW_PROMPT_MARKER = "recover this overlong conversation";
 
 /**
- * The first first mate turn that carries the marker is refused as too long,
+ * The first GM turn that carries the marker is refused as too long,
  * the way Anthropic's API refuses a conversation past its window. The
  * stand-in answers every later turn as usual.
  */
 export const contextOverflow: Scenario = () => {
   let overflowed = false;
-  return ({ isFirstmate, latestUserTail }) => {
-    if (overflowed || !isFirstmate || !latestUserTail.includes(CONTEXT_OVERFLOW_PROMPT_MARKER))
+  return ({ isGm, latestUserTail }) => {
+    if (overflowed || !isGm || !latestUserTail.includes(CONTEXT_OVERFLOW_PROMPT_MARKER))
       return undefined;
     overflowed = true;
     return {

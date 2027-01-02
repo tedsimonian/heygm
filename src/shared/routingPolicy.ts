@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { crewSpeedSchema } from "./crewSpeed";
 import {
   fetchFailureSchema,
   folderNoticedSchema,
@@ -26,13 +25,14 @@ import {
 } from "./placement";
 import { repoDeliverySchema } from "./repos";
 import { rigorSchema } from "./rigor";
+import { studioSpeedSchema } from "./studioSpeed";
 import { startDirectionSchema, taskPolicyStateSchema } from "./taskPolicies";
 import { savedWorkAreaSchema } from "./workAreas";
 
 /**
- * The work shape and the tier policy over it (captain-approved design
- * 2026-09-18, `fm3000-intelligence-bucket-routing-s1/report.md` sections
- * 3-5). The eight rules the captain locked are not eight model
+ * The work shape and the tier policy over it (person-approved design
+ * 2026-09-18, `intelligence-bucket-routing-s1/report.md` sections
+ * 3-5). The eight rules the person locked are not eight model
  * preferences: they are ONE deterministic table over three facts about a
  * piece of work - what KIND it is, whether it is grounded in an
  * established spec or reproduction (`basis`), and whether a weaker
@@ -51,7 +51,7 @@ import { savedWorkAreaSchema } from "./workAreas";
 /**
  * What a piece of work IS. Retrieval - a fact, or a how or why, read from
  * what the app can already read - is separate from research and reproduction
- * (FI3-1238, widened by INF-1430). `review` is the host's alone (delivery rigor phase 2): an independent
+ * (widened by an earlier task). `review` is the host's alone (delivery rigor phase 2): an independent
  * read of another task's pull request, stamped `kind_source: host:review`
  * and never a classifier's answer.
  */
@@ -69,9 +69,9 @@ export const workKindSchema = z.enum([
 export type WorkKind = z.infer<typeof workKindSchema>;
 
 /**
- * Whether a task is the captain's quick answer (INF-4344, from INF-4341's
+ * Whether a task is the person's quick answer (from an earlier task's
  * plan): retrieval, and not an internal step whose answer goes to the next
- * step rather than to a card. Its crewmate's brief carries the quick
+ * step rather than to a card. Its helper's brief carries the quick
  * answer's words (`renderAnswerShapeSection`) and its cards wear the app's
  * Quick answer mark (`Card.quick`); both read this one fact.
  */
@@ -82,28 +82,28 @@ export function isQuickAnswer(
 }
 
 /**
- * Whether a task is assigned to the first mate (`WorkShape.doer`): every
- * start path, the close rule, the first mate's context, Heartbeat's list
+ * Whether a task is assigned to the GM (`WorkShape.doer`): every
+ * start path, the close rule, the GM's context, Heartbeat's list
  * and the board read this one fact.
  */
-export function assignedToFirstmate(
-  record: { shape?: { doer?: "firstmate" } | null } | null | undefined,
+export function assignedToGm(
+  record: { shape?: { doer?: "gm" } | null } | null | undefined,
 ): boolean {
-  return record?.shape?.doer === "firstmate";
+  return record?.shape?.doer === "gm";
 }
 
 /**
- * What a piece of work DELIVERS (the deliverable axis, crew-posture
- * rationalization Task B, captain F1 A of 2026-09-20). Orthogonal to the
+ * What a piece of work DELIVERS (the deliverable axis, studio-posture
+ * rationalization Task B, person F1 A of 2026-09-20). Orthogonal to the
  * kind and to the tier: an `answer` task finds something out and lands one
  * card - its worktree is a laboratory it commits nothing from, it pushes
- * nothing, it opens no pull request, and it closes when the captain
+ * nothing, it opens no pull request, and it closes when the person
  * resolves that card. A `change` task ships something through a gate and
  * is everything the fleet did before this axis existed.
  *
  * An `operation` makes and verifies a named effect and closes finished on
  * reported evidence, without code delivery. Folder work is an operation.
- * The host derives this from the first mate's typed `read-only` or
+ * The host derives this from the GM's typed `read-only` or
  * `operation` constraint (`deliverableFor`), refusing contradictory declarations.
  */
 export const deliverableSchema = z.enum(["answer", "change", "operation"]);
@@ -121,10 +121,10 @@ export const CLASSIFIABLE_KINDS = [
 ] as const satisfies ReadonlyArray<WorkKind>;
 
 /**
- * The classifiable kinds nested under what the work delivers (INF-1430
+ * The classifiable kinds nested under what the work delivers (an earlier task
  * piece 1). The host tells the classifier the deliverable it derived and
  * offers only that branch, so an answer is never sorted into a change kind
- * or a change into an answer kind. A crewmate's follow-up carries no
+ * or a change into an answer kind. A helper's follow-up carries no
  * declaration, so its kind decides the branch the other way round
  * (`deliverableFor`).
  */
@@ -144,7 +144,7 @@ export function isAnswerKind(kind: WorkKind | undefined): boolean {
  * the shape; the table then reads `floor` rather than re-deriving a tier.
  */
 export const escalationSchema = z.object({
-  /** The task key whose result the captain rejected. */
+  /** The task key whose result the person rejected. */
   from: z.string(),
   /** 1-based position in the lineage; bounded by `maxEscalations`. */
   attempt: z.number().int().positive(),
@@ -154,10 +154,10 @@ export const escalationSchema = z.object({
 export type Escalation = z.infer<typeof escalationSchema>;
 
 /**
- * Everything the tier decision is made from. The Firstmate supplies only
+ * Everything the tier decision is made from. The GM supplies only
  * what it alone can see (`basis`, `premium_ask`, `override_model_id`,
  * `escalate_from`); the host supplies `kind` and `escalation`. Field
- * names are the wire names `spawn_crewmate` carries since S2, so they
+ * names are the wire names `spawn_helper` carries since S2, so they
  * are snake_case like the tool's other parameters.
  */
 export const workShapeSchema = z.object({
@@ -166,9 +166,9 @@ export const workShapeSchema = z.object({
   kind: workKindSchema,
   /** Work persists across turns until explicitly finished. */
   ongoing: z.boolean().optional(),
-  /** The area of a game's work it belongs to, as the first mate named it (`./workAreas.ts`). */
+  /** The area of a game's work it belongs to, as the GM named it (`./workAreas.ts`). */
   area: savedWorkAreaSchema.optional(),
-  /** The first mate's requested intelligence; premium still needs the captain's ask. */
+  /** The GM's requested intelligence; premium still needs the person's ask. */
   intelligence: intelligenceBucketSchema.optional(),
   /** The task whose report is the spec or the reproduction, when one exists. */
   basis: z.string().optional(),
@@ -180,9 +180,9 @@ export const workShapeSchema = z.object({
    * shape; the task record never stores it.
    */
   basis_verified: z.boolean().optional(),
-  /** The captain asked for premium in words. */
+  /** The person asked for premium in words. */
   premium_ask: z.boolean().optional(),
-  /** The captain named a specific model (bare id or provider-qualified key). */
+  /** The person named a specific model (bare id or provider-qualified key). */
   override_model_id: z.string().optional(),
   /**
    * The Difficulty level a switch of the started task chose, with the app's
@@ -199,16 +199,16 @@ export const workShapeSchema = z.object({
    * why; nothing ever waits for it.
    */
   review_model: z.string().optional(),
-  /** Only the captain requests a faster speed; absent inherits the model default. */
-  override_speed: crewSpeedSchema.optional(),
+  /** Only the person requests a faster speed; absent inherits the model default. */
+  override_speed: studioSpeedSchema.optional(),
   /**
-   * The captain named this task's reasoning effort. It wins over the
+   * The person named this task's reasoning effort. It wins over the
    * Settings → Models choice and the level's default for this task alone,
    * capped to what the serving model offers; absent inherits them.
    */
   override_reasoning: reasoningChoiceSchema.optional(),
   /**
-   * The captain named OpenAI's Persistent level for this task: only beside
+   * The person named OpenAI's Persistent level for this task: only beside
    * `override_reasoning` max, so a version that knows no Persistent runs Max
    * (docs/task-record.md, "Requested reasoning").
    */
@@ -219,29 +219,29 @@ export const workShapeSchema = z.object({
    * again clears it, so a new budget starts.
    */
   persistent_since: z.number().int().nonnegative().optional(),
-  /** The task the captain rejected; the Firstmate's escalation ask (S4). */
+  /** The task the person rejected; the GM's escalation ask (S4). */
   escalate_from: z.string().optional(),
   /** The host's stamp for that ask (S4). */
   escalation: escalationSchema.optional(),
   /** How the kind was established, for the audit row (e.g. `classifier:xai/grok-4.6`). */
   kind_source: z.string().optional(),
   /**
-   * The captain said in words how carefully this work should ship
-   * (delivery rigor phase 2). The Firstmate passes it only then, the way it
+   * The person said in words how carefully this work should ship
+   * (delivery rigor phase 2). The GM passes it only then, the way it
    * passes `premium_ask`; the host derives the rigor from it and the other
    * facts (`src/shared/rigor.ts`).
    */
   rigor_ask: rigorSchema.optional(),
   /**
-   * The captain asked in words for this task to ship at a different
-   * posture than the repository's default. The Firstmate passes it only
+   * The person asked in words for this task to ship at a different
+   * posture than the repository's default. The GM passes it only
    * then, the way it passes `rigor_ask`; the host uses it for this task
    * alone (`deliveryFor` in `./repos.ts`) and the repo is unchanged.
    */
   delivery_ask: repoDeliverySchema.optional(),
   /**
-   * The captain said in words whether this task's green work may be merged
-   * by the fleet itself or should be brought to him first. The Firstmate
+   * The person said in words whether this task's green work may be merged
+   * by the fleet itself or should be brought to him first. The GM
    * passes it only then, the way it passes `rigor_ask`; the host uses it
    * for this task alone (`autonomyFor` in `./repos.ts`) and the
    * repository's default is unchanged. `false` is an ask too - "ask me
@@ -250,15 +250,15 @@ export const workShapeSchema = z.object({
    */
   autonomy_ask: z.boolean().optional(),
   /**
-   * The captain's heard standing direction, with its item, that the first
-   * mate cited for `autonomy_ask` true at the start (`startDirectionSchema`);
+   * The person's heard standing direction, with its item, that the
+   * GM cited for `autonomy_ask` true at the start (`startDirectionSchema`);
    * the host sets it only after checking the direction, never from the ask.
    */
   autonomy_direction: startDirectionSchema.optional(),
   /**
-   * The captain said in words where this task runs (docs/helper.md, "A
+   * The person said in words where this task runs (docs/work-mode.md, "A
    * task's own Runs on"): a computer that runs work by its device id, or
-   * `this-mac` (`RUNS_ON_THIS_MAC`). The Firstmate passes it only then, at
+   * `this-mac` (`RUNS_ON_THIS_MAC`). The GM passes it only then, at
    * spawn or with update_task before the task starts; it wins over the
    * project's Runs on for this task and for each part of it with none of
    * its own. Absent follows the parent's, else the project's.
@@ -269,7 +269,7 @@ export const workShapeSchema = z.object({
   placement_fallback_accepted: z.boolean().optional(),
   /**
    * The latest Automatic wait, written by the host onto the record so a
-   * restart keeps the words and does not say the line again (INF-416 piece F).
+   * restart keeps the words and does not say the line again.
    * Not the could-not-start notice. Absent once the task is no longer waiting.
    */
   placement_wait: placementWaitSchema.optional(),
@@ -283,15 +283,15 @@ export const workShapeSchema = z.object({
     .optional(),
   /** A started task's move to another computer, written only by the host (`computerMoveSchema`). */
   computer_move: computerMoveSchema.optional(),
-  /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
+  /** The person's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
   line_kept: lineKeepSchema.optional(),
   /** What the app keeps of a started Automatic task for its computer's own work hours, written only by the host (`hoursWatchSchema`). */
   hours_watch: hoursWatchSchema.optional(),
   /** What the app's own moves of its waiting heavy runs read, written only by the host (`waitMoveSchema`). */
   wait_move: waitMoveSchema.optional(),
-  /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
+  /** A switch to another model waiting for its helper's turn to end, written only by the host (`modelSwitchSchema`). */
   model_switch: modelSwitchSchema.optional(),
-  /** A change of effort waiting for its crewmate's turn to end, written only by the host (`effortSwitchSchema`). */
+  /** A change of effort waiting for its helper's turn to end, written only by the host (`effortSwitchSchema`). */
   effort_switch: effortSwitchSchema.optional(),
   /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
   move_cancel: moveCancelSchema.optional(),
@@ -302,50 +302,50 @@ export const workShapeSchema = z.object({
   /** What it left on computers it moved off while they were out of reach, written only by the host (`awayCopySchema`). */
   away_copies: z.array(awayCopySchema).max(16).optional(),
   /**
-   * The Firstmate's own declaration, made when it creates the task: this is
+   * The GM's own declaration, made when it creates the task: this is
    * an internal step of a sequence it is running for an ask, whose answer is
    * handed to the next step (docs/sequences.md). Its judgment, taught by its
    * instructions - never inferred by the host, which only stores it and
    * honours it: `settle_task` done, why answered, closes an answer task only when it
    * was declared this way, and the brief tells such a step that its report
    * is the answer handed on. Absent - the default, and every row from
-   * before it - is the captain's own ask, his to close.
+   * before it - is the person's own ask, his to close.
    */
   internal_step: z.boolean().optional(),
   /**
-   * Who does the task: the first mate itself, for work only it can do with
+   * Who does the task: the GM itself, for work only it can do with
    * its own tools, such as a change in the app (docs/task-graph.md, "A task
-   * assigned to the first mate"); a crewmate when absent. A start on such a
-   * task - the captain's Start, start_now or the ready sweep once its
-   * `blocks` waits clear - hands it to the first mate and opens no crewmate.
-   * A typed fact the first mate or the host declares when filing it; the
+   * assigned to the GM"); a helper when absent. A start on such a
+   * task - the person's Start, start_now or the ready sweep once its
+   * `blocks` waits clear - hands it to the GM and opens no helper.
+   * A typed fact the GM or the host declares when filing it; the
    * host never infers it from words.
    */
-  doer: z.enum(["firstmate"]).optional(),
+  doer: z.enum(["gm"]).optional(),
   /**
-   * The first mate's declaration that this answer task reads words from
+   * The GM's declaration that this answer task reads words from
    * outside its project's own people, such as issues and pull requests
    * strangers open (docs/agents-reach.md, "An unsafe data reader"): its session
    * gets no shell, no browser and no subagent, its file reads stay in its
    * working copy, its reads where the project lives stay in its own project
    * and arrive fenced, its web is public pages only, a new address waiting
-   * once it holds something of the captain's, and every write it makes there
-   * waits for the captain's click on one host card. The host refuses it on a task that is
+   * once it holds something of the person's, and every write it makes there
+   * waits for the person's click on one host card. The host refuses it on a task that is
    * not an answer, and the task runs only on the computer keeping the record.
    */
   unsafe_data_reader: z.boolean().optional(),
   /**
-   * The shape this task's report must carry as its typed result (INF-799
+   * The shape this task's report must carry as its typed result (an earlier task
    * piece 1): a JSON Schema object with an object at its root, declared by
-   * the first mate when it plans or spawns the task. The host prints it in
+   * the GM when it plans or spawns the task. The host prints it in
    * the brief and checks each report's `result` against it, refusing a
    * mismatch by naming the first failing field (`src/core/tasks/taskResult.ts`).
    */
   result_schema: z.record(z.string(), z.unknown()).optional(),
   /**
-   * The task, by key, whose last commit this task's working copy starts at
-   * (INF-799 piece 1): its branch head while its working copy is present,
-   * else its kept ref. Declared by the first mate; the host checks it holds
+   * The task, by key, whose last commit this task's working copy starts at:
+   * its branch head while its working copy is present,
+   * else its kept ref. Declared by the GM; the host checks it holds
    * when it is named and again when the task starts.
    */
   branch_from: z.string().optional(),
@@ -353,7 +353,7 @@ export const workShapeSchema = z.object({
    * The tasks, by key in the order listed, whose saved work this task
    * brings in, each as one commit of its own (docs/programs.md, "Parts that
    * combine"): written by the program runner when a task() call's `from`
-   * lists two or more parts, or declared by the first mate. Never beside
+   * lists two or more parts, or declared by the GM. Never beside
    * `branch_from`: the task starts at the branch work goes into, and its
    * brief names each listed task's saved commit.
    */
@@ -361,7 +361,7 @@ export const workShapeSchema = z.object({
   /**
    * The earlier part of a plan, by key, whose approved merge starts this
    * task (docs/task-graph.md, "A part that starts at approval"): one of its
-   * `blocks` prerequisites, declared by the first mate to name which wait
+   * `blocks` prerequisites, declared by the GM to name which wait
    * the start follows. On batched pull requests a wait starts the task at
    * its approval without the mark too, unless `needs_merge` names it.
    */
@@ -369,20 +369,20 @@ export const workShapeSchema = z.object({
   /**
    * The `blocks` prerequisites, by key, whose merge this task needs, not
    * only their code (docs/task-graph.md, "A part that starts at approval"):
-   * declared by the first mate, such as for a release. Each one waits for
+   * declared by the GM, such as for a release. Each one waits for
    * its merge on batched pull requests too.
    */
   needs_merge: z.array(z.string()).optional(),
   /**
-   * The first mate's mark on a task whose only job is an outside action
+   * The GM's mark on a task whose only job is an outside action
    * that waits on work, such as closing a work item (docs/task-graph.md,
    * "A side-effect task"): every one of its waits needs the merge, the ones
    * added later too, so no approval starts or releases it.
    */
   side_effect: z.boolean().optional(),
   /**
-   * When a side-effect task's outside action may happen, set by the first
-   * mate from how the project ships (docs/task-graph.md, "A side-effect
+   * When a side-effect task's outside action may happen, set by the
+   * GM from how the project ships (docs/task-graph.md, "A side-effect
    * task"): `tag` keeps it unstarted until one tag, matching
    * `side_effect_tag` when set, holds all the merged work it waits on, a
    * merged wait or a finished wait's merged part; `merge`, or none, starts
@@ -411,7 +411,7 @@ export const workShapeSchema = z.object({
   branch: z.string().optional(),
   /**
    * The branch this task starts from and its change goes into, written by
-   * the first mate from the captain's words for this one piece of work
+   * the GM from the person's words for this one piece of work
    * (docs/forge.md, "A task's own branch"). It wins over the project's
    * working branch and the host's default branch (`branchWorkGoesInto`),
    * and a change going into a branch other than the project's working
@@ -419,10 +419,10 @@ export const workShapeSchema = z.object({
    */
   into: z.string().optional(),
   /**
-   * The program this task runs (INF-799 piece 2, docs/programs.md): a plain
-   * JavaScript script the first mate declared, the args it reads, and the
+   * The program this task runs (docs/programs.md): a plain
+   * JavaScript script the GM declared, the args it reads, and the
    * upper bound it proposed on the script's task() calls. A task with a
-   * program has no crewmate and no working copy: the host's runner
+   * program has no helper and no working copy: the host's runner
    * evaluates the script in its own process and files each task() call as
    * a part, a child task. The host checks that the script compiles and
    * imports nothing, and reads nothing of what it means.
@@ -435,7 +435,7 @@ export const workShapeSchema = z.object({
     })
     .optional(),
   /**
-   * Which call of its parent's program filed this part (INF-799 piece 2):
+   * Which call of its parent's program filed this part:
    * the call's number in the order the script made them, a digest of the
    * call's prompt and options, and its label. The runner's journal: after
    * a quit it replays the script, and a call equal to a recorded one takes
@@ -449,15 +449,15 @@ export const workShapeSchema = z.object({
       label: z.string(),
       /** The script's choice, not a model pin or permission to use premium. */
       intelligence: intelligenceBucketSchema.optional(),
-      /** The model the captain named for the part; the pin itself is `override_model_id`. */
+      /** The model the person named for the part; the pin itself is `override_model_id`. */
       model: z.string().optional(),
     })
     .optional(),
-  /** Firstmate's stated reason for skipping a plan; the host does not judge it. */
+  /** GM's stated reason for skipping a plan; the host does not judge it. */
   skipped_plan_because: z.string().optional(),
   /**
    * The rigor the host derived at dispatch and stamped here, so a queued
-   * row and the record both carry what the crewmate was told. Absent on a
+   * row and the record both carry what the helper was told. Absent on a
    * row dispatched before phase 2, and on a `review` task, which ships
    * nothing.
    */
@@ -472,7 +472,7 @@ export const workShapeSchema = z.object({
   /**
    * The autonomy the host derived at dispatch and stamped here, beside the
    * rigor, so the record carries what the task was commissioned under.
-   * Provenance only: every reader - the settle refusal, `crew_status`, the
+   * Provenance only: every reader - the settle refusal, `studio_status`, the
    * fact strip - derives the EFFECTIVE value live from the ask and the
    * repository, so flipping a repository's default reaches the work
    * already in flight.
@@ -484,17 +484,17 @@ export const workShapeSchema = z.object({
    * the adapter answered in its place (S7b). One reason line on the routing
    * decision; absent on an ordinary answer. It replaced `kind_confidence`,
    * which nothing ever filled - the decision interface carries no
-   * confidence, on the captain's call.
+   * confidence, on the person's call.
    */
   kind_detail: z.string().optional(),
   /**
    * The host filed this task to work in place, in its project's own folder,
    * with no working copy, branch, pull request or completion decision
-   * (INF-549, docs/task-record.md "A folder a merge left behind"). Only the
+   * (docs/task-record.md "A folder a merge left behind"). Only the
    * host writes it, in one of two shapes.
    *
    * A folder a merge left behind, or one missing or behind where other work
-   * found it (INF-572), carries the facts the folder was refused on: the default branch, the merged version the folder must reach
+   * found it, carries the facts the folder was refused on: the default branch, the merged version the folder must reach
    * (`reach`), origin's default branch as last read (`remote`) and the typed
    * cause. The host closes the task once the folder is clean, on `branch`
    * and at or past `reach`.
@@ -504,9 +504,9 @@ export const workShapeSchema = z.object({
    *
    * The host renders the brief from each at each start.
    *
-   * Work the first mate declared works in the project's folder
-   * (`in_folder` on its ask, INF-567) carries `folder: true`: its brief is
-   * the first mate's intent, it runs on the computer keeping the folder
+   * Work the GM declared works in the project's folder
+   * (`in_folder` on its ask) carries `folder: true`: its brief is
+   * the GM's intent, it runs on the computer keeping the folder
    * whatever the project's Runs on says, and it closes as any task does.
    */
   in_place: z
@@ -517,19 +517,19 @@ export const workShapeSchema = z.object({
         reach: z.string().optional(),
         remote: z.string().optional(),
         cause: folderRefreshCauseSchema,
-        /** How the fetch failed, on `fetch-failed` (INF-14571); absent on a repair filed before it. */
+        /** How the fetch failed, on `fetch-failed`; absent on a repair filed before it. */
         fetch: fetchFailureSchema.optional(),
-        /** How git status failed, on `unreadable` (INF-14995); absent on a repair filed before it. */
+        /** How git status failed, on `unreadable`; absent on a repair filed before it. */
         status: statusFailureSchema.optional(),
         /** The merged task whose refresh was refused, by key, or the task that found the folder. */
         after: z.string().optional(),
-        /** What found the folder so (INF-572); absent on a repair a merge filed before it. */
+        /** What found the folder so; absent on a repair a merge filed before it. */
         noticed: folderNoticedSchema.optional(),
         /**
-         * Where the repair's crewmate works when the folder was missing as it
-         * started: the nearest folder above it that exists (INF-572). A resume
+         * Where the repair's helper works when the folder was missing as it
+         * started: the nearest folder above it that exists. A resume
          * opens there again, even once the folder is back; a new start reads
-         * the project's folder again and opens in it when it is there (INF-757).
+         * the project's folder again and opens in it when it is there.
          */
         started_in: z.string().optional(),
       }),
@@ -563,7 +563,7 @@ export function isFolderRepair(facts: InPlaceWork | undefined): facts is InPlace
   return facts !== undefined && "cause" in facts;
 }
 
-/** Work the first mate declared works in the project's folder (`WorkShape.in_place`). */
+/** Work the GM declared works in the project's folder (`WorkShape.in_place`). */
 export function isFolderWork(
   facts: InPlaceWork | undefined,
 ): facts is Extract<InPlaceWork, { folder: true }> {
@@ -576,10 +576,10 @@ export function isPullRepair(facts: InPlaceWork | undefined): facts is InPlacePu
 
 /**
  * Fields on a work shape a person owns. A host stamp never writes these.
- * Named once so a start-time write (INF-409) reuses this list instead of
+ * Named once so a start-time write reuses this list instead of
  * copying fields back by name.
  */
-export const CAPTAIN_OWNED_SHAPE_FIELDS = [
+export const PERSON_OWNED_SHAPE_FIELDS = [
   "policies",
   "ongoing",
   "area",
@@ -671,13 +671,13 @@ export function stampOnto(current: WorkShape, stamp: HostStamp): WorkShape {
   return next;
 }
 
-/** The feed's note for a declared plan skip (`skipped_plan_because`): the Firstmate's reason, as given. */
+/** The feed's note for a declared plan skip (`skipped_plan_because`): the GM's reason, as given. */
 export function planSkippedText(reason: string): string {
   return `Plan skipped for this work: ${reason.trim()}`;
 }
 
 /**
- * The half of the shape the Firstmate supplies on `spawn_crewmate`
+ * The half of the shape the GM supplies on `spawn_helper`
  * (contract v2.8): the facts only it can see. The host adds `kind`,
  * `basis_verified` and `escalation` before the table runs, so those are
  * deliberately absent here - a model can neither classify its own work
@@ -727,8 +727,8 @@ export const workShapeAskSchema = workShapeSchema
      */
     review_of: z.string().optional(),
     /**
-     * The first mate's declaration that this task works in its project's
-     * own folder, not a working copy (INF-567): the host stamps
+     * The GM's declaration that this task works in its project's
+     * own folder, not a working copy: the host stamps
      * `in_place: { folder: true }` from it.
      */
     in_folder: z.boolean().optional(),
@@ -736,7 +736,7 @@ export const workShapeAskSchema = workShapeSchema
 export type WorkShapeAsk = z.infer<typeof workShapeAskSchema>;
 
 /**
- * The rule ids of the captain's table; they are the audit vocabulary. R9 is
+ * The rule ids of the person's table; they are the audit vocabulary. R9 is
  * the one row outside the tier table: reviewer placement (delivery rigor
  * phase 3, Q5) - a review task keeps the tier its kind routes to (R2) and
  * the ladder prefers a provider other than the builder's, recorded as R9.
@@ -763,7 +763,7 @@ export type RuleId = z.infer<typeof ruleIdSchema> | "R11";
  * The policy is DATA: a tier per kind rule, the unclear default, the
  * escalation ladder and its bound. A later
  * settings record overrides rows of this the way `model-slots` overrides
- * `STARTER_SLOTS` (S6, deferred by the captain's Q6 C).
+ * `STARTER_SLOTS` (S6, deferred by the person's Q6 C).
  */
 export const routingPolicySchema = z.object({
   version: z.literal(1),
@@ -810,16 +810,16 @@ export const routingPolicySchema = z.object({
 export type RoutingPolicy = z.infer<typeof routingPolicySchema>;
 
 /**
- * v1 = the captain's eight locked defaults, verbatim:
+ * v1 = the person's eight locked defaults, verbatim:
  * 1 premium = a user ask, or a lower tier failed/escalated;
  * 2 high = a complex plan, bug reproduction, or complex research;
  * 3 high = implementing unplanned/unspecced features;
- * 4 medium = implementing from a verified plan/spec (FI3-1389);
+ * 4 medium = implementing from a verified plan/spec;
  * 5 high = fixing bugs not yet reproduced/understood;
  * 6 medium = fixing bugs reproduced, understood, with a clear solution;
  * 7 low = simple config/docs/cosmetic work;
  * 8 unclear -> high.
- * R10 adds retrieval -> low (FI3-1238; a how or why read from what is here since INF-1430), without changing R2/R7.
+ * R10 adds retrieval -> low (a how or why read from what is here since an earlier task), without changing R2/R7.
  */
 const DEFAULT_ROUTING_POLICY_VALUE: RoutingPolicy = {
   version: 1,
@@ -846,18 +846,18 @@ export const DEFAULT_ROUTING_POLICY: RoutingPolicy = Object.freeze(DEFAULT_ROUTI
 export type TierDecision = {
   rule: RuleId;
   /**
-   * Absent ONLY for R0, where the captain named a model and the tier is
+   * Absent ONLY for R0, where the person named a model and the tier is
    * whichever slot that model sits in - which the caller resolves, since
    * this module knows no slot record.
    */
   bucket?: IntelligenceBucket;
-  /** R0 only: the model the captain named, for the caller to resolve. */
+  /** R0 only: the model the person named, for the caller to resolve. */
   pin?: string;
   /** One line for `routing_decisions.reasons`. */
   reason: string;
 };
 
-/** The existing level default, shared by settings and crew opening. */
+/** The existing level default, shared by settings and studio opening. */
 export function levelDefaultReasoning(slot: IntelligenceBucket) {
   return reasoningChoiceSchema.parse(DEFAULT_ROUTING_POLICY.effort?.[slot] ?? "medium");
 }

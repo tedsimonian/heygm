@@ -1,6 +1,6 @@
 import type { LoadStopCause } from "@shared/load";
 
-// i18n-exempt: served to crewmates in a refused claim and written to the journal, never shown in the window
+// i18n-exempt: served to helpers in a refused claim and written to the journal, never shown in the window
 export const STOP_WORDS: Record<LoadStopCause, string> = {
   "disk-full": "the disk has no space left",
   "not-writable": "the app cannot write its load folder",

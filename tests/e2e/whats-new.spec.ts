@@ -11,7 +11,7 @@ import type { ReleaseDelivery } from "../../src/shared/releaseTracking";
 import { isEarlyVersion } from "../../src/shared/semver";
 import { scratchDir } from "../helpers/scratchDirs";
 import { HAS_APP_MENU } from "./desktop";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -34,7 +34,7 @@ import {
 /**
  * Reading a release note again (docs/release-notes.md "Reading a note
  * again"): after the startup note, What's new brings it back from the Help
- * menu, command search, Settings → General → Version and Firstmate, through
+ * menu, command search, Settings → General → Version and GM, through
  * one door - to the front of the stack while it is open, read-only once it
  * is closed - and a key a person records for it runs it. Before any note,
  * every way in says there is none and runs nothing. The app is unpackaged,
@@ -98,9 +98,9 @@ function upgradedProfile(): { userDataDir: string; notes: string } {
   new CardStore(db).upsert({
     id: "card-open-decision",
     title: "Which project first?",
-    author: "firstmate",
+    author: "gm",
     priority: 30,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Two projects are waiting.</p>",
     actions: [
       { id: "first", label: "First", variant: "secondary" },
@@ -131,7 +131,7 @@ const chooseHelpItem = (app: ElectronApplication) =>
 const shownEntryId = (page: Page) =>
   page.locator(SHOWN_ENTRY).first().getAttribute("data-stage-entry-id");
 
-test("What's new brings the release note back from the Help menu, command search, Settings, Firstmate and a key of its own", {
+test("What's new brings the release note back from the Help menu, command search, Settings, GM and a key of its own", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.setTimeout(120_000);
@@ -176,7 +176,7 @@ test("What's new brings the release note back from the Help menu, command search
     });
 
     await test.step("with the note closed, both bring it back read-only, and make no new card", async () => {
-      // The note's Got it closes it; the minus only puts it aside (INF-2794).
+      // The note's Got it closes it; the minus only puts it aside.
       // Done waits for the note to come forward (docs/keyboard.md).
       await stageAtRest(page);
       await runFromSearch(app, page, "cards.done");
@@ -221,10 +221,10 @@ test("What's new brings the release note back from the Help menu, command search
       await expect(pastNote).toHaveCount(0);
     });
 
-    await test.step("asking Firstmate brings the same note forward", async () => {
-      // The ask ends on the first mate's answer, never on the character looking idle,
+    await test.step("asking GM brings the same note forward", async () => {
+      // The ask ends on the GM's answer, never on the character looking idle,
       // which it does before the turn starts.
-      await askFirstmate(
+      await askGm(
         page,
         `${APP_CATALOG_PROMPT_MARKER}${JSON.stringify({ action: "show-whats-new", value: {} })}`,
       );
@@ -290,7 +290,7 @@ test("before any release note, every way in says there is none and runs nothing"
 
 // A fresh profile with five actual saved notes; no earlier test owns this history.
 test("General reveals older notes from the keyboard and opens the selected saved note", async () => {
-  const home = scratchDir("fm-version-history-");
+  const home = scratchDir("gm-version-history-");
   const db = openDatabase(home);
   const settings = new SettingsStore(db);
   const deliveries: Record<string, ReleaseDelivery> = {};
@@ -300,9 +300,9 @@ test("General reveals older notes from the keyboard and opens the selected saved
     new CardStore(db).upsert({
       id,
       title: `What’s new in alpha ${version}`,
-      author: "firstmate",
+      author: "gm",
       priority: 0,
-      meta: "firstmate",
+      meta: "gm",
       body: `<p>Changes in alpha ${version}.</p>`,
       actions: [],
       status: "ready",

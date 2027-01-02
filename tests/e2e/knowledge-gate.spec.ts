@@ -3,23 +3,23 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { GOOGLE_DATA_FENCE } from "../../src/core/integrations";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { UNREADABLE_SUMMARY } from "../../src/panels/knowledge/words";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { knowledgePanel, linkedReferences, OPEN_KNOWLEDGE } from "./knowledgeBrowser";
-import { mateBubble } from "./lastTurn";
+import { gmBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { firstmateToolNames, latestContext } from "./providerRequest";
+import { gmToolNames, latestContext } from "./providerRequest";
 import { framedKeyPart, linkedTaskKeys, recordCard, recordFrame } from "./rails";
 import { KNOWLEDGE_FACT_PROMPT_MARKER, knowledgeFact } from "./scenarios/knowledgeFact";
 import { clickInBody, showCard, shownCardFrame } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { commandSearch, pressWindowKey } from "./windowKeys";
 
 /**
@@ -34,7 +34,7 @@ import { commandSearch, pressWindowKey } from "./windowKeys";
 const STABLE = "0.1.30";
 const ALPHA = "0.1.31-alpha.4";
 
-// INF-1106: both builds expose the complete retention scope, even without a Google sign-in.
+// Both builds expose the complete retention scope, even without a Google sign-in.
 const PURGE_SCOPE = {
   knowledge: true,
   kept: [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
@@ -59,10 +59,10 @@ async function say(app: LaunchedApp, words: string): Promise<string[]> {
   await expect
     .poll(() => (app.mockProvider?.requestBodies().length ?? 0) > before, { timeout: 30_000 })
     .toBe(true);
-  await waitForFirstmateIdle(app.page);
+  await waitForGmIdle(app.page);
   return (app.mockProvider?.requestBodies() ?? [])
     .slice(before)
-    .filter((body) => body.includes(FIRSTMATE_PERSONA));
+    .filter((body) => body.includes(GM_PERSONA));
 }
 
 function purgeScope(page: Page) {
@@ -98,7 +98,7 @@ async function offersOpenKnowledge(app: LaunchedApp): Promise<boolean> {
 const CITING = "Deploys go out on Tuesdays";
 
 /**
- * Written while no app runs: Firstmate's answer citing the entry `id` the
+ * Written while no app runs: GM's answer citing the entry `id` the
  * alpha recorded, and naming a task whose record it opens. Answers the
  * task's key.
  */
@@ -115,12 +115,12 @@ function seedAnswer(userDataDir: string, id: string): string {
         startPolicy: "on-request",
       });
     new CardStore(db).upsert({
-      id: "card-fm-deploy",
-      author: "firstmate",
+      id: "card-gm-deploy",
+      author: "gm",
       priority: 30,
       title: CITING,
-      meta: "firstmate",
-      body: `<p>Deploys go out on Tuesdays <span class="inf-mono">${id}</span>, as ${task.key} checks.</p>`,
+      meta: "gm",
+      body: `<p>Deploys go out on Tuesdays <span class="gm-mono">${id}</span>, as ${task.key} checks.</p>`,
       actions: [],
       status: "ready",
       createdAt: Date.now(),
@@ -147,7 +147,7 @@ async function answerAsShown(app: LaunchedApp, taskKey: string, references: numb
   await expect(record).toBeAttached();
   return {
     recordReadsKnowledge: await record.getAttribute("data-knowledge"),
-    // Knowledge used sits in the Info tab's More row (INF-2261): drawn, not hidden.
+    // Knowledge used sits in the Info tab's More row: drawn, not hidden.
     knowledgeUsed: await recordFrame(app.page)
       .locator('[data-record-section="knowledge"]')
       .evaluate((el) => el.closest("[hidden]") === null),
@@ -170,13 +170,13 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
   const knowledgeDir = join(userDataDir, "knowledge");
   const mockProvider = await startMockProvider({ scenarios: [knowledgeFact] });
   try {
-    // An alpha records a fact the captain states, as knowledge.
+    // An alpha records a fact the person states, as knowledge.
     let deployDay = "";
     const alpha = await launch(userDataDir, ALPHA, mockProvider);
     try {
       const requests = await say(alpha, KNOWLEDGE_FACT_PROMPT_MARKER);
-      // An alpha's first mate holds its tools as commands (docs/axi-commands.md, "The switch").
-      expect(firstmateToolNames(requests[0] ?? "")).toEqual(
+      // An alpha's GM holds its tools as commands (docs/axi-commands.md, "The switch").
+      expect(gmToolNames(requests[0] ?? "")).toEqual(
         expect.arrayContaining(["knowledge", "record_knowledge"]),
       );
       expect(await purgeScope(alpha.page)).toEqual(PURGE_SCOPE);
@@ -185,7 +185,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
       expect(await offersOpenKnowledge(alpha)).toBe(true);
       expect(await readKnowledge(alpha.page)).toEqual({ answered: "ready" });
       const concepts = await alpha.page.evaluate(() =>
-        window.heygm.plugins.read("knowledge.concepts", { scope: "captain" }),
+        window.heygm.plugins.read("knowledge.concepts", { scope: "person" }),
       );
       deployDay = concepts.state === "ready" ? (concepts.rows[0]?.id ?? "") : "";
     } finally {
@@ -200,11 +200,11 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
     try {
       const requests = await say(stable, "what do we know about deploy day?");
       // So does a stable's, whichever runtime serves it.
-      const tools = firstmateToolNames(requests[0] ?? "");
+      const tools = gmToolNames(requests[0] ?? "");
       expect(tools).not.toContain("remember");
       expect(tools).not.toContain("forget");
       expect(tools).toEqual(expect.arrayContaining(["knowledge", "record_knowledge"]));
-      // INF-4008: no saved entry rides the input; the context says only how much is saved.
+      // No saved entry rides the input; the context says only how much is saved.
       expect(latestContext(requests[0] ?? "")).not.toHaveProperty("knowledge");
       expect(latestContext(requests[0] ?? "")).toHaveProperty("saved_knowledge");
       expect(await purgeScope(stable.page)).toEqual(PURGE_SCOPE);
@@ -221,7 +221,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
     }
 
     // The next alpha is told what the first one kept is there - its count,
-    // never its words (INF-4008) - and links it where an answer cites it.
+    // never its words - and links it where an answer cites it.
     const againKey = seedAnswer(userDataDir, deployDay);
     const again = await launch(userDataDir, ALPHA, mockProvider);
     try {
@@ -248,7 +248,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
   }
 });
 
-test("unreadable directions pause new Firstmate work and leave the collection alone", async () => {
+test("unreadable directions pause new GM work and leave the collection alone", async () => {
   const userDataDir = scratchDir("heygm-knowledge-unreadable-");
   const knowledgeDir = join(userDataDir, "knowledge");
   mkdirSync(knowledgeDir, { recursive: true });
@@ -263,7 +263,7 @@ test("unreadable directions pause new Firstmate work and leave the collection al
       const input = promptInput(alpha.page);
       await input.fill(KNOWLEDGE_FACT_PROMPT_MARKER);
       await input.press("Enter");
-      await expect(mateBubble(alpha.page)).toHaveAttribute("data-state", "problem");
+      await expect(gmBubble(alpha.page)).toHaveAttribute("data-state", "problem");
       expect(mockProvider.requestBodies()).toHaveLength(beforeRequests);
       await expect(knowledgePanel(alpha.page)).toBeAttached({ timeout: 30_000 });
       await expect(knowledgePanel(alpha.page).locator("[data-panel-summary]")).toContainText(

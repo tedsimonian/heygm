@@ -17,7 +17,7 @@ import { workingBranchSchema } from "./workingBranch";
  * is a pair, `rules/<key>.json` for its name and times and `rules/<key>.md`
  * for its prompt; the file name is the rule's key.
  *
- * Every grant stays in the app (INF-8221, the captain's "Approve and build"):
+ * Every grant stays in the app (the person's "Approve and build"):
  * a file that names one, or any key its schema does not take, is refused by
  * name, and a refused rule file holds back only its own rule.
  */
@@ -94,7 +94,7 @@ export const PROJECT_FILE_GRANTS = [
   "enabled",
   "state",
   "turnedOn",
-  "captainRequested",
+  "personRequested",
   "authority",
   "standingStarts",
   "standingAnswers",
@@ -268,7 +268,7 @@ export function projectSettingSaid(change: ProjectSettingChange): Said {
  * A repository's settings from its own file, as Settings shows them
  * (docs/project-files.md, "In Settings"): what the applied file sets and the
  * commit it came from, the app's own saved values a key the file leaves out
- * keeps, and a change to `settings.json` waiting for the captain's Apply.
+ * keeps, and a change to `settings.json` waiting for the person's Apply.
  */
 export const repoFileSettingsSchema = z.object({
   /** The commit the applied settings came from; absent while none applied yet. */

@@ -80,7 +80,7 @@ test("every connected account's models are listed, and a missing one leads to AI
   await page.getByRole("button", { name: "Settings" }).click();
   const ai = await openSettingsPlace(page, "ai");
 
-  const gm = ai.locator('[data-setting="firstmate-model"]');
+  const gm = ai.locator('[data-setting="gm-model"]');
   const gmList = gm.locator("select");
   await expect(gmList.locator("optgroup")).toHaveCount(5);
   expect(await companies(gmList)).toEqual(
@@ -94,7 +94,7 @@ test("every connected account's models are listed, and a missing one leads to AI
   });
   if (!older) throw new Error("The Codex account serves no older model");
   const key = `${older.provider}/${older.id}`;
-  const saved = () => page.evaluate(() => window.heygm.settings.getFirstmateModel());
+  const saved = () => page.evaluate(() => window.heygm.settings.getGmModel());
   await gmList.selectOption(key);
   await expect.poll(saved).toEqual(older);
   await expect(gmList).toHaveValue(key);

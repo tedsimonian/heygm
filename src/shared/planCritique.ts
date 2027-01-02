@@ -2,7 +2,7 @@ import { isRepairAssessment } from "./checkRepair";
 
 /**
  * A plan's critique (#426, docs/delivery-rigor.md "Critiquing a plan"): the
- * review-kind child of a planning task that the captain's Critique press
+ * review-kind child of a planning task that the person's Critique press
  * starts. It reads the plan card, never a branch, and its one report is its
  * verdict, so the code-review machinery leaves it out as it does a repair
  * assessment.
@@ -19,7 +19,7 @@ export function isPlanCritique(
 }
 
 export const PLAN_CRITIQUE_SERIOUSNESS = ["serious", "worth-raising"] as const;
-export const PLAN_CRITIQUE_WAYS = ["change-plan", "ask-captain"] as const;
+export const PLAN_CRITIQUE_WAYS = ["change-plan", "ask-person"] as const;
 
 /**
  * The critique's typed verdict, its task's `result_schema`: at most three

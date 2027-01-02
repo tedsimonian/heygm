@@ -46,13 +46,13 @@ vi.mock("./combine", async (importOriginal) => {
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as combine.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: INF-7484's approved plan, from the captain's ask to use the time approved changes
+// Intent: An approved plan, from the person's ask to use the time approved changes
 // wait for a batch to resolve their clashes: a practice combine of the waiting line finds a
 // clash among waiting changes, among changes rebuilt on one batch, or with the default
-// branch, and tells each clashing change's crewmate once to rebuild now; a change that also
+// branch, and tells each clashing change's helper once to rebuild now; a change that also
 // clashes with an earlier one still being rebuilt waits for that rebuild first.
 
-/** A crewmate's rebuild: its own work again on `on`, fetched from `ref`, with the clash resolved. */
+/** A helper's rebuild: its own work again on `on`, fetched from `ref`, with the clash resolved. */
 function rebuild(
   at: Host,
   old: BatchChange,
@@ -113,7 +113,7 @@ describe("a practice combine of the changes waiting in line", () => {
     // now, under a ref that is no branch, so no check run starts on it.
     expect(home.published()).toEqual([told.branch]);
     expect(told.branch.startsWith(PRACTICE_REF_PREFIX)).toBe(true);
-    expect(home.branches()).toEqual(["fm/task-first", "fm/task-second", "main"]);
+    expect(home.branches()).toEqual(["heygm/task-first", "heygm/task-second", "main"]);
     expect(run(at.bare, "rev-parse", told.branch)).toBe(told.on);
     expect(run(at.home, "rev-parse", `${told.on}^`)).toBe(run(at.bare, "rev-parse", "main"));
     expect(run(at.home, "diff", "--name-only", `${told.on}^`, told.on)).toBe(SHARED);
@@ -147,7 +147,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.record().practiced).toBeUndefined();
   });
 
-  // Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+  // Intent: An approved plan, from the person's pick "a clash only in files a project
   // marks generated no longer leaves a change out": the practice combine reads a clash as the
   // batch's combine does, so two waiting changes that clash only in a file the project marks
   // generated tell nobody to rebuild once the project's batches regenerate.
@@ -173,7 +173,7 @@ describe("a practice combine of the changes waiting in line", () => {
     },
   );
 
-  // Intent: INF-10199's fix 1, which the captain picked: a change the practice version carried
+  // Intent: Which the person picked: a change the practice version carried
   // that moved no longer wakes the rebuilt version while its own difference still combines.
   it("tells a version rebuilt on a practice version nothing when a change it carries moved and its own difference still combines", async () => {
     const at = host();
@@ -197,7 +197,7 @@ describe("a practice combine of the changes waiting in line", () => {
       ],
     });
     const rebuilt = rebuild(at, third, told.branch, told.on, "'date', 'total', 'tax', 'fee'");
-    // The legend's crewmate pushes again, adding a file and keeping its first one as it was.
+    // The legend's helper pushes again, adding a file and keeping its first one as it was.
     const moved = change(at, {
       taskId: "task-legend",
       title: legend.title,
@@ -312,9 +312,9 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.published()).toEqual([]);
   });
 
-  // Intent: INF-10875's fix B, which the captain started: a rebuild instruction stays in place
+  // Intent: Which the person started: a rebuild instruction stays in place
   // until the rebuilt version comes back. The batch it was told over merging, and that batch's
-  // task closing, tell its crewmate nothing new while the change ahead it carries still waits;
+  // task closing, tell its helper nothing new while the change ahead it carries still waits;
   // the rebuilt version then goes as its own difference from the practice version.
   it("keeps a practice instruction once the open batch it was told over merged and its task closed, while the change ahead it carries still waits", async () => {
     const at = host();
@@ -385,7 +385,7 @@ describe("a practice combine of the changes waiting in line", () => {
     );
   });
 
-  // INF-7706's approved plan, piece A (INF-6854): once the part a change was built on merged,
+  // An approved plan, piece A: once the part a change was built on merged,
   // practice tells that change as a change of its own; before then it keeps its own place.
   it("tells a part built on another part that merged to bring it up to date, and not before", async () => {
     const at = host();
@@ -418,7 +418,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(told).toMatchObject({ taskId: "task-part", on: main, branch: "main", members: [] });
   });
 
-  // Intent: the captain's ask "why there's "1 not checked yet" for a long time? why is that one
+  // Intent: the person's ask "why there's "1 not checked yet" for a long time? why is that one
   // not checked?". The change was a part built on another approved change that was sent back
   // from its batch, then back in line at a new version the part was not yet built on; practice
   // recorded nothing for it either time. It now records which change the part waits for.
@@ -470,13 +470,13 @@ describe("a practice combine of the changes waiting in line", () => {
     ]);
   });
 
-  // Intent: INF-15989's answer to the captain's "what is this guy that's not checked?": a pull
+  // Intent: An answer to the person's "what is this guy that's not checked?": a pull
   // request stacked on another approved change's branch, approved a minute before that change,
   // stood ahead of it in line, and practice left it out untried with no result, so the panel
   // counted it as not checked yet. It now goes right behind that change and is practiced there,
   // and one practice skips for that change reads as waiting for it.
   describe("a pull request stacked on the branch of another change in line", () => {
-    /** The change whose branch the stacked one is built on, as INF-15303 was. */
+    /** The change whose branch the stacked one is built on, as an earlier task was. */
     const purge = (at: Host, approvedAt: number) =>
       change(at, {
         taskId: "task-enotempty",
@@ -484,7 +484,7 @@ describe("a practice combine of the changes waiting in line", () => {
         files: { "src/purge.ts": "export const waitForClose = true;\n" },
         approvedAt,
       });
-    /** Stacked on `on`'s branch and built on its version, as INF-15353 was. */
+    /** Stacked on `on`'s branch and built on its version, as an earlier task was. */
     const stackedOn = (at: Host, on: BatchChange, approvedAt: number): BatchChange => ({
       ...change(at, {
         taskId: "task-purged",
@@ -538,7 +538,7 @@ describe("a practice combine of the changes waiting in line", () => {
       const base: BatchChange = {
         ...purge(at, 2_000),
         after: "task-sent-back",
-        base: "fm/task-sent-back",
+        base: "heygm/task-sent-back",
       };
       const stack = stackedOn(at, base, 1_000);
       const home = practiceAt(at, { line: [stack, base] });
@@ -552,7 +552,7 @@ describe("a practice combine of the changes waiting in line", () => {
     });
   });
 
-  // Intent: INF-15998, the follow-up to the captain's "what is this guy that's not checked?": a
+  // Intent: The follow-up to the person's "what is this guy that's not checked?": a
   // pull request stacked on the branch of a task with no change in the line or the open batch,
   // such as one not approved yet, had no practice result, so the panel counted it as not checked
   // yet. It now reads as waiting for that task; one stacked on a branch no open task has still
@@ -591,7 +591,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(unowned.snapshot()?.entries).toEqual([]);
   });
 
-  // Intent: INF-10344: a rebuild instruction names one base. A version rebuilt on a batch that
+  // Intent: A rebuild instruction names one base. A version rebuilt on a batch that
   // closed without merging, whose change is back in line ahead of it, is told onto a practice
   // version on the default branch and is not also asked to rebuild on the batch's version.
   it("tells a version rebuilt on a batch that closed unmerged, when it clashes with the default branch, a reason that names no batch version", async () => {
@@ -630,7 +630,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(run(at.home, "rev-parse", `${told.on}^`)).toBe(main);
   });
 
-  // INF-10875's approved fix A: a stacked pull request (#887 there) waited in line untried for
+  // A stacked pull request (#887 there) waited in line untried for
   // 110 minutes after the branch under it merged. Once its stacked branch's work is on the
   // default branch, practice tries it as an ordinary change; before then it keeps its own place.
   it("tells a stacked pull request whose stacked branch merged to rebuild, not before, and reads its rebuilt version as built on the practice version", async () => {
@@ -650,7 +650,7 @@ describe("a practice combine of the changes waiting in line", () => {
     const unmerged = practiceAt(at, { line: [base, first, stack] });
     await unmerged.run();
     expect(unmerged.told).toEqual([]);
-    // INF-15989: meanwhile it reads as waiting for the change whose branch it is stacked on.
+    // Meanwhile it reads as waiting for the change whose branch it is stacked on.
     expect(unmerged.snapshot()?.entries).toEqual([
       { taskId: base.taskId, head: base.head, state: "fits" },
       { taskId: first.taskId, head: first.head, state: "fits" },
@@ -713,7 +713,7 @@ describe("a practice combine of the changes waiting in line", () => {
     });
   });
 
-  // INF-10875's approved fix A ("practiced as an ordinary change") meets INF-10344: a told stacked
+  // An earlier task ("practiced as an ordinary change") meets an earlier task: a told stacked
   // pull request rebuilt on a practice version is left to practice while a change that version
   // carried still waits in line, rather than told onto the open batch, which lacks that change.
   it("leaves a told stacked pull request rebuilt on a practice version to practice while a change it carries still waits in line", async () => {
@@ -799,7 +799,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.told).toHaveLength(1);
   });
 
-  // INF-10875's approved fix A, as INF-10457 met it: "a stacked change on a merged base that
+  // As an earlier task met it: "a stacked change on a merged base that
   // clashes with main is told once, before the batch forms."
   it("tells a stacked pull request whose stacked branch merged, and which clashes with the default branch, once to bring it up to date", async () => {
     const at = host();
@@ -876,8 +876,8 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.told).toHaveLength(2);
   });
 
-  // Intent: INF-17002's durable fix, from the captain's ask that a batch pass never again holds
-  // the crew's batch steps for minutes: a practice repeated while the changes' versions stay the
+  // Intent: An earlier task's durable fix, from the person's ask that a batch pass never again holds
+  // the studio's batch steps for minutes: a practice repeated while the changes' versions stay the
   // same asks git again about no pair of versions it already read.
   it("asks git again about no pair of waiting versions it already read once the default branch moves", async () => {
     const at = host();
@@ -937,7 +937,7 @@ describe("a practice combine of the changes waiting in line", () => {
     const [{ told }] = home.told as [Told];
 
     // The first change leaves the line, and the second is told again on the open batch, while
-    // its crewmate already pushed a version built on the practice version.
+    // its helper already pushed a version built on the practice version.
     home.set({ line: [second] });
     home.set(toldRebuild(home.record(), second, AT + 1).record);
     // Approved again, the pushed version waits in line with its place still to be read.
@@ -998,7 +998,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(home.record().practiced).toBeUndefined();
   });
 
-  // Intent: INF-9159 submitted held_rehearsal=pinned choice: rehearse waiting changes (including
+  // Intent: An earlier task submitted held_rehearsal=pinned choice: rehearse waiting changes (including
   // a stacked child on an unmerged parent) against a verified held snapshot using an immutable
   // practice ref without touching the held branch or duplicating wakes on unrelated admissions or restart.
   it("rehearses waiting changes and stacked children against a verified held snapshot without touching the held branch or duplicating wakes", async () => {
@@ -1093,7 +1093,7 @@ describe("a practice combine of the changes waiting in line", () => {
     );
   });
 
-  // Intent: INF-9159 revalidation and invalidation: unapproved held members block provisional
+  // Intent: An earlier task revalidation and invalidation: unapproved held members block provisional
   // practice, and a changed held batch invalidates a late repair built on the obsolete snapshot.
   it("blocks held-snapshot practice when a held member loses approval and invalidates obsolete snapshots", async () => {
     const at = host();
@@ -1190,7 +1190,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(approved.told[1]?.told.members).toEqual([{ taskId: m1.taskId, head: m1.head }]);
   });
 
-  // Intent: the captain's ask (INF-11973), "usually the waiting batch should show how many
+  // Intent: the person's ask, "usually the waiting batch should show how many
   // fits": while a held batch is stale and its early run with a declared fix stands, practice
   // counts the waiting line against the early run's commit, tells no rebuild and publishes no
   // practice version; with no early run it reads nothing.
@@ -1367,7 +1367,7 @@ describe("a practice combine of the changes waiting in line", () => {
           scheduled++;
         },
       );
-    // While a start still reads the approvals' answers ahead (INF-17161), it asks for none of them.
+    // While a start still reads the approvals' answers ahead, it asks for none of them.
     expect(disposition()).toBe("wait");
     expect(asked).toEqual([]);
     reading = undefined;
@@ -1376,7 +1376,7 @@ describe("a practice combine of the changes waiting in line", () => {
     expect(scheduled).toBe(0);
   });
 
-  // Intent: INF-9159 simultaneous clicks scenario: when two merge clicks arrive while practice
+  // Intent: An earlier task simultaneous clicks scenario: when two merge clicks arrive while practice
   // is between combine and stands(), the stale run tells nothing and the next run tells once.
   it("drops a stale practice run when simultaneous clicks arrive mid-combine and wakes once on recheck", async () => {
     const at = host();
@@ -1427,7 +1427,7 @@ describe("a practice combine of the changes waiting in line", () => {
     });
 
     // First run sees inputs moved before stands(): tells nothing (never the stale second.head)
-    // and keeps no reading of it, while the change that stood keeps its own (INF-17282's plan).
+    // and keeps no reading of it, while the change that stood keeps its own (a plan).
     await practice.run(repo);
     expect(told).toEqual([]);
     expect(practice.snapshot(repo.id, record)?.entries).toEqual([
@@ -1445,7 +1445,7 @@ describe("a practice combine of the changes waiting in line", () => {
 });
 
 describe("a version rebuilt on a practice version when the open batch drops a change", () => {
-  // Intent: INF-10344, from an approved change rebuilt six times in two hours with no change to
+  // Intent: From an approved change rebuilt six times in two hours with no change to
   // its work: a change waiting behind an open batch is asked to rebuild only on a version the
   // next practice will not reject at once. Rebuilt on a practice version that also carries a
   // change still waiting ahead of it, it is judged behind that change when the open batch drops
@@ -1511,7 +1511,7 @@ describe("a version rebuilt on a practice version when the open batch drops a ch
   /**
    * An open batch of two changes; a change rebuilt on it waiting in line, which edits the shared
    * report; and a split waiting behind it that edits the same line. Practice tells the split
-   * once to rebuild on the version carrying all three, and its crewmate rebuilds it there.
+   * once to rebuild on the version carrying all three, and its helper rebuilds it there.
    */
   async function rebuiltBehindAhead(also: Record<string, string> = {}) {
     const at = host();

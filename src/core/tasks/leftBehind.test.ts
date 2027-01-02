@@ -1,5 +1,5 @@
 /**
- * What a close keeps and how a computer lists it (INF-2574's approved plan
+ * What a close keeps and how a computer lists it (an approved plan
  * under direction C, piece 2, done criteria 1, 2 and 6;
  * docs/leftover-programs.md, "What a close leaves"): a stop that failed or
  * did not finish keeps its command, readable only by the user; a survivor
@@ -24,13 +24,13 @@ import {
 const FINISHED = "c0ffee01";
 const OPEN = "beef0002";
 
-// INF-2570's Nov 3 leftovers: a scratch machine whose stop timed out and a
+// An earlier task's Nov 3 leftovers: a scratch machine whose stop timed out and a
 // simulator whose shutdown failed; a VM process that survived its close.
 const MACHINE = {
   id: "s1",
   label: "scratch macOS machine",
-  command: "tart stop inf-scratch && tart delete inf-scratch",
-  cwd: "/tmp/inf-scratch",
+  command: "tart stop gm-scratch && tart delete gm-scratch",
+  cwd: "/tmp/gm-scratch",
   at: 1_793_750_000_000,
 };
 const SIMULATOR = {
@@ -127,7 +127,7 @@ describe("what a computer lists", () => {
   it("names finished tasks' kept stops without commands, live survivors and runs in the line", async () => {
     const tasksDir = scratchDir("heygm-left-");
     closeOf(tasksDir);
-    // An open task's kept file is its own crewmate's business.
+    // An open task's kept file is its own helper's business.
     keepLeftovers(
       join(tasksDir, OPEN),
       [{ stop: DISK, outcome: { label: DISK.label, outcome: "failed" } }],
@@ -147,7 +147,7 @@ describe("what a computer lists", () => {
   });
 
   it("gives a look on this computer each kept stop's command and folder, and the order none", async () => {
-    // INF-3592's review, the captain's choice "A plain line saying the step
+    // A review, the person's choice "A plain line saying the step
     // deletes something, and what, without showing the command": the look
     // reads the command to say so.
     const tasksDir = scratchDir("heygm-left-");
@@ -161,7 +161,7 @@ describe("what a computer lists", () => {
   });
 
   it("leaves out a task while its close still cleans up, and acts on nothing of it", async () => {
-    // INF-3592's review, the captain's choice "Only after its close has
+    // A review, the person's choice "Only after its close has
     // finished its own cleanup".
     const tasksDir = scratchDir("heygm-left-");
     closeOf(tasksDir);
@@ -180,7 +180,7 @@ describe("what a computer lists", () => {
   });
 
   it("drops a kept stop whose target is gone without running it", async () => {
-    // INF-3592's review, the captain's choice "Add a drop command, and drop a
+    // A review, the person's choice "Add a drop command, and drop a
     // step on its own once its target is gone".
     const tasksDir = scratchDir("heygm-left-");
     closeOf(tasksDir);

@@ -88,7 +88,7 @@ describe("Macs nearby through dns-sd", () => {
 });
 
 /**
- * INF-64 piece 1: an announcement (`dns-sd -R`) has no end of its own, so it
+ * An announcement (`dns-sd -R`) has no end of its own, so it
  * is held by the app's pipe and ends with it (docs/devices.md, "Announcing to
  * a phone"). Through the same stand-in program; never macOS's own dns-sd.
  */
@@ -116,7 +116,7 @@ describe("a held run of dns-sd", () => {
 });
 
 /**
- * INF-8869: closing an app stops every dns-sd run it started, so none
+ * Closing an app stops every dns-sd run it started, so none
  * outlives it (docs/devices.md, "Finding the home again"). A connection whose
  * home answers at no address listens for the home's announcement; closing the
  * connection then ends that run at once, rather than when its `-t` runs out.
@@ -126,7 +126,7 @@ describe("a held run of dns-sd", () => {
 describe("a connection listening for its home", () => {
   it("ends its dns-sd run when the connection closes", async () => {
     const program = standInDnsSd([], { untilStopped: true });
-    const own = createKeyIdentity("Firstmate device");
+    const own = createKeyIdentity("GM device");
     const find = homeFinder(program);
     const link = new HomeLink({
       grant: {

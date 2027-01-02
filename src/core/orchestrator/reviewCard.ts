@@ -9,7 +9,7 @@ type ParentReader = {
 };
 
 /**
- * The builder a reviewer's own Review finding card asks about (INF-4338's
+ * The builder a reviewer's own Review finding card asks about (an earlier task's
  * direction D), or undefined for any other card. The card stays its
  * reviewer's - its thread and revisions are the review task's - while the
  * question is the builder's: its facts, its choice, and what it holds open.
@@ -18,7 +18,7 @@ export function reviewedTaskOf(
   card: Pick<Card, "author" | "taskId" | "reviewTaskId">,
   tasks: ParentReader,
 ): string | undefined {
-  if (card.author !== "crewmate" || !card.reviewTaskId || card.taskId !== card.reviewTaskId)
+  if (card.author !== "helper" || !card.reviewTaskId || card.taskId !== card.reviewTaskId)
     return undefined;
   return tasks.get(card.reviewTaskId)?.parentId ?? undefined;
 }
@@ -41,10 +41,10 @@ export function asksAbout(
 }
 
 /**
- * The first mate's own decisions whose `related` names this work, open or
- * answered (INF-4165 finding 3): a decision filed for a card with no task
+ * The GM's own decisions whose `related` names this work, open or
+ * answered: a decision filed for a card with no task
  * links to the work it asks about, and closes when its card leaves the
- * stack. The whose-turn sort and the first mate's start hold read this one
+ * stack. The whose-turn sort and the GM's start hold read this one
  * rule (`NextMove`, `cardHeldStart.ts`).
  */
 export function questionsNaming(
@@ -59,8 +59,8 @@ export function questionsNaming(
 }
 
 /**
- * The reviewer's questions about the task still waiting on the captain
- * (INF-5396's audit, finding 2): each Review finding card with a choice
+ * The reviewer's questions about the task still waiting on the person
+ * (an earlier task's audit, finding 2): each Review finding card with a choice
  * open. They bear on whether the reviewed work is right, so the task's
  * merge card names them and its merge waits for their answers.
  */

@@ -3,7 +3,7 @@ import { WORDS_TEXT_MAX, type WordsMessage } from "./sessionWords";
 import { WORDS_ATTRIBUTE_MAX, wordsAttributes } from "./usageReportFormats";
 
 /**
- * INF-6587's approved plan, piece 3 (docs/usage-report.md, "Prompts and
+ * An approved plan, piece 3 (docs/usage-report.md, "Prompts and
  * replies"): a turn's words ride its span within what a collector takes,
  * the prompts keeping their first messages and the replies their last.
  */
@@ -20,7 +20,7 @@ function prompt(label: string, at: number): WordsMessage {
   };
 }
 
-/** One of a crewmate's replies: a line and the command it runs next. */
+/** One of a helper's replies: a line and the command it runs next. */
 function reply(step: number): WordsMessage {
   return {
     role: "assistant",
@@ -42,7 +42,7 @@ type SentMessage = { role: string; parts: any[]; finish_reason?: string };
 
 describe("a turn's words on its span", () => {
   it("keeps a long turn's first prompts and last replies within the bound", () => {
-    // A crewmate's turn runs from its brief to idle: the brief, four steers, 400 replies.
+    // A helper's turn runs from its brief to idle: the brief, four steers, 400 replies.
     const prompts = ["Brief", "Steer 1", "Steer 2", "Steer 3", "Steer 4"].map((label, index) =>
       prompt(label, START + index * 100_000),
     );

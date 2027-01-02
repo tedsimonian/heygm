@@ -1,14 +1,14 @@
 package com.heygm.kit
 
 /**
- * INF-2820 piece 2, the captain's approved plan: the phone's own project focus, picked from the Filter button, which
- * narrows Tasks, the tag row, Activity, the crew's light, Panels, messages and Home's cards to one project, as a Mac
+ * The person's approved plan: the phone's own project focus, picked from the Filter button, which
+ * narrows Tasks, the tag row, Activity, the studio's light, Panels, messages and Home's cards to one project, as a Mac
  * window's focus does (docs/project-focus.md). A port of the desktop's src/shared/projectFocus.ts (`projectPillsOf`,
  * `pillShown`, `heldFocus`, `waitingElsewhere`, `holdsBack`) and src/panels/activity/feedRows.ts (`linesInFocus`), so
  * both read one rule.
  */
 object PhoneProjectFocus {
-    /** One project the Filter sheet offers, and how many of its tasks wait on the captain, work now and stand idle. */
+    /** One project the Filter sheet offers, and how many of its tasks wait on the person, work now and stand idle. */
     data class Pill(val id: String, val key: String, val name: String, val waiting: Int, val working: Int, val idle: Int)
 
     /** The projects offered, and the totals All projects shows. */
@@ -62,14 +62,14 @@ object PhoneProjectFocus {
     fun countsAsWorking(task: PhoneTask): Boolean = task.group == PhoneTaskGroup.working && PhoneTaskList.rest(task) == null
 
     /**
-     * The Mac's `workingLightOf` (INF-9261): a task that counts as working is working now while its row mark is the ember
+     * The Mac's `workingLightOf`: a task that counts as working is working now while its row mark is the ember
      * working mark - a turn, a background job, queued guidance or a settlement, a running task whose posture is not read
-     * yet, or work the first mate holds - and idle otherwise, a checks or batch wait included. Null for a task that does
+     * yet, or work the GM holds - and idle otherwise, a checks or batch wait included. Null for a task that does
      * not count as working.
      */
     fun light(task: PhoneTask): Light? {
         if (!countsAsWorking(task)) return null
-        // Open work counts as working only while the first mate holds it.
+        // Open work counts as working only while the GM holds it.
         if (task.status == "open") return Light.now
         task.workPosture?.let { posture -> return if (posture.state == "active" && posture.reason != "checks") Light.now else Light.idle }
         return if (task.activity == "running" || task.activity == "starting") Light.now else Light.idle
@@ -89,7 +89,7 @@ object PhoneProjectFocus {
         return if (pills.shown && pills.projects.any { it.id == saved }) saved else null
     }
 
-    /** The Mac's `waitingElsewhere`: tasks waiting on the captain in projects other than the focused one. */
+    /** The Mac's `waitingElsewhere`: tasks waiting on the person in projects other than the focused one. */
     fun waitingElsewhere(pills: Pills, focus: String?): Int {
         if (focus == null) return 0
         return pills.waiting - (pills.projects.firstOrNull { it.id == focus }?.waiting ?: 0)
@@ -107,7 +107,7 @@ object PhoneProjectFocus {
     }
 
     /**
-     * The Mac's `holdsBack` (INF-2820 piece 3, the captain's "Held back until you pick their project or All projects"):
+     * The Mac's `holdsBack` (the person's "Held back until you pick their project or All projects"):
      * the focus holds a card about another project's task off Home. A card about no task stays, and so does one whose
      * task the board does not list; before the board is read nothing is held, so a board that cannot be read never
      * hides a card behind a Filter that is not shown.
@@ -120,7 +120,7 @@ object PhoneProjectFocus {
     }
 
     /**
-     * The cards the captain pointed at, and the focus they were pointed under: a held card pointed at comes forward on
+     * The cards the person pointed at, and the focus they were pointed under: a held card pointed at comes forward on
      * Home without moving the focus, and stays only until the focus changes, as the Mac's `letThroughCardIds` do.
      */
     data class LetThrough(val focus: String? = null, val cards: Set<String> = emptySet()) {
@@ -150,7 +150,7 @@ object PhoneProjectFocus {
     }
 
     /**
-     * The captain's answer "Its own, saved on the phone for each computer": one focus per kept computer, by its pin, kept
+     * The person's answer "Its own, saved on the phone for each computer": one focus per kept computer, by its pin, kept
      * on the phone alone; nothing is written to the computer.
      */
     fun saved(computer: String, `in`: PhoneSaved): String? = `in`.read(savedKey + computer)

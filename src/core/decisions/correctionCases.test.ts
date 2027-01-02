@@ -4,15 +4,15 @@ import type { WorkShape } from "@shared/routingPolicy";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { KnowledgeService } from "../knowledge/knowledgeService";
 import { ActivityStore } from "../storage/activityStore";
 import { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, INBOX_DEDUPE_WINDOW_MS } from "../storage/inboxStore";
+import { GM_RECIPIENT, INBOX_DEDUPE_WINDOW_MS } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { recentFeed } from "../tasks/taskFeed";
 import { CorrectionCases } from "./correctionCases";
@@ -24,14 +24,14 @@ import { CORRECTION_EXCERPT_BYTE_LIMIT, CorrectionSources } from "./correctionSo
  * direction owner, remain pending on failure, recover by typed identity and
  * preserve source gates. Real card actions/SQLite/knowledge writes exercise
  * those effects; the disposable model receipt does not prove recognition. */
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 const cleanup: (() => void)[] = [];
 afterEach(() => {
   for (const close of cleanup.splice(0)) close();
 });
 async function fixture() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const projects = [{ id: "sample-project", name: "Sample project", path: "/projects/sample" }];
   const knowledge = new KnowledgeService({
     projects: { get: (id) => projects.find((p) => p.id === id), list: () => projects },
@@ -68,7 +68,7 @@ async function fixture() {
     keptDirections: (projectId: string | undefined) =>
       projectId
         ? knowledge.directions.applying(projectId)
-        : knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }),
+        : knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false }),
   };
   const cases = new CorrectionCases(options);
   h.supervisor.cards.setDirectionRetention((...args) => cases.retains(...args));
@@ -78,14 +78,14 @@ async function fixture() {
     status: "running",
     repoId: projects[0]?.id,
   });
-  const originalCard = h.supervisor.cards.addFirstmateCard({
+  const originalCard = h.supervisor.cards.addGmCard({
     id: "original-approval",
     taskId: "original-work",
     title: "Review the current work",
     body: "<p>The original work has its own choice.</p>",
     actions: [{ id: "approve", label: "Approve", default: true }],
   });
-  h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
   const before = h.tasks.get("original-work");
   const text = "For the next 3 reviews, keep the proposed scope unchanged.";
   const state = correctionState(
@@ -107,12 +107,12 @@ async function fixture() {
   const inputId = h.inbox.allFor(CORRECTION_CASES)[0]?.id;
   if (inputId === undefined) throw new Error("The fixture has no flagged case.");
   await cases.handle({ op: "offer", inputId, projectId: projects[0]?.id, text });
-  h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
   const offer = consumer.input(inputId)?.offer;
   if (!offer) throw new Error("The fixture has no proposed offer.");
   return {
     ...h,
-    crewmate,
+    helper,
     cases,
     options,
     consumer,
@@ -127,9 +127,9 @@ async function fixture() {
 }
 
 describe("independent correction offers", () => {
-  // INF-9366 finding 3: the offer made 36-character ids, which agents named
+  // The offer made 36-character ids, which agents named
   // by their first 8 characters and then could not find.
-  it("offers a short direction id, as the first mate's own directions have", async () => {
+  it("offers a short direction id, as the GM's own directions have", async () => {
     const h = await fixture();
     expect(h.offer.directionId).toMatch(/^d:d-[a-z0-9]{6}$/);
   });
@@ -147,7 +147,7 @@ describe("independent correction offers", () => {
     expect(h.cardStore.get(h.originalCard)?.actions).toEqual(sourceActions);
     const selected = () =>
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => row.facts?.kind === "correction-review" && row.facts.selected === true);
     expect(selected()).toHaveLength(1);
     expect(selected()[0]?.facts).toMatchObject({ inputId: h.inputId });
@@ -184,11 +184,11 @@ describe("independent correction offers", () => {
     });
   });
 
-  // The Dec 9 session audit's finding 1, which the captain started: a rule
-  // the captain wants now while its build is pending is offered until a task
-  // is done - the build's merge, or, as the captain's reply on the change
+  // The Dec 9 session audit's finding 1, which the person started: a rule
+  // the person wants now while its build is pending is offered until a task
+  // is done - the build's merge, or, as the person's reply on the change
   // asked ("it needs to be released right?"), a waiting task assigned to the
-  // first mate - and kept only as the offer names it.
+  // GM - and kept only as the offer names it.
   async function offeredUntilBuild(
     shape?: WorkShape,
     title = "Keep the proposed scope unchanged in review",
@@ -229,18 +229,18 @@ describe("independent correction offers", () => {
     expect(offered).toMatchObject({ direction: { until: { task: build.key } } });
     expect(offer.until).toEqual({ taskId: build.id, key: build.key });
     expect(h.cardStore.get(offer.cardId)?.body).toContain(
-      `is kept until <a href="#" data-inf-task="${build.key}">${build.key}</a> merges, when the app retires it.`,
+      `is kept until <a href="#" data-gm-task="${build.key}">${build.key}</a> merges, when the app retires it.`,
     );
   });
 
   it("offers a rule until a release, naming the waiting task and what it waits for on the card", async () => {
     const { h, build } = await offeredUntilBuild(
-      { kind: "chore", side_effect: true, side_effect_moment: "tag", doer: "firstmate" },
+      { kind: "chore", side_effect: true, side_effect_moment: "tag", doer: "gm" },
       "Wait for a release holding the scope rule",
     );
     const offer = h.consumer.input(h.inputId)?.offer;
     expect(h.cardStore.get(offer?.cardId ?? "")?.body).toContain(
-      `is kept until <a href="#" data-inf-task="${build.key}">${build.key}</a> is done (Wait for a release holding the scope rule), when the app retires it.`,
+      `is kept until <a href="#" data-gm-task="${build.key}">${build.key}</a> is done (Wait for a release holding the scope rule), when the app retires it.`,
     );
   });
 
@@ -367,7 +367,7 @@ describe("independent correction offers", () => {
     );
     const written = h.cardStore
       .observations(h.offer.cardId)
-      .findLast((row) => h.cardStore.captainInput(row.id) !== undefined);
+      .findLast((row) => h.cardStore.personInput(row.id) !== undefined);
     if (!written) throw new Error("The actual written request was not captured.");
     expect(
       await h.cases.handle({ op: "recover", inputId: h.inputId, explicitSourceId: written.id }),
@@ -391,7 +391,7 @@ describe("independent correction offers", () => {
     h.supervisor.cardActions.replyToCard(h.offer.cardId, "Keep this exact project instruction.");
     const observed = h.cardStore
       .observations(h.offer.cardId)
-      .findLast((entry) => h.cardStore.captainInput(entry.id) !== undefined);
+      .findLast((entry) => h.cardStore.personInput(entry.id) !== undefined);
     if (!observed) throw new Error("The actual written request was not recorded.");
     await h.cases.handle({ op: "recover", inputId: h.inputId, explicitSourceId: observed.id });
     await expect(h.cases.handle({ op: "ignore", inputId: h.inputId })).rejects.toThrow(
@@ -430,7 +430,7 @@ describe("independent correction offers", () => {
       expectedRevision: existing.direction.revision,
       text: h.text,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const revised =
       "For the next 3 reviews, keep the proposed scope unchanged; ask before adding scope.";
     h.supervisor.cardActions.replyToCard(h.offer.cardId, `Use this wording instead: ${revised}`);
@@ -444,7 +444,7 @@ describe("independent correction offers", () => {
       reply: "I changed the proposed wording.",
       answersMessage: messageId,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const offer = h.consumer.input(h.inputId)?.offer;
     expect(offer).toMatchObject({
       cardId: h.offer.cardId,
@@ -466,12 +466,12 @@ describe("independent correction offers", () => {
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toContain(revised);
   });
 
-  // INF-11387's plan, part 2 (outside request #406): a replacement shows the
+  // A plan, part 2 (outside request #406): a replacement shows the
   // current and proposed wording side by side on a wide card, with what the new
-  // wording adds marked, and the card's own words in the captain's language.
+  // wording adds marked, and the card's own words in the person's language.
   // Part any-card-wording: the card writes them in the old and new wording
   // figure, which every reader draws with its labels and marks.
-  it("draws a replacement's two wordings marked on a wide card in the captain's language", async () => {
+  it("draws a replacement's two wordings marked on a wide card in the person's language", async () => {
     const h = await fixture();
     const current = "For the next 3 reviews, keep the scope unchanged.";
     const existing = h.knowledge.directions.change({
@@ -497,7 +497,7 @@ describe("independent correction offers", () => {
     const written = parseDocument(card?.body ?? "", { decodeEntities: true });
     const { findAll, findOne, textContent } = DomUtils;
     const figure = findOne(
-      (element) => element.attribs["data-inf-wording"] !== undefined,
+      (element) => element.attribs["data-gm-wording"] !== undefined,
       written.children,
     );
     expect(
@@ -506,13 +506,13 @@ describe("independent correction offers", () => {
         textContent(quote),
       ]),
     ).toEqual([
-      [["data-inf-before"], current],
-      [["data-inf-after"], h.text],
+      [["data-gm-before"], current],
+      [["data-gm-after"], h.text],
     ]);
     const body = parseDocument(cardBodyMarkup(card?.body ?? "").html, { decodeEntities: true });
     const side = (key: string) => {
       const found = findOne(
-        (element) => element.attribs["data-inf-wording-side"] === key,
+        (element) => element.attribs["data-gm-wording-side"] === key,
         body.children,
       );
       if (!found) throw new Error(`The ${key} side is missing.`);
@@ -532,7 +532,7 @@ describe("independent correction offers", () => {
     ).toEqual(["proposed"]);
   });
 
-  // Review of INF-11387's part 2: a project's name is drawn as written, even
+  // Review of an earlier task: a project's name is drawn as written, even
   // with the dollar patterns a replacement string would expand.
   it("draws the project's name as written in the catalog's question", async () => {
     const h = await fixture();
@@ -552,9 +552,9 @@ describe("independent correction offers", () => {
     expect(DomUtils.textContent(strong ?? [])).toBe("Money$$ & A$'s");
   });
 
-  // Review of INF-11387's part 2: the reason an ended Keep card shows is in
-  // the captain's language, like the rest of the card.
-  it("ends a withdrawn offer with its reason in the captain's language", async () => {
+  // Review of an earlier task: the reason an ended Keep card shows is in
+  // the person's language, like the rest of the card.
+  it("ends a withdrawn offer with its reason in the person's language", async () => {
     const h = await fixture();
     setCurrentLanguage("ja");
     cleanup.push(() => setCurrentLanguage("en"));
@@ -565,7 +565,7 @@ describe("independent correction offers", () => {
     );
   });
 
-  // INF-11502 finding 2: a correction to a GM only rule was offered
+  // A correction to a GM only rule was offered
   // as a second rule beside it, because inspect named no kept rule and an
   // offer could not replace one outside a project.
   it("lists the case project's kept directions on inspect, never another project's", async () => {
@@ -576,9 +576,9 @@ describe("independent correction offers", () => {
       text: "Ask before adding scope to a review.",
       reason: "A kept project instruction.",
     });
-    const firstmateOnly = h.knowledge.directions.change({
+    const gmOnly = h.knowledge.directions.change({
       op: "add",
-      scope: "captain",
+      scope: "person",
       text: "Every helper that ships code changes, reviews included, runs on the build computer.",
       reason: "A kept GM only instruction.",
     });
@@ -601,7 +601,7 @@ describe("independent correction offers", () => {
           text: "Ask before adding scope to a review.",
         },
         {
-          directionId: `d:${firstmateOnly.direction.id}`,
+          directionId: `d:${gmOnly.direction.id}`,
           revision: 1,
           reach: "GM only",
           text: "Every helper that ships code changes, reviews included, runs on the build computer.",
@@ -615,7 +615,7 @@ describe("independent correction offers", () => {
     const h = await fixture();
     const kept = h.knowledge.directions.change({
       op: "add",
-      scope: "captain",
+      scope: "person",
       text: "Every helper that ships code changes, reviews included, runs on the build computer.",
       reason: "A kept GM only instruction.",
     });
@@ -628,18 +628,18 @@ describe("independent correction offers", () => {
       expectedRevision: kept.direction.revision,
       text: reworded,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const offer = h.consumer.input(h.inputId)?.offer;
     expect(offer).toMatchObject({
       cardId: h.offer.cardId,
       directionId: `d:${kept.direction.id}`,
-      projectId: "captain",
+      projectId: "person",
       expectedRevision: 1,
       text: reworded,
     });
     const card = h.cardStore.get(h.offer.cardId);
     expect(card?.body).toContain("Keep this instruction for your GM only?");
-    expect(card?.body).toContain(`<blockquote data-inf-before>${kept.direction.text}</blockquote>`);
+    expect(card?.body).toContain(`<blockquote data-gm-before>${kept.direction.text}</blockquote>`);
     expect(card?.actions?.find((action) => action.id === h.offer.keepActionId)?.label).toBe(
       "Keep new wording",
     );
@@ -658,9 +658,9 @@ describe("independent correction offers", () => {
       `Kept for your GM only: ${reworded}`,
     );
     const live = h.knowledge.directions
-      .standing({ kind: "firstmate", origin: "agent", canCreate: false })
+      .standing({ kind: "gm", origin: "agent", canCreate: false })
       .map(({ scope, text }) => ({ scope, text }));
-    expect(live).toEqual([{ scope: "captain", text: reworded }]);
+    expect(live).toEqual([{ scope: "person", text: reworded }]);
   });
 
   it("never confirms a newer revision against an older replacement choice", async () => {
@@ -679,7 +679,7 @@ describe("independent correction offers", () => {
       expectedRevision: original.direction.revision,
       text: h.text,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const offer = h.consumer.input(h.inputId)?.offer;
     if (!offer) throw new Error("The replacement proposal was not recorded.");
     h.supervisor.cardActions.act(offer.cardId, offer.keepActionId, "chrome");
@@ -715,9 +715,9 @@ describe("independent correction offers", () => {
       intent: intentOf("Review the current project scope."),
       repoId: project.id,
     });
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(1));
     await h.cases.handle({ op: "offer", inputId: h.inputId, projectId: project.id, text: h.text });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const offer = h.consumer.input(h.inputId)?.offer;
     if (!offer) throw new Error("The live worker's project offer was not recorded.");
     seedTask(h.tasks, {
@@ -755,8 +755,8 @@ describe("independent correction offers", () => {
         ],
       }),
     ).toEqual({ status: "complete", told: [worker.taskId] });
-    await vi.waitFor(() => expect(h.crewmate.steers).toHaveLength(1));
-    expect(h.crewmate.steers[0]?.text).toContain(h.text);
+    await vi.waitFor(() => expect(h.helper.steers).toHaveLength(1));
+    expect(h.helper.steers[0]?.text).toContain(h.text);
     expect(
       h.inbox.woken(
         worker.taskId,
@@ -768,7 +768,7 @@ describe("independent correction offers", () => {
     expect(
       await h.cases.handle({ op: "guide", inputId: h.inputId, affectedTaskIds: [worker.taskId] }),
     ).toMatchObject({ status: "handled" });
-    expect(h.crewmate.steers).toHaveLength(1);
+    expect(h.helper.steers).toHaveLength(1);
   });
 
   it("requires an affected-work declaration and refuses stale saved wording", async () => {
@@ -830,21 +830,21 @@ describe("independent correction offers", () => {
     expect(h.tasks.capture.openCardTaskFor(h.offer.cardId)).toBeDefined();
     expect(h.cardStore.messages(h.originalCard)).toEqual([]);
   });
-  it("asks once more after a turn ends without the save, then lets the first mate say why", async () => {
+  it("asks once more after a turn ends without the save, then lets the GM say why", async () => {
     // Intent: review findings - a failed save after Keep was never asked about
-    // again, and then a retry on a clock had no end; the captain is told why.
+    // again, and then a retry on a clock had no end; the person is told why.
     const h = await fixture();
     h.supervisor.cardActions.act(h.offer.cardId, h.offer.keepActionId, "chrome");
     const selected = () =>
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => row.facts?.kind === "correction-review" && row.facts.selected === true);
     const first = selected();
     expect(first).toHaveLength(1);
     expect(first[0]?.facts).not.toHaveProperty("retry");
     h.cases.sweep();
     expect(selected()).toEqual(first);
-    // The first mate's turn handled the ask, and its save did not land.
+    // The GM's turn handled the ask, and its save did not land.
     h.inbox.ack(first.map((row) => row.id));
     h.cases.sweep();
     h.cases.sweep();
@@ -865,7 +865,7 @@ describe("independent correction offers", () => {
     expect(await h.cases.handle({ op: "ignore", inputId: h.inputId, reply: why })).toEqual({
       status: "ignored",
     });
-    // The captain's Keep took the offer card off the stack, so they read the
+    // The person's Keep took the offer card off the stack, so they read the
     // reason on the card they replied on, which is still shown, and in the feed.
     expect(h.supervisor.cards.has(h.offer.cardId)).toBe(false);
     expect(h.supervisor.cards.has(h.originalCard)).toBe(true);
@@ -881,12 +881,12 @@ describe("independent correction offers", () => {
 
   it("does not ask again when a different revision landed after the Keep", async () => {
     // Intent: review finding - only a save that has not landed is asked about
-    // again; another wording needs the first mate's new offer instead.
+    // again; another wording needs the GM's new offer instead.
     const h = await fixture();
     h.supervisor.cardActions.act(h.offer.cardId, h.offer.keepActionId, "chrome");
     const selected = () =>
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => row.facts?.kind === "correction-review" && row.facts.selected === true);
     h.inbox.ack(selected().map((row) => row.id));
     h.knowledge.directions.change({
@@ -901,18 +901,18 @@ describe("independent correction offers", () => {
   });
 
   it("ends the case when Keep is chosen on wording no offer recorded", async () => {
-    // Intent: review finding - a Keep on a card the first mate revised outside
+    // Intent: review finding - a Keep on a card the GM revised outside
     // the offer was retained with nothing queued, pending forever.
     const h = await fixture();
     const shown = h.supervisor.cards.shown(h.offer.cardId);
     if (!shown) throw new Error("The offer is not shown.");
-    h.supervisor.cards.addFirstmateCard({
+    h.supervisor.cards.addGmCard({
       id: h.offer.cardId,
       title: shown.title,
       body: "<p>Keep a reworded instruction that no offer recorded?</p>",
       actions: shown.actions,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     expect(h.supervisor.cards.shown(h.offer.cardId)?.offerId).not.toBe(
       h.consumer.input(h.inputId)?.offer?.cardOfferId,
     );
@@ -920,7 +920,7 @@ describe("independent correction offers", () => {
     expect(h.consumer.input(h.inputId)).toBeUndefined();
     expect(h.tasks.capture.openCardTaskFor(h.offer.cardId)).toBeUndefined();
     expect(
-      h.inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.facts?.kind === "correction-review"),
+      h.inbox.allFor(GM_RECIPIENT).filter((row) => row.facts?.kind === "correction-review"),
     ).toEqual([]);
     expect(h.tasks.get("original-work")?.gate).toEqual(h.before?.gate);
   });
@@ -938,8 +938,8 @@ describe("independent correction offers", () => {
       task: (id) => h.tasks.get(id),
       project: () => undefined,
     });
-    const stop = h.cardStore.onCaptainInteraction((id) => {
-      const input = h.cardStore.captainInput(id);
+    const stop = h.cardStore.onPersonInteraction((id) => {
+      const input = h.cardStore.personInput(id);
       if (input) sources.card(input);
     });
     cleanup.push(stop);
@@ -955,9 +955,9 @@ describe("independent correction offers", () => {
     expect(enqueue).toHaveBeenCalledTimes(1);
   });
 
-  it("purges every pending check, case and ask with the captain's words", async () => {
+  it("purges every pending check, case and ask with the person's words", async () => {
     // Intent: review finding - the Settings purge left reply-check cases,
-    // keyed by their source rather than a task, holding the captain's words.
+    // keyed by their source rather than a task, holding the person's words.
     const h = await fixture();
     h.supervisor.cardActions.replyToCard(h.offer.cardId, "Keep it, but for this project only.");
     h.supervisor.cardActions.act(h.offer.cardId, h.offer.keepActionId, "chrome");
@@ -975,7 +975,7 @@ describe("independent correction offers", () => {
     expect(h.inbox.allFor(CORRECTION_QUESTIONS)).toEqual([]);
     expect(h.inbox.allFor(CORRECTION_CASES)).toEqual([]);
     expect(
-      h.inbox.allFor(FIRSTMATE_RECIPIENT).filter((row) => row.facts?.kind === "correction-review"),
+      h.inbox.allFor(GM_RECIPIENT).filter((row) => row.facts?.kind === "correction-review"),
     ).toEqual([]);
     expect(h.cardStore.observations(h.offer.cardId)).toEqual([]);
     h.cases.sweep();
@@ -983,9 +983,9 @@ describe("independent correction offers", () => {
     expect(h.inbox.allFor(CORRECTION_CASES)).toEqual([]);
   });
 
-  it("does not tell the captain Kept for an unheard revision, and confirms once revised with heard", async () => {
-    // Intent: issue #612 / INF-9628 gap (c) - recover must not post Kept for an
-    // unheard revision, and must let the first mate re-cite the offer card.
+  it("does not tell the person Kept for an unheard revision, and confirms once revised with heard", async () => {
+    // Intent: issue #612 / an earlier task gap (c) - recover must not post Kept for an
+    // unheard revision, and must let the GM re-cite the offer card.
     const h = await fixture();
     h.supervisor.cardActions.act(h.offer.cardId, h.offer.keepActionId, "chrome");
     h.knowledge.directions.change({
@@ -1032,7 +1032,7 @@ describe("independent correction offers", () => {
   });
 
   it("keeps a pre-existing confirmed case kept without reopening or queuing a retry", async () => {
-    // Intent: INF-9679 finding f-recover-reopens-kept-cases - a case confirmed
+    // Intent: An earlier task finding f-recover-reopens-kept-cases - a case confirmed
     // before heard readback existed already has savedRevision and must stay kept
     // through recover, sweep and guide.
     const h = await fixture();
@@ -1051,7 +1051,7 @@ describe("independent correction offers", () => {
     });
     h.inbox.ack(
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => row.facts?.kind === "correction-review")
         .map((row) => row.id),
     );
@@ -1062,7 +1062,7 @@ describe("independent correction offers", () => {
     h.cases.sweep();
     expect(
       h.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
+        .allFor(GM_RECIPIENT)
         .filter((row) => row.facts?.kind === "correction-review" && row.facts.selected === true),
     ).toEqual([]);
     expect(await h.cases.handle({ op: "guide", inputId: h.inputId, affectedTaskIds: [] })).toEqual({
@@ -1072,7 +1072,7 @@ describe("independent correction offers", () => {
   });
 });
 
-// INF-11646's approved plan, part keep-reach (the captain's pick: "Two Keep
+// An approved plan, part keep-reach (the person's pick: "Two Keep
 // buttons: the proposed reach and one other, such as everywhere"): the card
 // names where a kept rule applies, and Keep saves at the pressed button's reach.
 describe("where a kept correction applies", () => {
@@ -1121,7 +1121,7 @@ describe("where a kept correction applies", () => {
       secondReach: "everywhere",
       text: h.text,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     h.supervisor.cardActions.act(h.offer.cardId, "keep-other", "chrome");
     expect(h.consumer.input(h.inputId)?.offer).toMatchObject({
       projectId: "everywhere",
@@ -1146,7 +1146,7 @@ describe("where a kept correction applies", () => {
       secondReach: "everywhere",
       text: h.text,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     h.supervisor.cardActions.act(h.offer.cardId, "keep-other", "chrome");
     save(h, "everywhere");
     expect(await h.cases.handle({ op: "recover", inputId: h.inputId })).toMatchObject({
@@ -1156,10 +1156,10 @@ describe("where a kept correction applies", () => {
     expect(h.cardStore.messages(h.originalCard).at(-1)?.text).toBe(`Kept everywhere: ${h.text}`);
   });
 
-  it("offers a correction for the first mate only, without a project, and guides no crewmate", async () => {
+  it("offers a correction for the GM only, without a project, and guides no helper", async () => {
     const h = await fixture();
-    await h.cases.handle({ op: "offer", inputId: h.inputId, reach: "captain", text: h.text });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    await h.cases.handle({ op: "offer", inputId: h.inputId, reach: "person", text: h.text });
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     expect(h.cardStore.get(h.offer.cardId)?.body).toContain(
       "<p>Keep this instruction for your GM only?</p>",
     );
@@ -1168,7 +1168,7 @@ describe("where a kept correction applies", () => {
       { id: "keep", label: "Keep for your GM only", default: true },
     ]);
     h.supervisor.cardActions.act(h.offer.cardId, "keep", "chrome");
-    save(h, "captain");
+    save(h, "person");
     expect(await h.cases.handle({ op: "recover", inputId: h.inputId })).toMatchObject({
       status: "kept",
     });
@@ -1200,7 +1200,7 @@ describe("where a kept correction applies", () => {
       reach: "everywhere",
       text: h.text,
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     expect(actionsOf(h)?.at(-1)).toEqual({ id: "keep", label: "Keep everywhere", default: true });
     h.supervisor.cardActions.act(h.offer.cardId, "keep", "chrome");
     h.knowledge.directions.change({
@@ -1236,17 +1236,17 @@ describe("where a kept correction applies", () => {
       intent: intentOf("Review the current project scope."),
       repoId: project.id,
     });
-    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(h.helper.promptCalls).toHaveLength(1));
     await h.cases.handle({ op: "offer", inputId: h.inputId, reach: "everywhere", text: h.text });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     h.supervisor.cardActions.act(h.offer.cardId, "keep", "chrome");
     save(h, "everywhere");
     h.cases.saved(h.offer.directionId);
     expect(
       await h.cases.handle({ op: "guide", inputId: h.inputId, affectedTaskIds: [worker.taskId] }),
     ).toEqual({ status: "complete", told: [worker.taskId] });
-    await vi.waitFor(() => expect(h.crewmate.steers).toHaveLength(1));
-    expect(h.crewmate.steers[0]?.text).toContain(
+    await vi.waitFor(() => expect(h.helper.steers).toHaveLength(1));
+    expect(h.helper.steers[0]?.text).toContain(
       "The user kept this instruction everywhere, for every project's work",
     );
   });
@@ -1255,11 +1255,11 @@ describe("where a kept correction applies", () => {
   // reach its button names" (outside request #454): every reach, every second
   // reach or none, every button, and every scope the save could land at.
   it("saves a pressed Keep at exactly the reach its button names, for every offer and press", async () => {
-    const REACHES = ["sample-project", "everywhere", "captain"] as const;
+    const REACHES = ["sample-project", "everywhere", "person"] as const;
     const NAMED: Record<string, string | null> = {
       "Keep for Sample project": "sample-project",
       "Keep everywhere": "everywhere",
-      "Keep for your GM only": "captain",
+      "Keep for your GM only": "person",
       "Just this time": null,
     };
     let cases = 0;
@@ -1288,7 +1288,7 @@ describe("where a kept correction applies", () => {
               ...(second ? { secondReach: second } : {}),
               text: h.text,
             });
-            h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+            h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
             h.supervisor.cardActions.act(h.offer.cardId, button.id, "chrome");
             const where = `${reach}/${second ?? "-"} pressed "${button.label}", saved at ${landed}`;
             if (named === null) {

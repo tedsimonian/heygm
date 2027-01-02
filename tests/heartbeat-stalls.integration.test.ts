@@ -10,7 +10,7 @@ import {
 import { frozenToday, servedGuide, stallHost } from "../scripts/evals/heartbeatStalls";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// The captain: "how can we treat that task as not progressing, and let first mate figure out this
+// The person: "how can we treat that task as not progressing, and let GM figure out this
 // solution by itself, especially during heartbeat?" A change to what a beat shows is measured on
 // real past stalls against today's beat, so today's beat must not move with production.
 const open = (id: string, arm: "today" | "next") =>
@@ -29,7 +29,7 @@ it("serves today's kept beat and guide to one arm and this checkout's to the oth
       expect(host.prompt.endsWith(kept.beats[FIRST_CASE]!)).toBe(arm === "today");
       const guide = await host.spec.tools
         .find((tool) => tool.name === "app_state")!
-        .run({ read: "firstmate.guide", args: { name: "heartbeat" } });
+        .run({ read: "gm.guide", args: { name: "heartbeat" } });
       const { value } = JSON.parse(guide.text) as { value: { text: string } };
       expect(value.text.trim()).toBe(arm === "today" ? kept.guide : servedGuide());
     } finally {
@@ -38,7 +38,7 @@ it("serves today's kept beat and guide to one arm and this checkout's to the oth
   }
 }, 30_000);
 
-it("shows the first mate the credits a ready run could start on, and records a card as an ask", async () => {
+it("shows the GM the credits a ready run could start on, and records a card as an ask", async () => {
   const host = await open(FIRST_CASE, "today");
   const call = async (name: string, args: unknown) =>
     (await host.spec.tools.find((tool) => tool.name === name)!.run(args)).text;

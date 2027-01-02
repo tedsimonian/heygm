@@ -4,15 +4,15 @@ name: linux-packages
 # package, a Fedora package (which openSUSE also installs) and an AppImage for
 # x64 and arm64, the Arch recipe for Arch and Omarchy, and the Nix package for
 # NixOS. Each is installed on a clean copy of its system, opened with
-# Chromium's sandbox on, and runs a crew turn with the system's git
+# Chromium's sandbox on, and runs a studio turn with the system's git
 # (scripts/check-linux-package.sh). The packages stay on the run; nothing
 # here uploads them anywhere else.
 #
-# It runs on request, for the captain to try or for a task whose change
+# It runs on request, for the person to try or for a task whose change
 # edits how the packages are made, and inside every release (release.yml), at
 # the release's version from its one source commit: there the publication
 # job records and publishes exactly the files this run checked.
-# INF-2834's chosen fix: no pull request starts it, since every push re-ran
+# An earlier task's chosen fix: no pull request starts it, since every push re-ran
 # every package check. A task requests it once, at its final version, as it
 # requests its edited journeys (docs/testing.md, "What a task branch
 # requests"); scripts/linux-package-status.ts lists the files that call for it,
@@ -240,8 +240,8 @@ jobs:
       # build (docs/sharing.md); a package made to try carries none.
       - run: pnpm build
         env:
-          HEYGM_UMAMI_HOST: ${{ inputs.version && (vars.HEYGM_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.HEYGM_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
+          HEYGM_UMAMI_HOST: ${{ inputs.version && vars.HEYGM_UMAMI_HOST || '' }}
+          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && vars.HEYGM_UMAMI_WEBSITE_ID || '' }}
           # The self-map names the version the running app reports; a
           # package made to try reports the repository's.
           HEYGM_RELEASE_VERSION: ${{ inputs.version }}
@@ -513,7 +513,7 @@ jobs:
           tooling: .release-tooling
       # Xvfb writes its display's number to -displayfd once it takes clients,
       # so the wait for it needs no X client of its own.
-      - name: Install, open and run a crew turn
+      - name: Install, open and run a studio turn
         timeout-minutes: 30
         run: |
           Xvfb :99 -screen 0 1920x1200x24 -ac -displayfd 1 > "$RUNNER_TEMP/xvfb-display" &
@@ -590,8 +590,8 @@ jobs:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.HEYGM_NODE_HEADERS }}
       - run: pnpm build
         env:
-          HEYGM_UMAMI_HOST: ${{ inputs.version && (vars.HEYGM_UMAMI_HOST || vars.FM3000_UMAMI_HOST) || '' }}
-          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && (vars.HEYGM_UMAMI_WEBSITE_ID || vars.FM3000_UMAMI_WEBSITE_ID) || '' }}
+          HEYGM_UMAMI_HOST: ${{ inputs.version && vars.HEYGM_UMAMI_HOST || '' }}
+          HEYGM_UMAMI_WEBSITE_ID: ${{ inputs.version && vars.HEYGM_UMAMI_WEBSITE_ID || '' }}
           HEYGM_RELEASE_VERSION: ${{ inputs.version }}
       - *fetch-catalog
       - *wait-for-catalog
@@ -759,7 +759,7 @@ jobs:
           system: ${{ matrix.system }}
           packages: ${{ runner.temp }}/linux-packages
           tooling: .release-tooling
-      - name: Install, open and run a crew turn
+      - name: Install, open and run a studio turn
         timeout-minutes: 30
         run: |
           Xvfb :99 -screen 0 1920x1200x24 -ac -displayfd 1 > "$RUNNER_TEMP/xvfb-display" &

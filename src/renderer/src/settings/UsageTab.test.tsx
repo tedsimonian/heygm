@@ -20,7 +20,7 @@ import {
 } from "./UsageTab";
 
 /**
- * Usage's recent tasks as the captain reads them (FI3-993): what the list
+ * Usage's recent tasks as the person reads them: what the list
  * shows while a read is out, when one fails, when nothing matches, and
  * when more match than it shows. The words and numbers are `usageWords`'s.
  */
@@ -129,11 +129,11 @@ function geminiOnly(): UsageSummary {
         priceSources: [],
         amount: GEMINI_NEON,
         places: [],
-        where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+        where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
       },
     ],
     places: [],
-    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    where: { gm: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
     finished: 0,
     finishedEver: 0,
   };
@@ -166,7 +166,7 @@ describe("Usage's cost per task", () => {
     at: NOW,
     tasks: daysAgo.map((ago, index) => ({
       closedAt: NOW - ago * DAY,
-      project: { id: "repo-fm", name: "firstmate-3000" },
+      project: { id: "repo-gm", name: "heygm" },
       kind: "implement",
       tokens: 2_000_000 + index * 100_000,
       cost: 2 + index / 10,

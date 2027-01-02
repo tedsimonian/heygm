@@ -104,7 +104,7 @@ describe("the reads of a plan's declared chain", () => {
         startPolicy: "when-ready",
       });
       for (const id of ["unfiled", "steps-only", "fix"]) {
-        tasks.graph.link(id, waiter.id, "blocks", "firstmate");
+        tasks.graph.link(id, waiter.id, "blocks", "gm");
         finish(id);
       }
 

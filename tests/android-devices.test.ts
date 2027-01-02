@@ -14,7 +14,7 @@ import { shapeArguments } from "../scripts/android-journeys.ts";
 import { ANDROID_PART_ROWS, partShapes, TABLET_WAITING } from "../scripts/android-test-plan.ts";
 import { PHONE_PARTS } from "../scripts/phone-test-plan.ts";
 
-// The approved Android plan's part android-device-tiers (INF-10381, the captain: "i don't have an android device myself.
+// The approved Android plan's part android-device-tiers (the person: "i don't have an android device myself.
 // how do we ensure quality of the experience"): five emulator shapes stand in for a low, mid and high phone, a foldable and
 // a tablet by memory, screen size and refresh rate, and each part names the shapes it runs on and why.
 
@@ -29,7 +29,7 @@ describe("the emulator shapes", () => {
     ]);
   });
 
-  it("hold the scene levels the captain's plan names: low Lean, mid Light, the rest Full", () => {
+  it("hold the scene levels the person's plan names: low Lean, mid Light, the rest Full", () => {
     expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].scene)).toEqual([
       "lean",
       "light",

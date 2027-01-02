@@ -1,7 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BrowserWindow } from "electron";
-import { HAND_OVER_CSS } from "../handOverPage";
 import { standaloneDocument } from "../savedDataRefusal";
 
 /**
@@ -90,7 +89,16 @@ export function screenBody(view: ScreenView): string {
     ${buttons(rows, view.again ? "again" : "ask")}</main>`;
 }
 
-const SCREEN_CSS = `${HAND_OVER_CSS}
+const SCREEN_CSS = `
+  .status { color: var(--fg-1); margin-bottom: var(--space-3); }
+  .note { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-5); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+  button { font-family: var(--font-ui); font-size: var(--text-base); font-weight: var(--weight-medium); line-height: 1; white-space: nowrap; padding: 9px 16px; border-radius: var(--radius-m); border: 1px solid transparent; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  button.primary { background: var(--accent); color: #05070d; }
+  button.primary:hover { background: var(--accent-hover); }
+  button.secondary { background: transparent; color: var(--fg-1); border-color: var(--line-2); }
+  button.secondary:hover { background: var(--bg-3); }
+  button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .actions { margin-top: var(--space-5); }
   button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
   button.danger:hover { background: var(--danger-dim); }

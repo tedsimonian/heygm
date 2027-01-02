@@ -90,11 +90,11 @@ export function DecisionsGroup({
   slots: Pick<ModelSlotsView, "models" | "byName">;
   /** Whether a decisions write is still out: the list waits for it to answer. */
   saving?: boolean;
-  /** A refused decisions write's words, drawn beside the group (INF-10279). */
+  /** A refused decisions write's words, drawn beside the group. */
   error?: string | null;
   /**
    * Whether Live voice keeps a Gemini key. The two keys stay apart, each spent only through its
-   * own broker in Secrets, so Gemini Decision 1's locked row says so (INF-16350's plan).
+   * own broker in Secrets, so Gemini Decision 1's locked row says so (a plan).
    */
   liveVoiceGeminiKept?: boolean;
   /** Settles once the home answered, a provider pick's test question included. */
@@ -206,7 +206,7 @@ export function DecisionsGroup({
 
   /**
    * What the saved choice is waiting for, when it is not the model that
-   * answers now (INF-12346): the row says the choice, who answers instead
+   * answers now: the row says the choice, who answers instead
    * and until when, so a choice made elsewhere never reads as auto.
    */
   const waits = (() => {
@@ -315,7 +315,7 @@ export function DecisionsGroup({
             // model that answers with the approval just given. The core
             // keeps them apart - a key is not a pick - so the dialog that
             // means "use Jev" says both. It stays open until the key save
-            // answers, and a refusal is said inside it (INF-10279).
+            // answers, and a refusal is said inside it.
             void onSetDecisionKey(row.id, key).then(
               (saved) => {
                 if (!saved) {
@@ -431,7 +431,7 @@ export function DecisionsGroup({
         role="radiogroup"
         aria-label={m.settingsDecisionsHeading()}
         data-decisions-list=""
-        className="fm-choices-list"
+        className="gm-choices-list"
       >
         <ChoiceRow
           checked={answerer.kind === "adapted" && answerer.offering === "auto"}
@@ -468,9 +468,9 @@ export function DecisionsGroup({
         />
         {pickingDecisionModel && (
           <fieldset
-            id="fm-decision-picker"
+            id="gm-decision-picker"
             aria-label={m.settingsDecisionsPicker()}
-            className="fm-subs-scroll"
+            className="gm-subs-scroll"
             style={{
               borderTop: "1px solid var(--line-1)",
               margin: 0,
@@ -678,7 +678,7 @@ export function DecisionsGroup({
                         })()}
                       />
                       <div
-                        className="fm-subs-scroll"
+                        className="gm-subs-scroll"
                         style={{
                           display: "flex",
                           flexDirection: "column",
@@ -783,7 +783,7 @@ export function DecisionsGroup({
       {decisions.uses && (
         <section
           aria-label={DECISION_USES_WORDS.group}
-          className="fm-choices-uses"
+          className="gm-choices-uses"
           style={{ borderTop: "1px solid var(--line-1)", paddingTop: "var(--space-3)" }}
         >
           {decisions.uses.map((use) => (
@@ -1059,7 +1059,7 @@ function nameOf(use: Pick<DecisionUseView, "id" | "name">): string {
   return wordsOf(use.id)?.name() ?? use.name;
 }
 
-/** What the use does in a few words; a use from a newer first mate has only its whole sentence. */
+/** What the use does in a few words; a use from a newer GM has only its whole sentence. */
 function doesOf(use: Pick<DecisionUseView, "id" | "reads">): string {
   return wordsOf(use.id)?.does() ?? use.reads;
 }

@@ -12,7 +12,7 @@ import { PhonePushes } from "../phonePush";
 import { PairingPushRecords } from "./pairingPushRecords";
 
 /**
- * INF-9451's accepted app change: each phone's push registration is bound to
+ * An earlier task's accepted app change: each phone's push registration is bound to
  * the data folder and computer where the phone handed it (`push-home.json`),
  * and a home running anywhere else sends no push or withdrawal and reads no
  * letters until the phone connects and hands its registration again.
@@ -58,7 +58,7 @@ function openRecords(
   return { records, problems, file };
 }
 
-describe("push registration home binding (INF-9451)", () => {
+describe("push registration home binding", () => {
   it("sends pushes and reads letters only from the data folder and computer where the phone handed its registration", () => {
     const dirA = scratchDir("heygm-push-home-a-");
     const dirB = scratchDir("heygm-push-home-b-");

@@ -1,9 +1,9 @@
 # A spent allowance is told once
 
-Outside issue #2037, reproduced on main: while a plan's usage limit kept a crewmate's turns failing, the honest retry's still-down wake woke the first mate fifteen minutes into the outage.
+Outside issue #2037, reproduced on main: while a plan's usage limit kept a helper's turns failing, the honest retry's still-down wake woke the GM fifteen minutes into the outage.
 Its first wake had already named the usage limit, and nothing about the limit changed before its reset, so the turn that wake started had nothing to act on.
 
-What the first mate is now told:
+What the GM is now told:
 
 - The `outage-failed` wake for a failure that reads as the plan's allowance running out (`isSpentAllowance`, the feed line's own reading, carried as `spentAllowance` on its facts) ends: "Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits. You can still steer or interrupt it."
   It no longer says "You will hear when it answers again, and if it is still failing in 15 minutes." for that failure.

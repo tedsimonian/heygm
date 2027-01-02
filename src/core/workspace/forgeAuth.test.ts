@@ -3,7 +3,7 @@ import { forgeAuthRequired } from "./forgeAuth";
 
 describe("forgeAuthRequired", () => {
   // Git's words with no credential helper for a host the app signs in to
-  // but holds no sign-in for (docs/forge.md, "Crew git through the app").
+  // but holds no sign-in for (docs/forge.md, "Studio git through the app").
   it("classifies git's username refusal for a host with no sign-in yet", () => {
     expect(
       forgeAuthRequired("https://github.com/acme/project.git", {
@@ -81,7 +81,7 @@ describe("forgeAuthRequired", () => {
     },
   );
 
-  // INF-5192: a refused Bitbucket fetch waits for the app's Bitbucket sign-in.
+  // A refused Bitbucket fetch waits for the app's Bitbucket sign-in.
   it("classifies Bitbucket's explicit refusal where the app offers its sign-in", () => {
     const origin = "https://bitbucket.org/acme/project.git";
     const error = {

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ForgeBaseMoved, type ForgeChange, ForgeError } from "../../forge";
 import { BitbucketForge } from "./bitbucketForge";
 
-// The task's intent (INF-5193, the captain's "adding bitbucket as another
+// The task's intent (the person's "adding bitbucket as another
 // forge integration just like github and gitlab, reaching parity as much as
 // possible"): a Bitbucket Cloud project opens a pull request, reads its
 // build statuses as checks, says whether Bitbucket would merge it, and is
@@ -298,7 +298,7 @@ describe("a Bitbucket Cloud pull request", () => {
     expect((await forge.pull(7)).readiness).toBe(readiness);
   });
 
-  // Intent: INF-16705's approved plan, part 1: each pull request read keeps
+  // Intent: An approved plan, part 1: each pull request read keeps
   // who opened it by the host's permanent number and their handle.
   it("keeps who opened a pull request by Bitbucket's account uuid and nickname", async () => {
     const uuid = "{4a7e3c1f-9b2d-4e6a-8f1c-2d3b4a5c6e7f}";
@@ -306,15 +306,15 @@ describe("a Bitbucket Cloud pull request", () => {
       [`GET ${REPO}/pullrequests/7`]: () =>
         Response.json({
           ...pullRequest({}),
-          author: { type: "user", uuid, nickname: "octo-crew", display_name: "Octo Crew" },
+          author: { type: "user", uuid, nickname: "octo-studio", display_name: "Octo Studio" },
         }),
       [`GET ${REPO}/pullrequests/7/mergeability/checks`]: () => Response.json({ values: [] }),
       ...commits(HEAD),
     });
-    expect((await forge.pull(7)).author).toEqual({ id: uuid, handle: "octo-crew" });
+    expect((await forge.pull(7)).author).toEqual({ id: uuid, handle: "octo-studio" });
   });
 
-  // INF-8759: a pull request a blocking approval check holds says who it
+  // A pull request a blocking approval check holds says who it
   // waits on, from its participants as Bitbucket lists them.
   describe("the review a pull request waits for", () => {
     const person = (nickname: string, role: string, approved: boolean, state: string | null) => ({
@@ -362,7 +362,7 @@ describe("a Bitbucket Cloud pull request", () => {
     });
   });
 
-  // INF-8759 (review finding bitbucket-default-reviewers): marking a draft
+  // An earlier task (review finding bitbucket-default-reviewers): marking a draft
   // ready reaches the reviewers it lists; with none listed, the strip names
   // the repository's default reviewers as who may approve, and a lookup that
   // fails is unknown, never no one.
@@ -588,7 +588,7 @@ describe("a Bitbucket Cloud pull request", () => {
     expect(sent).toHaveLength(asked);
   });
 
-  // INF-5193 (the review of Bitbucket's merge): a read that settles a merge
+  // An earlier task (the review of Bitbucket's merge): a read that settles a merge
   // whose outcome is unknown must be one of the states Bitbucket names; an
   // answer with none, or an unknown one, is unreadable, never closed.
   it("reads a declined pull request as closed, and one with no state it names as unreadable", async () => {
@@ -623,7 +623,7 @@ describe("a Bitbucket Cloud pull request", () => {
     expect(pull).not.toHaveProperty("updatedAt");
   });
 
-  // INF-5193 (the review of Bitbucket's merge): an answer about another pull
+  // An earlier task (the review of Bitbucket's merge): an answer about another pull
   // request is no reading of this one, so it confirms no merge and settles
   // no merge whose outcome is unknown.
   it("confirms no merge and reads nothing from an answer about another pull request", async () => {
@@ -681,7 +681,7 @@ describe("a Bitbucket Cloud pull request", () => {
   });
 });
 
-// INF-5186 piece 5 (the captain's "adding bitbucket as another forge
+// An earlier task (the person's "adding bitbucket as another forge
 // integration just like github and gitlab, reaching parity as much as
 // possible"): batches on Bitbucket send the merge the main branch allows,
 // and a branch with Bitbucket's merge queue takes the merge with a 202 that
@@ -824,27 +824,27 @@ describe("a Bitbucket Cloud batch merge", () => {
   it("reads only the signed-in account's own top comments that open with the marker", async () => {
     const MARKER = "<!-- heygm:batch-stories -->";
     const { forge, sent } = standIn({
-      "GET /user?fields=account_id": () => Response.json({ account_id: "557058:crew" }),
+      "GET /user?fields=account_id": () => Response.json({ account_id: "557058:studio" }),
       [`GET ${REPO}/pullrequests/7/comments?pagelen=100&sort=id&fields=next,values.id,values.deleted,values.user.account_id,values.content.raw,values.inline,values.parent.id`]:
         () =>
           Response.json({
             values: [
-              { id: 1, user: { account_id: "557058:crew" }, content: { raw: `${MARKER} one` } },
+              { id: 1, user: { account_id: "557058:studio" }, content: { raw: `${MARKER} one` } },
               { id: 2, user: { account_id: "557058:other" }, content: { raw: `${MARKER} two` } },
-              { id: 3, user: { account_id: "557058:crew" }, content: { raw: "Looks good." } },
+              { id: 3, user: { account_id: "557058:studio" }, content: { raw: "Looks good." } },
               {
                 id: 4,
                 deleted: true,
-                user: { account_id: "557058:crew" },
+                user: { account_id: "557058:studio" },
                 content: { raw: `${MARKER} gone` },
               },
               {
                 id: 5,
-                user: { account_id: "557058:crew" },
+                user: { account_id: "557058:studio" },
                 content: { raw: `${MARKER} reply` },
                 parent: { id: 1 },
               },
-              { id: 6, user: { account_id: "557058:crew" }, content: { raw: `${MARKER} six` } },
+              { id: 6, user: { account_id: "557058:studio" }, content: { raw: `${MARKER} six` } },
             ],
           }),
       [`POST ${REPO}/pullrequests/7/comments`]: () => Response.json({ id: 7 }, { status: 201 }),
@@ -902,7 +902,7 @@ describe("a Bitbucket Cloud batch merge", () => {
   });
 });
 
-// INF-5186 piece 5: a person who cannot push to a Bitbucket repository
+// A person who cannot push to a Bitbucket repository
 // contributes from their own fork. The answers follow Bitbucket's published
 // API: the repository's `parent`, the caller's repository permission in a
 // workspace, the forks a person administers, and a fork made into a named

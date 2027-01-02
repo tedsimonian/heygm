@@ -7,7 +7,7 @@ import { readWal, type WalPlace } from "./wal";
 
 vi.mock("node:fs", { spy: true });
 
-// INF-12795 (outside report #1204): a log that was 1.5 GB once kept that
+// An earlier task (outside report #1204): a log that was 1.5 GB once kept that
 // length after its fold, and each read of it read the whole file again for a
 // few new frames, 6 to 8 times a second, until the process held 8 to 15 GB.
 

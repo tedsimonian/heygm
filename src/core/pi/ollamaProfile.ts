@@ -19,9 +19,9 @@ type ModelTag = { name: string; digest: string };
 type RunningModel = { name: string; context_length: number; size: number; size_vram: number };
 
 // 64k is the floor, not an assumption about available memory, and not a
-// guess at the fixed part's size. The first mate's and a crewmate's fixed
-// parts are held under the boundaries tests/firstmate-fixed-context.test.ts
-// and tests/crewmate-fixed-context.test.ts derive from this floor.
+// guess at the fixed part's size. The GM's and a helper's fixed
+// parts are held under the boundaries tests/gm-fixed-context.test.ts
+// and tests/helper-fixed-context.test.ts derive from this floor.
 // Ollama's loader admits each candidate against its OWN GPU/Metal memory;
 // /ps must confirm the allocation.
 export const OLLAMA_MIN_CONTEXT = 65_536;
@@ -48,7 +48,7 @@ function aliasFor(base: string, digest: string, context: number): string {
   const hash = createHash("sha256")
     .update(`v1\n${canonical(base)}\n${digest}\n${context}`)
     .digest("hex");
-  return `fm3000-context-${hash.slice(0, 32)}:latest`;
+  return `heygm-context-${hash.slice(0, 32)}:latest`;
 }
 
 /**

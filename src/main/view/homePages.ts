@@ -11,8 +11,8 @@ import {
 type Waiting = { id: string; caught: boolean; server: Server | null };
 
 /**
- * The pages the first mate on another computer opens on this one
- * (docs/view.md, "A sign-in that returns to the first mate's computer"):
+ * The pages the GM on another computer opens on this one
+ * (docs/view.md, "A sign-in that returns to the GM's computer"):
  * a page it would have opened there, and a sign-in's page whose return this
  * computer catches and hands back.
  */
@@ -27,7 +27,7 @@ export class HomePages {
       openPage?: (url: string) => Promise<void>;
       /** The loopback address the return is caught on, 127.0.0.1 by default. */
       returnHost?: string;
-      /** The window shows another first mate, so this one's pages are not opened. */
+      /** The window shows another GM, so this one's pages are not opened. */
       background: () => boolean;
       disposed: () => boolean;
       /** The return waited for changed, which the window shows. */
@@ -46,7 +46,7 @@ export class HomePages {
   }
 
   /**
-   * A page the first mate would have opened, opened here as it arrives. One
+   * A page the GM would have opened, opened here as it arrives. One
    * a welcome sent again after a drop is old news and is not opened.
    */
   openPage(payload: unknown, replayed: boolean): void {
@@ -60,7 +60,7 @@ export class HomePages {
 
   /**
    * A sign-in page whose browser comes back to the other computer's loopback
-   * address (docs/view.md, "A sign-in that returns to the first mate's
+   * address (docs/view.md, "A sign-in that returns to the GM's
    * computer"): this computer listens on the same port of its own, then
    * opens the page here. What the browser brings back goes to the other
    * computer, and its answer back to the browser. When the port is taken
@@ -113,9 +113,9 @@ export class HomePages {
     address: string,
   ): Promise<{ status: number; page: string }> {
     try {
-      const answer = (await this.options.invoke("inf:integrations:sign-in-return", [
+      const answer = (await this.options.invoke("gm:integrations:sign-in-return", [
         { id: waiting.id, address },
-      ])) as InvokeResponse<"inf:integrations:sign-in-return">;
+      ])) as InvokeResponse<"gm:integrations:sign-in-return">;
       // Taken once: nothing else reaches the other computer through here.
       if (answer.status === 200) {
         waiting.server?.close();
@@ -149,8 +149,8 @@ export class HomePages {
 }
 
 /**
- * The page the browser shows when its return could not reach the first
- * mate's computer: what happened, and the way through Settings.
+ * The page the browser shows when its return could not reach the
+ * GM's computer: what happened, and the way through Settings.
  */
 function returnLostPage(why: string): string {
   const words = `${why} If HeyGM is still waiting, copy this page's address and paste it in Settings, Games and tools.`;

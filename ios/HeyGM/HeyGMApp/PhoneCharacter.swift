@@ -2,9 +2,9 @@ import HeyGMKit
 import Synchronization
 import SwiftUI
 
-/// INF-209's native first mate, moving as the Mac's character does (INF-589 item 18).
+/// An earlier task's native GM, moving as the Mac's character does.
 /// The conversation owner supplies its real state. Every number below is the Mac character's own, from
-/// src/renderer/src/character (Firstmate.tsx, machine.ts, face.ts, replies.ts and glow.ts), so the two stay the same.
+/// src/renderer/src/character (Gm.tsx, machine.ts, face.ts, replies.ts and glow.ts), so the two stay the same.
 struct PhoneCharacter: View {
     /// `answering` listens with its turn running: a call holds the listening pose while the ember burns, as on the desktop.
     enum State: String, CaseIterable {
@@ -14,7 +14,7 @@ struct PhoneCharacter: View {
         var busy: Bool { self == .working || self == .answering }
     }
     var state: State = .idle
-    /// The first mate shortening its conversation: the cinch over working (CharacterCinch).
+    /// The GM shortening its conversation: the cinch over working (CharacterCinch).
     var fold = CharacterFold()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var phase
@@ -29,7 +29,7 @@ struct PhoneCharacter: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PhoneMessages.phoneCharacterFirstMate())
+        .accessibilityLabel(PhoneMessages.phoneCharacterGm())
         .accessibilityValue(state.rawValue)
         .accessibilityIdentifier("phone-character")
         .onAppear { visible = true; syncClock() }
@@ -84,7 +84,7 @@ private struct CharacterDrawing: View {
 
     static func greetOnNextSight() { greetingPending = true }
 
-    /// This phone's own presses on cards, by card id; a card leaving within 15 s of one counts as the captain's.
+    /// This phone's own presses on cards, by card id; a card leaving within 15 s of one counts as the person's.
     private static var pressedAt: [String: Date] = [:]
     static func pressed(_ cardID: String, at now: Date = Date()) {
         pressedAt = pressedAt.filter { now.timeIntervalSince($0.value) <= 15 }
@@ -94,7 +94,7 @@ private struct CharacterDrawing: View {
     static func clearedByPress(_ left: [String], at now: Date = Date()) -> Bool {
         !left.isEmpty && left.allSatisfy { pressedAt[$0].map { now.timeIntervalSince($0) <= 15 } ?? false }
     }
-    /// The last-card fidget: the crew scene Home shows next plays one fidget, after any greeting. It waits a few
+    /// The last-card fidget: the studio scene Home shows next plays one fidget, after any greeting. It waits a few
     /// seconds at most, so a card coming up first leaves the next scene still.
     private nonisolated static let clearFidget = Mutex<Date?>(nil)
     static func fidgetOnNextSight(at now: Date = Date()) { clearFidget.withLock { $0 = now } }
@@ -109,11 +109,11 @@ private struct CharacterDrawing: View {
         if motion.greeting { greetingPending = true }
     }
 
-    static let crews = NSHashTable<PhoneSceneMotion>.weakObjects()
+    static let studios = NSHashTable<PhoneSceneMotion>.weakObjects()
     static func signal(_ signal: PhoneSceneSignal) {
-        if signal.kind == .usage && signal.taskID == CharacterCatalog.shared.firstmateID {
+        if signal.kind == .usage && signal.taskID == CharacterCatalog.shared.gmID {
             for motion in shown.allObjects { motion.flicker(tokens: signal.tokens) }
-        } else { for scene in crews.allObjects { scene.receive(signal) } }
+        } else { for scene in studios.allObjects { scene.receive(signal) } }
     }
 
     static func reacted(_ emote: String) {
@@ -122,7 +122,7 @@ private struct CharacterDrawing: View {
     }
 }
 
-/// The Mac's per-state targets (FM_STATES), which the drawing eases toward.
+/// The Mac's per-state targets (GM_STATES), which the drawing eases toward.
 struct CharacterTargets: Sendable, Decodable {
     var sa, sb, pulse, glow, shimmer, breath, flat, scale, lidBase, eyeScale, jitter: Double
 
@@ -249,7 +249,7 @@ private struct Gaze {
 }
 
 /// One character's running motion: the machine, the eased targets, the ember, the turning and the face.
-/// The crew scene advances it on its render thread while cues arrive on the main thread, so every entry takes its lock.
+/// The studio scene advances it on its render thread while cues arrive on the main thread, so every entry takes its lock.
 final class CharacterMotion: @unchecked Sendable {
     private let lock = NSLock()
     private var machine: CharacterMachine?
@@ -403,7 +403,7 @@ enum CharacterPainter {
         fileprivate var prims = Primitives()
         fileprivate var sky = [CharacterSky.Placed](repeating: .init(point: .zero), count: 16)
         fileprivate var colors: Palette?
-        /// The storm's 16 points where they were last drawn, x, y pairs from the center at 280 points, for the crew's
+        /// The storm's 16 points where they were last drawn, x, y pairs from the center at 280 points, for the studio's
         /// sky and the eyes (CharacterMeteors).
         var stormHome = [Double](repeating: 0, count: 32)
         func palette(_ environment: EnvironmentValues) -> Palette {

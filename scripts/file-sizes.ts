@@ -1,5 +1,5 @@
 /**
- * The size check (INF-2625's plan, the captain's "i'd consider any file
+ * The size check (a plan, the person's "i'd consider any file
  * longer than 2000 lines as too long"; docs/testing.md, "The size check").
  * It refuses a code file the project tracks that is longer than
  * `SIZE_CEILING` lines, unless the file is on `OVER_CEILING`, the list of
@@ -39,21 +39,21 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { printErrors } from "./github-errors.ts";
 
-/** The captain's bar: a code file longer than this is too long. */
+/** The person's bar: a code file longer than this is too long. */
 export const SIZE_CEILING = 2000;
 
 /**
- * The warning line, the captain's pick for INF-4496's fix 3 ("1,800
+ * The warning line, the person's pick for an earlier task ("1,800
  * lines"): a code file past it gets a split task before it reaches the
  * ceiling. The branch check reads it only against a change's own growth
- * (`sizeHeadroom`, the captain's pick on INF-6259's audit); no merge batch
+ * (`sizeHeadroom`, the person's pick on an earlier task's audit); no merge batch
  * or release reads it.
  */
 export const SIZE_WARNING_LINE = 1800;
 
 /**
- * How far below the warning line `--warn` starts naming a file (INF-8949's
- * fix 4, the captain's pick: "have the size warning file a split once a code
+ * How far below the warning line `--warn` starts naming a file (an earlier task's
+ * fix 4, the person's pick: "have the size warning file a split once a code
  * file is within 25 lines of the line"). The headroom refuses any change
  * that grows a file past the warning line, so a file sitting at it failed
  * every change that touched it before its split task was filed.
@@ -65,7 +65,7 @@ export const CODE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".
 
 /**
  * The code files already over the ceiling when the check began. It only
- * shrinks: each piece of INF-2625's plan that brings a file under the ceiling
+ * shrinks: each piece of a plan that brings a file under the ceiling
  * removes its entry in the same pull request.
  */
 export const OVER_CEILING: readonly string[] = ["tests/helpers/phoneHome.ts"];
@@ -125,8 +125,8 @@ export function sizeWarnings(sizes: Record<string, number>, listed: readonly str
 }
 
 /**
- * The files a red warning run starts one split task each for (INF-9365's
- * fix 2, the captain's pick: "start one split task for each file it names at
+ * The files a red warning run starts one split task each for (an earlier task's
+ * fix 2, the person's pick: "start one split task for each file it names at
  * the line"): every warned file at or past the warning line, where the
  * headroom already refuses any change that grows it, largest first. Empty
  * when every warned file is still below the line; the run then starts one

@@ -8,7 +8,7 @@ import * as m from "./i18n/messages.generated.ts";
 import { catalogEntry } from "./providers";
 
 /**
- * Decision models (S7, captain-approved design `fm3000-decision-models-s7-
+ * Decision models (S7, person-approved design `decision-models-s7-
  * design-s1/report.md`, sections 2 and 5).
  *
  * A DECISION MODEL answers one typed, bounded question about a piece of
@@ -20,7 +20,7 @@ import { catalogEntry } from "./providers";
  * why nothing here reaches `PROVIDER_CATALOG`, the account vault, the
  * routing pool or a quota window (report section 4).
  *
- * Two things are deliberately absent from the interface, on the captain's
+ * Two things are deliberately absent from the interface, on the person's
  * own call (report section 10, his annotation): `confidence` and any
  * probability distribution. The adapter path cannot supply one honestly,
  * and a field one implementation fakes and the other fills is the kind of
@@ -157,8 +157,8 @@ export type DecisionAnswer = z.infer<typeof decisionAnswerSchema>;
 /**
  * Who is asking, for the ledger and the record. `taskId` is how the burn
  * lands in `usage_events` under the work that caused it; a caller with no
- * task spends under its own `purpose`, the way the Firstmate's own burn
- * lands under `firstmate`.
+ * task spends under its own `purpose`, the way the GM's own burn
+ * lands under `gm`.
  */
 export type DecisionCaller = {
   purpose: string;
@@ -255,7 +255,7 @@ export function decisionKeyRejectedNote(name: string): string {
 /**
  * Which model answers typed decisions. `adapted` is one of the user's OWN
  * subscription models - reached through that account's provider exactly as
- * a crewmate turn is, so it adds no outbound destination - with `auto`
+ * a helper turn is, so it adds no outbound destination - with `auto`
  * meaning the S3 walk (cheapest slotted first). `native` is a catalog row,
  * usable only while its egress is on and its key is stored. `provider` is a
  * decision model a signed-in account's Pi catalog lists, such as
@@ -288,7 +288,7 @@ export function decisionProviderPick(
   return undefined;
 }
 
-/** The first mate's settings action's done line for a chosen answerer. */
+/** The GM's settings action's done line for a chosen answerer. */
 export function decisionModelDone(value: unknown): string {
   const answerer = decisionAnswererSchema.parse(value);
   const pick = decisionProviderPick(answerer);
@@ -300,7 +300,7 @@ export function decisionModelDone(value: unknown): string {
         : answerer.kind === "adapted" && answerer.offering !== "auto"
           ? answerer.offering
           : undefined;
-  // i18n-exempt: served to the first mate, which reads English
+  // i18n-exempt: served to the GM, which reads English
   return `decision model ${name ?? "Auto"}`;
 }
 

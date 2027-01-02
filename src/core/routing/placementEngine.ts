@@ -38,7 +38,7 @@ export type ResolvedPlacementRequirements = {
   demand: PlacementDemand;
   /**
    * The platform fields neither the project nor the task declared, so they
-   * were filled from this computer's own (INF-1456).
+   * were filled from this computer's own.
    */
   inherited: PlacementInherited[];
 };
@@ -93,15 +93,15 @@ export type PlacementCandidate = {
   /** Null is the home, treated equally by every filter and comparison. */
   computerId: string | null;
   inReach: boolean;
-  /** Connected on an older Firstmate, so it takes no new work: not out of reach. */
-  olderFirstmate?: boolean;
+  /** Connected on an older GM, so it takes no new work: not out of reach. */
+  olderGm?: boolean;
   /** The core's one reach value (`reachFrom`), absent for this Mac: a connecting one is still refused as out of reach, and reads connecting. */
   reach?: ComputerReach;
   workEnabled: boolean;
   /**
    * The hours it takes work the app places are closed now (docs/devices.md,
    * "Work hours"): set only for an Automatic start, never for a computer
-   * the captain named, so it refuses only work the app places.
+   * the person named, so it refuses only work the app places.
    */
   outsideHours?: true;
   system?: DeviceSystem;
@@ -215,8 +215,7 @@ export function evaluatePlacement(input: {
   const evaluations: PlacementEvaluation[] = input.candidates.map((candidate) => {
     const rejections: PlacementRejection[] = [];
     if (!validDemand(requirements.demand)) rejections.push("requirements-invalid");
-    if (!candidate.inReach)
-      rejections.push(candidate.olderFirstmate ? "older-firstmate" : "out-of-reach");
+    if (!candidate.inReach) rejections.push(candidate.olderGm ? "older-gm" : "out-of-reach");
     if (!candidate.workEnabled) rejections.push("work-disabled");
     if (candidate.outsideHours) rejections.push("outside-hours");
     if (
@@ -245,9 +244,9 @@ export function evaluatePlacement(input: {
         candidate.projectAccess === "unknown" ? "project-unknown" : "project-unavailable",
       );
     if (!candidate.model) rejections.push("model-unknown");
-    // A model the captain named runs only where it is served: a computer
+    // A model the person named runs only where it is served: a computer
     // that would take the task on another model never takes it, so the
-    // task waits there and the first mate asks (never a silent swap).
+    // task waits there and the GM asks (never a silent swap).
     else if (candidate.model.named && !candidate.model.named.served)
       rejections.push("model-unavailable");
     else if (
@@ -406,7 +405,7 @@ function pickOutcome(
 
 /**
  * Why Automatic leaves an added computer out of a project's tasks until
- * someone changes something (INF-1456): a system or chip this computer's own
+ * someone changes something: a system or chip this computer's own
  * filled in because nobody declared one, a required program it lacks, or no
  * access to the project from there. No room or reading changes any of them.
  */
@@ -514,7 +513,7 @@ export type SystemUnserved = {
 
 /**
  * Whether a wait can end only by pairing a computer or by changing what the
- * task requires (INF-720): every computer's system is known - this one's and
+ * task requires: every computer's system is known - this one's and
  * each paired computer's that runs work, in reach or not, by its last word -
  * and none runs a system the task requires. Undefined when one does, since
  * it can end the wait, or when one's system is unknown or none is required.
@@ -558,10 +557,10 @@ export function floorHold(candidates: readonly PlacementEvaluation[]): RouteResu
 
 /**
  * The computer a task no computer took waits on for its own sign-in where
- * the project lives (INF-9012): one refused for that sign-in, and otherwise
+ * the project lives: one refused for that sign-in, and otherwise
  * only for room, this computer first, then the first other in order.
  * Undefined while a computer that needs no sign-in waits only for room,
- * since that one takes the task with nothing from the captain.
+ * since that one takes the task with nothing from the person.
  */
 export function signInHold(
   candidates: readonly PlacementCandidate[],

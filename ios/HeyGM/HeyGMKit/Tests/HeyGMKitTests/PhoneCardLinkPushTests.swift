@@ -2,10 +2,10 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-14427, the captain's ask that the author sees other people's votes and notes in the app: a shared card's count
+/// The person's ask that the author sees other people's votes and notes in the app: a shared card's count
 /// follows each vote or note the computer pushes, numbered like any other change, as Android's PhoneCardLinksTest reads it.
 @MainActor @Suite struct PhoneCardLinkPushTests {
-    /// A first mate's computer that counts what came in from links; the sample home answers every other read.
+    /// A GM's computer that counts what came in from links; the sample home answers every other read.
     final class Computer: PhoneSocket, @unchecked Sendable {
         private let home = PhoneSampleHome(), socket: PhoneSampleSocket
         init() { socket = home.connect() }
@@ -44,7 +44,7 @@ import Testing
         }
 
         // A viewer leaves a note: the computer pushes every shared card's counts whole, numbered after the welcome.
-        computer.say(["t": "push", "seq": 1, "channel": "inf:card-link-input",
+        computer.say(["t": "push", "seq": 1, "channel": "gm:card-link-input",
                       "payload": ["cards": [["cardId": "c-1", "votes": 1, "notes": 1, "revision": 1797616361013]]]])
         let pushed = PhoneCardLinkCount(cardId: "c-1", votes: 1, notes: 1, revision: 1797616361013)
         deadline = ContinuousClock.now + .seconds(20)

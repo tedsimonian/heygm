@@ -7,10 +7,10 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createHomeUpdates, type UpdatingWindow } from "./homeUpdate";
 import { createInstalledUpdateChecker, type UpdateChecker } from "./updateChecker";
 
-// INF-4012's direction 1, which the captain chose with "1 and 2 together": a paired phone or Mac
-// sees the first mate's computer's update and presses Update or Update later. It offers only what
+// Which the person chose with "1 and 2 together": a paired phone or Mac
+// sees the GM's computer's update and presses Update or Update later. It offers only what
 // that computer's own Version row offers, and runs that computer's own install, which saves the
-// crew's work first (docs/view.md, "Updating the first mate's computer").
+// studio's work first (docs/view.md, "Updating the GM's computer").
 
 function macStatus(extra: Partial<UpdateStatus> = {}): UpdateStatus {
   return {
@@ -56,7 +56,7 @@ function updater(initial: UpdateStatus) {
 
 const stops = () => ({ tasks: ["Fix the flaky test"], jobs: 2 });
 
-describe("the first mate's computer's update, as a paired view sees it", () => {
+describe("the GM's computer's update, as a paired view sees it", () => {
   afterEach(() => setCurrentLanguage("en"));
 
   it("offers only what that computer's own Version row offers", async () => {
@@ -212,10 +212,10 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
   });
 });
 
-// INF-14651's plan, the captain's "the first mate update flow ... doesn't even
+// A plan, the person's "the GM update flow ... doesn't even
 // allow manual checking for update": a window controlling this computer
 // checks its release source now and changes its channel, as its own rows do.
-describe("checking and choosing the channel of the first mate's computer from a view", () => {
+describe("checking and choosing the channel of the GM's computer from a view", () => {
   it("reads the release source now and says when it last answered", async () => {
     const mac = updater(macStatus({ checkedAt: 1_000 }));
     const checkNow = vi.fn(async () => {
@@ -242,7 +242,7 @@ describe("checking and choosing the channel of the first mate's computer from a 
   });
 });
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): a Linux package
+// An earlier task (an earlier task's approved allowed-once route, part C): a Linux package
 // whose update asks for a password names the one line that ends that, and
 // once it stands its Update works from any app open elsewhere.
 describe("a Linux package's update, from a paired view", () => {
@@ -266,7 +266,7 @@ describe("a Linux package's update, from a paired view", () => {
   });
 });
 
-describe("a Mac whose first mate a command started", () => {
+describe("a Mac whose GM a command started", () => {
   function besideWindow(comes: boolean) {
     let open = false;
     const ask = vi.fn(
@@ -296,12 +296,12 @@ describe("a Mac whose first mate a command started", () => {
     expect(await home.install("the phone")).toMatchObject({ step: "starting" });
     expect(window.start).toHaveBeenCalledTimes(1);
     await vi.waitFor(() => expect(ask).toHaveBeenCalledWith("install", "the phone"));
-    // The first mate never installs the copy itself: only the window does.
+    // The GM never installs the copy itself: only the window does.
     expect(mac.install).not.toHaveBeenCalled();
   });
 
-  // The window installs from its own reading of the releases and the channel, so INF-14651's check
-  // and channel change reach it, never only the first mate's own updater.
+  // The window installs from its own reading of the releases and the channel, so an earlier task's check
+  // and channel change reach it, never only the GM's own updater.
   it("has its open window check and follow the channel, and itself once a window from before is open", async () => {
     const mac = updater(macStatus({ checkedAt: 1_000, channelChoice: true }));
     const checkNow = vi.fn(async () => macStatus({ checkedAt: 3_000 }));

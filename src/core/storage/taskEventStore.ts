@@ -12,7 +12,7 @@ import { STOP_LINE } from "./taskStopLine";
 /**
  * The per-task timeline (task-system design section 4.4): every state
  * change commits with the event that explains it, in the same transaction.
- * `text` is the timeline line; `feed = 0` keeps a crewmate's own notes out
+ * `text` is the timeline line; `feed = 0` keeps a helper's own notes out
  * of the global feed, which reads this table since P3
  * (src/core/tasks/taskFeed.ts authors the feed line from event and record).
  */
@@ -20,7 +20,7 @@ import { STOP_LINE } from "./taskStopLine";
 /** A typed move of a task's start (`TaskEventStore.startMoves`). */
 export type StartMove = { move: "entered" | "left" | "queued" | "unqueued"; at: number };
 
-export type TaskEventActor = "captain" | "firstmate" | "crewmate" | "supervisor" | "host";
+export type TaskEventActor = "person" | "gm" | "helper" | "supervisor" | "host";
 
 export type TaskEventKind =
   | "created"
@@ -69,7 +69,7 @@ export type TaskEvent = {
 export type InsertTaskEvent = Omit<TaskEvent, "id" | "data" | "ref" | "feed"> &
   Partial<Pick<TaskEvent, "data" | "ref" | "feed">> & {
     /** Private original input, never included in the published timeline event. */
-    captainText?: string;
+    personText?: string;
   };
 
 /**
@@ -192,7 +192,7 @@ export const ORIGIN_EVENT = `(kind = 'ask' OR (kind = 'note'
   AND CASE WHEN json_valid(data_json) THEN json_type(data_json, '$.startedFromCard') END = 'object'))`;
 
 /**
- * The ref every go carries, so one indexed read finds it: the captain's
+ * The ref every go carries, so one indexed read finds it: the person's
  * queue's line, a requested start's line when it ended short of its claim,
  * the start as is, and a claim's starting line, since a claim follows only
  * a go (`TaskStarts.recordGo`).
@@ -217,7 +217,7 @@ export const START_GO_LINE = `kind IN ('note', 'status') AND ref = '${START_GO_R
 export const STEER_READS = `CASE WHEN json_valid(data_json) THEN json_array_length(data_json, '$.prompts') END`;
 
 /**
- * The part of a crewmate transcript's revision its record gives (`CrewTranscripts`): its steers,
+ * The part of a helper transcript's revision its record gives (`StudioTranscripts`): its steers,
  * the newest one's id in timeline order, the inputs that carried them and its stopped turns.
  */
 export type TranscriptMarks = { steers: number; lastSteer: number; reads: number; stops: number };
@@ -263,40 +263,40 @@ export class TaskEventStore {
   }
 
   /** Original nearby task readings in recorded order, never a manufactured reply pair. */
-  originalCaptainExchange(taskId: string): {
-    preceding: { who: "captain" | "author"; text: string }[];
+  originalPersonExchange(taskId: string): {
+    preceding: { who: "person" | "author"; text: string }[];
     unavailableContext: boolean;
   } {
-    const captain = this.db
-      .prepare(`SELECT id, captain_text FROM task_events
-      WHERE task_id = ? AND kind = 'steered' AND actor = 'captain' ORDER BY id DESC LIMIT 1`)
-      .get(taskId) as { id: number; captain_text: string | null } | undefined;
+    const person = this.db
+      .prepare(`SELECT id, person_text FROM task_events
+      WHERE task_id = ? AND kind = 'steered' AND actor = 'person' ORDER BY id DESC LIMIT 1`)
+      .get(taskId) as { id: number; person_text: string | null } | undefined;
     const report = this.lastReports(taskId).at(-1);
-    const entries: { id: number; who: "captain" | "author"; text: string }[] = [];
-    if (captain?.captain_text !== undefined && captain.captain_text !== null)
-      entries.push({ id: captain.id, who: "captain", text: captain.captain_text });
+    const entries: { id: number; who: "person" | "author"; text: string }[] = [];
+    if (person?.person_text !== undefined && person.person_text !== null)
+      entries.push({ id: person.id, who: "person", text: person.person_text });
     if (report) entries.push({ id: report.id, who: "author", text: report.text });
     return {
       preceding: entries.sort((a, b) => a.id - b.id).map(({ who, text }) => ({ who, text })),
-      unavailableContext: captain?.captain_text == null || !report,
+      unavailableContext: person?.person_text == null || !report,
     };
   }
 
-  /** Read original captain input through its owner, not from redacted timeline text. */
-  captainText(taskId: string, eventId: number): string | undefined {
+  /** Read original person input through its owner, not from redacted timeline text. */
+  personText(taskId: string, eventId: number): string | undefined {
     const row = this.db
       .prepare(
-        "SELECT captain_text FROM task_events WHERE id = ? AND task_id = ? AND actor = 'captain'",
+        "SELECT person_text FROM task_events WHERE id = ? AND task_id = ? AND actor = 'person'",
       )
-      .get(eventId, taskId) as { captain_text: string | null } | undefined;
-    return row?.captain_text ?? undefined;
+      .get(eventId, taskId) as { person_text: string | null } | undefined;
+    return row?.person_text ?? undefined;
   }
 
   insert(event: InsertTaskEvent): number {
-    const original = event.actor === "captain" && event.captainText !== undefined;
+    const original = event.actor === "person" && event.personText !== undefined;
     const result = this.db
       .prepare(
-        `INSERT INTO task_events (task_id, at, actor, kind, text, data_json, ref, feed${original ? ", captain_text" : ""})
+        `INSERT INTO task_events (task_id, at, actor, kind, text, data_json, ref, feed${original ? ", person_text" : ""})
          VALUES (?, ?, ?, ?, ?, ?, ?, ?${original ? ", ?" : ""})`,
       )
       .run(
@@ -308,7 +308,7 @@ export class TaskEventStore {
         event.data ? JSON.stringify(event.data) : null,
         event.ref ?? null,
         (event.feed ?? true) ? 1 : 0,
-        ...(original ? [event.captainText] : []),
+        ...(original ? [event.personText] : []),
       );
     const id = Number(result.lastInsertRowid);
     if (this.hasIdentities())
@@ -366,11 +366,11 @@ export class TaskEventStore {
     return row ? fromRow(row) : undefined;
   }
 
-  /** The first real first-mate effect after a request, not its decided/read receipt. */
-  firstFirstmateActAfter(taskId: string, since: number): number | undefined {
+  /** The first real gm effect after a request, not its decided/read receipt. */
+  firstGmActAfter(taskId: string, since: number): number | undefined {
     const row = this.db
       .prepare(
-        `SELECT at FROM task_events WHERE task_id = ? AND actor = 'firstmate'
+        `SELECT at FROM task_events WHERE task_id = ? AND actor = 'gm'
        AND kind <> 'decided' AND at > ? ORDER BY at, id LIMIT 1`,
       )
       .get(taskId, since) as { at: number } | undefined;
@@ -379,7 +379,7 @@ export class TaskEventStore {
 
   /**
    * The report sorter reads only the report it just kept and its predecessor. Posture
-   * reads it for every live task on each crew event, so it reuses one compiled read (INF-683).
+   * reads it for every live task on each studio event, so it reuses one compiled read.
    */
   lastReports(taskId: string): TaskEvent[] {
     const rows = prepared(
@@ -486,7 +486,7 @@ export class TaskEventStore {
 
   /**
    * The one-time step to one thread per message kept this attachment as the
-   * message's work (INF-6115): it counts as acted, whatever attached it first.
+   * message's work: it counts as acted, whatever attached it first.
    */
   markAskCarried(eventId: number): void {
     this.db
@@ -517,7 +517,7 @@ export class TaskEventStore {
 
   /**
    * The steers of lane rows `rows` were carried by an input their session read, noted as `note`
-   * (`inputNote`): the entry of its session's record that holds it, so the Crewmate transcript
+   * (`inputNote`): the entry of its session's record that holds it, so the Helper transcript
    * reads that entry as sent with exactly those rows, never by its words. Answers how many
    * steered events took the note; none means no event holds those rows yet.
    */
@@ -551,7 +551,7 @@ export class TaskEventStore {
    * The messages whose tie to a task asked it this response request. It
    * names the task's kinds index: left to choose, SQLite seeks every
    * message in the record by kind (`task_events_ref`) and tests each one's
-   * task, a disk read apiece when they are not in memory (INF-17271).
+   * task, a disk read apiece when they are not in memory.
    */
   requestAsks(taskId: string, requestId: string): string[] {
     return (
@@ -628,8 +628,7 @@ export class TaskEventStore {
    * The roster needs the restart line, not the note's potentially large JSON
    * payload. It reads through the index of restart notes alone: left to
    * choose, SQLite seeks the task's notes by kind and tests every one of
-   * them, so each running crew row's read grew with its own history
-   * (INF-2341).
+   * them, so each running studio row's read grew with its own history.
    */
   latestRestartObservation(taskId: string): Pick<TaskEvent, "at" | "text"> | undefined {
     return this.db
@@ -692,9 +691,9 @@ export class TaskEventStore {
   /**
    * The task's oldest event of `kind` whose data holds an object under `key`
    * and, when `textKey` is given, a string under it. It seeks through the
-   * task and kind index and decodes only that event: the first mate's roster
+   * task and kind index and decodes only that event: the GM's roster
    * asks it of every reviewed build on every turn, and the longest builds'
-   * timelines are the ones it reads (INF-2341's class).
+   * timelines are the ones it reads (an earlier task's class).
    */
   firstWithObject(
     taskId: string,
@@ -749,7 +748,7 @@ export class TaskEventStore {
    * none of the task's history is decoded: the pass over closed tasks'
    * temporary folders asks it of every closed task it could not clear,
    * and reading each one's whole timeline held the main thread for over a
-   * second after a start (INF-5047). It takes only a key compaction keeps:
+   * second after a start. It takes only a key compaction keeps:
    * any other note may be folded away, and would read as never written.
    */
   hasNoteWith(taskId: string, key: GuardNoteKey, value: string | number): boolean {
@@ -796,7 +795,7 @@ export class TaskEventStore {
 
   /** Every task with an event of `kind` carrying `ref` (a message id → the tasks it attached to). */
   taskIdsWithRef(kind: TaskEventKind, ref: string): string[] {
-    // Every card in a snapshot reads its message's reach here (INF-4464).
+    // Every card in a snapshot reads its message's reach here.
     const rows = prepared(
       this.db,
       "SELECT DISTINCT task_id FROM task_events WHERE kind = ? AND ref = ?",
@@ -809,7 +808,7 @@ export class TaskEventStore {
    * work on (`escalated_to` on the task's newest `escalated` row). It seeks the
    * `escalated` rows by kind and ref (`task_events_ref`), so the work grows
    * with the record's stronger-model moves, never with any task's history:
-   * the board asks it for every dropped row it shows (INF-2070).
+   * the board asks it for every dropped row it shows.
    */
   escalatedTo(): Map<string, string> {
     const rows = this.db
@@ -851,10 +850,10 @@ export class TaskEventStore {
   }
 
   /**
-   * A task's newest line that stopped or started it (INF-3846 piece 2): a
+   * A task's newest line that stopped or started it: a
    * note whose data moves it into or out of the backlog, sets its start
    * policy (a board move's `startPolicy`, or an edit's `changes.startPolicy`)
-   * or declares a stop the captain asked for (`captainStop`), or the status
+   * or declares a stop the person asked for (`personStop`), or the status
    * line of a failed start that put it back on request (`startPolicy`).
    */
   latestStopLine(taskId: string): TaskEvent | undefined {
@@ -1206,12 +1205,12 @@ export class TaskEventStore {
 
   /**
    * A task's `ask` events and the `note` events that save an origin, oldest
-   * first: all a card's origin walk reads (`originAbout`, INF-2326). The walk
-   * runs for every open card on each first mate turn, and a task's other
+   * first: all a card's origin walk reads (`originAbout`). The walk
+   * runs for every open card on each GM turn, and a task's other
    * events (its checks, progress and reports, most of its history) are never
-   * decoded for it (INF-3412). It names the index whose rows are these
+   * decoded for it. It names the index whose rows are these
    * events alone: left to choose, SQLite searched (task_id, at) and tested
-   * every event of the task, most of a walk's time on a long record (INF-6434).
+   * every event of the task, most of a walk's time on a long record.
    */
   listOriginEvents(taskId: string): TaskEvent[] {
     const rows = prepared(
@@ -1252,7 +1251,7 @@ export class TaskEventStore {
 
   /**
    * One actor's events whose `data.via` names `via`, at or after `since`,
-   * newest first, across every task: the captain's task card clicks
+   * newest first, across every task: the person's task card clicks
    * (`TaskService.taskCardClicksSince`).
    */
   listByActorViaSince(actor: TaskEventActor, via: string, since: number): TaskEvent[] {
@@ -1280,7 +1279,7 @@ export class TaskEventStore {
    */
   listFeed(limit: number): TaskEvent[] {
     // Today's record keeps the grouped view between reads and folds in only
-    // what was written since (feedProjection.ts, INF-2971). An older schema,
+    // what was written since (feedProjection.ts). An older schema,
     // read by migration tests and the offline scripts, groups on every read.
     if (taskReadTable(this.db) === "task_records")
       return feedGroups(this.db, limit).map((row) => fromRow(row as unknown as Row));

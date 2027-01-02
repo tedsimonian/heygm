@@ -22,11 +22,11 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Runs your GM, a switch on a computer's row in Settings -> Devices
- * (docs/devices.md, "Moving the first mate"; design skill
+ * (docs/devices.md, "Moving the GM"; design skill
  * components/devices/DevicesTab, "What a computer can do"): turning it on
  * for another computer opens that computer's Ready list, which keeps Move
  * now off while a gap there blocks the move, and the switch stays off until
- * the first mate runs there.
+ * the GM runs there.
  */
 
 /** A computer that runs work, in reach on this computer's version. */
@@ -53,18 +53,18 @@ test("Runs your GM opens the move's Ready list, and Move now stays off while a g
   const home = freshHome();
   const bridge = fakeBridge(home);
   // An older computer in reach, one out of reach, and one in reach on this version.
-  bridge.answer("inf:devices:list", [AIR, OLDER_MINI, STUDIO, BOX]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:devices:list", [AIR, OLDER_MINI, STUDIO, BOX]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
   const label = deviceLabel(BOX);
   const blocking = `${label} runs a GM of its own now.`;
   const noting = `You sign in to Claude again on ${label}.`;
-  bridge.answer("inf:home-move:ready", {
+  bridge.answer("gm:home-move:ready", {
     deviceId: "box",
     name: label,
     gaps: [
-      { id: "first-mate-there", level: "blocks", text: blocking },
+      { id: "gm-there", level: "blocks", text: blocking },
       { id: "sign-ins", level: "notes", text: noting },
     ],
   });
@@ -80,19 +80,19 @@ test("Runs your GM opens the move's Ready list, and Move now stays off while a g
   expect(runs?.getAttribute("aria-label")).toBe(
     m.settingsDevicesAbilityRunsNamed({ device: label }),
   );
-  // Rename leads every row's menu (INF-8443's approved plan, part 2); the switches, not the menu, move and keep a copy.
+  // Rename leads every row's menu (an approved plan, part 2); the switches, not the menu, move and keep a copy.
   await expect.poll(() => rowActs("box")).toEqual(["rename", "remove"]);
 
   // Section: the Ready list names each gap, and the blocking one keeps Move now off.
   await userEvent.click(runs as HTMLButtonElement);
   const aside = await shown('[data-home-move="box"]');
-  const block = await shown('[data-gap="first-mate-there"]');
+  const block = await shown('[data-gap="gm-there"]');
   expect(block.getAttribute("data-level")).toBe("blocks");
   expect(block.textContent).toBe(blocking);
   expect(aside.querySelector('[data-gap="sign-ins"]')?.textContent).toBe(noting);
   const moveNow = button(aside, m.settingsDevicesMoveNow());
   expect(moveNow.disabled).toBe(true);
-  expect(bridge.requests("inf:home-move:start")).toEqual([]);
+  expect(bridge.requests("gm:home-move:start")).toEqual([]);
   expect(runsSwitch("box")?.getAttribute("aria-checked")).toBe("false");
 
   // Section: Escape in the row's ⋯ menu closes the menu alone; the Ready list stays open.

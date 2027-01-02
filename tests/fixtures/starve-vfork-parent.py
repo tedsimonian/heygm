@@ -1,4 +1,4 @@
-"""INF-1145: a parent blocked in vfork while its child waits before exec.
+"""HGM-1145: a parent blocked in vfork while its child waits before exec.
 
 glibc's posix_spawn clones with CLONE_VFORK; the child's file action opens a
 FIFO and waits there, before exec, until a sibling opens the other end.

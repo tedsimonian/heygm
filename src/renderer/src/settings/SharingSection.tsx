@@ -20,7 +20,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Empty, Switch } from "../design";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { waitsForUpdate } from "../devices/viewWords";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { SettingError, SettingRow } from "./settingRows";
@@ -238,7 +238,7 @@ const viewerNote: React.CSSProperties = {
 
 /** The one identifier every event carries, shown as it goes. */
 function InstallId({ installId }: { installId: string | null }) {
-  const place = useFirstMatePlace();
+  const place = useGmPlace();
   return (
     <div data-sharing-install-id style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       <div style={viewerHeading}>{m.settingsSharingInstallId()}</div>

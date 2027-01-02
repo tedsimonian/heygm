@@ -11,7 +11,7 @@ import { DEFAULT_USAGE_WRAPPED_QUERY } from "./usageWrapped";
  * and nothing account-, auth-, or card-shaped is in it.
  */
 describe("the read catalog", () => {
-  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → AI and spending, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the task board's Your asks)", () => {
+  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → AI and spending, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Helper tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the task board's Your asks)", () => {
     expect([...READ_NAMES].sort()).toEqual([
       "automation.history",
       "automation.kept",
@@ -19,7 +19,6 @@ describe("the read catalog", () => {
       "automation.notes",
       "batches.list",
       "computers.resources",
-      "crew.counts",
       "feed.recent",
       "forge.changes",
       "knowledge.collections",
@@ -41,11 +40,12 @@ describe("the read catalog", () => {
       "settings.current",
       "shell.preferences",
       "sql",
+      "studio.counts",
       "tasks.asks",
       "tasks.board",
-      "tasks.crewmate",
-      "tasks.crewmate.live",
       "tasks.detail",
+      "tasks.helper",
+      "tasks.helper.live",
       "tasks.keys",
       "tasks.search",
       "update.status",
@@ -85,11 +85,11 @@ describe("the read catalog", () => {
                       : name === "knowledge.uses"
                         ? { task: "t-1" }
                         : name === "tasks.keys"
-                          ? { keys: ["INF-1"] }
+                          ? { keys: ["HGM-1"] }
                           : name === "settings.current"
                             ? { names: ["ambient-music"] }
                             : "scope" in shape
-                              ? { scope: "captain" }
+                              ? { scope: "person" }
                               : "query" in shape
                                 ? { query: "x" }
                                 : "id" in shape
@@ -137,7 +137,7 @@ describe("the read catalog", () => {
     const live = readCatalog["observe.live"].invalidate.events;
     expect(live?.({ type: "assistant_delta", taskId: "t1", text: "x" }, { id: "t1" })).toBe(true);
     expect(live?.({ type: "assistant_delta", taskId: "t2", text: "x" }, { id: "t1" })).toBe(false);
-    expect(live?.({ type: "firstmate_note", text: "x" }, { id: "t1" })).toBe(false);
+    expect(live?.({ type: "gm_note", text: "x" }, { id: "t1" })).toBe(false);
     const sessions = readCatalog["observe.sessions"].invalidate;
     expect(sessions.events?.({ type: "turn_end", taskId: "t" }, {})).toBe(true);
     expect(sessions.events?.({ type: "assistant_delta", taskId: "t", text: "x" }, {})).toBe(false);
@@ -163,15 +163,15 @@ describe("the read catalog", () => {
     ).toBe(false);
     expect(isStreamedEvent(observedOnly)).toBe(false);
     expect(isStreamedEvent({ ...summary, usage: undefined })).toBe(true);
-    expect(
-      readCatalog["feed.recent"].invalidate.events?.({ type: "firstmate_note", text: "x" }, {}),
-    ).toBe(true);
-    expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["inf:quota"]);
+    expect(readCatalog["feed.recent"].invalidate.events?.({ type: "gm_note", text: "x" }, {})).toBe(
+      true,
+    );
+    expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["gm:quota"]);
     // The sql read is live on any event and on a quota reading (B3), and an
     // answer that says the same thing is not delivered again.
     const sql = readCatalog.sql.invalidate;
-    expect(sql.events?.({ type: "firstmate_note", text: "x" }, { sql: "SELECT 1" })).toBe(true);
-    expect(sql.pushes).toEqual(["inf:quota"]);
+    expect(sql.events?.({ type: "gm_note", text: "x" }, { sql: "SELECT 1" })).toBe(true);
+    expect(sql.pushes).toEqual(["gm:quota"]);
     const answer = { columns: ["n"], rows: [{ n: 1 }], truncated: false, elapsedMs: 1 };
     expect(sql.sameValue?.(answer, { ...answer, elapsedMs: 9 })).toBe(true);
     expect(sql.sameValue?.(answer, { ...answer, rows: [{ n: 2 }] })).toBe(false);
@@ -211,34 +211,31 @@ describe("the read catalog", () => {
     }
     // Strict and bounded: a read names one collection, and never composes a query.
     expect(
-      readCatalog["knowledge.graph"].args.safeParse({ scope: "captain", hops: 3 }).success,
+      readCatalog["knowledge.graph"].args.safeParse({ scope: "person", hops: 3 }).success,
     ).toBe(false);
     expect(
-      readCatalog["knowledge.findings"].args.safeParse({ scope: "captain", sql: "x" }).success,
+      readCatalog["knowledge.findings"].args.safeParse({ scope: "person", sql: "x" }).success,
     ).toBe(false);
     expect(readCatalog["knowledge.entry"].args.safeParse({ id: "../x" }).success).toBe(false);
   });
 
   it("pins the task reads to their channels and scopes a detail to its own task (P3)", () => {
-    expect(readCatalog["tasks.board"].channel).toBe("inf:tasks:board");
-    expect(readCatalog["tasks.detail"].channel).toBe("inf:tasks:detail");
-    expect(readCatalog["projects.list"].channel).toBe("inf:projects:list");
+    expect(readCatalog["tasks.board"].channel).toBe("gm:tasks:board");
+    expect(readCatalog["tasks.detail"].channel).toBe("gm:tasks:detail");
+    expect(readCatalog["projects.list"].channel).toBe("gm:projects:list");
     // The board rides its own push, never one read per task event - and the
     // push IS the board (P4), so the subscriber takes it without a re-read.
-    expect(readCatalog["tasks.board"].invalidate).toMatchObject({ valueFromPush: "inf:tasks" });
+    expect(readCatalog["tasks.board"].invalidate).toMatchObject({ valueFromPush: "gm:tasks" });
     // The preferences take the push as their value too: what the core wrote
     // is what the window applies, with no second read (Step 1).
-    expect(readCatalog["shell.preferences"].channel).toBe("inf:shell:preferences");
+    expect(readCatalog["shell.preferences"].channel).toBe("gm:shell:preferences");
     expect(readCatalog["shell.preferences"].invalidate).toEqual({
-      valueFromPush: "inf:shell:preferences",
+      valueFromPush: "gm:shell:preferences",
     });
     // The delta carrier (P5): the board folds a pushed delta onto itself,
     // and the project index re-reads on either push.
-    expect(readCatalog["tasks.board"].invalidate.deltaFromPush?.channel).toBe("inf:tasks:delta");
-    expect(readCatalog["projects.list"].invalidate.pushes).toEqual([
-      "inf:tasks",
-      "inf:tasks:delta",
-    ]);
+    expect(readCatalog["tasks.board"].invalidate.deltaFromPush?.channel).toBe("gm:tasks:delta");
+    expect(readCatalog["projects.list"].invalidate.pushes).toEqual(["gm:tasks", "gm:tasks:delta"]);
     const detail = readCatalog["tasks.detail"].invalidate.events;
     const changed = {
       type: "task_changed" as const,
@@ -267,12 +264,12 @@ describe("the read catalog", () => {
         { id: "t1" },
       ),
     ).toBe(true);
-    // A crewmate's call moves its Now line, which the thread of a card it
-    // works on shows (INF-990 friction 3).
+    // A helper's call moves its Now line, which the thread of a card it
+    // works on shows.
     const call = { type: "tool_start" as const, taskId: "t1", callId: "c1", toolName: "bash" };
     expect(detail?.(call, { id: "t1" })).toBe(true);
     expect(detail?.({ ...call, taskId: "t2" }, { id: "t1" })).toBe(false);
-    expect(detail?.({ type: "firstmate_note", text: "x" }, { id: "t1" })).toBe(false);
+    expect(detail?.({ type: "gm_note", text: "x" }, { id: "t1" })).toBe(false);
     expect(readCatalog["tasks.detail"].args.safeParse({ id: "t1", extra: 1 }).success).toBe(false);
   });
 

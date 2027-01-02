@@ -9,7 +9,7 @@ import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
  * a Mac"; docs/testing.md, "Tests that need a Mac"). Linux skips such a case,
  * and the full check's Mac lane runs only the files `scripts/mac-unit-tests.ts`
  * lists, so a case behind a macOS-only gate in any other file runs nowhere in
- * CI. INF-2625's plan asks for this check before the devices piece moves
+ * CI. A plan asks for this check before the devices piece moves
  * `remoteLogin.test.ts`'s macOS-only download cases into a file of their own.
  */
 

@@ -1,5 +1,5 @@
 /**
- * The crossing map's build check (docs/helper.md, "Moving a started task";
+ * The crossing map's build check (docs/work-mode.md, "Moving a started task";
  * `src/core/orchestrator/moveCrossing.ts`). Every store that holds per-task
  * state on a computer has one row saying what a move does with it, so a
  * store added later either gets a row or fails the build here, as
@@ -10,8 +10,8 @@
  *   task folder   each name a task's own folder holds on a computer that
  *                 runs work (`placedTaskFolders`, the names `PlacedTasks`,
  *                 `SessionHost` and the owners split out of it join onto its
- *                 root) and on the first mate's
- *                 computer (`crewmatesDir, <task>, "<name>"`), every
+ *                 root) and on the GM's
+ *                 computer (`helpersDir, <task>, "<name>"`), every
  *                 `*_KEPT_PARTS` set, and each file or folder name the task
  *                 modules (`src/core/tasks/`, `src/core/browser/`) export;
  *   computer      each folder a computer's removal takes (`cleanUp`'s lists),
@@ -19,7 +19,7 @@
  *
  * Each must be in a row's `where`, or in `NOT_A_TASK_STORE` with why. The
  * record fields about a task's stay and the folders the pack carries are
- * held by the typecheck in the map itself. Last, the table in docs/helper.md
+ * held by the typecheck in the map itself. Last, the table in docs/work-mode.md
  * between the move-crossing marks must be the one this script draws.
  *
  *   node scripts/move-crossing.ts           exits 1 naming each problem
@@ -39,7 +39,7 @@ import {
 import { englishOf, type Said } from "../src/shared/i18n/said.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const DOCS = "docs/helper.md";
+export const DOCS = "docs/work-mode.md";
 export const START = "<!-- move-crossing:start -->";
 export const END = "<!-- move-crossing:end -->";
 const MAP = "src/core/orchestrator/moveCrossing.ts";
@@ -72,13 +72,13 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
   const found: Found[] = [];
   const counted: Sources = {
     "src/shared/work.ts placedTaskFolders": 0,
-    "crewmatesDir joins in src/core": 0,
+    "helpersDir joins in src/core": 0,
     "*_KEPT_PARTS sets in src/core": 0,
-    "src/core/helper/placedTasks.ts": 0,
-    "src/core/helper/sessionHost*.ts": 0,
+    "src/core/workMode/placedTasks.ts": 0,
+    "src/core/workMode/sessionHost*.ts": 0,
     "file constants in src/core/tasks and src/core/browser": 0,
-    "src/core/helper/cleanUp.ts ALWAYS": 0,
-    "src/core/helper/cleanUp.ts CLONES": 0,
+    "src/core/workMode/cleanUp.ts ALWAYS": 0,
+    "src/core/workMode/cleanUp.ts CLONES": 0,
   };
   const read = (path: string) => readFileSync(join(root, path), "utf8");
   const add = (names: string[], kind: Found["kind"], where: string, source: string = where) => {
@@ -95,16 +95,16 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
   );
   for (const path of sources("src/core", root)) {
     const text = read(path);
-    add(matches(text, /crewmatesDir, [\w.]+, "([^"]+)"/g), "task folder", path, "crewmatesDir joins in src/core");
+    add(matches(text, /helpersDir, [\w.]+, "([^"]+)"/g), "task folder", path, "helpersDir joins in src/core");
     for (const set of matches(text, /_KEPT_PARTS[^=\n]*= new Set\(\[([\s\S]*?)\]\)/g))
       add(matches(set, /"([^"]+)"/g), "task folder", path, "*_KEPT_PARTS sets in src/core");
-    const host = /src\/core\/helper\/(?:placedTasks|(sessionHost\w*))\.ts$/.exec(path);
+    const host = /src\/core\/workMode\/(?:placedTasks|(sessionHost\w*))\.ts$/.exec(path);
     if (host)
       add(
         matches(text, /join\((?:\w+\.)?(?:folders\(\w+\)\.root|folders\.root|root), "([^"]+)"/g),
         "task folder",
         path,
-        host[1] ? "src/core/helper/sessionHost*.ts" : path,
+        host[1] ? "src/core/workMode/sessionHost*.ts" : path,
       );
     if (/^src\/core\/(tasks|browser)\//.test(path))
       add(
@@ -119,9 +119,9 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
   for (const path of sources("src/core", root))
     for (const [, name, value] of read(path).matchAll(/export const ([A-Z_]+) = "([^"]+)"/g))
       if (name && value) constants.set(name, value);
-  const cleanUp = read("src/core/helper/cleanUp.ts");
+  const cleanUp = read("src/core/workMode/cleanUp.ts");
   for (const [, which = "", list = ""] of cleanUp.matchAll(/const (ALWAYS|CLONES) = \[([\s\S]*?)\] as const/g)) {
-    const source = `src/core/helper/cleanUp.ts ${which}`;
+    const source = `src/core/workMode/cleanUp.ts ${which}`;
     const entries = list
       .split("\n")
       .map((line) => line.replace(/\/\/.*$/, ""))
@@ -131,8 +131,8 @@ export function findStores(root: string = ROOT): { found: Found[]; sources: Sour
       .filter(Boolean);
     for (const entry of entries) {
       const name = /^"([^"]+)"$/.exec(entry)?.[1] ?? constants.get(entry);
-      if (name) add([name], "computer", "src/core/helper/cleanUp.ts", source);
-      else found.push({ name: entry, kind: "computer", where: "src/core/helper/cleanUp.ts (unread)" });
+      if (name) add([name], "computer", "src/core/workMode/cleanUp.ts", source);
+      else found.push({ name: entry, kind: "computer", where: "src/core/workMode/cleanUp.ts (unread)" });
     }
   }
   return { found, sources: counted };
@@ -167,7 +167,7 @@ export function unmapped(found: Found[]): Found[] {
 
 const HEADINGS: Record<MovePath, string> = {
   computer: "Off a computer that runs work",
-  home: "Off the first mate's computer",
+  home: "Off the GM's computer",
   away: "Off a computer out of reach",
 };
 
@@ -196,7 +196,7 @@ export function table(): string {
   return lines.join("\n");
 }
 
-/** docs/helper.md with the table between its marks drawn again; undefined when the marks are missing. */
+/** docs/work-mode.md with the table between its marks drawn again; undefined when the marks are missing. */
 export function drawn(docs: string): string | undefined {
   const start = docs.indexOf(START);
   const end = docs.indexOf(END);

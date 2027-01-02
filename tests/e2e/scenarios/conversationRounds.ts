@@ -3,9 +3,9 @@ import type { Scenario } from "../mockProvider";
 
 /**
  * A short conversation with one card in it (docs/composer.md "The
- * conversation"): the first mate answers the backlog question with a note
+ * conversation"): the GM answers the backlog question with a note
  * and a reply line, and the reminder with a salute and a reply line, so the
- * conversation holds two messages, their replies and the note the captain
+ * conversation holds two messages, their replies and the note the person
  * pressed Got it on, in plain words a person would use.
  */
 export const BACKLOG_ASK = "can a panel chart my backlog each week?";
@@ -16,8 +16,8 @@ export const REMINDER_REPLY = "Done. I will remind you on Friday morning.";
 
 export const conversationRounds: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (latestUserTail.includes(BACKLOG_ASK)) {
       return hasToolResults
         ? { text: BACKLOG_REPLY }

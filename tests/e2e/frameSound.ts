@@ -1,6 +1,6 @@
 /**
  * The ways a frame's own script can start sound, for the journeys that
- * prove a card's or a panel's script starts none before the captain presses
+ * prove a card's or a panel's script starts none before the person presses
  * in its frame (`card-containment.spec.ts`, `installed-panel-containment.spec.ts`;
  * docs/live-prototype-security.md, "Sound"). Media and speech files cannot
  * load in a frame (`default-src 'none'`), so each way makes its sound in the

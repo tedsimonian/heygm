@@ -4,9 +4,9 @@ import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
 import type { TaskService } from "../tasks/taskService";
 
-// The captain's ask (INF-11095): "within each card priority group we order by
+// The person's ask: "within each card priority group we order by
 // task priority (important first)", and the approved plan's rank sources: a
-// reviewer's finding card ranks by its builder, a first mate decision by the
+// reviewer's finding card ranks by its builder, a GM decision by the
 // most urgent task its card named in related, a shared host card by the most
 // urgent task it lists, any other card by its own task, and no task or an
 // unknown task as normal (P2).
@@ -21,10 +21,10 @@ const question = (title: string) => ({
 });
 const note = (title: string) => ({ title, body: `<p>${title}</p>`, actions: [] });
 
-/** A task at a priority, 0 urgent to 3 low, as the first mate's update_task sets it. */
+/** A task at a priority, 0 urgent to 3 low, as the GM's update_task sets it. */
 function task(tasks: TaskService, id: string, title: string, priority: number): void {
   seedTask(tasks, { id, title, status: "running" });
-  tasks.updateFields(id, { priority }, "firstmate");
+  tasks.updateFields(id, { priority }, "gm");
 }
 
 describe("the stack orders each card priority group by task priority", () => {
@@ -46,12 +46,12 @@ describe("the stack orders each card priority group by task priority", () => {
     task(tasks, "urgent", "Repair the failing release check", 0);
     task(tasks, "asks", "Pick the docs theme", 3);
     const cards = make();
-    cards.emitCrewmateCard("low", note("The labels are renamed"), "m");
-    cards.emitCrewmateCard("urgent", note("The release check passes"), "m");
-    cards.emitCrewmateCard("asks", question("Which docs theme?"), "m");
-    cards.closeOut({ kind: "crewmate", taskId: "low" }, "report");
-    cards.closeOut({ kind: "crewmate", taskId: "urgent" }, "report");
-    cards.closeOut({ kind: "crewmate", taskId: "asks" }, "report");
+    cards.emitHelperCard("low", note("The labels are renamed"), "m");
+    cards.emitHelperCard("urgent", note("The release check passes"), "m");
+    cards.emitHelperCard("asks", question("Which docs theme?"), "m");
+    cards.closeOut({ kind: "helper", taskId: "low" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "urgent" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "asks" }, "report");
     expect(titles(cards)).toEqual([
       "Which docs theme?",
       "The release check passes",
@@ -71,23 +71,23 @@ describe("the stack orders each card priority group by task priority", () => {
       parentId: "builder",
       shape: { kind: "review", kind_source: "host:review", basis: "builder" },
     });
-    tasks.updateFields("review", { priority: 3 }, "firstmate");
+    tasks.updateFields("review", { priority: 3 }, "gm");
     const cards = make();
-    cards.emitCrewmateCard("other", question("Keep the old entries?"), "m");
-    cards.emitCrewmateCard("review", { ...question("The meter reads twice"), asking: true }, "m");
+    cards.emitHelperCard("other", question("Keep the old entries?"), "m");
+    cards.emitHelperCard("review", { ...question("The meter reads twice"), asking: true }, "m");
     expect(titles(cards)).toEqual(["The meter reads twice", "Keep the old entries?"]);
     cards.dispose();
   });
 
-  it("ranks a first mate decision with no task by the most urgent task it names", () => {
+  it("ranks a GM decision with no task by the most urgent task it names", () => {
     const { tasks, make } = setup(undefined, now);
     task(tasks, "high", "Plan the payments work", 1);
     task(tasks, "urgent", "Repair the failing release check", 0);
     task(tasks, "low", "Rename the settings labels", 3);
     const cards = make();
-    cards.emitCrewmateCard("high", question("Which payment methods?"), "m");
-    const naming = cards.addFirstmateCard(question("Hold the release?"));
-    const bare = cards.addFirstmateCard(question("Start the new week?"));
+    cards.emitHelperCard("high", question("Which payment methods?"), "m");
+    const naming = cards.addGmCard(question("Hold the release?"));
+    const bare = cards.addGmCard(question("Start the new week?"));
     tasks.capture.fileDecision({
       id: "d1",
       title: "Hold the release?",
@@ -137,7 +137,7 @@ describe("the stack orders each card priority group by task priority", () => {
     task(tasks, "low", "Rename the settings labels", 3);
     task(tasks, "high", "Plan the payments work", 1);
     const cards = make();
-    cards.emitCrewmateCard("low", question("Keep the old labels?"), "m");
+    cards.emitHelperCard("low", question("Keep the old labels?"), "m");
     cards.hostCards.raiseHostCard({
       id: "card-host-attention",
       title: "Check the new setting",
@@ -145,13 +145,13 @@ describe("the stack orders each card priority group by task priority", () => {
       body: "<p>Look.</p>",
       actions: [{ id: "ok", label: "OK", variant: "primary", default: true }],
     });
-    cards.emitCrewmateCard("high", question("Which payment methods?"), "m");
+    cards.emitHelperCard("high", question("Which payment methods?"), "m");
     const ids = new Map(cards.snapshot().map((card) => [card.title, card]));
     cards.put({ ...(ids.get("Which payment methods?") as Card), id: "card-gone", taskId: "gone" });
     const order = titles(cards);
     // Card priority first: the app's own question leads its own group (40).
     expect(order[0]).toBe("Check the new setting");
-    // In the crew's group: P1, then the unknown task's card as P2, then P3.
+    // In the studio's group: P1, then the unknown task's card as P2, then P3.
     expect(order.slice(1)).toEqual([
       "Which payment methods?",
       "Which payment methods?",
@@ -166,12 +166,12 @@ describe("the stack orders each card priority group by task priority", () => {
     task(tasks, "low", "Rename the settings labels", 3);
     task(tasks, "urgent", "Repair the failing release check", 0);
     const cards = make();
-    const later = cards.emitCrewmateCard("low", question("Keep the old labels?"), "m");
-    cards.emitCrewmateCard("urgent", question("Ship the fix today?"), "m");
+    const later = cards.emitHelperCard("low", question("Keep the old labels?"), "m");
+    cards.emitHelperCard("urgent", question("Ship the fix today?"), "m");
     cards.putOffs.keep(cards.get(later) as Card, "no", { kind: "word" });
     cards.putOffs.raiseCard(later);
     expect(titles(cards)).toEqual(["Keep the old labels?", "Ship the fix today?"]);
-    cards.addRecordedFirstmateNote({ title: "Welcome aboard", body: "<p>Hi.</p>" }, () => {}, {
+    cards.addRecordedGmNote({ title: "Welcome aboard", body: "<p>Hi.</p>" }, () => {}, {
       onTop: true,
     });
     expect(titles(cards)).toEqual([
@@ -187,8 +187,8 @@ describe("the stack orders each card priority group by task priority", () => {
     task(tasks, "low", "Rename the settings labels", 3);
     task(tasks, "high", "Plan the payments work", 1);
     const cards = make();
-    cards.emitCrewmateCard("low", question("Keep the old labels?"), "m");
-    cards.emitCrewmateCard("high", question("Which payment methods?"), "m");
+    cards.emitHelperCard("low", question("Keep the old labels?"), "m");
+    cards.emitHelperCard("high", question("Which payment methods?"), "m");
     vi.runAllTimers();
     const pushed = pushes.length;
     expect(pushes.at(-1)?.map((card) => card.title)).toEqual([
@@ -196,11 +196,11 @@ describe("the stack orders each card priority group by task priority", () => {
       "Keep the old labels?",
     ]);
 
-    tasks.updateFields("low", { title: "Rename the settings labels again" }, "firstmate");
+    tasks.updateFields("low", { title: "Rename the settings labels again" }, "gm");
     vi.runAllTimers();
     expect(pushes).toHaveLength(pushed);
 
-    tasks.updateFields("low", { priority: 0 }, "firstmate");
+    tasks.updateFields("low", { priority: 0 }, "gm");
     vi.runAllTimers();
     expect(pushes).toHaveLength(pushed + 1);
     expect(pushes.at(-1)?.map((card) => card.title)).toEqual([

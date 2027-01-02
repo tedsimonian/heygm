@@ -26,7 +26,7 @@ afterEach(async () => {
 });
 
 /**
- * #748, as INF-12076 reproduced it: a granted scope of 2,048 characters still
+ * #748, as an earlier task reproduced it: a granted scope of 2,048 characters still
  * works after a restart, 2,049 does not take the other servers' sign-ins with
  * it, and the three knock-ons (remove, sign another server in, remove and add
  * again) no longer drop the records that were readable.

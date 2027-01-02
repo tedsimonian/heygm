@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
-import {
-  FIRSTMATE_FAILURE_TITLE,
-  PROVIDER_SIGN_IN_TITLE,
-} from "../../src/core/orchestrator/hostCards";
+import { GM_FAILURE_TITLE, PROVIDER_SIGN_IN_TITLE } from "../../src/core/orchestrator/hostCards";
 import { feedLineFrom } from "../../src/shared/feed";
-import { FIRSTMATE_SESSION_ID } from "../../src/shared/observe";
+import { GM_SESSION_ID } from "../../src/shared/observe";
 import { PLAIN_PROBLEM_FALLBACK } from "../../src/shared/plainProblem";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
@@ -15,25 +12,25 @@ import {
 
 /**
  * A turn that fails AT THE PROVIDER must be user-visible (scout report
- * fm3000-devmode-auth-message-s1, REPRO A): Pi resolves such turns instead
+ * devmode-auth-message-s1, REPRO A): Pi resolves such turns instead
  * of throwing, so before the turn_failed event existed the app showed no
- * card, no feed line, no log - a message the captain sent simply never got
+ * card, no feed line, no log - a message the person sent simply never got
  * an answer. These runs drive the real dev binary against a provider that
  * rejects the HTTP request, exactly like the reproduction harness.
  */
 
 /**
- * The words the feed's own line for a failed first-mate turn leads with,
+ * The words the feed's own line for a failed gm turn leads with,
  * before its plain problem: `feedLineFrom`'s line with the fallback problem
  * taken off its end.
  */
 const failedTurnLine = feedLineFrom({
   type: "turn_failed",
-  taskId: FIRSTMATE_SESSION_ID,
+  taskId: GM_SESSION_ID,
   error: "",
 })?.text;
 if (!failedTurnLine?.endsWith(PLAIN_PROBLEM_FALLBACK))
-  throw new Error("A failed first-mate turn writes no feed line with its fallback problem");
+  throw new Error("A failed gm turn writes no feed line with its fallback problem");
 const FAILED_TURN_LEAD = failedTurnLine.slice(0, -PLAIN_PROBLEM_FALLBACK.length);
 
 let launched: LaunchedApp;
@@ -88,14 +85,14 @@ test("a non-auth provider failure raises the retryable error card, never the sig
         return cards.map((card) => card.title);
       }),
     )
-    .toContain(FIRSTMATE_FAILURE_TITLE);
+    .toContain(GM_FAILURE_TITLE);
 
   const cards = await page.evaluate(() => window.heygm.cards.list());
-  const errorCard = cards.find((card) => card.title === FIRSTMATE_FAILURE_TITLE);
+  const errorCard = cards.find((card) => card.title === GM_FAILURE_TITLE);
   expect(errorCard?.body).toContain(MOCK_PROVIDER_FAILURE);
   // The retry is the host's own effect on the host's own card (cards/tasks/agents P1).
   expect(errorCard?.author).toBe("host");
   expect(errorCard?.actions.map((action) => action.effect)).toEqual([
-    { kind: "host", op: "retry-firstmate" },
+    { kind: "host", op: "retry-gm" },
   ]);
 });

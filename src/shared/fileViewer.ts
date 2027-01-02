@@ -8,13 +8,13 @@ import { VIEWABLE_KINDS } from "./viewableFiles";
  * viewer's frame"; the design skill's FileViewer): a card's PDF, video,
  * picture or sound drawn in a sandboxed frame of its own, at a host of its
  * own under the frame scheme, `app-frame://view-<id>/`, which the window's
- * own process mints when the captain presses View and forgets on Close.
+ * own process mints when the person presses View and forgets on Close.
  *
  * The frame runs only the viewer's pinned scripts from the frame lib
  * (`app-frame://lib/viewer/`) and reaches one file: a recording, a sound or
  * a picture at its view's own `file` address, a byte range at a time; a
  * PDF only as the pieces the window hands it over the message bridge below.
- * Every word the captain reads is the window's own chrome around the frame;
+ * Every word the person reads is the window's own chrome around the frame;
  * the frame draws the file and nothing else.
  */
 
@@ -54,7 +54,7 @@ export function fileViewIdOfHost(host: string): string | undefined {
   return FILE_VIEW_ID.test(id) ? id : undefined;
 }
 
-/** One open view, as the window's process answers View (`inf:cards:view-file`). */
+/** One open view, as the window's process answers View (`gm:cards:view-file`). */
 export const fileViewSchema = z.strictObject({
   id: z.string().regex(FILE_VIEW_ID),
   url: z.string(),

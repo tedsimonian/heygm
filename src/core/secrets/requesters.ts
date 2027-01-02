@@ -4,9 +4,9 @@ import type { SecretGiveEnded } from "./give";
 import type { EndedUseReceipt, UseReceipt } from "./requests";
 
 /**
- * What the captain's Allow on a crew program's use card gives its task beside
+ * What the person's Allow on a studio program's use card gives its task beside
  * the key (docs/secrets.md, "One yes for a check and its key"): the card, as
- * its title read when drawn, and the crewmate's reason, which names the check.
+ * its title read when drawn, and the helper's reason, which names the check.
  */
 export type SecretUseConsent = { card: string; title: string; reason: string };
 
@@ -22,7 +22,7 @@ export type SecretAnswerFacts =
 /**
  * Which tasks asked for each Secrets use (docs/secrets.md, "Trusted controller"): the
  * tasks that named it, those still waiting for its end, and those its answer
- * told it waits on the captain, who hear once when it starts. Process-local:
+ * told it waits on the person, who hear once when it starts. Process-local:
  * after a restart, a use's task is read from its intent (`intentTask`).
  */
 export class UseRequesters {
@@ -63,7 +63,7 @@ export class UseRequesters {
     this.awaiting.get(request)?.delete(task);
   }
 
-  /** The use's program started: the tasks told it waits on the captain that still wait for it, once. */
+  /** The use's program started: the tasks told it waits on the person that still wait for it, once. */
   began(request: string): string[] {
     const told = this.startsFor.get(request);
     this.startsFor.delete(request);
@@ -98,7 +98,7 @@ export function taskIntent(task: string, id: string): string {
   return JSON.stringify([task, id]);
 }
 
-/** The task a crewmate's intent names (`taskIntent`), or undefined for any other intent. */
+/** The task a helper's intent names (`taskIntent`), or undefined for any other intent. */
 export function intentTask(intent: string): string | undefined {
   try {
     const parsed: unknown = JSON.parse(intent);
@@ -114,7 +114,7 @@ export function intentTask(intent: string): string | undefined {
   }
 }
 
-/** A give's intent: its asker, a task or the first mate (null), and its own id, which no use's intent can spell. */
+/** A give's intent: its asker, a task or the GM (null), and its own id, which no use's intent can spell. */
 export function giveIntent(task: string | null, id: string): string {
   return JSON.stringify([task, "give", id]);
 }

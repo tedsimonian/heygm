@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { INBOX_WORDS, INTEGRATION_KIND_NAMES } from "@shared/integrations";
 import { decode } from "@toon-format/toon";
-import { RENAMED_WORDS } from "../../src/core/axi/captainCommands";
+import { RENAMED_WORDS } from "../../src/core/axi/personCommands";
 import {
   HEYGM_COMMAND,
   INBOX_COMMAND,
@@ -21,35 +21,35 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-1214, direction A (the captain's "Approve and build" with all seven
+ * Direction A (the person's "Approve and build" with all seven
  * recommended answers): a program on this computer drops a freeform event
- * into the inbox and the first mate wakes on it as evidence from outside.
+ * into the inbox and the GM wakes on it as evidence from outside.
  *
- * INF-1894 (INF-1893's agreed design): the box is now the captain's own
+ * An earlier task (an earlier task's agreed design): the box is now the person's own
  * command's, `heygm-axi`, titled "HeyGM command", and a note is
  * its `note` verb; the line to copy is the bare command.
  *
  * - Promised result: the inbox's own section, off at first, says what it
- *   is (the captain's reply: "it should be its own section, and default
- *   it's off"); turned on and linked from Settings by keys alone, its rule turned on with it (the captain's reply: "once the user
+ *   is (the person's reply: "it should be its own section, and default
+ *   it's off"); turned on and linked from Settings by keys alone, its rule turned on with it (the person's reply: "once the user
  *   adds this integration, it should automatically turn on the automation
  *   rule"); the line Settings shows, run by
- *   `sh` as a script would, answers a receipt at once; the first mate's
+ *   `sh` as a script would, answers a receipt at once; the GM's
  *   turn carries the event fenced; the receipts then read it handled.
- *   INF-1567, the captain's direction C ("the switch is the pause, and
+ *   The person's direction C ("the switch is the pause, and
  *   Delete moves to Data"): off, scripts get an error and the key and
  *   notes stay; the box says when the rule is paused or gone in
  *   Automation, never "told at once" when it is false (their q4); Delete
- *   in the Data section removes the notes and the key. INF-3898 (the
- *   captain's answers: the old name lives until they retire it, and the
+ *   in the Data section removes the notes and the key. An earlier task (the
+ *   person's answers: the old name lives until they retire it, and the
  *   box says when it last ran): the old name `heygm-inbox-axi` still
  *   answers, with its notice, and the box names the folder it ran from.
- *   INF-3904 (the captain's direction A): that run raises one warning card
+ *   An earlier task (the person's direction A): that run raises one warning card
  *   naming its folder, and a second run from the same folder raises none.
  * - Data: one deploy notice with a request id and a source, the way a CI
  *   script would send it.
- * - Completion signal: the link on disk, the rule's saved state, the first
- *   mate turn the stand-in model served, then the receipts' handled line.
+ * - Completion signal: the link on disk, the rule's saved state, the
+ *   GM turn the stand-in model served, then the receipts' handled line.
  * - Platform prerequisites: `/bin/sh` and the system's curl, which the
  *   launcher uses; nothing else beyond the hermetic launcher.
  * - Shared resources: none; the link goes into a scratch folder through
@@ -75,7 +75,7 @@ function sh(line: string, path: string): Promise<{ stdout: string; exitCode: num
   });
 }
 
-test("a program's drop wakes the first mate through the inbox turned on by keys", async () => {
+test("a program's drop wakes the GM through the inbox turned on by keys", async () => {
   const linkDir = scratchDir("heygm-inbox-link-");
   const seen: AutomationEventsSeen = { turns: [] };
   launched = await launchApp({
@@ -112,7 +112,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   const command = readlinkSync(linked);
   expect(line).toContain(command);
 
-  // Turning the inbox on turned its rule on too (the captain's word on INF-1214), so the box says it tells.
+  // Turning the inbox on turned its rule on too (the person's word on an earlier task), so the box says it tells.
   const ruleLine = door.locator("[data-inbox-rule]");
   await expect(ruleLine).toHaveAttribute("data-inbox-rule", "told");
   await expect(ruleLine).toContainText(`${INBOX_WORDS.told} ${INBOX_WORDS.offKeeps}`);
@@ -138,7 +138,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await expect.poll(() => seen.turns.length, { timeout: 30_000 }).toBe(1);
   expect(seen.turns[0]).toContain(`from ci: ${words}`);
   expect(seen.turns[0]).toContain(INBOX_FENCE);
-  // The wake the first mate's notices word for the inbox rule's one event,
+  // The wake the GM's notices word for the inbox rule's one event,
   // up to the rule's prompt, which carries the event fenced (above).
   const [told] = await page.evaluate(async () => (await window.heygm.automation.list()).rules);
   if (!told) throw new Error("turning the inbox on added no rule");
@@ -148,7 +148,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
         kind: "scheduled",
         prompt: "",
         catchUp: false,
-        captainRequested: told.captainRequested,
+        personRequested: told.personRequested,
         events: {
           integration: INTEGRATION_KIND_NAMES.inbox,
           label: INBOX_EVENT.label,
@@ -179,7 +179,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   expect(seen.turns).toHaveLength(1);
 
   // The old name still answers, with its notice, and the box says when and from where it last ran
-  // (INF-3898, the captain's answers: the old name lives until they retire it, with one line in the box).
+  // (the person's answers: the old name lives until they retire it, with one line in the box).
   const scriptDir = scratchDir("heygm-inbox-script-");
   const oldLine = line.replace(/heygm-axi'$/, `${INBOX_COMMAND}'`);
   const old = await sh(`cd '${scriptDir}' && ${oldLine} receipts`, process.env.PATH ?? "");
@@ -188,7 +188,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   const oldNameLine = door.locator("[data-inbox-old-name]");
   await expect(oldNameLine).toContainText(INBOX_COMMAND);
   await expect(oldNameLine).toContainText(scriptDir);
-  // A run that worked raises the warning card once for its folder (INF-3904, the captain's direction A:
+  // A run that worked raises the warning card once for its folder (the person's direction A:
   // warn the people the removal would disrupt one version before it); the same folder again raises none.
   const warnings = async () =>
     ((await page.evaluate(() => window.heygm.cards.list())) as Card[]).filter(
@@ -252,7 +252,7 @@ test("a program's drop wakes the first mate through the inbox turned on by keys"
   await focusOn(confirm);
   await pressKey(confirm, "Enter");
   await expect(remove).toHaveCount(0);
-  // Off with nothing kept, it says nothing but what it does (INF-17677, candidate 19).
+  // Off with nothing kept, it says nothing but what it does (candidate 19).
   await openSettingsPlace(page, "integrations", { item: "inbox", keys: true });
   await expect(section).toHaveAttribute("data-inbox-section", "off");
   await expect(section.locator("[data-inbox-off]")).toHaveCount(0);

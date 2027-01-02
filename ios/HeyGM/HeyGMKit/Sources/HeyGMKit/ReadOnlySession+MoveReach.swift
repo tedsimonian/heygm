@@ -1,6 +1,6 @@
 import Foundation
 
-/// The phone's side of a move's reach check (docs/ios.md, "Moving the first mate").
+/// The phone's side of a move's reach check (docs/ios.md, "Moving the GM").
 extension ReadOnlySession {
     /// The pinned dial a move's reach check and Try it share: direct, and through this app's Tailscale too for a
     /// tailnet address while it is on, as the phone itself would reach that computer.

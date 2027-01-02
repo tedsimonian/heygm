@@ -1,12 +1,12 @@
 import { Errors, type XSchema } from "typebox/schema";
 
 /**
- * A task's typed result (INF-799 piece 1, docs/task-record.md "A typed
- * result"). The first mate declares the shape a task's report must carry
+ * A task's typed result (docs/task-record.md "A typed
+ * result"). The GM declares the shape a task's report must carry
  * (`result_schema` on the work shape), and the host checks each report's
  * `result` against it. A typed fact is the host's to hold, so a mismatch is
  * refused, never parsed out of prose: the refusal names the first failing
- * field, and the crewmate reports again.
+ * field, and the helper reports again.
  *
  * The check is JSON Schema, read by the validator the app already ships
  * (typebox's `Schema`); nothing here reads a schema's meaning or names a

@@ -39,7 +39,7 @@ describe("the Google row's client state", () => {
     expect(googleClientState({ kept: true, retiring: true }, "ok")).toBeUndefined();
   });
 
-  // The captain's answer 2a on INF-6447: a sign-in without Drive keeps Gmail and Calendar, and
+  // The person's answer 2a on an earlier task: a sign-in without Drive keeps Gmail and Calendar, and
   // the row says so quietly with Sign in again.
   it("says quietly that a sign-in left Drive out, below every warning", () => {
     expect(googleClientState({ kept: true, withoutDrive: true }, "ok")).toEqual({
@@ -53,7 +53,7 @@ describe("the Google row's client state", () => {
     expect(googleClientState({ kept: true, withoutDrive: true }, "needs_reauth")).toBeUndefined();
   });
 
-  // INF-7536's ask: "what does this mean? it's unclear what i need to do". The row names what to
+  // An earlier task's ask: "what does this mean? it's unclear what i need to do". The row names what to
   // turn on, what still works, and the presses on Google's page, and never sends the person to a menu.
   it("names what to turn on, what still works and what to press, with no menu", () => {
     const link = "https://console.cloud.google.com/flows/enableapi";

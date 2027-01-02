@@ -15,14 +15,14 @@ import java.util.regex.Pattern
 
 /**
  * The `cards-revise` part (scripts/android-test-plan.ts), what the iPhone's `testRevisionKeepsTheThreadShowing`
- * checks for INF-2565, the captain: "when the card content gets updated, it will automatically flip to the card side,
+ * checks for an earlier task, the person: "when the card content gets updated, it will automatically flip to the card side,
  * which is disruptive when the user is reading the chat thread. i don't think we should auto flip. at most we should
- * show an indicator near the "< card" button to show there's an update". Then the captain's ask that a card showing its
+ * show an indicator near the "< card" button to show there's an update". Then the person's ask that a card showing its
  * thread still offers its minus: the back's head carries the face's minus, with its words, and a press of it there puts
  * the card aside.
  *
- * Data: a first mate card with two choices and a two-message thread, then the first mate's revision of its body,
- * which carries its answer to the captain's question. Completion: the revision's thread line and its answer reach the
+ * Data: a GM card with two choices and a two-message thread, then the GM's revision of its body,
+ * which carries its answer to the person's question. Completion: the revision's thread line and its answer reach the
  * back while it shows, Card carries the update's mark and turns to a face that draws the revised body, and the back's
  * minus minimizes the card on the computer.
  */
@@ -34,7 +34,7 @@ class CardsReviseJourney : Journey() {
         cardTitle("Your phone is reading your Mac")
         val fixture = home("flip-card")
         val title = fixture.getString("title")
-        val mate = fixture.getString("mate")
+        val gm = fixture.getString("gm")
         cardTitle(title)
         seeText(BODY)
         val card = shownCard()?.resourceName ?: throw AssertionError("The card has no page of its own\n${dump()}")
@@ -42,7 +42,7 @@ class CardsReviseJourney : Journey() {
         // The thread is on the card's back: the latest line at the face's foot turns the card over.
         reveal(By.res("thread-cue"), "the thread's latest line on the card's face").tapWhenStill()
         requireVisible(By.res("card-back"), "the card's back")
-        requireVisible(By.text(mate).hasAncestor(By.res("card-back")), "the first mate's handoff in the thread")
+        requireVisible(By.text(gm).hasAncestor(By.res("card-back")), "the GM's handoff in the thread")
         headDown()
         assertEquals("The back counts the thread\n${dump()}", "THREAD · 2", requireVisible(By.res("thread-count")).text)
         picture("1-thread-open-before-revision")

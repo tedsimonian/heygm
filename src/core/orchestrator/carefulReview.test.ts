@@ -1,23 +1,15 @@
 /**
- * Careful work committed with no review open (INF-7116 fix 3): INF-6937's
+ * Careful work committed with no review open: An earlier task's
  * builder reported its Careful fix "committed and ready for the Careful code
  * review" while a notice it had already heard sat on its lane, so the sort
  * filed the report routine and nobody started the review for 31 hours. The
- * host starts no Careful review by itself, so the report wakes the first
- * mate and the crew status names the wait.
- * Each case drives a real CrewSupervisor through the crew harness with a
+ * host starts no Careful review by itself, so the report wakes the
+ * GM and the studio status names the wait.
+ * Each case drives a real StudioSupervisor through the studio harness with a
  * stand-in for what git answers of the task branch, and reads what it sorts,
  * wakes and answers.
  */
 import { describe, expect, it, vi } from "vitest";
-import {
-  endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  setup,
-  tick,
-} from "../../../tests/helpers/crewHarness";
 import {
   codeClearedAt,
   environmentWriteApproved,
@@ -25,18 +17,26 @@ import {
   noSurfaceProof,
 } from "../../../tests/helpers/liveValidation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import {
+  endTurn,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  setup,
+  tick,
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
 import { IDLE_WAKE_MS } from "./idleLadder";
 import { carefulUnreviewedText } from "./reportWakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const REPORT =
   "Intent: the meter test passes. What changed: the test awaits the flush. Verified: pnpm test. Risk: low. Not done: nothing. The fix is committed and ready for the Careful code review.";
 const HEAD = "9c2e4b1a7d3f5e6c8b0a1d2e3f4a5b6c7d8e9f01";
-// What a start refused for a spent allowance says (INF-10760's own refusal, its computer unnamed).
+// What a start refused for a spent allowance says (an earlier task's own refusal, its computer unnamed).
 const SPENT =
   "This Mac's Claude allowance for hard tasks is spent; it resets 1pm. Signed in there with room: GPT-5.6 Luna, GPT-5.6 Sol.";
 const HOUR = 60 * 60 * 1000;
@@ -44,30 +44,30 @@ const HOUR = 60 * 60 * 1000;
 const NEWER = "5d1f0e2c3b4a69788796a5b4c3d2e1f0a9b8c7d6";
 const NEWEST = "a3e9c71b2f4d6085e7c1b9a3d5f20e4c8b6a1d97";
 const LATEST = "e7b2d94f1a6c3085d2e9b7a4c1f60d38e5b2a917";
-// The report wake's words that ask the first mate to start the review now.
+// The report wake's words that ask the GM to start the review now.
 const START_NOW = "start its review with review_of at that version";
 const HELD =
   "Start no review now: the builder's next report without a check-back wakes you to start it.";
-// The builder's crew status line while its Careful review is owed at `head`.
+// The builder's studio status line while its Careful review is owed at `head`.
 const waitingStatus = (head: string) =>
   `waiting for its Careful review: committed at ${head.slice(0, 7)}, no review open and no pass covering it`;
-// The same line while its newest report says its work still runs (INF-11989).
+// The same line while its newest report says its work still runs.
 const heldStatus = (head: string) =>
   `not ready for its Careful review yet: committed at ${head.slice(0, 7)}, no review open and no pass covering it, but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it`;
 
-/** A plain report call, one naming a check-back (with needs_firstmate), or a turn's closing words. */
+/** A plain report call, one naming a check-back (with needs_gm), or a turn's closing words. */
 type Report = "call" | "checkBack" | "checkBackAsk" | "closing";
 
 describe("Careful work committed with no review open", () => {
   async function builder() {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     // A background job of the builder's, as the job registry reports it.
     const job = { running: false };
-    const h = setup(crewmate, { hasRunningJobs: () => job.running });
+    const h = setup(helper, { hasRunningJobs: () => job.running });
     seedProject(h.db, {
       id: "meterlab",
       name: "Meterlab",
-      path: scratchDir("inf-careful-review-"),
+      path: scratchDir("gm-careful-review-"),
       origin: "https://github.com/octo/meterlab.git",
       delivery: "queue-pr",
     });
@@ -88,21 +88,21 @@ describe("Careful work committed with no review open", () => {
       const onReport = h.specs.at(-1)?.onReport;
       if (!onReport) throw new Error("Missing production report callback");
       await onReport(REPORT, "Committed, ready for its Careful review", {});
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
     };
-    const review = () => h.supervisor.facts.crewStatus(taskId)[0]?.review;
+    const review = () => h.supervisor.facts.studioStatus(taskId)[0]?.review;
     // The first report ends the turn the commission started; each later one needs its own.
     let inTurn = true;
     /**
      * One turn of the builder's, ending in a report of the given kind; it
-     * returns the crew status read after its report call counted, before
+     * returns the studio status read after its report call counted, before
      * its turn ended.
      */
     const reports = async (kind: Report, text: string) => {
       if (!inTurn) {
-        const turns = crewmate.promptCalls.length;
-        await h.supervisor.steer.steerCrewmate(taskId, "Say where the fix stands.");
-        await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(turns + 1));
+        const turns = helper.promptCalls.length;
+        await h.supervisor.steer.steerHelper(taskId, "Say where the fix stands.");
+        await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(turns + 1));
       }
       inTurn = false;
       const onReport = h.specs.at(-1)?.onReport;
@@ -111,18 +111,18 @@ describe("Careful work committed with no review open", () => {
       if (kind === "checkBack" || kind === "checkBackAsk")
         await onReport(text, undefined, {
           checkBack: { minutes: 20, waitingFor: "the meter suite" },
-          ...(kind === "checkBackAsk" ? { needsFirstmate: text } : {}),
+          ...(kind === "checkBackAsk" ? { needsGm: text } : {}),
         });
       const midTurn = review();
       // Closing words are the turn's own text, with no report call.
       job.running = kind === "closing";
-      await endTurn(crewmate, taskId, text);
+      await endTurn(helper, taskId, text);
       job.running = false;
       return midTurn;
     };
     const lastSort = () => h.sorts.filter((sort) => sort.taskId === taskId).at(-1);
     const wake = () => h.ops.filter((line) => line.includes(`reported on task ${taskId}`)).at(-1);
-    // A review the first mate started whose start was refused, as the host's start leaves it.
+    // A review the GM started whose start was refused, as the host's start leaves it.
     const refusedReview = () => {
       seedTask(h.tasks, {
         id: "review-of-meter",
@@ -137,11 +137,11 @@ describe("Careful work committed with no review open", () => {
     return { h, taskId, commit, report, reports, lastSort, wake, review, refusedReview };
   }
 
-  it("wakes the first mate with the committed version and names the wait in crew status", async () => {
+  it("wakes the GM with the committed version and names the wait in studio status", async () => {
     const b = await builder();
     const head = b.commit();
     await b.report();
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "person" });
     expect(b.wake()).toContain(carefulUnreviewedText({ head }));
     expect(b.review()).toBe(waitingStatus(head));
   });
@@ -170,15 +170,15 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).not.toContain("waiting for its Careful review");
   });
 
-  // INF-11397 part 2: INF-10752's review INF-10760 could not start for a
+  // A review an earlier task could not start for a
   // spent allowance and counted as open, so nothing woke anyone for 32 hours.
-  it("wakes the first mate naming a review whose start was refused, its reason and its wait", async () => {
+  it("wakes the GM naming a review whose start was refused, its reason and its wait", async () => {
     const b = await builder();
     b.commit();
     const key = b.refusedReview();
     vi.advanceTimersByTime(32 * HOUR);
     await b.report();
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "person" });
     const wake = b.wake() ?? "";
     expect(wake).toContain(`its review ${key} could not start (${SPENT})`);
     expect(wake).toContain("has waited 1d 8h since its start was first refused");
@@ -187,7 +187,7 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).toContain(`its review ${key} could not start (${SPENT})`);
   });
 
-  it("wakes the first mate once its builder idles after its review's start was refused", async () => {
+  it("wakes the GM once its builder idles after its review's start was refused", async () => {
     const b = await builder();
     b.commit();
     await b.report();
@@ -255,17 +255,17 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).toBeUndefined();
   });
 
-  it("says nothing of it once the captain lowers the task to Default care", async () => {
+  it("says nothing of it once the person lowers the task to Default care", async () => {
     const b = await builder();
     b.commit();
     await b.report();
-    b.h.tasks.updateFields(b.taskId, { policies: { rigor: "standard" } }, "captain");
+    b.h.tasks.updateFields(b.taskId, { policies: { rigor: "standard" } }, "person");
     expect(b.review()).toBeUndefined();
   });
 
-  // INF-15068: INF-13705's release branch held no commits of its own, the pass
+  // An earlier task's release branch held no commits of its own, the pass
   // carried from an earlier version covered it, and the internal upload asked
-  // there waited for a review that nothing asked the first mate to start.
+  // there waited for a review that nothing asked the GM to start.
   const effectStatus = (head: string) =>
     `waiting for its Careful review: exact effect play-internal-020 waiting at ${head.slice(0, 7)}, which only a review at that version clears, and no review open`;
   it.each([
@@ -284,7 +284,7 @@ describe("Careful work committed with no review open", () => {
       liveValidation: internalUploadAsked(HEAD, Date.now()),
     });
     await b.report();
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "person" });
     expect(b.wake()).toContain(
       `whose exact effect play-internal-020 waits at ${HEAD.slice(0, 7)} for a review at that version to clear it`,
     );
@@ -313,10 +313,10 @@ describe("Careful work committed with no review open", () => {
     expect(b.review()).toBeUndefined();
   });
 
-  // INF-16179: an approved write's yes carries to later versions, and it starts at one only once a
+  // An approved write's yes carries to later versions, and it starts at one only once a
   // review of that version clears the code. The pass carried to the new commit records no review
   // there, and the review that cleared the write read only the version before it.
-  it("wakes the first mate for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
+  it("wakes the GM for a write approved at an earlier version once a commit the pass carried to holds it", async () => {
     const b = await builder();
     b.commit();
     seedDelivery(b.h.tasks, b.taskId, {
@@ -328,7 +328,7 @@ describe("Careful work committed with no review open", () => {
       liveValidation: environmentWriteApproved(NEWER, Date.now() - 2 * HOUR),
     });
     await b.report();
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "person" });
     expect(b.wake()).toContain(
       `whose exact effect effect-env-create-1 waits at ${HEAD.slice(0, 7)} for a review at that version to clear it`,
     );
@@ -338,7 +338,7 @@ describe("Careful work committed with no review open", () => {
     );
   });
 
-  // INF-16179, the review's finding carried-write-review-loop: a review recorded at the version an
+  // The review's finding carried-write-review-loop: a review recorded at the version an
   // approved write waits at has read it there, even when it left the write out, so later reports
   // owe no new review until the builder asks again, as an effect asked at that version owes none.
   it("says nothing of a write approved at an earlier version once a review at the version it waits at is recorded", async () => {
@@ -360,19 +360,19 @@ describe("Careful work committed with no review open", () => {
     }
   });
 
-  // INF-11936: a builder that committed early and reported "tests still
-  // running, check back in 20 minutes" woke the first mate to start the
+  // A builder that committed early and reported "tests still
+  // running, check back in 20 minutes" woke the GM to start the
   // review of a version it was not done with. Rule: with no review open,
-  // a report wakes the first mate to start the review of the builder's
+  // a report wakes the GM to start the review of the builder's
   // newest committed version exactly when it is a report call naming no
   // check-back, never on one naming a check-back, with or without
-  // needs_firstmate, or on a turn's closing words while a job runs; a
+  // needs_gm, or on a turn's closing words while a job runs; a
   // check-back report that still wakes it says to start no review now.
-  // INF-11989: the builder's crew status asks for that review on the same
+  // The builder's studio status asks for that review on the same
   // reports, from the moment each report call counts, and otherwise says to
   // start none yet, until the next report.
   // Bounded: every order of up to four steps over a new commit, a
-  // check-back report, one that also asks the first mate to act, closing
+  // check-back report, one that also asks the GM to act, closing
   // words while a job runs and a plain report, so a new commit can fall
   // between a held report and the next plain one.
   type Step = "commit" | Report;
@@ -384,7 +384,7 @@ describe("Careful work committed with no review open", () => {
   const runs = [1, 2, 3, 4].flatMap((length) => orders(length));
   const heads = [HEAD, NEWER, NEWEST, LATEST];
 
-  it(`wakes the first mate to start the review only on a report without a check-back, as its crew status says (${runs.length} orders)`, async () => {
+  it(`wakes the GM to start the review only on a report without a check-back, as its studio status says (${runs.length} orders)`, async () => {
     for (const sequence of runs) {
       const b = await builder();
       let head: string | undefined;
@@ -421,7 +421,7 @@ describe("Careful work committed with no review open", () => {
           expect(careful, label).toEqual([]);
           for (const line of woke) expect(line, label).not.toContain(START_NOW);
         }
-        // Its ask still wakes the first mate, at the turn's end with the held words.
+        // Its ask still wakes the GM, at the turn's end with the held words.
         if (step === "checkBackAsk") {
           expect(woke.length, label).toBeGreaterThan(0);
           if (head) {
@@ -433,9 +433,9 @@ describe("Careful work committed with no review open", () => {
     }
   }, 240_000);
 
-  // A report another row still wakes on, such as needs_firstmate beside its
-  // check-back, must not ask the first mate to start the review either.
-  it("tells the first mate a check-back report that asks it to act is not ready for its review", async () => {
+  // A report another row still wakes on, such as needs_gm beside its
+  // check-back, must not ask the GM to start the review either.
+  it("tells the GM a check-back report that asks it to act is not ready for its review", async () => {
     const b = await builder();
     b.commit();
     await b.reports("call", REPORT);
@@ -454,12 +454,12 @@ describe("Careful work committed with no review open", () => {
       expect(line).not.toContain(START_NOW);
     }
     await b.reports("call", REPORT);
-    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "person" });
     expect(b.wake()).toContain(`committed at ${newer.slice(0, 7)}`);
     expect(b.wake()).toContain(START_NOW);
   });
 
-  // INF-11983's F2: row 0d wakes on a check-back report too and asks for the
+  // An earlier task's F2: row 0d wakes on a check-back report too and asks for the
   // review that reads unread proof, so the same wake must not also say to
   // start no review.
   it("keeps asking for the review that reads unread proof on a check-back report", async () => {
@@ -471,16 +471,16 @@ describe("Careful work committed with no review open", () => {
     });
     const text = "Recorded the live validation run; the meter suite still runs.";
     await b.reports("checkBack", text);
-    expect(b.lastSort()).toMatchObject({ rule: "proof-unread", verdict: "captain" });
+    expect(b.lastSort()).toMatchObject({ rule: "proof-unread", verdict: "person" });
     expect(b.wake()).toContain("waits for an independent reader");
     expect(b.wake()).toContain(START_NOW);
     expect(b.wake()).not.toContain(HELD);
     expect(b.review()).toBe(waitingStatus(HEAD));
   });
 
-  // INF-11989: the refused review is named on the held line too, to start
-  // once the builder's next report without a check-back wakes the first mate.
-  it("names a review whose start was refused on the crew status while a check-back runs", async () => {
+  // The refused review is named on the held line too, to start
+  // once the builder's next report without a check-back wakes the GM.
+  it("names a review whose start was refused on the studio status while a check-back runs", async () => {
     const b = await builder();
     b.commit();
     const key = b.refusedReview();

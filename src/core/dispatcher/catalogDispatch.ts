@@ -63,37 +63,33 @@ export type CoreHandlers = {
 };
 
 /**
- * Where the captain's words for a direction change were heard is who asked,
+ * Where the person's words for a direction change were heard is who asked,
  * never what the request says (docs/knowledge.md, "Heard from the
- * captain"): the captain's own window, or the words the first mate cited,
- * which `heardDirection` checked before the actor carried them. The first
- * mate's own Start now also wakes it when it fails (docs/forge.md, "Batch
- * controls"); the captain's shows on the panel alone.
+ * person"): the person's own window, or the words the GM cited,
+ * which `heardDirection` checked before the actor carried them. The
+ * GM's own Start now also wakes it when it fails (docs/forge.md, "Batch
+ * controls"); the person's shows on the panel alone.
  */
 export function heardFromActor<A extends readonly unknown[]>(
   channel: string,
   args: A,
   actor: ActionActor,
 ): A {
-  if (channel === "inf:repos:batch-control" && actor.kind === "firstmate")
+  if (channel === "gm:repos:batch-control" && actor.kind === "gm")
     return [...args, true] as unknown as A;
-  if (channel !== "inf:knowledge:direction:set") return args;
+  if (channel !== "gm:knowledge:direction:set") return args;
   const { heard: _claimed, ...change } = args[0] as KnowledgeDirectionChange;
   const heard: KnowledgeDirectionHeard | undefined =
-    actor.kind === "captain" ? { from: "window" } : actor.heard;
+    actor.kind === "person" ? { from: "window" } : actor.heard;
   return [heard ? { ...change, heard } : change, ...args.slice(1)] as unknown as A;
 }
 
 /**
- * Lines whose trail only the first mate writes: the captain's own card
+ * Lines whose trail only the GM writes: the person's own card
  * moves and view switches leave no line. The direct card moves also avoid
  * the Settings queue and the reads of the stack before and after.
  */
-const FIRST_MATE_TRAILS: ReadonlySet<ActionName> = new Set([
-  "show-card",
-  "card-aside",
-  "card-view",
-]);
+const GM_TRAILS: ReadonlySet<ActionName> = new Set(["show-card", "card-aside", "card-view"]);
 const CARD_VIEW_FOLLOWS = contractChange("card-view-follows");
 
 /** The catalog lines a request runs for this actor, which `createCoreDispatcher` orders. */
@@ -101,11 +97,11 @@ export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): Ac
   return ACTION_NAMES.filter(
     (name) =>
       (ACTIONS[name].change === channel ||
-        // Login writes directly. Forwarders such as crew grouping must enter the queue
+        // Login writes directly. Forwarders such as studio grouping must enter the queue
         // only through their inner setter, or that setter waits behind its own caller.
         ((ACTIONS[name].alwaysTrail || name === "start-at-login") &&
           ACTIONS[name].channels?.includes(channel))) &&
-      (actor.kind === "firstmate" || !FIRST_MATE_TRAILS.has(name)),
+      (actor.kind === "gm" || !GM_TRAILS.has(name)),
   );
 }
 
@@ -129,15 +125,15 @@ export function createCatalogDispatch({
   trail: ReturnType<typeof createActionTrail>["trail"];
   /** What the Scheduler said of this change, set by the automation handlers. */
   automation: { said: string | undefined };
-  /** The windows the first mate asks their own Settings (`../viewWindows.ts`). */
+  /** The windows the GM asks their own Settings (`../viewWindows.ts`). */
   viewWindows: ViewWindows;
 }) {
   const dispatch = async <C extends Exclude<CoreInvokeChannel, WorkInvokeChannel>>(
     channel: C,
     rawArgs: unknown,
-    actor: ActionActor = { kind: "captain" },
+    actor: ActionActor = { kind: "person" },
   ): Promise<InvokeResponse<C>> => {
-    if (actor.kind === "firstmate" && invokeContract[channel].effect === "change") {
+    if (actor.kind === "gm" && invokeContract[channel].effect === "change") {
       const line = actor.action && ACTIONS[actor.action];
       if (!line || line.change !== channel)
         throw new Error("The GM cannot run an operation outside its action catalog.");
@@ -151,27 +147,26 @@ export function createCatalogDispatch({
       if (actor.window && !isWindowChannel(channel))
         throw new Error(`${actor.action} changes the GM's computer, never a window's own.`);
     }
-    if (actor.kind === "captain" && actor.window && invokeContract[channel].effect === "change") {
+    if (actor.kind === "person" && actor.window && invokeContract[channel].effect === "change") {
       if (
         !isWindowChannel(channel) ||
         ACTIONS[actor.window.action as ActionName]?.change !== channel
       )
         throw new Error(`${actor.window.action} changes the GM's computer, never a window's own.`);
     }
-    // A window's own request, the first mate asked of that computer's window
-    // (docs/view.md, "What the first mate asks of a window"), or a panel
+    // A window's own request, the GM asked of that computer's window
+    // (docs/view.md, "What the GM asks of a window"), or a panel
     // pressed in that window changed; every other is answered here.
-    const window =
-      actor.kind === "captain" || actor.kind === "firstmate" ? actor.window : undefined;
+    const window = actor.kind === "person" || actor.kind === "gm" ? actor.window : undefined;
     // The line a window's request is built for.
     const windowAction =
-      actor.kind === "firstmate"
+      actor.kind === "gm"
         ? actor.action
-        : actor.kind === "captain"
+        : actor.kind === "person"
           ? (actor.window?.action as ActionName | undefined)
           : undefined;
     // A window sets only the fields this request sets (`ActionLine.sets`),
-    // each with the value the first mate read (`changes`), and refuses when
+    // each with the value the GM read (`changes`), and refuses when
     // one moved there to another value since; it answers its own value from
     // just before, which the trail reads (`windowBefore`).
     let changes: { field: string; was?: unknown }[] | undefined;
@@ -187,7 +182,7 @@ export function createCatalogDispatch({
               windowAction === "card-view"
                 ? {
                     change: CARD_VIEW_FOLLOWS,
-                    // i18n-exempt: app_change refusal for the first mate, never shown
+                    // i18n-exempt: app_change refusal for the GM, never shown
                     unavailable: `HeyGM on ${window.name} must be connected and updated before its card view can be switched.`,
                   }
                 : undefined,
@@ -204,7 +199,7 @@ export function createCatalogDispatch({
                 () => {
                   // Judged on the rule as it stands, in the same step as the change.
                   if (asked === channel) {
-                    if (actor.kind === "captain") actor.stillStands?.();
+                    if (actor.kind === "person") actor.stillStands?.();
                     keepSeveralTimes(channel, callArgs, actor, (id) =>
                       services.scheduler.saved(id),
                     );
@@ -232,7 +227,7 @@ export function createCatalogDispatch({
         return read.get(current) as Promise<unknown>;
       };
     };
-    // A window's own value is the one the first mate, or the panel, built its request from.
+    // A window's own value is the one the GM, or the panel, built its request from.
     const ownCurrent = windowAction ? ACTIONS[windowAction].current : null;
     const readBefore = readOnce(
       window?.read !== undefined && ownCurrent ? [ownCurrent, window.read] : undefined,
@@ -258,23 +253,23 @@ export function createCatalogDispatch({
     };
     const whereThere = there ? services.deviceSignIns.placeOf(there)?.where : undefined;
     if (there) for (const name of names) before.set(name, stateThere(name));
-    if (actor.kind === "captain" && actor.projectBefore !== undefined) {
+    if (actor.kind === "person" && actor.projectBefore !== undefined) {
       const current = before.get(names[0] as ActionName);
       const previous = (current as RepoView[]).find((repo) => repo.id === args[0]);
       if (!isDeepStrictEqual(previous, actor.projectBefore))
         throw new Error("The project changed since this card was written. Ask for a new card.");
     }
-    if (actor.kind === "firstmate" && names.length) {
+    if (actor.kind === "gm" && names.length) {
       if (!actor.action) throw new Error("Name the catalog action.");
       const old = before.get(actor.action);
       const next = args[0];
       if (
-        channel === "inf:accounts:remove" &&
+        channel === "gm:accounts:remove" &&
         !there &&
-        args[0] === (services.firstmate.boundAccount() ?? services.settings.getFirstmateAccount())
+        args[0] === (services.gm.boundAccount() ?? services.settings.getGmAccount())
       )
         throw new Error("The GM cannot disconnect the account it is running on.");
-      // Several lines share one request, or a request holds the captain's
+      // Several lines share one request, or a request holds the person's
       // outbound consent: each line changes only its own fields. A window
       // applies only those fields over its own value, so its other fields,
       // edited there since the read, are never compared here.
@@ -282,11 +277,11 @@ export function createCatalogDispatch({
       if (
         fields &&
         !window &&
-        (channel === "inf:settings:decisions:set" ||
+        (channel === "gm:settings:decisions:set" ||
           ACTION_NAMES.filter((name) => ACTIONS[name].change === channel).length > 1)
       ) {
         const previous =
-          channel === "inf:settings:decisions:set" ? (old as { settings: unknown }).settings : old;
+          channel === "gm:settings:decisions:set" ? (old as { settings: unknown }).settings : old;
         const omit = (value: unknown) =>
           Object.fromEntries(
             Object.entries(value as Record<string, unknown>).filter(
@@ -294,21 +289,21 @@ export function createCatalogDispatch({
             ),
           );
         if (!isDeepStrictEqual(omit(previous), omit(next))) {
-          if (channel === "inf:settings:decisions:set")
+          if (channel === "gm:settings:decisions:set")
             throw new Error("Decision model changes cannot change outbound consent.");
           const group =
-            channel === "inf:presence:set"
+            channel === "gm:presence:set"
               ? "presence"
-              : channel === "inf:settings:routing:set"
+              : channel === "gm:settings:routing:set"
                 ? "routing"
-                : channel === "inf:settings:layout:set"
+                : channel === "gm:settings:layout:set"
                   ? "panel"
                   : "appearance";
           throw new Error(`Only the named ${group} action may change.`);
         }
       }
     }
-    if (channel === "inf:settings:layout:set") {
+    if (channel === "gm:settings:layout:set") {
       // A window's own layout is the one it read before.
       const oldLayout = (
         window ? before.get(names[0] as ActionName) : services.preferences.get().layout
@@ -329,7 +324,7 @@ export function createCatalogDispatch({
         for (const key of new Set([...Object.keys(was), ...Object.keys(now)]))
           if (!isDeepStrictEqual(was[key], now[key])) changed.add(key);
       }
-      // A set without an arrangement keeps the saved one (INF-2344).
+      // A set without an arrangement keeps the saved one.
       if (newLayout.arrangement) {
         // The slot is the app's own chrome, not a panel: it is hidden or
         // shown, never moved, so it has no place in the arrangement.
@@ -342,7 +337,7 @@ export function createCatalogDispatch({
         const sat = arrangePanels(oldLayout, knownPanels(services.personal.snapshot()));
         for (const id of movedPanels(sat, newLayout.arrangement)) changed.add(id);
       }
-      // The first mate moves one panel at a time, or puts every one back
+      // The GM moves one panel at a time, or puts every one back
       // where it asks to be, as Settings → Panels' Reset does.
       const reset =
         newLayout.arrangement !== undefined &&
@@ -352,7 +347,7 @@ export function createCatalogDispatch({
         ) &&
         isDeepStrictEqual(newLayout.hiddenPanels, oldLayout.hiddenPanels) &&
         isDeepStrictEqual(newLayout.collapsedPanels, oldLayout.collapsedPanels);
-      if (actor.kind === "firstmate" && !reset && changed.size > 1)
+      if (actor.kind === "gm" && !reset && changed.size > 1)
         throw new Error("Change one panel at a time.");
       const surfaces = listSurfaces(
         oldLayout,
@@ -384,7 +379,7 @@ export function createCatalogDispatch({
     if (names.length) automation.said = undefined;
     const result = (await call(channel, args)) as InvokeResponse<C>;
     // Every line's trail reads the window's own value from just before, so
-    // an edit made there since the first mate read it is no line of its own.
+    // an edit made there since the GM read it is no line of its own.
     if (windowBefore !== undefined) for (const name of names) before.set(name, windowBefore);
     const readAfter = readOnce();
     for (const name of names) {
@@ -428,7 +423,7 @@ export function createCatalogDispatch({
       } else if (name === "integration-add-mcp") {
         // An addition names its parsed input, not the whole list read back.
         // Each server is a separate act, never part of a settled settings run.
-        const [server] = args as InvokeRequest<"inf:integrations:add">;
+        const [server] = args as InvokeRequest<"gm:integrations:add">;
         trail(name, { name: server.name }, actor);
       } else if (name === "device-remove") {
         trail(name, { device: result }, actor);
@@ -445,7 +440,7 @@ export function createCatalogDispatch({
           const line = said("projectsFolderFollowed", { project: repo.name, count: came });
           trail(name, { repo, description: englishOf(line), said: line }, actor);
           changed.splice(changed.indexOf("path"), 1);
-          const [, asked] = args as InvokeRequest<"inf:repos:configure">;
+          const [, asked] = args as InvokeRequest<"gm:repos:configure">;
           const quiet = Object.keys(asked).every((key) => details.some((detail) => detail === key));
           if (changed.length === 0 && quiet) continue;
         }
@@ -472,7 +467,7 @@ export function createCatalogDispatch({
         trail(name, result as Record<string, unknown>, actor);
       } else if (name === "project-batch-answer") {
         // An answer names what was asked, which the held batches read back no longer show.
-        const [repoId, answer] = args as InvokeRequest<"inf:repos:batch-answer">;
+        const [repoId, answer] = args as InvokeRequest<"gm:repos:batch-answer">;
         trail(name, { repoId, answer }, actor);
       } else if (name === "project-runs-on") {
         const repo = result as RepoView;
@@ -490,12 +485,12 @@ export function createCatalogDispatch({
         const snapshot = services.personal.snapshot();
         const surfaces = listSurfaces(next, snapshot, appPanelGatesOf(services));
         const prior = listSurfaces(old, snapshot, appPanelGatesOf(services));
-        // The panel the first mate named, by its id or its title, as its
-        // request resolves it, or the one the captain's own write moved.
+        // The panel the GM named, by its id or its title, as its
+        // request resolves it, or the one the person's own write moved.
         const target =
-          actor.kind === "firstmate"
+          actor.kind === "gm"
             ? actor.target
-            : (args as InvokeRequest<"inf:settings:layout:set">)[1]?.moved;
+            : (args as InvokeRequest<"gm:settings:layout:set">)[1]?.moved;
         const named =
           target === undefined
             ? undefined
@@ -591,37 +586,37 @@ export function createCatalogDispatch({
         // The Scheduler's own words of the change, as its trail.
         if (automation.said) trail(name, { text: automation.said }, actor);
       } else if (name === "show-card") {
-        // The captain's own click on the Cards row is not news; Firstmate's
+        // The person's own click on the Cards row is not news; GM's
         // pointing is, as one feed line and never a card.
-        if (actor.kind === "firstmate") trail(name, { title: (result as PastCard).title }, actor);
+        if (actor.kind === "gm") trail(name, { title: (result as PastCard).title }, actor);
       } else if (name === "card-aside") {
-        // Only the first mate's move runs this line (`FIRST_MATE_TRAILS`); its
+        // Only the GM's move runs this line (`GM_TRAILS`); its
         // line names the card that went aside, a row's automation card.
         const { cards } = services.supervisor;
         const place = cards.place(args[0] as string);
         const moved = place?.place === "inside" ? place.holder : (args[0] as string);
         trail(name, { title: cards.get(moved)?.title ?? moved }, actor);
       } else if (name === "show-task") {
-        // As show-card: the first mate's pointing is one feed line.
-        if (actor.kind === "firstmate") {
-          const shown = result as InvokeResponse<"inf:tasks:show">;
+        // As show-card: the GM's pointing is one feed line.
+        if (actor.kind === "gm") {
+          const shown = result as InvokeResponse<"gm:tasks:show">;
           trail(name, { key: shown.key, title: shown.title }, actor);
         }
       } else if (name === "show-settings") {
-        if (actor.kind === "firstmate")
+        if (actor.kind === "gm")
           trail(name, { section: (args[0] as { section: string }).section }, actor);
       } else if (name === "show-whats-new") {
-        // As show-card: the captain's own door is not news; Firstmate's is.
-        if (actor.kind === "firstmate")
+        // As show-card: the person's own door is not news; GM's is.
+        if (actor.kind === "gm")
           trail(name, { version: (result as { version: string }).version }, actor);
-      } else if (name === "crew-slots") {
+      } else if (name === "studio-slots") {
         trail(name, { key: args[0], slot: args[1], on: args[2] }, actor, {
           target: `${args[0]} ${args[1]}`,
           from: !args[2],
           to: args[2],
         });
-      } else if (name === "crew-speed") {
-        const old = before.get(name) as InvokeResponse<"inf:models:slots">;
+      } else if (name === "studio-speed") {
+        const old = before.get(name) as InvokeResponse<"gm:models:slots">;
         const prior = [...old.models, ...old.byName].find(
           (model) => `${model.provider}/${model.id}` === args[0],
         );
@@ -638,7 +633,7 @@ export function createCatalogDispatch({
       } else if (name === "private-site-allow") {
         trail(name, { site: addedPrivateSite(before.get(name), after) }, actor);
       } else if (name === "direction") {
-        const { op, direction, wasHeard } = result as InvokeResponse<"inf:knowledge:direction:set">;
+        const { op, direction, wasHeard } = result as InvokeResponse<"gm:knowledge:direction:set">;
         trail(
           name,
           {
@@ -650,12 +645,12 @@ export function createCatalogDispatch({
           actor,
         );
         services.corrections?.cases.saved(direction.id);
-      } else if (name === "crew-reasoning") {
+      } else if (name === "studio-reasoning") {
         trail(name, { key: args[0], slot: args[1], level: args[2] }, actor);
-      } else if (name === "crew-slots-reset") {
+      } else if (name === "studio-slots-reset") {
         trail(name, { provider: args[0] }, actor);
-      } else if (name === "firstmate-account") {
-        // The line names the account by the captain's own label, never its id.
+      } else if (name === "gm-account") {
+        // The line names the account by the person's own label, never its id.
         const accountId = value.accountId as string | null;
         trail(
           name,
@@ -678,7 +673,7 @@ export function createCatalogDispatch({
         const current = after as RunbookView[];
         const book = current.find((book) => book.id === args[0]);
         const was = previous.find((book) => book.id === args[0]);
-        // A project's runbook turned on for the first time stays off until the captain's Add it on its card.
+        // A project's runbook turned on for the first time stays off until the person's Add it on its card.
         const asked = args[1] === true && !book?.enabled && book?.project?.asking === true;
         if (book && was && !asked)
           trail(

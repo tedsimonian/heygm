@@ -5,7 +5,6 @@ import {
   FRAME_WATCHDOG_STOP_INTERVALS,
 } from "../../src/renderer/src/plugins/frames/frameController";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { frameIn, panelBody, panelElement } from "./frames";
 import { knowledgePanel, knowledgeSummary } from "./knowledgeBrowser";
 import { seedKnowledge } from "./knowledgeSeed";
@@ -14,10 +13,11 @@ import { promptInput } from "./prompt";
 import { dockSummary, dockSummaryLine } from "./rails";
 import { readKnowledgeData } from "./savedData";
 import { KNOWLEDGE_RETIRE_PROMPT_MARKER, knowledgeRetire } from "./scenarios/knowledgeRetire";
+import { waitForGmIdle } from "./studio";
 
 /**
- * A collapsed panel keeps refreshing after its page misses pings
- * (FI3-1293). The frame watchdog used to treat four missed pings as a
+ * A collapsed panel keeps refreshing after its page misses pings.
+ * The frame watchdog used to treat four missed pings as a
  * wedge, drop the page's reads, and leave the header on the last counts.
  * This journey pauses a collapsed page for longer than that, then records
  * knowledge: the header must say the new totals, with no Retry.
@@ -123,7 +123,7 @@ test("a collapsed panel paused past the watchdog still shows new knowledge, and 
     const activityWords = dockSummaryLine(page, "activity").locator("[data-panel-summary-words]");
     await expect(activityWords).toBeVisible();
     const activityBefore = await activityWords.innerText();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
 
     // A collapsed panel's page is let go once the window rests for
     // `PANEL_LET_GO_MS`; this touch starts that rest over and brings back a
@@ -138,7 +138,7 @@ test("a collapsed panel paused past the watchdog still shows new knowledge, and 
     await expect(page.locator("[data-frame-mount-unresponsive]")).toHaveCount(0);
     await expect(frameIn(knowledge)).toHaveCount(1);
     await expect(frameIn(activity)).toHaveCount(1);
-    // A page's first stop mounts a fresh one with no notice (INF-936), so only
+    // A page's first stop mounts a fresh one with no notice, so only
     // the page's own address tells that the watchdog left it alone.
     await expect(frameIn(knowledge)).toHaveAttribute("src", knowledgeSrc ?? "");
     await expect(frameIn(activity)).toHaveAttribute("src", activitySrc ?? "");
@@ -154,7 +154,7 @@ test("a collapsed panel paused past the watchdog still shows new knowledge, and 
     await expect
       .poll(() => lifecycles(userDataDir, targets), { timeout: 60_000 })
       .toEqual(targets.map(() => "retired"));
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
 
     await expect(summary).toContainText(
       conceptsLine(seeded.concepts.filter((id) => !targets.includes(id)).length),
@@ -167,7 +167,7 @@ test("a collapsed panel paused past the watchdog still shows new knowledge, and 
   }
 });
 
-// INF-935: every message between the window and a panel's page passes
+// Every message between the window and a panel's page passes
 // through the main process, so a main-process pause of four seconds or more
 // stopped an idle, showing panel ("This panel stopped responding.").
 test("an open panel keeps its page through a pause of the app's main process", async () => {
@@ -222,14 +222,14 @@ test("a panel the watchdog stops mounts again on its own once per start, and a s
     const first = await frameIn(knowledge).getAttribute("src");
     expect(first).toBeTruthy();
 
-    // The first stop mounts a fresh page on its own, with no Retry (INF-936).
+    // The first stop mounts a fresh page on its own, with no Retry.
     await pauseProcess(await pagePid(app, page, "knowledge"));
     await expect(frameIn(knowledge)).not.toHaveAttribute("src", first ?? "", { timeout: 30_000 });
     await expect(panelBody(page, "knowledge").locator("body")).toBeVisible({ timeout: 30_000 });
     await expect(knowledge.locator("[data-frame-mount-unresponsive]")).toHaveCount(0);
 
     // A fresh page that has answered as many pings in a row as a stop misses
-    // is a new start: its own stop mounts a fresh page on its own too (INF-3798).
+    // is a new start: its own stop mounts a fresh page on its own too.
     const second = await frameIn(knowledge).getAttribute("src");
     await expect(frameIn(knowledge)).toHaveAttribute("data-frame-steady", "", { timeout: 30_000 });
     await pauseProcess(await pagePid(app, page, "knowledge"));
@@ -238,7 +238,7 @@ test("a panel the watchdog stops mounts again on its own once per start, and a s
     await expect(knowledge.locator("[data-frame-mount-unresponsive]")).toHaveCount(0);
 
     // A stop of a fresh page that has not answered that long yet is left to
-    // the captain's Retry.
+    // the person's Retry.
     await expect(frameIn(knowledge)).not.toHaveAttribute("data-frame-steady", "");
     await pauseProcess(await pagePid(app, page, "knowledge"));
     await expect(knowledge.locator("[data-frame-mount-unresponsive]")).toBeVisible({

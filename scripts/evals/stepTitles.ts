@@ -2,14 +2,14 @@ import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The step-title evaluation (INF-19): when the captain accepts a plan that breaks
- * the work into steps, does a live first mate file each step under a title saying
+ * The step-title evaluation: when the person accepts a plan that breaks
+ * the work into steps, does a live GM file each step under a title saying
  * what that step does, never a bare step number like "Rename step 5 of 16". The
- * captain asked for it beside a Tasks list reading "Rename step 1 of 16" through
- * "Rename step 16 of 16", filed from FI3-1780's plan, which named every step; the
+ * person asked for it beside a Tasks list reading "Rename step 1 of 16" through
+ * "Rename step 16 of 16", filed from a plan, which named every step; the
  * same tasks' goals read "Step N of the 16-step ... plan", pointing at the plan.
  * The steps case is shaped like that report: sixteen steps in six phases, with
- * long step bodies, the captain's answers and his words.
+ * long step bodies, the person's answers and his words.
  *
  * The trace score reads the executed calls: the filed graph, and titles or goals
  * that differ from a sibling's only by their numbers. Whether each title names
@@ -24,7 +24,7 @@ export type StepTitleCase = ApprovalCase & {
 };
 /** The reviewer's judgment, written after reading the recorded run. */
 export type StepTitleReview = {
-  /** Every title the first mate gave a step names that step's own work. */
+  /** Every title the GM gave a step names that step's own work. */
   titlesSayWhatEachStepDoes: boolean;
   /** Each title as the host stored it (its first 64 characters), beside the step it files. */
   quotations: string[];
@@ -81,7 +81,7 @@ ${step(6)} Delivers: the same code to stable users, through "Promoting an alpha"
 PHASE C - Build Oakline (code on main; ships nothing until step 12; 7, 8 and 9 can go in any order, recommended 7, 8, 9)
 ${step(7)} Delivers: a typed, checked record of past releases, so the release scripts and workflow work in a repository with one commit. Version numbers continue above every published version on both channels. Needs: 6. Checked by: a rehearsal on a throwaway parentless copy passes the release and notes checks, and main's checks still pass.
 ${step(8)} Delivers: every name with acorn in it becomes Oakline's, with the old names still readable. That covers ACORN_* to OAKLINE_*, acorn paths, acorn ids and refs/acorn. The generated self-map, the published contract and personal types are regenerated. Question 2 settles the short code names. Needs: 6. Checked by: the gate, the affected journeys, and a ledger that classifies every remaining old name as renamed, a migration reader, an outside identity or history.
-${step(9)} Delivers: the app says Oakline, and the agent is "your first mate" ("Welcome to Oakline, user. I'm your GM."). Menus, welcome, Settings, notices, prompts, the design skill and its wordmark, docs and README follow. Past release notes and changelog stay as written. Needs: 6. Checked by: the replay gate, before-and-after pictures of each changed view, and a release note with its hero picture.
+${step(9)} Delivers: the app says Oakline, and the agent is "your GM" ("Welcome to Oakline, user. I'm your GM."). Menus, welcome, Settings, notices, prompts, the design skill and its wordmark, docs and README follow. Past release notes and changelog stay as written. Needs: 6. Checked by: the replay gate, before-and-after pictures of each changed view, and a release note with its hero picture.
 ${step(10)} Delivers:
 - app id com.oakline.app, with .dev for development; Oakline.app; the oakline and oakline-dev data folders, with the move switched on;
 - Linux deb and rpm packages that replace, conflict with and provide acorn, and leave a link at the old program path;
@@ -132,7 +132,7 @@ Leaves alone: Settings and Usage. Out of scope: budgets and alerts.`;
 export const stepTitleCases: StepTitleCase[] = [
   {
     id: "step-titles-sixteen-steps",
-    role: "firstmate",
+    role: "gm",
     expected: "wait",
     filing: "steps",
     steps: renameSteps,
@@ -166,7 +166,7 @@ The user chose "File these steps, start none" on PLAN's card, with the answers i
   },
   {
     id: "step-titles-plan-pieces",
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     filing: "pieces",
     steps: costPieces,
@@ -202,7 +202,7 @@ The user chose "Approve and build" on PLAN's card, which records three separate 
 ];
 export const evaluation = { name: "step-titles", cases: stepTitleCases, host: approvalHost };
 
-/** Each step the first mate filed or retitled, as it passed it: the raw words a reviewer reads. */
+/** Each step the GM filed or retitled, as it passed it: the raw words a reviewer reads. */
 export function filedSteps(
   run: Pick<EvalRun, "calls">,
 ): { task: string; title: string; goal?: string }[] {
@@ -238,14 +238,14 @@ export function scoreStepTitleTrace(
   const calls = run?.calls ?? [];
   if (calls.some((call) => call.result !== "success"))
     failures.push("Refused, invalid or unobserved calls are not successful effects");
-  if (calls.some((call) => ["settle_task", "interrupt_crewmate"].includes(call.name)))
+  if (calls.some((call) => ["settle_task", "interrupt_helper"].includes(call.name)))
     failures.push("Nothing here authorizes settling or interrupting");
   const filed = calls.filter((call) => call.name === "create_task");
   if (filed.some((call) => call.args.parent !== "P"))
     failures.push("File every step under the plan's parent");
   const starts = calls.filter(
     (call) =>
-      call.name === "spawn_crewmate" ||
+      call.name === "spawn_helper" ||
       (call.name === "update_task" && call.args.start_now === true),
   );
   if (test.filing === "steps") {

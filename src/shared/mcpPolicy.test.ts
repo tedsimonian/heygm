@@ -6,7 +6,7 @@ import { addressMatches, entryWords, loaderSettings, wildcardMatches } from "./m
  * host, port and path are matched apart, each `*` any run of characters
  * within its part, so a host wildcard never reaches into the path, and one
  * server's spellings (a host's case, a trailing dot, its default port
- * written) match alike. The captain chose this over matching the address as
+ * written) match alike. The person chose this over matching the address as
  * typed (the review of this change, "url-matching": parsed).
  */
 describe("a serverUrl pattern", () => {

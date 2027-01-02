@@ -18,9 +18,9 @@ import {
 import { BATCH_OPEN_WORDS } from "../orchestrator/changePublication";
 import { git } from "../workspace/git";
 
-// Intent: INF-11899's approved part I, an app change: "When a builder rebuilds a task on a
+// Intent: An app change: "When a builder rebuilds a task on a
 // new branch, make that branch the task's change", with "the old tip stays a named reference
-// and is never deleted". INF-10458, the case it comes from, ran on a computer that runs work,
+// and is never deleted". The case it comes from, ran on a computer that runs work,
 // and its review found the move left the repository's own record of the task's branch - the
 // mark and the task's remote - on the old branch there, so the computer kept sending the old
 // branch home. Here both sides are real: the home, the computer, and git on each.
@@ -99,7 +99,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
         { text: "Declared." },
       ]);
       const before = api.requests.length;
-      await home.supervisor.steer.steerCrewmate("t-rb", `Declare the rebuild on ${branch}.`);
+      await home.supervisor.steer.steerHelper("t-rb", `Declare the rebuild on ${branch}.`);
       await expect.poll(() => api.requests.length - before).toBe(2);
       await expect.poll(() => home.tasks.get("t-rb")?.activity).toBe("idle");
       return said(api.requests[before + 1]);
@@ -129,7 +129,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     ];
     model(steps);
     const asked = api.requests.length;
-    await home.supervisor.steer.steerCrewmate("t-rb", "Declare the rebuild and open the change.");
+    await home.supervisor.steer.steerHelper("t-rb", "Declare the rebuild and open the change.");
     await expect.poll(() => api.requests.length - asked).toBe(steps.length);
     await expect.poll(() => home.tasks.get("t-rb")?.activity).toBe("idle");
 
@@ -147,14 +147,14 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     expect(await git(project.origin, ["rev-parse", `refs/heads/${REBUILT}`])).toBe(tip);
 
     // Closing the task removes its branch there, the rebuilt one; the old one stays, unmarked.
-    await home.supervisor.sessions.interruptCrewmate("t-rb", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-rb", "cancel");
     await expect.poll(() => home.tasks.get("t-rb")?.workspaceState).toBe("removed");
     await expect.poll(() => git(clone, ["branch", "--list", REBUILT])).toBe("");
     expect(await git(clone, ["rev-parse", `refs/heads/${old}`])).toBe(oldTip);
   });
 
   it("in a project that merges in batches, confirms its story on the rebuilt branch, brings it home and keeps it the task's when the task moves to this Mac", async () => {
-    // INF-10458's own setup: a GitHub project whose approved changes merge in batches,
+    // An earlier task's own setup: a GitHub project whose approved changes merge in batches,
     // its task on a computer that runs work. Git reaches the GitHub address at the test's
     // own bare repository, through git's environment config, on both sides.
     const project = await gitProject();
@@ -203,7 +203,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     await home.signIns.refresh(at.deviceId);
     await at.start("t-rbb", "Make the footer blue.", repo.id);
     await expect.poll(() => home.tasks.get("t-rbb")?.activity).toBe("idle");
-    // The turn's end brings the branch home without holding up idle (docs/helper.md, "Moving a
+    // The turn's end brings the branch home without holding up idle (docs/work-mode.md, "Moving a
     // task off a computer that is out of reach"). Until that copy lands, a commit made here
     // may or may not be in it (#1592).
     await expect.poll(() => home.tasks.get("t-rbb")?.shape?.home_copy?.sha).toBe(project.main);
@@ -233,10 +233,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     ];
     model(steps);
     const asked = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(
-      "t-rbb",
-      "Declare the rebuild and confirm the story.",
-    );
+    await home.supervisor.steer.steerHelper("t-rbb", "Declare the rebuild and confirm the story.");
     await expect.poll(() => api.requests.length - asked).toBe(steps.length);
     await expect.poll(() => home.tasks.get("t-rbb")?.activity).toBe("idle");
 
@@ -255,7 +252,7 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     // The task moves to this Mac: its copy here has the rebuilt branch checked out at its
     // tip, the task's branch stays the rebuilt one, and the old branch is not deleted.
     expect(
-      await home.supervisor.moves.requestComputerMove("t-rbb", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-rbb", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await expect
       .poll(() => home.tasks.get("t-rbb")?.shape?.computer_move, { timeout: 15_000 })

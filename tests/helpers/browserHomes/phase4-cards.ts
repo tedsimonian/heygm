@@ -15,12 +15,12 @@ const MOST = 3;
 
 /** Each card's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`kinds-${i + 1}`],
 ]);
 
 /**
- * A crewmate holding for the captain under the cards it showed in one turn:
+ * A helper holding for the person under the cards it showed in one turn:
  * a decision, a note and a decision whose body is a working preview, each
  * at the priority the core gives what it is - a decision before a note.
  */
@@ -29,7 +29,7 @@ export default function seed(userDataDir: string, { cards }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     // A real idle task has a working copy; without one, boot starts it again.
-    const worktreeDir = join(userDataDir, "crew", "kinds");
+    const worktreeDir = join(userDataDir, "studio", "kinds");
     mkdirSync(worktreeDir, { recursive: true });
     const task = seedTask(new TaskService({ db, strict: true }), {
       id: "kinds-task",
@@ -43,7 +43,7 @@ export default function seed(userDataDir: string, { cards }: Input): void {
       store.upsert({
         id: `kinds-${index + 1}`,
         taskId: task.id,
-        author: "crewmate",
+        author: "helper",
         priority: card.actions.length > 0 ? 30 : 15,
         title: card.title,
         meta: task.title,

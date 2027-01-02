@@ -6,13 +6,13 @@ import { readHomeNumber } from "../../src/core/devices/homeNumber";
 import { ownHomePin } from "../../src/core/devices/identity";
 import { forgeSignInProviders } from "../../src/core/forge";
 import { SIGN_IN_SEAL_SLOT, sealedSignInValues } from "../../src/core/forge/signInValues";
-import { startComputerForges } from "../../src/core/helper/forges";
-import { joinHome } from "../../src/core/helper/join";
 import { takeSignInsLeftHere } from "../../src/core/homeMove/leavingSignIns";
 import { MOVED_AWAY_DIR } from "../../src/core/homeMove/record";
 import { HOME_MOVE_WORDS } from "../../src/core/homeMove/words";
 import { decisionMessage, type FreshAuthentication } from "../../src/core/secrets/approvals";
 import { readSealedSecrets, readStandbyLocks } from "../../src/core/standby/sealedSecrets";
+import { startComputerForges } from "../../src/core/workMode/forges";
+import { joinHome } from "../../src/core/workMode/join";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { secretName } from "../../src/shared/secretNames";
 import {
@@ -34,7 +34,7 @@ import {
   startGitHubStub,
 } from "./githubStub";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { MACBOOK } from "./homeMoveFixtures";
 import type { LaunchedApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
@@ -44,7 +44,7 @@ import { shownCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 let github: GitHubStub | undefined;
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
@@ -67,25 +67,25 @@ function forgesText(dir: string): string {
 }
 
 /**
- * Secrets go along with the move (INF-7294's approved plan, part 1, from the
- * captain's "can we truly not move secrets? that's a huge pain if the user
+ * Secrets go along with the move (an approved plan, part 1, from the
+ * person's "can we truly not move secrets? that's a huge pain if the user
  * needs to manually move them"; docs/devices.md, "Secrets in a move"). The
  * old home is the built app with stand-in Secrets custody and confirmation,
  * keeping one secret; Mac mini is the work mode in this process with a
  * stand-in lock custody and confirmation of its own, keeping no copy. The
- * captain reads the Ready list, presses Move now and refuses the
+ * person reads the Ready list, presses Move now and refuses the
  * confirmation here once, then presses it again and confirms. The new home
  * starts on Mac mini's folder with the lock Mac mini made, and runs an
  * approved use with the secret's value. Part 2 of the same plan: a phone
  * the old home enrolled, and the old home's own approval key, cross with
  * them (docs/devices.md, "Approving devices in a move"). And the old home's
  * GitHub sign-in, which it keeps in Secrets, stays with the computer it
- * leaves (INF-15617, from the captain's "start the sealing now";
+ * leaves (from the person's "start the sealing now";
  * docs/forge.md, "Where a sign-in is kept"): at the stop the old home seals
  * it under its own lock's `forge-sign-ins` key and forgets its entry.
  *
  * Promised result: the Ready list says the Secrets and approving devices go
- * once the captain confirms here; a refusal starts no move and leaves Mac
+ * once the person confirms here; a refusal starts no move and leaves Mac
  * mini no lock; after the yes the record carries the values sealed to Mac
  * mini's lock alone, Mac mini asked nobody, the new home sends the value on
  * Allow once with no restore by hand, and a signed Allow from the phone or
@@ -217,7 +217,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
       ).secretsJourney.core.services.secrets.view();
       return view.uses.find((one) => one.request === request)?.state;
     }, request);
-  // Always allow on adding a meeting sets the secret to Always allowed here, which never crosses (INF-15946's plan, part 1).
+  // Always allow on adding a meeting sets the secret to Always allowed here, which never crosses (a plan, part 1).
   await addingBroker(pro.app);
   const savedHere = await brokered(pro.app, "add-before-move", "calendar-add");
   expect(savedHere.state).toBe("waiting");
@@ -277,7 +277,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     },
   };
   let mini: Promise<LaunchedApp> | null = null;
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -287,7 +287,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     homeAddresses: () => [`127.0.0.1:${miniPort}`],
     homeFolder: join(miniRoot, "home"),
     standbyLock: { custody: lock, authentication },
-    // The first mate starts there with Secrets custody of its own and the lock Mac mini made.
+    // The GM starts there with Secrets custody of its own and the lock Mac mini made.
     startHome: async () => {
       if (!lock.slots.has("root")) return false;
       mini = launchSecrets({
@@ -313,7 +313,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
   const now = ready.getByRole("button", { name: m.settingsDevicesMoveNow() });
   const confirmations = () =>
     pro.app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations);
-  await test.step("the Ready list says the Secrets go along once the captain confirms here", async () => {
+  await test.step("the Ready list says the Secrets go along once the person confirms here", async () => {
     await openDevices(pro.page);
     const row = await selectDevice(pro.page, deviceId);
     await pressKey(abilitySwitch(pro.page, deviceId, "runs"), "Space");
@@ -345,7 +345,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     await regionShot(ready, test.info().outputPath("home-move-secrets-refused.png"));
     expect(lock.slots.size).toBe(0);
     // Nothing crossed: Mac mini holds no record.
-    expect(existsSync(join(miniRoot, "firstmate.db"))).toBe(false);
+    expect(existsSync(join(miniRoot, "gm.db"))).toBe(false);
     await expect(now).toBeEnabled();
   });
 
@@ -374,7 +374,7 @@ test("Secrets go along: one confirmation on the old home at Move now, and the ne
     expect(left).not.toHaveProperty("refreshToken");
     expect(left).toMatchObject({ login: STUB_LOGIN, renews: true, sealed: expect.any(String) });
     expect(forgesText(join(proDir, "forges"))).not.toMatch(/gh[opr]_/);
-    // The work half's own start: it takes the sign-ins the first mate left, then reads them with this computer's lock.
+    // The work half's own start: it takes the sign-ins the GM left, then reads them with this computer's lock.
     const moves = readdirSync(join(proDir, MOVED_AWAY_DIR));
     const homeKey = moves
       .map((move) => ownHomePin(join(proDir, MOVED_AWAY_DIR, move)))

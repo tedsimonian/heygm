@@ -8,14 +8,14 @@ import { launchApp } from "./launch";
 import { CHATTY_LINES, seedChattyPanel } from "./personalFixtures";
 
 /**
- * The panel log (INF-2817; docs/personal-panels.md, "The panel log"). In
+ * The panel log (docs/personal-panels.md, "The panel log"). In
  * the windowed app a panel's lines went to a console nobody kept, so a
  * panel whose saves were refused looked as if GitHub had stopped answering.
  * Now every panel's lines reach one file in the app's data folder: what its
  * code hands `context.log`, what its process prints on either stream, the
  * last thing a process prints as it ends, and the host's own line about it.
  *
- * Data: a panel of the captain's whose code writes each kind of line, in a
+ * Data: a panel of the person's whose code writes each kind of line, in a
  * fresh data folder. Done when the file holds each line on a line naming
  * the panel. Portable: the utility process prints the same way on Linux and
  * the Mac. Shared resources: none.

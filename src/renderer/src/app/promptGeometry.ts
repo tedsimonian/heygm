@@ -6,7 +6,7 @@ export const PROMPT_WIDTH = `min(${CARD_SIZES.regular}px, calc(100vw - var(--occ
 
 /**
  * The composer's room on the stage (docs/composer.md, "Growth and reflow").
- * The input is pinned by its bottom and grows upward; the Firstmate's frame
+ * The input is pinned by its bottom and grows upward; the GM's frame
  * lifts by half the growth. The input's top may come down to the frame's
  * bottom and no further.
  */
@@ -15,13 +15,13 @@ export const PROMPT_WIDTH = `min(${CARD_SIZES.regular}px, calc(100vw - var(--occ
 export const PROMPT_FLOOR = 96;
 /** One line: the pill (`--prompt-height`). */
 export const PROMPT_HEIGHT = 52;
-/** The Firstmate and the card are centred this far above the stage's middle. */
+/** The GM and the card are centred this far above the stage's middle. */
 export const STAGE_LIFT = 60;
-/** The Firstmate's frame (HomeMate's `size`). */
+/** The GM's frame (HomeGm's `size`). */
 export const MATE_FRAME = 300;
 /**
  * One round of the last turn above the input (./LastTurn, docs/composer.md
- * "The last turn"): the captain's 22 px bubble, the 2 px under it, and the
+ * "The last turn"): the person's 22 px bubble, the 2 px under it, and the
  * reply's 20 px line.
  */
 export const LAST_TURN_ROUND = 22 + 2 + 20;
@@ -29,7 +29,7 @@ export const LAST_TURN_ROUND = 22 + 2 + 20;
 export const LAST_TURN_ROW_GAP = 2;
 /**
  * A press of a card's button, or a line typed under a card, on the strip
- * (INF-6337's plan): one 22 px row with the card's name and the bubble.
+ * (a plan): one 22 px row with the card's name and the bubble.
  */
 export const LAST_TURN_CARD_ROW = 22;
 /** The room between the two rounds, and between the newest and the input's top edge. */
@@ -47,7 +47,7 @@ export const LAST_TURN_LANE = lastTurnLane([LAST_TURN_ROUND, LAST_TURN_ROUND]);
  * The stage's air between a tall card and the input already holds one 22 px
  * line and its 10 px gap above the input; the last turn takes the rest,
  * published with the composer's growth in `--prompt-rise` while a turn
- * shows. The Firstmate and the card lift by half of it, a tall card's cap
+ * shows. The GM and the card lift by half of it, a tall card's cap
  * shrinks by all of it, and the input's own growth gives up as much. A card
  * shows only the newest round, so it gives up one round's share.
  */

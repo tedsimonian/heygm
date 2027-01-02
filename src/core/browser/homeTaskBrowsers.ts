@@ -1,15 +1,15 @@
 import { join } from "node:path";
 import { browserRulesOf } from "@shared/browserRules";
 import { deviceRunsWork } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
 import type { HostCapabilities } from "../host";
 import type { JobManager } from "../jobs/jobManager";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import { type AppPaths, crewmateEvidenceDir } from "../paths";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
+import { type AppPaths, helperEvidenceDir } from "../paths";
 import {
   type AuditCrossed,
   HomeBrowsers,
@@ -32,7 +32,7 @@ export type HomeBrowserAudit = Pick<OrgTelemetry, "audit" | "auditFrom" | "audit
  * Each task's own browser (docs/task-browser.md), on a host that has one.
  * A task's browser goes when the task closes; the app's quit stops them
  * all. A task on another computer has its browser there, beside its shell;
- * the captain reads and drives it from here (docs/task-browser.md, "On
+ * the person reads and drives it from here (docs/task-browser.md, "On
  * another computer"), wherever this Mac keeps task browsers of its own.
  */
 type HomeBrowserOptions = {
@@ -42,9 +42,9 @@ type HomeBrowserOptions = {
   /** The computers that run work, which hold the browsers of their tasks. */
   workDevices: PlacedBrowsersOptions["devices"];
   devices: Pick<DevicePairing, "list">;
-  /** The card stack, which hears the captain's Return control; absent until the supervisor holds it. */
-  cardStack: () => Pick<CrewSupervisor, "cardActions"> | undefined;
-  broadcastEvent: (event: FmEvent) => void;
+  /** The card stack, which hears the person's Return control; absent until the supervisor holds it. */
+  cardStack: () => Pick<StudioSupervisor, "cardActions"> | undefined;
+  broadcastEvent: (event: GmEvent) => void;
   /** This computer's own managed policy, with what an organization set (docs/managed-policy.md). */
   policy: () => ManagedPolicy["effective"];
   taskDisabled?: (task: string) => boolean;
@@ -71,7 +71,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
   const { host, paths, tasks, broadcastEvent, cardStack } = options;
   if (!host.browser) return undefined;
   const webSignIns = new WebSignIns(paths.webSignInsDir);
-  // The captain's private sites list (docs/task-browser.md, "Private sites"):
+  // The person's private sites list (docs/task-browser.md, "Private sites"):
   // read here as a browser opens a page, and lent to every computer that runs work.
   const privateSites = new PrivateSites(paths.privateSitesFile);
   const localBrowsers = new TaskBrowsers({
@@ -83,7 +83,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,
     rules: () => browserRulesOf(options.policy()),
     ...browserLookup(host.app.packaged),
-    evidenceDir: (taskId) => crewmateEvidenceDir(paths, taskId),
+    evidenceDir: (taskId) => helperEvidenceDir(paths, taskId),
     // A page's request for a file takes one from the task's working copy alone.
     workingCopy: (taskId) => tasks.get(taskId)?.worktreeDir ?? undefined,
     // What happens to a task's browser is news on its record.
@@ -96,24 +96,24 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
       : {}),
     // The record's Browser line and the view re-read the task's detail.
     onChange: (taskId) => broadcastEvent({ type: "task_browser", taskId }),
-    // The captain's Return control is its crewmate's one wake, through
+    // The person's Return control is its helper's one wake, through
     // the task's durable lane (docs/task-browser.md, "Taking control").
     onReturned: (taskId, returned) => cardStack()?.cardActions.browserReturned(taskId, returned),
-    // Nothing answers at the page the captain waits at: its crewmate's one
+    // Nothing answers at the page the person waits at: its helper's one
     // wake for that outage (docs/task-browser.md, "When nothing answers").
     onUnanswered: (taskId, unanswered) =>
       cardStack()?.cardActions.pageUnanswered(taskId, unanswered),
-    // Room came free here: each crewmate the limit refused is woken once
-    // (docs/task-browser.md, "What a crewmate has"), unless its task has
+    // Room came free here: each helper the limit refused is woken once
+    // (docs/task-browser.md, "What a helper has"), unless its task has
     // since moved to a computer that runs work, where this room is no use.
     onSlotFree: (taskId, free) => {
       if (tasks.get(taskId)?.deviceId) return;
       cardStack()?.cardActions.browserSlotFree(taskId, free);
     },
     // A stopped page is kept in its task's folder, so a restart can open it again.
-    kept: keptPagesIn((taskId) => join(paths.crewmatesDir, taskId)),
+    kept: keptPagesIn((taskId) => join(paths.helpersDir, taskId)),
     // A page's saved start, beside it, run when nothing answers there.
-    starts: new PageStarts({ folderOf: (taskId) => join(paths.crewmatesDir, taskId) }),
+    starts: new PageStarts({ folderOf: (taskId) => join(paths.helpersDir, taskId) }),
     // The signed-in sites this Mac keeps (docs/task-browser.md, "Signed-in sites").
     signIns: webSignIns,
     privateSites: () => privateSites.list(),
@@ -138,7 +138,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     nameOf: (deviceId) =>
       options.devices.list().find((device) => device.id === deviceId)?.name ?? "That computer",
     // Each computer that runs work keeps its own signed-in sites, which Settings lists,
-    // a computer that also controls the first mate (kind `mac`) among them.
+    // a computer that also controls the GM (kind `mac`) among them.
     computers: () =>
       options.devices
         .list()
@@ -169,9 +169,9 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
 }
 
 /**
- * The task channel (docs/axi-commands.md): a crewmate reaches its task's
+ * The task channel (docs/axi-commands.md): a helper reaches its task's
  * browser through `heygm-browser-axi` in its shell, each command in a
- * process of its own. With no such process, or no browser, no crewmate has
+ * process of its own. With no such process, or no browser, no helper has
  * one. A closed task's key answers nothing more, whatever its browser did.
  */
 export async function openTaskChannel(options: {
@@ -181,7 +181,7 @@ export async function openTaskChannel(options: {
   axiBinDir: string;
   tasks: Pick<TaskService, "get" | "onChange">;
   jobs: Pick<JobManager, "answering">;
-  /** Where a Claude crewmate's shell that names itself is kept (docs/axi-commands.md, "Never the crew's"). */
+  /** Where a Claude helper's shell that names itself is kept (docs/axi-commands.md, "Never the studio's"). */
   shellGroups?: Pick<ShellGroups, "add">;
   /** The task browsers, which go with their tasks. */
   browsers:
@@ -203,7 +203,7 @@ export async function openTaskChannel(options: {
         ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
       }).catch((error: unknown) => {
         console.warn(
-          `[task-commands] no task channel, so no crewmate has a browser or integrations: ${error instanceof Error ? error.message : String(error)}`,
+          `[task-commands] no task channel, so no helper has a browser or integrations: ${error instanceof Error ? error.message : String(error)}`,
         );
         return undefined;
       })
@@ -227,7 +227,7 @@ export async function openTaskChannel(options: {
         // start, so its close is heard too; only one the close already ended is not.
         const fact = browsers?.lifecycleFact?.(taskId) ?? browsers?.fact(taskId);
         const browserLive = fact !== undefined && (fact.state === "open" || canOpenAgain(fact));
-        // A crewmate the limit refused has no browser yet, but its wait goes with the close.
+        // A helper the limit refused has no browser yet, but its wait goes with the close.
         const waits = browsers?.waits(taskId) ?? false;
         if (!browserLive && !waits && !taskCommands?.granted(taskId)) continue;
         // A closed task's key answers nothing more, whatever its browser did.

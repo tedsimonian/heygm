@@ -1,10 +1,10 @@
 /**
- * Classifying and routing a start (`CrewStarts`, docs/task-graph.md): a
+ * Classifying and routing a start (`StudioStarts`, docs/task-graph.md): a
  * named basis verified, a rejected attempt escalated one tier up, the
  * classifier's kinds and failures, premium asks nothing can serve, quota
- * reset gates, and background job results delivered to a started crewmate.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * reset gates, and background job results delivered to a started helper.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 import { RISK_DIMENSIONS } from "@shared/cards";
 import { changePresentationSchema } from "@shared/changePresentation";
@@ -13,12 +13,12 @@ import { taskHoldWords } from "@shared/taskHold";
 import { describe, expect, it, vi } from "vitest";
 import {
   catalogLessRouter,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { presentationContentHash } from "../forge/presentation";
 import { packagedPlanStepLines } from "../personal/sequencesSkill";
 import type { KindInput } from "../routing/kindClassifier";
@@ -27,17 +27,17 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
 import { TaskProtocol } from "../tasks/taskProtocol";
-import { FLEET_STARTED_ANSWER_WORDS } from "./crewStartedWords";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { RETRIEVAL_BOUNDARY_WORDS } from "./intentBrief";
+import { FLEET_STARTED_ANSWER_WORDS } from "./studioStartedWords";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("the task graph (R1)", () => {
   it("verifies a named basis and records the shape it routed from (S2)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       onRouteDecide: (args) => decideCalls.push(args),
     });
@@ -71,9 +71,9 @@ describe("the task graph (R1)", () => {
   });
 
   it("treats an unknown or still-running basis as unverified, never as a cheaper tier (S2)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       onRouteDecide: (args) => decideCalls.push(args),
     });
@@ -97,12 +97,12 @@ describe("the task graph (R1)", () => {
     expect(decideCalls.at(-1)?.shape).toMatchObject({ basis: "FM3K-404", basis_verified: false });
   });
 
-  // INF-4574 change 2, from INF-4558: the app filed an answer step when its
-  // merge card's change merged, and briefed it as a question the captain
+  // An earlier task change 2, from an earlier task: the app filed an answer step when its
+  // merge card's change merged, and briefed it as a question the person
   // asked - "lands as one card", with Look deeper as its default.
-  it("briefs an answer step the app filed at a merge as the crew's own, with no quick answer card", async () => {
-    const crew = fakeCrewmate();
-    const { supervisor, tasks } = setup(crew, {
+  it("briefs an answer step the app filed at a merge as the studio's own, with no quick answer card", async () => {
+    const studio = fakeHelper();
+    const { supervisor, tasks } = setup(studio, {
       routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       classifier: {
         classify: async () => ({
@@ -113,7 +113,7 @@ describe("the task graph (R1)", () => {
       },
     });
     const origin = seedTask(tasks, {
-      id: "inf44910",
+      id: "hgm44910",
       title: "Run the merge batch check's test groups on the Windows PC",
       status: "idle",
       branch: "heygm/batch-tests-on-pc",
@@ -161,16 +161,16 @@ describe("the task graph (R1)", () => {
 
     const step = tasks.list().find((task) => task.title.startsWith("Continue: "));
     expect(step?.shape).toMatchObject({ internal_step: true, deliverable: "answer" });
-    const brief = crew.promptCalls[0] ?? "";
+    const brief = studio.promptCalls[0] ?? "";
     expect(brief).toContain(FLEET_STARTED_ANSWER_WORDS);
     expect(brief).not.toContain("it lands as one card");
     expect(brief).not.toContain(RETRIEVAL_BOUNDARY_WORDS);
   });
 
   it("dispatches a queued row from the shape it was commissioned with (S2)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
       onRouteDecide: (args) => decideCalls.push(args),
     });
@@ -188,10 +188,10 @@ describe("the task graph (R1)", () => {
     expect(decideCalls.at(-1)?.shape.override_model_id).toBe("gpt-6-astra");
   });
 
-  it("escalates a rejected attempt one tier up as a fresh crewmate (S4)", async () => {
-    const crewmate = fakeCrewmate();
+  it("escalates a rejected attempt one tier up as a fresh helper (S4)", async () => {
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
-    const { supervisor, tasks, workspace } = setup(crewmate, {
+    const { supervisor, tasks, workspace } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
       onRouteDecide: (args) => decideCalls.push(args),
     });
@@ -207,7 +207,7 @@ describe("the task graph (R1)", () => {
       status: "completed",
       difficulty: "medium",
       worktreeDir: "/w/attempt1",
-      branch: "fm/task-attempt1",
+      branch: "heygm/task-attempt1",
       shape: { kind: "fix", kind_source: "classifier:test", basis_verified: false },
       outcome: "I disabled the assertion; the test passes now.",
     });
@@ -229,9 +229,9 @@ describe("the task graph (R1)", () => {
     const fresh = tasks.get(taskId);
     expect(fresh?.shape?.escalation).toMatchObject({ attempt: 1, floor: "high" });
 
-    // Q4 B: a fresh crewmate briefed with the failed attempt's report and
+    // Q4 B: a fresh helper briefed with the failed attempt's report and
     // its kept branch - never a resume of that session.
-    const brief = crewmate.promptCalls[0] ?? "";
+    const brief = helper.promptCalls[0] ?? "";
     expect(brief).toContain("attempt 1 at the high tier");
     expect(brief).toContain(previous.key);
     expect(brief).toContain("I disabled the assertion");
@@ -244,7 +244,7 @@ describe("the task graph (R1)", () => {
     expect(closed).toMatchObject({ status: "dropped", closedReason: "superseded" });
     expect(closed?.workspaceState).toBe("removed");
     expect(workspace.retireTaskWorktree).toHaveBeenCalledWith(
-      expect.objectContaining({ taskId: previous.id, branch: "fm/task-attempt1" }),
+      expect.objectContaining({ taskId: previous.id, branch: "heygm/task-attempt1" }),
       { keepAlways: true },
     );
 
@@ -272,8 +272,8 @@ describe("the task graph (R1)", () => {
   it.each(["low", "medium"] as const)(
     "stamps a premium click from a %s attempt as premium in its brief, record and feed",
     async (difficulty) => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = setup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = setup(helper);
       const previous = seedTask(tasks, {
         id: `attempt-${difficulty}`,
         title: "Fix the meter",
@@ -290,7 +290,7 @@ describe("the task graph (R1)", () => {
       await tick();
       const fresh = tasks.get(taskId);
       expect(fresh?.shape?.escalation).toMatchObject({ attempt: 1, floor: "premium" });
-      expect(crewmate.promptCalls[0]).toContain("attempt 1 at the premium tier");
+      expect(helper.promptCalls[0]).toContain("attempt 1 at the premium tier");
       const escalated = tasks.timeline(previous.id).find((event) => event.kind === "escalated");
       expect(taskFeedLine(tasks.get(previous.id) as TaskRecord, escalated as TaskEvent)?.text).toBe(
         `Moved to a stronger model: On demand; continues as ${fresh?.key}`,
@@ -299,8 +299,8 @@ describe("the task graph (R1)", () => {
   );
 
   it("bounds a lineage at two escalations and refuses a rung above premium (S4)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
     });
     const first = seedTask(tasks, {
@@ -351,8 +351,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("never escalates a task that has not run (Q1: never on first dispatch)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
     });
     const planned = seedTask(tasks, { id: "planned1", title: "Not started", status: "queued" });
@@ -367,8 +367,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("queues an escalation rather than serving it from the tier that failed (S4)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, ops, sessions } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, ops, sessions } = setup(helper, {
       routeResult: {
         choice: { provider: "openai-codex", id: "gpt-5.5-mini" },
         bucket: "high",
@@ -386,7 +386,7 @@ describe("the task graph (R1)", () => {
     });
     const {
       taskId,
-      crewmate: name,
+      helper: name,
       started,
     } = await supervisor.intake.commission({
       title: "Nine again",
@@ -394,13 +394,13 @@ describe("the task graph (R1)", () => {
       shape: { escalate_from: previous.key },
     });
     await tick();
-    // The answer comes before the start (INF-3060), which then waits.
+    // The answer comes before the start, which then waits.
     expect(name).toBe("starting");
     await started;
     expect(sessions.open).not.toHaveBeenCalled();
     expect(tasks.get(taskId)?.gate).toMatchObject({ kind: "quota-reset", ref: "bucket:high" });
     expect(ops.some((line) => line.includes("needs a high model"))).toBe(true);
-    // The rejected attempt still stops: the captain rejected it whether or
+    // The rejected attempt still stops: the person rejected it whether or
     // not the stronger model can start right now.
     expect(tasks.get(previous.id)).toMatchObject({
       status: "dropped",
@@ -409,10 +409,10 @@ describe("the task graph (R1)", () => {
   });
 
   it("classifies an immediate spawn and routes from what the classifier said (S3)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
     const asked: KindInput[] = [];
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       onRouteDecide: (args) => decideCalls.push(args),
       classifier: {
@@ -444,14 +444,14 @@ describe("the task graph (R1)", () => {
   it.each([false, true])(
     "retrieval with its read-only constraint is an answer, routed low (queued: %s)",
     async (queued) => {
-      const crew = fakeCrewmate();
+      const studio = fakeHelper();
       const classify = vi.fn(async (_input: KindInput) => ({
         kind: "retrieval" as const,
         source: "classifier:test/lookup",
         version: "kc2-test",
       }));
       const routes: { shape: WorkShape }[] = [];
-      const { supervisor, tasks } = setup(crew, {
+      const { supervisor, tasks } = setup(studio, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
         classifier: { classify },
         onRouteDecide: (args) => routes.push(args),
@@ -470,7 +470,7 @@ describe("the task graph (R1)", () => {
       }
       await tick();
       expect(classify).toHaveBeenCalledTimes(1);
-      // INF-1430 piece 1: the read-only declaration offers the answer branch.
+      // The read-only declaration offers the answer branch.
       expect(classify.mock.calls[0]?.[0]).toMatchObject({ deliverable: "answer" });
       expect(routes.at(-1)?.shape).toMatchObject({
         kind: "retrieval",
@@ -481,22 +481,22 @@ describe("the task graph (R1)", () => {
         kind_source: "classifier:test/lookup",
         deliverable: "answer",
       });
-      expect(crew.promptCalls[0]).toContain(
+      expect(studio.promptCalls[0]).toContain(
         "commit nothing, push nothing, and open no pull request",
       );
-      // A quick answer's words (INF-4344): answer first, its closing line
+      // A quick answer's words: answer first, its closing line
       // with Look deeper, and straight to research when it cannot answer.
-      expect(crew.promptCalls[0]).toContain(RETRIEVAL_BOUNDARY_WORDS);
+      expect(studio.promptCalls[0]).toContain(RETRIEVAL_BOUNDARY_WORDS);
       await supervisor.starts.dispatchQueuedTask(taskId);
       expect(classify).toHaveBeenCalledTimes(1);
     },
   );
 
   it("never asks when the table decides above the kind, and says why (S3)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
     let calls = 0;
-    const { supervisor } = setup(crewmate, {
+    const { supervisor } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
       onRouteDecide: (args) => decideCalls.push(args),
       classifier: {
@@ -519,10 +519,10 @@ describe("the task graph (R1)", () => {
     });
   });
 
-  it("keeps a declared plan kind when a named model skips classification (INF-1177)", async () => {
-    const crewmate = fakeCrewmate();
+  it("keeps a declared plan kind when a named model skips classification", async () => {
+    const helper = fakeHelper();
     let calls = 0;
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-6-astra" },
       classifier: {
         classify: async () => {
@@ -547,15 +547,15 @@ describe("the task graph (R1)", () => {
     expect(calls).toBe(0);
     expect(tasks.get(taskId)?.shape).toMatchObject({
       kind: "plan",
-      kind_source: "firstmate:declared",
+      kind_source: "gm:declared",
       deliverable: "answer",
     });
   });
 
   it("fails soft: a broken classifier costs quota, never a dispatch (S3)", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const decideCalls: { shape: WorkShape }[] = [];
-    const { supervisor, tasks, sessions } = setup(crewmate, {
+    const { supervisor, tasks, sessions } = setup(helper, {
       routedModel: { provider: "openai-codex", id: "gpt-5.5" },
       onRouteDecide: (args) => decideCalls.push(args),
       classifier: {
@@ -581,8 +581,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("asks first when the user's premium ask cannot be served (P7 + R1)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, sessions, ops } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, sessions, ops } = setup(helper, {
       routeResult: {
         choice: { provider: "openai-codex", id: "gpt-5.5-mini" },
         bucket: "premium",
@@ -590,23 +590,23 @@ describe("the task graph (R1)", () => {
         rule: "R1a",
       },
     });
-    // On demand is the one class Firstmate may only relay, never judge, so a
-    // downgrade of it is the captain's to answer.
+    // On demand is the one class GM may only relay, never judge, so a
+    // downgrade of it is the person's to answer.
     const {
       taskId,
-      crewmate: name,
+      helper: name,
       started,
     } = await supervisor.intake.commission({
       title: "Deep design",
       intent: intentOf("design it properly"),
       shape: { premium_ask: true },
     });
-    // The answer comes before the start (INF-3060), which then waits.
+    // The answer comes before the start, which then waits.
     expect(name).toBe("starting");
     await started;
     expect(sessions.open).not.toHaveBeenCalled();
     // The safe default is already on the record: it waits for the premium
-    // reset. The Firstmate hears once, with the two other ways out, and no
+    // reset. The GM hears once, with the two other ways out, and no
     // card is raised (cards/tasks/agents P0, WI-3).
     expect(tasks.get(taskId)).toMatchObject({
       status: "open",
@@ -616,19 +616,19 @@ describe("the task graph (R1)", () => {
     await tick();
     expect(cards()).toEqual([]);
     const wake = ops.find((line) => line.includes("needs a premium model"));
-    expect(wake).toContain(`[fm-op] task ${taskId} "Deep design"`);
+    expect(wake).toContain(`[gm-op] task ${taskId} "Deep design"`);
     expect(wake).toContain("waits on the premium quota reset");
     // Facts only (v2.0): what could serve it now, not which tool to call.
     expect(wake).toContain("a high model could serve it now");
     expect(wake).not.toContain("update_task");
     // That wake is the only one: the tile names the reset it waits on, so the
-    // start behind the answer adds no second wake (INF-3075's review of INF-3060).
+    // start behind the answer adds no second wake (a review of an earlier task).
     expect(ops.filter((line) => line.includes(`task ${taskId}`))).toEqual([wake]);
   });
 
   it("starts a computed high on a lesser model with a feed line, never a card (P7)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, sessions, events } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, sessions, events } = setup(helper, {
       routeResult: {
         choice: { provider: "openai-codex", id: "gpt-5.5-mini" },
         bucket: "high",
@@ -636,11 +636,11 @@ describe("the task graph (R1)", () => {
         rule: "R8",
       },
     });
-    // High is what the table computed, not something the captain asked
+    // High is what the table computed, not something the person asked
     // for: its downgrade is a feed line, as it was under the heuristic.
     const {
       taskId,
-      crewmate: name,
+      helper: name,
       started,
     } = await supervisor.intake.commission({
       title: "Ambiguous design",
@@ -657,8 +657,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("counts interrupted tasks as active on their repo, so removal refuses", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper);
     seedTask(tasks, {
       id: "int1",
       title: "cut mid-turn",
@@ -666,7 +666,7 @@ describe("the task graph (R1)", () => {
       repoId: "repo-1",
       repoDir: "/r",
       worktreeDir: "/w",
-      branch: "fm/task-int1",
+      branch: "heygm/task-int1",
       sessionFile: null,
       accountId: null,
       status: "interrupted",
@@ -679,7 +679,7 @@ describe("the task graph (R1)", () => {
       repoId: "repo-1",
       repoDir: "/r",
       worktreeDir: "/w2",
-      branch: "fm/task-done1",
+      branch: "heygm/task-done1",
       sessionFile: null,
       accountId: null,
       status: "completed",
@@ -704,7 +704,7 @@ describe("the task graph (R1)", () => {
       status: "interrupted",
     });
     // Interrupted tasks resume after a restart; their repo is still in use.
-    // A finished crewmate is idle and resumable too (WI-11 - no `delivered`),
+    // A finished helper is idle and resumable too (WI-11 - no `delivered`),
     // so its repo is in use as well; both count.
     expect(supervisor.facts.activeTasksOnRepo("repo-1")).toEqual([
       { key: expect.any(String), title: "cut mid-turn", status: "working" },
@@ -714,20 +714,20 @@ describe("the task graph (R1)", () => {
   });
 
   it("asks first when a premium ask finds nothing serveable at all, and start_now starts it (P7)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, sessions, ops } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, sessions, ops } = setup(helper, {
       routeResult: { bucket: "premium", unserveable: true, rule: "R1a" },
     });
     const {
       taskId,
-      crewmate: name,
+      helper: name,
       started,
     } = await supervisor.intake.commission({
       title: "Deep design",
       intent: intentOf("design it properly"),
       shape: { premium_ask: true },
     });
-    // The answer comes before the start (INF-3060), which then waits.
+    // The answer comes before the start, which then waits.
     expect(name).toBe("starting");
     await started;
     expect(sessions.open).not.toHaveBeenCalled();
@@ -750,8 +750,8 @@ describe("the task graph (R1)", () => {
   // there, which no allowance reset brings, and its record says so.
   it("says a premium ask waits for a model placed at premium when none is there", async () => {
     vi.useRealTimers();
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, sessions } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, sessions } = setup(helper, {
       realRouter: (db) =>
         catalogLessRouter(db, [{ provider: "openai-codex", id: "gpt-5.5" }], {
           slotsFor: () => ["high"],
@@ -788,8 +788,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("re-asks instead of silently downgrading when a queued premium ask dispatches (P7 + R1)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, cards, sessions, ops } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, cards, sessions, ops } = setup(helper, {
       routeResult: {
         choice: { provider: "openai-codex", id: "gpt-5.5-mini" },
         bucket: "premium",
@@ -810,7 +810,7 @@ describe("the task graph (R1)", () => {
     await supervisor.watch.sweepGates(Date.now());
     await tick();
     // The gate cleared but the ask still cannot be served: the row waits on
-    // the premium reset instead, the Firstmate hears, nothing started. A
+    // the premium reset instead, the GM hears, nothing started. A
     // repeated sweep updates nothing rather than stacking the same status.
     expect(sessions.open).not.toHaveBeenCalled();
     expect(tasks.get(taskId)).toMatchObject({
@@ -831,8 +831,8 @@ describe("the task graph (R1)", () => {
   });
 
   it("refuses a quota-reset gate on a scope that can never clear (R1)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks } = setup(helper, {
       quotaGateRefValid: (ref) => ref === "codex" || ref === "bucket:high",
     });
     await expect(
@@ -858,9 +858,9 @@ describe("the task graph (R1)", () => {
   });
 
   it("clears a quota-reset gate through the injected evaluator", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let headroom = false;
-    const { supervisor, tasks } = setup(crewmate, {
+    const { supervisor, tasks } = setup(helper, {
       quotaGateCleared: () => headroom,
     });
     const { taskId } = await supervisor.intake.commission({
@@ -880,8 +880,8 @@ describe("the task graph (R1)", () => {
 describe("background job results (R2)", () => {
   it("counts evidenced work across idle turns without changing the turn activity or job bound", async () => {
     let running = true;
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, inbox } = setup(crewmate, {
+    const helper = fakeHelper();
+    const { supervisor, tasks, inbox } = setup(helper, {
       hasRunningJobs: () => running,
       oldestRunningJob: () => ({ jobId: "j", command: "build", startedAt: 0 }),
       now: () => JOB_BOUND_MS + 1,
@@ -891,49 +891,49 @@ describe("background job results (R2)", () => {
       intent: intentOf("build"),
     });
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    // The job running at that end earns its one check-back ask (INF-1244).
-    crewmate.finishPrompt();
+    // The job running at that end earns its one check-back ask.
+    helper.finishPrompt();
     await tick();
     const record = tasks.get(taskId);
     if (!record) throw new Error("missing task");
     expect(record.activity).toBe("idle");
     expect(supervisor.postures.workPosture(record)).toEqual({ state: "active", reason: "job" });
-    expect(supervisor.facts.crewCounts()).toMatchObject({ working: 1, idle: 0 });
+    expect(supervisor.facts.studioCounts()).toMatchObject({ working: 1, idle: 0 });
     running = false;
-    tasks.placement.setGate(taskId, { kind: "captain" });
+    tasks.placement.setGate(taskId, { kind: "person" });
     expect(supervisor.postures.workPosture(tasks.get(taskId) ?? record)).toEqual({
       state: "idle",
-      reason: "captain",
+      reason: "person",
     });
     const row = inbox.enqueue(taskId, "Reply already captured");
-    expect(supervisor.facts.crewCounts()).toMatchObject({ working: 1, idle: 0 });
+    expect(supervisor.facts.studioCounts()).toMatchObject({ working: 1, idle: 0 });
     inbox.ack([row]);
     tasks.placement.setGate(taskId, null);
-    crewmate.emit({ type: "background_work_changed", count: 1 });
+    helper.emit({ type: "background_work_changed", count: 1 });
     expect(supervisor.postures.workPosture(tasks.get(taskId) ?? record)).toEqual({
       state: "active",
       reason: "job",
     });
-    crewmate.emit({ type: "background_work_changed", count: 0 });
-    expect(supervisor.facts.crewCounts()).toMatchObject({ working: 0, idle: 1 });
+    helper.emit({ type: "background_work_changed", count: 0 });
+    expect(supervisor.facts.studioCounts()).toMatchObject({ working: 0, idle: 1 });
     expect(tasks.get(taskId)?.activity).toBe("idle");
   });
 
-  // INF-683: the captain saw keystrokes lag in the message box while crewmates
-  // started and were messaged. Each crew event re-reads every live row's
+  // The person saw keystrokes lag in the message box while helpers
+  // started and were messaged. Each studio event re-reads every live row's
   // posture, and recompiling those reads each time stalled the main process.
-  it("re-reads an idle crewmate's posture without compiling its reads again", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, tasks, db } = setup(crewmate);
+  it("re-reads an idle helper's posture without compiling its reads again", async () => {
+    const helper = fakeHelper();
+    const { supervisor, tasks, db } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Inspect",
       intent: intentOf("inspect the code and report findings"),
     });
     await tick();
-    crewmate.emit({ type: "turn_end", taskId, usage: { input: 10, output: 2 } });
-    crewmate.finishPrompt();
+    helper.emit({ type: "turn_end", taskId, usage: { input: 10, output: 2 } });
+    helper.finishPrompt();
     await tick();
     const record = tasks.get(taskId);
     if (!record) throw new Error("missing task");
@@ -948,58 +948,58 @@ describe("background job results (R2)", () => {
     }
   });
 
-  // INF-405: a Claude client that ends while HeyGM runs on takes the
-  // background tasks it still ran with it, and the crewmate must never wait
+  // A Claude client that ends while HeyGM runs on takes the
+  // background tasks it still ran with it, and the helper must never wait
   // on them.
-  it("tells the crewmate once, as its next turn, of each background task its Claude client still ran when the client ended (INF-405)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor } = setup(crewmate);
+  it("tells the helper once, as its next turn, of each background task its Claude client still ran when the client ended", async () => {
+    const helper = fakeHelper();
+    const { supervisor } = setup(helper);
     await supervisor.intake.commission({ title: "Suite", intent: intentOf("run the suite") });
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
     const suite = { id: "bybac1mss", description: "Run the long suite" };
-    crewmate.emit({
+    helper.emit({
       type: "background_work_changed",
       count: 2,
       tasks: [suite, { id: "b7rk2q0zt", description: "Lint the project" }],
     });
     // The lint finished: the client told its own model.
-    crewmate.emit({ type: "background_work_changed", count: 1, tasks: [suite] });
-    crewmate.emit({ type: "background_work_changed", count: undefined });
+    helper.emit({ type: "background_work_changed", count: 1, tasks: [suite] });
+    helper.emit({ type: "background_work_changed", count: undefined });
     await tick();
-    expect(crewmate.promptCalls.slice(1)).toEqual([
+    expect(helper.promptCalls.slice(1)).toEqual([
       expect.stringContaining(
         '[job] background job bybac1mss did not finish: "Run the long suite" was stopped after',
       ),
     ]);
     // The next client's attach says it runs none yet: nothing is told again.
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
-    crewmate.emit({ type: "background_work_changed", count: undefined });
+    helper.emit({ type: "background_work_changed", count: undefined });
     await tick();
-    expect(crewmate.promptCalls).toHaveLength(2);
+    expect(helper.promptCalls).toHaveLength(2);
   });
 
-  it("delivers a job result as the idle crewmate's next turn", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor } = setup(crewmate);
+  it("delivers a job result as the idle helper's next turn", async () => {
+    const helper = fakeHelper();
+    const { supervisor } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Build",
       intent: intentOf("start the build"),
     });
     await tick();
-    crewmate.finishPrompt();
+    helper.finishPrompt();
     await tick();
 
     supervisor.watch.deliverJobResult(taskId, '[job] background job j1 finished: "make" exited 0');
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toContain("exited 0");
+    expect(helper.promptCalls.at(-1)).toContain("exited 0");
   });
 
   it("queues a job result behind a streaming turn instead of interrupting it", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor } = setup(helper);
     const { taskId } = await supervisor.intake.commission({
       title: "Busy",
       intent: intentOf("long turn"),
@@ -1007,30 +1007,30 @@ describe("background job results (R2)", () => {
     await tick();
 
     supervisor.watch.deliverJobResult(taskId, "[job] finished early");
-    expect(crewmate.promptCalls).toHaveLength(1);
-    expect(crewmate.promptCalls[0]).toContain("long turn");
-    crewmate.finishPrompt();
+    expect(helper.promptCalls).toHaveLength(1);
+    expect(helper.promptCalls[0]).toContain("long turn");
+    helper.finishPrompt();
     await tick();
-    expect(crewmate.promptCalls.at(-1)).toBe("[job] finished early");
+    expect(helper.promptCalls.at(-1)).toBe("[job] finished early");
   });
 
   it("turns a job that outlived its task into one feed line, never a wake (WI-2)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, ops, events, inbox } = setup(crewmate);
+    const helper = fakeHelper();
+    const { supervisor, ops, events, inbox } = setup(helper);
     supervisor.watch.deliverJobResult("gone-task", "[job] result of a ghost");
     expect(ops).toHaveLength(0);
     expect(inbox.recipientsWithRows()).toEqual([]);
     expect(events.at(-1)).toEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: "A background job finished after task gone-task ended; its output was set aside.",
       taskId: "gone-task",
     });
   });
 
   it("counts a running job as watchdog liveness", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     let jobRunning = true;
-    const { supervisor, cards, events, ops } = setup(crewmate, {
+    const { supervisor, cards, events, ops } = setup(helper, {
       hasRunningJobs: () => jobRunning,
     });
     const { taskId } = await supervisor.intake.commission({
@@ -1040,7 +1040,7 @@ describe("background job results (R2)", () => {
     await tick();
     supervisor.watch.checkQuietTasks(Date.now() + 21 * 60_000);
     await tick();
-    expect(events.filter((e) => e.type === "firstmate_note")).toHaveLength(0);
+    expect(events.filter((e) => e.type === "gm_note")).toHaveLength(0);
     expect(ops.some((line) => line.includes("may be stuck"))).toBe(false);
     jobRunning = false;
     supervisor.watch.checkQuietTasks(Date.now() + 22 * 60_000);
@@ -1051,16 +1051,16 @@ describe("background job results (R2)", () => {
   });
 
   it("kills a task's jobs when the task is cancelled or deleted", async () => {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const killed: string[] = [];
-    const { supervisor } = setup(crewmate, { killJobs: (taskId) => killed.push(taskId) });
+    const { supervisor } = setup(helper, { killJobs: (taskId) => killed.push(taskId) });
     const { taskId } = await supervisor.intake.commission({
       title: "Doomed",
       intent: intentOf("work"),
     });
     await tick();
-    await supervisor.sessions.interruptCrewmate(taskId, "cancel");
-    crewmate.failPrompt("aborted");
+    await supervisor.sessions.interruptHelper(taskId, "cancel");
+    helper.failPrompt("aborted");
     await tick();
     expect(killed).toContain(taskId);
   });

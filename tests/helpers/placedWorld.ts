@@ -13,31 +13,31 @@ import { type PlacedSpec, placedTaskFolders } from "@shared/work";
 import { afterAll, afterEach, beforeAll, TestRunner, vi } from "vitest";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { createForgeResolver, type Forge } from "../../src/core/forge";
-import type { ComputerAccounts } from "../../src/core/helper/accounts";
-import type { BackgroundContext } from "../../src/core/helper/background";
-import { ComputerBrowsers } from "../../src/core/helper/browsers";
-import { cleanUp } from "../../src/core/helper/cleanUp";
-import { computerKnownHosts, type HeldForges } from "../../src/core/helper/forges";
-import { joinHome } from "../../src/core/helper/join";
-import { PersonalCopy } from "../../src/core/helper/personalCopy";
-import type { PlacedTasks } from "../../src/core/helper/placedTasks";
-import { type HelperRun, startHelper } from "../../src/core/helper/run";
-import { SessionHost } from "../../src/core/helper/sessionHost";
-import { startSignIns } from "../../src/core/helper/signIns";
-import { WorkingCopies } from "../../src/core/helper/workingCopies";
 import { PlanRefusals } from "../../src/core/image/imageService";
 import { JobManager } from "../../src/core/jobs/jobManager";
-import { crewmatePlacedDir } from "../../src/core/paths";
+import { helperPlacedDir } from "../../src/core/paths";
 import type { AccountVault } from "../../src/core/pi/accountVault";
-import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../../src/core/pi/helperTaskTools";
 import { createPiSessionFactory } from "../../src/core/pi/sessionFactory";
 import type { ModelRuntime } from "../../src/core/pi/types";
 import { PlacedLedger } from "../../src/core/placed/placedLedger";
-import type { CrewmateTool } from "../../src/core/session/tools";
+import type { HelperTool } from "../../src/core/session/tools";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
 import { AwayFile } from "../../src/core/storage/awayFile";
 import { placedLeftovers } from "../../src/core/tasks/leftoverPrograms";
 import { seedTask } from "../../src/core/tasks/seedTask";
+import type { ComputerAccounts } from "../../src/core/workMode/accounts";
+import type { BackgroundContext } from "../../src/core/workMode/background";
+import { ComputerBrowsers } from "../../src/core/workMode/browsers";
+import { cleanUp } from "../../src/core/workMode/cleanUp";
+import { computerKnownHosts, type HeldForges } from "../../src/core/workMode/forges";
+import { joinHome } from "../../src/core/workMode/join";
+import { PersonalCopy } from "../../src/core/workMode/personalCopy";
+import type { PlacedTasks } from "../../src/core/workMode/placedTasks";
+import { startWorkMode, type WorkModeRun } from "../../src/core/workMode/run";
+import { SessionHost } from "../../src/core/workMode/sessionHost";
+import { startSignIns } from "../../src/core/workMode/signIns";
+import { WorkingCopies } from "../../src/core/workMode/workingCopies";
 import { ForgeAuthRequiredError, forgeAuthRequired } from "../../src/core/workspace/forgeAuth";
 import { git } from "../../src/core/workspace/git";
 import {
@@ -56,11 +56,10 @@ import { stopPlacedWorld, stops } from "./placedWorldStops";
 import { scratchDir } from "./scratchDirs";
 import type { ContractWorld } from "./sessionContract";
 import { untilHolds } from "./traceWait";
-import { moveWorkFolder, olderWorkFolder } from "./workFolderMove";
 
 /**
- * The world of a task whose crewmate runs on a computer that runs work, end
- * to end from the home's side (docs/helper.md, "Holding a conversation"):
+ * The world of a task whose helper runs on a computer that runs work, end
+ * to end from the home's side (docs/work-mode.md, "Holding a conversation"):
  * the real supervisor and task record over a real database,
  * `PlacedSessions` behind the real connection and pairing, and the helper as
  * the work mode composes it holding a real Pi conversation against a local
@@ -71,7 +70,7 @@ import { moveWorkFolder, olderWorkFolder } from "./workFolderMove";
  * its own clock.
  */
 
-export const PROVIDER = "fm-placed";
+export const PROVIDER = "gm-placed";
 /** The task commands' launcher (`resources/axi-bin`), which a granted shell finds on its path. */
 const AXI_BIN_DIR = resolve(__dirname, "../../resources/axi-bin");
 export const MODEL = "stub-1";
@@ -201,9 +200,9 @@ export function gate(): { held: Promise<void>; open: () => void } {
   return { held, open };
 }
 
-/** The crewmate's tools there, with `note_progress` held there until the test lets it finish. */
+/** The helper's tools there, with `note_progress` held there until the test lets it finish. */
 export function holdingProgress(): {
-  tools: CrewmateTool[];
+  tools: HelperTool[];
   reached: Promise<void>;
   open: () => void;
   finished: () => number;
@@ -214,7 +213,7 @@ export function holdingProgress(): {
   });
   const held = gate();
   let finished = 0;
-  const tools = CREWMATE_TOOLS.map((tool: CrewmateTool): CrewmateTool => {
+  const tools = HELPER_TOOLS.map((tool: HelperTool): HelperTool => {
     if (tool.name !== "note_progress") return tool;
     return {
       ...tool,
@@ -264,7 +263,7 @@ export function holdingPlaces(): { asked: () => number; open: () => void } {
 
 /** The home's place in the task's events, as a restart of the home would read it now. */
 export function placeAtHome(home: PlacedHome, taskId: string) {
-  return new PlacedLedger(crewmatePlacedDir(home.paths, taskId)).place();
+  return new PlacedLedger(helperPlacedDir(home.paths, taskId)).place();
 }
 
 /**
@@ -273,7 +272,7 @@ export function placeAtHome(home: PlacedHome, taskId: string) {
  * and a request that asks nothing new is answered behind that one.
  */
 export async function savedPlaceAtHome(home: PlacedHome, deviceId: string, taskId: string) {
-  await home.placed.answer(deviceId, "inf:work:events", {
+  await home.placed.answer(deviceId, "gm:work:events", {
     task: taskId,
     events: [{ seq: 1, at: Date.now(), event: { type: "background_work_changed" } }],
   });
@@ -296,7 +295,7 @@ export function startHome(
   extra: Pick<
     Parameters<typeof startPlacedHome>[0],
     | "routing"
-    | "runsForAnotherFirstmate"
+    | "runsForAnotherGm"
     | "github"
     | "google"
     | "browsers"
@@ -307,8 +306,8 @@ export function startHome(
     | "runbooks"
     | "policyOf"
     | "workingBranch"
-    | "crewApproval"
-    | "homeCrew"
+    | "studioApproval"
+    | "homeStudio"
     | "personal"
     | "build"
     | "pictures"
@@ -329,7 +328,7 @@ export function startHome(
     now: () => clock(),
     scheduleCopy: extra.scheduleCopy,
     ...(extra.scheduleRequestLimit ? { scheduleRequestLimit: extra.scheduleRequestLimit } : {}),
-    // A home whose crew runs on Claude binds every task to Claude there.
+    // A home whose studio runs on Claude binds every task to Claude there.
     binding: extra.claude?.binding ?? { backend: "pi", runtime },
     profiles: {
       pi: createPiSessionFactory({ agentDir: join(userData, "pi-agent") }).controlProfile,
@@ -339,9 +338,7 @@ export function startHome(
     reachOf: (deviceId) => (connectingNow.has(deviceId) ? "connecting" : "out-of-reach"),
     updatingOf: (deviceId) => updatingNow.has(deviceId),
     ...(extra.routing ? { routing: extra.routing } : {}),
-    ...(extra.runsForAnotherFirstmate
-      ? { runsForAnotherFirstmate: extra.runsForAnotherFirstmate }
-      : {}),
+    ...(extra.runsForAnotherGm ? { runsForAnotherGm: extra.runsForAnotherGm } : {}),
     ...(extra.github ? { github: extra.github } : {}),
     ...(extra.google ? { google: extra.google } : {}),
     ...(extra.browsers ? { browsers: extra.browsers } : {}),
@@ -352,8 +349,8 @@ export function startHome(
     ...(extra.runbooks ? { runbooks: extra.runbooks } : {}),
     ...(extra.policyOf ? { policyOf: extra.policyOf } : {}),
     ...(extra.workingBranch ? { workingBranch: extra.workingBranch } : {}),
-    ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
-    ...(extra.homeCrew ? { homeCrew: extra.homeCrew } : {}),
+    ...(extra.studioApproval ? { studioApproval: extra.studioApproval } : {}),
+    ...(extra.homeStudio ? { homeStudio: extra.homeStudio } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
     ...(extra.pictures ? { pictures: true } : {}),
@@ -453,20 +450,15 @@ export async function world(
     runtime?: ModelRuntime;
     /**
      * Claude's factory on a scripted client (`scriptedClaudeWorld`), which the
-     * computer's Claude conversations run on, and every task's crew binds to.
+     * computer's Claude conversations run on, and every task's studio binds to.
      */
     claude?: ContractWorld;
     scheduleCopy?: Parameters<typeof startPlacedHome>[0]["scheduleCopy"];
     scheduleRequestLimit?: Parameters<typeof startPlacedHome>[0]["scheduleRequestLimit"];
-    /** Whether Firstmate there runs work for another Firstmate now, as the home's SSH connection found. */
-    runsForAnotherFirstmate?: (deviceId: string) => boolean;
+    /** Whether GM there runs work for another GM now, as the home's SSH connection found. */
+    runsForAnotherGm?: (deviceId: string) => boolean;
     /**
-     * Its work starts in Firstmate 3000's folder, as a computer's does
-     * before its first update to HeyGM (`moveComputer`).
-     */
-    inOlderFolder?: boolean;
-    /**
-     * Its crewmates' long commands are background jobs there, kept as the
+     * Its helpers' long commands are background jobs there, kept as the
      * work mode keeps them (`startConversations`); otherwise Pi's own bash.
      * `counted`: it tells the home how many run but names none, as a
      * computer built before it named the job (included in the current work major) does.
@@ -478,40 +470,40 @@ export async function world(
     changes?: readonly string[];
     /** The free disk space the computer reads where its work goes; its own disk's unless named. */
     freeBytes?: (dir: string) => number;
-    /** The home crew's disk space, account choice and git endpoint where they stand in for this Mac's own. */
-    homeCrew?: Parameters<typeof startPlacedHome>[0]["homeCrew"];
+    /** The home studio's disk space, account choice and git endpoint where they stand in for this Mac's own. */
+    homeStudio?: Parameters<typeof startPlacedHome>[0]["homeStudio"];
     /** The computer's git endpoint's list of the branches each task created through it; absent, none. */
-    computerGitCreated?: import("../../src/core/helper/workingCopies").WorkingCopiesOptions["gitCreated"];
-    tools?: readonly CrewmateTool[];
+    computerGitCreated?: import("../../src/core/workMode/workingCopies").WorkingCopiesOptions["gitCreated"];
+    tools?: readonly HelperTool[];
     /** How long the computer waits after its save for its home to update it; `UPDATE_RETURN_MS` unless named. */
     updateReturnMs?: number;
     /** Each line the computer logs, as its own log keeps them. */
     computerLog?: (line: string) => void;
     /** Each line the home logs, as its own log keeps them, across its restarts. */
     homeLog?: (line: string) => void;
-    /** The home's github.com sign-in, whose integrations its crew there reaches through its task channel. */
+    /** The home's github.com sign-in, whose integrations its studio there reaches through its task channel. */
     github?: Parameters<typeof startPlacedHome>[0]["github"];
     secrets?: Parameters<typeof startPlacedHome>[0]["secrets"];
     runbooks?: Parameters<typeof startPlacedHome>[0]["runbooks"];
-    /** The administrator's policy each task's crew reads for its computer (`CrewSupervisorOptions.policyOf`). */
+    /** The administrator's policy each task's studio reads for its computer (`StudioSupervisorOptions.policyOf`). */
     policyOf?: Parameters<typeof startPlacedHome>[0]["policyOf"];
     /** A project's working branch, where its new work starts; absent, none. */
     workingBranch?: Parameters<typeof startPlacedHome>[0]["workingBranch"];
-    /** The crew's approval where a task runs; absent, Full access. */
-    crewApproval?: Parameters<typeof startPlacedHome>[0]["crewApproval"];
+    /** The studio's approval where a task runs; absent, Full access. */
+    studioApproval?: Parameters<typeof startPlacedHome>[0]["studioApproval"];
     /** Google's stand-in, which the home's integrations reach. */
     google?: Parameters<typeof startPlacedHome>[0]["google"];
-    /** The home's knowledge, whose standing directions its crew is told. */
+    /** The home's knowledge, whose standing directions its studio is told. */
     knowledge?: boolean;
     /** The computer's errors and audit events for its administrator's collector, as the work mode builds them. */
-    orgTelemetry?: Parameters<typeof startHelper>[0]["orgTelemetry"];
+    orgTelemetry?: Parameters<typeof startWorkMode>[0]["orgTelemetry"];
     /** A task that moves home runs its conversation here on real Pi. */
     runsHere?: boolean;
     /** Where the computer's task browsers report on the home. */
     browsers?: Parameters<typeof startPlacedHome>[0]["browsers"];
     /** The home's files command, over a scratch home folder (docs/files.md). */
     files?: Parameters<typeof startPlacedHome>[0]["files"];
-    /** The program process the home's crew runs programs in (docs/programs.md). */
+    /** The program process the home's studio runs programs in (docs/programs.md). */
     programProcess?: Parameters<typeof startPlacedHome>[0]["programProcess"];
     /**
      * The computer's task channel, as the work mode opens it
@@ -528,7 +520,7 @@ export async function world(
      */
     secretRuns?: boolean;
     /**
-     * The computer gives its crewmates the stops command over that task
+     * The computer gives its helpers the stops command over that task
      * channel and runs a closed task's stops and keeps at its close order,
      * as the work mode does (docs/leftover-programs.md, "On a computer that
      * runs work"), and the home sweeps its own side of each close
@@ -541,8 +533,8 @@ export async function world(
      */
     personal?: Parameters<typeof startPlacedHome>[0]["personal"];
     /**
-     * The crew's pictures, served by the home over the computer's own Codex and
-     * Grok accounts and made there beside the crewmate, as the work mode
+     * The studio's pictures, served by the home over the computer's own Codex and
+     * Grok accounts and made there beside the helper, as the work mode
      * composes them (`startConversations`, docs/image-generation.md).
      */
     pictures?: boolean;
@@ -584,12 +576,7 @@ export async function world(
     options.remoteLogin ? { remoteLogin: options.remoteLogin } : {},
   );
   await home.settled();
-  // The application-data folder that holds both apps' folders, for a computer
-  // whose work starts in Firstmate 3000's.
-  const appData = options.inOlderFolder ? scratchDir("heygm-placed-app-data-") : undefined;
-  let dataDir = appData
-    ? olderWorkFolder(appData)
-    : join(scratchDir("heygm-placed-computer-"), "work");
+  const dataDir = join(scratchDir("heygm-placed-computer-"), "work");
   mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
@@ -601,7 +588,7 @@ export async function world(
   if (!joined.ok) throw new Error(joined.reason);
   const deviceId = joined.grant.deviceId;
 
-  let run: HelperRun | undefined;
+  let run: WorkModeRun | undefined;
   /** The run's own task folders' writer, which it hands the conversations and its resource sample reads. */
   let runTasks: PlacedTasks | undefined;
   let runJobs: JobManager | undefined;
@@ -622,13 +609,13 @@ export async function world(
   /** Each spec the home asked the computer to open, oldest first. */
   const openedSpecs: PlacedSpec[] = [];
   const startComputer = (
-    tools: readonly CrewmateTool[] | undefined = options.tools,
+    tools: readonly HelperTool[] | undefined = options.tools,
     version = protocolVersion,
   ) => {
     // A new run hands its conversations a PlacedTasks of its own, later; until then none is read.
     runTasks = undefined;
     runJobs = undefined;
-    const started = startHelper({
+    const started = startWorkMode({
       dataDir,
       say: () => {},
       retryMs: [20],
@@ -655,7 +642,7 @@ export async function world(
             ),
           }
         : {}),
-      // Removed, it removes what Firstmate set up here; no agent was set up.
+      // Removed, it removes what GM set up here; no agent was set up.
       cleanUp: () => cleanUp({ dataDir, background: null }),
       conversations: async ({ dataDir: dir, tasks, ask, tell, homeChanges, homeVersion }) => {
         runTasks = tasks;
@@ -805,7 +792,7 @@ export async function world(
         const answer = held.answer.bind(held);
         held.answer = (channel, args) => {
           ordered.push(channel);
-          if (channel === "inf:session:open")
+          if (channel === "gm:session:open")
             openedSpecs.push((args as [{ spec: PlacedSpec }])[0].spec);
           if (workOrderRefusal) return Promise.reject(workOrderRefusal);
           const answered = answer(channel, args);
@@ -872,7 +859,7 @@ export async function world(
       if (status !== "active") throw new Error(`${id} is ${status}, not active`);
     },
     /**
-     * Firstmate on the home quits and starts again over the same folder and
+     * GM on the home quits and starts again over the same folder and
      * port, after `whileStopped` runs on what it left; `beforeListen` sees
      * the new home before the computer can reach it.
      */
@@ -890,10 +877,10 @@ export async function world(
     },
     /**
      * The computer's own process quits, and starts again from the same
-     * folder; updated, with the crewmate tools its new version binds.
+     * folder; updated, with the helper tools its new version binds.
      */
     restartComputer: async (updated?: {
-      tools?: readonly CrewmateTool[];
+      tools?: readonly HelperTool[];
       protocolVersion?: string;
       /** The contract changes its new version lists. */
       changes?: readonly string[];
@@ -909,19 +896,6 @@ export async function world(
     /** The computer's own process quits, as when nobody is logged in there. */
     stopComputer: async () => {
       await run?.stop();
-    },
-    /**
-     * The computer's first update to HeyGM: its work stops, the
-     * one-time move brings Firstmate 3000's folder into HeyGM's, and its
-     * work runs again from there (docs/helper.md, "Under the other name"),
-     * after `moved` runs on the work folder the move made.
-     */
-    moveComputer: async (moved?: (work: string) => void) => {
-      if (!appData) throw new Error("This computer's work is in no older folder.");
-      await run?.stop();
-      dataDir = await moveWorkFolder(appData);
-      moved?.(dataDir);
-      startComputer();
     },
     folders: (taskId: string) =>
       placedTaskFolders(join(dataDir, "tasks"), taskId, join(dataDir, "worktrees")),
@@ -1038,30 +1012,28 @@ export async function adoptHere(repos: PlacedHome["repos"], path: string) {
 
 /** The feed's lines, oldest first. */
 export function feed(home: PlacedHome): string[] {
-  return home.events.flatMap((event) => (event.type === "firstmate_note" ? [event.text] : []));
+  return home.events.flatMap((event) => (event.type === "gm_note" ? [event.text] : []));
 }
 
 /**
- * The newest feed line holding `words`, as a computer that controls the first mate words it
- * there, naming the first mate's computer `there` (docs/view.md, "The first mate's own words");
+ * The newest feed line holding `words`, as a computer that controls the GM words it
+ * there, naming the GM's computer `there` (docs/view.md, "The GM's own words");
  * undefined for a line saved without its fact.
  */
 export function feedNamedThere(home: PlacedHome, words: string, there: string): string | undefined {
   const note = home.events.findLast(
-    (event) => event.type === "firstmate_note" && event.text.includes(words),
+    (event) => event.type === "gm_note" && event.text.includes(words),
   );
-  return note?.type === "firstmate_note" && note.said
-    ? englishOf(placesAs(note.said, there))
-    : undefined;
+  return note?.type === "gm_note" && note.said ? englishOf(placesAs(note.said, there)) : undefined;
 }
 
 export async function commit(dir: string, message: string): Promise<string> {
   await git(dir, ["add", "-A"]);
   await git(dir, [
     "-c",
-    "user.name=Crewmate",
+    "user.name=Helper",
     "-c",
-    "user.email=crew@localhost",
+    "user.email=studio@localhost",
     "commit",
     "-q",
     "-m",

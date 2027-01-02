@@ -7,26 +7,26 @@ import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import {
   PUT_OFF_AHEAD_MS,
-  PUT_OFF_CAPTAIN_LINE,
   PUT_OFF_CARD_TITLE,
   PUT_OFF_CHOICES,
-  PUT_OFF_CREWMATE_LINE,
+  PUT_OFF_HELPER_LINE,
+  PUT_OFF_PERSON_LINE,
   PUT_OFF_PROMPT_MARKER,
   threadPutOff,
 } from "./scenarios/threadPutOff";
 import {
-  SETTLED_CAPTAIN_LINE,
   SETTLED_CARD_TITLE,
   SETTLED_CHOICES,
-  SETTLED_CREWMATE_LINE,
+  SETTLED_HELPER_LINE,
+  SETTLED_PERSON_LINE,
   SETTLED_PROMPT_MARKER,
   SETTLED_REASON,
   threadSettled,
 } from "./scenarios/threadSettled";
 import {
-  SIGN_OFF_CAPTAIN_LINE,
   SIGN_OFF_CARD_TITLE,
-  SIGN_OFF_CREWMATE_LINE,
+  SIGN_OFF_HELPER_LINE,
+  SIGN_OFF_PERSON_LINE,
   SIGN_OFF_PROMPT_MARKER,
   threadSignOff,
 } from "./scenarios/threadSignOff";
@@ -41,13 +41,13 @@ import {
 } from "./stack";
 
 /**
- * Saying you are done under an answer closes it (INF-2845, the captain's
- * direction A: "the crewmate marks a reply that says you are done, in any
- * words, as closing"), and the card stays in front of the captain, ended,
- * until they close it (INF-5561: "even if it's considered a sign-off, the
+ * Saying you are done under an answer closes it (the person's
+ * direction A: "the helper marks a reply that says you are done, in any
+ * words, as closing"), and the card stays in front of the person, ended,
+ * until they close it ("even if it's considered a sign-off, the
  * card should not just disappear in front of me. it should show me the close
  * card button"). The test launches its own app, so it owns every
- * prerequisite. The real first mate turn, crewmate session, card thread and
+ * prerequisite. The real GM turn, helper session, card thread and
  * window run; the mock provider supplies only the two models' words.
  */
 
@@ -60,8 +60,8 @@ async function askAndShow(launched: LaunchedApp, title: string) {
     (entry) => entry.title === SIGN_OFF_CARD_TITLE,
   );
   if (!card?.taskId) throw new Error("the answering card never reached the stack");
-  // The card stays up, ended, only for a captain who had seen it; on a slow
-  // Mac the crewmate's sign-off can land before the window records the
+  // The card stays up, ended, only for a person who had seen it; on a slow
+  // Mac the helper's sign-off can land before the window records the
   // sighting.
   await expectCardSeen(page, SIGN_OFF_CARD_TITLE);
   const taskId = card.taskId;
@@ -70,7 +70,7 @@ async function askAndShow(launched: LaunchedApp, title: string) {
   return { card, taskId, detail };
 }
 
-test("a crewmate's signed-off line under its answer ends the card in front of the captain and closes the task as answered", async () => {
+test("a helper's signed-off line under its answer ends the card in front of the person and closes the task as answered", async () => {
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSignOff],
@@ -83,11 +83,11 @@ test("a crewmate's signed-off line under its answer ends the card in front of th
 
     const box = cardReply(page).field;
     await box.click();
-    await box.fill(SIGN_OFF_CAPTAIN_LINE);
+    await box.fill(SIGN_OFF_PERSON_LINE);
     await cardReply(page).send.click();
 
-    // The crewmate's mark ends the answer: the task closes answered, and the
-    // card the captain was reading stays, ended, with one Close.
+    // The helper's mark ends the answer: the task closes answered, and the
+    // card the person was reading stays, ended, with one Close.
     await expect.poll(detail, { timeout: 30_000 }).toMatchObject({
       status: "done",
       closedReason: "answered",
@@ -95,12 +95,12 @@ test("a crewmate's signed-off line under its answer ends the card in front of th
     await expectEndedCard(page, SIGN_OFF_CARD_TITLE);
     await page.screenshot({ path: test.info().outputPath("sign-off-after.png") });
 
-    // The mark on the crewmate's interim line first was refused and wrote
-    // nothing; only its signed-off line stands under the captain's.
+    // The mark on the helper's interim line first was refused and wrote
+    // nothing; only its signed-off line stands under the person's.
     const thread = await page.evaluate((id) => window.heygm.cards.thread(id), card.id);
     expect(thread.messages.map((line) => [line.who, line.text])).toEqual([
-      ["captain", SIGN_OFF_CAPTAIN_LINE],
-      ["crewmate", SIGN_OFF_CREWMATE_LINE],
+      ["person", SIGN_OFF_PERSON_LINE],
+      ["helper", SIGN_OFF_HELPER_LINE],
     ]);
     await test.info().attach("signed-off-task", {
       body: JSON.stringify({ task: await detail(), thread: thread.messages }, null, 2),
@@ -114,12 +114,12 @@ test("a crewmate's signed-off line under its answer ends the card in front of th
 });
 
 /**
- * A decision the captain's reply settled ends its choices (#454: on 0.8.14
+ * A decision the person's reply settled ends its choices (#454: on 0.8.14
  * the author answered a decision card with a reply in its thread, and its
- * choices stayed pressable afterwards; the captain's pick on INF-11646:
+ * choices stayed pressable afterwards; the person's pick on an earlier task:
  * "Marked settled by your reply, your words kept as its answer").
  */
-test("a decision the captain's reply settled loses its choices, stays ended with the settled line, and closes its answer task", async () => {
+test("a decision the person's reply settled loses its choices, stays ended with the settled line, and closes its answer task", async () => {
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadSettled],
@@ -146,20 +146,20 @@ test("a decision the captain's reply settled loses its choices, stays ended with
 
     const box = cardReply(page).field;
     await box.click();
-    await box.fill(SETTLED_CAPTAIN_LINE);
+    await box.fill(SETTLED_PERSON_LINE);
     await cardReply(page).send.click();
 
     await expect
       .poll(
-        async () => (await thread()).messages.some((line) => line.text === SETTLED_CREWMATE_LINE),
+        async () => (await thread()).messages.some((line) => line.text === SETTLED_HELPER_LINE),
         {
           timeout: 30_000,
         },
       )
       .toBe(true);
-    // The mark ends the card in front of the captain: no choice is left to
+    // The mark ends the card in front of the person: no choice is left to
     // press, one Close stays, and the thread's app line says their reply
-    // settled it, with the reason the crewmate gave.
+    // settled it, with the reason the helper gave.
     await expectEndedCard(page, SETTLED_CARD_TITLE);
     await expect(endedLine(page)).toContainText(SETTLED_REASON);
     await page.screenshot({ path: test.info().outputPath("evidence", "settled-after-answer.png") });
@@ -176,8 +176,8 @@ test("a decision the captain's reply settled loses its choices, stays ended with
     });
     // The mark on the interim line was refused and wrote nothing.
     expect((await thread()).messages.map((line) => [line.who, line.text])).toEqual([
-      ["captain", SETTLED_CAPTAIN_LINE],
-      ["crewmate", SETTLED_CREWMATE_LINE],
+      ["person", SETTLED_PERSON_LINE],
+      ["helper", SETTLED_HELPER_LINE],
     ]);
     // The release note's hero pair, taken from this After view; copied into
     // release-notes/pictures from the run's output.
@@ -204,12 +204,12 @@ test("a decision the captain's reply settled loses its choices, stays ended with
 });
 
 /**
- * A card the captain's reply asks to see later is put off until then (#1318:
- * the captain replied under a crewmate's decision asking for it to come back
- * in a couple of hours, and the card stayed in Waiting on you; INF-13176's
+ * A card the person's reply asks to see later is put off until then (#1318:
+ * the person replied under a helper's decision asking for it to come back
+ * in a couple of hours, and the card stayed in Waiting on you; an earlier task's
  * plan, part put-off-by-reply).
  */
-test("a decision the captain's reply asks to see later leaves Waiting on you, stays ended with the put-off line, and keeps its task open", async () => {
+test("a decision the person's reply asks to see later leaves Waiting on you, stays ended with the put-off line, and keeps its task open", async () => {
   const launched = await launchApp({
     withMockProvider: true,
     scenarios: [threadPutOff],
@@ -238,16 +238,16 @@ test("a decision the captain's reply asks to see later leaves Waiting on you, st
 
     const box = cardReply(page).field;
     await box.click();
-    await box.fill(PUT_OFF_CAPTAIN_LINE);
+    await box.fill(PUT_OFF_PERSON_LINE);
     await cardReply(page).send.click();
 
     await expect
       .poll(
-        async () => (await thread()).messages.some((line) => line.text === PUT_OFF_CREWMATE_LINE),
+        async () => (await thread()).messages.some((line) => line.text === PUT_OFF_HELPER_LINE),
         { timeout: 30_000 },
       )
       .toBe(true);
-    // The mark ends the card in front of the captain: no choice is left to
+    // The mark ends the card in front of the person: no choice is left to
     // press, one Close stays, and the thread's app line says their reply put
     // it off until a time about two hours from now.
     await expectEndedCard(page, PUT_OFF_CARD_TITLE);
@@ -269,8 +269,8 @@ test("a decision the captain's reply asks to see later leaves Waiting on you, st
     expect((await detail()).status).not.toBe("done");
     // The mark on the interim line was refused and wrote nothing.
     expect((await thread()).messages.map((line) => [line.who, line.text])).toEqual([
-      ["captain", PUT_OFF_CAPTAIN_LINE],
-      ["crewmate", PUT_OFF_CREWMATE_LINE],
+      ["person", PUT_OFF_PERSON_LINE],
+      ["helper", PUT_OFF_HELPER_LINE],
     ]);
     // The release note's hero pair, taken from this After view; copied into
     // release-notes/pictures from the run's output.

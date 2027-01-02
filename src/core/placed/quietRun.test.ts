@@ -8,8 +8,8 @@ import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 import { QuietRun } from "./quietRun";
 
-// INF-11418, the captain's "Least-held first and the stuck-run wake": a run that uses
-// almost no processor for 10 minutes while others wait wakes its crewmate with what it
+// The person's "Least-held first and the stuck-run wake": a run that uses
+// almost no processor for 10 minutes while others wait wakes its helper with what it
 // holds and how many wait (docs/heavy-runs.md, "A quiet run"). The reading is the 14-core
 // Mac case the line's other tests read.
 const reading: Extract<ResourceObservation, { status: "sampled" }> = {
@@ -32,7 +32,7 @@ afterEach(() => {
   for (const line of lines.splice(0)) line.dispose();
 });
 
-/** A recorded Mac group: the crewmate's wrapper (parent 4210) and its program, with its processor time. */
+/** A recorded Mac group: the helper's wrapper (parent 4210) and its program, with its processor time. */
 function group(pid: number, cpuTime: string): ProcessReading[] {
   return (
     processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
@@ -119,7 +119,7 @@ describe("a quiet heavy run", () => {
     expect(f.run("lab").quietMs).toBeUndefined();
   });
 
-  it("wakes the run's crewmate once, with what it holds and how many wait, only while another run waits", async () => {
+  it("wakes the run's helper once, with what it holds and how many wait, only while another run waits", async () => {
     const f = fixture();
     const steered: [string, TypedWake][] = [];
     const quiet = new QuietRun({
@@ -211,7 +211,7 @@ describe("a quiet heavy run", () => {
     expect(steered).toEqual([]);
   });
 
-  // INF-11500: most runs place themselves, holding their place with `cat` while the work
+  // Most runs place themselves, holding their place with `cat` while the work
   // runs in another process group, so the held group never works.
   it("never counts a run quiet whose own group has not been seen working", async () => {
     const f = fixture();

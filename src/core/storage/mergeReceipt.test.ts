@@ -4,7 +4,7 @@ import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ForgeError, unconfirmedMerge } from "../forge";
 import { sendMerge } from "../forge/sendMerge";
-import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { personMergeCommits } from "../projectFiles/personMerges";
 import { seedTask } from "../tasks/seedTask";
 import { exportTaskRecords, parseTaskExport } from "../tasks/taskExport";
 import { TaskService } from "../tasks/taskService";
@@ -109,7 +109,7 @@ it("bounds receipt attribution across every host, method and outcome path", asyn
           result ? { own: true, result, at: 2 } : undefined,
         );
         const counts = path === "sent" || path === "lost answer" || path === "queued";
-        expect(captainMergeCommits([{ repoId: "harbour", receipt }], "harbour"), label).toEqual(
+        expect(personMergeCommits([{ repoId: "harbour", receipt }], "harbour"), label).toEqual(
           counts ? [{ sha, ...(range ? { from: base } : {}) }] : [],
         );
         if (path === "refused" || path === "unknown") expect(receipt, label).toBeNull();
@@ -127,7 +127,7 @@ it("bounds receipt attribution across every host, method and outcome path", asyn
 });
 
 // The migration only fills in attribution for receipts that predate it.
-// A later push merged under a captain click already says false and must stay false.
+// A later push merged under a person click already says false and must stay false.
 it("preserves old merge credits on upgrade and never grants a stripped export the missing credit", () => {
   const dir = tmpUserData();
   const older = openDatabase(dir, MIGRATIONS.indexOf(MERGE_RECEIPTS));
@@ -147,7 +147,7 @@ it("preserves old merge credits on upgrade and never grants a stripped export th
       head,
       sha: end,
       at: 5000,
-      ...(id !== "found" ? { by: "captain" } : {}),
+      ...(id !== "found" ? { by: "person" } : {}),
       ...(id === "newer" ? { approved: false } : {}),
     };
     older.prepare("UPDATE changes SET receipt_json=? WHERE task_id=?").run(JSON.stringify(old), id);
@@ -190,7 +190,7 @@ it("keeps a rowless task’s legacy merge on upgrade and reopen", () => {
     branch: "heygm/tides",
     status: "idle",
   });
-  tasks.close(id, { status: "done", reason: "released", actor: "captain" });
+  tasks.close(id, { status: "done", reason: "released", actor: "person" });
   new TaskStore(older).update(id, {
     delivery: {
       mode: "direct-pr",

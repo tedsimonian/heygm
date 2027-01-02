@@ -5,7 +5,7 @@ import type { ProcessReading } from "./processResources";
 
 /**
  * Each program in a machine's tree and the machine program it belongs to
- * (docs/helper.md, "A task's machines"). A booted iOS or iPadOS simulator's
+ * (docs/work-mode.md, "A task's machines"). A booted iOS or iPadOS simulator's
  * memory sits in the hundreds of programs its `launchd_sim` starts, not in
  * `launchd_sim` itself, so a tie that named only the launcher would leave the
  * simulator counted as no task's. A machine another owner holds is left out,

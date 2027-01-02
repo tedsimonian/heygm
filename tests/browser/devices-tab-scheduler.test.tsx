@@ -9,7 +9,7 @@ import { openSize, openWindow } from "./window";
 
 /**
  * The System resource scheduler switch on a computer's row in Settings ->
- * Devices, from INF-16387's approved plan: off by default, in a "While it
+ * Devices, from an approved plan: off by default, in a "While it
  * works" group under What it can do, reached from the keyboard; turning it off
  * while runs wait asks in place naming how many, with Keep it on focused, and
  * Escape gives focus back to the switch (docs/devices.md, "While it works").
@@ -38,12 +38,12 @@ const switchOf = () =>
 
 test("the scheduler switch turns on at once, and turning it off while runs wait asks first", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:list", [BOX]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:standby:list", { standbys: [] });
-  bridge.answer("inf:devices:set-scheduler", (_id: string | null, on: boolean, start?: boolean) =>
+  bridge.answer("gm:devices:list", [BOX]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:standby:list", { standbys: [] });
+  bridge.answer("gm:devices:set-scheduler", (_id: string | null, on: boolean, start?: boolean) =>
     on || start ? { ok: true } : { ok: false, refused: "waiting", waiting: 3 },
   );
   await openSize();
@@ -68,7 +68,7 @@ test("the scheduler switch turns on at once, and turning it off while runs wait 
   switchOf()?.focus();
   await userEvent.keyboard(" ");
   await expect.poll(() => switchOf()?.getAttribute("aria-checked")).toBe("true");
-  expect(bridge.requests("inf:devices:set-scheduler")).toEqual([["box", true, false]]);
+  expect(bridge.requests("gm:devices:set-scheduler")).toEqual([["box", true, false]]);
 
   // Section: turning it off while 3 runs wait asks in place; Escape keeps it on and refocuses it.
   await userEvent.keyboard(" ");
@@ -87,7 +87,7 @@ test("the scheduler switch turns on at once, and turning it off while runs wait 
   await shown("[data-scheduler-question]");
   await userEvent.keyboard("{Tab}{Enter}");
   await expect.poll(() => switchOf()?.getAttribute("aria-checked")).toBe("false");
-  expect(bridge.requests("inf:devices:set-scheduler")).toEqual([
+  expect(bridge.requests("gm:devices:set-scheduler")).toEqual([
     ["box", true, false],
     ["box", false, false],
     ["box", false, false],

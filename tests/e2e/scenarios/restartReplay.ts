@@ -3,7 +3,7 @@ import type { Scenario } from "../mockProvider";
 import { providerMessages } from "../providerRequest";
 
 /**
- * A crewmate whose one long turn the app closes under, again and again
+ * A helper whose one long turn the app closes under, again and again
  * (quit-mid-turn.spec.ts; docs/inbox.md, "A turn a quit or crash cut"). Its
  * turn is held open - the model still working - each time its message
  * arrives, until that message has come back after RESTART_REPLAY_QUITS
@@ -18,9 +18,9 @@ export const MOCK_RESTART_REPLAY_REPORT =
 
 export const restartReplay: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, hasToolResults }) => {
-    if (isFirstmate || !wantsStream) return undefined;
-    if (!isFirstmate && body.includes(RESTART_REPLAY_PROMPT_MARKER) && wantsStream) {
+  ({ body, isGm, wantsStream, hasToolResults }) => {
+    if (isGm || !wantsStream) return undefined;
+    if (!isGm && body.includes(RESTART_REPLAY_PROMPT_MARKER) && wantsStream) {
       if (hasToolResults) {
         return { text: "Reported." };
       }

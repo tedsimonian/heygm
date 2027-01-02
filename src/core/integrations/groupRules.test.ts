@@ -17,7 +17,7 @@ import type { IntegrationCallAudit } from "./serviceTypes";
 /**
  * Group rules on a server the size the ask names (docs/integrations.md,
  * "Group rules"; the request for bulk controls on an MCP server with about
- * 280 actions, and the captain's answers on its plan: Changes sets reads'
+ * 280 actions, and the person's answers on its plan: Changes sets reads'
  * and changes' tools but not the ones the server marks destructive, and a
  * tool added later takes its group's rule at once). The real MCP binding
  * lists the stand-in over stdio, as Settings adds it.

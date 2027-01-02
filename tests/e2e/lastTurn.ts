@@ -8,18 +8,18 @@ import { SHOWN_ENTRY } from "./stack";
 
 declare global {
   interface Window {
-    /** What `askFirstmate` has heard since it sent its message, in order. */
-    __fmAsk?: { heard: string[]; stop: () => void };
+    /** What `askGm` has heard since it sent its message, in order. */
+    __gmAsk?: { heard: string[]; stop: () => void };
   }
 }
 
 /**
  * The last turn above the input (`data-last-turn`, painted by `LastTurn`;
- * docs/composer.md "The last turn"): the captain's last two rounds, a
- * message with the Firstmate's bubble beside it or a card round's row
+ * docs/composer.md "The last turn"): the person's last two rounds, a
+ * message with the GM's bubble beside it or a card round's row
  * (`cardRound`). The older round is marked
  * `data-older`, and the round a newer message pushes out leaves marked
- * `data-leaving`, so `yourBubble` and `mateBubble` read only the newest
+ * `data-leaving`, so `yourBubble` and `gmBubble` read only the newest
  * round. A spec never types the reply's words: they are the mock provider's
  * own, or the line the core kept
  * (`window.heygm.conversation.lastTurn()`).
@@ -33,19 +33,19 @@ export function yourBubble(page: Page, round: "newest" | "older" = "newest"): Lo
 }
 
 /**
- * The Firstmate's bubble in the newest round, or the older one's;
+ * The GM's bubble in the newest round, or the older one's;
  * `data-state` says whether it is `working`, a `reply` or a `problem`, and
- * `data-working` marks a reply the Firstmate keeps working after, while its
+ * `data-working` marks a reply the GM keeps working after, while its
  * mark (`data-last-turn-mark`) shows it.
  */
-export function mateBubble(page: Page, round: "newest" | "older" = "newest"): Locator {
-  return page.locator(`${round === "older" ? OLDER : NEWEST} [data-last-turn-bubble="firstmate"]`);
+export function gmBubble(page: Page, round: "newest" | "older" = "newest"): Locator {
+  return page.locator(`${round === "older" ? OLDER : NEWEST} [data-last-turn-bubble="gm"]`);
 }
 
 /**
  * A card round on the strip (docs/composer.md "Card rounds"): one row with
  * the card's name, a button marked `data-last-turn-card`, before the
- * captain's press or line; `data-card-round` says which.
+ * person's press or line; `data-card-round` says which.
  */
 export function cardRound(page: Page, round: "newest" | "older" = "newest"): Locator {
   return page.locator(`${round === "older" ? OLDER : NEWEST}[data-card-round]`);
@@ -65,16 +65,14 @@ export function conversation(page: Page): Locator {
   return page.locator(`${SHOWN_ENTRY} [data-conversation]`);
 }
 
-/** The captain's words in the shown conversation, oldest first. */
+/** The person's words in the shown conversation, oldest first. */
 export function conversationYou(page: Page): Locator {
   return conversation(page).locator("[data-conversation-you]");
 }
 
-/** The first mate's words in the shown conversation, oldest first. */
+/** The GM's words in the shown conversation, oldest first. */
 export function conversationReplies(page: Page): Locator {
-  return conversation(page).locator(
-    '[data-conversation-mate="firstmate"] [data-conversation-words]',
-  );
+  return conversation(page).locator('[data-conversation-gm="gm"] [data-conversation-words]');
 }
 
 /** The conversation's card tiles, oldest first in Everything. */
@@ -87,7 +85,7 @@ export function conversationView(page: Page, words: string): Locator {
   return page.locator(`${SHOWN_ENTRY} [data-grouped-pill]`, { hasText: words });
 }
 
-/** INF-2218: select the saved words with the pointer, never by replacing browser selection. */
+/** Select the saved words with the pointer, never by replacing browser selection. */
 export async function selectFirstLine(words: Locator): Promise<string> {
   // Center the words before dragging: minimally exposing them at a scroll edge
   // makes Chromium auto-scroll during the gesture and move them away from it.
@@ -123,9 +121,9 @@ async function sendMainMessage(page: Page, text: string): Promise<void> {
 }
 
 /**
- * Sends `text` from the main message and waits until the Firstmate has
+ * Sends `text` from the main message and waits until the GM has
  * answered it whole: after the message's own `user_turn`, the core's
- * `firstmate_reply` and then its busy signal down (docs/composer.md, "The
+ * `gm_reply` and then its busy signal down (docs/composer.md, "The
  * last turn"), and then the message no longer waiting on the answer check's
  * one retry (docs/task-capture.md, "Answer delivery"). A turn that only
  * talked sends its reply line before that retry runs, so the reply alone is
@@ -138,27 +136,27 @@ async function sendMainMessage(page: Page, text: string): Promise<void> {
  * the start of the first game (`justTalkFromStart`), which stands where the
  * main message will be.
  */
-export async function askFirstmate(
+export async function askGm(
   page: Page,
   text: string,
   timeout = 30_000,
   send = sendMainMessage,
 ): Promise<void> {
   await page.evaluate(() => {
-    window.__fmAsk?.stop();
+    window.__gmAsk?.stop();
     const heard: string[] = [];
     const stop = window.heygm.events.on((event) => {
       if (event.type === "user_turn") heard.push("turn");
-      else if (event.type === "firstmate_reply") heard.push("reply");
-      else if (event.type === "firstmate_state") heard.push(event.busy ? "busy" : "idle");
+      else if (event.type === "gm_reply") heard.push("reply");
+      else if (event.type === "gm_state") heard.push(event.busy ? "busy" : "idle");
     });
-    window.__fmAsk = { heard, stop };
+    window.__gmAsk = { heard, stop };
   });
   await send(page, text);
   await expect
     .poll(
       async () => {
-        const heard = await page.evaluate(() => window.__fmAsk?.heard ?? []);
+        const heard = await page.evaluate(() => window.__gmAsk?.heard ?? []);
         const turn = heard.lastIndexOf("turn");
         const reply = turn < 0 ? -1 : heard.indexOf("reply", turn);
         return reply >= 0 && heard.indexOf("idle", reply) >= 0 ? "answered" : heard.join(" > ");
@@ -167,21 +165,21 @@ export async function askFirstmate(
     )
     .toBe("answered");
   const app = appOf(page);
-  if (!app) throw new Error("askFirstmate needs a page the launcher started");
+  if (!app) throw new Error("askGm needs a page the launcher started");
   const userDataDir = await readInMain(() =>
     app.evaluate(({ app: electron }) => electron.getPath("userData")),
   );
   await expect
     .poll(
       async () => {
-        const heard = await page.evaluate(() => window.__fmAsk?.heard ?? []);
+        const heard = await page.evaluate(() => window.__gmAsk?.heard ?? []);
         const state = heard.filter((event) => event === "busy" || event === "idle").at(-1);
         const delivery = readSavedData(
           userDataDir,
           (db) =>
             (
               db
-                .prepare("SELECT delivery FROM captain_asks ORDER BY at DESC, rowid DESC LIMIT 1")
+                .prepare("SELECT delivery FROM person_asks ORDER BY at DESC, rowid DESC LIMIT 1")
                 .get() as { delivery: string } | undefined
             )?.delivery,
         );
@@ -192,7 +190,7 @@ export async function askFirstmate(
       { timeout, message: `the answer check settles "${text}"` },
     )
     .toBe("answered whole");
-  await page.evaluate(() => window.__fmAsk?.stop());
+  await page.evaluate(() => window.__gmAsk?.stop());
 }
 
 /** Delivery states that still wait on the turn that reads the message or on its one retry. */

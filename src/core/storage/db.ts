@@ -2,11 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
-import {
-  repairForeignHomePaths,
-  repairMovedTaskFolders,
-  repairMovedTaskFoldersOffThread,
-} from "../folderMove/taskFolders";
+import { repairForeignHomePaths } from "../folderMove/taskFolders";
 import {
   addCardAfterMerge,
   addCardAnswerer,
@@ -15,8 +11,8 @@ import {
   addCardLiveReads,
   clearInterimAnswers,
 } from "./cardMigrations";
-import { addOriginalCaptainText } from "./correctionMigrations";
-import { addCrewResponses } from "./inboxMigrations";
+import { addOriginalPersonText } from "./correctionMigrations";
+import { addStudioResponses } from "./inboxMigrations";
 import { limitLogFile } from "./logFold";
 import { migrateChanges } from "./migrateChanges";
 import { addCardAppNote } from "./migration-steps/card-app-note";
@@ -56,7 +52,7 @@ import {
 } from "./views";
 
 /**
- * userData/firstmate.db: better-sqlite3 in WAL mode with forward-only
+ * userData/gm.db: better-sqlite3 in WAL mode with forward-only
  * embedded migrations (docs/architecture.md section 7). Each migration runs
  * once, in order, inside a transaction. The ledger is migrations.ts; the
  * steps that need code live with their owners (taskRecordMigrations.ts,
@@ -68,12 +64,12 @@ import {
 export type AppDatabase = Database.Database;
 
 /** The response migration's identity, including for exact predecessor-schema fixtures. */
-export const CREW_RESPONSE_VERSION = MIGRATIONS.indexOf(addCrewResponses) + 1;
+export const STUDIO_RESPONSE_VERSION = MIGRATIONS.indexOf(addStudioResponses) + 1;
 
-/** The shared-card migration's identity (INF-2225), for exact predecessor-schema fixtures. */
+/** The shared-card migration's identity, for exact predecessor-schema fixtures. */
 export const CARD_CONTRIBUTIONS_VERSION = MIGRATIONS.indexOf(addCardContributions) + 1;
 
-/** The migration that cleared the answers interim lines kept (INF-2730). */
+/** The migration that cleared the answers interim lines kept. */
 export const INTERIM_ANSWERS_VERSION = MIGRATIONS.indexOf(clearInterimAnswers) + 1;
 
 /** The current database format, derived from the embedded migration ledger. */
@@ -82,15 +78,15 @@ export const DATABASE_VERSION = MIGRATIONS.length;
 export const STABLE_WRITE_ASKS_VERSION = MIGRATIONS.indexOf(guardStableWriteAsks) + 1;
 
 /** Source captions introduced for new input only, never reconstructed from old text. */
-export const CAPTAIN_TEXT_VERSION = MIGRATIONS.indexOf(addOriginalCaptainText) + 1;
+export const PERSON_TEXT_VERSION = MIGRATIONS.indexOf(addOriginalPersonText) + 1;
 
-/** The migration that made the change record (INF-1868 piece 1). */
+/** The migration that made the change record. */
 export const CHANGES_VERSION = MIGRATIONS.indexOf(migrateChanges) + 1;
 
-/** The migration that removed the host's review edges (INF-1876). */
+/** The migration that removed the host's review edges. */
 export const REVIEW_EDGES_VERSION = MIGRATIONS.indexOf(retireReviewEdges) + 1;
 
-/** The incremental completed-operation state (INF-1998). */
+/** The incremental completed-operation state. */
 export const TOOL_REPETITION_VERSION = MIGRATIONS.indexOf(REPETITION_TABLES) + 1;
 
 export const CARD_ANSWERER_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardAnswerer) + 1;
@@ -105,24 +101,24 @@ export const PLUGIN_KIND_MIGRATION_VERSION = MIGRATIONS.indexOf(addPluginKind) +
 export const HOUSEKEEPING_INDEXES_MIGRATION_VERSION =
   MIGRATIONS.indexOf(addHousekeepingIndexes) + 1;
 
-/** The migration that moved each task's references out of its work shape (INF-1296 piece 2). */
+/** The migration that moved each task's references out of its work shape. */
 export const TASK_REFERENCES_VERSION = MIGRATIONS.indexOf(migrateTaskReferences) + 1;
 
-/** The migration that moved each task's running work to its own row (INF-1296 piece 3). */
+/** The migration that moved each task's running work to its own row. */
 export const TASK_EXECUTION_VERSION = MIGRATIONS.indexOf(migrateTaskExecution) + 1;
 
-/** The migration that moved each task's policy inputs out of its work shape (INF-1296 piece 3). */
+/** The migration that moved each task's policy inputs out of its work shape. */
 export const TASK_POLICIES_VERSION = MIGRATIONS.indexOf(migrateTaskPolicies) + 1;
 
-/** The migration that moved each task's change evidence and permissions to their own rows (INF-1296 piece 4). */
+/** The migration that moved each task's change evidence and permissions to their own rows. */
 export const TASK_DELIVERY_RECORDS_VERSION = MIGRATIONS.indexOf(migrateTaskDeliveryRecords) + 1;
 
 export const TASK_RECORD_RETIREMENT_VERSION = MIGRATIONS.indexOf(migrateTaskRecordRetirement) + 1;
 
-/** The migration that added when a task was pinned (INF-3127 piece 1). */
+/** The migration that added when a task was pinned. */
 export const TASK_PIN_VERSION = MIGRATIONS.indexOf(addTaskPin) + 1;
 
-/** The migration that moved saved release waits, holds and moments to tags (INF-7716 Part 3). */
+/** The migration that moved saved release waits, holds and moments to tags (an earlier task Part 3). */
 export const RELEASE_WAITS_TO_TAGS_VERSION = MIGRATIONS.indexOf(moveReleaseWaitsToTags) + 1;
 
 /** The migration that carried plan chains saved before the careful review ticks into the tick reading. */
@@ -154,7 +150,7 @@ function snapshotOf(path: string): string {
   for (const parent of [tmpdir(), dirname(path)]) {
     let snapshot: string | undefined;
     try {
-      snapshot = mkdtempSync(join(parent, "fm-saved-data-check-"));
+      snapshot = mkdtempSync(join(parent, "gm-saved-data-check-"));
       const copy = join(snapshot, SNAPSHOT_FILE);
       privateCopy(path, copy);
       if (existsSync(`${path}-wal`)) privateCopy(`${path}-wal`, `${copy}-wal`);
@@ -210,7 +206,7 @@ export function schemaHistoryKnown(db: AppDatabase, known: number): boolean {
 /** Inspect before the first writable connection, including WAL setup and derived views. */
 export function assertSavedDataCompatible(userDataDir: string): void {
   assertPersistedFormatsSupported(userDataDir);
-  const path = join(userDataDir, "firstmate.db");
+  const path = join(userDataDir, "gm.db");
   if (!existsSync(path)) return;
   // Startup owns the app's single-instance lock; no normal service writer is running.
   let known: boolean;
@@ -232,18 +228,15 @@ export function openDatabase(userDataDir: string, throughVersion?: number): AppD
 export type OpenDatabaseOptions = {
   /**
    * Skip creating or rebuilding optional query indexes during open, leaving
-   * them for `schedulePendingQueryIndexes` after the core starts running
-   * (INF-9443, INF-9464).
+   * them for `schedulePendingQueryIndexes` after the core starts running.
    */
   deferQueryIndexes?: boolean;
-  /** Leave a moved home's task folders to `openDatabaseForStart`, which repairs them off this thread. */
-  deferFolderRepair?: boolean;
 };
 
 /**
  * Open a folder whose saved data this start has already checked with
- * `assertSavedDataCompatible`, with nothing written to it since: the first
- * mate's start checks before anything else and opens later, so it reads
+ * `assertSavedDataCompatible`, with nothing written to it since: the
+ * GM's start checks before anything else and opens later, so it reads
  * the database's history once, not twice.
  */
 export function openCheckedDatabase(
@@ -252,7 +245,7 @@ export function openCheckedDatabase(
   options?: OpenDatabaseOptions,
 ): AppDatabase {
   mkdirSync(userDataDir, { recursive: true });
-  const db = new Database(join(userDataDir, "firstmate.db"));
+  const db = new Database(join(userDataDir, "gm.db"));
   db.pragma("journal_mode = WAL");
   limitLogFile(db);
   db.pragma("foreign_keys = ON");
@@ -266,10 +259,6 @@ export function openCheckedDatabase(
   registerViewFunctions(db);
   registerTaskSearch(db);
   migrate(db, throughVersion, options?.deferQueryIndexes === true);
-  // A home that already moved still names the older folder on a task held
-  // elsewhere. Each move is repaired once, and a folder with no move record
-  // is left alone (folderMove/taskFolders.ts).
-  if (!options?.deferFolderRepair) repairMovedTaskFolders(userDataDir, db);
   // A home moved from another kind of computer before the arrive read its paths in their own
   // form still names the old data folder (#1550). Idempotent (folderMove/taskFolders.ts).
   repairForeignHomePaths(userDataDir, db);
@@ -278,7 +267,7 @@ export function openCheckedDatabase(
 }
 
 /**
- * `openCheckedDatabase` for the first mate's start, whose window and phone
+ * `openCheckedDatabase` for the GM's start, whose window and phone
  * wait on this thread: the optional query indexes are built once the core
  * runs, and a moved home's task folders are repaired on the database thread,
  * before the caller can read a task.
@@ -286,9 +275,7 @@ export function openCheckedDatabase(
 export async function openDatabaseForStart(userDataDir: string): Promise<AppDatabase> {
   const db = openCheckedDatabase(userDataDir, undefined, {
     deferQueryIndexes: true,
-    deferFolderRepair: true,
   });
-  await repairMovedTaskFoldersOffThread(userDataDir, db);
   return db;
 }
 

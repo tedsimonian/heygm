@@ -9,11 +9,11 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * The crash file (INF-17473's ask: "when HeyGM's background process
+ * The crash file (an earlier task's ask: "when HeyGM's background process
  * crashes, keep a crash file only on that computer that names the channel of
  * the answer being made"; docs/crash-file.md). The app itself runs out of
  * memory, on its main thread while it answers a paired window, and on a
- * worker thread, where 14 earlier crashes ended (INF-17458).
+ * worker thread, where 14 earlier crashes ended.
  *
  * Promised result: one file each, holding the answer's channel only while one
  * was made, the main heap's figures and none of the answer's words; the
@@ -23,7 +23,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /** A heap small enough to fill in a second, over the few hundred MB the app starts with. */
 const SMALL_HEAP = "--js-flags=--max-old-space-size=700";
-const CHANNEL = "inf:app:healthcheck";
+const CHANNEL = "gm:app:healthcheck";
 
 const crashFolder = (userDataDir: string) => join(userDataDir, "Crashpad");
 const crashFiles = (userDataDir: string) =>

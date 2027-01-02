@@ -130,7 +130,7 @@ export function monthName(date: string): string {
   return formatLanguageDate(new Date(year ?? 2000, (month ?? 1) - 1, 1), { month: "short" });
 }
 
-/** Crew time in hours: whole past ten, otherwise two significant digits, so a short record never reads 0. */
+/** Studio time in hours: whole past ten, otherwise two significant digits, so a short record never reads 0. */
 function hours(ms: number): string {
   const value = ms / 3_600_000;
   return value >= 10
@@ -187,9 +187,9 @@ function figureValue(
           }
         : undefined;
     case "hours":
-      return read.crewMs === undefined ? undefined : { value: hours(read.crewMs) };
+      return read.studioMs === undefined ? undefined : { value: hours(read.studioMs) };
     case "peak":
-      return read.peakCrew === undefined ? undefined : { value: formatNumber(read.peakCrew) };
+      return read.peakStudio === undefined ? undefined : { value: formatNumber(read.peakStudio) };
     case "merged":
       return read.merged === undefined ? undefined : { value: formatNumber(read.merged) };
     case "run":
@@ -223,7 +223,7 @@ function yearOf(read: UsageWrapped): string {
   return formatNumber(new Date(read.at).getFullYear(), { useGrouping: false });
 }
 
-/** The picture's title: "My 2026", "My last 30 days" or "My crew so far". */
+/** The picture's title: "My 2026", "My last 30 days" or "My studio so far". */
 export function wrappedTitle(read: UsageWrapped): string {
   switch (read.query.period) {
     case "year":
@@ -235,7 +235,7 @@ export function wrappedTitle(read: UsageWrapped): string {
   }
 }
 
-/** The period alone, for Crew table's title: "2026", "Last 30 days" or "All time". */
+/** The period alone, for Studio table's title: "2026", "Last 30 days" or "All time". */
 export function wrappedWhen(read: UsageWrapped): string {
   if (read.query.period === "year") return yearOf(read);
   return WRAPPED_PERIOD_WORDS[read.query.period];

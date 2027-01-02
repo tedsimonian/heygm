@@ -14,7 +14,7 @@ import type { RowMenuItem } from "../design";
 import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useRestLabel } from "../design/core/restLabel";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import {
   AllowanceReaderSheet,
   type ReaderSheetActions,
@@ -26,10 +26,10 @@ import { BudgetLine, BudgetSheet, budgetItem, useBudgetSheet } from "./BudgetShe
 import type { ModelCheckLine } from "./modelChecks";
 import { OneActiveStop } from "./OneActiveStop";
 import { type OneActiveSeat, oneActiveCaption, railUnder, saysNotActive } from "./oneActiveGroup";
-import { CREDITS_SITE, CREW_PREFERRED_MARK, SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
+import { CREDITS_SITE, STUDIO_PREFERRED_MARK, SUBSCRIPTIONS_WORDS } from "./subscriptionsWords";
 
 /**
- * A mark beside an account's name (✱, firstmate) whose meaning is not
+ * A mark beside an account's name (✱, gm) whose meaning is not
  * written out: a Tab stop of its own that shows its words on rest, the
  * pointer's or the keyboard's focus, and names itself with them
  * (docs/keyboard.md, "Facts shown on rest").
@@ -126,7 +126,7 @@ export function savedResetItem(
 /**
  * One account's own settings and its Rename (never for Claude, which follows
  * its own identity), the same on this Mac and on a computer that runs work:
- * Prefer for crew work and Paused are on/off settings, drawn as switches at
+ * Prefer for studio work and Paused are on/off settings, drawn as switches at
  * the menu's top (design skill RowMenu, "Settings"); Rename is an action.
  * A provider that runs one account at a time offers Make active instead,
  * an action whose detail names the account it replaces (`replaces`: the
@@ -175,7 +175,7 @@ export function accountSettingItems(
           checked: account.pinned,
           trailing: (
             <span style={{ color: "var(--accent)", fontFamily: "var(--font-mono)" }}>
-              {CREW_PREFERRED_MARK}
+              {STUDIO_PREFERRED_MARK}
             </span>
           ),
           onSelect: on.onTogglePin,
@@ -227,7 +227,7 @@ export type AccountOff = {
   reader?: string;
 };
 
-/** A row's mono tag beside its name: the first mate's account, or its allowance reader. */
+/** A row's mono tag beside its name: the GM's account, or its allowance reader. */
 const TAG_STYLE: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: 10,
@@ -352,7 +352,7 @@ export function AccountRow({
   arrived?: boolean;
   /**
    * The computer that runs work this account is on, by the name its words
-   * give "this computer". Absent, the account is the first mate's computer's:
+   * give "this computer". Absent, the account is the GM's computer's:
    * this computer where it lives, its name on a computer that controls it.
    */
   place?: string;
@@ -479,7 +479,7 @@ export function AccountRow({
   return (
     <>
       <div
-        className="fm-subs-row"
+        className="gm-subs-row"
         data-account-row={account.id}
         data-row-kind={view.kind}
         data-hold={standingCutOff(account, Date.now())?.class}
@@ -488,7 +488,7 @@ export function AccountRow({
         data-one-active={seat?.place}
         data-not-active={notActive ? "" : undefined}
       >
-        <span className="fm-subs-dot">
+        <span className="gm-subs-dot">
           <StatusDot
             tone={view.dot}
             label={view.dotLabel}
@@ -497,17 +497,17 @@ export function AccountRow({
           />
         </span>
         <span
-          className="fm-subs-prov"
+          className="gm-subs-prov"
           data-repeat={seat && seat.place !== "first" ? "" : undefined}
         >
           {providerName}
           {seat?.place === "first" && (
-            <span className="fm-subs-cap" data-one-active-caption="">
+            <span className="gm-subs-cap" data-one-active-caption="">
               {oneActiveCaption(seat)}
             </span>
           )}
         </span>
-        <div className="fm-subs-who" data-one-active-rail={seat?.place}>
+        <div className="gm-subs-who" data-one-active-rail={seat?.place}>
           {seat && (
             <OneActiveStop
               accountId={account.id}
@@ -517,7 +517,7 @@ export function AccountRow({
               {...(onArmSwitch ? { onArm: onArmSwitch } : {})}
             />
           )}
-          <div className="fm-subs-who-text">
+          <div className="gm-subs-who-text">
             {renaming ? (
               // Wraps inside its own column, so a cramped row stacks the
               // buttons under the input instead of overlapping the meters.
@@ -545,32 +545,32 @@ export function AccountRow({
               </form>
             ) : (
               <>
-                <span className="fm-subs-label">
-                  <span className="fm-subs-name" data-account-name="">
-                    <span className="fm-subs-prov-inline">{providerName} · </span>
+                <span className="gm-subs-label">
+                  <span className="gm-subs-name" data-account-name="">
+                    <span className="gm-subs-prov-inline">{providerName} · </span>
                     <PrivateText text={account.label} />
                   </span>
                   {/* A one-at-a-time provider's account in use shows by its lit stop, in a group. */}
                   {account.pinned && !isOneActiveProvider(account.providerId) && (
                     <AccountMark
-                      words={SUBSCRIPTIONS_WORDS.crewPreferredMarkTitle}
-                      data-crew-preferred=""
+                      words={SUBSCRIPTIONS_WORDS.studioPreferredMarkTitle}
+                      data-studio-preferred=""
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "var(--text-sm)",
                         color: "var(--accent)",
                       }}
                     >
-                      {CREW_PREFERRED_MARK}
+                      {STUDIO_PREFERRED_MARK}
                     </AccountMark>
                   )}
                   {isFlagship && (
                     <AccountMark
-                      words={SUBSCRIPTIONS_WORDS.firstmateAccountTagTitle}
-                      data-firstmate-account=""
+                      words={SUBSCRIPTIONS_WORDS.gmAccountTagTitle}
+                      data-gm-account=""
                       style={{ ...TAG_STYLE, color: "var(--accent)" }}
                     >
-                      {SUBSCRIPTIONS_WORDS.firstmateAccountTag}
+                      {SUBSCRIPTIONS_WORDS.gmAccountTag}
                     </AccountMark>
                   )}
                   {view.reader && (
@@ -584,15 +584,15 @@ export function AccountRow({
                   )}
                   {useOn && <UseOnTag useOn={account.useOn} projects={useOn.projects} />}
                 </span>
-                <span className="fm-subs-sub">{view.sub}</span>
+                <span className="gm-subs-sub">{view.sub}</span>
                 {seat?.place === "first" && (
-                  <span className="fm-subs-cap-inline">{oneActiveCaption(seat)}</span>
+                  <span className="gm-subs-cap-inline">{oneActiveCaption(seat)}</span>
                 )}
               </>
             )}
           </div>
         </div>
-        <div className="fm-subs-flow">
+        <div className="gm-subs-flow">
           {view.meters.map((meter) => (
             <QuotaMicroMeter
               key={meter.id}
@@ -606,7 +606,7 @@ export function AccountRow({
           ))}
           {view.verdict && (
             <span
-              className="fm-subs-verdict"
+              className="gm-subs-verdict"
               data-tone={view.verdict.tone}
               ref={repeated === view.verdict.text ? repeatedFit.ref : undefined}
             >
@@ -614,18 +614,18 @@ export function AccountRow({
             </span>
           )}
           {view.credits && (
-            <span className="fm-subs-credits" data-credits="">
+            <span className="gm-subs-credits" data-credits="">
               {view.credits}
             </span>
           )}
           {view.savedResets && (
-            <span className="fm-subs-credits" data-saved-resets="">
+            <span className="gm-subs-credits" data-saved-resets="">
               {view.savedResets}
             </span>
           )}
           {view.stateText ? (
             <span
-              className="fm-subs-state"
+              className="gm-subs-state"
               data-tone={view.stateTone}
               ref={repeated === view.stateText ? repeatedFit.ref : undefined}
             >
@@ -633,10 +633,10 @@ export function AccountRow({
             </span>
           ) : null}
           {budget && account.budget && (
-            <BudgetLine className="fm-subs-credits" budget={account.budget} row={quotaRow} />
+            <BudgetLine className="gm-subs-credits" budget={account.budget} row={quotaRow} />
           )}
           {rowSaysMonth(account) && (
-            <SpendLine className="fm-subs-credits" accountId={account.id} />
+            <SpendLine className="gm-subs-credits" accountId={account.id} />
           )}
           {view.signIn && (
             <Button
@@ -663,7 +663,7 @@ export function AccountRow({
             </Button>
           )}
         </div>
-        <span className="fm-subs-menu">
+        <span className="gm-subs-menu">
           <RowMenu
             label={m.settingsSubscriptionsRowActions({ account: account.label })}
             items={items}
@@ -672,7 +672,7 @@ export function AccountRow({
       </div>
       {modelCheck && (
         <div
-          className="fm-subs-model-check"
+          className="gm-subs-model-check"
           data-model-check={account.id}
           data-one-active-line={railUnder(seat)}
           data-outcome={modelCheck.state === "running" ? "running" : modelCheck.outcome}
@@ -684,7 +684,7 @@ export function AccountRow({
             <>
               {here(modelCheck.text)}
               {modelCheck.details?.map((detail) => (
-                <div key={detail} className="fm-subs-model-check-detail">
+                <div key={detail} className="gm-subs-model-check-detail">
                   {detail}
                 </div>
               ))}
@@ -693,7 +693,7 @@ export function AccountRow({
         </div>
       )}
       {(useOnOpen || onAnswerUseOn) && useOn && (
-        <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
+        <div className="gm-subs-panel" data-one-active-line={railUnder(seat)}>
           <UseOnPanel
             account={account.label}
             useOn={account.useOn}
@@ -708,7 +708,7 @@ export function AccountRow({
       )}
       {resetArmed && (
         <div
-          className="fm-subs-panel fm-subs-reset-confirm"
+          className="gm-subs-panel gm-subs-reset-confirm"
           data-one-active-line={railUnder(seat)}
           style={{
             display: "flex",
@@ -736,7 +736,7 @@ export function AccountRow({
         </div>
       )}
       {readerOpen && reader && !off.reader && (
-        <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
+        <div className="gm-subs-panel" data-one-active-line={railUnder(seat)}>
           {/* Each fill redraws the sheet, so a card's command replaces whatever the sheet showed. */}
           <AllowanceReaderSheet
             key={readerFill}
@@ -747,7 +747,7 @@ export function AccountRow({
         </div>
       )}
       {budgetOpen && budget && (
-        <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
+        <div className="gm-subs-panel" data-one-active-line={railUnder(seat)}>
           <BudgetSheet account={account} save={budget} />
         </div>
       )}

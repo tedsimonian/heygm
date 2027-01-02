@@ -1,18 +1,15 @@
-import { bootUnit, serviceUnit } from "@core/helper/background";
+import { bootUnit, serviceUnit } from "@core/workMode/background";
 import { describe, expect, it } from "vitest";
 import { execStart } from "../../tests/helpers/unitExecStart";
 import { runCommand, runOptions } from "./runCommand";
 import { workCommand } from "./workCommand";
 
-/** How the app knows it was started to run work for another Mac (docs/helper.md). */
+/** How the app knows it was started to run work for another Mac (docs/work-mode.md). */
 
 describe("starting the app to run work", () => {
   it("reads the words after work, packaged or not", () => {
     expect(
-      workCommand(
-        ["/Applications/Firstmate 3000.app/Contents/MacOS/Firstmate 3000", "work", "run"],
-        false,
-      ),
+      workCommand(["/Applications/HeyGM.app/Contents/MacOS/HeyGM", "work", "run"], false),
     ).toEqual(["run"]);
     expect(
       workCommand(
@@ -20,19 +17,19 @@ describe("starting the app to run work", () => {
         true,
       ),
     ).toEqual(["join", "link"]);
-    expect(workCommand(["/app/Firstmate 3000", "work"], false)).toEqual([]);
+    expect(workCommand(["/app/HeyGM", "work"], false)).toEqual([]);
   });
 
   it("is the app itself for any other start", () => {
-    expect(workCommand(["/app/Firstmate 3000"], false)).toBeNull();
-    expect(workCommand(["/app/Firstmate 3000", "-psn_0_12345"], false)).toBeNull();
+    expect(workCommand(["/app/HeyGM"], false)).toBeNull();
+    expect(workCommand(["/app/HeyGM", "-psn_0_12345"], false)).toBeNull();
     expect(workCommand(["/electron", "/repo/out/main/index.js"], true)).toBeNull();
     // The entry itself is never read as the word.
     expect(workCommand(["/electron", "work"], true)).toBeNull();
   });
 });
 
-// A user's report on HeyGM 0.8.0 under niri, reproduced by INF-4321: Electron picks Wayland
+// A user's report on HeyGM 0.8.0 under niri, reproduced by an earlier task: Electron picks Wayland
 // from the session type niri puts into the user's systemd before any of the app's code runs, finds
 // no display and ends. A Linux unit's command names X11, the display the run starts of its own, and
 // still reads as the command it starts, packaged or from a development checkout.

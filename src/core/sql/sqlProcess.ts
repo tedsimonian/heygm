@@ -5,7 +5,7 @@ import type { SqlChildMessage, SqlParentMessage } from "./sqlProtocol";
  * The query process's entry (plugin data surface, Phase B). Its own process,
  * not a worker thread: one native SQLite step cannot be interrupted from
  * JavaScript, so a runaway statement is stopped by killing the process that
- * runs it (./sqlService.ts), which a thread cannot be (captain's decision on
+ * runs it (./sqlService.ts), which a thread cannot be (person's decision on
  * the vehicle, 2026-09-24).
  *
  * The same file runs under Electron's `utilityProcess` in the app (reached

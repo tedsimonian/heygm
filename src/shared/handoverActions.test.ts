@@ -5,8 +5,8 @@ import { SECRETS_AREAS } from "./secrets";
 import type { DeviceSignIns } from "./signIns";
 
 /**
- * The first mate's cards for the acts in Settings that stay the captain's
- * own click (INF-5326's approved plan, piece 2): each card's button opens
+ * The GM's cards for the acts in Settings that stay the person's
+ * own click (an approved plan, piece 2): each card's button opens
  * the exact place, and none is offered where its act does not apply.
  */
 
@@ -25,7 +25,7 @@ const MINI: DeviceView = {
   tasks: 0,
   runs: [],
 };
-/** A Mac that only controls the first mate. */
+/** A Mac that only controls the GM. */
 const AIR: DeviceView = { id: "air", kind: "view", name: "MacBook Air", pairedAt: 1 };
 
 function offer(action: keyof typeof ACTIONS, value: unknown, current: unknown, also?: unknown) {
@@ -67,7 +67,7 @@ describe("cards for a computer's own acts", () => {
     ).toThrow("does not reach Mac mini by its address");
   });
 
-  it("offers none for a Mac that only controls the first mate, or one being removed", () => {
+  it("offers none for a Mac that only controls the GM, or one being removed", () => {
     for (const action of ["device-change-address", "home-move"] as const) {
       expect(() => offer(action, { deviceId: AIR.id }, [AIR, MINI])).toThrow("runs no work");
       expect(() =>
@@ -83,7 +83,7 @@ describe("cards for a computer's own acts", () => {
     );
   });
 
-  it("moves the first mate only to a computer in reach on this version", () => {
+  it("moves the GM only to a computer in reach on this version", () => {
     expect(() => offer("home-move", { deviceId: MINI.id }, [{ ...MINI, inReach: false }])).toThrow(
       "out of reach",
     );
@@ -137,8 +137,8 @@ describe("a computer's own GitHub sign-in", () => {
   });
 });
 
-describe("the other acts that stay the captain's", () => {
-  it("asks which of two first mates to keep only while two answer", () => {
+describe("the other acts that stay the person's", () => {
+  it("asks which of two GMs to keep only while two answer", () => {
     const two = { standbys: [], twoHomes: { deviceId: "mini", name: "Mac mini" } };
     expect(offer("keep-home", {}, two)).toMatchObject({ label: "Open Devices" });
     expect(offer("keep-home", {}, two).arrival).toEqual({ fromHome: true });

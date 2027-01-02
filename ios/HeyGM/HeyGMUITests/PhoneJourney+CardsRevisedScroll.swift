@@ -2,10 +2,10 @@ import XCTest
 
 /// The cards-revised-scroll part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-6865, the captain: "having a problem with this card - i can't scroll further up, so i can't see the action
-    /// buttons". INF-6866 found the cause: a long card revised in place into folded sections with marked new parts, while
-    /// the captain read it at its end, left the body frame an inner scroller of a stale height that took the swipe.
-    /// Data: a crewmate's long decision as card 2 of 3, with figures, two questions, six sections and three choices,
+    /// The person: "having a problem with this card - i can't scroll further up, so i can't see the action
+    /// buttons". An earlier task found the cause: a long card revised in place into folded sections with marked new parts, while
+    /// the person read it at its end, left the body frame an inner scroller of a stale height that took the swipe.
+    /// Data: a helper's long decision as card 2 of 3, with figures, two questions, six sections and three choices,
     /// revised in place with its new parts marked and every section open, then, while read at its end, revised in place
     /// again into folded sections with its new parts marked.
     /// Completion, after each version: the body's first words sit at the body's top at rest and at the card's end, a
@@ -25,7 +25,7 @@ extension PhoneJourney {
         try await reviseInPlace("marked")
         problems += revisedScrollProblems("2 revised with its new parts marked, read from its top", first: first, actions: actions)
 
-        // The captain reads down to the card's end, and the crewmate folds every section while it is there.
+        // The person reads down to the card's end, and the helper folds every section while it is there.
         settleRevisedScroll(up: true)
         try await reviseInPlace("folded-marked")
         problems += revisedScrollProblems("3 revised into folded sections with new parts marked, read at its end",
@@ -34,7 +34,7 @@ extension PhoneJourney {
         XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
     }
 
-    /// The crewmate's revision in place, once the phone draws it: its revised line names the new version's changes.
+    /// The helper's revision in place, once the phone draws it: its revised line names the new version's changes.
     private func reviseInPlace(_ version: String) async throws {
         let revised = app.staticTexts["card-revised"]
         let before = revised.exists ? revised.label : ""
@@ -98,7 +98,7 @@ extension PhoneJourney {
             let before = body.exists ? body.frame.minY : scroll.frame.minY
             up ? scroll.swipeUp() : scroll.swipeDown()
             waitForSteadyTarget(scroll)
-            // INF-7071: a still body alone is not the end. The simulator's system gesture check once held a swipe's touches
+            // A still body alone is not the end. The simulator's system gesture check once held a swipe's touches
             // until after the lift, so the card's scroller never began that swipe; the body held still a third of the way
             // down and the choices were read 3,200 pt below the card's foot.
             if abs((body.exists ? body.frame.minY : scroll.frame.minY) - before) < 1 && revisedEndShows(up: up) { return }

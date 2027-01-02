@@ -9,7 +9,7 @@ import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
  * Copy on a card's block of exact text (#501: a card held a ready-to-send
  * email, and the author selected it by hand, expecting one click to copy the
  * exact block, without sending it or risking missed lines). A block marked
- * `data-inf-copy` gets the bridge's own Copy; a person's press puts the
+ * `data-gm-copy` gets the bridge's own Copy; a person's press puts the
  * block's shown text on the clipboard as plain text, every line, blank line
  * and indent, without the button's word or a hidden part, and a card's own
  * script cannot press it. The body goes through the real bridge, frame
@@ -21,13 +21,13 @@ const FRAME = "block-copy";
 
 const BODY = `
   <p>I drafted the reply to the venue below. Nothing is sent.</p>
-  <div data-inf-copy id="email"><p>Hi Dana,</p><p>Thanks for holding the hall for <b>March 14</b>.</p><p>Best,<br>Sam</p></div>
-  <pre class="inf-mono" data-inf-copy id="command">cd ~/venue-site
+  <div data-gm-copy id="email"><p>Hi Dana,</p><p>Thanks for holding the hall for <b>March 14</b>.</p><p>Best,<br>Sam</p></div>
+  <pre class="gm-mono" data-gm-copy id="command">cd ~/venue-site
 
   npm run build<span hidden> --secret</span>
 	rsync -a dist/ host:/srv/venue</pre>
   <p id="plain">An explanation that is not marked.</p>
-  <p><button type="button" data-inf-action="later">Later</button></p>`;
+  <p><button type="button" data-gm-action="later">Later</button></p>`;
 
 // Worked out from BODY as a person sees it: a paragraph break is one blank
 // line, <br> one line break, and the hidden part shows nothing.
@@ -36,7 +36,7 @@ const COMMAND = "cd ~/venue-site\n\n  npm run build\n\trsync -a dist/ host:/srv/
 
 /** The body's own script, which presses Copy on the command the only ways a script can. */
 const SCRIPT = `window.pressByScript = function () {
-  var button = document.querySelector("#command > [data-inf-copy-button]");
+  var button = document.querySelector("#command > [data-gm-copy-button]");
   button.click();
   button.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
   button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -70,16 +70,16 @@ async function mount(past = false): Promise<Heard[]> {
     heard.push(data);
     if (data.type !== "ready") return;
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "keys", pictures: true, escape: false },
+      { gm: FRAME_BRIDGE_VERSION, type: "keys", pictures: true, escape: false },
       "*",
     );
     frame.contentWindow?.postMessage(
-      { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+      { gm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
       "*",
     );
     if (past)
       frame.contentWindow?.postMessage(
-        { fm: FRAME_BRIDGE_VERSION, type: "form", fill: null, readOnly: true },
+        { gm: FRAME_BRIDGE_VERSION, type: "form", fill: null, readOnly: true },
         "*",
       );
   });
@@ -128,9 +128,9 @@ async function clipboard(): Promise<{ plain: string; html: string }> {
 /** Each Copy's block and words, as drawn. */
 function copies() {
   return inFrame(() =>
-    [...document.querySelectorAll("[data-inf-copy-button]")].map((button) => ({
+    [...document.querySelectorAll("[data-gm-copy-button]")].map((button) => ({
       block: button.parentElement?.id,
-      word: button.getAttribute("data-inf-word"),
+      word: button.getAttribute("data-gm-word"),
       first: button.parentElement?.firstElementChild === button,
     })),
   );
@@ -143,22 +143,22 @@ test("a press on a marked block's Copy puts its exact shown text on the clipboar
     { block: "command", word: "Copy", first: true },
   ]);
 
-  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#email > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect(await clipboard()).toEqual({ plain: EMAIL, html: "" });
   expect(
     await inFrame(() =>
-      document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+      document.querySelector("#email > [data-gm-copy-button]")?.getAttribute("data-gm-word"),
     ),
   ).toBe("Copied");
 
-  await commands.clickInFrame(FRAME, "#command > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#command > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(COMMAND);
   // Copied reads Copy again a moment later.
   await expect
     .poll(
       () =>
         inFrame(() =>
-          document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+          document.querySelector("#email > [data-gm-copy-button]")?.getAttribute("data-gm-word"),
         ),
       { timeout: 4000 },
     )
@@ -184,7 +184,7 @@ test("Copy is a Tab stop, and Enter or Space on it copies", async () => {
   expect((await clipboard()).plain).toBe(EMAIL);
 
   await inFrame(() =>
-    document.querySelector<HTMLElement>("#email > [data-inf-copy-button]")?.focus(),
+    document.querySelector<HTMLElement>("#email > [data-gm-copy-button]")?.focus(),
   );
   await userEvent.keyboard("{Tab}");
   expect(
@@ -198,16 +198,16 @@ test("a finger's held press on Copy copies, as on a phone", async () => {
   await mount();
   await expect.poll(copies).toHaveLength(2);
   // The clipboard holds the other block first, so a hold that copied nothing cannot pass.
-  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#email > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(EMAIL);
-  await commands.holdTouchInFrame(FRAME, "#command > [data-inf-copy-button]", 400);
+  await commands.holdTouchInFrame(FRAME, "#command > [data-gm-copy-button]", 400);
   expect((await clipboard()).plain).toBe(COMMAND);
 });
 
 test("a card's own script cannot press Copy", async () => {
   const heard = await mount();
   await expect.poll(copies).toHaveLength(2);
-  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#email > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(EMAIL);
 
   await inFrame(() => (window as unknown as { pressByScript: () => void }).pressByScript());
@@ -215,7 +215,7 @@ test("a card's own script cannot press Copy", async () => {
   expect((await clipboard()).plain).toBe(EMAIL);
   expect(
     await inFrame(() =>
-      document.querySelector("#command > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+      document.querySelector("#command > [data-gm-copy-button]")?.getAttribute("data-gm-word"),
     ),
   ).toBe("Copy");
   expect(heard.filter((message) => message.type === "copy")).toEqual([]);
@@ -230,7 +230,7 @@ test("a past card's Copy still copies", async () => {
     .poll(() =>
       inFrame(() =>
         [...document.querySelectorAll<HTMLButtonElement>("button")].map((button) => [
-          button.hasAttribute("data-inf-copy-button") ? "copy" : "answer",
+          button.hasAttribute("data-gm-copy-button") ? "copy" : "answer",
           button.disabled,
         ]),
       ),
@@ -240,9 +240,9 @@ test("a past card's Copy still copies", async () => {
       ["copy", false],
       ["answer", true],
     ]);
-  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#email > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(EMAIL);
-  await commands.clickInFrame(FRAME, "#command > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#command > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(COMMAND);
 });
 
@@ -261,7 +261,7 @@ test("a marked block of raw lines shows and copies every line, blank line and in
     RAW_EMAIL,
   );
   await expect
-    .poll(() => inFrame(() => !!document.querySelector("#email > [data-inf-copy-button]")))
+    .poll(() => inFrame(() => !!document.querySelector("#email > [data-gm-copy-button]")))
     .toBe(true);
   // Shown: each of the text's ten lines, blank ones included, sits on a line of its own, where a
   // run-on block would fill one or two.
@@ -272,7 +272,7 @@ test("a marked block of raw lines shows and copies every line, blank line and in
     return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
   });
   expect(shown).toBe(10);
-  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  await commands.clickInFrame(FRAME, "#email > [data-gm-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(RAW_EMAIL);
 });
 
@@ -387,12 +387,12 @@ test("Copy gives back exactly the block's shown text, for any generated block", 
       .poll(() =>
         commands.evaluateInFrame(
           FRAME,
-          "((target) => !!document.querySelector(target + ' > [data-inf-copy-button]'))",
+          "((target) => !!document.querySelector(target + ' > [data-gm-copy-button]'))",
           target,
         ),
       )
       .toBe(true);
-    await commands.clickInFrame(FRAME, `${target} > [data-inf-copy-button]`, { x: 0.5, y: 0.5 });
+    await commands.clickInFrame(FRAME, `${target} > [data-gm-copy-button]`, { x: 0.5, y: 0.5 });
     expect((await clipboard()).plain, `case ${at}: ${JSON.stringify(block.html)}`).toBe(
       block.shown,
     );

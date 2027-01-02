@@ -16,7 +16,7 @@ import type { SourceView } from "./sources";
 
 /**
  * An entry as both read sides show it (docs/knowledge.md, "Reading"): the
- * agent's tools and the captain's window. What a finding's status is - how
+ * agent's tools and the person's window. What a finding's status is - how
  * far it was checked, and whether something disputes or supersedes it - is
  * derived here from its assessments and relations, never stored.
  */

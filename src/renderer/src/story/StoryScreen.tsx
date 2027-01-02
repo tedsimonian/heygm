@@ -631,11 +631,11 @@ function Overview({
             <button
               key={id}
               type="button"
-              className="fm-work-row"
+              className="gm-work-row"
               data-story-item={id}
               onClick={() => onOpen({ at: "suggestion", id })}
             >
-              <i className="fm-lamp" data-tone="need" />
+              <i className="gm-lamp" data-tone="need" />
               <b>{m.storyNewTitle({ title: change.title ?? "" })}</b>
               <time>{m.storyRowOpen()}</time>
             </button>

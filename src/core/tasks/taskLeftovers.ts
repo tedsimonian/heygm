@@ -2,21 +2,16 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
 import { type Said, said } from "@shared/i18n/said";
-import { CAPTAIN_WORDS_FILE, CAPTAIN_WORDS_NEXT_FILE } from "../paths";
+import { PERSON_WORDS_FILE, PERSON_WORDS_NEXT_FILE } from "../paths";
 import { lstat, mkdir, readdir, rename, rm } from "../plainFs";
-import {
-  OLDER_TEMP_MARKER_NAME,
-  ownedTempUnsafe,
-  TEMP_DIR_NAME,
-  TEMP_MARKER_NAME,
-} from "./taskTemp";
+import { ownedTempUnsafe, TEMP_DIR_NAME, TEMP_MARKER_NAME } from "./taskTemp";
 
 /**
  * What the app keeps in a task's folder for itself, never removed here:
  * the session record (D2), the host's copies of card pictures, card body
  * files, the source cards a brief named, a placed conversation's state,
  * panel captures and what its close could not stop (`leftovers.json`,
- * docs/leftover-programs.md). Everything else in the folder is the crewmate's.
+ * docs/leftover-programs.md). Everything else in the folder is the helper's.
  */
 export const APP_KEPT_PARTS: ReadonlySet<string> = new Set([
   "sessions",
@@ -32,7 +27,7 @@ export const APP_KEPT_PARTS: ReadonlySet<string> = new Set([
  * What the app itself derives in a task's folder and never keeps past the
  * week, whatever the person chose: the completions journal its follower
  * reads (with SQLite's sidecars), the task browser's last page, the
- * registered stops and the captain's words the merge question last read
+ * registered stops and the person's words the merge question last read
  * (with the file their next words are written to).
  * Nobody reads them as working files.
  */
@@ -42,8 +37,8 @@ export const NEVER_KEPT_PARTS: ReadonlySet<string> = new Set([
   "completions.sqlite-shm",
   "browser.json",
   "stops.json",
-  CAPTAIN_WORDS_FILE,
-  CAPTAIN_WORDS_NEXT_FILE,
+  PERSON_WORDS_FILE,
+  PERSON_WORDS_NEXT_FILE,
 ]);
 
 /**
@@ -63,9 +58,7 @@ export async function leftoverNames(
   if (names.length === 0) return [];
   const tempUnsafe = names.includes(TEMP_DIR_NAME) && (await ownedTempUnsafe(folder));
   return names.filter(
-    (name) =>
-      !tempUnsafe ||
-      (name !== TEMP_DIR_NAME && name !== TEMP_MARKER_NAME && name !== OLDER_TEMP_MARKER_NAME),
+    (name) => !tempUnsafe || (name !== TEMP_DIR_NAME && name !== TEMP_MARKER_NAME),
   );
 }
 
@@ -130,7 +123,7 @@ export async function sizeOf(path: string): Promise<number> {
 
 /**
  * "leftover files removed: the evidence folder and 2 other things its
- * crewmate left, 1.4 GB", as a fact the record words in the reader's language.
+ * helper left, 1.4 GB", as a fact the record words in the reader's language.
  */
 export function removedSaid(names: readonly string[], bytes: number): Said {
   const others = names.filter((name) => name !== "evidence").length;

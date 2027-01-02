@@ -13,7 +13,7 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /** Nightly product audit finding 4: read what a task waits for without asking why it has not started.
  * Real task records, graph links and local timestamps; the model is the launcher's offline stand-in.
- * INF-2215 retains the Tasks line, groups board waits and reconciles full dates into the record.
+ * An earlier task retains the Tasks line, groups board waits and reconciles full dates into the record.
  * Completion is the prerequisite on every surface, with recorded dates in full detail, reached by keyboard.
  * The hermetic desktop launcher owns the only shared resource, its windowless Electron process.
  */
@@ -22,7 +22,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
   const db = openDatabase(userDataDir);
   // A wait's time names its day only when that day is not today, and the app reads today from a
   // minute clock (useMinute) that can trail this test's by up to a minute, so around midnight the
-  // two could disagree on today (INF-4246). These tasks and their link were written yesterday, so
+  // two could disagree on today. These tasks and their link were written yesterday, so
   // every wait recorded here is off today on both clocks.
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
@@ -42,7 +42,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
     title: "Build the approved project",
     status: "queued",
   });
-  tasks.graph.link(plan.id, build.id, "blocks", "firstmate");
+  tasks.graph.link(plan.id, build.id, "blocks", "gm");
   db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   const { page } = launched;
@@ -61,7 +61,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
     const planDetail = await page.evaluate((id) => window.heygm.tasks.detail(id), plan.id);
     const go = planDetail.queueWait?.line;
     expect(go).toBeTruthy();
-    // Captain's card review: Backlog stays compact; only Queued adds the wait line.
+    // Person's card review: Backlog stays compact; only Queued adds the wait line.
     await expect(nowRow(page, plan.key)).toBeVisible();
     await expect(nowRow(page, plan.key).locator("[data-now-queue-wait]")).toHaveCount(0);
     await expect(nowRow(page, build.key).locator("[data-now-queue-wait]")).toHaveText(line);
@@ -79,7 +79,7 @@ test("a queued task names its prerequisite and time on every task surface", asyn
       const tile = boardTile(page, task.key);
       const wait = tile.locator("[data-board-wait]");
       await expect(wait.getByText(` · ${summary.names}`, { exact: true })).toBeVisible();
-      // INF-6805: a wait with no recorded event shows no time, never "time unknown".
+      // A wait with no recorded event shows no time, never "time unknown".
       expect(summary.event).toBeNull();
       await expect(wait.locator("[data-board-wait-event]")).toHaveCount(0);
       expect(await overflows(tile.locator("[data-board-status]"))).toBe(0);

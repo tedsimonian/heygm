@@ -6,14 +6,14 @@ import { type MessageFile, withPastedFiles } from "@core/overflow";
 import { sentPictureRefs } from "@core/storage/sentPictureRead";
 import { seedTask } from "@core/tasks/seedTask";
 import type { SentPictureOwner } from "@shared/attachments";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { budgetTimer } from "./budgets";
 import type { ControlRequest } from "./phoneControlBody";
 
 /**
- * The computer's side of the sent-rows part (INF-7521's approved plan, parts 2
+ * The computer's side of the sent-rows part (an approved plan, parts 2
  * and 3; docs/composer.md, "Pictures you sent" and "Files you sent"): what the
- * captain sent beside their words, in each place the phone draws it, and a
+ * person sent beside their words, in each place the phone draws it, and a
  * gate on each picture's read so a journey can hold one back, fail it, or find
  * its saved copy gone, and count the reads that reached the computer.
  */
@@ -47,13 +47,13 @@ type Which = "words" | "alone";
 type Named = { kind: SentPictureOwner["kind"]; number: number; which?: Which };
 type Gate = { mode: "hold" | "fail"; release: () => void; released: Promise<void> };
 
-/** Made as the test home starts, so it hears every first mate turn; answers the part's control commands. */
+/** Made as the test home starts, so it hears every GM turn; answers the part's control commands. */
 export function phoneSentRowControls(core: Core) {
   let busy = false;
   let ended = 0;
   core.events.subscribe((channel, payload) => {
-    const event = payload as FmEvent;
-    if (channel !== "inf:event" || event.type !== "firstmate_state") return;
+    const event = payload as GmEvent;
+    if (channel !== "gm:event" || event.type !== "gm_state") return;
     busy = event.busy;
     if (!busy) ended += 1;
   });
@@ -97,15 +97,15 @@ export function phoneSentRowControls(core: Core) {
     }
     return total;
   };
-  const firstmateTurn = async (send: () => Promise<unknown>) => {
+  const gmTurn = async (send: () => Promise<unknown>) => {
     const before = turns().ended;
     await send();
     await until(() => !turns().busy && turns().ended > before);
   };
-  /** Sends a conversation message and answers its saved id once its first mate turn has ended. */
+  /** Sends a conversation message and answers its saved id once its GM turn has ended. */
   const converse = async (text: string) => {
     const before = new Set(core.services.tasks.capture.listAsks().map((ask) => ask.id));
-    await core.dispatch("inf:converse", [
+    await core.dispatch("gm:converse", [
       text
         ? {
             text,
@@ -128,13 +128,13 @@ export function phoneSentRowControls(core: Core) {
 
   const controls = {
     /**
-     * The four places a captain's pictures and paste show on the phone: a first mate card's thread, a past card's
-     * choice, the conversation (a message with words and one with a picture alone) and a task's Crewmate tab.
+     * The four places a person's pictures and paste show on the phone: a GM card's thread, a past card's
+     * choice, the conversation (a message with words and one with a picture alone) and a task's Helper tab.
      */
     async seed() {
-      for (const card of await core.dispatch("inf:cards:list", []))
+      for (const card of await core.dispatch("gm:cards:list", []))
         await core.dispatch(
-          card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+          card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
           [card.id],
         );
       const cards = core.services.supervisor.cards;
@@ -146,7 +146,7 @@ export function phoneSentRowControls(core: Core) {
         title: "Which harbour entrance goes on the cover?",
         words: "Here are both entrances and the survey log.",
       };
-      const threadId = core.services.supervisor.addFirstmateCard({
+      const threadId = core.services.supervisor.addGmCard({
         id: "phone-sent-thread",
         title: thread.title,
         body: "<p>The cover has room for one entrance.</p>",
@@ -155,16 +155,16 @@ export function phoneSentRowControls(core: Core) {
           { id: "south", label: "South entrance" },
         ],
       });
-      cards.closeOut({ kind: "firstmate" }, "turn-end");
+      cards.closeOut({ kind: "gm" }, "turn-end");
       cards.flushBroadcast();
-      await firstmateTurn(() =>
-        core.dispatch("inf:cards:reply", [
+      await gmTurn(() =>
+        core.dispatch("gm:cards:reply", [
           threadId,
           { text: thread.words, files: [{ text: SENT_ROWS_LOG }], images: two },
         ]),
       );
       const past = { title: "Print the harbour chart this week?" };
-      const pastId = core.services.supervisor.addFirstmateCard({
+      const pastId = core.services.supervisor.addGmCard({
         id: "phone-sent-past",
         title: past.title,
         body: "<p>The printer can take it on Thursday.</p>",
@@ -173,10 +173,10 @@ export function phoneSentRowControls(core: Core) {
           { id: "hold", label: "Hold the print" },
         ],
       });
-      cards.closeOut({ kind: "firstmate" }, "turn-end");
+      cards.closeOut({ kind: "gm" }, "turn-end");
       cards.flushBroadcast();
-      await firstmateTurn(() =>
-        core.dispatch("inf:cards:act", [
+      await gmTurn(() =>
+        core.dispatch("gm:cards:act", [
           pastId,
           "print",
           "chrome",
@@ -193,12 +193,12 @@ export function phoneSentRowControls(core: Core) {
       });
       const steer = { words: "Use these two entrances and this log." };
       const files: MessageFile[] = [];
-      const text = withPastedFiles(steer.words, [{ text: SENT_ROWS_LOG }], files, "crewmate");
+      const text = withPastedFiles(steer.words, [{ text: SENT_ROWS_LOG }], files, "helper");
       core.services.tasks.turns.recordSteer(task.id, {
         text,
-        actor: "captain",
+        actor: "person",
         outcome: "recorded-held",
-        via: "crewmate-tab",
+        via: "helper-tab",
         decision: null,
         cardId: null,
         inboxId: null,
@@ -221,7 +221,7 @@ export function phoneSentRowControls(core: Core) {
 
     /** The test home's dispatch runs this before each read: it counts the read, then holds or fails it as gated. */
     async read(channel: string, args: unknown): Promise<void> {
-      if (channel !== "inf:pictures:sent" || !Array.isArray(args)) return;
+      if (channel !== "gm:pictures:sent" || !Array.isArray(args)) return;
       const [owner, number] = args as [SentPictureOwner, number];
       owners.set(owner.kind, owner);
       const at = key(owner.kind, owner.id, number);
@@ -297,7 +297,7 @@ export function phoneSentRowControls(core: Core) {
     },
 
     showPast(id: string): Promise<unknown> {
-      return core.dispatch("inf:cards:show-past", [id]);
+      return core.dispatch("gm:cards:show-past", [id]);
     },
   };
   /** The part's control commands, each reading its body only once it is one of them; undefined for any other. */

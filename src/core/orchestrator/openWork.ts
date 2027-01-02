@@ -17,13 +17,13 @@ import type { CardSearchInput, CardSearchRow } from "../storage/cardSearch";
 import { TaskService } from "../tasks/taskService";
 import type { AskEnding, AskState, AskThread } from "./askEnding";
 import type { ThreadOwed } from "./cardThreads";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { answersWithAuthorWordsMarked } from "./readerData";
 import { servedReplyStart } from "./readerReplies";
+import type { StudioSupervisor } from "./studioSupervisor";
 
 /**
- * The first mate's read of what is still open (INF-1712): every message of
- * the captain's that has not ended and every open card, as the app holds
+ * The GM's read of what is still open: every message of
+ * the person's that has not ended and every open card, as the app holds
  * them now, a short index of the same rows, or one message or one card
  * whole. The context after a fold carries the index's rows as lines
  * (`askLine`, `cardLine`), so a fold needs none of these reads; any turn
@@ -36,10 +36,10 @@ export type OpenWorkHost = {
   openCards: () => Card[];
   /** A card's row, open or closed. */
   storedCard: (cardId: string) => Card | undefined;
-  /** A closed card as the captain last saw it. */
+  /** A closed card as the person last saw it. */
   pastCard: (cardId: string) => PastCard | undefined;
   owed: (cardId: string) => ThreadOwed;
-  /** Where a card stands for the captain (`CardService.place`). */
+  /** Where a card stands for the person (`CardService.place`). */
   place: (cardId: string) => CardPlace | undefined;
   thread: (cardId: string) => CardThread;
   /** Cards open or closed by words in their title or task's title, newest first (`CardService.search`). */
@@ -57,10 +57,10 @@ export type OpenWorkHost = {
   };
 };
 
-/** The open work the crew's supervisor holds, for a read or for the lines a fold's context carries. */
+/** The open work the studio's supervisor holds, for a read or for the lines a fold's context carries. */
 export function openWorkHost(
   tasks: TaskService,
-  supervisor: Pick<CrewSupervisor, "askEnding" | "cards">,
+  supervisor: Pick<StudioSupervisor, "askEnding" | "cards">,
 ): OpenWorkHost {
   const { cards } = supervisor;
   return {
@@ -80,7 +80,7 @@ export function openWorkHost(
 /** A message's words in the overview; the whole is one `ask` read away. */
 const OVERVIEW_WORDS = 400;
 /**
- * A message's words in the index (INF-8684, fix 1): enough to tell rows
+ * A message's words in the index: enough to tell rows
  * apart. The index carries no task rows, actions or card threads - one
  * read of 53 messages with 307 task rows cost a fold 22.6k tokens.
  */
@@ -88,7 +88,7 @@ const INDEX_WORDS = 80;
 /**
  * One answer's text stays well inside the band every client keeps in the
  * conversation (a Claude client saves a longer tool answer to a file the
- * first mate cannot open); a longer read comes in parts.
+ * GM cannot open); a longer read comes in parts.
  */
 const PART_CHARACTERS = 50_000;
 
@@ -140,7 +140,7 @@ export async function readOpenWork(
     revision = cursor.rev;
   }
   if ([target.ask, target.card, target.index, input.search].filter(Boolean).length > 1)
-    // i18n-exempt: served to the first mate model, not shown to a person
+    // i18n-exempt: served to the GM model, not shown to a person
     return { text: "Read one: ask, card, index or search." };
   if (input.search && !input.next)
     return inParts({ text: await searchCards(host, input.search) }, {}, 0, undefined);
@@ -232,10 +232,10 @@ function parseSearchCursor(text: string): SearchCursor | undefined {
 }
 
 /**
- * The first mate's card search (the plan for bringing up a card from loose words):
+ * The GM's card search (the plan for bringing up a card from loose words):
  * open and closed cards whose title or task's title holds every word, newest
  * first, one row each with where the card stands, so show-card can bring the
- * one the captain means. Before it a closed card was found only through a
+ * one the person means. Before it a closed card was found only through a
  * task whose title or goal held the typed phrase whole.
  */
 async function searchCards(
@@ -244,7 +244,7 @@ async function searchCards(
   before?: SearchCursor["before"],
 ): Promise<string> {
   const words = search.split(/\s+/).filter(Boolean).slice(0, SEARCH_WORDS);
-  // i18n-exempt: served to the first mate model, not shown to a person
+  // i18n-exempt: served to the GM model, not shown to a person
   if (words.length === 0) return "Name the words to search for.";
   // One past the page says whether another page follows.
   const found = await host.searchCards(words, SEARCH_PAGE + 1, before);
@@ -259,7 +259,7 @@ async function searchCards(
       ? { closed: iso(row.closedAt) }
       : { place: openPlace(host, row.id) }),
   }));
-  // i18n-exempt: served to the first mate model, not shown to a person
+  // i18n-exempt: served to the GM model, not shown to a person
   const more =
     found.length > SEARCH_PAGE && last
       ? `More, older: read ${seatTool("open_work")} with next "${Buffer.from(
@@ -267,7 +267,7 @@ async function searchCards(
         ).toString("base64url")}".`
       : "No more.";
   return [
-    // i18n-exempt: served to the first mate model, not shown to a person
+    // i18n-exempt: served to the GM model, not shown to a person
     `Cards open or closed whose title or task's title holds every word of "${words.join(" ")}", newest first${before ? ", continued" : ""}: ${rows.length}. ${more}`,
     ...rows.map((row) => JSON.stringify(row)),
   ].join("\n");
@@ -281,7 +281,7 @@ function openPlace(host: OpenWorkHost, cardId: string): string {
   return cardPlaceWords(place, (taskId) => host.tasks.get(taskId)?.key || taskId);
 }
 
-// i18n-exempt: served to the first mate in English
+// i18n-exempt: served to the GM in English
 export const ON_STACK_PLACE = "on the user's stack";
 
 /** Every message not yet ended, oldest first: open threads, then those in a turn, then unanswered notices. */
@@ -304,7 +304,7 @@ function openMessages(host: OpenWorkHost) {
 }
 
 /** What a card row with no place means. */
-// i18n-exempt: served to the first mate in English
+// i18n-exempt: served to the GM in English
 const ON_STACK_NOTE = "A card row with no place is on the user's stack, where they can see it.";
 
 function overview(host: OpenWorkHost): string {
@@ -372,7 +372,7 @@ export function lineText(text: string, max: number): string {
 /**
  * An open message as its line in a fold's context, from its thread or, where it has none open,
  * its state in words. Every line has every field, so the encoder writes them as one table and
- * names the fields once. It carries no time: a captain with a hundred open messages gets a
+ * names the fields once. It carries no time: a person with a hundred open messages gets a
  * hundred of these after every fold, newest first.
  */
 export function askLine(
@@ -383,7 +383,7 @@ export function askLine(
   const words = lineText(ask.text.replace(/\s+/g, " ").trim(), LINE_ASK_WORDS);
   return {
     ask_id: ask.id,
-    // A reader card's words in the message stay marked as not the captain's.
+    // A reader card's words in the message stay marked as not the person's.
     words: servedReplyStart(ask, host.served.servedAsk(ask), words),
     state: typeof at === "string" ? at : stateWords(host.ending.state(at)),
   };
@@ -391,7 +391,7 @@ export function askLine(
 
 /**
  * An open card as its line in a fold's context, with every field as `askLine` has. Its `state`
- * is its place while it waits on the captain, as nearly every open card does, else who owes it.
+ * is its place while it waits on the person, as nearly every open card does, else who owes it.
  */
 export function cardLine(host: OpenWorkHost, card: Card): Record<string, unknown> {
   const { kind, task } = indexCard(host, card);
@@ -402,7 +402,7 @@ export function cardLine(host: OpenWorkHost, card: Card): Record<string, unknown
     kind,
     task: task ?? "",
     title: host.served.servedCardWords(card, lineText(card.title, LINE_CARD_TITLE)),
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     state: owed === "none" && place ? cardPlaceLabel(place) : `waits on ${OWED[owed]}`,
   };
 }
@@ -491,12 +491,12 @@ function cardSummary(host: OpenWorkHost, card: Card) {
         }
       : {}),
     waits_on: OWED[owed],
-    ...(owed === "firstmate" || owed === "author"
+    ...(owed === "gm" || owed === "author"
       ? {
-          unanswered: captainWords(
+          unanswered: personWords(
             host,
             card,
-            thread.filter((message) => message.who === "captain").at(-1),
+            thread.filter((message) => message.who === "person").at(-1),
           ),
         }
       : {}),
@@ -504,8 +504,8 @@ function cardSummary(host: OpenWorkHost, card: Card) {
 }
 
 /**
- * Where a card stands for the captain (INF-10798, `cardPlaceWords`): without
- * it the first mate pointed the captain to cards the stack did not show, a
+ * Where a card stands for the person (`cardPlaceWords`): without
+ * it the GM pointed the person to cards the stack did not show, a
  * story note held for its merge and a row inside a put-aside automation
  * card. A list leaves out the place of a card on the stack (`ON_STACK_NOTE`);
  * a single card's read always says it.
@@ -625,24 +625,24 @@ function readCard(host: OpenWorkHost, cardId: string): string {
   );
 }
 
-/** A thread message as its author reads it: the captain's words with the settings they sent. */
+/** A thread message as its author reads it: the person's words with the settings they sent. */
 function threadLine(
   host: OpenWorkHost,
   card: Pick<Card, "id" | "author" | "taskId">,
   message: CardMessage,
 ) {
   const text =
-    message.who === "captain"
-      ? (captainWords(host, card, message) ?? "")
+    message.who === "person"
+      ? (personWords(host, card, message) ?? "")
       : host.served.servedLine(card, message);
   return { who: message.who, at: iso(message.at), text };
 }
 
 /**
- * The captain's words with the notes and settings they sent, a reader card's
+ * The person's words with the notes and settings they sent, a reader card's
  * words among them marked (`servedReply`).
  */
-function captainWords(
+function personWords(
   host: OpenWorkHost,
   card: Pick<Card, "id" | "author" | "taskId">,
   message: CardMessage | undefined,
@@ -652,7 +652,7 @@ function captainWords(
 
 const OWED: Record<ThreadOwed, string> = {
   author: "its author's answer",
-  firstmate: "your answer",
+  gm: "your answer",
   none: "the user",
   closed: "nothing: closed",
 };

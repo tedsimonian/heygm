@@ -30,7 +30,7 @@ import { pressKey } from "./windowKeys";
 /**
  * Phase 5 seams (docs/architecture.md §17 + the account broker): the
  * Subscriptions tab as ONE list of accounts (the Instruments relayout) -
- * per-account micro-meters via the injectable fixture seam and the crew
+ * per-account micro-meters via the injectable fixture seam and the studio
  * pin - plus catalog model pins and automatic model choice. The
  * user-facing surface never mentions the harness machinery.
  *
@@ -39,7 +39,7 @@ import { pressKey } from "./windowKeys";
  * environment scoping and its real status parsing without a subscription, a
  * browser, or anyone being asked to sign in. A Cursor account an earlier
  * version signed in is left in the registry: Cursor is no longer offered
- * (captain, 2026-09-24), so it must be skipped without a trace on screen.
+ * (person, 2026-09-24), so it must be skipped without a trace on screen.
  */
 
 const CODEX_PERSONAL = "acct_e2e1";
@@ -121,7 +121,7 @@ function buildQuotaFixture(now: number): QuotaFixtureSnapshot {
         accountLabel: "kun@example.com",
         status: "ok",
         stale: false,
-        // The regression seat for the captain's missing-quota bug: a
+        // The regression seat for the person's missing-quota bug: a
         // signed-in Claude with readable windows renders quota like any
         // other subscription. Both windows reach their own resets at the
         // observed burn, so the headline verdict is "on pace ✓".
@@ -316,9 +316,9 @@ test.beforeAll(async () => {
       HEYGM_CODEX_CLI: codex.path,
     },
   });
-  // The flagship pin is a persisted setting; mark Personal as Firstmate's.
+  // The flagship pin is a persisted setting; mark Personal as GM's.
   await launched.page.evaluate(
-    (accountId) => window.heygm.settings.setFirstmateAccount(accountId),
+    (accountId) => window.heygm.settings.setGmAccount(accountId),
     CODEX_PERSONAL,
   );
   await expectClaudeConnected(launched.page, CLAUDE_PERSONAL);
@@ -383,17 +383,17 @@ test("a Cursor account from an earlier version is skipped, and its store is kept
   const pool = await page.evaluate(() => window.heygm.models.available());
   expect(pool.some((model) => model.provider === "cursor")).toBe(false);
 
-  // Nothing can bind to it either: the Firstmate refuses it as gone.
+  // Nothing can bind to it either: the GM refuses it as gone.
   const refusal = await page.evaluate(
     (accountId) =>
       window.heygm.settings
-        .setFirstmateAccount(accountId)
+        .setGmAccount(accountId)
         .then(() => null)
         .catch((error: Error) => error.message),
     LEFTOVER_CURSOR,
   );
   expect(refusal).toContain("That account no longer exists.");
-  const bound = await page.evaluate(() => window.heygm.settings.getFirstmateAccount());
+  const bound = await page.evaluate(() => window.heygm.settings.getGmAccount());
   expect(bound).toBe(CODEX_PERSONAL);
 
   // And nothing was deleted: the store and its registry row stay on disk.
@@ -413,16 +413,16 @@ test("the account pin toggles and persists", async () => {
     (await page.evaluate(() => window.heygm.accounts.list()))
       .filter((account) => account.pinned)
       .map((account) => account.id);
-  await expect(page.locator("[data-crew-preferred]")).toHaveCount(0);
+  await expect(page.locator("[data-studio-preferred]")).toHaveCount(0);
   await work.getByRole("button", { name: "Work #2 actions" }).click();
   await page.locator('[data-menu-item="prefer"]').click();
   await expect.poll(preferred).toEqual([CODEX_WORK]);
-  await expect(work.locator("[data-crew-preferred]")).toHaveCount(1, { timeout: 10_000 });
-  await expect(page.locator("[data-crew-preferred]")).toHaveCount(1);
+  await expect(work.locator("[data-studio-preferred]")).toHaveCount(1, { timeout: 10_000 });
+  await expect(page.locator("[data-studio-preferred]")).toHaveCount(1);
   // Unpin to leave clean state; the setting is a switch, so its menu is still open.
   await page.locator('[data-menu-item="prefer"]').click();
   await expect.poll(preferred).toEqual([]);
-  await expect(page.locator("[data-crew-preferred]")).toHaveCount(0, { timeout: 10_000 });
+  await expect(page.locator("[data-studio-preferred]")).toHaveCount(0, { timeout: 10_000 });
   await page.keyboard.press("Escape");
 });
 
@@ -528,10 +528,10 @@ test("Intelligence explains automatic model selection instead of offering a swit
   const { page } = launched;
   await openSettingsPlace(page, "models");
   await expect(page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);
-  await expect(modelsSection(page).locator("[data-crew-model-choice]")).toBeVisible();
+  await expect(modelsSection(page).locator("[data-studio-model-choice]")).toBeVisible();
   await leaveSettingsByKey(page);
   await page.getByRole("button", { name: "Settings" }).click();
   await openSettingsPlace(page, "models");
-  await expect(modelsSection(page).locator("[data-crew-model-choice]")).toBeVisible();
+  await expect(modelsSection(page).locator("[data-studio-model-choice]")).toBeVisible();
   await expect(page.locator('[data-setting="dynamic-routing"]')).toHaveCount(0);
 });

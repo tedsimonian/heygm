@@ -1,9 +1,9 @@
 /**
  * A started task whose change lives in another repository of its project
- * moves there while it has no commits of its own (INF-6536 finding 1, the
- * captain's pick to build it). Each case drives a real CrewSupervisor
- * through the crew harness (tests/helpers/crewHarness.ts) on real git and
- * reads the record, the working copies and the crewmate's prompts.
+ * moves there while it has no commits of its own (the
+ * person's pick to build it). Each case drives a real StudioSupervisor
+ * through the studio harness (tests/helpers/studioHarness.ts) on real git and
+ * reads the record, the working copies and the helper's prompts.
  */
 
 import { execFileSync } from "node:child_process";
@@ -11,12 +11,12 @@ import { existsSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -28,7 +28,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // (1.1 s), rounded up (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 10_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const REAL_GIT_WAIT = { timeout: 20_000, interval: 25 };
 
@@ -47,8 +47,8 @@ function repositoryOf(worktree: string): string {
 
 /** A project of two repositories, and a task started in the app one, idle after its first turn. */
 async function startedInAppRepository(into?: string) {
-  const crewmate = fakeCrewmate();
-  const harness = setup(crewmate, { realWorkspace: true });
+  const helper = fakeHelper();
+  const harness = setup(helper, { realWorkspace: true });
   const app = gitRepo("harbor-app");
   if (into) execFileSync("git", ["-C", app.dir, "branch", into]);
   const relay = gitRepo("harbor-relay");
@@ -75,19 +75,19 @@ async function startedInAppRepository(into?: string) {
     if (!current?.worktreeDir || !existsSync(current.worktreeDir)) throw new Error("not yet");
     return current;
   }, REAL_GIT_WAIT);
-  await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
-  crewmate.finishPrompt();
+  await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+  helper.finishPrompt();
   await vi.waitFor(() => expect(harness.tasks.get(taskId)?.activity).toBe("idle"), REAL_GIT_WAIT);
-  return { ...harness, crewmate, taskId, first, app, relay, appRepo, relayRepo };
+  return { ...harness, helper, taskId, first, app, relay, appRepo, relayRepo };
 }
 
 describe("a started task moves to another repository of its project", () => {
-  it("stops its crewmate, removes its empty working copy and starts it again in the named repository with its key", async () => {
-    const { supervisor, tasks, crewmate, taskId, first, app, relay, relayRepo, realWorkspace } =
+  it("stops its helper, removes its empty working copy and starts it again in the named repository with its key", async () => {
+    const { supervisor, tasks, helper, taskId, first, app, relay, relayRepo, realWorkspace } =
       await startedInAppRepository();
     expect(repositoryOf(first.worktreeDir)).toBe(realpathSync(app.dir));
 
-    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "firstmate");
+    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "gm");
 
     expect(outcome).toEqual({
       ok: true,
@@ -103,8 +103,8 @@ describe("a started task moves to another repository of its project", () => {
     expect(again).toMatchObject({ key: first.key, repoId: relayRepo.id, status: "active" });
     expect(repositoryOf(again.worktreeDir)).toBe(realpathSync(relay.dir));
     // A new conversation opened from the same brief.
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
-    expect(crewmate.promptCalls[1]).toContain("Send card pushes to the new phone app.");
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    expect(helper.promptCalls[1]).toContain("Send card pushes to the new phone app.");
     expect(tasks.timeline(taskId).map((event) => event.text)).toContain(
       "Moved to the harbor-relay repository before its first commit; it starts again there",
     );
@@ -116,7 +116,7 @@ describe("a started task moves to another repository of its project", () => {
     git(first.worktreeDir, "add", "relay.ts");
     git(first.worktreeDir, "commit", "-m", "feat: send pushes");
 
-    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "firstmate");
+    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "gm");
 
     expect(outcome).toEqual({
       ok: false,
@@ -130,18 +130,18 @@ describe("a started task moves to another repository of its project", () => {
     expect(existsSync(first.worktreeDir)).toBe(true);
   });
 
-  it("reads the working copy again once its crewmate stopped, and keeps an edit made as it stopped", async () => {
-    const { supervisor, tasks, crewmate, taskId, first, appRepo } = await startedInAppRepository();
+  it("reads the working copy again once its helper stopped, and keeps an edit made as it stopped", async () => {
+    const { supervisor, tasks, helper, taskId, first, appRepo } = await startedInAppRepository();
     const late = join(first.worktreeDir, "late.ts");
-    const dispose = crewmate.dispose.getMockImplementation();
-    crewmate.dispose.mockImplementation(() => {
+    const dispose = helper.dispose.getMockImplementation();
+    helper.dispose.mockImplementation(() => {
       writeFileSync(late, "export const late = 1;\n");
       return dispose?.();
     });
 
-    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "firstmate");
+    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "gm");
 
-    expect(crewmate.dispose).toHaveBeenCalled();
+    expect(helper.dispose).toHaveBeenCalled();
     expect(outcome).toEqual({
       ok: false,
       text: `${first.key}'s helper stopped, but ${first.key} has edits of its own, so it keeps its repository: only a task with none moves. A takeover in the harbor-relay repository carries its work.`,
@@ -154,7 +154,7 @@ describe("a started task moves to another repository of its project", () => {
     const { supervisor, tasks, taskId, appRepo } = await startedInAppRepository();
     const project = tasks.projects.forRepo(appRepo.id);
 
-    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-infra", "firstmate");
+    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-infra", "gm");
 
     // Which repositories the words list, and in what order, is moveTargetRepository's (taskService.graph.test.ts).
     expect(outcome.ok).toBe(false);
@@ -166,11 +166,11 @@ describe("a started task moves to another repository of its project", () => {
     expect(tasks.get(taskId)).toMatchObject({ repoId: appRepo.id, status: "active" });
   });
 
-  // Review INF-10247, G2: into cannot change once work started, so a started task naming it keeps its repository.
+  // Review an earlier task, G2: into cannot change once work started, so a started task naming it keeps its repository.
   it("keeps a started task that goes into its own branch in its repository", async () => {
     const { supervisor, tasks, taskId, first, appRepo } = await startedInAppRepository("hotfix");
 
-    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "firstmate");
+    const outcome = await supervisor.repositoryMoves.move(taskId, "harbor-relay", "gm");
 
     expect(outcome).toEqual({
       ok: false,

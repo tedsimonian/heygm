@@ -1,13 +1,13 @@
 /**
  * A merge card whose task branch holds commits that were never pushed
- * (INF-7438's reproduction): a direct-pr task's card offers pull request #7
- * at version A, the captain replies under it, the crewmate commits six more
+ * (an earlier task's reproduction): a direct-pr task's card offers pull request #7
+ * at version A, the person replies under it, the helper commits six more
  * commits (version B) and pushes nothing, and a review passes B. The card,
- * opened while its crewmate works on it, offers no Merge: a merge would
+ * opened while its helper works on it, offers no Merge: a merge would
  * merge A and leave B's commits out, so the click is refused with a line
- * saying the crewmate must push, and the strip calls B's review a pass at a
+ * saying the helper must push, and the strip calls B's review a pass at a
  * newer version, never an earlier one. While B is unpushed the card stays
- * away from the captain (INF-8206, "keeps an answered card away").
+ * away from the person ("keeps an answered card away").
  *
  * Real git: a project folder whose origin (named as GitHub's) is a bare
  * repository here, so the push of A is a real push and B is really
@@ -21,20 +21,20 @@ import { type Card, mergeEffectOf } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { REVIEW_EARLIER_WORDS } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   askedOn,
   completionBody,
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reviewTurn,
   SETTLE_MERGE,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo, KeptForge } from "../../../tests/helpers/crewHarnessGit";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo, KeptForge } from "../../../tests/helpers/studioHarnessGit";
 import { removeOnceGitEnds } from "../../../tests/helpers/trackedGit";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
@@ -52,7 +52,7 @@ vi.mock("../workspace/gitProcess", async (importOriginal) =>
 // (2.2 s), rounded up (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 15_000 });
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const text = (html: string) =>
   html
@@ -63,21 +63,21 @@ const merges = (card: Card | undefined) =>
   (card?.actions ?? []).filter((action) => mergeEffectOf(action) !== undefined);
 
 /**
- * A direct-pr task in a real project whose crewmate pushed version A and
+ * A direct-pr task in a real project whose helper pushed version A and
  * showed its merge card for it.
  */
 async function shownAtA() {
   const forge = new KeptForge();
-  const crewmate = fakeCrewmate();
-  const reviewer = fakeCrewmate();
+  const helper = fakeHelper();
+  const reviewer = fakeHelper();
   let delivery: ChangeDelivery | undefined;
   const service = () => {
     if (!delivery) throw new Error("check service not ready");
     return delivery;
   };
-  const h = setup(crewmate, {
+  const h = setup(helper, {
     realWorkspace: true,
-    crewmates: [reviewer],
+    helpers: [reviewer],
     checkCi: (id) => service().checks.readForOffer(id),
     mergePullRequest: (id, guard, beforeDispatch) =>
       service().merges.merge(id, guard, beforeDispatch),
@@ -87,7 +87,7 @@ async function shownAtA() {
       service().merges.pullState(id, prNumber, mergeTask, place),
     mergedStory: (id, pull) => service().merges.mergedStory(id, pull),
     openChange: (id, input) => service().publication.open(id, input),
-    checkChange: (id, input) => service().checkTool.checkForCrew(id, input),
+    checkChange: (id, input) => service().checkTool.checkForStudio(id, input),
     readCheckWatch: (id) => service().checks.readWatched(id),
   });
   delivery = createChangeDelivery({
@@ -125,7 +125,7 @@ async function shownAtA() {
       { encoding: "utf8" },
     ).trim();
 
-  // Version A, pushed; the crewmate's merge card is shown for it.
+  // Version A, pushed; the helper's merge card is shown for it.
   writeFileSync(join(worktree, "meter.ts"), "export const meter = 1;\n");
   git("add", "meter.ts");
   git("commit", "--quiet", "-m", "fix: read the meter");
@@ -138,14 +138,14 @@ async function shownAtA() {
     body: completionBody("<p>The PR is ready.</p><p>CI is green on the tested head.</p>"),
     actions: [{ id: "merge-pr", label: "Merge PR", default: true, effect: SETTLE_MERGE }],
   });
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   const shown = h.cards().find((entry) => entry.title === "Ready to merge") as Card;
   expect(merges(shown)).toHaveLength(1);
 
   return {
     forge,
-    crewmate,
+    helper,
     reviewer,
     service,
     h,
@@ -159,11 +159,11 @@ async function shownAtA() {
   };
 }
 
-describe("a merge card while its task branch holds unpushed commits (INF-7438)", () => {
-  it("refuses Merge while the newer commits are unpushed, tells the crewmate to push, and calls their review a newer pass", async () => {
-    const { forge, crewmate, reviewer, h, project, taskId, branch, git, A, shown, worktree } =
+describe("a merge card while its task branch holds unpushed commits", () => {
+  it("refuses Merge while the newer commits are unpushed, tells the helper to push, and calls their review a newer pass", async () => {
+    const { forge, helper, reviewer, h, project, taskId, branch, git, A, shown, worktree } =
       await shownAtA();
-    // The captain asks for changes; the crewmate commits six, pushes
+    // The person asks for changes; the helper commits six, pushes
     // nothing, answers in the thread and ends its turn.
     h.supervisor.cardActions.replyFromView(
       shown.id,
@@ -185,7 +185,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     });
     await tick();
     expect(git("rev-list", "--count", `origin/${branch}..HEAD`)).toBe("6");
-    await endTurn(crewmate, taskId, "Made the night reading true in six commits.");
+    await endTurn(helper, taskId, "Made the night reading true in six commits.");
     await tick();
     await tick();
 
@@ -202,7 +202,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     expect(h.tasks.get(taskId)?.delivery).toMatchObject({ reviewSha: B, headSha: A });
 
     // Opened half way, the card offers no Merge and says the commits are not
-    // pushed, and its strip and the first mate's status line call B's pass a
+    // pushed, and its strip and the GM's status line call B's pass a
     // newer one.
     const back = h.cards().find((entry) => entry.id === shown.id);
     const body = text(back?.body ?? "");
@@ -210,31 +210,30 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     expect(body).toContain(m.mergeHeldUnpushed());
     expect(body).toContain(`Review ${m.recordReviewPassedNewer()}`);
     expect(body).not.toContain(REVIEW_EARLIER_WORDS);
-    expect(h.supervisor.facts.crewStatus(taskId)[0]?.review).toBe(
+    expect(h.supervisor.facts.studioStatus(taskId)[0]?.review).toBe(
       `review passed at ${B.slice(0, 7)} only, a newer version than ${A.slice(0, 7)} on offer that is not pushed`,
     );
 
     // The user's click on the Merge the card held is refused, and nothing merges.
     expect(() => h.supervisor.cardActions.act(shown.id, "merge")).toThrow(m.mergeRefusedUnpushed());
     await tick();
-    await endTurn(crewmate, taskId);
+    await endTurn(helper, taskId);
     await tick();
     await tick();
     expect(forge.merges).toEqual([]);
     expect(h.tasks.get(taskId)?.closedReason ?? null).toBeNull();
 
-    // The crewmate was told to push the commits, never that the pull request moved.
-    const told = [
-      ...crewmate.promptCalls,
-      ...crewmate.steer.mock.calls.map((call) => call[0]),
-    ].find((line) => line.includes(`Your merge card ${shown.id}`));
+    // The helper was told to push the commits, never that the pull request moved.
+    const told = [...helper.promptCalls, ...helper.steer.mock.calls.map((call) => call[0])].find(
+      (line) => line.includes(`Your merge card ${shown.id}`),
+    );
     expect(told).toContain(
       `holds commits newer than it, up to ${B.slice(0, 7)}, that were never pushed`,
     );
     expect(told).toContain("Push them");
 
-    // Once the crewmate pushes, the next read of the change clears the
-    // reading, and the card, held until the crewmate shows it again at the
+    // Once the helper pushes, the next read of the change clears the
+    // reading, and the card, held until the helper shows it again at the
     // pushed version, no longer holds Merge for unpushed commits.
     git("push", "--quiet", "origin", branch);
     forge.headSha = B;
@@ -251,11 +250,11 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     await removeOnceGitEnds(project.dir);
   });
 
-  // INF-8100's record (INF-8206): the captain asked for a change under the
-  // merge card; the crewmate committed it, pushed nothing, answered in the
+  // An earlier task's record: the person asked for a change under the
+  // merge card; the helper committed it, pushed nothing, answered in the
   // thread and ended its turn, and the card came back still at version A.
   it("keeps an answered card away while its revision is committed but unpushed, until its bound", async () => {
-    const { crewmate, h, project, taskId, worktree, git, shown } = await shownAtA();
+    const { helper, h, project, taskId, worktree, git, shown } = await shownAtA();
     h.supervisor.cardActions.replyFromView(
       shown.id,
       "Why not put Edit command in the three-dot menu?",
@@ -273,7 +272,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
       answersMessage: askedOn(h.supervisor, shown.id),
     });
     await tick();
-    await endTurn(crewmate, taskId, "Moved Edit command into the menu.");
+    await endTurn(helper, taskId, "Moved Edit command into the menu.");
     await tick();
     await vi.waitFor(() => expect(h.tasks.get(taskId)?.delivery?.unpushed?.head).toBe(B));
     h.supervisor.cards.recheckHeld();
@@ -287,11 +286,11 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
         );
     expect(returned()).toEqual([]);
 
-    // A crewmate that never pushes cannot keep the card away for good: past
-    // the background-job bound from the captain's reply, it returns.
-    // The app steers the crewmate to push (INF-7438); its turn ends with
+    // A helper that never pushes cannot keep the card away for good: past
+    // the background-job bound from the person's reply, it returns.
+    // The app steers the helper to push; its turn ends with
     // nothing pushed, and the read after it finds B still unpushed.
-    await endTurn(crewmate, taskId);
+    await endTurn(helper, taskId);
     await vi.waitFor(() =>
       expect(h.supervisor.watch.afterTurnReadOwed(h.tasks.get(taskId) as TaskRecord)).toBe(false),
     );
@@ -307,11 +306,11 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     await removeOnceGitEnds(project.dir);
   });
 
-  it("holds a Merge that waited for the crewmate's turn while that turn left commits unpushed", async () => {
-    const { forge, crewmate, h, project, taskId, worktree, git, A, shown } = await shownAtA();
+  it("holds a Merge that waited for the helper's turn while that turn left commits unpushed", async () => {
+    const { forge, helper, h, project, taskId, worktree, git, A, shown } = await shownAtA();
 
-    // The captain asks for one more fix, and clicks Merge while the
-    // crewmate works on it: the click waits for the turn to end.
+    // The person asks for one more fix, and clicks Merge while the
+    // helper works on it: the click waits for the turn to end.
     h.supervisor.cardActions.replyFromView(
       shown.id,
       "Also make the night reading true.",
@@ -327,7 +326,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     git("add", "night.ts");
     git("commit", "--quiet", "-m", "fix: night reading");
     const B = git("rev-parse", "HEAD");
-    await endTurn(crewmate, taskId, "Made the night reading true.");
+    await endTurn(helper, taskId, "Made the night reading true.");
 
     await Promise.resolve(clicked);
 
@@ -348,7 +347,7 @@ describe("a merge card while its task branch holds unpushed commits (INF-7438)",
     expect(notes.join("\n")).toContain(
       `the task's branch holds 1 commit past ${A}, the version the user approved, up to ${B}, that were never pushed`,
     );
-    // The first mate's note on that wait names the push, not only a moved pull request.
+    // The GM's note on that wait names the push, not only a moved pull request.
     expect(notes.join("\n")).toContain(
       `The pull request is past the version the approval covers (${A}), or the task's branch holds commits past it that were never pushed. Steer the helper to push any such commits`,
     );

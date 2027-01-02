@@ -7,7 +7,7 @@ import { cutText } from "@shared/textCut";
 import { LOOKS_FAILING_LOOKS, LOOKS_FAILING_TICKS } from "../orchestrator/scheduler";
 
 /**
- * The reads of the captain's panels that keep failing (docs/personal-panels.md,
+ * The reads of the person's panels that keep failing (docs/personal-panels.md,
  * "Reads that keep failing"): one row per read - a background job of its own,
  * an integration action it calls, an integration event it listens for - kept
  * in memory from the failures the app sees itself. A failure adds a try; the
@@ -37,7 +37,7 @@ type Row = {
   answer: string;
   /** Its listeners heard it turn failing. */
   told: boolean;
-  /** The captain pressed Ask the first mate while it was failing. */
+  /** The person pressed Ask the GM while it was failing. */
   asked: boolean;
 };
 
@@ -126,9 +126,9 @@ export class PanelReadFailures {
   }
 
   /**
-   * The captain's Ask the first mate: every failing row of the panel not yet
-   * asked about is marked asked, and those rows are answered for the first
-   * mate to hear once. Empty, telling no one, when every one was asked.
+   * The person's Ask the GM: every failing row of the panel not yet
+   * asked about is marked asked, and those rows are answered for the
+   * GM to hear once. Empty, telling no one, when every one was asked.
    */
   ask(panel: string): PanelFailingRead[] {
     const asked = [...(this.rows.get(panel)?.values() ?? [])].filter(

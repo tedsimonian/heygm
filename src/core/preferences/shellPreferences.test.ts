@@ -1,7 +1,7 @@
 import type { PushPayload } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
 import { NEW_PROFILE_PRESET } from "@shared/keyPresets";
-import { DEFAULT_AMBIENT_STYLE, DEFAULT_CREW_LABELS } from "@shared/preferences";
+import { DEFAULT_AMBIENT_STYLE, DEFAULT_STUDIO_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { keyboardPresets, MIGRATIONS } from "../storage/migrations";
@@ -9,7 +9,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { ShellPreferencesService } from "./shellPreferences";
 
 /**
- * The one writer of the captain's presentation preferences (talk-to-
+ * The one writer of the person's presentation preferences (talk-to-
  * personalize Step 1): every write lands in the settings rows and pushes
  * the whole value, and a per-panel record holds only a deviation.
  */
@@ -31,19 +31,19 @@ describe("ShellPreferencesService", () => {
       theme: "light",
       size: 100,
       washStrength: 40,
-      showCrewModelNames: true,
-      crewLabels: DEFAULT_CREW_LABELS,
+      showStudioModelNames: true,
+      studioLabels: DEFAULT_STUDIO_LABELS,
     });
     expect(pushes).toEqual([
       {
-        channel: "inf:shell:preferences",
+        channel: "gm:shell:preferences",
         payload: {
           appearance: {
             theme: "light",
             size: 100,
             washStrength: 40,
-            showCrewModelNames: true,
-            crewLabels: DEFAULT_CREW_LABELS,
+            showStudioModelNames: true,
+            studioLabels: DEFAULT_STUDIO_LABELS,
           },
           layout: { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
           panels: { enabled: true, offReason: null },
@@ -51,7 +51,7 @@ describe("ShellPreferencesService", () => {
       },
     ]);
     expect(pushes[0]?.payload).toEqual(service.get());
-    const pushed = pushes[0]?.payload as PushPayload<"inf:shell:preferences">;
+    const pushed = pushes[0]?.payload as PushPayload<"gm:shell:preferences">;
     expect(pushed.appearance.theme).toBe("light");
   });
 
@@ -63,7 +63,7 @@ describe("ShellPreferencesService", () => {
     expect(settings.getLayout().hiddenPanels).toEqual({ now: false });
   });
 
-  // INF-2344: the arrangement is written once from where the rails drew each
+  // The arrangement is written once from where the rails drew each
   // panel, so nothing moves; a panel that arrives later lands at its slot's
   // middle, and a write that changes nothing pushes nothing.
   it("writes the arrangement in once without moving a panel, then adds a new panel at its slot's middle", () => {
@@ -130,11 +130,11 @@ describe("ShellPreferencesService", () => {
     const followed: boolean[] = [];
     const off = service.subscribe((value) => followed.push(value.panels.enabled));
 
-    expect(service.setPersonalPanels(false, "captain")).toEqual({
+    expect(service.setPersonalPanels(false, "person")).toEqual({
       enabled: false,
-      offReason: "captain",
+      offReason: "person",
     });
-    expect(settings.getPersonalPanels()).toEqual({ enabled: false, offReason: "captain" });
+    expect(settings.getPersonalPanels()).toEqual({ enabled: false, offReason: "person" });
     expect(pushes.at(-1)?.payload).toEqual(service.get());
     expect(followed).toEqual([false]);
 
@@ -148,7 +148,7 @@ describe("ShellPreferencesService", () => {
     expect(followed).toEqual([false, false, true]);
 
     off();
-    service.setPersonalPanels(false, "captain");
+    service.setPersonalPanels(false, "person");
     expect(followed).toEqual([false, false, true]);
     expect(pushes.at(-1)?.payload).toEqual(service.get());
   });
@@ -176,7 +176,7 @@ describe("ShellPreferencesService", () => {
   });
 
   it("keeps a profile updated from before presets on Legacy, with any keys it changed", () => {
-    // INF-3547's accepted plan: "They stay on Legacy with every changed key intact".
+    // An accepted plan: "They stay on Legacy with every changed key intact".
     // The database as it stood just before the presets migration, wherever later migrations put it.
     const before = MIGRATIONS.indexOf(keyboardPresets);
     const upgrade = keyboardPresets;
@@ -213,7 +213,7 @@ describe("ShellPreferencesService", () => {
   });
 });
 
-it("INF-609: a lasting More move survives unrelated layout writes and clearing removes only that panel", () => {
+it("a lasting More move survives unrelated layout writes and clearing removes only that panel", () => {
   const { service, settings } = setup();
   service.setLayout({
     collapsedPanels: {},
@@ -232,7 +232,7 @@ it("INF-609: a lasting More move survives unrelated layout writes and clearing r
   expect(settings.getLayout().hiddenPanels.activity).toBe(true);
 });
 
-// INF-9312's approved plan, part 2: own styles and themes are one list this computer keeps;
+// An approved plan, part 2: own styles and themes are one list this computer keeps;
 // removing one takes it off every computer, and this computer, playing or wearing it, then plays
 // the default style and wears its theme's base. Each change pushes the look, which carries the list.
 it("removes an own style and theme from the one list, and the look it played and wore gives way", () => {
@@ -253,7 +253,7 @@ it("removes an own style and theme from the one list, and the look it played and
       accent: "#7fe08f",
       hot: "#ffd23d",
       danger: "#ff5a4d",
-      captain: "#c79bff",
+      person: "#c79bff",
     },
   };
   service.setOwnList({ styles: [rain], themes: [moss] });
@@ -268,8 +268,8 @@ it("removes an own style and theme from the one list, and the look it played and
   expect(service.setOwnList({ styles: [] })).toEqual({ styles: [], themes: [] });
   expect(settings.getAppearance().ambientStyle).toBe(DEFAULT_AMBIENT_STYLE);
   expect(pushes.map((push) => push.channel)).toEqual([
-    "inf:shell:preferences",
-    "inf:shell:preferences",
+    "gm:shell:preferences",
+    "gm:shell:preferences",
   ]);
   expect(pushes.at(-1)?.payload).toEqual(service.get());
 });

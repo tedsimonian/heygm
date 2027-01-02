@@ -12,14 +12,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-place` part (scripts/android-test-plan.ts), what the iPhone's `testThreadKeepsItsPlace` checks: INF-3124, the
- * captain: "interacting with a thread on a card: currently, it auto scroll down to the latest message update at the
+ * The `cards-place` part (scripts/android-test-plan.ts), what the iPhone's `testThreadKeepsItsPlace` checks: The
+ * person: "interacting with a thread on a card: currently, it auto scroll down to the latest message update at the
  * bottom. That disrupts my flow", with direction B and the jump down whenever they read above.
  *
- * Data: a first mate card whose fourteen-message thread is longer than its back, then two new first mate lines.
+ * Data: a GM card whose fourteen-message thread is longer than its back, then two new GM lines.
  * Completion: the back opens at its foot with no jump down; scrolled to its start it shows a plain arrow; the two new
  * lines leave the first message where it was and count "↓ 2 new"; the jump goes to the first of them; then, at its foot,
- * a reply and the stand-in first mate's answer stay in view with no jump down, and still do once the message box below
+ * a reply and the stand-in GM's answer stay in view with no jump down, and still do once the message box below
  * the card grows by that last turn and shortens the thread from below.
  */
 @RunWith(AndroidJUnit4::class)
@@ -75,12 +75,12 @@ class CardsPlaceJourney : Journey() {
             picture("3-at-the-new-lines")
         }
 
-        // At its foot the thread follows: after an exchange the captain's reply and the answer are in view, and no jump
+        // At its foot the thread follows: after an exchange the person's reply and the answer are in view, and no jump
         // down shows. The answer reaches the thread and the message box's last turn in either order; the home holds the
         // box's reads, so the answer is drawn at the foot first and the box grows after it, shortening the thread from below.
         // The box can draw the answer from the last turn or from the conversation's newest page (`PhoneConversation.strip`),
         // so both reads are held: either one held alone lets the other draw it beside the thread's.
-        home("hold-card-action", body = """{"channel":["inf:conversation:last-turn","inf:conversation:thread"]}""")
+        home("hold-card-action", body = """{"channel":["gm:conversation:last-turn","gm:conversation:thread"]}""")
         val words = "Exchange 1: go ahead with Thursday."
         val exchanged = facts.check("At the thread's foot a reply and its answer stay in view with no jump down") {
             requireAbsent(By.res("thread-jump"), "The thread left its foot before the exchange")

@@ -19,7 +19,7 @@ import {
 // (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 10_000 });
 
-// Fix 4 of the daily velocity review, the captain's "After a pass, let a phone request find its last pass itself and
+// Fix 4 of the daily velocity review, the person's "After a pass, let a phone request find its last pass itself and
 // compare words and test edits only since that pass".
 // Formal verification, property: for any set of edits to a real phone test file, some made before a pass and kept as
 // they were, some revised (a line gained, a line lost, or two lines trading places), some added after it, the diff read
@@ -340,7 +340,7 @@ describe("an edit read at its pass and after the branch was brought up to date",
   });
 });
 
-// INF-17506's goal: "After a pass, a phone request also checks the parts whose test, words or generated lines the change
+// An earlier task's goal: "After a pass, a phone request also checks the parts whose test, words or generated lines the change
 // took its own edit away from, or moved it to, since that pass." docs/testing.md, "The phone check on request": main's
 // newer changes count for nothing.
 describe("the edits a change made since its pass, wherever they stand", () => {

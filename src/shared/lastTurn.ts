@@ -3,11 +3,11 @@ import { sentFilesSchema } from "./attachments";
 import { throughSchema } from "./through";
 
 /**
- * The last turn above the input (FI3-1089's plan, the captain's Approve and
- * build; docs/composer.md "The last turn"): the captain's last message and
- * the Firstmate's reply line beside it, one line each.
+ * The last turn above the input (a plan, the person's Approve and
+ * build; docs/composer.md "The last turn"): the person's last message and
+ * the GM's reply line beside it, one line each.
  *
- * The reply line is typed, never the closing words: the Firstmate's own
+ * The reply line is typed, never the closing words: the GM's own
  * emote words, else the title of the card it showed, else the title of the
  * work it started, else the app's own words for what took effect. A failed
  * turn's line is the plain words for the problem (`problem`).
@@ -28,7 +28,7 @@ export const lastTurnReplySchema = z.object({
   /** Typed, never inferred from the words. Absent is unknown, and the line stays. */
   eligibility: lastTurnEligibilitySchema.optional(),
   /**
-   * The captain took the message back before any turn read it, so nothing
+   * The person took the message back before any turn read it, so nothing
    * answered it (docs/task-capture.md, "Taking back a message"). The window
    * words the line from this in its own language when it shows it; `text`
    * keeps the same catalog words in English for a reader that words nothing
@@ -36,7 +36,7 @@ export const lastTurnReplySchema = z.object({
    */
   withdrawn: z.literal(true).optional(),
   /**
-   * The Firstmate's closing words as it wrote them, line breaks kept, when
+   * The GM's closing words as it wrote them, line breaks kept, when
    * they differ from the one-line `text`: the conversation shows them
    * (docs/composer.md "The conversation"). Absent, it shows `text`.
    */
@@ -44,9 +44,9 @@ export const lastTurnReplySchema = z.object({
 });
 export type LastTurnReply = z.infer<typeof lastTurnReplySchema>;
 
-/** One round: a message of the captain's and the reply line kept beside it. */
+/** One round: a message of the person's and the reply line kept beside it. */
 export const lastRoundSchema = z.object({
-  /** The captain's words; empty for a message that was only pictures. */
+  /** The person's words; empty for a message that was only pictures. */
   you: z.string(),
   /**
    * The text files the message sent, by name and size (docs/composer.md,
@@ -54,15 +54,15 @@ export const lastRoundSchema = z.object({
    */
   files: sentFilesSchema.optional(),
   /**
-   * With `files`: what the captain typed, without the previews `you` holds
-   * for the Firstmate's reading. A view shows these words and the files.
+   * With `files`: what the person typed, without the previews `you` holds
+   * for the GM's reading. A view shows these words and the files.
    */
   words: z.string().optional(),
-  /** The Firstmate's reply line, or null while none has been given. */
+  /** The GM's reply line, or null while none has been given. */
   reply: lastTurnReplySchema.nullable(),
-  /** The message came from the captain's own command, `heygm-axi`, not the window. */
+  /** The message came from the person's own command, `heygm-axi`, not the window. */
   through: throughSchema.optional(),
-  /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+  /** Spoken on a call with the GM (docs/live-voice.md), not typed. */
   spoken: z.literal(true).optional(),
   /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent from an older core. */
   callTurn: z.string().optional(),
@@ -73,14 +73,14 @@ export const lastRoundSchema = z.object({
    * window runs from it (`TAKE_BACK_WINDOW_MS`). Absent from an older core.
    */
   sentAt: z.number().optional(),
-  /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
+  /** The person took the message back (docs/task-capture.md, "Taking back a message"). */
   takenBack: z.literal(true).optional(),
 });
 export type LastRound = z.infer<typeof lastRoundSchema>;
 
 /**
- * The newest round, with the round before it (INF-1771, the captain's
- * Approve and build on INF-1770's plan: the last two rounds, the older one
+ * The newest round, with the round before it (the person's
+ * Approve and build on a plan: the last two rounds, the older one
  * faded). `previous` is absent from an older core and null before a second
  * message.
  */

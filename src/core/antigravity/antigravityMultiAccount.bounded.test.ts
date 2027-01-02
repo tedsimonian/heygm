@@ -11,7 +11,7 @@ import { AntigravityHome } from "./antigravityHome";
 import { AntigravityAllowance, antigravityAccounts } from "./antigravityUsage";
 
 /**
- * Formal verification (bounded check, INF-9071 part 3):
+ * Formal verification (bounded check):
  * Rule: "For every combination of up to three Antigravity accounts (each
  * enabled or paused, signed in or signed out) and every choice of active
  * account (including none), background working reads and background offer

@@ -1,4 +1,4 @@
-import type { PanelTaskBoard, PanelTaskRow } from "@firstmate/contracts";
+import type { PanelTaskBoard, PanelTaskRow } from "@heygm/contracts";
 
 /** The open and underway work on the board, by key: the desk's one list. */
 export function liveWork(board: PanelTaskBoard): PanelTaskRow[] {

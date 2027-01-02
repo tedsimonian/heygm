@@ -12,15 +12,15 @@ import type { RecordInput } from "./writes";
  * What a reader is shown of an entry's surroundings (docs/knowledge.md,
  * "Reading"): a claim's own concepts named as its subject and object, the
  * findings it contradicts as history and as a dispute, its relations in the
- * captain's window, and, for evidence an older build kept from a working
+ * person's window, and, for evidence an older build kept from a working
  * copy, whether that file still reads the same where the reader works.
  */
 
 const ALPHA = { id: "repo-alpha", name: "alpha" };
-const CAPTAIN: KnowledgeActor = { kind: "firstmate", origin: "captain-turn", canCreate: true };
+const PERSON: KnowledgeActor = { kind: "gm", origin: "person-turn", canCreate: true };
 
 function fixture(options: { store?: KnowledgeStore } = {}) {
-  const root = scratchDir("fm-knowledge-reads-");
+  const root = scratchDir("gm-knowledge-reads-");
   const tasks = new Map([["task-a", { id: "task-a", key: "AL-1", repoId: ALPHA.id }]]);
   let clock = 1_792_000_000_000;
   let given = 0;
@@ -37,8 +37,8 @@ function fixture(options: { store?: KnowledgeStore } = {}) {
       return `${prefix}-pin${String(given).padStart(3, "0")}`;
     },
   });
-  const crew = (cwd?: string): KnowledgeActor => ({
-    kind: "crewmate",
+  const studio = (cwd?: string): KnowledgeActor => ({
+    kind: "helper",
     taskId: "task-a",
     repoId: ALPHA.id,
     ...(cwd ? { cwd } : {}),
@@ -50,12 +50,12 @@ function fixture(options: { store?: KnowledgeStore } = {}) {
     if (!outcome.committed) throw new Error(outcome.text);
     return outcome.ids[0] as string;
   };
-  return { root, service, crew, kept };
+  return { root, service, studio, kept };
 }
 
 async function seed(f: ReturnType<typeof fixture>) {
   const concept = (title: string) =>
-    f.kept(f.crew(), {
+    f.kept(f.studio(), {
       action: "publish",
       kind: "concept",
       title,
@@ -63,7 +63,7 @@ async function seed(f: ReturnType<typeof fixture>) {
     });
   const evidence = await concept("Evidence");
   const versions = await concept("Source versions");
-  const pins = await f.kept(f.crew(), {
+  const pins = await f.kept(f.studio(), {
     action: "publish",
     kind: "finding",
     statement: "A source reference pins the inspected version.",
@@ -72,7 +72,7 @@ async function seed(f: ReturnType<typeof fixture>) {
     relationship: { from: evidence, predicate: "pins", to: versions },
     conditions: "On main.",
   });
-  const floats = await f.kept(f.crew(), {
+  const floats = await f.kept(f.studio(), {
     action: "publish",
     kind: "finding",
     statement: "A source reference follows the newest version.",
@@ -80,7 +80,7 @@ async function seed(f: ReturnType<typeof fixture>) {
     about: [evidence],
     conditions: "On main.",
   });
-  await f.kept(f.crew(), {
+  await f.kept(f.studio(), {
     action: "relate",
     from: floats,
     to: pins,
@@ -109,12 +109,12 @@ describe("reading around an entry", () => {
       [pins, floats],
       [floats, pins],
     ] as const) {
-      expect(f.service.get(f.crew(), id).summary.status).toMatchObject({
+      expect(f.service.get(f.studio(), id).summary.status).toMatchObject({
         state: "disputed",
         disputedBy: [other],
       });
     }
-    const view = f.service.get(f.crew(), pins);
+    const view = f.service.get(f.studio(), pins);
     expect(view.relations.map(({ type, outgoing, other }) => [type, outgoing, other])).toEqual([
       [
         "contradicts",
@@ -129,7 +129,7 @@ describe("reading around an entry", () => {
     ]);
   });
 
-  it("shows the captain's window a finding's relations with who recorded them", async () => {
+  it("shows the person's window a finding's relations with who recorded them", async () => {
     const f = fixture();
     const { pins, floats } = await seed(f);
     const read = f.service.window.entry({ id: floats });
@@ -152,33 +152,33 @@ describe("reading around an entry", () => {
     expect(read.entry.standing).toBe("differing");
   });
 
-  // Every reader reads the captain's whole collection (access.ts, scopesFor), so no
+  // Every reader reads the person's whole collection (access.ts, scopesFor), so no
   // entry or source is held from a reader: these refusals are for what was never kept.
   it("refuses a revision the entry never had, and a source or entry no collection holds, naming the id", async () => {
     const f = fixture();
     const { pins } = await seed(f);
-    expect(() => f.service.get(f.crew(), pins, 4)).toThrow(
+    expect(() => f.service.get(f.studio(), pins, 4)).toThrow(
       new KnowledgeRefusal(`${pins} has no revision 4; its current one is 1.`),
     );
-    expect(() => f.service.source(f.crew(), "s-none00")).toThrow(
+    expect(() => f.service.source(f.studio(), "s-none00")).toThrow(
       new KnowledgeRefusal("No source s-none00 in a collection you can read."),
     );
-    // The entry refusal's words are knowledgeService.test.ts's; this checks the captain gets it too.
-    expect(() => f.service.get(CAPTAIN, "f-none00")).toThrow(KnowledgeRefusal);
-    expect(() => f.service.get(CAPTAIN, "f-none00")).toThrow("f-none00");
+    // The entry refusal's words are knowledgeService.test.ts's; this checks the person gets it too.
+    expect(() => f.service.get(PERSON, "f-none00")).toThrow(KnowledgeRefusal);
+    expect(() => f.service.get(PERSON, "f-none00")).toThrow("f-none00");
   });
 
   it("checks a file an older build kept against the reader's own working copy", () => {
     const store = KnowledgeStore.inMemory();
     const f = fixture({ store });
-    const cwd = scratchDir("fm-knowledge-reads-cwd-");
+    const cwd = scratchDir("gm-knowledge-reads-cwd-");
     const kept = "export const retries = 3;\n";
     writeFileSync(join(f.root, "retry.ts"), kept);
     writeFileSync(join(cwd, "retry.ts"), "export const retries = 5;\n");
     // Citing a file is refused now; this is the shape an older build kept.
     store.insertSource({
       id: "s-file01",
-      scope: "captain",
+      scope: "person",
       kind: "file",
       origin: {
         kind: "file",
@@ -195,12 +195,12 @@ describe("reading around an entry", () => {
       actor: "task:task-a",
       capturedAt: 1_700_000_000_000,
     });
-    expect(f.service.source(CAPTAIN, "s-file01").check).toEqual({
+    expect(f.service.source(PERSON, "s-file01").check).toEqual({
       state: "unchanged",
       detail: "retry.ts is unchanged since it was kept",
     });
-    expect(f.service.source(f.crew(), "s-file01").check.state).toBe("unchanged");
-    expect(f.service.source(f.crew(cwd), "s-file01").check).toEqual({
+    expect(f.service.source(f.studio(), "s-file01").check.state).toBe("unchanged");
+    expect(f.service.source(f.studio(cwd), "s-file01").check).toEqual({
       state: "changed",
       detail:
         "retry.ts has changed since it was kept (kept at commit a1b2c3d4e5); recheck before relying on it",

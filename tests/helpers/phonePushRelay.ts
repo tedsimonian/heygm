@@ -29,7 +29,7 @@ export type FcmMessage = {
 };
 
 /**
- * INF-4794: a stand-in for HeyGM's push relay beside the phone test home (docs/phone-push.md). The phone asks
+ * A stand-in for HeyGM's push relay beside the phone test home (docs/phone-push.md). The phone asks
  * it for a grant and the home's real phone sender posts each sealed card to it; it answers as the relay does and
  * hands each card push to the part's simulator as Apple would (`push`). The grant alone comes in its answer, since a
  * simulator delivers no background push. It reads no card: what the home posts stays
@@ -43,7 +43,7 @@ export async function startPhonePushRelay(
   let asks = 0;
   let pushes = 0;
   const fcm: FcmMessage[] = [];
-  // INF-5275: the newest letter in each box, as the relay keeps it (docs/phone-push.md, "Letters").
+  // The newest letter in each box, as the relay keeps it (docs/phone-push.md, "Letters").
   const boxes = new Map<string, string>();
   const problems: string[] = [];
   const server = createServer(async (request, response) => {

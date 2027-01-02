@@ -44,12 +44,12 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * Decision models (S7b, captain-approved design
- * `fm3000-decision-models-s7-design-s1/report.md`). The three things this
+ * Decision models (S7b, person-approved design
+ * `decision-models-s7-design-s1/report.md`). The three things this
  * spec is here to hold:
  *
  * - **Off by default means zero requests.** A fresh install spawns a
- *   crewmate - which classifies - and the stub endpoint never hears from
+ *   helper - which classifies - and the stub endpoint never hears from
  *   it. That is the whole of "the user acts twice or nothing leaves".
  * - **On means ONE bounded request per spawn**, and the answer reaches the
  *   record as `classifier:jev/<model>`.
@@ -59,7 +59,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *
  * - **A machine with only Claude signed in classifies on Claude**: the
  *   question goes to the machine's own client once, with room for hidden
- *   thinking before its one word (INF-1451), and the kind it answers
+ *   thinking before its one word, and the kind it answers
  *   reaches the record under Claude's model.
  *
  * The consent reaches the form from its shared owner; the focused consent
@@ -71,7 +71,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *
  * Two apps, because the halves want opposite worlds: the Models board only
  * renders once an account's models are in the pool, and an account with a
- * fake credential cannot serve a crewmate turn. So the surface runs against
+ * fake credential cannot serve a helper turn. So the surface runs against
  * a seeded account the way the other Settings specs do, and the calls run
  * against the mock provider, driving the same four channels the buttons
  * drive.
@@ -125,7 +125,7 @@ async function startStubJev(): Promise<StubJev> {
         return;
       }
       // Respan's Span-01 models answer only their own span format, so a choice
-      // question is a request they reject (INF-8891).
+      // question is a request they reject.
       if (String((body as { model?: unknown } | undefined)?.model).startsWith("respan/")) {
         response.writeHead(400, { "content-type": "application/json" });
         response.end(JSON.stringify({ error: "unsupported question type" }));
@@ -207,7 +207,7 @@ function shapeOf(task: TaskRow): Record<string, unknown> {
   return JSON.parse(task.shape_json ?? "{}") as Record<string, unknown>;
 }
 
-/** Spawns one crewmate and waits for the classify-then-dispatch to land. */
+/** Spawns one helper and waits for the classify-then-dispatch to land. */
 async function spawnIn(launched: LaunchedApp, title: string): Promise<TaskRow> {
   const { page, userDataDir } = launched;
   const before = readTasks(userDataDir).length;
@@ -336,7 +336,7 @@ test.describe("the surface", () => {
     await launched.close();
   });
 
-  // INF-16365, from the captain's words: "audit our decision model selection flow to see if
+  // From the person's words: "audit our decision model selection flow to see if
   // there are similar problems as well" - the live voice list hid every provider not signed in.
   test("with a Codex subscription alone, every decision choice is listed with what it needs and one step to it", async () => {
     const { page } = launched;
@@ -513,7 +513,7 @@ test.describe("the surface", () => {
     await closeSettings(page);
   });
 
-  // INF-12346: a choice saved where no approval is asked, as a configuration command saves it.
+  // A choice saved where no approval is asked, as a configuration command saves it.
   test("a saved choice that cannot answer yet says so, and who answers until when", async () => {
     const { page } = launched;
     await page.evaluate(() =>
@@ -587,7 +587,7 @@ test.describe("the calls", () => {
     const { userDataDir } = launched;
     const task = await spawn("Meter fix");
 
-    // The classification happened - on one of the captain's own subscription
+    // The classification happened - on one of the person's own subscription
     // models, through the adapter, exactly as it did before S7.
     expect(String(shapeOf(task).kind_source ?? "")).toMatch(/^classifier/);
     expect(String(shapeOf(task).kind_source ?? "")).not.toContain("jev");
@@ -609,7 +609,7 @@ test.describe("the calls", () => {
     const before = stub.seen.length;
     const task = await spawn("Wire the meter");
 
-    // ONE request per spawn, with the captain's own key as a bearer and
+    // ONE request per spawn, with the person's own key as a bearer and
     // nothing claiming to be a browser.
     const calls = stub.seen.slice(before);
     expect(calls).toHaveLength(1);
@@ -641,14 +641,14 @@ test.describe("the calls", () => {
     expect(readUsage(userDataDir)).toContainEqual({ provider: "typesafe", model: "jev-1.13.0" });
   });
 
-  test("a rejected key is one feed line, a row that says so, and the captain's own model answering", async () => {
+  test("a rejected key is one feed line, a row that says so, and the person's own model answering", async () => {
     const { page, userDataDir } = launched;
     await turnOnJev();
     stub.status = 401;
     const before = stub.seen.length;
     const task = await spawn("Read the trailer");
 
-    // It tried once, was refused, and one of the captain's own subscription
+    // It tried once, was refused, and one of the person's own subscription
     // models answered in its place - never a stall, never a card.
     expect(stub.seen.slice(before)).toHaveLength(1);
     expect(String(shapeOf(task).kind_source ?? "")).toMatch(/^classifier/);
@@ -684,7 +684,7 @@ test.describe("the calls", () => {
 });
 
 /**
- * Intent: INF-11679 - where the app keeps Secrets, a decision model's key
+ * Intent: Where the app keeps Secrets, a decision model's key
  * lives there, a key an earlier version kept in its own file moves in, and
  * each decision uses it with no question, since turning the model on with its
  * key was the consent.
@@ -763,7 +763,7 @@ test("with Secrets, Jev's key moves in from its file, answers with no question, 
     });
 
     // The spawns above need the mock provider alone, since an account with a
-    // fake credential cannot serve a crewmate turn, while the Decisions row
+    // fake credential cannot serve a helper turn, while the Decisions row
     // sits on the Models board, which draws only once an account's models are
     // in. So the row's half restarts with one; the computer's custody outlives
     // the app, so the restart opens the same Secrets.
@@ -894,7 +894,7 @@ for (const world of [
 
       // The machine's own client asked it, once. Claude counts hidden thinking
       // as output, so the app sends no word-sized cap that thinking could use
-      // up before the answer (INF-1451); the allowance is the client's own.
+      // up before the answer; the allowance is the client's own.
       const headers = mockProvider.requestHeaders();
       const asked = mockProvider
         .requestBodies()
@@ -1060,7 +1060,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   };
   let launched = await launchApp({ userDataDir, withMockProvider: true, modelsJson, env });
   await launched.page.evaluate(() =>
-    window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+    window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
   );
   const open = async () => {
     const page = launched.page;
@@ -1093,7 +1093,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     await group.locator('[data-decision-choice="provider-openrouter"]').click();
     const picker = group.getByRole("group", { name: "OpenRouter decision models" });
     await expect(picker.getByRole("button")).toHaveCount(offered?.length ?? 0);
-    // Every decision model OpenRouter lists is offered, Respan's included (INF-8891).
+    // Every decision model OpenRouter lists is offered, Respan's included.
     await expect(picker.getByRole("button", { name: /^Span-01 ·/ })).toBeVisible();
     await picker.getByRole("button", { name: /^Jev 1.13/ }).click();
     const dialog = launched.page.getByRole("dialog", {
@@ -1108,7 +1108,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     await expectProviderPick(group, "openrouter", jev.name);
     await group.screenshot({ path: test.info().outputPath("openrouter-on.png") });
     // The pick turned on only after Jev answered the one test question, which
-    // carries none of the person's words (INF-8891, check on pick).
+    // carries none of the person's words (check on pick).
     const checks = () =>
       local.seen.filter(
         (call) => "check" in ((call.body as { questions?: object }).questions ?? {}),
@@ -1136,8 +1136,8 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     await launched.page.keyboard.press("Escape");
     const checked = local.seen.length;
     const task = await spawn("OpenRouter decision work");
-    // The captain asked that decision models be treated like the person's other
-    // models, under one approval that covers every use: the captain's message
+    // The person asked that decision models be treated like the person's other
+    // models, under one approval that covers every use: the person's message
     // is checked on the chosen model too, so OpenRouter sees one reply check
     // and one classification, both on the person's own account
     // (docs/decision-models.md, "The uses").
@@ -1188,7 +1188,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
     await launched.close();
     launched = await launchApp({ userDataDir, withMockProvider: true, modelsJson, env });
     await launched.page.evaluate(() =>
-      window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+      window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
     );
     group = await open();
     await expectProviderPick(group, "openrouter", jev.name);
@@ -1225,7 +1225,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
       provider: "openrouter",
       model: "jaredpalmer/kev-4b",
     });
-    // OpenRouter stays in the list, locked, with what it needs (INF-16365).
+    // OpenRouter stays in the list, locked, with what it needs.
     expect(signedOut.catalog?.find((entry) => entry.provider === "openrouter")).toMatchObject({
       state: "locked",
       reason: "no-account",
@@ -1237,7 +1237,7 @@ test("OpenRouter selection uses its account, records what served it, remembers c
   }
 });
 
-// INF-16365, from the captain's words: "supported model choices don't show up until the user signs
+// From the person's words: "supported model choices don't show up until the user signs
 // in to the right providers". A provider turned on with Settings open turns ready in place.
 test("an OpenRouter sign-in turned on with Settings open turns its decision models ready in place", async () => {
   const local = await startStubJev();
@@ -1412,12 +1412,12 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
   try {
     const { page } = launched;
     await page.evaluate(() =>
-      window.heygm.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+      window.heygm.settings.setGmModel({ provider: "gm-mock", id: "mock-1" }),
     );
     const offered = (await page.evaluate(() => window.heygm.models.decisions())).providers?.find(
       (entry) => entry.provider === OPENCODE_GO_PROVIDER_ID,
     )?.models;
-    // The captain chose to offer all three of Go's decision models, with no scoring run first,
+    // The person chose to offer all three of Go's decision models, with no scoring run first,
     // in the order Pi 1.8.0's opencode-go catalog lists them.
     expect(offered?.map((model) => model.id)).toEqual([
       "gemini-decision-1",
@@ -1492,8 +1492,8 @@ test("OpenCode Go's decision model is chosen from its own row, named with its co
       readTasks(userDataDir).find((row) => row.title === afterTitle) as TaskRow,
     );
     expect(local.seen).toHaveLength(askedOfGo);
-    // fm-mock/mock-1 is the person's own model this test set at its start.
-    expect(after).toMatchObject({ kind: "chore", kind_source: "classifier:fm-mock/mock-1" });
+    // gm-mock/mock-1 is the person's own model this test set at its start.
+    expect(after).toMatchObject({ kind: "chore", kind_source: "classifier:gm-mock/mock-1" });
   } finally {
     await launched.close();
     local.server.closeAllConnections();

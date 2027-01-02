@@ -74,6 +74,19 @@ jobs:
       - run: pnpm build
       # Only Windows can show that a delete leaves alone the folder a link leads to (docs/reset.md, "Your projects").
       - run: pnpm test --project integration src/core/removeWhole.windows.integration.test.ts
+      # Each system renames files in its own way (docs/saved-data-compatibility.md, "Older names").
+      - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
+
+  saved-work-on-mac:
+    name: Older saved work opens on a Mac
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
 
   tests:
     name: Tests, part ${{ matrix.part }} of 8
@@ -203,7 +216,7 @@ jobs:
   all:
     name: All checks
     if: always()
-    needs: [code, windows, tests, probes, window, proof]
+    needs: [code, windows, saved-work-on-mac, tests, probes, window, proof]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

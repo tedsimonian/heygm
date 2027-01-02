@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CardService } from "../../src/core/orchestrator/cardService";
-import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
+import { appPathsFor, helperSessionsDir } from "../../src/core/paths";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -51,11 +51,11 @@ function seedHarbour(userDataDir: string): { id: string; key: string } {
     now,
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -72,7 +72,7 @@ function seedHarbour(userDataDir: string): { id: string; key: string } {
     accountId: null,
     assignee: "helper 7",
   });
-  const sessions = crewmateSessionsDir(appPathsFor(userDataDir), task.id);
+  const sessions = helperSessionsDir(appPathsFor(userDataDir), task.id);
   mkdirSync(sessions, { recursive: true });
   const iso = (minutes: number) => new Date(at(minutes)).toISOString();
   writeFileSync(
@@ -118,8 +118,8 @@ function seedHarbour(userDataDir: string): { id: string; key: string } {
     status: "idle",
   });
   setClock(70);
-  tasks.close("harbour-review", { status: "done", reason: "answered", actor: "crewmate" });
-  const cardId = cards.emitCrewmateCard(
+  tasks.close("harbour-review", { status: "done", reason: "answered", actor: "helper" });
+  const cardId = cards.emitHelperCard(
     task.id,
     {
       id: "which-datum",
@@ -150,7 +150,7 @@ const timeline = (page: Page) => recordCard(page).locator("[data-task-timeline]"
 const lane = (page: Page, name: string) => timeline(page).locator(`[data-time-lane="${name}"]`);
 
 /**
- * The plan for outside request #457, part time-on-record, and the captain's
+ * The plan for outside request #457, part time-on-record, and the person's
  * words on approval: "rather than putting it in the info tab, i think we
  * should create a \"timeline\" tab next to info instead". The Timeline tab
  * sits next to Info and draws every lane on one clock from created to

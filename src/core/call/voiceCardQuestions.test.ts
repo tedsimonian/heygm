@@ -4,11 +4,11 @@ import { CALL_SETUP, MARKING_INSTRUCTIONS, MOVING_CALL_SETUP } from "../prompts/
 import { CARD_NOTE_CHARS, cardNoteOf } from "./cardNote";
 
 /**
- * INF-17106: given a card note cut before the sentence saying its button
+ * Given a card note cut before the sentence saying its button
  * writes to the repository's security settings, a call's voice said it did
  * not know whether the button would close the alert, and said the button's
- * words back, instead of calling work, whose first mate reads the whole card.
- * The captain approved these words on that task's card.
+ * words back, instead of calling work, whose GM reads the whole card.
+ * The person approved these words on that task's card.
  */
 
 const alertCard = cardSchema.parse({
@@ -19,7 +19,7 @@ const alertCard = cardSchema.parse({
     `<h3>What the alert points at</h3><p>${"GitHub's secret scanning flagged a private key in the signing tests' fixture. ".repeat(14)}</p>`,
     "<h3>Closing the alert</h3><p>Closing it is a write to the repository's security settings, so it waits for your click.</p>",
   ].join(""),
-  author: "crewmate",
+  author: "helper",
   meta: "alert",
   priority: 1,
   status: "ready",
@@ -31,7 +31,7 @@ const alertCard = cardSchema.parse({
 });
 
 describe("a question about the card in front that its note does not answer", () => {
-  it("is told, after a cut note, to call work with the captain's words", () => {
+  it("is told, after a cut note, to call work with the person's words", () => {
     const note = cardNoteOf(alertCard);
     expect(note.chars).toBeGreaterThan(CARD_NOTE_CHARS);
     expect(note.text).not.toContain("a write to the repository's security settings");

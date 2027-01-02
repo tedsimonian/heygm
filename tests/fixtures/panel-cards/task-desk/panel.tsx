@@ -1,5 +1,5 @@
-import type { PanelProps, PanelTaskBoard } from "@firstmate/contracts";
-import { Button, Empty, TaskStatusMark, taskStatusOf } from "@firstmate/ui";
+import type { PanelProps, PanelTaskBoard } from "@heygm/contracts";
+import { Button, Empty, TaskStatusMark, taskStatusOf } from "@heygm/ui";
 import { useEffect, useState } from "react";
 import styles from "./desk.css";
 import { liveWork } from "./rows";
@@ -7,7 +7,7 @@ import { liveWork } from "./rows";
 /**
  * The task-desk fixture (tests/e2e/panel-tasks.spec.ts): a panel that
  * reads the board and says on its own rail whether it shows and what it
- * holds, points at its tasks, marks the ones the captain has open, and
+ * holds, points at its tasks, marks the ones the person has open, and
  * queues one on his click - and tries to on its own when its store says so.
  */
 export default function Panel({ id, reads, rail, point, view, tasks, store }: PanelProps) {
@@ -21,7 +21,7 @@ export default function Panel({ id, reads, rail, point, view, tasks, store }: Pa
     rail?.show(rows.length > 0);
     rail?.summarize([{ text: `${rows.length} open`, strong: rows.length > 0 }]);
   }, [board, rows.length, rail]);
-  // A move it makes from no click of the captain's: refused, nothing written.
+  // A move it makes from no click of the person's: refused, nothing written.
   useEffect(
     () =>
       store.subscribe((key) => {

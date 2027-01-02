@@ -17,8 +17,8 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import type { WorkDeviceContact } from "../connection/connection";
 import { changesWithout } from "../connection/contractChanges";
-import { NotOpenThere } from "./crewMachines";
 import { PlacedBrowsers } from "./placedBrowsers";
+import { NotOpenThere } from "./studioMachines";
 
 placedWorldHooks({ now: Date.now, reset: () => {} });
 
@@ -36,8 +36,8 @@ it("the enterprise controls plan waits for the latest policy acknowledgement bef
   let contact: ((event: WorkDeviceContact) => void) | undefined;
   const ask = devices.ask.bind(devices);
   const orders = vi.spyOn(devices, "ask").mockImplementation(async (id, channel, args, signal) => {
-    if (channel === "inf:session:open") trace.push("open dispatched");
-    if (channel !== "inf:task-browser:policy") return ask(id, channel, args, signal);
+    if (channel === "gm:session:open") trace.push("open dispatched");
+    if (channel !== "gm:task-browser:policy") return ask(id, channel, args, signal);
     if (JSON.stringify(args) === '[{"disabled":false}]') {
       trace.push("permissive order");
       await permissiveAck.promise;
@@ -147,7 +147,7 @@ it.each([
     const ask = home.devices.ask.bind(home.devices);
     const replacement = deferred<void>();
     vi.spyOn(home.devices, "ask").mockImplementation(async (id, channel, args, signal) => {
-      if (channel === "inf:session:open") {
+      if (channel === "gm:session:open") {
         expect(args).toEqual([
           expect.objectContaining({ task, spec: expect.objectContaining({ fresh: true }) }),
         ]);
@@ -156,13 +156,13 @@ it.each([
         replacement.resolve();
         return sends ? result : {};
       }
-      if (channel === "inf:session:prompt") trace.push("prompt dispatched");
+      if (channel === "gm:session:prompt") trace.push("prompt dispatched");
       return ask(id, channel, args, signal);
     });
     revoked = true;
     const message = "Check the header too.";
     const requests = api.requests.length;
-    await home.supervisor.steer.steerCrewmate(task, message, "captain");
+    await home.supervisor.steer.steerHelper(task, message, "person");
     await replacement.promise;
     if (sends) {
       await expect.poll(() => trace.includes("prompt dispatched"), { timeout: 3000 }).toBe(true);
@@ -227,13 +227,13 @@ it("routes a cold resume to a new shell before delivering its first prompt", asy
   const old = keys();
   expect(old).toHaveLength(1);
   grants().keepBrowserRevocation({ device: at.deviceId, token: "legacy-revocation" });
-  await at.home().devices.ask(at.deviceId, "inf:task-browser:close", [{ task }]);
+  await at.home().devices.ask(at.deviceId, "gm:task-browser:close", [{ task }]);
   expect(keys()).toEqual([]);
   const orders: Array<{ fresh?: true; reattach?: true }> = [];
   await at.restartHome(undefined, (home) => {
     const ask = home.devices.ask.bind(home.devices);
     vi.spyOn(home.devices, "ask").mockImplementation(async (id, channel, args, options) => {
-      if (channel === "inf:session:open") {
+      if (channel === "gm:session:open") {
         const [{ spec }] = args as [{ spec: { fresh?: true; reattach?: true } }];
         orders.push({
           ...(spec.fresh ? { fresh: true } : {}),
@@ -322,14 +322,14 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
   });
   const orders = vi.spyOn(devices, "ask").mockImplementation(async (id, channel, args, signal) => {
     const result = await ask(id, channel, args, signal);
-    if (channel === "inf:working-copy:prepare" && !reconnecting) {
+    if (channel === "gm:working-copy:prepare" && !reconnecting) {
       reconnecting = true;
       await at.restartComputer();
       await copyRoster.promise;
       await at.inReach(task);
       return result;
     }
-    if (channel === "inf:session:roster" && reconnecting) {
+    if (channel === "gm:session:roster" && reconnecting) {
       expect(result).toMatchObject({
         tasks: expect.arrayContaining([
           { task, open: false, closed: false, seq: 0, workingCopy: true, stay: 1 },
@@ -338,7 +338,7 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
       trace.push("copy-only roster");
       copyRoster.resolve();
     }
-    if (channel === "inf:session:open") {
+    if (channel === "gm:session:open") {
       expect(args).toMatchObject([{ task, spec: { fresh: true, stops: true } }]);
       expect(args).not.toMatchObject([{ spec: { browser: true } }]);
       if (++opens === 1) {
@@ -354,13 +354,13 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
         trace.push("replacement reply");
       }
     }
-    if (channel === "inf:task-browser:close") {
+    if (channel === "gm:task-browser:close") {
       expect(keys()).toEqual([]);
       trace.push("first key revoked");
       revoked.resolve();
     }
-    if (channel === "inf:session:prompt") trace.push("prompt answered");
-    if (channel === "inf:session:steer") {
+    if (channel === "gm:session:prompt") trace.push("prompt answered");
+    if (channel === "gm:session:steer") {
       expect(args).toMatchObject([{ task, text: guidance }]);
       delivered(result);
     }
@@ -398,7 +398,7 @@ it("starts a prepared copy on a restricted legacy worker and replaces a key clos
     const replacementKey = keys();
     disabled = false;
     browsers.policyChanged(at.deviceId);
-    const sending = home.supervisor.steer.steerCrewmate(task, guidance, "captain");
+    const sending = home.supervisor.steer.steerHelper(task, guidance, "person");
     void sending.catch(() => undefined);
     await expect.poll(() => delivered.mock.calls).toEqual([[{ delivered: true }]]);
     await sending;

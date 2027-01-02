@@ -14,14 +14,14 @@ import {
 } from "./historyCounts";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
 
-// Intent: INF-11679's captain words - adding a decision model "is the consent
-// for it to be used already", so its uses ask nothing - and INF-11957's
-// captain choice to cap the Use history lines such uses make: each app
+// Intent: An earlier task's person words - adding a decision model "is the consent
+// for it to be used already", so its uses ask nothing - and an earlier task's
+// person choice to cap the Use history lines such uses make: each app
 // sign-in's newest uses stay whole and older ones are counted by day, with no
 // use dropped and nothing a person reads changed by the fold on disk
 // (docs/secrets.md, "History" and "Journal and reconciliation").
 
-/** Uses as the app's own services and a crewmate make them, with their real labels and reasons. */
+/** Uses as the app's own services and a helper make them, with their real labels and reasons. */
 const KINDS = {
   search: {
     program: "Web search",
@@ -36,7 +36,7 @@ const KINDS = {
       "HeyGM asks Jev a decision question with your key, as you turned it on in Settings → AI and spending.",
     signIn: true,
   },
-  crew: {
+  studio: {
     program: "/bin/sh",
     secrets: ["staging-deploy"],
     reason: "Deploy the reviewed staging build",
@@ -112,7 +112,7 @@ async function keys() {
 }
 
 describe("counted Use history", () => {
-  // Bounded check: every list of up to 5 uses of two app sign-ins and a crew
+  // Bounded check: every list of up to 5 uses of two app sign-ins and a studio
   // use, each completed, unknown or running, starting at two times of day,
   // with and without an earlier counted line, keeping 2 whole.
   it("keeps each app sign-in's newest settled uses whole and counts the rest by day, adding up to every use", () => {
@@ -175,7 +175,7 @@ describe("counted Use history", () => {
             at,
           }),
         ),
-        { request: "deploy", kind: "crew", state: "completed", at: deploy },
+        { request: "deploy", kind: "studio", state: "completed", at: deploy },
         { request: "decision", kind: "decision", state: "completed", at: deploy + 1 },
       ] satisfies Use[]
     ).sort((a, b) => a.at - b.at);
@@ -272,7 +272,7 @@ describe("counted Use history", () => {
   });
 
   // Bounded check: every list of up to 3 uses, each a search completed,
-  // unknown or running, or a completed crew use, keeping 1 whole and folding
+  // unknown or running, or a completed studio use, keeping 1 whole and folding
   // at 1, so a fold adds to a line an earlier fold wrote and an open folds a
   // use it settled. The first check owns the counting across services.
   it("reads the same history from a folded journal as from one never folded, before and after reopening", async () => {
@@ -283,7 +283,7 @@ describe("counted Use history", () => {
     let foldedSome = 0;
     const choices: Choice[] = [
       ...STATES.map((state): Choice => ({ kind: "search", state })),
-      { kind: "crew", state: "completed" },
+      { kind: "studio", state: "completed" },
     ];
     for (const sequence of upTo(3, choices)) {
       cases += 1;

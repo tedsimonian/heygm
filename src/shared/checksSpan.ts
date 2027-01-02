@@ -12,7 +12,7 @@ import { relativeAge } from "./relativeAge";
 import type { RunChecks, TaskDeliveryView } from "./tasks";
 
 /**
- * How long a version's checks have run, or took (INF-587): from the host's
+ * How long a version's checks have run, or took: from the host's
  * own start of the first check, to now while they run, to the last check's
  * finish once they pass, or to the first failure's once they fail. The
  * checks cell says it beside the state word: `running for 15m`,
@@ -32,11 +32,11 @@ export function checksSpanOf(
 ): ChecksSpan | null {
   if (delivery.checks && delivery.headSha && delivery.checks.headSha !== delivery.headSha)
     return null;
-  // INF-1555 F21: unreadable is not elapsed work, even with an older check's start.
+  // An earlier task F21: unreadable is not elapsed work, even with an older check's start.
   if (delivery.checks?.problem) return null;
   const { ciStartedAt: startedAt, ciFinishedAt: finishedAt } = delivery;
   // The span times the change's own checks: a change waiting for its batch
-  // keeps no running time for the batch check (INF-11418).
+  // keeps no running time for the batch check.
   const ci = delivery.checks
     ? checkSnapshotSummary(ownChecks(delivery.checks)).overall
     : delivery.ci;
@@ -53,8 +53,8 @@ export function checksSpanOf(
 }
 
 /**
- * When a version's checks started and finished, by the host's own times
- * (INF-587): the first check's start; once green the last check's finish,
+ * When a version's checks started and finished, by the host's own times:
+ * the first check's start; once green the last check's finish,
  * once red the first failure's. Both keys are always written, so a reading
  * without them clears an earlier version's times.
  */
@@ -83,7 +83,7 @@ export function checksTimes(
   };
 }
 
-/** A hand-started run's span (INF-594): from the host's start, to its end once it ended. */
+/** A hand-started run's span: from the host's start, to its end once it ended. */
 export function runChecksSpanOf(run: RunChecks): ChecksSpan | null {
   const { startedAt, finishedAt } = run;
   if (startedAt === undefined) return null;

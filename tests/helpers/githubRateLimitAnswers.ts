@@ -1,6 +1,6 @@
 /**
  * GitHub's refusals of a call for its rate limit, as tests answer with
- * them (INF-16087).
+ * them.
  *
  * The secondary limit is GitHub's own refusal of a read on Sep 29, 2022,
  * posted whole in a public issue: a 403 with calls left, no retry-after,

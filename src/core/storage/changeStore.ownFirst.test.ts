@@ -1,5 +1,5 @@
 /**
- * The task's own change leads the changes on its branch (INF-15132). Readers
+ * The task's own change leads the changes on its branch. Readers
  * take the first change on the task's branch as its own - the approval of the
  * pull request it names now while it reads another (`taskPull`), and the
  * description guard where the project lives - so the merged pull request the

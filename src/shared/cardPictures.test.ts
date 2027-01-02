@@ -58,7 +58,7 @@ describe("the pictures the viewer may show", () => {
   });
 });
 
-// INF-3107: a diagram the frame wrote out of the card opens as a picture, except in a playable preview.
+// A diagram the frame wrote out of the card opens as a picture, except in a playable preview.
 describe("a diagram the viewer shows", () => {
   const face = "app-frame://fonts/spacegrotesk-latin.woff2";
   const markup = `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="120"><style>@font-face { font-family: "Space Grotesk"; src: url("${face}") format("woff2"); }</style><text>Card body</text></svg>`;
@@ -94,10 +94,10 @@ describe("a diagram the viewer shows", () => {
 
 describe("cardPictureFiles", () => {
   const hash = "0123456789abcdef0123456789abcdef";
-  it("names each picture's file under the crewmate folder, once, and leaves other links alone", () => {
+  it("names each picture's file under the helper folder, once, and leaves other links alone", () => {
     const body = `<img src="app-frame://images/task1-${hash}.png" alt="a"><img src="app-frame://images/task1-${hash}.png"><img src="app-frame://images/bad.png">`;
-    const out = cardPictureFiles(body, "/data/crewmates");
-    const file = `/data/crewmates/task1/cards/task1-${hash}.png`;
+    const out = cardPictureFiles(body, "/data/helpers");
+    const file = `/data/helpers/task1/cards/task1-${hash}.png`;
     expect(out.pictures).toEqual([file]);
     expect(out.recordings).toEqual([]);
     expect(out.body).toBe(
@@ -106,14 +106,14 @@ describe("cardPictureFiles", () => {
   });
 
   it("names each demo recording's file beside its poster's, and leaves an unminted one alone", () => {
-    const body = `<figure data-fm-demo="app-frame://media/task1-${hash}.mp4"><img src="app-frame://images/task1-${hash}.png" alt="p"></figure><figure data-fm-demo="app-frame://media/task1-${hash}.png"></figure>`;
-    const out = cardPictureFiles(body, "/data/crewmates");
-    const recording = `/data/crewmates/task1/cards/task1-${hash}.mp4`;
-    const poster = `/data/crewmates/task1/cards/task1-${hash}.png`;
+    const body = `<figure data-inf-demo="app-frame://media/task1-${hash}.mp4"><img src="app-frame://images/task1-${hash}.png" alt="p"></figure><figure data-inf-demo="app-frame://media/task1-${hash}.png"></figure>`;
+    const out = cardPictureFiles(body, "/data/helpers");
+    const recording = `/data/helpers/task1/cards/task1-${hash}.mp4`;
+    const poster = `/data/helpers/task1/cards/task1-${hash}.png`;
     expect(out.recordings).toEqual([recording]);
     expect(out.pictures).toEqual([poster]);
     expect(out.body).toBe(
-      `<figure data-fm-demo="${recording}"><img src="${poster}" alt="p"></figure><figure data-fm-demo="app-frame://media/task1-${hash}.png"></figure>`,
+      `<figure data-inf-demo="${recording}"><img src="${poster}" alt="p"></figure><figure data-inf-demo="app-frame://media/task1-${hash}.png"></figure>`,
     );
   });
 });
@@ -149,7 +149,7 @@ describe("demo recording names", () => {
 
   it("reads the recordings a body plays, as the host wrote them, and nothing else", () => {
     const own = cardMediaUrl(id, "mp4");
-    const body = `<figure data-fm-demo="${own}"><img src="a.png"></figure><figure data-fm-demo="https://example.com/a.mp4"></figure><p>data-fm-demo="${cardMediaUrl(`${id}x`, "mp4")}"</p>`;
+    const body = `<figure data-inf-demo="${own}"><img src="a.png"></figure><figure data-inf-demo="https://example.com/a.mp4"></figure><p>data-inf-demo="${cardMediaUrl(`${id}x`, "mp4")}"</p>`;
     expect([...demoSources(body)]).toEqual([own]);
   });
 

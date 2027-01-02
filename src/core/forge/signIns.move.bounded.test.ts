@@ -20,8 +20,8 @@ import { type ForgeSignInValues, sealedSignInValues, secretsSignInValues } from 
  * once a later move finishes, Secrets holds exactly one entry for the
  * sign-in, the file names it and holds no token, and the sign-in still
  * works. Every case: a renewing and a key sign-in, moved from an earlier
- * version's file or from a seal a computer's work half made before a first
- * mate arrived there, each interrupted at every step the move takes (each
+ * version's file or from a seal a computer's work half made before a
+ * GM arrived there, each interrupted at every step the move takes (each
  * Secrets call before or after it lands, each write of the file before it
  * lands), then, at the next start, either moved again at once or first
  * asked for its token, which may renew it before the move runs.
@@ -152,7 +152,7 @@ async function moveCutAt({ renewing, from, tokenFirst }: Case, cut: number | und
     signIns.keepValuesIn(values);
     return signIns;
   };
-  // The computer's work half sealed it before the first mate arrived.
+  // The computer's work half sealed it before the GM arrived.
   if (from === "seal") await service(store, sealedSignInValues(lock)).move();
   const take = (kind: string, at: Step["at"]) => {
     steps.push({ kind, at });

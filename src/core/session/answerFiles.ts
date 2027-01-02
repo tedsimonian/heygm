@@ -6,19 +6,19 @@ import type { BoundTool, ToolOutput } from "./tools";
 
 /**
  * The Claude client's default cap on one tool answer, in tokens, which a
- * crewmate's session leaves in place (docs/claude-client.md, "Complete task
+ * helper's session leaves in place (docs/claude-client.md, "Complete task
  * reads through the tool-result cap").
  */
 const CLAUDE_CLIENT_ANSWER_TOKENS = 25_000;
 
 /**
- * The longest answer a crewmate's tool hands its model whole, in characters.
+ * The longest answer a helper's tool hands its model whole, in characters.
  * It is the client's own band: an answer whose estimate (a quarter token per
  * character) is at most half its cap is taken without counting, and 50,000
  * characters is also the length past which the client saves a result to a
  * file of its own. Pi's own file reads stop at 50 KB as well. A longer
  * answer is saved whole in the task's temporary folder instead, and the
- * model is answered with where it is (INF-2589, the captain: "set a
+ * model is answered with where it is (the person: "set a
  * threshold for how big is too big, and then any too big answer gets stored
  * in a file and we return the path to the file instead of the full answer").
  */
@@ -64,11 +64,11 @@ async function saved(tool: string, output: ToolOutput, tempDir: string): Promise
 }
 
 /**
- * A crewmate's tools as its conversation serves them, on the computer that
+ * A helper's tools as its conversation serves them, on the computer that
  * runs it: an answer longer than `ANSWER_WHOLE_MAX_CHARACTERS` is saved
  * whole in the task's temporary folder, and the model reads the file's path
  * in its place. A shorter answer, its pictures and the record Pi keeps
- * beside it are served as they were. The first mate has no file tools, so
+ * beside it are served as they were. The GM has no file tools, so
  * its tools never go through here.
  */
 export function serveAnswerFiles(tools: readonly BoundTool[], tempDir: string): BoundTool[] {

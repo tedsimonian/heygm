@@ -8,7 +8,7 @@ import { CONTEXT_OVERFLOW_PROMPT_MARKER, contextOverflow } from "./scenarios/con
 import { slowShortening } from "./scenarios/slowShortening";
 import { closeOpenCards, shownCard } from "./stack";
 
-/** INF-3011: while the first mate shortens its conversation, the GM's screen shows it thinking for the whole shortening, then its work again.
+/** While the GM shortens its conversation, the GM's screen shows it thinking for the whole shortening, then its work again.
  * Fixture: real boxed Claude client, dummy subscription, isolated HOME/userData and a loopback provider that refuses the conversation as too long, then takes its time over the summary.
  * Completion: the window hears the shortening start and end inside the turn, the thinking face shows between them, and the turn ends (the busy state falls) after the answer card arrives.
  * Prerequisites: Electron and the SDK's client on macOS/Linux; no shared resources or real sign-in.
@@ -16,10 +16,10 @@ import { closeOpenCards, shownCard } from "./stack";
 
 declare global {
   interface Window {
-    /** Each firstmate_state the window hears, in order. */
-    __fmStates?: { busy: boolean; folding?: boolean }[];
+    /** Each gm_state the window hears, in order. */
+    __gmStates?: { busy: boolean; folding?: boolean }[];
     /** Each face the GM's screen showed, with whether a shortening was running. */
-    __fmFaces?: { folding: boolean; face: string }[];
+    __gmFaces?: { folding: boolean; face: string }[];
   }
 }
 
@@ -28,11 +28,11 @@ async function watch(page: Page): Promise<void> {
   await page.evaluate(() => {
     const states: { busy: boolean; folding?: boolean }[] = [];
     const faces: { folding: boolean; face: string }[] = [];
-    window.__fmStates = states;
-    window.__fmFaces = faces;
+    window.__gmStates = states;
+    window.__gmFaces = faces;
     let folding = false;
     window.heygm.events.on((event) => {
-      if (event.type !== "firstmate_state") return;
+      if (event.type !== "gm_state") return;
       states.push(
         event.folding === undefined
           ? { busy: event.busy }
@@ -51,18 +51,18 @@ async function watch(page: Page): Promise<void> {
   });
 }
 
-const states = (page: Page) => page.evaluate(() => window.__fmStates ?? []);
-const faces = (page: Page) => page.evaluate(() => window.__fmFaces ?? []);
+const states = (page: Page) => page.evaluate(() => window.__gmStates ?? []);
+const faces = (page: Page) => page.evaluate(() => window.__gmFaces ?? []);
 
 const restart = (page: Page) =>
   page.evaluate(() => {
-    window.__fmStates?.splice(0);
-    window.__fmFaces?.splice(0);
+    window.__gmStates?.splice(0);
+    window.__gmFaces?.splice(0);
   });
 
 /**
- * Returns once the last state the window heard is the first mate falling idle: the turn's end.
- * The answer card is filed inside the turn and shown while the first mate still asks
+ * Returns once the last state the window heard is the GM falling idle: the turn's end.
+ * The answer card is filed inside the turn and shown while the GM still asks
  * for its closing words, so a shown card is not the turn's end; reading the record
  * at the card raced that last request and missed the turn's end on a loaded run.
  */

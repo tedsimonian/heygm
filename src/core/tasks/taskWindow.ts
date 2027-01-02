@@ -25,7 +25,7 @@ export type { WindowTokens };
 
 /** What a window row adds to a task's list row. */
 export type TaskWindowFields = {
-  /** Each card about the task the captain or its author closed inside the window. */
+  /** Each card about the task the person or its author closed inside the window. */
   decisions: {
     event_id: number;
     at: string;

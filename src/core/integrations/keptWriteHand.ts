@@ -12,7 +12,7 @@ import type { IntegrationsService } from "./service";
 export function keptWriteHand(
   integrations: Pick<
     IntegrationsService,
-    "call" | "connectionSending" | "auditWords" | "crewMode" | "reviewWrite"
+    "call" | "connectionSending" | "auditWords" | "studioMode" | "reviewWrite"
   >,
   takesReason: (taskId: string) => boolean,
 ): KeptWriteHand {
@@ -35,7 +35,7 @@ export function keptWriteHand(
         ...(answer.asking ? { asking: true } : {}),
       };
     },
-    mode: (taskId) => integrations.crewMode(taskId),
+    mode: (taskId) => integrations.studioMode(taskId),
     review: (taskId, call) => integrations.reviewWrite(taskId, call),
     sentOnWords: (taskId, connection, input, outcome) =>
       integrations.auditWords(taskId, connection, input, outcome),

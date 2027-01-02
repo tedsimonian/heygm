@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { forgeOf, GITHUB_COM, kindOfHost } from "@shared/forge";
 import { accountWaitTarget, hostOfSignInKey } from "@shared/forgeAccounts";
 import { type ChangeRequestKind, changeRequestHostAt, changeRequestKind } from "@shared/forgeKinds";
@@ -10,8 +10,8 @@ import {
   forgeSignInCardId,
 } from "@shared/forges";
 import type { HostCapabilities } from "../host";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { FirstmateAgentOptions } from "../orchestrator/firstmateAgent";
+import type { GmAgentOptions } from "../orchestrator/gmAgent";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { AppPaths } from "../paths";
 import type { TrackingStore } from "../releaseTracking";
 import type { TaskService } from "../tasks/taskService";
@@ -49,7 +49,7 @@ import { StarRead } from "./starRead";
  * docs/forge.md): the app's own sign-ins, GitHub's device flow into
  * userData/forges/<host>/, the only GitHub sign-in the app ever reads, and a
  * key the person makes on each host on their own server (GitHub Enterprise;
- * "Hosts on your own server"). Optional by the captain's standing
+ * "Hosts on your own server"). Optional by the person's standing
  * constraint - nothing asks for one until a listing, a private clone or a
  * proposed change needs it. The dev/e2e endpoint overrides are read only by
  * an unpackaged app. The provider files are fenced to this folder, so this
@@ -63,11 +63,11 @@ export type HomeForges = {
   /** A host's own GitHub or GitLab, with no project: what the gateway reads and writes as the account. */
   accountForge: (host?: string) => Forge;
   /**
-   * What the first mate's own tools ask of where projects live (PR 1.2):
+   * What the GM's own tools ask of where projects live (PR 1.2):
    * locate_project's listing, and the refusal a clone gets from a host
    * whose sign-in the app lacks.
    */
-  access: NonNullable<FirstmateAgentOptions["forges"]>;
+  access: NonNullable<GmAgentOptions["forges"]>;
   /** The person's open proposed changes where their projects live: the `forge.changes` read. */
   changes: () => Promise<ForgeChangesView>;
   /** The projects on a host the app knows, as its sign-in lists them. */
@@ -87,16 +87,16 @@ export type HomeForges = {
   /** The integrations read the github.com sign-in: each change to the sign-ins is one of theirs. */
   attachIntegrations: (changed: () => void) => void;
   /**
-   * A sign-in where projects live, as the captain meets it (PR 1.2), once
-   * the crew holds the stack; then the first read of every sign-in.
+   * A sign-in where projects live, as the person meets it (PR 1.2), once
+   * the studio holds the stack; then the first read of every sign-in.
    */
-  attachCrew: (crew: {
+  attachStudio: (studio: {
     supervisor: Pick<
-      CrewSupervisor,
+      StudioSupervisor,
       "cards" | "resumeForgeSignInTasks" | "finishCardForgeSignIn" | "forgeSignInWaits"
     >;
     tasks: Pick<TaskService, "listLive">;
-    broadcastEvent: (event: FmEvent) => void;
+    broadcastEvent: (event: GmEvent) => void;
     /** The version tracking record, where the star ask keeps the github.com sign-in's answer. */
     settings: TrackingStore;
     /** Retries failed project-setup clones waiting on `host`; returns how many resumed. */
@@ -146,7 +146,7 @@ export function startHomeForges(options: {
   const { host, paths, repos } = options;
   const forgeEndpoints = { packaged: host.app.packaged };
   // Every GitHub read the app makes, through one store of answers GitHub
-  // tagged: an unchanged answer is a 304 that spends no allowance (INF-2149).
+  // tagged: an unchanged answer is a 304 that spends no allowance.
   const githubReads = conditionalGets();
   // How many calls each sign-in has left, from every answer the forges below hear.
   // Each hour's highest count goes to a file: a packaged app's console reaches none.
@@ -504,7 +504,7 @@ export function startHomeForges(options: {
     attachIntegrations: (changed) => {
       integrationsChanged = changed;
     },
-    attachCrew: ({ supervisor, tasks, broadcastEvent, settings, resumeProjectSetups }) => {
+    attachStudio: ({ supervisor, tasks, broadcastEvent, settings, resumeProjectSetups }) => {
       // The star ask (docs/release-notes.md "The star ask"): read whenever
       // the github.com sign-in reads ok, so the next note, built offline at
       // startup, knows the answer, and when Settings' Community tab opens.
@@ -587,7 +587,7 @@ export function startHomeForges(options: {
           { ...change, name: accountPlace(change.name, key, change.login) },
           projectsOnForge(key),
         );
-        if (note) broadcastEvent({ type: "firstmate_note", ...note });
+        if (note) broadcastEvent({ type: "gm_note", ...note });
       };
       // A short-lived sign-in renewed itself (health stays ok, so no change
       // above fires): a card a git refusal raised for the ended one comes

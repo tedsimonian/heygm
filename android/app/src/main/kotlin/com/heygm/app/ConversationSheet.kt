@@ -156,7 +156,7 @@ fun openCardOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope
 
 /**
  * The phone's Conversation, opened from the message box's rounds: Everything draws each round oldest first with day and
- * time marks, reading earlier pages as the reader scrolls up; Cards lists the cards waiting on the captain, then those
+ * time marks, reading earlier pages as the reader scrolls up; Cards lists the cards waiting on the person, then those
  * they answered. A card's tile opens it on Home (`openCard`). The view shown is `kept`'s, so the Conversation comes back
  * on it. A computer from before the Conversation answers no read: the last turn stands in, said so.
  */
@@ -165,7 +165,7 @@ fun ConversationSheet(session: PhoneSession, focus: ProjectFocus, frosted: Boole
     val palette = LocalPalette.current
     val scope = rememberCoroutineScope()
     val lastTurnJson by session.lastTurn.collectAsState()
-    val busy by session.firstmateBusy.collectAsState()
+    val busy by session.gmBusy.collectAsState()
     val cards by session.cards.collectAsState()
     val revision by session.conversationRevision.collectAsState()
     val turn = remember(lastTurnJson) { lastTurnJson?.let { runCatching { PhoneLastTurn.read(it) }.getOrNull() } }
@@ -368,7 +368,7 @@ private object ConversationTime {
 }
 
 /** One round as the desktop draws it: a day mark where the day changes, the time where the minute changes, a card's
- *  tile before an act on it, the captain's words in the bubble and what came back under them. */
+ *  tile before an act on it, the person's words in the bubble and what came back under them. */
 @Composable
 private fun RoundView(session: PhoneSession, round: PhoneConversationRound, before: PhoneConversationRound?, working: Boolean, openCard: (String) -> Unit) {
     val palette = LocalPalette.current
@@ -420,18 +420,18 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
         val answer = round.answer
         val reply = round.reply
         when {
-            answer != null -> Mate(answer.text, problem = false, crewmate = answer.who == "crewmate", working = false)
-            reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false)
-            working -> Mate(null, problem = false, crewmate = false, working = true)
+            answer != null -> Gm(answer.text, problem = false, helper = answer.who == "helper", working = false)
+            reply != null -> Gm(reply.whole, problem = reply.problem == true, helper = false, working = false)
+            working -> Gm(null, problem = false, helper = false, working = true)
         }
     }
 }
 
 @Composable
-private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: Boolean) {
+private fun Gm(words: String?, problem: Boolean, helper: Boolean, working: Boolean) {
     val palette = LocalPalette.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        if (crewmate) Text(PhoneMessages.`shellConversationCrewmate`(), style = PhoneFonts.mono, color = palette.muted)
+        if (helper) Text(PhoneMessages.`shellConversationHelper`(), style = PhoneFonts.mono, color = palette.muted)
         else Box(Modifier.padding(top = 5.dp).size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
         SelectionContainer(Modifier.weight(1f)) {
             Text(
@@ -443,10 +443,10 @@ private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: B
     }
 }
 
-/** The captain's bubble, its corner nearest the box tucked in, as on the strip. */
+/** The person's bubble, its corner nearest the box tucked in, as on the strip. */
 private val BUBBLE = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp, bottomEnd = 5.dp, bottomStart = 14.dp)
 
-/** A card the captain acted on, drawn small: its kind's chip, its title and its task's key; a press opens it on Home. */
+/** A card the person acted on, drawn small: its kind's chip, its title and its task's key; a press opens it on Home. */
 @Composable
 private fun Tile(id: String, title: String, presentation: String, taskKey: String?, open: (String) -> Unit) {
     val palette = LocalPalette.current

@@ -8,14 +8,14 @@ import { createEmitCardTool, type ReplyAlone } from "./cardTool";
 import { piToolOf } from "./toolSpec";
 
 /**
- * The rule, from INF-16935 (filed from INF-16754's report) for reads, sql and files, from
- * INF-16945 for actions, from INF-17076 for required_actions and validation_request, from
- * INF-17102 for holds_place, width and asks_again, and from INF-17128 for the rest: a first mate
+ * The rule, from an earlier task (filed from a report) for reads, sql and files, from
+ * an earlier task for actions, from an earlier task for required_actions and validation_request, from
+ * an earlier task for holds_place, width and asks_again, and from an earlier task for the rest: a GM
  * emit_card with no body that names reads, sql, files, actions, required_actions,
  * validation_request, holds_place, width, asks_again or review_task_id is refused in words naming
  * them and writes nothing, instead of writing only the thread line and dropping them with no word.
  * One that names none writes its line, and hands the host the task_id, related and answering it
- * names, which the host carries out, refuses or says did nothing (`firstmateLine.bounded.test.ts`).
+ * names, which the host carries out, refuses or says did nothing (`gmLine.bounded.test.ts`).
  *
  * A bounded check of four sets. Each of reads, sql, files, actions and required_actions left out,
  * given as an empty list or naming entries, and validation_request left out or given (486
@@ -26,7 +26,7 @@ import { piToolOf } from "./toolSpec";
  * given, related left out, empty or naming tasks, and answering left out, false or true (26
  * combinations past all three left out), with review_task_id left out or given. Each is sent
  * on every reply alone shape - answers_message or not, and no mark, signs_off, settles or
- * puts_off - through each door a first mate calls emit_card by: the shared argument check Claude,
+ * puts_off - through each door a GM calls emit_card by: the shared argument check Claude,
  * Antigravity and commands run, Pi's own, and a command line. A command line's repeated list flag
  * cannot give an empty list, so there an empty reads, sql, files or related is left out; actions
  * and required_actions are one JSON flag each, which gives an empty list as `[]`.
@@ -57,17 +57,17 @@ type Case = {
 };
 
 const REPLY = "Both proofs are on the card above; the helpers' run log is there to save.";
-const CARD_ID = "card-fm-crew-proof";
+const CARD_ID = "card-gm-studio-proof";
 const ASKED = 5897;
 const SETTLED = "Keep the live proof card";
-/** The captain's "show me this tomorrow at 9" on a Pacific-time computer, as the first mate puts it off. */
+/** The person's "show me this tomorrow at 9" on a Pacific-time computer, as the GM puts it off. */
 const PUTS_OFF = { kind: "date", at: "2026-12-24T09:00:00-08:00" };
 /** That moment as the host keeps it, in milliseconds since 1970. */
 const PUT_OFF_AT = 1798131600000;
 const READS = ["tasks.board", "feed.recent"];
 const SQL = ["v_tasks_v1"];
-const FILES = ["/Users/someone/Library/Application Support/heygm/crewmates/r7/evidence/run.log"];
-/** A first mate decision's two buttons, as a recorded first mate session declared them. */
+const FILES = ["/Users/someone/Library/Application Support/heygm/helpers/r7/evidence/run.log"];
+/** A GM decision's two buttons, as a recorded GM session declared them. */
 const ACTIONS = [
   { id: "start-check", label: "Start the check", default: true },
   { id: "wait", label: "Leave it waiting" },
@@ -86,17 +86,17 @@ const REQUIRED_ACTIONS: RequiredAction[] = [
     completion: { kind: "manual", label: "I published it" },
   },
 ];
-/** The first mate's gap card over INF-10458's three checks the wrap-up left without a live run. */
+/** The GM's gap card over an earlier task's three checks the wrap-up left without a live run. */
 const VALIDATION_REQUEST = {
   request: "gap-outgoing-off",
   action: "accept-gaps",
   gaps: ["gap-live-suspension", "gap-local-only-start"],
 };
-/** A deliberate re-ask of the first mate's decision, as INF-6523 part 4's refusal asks for one. */
-const ASKS_AGAIN = { card: "card-fm-crew-proof-1", why: "The builder changed the words since." };
+/** A deliberate re-ask of the GM's decision, as an earlier task's refusal asks for one. */
+const ASKS_AGAIN = { card: "card-gm-studio-proof-1", why: "The builder changed the words since." };
 const REVIEW_TASK_ID = "a1000001";
 const TASK_ID = "a1000002";
-const RELATED = ["INF-1", "INF-2"];
+const RELATED = ["HGM-1", "HGM-2"];
 
 type Earlier = Pick<
   Case,
@@ -273,12 +273,12 @@ function namedOf(c: Case): string[] {
   ];
 }
 
-/** The first mate's real emit_card over a host that records what it was asked to show or write. */
-function firstmateEmitCard() {
+/** The GM's real emit_card over a host that records what it was asked to show or write. */
+function gmEmitCard() {
   const onCard = vi.fn(() => CARD_ID);
   const onReplyAlone = vi.fn((_reply: ReplyAlone) => "Wrote your line.");
   const tool = createEmitCardTool(onCard, undefined, {
-    role: "firstmate",
+    role: "gm",
     onReplyAlone,
   }) as unknown as BoundTool;
   return { tool, onCard, onReplyAlone };
@@ -316,7 +316,7 @@ const DOORS: Record<string, Door> = {
 
 async function outcome(
   call: (c: Case) => Promise<string>,
-  host: ReturnType<typeof firstmateEmitCard>,
+  host: ReturnType<typeof gmEmitCard>,
   c: Case,
 ) {
   host.onCard.mockClear();
@@ -331,12 +331,12 @@ async function outcome(
   return { answer, refused, shown: host.onCard.mock.calls, written: host.onReplyAlone.mock.calls };
 }
 
-describe("the first mate's emit_card without a body", () => {
+describe("the GM's emit_card without a body", () => {
   for (const [name, door] of Object.entries(DOORS)) {
     it(`refuses reads, sql, files, actions, required_actions, validation_request, holds_place, width, asks_again or review_task_id in words, and writes its line with the task_id, related and answering it names otherwise, through ${name}`, async () => {
       const all = cases();
       expect(all).toHaveLength((486 + 17 * 64 + 512 + 26 * 2) * 8);
-      const host = firstmateEmitCard();
+      const host = gmEmitCard();
       const call = door(host.tool);
       for (const c of all) {
         const label = `${name}: ${lineOf(c)} (${JSON.stringify(argsOf(c))})`;

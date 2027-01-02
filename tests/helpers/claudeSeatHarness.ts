@@ -71,9 +71,9 @@ const READ_EVERY_MS = 25;
  * the transcript where `locateClaudeTranscriptAsync` finds it, again every few
  * milliseconds, until the line is there. A watch on the folders lost lines
  * both ways: one recursive watch on `projects` read a new transcript before
- * watching it on Linux under Node 24.21 (INF-802), and on macOS a folder's
+ * watching it on Linux under Node 24.21, and on macOS a folder's
  * watch goes live only a moment after it returns, so on a busy Mac the
- * client's first write landed before it and woke nothing (INF-857).
+ * client's first write landed before it and woke nothing.
  */
 export function clientRecords(
   b: Pick<ClaudeSeatBox, "configDir" | "cwd"> & Partial<Pick<ClaudeSeatBox, "onCleanup">>,
@@ -187,7 +187,7 @@ export function claudePolicyClient(policy: Settings): string {
  * `_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL` has it take the local stub for
  * Anthropic's own address, which such a sign-in needs, and every outside
  * address goes to a closed local port, so its own fetch of the policy fails
- * and it keeps its copy (INF-12340's reproduction of #877). It also keeps a
+ * and it keeps its copy (an earlier task's reproduction of #877). It also keeps a
  * copy of the limits its organization puts on the client's features
  * (`policy-limits.json`), none, as such a sign-in does after its first
  * start; without one the client waits up to 5 s for them at every start
@@ -218,7 +218,7 @@ export function claudeOrganizationClient(saves?: Settings): string {
 /**
  * One throwaway HOME with the boxed client in it, and a seat factory over
  * it. The HOME doubles as the app's userData: the seat's record lands in
- * `appPathsFor(home).firstmateClaudeDir`. The boxed client is the SDK's own
+ * `appPathsFor(home).gmClaudeDir`. The boxed client is the SDK's own
  * unless `client` names another, such as the one the machine has installed.
  * A `policy` is the Claude Code policy both sides read: the client through
  * `claudePolicyClient`, and the app's settings reader as the organization's
@@ -235,11 +235,11 @@ export function claudeSeatBox(api: StubApi, client?: string, policy?: Settings):
       ...(client ? { client } : {}),
     },
   });
-  const cwd = join(home, "firstmate", "home");
+  const cwd = join(home, "gm", "home");
   mkdirSync(cwd, { recursive: true });
   // What the app would read from the host, boxed: its HOME and the client.
   const env = { PATH: process.env.PATH ?? "", HOME: home, HEYGM_CLAUDE_CLI: stub };
-  const claudeDir = appPathsFor(home).firstmateClaudeDir;
+  const claudeDir = appPathsFor(home).gmClaudeDir;
   const store = new SessionRecordStore(claudeDir);
   const opened = new Set<ModelSession>();
   const opening = new Set<Promise<ModelSession>>();

@@ -97,7 +97,7 @@ describe("where a custom connection's failure is told", () => {
     });
   });
 
-  // INF-6842: a provider's refusal said "Try again in a moment", which never helps.
+  // A provider's refusal said "Try again in a moment", which never helps.
   it("tells a refusal above Save with the server's reason and no retry", () => {
     const reason = "Turn on the Global region setting in your console to use it.";
     expect(
@@ -222,8 +222,8 @@ describe("where a custom connection's failure is told", () => {
   });
 });
 
-// INF-3100: the refusal named no answer and no cause, so a person behind a
-// fake-IP proxy could not tell why opencode.ai was refused. The captain asked
+// The refusal named no answer and no cause, so a person behind a
+// fake-IP proxy could not tell why opencode.ai was refused. The person asked
 // that the form say what DNS answered.
 describe("a refused destination says what DNS answered", () => {
   it("names each answer with its network, and why a reserved one appears", () => {

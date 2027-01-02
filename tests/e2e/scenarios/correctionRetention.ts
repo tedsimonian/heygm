@@ -5,8 +5,8 @@ import type { Scenario, ScenarioAnswer, ScenarioRequest } from "../mockProvider"
 import { providerMessages, sinceLastUser } from "../providerRequest";
 
 /** Intent: the accepted offer plumbing, with a project Keep and an everywhere Keep
- * (INF-11646's plan, the captain's pick "Two Keep buttons"), not model recognition.
- * This scenario names every scripted captain input and closed answer. No real
+ * (a plan, the person's pick "Two Keep buttons"), not model recognition.
+ * This scenario names every scripted person input and closed answer. No real
  * session text, credentials or live-model judgment appears in its fixtures. */
 export const CORRECTION_PROJECT = {
   id: "repo-correction-harbor",
@@ -67,17 +67,17 @@ export function correctionRetention(seen: CorrectionRetentionSeen): Scenario {
     let packet: Packet | undefined;
     let writing = false;
     let widening = false;
-    return ({ body, replyCheck, isFirstmate }: ScenarioRequest): ScenarioAnswer | undefined => {
+    return ({ body, replyCheck, isGm }: ScenarioRequest): ScenarioAnswer | undefined => {
       if (replyCheck) {
         const words = providerMessages(body).findLast((entry) => entry.role === "user")?.text ?? "";
         const latest = words.split("\n")[0] ?? "";
         seen.questions.push(latest);
         const positive = renderAdapterState({
-          facts: { latest_captain_reply: CORRECTION_CAPTION },
+          facts: { latest_person_reply: CORRECTION_CAPTION },
         });
         return { text: latest === positive ? "review" : "ordinary" };
       }
-      if (!isFirstmate) return undefined;
+      if (!isGm) return undefined;
       const { user, results } = sinceLastUser(body);
       const result = decoded(results.at(-1));
       const caseMatch = user.match(/(?:input: |inputId )(\d+)/);

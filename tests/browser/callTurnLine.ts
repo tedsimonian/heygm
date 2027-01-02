@@ -51,9 +51,9 @@ export const shared = (turn: CallTurn, said = ""): SharedCall => sharedTurns(dra
 
 export const strip = "[data-last-turn] [data-round]:not([data-outgoing])";
 export const find = (selector: string) => document.querySelector<HTMLElement>(selector);
-export const line = (who: "you" | "firstmate") =>
+export const line = (who: "you" | "gm") =>
   find(`${strip} [data-last-turn-bubble="${who}"] [data-last-turn-words]`);
-export const text = (who: "you" | "firstmate") => line(who)?.textContent ?? null;
+export const text = (who: "you" | "gm") => line(who)?.textContent ?? null;
 
 /** Where a line's last or first character stands against the box that shows it. */
 export function inSight(node: HTMLElement, end: "first" | "last"): boolean {
@@ -75,11 +75,11 @@ export async function follow(
   bridge: FakeBridge,
   prepare: (bridge: FakeBridge) => void = () => {},
 ): Promise<FakeBridge> {
-  bridge.answer("inf:call:shown", { shown: true });
+  bridge.answer("gm:call:shown", { shown: true });
   prepare(bridge);
   await openWindow(bridge);
   // A call pushed before the window has drawn and asked for one is lost, or its first answer clears it.
   await expect.poll(() => find("[data-call-start]")).not.toBeNull();
-  await expect.poll(() => bridge.requests("inf:call:shared").length).toBeGreaterThan(0);
+  await expect.poll(() => bridge.requests("gm:call:shared").length).toBeGreaterThan(0);
   return bridge;
 }

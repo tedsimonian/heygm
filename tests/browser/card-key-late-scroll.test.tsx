@@ -21,7 +21,7 @@ import { openSize, openWindow } from "./window";
  * it does whenever the box grows; the test holds that easing where it stood
  * when the key reported itself, lets it land, then lets the scroll reach the
  * window, so that order is the order of every run. A real scroll of the body
- * afterwards still lets the key go (docs/crew-stage.md).
+ * afterwards still lets the key go (docs/studio-stage.md).
  */
 
 const TITLE = "Pick the launch window";
@@ -31,9 +31,9 @@ const keySummary = () => document.querySelector("[data-key-summary]");
 
 /** The task key the card's body linked, or the one the keyboard rests on there. */
 const linkedKey = () =>
-  inCardBody(TITLE, () => document.querySelector("[data-inf-key]")?.textContent ?? null);
+  inCardBody(TITLE, () => document.querySelector("[data-gm-key]")?.textContent ?? null);
 const focusedKey = () =>
-  inCardBody(TITLE, () => document.activeElement?.getAttribute("data-inf-task") ?? null);
+  inCardBody(TITLE, () => document.activeElement?.getAttribute("data-gm-task") ?? null);
 
 /** The window's scroller around the card's body. */
 function bodyScroller(frame: HTMLIFrameElement): HTMLElement {
@@ -50,7 +50,7 @@ type Hold = { eased: Animation | null; rested: boolean; held: number; released: 
 
 test("a task key the keyboard brings into view opens its summary though the stage moved the card before the window heard the scroll", async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
-  const [task] = (home["inf:tasks:board"] as TaskBoard).tasks;
+  const [task] = (home["gm:tasks:board"] as TaskBoard).tasks;
   if (!task) throw new Error("The seeded home's board lists no task");
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

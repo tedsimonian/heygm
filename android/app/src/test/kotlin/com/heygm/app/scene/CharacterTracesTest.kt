@@ -17,7 +17,7 @@ import org.junit.Test
 
 /**
  * Replay the desktop traces from generate-phone-scene.ts: the replies and the cinch the desktop's own replies.ts and
- * cinch.ts drew, read back on the phone's port with the iPhone's tolerances. The cinch is the captain's pick: it plays for
+ * cinch.ts drew, read back on the phone's port with the iPhone's tolerances. The cinch is the person's pick: it plays for
  * the whole shortening, as the Mac's does, with the Mac's numbers.
  */
 class CharacterTracesTest {

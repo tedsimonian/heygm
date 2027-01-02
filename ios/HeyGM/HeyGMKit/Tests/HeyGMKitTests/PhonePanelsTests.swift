@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-3830 piece 2 (done when: "each panel draws ... in the computer's order"): the phone's Panels column reads the
+/// An earlier task (done when: "each panel draws ... in the computer's order"): the phone's Panels column reads the
 /// computer's rails left top to right bottom. These replay the desktop's own `arrangePanels` over the same layouts,
 /// which scripts/generate-phone-scene.ts records, and check the list the column draws and the library's pins.
 struct PhonePanelsTests {
@@ -31,7 +31,7 @@ struct PhonePanelsTests {
         }
     }
 
-    /// INF-12223's phone piece, the captain's "only related panels would show": the desktop's own reading of which panels
+    /// An earlier task's phone piece, the person's "only related panels would show": the desktop's own reading of which panels
     /// its rails keep under a project focus (`panelShowsIn` and `offForFocus`, src/shared/panelProjects.ts).
     private struct ProjectsReading: Decodable {
         struct Case: Decodable { let hidden: Bool; let projects: [String]?; let focus: String?; let shows: Bool }
@@ -94,12 +94,12 @@ struct PhonePanelsTests {
         let layout = PhonePanelLayout(hiddenPanels: ["hidden": true])
         let shown = PhonePanelOrder.shown(PhonePanelList.decode(snapshot), layout: layout)
         #expect(shown.map(\.id) == ["reviews", "tokens"])
-        // The captain, on the panel status mark: remove the "yours" label; only an added panel names its maker.
+        // The person, on the panel status mark: remove the "yours" label; only an added panel names its maker.
         #expect(shown.map(\.owner) == ["Review Desk", nil])
         #expect(shown.map(\.filesSource) == ["installed", "yours"])
     }
 
-    /// The captain's own panel as the computer lists it with everything its status mark can say, in the desktop's words
+    /// The person's own panel as the computer lists it with everything its status mark can say, in the desktop's words
     /// (`PersonalExtensionView`): the mark reads stopped work first, then failing reads, a call waiting on them, paused
     /// work and a call they turned down, as the desktop's `panelStatusSections` orders them.
     @Test func theStatusMarkSaysTheMostUrgentFirst() throws {
@@ -122,7 +122,7 @@ struct PhonePanelsTests {
         ] as [String: Any])
         let decoded = try #require(PhonePanelList.decode(.object(["extensions": .array([entry])])).first)
         #expect(decoded.statusSections.map(\.key) == ["stopped", "failing", "asking", "paused", "declined"])
-        #expect(decoded.statusSections.map(\.tone) == ["warn", "warn", "captain", "idle", "idle"])
+        #expect(decoded.statusSections.map(\.tone) == ["warn", "warn", "person", "idle", "idle"])
         guard case .failing(let rows) = decoded.statusSections[1] else { Issue.record("no failing section"); return }
         #expect(rows.first?.read.task == "usage")
         #expect(rows.first?.tries == 6)
@@ -142,8 +142,8 @@ struct PhonePanelsTests {
         #expect(idle.statusSections.map(\.key) == ["paused"])
     }
 
-    /// INF-14683 (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
-    /// project's own folder names its project in the header, and a newer version asking for more puts a captain-toned
+    /// An earlier task (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
+    /// project's own folder names its project in the header, and a newer version asking for more puts a person-toned
     /// "more" section after paused work, as the desktop's `panelStatusSections` does; an older computer sends neither field.
     @Test func aProjectPanelNamesItsProjectAndAsksForMore() throws {
         guard case .object(var entry) = try panel("deploys-1a2b3c4d", by: "Shop") else { Issue.record("no panel"); return }
@@ -154,7 +154,7 @@ struct PhonePanelsTests {
         #expect(decoded.owner == "Shop")
         #expect(decoded.project == PhonePanel.Project(id: "proj-1", name: "Shop"))
         #expect(decoded.statusSections.map(\.key) == ["paused", "more"])
-        #expect(decoded.statusSections.map(\.tone) == ["idle", "captain"])
+        #expect(decoded.statusSections.map(\.tone) == ["idle", "person"])
         guard case .more(let project) = decoded.statusSections[1] else { Issue.record("no more section"); return }
         #expect(project == "Shop")
         // A plugin's panel that says asksMore without a project draws no section: only a project panel can ask.
@@ -164,14 +164,14 @@ struct PhonePanelsTests {
         #expect(plugin.statusSections.isEmpty)
     }
 
-    /// The phone part of a panel's kept press (docs/live-prototype-security.md, "Sound"): a panel the captain has pressed
+    /// The phone part of a panel's kept press (docs/live-prototype-security.md, "Sound"): a panel the person has pressed
     /// in once may start sound on its later pages with no tap, as on the desktop, and the phone's own tap in a panel not
     /// pressed yet is sent to the computer as its press.
     ///
     /// Formal verification, exhaustive check over a bounded space. The rule, in one sentence: a page plays with no tap
-    /// only for a panel of the captain's own or one added that the computer serves as pressed, never one of its cards on
+    /// only for a panel of the person's own or one added that the computer serves as pressed, never one of its cards on
     /// Home or one of the app's own panels, and a tap sends the press only for such a panel not pressed yet, on a computer
-    /// that keeps presses. Every source (the captain's own, added, the app's own), with and without `pressed`, drawn as the
+    /// that keeps presses. Every source (the person's own, added, the app's own), with and without `pressed`, drawn as the
     /// panel or as one of its cards, on a computer that keeps presses and one that does not.
     @Test func aPressedPanelPlaysUntappedAndAnUnpressedOneSendsItsTap() throws {
         let plays: Set<String> = ["personal pressed panel", "installed pressed panel"]
@@ -217,7 +217,7 @@ struct PhonePanelsTests {
         #expect(PhonePanelLibrary.load(from: caches, version: "1.0.0") == nil)
     }
 
-    /// One entry of `inf:plugins:app-panels` as the computer answers it: no source, maker or presence of its own.
+    /// One entry of `gm:plugins:app-panels` as the computer answers it: no source, maker or presence of its own.
     private func appPanel(_ id: String, title: String, order: Int, actions: [String]? = nil) throws -> PhoneJSON {
         var fields: [String: Any] = [
             "id": id, "title": title, "placement": ["x": "right", "y": "top"], "order": order, "size": "content",
@@ -228,9 +228,9 @@ struct PhonePanelsTests {
         return try PhoneJSON.read(fields)
     }
 
-    /// Intent: part 2 of the approved plan for the Batches panel's controls on the phone (the captain asked why the
+    /// Intent: part 2 of the approved plan for the Batches panel's controls on the phone (the person asked why the
     /// Batches panel on their phone shows no Start or Pause buttons): the phone reads each panel's granted settings from
-    /// both lists, hands a page only those that live with the first mate, and none from a computer that does not take a
+    /// both lists, hands a page only those that live with the GM, and none from a computer that does not take a
     /// panel's change from a view, from one whose list names no grant, or while this phone may only read.
     @Test func aPanelsPageIsHandedOnlyTheSharedSettingsItWasGranted() throws {
         // The Batches panel's manifest grants these two; theme is a window's own and start-at-login the computer's own.
@@ -256,7 +256,7 @@ struct PhonePanelsTests {
         #expect(older.grantedChanges(on: true) == [])
     }
 
-    /// The captain, on INF-6295: show the built-in panels on the Panels tab "unless there's a dedicated native tab for
+    /// The person, on an earlier task: show the built-in panels on the Panels tab "unless there's a dedicated native tab for
     /// it (tasks, activities)".
     @Test func theAppsOwnPanelsJoinTheColumnButTheOnesDrawnAsTabs() throws {
         let answer = PhoneJSON.object(["panels": .array([

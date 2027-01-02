@@ -4,25 +4,25 @@ import shells from "../cartridge/art/shells.webp";
 import { drawConsole, drawShell } from "../cartridge/figures";
 import { prefersReducedMotion } from "../reducedMotion";
 
-// The stage part (INF-5609's approved plan; docs/card-authoring.md, "The
+// The stage part (an approved plan; docs/card-authoring.md, "The
 // app's own stage"): the home stage's own GM and a cartridge, drawn by the
 // table's painters (../cartridge/figures.ts), small, inside the app's own
 // first-run cards. The generator bundles this file and its two pictures into
 // the app part `stage` (scripts/generate-runbook-parts.ts), which every
-// reader puts in place of `<script data-inf-part="stage"></script>`; only the
+// reader puts in place of `<script data-gm-part="stage"></script>`; only the
 // app's own cards may name it (`appPartProblem`).
 //
 // A body marks where the stage draws, and the part fills each mark with a
 // canvas sized to the mark's width:
-// - `data-inf-stage="firstmate"`: the GM's console, the mark's width square.
-// - `data-inf-stage="crewmate"`: one cartridge, its film playing.
-// - `data-inf-stage="sendoff"`: a cartridge leaves the console and clicks into
+// - `data-gm-stage="gm"`: the GM's console, the mark's width square.
+// - `data-gm-stage="helper"`: one cartridge, its film playing.
+// - `data-gm-stage="sendoff"`: a cartridge leaves the console and clicks into
 //   its slot, once, as on the table when work starts; its film then plays.
-// Elements marked `data-inf-stage-still` are the drawings a reader without
+// Elements marked `data-gm-stage-still` are the drawings a reader without
 // the part shows instead, and the part hides them; a mark that is `hidden`
 // until then is shown.
 //
-// The captain chose calm motion for these cards, so the words stay the focus.
+// The person chose calm motion for these cards, so the words stay the focus.
 // The console here has no state machine and its eyes do not follow the
 // pointer or answer a press. Reduced motion draws one settled frame, the
 // cartridge already in its slot. Nothing draws while its mark is out of view
@@ -30,8 +30,8 @@ import { prefersReducedMotion } from "../reducedMotion";
 
 /** The stage's proportions, as shares of a mark's width. */
 export const CARD_STAGE = {
-  firstmate: 0.86,
-  crewmate: 0.95,
+  gm: 0.86,
+  helper: 0.95,
   /** The send-off's console, and its middle from the mark's. */
   console: { width: 0.54, x: -0.21, y: -0.06 },
   /** The send-off's cartridge, and where it stands in its slot. */
@@ -122,7 +122,7 @@ function cartridgeAt(
   );
 }
 
-function firstmateMark(host: HTMLElement, art: Art): Mark {
+function gmMark(host: HTMLElement, art: Art): Mark {
   const canvas = canvasOn(host);
   return {
     host,
@@ -130,13 +130,13 @@ function firstmateMark(host: HTMLElement, art: Art): Mark {
       const width = host.clientWidth;
       const ctx = canvas(width, width);
       if (!ctx) return;
-      const at = { x: 0, y: 0, width: width * CARD_STAGE.firstmate };
+      const at = { x: 0, y: 0, width: width * CARD_STAGE.gm };
       consoleAt(ctx, art, at, { face: "rest", now, look: 0, still });
     },
   };
 }
 
-function crewmateMark(host: HTMLElement, art: Art): Mark {
+function helperMark(host: HTMLElement, art: Art): Mark {
   const canvas = canvasOn(host);
   return {
     host,
@@ -145,7 +145,7 @@ function crewmateMark(host: HTMLElement, art: Art): Mark {
       // Room for the picture's height, which is more than its width.
       const ctx = canvas(width, Math.ceil(width * CARTRIDGE_ROOM));
       if (ctx)
-        cartridgeAt(ctx, art, { x: 0, y: 0, width: width * CARD_STAGE.crewmate }, still ? 0 : now);
+        cartridgeAt(ctx, art, { x: 0, y: 0, width: width * CARD_STAGE.helper }, still ? 0 : now);
     },
   };
 }
@@ -209,9 +209,9 @@ function shown(host: HTMLElement): boolean {
 
 /** Fills every stage mark in the document and runs them until the card goes. */
 export function mountCardStage(doc: Document = document): void {
-  const hosts = [...doc.querySelectorAll<HTMLElement>("[data-inf-stage]")];
+  const hosts = [...doc.querySelectorAll<HTMLElement>("[data-gm-stage]")];
   if (!hosts.length) return;
-  for (const still of doc.querySelectorAll<HTMLElement>("[data-inf-stage-still]")) {
+  for (const still of doc.querySelectorAll<HTMLElement>("[data-gm-stage-still]")) {
     still.style.display = "none";
   }
   const marks: Mark[] = [];
@@ -219,9 +219,9 @@ export function mountCardStage(doc: Document = document): void {
   const art: Art = { console: load(consoleGm, () => run()), shells: load(shells, () => run()) };
   for (const host of hosts) {
     host.hidden = false;
-    const kind = host.dataset.infStage;
-    if (kind === "firstmate") marks.push(firstmateMark(host, art));
-    else if (kind === "crewmate") marks.push(crewmateMark(host, art));
+    const kind = host.dataset.gmStage;
+    if (kind === "gm") marks.push(gmMark(host, art));
+    else if (kind === "helper") marks.push(helperMark(host, art));
     else if (kind === "sendoff") marks.push(sendoffMark(host, art));
   }
   const inView = new Set<HTMLElement>(marks.map((mark) => mark.host));

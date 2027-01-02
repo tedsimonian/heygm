@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { request } from "node:http";
 import { join } from "node:path";
 import { firewallKeepsOut, windowsFirewallKeepsOut } from "@core/devices/firewall";
-import { minutesWords } from "@core/helper/words";
 import { hostPlatform } from "@core/platform";
+import { minutesWords } from "@core/workMode/words";
 import { CONNECTION_PORT } from "@shared/connection";
 import { COMPUTER } from "@shared/deviceNames";
 import { firewallWords, type HomeFirewall, LINK_SAY, phoneRouteWords } from "@shared/devices";
@@ -25,7 +25,7 @@ import { lockHolder, processAlive } from "./runCommand";
 import { commandWords } from "./workCommand";
 
 /**
- * `heygm link` (docs/run.md, "A link by command"; INF-1228's approved
+ * `heygm link` (docs/run.md, "A link by command"; an earlier task's approved
  * plan, piece 3): a one-use link for another computer, or with `--phone` a
  * code for a phone, from the HeyGM running in this account - started by
  * a command or with its window. It asks that app's door, as a phone signed in
@@ -82,7 +82,7 @@ export type LinkAnswer =
 /**
  * Asks the app running on this data folder for a link at its door. With no
  * door that answers, it reads why: an app that controls another computer
- * runs no first mate here (`joined/home.json`, `JoinedHome`), an app that
+ * runs no GM here (`joined/home.json`, `JoinedHome`), an app that
  * holds the folder's lock and has no such door is older or did not open it,
  * and no holder is no app at all. A held lock that names no process, as
  * Chromium's lock file on Windows, is an app holding the folder too.
@@ -258,7 +258,7 @@ export function linkOutput(
 
 /**
  * This computer's own firewall that may keep its other computers out, read
- * as Settings -> Devices reads it on a Linux or Windows first mate's
+ * as Settings -> Devices reads it on a Linux or Windows GM's
  * computer; null on a Mac, whose firewall asks its person, or when none is
  * known to.
  */

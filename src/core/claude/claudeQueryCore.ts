@@ -1,5 +1,5 @@
 import type { Options, Query, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { servedTextBlocks } from "@shared/servedFrame";
 import type { SessionClock } from "../session/bounds";
 import type { ControlProfile, SessionImage } from "../session/session";
@@ -14,10 +14,10 @@ import {
   type ClaudeNormalizerState,
   type ClaudeRateLimit,
   createNormalizerState,
-  fmEventsFromClaudeMessage,
+  gmEventsFromClaudeMessage,
 } from "./claudeEvents";
 import type { ClaudeCompanyReporting } from "./claudeReporting";
-import { CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS } from "./claudeToolResults";
+import { CLAUDE_GM_TOOL_RESULT_CHARACTERS } from "./claudeToolResults";
 
 /**
  * The core both Claude sessions stand on - the rolling session
@@ -46,7 +46,7 @@ export const CLAUDE_CONTROL_PROFILE: ControlProfile = {
   // (`classifyClaudeSignal`), never from the words it reports.
   failureSignals: "typed",
   // The seat's own raised band; the seat pages a longer result inside it.
-  toolAnswerWhole: CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS,
+  toolAnswerWhole: CLAUDE_GM_TOOL_RESULT_CHARACTERS,
 };
 
 export type ClaudeQueryFactory = (params: {
@@ -111,7 +111,7 @@ export type ClaudeSessionDeps = {
    */
   onLoginMissing?: (accountId: string) => void;
   /**
-   * The client reported at start a mode in which a crewmate's work would
+   * The client reported at start a mode in which a helper's work would
    * stop: a Claude Code policy leaves it in neither permission bypass nor
    * auto mode on this account (`ClaudeRollingSession.notePermissionMode`).
    */
@@ -254,7 +254,7 @@ export const INTERRUPTED_MESSAGE = "The turn was interrupted.";
  * The pump / apply core. `E` is what the session tells its
  * subscribers: the session contract's events.
  *
- * Every message is normalized once (`fmEventsFromClaudeMessage`). A result
+ * Every message is normalized once (`gmEventsFromClaudeMessage`). A result
  * is routed by the one rule both sessions share: a typed failure is the
  * provider failing the turn, unless it is only the host's own interrupt
  * landing (a cut-off answering an interrupt is still news, and consumes
@@ -306,7 +306,7 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   protected apply(message: unknown): void {
     this.normalizer.model = this.modelRef()?.id;
     const result = this.normalized(
-      fmEventsFromClaudeMessage(message, this.taskId, this.normalizer),
+      gmEventsFromClaudeMessage(message, this.taskId, this.normalizer),
       message,
     );
     const type = (message as { type?: unknown } | null)?.type;
@@ -357,12 +357,12 @@ export abstract class ClaudeQueryCore<E extends { type: string }> {
   }
 
   /**
-   * A normalized FmEvent is always one of `E`: both sessions' unions contain
-   * FmEvent. A session speaks the spec's tools by their own names: the client
+   * A normalized GmEvent is always one of `E`: both sessions' unions contain
+   * GmEvent. A session speaks the spec's tools by their own names: the client
    * serves each under the app's server (`mcp__heygm__<name>`), and the
    * decision record, the feed and the replay read the bare one.
    */
-  protected emitAll(events: readonly FmEvent[]): void {
+  protected emitAll(events: readonly GmEvent[]): void {
     for (const event of events) {
       const spoken =
         event.type === "tool_start" || event.type === "tool_end"

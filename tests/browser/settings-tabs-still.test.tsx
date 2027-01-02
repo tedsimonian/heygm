@@ -7,7 +7,7 @@ import { freshHome, offeredInners } from "./freshHome";
 import { openSettingsPlace } from "./settingsPlaces";
 import { APP_WINDOW, openWindow } from "./window";
 
-// The captain's ask: "keep all settings tab a consistent width, so the left
+// The person's ask: "keep all settings tab a consistent width, so the left
 // hand tab list also stays static not keep shifting left and right slightly".
 // A scroll bar that takes room comes in on a tall section and goes on a short
 // one; it used to narrow the scroll region, recentre the column and move the

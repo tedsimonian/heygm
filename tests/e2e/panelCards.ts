@@ -33,8 +33,8 @@ export function shownPanelCardFrame(page: Page): FrameLocator {
 
 /**
  * The page of the shown entry when it is this panel's card, by its panel and
- * its id there: every panel's card, the captain's own included, draws in a
- * frame of its own (INF-2205 piece C).
+ * its id there: every panel's card, the person's own included, draws in a
+ * frame of its own.
  */
 export function shownPanelCardBody(page: Page, panel: string, id: string): FrameLocator {
   return drawnFrame(

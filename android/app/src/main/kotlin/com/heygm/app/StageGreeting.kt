@@ -27,20 +27,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.heygm.app.scene.CrewSceneHost
-import com.heygm.app.scene.CrewStage
+import com.heygm.app.scene.StudioSceneHost
+import com.heygm.app.scene.StudioStage
 import com.heygm.kit.PhoneMessages
 import com.heygm.kit.PhoneSession
 
 /**
- * The empty stage's first-run greeting, as the iPhone's `PhoneStageGreeting` draws it (docs/first-launch.md): the crew,
+ * The empty stage's first-run greeting, as the iPhone's `PhoneStageGreeting` draws it (docs/first-launch.md): the studio,
  * the desktop greeting's words, and the four starters.
  * A starter puts its words at the front of the message box and sends nothing.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StageGreeting(
-    session: PhoneSession, scene: CrewSceneHost, focus: String?, modifier: Modifier, frosted: Boolean, openTask: (String) -> Unit,
+    session: PhoneSession, scene: StudioSceneHost, focus: String?, modifier: Modifier, frosted: Boolean, openTask: (String) -> Unit,
     draft: (String) -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -55,7 +55,7 @@ internal fun StageGreeting(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
     ) {
-        CrewStage(session, scene, focus, Modifier.fillMaxWidth().height(176.dp), frosted, openTask)
+        StudioStage(session, scene, focus, Modifier.fillMaxWidth().height(176.dp), frosted, openTask)
         val centered = Modifier.padding(horizontal = PhoneTheme.space4)
         Text(PhoneMessages.`welcomeGreetingTitle`(), style = PhoneFonts.title, color = palette.text, textAlign = TextAlign.Center,
             modifier = centered.testTag("stage-greeting-title"))

@@ -3,7 +3,7 @@ import { prepared } from "./statements";
 
 /**
  * Tracks optional query indexes whose creation or rebuild was deferred past
- * `openCheckedDatabase` (INF-9443, INF-9464). Absent for synchronous opens so
+ * `openCheckedDatabase`. Absent for synchronous opens so
  * `hasQueryIndex` stays true everywhere else without tracking every connection.
  */
 const pendingByDb = new WeakMap<AppDatabase, Set<string>>();

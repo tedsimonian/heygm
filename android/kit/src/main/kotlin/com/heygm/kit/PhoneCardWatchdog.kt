@@ -1,8 +1,8 @@
 package com.heygm.kit
 
 /**
- * Whether a shown card's body stopped answering, the iPhone's `CardWatchdog` (`docs/ios.md`, "A native watchdog"; INF-804,
- * INF-1338). The host looks every two seconds and pings; three looks in a row that heard nothing since the one before
+ * Whether a shown card's body stopped answering, the iPhone's `CardWatchdog` (`docs/ios.md`, "A native watchdog"; an earlier task,
+ * an earlier task). The host looks every two seconds and pings; three looks in a row that heard nothing since the one before
  * are a stall.
  */
 class PhoneCardWatchdog {
@@ -22,7 +22,7 @@ class PhoneCardWatchdog {
 
     fun look(shown: Boolean): Look {
         if (!shown) { missed = 0; return Look.Wait }
-        // INF-2076: a loaded page that has run nothing yet is the WebView still starting it, as a page still loading is.
+        // A loaded page that has run nothing yet is the WebView still starting it, as a page still loading is.
         if (running) {
             // A stall is a card that answered nothing since the last look; a slow answer is still an answer.
             if (heard >= sent || heard > answered) missed = 0 else missed += 1

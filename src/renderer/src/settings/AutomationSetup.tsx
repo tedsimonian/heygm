@@ -404,14 +404,14 @@ export function AutomationSetup({
         </div>
         <details
           data-automation-more=""
-          className="fm-job-more"
+          className="gm-job-more"
           open={more}
           onToggle={(event) => {
             if (event.target === event.currentTarget) setMore(event.currentTarget.open);
           }}
         >
           <summary>{m.settingsAutomationMore()}</summary>
-          <div className="fm-job-more-body">
+          <div className="gm-job-more-body">
             <div
               style={{
                 display: "grid",
@@ -647,7 +647,7 @@ function DeleteForGood({
  * When, as one group: the kind and its parameters on one line with the time
  * zone, the weekdays, an event's filters and Only if, and one caption that
  * says what is missing, else the next runs, else how often HeyGM looks,
- * with a clock rule's first mate turns under it.
+ * with a clock rule's GM turns under it.
  */
 function When({
   form,
@@ -834,7 +834,7 @@ function When({
 
 /**
  * A calendar rule's further times of day, each with its Remove, then Add a
- * time (INF-7712 part 4: one rule runs a job several times a day). The
+ * time (one rule runs a job several times a day). The
  * keyboard lands on what a press made: a new time's field, or after a
  * removal the field before it, else Add a time.
  */
@@ -964,7 +964,7 @@ function DetailButtons({
 
 /**
  * The Turn on step (docs/automation.md, "Drafts"): before a rule runs, the
- * captain reads its schedule, zone, project, the exact prompt, the next
+ * person reads its schedule, zone, project, the exact prompt, the next
  * dates, what it sends and what happens to a missed time. Turn on runs it;
  * Back returns to Setup with nothing changed.
  */

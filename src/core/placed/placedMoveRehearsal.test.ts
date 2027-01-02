@@ -19,7 +19,7 @@ import { changesWithout } from "../connection/contractChanges";
 import { git } from "../workspace/git";
 import { taskOfBranch } from "../workspace/taskBranches";
 
-// Intent: INF-15289's approved plan, part 2 (landing rehearsal): before the computer a task
+// Intent: An approved plan, part 2 (landing rehearsal): before the computer a task
 // leaves lets anything go, the computer it moves to answers whether it can take it, and a
 // refusal says why and what lets the move pass, while the conversation, the line place and
 // the working copy stay as they were. A computer on a build without the rehearsal moves as
@@ -62,7 +62,7 @@ async function startedHere(
     served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
     forges: () => ({
       hosts: [{ host: "github.com", name: "GitHub" }],
-      signIns: [{ host: "github.com", name: "GitHub", login: "crew", state: "ok", since: 1 }],
+      signIns: [{ host: "github.com", name: "GitHub", login: "studio", state: "ok", since: 1 }],
     }),
     ...options,
   });
@@ -86,7 +86,7 @@ async function startedHere(
       "--git-common-dir",
     ]);
   }
-  const ask = () => home.supervisor.moves.requestComputerMove("t-moving", at.deviceId, "captain");
+  const ask = () => home.supervisor.moves.requestComputerMove("t-moving", at.deviceId, "person");
   /** The task, its working copy here and its conversation, as they were before the ask. */
   const untouched = async () => {
     expect(home.tasks.get("t-moving")?.shape?.computer_move).toBeUndefined();
@@ -161,7 +161,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     home.tasks.placement.setComputerMove("t-moving", {
       from: RUNS_ON_THIS_MAC,
       to: at.deviceId,
-      by: "captain",
+      by: "person",
       at: Date.now(),
       phase: "waiting",
     });
@@ -208,7 +208,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     const asked = await home.supervisor.moves.requestComputerMove(
       "t-other",
       RUNS_ON_THIS_MAC,
-      "captain",
+      "person",
     );
 
     expect(asked.ok).toBe(false);
@@ -246,7 +246,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     const there = at.folders("t-other").work;
     const tip = await git(there, ["rev-parse", "HEAD"]);
     const ask = () =>
-      home.supervisor.moves.requestComputerMove("t-other", RUNS_ON_THIS_MAC, "captain");
+      home.supervisor.moves.requestComputerMove("t-other", RUNS_ON_THIS_MAC, "person");
     const untouched = async () => {
       expect(home.tasks.get("t-other")?.shape?.computer_move).toBeUndefined();
       expect(home.tasks.get("t-other")?.deviceId).toBe(at.deviceId);
@@ -257,7 +257,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
 
   it("refuses a move home when this Mac has too little disk space for the work, and moves nothing", async () => {
     let free = Number.MAX_SAFE_INTEGER;
-    const { ask, untouched } = await movingHome({ homeCrew: { freeBytes: () => free } });
+    const { ask, untouched } = await movingHome({ homeStudio: { freeBytes: () => free } });
     free = 0;
 
     const asked = await ask();
@@ -287,14 +287,14 @@ describe("a move's rehearsal on the computer a task moves to", () => {
 
   // Intent: the review of this rehearsal (F15): a move home reads only what its landing
   // reads, and the landing replaces this Mac's own branch of the task with the arriving one.
-  it("moves home when this Mac's branch of the task is at a commit its crewmate reset past there", async () => {
+  it("moves home when this Mac's branch of the task is at a commit its helper reset past there", async () => {
     const { at, home } = await startedHere();
     const branch = home.tasks.get("t-other")?.branch ?? "";
     const there = at.folders("t-other").work;
     const repoDir = home.tasks.get("t-other")?.repoDir ?? "";
     writeFileSync(join(there, "header.html"), "<header>draft</header>\n");
     const brought = await commit(there, "wip: a header draft");
-    // That commit came home on the task's branch here; then the crewmate reset past it there.
+    // That commit came home on the task's branch here; then the helper reset past it there.
     await git(repoDir, ["fetch", "--quiet", there, `${brought}:refs/heads/${branch}`]);
     await git(repoDir, ["config", `branch.${branch}.heygmTask`, "t-other"]);
     await git(there, ["reset", "--quiet", "--hard", "HEAD~1"]);
@@ -305,7 +305,7 @@ describe("a move's rehearsal on the computer a task moves to", () => {
     const asked = await home.supervisor.moves.requestComputerMove(
       "t-other",
       RUNS_ON_THIS_MAC,
-      "captain",
+      "person",
     );
 
     expect(asked).toMatchObject({ ok: true });

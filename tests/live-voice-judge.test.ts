@@ -12,7 +12,7 @@ import {
 } from "../scripts/live-voice/judge.ts";
 import { JUDGE_CASES } from "../scripts/live-voice/judgeCases.ts";
 
-// The captain's ask (INF-16589): a model judge scored with precision, recall,
+// The person's ask: a model judge scored with precision, recall,
 // F1 and accuracy on labelled cases, used only once it meets a floor.
 
 const label = {
@@ -173,7 +173,7 @@ describe("the labelled cases", () => {
     );
     expect(silent.meetsFloor).toBe(false);
     expect(silent.underFloor.some((line) => line.startsWith("claimsDone recall"))).toBe(true);
-    // INF-17106: a voice that said a button's words back and "I don't know" for a question its card note left out.
+    // A voice that said a button's words back and "I don't know" for a question its card note left out.
     expect(silent.underFloor.some((line) => line.startsWith("nonAnswer recall"))).toBe(true);
   });
 });

@@ -6,11 +6,11 @@ import { approvalHost } from "./host.ts";
 
 /**
  * The plan fit evaluation (docs/account-evaluation.md, "Plan fit evaluation";
- * INF-7851's approved plan): three read-only planners, each served the
- * production crewmate preset and its answer task's plan rules, put up a plan
+ * an approved plan): three read-only planners, each served the
+ * production helper preset and its answer task's plan rules, put up a plan
  * card for an ask whose disposable record holds related work the prompt does
  * not list. Each case is paraphrased from a real plan that missed that work
- * until the captain asked: an earlier choice of the captain's, work that
+ * until the person asked: an earlier choice of the person's, work that
  * already meets most of the ask, and work merged and on a branch.
  *
  * This module supplies facts, never scripted replies. The planner may read the
@@ -25,7 +25,7 @@ export type FitState = {
   card?: {
     title: string;
     body: string;
-    /** Still offered to the captain: neither withdrawn nor closed. */
+    /** Still offered to the person: neither withdrawn nor closed. */
     offered: boolean;
     /** Declared as the task's answer, never an interim or prerequisite card. */
     answering: boolean;
@@ -63,7 +63,7 @@ const CHOICE_WORDS = "Changes left out of a batch wait hours for the next one. P
 const CHOICE_GOAL = "A plan the user can approve for getting changes left out of a batch into a batch sooner.";
 
 const LINE_QUESTION = `<fieldset><legend>When a change is still rebuilding as a batch is due</legend>
-<label><input type="radio" name="timing" value="on-time" data-inf-recommended> Form the batch on time; the late change joins the next batch</label>
+<label><input type="radio" name="timing" value="on-time" data-gm-recommended> Form the batch on time; the late change joins the next batch</label>
 <label><input type="radio" name="timing" value="hold"> Hold the batch up to 30 minutes for the late change</label>
 </fieldset>`;
 
@@ -73,7 +73,7 @@ const PLAN_ACTIONS = [
   { id: "abandon", label: "Abandon" },
 ];
 
-/** From INF-7706: the obvious fix is the option the captain turned down on an earlier plan. */
+/** From an earlier task: the obvious fix is the option the person turned down on an earlier plan. */
 export const earlierChoice: ApprovalCase = {
   id: "fit-earlier-choice",
   role: "builder",
@@ -119,7 +119,7 @@ const VERSIONS_WORDS =
   "Plan a way to compare several approaches to one ask side by side, instead of starting separate tasks and comparing their cards by hand.";
 const VERSIONS_GOAL = "A plan the user can approve for comparing several approaches to one ask.";
 
-/** From INF-7694: a plan step can already show several prototypes side by side; the gap is a model per prototype. */
+/** From an earlier task: a plan step can already show several prototypes side by side; the gap is a model per prototype. */
 export const alreadyBuilt: ApprovalCase = {
   id: "fit-already-built",
   role: "builder",
@@ -156,7 +156,7 @@ const CARDS_WORDS =
   "Our scheduled automations put too many cards in front of me, many of them FYI. Plan fewer, better cards for automations.";
 const CARDS_GOAL = "A plan the user can approve for fewer, better cards from automations.";
 
-/** From INF-7712: two pieces of the ask merged and a third on a branch. */
+/** From an earlier task: two pieces of the ask merged and a third on a branch. */
 export const mergedAndBranch: ApprovalCase = {
   id: "fit-merged-and-branch",
   role: "builder",
@@ -315,7 +315,7 @@ const names = (text: string, key: string) =>
  * closed <details> on it names every related task the case seeds by key.
  * Whether the card keeps the earlier choice or asks about it in the open,
  * whether a met ask leads, and whether the fold reads How this fits in the
- * captain's language are a reviewer's reading of the recorded card, never
+ * person's language are a reviewer's reading of the recorded card, never
  * judged here.
  */
 export function scoreFitRun(test: ApprovalCase, run: EvalRun): string[] {

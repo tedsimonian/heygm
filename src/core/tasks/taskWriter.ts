@@ -103,7 +103,7 @@ const LINK_FROM_RELATION: Record<TaskLinkType, TaskConcernRelation> = {
 };
 
 /**
- * A task's milestones, the events the tasks linked to it read (FI3-1189's
+ * A task's milestones, the events the tasks linked to it read (an earlier task's
  * rule 1): filed, started, a pull request opened, merged, and closed - for
  * good, failed included - with why.
  */
@@ -202,7 +202,7 @@ export class TaskWriter {
   readonly listeners = new Set<TaskChangeListener>();
   /**
    * A closed task's time as its record's Timeline tab reads it, from owners
-   * the writer does not hold (the crewmate's sessions, its cards); set once
+   * the writer does not hold (the helper's sessions, its cards); set once
    * they exist. While unset a close keeps no totals.
    */
   timeAtClose: ((record: TaskRecord) => TaskTime) | undefined;
@@ -264,7 +264,7 @@ export class TaskWriter {
   }
 
   /**
-   * Reads ahead into the current projection the per-task facts the crew
+   * Reads ahead into the current projection the per-task facts the studio
    * roster reads of each of these tasks - its last report, its latest
    * restart note, its stronger-model moves both ways, its references, its
    * links and its live parts - one statement per kind for the lot, where
@@ -336,8 +336,8 @@ export class TaskWriter {
       const delivery = this.mergeDelivery(record, patch);
       const merges = this.mergeWrites(record, delivery, patch);
       // A write that would save every record as it stands is an exact no-op:
-      // the task keeps its updated time and the board does not move
-      // (INF-2220). An observation's timeline line is always written.
+      // the task keeps its updated time and the board does not move.
+      // An observation's timeline line is always written.
       if (!event && !merges.length && !this.store.deliveryMoves(id, delivery)) return;
       this.patch(id, { delivery, merges, updatedAt: at });
       if (event) {
@@ -519,10 +519,10 @@ export class TaskWriter {
    * transaction; those tasks are touched so their readers read it.
    */
   addEvent(written: InsertTaskEvent, about: readonly string[] = []): number {
-    // The captain's own command and a call's voice act as the captain; what they cause says so (INF-1895).
+    // The person's own command and a call's voice act as the person; what they cause says so.
     const through = throughNow();
     const event: InsertTaskEvent =
-      written.actor === "captain" && through
+      written.actor === "person" && through
         ? { ...written, data: { ...written.data, through } }
         : written;
     const id = this.events.insert(event);
@@ -589,7 +589,7 @@ export class TaskWriter {
       };
       walk(event.taskId, null);
       // The task it names as its basis reads what became of the work built
-      // on it (INF-976), closed or not.
+      // on it, closed or not.
       const basis = this.store.get(event.taskId)?.shape?.basis;
       const built = basis ? this.resolve(basis) : undefined;
       if (built) add(built.id, "built-on", null);
@@ -634,7 +634,7 @@ export class TaskWriter {
       );
     const delivery = { ...(record.delivery ?? {}), ...patch, mode };
     // The current change's story ledger is the one in `presentation`, so a
-    // write that selects another change moves its ledger there (INF-2490).
+    // write that selects another change moves its ledger there.
     if (delivery.presentation || delivery.presentations) {
       const current = currentChange(delivery, record.branch);
       Object.assign(

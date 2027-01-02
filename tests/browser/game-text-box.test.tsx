@@ -36,7 +36,7 @@ test("a big box gives its words the whole width, with the buttons in a row under
   await expect.poll(() => document.querySelector("[data-game-speak]")).not.toBeNull();
   const place = (selector: string) => only(selector).getBoundingClientRect();
   const words = place("textarea");
-  const attach = place(".fm-game-box-row button");
+  const attach = place(".gm-game-box-row button");
   const speak = place("[data-game-speak]");
   // The words start where the button under them does, not beside it.
   expect(attach.top).toBeGreaterThanOrEqual(words.bottom);
@@ -46,12 +46,12 @@ test("a big box gives its words the whole width, with the buttons in a row under
   // The keyboard goes the way the eye does.
   await userEvent.click(only("textarea"));
   await userEvent.keyboard("{Tab}");
-  expect(document.activeElement).toBe(only(".fm-game-box-row button"));
+  expect(document.activeElement).toBe(only(".gm-game-box-row button"));
 
   // A one-line box keeps its button before the words.
   show(1);
   await expect
-    .poll(() => place(".fm-game-box-row button").right <= place("textarea").left)
+    .poll(() => place(".gm-game-box-row button").right <= place("textarea").left)
     .toBe(true);
   root.unmount();
   host.remove();

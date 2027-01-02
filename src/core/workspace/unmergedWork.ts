@@ -6,7 +6,7 @@ import { git } from "./git";
 
 /**
  * The one reading of what a task's working copy holds that never merged
- * (docs/helper.md, "Its working copies"), on every computer: the home's
+ * (docs/work-mode.md, "Its working copies"), on every computer: the home's
  * close, a discard's warning, a computer that runs work's status and
  * retire orders, its removal, and the leftover rule all read it here.
  */
@@ -97,7 +97,7 @@ export async function workTips(copy: CopyAt): Promise<string[]> {
 
 /**
  * The tree of the folder's whole state laid over `tip`, written through a
- * temporary index so the crewmate's own index is untouched.
+ * temporary index so the helper's own index is untouched.
  */
 export async function worktreeTree(cwd: string, tip: string): Promise<string> {
   const index = resolve(cwd, await git(cwd, ["rev-parse", "--git-path", "heygm-kept-index"]));

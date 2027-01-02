@@ -186,11 +186,11 @@ describe("shellCommands", () => {
     const { panel, ...commands } = shellCommands(win);
     expect(Object.keys(commands)).toEqual(SHELL_COMMAND_IDS);
     commands["focus.main-message"]();
-    expect(sent).toEqual([["inf:keyboard:command", { command: "focus.main-message" }]]);
+    expect(sent).toEqual([["gm:keyboard:command", { command: "focus.main-message" }]]);
     panel("panel:reading-list/open");
     expect(sent).toEqual([
-      ["inf:keyboard:command", { command: "focus.main-message" }],
-      ["inf:keyboard:command", { command: "panel:reading-list/open" }],
+      ["gm:keyboard:command", { command: "focus.main-message" }],
+      ["gm:keyboard:command", { command: "panel:reading-list/open" }],
     ]);
     close();
     commands["focus.main-message"]();
@@ -204,8 +204,8 @@ describe("shellCommands", () => {
     expect(type({ key: "l", code: "KeyL", meta: true })).toBe(true);
     expect(type({ key: "x", code: "KeyX" })).toBe(false);
     expect(sent).toEqual([
-      ["inf:keyboard:taken", {}],
-      ["inf:keyboard:command", { command: "focus.main-message" }],
+      ["gm:keyboard:taken", {}],
+      ["gm:keyboard:command", { command: "focus.main-message" }],
     ]);
   });
 });
@@ -264,8 +264,8 @@ describe("two-key shortcuts", () => {
     followWindowCommands(win, handlers, keys);
     type({ key: "j", code: "KeyJ", meta: true });
     const pair = { key: "j", meta: true, second: { key: "s" } };
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:next")).toEqual([
-      ["inf:keyboard:next", { next: [{ id: "settings.keyboard", binding: pair }] }],
+    expect(sent.filter(([channel]) => channel === "gm:keyboard:next")).toEqual([
+      ["gm:keyboard:next", { next: [{ id: "settings.keyboard", binding: pair }] }],
     ]);
     type({ key: "s", code: "KeyS" });
     type({ key: "j", code: "KeyJ", meta: true });
@@ -274,7 +274,7 @@ describe("two-key shortcuts", () => {
     // An unlisted key ends the wait.
     type({ key: "x", code: "KeyX" });
     expect(
-      sent.filter(([channel]) => channel === "inf:keyboard:next").map(([, body]) => body),
+      sent.filter(([channel]) => channel === "gm:keyboard:next").map(([, body]) => body),
     ).toEqual([
       { next: [{ id: "settings.keyboard", binding: pair }] },
       { next: null },
@@ -350,7 +350,7 @@ describe("a plain first key when not typing", () => {
     expect(ran).toEqual([]);
     startWait();
     expect(sent.at(-1)).toEqual([
-      "inf:keyboard:next",
+      "gm:keyboard:next",
       {
         // In the catalog's order.
         next: [
@@ -395,11 +395,11 @@ describe("recording a key", () => {
     expect(ran).toEqual([]);
     expect(sent).toEqual([
       [
-        "inf:keyboard:recorded",
+        "gm:keyboard:recorded",
         { key: "k", code: "KeyK", meta: true, ctrl: false, alt: false, shift: false },
       ],
       [
-        "inf:keyboard:recorded",
+        "gm:keyboard:recorded",
         { key: "q", code: "KeyQ", meta: true, ctrl: false, alt: false, shift: false },
       ],
     ]);
@@ -561,7 +561,7 @@ describe("not-typing offers", () => {
     expect(ran).toEqual([]);
   });
 
-  // INF-3693: an offer reaches the main process after a timer and a round trip, so a fast typist's next key is pressed before it lands.
+  // An offer reaches the main process after a timer and a round trip, so a fast typist's next key is pressed before it lands.
   it("keeps each key's witness when an earlier key's offer lands after a later press", () => {
     const { contents, type, ran } = fixture();
     const other = { ...press, key: "x", code: "KeyX" };
@@ -593,7 +593,7 @@ describe("not-typing offers", () => {
     expect(ran).toEqual(["settings.open"]);
   });
 
-  // INF-3693: a quick press's offer lands after the next press, and paging the
+  // A quick press's offer lands after the next press, and paging the
   // cards starts the next card's frame loading in between; that load is only
   // its own frame's new document (docs/keyboard.md, "Keys used when not typing").
   it("keeps the window page's keys while a card's frame starts loading, and drops only that frame's", () => {
@@ -619,7 +619,7 @@ describe("not-typing offers", () => {
     expect(ran).toEqual(["settings.open", "settings.open"]);
   });
 
-  // INF-3693: a plain key pressed right after another starts or finishes its pair however late the offers land.
+  // A plain key pressed right after another starts or finishes its pair however late the offers land.
   describe("a pair typed before its first key's offer lands", () => {
     const g = { ...press, key: "g", code: "KeyG" };
     const x = { ...press, key: "x", code: "KeyX" };
@@ -639,7 +639,7 @@ describe("not-typing offers", () => {
         panels: () => [],
       });
       const next = () =>
-        window.sent.filter(([channel]) => channel === "inf:keyboard:next").map(([, body]) => body);
+        window.sent.filter(([channel]) => channel === "gm:keyboard:next").map(([, body]) => body);
       return { ...window, ...recording, next };
     }
 
@@ -671,7 +671,7 @@ describe("not-typing offers", () => {
       expect(next().at(-1)).toEqual({ next: null });
     });
 
-    // INF-3547's later piece 5: Emacs on Linux's Ctrl+X Ctrl+B, whose Ctrl+X
+    // An earlier task's later piece 5: Emacs on Linux's Ctrl+X Ctrl+B, whose Ctrl+X
     // works only when not typing while Ctrl+B also moves left anywhere.
     it("finishes a pair whose second key is also an anywhere key, pressed before the first key's offer", () => {
       const window = windowWithKeys();
@@ -753,7 +753,7 @@ describe("not-typing offers", () => {
   });
 });
 
-// INF-3547's accepted plan, piece 2: "a key bound to Move down does what the
+// An accepted plan, piece 2: "a key bound to Move down does what the
 // down arrow does everywhere it works today".
 describe('movement commands (docs/keyboard.md, "Moving by a key of your own")', () => {
   function fixture() {
@@ -782,7 +782,7 @@ describe('movement commands (docs/keyboard.md, "Moving by a key of your own")', 
       { type: "keyDown", keyCode: "Down" },
       { type: "keyUp", keyCode: "Down" },
     ]);
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:move")).toEqual([]);
+    expect(sent.filter(([channel]) => channel === "gm:keyboard:move")).toEqual([]);
   });
 
   it("leaves the key it pressed to the page, so a movement never presses another", () => {
@@ -811,9 +811,9 @@ describe('movement commands (docs/keyboard.md, "Moving by a key of your own")', 
     focusFrame("inner", "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70");
     type({ key: "˜", code: "KeyN", alt: true });
     expect(pressed).toEqual([]);
-    expect(sent.filter(([channel]) => channel === "inf:keyboard:move")).toEqual([
-      ["inf:keyboard:move", { key: "ArrowDown", frame: "6d4f9a52-8c1e-4e7b-9a43-2f1d0c5b7e18" }],
-      ["inf:keyboard:move", { key: "ArrowDown", frame: "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70" }],
+    expect(sent.filter(([channel]) => channel === "gm:keyboard:move")).toEqual([
+      ["gm:keyboard:move", { key: "ArrowDown", frame: "6d4f9a52-8c1e-4e7b-9a43-2f1d0c5b7e18" }],
+      ["gm:keyboard:move", { key: "ArrowDown", frame: "0b7c2e94-3a5d-4f61-8e2a-9c4d1b6f3a70" }],
     ]);
   });
 });

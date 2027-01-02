@@ -96,7 +96,7 @@ function runTtyLess(
   return new Promise<ProbeRun>((resolve, reject) => {
     const env = claudeEnvFor();
     // The probe still isolates from the machine login so it cannot spend
-    // the captain's credential. Production Claude runs leave this unset.
+    // the person's credential. Production Claude runs leave this unset.
     env.CLAUDE_CONFIG_DIR = configDir;
     // The client's own scratch, which it never removes, goes with the test.
     env.CLAUDE_CODE_TMPDIR = scratchDir("heygm-claude-probe-tmp-");

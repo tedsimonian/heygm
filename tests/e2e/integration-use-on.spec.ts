@@ -20,14 +20,14 @@ import { settingsSection } from "./settings";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * Use on for a connected account (INF-14501's approved plan, part 4, the
- * captain's pick "Each account gets Use on: all projects, or ones you pick";
+ * Use on for a connected account (an approved plan, part 4, the
+ * person's pick "Each account gets Use on: all projects, or ones you pick";
  * docs/integrations.md, "Use on").
  *
- * - Promised result: the captain limits a connection to one project from
- *   its row's menu by keys; a crewmate in another project then calls it
+ * - Promised result: the person limits a connection to one project from
+ *   its row's menu by keys; a helper in another project then calls it
  *   and is refused in words naming Use on and where it changes, though the
- *   action's rule is Always allow; a crewmate in the listed project gets the
+ *   action's rule is Always allow; a helper in the listed project gets the
  *   server's answer.
  * - Data: two projects made the way Add project makes them, and the Notes
  *   stand-in server (`tests/helpers/mcpStandIn.ts`) with its sample notes.
@@ -66,7 +66,7 @@ async function commission(page: Page, title: string): Promise<string> {
   return outcome(page, title);
 }
 
-test("a connection limited to one project refuses another project's crewmate, naming Use on, whatever its rule allows", async () => {
+test("a connection limited to one project refuses another project's helper, naming Use on, whatever its rule allows", async () => {
   test.setTimeout(300_000);
   const notes = join(scratchDir("heygm-use-on-notes-"), "notes.json");
   writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
@@ -102,7 +102,7 @@ test("a connection limited to one project refuses another project's crewmate, na
   if (!listed || !leftOut) throw new Error("A project is missing.");
   const evidenceDir = process.env.HEYGM_TASK_EVIDENCE_DIR;
 
-  await test.step("the captain limits Notes to acme-api from its row's menu by keys", async () => {
+  await test.step("the person limits Notes to acme-api from its row's menu by keys", async () => {
     if (evidenceDir) await resizeWindow(app, page, { width: 1280, height: 860 });
     await runFromSearch(app, page, "settings.integrations");
     const tab = settingsSection(page, "integrations");
@@ -144,7 +144,7 @@ test("a connection limited to one project refuses another project's crewmate, na
     );
   });
 
-  await test.step("a crewmate in home-site is refused in words naming Use on", async () => {
+  await test.step("a helper in home-site is refused in words naming Use on", async () => {
     const report = await commission(page, `${MCP_NOTES_PROMPT_MARKER} in ${LEFT_OUT}`);
     console.info(`[use-on refused report]\n${report}`);
     expect(report).toContain(
@@ -153,7 +153,7 @@ test("a connection limited to one project refuses another project's crewmate, na
     for (const note of SAMPLE_NOTES) expect(report).not.toContain(note);
   });
 
-  await test.step("a crewmate in acme-api gets the server's answer", async () => {
+  await test.step("a helper in acme-api gets the server's answer", async () => {
     const report = await commission(page, `${MCP_NOTES_PROMPT_MARKER} in ${LISTED}`);
     for (const [index, note] of SAMPLE_NOTES.entries())
       expect(report).toContain(`${index + 1}. ${note}`);

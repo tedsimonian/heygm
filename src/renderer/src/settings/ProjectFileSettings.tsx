@@ -21,7 +21,7 @@ import { ROW_GAP, SettingError } from "./settingRows";
  * A repository's settings from its own `.heygm/settings.json`
  * (docs/project-files.md, "In Settings"): a value the file sets reads as
  * from the file, with its commit, and changes only in the file; a change to
- * the file the captain did not merge waits beside Before, After and Apply.
+ * the file the person did not merge waits beside Before, After and Apply.
  */
 
 /** Whether the repository's applied file sets `key`. */
@@ -95,10 +95,10 @@ function Shown({
 }
 
 /**
- * A change to the repository's `settings.json` the captain did not merge:
+ * A change to the repository's `settings.json` the person did not merge:
  * each setting it changes, as it stands and as the change has it, and
  * Apply, which takes it at the commit shown
- * (`inf:repos:apply-file-settings`); a change that moved since is refused,
+ * (`gm:repos:apply-file-settings`); a change that moved since is refused,
  * so Apply never takes a value this view did not show.
  */
 export function FileSettingsWaiting({ repo }: { repo: RepoView }) {

@@ -1,15 +1,27 @@
 # The Antigravity client
 
-HeyGM runs crewmates, never the first mate, on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`.
-The captain granted this exception to the rule that every supported subscription runs through Pi, for crewmates on the program as Google ships it (`docs/principles.md`); Claude and Cursor are the other exceptions, Claude on its own client (`docs/claude-client.md`) and Cursor through Grok Build, crew only.
+HeyGM runs helpers, never the GM, on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`.
+The person granted this exception to the rule that every supported subscription runs through Pi,
+for helpers on the program as Google ships it (`docs/principles.md`);
+Claude and Cursor are the other exceptions,
+Claude on its own client (`docs/claude-client.md`) and Cursor through Grok Build,
+studio only.
 Every Antigravity touchpoint stays behind `src/core/antigravity/`.
 
-## Crewmates only
+## Helpers only
 
-Antigravity's catalog roles are crewmates only (`roles: ["crewmate"]`, `src/shared/providers.ts`), and its backend has no first mate seat (`SEAT_BINDINGS`, `flagship.ts`): its chip sits under crew only, and routing never offers its models to the first mate.
-A first mate saved on an Antigravity model moves at the next start to the automatic pick among the other subscriptions, which is saved; one card names the new model and offers Settings (`firstmateCrewOnlyCard`), and the first turn gets the seat-moved wake with the digest of the recent turns (`FirstmateSeat.leaveCrewOnly`).
-With no other subscription that can run the first mate, the first-launch screen asks for one.
-The saved conversation id (`firstmate-antigravity-session`) and folder (`firstmate/antigravity`) stay until Forget removes them with the first mate's other transcripts.
+Antigravity's catalog roles are helpers only (`roles: ["helper"]`,
+`src/shared/providers.ts`),
+and its backend has no GM seat (`SEAT_BINDINGS`,
+`flagship.ts`):
+its chip sits under studio only,
+and routing never offers its models to the GM.
+A GM saved on an Antigravity model moves at the next start to the automatic pick among the other subscriptions,
+which is saved;
+one card names the new model and offers Settings (`gmStudioOnlyCard`),
+and the first turn gets the seat-moved wake with the digest of the recent turns (`GmSeat.leaveStudioOnly`).
+With no other subscription that can run the GM, the first-launch screen asks for one.
+The saved conversation id (`gm-antigravity-session`) and folder (`gm/antigravity`) stay until Forget removes them with the GM's other transcripts.
 
 An earlier version turned Antigravity off for every person and asked each saved sign-in to move on a card; that card comes down once Antigravity is on again (`syncComingSoonCards`, docs/architecture.md, "Provider set").
 
@@ -19,11 +31,16 @@ Google's Antigravity terms (`https://antigravity.google/terms`) let another app 
 A use Google judges against its terms can cost the person their Antigravity access, which they can appeal, and leaves their Google account alone.
 Google's FAQ (`https://antigravity.google/docs/faq`) says the same in its answers on third-party software and headless use, so the sign-in links to both and says they agree.
 Google's reply on the program's issue tracker (`https://github.com/google-antigravity/antigravity-cli/issues/2065`) names the use HeyGM keeps to: a coordinating agent for one person handing tasks to unmodified `agy acp` sessions, each running as the genuine Antigravity agent, never stripped down to a bare model behind another agent loop.
-So a crewmate runs the program's default agent with its own tools and system prompt, never a custom agent of the app's, never `excludeDefaultComponents` and never a word added to that system prompt; the app's tools reach it as an MCP server named in `session/new`, and the app's words arrive as the conversation's first message, reading as a task handed over ("Instructions").
-The first mate, which would run on the app's tools and words alone, never runs on Antigravity, and the sign-in says so and links that reply.
-A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the crewmate levels (`STARTER_SLOTS`, `docs/model-lists.md`), so automatic routing sends unattended crew work there.
-The Claude and GPT models a plan offers start in no level, so crew work spends that group's limit only once the person places one, and the sign-in says so.
-Unattended work is the added risk to a person's Antigravity access that INF-3776 named; a person who wants Antigravity to run only a model they name takes its models out of every level.
+So a helper runs the program's default agent with its own tools and system prompt,
+never a custom agent of the app's,
+never `excludeDefaultComponents` and never a word added to that system prompt;
+the app's tools reach it as an MCP server named in `session/new`,
+and the app's words arrive as the conversation's first message,
+reading as a task handed over ("Instructions").
+The GM, which would run on the app's tools and words alone, never runs on Antigravity, and the sign-in says so and links that reply.
+A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the helper levels (`STARTER_SLOTS`, `docs/model-lists.md`), so automatic routing sends unattended studio work there.
+The Claude and GPT models a plan offers start in no level, so studio work spends that group's limit only once the person places one, and the sign-in says so.
+Unattended work is the added risk to a person's Antigravity access that an earlier task named; a person who wants Antigravity to run only a model they name takes its models out of every level.
 Each Antigravity account connected must be the person's own Google AI plan, never shared or pooled across users.
 Each computer keeps one Antigravity account, on the sign-in the program keeps for itself ("One account on agy's own sign-in"); its catalog entry stays `accountMode: "one_active"`, so the several-account path, when on, still runs one at a time and moves to another only on the person's Make active.
 
@@ -47,9 +64,23 @@ The app ships and downloads no program.
 On macOS and Linux, `resolveAgyExecutable` looks in `~/.local/bin` (where Antigravity's `install.sh` puts `agy`), `/opt/homebrew/bin` and `/usr/local/bin`, then the search path of the host's environment.
 On Windows, `resolveAgyExecutable` looks in `%LOCALAPPDATA%\agy\bin` (where Antigravity's `install.ps1` puts `agy.exe`) first, then the search path of the host's environment, which there includes Windows' saved `Path` read again while the app runs (`docs/windows.md`, "Programs installed while the app runs"), so an install made while the app or a work computer's runner is running, by `install.ps1` or by an installer that adds its folder to the saved `Path` such as WinGet, is found without a restart; it never checks the macOS and Linux folders there, and never runs a path inside the app's own archive on any system.
 Every start of `agy` passes `windowsHide: true` (`acpConnection.ts`, `antigravityAuth.ts`, `antigravityUsage.ts`) so `agy.exe` never opens or flashes a console window on Windows.
-A crewmate's session starts `agy acp --gemini-dir <folder>` in the task's working copy with the task's shell environment (`withTaskShell`), using the task's own `antigravity` folder beside its record ("Instructions"); on agy's own sign-in it removes whatever stands at `<folder>/antigravity-cli/antigravity-oauth-token` and, only when agy keeps its sign-in as a file, links that path to agy's own token file (`linkAgyOwnSignIn`, "One account on agy's own sign-in"); with the several-account path on, for a folder account it keeps `<folder>/antigravity-cli` as a real directory, links only `<folder>/antigravity-cli/antigravity-oauth-token` to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux, hard link on Windows), and passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (plus `AGY_CLI_DISABLE_AUTO_UPDATE=true` and `AGY_CLI_HIDE_ACCOUNT_INFO=true`), while a legacy terminal account removes any such token link and uses the Terminal's Keychain sign-in.
-A crewmate's program must be 1.5.1 or later, the release that fixed cancel and resume after 1.5.0 added `agy acp`, and must reach MCP servers over HTTP.
-The installed program (1.5.6) names no MCP capability in its `initialize` answer, yet lists an HTTP tool server's tools before it answers `session/new`; so a program that says it serves HTTP is trusted, and for a crewmate any other must list the tools when the conversation opens (`AcpToolServer.takeListed`).
+A helper's session starts `agy acp --gemini-dir <folder>` in the task's working copy with the task's shell environment (`withTaskShell`),
+using the task's own `antigravity` folder beside its record ("Instructions");
+on agy's own sign-in it removes whatever stands at `<folder>/antigravity-cli/antigravity-oauth-token` and,
+only when agy keeps its sign-in as a file,
+links that path to agy's own token file (`linkAgyOwnSignIn`,
+"One account on agy's own sign-in");
+with the several-account path on,
+for a folder account it keeps `<folder>/antigravity-cli` as a real directory,
+links only `<folder>/antigravity-cli/antigravity-oauth-token` to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux,
+hard link on Windows),
+and passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (plus `AGY_CLI_DISABLE_AUTO_UPDATE=true` and `AGY_CLI_HIDE_ACCOUNT_INFO=true`),
+while a legacy terminal account removes any such token link and uses the Terminal's Keychain sign-in.
+A helper's program must be 1.5.1 or later, the release that fixed cancel and resume after 1.5.0 added `agy acp`, and must reach MCP servers over HTTP.
+The installed program (1.5.6) names no MCP capability in its `initialize` answer,
+yet lists an HTTP tool server's tools before it answers `session/new`;
+so a program that says it serves HTTP is trusted,
+and for a helper any other must list the tools when the conversation opens (`AcpToolServer.takeListed`).
 A missing program, an older one, one that says it has no MCP over HTTP or never lists the tools, and a signed-out one (the protocol's `auth_required`) each refuse the session with plain words (`ANTIGRAVITY_WORDS`); a missing or older program refuses the sign-in with the same words ("Signing in").
 
 ## The protocol
@@ -58,17 +89,32 @@ The Agent Client Protocol is JSON-RPC 2.0, one message per line on the program's
 A session opens with `session/new`, or reopens its recorded conversation with `session/resume` (or `session/load` on a program that offers only that), and chooses its model and thinking level with `session/set_config_option`.
 Each model offers its own thinking levels, and `session/new` lists only the opening model's, so after switching models the session reads the levels from the program's next full option list (the switch's answer or a `config_option_update`); it sends the asked level or the nearest below it the chosen model offers, sends none when that model offers none or the program never lists its levels, and clips each later turn's level to the same list ("Thinking levels").
 Each of those exchanges, and `initialize`, waits two minutes at most for the program's answer; a program that stays silent is stopped and the session refused, so a hung program never holds the task.
-A recorded conversation the program cannot reopen starts a new one; the session then names the new conversation, and the crew carries it as a conversation that could not be reopened: a note on the task's record, and the restart notice with the brief on its first prompt (`CrewSessions.openCrewmate`).
+A recorded conversation the program cannot reopen starts a new one;
+the session then names the new conversation,
+and the studio carries it as a conversation that could not be reopened:
+a note on the task's record,
+and the restart notice with the brief on its first prompt (`StudioSessions.openHelper`).
 A turn is one `session/prompt`; the program streams `session/update` notifications for words, thinking and tool calls, and answers the prompt with its stop reason and usage.
-A crewmate's program asks before every call, since its own folder's `config/hooks.json` holds a `PreToolUse` hook answering `force_ask`, and every question is answered through the action gate: its allow-once option when the gate lets the call run, its reject-once option otherwise, whose reason leads the next prompt (docs/action-gate.md, "Antigravity").
+A helper's program asks before every call,
+since its own folder's `config/hooks.json` holds a `PreToolUse` hook answering `force_ask`,
+and every question is answered through the action gate:
+its allow-once option when the gate lets the call run,
+its reject-once option otherwise,
+whose reason leads the next prompt (docs/action-gate.md,
+"Antigravity").
 Allow-always is never taken, since a remembered grant could leave rules in the person's Antigravity settings or the working copy; a question with no allow-once is refused.
 A stop is `session/cancel`; a program that does not end the turn within ten seconds is stopped, and its exit ends the turn.
 
 ## The app's tools
 
 The app's tools reach the program as an MCP server on this computer's loopback (`acpToolServer.ts`), named `heygm`, with the same names and descriptions Pi and Claude serve, and their schemas without field descriptions ("The tool budget").
-The same requests name that server in `_meta.antigravity.eagerMcpServers`, the program's own setting for a server whose tools it lists by their own names: without it, the 1.5.26 program and later serve a server's tools only through their `call_mcp_tool` and a schema file per tool, which a crewmate reads before each first call, spending its requests.
-Each session's server has its own 256-bit key, handed to a crewmate's program only inside `session/new`, `session/resume` or `session/load`, never on a command line.
+The same requests name that server in `_meta.antigravity.eagerMcpServers`,
+the program's own setting for a server whose tools it lists by their own names:
+without it,
+the 1.5.26 program and later serve a server's tools only through their `call_mcp_tool` and a schema file per tool,
+which a helper reads before each first call,
+spending its requests.
+Each session's server has its own 256-bit key, handed to a helper's program only inside `session/new`, `session/resume` or `session/load`, never on a command line.
 A request without the key, one naming another host, or one carrying an origin is refused before it is read, the task channel's rules (`docs/axi-commands.md`).
 Each call is checked against its tool's whole schema before it runs.
 
@@ -80,7 +126,13 @@ Every turn it sorts those items largest first, ties by name, and cuts them until
 Nothing in the protocol names the budget or the cut: this was read from the 1.5.23 program and its own records (issue #324).
 So the server lists each schema bare, and the instructions carry every field description it leaves out, tool by tool (`agyFieldGuide`), since most of a schema's weight is its field descriptions.
 Every session runs the program in a folder of the app's own, so the person's own Antigravity skills and servers never share the budget ("Instructions").
-A crewmate, in alpha and release builds, is served most of the app's tools as commands in its shell, outside the budget, so only the few tools it is still served whole share it with a project's own skills (`docs/axi-commands.md`, "The switch"); Antigravity seats no first mate.
+A helper,
+in alpha and release builds,
+is served most of the app's tools as commands in its shell,
+outside the budget,
+so only the few tools it is still served whole share it with a project's own skills (`docs/axi-commands.md`,
+"The switch");
+Antigravity seats no GM.
 `tests/antigravity-tool-budget.test.ts` holds each list, as the server serves it, to 17,000 or less, so what the program still loads, such as a project's own Antigravity skills, keeps room; a tool that grows past it fails there before it ships.
 Two checks fail loud rather than run without a tool:
 
@@ -90,27 +142,63 @@ Two checks fail loud rather than run without a tool:
 The second check sees a cut only when the model calls the tool: the program tells the client nothing when it cuts one, and tells its model the tool was left out, so the model may never call it.
 The stand-in (`tests/helpers/agyStandIn.ts`) keeps the same budget over the tools it lists and the skills its scenario names, so a test sees a cut as the program makes it.
 Stand-ins cannot show the real program's count, so a live check of Antigravity serves the app's real tool list, never a one-tool stand-in.
-`antigravityTools.live.test.ts` (opt-in, `HEYGM_ANTIGRAVITY_TOOLS_LIVE=1`, never in CI) runs the installed program on this computer's own sign-in in a scratch folder of its own, and has the model call the largest of the app's crewmate tools and `emit_card`; since the program cuts the largest first, the largest one running shows none was cut.
+`antigravityTools.live.test.ts` (opt-in,
+`HEYGM_ANTIGRAVITY_TOOLS_LIVE=1`,
+never in CI) runs the installed program on this computer's own sign-in in a scratch folder of its own,
+and has the model call the largest of the app's helper tools and `emit_card`;
+since the program cuts the largest first,
+the largest one running shows none was cut.
 It spends one turn of the person's plan, so a change to the app's tools or to how they reach the program asks the person before it runs.
 `HEYGM_ANTIGRAVITY_LIVE_FAMILY` (such as `claude`) makes the same check first read the models the program offers, choose one of that family and check the turn ran on it; with `claude` the turn is spent from the plan's Claude and GPT limit.
 It also checks that the sign-in offers each Antigravity starter model of that family under its id (`STARTER_SLOTS`).
-`HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR`, an app account's Antigravity folder, runs the turn on that account's sign-in the way a crewmate runs on it, so the person signs in from the app's Antigravity row alone.
+`HEYGM_ANTIGRAVITY_LIVE_ACCOUNT_DIR`,
+an app account's Antigravity folder,
+runs the turn on that account's sign-in the way a helper runs on it,
+so the person signs in from the app's Antigravity row alone.
 
 ## Instructions
 
-The protocol has no field for a system prompt, and the program's own system prompt stays as Google ships it, so the crewmate's instructions arrive at the head of its conversation's first prompt, and again at the head of the next prompt after they change.
-They open as a task handed over by the first mate, saying whom the crewmate works for and that it reports through the app's tools, and name no new identity (`crewmateOpening`, `src/core/pi/piResources.ts`); the block that carries them is headed as the task's instructions.
+The protocol has no field for a system prompt,
+and the program's own system prompt stays as Google ships it,
+so the helper's instructions arrive at the head of its conversation's first prompt,
+and again at the head of the next prompt after they change.
+They open as a task handed over by the GM,
+saying whom the helper works for and that it reports through the app's tools,
+and name no new identity (`helperOpening`,
+`src/core/pi/piResources.ts`);
+the block that carries them is headed as the task's instructions.
 The same session's conversation, reopened after the program stops, holds what it was sent already.
 A new session that reopens a recorded conversation, as after an app restart, serves them again, since the earlier session's instructions and staged skill folders may be gone.
 The instructions carry the tools' field guide ("The tool budget"), the working copy's own instruction file (`AGENTS.md`, else `CLAUDE.md`) and its project skills, read through `src/core/session/projectResources.ts` as Pi and Claude read them.
-On Windows, a crewmate's instructions also state that its shell commands run in PowerShell (PowerShell 7 when installed, otherwise Windows PowerShell 5.1), that HeyGM's task commands run there by name, and how to quote arguments safely for the `.cmd` launchers (compact JSON using `\u0022` for quotes inside strings, single quotes inside plain words, double quotes inside single quotes such as `'"R&D"'` for spaceless words holding `& | < >`, a file where the command takes one, and quoting or omitting `@` on browser refs because PowerShell treats bare `@ref` as splatting) (`ANTIGRAVITY_WINDOWS_SHELL`).
+On Windows,
+a helper's instructions also state that its shell commands run in PowerShell (PowerShell 7 when installed,
+otherwise Windows PowerShell 5.1),
+that HeyGM's task commands run there by name,
+and how to quote arguments safely for the `.cmd` launchers (compact JSON using `\u0022` for quotes inside strings,
+single quotes inside plain words,
+double quotes inside single quotes such as `'"R&D"'` for spaceless words holding `& | < >`,
+a file where the command takes one,
+and quoting or omitting `@` on browser refs because PowerShell treats bare `@ref` as splatting) (`ANTIGRAVITY_WINDOWS_SHELL`).
 With the personal opt-in on, the instructions also carry the person's own instructions and skills, read through `src/core/session/personalResources.ts` as Pi and Claude read them.
-The program itself loads the rules, skills, hooks and MCP servers of the folder it runs in, and nothing it documents for `agy acp` turns that off, so a crewmate's program never runs in the person's own Antigravity folder (`~/.gemini`).
-It runs in `antigravity` beside the crewmate's record (`--gemini-dir`), readable by this user alone and shared by the task's sessions; with the several-account path on, for a folder account, `antigravity-cli` stays a real directory inside that folder so each task keeps its own `agy` conversations (`conversations/`, `brain/`), and only `antigravity-cli/antigravity-oauth-token` links to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux, hard link on Windows) with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
-So the person's own Antigravity rules, skills and servers never reach a crewmate, under the opt-in or not, and never share the program's tool budget ("The tool budget").
+The program itself loads the rules,
+skills,
+hooks and MCP servers of the folder it runs in,
+and nothing it documents for `agy acp` turns that off,
+so a helper's program never runs in the person's own Antigravity folder (`~/.gemini`).
+It runs in `antigravity` beside the helper's record (`--gemini-dir`),
+readable by this user alone and shared by the task's sessions;
+with the several-account path on,
+for a folder account,
+`antigravity-cli` stays a real directory inside that folder so each task keeps its own `agy` conversations (`conversations/`,
+`brain/`),
+and only `antigravity-cli/antigravity-oauth-token` links to `<account>/home/.gemini/antigravity-cli/antigravity-oauth-token` (symlink on macOS/Linux,
+hard link on Windows) with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`.
+So the person's own Antigravity rules, skills and servers never reach a helper, under the opt-in or not, and never share the program's tool budget ("The tool budget").
 Runbook skills are written beside the record and listed in the instructions with where each one's `SKILL.md` is, after the project and personal skills, leaving out any a skill before them names.
 The program also loads the working copy's own Antigravity skills, and a custom agent with `inheritCustomizations: false` only drops them from its command list: measured on agy 1.5.26, its model still named a working copy's skill.
-So under an administrator's `disableRepositorySkills` key the factory starts no crewmate at all, refusing with `PolicyLocked` and words naming the policy and the models that still run (`ANTIGRAVITY_WORDS.repositorySkillsOff`, `docs/managed-policy.md`).
+So under an administrator's `disableRepositorySkills` key the factory starts no helper at all,
+refusing with `PolicyLocked` and words naming the policy and the models that still run (`ANTIGRAVITY_WORDS.repositorySkillsOff`,
+`docs/managed-policy.md`).
 
 ## The record
 
@@ -121,8 +209,8 @@ The record file is named by the id without its prefix, `<id>.jsonl` in the task'
 
 ## What it can deliver
 
-`ANTIGRAVITY_CONTROL_PROFILE` says what a crewmate's session honestly delivers.
-A steer waits for the next turn (`followup-queue`): nothing showed the program taking one into a crewmate's running turn.
+`ANTIGRAVITY_CONTROL_PROFILE` says what a helper's session honestly delivers.
+A steer waits for the next turn (`followup-queue`): nothing showed the program taking one into a helper's running turn.
 A steer with no turn running goes back to its owner unread (`takeUndeliveredSteers`), which delivers it again.
 The program has no setting for a model request's output or the number of requests in a turn, so the session counts them: a turn stops at `maxModelTurns` model requests, counted from the first words, thinking or context report after each round of tool answers, and at `maxOutputTokens` times four characters of words and thinking in one request.
 The program names one request's calls one by one, each answered before the next, and reports its context use once in each request, so a call opens a request only in a conversation whose program has never reported its context; counting each call can only count too many, never let a turn past its cap.
@@ -148,9 +236,14 @@ Connecting shows Google's terms first, whose second sentence says HeyGM uses the
 Otherwise it runs the program's own sign-in, `agy acp --login` with no `--gemini-dir` and no file switch, after the version question every sign-in asks; the app opens Google's link and writes the pasted code to the program, as below, and the sign-in lands where the program keeps its own, as the terminal's would.
 Once that sign-in exits 0, it asks the program once more the same way, and a session that opens keeps the new sign-in's plan tier and models, so the lists name every model it offers at once; any other answer leaves the account signed in with the shipped list until the next offer check ("The model list").
 A row's Sign in does the same.
-The sign-in check, the offer check, a crewmate and the allowance read each run in a folder of the app's own whose token path under each name either is absent or links to the program's own token file of that name (`linkAgyOwnSignIn`), so a link to an account folder from before or a token the program wrote there goes first.
+The sign-in check,
+the offer check,
+a helper and the allowance read each run in a folder of the app's own whose token path under each name either is absent or links to the program's own token file of that name (`linkAgyOwnSignIn`),
+so a link to an account folder from before or a token the program wrote there goes first.
 That link goes when its run ends (`dropAgyOwnSignInLink`): on every system, a link on Windows being a hard link that would otherwise keep the token's bytes in the app's folder after the program signs out or replaces its file.
-Every session of a task shares its folder, and a renewal starts the next program before the last has exited, so a crewmate's link goes only when the last program running in that folder ends (`programsOnLink` in `antigravitySession.ts`).
+Every session of a task shares its folder,
+and a renewal starts the next program before the last has exited,
+so a helper's link goes only when the last program running in that folder ends (`programsOnLink` in `antigravitySession.ts`).
 Removing the account sends the program nothing and leaves its sign-in as it is.
 Pausing and resuming the account makes it active again (`pinOneActiveOnPause`), since there is no other to choose.
 Switching the program to another Google account waits until no Antigravity work runs: a running program refreshes its sign-in about hourly and can write the earlier account back (agy #1692), and the docs site says to stop that work first.
@@ -172,12 +265,29 @@ The rest of this section and the folder steps in the sections below describe the
 A failed exit's words, below, hold for both too.
 
 
-Antigravity serves crewmates only in the catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat no first mate (`SEAT_BINDINGS`).
+Antigravity serves helpers only in the catalog (`google-antigravity`,
+`src/shared/providers.ts`),
+backed by `AntigravityAuthBackend` (`antigravityAuth.ts`);
+its bindings,
+`antigravity-folder` and `antigravity-login`,
+seat no GM (`SEAT_BINDINGS`).
 Each folder account keeps its own agy directory inside its vault directory at `accounts/google-antigravity/<id>/home/.gemini` (mode `0700`), marked by `antigravity-folder.json`, and every `agy` run for it passes `--gemini-dir` (or `HOME` / `USERPROFILE` for the allowance read) and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (`buildAgyFolderLaunch`, `antigravityFolder.ts`).
 Its chip is off, with "install Antigravity CLI first", on a computer without the program, and a link beside it, "Install Antigravity CLI", opens Google's install page on its CLI tab (`ANTIGRAVITY_CLI_INSTALL_URL`); the chip's reason names the program (`agy`) and says Google's Antigravity app and IDE do not include it.
 On macOS, when `/Applications` or `~/Applications` holds a bundle whose name starts with Antigravity (Google's desktop app or Antigravity IDE) and no `agy` is found, the reason says that app is there without Antigravity CLI instead (`antigravityAppFound`, the backend's `unavailable().appFound`), and a home names the work computer in the same words.
 Windows and Linux are never read for the app: Google's pages name no install folder there, and the winget package `Google.Antigravity` installs the desktop app, not `agy`.
-Pressing it shows Google's terms before anything starts, in the catalog entry's own words (`signInWarning`, `ANTIGRAVITY_SIGN_IN_WORDS` in `src/shared/antigravity.ts`): seven sentences (what runs where, that its Claude models start in Not in use and spend the plan's Claude allowance only once placed, who holds the sign-in, what the terms allow, that only crewmates run on it, what a breach costs, and that the FAQ says the same), links to Google's terms, its FAQ and its reply on issue 2065, and "Sign in with Google" beside "Not now" (design skill `components/core/ConnectChips`).
+Pressing it shows Google's terms before anything starts,
+in the catalog entry's own words (`signInWarning`,
+`ANTIGRAVITY_SIGN_IN_WORDS` in `src/shared/antigravity.ts`):
+seven sentences (what runs where,
+that its Claude models start in Not in use and spend the plan's Claude allowance only once placed,
+who holds the sign-in,
+what the terms allow,
+that only helpers run on it,
+what a breach costs,
+and that the FAQ says the same),
+links to Google's terms,
+its FAQ and its reply on issue 2065,
+and "Sign in with Google" beside "Not now" (design skill `components/core/ConnectChips`).
 Only "Sign in with Google" starts the program's sign-in (`agy acp --login --gemini-dir <folder>` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`).
 Before it, `login` asks the program its version the way a session's start does (`programServed`: ACP `initialize` on the account's folder): a program that exits on it, having no `acp` mode, or names a version older than 1.5.1 (`AGY_OLDEST_SERVED`) is refused with `ANTIGRAVITY_WORDS.old` before `agy acp --login` runs, so nothing opens and no code is asked; one that names no version or does not answer within the check's limit goes on to its own sign-in.
 An older program can still answer `acp --login` with its flag parser's error ("flags provided but not defined: -login") and its usage text, whose addresses are its own pages: once that error is printed the sign-in opens no address and asks no code, and the program's failed exit is refused with the same words.
@@ -185,7 +295,11 @@ For an existing folder account that already has its token file (unless `another`
 After `agy acp --login` exits 0, the host checks the typed fact that `<folder>/antigravity-cli/antigravity-oauth-token` exists, never reading it, and refuses the sign-in otherwise; it then checks that folder once with `checkSignIn`, as above, keeping the plan tier and offered models of a session that opens and leaving the sign-in as it is on any other answer.
 Each session start and allowance read for a folder account checks the same token file before spawning `agy`, and records the typed `signed_out` cut-off if it is gone.
 The row names the plan tier the opened session reported (`_meta.antigravity.tier.name`, such as Antigravity Starter Quota), kept in the account's folder (`antigravity-tier.json`), and never the Google address.
-The row's menu offers "Sign in with another Google account" (`inf:accounts:sign-in` with `another`), which runs `agy acp --login` into that row's own folder with no check before it, forgets the earlier sign-in's tier, which the check after it replaces with the new sign-in's, and leaves the person's terminal Antigravity sign-in untouched.
+The row's menu offers "Sign in with another Google account" (`gm:accounts:sign-in` with `another`),
+which runs `agy acp --login` into that row's own folder with no check before it,
+forgets the earlier sign-in's tier,
+which the check after it replaces with the new sign-in's,
+and leaves the person's terminal Antigravity sign-in untouched.
 An account connected before per-account folders (`antigravity-login`) keeps the Terminal's Keychain sign-in until one sign-in asked on a card (`antigravityOwnFolderCard`) moves it into its own folder.
 The background offer check runs the same exchange with no sign-in after it ("The model list"), on the folder with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` for a folder account or in `offer-check` for a legacy terminal account.
 The program opens no browser: it prints Google's sign-in link and waits on its stdin for the code Google's page shows after the person signs in.
@@ -207,9 +321,19 @@ Each sign-in, once the program's own sign-in ends signed in, asks the program wh
 Each session hands over the models the program offered when its conversation opened, and `AntigravityOffers` keeps every offered model except any whose id or name says Orchestrator as the account's list, read by the served-models catalog (`docs/model-lists.md`); a changed list re-reads the account's served list.
 `AntigravityOffers` holds the list only while the app runs.
 
-The background offer check (`AntigravityAuthBackend.checkOffers`, run by `AntigravityHome.checkOffers`) asks the program without a conversation for the active Antigravity account only, so a model Google adds to the active plan reaches the lists with no session and no press (INF-8664's approved plan, the captain's answer "on its own, plus that menu item", scoped to the active account by INF-9071 part 3); inactive rows check only when the person presses Check for new models.
+The background offer check (`AntigravityAuthBackend.checkOffers`,
+run by `AntigravityHome.checkOffers`) asks the program without a conversation for the active Antigravity account only,
+so a model Google adds to the active plan reaches the lists with no session and no press (an approved plan,
+the person's answer "on its own,
+plus that menu item",
+scoped to the active account by an earlier task);
+inactive rows check only when the person presses Check for new models.
 It runs `agy acp --gemini-dir <folder>` (`initialize`, `session/new` with no tool servers, a model switch per other offered model to read its thinking levels ("Thinking levels"), `session/close`, 20-second limit, no prompt, `usageEnv`): on `<account>/home/.gemini` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (keeping the folder intact, and returning `signed-out` without spawning if the token file is missing) for a folder account, or in a temporary `offer-check` folder inside the account's folder (removed afterwards) for a legacy terminal account.
-It runs after the startup sweep, on each catalog pass (`CATALOG_REFRESH_EVERY_MS`, `docs/model-lists.md`), and when the person opens Settings → Intelligence (`inf:quota:opened`) while the account's offers and its last check since the account last signed in are over ten minutes old (`OFFERS_FRESH_MS`); that last trigger is never awaited.
+It runs after the startup sweep,
+on each catalog pass (`CATALOG_REFRESH_EVERY_MS`,
+`docs/model-lists.md`),
+and when the person opens Settings → Intelligence (`gm:quota:opened`) while the account's offers and its last check since the account last signed in are over ten minutes old (`OFFERS_FRESH_MS`);
+that last trigger is never awaited.
 A sign-in forgets the account's last check (`onSignedIn`), so a check that failed while the program was signed out, such as the one after a signed-out start, no longer holds the next opening for ten minutes; offers the sign-in itself heard still count as fresh.
 A session it opened that offers a model the app runs hands those models to `AntigravityOffers` and saves a plan tier the program named in `antigravity-tier.json`, whose one writer stays the backend, and the row reads it again.
 Any other answer (the protocol's sign-in error, the time limit, an exit, a malformed answer, or only Orchestrator models offered) keeps the offers and the tier in hand and logs once until its reason changes.
@@ -237,7 +361,10 @@ The board's effective level for a level's Auto (`effectiveReasoning`, `modelSlot
 
 The program's print-mode usage report, `agy -p /usage --output-format json --print-timeout 20s`, answers without starting a turn, spending any of the plan or leaving a conversation behind (`antigravityUsage.ts`).
 It runs every five minutes for the active account alone while any turn runs on the program, and once when a turn starts more than five minutes after the last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
-Other enabled signed-in Antigravity accounts are read only on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when the active account runs out (`no_headroom`) so the switch card can name one with room, sequentially one `agy` process at a time.
+Other enabled signed-in Antigravity accounts are read only on the person's press—opening Settings → Intelligence (`gm:quota:opened`),
+pressing Refresh / Recheck allowance,
+or finishing a sign-in—and once when the active account runs out (`no_headroom`) so the switch card can name one with room,
+sequentially one `agy` process at a time.
 It never runs while no turn runs and nobody pressed, or for an account with a `signed_out` cut-off.
 It never reads the program's saved sign-in.
 A read starts nothing of the person's: the program starts every tool server its home's `~/.gemini/config/mcp_config.json` names, leaves them running after it exits, and in print mode opens Google's sign-in in the browser when its sign-in is missing or no longer works (#716, reproduced on `agy` 1.5.25).
@@ -269,7 +396,10 @@ A five-hour or weekly limit reached mid-turn ends the turn in one of two forms: 
 Either form makes the session ask the program's usage report for the turn's account at once (`AntigravityAllowance.spentUntil`), and the turn waits for that read.
 Only the report decides, never the turn's words: when a limit of the turn's model's own group, of any window, the five-hour one the meter does not show included, has nothing left and a reset still ahead, the turn fails with the spent words and a `no_headroom` cut-off naming the model, its group (`limit`) and the latest such reset (`spentHold` in `usageReport.ts`).
 A spent limit of another group never holds the turn's model.
-The host holds that model and every other offered model of its group until the reset (`docs/quota.md`, "A hold on one model"), so their crewmates wait paused while the account's other group keeps serving, and nothing is saved as a task's result.
+The host holds that model and every other offered model of its group until the reset (`docs/quota.md`,
+"A hold on one model"),
+so their helpers wait paused while the account's other group keeps serving,
+and nothing is saved as a task's result.
 A model no group names is held on the whole account against every group's limits, as any spent allowance.
 A reading that shows room, or that cannot be taken, leaves the turn as the program ended it: a finished turn with the message as its closing words, or an ordinary failure.
 A model's own words, even ones shaped like the program's message, start no read.
@@ -283,8 +413,10 @@ It uses its own installed Antigravity and Google sign-in, never the home’s sig
 While Antigravity keeps one account, the home refuses a second Antigravity account and any sign-in with another Google account for every computer, whatever its version, and lists only the row an older computer would keep of several (`oneAntigravityRow`, read in `DeviceSignIns.narrowed`), with that computer's other Antigravity rows, readings and model lists left out; the rest of this section describes the several-account path.
 After the terms, a new account signs directly into its own folder on the work computer: the Google link appears at the home and the pasted code goes back to the work computer (an existing folder account with a token file checks its folder first unless signing in with another Google account).
 Its tier, weekly allowance, and model offers are read on that computer.
-A crewmate there resumes on the same computer; a signed-out account cannot take new work until it is signed in again.
-Its row's menu offers "Sign in with another Google account" as the home's row does: `inf:accounts:sign-in` with `another` and that computer's `deviceId` reaches it as `inf:sign-ins:start` with `another` (`computer-sign-in-another`), which runs `agy acp --login` into that row's own folder there with no check and forgets the saved tier.
+A helper there resumes on the same computer; a signed-out account cannot take new work until it is signed in again.
+Its row's menu offers "Sign in with another Google account" as the home's row does:
+`gm:accounts:sign-in` with `another` and that computer's `deviceId` reaches it as `gm:sign-ins:start` with `another` (`computer-sign-in-another`),
+which runs `agy acp --login` into that row's own folder there with no check and forgets the saved tier.
 Its line names that computer and says that computer's terminal Antigravity stays as it is.
 The home refuses it in words for a computer without the change, and a view refuses it in words for a home without it, rather than starting a sign-in that would use the one already there.
-The first mate never runs on Antigravity, and one-shot roles and fenced readers do not use it either.
+The GM never runs on Antigravity, and one-shot roles and fenced readers do not use it either.

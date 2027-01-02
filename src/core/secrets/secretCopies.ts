@@ -33,7 +33,7 @@ export class SecretCopies {
   }
 
   /**
-   * Copy value (docs/secrets.md, "Copying a value"): the captain's own read of
+   * Copy value (docs/secrets.md, "Copying a value"): the person's own read of
    * one value, handed to the host's clipboard writer in this process. Every
    * copy asks the system to confirm the person again, with `reason` naming the
    * secret, and nothing an earlier confirmation covered is reused. The copy is

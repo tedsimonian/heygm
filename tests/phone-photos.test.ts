@@ -65,7 +65,7 @@ afterEach(() => {
   spawn.mockReset();
 });
 
-describe("the phone gate's Photos readiness wait (INF-907)", () => {
+describe("the phone gate's Photos readiness wait", () => {
   it("keeps the stream's output and the simulator's log since boot when Photos is not ready in time", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
     const evidence = scratchDir("phone-photos-timeout-");
@@ -132,7 +132,7 @@ describe("the phone gate's Photos readiness wait (INF-907)", () => {
     expect(run).toHaveBeenCalledTimes(2);
   });
 
-  // INF-1438: the gate starts the wait when the device starts, beside its first part, and the stream sees only
+  // The gate starts the wait when the device starts, beside its first part, and the stream sees only
   // what follows its start; a library Photos opened before then, during boot, is in the log since boot.
   it("finds a library Photos opened before the stream began, in the log since boot", async () => {
     const evidence = scratchDir("phone-photos-before-stream-");
@@ -214,7 +214,7 @@ describe("the phone gate's Photos readiness wait (INF-907)", () => {
   });
 });
 
-// Real readings for INF-1170. Run 40057881038's iPad rest part, 9-xcrun.log: Photos' own failure, error 46110.
+// Real readings for an earlier task. Run 40057881038's iPad rest part, 9-xcrun.log: Photos' own failure, error 46110.
 const failedLine =
   "2026-10-24 04:56:15.624 E  assetsd[9726:1bee4] [com.apple.photos.backend:Syndication] Library services operation failed to open syndication library, error: Error Domain=com.apple.photos.error Code=46110 \"Library identifier is already persisted for this URL, existing 'FA103C12-44FE-46EE-B7F3-0F96B2D17780' vs. requested '(null)'\" UserInfo={NSDebugDescription=Library identifier is already persisted for this URL, existing 'FA103C12-44FE-46EE-B7F3-0F96B2D17780' vs. requested '(null)', NSURL=file:///Users/admin/Library/Developer/CoreSimulator/Devices/4B099639-55CB-49F4-A820-A0AA791E742B/data/Library/Photos/Libraries/Syndication.photoslibrary/}";
 // Run 40085697806's iPhone rest part, 9-xcrun.log, the same failure later that day: here, Photos failing again.
@@ -274,7 +274,7 @@ const waitWith = (evidence: string, run: (command: string, args: string[]) => Pr
 const commands = (run: { mock: { calls: unknown[][] } }) =>
   run.mock.calls.map((call) => call[1] as string[]);
 
-describe("the phone gate's Photos readiness wait tells a failed or stalled Photos from a slow one (INF-1170)", () => {
+describe("the phone gate's Photos readiness wait tells a failed or stalled Photos from a slow one", () => {
   it("restarts Photos once when it fails to open the library, then starts the part once it has", async () => {
     const evidence = scratchDir("phone-photos-failed-");
     const stream = startStream();
@@ -344,9 +344,9 @@ describe("the phone gate's Photos readiness wait tells a failed or stalled Photo
   });
 });
 
-// INF-1438: on Oct 26's run Photos took the library photo only once the simulator's scheduler had ended its
+// On Oct 26's run Photos took the library photo only once the simulator's scheduler had ended its
 // background migration, 13.7 and 18.8 minutes into the talk parts; restarting Photos freed it within a second.
-describe("the phone gate's library photo add (INF-1438)", () => {
+describe("the phone gate's library photo add", () => {
   const picture = "/repo/tests/fixtures/pictures/activity-settles-setting-runs-light.png";
   const addArguments = ["simctl", "addmedia", simulator, picture];
   const restartArguments = [

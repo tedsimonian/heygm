@@ -143,7 +143,7 @@ describe.runIf(process.platform === "darwin")("a file a program has open as it i
   });
 });
 
-// INF-17895: shares of resting tasks' files held the main thread for up to
+// Shares of resting tasks' files held the main thread for up to
 // 176 ms, waiting on the disk in the metadata copy before each trade. A large
 // extended attribute, such as a resource fork, makes that copy take a while on
 // any disk, as a slow disk makes it take a while for every file.

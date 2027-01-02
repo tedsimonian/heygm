@@ -1,5 +1,5 @@
 /**
- * A stand-in MCP server for the MCP integration's tests (INF-781): a
+ * A stand-in MCP server for the MCP integration's tests: a
  * small notes server, served in either protocol era - the 2025 one
  * through the SDK's first version, the 2026-07-28 one through its second -
  * over stdio as a child program, or over Streamable HTTP on this computer.
@@ -38,7 +38,7 @@ export type StandInEra = "legacy" | "modern";
 /**
  * The notes the server holds, the way a person keeps them. A book that
  * names why it is `unavailable` - its service's own sign-in lapsed - still
- * starts over stdio but refuses to list its tools (INF-3367). A book with a
+ * starts over stdio but refuses to list its tools. A book with a
  * `key` is a service that needs one: a child started without it in
  * `NOTES_KEY_VARIABLE` says so on stderr and stops before it answers.
  */
@@ -54,7 +54,7 @@ export const SAMPLE_NOTES = [
   "Mia's birthday is on the 14th - she wanted the blue raincoat",
 ];
 
-/** A notebook page the server can list as a resource beside `NOTES_URI` (INF-8365 part 2). */
+/** A notebook page the server can list as a resource beside `NOTES_URI`. */
 const PAGE_PREFIX = "notes://page/";
 export const pageUri = (page: string) => `${PAGE_PREFIX}${page}`;
 export const pageTitle = (page: string) => `Page ${page}`;
@@ -114,7 +114,7 @@ function modernNotes(
       return { content: [{ type: "text", text: addedNote(book.notes.length) }] };
     },
   );
-  // INF-1408: a notes workspace can expose one reader per notebook.
+  // A notes workspace can expose one reader per notebook.
   for (const notebook of notebooks)
     server.registerTool(
       notebook,
@@ -175,7 +175,7 @@ function legacyNotes(
       return { content: [{ type: "text", text: addedNote(book.notes.length) }] };
     },
   );
-  // INF-1408: a notes workspace can expose one reader per notebook.
+  // A notes workspace can expose one reader per notebook.
   for (const notebook of notebooks)
     server.registerTool(
       notebook,
@@ -347,9 +347,9 @@ export async function serveNotesHttp(
  * Publish a notes file whole, for the child below or a test changing its
  * notes: a complete sibling renamed over it in one step. The child polls
  * the file it serves, and a rewrite in place first shows it a truncated
- * file. A reader then sees an empty or half-written book (INF-1573), and
+ * file. A reader then sees an empty or half-written book, and
  * the child's watcher, its read late under load, tells one edit as two
- * changes (INF-2782).
+ * changes.
  */
 export function publishNotes(file: string, book: NotesBook): void {
   const pending = `${file}.${process.pid}.tmp`;
@@ -377,7 +377,7 @@ async function serveNotesStdio(era: StandInEra, file: string): Promise<void> {
     tell();
   });
   process.stdin.on("end", () => unwatchFile(file));
-  // INF-1573: a journey may read while this child writes.
+  // A journey may read while this child writes.
   const added = () => publishNotes(file, { notes: book.notes, ...(key ? { key } : {}) });
   if (era === "modern") {
     serveStdio(() => {

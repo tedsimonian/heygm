@@ -8,7 +8,7 @@ its microphone and speaker included (`callFromOverlay`,
 and the call ends whenever the overlay hides,
 by any way out:
 the panel's page ends its own call as it leaves (`endOwnCall`),
-and the panel going or its page dying ends it at the first mate as a window going does (`CallsOverLink`,
+and the panel going or its page dying ends it at the GM as a window going does (`CallsOverLink`,
 through `pageLeft`,
 `src/main/pageLeft.ts`).
 A call the window holds goes on when the overlay leaves.

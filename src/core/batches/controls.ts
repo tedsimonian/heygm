@@ -56,8 +56,8 @@ export class BatchControls {
   constructor(private readonly owner: BatchControlsOwner) {}
 
   /**
-   * The captain's control of a project's batches (docs/forge.md, "Batch controls"), from the
-   * Batches panel or the first mate (`wake`). Start now forms the next batch from the whole
+   * The person's control of a project's batches (docs/forge.md, "Batch controls"), from the
+   * Batches panel or the GM (`wake`). Start now forms the next batch from the whole
    * line, whatever the gap or a pause, and the gap counts from it. Pause holds new batches
    * past the gap until Resume or Start now; Resume lets the next pass form one once the gap
    * passed. These three are saved and answered at once (`ask`). Stop closes the open batch's
@@ -96,7 +96,7 @@ export class BatchControls {
         .closeAndReadBack(repo, record, (at) => reopened(record, at, true))
         .catch((caught: unknown) => {
           // The close may have gone through though its reading failed, and a later pass takes
-          // a closed pull request back into the line, so the pause the captain asked for is
+          // a closed pull request back into the line, so the pause the person asked for is
           // saved now: no new batch forms from it whatever that reading finds.
           console.warn("[batches] could not read a stopped batch back:", caught);
           this.owner.save(repoId, pausedAt(this.owner.record(repoId), this.owner.options.now()));
@@ -209,7 +209,7 @@ export class BatchControls {
       } else this.owner.turnFailed(repo.id, caught);
     }
     const at = this.owner.options.now();
-    // A second press while this one ran joined it, and may have added the first mate's mark.
+    // A second press while this one ran joined it, and may have added the GM's mark.
     const wake = this.owner.options.repos.get(repo.id)?.batchAsks?.waiting[0]?.wake;
     this.askDone(repo.id, failed ? { at, ...failed } : undefined);
     if (!failed) return;

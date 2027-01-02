@@ -22,17 +22,17 @@ import { saveAllIntoDownloads, saveIntoDownloads } from "./downloadsSave";
 import { protectedPlaces } from "./fileReach";
 
 /**
- * Files for the captain on a card (INF-3757, direction C), under the
- * captain's condition on it: "the file content should not physically get
+ * Files for the person on a card, under the
+ * person's condition on it: "the file content should not physically get
  * attached to the card. data transfer should only happen when user click".
- * A crewmate's card keeps a checked copy where the crewmate runs, the card
+ * A helper's card keeps a checked copy where the helper runs, the card
  * carries only its reference, and Save reads it piece by piece into the
  * Downloads of the computer whose window was clicked.
  */
 
 const sha256 = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
 
-/** A draft a crewmate wrote for the captain, a little over two save pieces long. */
+/** A draft a helper wrote for the person, a little over two save pieces long. */
 function draft(dir: string): { path: string; data: Buffer } {
   const line = "Dear landlord, the heating in flat 4 has been off since Monday.\n";
   const data = Buffer.from(line.repeat(Math.ceil((2.5 * 1024 * 1024) / line.length)));
@@ -45,10 +45,10 @@ function cardWith(files: CardFile[]): Card {
   return {
     id: "card-t1",
     taskId: "t1",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "The letter is ready",
-    meta: "crewmate",
+    meta: "helper",
     body: "<p>The letter is ready to send.</p>",
     actions: [],
     status: "ready",
@@ -84,10 +84,10 @@ function workComputer() {
   return { router, asked, asideIds };
 }
 
-describe("files for the captain on a card", () => {
+describe("files for the person on a card", () => {
   it("keeps one checked copy beside the card copies, reused by a later version of the card", async () => {
     const worktree = scratchDir("card-files-worktree-");
-    const dir = join(scratchDir("card-files-crewmates-"), "t1", "cards");
+    const dir = join(scratchDir("card-files-helpers-"), "t1", "cards");
     const { data } = draft(worktree);
     const root = { worktree, dir, taskId: "t1", protectedPlaces: [] };
     const [file] = await keepCardFiles(["letter to the landlord.txt"], root);
@@ -109,7 +109,7 @@ describe("files for the captain on a card", () => {
   // The file viewer (outside issue #623): View shows only for a file whose own bytes say a kind it draws.
   it("records what each kept file's own bytes say it is, whatever its name", async () => {
     const worktree = scratchDir("card-files-worktree-");
-    const dir = join(scratchDir("card-files-crewmates-"), "t1", "cards");
+    const dir = join(scratchDir("card-files-helpers-"), "t1", "cards");
     const root = { worktree, dir, taskId: "t1", protectedPlaces: [] };
     writeFileSync(
       join(worktree, "report.bin"),
@@ -130,7 +130,7 @@ describe("files for the captain on a card", () => {
 
   it("refuses a folder, an empty file and two files of one name, naming no content", async () => {
     const worktree = scratchDir("card-files-refusals-");
-    const dir = join(scratchDir("card-files-crewmates-"), "t1", "cards");
+    const dir = join(scratchDir("card-files-helpers-"), "t1", "cards");
     const root = { worktree, dir, taskId: "t1", protectedPlaces: [] };
     mkdirSync(join(worktree, "drafts"));
     writeFileSync(join(worktree, "empty.txt"), "");
@@ -147,18 +147,18 @@ describe("files for the captain on a card", () => {
 
   it("saves the home's kept copy into Downloads on Save, whole and checked", async () => {
     const worktree = scratchDir("card-files-home-");
-    const crewmates = scratchDir("card-files-crewmates-");
+    const helpers = scratchDir("card-files-helpers-");
     const { data } = draft(worktree);
     const files = await keepCardFiles(["letter to the landlord.txt"], {
       worktree,
-      dir: join(crewmates, "t1", "cards"),
+      dir: join(helpers, "t1", "cards"),
       taskId: "t1",
       protectedPlaces: [],
     });
     const card = cardWith(files);
     const reads = new CardFileReads({
       card: (id) => (id === card.id ? card : undefined),
-      localDir: (taskId) => join(crewmates, taskId, "cards"),
+      localDir: (taskId) => join(helpers, taskId, "cards"),
       router: workComputer().router,
     });
     const downloads = join(scratchDir("card-files-downloads-"), "Downloads");
@@ -182,18 +182,18 @@ describe("files for the captain on a card", () => {
 
   it("never writes over another file: the same content is the saved file, other content keeps its name", async () => {
     const worktree = scratchDir("card-files-names-");
-    const crewmates = scratchDir("card-files-crewmates-");
+    const helpers = scratchDir("card-files-helpers-");
     const { data } = draft(worktree);
     const files = await keepCardFiles(["letter to the landlord.txt"], {
       worktree,
-      dir: join(crewmates, "t1", "cards"),
+      dir: join(helpers, "t1", "cards"),
       taskId: "t1",
       protectedPlaces: [],
     });
     const card = cardWith(files);
     const reads = new CardFileReads({
       card: () => card,
-      localDir: (taskId) => join(crewmates, taskId, "cards"),
+      localDir: (taskId) => join(helpers, taskId, "cards"),
       router: workComputer().router,
     });
     const downloads = scratchDir("card-files-downloads-");
@@ -263,12 +263,12 @@ describe("files for the captain on a card", () => {
     writeFileSync(join(home, ".credentials.json"), '{"token":"x"}');
     const root = {
       worktree: home,
-      dir: join(scratchDir("card-files-crewmates-"), "t1", "cards"),
+      dir: join(scratchDir("card-files-helpers-"), "t1", "cards"),
       taskId: "t1",
       protectedPlaces: protectedPlaces({ userData, home }),
     };
     const guidance =
-      "is protected. The files command never copies the app's own sign-ins or keys. In app data, name firstmate.db";
+      "is protected. The files command never copies the app's own sign-ins or keys. In app data, name gm.db";
     await expect(
       keepCardFiles([join(userData, "accounts", "claude-1", "auth.json")], root),
     ).rejects.toThrow(guidance);
@@ -279,9 +279,9 @@ describe("files for the captain on a card", () => {
 
   it("refuses a kept copy that changed or went away, and saves nothing", async () => {
     const worktree = scratchDir("card-files-changed-");
-    const crewmates = scratchDir("card-files-crewmates-");
+    const helpers = scratchDir("card-files-helpers-");
     draft(worktree);
-    const dir = join(crewmates, "t1", "cards");
+    const dir = join(helpers, "t1", "cards");
     const files = await keepCardFiles(["letter to the landlord.txt"], {
       worktree,
       dir,
@@ -291,7 +291,7 @@ describe("files for the captain on a card", () => {
     const card = cardWith(files);
     const reads = new CardFileReads({
       card: () => card,
-      localDir: (taskId) => join(crewmates, taskId, "cards"),
+      localDir: (taskId) => join(helpers, taskId, "cards"),
       router: workComputer().router,
     });
     const downloads = scratchDir("card-files-downloads-");
@@ -309,14 +309,14 @@ describe("files for the captain on a card", () => {
     expect(existsSync(join(downloads, "letter to the landlord.txt"))).toBe(false);
   });
   /**
-   * INF-4427's plan, as the captain approved it: Save all puts every file
+   * A plan, as the person approved it: Save all puts every file
    * "in one new folder in Downloads, named for the task", never into a
    * folder already there, each file checked as a single Save is, and a file
    * that cannot be saved is named with why while the rest still land.
    */
   it("saves every file into one new Downloads folder named for the task, never into one already there", async () => {
     const worktree = scratchDir("card-files-all-");
-    const crewmates = scratchDir("card-files-crewmates-");
+    const helpers = scratchDir("card-files-helpers-");
     const { data } = draft(worktree);
     const form = Buffer.from("Name: Sam Okafor\nFlat: 4\nRepair: boiler\n");
     writeFileSync(join(worktree, "repair form.txt"), form);
@@ -324,12 +324,12 @@ describe("files for the captain on a card", () => {
     writeFileSync(join(worktree, "boiler gauge.txt"), photo);
     const files = await keepCardFiles(
       ["letter to the landlord.txt", "repair form.txt", "boiler gauge.txt"],
-      { worktree, dir: join(crewmates, "t1", "cards"), taskId: "t1", protectedPlaces: [] },
+      { worktree, dir: join(helpers, "t1", "cards"), taskId: "t1", protectedPlaces: [] },
     );
     const card = cardWith(files);
     const reads = new CardFileReads({
       card: () => card,
-      localDir: (taskId) => join(crewmates, taskId, "cards"),
+      localDir: (taskId) => join(helpers, taskId, "cards"),
       router: workComputer().router,
     });
     const downloads = scratchDir("card-files-downloads-");

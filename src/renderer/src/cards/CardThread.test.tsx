@@ -21,16 +21,16 @@ describe("card thread working state", () => {
     expect(idle).not.toContain("data-thread-working");
   });
 
-  // INF-990 friction 3: what the crewmate does on the reply shows beside
+  // What the helper does on the reply shows beside
   // `working`, open and collapsed, in place of the newest message.
-  it("names what the crewmate is doing on the reply beside working", () => {
+  it("names what the helper is doing on the reply beside working", () => {
     const doing = "Rename review to audit across the app";
     const open = renderToStaticMarkup(<MessageList messages={[]} working doing={doing} />);
     expect(open).toMatch(/>working<\/span><span data-thread-doing="" title="[^"]*"[^>]*>Rename/);
     const idle = renderToStaticMarkup(<MessageList messages={[]} doing={doing} />);
     expect(idle).not.toContain(doing);
     const asked: CardMessage[] = [
-      { id: 1, cardId: "c", who: "captain", text: "rename review to audit", at: 0 },
+      { id: 1, cardId: "c", who: "person", text: "rename review to audit", at: 0 },
     ];
     const cue = renderToStaticMarkup(
       <LatestLine cardId="c" messages={asked} working doing={doing} onOpen={() => {}} />,
@@ -43,7 +43,7 @@ describe("card thread working state", () => {
 describe("card thread messages", () => {
   it("calls the helper by its work, open and collapsed, and only a helper without one", () => {
     const messages: CardMessage[] = [
-      { id: 1, cardId: "c", who: "crewmate", text: "The lamp is drawn", at: 0 },
+      { id: 1, cardId: "c", who: "helper", text: "The lamp is drawn", at: 0 },
     ];
     const open = (helper?: string) =>
       renderToStaticMarkup(
@@ -68,36 +68,36 @@ describe("card thread messages", () => {
           {
             id: 1,
             cardId: "card-1",
-            who: "captain",
+            who: "person",
             text: "the second option is wrong\n\n  keep the first",
             at: 0,
           },
         ]}
       />,
     );
-    const message = markup.slice(markup.indexOf('data-thread-message="captain"'));
+    const message = markup.slice(markup.indexOf('data-thread-message="person"'));
     expect(message).toMatch(
       /<span style="[^"]*white-space:pre-wrap[^"]*">the second option is wrong\n\n {2}keep the first/,
     );
   });
 
-  // INF-2225, INF-2214's approved shared cards: a line someone other than the
+  // An earlier task's approved shared cards: a line someone other than the
   // card's author wrote names who wrote it, the same words the phone shows.
   it("names who wrote a line on someone else's card, and a clarification after it closed", () => {
     const contributor = {
-      actor: "crewmate" as const,
+      actor: "helper" as const,
       taskId: "t2",
       label: "the helper on DOP-208",
     };
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
-          { id: 1, cardId: "card-1", who: "captain", text: "Where is the remover?", at: 0 },
+          { id: 1, cardId: "card-1", who: "person", text: "Where is the remover?", at: 0 },
           { id: 2, cardId: "card-1", who: "host", text: "revised: Remove it", at: 1, contributor },
           {
             id: 3,
             cardId: "card-1",
-            who: "crewmate",
+            who: "helper",
             text: "It is under FleetCheckSetup.",
             at: 2,
             contributor,
@@ -106,10 +106,10 @@ describe("card thread messages", () => {
           {
             id: 4,
             cardId: "card-1",
-            who: "firstmate",
+            who: "gm",
             text: "For the record.",
             at: 3,
-            contributor: { actor: "firstmate", label: "your GM" },
+            contributor: { actor: "gm", label: "your GM" },
             clarification: true,
           },
         ]}
@@ -125,16 +125,16 @@ describe("card thread messages", () => {
     ]);
   });
 
-  // INF-3898 piece 2, the captain's answer: "From heygm-axi" beside his line in card threads.
-  it("says From heygm-axi under a captain's line his command sent, and nothing under the window's", () => {
+  // The person's answer: "From heygm-axi" beside his line in card threads.
+  it("says From heygm-axi under a person's line his command sent, and nothing under the window's", () => {
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
-          { id: 1, cardId: "card-1", who: "captain", text: "From the window", at: 0 },
+          { id: 1, cardId: "card-1", who: "person", text: "From the window", at: 0 },
           {
             id: 2,
             cardId: "card-1",
-            who: "captain",
+            who: "person",
             text: "From my terminal",
             at: 1,
             through: "command",
@@ -142,24 +142,24 @@ describe("card thread messages", () => {
         ]}
       />,
     );
-    // Each captain line's markup runs from its own row to the next.
-    const [, window, command] = markup.split('data-thread-message="captain"');
+    // Each person line's markup runs from its own row to the next.
+    const [, window, command] = markup.split('data-thread-message="person"');
     expect(window).not.toContain("data-thread-through");
     expect(command).toMatch(/data-thread-through[^>]*>From heygm-axi</);
   });
 });
 
-// INF-3071's plan, its second change: the line naming the work the captain's
-// reply started is written after its crewmate ended the card, so it reads
+// A plan, its second change: the line naming the work the person's
+// reply started is written after its helper ended the card, so it reads
 // below the ended line, in time, not above it.
 describe("an ended card's thread", () => {
   it("places the ended line among the messages by when the card ended", () => {
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
-          { id: 1, cardId: "c", who: "captain", text: "start a planning helper", at: 10 },
-          { id: 2, cardId: "c", who: "crewmate", text: "I passed your words on.", at: 20 },
-          { id: 3, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 40 },
+          { id: 1, cardId: "c", who: "person", text: "start a planning helper", at: 10 },
+          { id: 2, cardId: "c", who: "helper", text: "I passed your words on.", at: 20 },
+          { id: 3, cardId: "c", who: "host", text: "Your GM started HGM-9 here.", at: 40 },
         ]}
         ended={<p data-ended-line="">ended</p>}
         endedAt={30}
@@ -167,7 +167,7 @@ describe("an ended card's thread", () => {
     );
     const at = (needle: string) => markup.indexOf(needle);
     expect(at("I passed your words on.")).toBeLessThan(at("data-ended-line"));
-    expect(at("data-ended-line")).toBeLessThan(at("Your GM started INF-9"));
+    expect(at("data-ended-line")).toBeLessThan(at("Your GM started HGM-9"));
   });
 
   // Only a revision's line carries change links, so only an old one says
@@ -177,18 +177,18 @@ describe("an ended card's thread", () => {
       <MessageList
         messages={[
           { id: 1, cardId: "c", who: "host", text: "revised: The meter plan", at: 1 },
-          { id: 2, cardId: "c", who: "host", text: "Your GM started INF-9 here.", at: 2 },
+          { id: 2, cardId: "c", who: "host", text: "Your GM started HGM-9 here.", at: 2 },
         ]}
       />,
     );
     expect(markup.match(/data-revision-unavailable/g)).toHaveLength(1);
     expect(markup.indexOf("data-revision-unavailable")).toBeLessThan(
-      markup.indexOf("Your GM started INF-9"),
+      markup.indexOf("Your GM started HGM-9"),
     );
   });
 });
 
-// INF-16972: a revision's line is saved in English beside the fact it was
+// A revision's line is saved in English beside the fact it was
 // worded from, so a thread written before a language change follows it.
 describe("a revision's line after a language change", () => {
   afterEach(() => setCurrentLanguage("en"));
@@ -229,7 +229,7 @@ describe("card thread reply settings", () => {
           {
             id: 1,
             cardId: "card-1",
-            who: "captain",
+            who: "person",
             text: "slow the ease a little",
             at: 0,
             answers: [
@@ -258,11 +258,11 @@ describe("card thread reply settings", () => {
     const markup = renderToStaticMarkup(
       <MessageList
         messages={[
-          { id: 1, cardId: "card-1", who: "captain", text: "looks right", at: 0 },
+          { id: 1, cardId: "card-1", who: "person", text: "looks right", at: 0 },
           {
             id: 2,
             cardId: "card-1",
-            who: "crewmate",
+            who: "helper",
             text: "kept it",
             at: 1,
             answers: [{ name: "tone", values: ["plain"], changed: true }],
@@ -303,23 +303,23 @@ describe("card thread reply settings", () => {
     ]);
   });
 
-  it("reads words written under Something else after the picks, in quotes (FI3-1002)", () => {
+  it("reads words written under Something else after the picks, in quotes", () => {
     expect(
       settingsRows([
         { name: "key_app", values: [], changed: true, written: "Try once, then tell me" },
         {
           name: "launch_list",
-          values: ["FI3-962"],
+          values: ["PI3-962"],
           labels: ["Devices keeps this Mac's old address"],
           changed: true,
-          written: "also FI3-957",
+          written: "also PI3-957",
         },
       ]),
     ).toEqual([
       { key: "key_app", value: "“Try once, then tell me”", state: "changed" },
       {
         key: "launch_list",
-        value: "Devices keeps this Mac's old address, “also FI3-957”",
+        value: "Devices keeps this Mac's old address, “also PI3-957”",
         state: "changed",
       },
     ]);
@@ -327,7 +327,7 @@ describe("card thread reply settings", () => {
 });
 
 describe("card thread waiting line", () => {
-  const replied = { author: "crewmate", awaiting: "answer", taskId: "t1" } as const;
+  const replied = { author: "helper", awaiting: "answer", taskId: "t1" } as const;
   const held = {
     assignee: "helper 7",
     workPosture: {
@@ -359,7 +359,7 @@ describe("card thread waiting line", () => {
   });
 });
 
-describe("a thread collapsed into its card (FI3-1130)", () => {
+describe("a thread collapsed into its card", () => {
   const said = (id: number, who: CardMessage["who"], text: string): CardMessage => ({
     id,
     cardId: "c",
@@ -368,15 +368,15 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     at: 0,
   });
   const thread = [
-    said(1, "captain", "can fixes go first instead?"),
+    said(1, "person", "can fixes go first instead?"),
     said(2, "host", "revised: fixes now lead the page"),
-    said(3, "crewmate", "Done in the preview. The headings read Fixes, Features, Other."),
+    said(3, "helper", "Done in the preview. The headings read Fixes, Features, Other."),
   ];
-  const crew = { author: "crewmate", taskId: "t1" } as const;
+  const studio = { author: "helper", taskId: "t1" } as const;
 
   it("puts one collapse in the thread's head, never an ×, with the command's key", () => {
     const markup = renderToStaticMarkup(
-      <CardThread cardId="c" card={crew} onCollapse={() => {}} />,
+      <CardThread cardId="c" card={studio} onCollapse={() => {}} />,
     );
     const button = markup.match(/<button[^>]*data-thread-collapse=""[^>]*>/)?.[0] ?? "";
     expect(button).toContain('aria-label="Collapse thread"');
@@ -386,7 +386,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
     // Its chevron points left, into the card.
     expect(markup).toContain('d="m11 15-3-3 3-3"');
     // A column drawn with nothing to collapse it into has no control.
-    expect(renderToStaticMarkup(<CardThread cardId="c" card={crew} />)).not.toContain("<button");
+    expect(renderToStaticMarkup(<CardThread cardId="c" card={studio} />)).not.toContain("<button");
   });
 
   it("shows who wrote last, the newest message and the count, and opens the thread", () => {
@@ -425,14 +425,14 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
       <LatestLine cardId="c" messages={thread.slice(0, 1)} onOpen={() => {}} />,
     );
     expect(one).toContain('aria-label="Show thread, 1 message"');
-    expect(one).toMatch(/style="color:var\(--captain\)">you</);
+    expect(one).toMatch(/style="color:var\(--person\)">you</);
     expect(renderToStaticMarkup(<LatestLine cardId="c" messages={[]} onOpen={() => {}} />)).toBe(
       "",
     );
   });
 
   it("says working while the author's turn runs, and the waiting line in place of the message", () => {
-    const replied = { author: "crewmate", awaiting: "answer", taskId: "t1" } as const;
+    const replied = { author: "helper", awaiting: "answer", taskId: "t1" } as const;
     const waiting = threadWaitLine(
       replied,
       {
@@ -445,7 +445,7 @@ describe("a thread collapsed into its card (FI3-1130)", () => {
       },
       0,
     );
-    const asked = [...thread, said(4, "captain", "can each fix link to its pull request?")];
+    const asked = [...thread, said(4, "person", "can each fix link to its pull request?")];
     const working = renderToStaticMarkup(
       <LatestLine cardId="c" messages={asked} working waiting={waiting} onOpen={() => {}} />,
     );

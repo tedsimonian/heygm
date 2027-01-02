@@ -9,7 +9,7 @@ import { GitHubForge } from "./providers/github/githubForge";
 import { GitLabClient } from "./providers/gitlab/client";
 
 // Intent: a request to where the project lives fails at its time limit, its
-// answer's body included, on every provider. Two crewmate requests once waited
+// answer's body included, on every provider. Two helper requests once waited
 // half a day on a GitHub read whose answer never finished reading.
 
 const LIMIT_MS = 30_000;

@@ -1,4 +1,4 @@
-Where a project's tasks run, and what the person sees while that computer is out of reach (`docs/helper.md`, "Runs on").
+Where a project's tasks run, and what the person sees while that computer is out of reach (`docs/work-mode.md`, "Runs on").
 Automatic chooses a compatible computer with room for each new task; an explicit computer is the person's choice.
 
 **Runs on**, the first row of the Tasks group on a project's page (`RunsOnControl`, `src/renderer/src/settings/RunsOn.tsx`), in Settings → Games and tools → Your games.

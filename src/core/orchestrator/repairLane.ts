@@ -4,13 +4,13 @@ import type { ThinkingLevel } from "../session/session";
 import type { WakeFacts } from "./wakes";
 
 /**
- * A task's conversations once its approved builder rested (INF-10951 part 2;
+ * A task's conversations once its approved builder rested (an earlier task;
  * docs/forge.md, "A repair of an approved change"). Part 1 ends the builder's
  * conversation while its approval waits (`restBuilder`); from then a host
  * row that asks for work opens a fresh conversation on the same task, routed
  * as a grounded fix, instead of the builder's own. Each conversation keeps
  * the level it opened at, so a reopen asks for it again unless the task's
- * own effort was named after it started (`reopenedOn`), and the captain's
+ * own effort was named after it started (`reopenedOn`), and the person's
  * words bring the builder back at its own.
  *
  * Kept on the task's running-work row (`TaskExecution.conversations`); a task
@@ -49,12 +49,12 @@ export type ConversationLane = {
    * (a quit, a move) reopens as it always did.
    */
   rested?: string;
-  /** Which conversation worked last: the first mate's words reopen it. */
+  /** Which conversation worked last: the GM's words reopen it. */
   lastWorked: "builder" | "repair";
   /**
    * What the next open is for, set by words that arrived with no
-   * conversation open: the captain's bring the builder back, the first
-   * mate's the one that worked last. The captain's win.
+   * conversation open: the person's bring the builder back, the
+   * GM's the one that worked last. The person's win.
    */
   next?: "builder" | "last";
   /** The builder heard of the repair since it last worked; cleared when a repair opens. */
@@ -62,7 +62,7 @@ export type ConversationLane = {
 };
 
 /** Who sent a row that arrived with no conversation open. */
-export type Sender = "host" | "captain" | "firstmate";
+export type Sender = "host" | "person" | "gm";
 
 /** The level a repair opens at: Normal for every repair, the builder's own for two kinds. */
 export type RepairLevel = "normal" | "builder";
@@ -70,7 +70,7 @@ export type RepairLevel = "normal" | "builder";
 /**
  * Which level a host row opens its repair at (plan part 2): a change its batch
  * sent back, and a held batch of one - the batch's own check reads failed on
- * the change's checks, which the crewmate hears only when it was alone in
+ * the change's checks, which the helper hears only when it was alone in
  * that batch - keep the builder's level, since they repair the change's own
  * fault; every other row is a grounded fix of the approved version, at Normal.
  */
@@ -90,13 +90,13 @@ export function repairLevelOf(facts: WakeFacts | undefined): RepairLevel {
 
 /**
  * The lane after words or a row reached a task with no conversation open:
- * the captain's words ask for the builder, the first mate's for the one that
- * worked last unless the captain's already asked, and the host's change
+ * the person's words ask for the builder, the GM's for the one that
+ * worked last unless the person's already asked, and the host's change
  * nothing (`openChoice` reads its rows).
  */
 export function laneOnSend(lane: ConversationLane, sender: Sender): ConversationLane {
-  if (sender === "captain") return { ...lane, next: "builder" };
-  if (sender === "firstmate" && lane.next === undefined) return { ...lane, next: "last" };
+  if (sender === "person") return { ...lane, next: "builder" };
+  if (sender === "gm" && lane.next === undefined) return { ...lane, next: "last" };
   return lane;
 }
 
@@ -114,7 +114,7 @@ export const OWN_WORK_ROWS: ReadonlySet<WakeFacts["kind"]> = new Set<WakeFacts["
   "job-bound",
   "heavy-run-quiet",
   "heavy-run-over-ask",
-  "crew-memory",
+  "studio-memory",
   "capture-stopped",
   "check-back-ask",
   "check-back-bound",
@@ -147,9 +147,9 @@ export type OpenChoice =
   | { to: "last-repair" };
 
 /**
- * The router (INF-10951 part 2): which conversation a delivery opens on a
- * task with none open. The captain's words bring the builder back; the
- * first mate's reopen the one that worked last; host rows on a conversation
+ * The router: which conversation a delivery opens on a
+ * task with none open. The person's words bring the builder back; the
+ * GM's reopen the one that worked last; host rows on a conversation
  * a rest let go open a repair at the highest level any of them asks, unless
  * one answers that conversation's own work or tells of a new priority
  * (`OWN_WORK_ROWS`); any other open reopens the conversation the record
@@ -245,8 +245,8 @@ export function laneOnOpened(
 /**
  * The lane once conversation `from` was replaced outside the router - a move
  * to another model, or a restart past the context limit - by `opened`: the
- * new one takes its place and level, so the captain's words, the first
- * mate's and a reopen find it. Words waiting for an open are served by this
+ * new one takes its place and level, so the person's words, the
+ * GM's and a reopen find it. Words waiting for an open are served by this
  * one, so what they asked for next ends here, as a routed open's does: a
  * later host row on its rest opens a repair.
  */
@@ -323,8 +323,8 @@ export function keptLevel(
 
 /**
  * The work shape a repair routes by: a grounded fix of the approved version
- * (rule R6), with the captain's named model, premium ask and escalation
- * floor still winning (R0, R1a, R1b). A first mate's requested intelligence
+ * (rule R6), with the person's named model, premium ask and escalation
+ * floor still winning (R0, R1a, R1b). A GM's requested intelligence
  * and a program part's do not carry, nor an operation's kind: those
  * described the build, not the repair.
  */

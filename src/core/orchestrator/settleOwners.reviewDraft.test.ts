@@ -1,19 +1,19 @@
 /**
- * The crew's review draft in a project whose merges need a review (INF-8759
+ * The studio's review draft in a project whose merges need a review (an earlier task
  * piece 2, docs/forge.md, "A project whose merges need a review"), as the
  * settle owners hold it: the merge card's words before the click, the click
  * marking the draft ready once and keeping the approval, Activity naming who
  * the host asked, and the kept merge waiting on the checks the ready pull
- * request starts. Each case drives a real CrewSupervisor through the crew
- * harness (tests/helpers/crewHarness.ts); the kept merge fixture
- * (tests/helpers/crewHarnessGit.ts) is a real project folder.
+ * request starts. Each case drives a real StudioSupervisor through the studio
+ * harness (tests/helpers/studioHarness.ts); the kept merge fixture
+ * (tests/helpers/studioHarnessGit.ts) is a real project folder.
  */
 
 import type { ForgeChange } from "@core/forge";
 import { MERGE_WORDS } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved } from "../../../tests/helpers/crewHarnessGit";
+import { fakeStudioTimersEachTest, tick } from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -21,12 +21,12 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const alice = { name: "alice" };
 const owners = { name: "acme/web-owners", team: true as const, codeOwner: true as const };
 
-/** The approved fixture's pull request #7 as the crew's draft, its checks skipping drafts. */
+/** The approved fixture's pull request #7 as the studio's draft, its checks skipping drafts. */
 async function drafted() {
   const h = await approved();
   const readied: string[] = [];
@@ -58,7 +58,7 @@ async function drafted() {
   return { ...h, readied, merge, activity };
 }
 
-describe("a review draft the captain's click sends for review (INF-8759 piece 2)", () => {
+describe("a review draft the person's click sends for review", () => {
   // The approved plan: "The merge button reads Send for review. One click
   // marks the draft ready through forge.markReady and keeps the merge
   // approval. Activity then reads Sent #42 for review; GitHub asked @alice
@@ -84,7 +84,7 @@ describe("a review draft the captain's click sends for review (INF-8759 piece 2)
     await h.supervisor.disposeAll();
   });
 
-  // INF-8780, the captain's answer: "Show Merge the pull request for such
+  // The person's answer: "Show Merge the pull request for such
   // sign-ins; still merges at once."
   it("offers Merge the pull request to a sign-in the host lets skip the review", async () => {
     const h = await drafted();

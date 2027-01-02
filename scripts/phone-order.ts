@@ -1,6 +1,6 @@
 /**
- * The release order between the phone and the desktop app (INF-1649; docs/alpha.md,
- * "The phone goes first"). The captain's words: "alpha desktop builds wait for phone
+ * The release order between the phone and the desktop app (docs/alpha.md,
+ * "The phone goes first"). The person's words: "alpha desktop builds wait for phone
  * build is on testflight. stable desktop releases wait for phone builds are live in
  * app store (which we haven't done yet, so enforce this only once the first ios app
  * release is live in app store)".
@@ -11,7 +11,7 @@
  * confirmed it to ios-release.yml's availability job; a stable waits for such a
  * build live in the App Store, and waits for nothing until Apple shows a version
  * of HeyGM was ever released there. Once one was, a stable always waits,
- * also while no version is live (INF-1649 review R7, the captain's "Once the app
+ * also while no version is live (an earlier task review R7, the person's "Once the app
  * has been released, stable releases always need a compatible live phone version"). A major that kept views leaves the TestFlight build
  * already there enough; a major that broke views makes the phone build go first.
  *
@@ -47,7 +47,7 @@ import { versionSourceAt } from "./phone-contract-flag.ts";
 import { type PhoneReleaseArchive, readPhoneReleaseArchive } from "./phone-release-archive.ts";
 import { type AppleRead, appleReader, findPhoneApp } from "./phone-release.ts";
 
-/** What one commit's contract says: its major, and its view floor (absent before INF-1649). */
+/** What one commit's contract says: its major, and its view floor (absent before an earlier task). */
 export type Contract = { major: number; floor: number | null };
 
 /** Reads a commit's version file (`versionSourceAt`): `PROTOCOL_VERSION`'s major and `VIEW_FLOOR`. */
@@ -91,11 +91,11 @@ export type PhoneBuild = { build: string; source: string };
  * status check of an earlier run's build (`check build <run>.<attempt>`) that
  * passed. The build number is the release run's number and attempt
  * (scripts/release-phone.sh), so the build's commit is that run's. A build
- * Apple once confirmed stays one: the captain's "A past success is enough"
- * (INF-1649 review R2), so nothing asks Apple whether it is still there.
+ * Apple once confirmed stays one: the person's "A past success is enough"
+ * (an earlier task review R2), so nothing asks Apple whether it is still there.
  * The run's own state is not read: its external testing job still runs after
- * availability passed, for ten minutes or more while Apple prepares the build
- * (INF-1784), and an alpha dispatched then must find the build.
+ * availability passed, for ten minutes or more while Apple prepares the build,
+ * and an alpha dispatched then must find the build.
  */
 export async function testFlightBuilds(
   runs: readonly Run[],
@@ -242,7 +242,7 @@ export type Patience = { pauseMs: number; patienceMs: number };
 /**
  * The release's keyless downloads' patience (scripts/fetch-without-credential.sh):
  * 30 seconds between tries, for up to 30 minutes a read, since GitHub has answered
- * server errors for over twenty minutes during its own incidents (INF-3224).
+ * server errors for over twenty minutes during its own incidents.
  * Play's production track is read with the same patience.
  */
 export const GITHUB_PATIENCE: Patience = { pauseMs: 30_000, patienceMs: 30 * 60_000 };

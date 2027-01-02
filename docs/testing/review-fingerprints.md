@@ -28,7 +28,7 @@ not their places,
 so an identical sentence added or removed by another change counts for both,
 and where an added line sits is not named:
 moving one after its record passes the generator.
-The batch's first job runs the generator last (INF-17300's approved plan;
+The batch's first job runs the generator last (an approved plan;
 `docs/testing.md`,
 "The swept batch"),
 which writes a served card text's fingerprint only where each change to it recorded a re-read;

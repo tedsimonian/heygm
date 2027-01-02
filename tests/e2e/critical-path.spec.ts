@@ -4,11 +4,11 @@ import { GATE_HOME_TITLE } from "../../src/renderer/src/app/firstRunGateWords";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
-  chooseWhereFirstMateLives,
+  chooseWhereGmLives,
   committedStageGreeting,
   firstGame,
   justTalkFromStart,
-  putAwayFirstCrewmateNote,
+  putAwayFirstHelperNote,
 } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { gitIdentityHome } from "./homeFixtures";
@@ -17,7 +17,7 @@ import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { mockProviderOverrideModelsJson } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { watchFirstCrewmateDismissal } from "./noteDismissalWitness";
+import { watchFirstHelperDismissal } from "./noteDismissalWitness";
 import { windowShot } from "./pictures";
 import { openAddProject, projectSettings, taskWorktrees } from "./projects";
 import { promptInput } from "./prompt";
@@ -32,26 +32,26 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, factsStrip, shownCard, stageAtRest } from "./stack";
 
 /**
- * The critical path (INF-2480, captain: "path six-steps (launch, sign in,
- * project, first mate, crewmate card, merge)"; INF-2507): the one journey
+ * The critical path (person: "path six-steps (launch, sign in,
+ * project, GM, helper card, merge)"): the one journey
  * every pull request runs. It walks a fresh install from the gate to a
  * merged change in the real app, with only a person's own actions: a key
  * pasted through the gate's own chip, a project started in Settings, a
- * message to the first mate, and a click on the crewmate's merge button.
+ * message to the GM, and a click on the helper's merge button.
  *
  * Each section takes the strongest case of the journeys it stands for: the
  * gate (first-launch), a key signed in through the gate's own chip
  * (first-launch), a project started in Settings (add-project), a message
- * that starts a crewmate (phase1-shell, task-crewmate), its saved-story card
+ * that starts a helper (phase1-shell, task-helper), its saved-story card
  * (story-destinations) and the merge click (settle-effects). Their other
  * cases stay where they are.
  *
  * Its data is a fresh profile and HOME, a git identity in that HOME as a
  * person's own computer has, the mock provider behind the key the gate
- * signs in, and the saved-story scenario its crewmate follows
+ * signs in, and the saved-story scenario its helper follows
  * (`tests/e2e/scenarios/destinationStory.ts`). It shares no sign-in,
  * keychain, account or folder with another journey. Its completion signal
- * is the project's own main branch holding the crewmate's commit, read
+ * is the project's own main branch holding the helper's commit, read
  * from git, with the task closed as landed.
  */
 
@@ -59,7 +59,7 @@ const PROJECT = "meterlab";
 /**
  * Grok, signed in with a pasted key: its starter model is one routing
  * picks. OpenRouter's key, the gate's other no-browser sign-in, has a
- * journey of its own (`openrouter-crew.spec.ts`, INF-2523).
+ * journey of its own (`openrouter-studio.spec.ts`).
  */
 const KEY_PROVIDER = "xai";
 const why = MOCK_GITHUB_STORY.why[0];
@@ -72,7 +72,7 @@ const git = (dir: string, ...args: string[]) =>
 
 const picture = (name: string) => test.info().outputPath(`${name}.png`);
 
-test("a fresh install signs in, adds a project, asks the first mate and merges its crewmate's change", async () => {
+test("a fresh install signs in, adds a project, asks the GM and merges its helper's change", async () => {
   test.setTimeout(3 * 60_000);
   const launched = await launchApp({
     withMockProvider: true,
@@ -98,7 +98,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
     });
 
     await test.step("sign in: a key pasted through the gate's own chip opens the message box", async () => {
-      await chooseWhereFirstMateLives(page, "here");
+      await chooseWhereGmLives(page, "here");
       await gate.locator(`[data-connect-provider="${KEY_PROVIDER}"]`).click();
       await gate.locator("[data-connect-method]").getByRole("button", { name: "API key" }).click();
       const aside = gate.locator("[data-connect-aside]");
@@ -143,15 +143,15 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
 
     const title = `${PROJECT} ${DESTINATION_STORY_MARKER}`;
     let taskId = "";
-    await test.step("first mate: a message starts a crewmate on the project in its own working copy", async () => {
-      const finishWitness = await watchFirstCrewmateDismissal(app, page);
+    await test.step("GM: a message starts a helper on the project in its own working copy", async () => {
+      const finishWitness = await watchFirstHelperDismissal(app, page);
       let key: string;
       try {
         await justTalkFromStart(page, `${SPAWN_PROMPT_MARKER} ${title}`);
         key = await taskKey(page, title);
         await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
-        // A new person's first crewmate brings its once-only note.
-        await putAwayFirstCrewmateNote(page);
+        // A new person's first helper brings its once-only note.
+        await putAwayFirstHelperNote(page);
       } catch (error) {
         try {
           await finishWitness(test.info());
@@ -170,12 +170,12 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       taskId = task.id;
       expect(board.projects.find((project) => project.id === task.projectId)?.name).toBe(PROJECT);
       await expect.poll(() => taskWorktrees(projectDir)).toHaveLength(1);
-      await windowShot(page, picture("4-first-mate"));
+      await windowShot(page, picture("4-gm"));
     });
 
     const card = shownCard(page, DESTINATION_STORY_TITLE);
     const merge = card.getByRole("button", { name: MERGE_WORDS.land, exact: true });
-    await test.step("crewmate card: the crewmate's change comes back as a card that offers the merge", async () => {
+    await test.step("helper card: the helper's change comes back as a card that offers the merge", async () => {
       await expect(card).toBeVisible({ timeout: 60_000 });
       const frame = cardBody(page, DESTINATION_STORY_TITLE);
       await expect(frame.locator("body")).toContainText(why);
@@ -185,7 +185,7 @@ test("a fresh install signs in, adds a project, asks the first mate and merges i
       // A shown card grants nothing: the project's main has only its first commit.
       expect(git(projectDir, "rev-list", "--count", "main")).toBe("1");
       await stageAtRest(page);
-      await windowShot(page, picture("5-crewmate-card"));
+      await windowShot(page, picture("5-helper-card"));
     });
 
     await test.step("merge: the merge click puts the change on the project's main and closes the task", async () => {

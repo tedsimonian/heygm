@@ -30,7 +30,7 @@ import { scratchDir } from "./scratchDirs";
 
 /**
  * The computer port's one behavioral suite (src/core/computers/computers.ts;
- * INF-8661's approved plan, part 2): the same cases, with the same
+ * an approved plan, part 2): the same cases, with the same
  * assertions, run against each adapter, as `sessionContract.ts` runs one
  * suite against every session backend. A world gives the adapter over a
  * real account store holding two Claude accounts, each on a login that
@@ -341,7 +341,7 @@ export function computerContract(
       expect(typeof said?.asOf).toBe("number");
     });
 
-    // INF-8661's plan, part 4: the account cards read every computer's
+    // A plan, part 4: the account cards read every computer's
     // accounts by one rule, so each adapter states the same facts.
     it("names each account's standing now, after it said its rows", async () => {
       const { world: w, accounts } = await world();
@@ -436,7 +436,7 @@ export function computerContract(
       expect(w.vault.allowanceReader(accounts.claude)).toBeUndefined();
     });
 
-    it("INF-8793: extends a limited account on the computer that owns it without narrowing an unrestricted account", async () => {
+    it("extends a limited account on the computer that owns it without narrowing an unrestricted account", async () => {
       const { world: w, accounts } = await world();
       const signIns = w.computer.signIns;
       await signIns.fresh();
@@ -461,7 +461,7 @@ export function computerContract(
       expect(served.filter((row) => row.accountList)).toEqual([]);
     });
 
-    // INF-11370 (INF-11366's plan, part 1): what the account rules read of
+    // An earlier task (a plan, part 1): what the account rules read of
     // a computer is one shape on every computer, so each adapter says the
     // same facts the rules decide by.
     it("says a lost sign-in or a refusal alone holding it, and never a spent allowance, so a start waits only for a sign-in", async () => {
@@ -485,9 +485,9 @@ export function computerContract(
       });
     });
 
-    // The first mate's reading of a provider's refusal in a crewmate's report
+    // The GM's reading of a provider's refusal in a helper's report
     // holds the account where it lives (docs/inbox.md, "A refusal in a
-    // crewmate's report"): its models are withheld from new work as a
+    // helper's report"): its models are withheld from new work as a
     // refused sign-in's are, the sign-in stays on, and Resume ends it.
     it("holds an account as refused through set, withholding its models with the sign-in still on, until it resumes", async () => {
       const { world: w, accounts } = await world();
@@ -552,7 +552,7 @@ export function computerContract(
       expect(w.vault.get(accounts.second)?.label).not.toBe("Away");
     });
 
-    // INF-11366's plan, part 2: the four readers that read only the home's
+    // A plan, part 2: the four readers that read only the home's
     // accounts read every computer's from what its adapter says.
     it("says each account refused for its limit and its unread allowance, so the allowance line names them on that computer", async () => {
       const { world: w, accounts } = await world();
@@ -615,7 +615,7 @@ export function computerContract(
       expect(await cleared()).toBe(true);
     });
 
-    it("picks a crewmate's web search model there from the accounts whose Use on serves its project", async () => {
+    it("picks a helper's web search model there from the accounts whose Use on serves its project", async () => {
       const { world: w, accounts } = await world();
       const signIns = w.computer.signIns;
       await signIns.fresh();
@@ -761,7 +761,7 @@ export function computerContract(
       await cancelling.catch(() => {});
     });
 
-    // INF-11366's plan, part copy-shape: one typed shape of a task's working
+    // A plan, part copy-shape: one typed shape of a task's working
     // copy, built by one function on every computer and read through the
     // port's copies side.
     it("reads a working copy's shape: its folder, what it holds unmerged, and kept once its task closed", async () => {
@@ -822,7 +822,7 @@ export function computerContract(
       expect((await w.computer.copies.shape("t-discard")).folder).toBeNull();
     });
 
-    // INF-15297's approved plan, part folder-elsewhere: a folder on any
+    // An approved plan, part folder-elsewhere: a folder on any
     // computer, read and bundled there and copied at the home, never written.
     it("bundles a folder there with its branches, tags and changed files for a copy at the home, writing nothing into it, and finds it by name", async () => {
       const { world: w } = await world();
@@ -893,7 +893,7 @@ export function computerContract(
 async function commitAll(dir: string, message: string): Promise<void> {
   await git(dir, ["add", "-A"]);
   await git(dir, [
-    ...["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"],
+    ...["-c", "user.name=Helper", "-c", "user.email=studio@localhost"],
     ...["commit", "-q", "-m", message],
   ]);
 }

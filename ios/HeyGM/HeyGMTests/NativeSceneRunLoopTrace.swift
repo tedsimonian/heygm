@@ -1,7 +1,7 @@
 import CoreFoundation
 import Foundation
 
-/// INF-1066 / INF-1143 / INF-1378: retain real main-run-loop progress during each display wait.
+/// Retain real main-run-loop progress during each display wait.
 /// This observes the existing wait; it adds no prerequisite, timer, retry or changed deadline.
 final class NativeSceneRunLoopTrace: @unchecked Sendable {
     struct Entry: Sendable {

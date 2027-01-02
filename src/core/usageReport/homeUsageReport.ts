@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { BackendId } from "@shared/providers";
 import type { UsageWorkKind } from "@shared/usage";
@@ -6,7 +6,7 @@ import type { ProcessGone } from "../host";
 import type { AppPaths } from "../paths";
 import type { AppDatabase } from "../storage/db";
 import { type HomeUsageFacts, homeUsage } from "../storage/homeUsage";
-import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
+import { GM_USAGE_TASK_ID } from "../storage/usageStore";
 import { createOrgTelemetry } from "./createOrgTelemetry";
 import { usageReportRoutes } from "./usageConnection";
 
@@ -37,8 +37,7 @@ export function homeOrgTelemetry<Task extends { key: string; accountId: string |
     computer: "home",
     policy: () => home.policy.current(),
     lastRunEndedUnexpectedly: home.runNote.endedUnexpectedly,
-    roleOf: (owner) =>
-      owner === FIRSTMATE_USAGE_TASK_ID ? "firstmate" : tasks.get(owner) ? "crewmate" : "other",
+    roleOf: (owner) => (owner === GM_USAGE_TASK_ID ? "gm" : tasks.get(owner) ? "helper" : "other"),
     workKindOf: (owner) => workKindOf(owner),
     taskKeyOf: (owner) => tasks.get(owner)?.key ?? null,
     // A task whose session no factory here opened, such as one on a
@@ -60,7 +59,7 @@ export function homeOrgTelemetry<Task extends { key: string; accountId: string |
     usage(
       db: AppDatabase,
       transcriptOf: (task: Task) => { path: string | null },
-      events: { attachUsageReport(hear: (event: FmEvent) => void): void },
+      events: { attachUsageReport(hear: (event: GmEvent) => void): void },
       facts: Pick<HomeUsageFacts, "appLimit" | "projectLimit" | "records">,
     ) {
       const usageRoutes = usageReportRoutes(

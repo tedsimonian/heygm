@@ -19,7 +19,7 @@ import { ResourceSampler } from "./resourceSampler";
 import { under } from "./workingFolders";
 
 /**
- * INF-14672 (finding 2 of INF-13309, from SCR-911): a Linux container or
+ * An earlier task (finding 2 of an earlier task, from SCR-911): a Linux container or
  * virtual machine a task started counts as that task's memory, known by its
  * registered stop, its name or its task folder. A machine several tasks tie
  * stays shared, and one no task ties stays unclaimed.
@@ -44,22 +44,22 @@ n->0x1c0cf2c1d6f6a7e3
 `;
 
 /**
- * Fixture: SCR-910's reading of INF-1361's two Apple container machines, and
- * the stop INF-1361 registered when it started the container service.
+ * Fixture: SCR-910's reading of an earlier task's two Apple container machines, and
+ * the stop an earlier task registered when it started the container service.
  */
 const PROOF_VM = [`${CONTAINERS}/heygm-systemd-proof/rootfs.ext4`];
 const BUILDER_VM = [`${CONTAINERS}/buildkit/rootfs.ext4`];
-const INF_1361: TaskTies = {
+const FIRST_TIES: TaskTies = {
   taskId: "018aeb98",
-  key: "INF-1361",
+  key: "HGM-1361",
   prefixes: [`${HOME}/Library/Application Support/heygm/worktrees/018aeb98`],
   stops: [
     "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
   ],
 };
-const INF_3844: TaskTies = {
+const SECOND_TIES: TaskTies = {
   taskId: "4d1c2b7a",
-  key: "INF-3844",
+  key: "HGM-3844",
   prefixes: [`${HOME}/Library/Application Support/heygm/worktrees/4d1c2b7a`],
   stops: [],
 };
@@ -101,52 +101,57 @@ describe("a machine program's open files", () => {
 });
 
 describe("the task a machine counts as", () => {
-  it("counts INF-1361's proof container as its own, named by its registered stop", () => {
-    expect(tieMachine(PROOF_VM, [INF_1361, INF_3844])).toEqual({
+  it("counts HGM-1361's proof container as its own, named by its registered stop", () => {
+    expect(tieMachine(PROOF_VM, [FIRST_TIES, SECOND_TIES])).toEqual({
       status: "task",
       taskId: "018aeb98",
     });
   });
 
   it("leaves the container tool's builder, which no stop names, unclaimed", () => {
-    expect(tieMachine(BUILDER_VM, [INF_1361, INF_3844])).toEqual({ status: "none" });
+    expect(tieMachine(BUILDER_VM, [FIRST_TIES, SECOND_TIES])).toEqual({ status: "none" });
   });
 
   it("counts a machine whose name holds the task's key or code", () => {
-    expect(tieMachine([`${CONTAINERS}/inf-3844-proof/rootfs.ext4`], [INF_1361, INF_3844])).toEqual({
+    expect(
+      tieMachine([`${CONTAINERS}/hgm-3844-proof/rootfs.ext4`], [FIRST_TIES, SECOND_TIES]),
+    ).toEqual({
       status: "task",
       taskId: "4d1c2b7a",
     });
-    expect(tieMachine([`${HOME}/.lima/lab-4d1c2b7a/diffdisk`], [INF_1361, INF_3844])).toEqual({
+    expect(tieMachine([`${HOME}/.lima/lab-4d1c2b7a/diffdisk`], [FIRST_TIES, SECOND_TIES])).toEqual({
       status: "task",
       taskId: "4d1c2b7a",
     });
-    // INF-38440 is another task's key, not INF-3844's.
-    expect(tieMachine([`${CONTAINERS}/inf-38440-proof/rootfs.ext4`], [INF_3844])).toEqual({
+    // An earlier task is another task's key, not an earlier task's.
+    expect(tieMachine([`${CONTAINERS}/hgm-38440-proof/rootfs.ext4`], [SECOND_TIES])).toEqual({
       status: "none",
     });
   });
 
   it("counts a machine whose disk or shared folder lies in the task's folder", () => {
-    const shared = [`${HOME}/.tart/vms/runner/disk.img`, `${INF_3844.prefixes[0]}/fixtures/share`];
-    expect(tieMachine(shared, [INF_1361, INF_3844])).toEqual({
+    const shared = [
+      `${HOME}/.tart/vms/runner/disk.img`,
+      `${SECOND_TIES.prefixes[0]}/fixtures/share`,
+    ];
+    expect(tieMachine(shared, [FIRST_TIES, SECOND_TIES])).toEqual({
       status: "task",
       taskId: "4d1c2b7a",
     });
   });
 
   it("never counts a stop that names a longer machine's name as naming this one", () => {
-    const other: TaskTies = { ...INF_3844, stops: ["container stop heygm-systemd-proof-2"] };
+    const other: TaskTies = { ...SECOND_TIES, stops: ["container stop heygm-systemd-proof-2"] };
     expect(tieMachine(PROOF_VM, [other])).toEqual({ status: "none" });
   });
 
   it("keeps a machine two tasks tie shared, counted as no task's", () => {
-    const both: TaskTies = { ...INF_3844, stops: ["container stop heygm-systemd-proof"] };
-    expect(tieMachine(PROOF_VM, [INF_1361, both])).toEqual({
+    const both: TaskTies = { ...SECOND_TIES, stops: ["container stop heygm-systemd-proof"] };
+    expect(tieMachine(PROOF_VM, [FIRST_TIES, both])).toEqual({
       status: "shared",
       taskIds: ["018aeb98", "4d1c2b7a"],
     });
-    expect(machineOwners(new Map([[70624, PROOF_VM]]), [INF_1361, both])).toEqual(new Map());
+    expect(machineOwners(new Map([[70624, PROOF_VM]]), [FIRST_TIES, both])).toEqual(new Map());
   });
 });
 
@@ -168,7 +173,7 @@ describe("bounded check: a machine counts as at most one task's", () => {
         const work = `/work/${taskId}`;
         return {
           taskId,
-          key: `INF-${index + 1}`,
+          key: `HGM-${index + 1}`,
           prefixes: [work],
           stops: bits & 0b010 ? [`container stop ${machine}`] : ["container system stop"],
         };
@@ -182,7 +187,7 @@ describe("bounded check: a machine counts as at most one task's", () => {
       ];
       const caseName = ids
         .filter((_, index) => (mask >> (index * 3)) & 0b100)
-        .map((_, at, all) => `inf-${ids.indexOf(all[at] ?? "") + 1}`)
+        .map((_, at, all) => `hgm-${ids.indexOf(all[at] ?? "") + 1}`)
         .join("-and-");
       const named = caseName
         ? [...caseFiles.slice(1), `${CONTAINERS}/${caseName}/rootfs.ext4`]
@@ -203,7 +208,7 @@ describe("bounded check: a machine counts as at most one task's", () => {
 });
 
 /**
- * INF-15578's machine-ties part: a reading looks each open file's parent
+ * An earlier task's machine-ties part: a reading looks each open file's parent
  * folders up in one index of the open tasks' folders, instead of testing
  * every file against every task's folders, and must tie exactly what that
  * scan (`under`) tied, on Mac and Windows spellings alike.
@@ -246,14 +251,14 @@ describe("bounded check: the folder lookup ties what testing every folder tied",
 
 describe("a machine's files tie the tasks whose folders hold them", () => {
   const WORK = "/Users/me/Library/Application Support/heygm/worktrees";
-  const CREW = "/Users/me/Library/Application Support/heygm/crewmates";
+  const STUDIO = "/Users/me/Library/Application Support/heygm/helpers";
   const task = (taskId: string, ...prefixes: string[]): TaskTies => ({
     taskId,
     prefixes,
     stops: [],
   });
-  const one = task("task-1", `${WORK}/task-1`, `${CREW}/task-1/temp`);
-  const ten = task("task-10", `${WORK}/task-10`, `${CREW}/task-10/temp`);
+  const one = task("task-1", `${WORK}/task-1`, `${STUDIO}/task-1/temp`);
+  const ten = task("task-10", `${WORK}/task-10`, `${STUDIO}/task-10/temp`);
   const nested = task("nested", `${WORK}/task-1/.lab/nested`);
   const tasks = [one, ten, nested];
 
@@ -278,8 +283,8 @@ describe("a machine's files tie the tasks whose folders hold them", () => {
 
   it("ties a machine holding a task folder itself open, and none holding files outside every folder", () => {
     const machines = new Map([
-      [7, [`${CREW}/task-10/temp`]],
-      [8, ["/", `${WORK}/task-1x/disk.img`, `${WORK}`, `${CREW}/task-1`]],
+      [7, [`${STUDIO}/task-10/temp`]],
+      [8, ["/", `${WORK}/task-1x/disk.img`, `${WORK}`, `${STUDIO}/task-1`]],
     ]);
     expect(tiedMachines(machines, tasks, [], "/")).toEqual([
       { pid: 7, kind: "machine", taskIds: ["task-10"] },
@@ -316,7 +321,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
 
   async function sampling(stops: string[]) {
     vi.spyOn(platform, "hostPlatform").mockReturnValue("linux");
-    dir = mkdtempSync(join(tmpdir(), "inf-machine-ties-"));
+    dir = mkdtempSync(join(tmpdir(), "gm-machine-ties-"));
     const root = join(dir, "018aeb98");
     const command = taskStopsCommand(root, () => 1_794_457_000_000);
     for (const stop of stops) command.add({ label: "Apple container service", command: stop });
@@ -369,7 +374,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
         tasks: () => [
           {
             taskId: "018aeb98",
-            key: "INF-1361",
+            key: "HGM-1361",
             root,
             temp: join(root, "temp"),
             evidence: join(root, "evidence"),
@@ -394,7 +399,7 @@ describe("a memory reading counts a task's machine as that task's", () => {
     return observation.processes;
   }
 
-  it("counts the proof machine as INF-1361's and leaves the builder unclaimed", async () => {
+  it("counts the proof machine as HGM-1361's and leaves the builder unclaimed", async () => {
     const processes = await read([
       "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
     ]);
@@ -408,16 +413,16 @@ describe("a memory reading counts a task's machine as that task's", () => {
     expect(processes.other).toMatchObject({ processCount: 1, residentBytes: 2.2 * 1024 ** 3 });
   });
 
-  // INF-17278's approved plan, piece 1: the memory record names each of the
+  // An approved plan, piece 1: the memory record names each of the
   // largest programs' task, and a virtual Mac is often the largest. It is asked
-  // as memory runs out, so a recent reading's owners answer it (INF-17884's review).
-  it("gives the proof machine INF-1361's key and the builder none, listing no programs again after a reading", async () => {
+  // as memory runs out, so a recent reading's owners answer it (a review).
+  it("gives the proof machine HGM-1361's key and the builder none, listing no programs again after a reading", async () => {
     const { sampler, listings } = await sampling([
       "container stop heygm-systemd-proof; container rm heygm-systemd-proof; container system stop",
     ]);
-    expect(await sampler.programTasks()).toEqual(new Map([[70624, "INF-1361"]]));
+    expect(await sampler.programTasks()).toEqual(new Map([[70624, "HGM-1361"]]));
     const listed = listings();
-    expect(await sampler.programTasks()).toEqual(new Map([[70624, "INF-1361"]]));
+    expect(await sampler.programTasks()).toEqual(new Map([[70624, "HGM-1361"]]));
     expect(listings()).toBe(listed);
     sampler.dispose();
   });

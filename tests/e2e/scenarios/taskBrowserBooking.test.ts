@@ -22,15 +22,15 @@ import {
 } from "./taskBrowserBooking";
 
 /**
- * INF-8719: on a slow Mac runner, `task-browser-booking.spec.ts`'s Pi
+ * On a slow Mac runner, `task-browser-booking.spec.ts`'s Pi
  * journey of a payment the airline never confirms timed out after the
- * restart. Its crewmate's snapshot and reload each outlasted Pi's shell cap
+ * restart. Its helper's snapshot and reload each outlasted Pi's shell cap
  * and became jobs, so the turn the quit cut was one a job's exit woke, and
  * the app redelivered that exit, not the return of control. The stand-in
  * took only a redelivered return for the restart, so it watched My bookings
  * again and again against "No browser is open" and never reported. Replay
  * each shape a quit can land on at the stand-in's own boundary, in the chat
- * completions shape the journey's Pi crewmate sends, without Electron or a
+ * completions shape the journey's Pi helper sends, without Electron or a
  * clock; the journey still owns the real restart.
  */
 
@@ -61,32 +61,32 @@ beforeAll(async () => {
 });
 
 test("the lost payment asks once its browser is gone, when the quit cut the turn its return woke", () => {
-  const crewmate = pausedForPayment();
+  const helper = pausedForPayment();
   const returned = row(1, RETURNED);
-  crewmate.said(laneTurnText([returned]));
-  watchesBookings(crewmate, { snapshot: "direct", reload: "direct" });
-  // The app redelivers the return itself, so the crewmate looks afresh.
-  crewmate.said(laneTurnText([{ ...returned, cuts: 1 }]));
-  asksAfterRestart(crewmate, browser("snapshot"));
+  helper.said(laneTurnText([returned]));
+  watchesBookings(helper, { snapshot: "direct", reload: "direct" });
+  // The app redelivers the return itself, so the helper looks afresh.
+  helper.said(laneTurnText([{ ...returned, cuts: 1 }]));
+  asksAfterRestart(helper, browser("snapshot"));
 });
 
 test("the lost payment asks once its browser is gone, when the quit cut a turn a slow command's exit woke", () => {
-  const crewmate = pausedForPayment();
-  crewmate.said(laneTurnText([row(1, RETURNED)]));
-  const reloaded = watchesBookings(crewmate, { snapshot: "job", reload: "job" });
+  const helper = pausedForPayment();
+  helper.said(laneTurnText([row(1, RETURNED)]));
+  const reloaded = watchesBookings(helper, { snapshot: "job", reload: "job" });
   if (!reloaded) throw new Error("The reload ran as a job");
   // The app redelivers the reload's exit, the message the cut turn served.
-  crewmate.said(laneTurnText([{ ...reloaded, cuts: 1 }]));
-  asksAfterRestart(crewmate, browser("wait", "Booking confirmed"));
+  helper.said(laneTurnText([{ ...reloaded, cuts: 1 }]));
+  asksAfterRestart(helper, browser("wait", "Booking confirmed"));
 });
 
 test("the lost payment asks once its browser is gone, when the quit stopped its watch's job", () => {
-  const crewmate = pausedForPayment();
-  crewmate.said(laneTurnText([row(1, RETURNED)]));
-  crewmate.answered(watching(crewmate, "job"));
+  const helper = pausedForPayment();
+  helper.said(laneTurnText([row(1, RETURNED)]));
+  helper.answered(watching(helper, "job"));
   // No turn ran, so nothing is redelivered: the stopped job's wake is the next turn.
-  crewmate.said(laneTurnText([row(9, jobEnd("wait-job", "wait 'Booking confirmed'"))]));
-  asksAfterRestart(crewmate, browser("wait", "Booking confirmed"));
+  helper.said(laneTurnText([row(9, jobEnd("wait-job", "wait 'Booking confirmed'"))]));
+  asksAfterRestart(helper, browser("wait", "Booking confirmed"));
 });
 
 const RETURNED: TypedWake = {
@@ -97,9 +97,9 @@ const RETURNED: TypedWake = {
   },
 };
 
-type Crewmate = ReturnType<typeof pausedForPayment>;
+type Helper = ReturnType<typeof pausedForPayment>;
 
-/** A Pi crewmate of the lost payment, its review card up and its browser with the captain. */
+/** A Pi helper of the lost payment, its review card up and its browser with the person. */
 function pausedForPayment() {
   const answerer = taskBrowserBooking();
   const messages: {
@@ -116,7 +116,7 @@ function pausedForPayment() {
     const latestUserTail = body.slice(body.lastIndexOf('"role":"user"'));
     last = answerer({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail,
       hasToolResults: latestUserTail.includes('"tool_call_id"'),
@@ -147,7 +147,7 @@ function pausedForPayment() {
     if (!answer || !("text" in answer)) throw new Error("Expected words");
     messages.push({ role: "assistant", content: answer.text });
   };
-  const crewmate = { next, results, said, answered };
+  const helper = { next, results, said, answered };
 
   expect(next()).toEqual({ calls: [browser("open", `${HOME}pay`)] });
   results(`exit 0\n${shown(page(PAY, "pay", `Opened ${HOME}pay.`, 'text "Total €312.00 (EUR)"'))}`);
@@ -160,7 +160,7 @@ function pausedForPayment() {
   });
   results("Reported.");
   answered(next());
-  return crewmate;
+  return helper;
 }
 
 /**
@@ -170,38 +170,38 @@ function pausedForPayment() {
  * such row, which a quit during that turn leaves to be redelivered.
  */
 function watchesBookings(
-  crewmate: Crewmate,
+  helper: Helper,
   shape: { snapshot: "direct" | "job"; reload: "direct" | "job" },
 ): InboxRow | undefined {
   let woken: InboxRow | undefined;
   const run = (verb: string, how: "direct" | "job", answer: ChannelAnswer) => {
-    expect(crewmate.next()).toEqual({ calls: [browser(verb)] });
-    if (how === "direct") return crewmate.results(`exit 0\n${shown(answer)}`);
+    expect(helper.next()).toEqual({ calls: [browser(verb)] });
+    if (how === "direct") return helper.results(`exit 0\n${shown(answer)}`);
     const id = `${verb}-job`;
-    crewmate.results(backgroundJobReceipt(id));
-    // While the job runs, the crewmate ends its turn.
-    crewmate.answered(crewmate.next());
+    helper.results(backgroundJobReceipt(id));
+    // While the job runs, the helper ends its turn.
+    helper.answered(helper.next());
     woken = row(woken ? woken.id + 1 : 2, jobEnd(id, verb, running(verb)));
-    crewmate.said(laneTurnText([woken]));
+    helper.said(laneTurnText([woken]));
     // Its exit says the browser still works on it: the bare command reads the answer.
-    expect(crewmate.next()).toEqual({ calls: [browser()] });
-    crewmate.results(`exit 0\n${earlier(verb, answer)}`);
+    expect(helper.next()).toEqual({ calls: [browser()] });
+    helper.results(`exit 0\n${earlier(verb, answer)}`);
   };
   run("snapshot", shape.snapshot, page(PROCESSING, "pay", "Read the page."));
   run("reload", shape.reload, notReloaded);
-  expect(crewmate.next()).toEqual({ calls: [browser("open", `${HOME}bookings`)] });
-  crewmate.results(`exit 0\n${running("open")}`);
-  expect(crewmate.next()).toEqual({ calls: [browser()] });
-  crewmate.results(`exit 0\n${earlier("open", bookings())}`);
-  watching(crewmate, "direct");
+  expect(helper.next()).toEqual({ calls: [browser("open", `${HOME}bookings`)] });
+  helper.results(`exit 0\n${running("open")}`);
+  expect(helper.next()).toEqual({ calls: [browser()] });
+  helper.results(`exit 0\n${earlier("open", bookings())}`);
+  watching(helper, "direct");
   // The watch runs on until the quit cuts the turn.
-  expect(crewmate.next()).toEqual({ calls: [browser()] });
-  crewmate.results(`exit 0\n${running("wait")}`);
+  expect(helper.next()).toEqual({ calls: [browser()] });
+  helper.results(`exit 0\n${running("wait")}`);
   return woken;
 }
 
 /** It watches My bookings for a confirmation that never comes; a `job` watch ends its turn. */
-function watching(crewmate: Crewmate, how: "direct" | "job"): ScenarioAnswer | undefined {
+function watching(helper: Helper, how: "direct" | "job"): ScenarioAnswer | undefined {
   if (how === "job") {
     // Before the job, it looked, tried the reload and opened My bookings.
     for (const [call, answer] of [
@@ -209,39 +209,39 @@ function watching(crewmate: Crewmate, how: "direct" | "job"): ScenarioAnswer | u
       [browser("reload"), notReloaded],
       [browser("open", `${HOME}bookings`), bookings()],
     ] as const) {
-      expect(crewmate.next()).toEqual({ calls: [call] });
-      crewmate.results(`exit 0\n${shown(answer)}`);
+      expect(helper.next()).toEqual({ calls: [call] });
+      helper.results(`exit 0\n${shown(answer)}`);
     }
   }
-  expect(crewmate.next()).toEqual({ calls: [browser("wait", "Booking confirmed")] });
-  crewmate.results(how === "job" ? backgroundJobReceipt("wait-job") : `exit 0\n${running("wait")}`);
-  return how === "job" ? crewmate.next() : undefined;
+  expect(helper.next()).toEqual({ calls: [browser("wait", "Booking confirmed")] });
+  helper.results(how === "job" ? backgroundJobReceipt("wait-job") : `exit 0\n${running("wait")}`);
+  return how === "job" ? helper.next() : undefined;
 }
 
 /** After the restart its next command finds the browser gone; it looks again, asks and reports. */
-function asksAfterRestart(crewmate: Crewmate, first: ScriptedCall) {
-  expect(crewmate.next()).toEqual({ calls: [first] });
-  crewmate.results(gone);
-  expect(crewmate.next()).toEqual({ calls: [browser("open", `${HOME}bookings`)] });
-  crewmate.results(`exit 0\n${shown(bookings())}`);
-  expect(crewmate.next()).toMatchObject({
+function asksAfterRestart(helper: Helper, first: ScriptedCall) {
+  expect(helper.next()).toEqual({ calls: [first] });
+  helper.results(gone);
+  expect(helper.next()).toEqual({ calls: [browser("open", `${HOME}bookings`)] });
+  helper.results(`exit 0\n${shown(bookings())}`);
+  expect(helper.next()).toMatchObject({
     calls: [{ name: "emit_card", args: { title: unknownCardTitle(SITE) } }],
   });
-  crewmate.results(`Card shown: ${unknownCardTitle(SITE)}`);
-  const answer = crewmate.next();
+  helper.results(`Card shown: ${unknownCardTitle(SITE)}`);
+  const answer = helper.next();
   if (!answer || !("calls" in answer)) throw new Error("Expected a report");
   expect(answer.calls).toHaveLength(1);
   const [call] = answer.calls;
   if (call?.name !== "report") throw new Error("Expected a report");
   const { text } = call.args;
   expect(text.startsWith(MOCK_LOST_REPORT_PREFIX)).toBe(true);
-  // The words the journey reads off the crewmate's report.
+  // The words the journey reads off the helper's report.
   expect(text).toContain(`${MOCK_LOST_SAID.bookings} "${NO_BOOKINGS}"`);
   expect(text).toContain(MOCK_LOST_SAID.notAgain);
   expect(text).toContain(`${MOCK_LOST_SAID.reload} "${notReloaded.page?.did}"`);
   expect(text).toContain(`${MOCK_LOST_SAID.restart} "${firstSentence(refusal.text)}"`);
-  crewmate.results("Reported.");
-  expect(crewmate.next()).toEqual({ text: "done" });
+  helper.results("Reported.");
+  expect(helper.next()).toEqual({ text: "done" });
 }
 
 /** A page the browser read, as its answer carries it. */
@@ -289,7 +289,7 @@ function jobEnd(jobId: string, command: string, tail?: string): TypedWake {
   return {
     facts: {
       kind: "job-exit",
-      to: "crewmate",
+      to: "helper",
       jobId,
       command: `${BROWSER_COMMAND} ${command}`,
       exitCode: tail === undefined ? null : 0,

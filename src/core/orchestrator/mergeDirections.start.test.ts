@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, toolsOf } from "../../../tests/helpers/gmHarness";
 import { DecisionStore } from "../storage/decisionStore";
 
 fakeClockEachTest();
@@ -44,11 +44,11 @@ it("rejects a direction on update and spawn before either one changes the task b
   const from = { direction: "d:d-meter" };
   expect(await run("update_task", { ...update, ...from })).toContain("merge offer");
   expect(meter()).toEqual(before);
-  expect(await run("spawn_crewmate", { ...spawn, ...from })).toContain("merge offer");
+  expect(await run("spawn_helper", { ...spawn, ...from })).toContain("merge offer");
   expect(h.tasks.list().map((t) => t.title)).not.toContain(spawn.title);
   await run("update_task", update);
   expect(meter()).toEqual({ value: false, source: "task" });
-  await run("spawn_crewmate", spawn);
+  await run("spawn_helper", spawn);
   expect(h.tasks.policiesOf(h.tasks.list().find((t) => t.title === spawn.title))?.autonomy).toEqual(
     { value: false, source: "task" },
   );

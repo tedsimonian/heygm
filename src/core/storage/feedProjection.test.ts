@@ -5,10 +5,10 @@ import { TaskService } from "../tasks/taskService";
 import type { AppDatabase } from "./db";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-2971's first finding, which the captain chose to start: the feed read
+// An earlier task's first finding, which the person chose to start: the feed read
 // grouped every feed-worthy event in the record on each read, about a third
 // of the main thread's stalls on a record of 42,738 feed lines. The feed
-// keeps its grouped view (a program and its parts share one row, INF-1137)
+// keeps its grouped view (a program and its parts share one row)
 // and reads only what was written since. The reference below is the
 // grouping the feed read made before, run over the whole record.
 const WHOLE_HISTORY = `
@@ -84,14 +84,14 @@ it("answers what grouping the whole history answers as the record changes", () =
   const earlier = events.insert({
     taskId: "sign-in",
     at: Date.parse("2026-11-06T15:00:00Z"),
-    actor: "crewmate",
+    actor: "helper",
     kind: "report",
     text: "An earlier report.",
     feed: true,
   });
   expect(fed()).toEqual(whole());
   // A task moved under the program joins the program's row.
-  tasks.setParent("search", "release", "firstmate");
+  tasks.setParent("search", "release", "gm");
   expect(fed()).toEqual(whole());
   // Lines removed, as compaction removes them.
   const shown = fed();

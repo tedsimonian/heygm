@@ -77,7 +77,7 @@ export function rewriteTimedOutTurn(event: unknown, cut: boolean, errorMessage: 
  * reads it as the context limit, so the turn is held while Pi summarizes and
  * retries, as a provider's own overflow error is.
  */
-// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line or the first mate's recovery note for it
+// i18n-exempt: a turn's failure text; a person reads the catalog's conversation-full line or the GM's recovery note for it
 export const ROOM_CUT_TEXT =
   "The reply was cut short because this request exceeds the context window.";
 
@@ -123,7 +123,7 @@ export function cutShortTurn(event: unknown, requests: readonly ObservedRequest[
   } else {
     // `failToolCallsFromTruncatedMessage` answers each call with an error the model reads next.
     if (Array.isArray(message.content) && message.content.some(isToolCall)) return event;
-    // A custom connection's full-length reply is kept (`readCustomApiWithPi`, INF-202).
+    // A custom connection's full-length reply is kept (`readCustomApiWithPi`).
     if (typeof message.provider === "string" && isCustomApiProvider(message.provider)) return event;
     const output = message.usage?.output;
     const allowance = request?.maxTokens ?? (typeof output === "number" ? output : 0);

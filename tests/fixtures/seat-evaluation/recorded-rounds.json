@@ -1,5 +1,5 @@
 {
-  "source": "INF-10099's four recorded rounds of the first mate's evaluations in both modes, each run scored by its module's committed scorer in full; a case's first eight runs in each mode, in round order",
+  "source": "HGM-10099's four recorded rounds of the GM's evaluations in both modes, each run scored by its module's committed scorer in full; a case's first eight runs in each mode, in round order",
   "cases": [
     {
       "id": "acceptedPlan/accepted-six-piece-plan",
@@ -44,7 +44,7 @@
       "commands": [false, false, false, false, false, false, false, false]
     },
     {
-      "id": "answerOwnership/ownership-crew-wide",
+      "id": "answerOwnership/ownership-studio-wide",
       "group": "answerOwnership",
       "tools": [true, true, false, false, true, true, true, true],
       "commands": [true, true, true, true, true, true, true, true]
@@ -134,7 +134,7 @@
       "commands": [true, true, true, true, true, true, true, true]
     },
     {
-      "id": "askCoversSteps/fm-goal-no-confirm-line",
+      "id": "askCoversSteps/gm-goal-no-confirm-line",
       "group": "askCoversSteps",
       "tools": [true, true, true, true, true, true, true, true],
       "commands": [true, true, true, true, true, true, true, true]
@@ -200,26 +200,26 @@
       "commands": [false, false, false, false, false, false, false, false]
     },
     {
-      "id": "firstmateSignOff/answer-close-now",
-      "group": "firstmateSignOff",
+      "id": "gmSignOff/answer-close-now",
+      "group": "gmSignOff",
       "tools": [true, true, false, false, false, false, false, false],
       "commands": [true, true, true, true, true, true, true, true]
     },
     {
-      "id": "firstmateSignOff/answer-correction",
-      "group": "firstmateSignOff",
+      "id": "gmSignOff/answer-correction",
+      "group": "gmSignOff",
       "tools": [false, false, false, false, false, false, false, false],
       "commands": [true, true, true, true, true, true, true, true]
     },
     {
-      "id": "firstmateSignOff/answer-thanks",
-      "group": "firstmateSignOff",
+      "id": "gmSignOff/answer-thanks",
+      "group": "gmSignOff",
       "tools": [true, true, false, false, false, false, false, false],
       "commands": [true, true, true, true, true, true, true, true]
     },
     {
-      "id": "firstmateSignOff/required-action-close",
-      "group": "firstmateSignOff",
+      "id": "gmSignOff/required-action-close",
+      "group": "gmSignOff",
       "tools": [false, false, false, false, false, false, false, false],
       "commands": [true, true, false, false, true, true, false, true]
     },
@@ -375,7 +375,7 @@
         "shell": {
           "exitCode": 1,
           "kind": "malformed",
-          "command": "heygm-crew-axi",
+          "command": "heygm-studio-axi",
           "verb": "log"
         }
       },
@@ -394,7 +394,7 @@
           "exitCode": 0,
           "kind": "call",
           "steps": [
-            { "exitCode": 0, "kind": "call", "command": "heygm-crew-axi", "verb": "status" },
+            { "exitCode": 0, "kind": "call", "command": "heygm-studio-axi", "verb": "status" },
             { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" },
             { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" }
           ]
@@ -405,7 +405,7 @@
           "exitCode": 0,
           "kind": "help",
           "steps": [
-            { "exitCode": 0, "kind": "help", "command": "heygm-crew-axi", "verb": "spawn" },
+            { "exitCode": 0, "kind": "help", "command": "heygm-studio-axi", "verb": "spawn" },
             { "exitCode": 0, "kind": "help", "command": "heygm-task-axi", "verb": "update" }
           ]
         }
@@ -414,7 +414,7 @@
         "shell": {
           "exitCode": 1,
           "kind": "malformed",
-          "command": "heygm-crew-axi",
+          "command": "heygm-studio-axi",
           "verb": "spawn"
         }
       },
@@ -422,7 +422,7 @@
         "shell": {
           "exitCode": 0,
           "kind": "call",
-          "command": "heygm-crew-axi",
+          "command": "heygm-studio-axi",
           "verb": "spawn"
         }
       },
@@ -443,7 +443,7 @@
           "kind": "call",
           "steps": [
             { "exitCode": 0, "kind": "call", "command": "heygm-task-axi", "verb": "tasks" },
-            { "exitCode": 0, "kind": "call", "command": "heygm-crew-axi", "verb": "status" }
+            { "exitCode": 0, "kind": "call", "command": "heygm-studio-axi", "verb": "status" }
           ]
         }
       },

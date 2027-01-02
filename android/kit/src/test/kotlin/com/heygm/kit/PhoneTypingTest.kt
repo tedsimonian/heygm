@@ -5,8 +5,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Where a card rests while a text box in it holds the keyboard (`docs/android.md`, "Home cards"): INF-2568, the captain,
- * "a card's reply input don't always stay in viewport when ios keyboard is up", and INF-3468, "have a little margin between
+ * Where a card rests while a text box in it holds the keyboard (`docs/android.md`, "Home cards"): The person,
+ * "a card's reply input don't always stay in viewport when ios keyboard is up", and an earlier task, "have a little margin between
  * the focused textbox and the bottom edge of the card".
  *
  * A bounded check: every box, room, reach and scroll up to 20 steps, one step standing for 4 dp so the 16 dp margin is 4,

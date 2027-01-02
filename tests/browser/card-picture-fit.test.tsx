@@ -8,7 +8,7 @@ import { bodyDrawn, inCardBody } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * Pictures in cards, phases 1 and 2 of the locked plan: a crewmate names a
+ * Pictures in cards, phases 1 and 2 of the locked plan: a helper names a
  * file it wrote in its body, and the core verifies it, keeps its own copy
  * and names that copy with the size it read. However wide a picture is, the
  * person sees all of it inside the card. How it is fitted (sizes, thumbnails,
@@ -23,13 +23,13 @@ test("a very wide picture shows whole inside its card at the smallest window", a
   const bridge = fakeBridge(await seededHome({ title: TITLE, picture: WIDE }));
   // The window holds the focus from launch (docs/keyboard.md, "Where focus
   // lands"), so the card it draws is reported as seen.
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   const frame = await bodyDrawn(TITLE);
 
-  // The very file the crewmate wrote, decoded in full; and nothing of it is
+  // The very file the helper wrote, decoded in full; and nothing of it is
   // cut off: it lies inside the card's body, which has no sideways scroll to
   // hide a part behind.
   const read = await inCardBody(

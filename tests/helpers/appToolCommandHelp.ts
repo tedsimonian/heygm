@@ -11,14 +11,14 @@ import {
 } from "../../src/core/axi/appToolRegistry";
 import { appCommandLines } from "../../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../../src/core/axi/cli";
-import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
+import { HELPER_TOOLS } from "../../src/core/pi/helperTaskTools";
 
 /**
  * Shared helpers for measuring and inspecting the bridged app-tool commands
  * (`heygm-task-axi`, `heygm-card-axi`, `heygm-change-axi`,
  * `heygm-forge-axi`, `heygm-knowledge-axi`, `heygm-panel-axi`
  * and an unsafe data reader's `heygm-app-axi`) in budget tests, served-sentences checks, and
- * per-command help-rule tests (INF-9584 part 4, `replay-and-checks`).
+ * per-command help-rule tests (`replay-and-checks`).
  */
 
 export type ServedCommandHelp = {
@@ -42,7 +42,7 @@ export type RenderedCommandHelp = {
   tokens: number;
 };
 
-export const BRIDGED_CREWMATE_SPECS: readonly BridgeToolSpec[] = CREWMATE_TOOLS.filter((tool) =>
+export const BRIDGED_HELPER_SPECS: readonly BridgeToolSpec[] = HELPER_TOOLS.filter((tool) =>
   isBridgedAppTool(tool.name),
 ).map((tool) => ({
   name: tool.name,
@@ -50,33 +50,31 @@ export const BRIDGED_CREWMATE_SPECS: readonly BridgeToolSpec[] = CREWMATE_TOOLS.
   parameters: tool.parameters as unknown as JsonSchema,
 }));
 
-export const NON_BRIDGED_CREWMATE_TOOLS = CREWMATE_TOOLS.filter(
-  (tool) => !isBridgedAppTool(tool.name),
-);
+export const NON_BRIDGED_HELPER_TOOLS = HELPER_TOOLS.filter((tool) => !isBridgedAppTool(tool.name));
 
 const NEVER_CONNECT = async (): Promise<AppToolConnection> => {
   throw new Error("help measurement must not connect to a task channel");
 };
 
 /**
- * The commands a crewmate's prompt can name: `heygm-app-axi` holds an unsafe data reader's
- * own tools, which no other crewmate is bound (docs/agents-reach.md, "An unsafe data reader").
+ * The commands a helper's prompt can name: `heygm-app-axi` holds an unsafe data reader's
+ * own tools, which no other helper is bound (docs/agents-reach.md, "An unsafe data reader").
  */
-export const CREWMATE_COMMANDS = APP_TOOL_COMMANDS.filter((def) => def.command !== APP_AXI_COMMAND);
+export const HELPER_COMMANDS = APP_TOOL_COMMANDS.filter((def) => def.command !== APP_AXI_COMMAND);
 
-/** The prompt's line for each bridged command, for a crewmate holding every bridged tool. */
+/** The prompt's line for each bridged command, for a helper holding every bridged tool. */
 export function appToolCommandLines(): string[] {
   const readers = new Set<string>(
     APP_TOOL_COMMANDS.filter((def) => def.command === APP_AXI_COMMAND).flatMap((def) =>
       def.verbs.map((verb) => verb.tool),
     ),
   );
-  return appCommandLines(CREWMATE_TOOLS.filter((tool) => !readers.has(tool.name)));
+  return appCommandLines(HELPER_TOOLS.filter((tool) => !readers.has(tool.name)));
 }
 
 /** Structured command help across every bridged command, for `scripts/served-sentences.ts`. */
 export function servedCommandHelp(): ServedCommandHelp[] {
-  const byName = new Map(BRIDGED_CREWMATE_SPECS.map((spec) => [spec.name, spec]));
+  const byName = new Map(BRIDGED_HELPER_SPECS.map((spec) => [spec.name, spec]));
   return APP_TOOL_COMMANDS.map((def) => {
     const cmdSpecs = def.verbs
       .map(({ tool }) => byName.get(tool))
@@ -115,7 +113,7 @@ export function servedCommandHelp(): ServedCommandHelp[] {
 export async function renderCommandHelp(commandName: string): Promise<RenderedCommandHelp> {
   const def = APP_TOOL_COMMANDS.find((entry) => entry.command === commandName);
   if (!def) throw new Error(`Unknown bridged command: ${commandName}`);
-  const byName = new Map(BRIDGED_CREWMATE_SPECS.map((spec) => [spec.name, spec]));
+  const byName = new Map(BRIDGED_HELPER_SPECS.map((spec) => [spec.name, spec]));
   const cmdSpecs = def.verbs
     .map(({ tool }) => byName.get(tool))
     .filter((spec): spec is BridgeToolSpec => spec !== undefined);

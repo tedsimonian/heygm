@@ -22,13 +22,13 @@ import {
 import type { SettleServiceHost } from "./settleHost";
 import { SettleLocks } from "./settleLocks";
 
-// Intent: the captain's words on INF-11419's card, "we should not take PRs out of a batch
-// unnecessarily like that", and the plan they approved (keep-batch-place): words to a crewmate
+// Intent: the person's words on an earlier task's card, "we should not take PRs out of a batch
+// unnecessarily like that", and the plan they approved (keep-batch-place): words to a helper
 // whose change is in line or in its batch leave it there; the batch's last look waits for the
-// crewmate's declaration; a none declaration lets it merge; changed-work takes the change out at
+// helper's declaration; a none declaration lets it merge; changed-work takes the change out at
 // once; and with no answer 30 minutes after the checks passed that change leaves the batch
-// (the captain's pick, "Wait up to 30 minutes for the answer, then leave that change out").
-describe("the captain's words to a crewmate whose change is in its batch, wired to the task record", () => {
+// (the person's pick, "Wait up to 30 minutes for the answer, then leave that change out").
+describe("the person's words to a helper whose change is in its batch, wired to the task record", () => {
   /** The app's kept approval, whose removals reach the batch through the merge's own removal. */
   function kept(at: ReturnType<typeof home>) {
     const merges = new ChangeMerge(
@@ -51,7 +51,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     );
   }
 
-  /** PARSER and EXPORT in one batch, then the captain's words reach PARSER's crewmate. */
+  /** PARSER and EXPORT in one batch, then the person's words reach PARSER's helper. */
   async function wordsInBatch() {
     const at = home();
     at.approve(PARSER);
@@ -65,7 +65,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     return { at, approvals, mark: mark as number };
   }
 
-  /** The crewmate's check_change captainGuidance, as the tool records it and acts on it. */
+  /** The helper's check_change personGuidance, as the tool records it and acts on it. */
   async function declare(
     at: ReturnType<typeof home>,
     approvals: KeptApproval,
@@ -86,7 +86,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
   const merges = (at: ReturnType<typeof home>) =>
     at.forge.calls.filter((call) => call.startsWith("putIn"));
 
-  it("keeps every member and the batch's version when the captain's words reach a member's crewmate", async () => {
+  it("keeps every member and the batch's version when the person's words reach a member's helper", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -104,7 +104,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(at.tasks.get(PARSER.id)?.delivery?.mergeAuthorization?.queueRemovals).toBeUndefined();
   });
 
-  it("keeps a change waiting in line in its place when the captain's words reach its crewmate", async () => {
+  it("keeps a change waiting in line in its place when the person's words reach its helper", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
@@ -116,7 +116,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(at.record().line.map((change) => change.taskId)).toEqual([EXPORT.id]);
   });
 
-  it("takes a change whose crewmate has not yet answered the captain's words into the batch that forms", async () => {
+  it("takes a change whose helper has not yet answered the person's words into the batch that forms", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -127,7 +127,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(at.members()).toEqual([PARSER.id, EXPORT.id]);
   });
 
-  it("sends no merge while a member's words wait, names that task, and merges once its crewmate declares none", async () => {
+  it("sends no merge while a member's words wait, names that task, and merges once its helper declares none", async () => {
     const { at, approvals, mark } = await wordsInBatch();
     at.forge.report([{ name: "unit-tests", state: "success" }], "clean");
     await at.pass();
@@ -150,7 +150,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([PARSER.id, EXPORT.id]);
   });
 
-  it("stops naming the task it waited for once its crewmate answers, while the host's merge queue holds the batch", async () => {
+  it("stops naming the task it waited for once its helper answers, while the host's merge queue holds the batch", async () => {
     const { at, approvals, mark } = await wordsInBatch();
     at.forge.report([{ name: "unit-tests", state: "success" }], "clean");
     await at.pass();
@@ -169,7 +169,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     );
   });
 
-  it("takes the change out of its batch at once when its crewmate declares that the words changed the work", async () => {
+  it("takes the change out of its batch at once when its helper declares that the words changed the work", async () => {
     const { at, approvals, mark } = await wordsInBatch();
     await declare(at, approvals, mark, "changed-work");
     // Before any pass: the declaration itself took it out.
@@ -180,13 +180,13 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([EXPORT.id]);
   });
 
-  it("leaves out a member whose crewmate has not answered 30 minutes after the checks passed, and the rest merge", async () => {
+  it("leaves out a member whose helper has not answered 30 minutes after the checks passed, and the rest merge", async () => {
     const { at } = await wordsInBatch();
     at.forge.report([{ name: "unit-tests", state: "success" }], "clean");
     await at.pass();
     const since = at.record().open?.waits?.[0]?.since as number;
     const version = at.record().open?.head as string;
-    // The captain's pick on the plan: wait up to 30 minutes, then leave that change out. Each
+    // The person's pick on the plan: wait up to 30 minutes, then leave that change out. Each
     // clock read moves the test clock by 1 ms, so a minute on each side of the mark keeps every
     // pass's reads inside it.
     at.advance(29 * 60_000);
@@ -202,7 +202,7 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
     expect(merge).not.toContain(version);
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([EXPORT.id]);
     expect(at.record().line).toEqual([]);
-    // Its approval still stands, so its kept merge puts it back in line once its crewmate answers.
+    // Its approval still stands, so its kept merge puts it back in line once its helper answers.
     expect(at.tasks.get(PARSER.id)?.delivery?.mergeAuthorization?.status).toBe("standing");
   });
 
@@ -217,14 +217,14 @@ describe("the captain's words to a crewmate whose change is in its batch, wired 
   });
 });
 
-// Rule (the same plan, part 6): no batch sends its merge while any member's crewmate has not
-// declared the captain's words to it; and (part 2) a change whose words wait when its batch forms
+// Rule (the same plan, part 6): no batch sends its merge while any member's helper has not
+// declared the person's words to it; and (part 2) a change whose words wait when its batch forms
 // still joins it. Bounded check: every assignment, for three members, of no words, words before
-// the batch forms, words after it formed, words set aside before they reached the crewmate, words
+// the batch forms, words after it formed, words set aside before they reached the helper, words
 // declared none, words declared none and then newer words, or words declared changed-work, each
 // with the checks passing before or 30 minutes before the declarations, run on the real Batches
 // and kept approval; each merge the host is sent is read against the task record at that moment.
-describe("no batch merges a member whose crewmate has not declared the captain's words", () => {
+describe("no batch merges a member whose helper has not declared the person's words", () => {
   const STATES = [
     "plain",
     "before",
@@ -328,9 +328,9 @@ describe("no batch merges a member whose crewmate has not declared the captain's
         }
         await green();
         await green();
-        // Once every crewmate answered and one change still stands, the batch merges: the check's
+        // Once every helper answered and one change still stands, the batch merges: the check's
         // reading at the merge ran, and waiting never stalls a batch with nothing left to wait for.
-        // Late, every member with words left at 30 minutes, before its answer (its crewmate's kept
+        // Late, every member with words left at 30 minutes, before its answer (its helper's kept
         // merge puts it back in line, outside this check), so a change with no words merges alone.
         const answered = late
           ? states.includes("plain")

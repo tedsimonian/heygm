@@ -19,9 +19,9 @@ import kotlin.math.sin
 
 /**
  * Replay the desktop traces from generate-phone-scene.ts. The supernova fidget plays on the phone as on the Mac (the
- * captain's ask: one more fidget for the first mate, somewhat like a supernova explosion, approved reaching through the
- * crew): its curves, eyes, vertices and crew kick replay the desktop's own readings, and played through the crew scene it
- * kicks and lights only the home crew, each ending on its seat (PhoneSupernovaTests).
+ * person's ask: one more fidget for the GM, somewhat like a supernova explosion, approved reaching through the
+ * studio): its curves, eyes, vertices and studio kick replay the desktop's own readings, and played through the studio scene it
+ * kicks and lights only the home studio, each ending on its seat (PhoneSupernovaTests).
  */
 class PhoneSupernovaTest {
     init { SceneFixtures.install() }
@@ -70,7 +70,7 @@ class PhoneSupernovaTest {
 
     /**
      * Plays one supernova to `endAt` seconds, or the whole of it, and then a second more, beside a scene with none.
-     * Returns how far the home crew were kicked and how far each lit up, and checks other computers' crew stay put.
+     * Returns how far the home studio were kicked and how far each lit up, and checks other computers' studio stay put.
      */
     private fun play(roster: PhoneSceneRoster, endAt: Double? = null): Played {
         val bursting = PhoneSceneMotion(); val still = PhoneSceneMotion()
@@ -102,7 +102,7 @@ class PhoneSupernovaTest {
     private fun assertSeated(frame: PhoneSceneMotion.Frame, roster: PhoneSceneRoster, label: String) {
         val home = roster.computers.first { it.id == "home" }
         for (glyph in frame.glyphs.filter { it.taskId.startsWith("home") }) {
-            val seat = home.book.crew.getValue(glyph.taskId); val orbit = glyph.orbit!!
+            val seat = home.book.studio.getValue(glyph.taskId); val orbit = glyph.orbit!!
             assertEquals("$label ${glyph.taskId}'s orbit", seat.plane, SeatBook.swiftRound(orbit.plane).toInt())
             val drawn = PhoneSceneRoster.projected(orbit)
             assertEquals("$label ${glyph.taskId}", glyph.center.x + drawn.point.x, glyph.point.x, 0.5)
@@ -112,22 +112,22 @@ class PhoneSupernovaTest {
     }
 
     @Test
-    fun theBlastKicksOnlyTheHomeCrewAndEachEndsOnItsSeat() {
-        val roster = SceneBoards.crew(home = 8, remote = 3)
+    fun theBlastKicksOnlyTheHomeStudioAndEachEndsOnItsSeat() {
+        val roster = SceneBoards.studio(home = 8, remote = 3)
         val played = play(roster)
-        assertTrue("the front kicks the home crew outward", played.moved > 10)
-        assertTrue("the flash lights the home crew", played.lit > 0.5)
+        assertTrue("the front kicks the home studio outward", played.moved > 10)
+        assertTrue("the flash lights the home studio", played.lit > 0.5)
         assertNull("the supernova has ended", played.motion.supernova)
         assertSeated(played.last, roster, "played whole")
     }
 
     @Test
-    fun aSupernovaCutShortLetsTheCrewGoHome() {
-        val roster = SceneBoards.crew(home = 8, remote = 3)
+    fun aSupernovaCutShortLetsTheStudioGoHome() {
+        val roster = SceneBoards.studio(home = 8, remote = 3)
         val seconds = CharacterCatalog.shared.fidgets["supernova"]!! / 1000
-        // Cut while the front is still passing the crew.
+        // Cut while the front is still passing the studio.
         val played = play(roster, endAt = seconds * 0.3)
-        assertTrue("the front reached the crew before the cut", played.moved > 5)
+        assertTrue("the front reached the studio before the cut", played.moved > 5)
         assertNull("the release has ended", played.motion.supernova)
         assertSeated(played.last, roster, "cut short")
     }

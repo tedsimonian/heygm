@@ -1,10 +1,10 @@
 import { closeSync, openSync, readFileSync, statSync, unlinkSync, writeSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { z } from "zod";
-import { holderAlive, predatesBoot, processAlive } from "../helper/lock";
+import { holderAlive, predatesBoot, processAlive } from "../workMode/lock";
 
 /**
- * The lock a one-time move of a data folder holds (a later step writes it).
+ * The lock a change of a whole data folder holds, such as a reset.
  * It sits beside the data folder, never inside it: the move renames that
  * folder, and Electron's single-instance lock lives inside userData, so that
  * lock cannot guard the move. A lock whose process is gone is stale and does

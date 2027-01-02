@@ -3,20 +3,20 @@ import { classifyInboxBatch, classifyWake, stampOrigin } from "./origin";
 
 describe("stampOrigin", () => {
   it("keeps the closed set and defaults unknown to agent", () => {
-    expect(stampOrigin("captain-turn")).toBe("captain-turn");
+    expect(stampOrigin("person-turn")).toBe("person-turn");
     expect(stampOrigin("agent")).toBe("agent");
-    expect(stampOrigin("crewmate-report:ab12")).toBe("crewmate-report:ab12");
+    expect(stampOrigin("helper-report:ab12")).toBe("helper-report:ab12");
     expect(stampOrigin("owner")).toBe("agent");
-    expect(stampOrigin("captain")).toBe("agent");
+    expect(stampOrigin("person")).toBe("agent");
   });
 });
 
 describe("classifyWake", () => {
-  it("stamps a captain row as a captain turn", () => {
-    expect(classifyWake({ origin: "captain", ref: "captain-turn" })).toEqual({
-      origin: "captain-turn",
+  it("stamps a person row as a person turn", () => {
+    expect(classifyWake({ origin: "person", ref: "person-turn" })).toEqual({
+      origin: "person-turn",
       canCreate: true,
-      kind: "captain",
+      kind: "person",
     });
   });
 
@@ -33,17 +33,17 @@ describe("classifyWake", () => {
     });
   });
 
-  it("stamps a crewmate report with the task its row names", () => {
-    expect(classifyWake({ origin: "crewmate-report", ref: "ab12" })).toEqual({
-      origin: "crewmate-report:ab12",
+  it("stamps a helper report with the task its row names", () => {
+    expect(classifyWake({ origin: "helper-report", ref: "ab12" })).toEqual({
+      origin: "helper-report:ab12",
       canCreate: true,
-      kind: "crewmate-report",
+      kind: "helper-report",
     });
   });
 
-  it("never trusts a crewmate report whose ref is not a task id", () => {
+  it("never trusts a helper report whose ref is not a task id", () => {
     for (const ref of [null, "", "Not A Task"]) {
-      expect(classifyWake({ origin: "crewmate-report", ref })).toEqual({
+      expect(classifyWake({ origin: "helper-report", ref })).toEqual({
         origin: "agent",
         canCreate: true,
         kind: "agent",
@@ -65,7 +65,7 @@ describe("classifyWake", () => {
 describe("classifyInboxBatch", () => {
   it("keeps the least trusted origin and ANDs the create gate", () => {
     const mixed = classifyInboxBatch([
-      { origin: "crewmate-report", ref: "ab12" },
+      { origin: "helper-report", ref: "ab12" },
       { origin: "scheduled", ref: null },
     ]);
     expect(mixed.origin).toBe("agent");
@@ -73,13 +73,13 @@ describe("classifyInboxBatch", () => {
     expect(mixed.kind).toBe("scheduled");
   });
 
-  it("does not let a parked captain turn lift a crewmate report's trust", () => {
+  it("does not let a parked person turn lift a helper report's trust", () => {
     expect(
       classifyInboxBatch([
-        { origin: "captain", ref: "captain-turn" },
-        { origin: "crewmate-report", ref: "ab12" },
+        { origin: "person", ref: "person-turn" },
+        { origin: "helper-report", ref: "ab12" },
       ]),
-    ).toEqual({ origin: "crewmate-report:ab12", canCreate: true, kind: "crewmate-report" });
+    ).toEqual({ origin: "helper-report:ab12", canCreate: true, kind: "helper-report" });
   });
 
   it("fail-closes an empty batch", () => {

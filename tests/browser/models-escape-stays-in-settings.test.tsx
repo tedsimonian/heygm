@@ -47,8 +47,8 @@ test("Escape cancels a drag and closes pointer-opened levels, and Settings stays
   const writes: unknown[][] = [];
   const routing: RoutingSettings = { dynamicRouting: true, pins: [] };
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:models:slots", () => slots);
-  bridge.answer("inf:models:slots:set", (key, slot, on) => {
+  bridge.answer("gm:models:slots", () => slots);
+  bridge.answer("gm:models:slots:set", (key, slot, on) => {
     writes.push([key, slot, on]);
     slots = {
       ...slots,
@@ -60,7 +60,7 @@ test("Escape cancels a drag and closes pointer-opened levels, and Settings stays
     };
     return slots;
   });
-  bridge.answer("inf:settings:routing:get", routing);
+  bridge.answer("gm:settings:routing:get", routing);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

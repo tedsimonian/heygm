@@ -173,7 +173,7 @@ export function privateAddresses(
  * Whether an address is this Mac's own: loopback, or an address on one of
  * its network interfaces right now (an IPv4 address mapped into IPv6 counts
  * as itself). The home reads it off a device's socket to know the device
- * dialed from this Mac (docs/helper.md); a device reads it off a link's
+ * dialed from this Mac (docs/work-mode.md); a device reads it off a link's
  * address to know its home is on this Mac. A name is never resolved here.
  */
 export function isThisMachine(
@@ -183,7 +183,7 @@ export function isThisMachine(
   if (!address) return false;
   if (isLoopback(address)) return true;
   // A link-local address from a socket or sshd names its zone ("fe80::1%en0"),
-  // which the interface list never does (review INF-255 S1).
+  // which the interface list never does (review an earlier task S1).
   const plain = plainAddress(address).replace(/%.*$/, "");
   return Object.values(interfaces)
     .flat()

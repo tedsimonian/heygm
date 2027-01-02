@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/forge/providers/gitlab/
  */
 import { createHash } from "node:crypto";
@@ -33,7 +33,7 @@ import { join } from "node:path";
  * A pipeline with a failed job, a manual job or an earlier head is a case
  * its spec names, never a happy path.
  *
- * It also serves what a crewmate reads and asks through the app's gateway
+ * It also serves what a helper reads and asks through the app's gateway
  * and evidence tools, the way GitLab does:
  * - a pipeline by its id, a job by its id (with its pipeline, and its
  *   artifacts archive while it keeps one), a job's log as plain text, and
@@ -45,7 +45,7 @@ import { join } from "node:path";
  *   with the head pipeline its own read names;
  * - one other project (`acme/site`) whose issues the key may read.
  *
- * And what a saved change story needs on gitlab.com (INF-132): the project's
+ * And what a saved change story needs on gitlab.com: the project's
  * numeric id, visibility, media protection and the key's role; a branch's
  * pushed commit; a merge request's title and description replaced in place; and
  * multipart project uploads, kept byte for byte and served back from the
@@ -66,7 +66,7 @@ export const GITLAB_STUB_PROJECT_ID = 7;
  * Public applications registered on the stand-in's host, by Application ID.
  * GitLab leaves Device authorization grant off on a new application and
  * refuses its device request as Doorkeeper's 400 `access_denied`; gitlab.com
- * answers an ID it does not know with a plain-text 404 page (INF-1671).
+ * answers an ID it does not know with a plain-text 404 page.
  */
 export const GITLAB_STUB_APPLICATION = "a".repeat(64);
 export const GITLAB_STUB_APPLICATION_NO_DEVICE = "b".repeat(64);
@@ -244,7 +244,7 @@ export async function startGitLabStub(host: string) {
   let history: { ref: string; source: string }[] = [];
   /** A retried job's first id to its newest attempt's. */
   const retried = new Map<number, number>();
-  // A crew story for someone else's merge request is kept in the request's notes.
+  // A studio story for someone else's merge request is kept in the request's notes.
   const requestNotes = new Map<
     number,
     { id: number; body: string; author: { id: number; username: string } }[]

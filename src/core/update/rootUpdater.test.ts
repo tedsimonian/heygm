@@ -11,7 +11,7 @@ import { createLinuxInstaller, type LinuxInstallPlan } from "./linuxInstall";
 import { createRootUpdater } from "./rootUpdater";
 import { readUpdateMarker } from "./updateChannels";
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): with the
+// An earlier task (an earlier task's approved allowed-once route, part C): with the
 // person's one yes a deb or rpm installs through the package's own updater
 // with no password; without it, today's password routes stay.
 
@@ -22,7 +22,7 @@ import { readUpdateMarker } from "./updateChannels";
  * `sudo -n <updater> <channel> <version>` answers as `updater` says. Every call is logged, one per line.
  */
 function system(updater = { code: 0, out: "heygm:installed=0.9.0\n", err: "" }, pkexecCode = 0) {
-  const dir = scratchDir("inf-root-updater-");
+  const dir = scratchDir("gm-root-updater-");
   const bin = join(dir, "bin");
   mkdirSync(bin);
   const log = join(dir, "calls.log");
@@ -96,7 +96,7 @@ function linuxInstaller(s: ReturnType<typeof system>) {
 }
 
 describe("the package's own updater", () => {
-  // Review of INF-12012 (F1, the captain's pick): the updater itself answers, so a rule sudo lists but would not run reads as not allowed.
+  // Review of an earlier task (F1, the person's pick): the updater itself answers, so a rule sudo lists but would not run reads as not allowed.
   it("reads the rule through the updater's check word, never a password typed a moment ago", async () => {
     const s = system();
     expect(await s.root.allowed()).toBe(false);
@@ -108,9 +108,9 @@ describe("the package's own updater", () => {
     ]);
   });
 
-  // Review of INF-12012 (F4): the read runs at each hello and status read, so a sudo that hangs ends it.
+  // Review of an earlier task (F4): the read runs at each hello and status read, so a sudo that hangs ends it.
   it("reads a sudo that never answers as not allowed, within its time limit", async () => {
-    const dir = scratchDir("inf-root-updater-hangs-");
+    const dir = scratchDir("gm-root-updater-hangs-");
     const sudo = join(dir, "sudo");
     writeFileSync(sudo, "#!/bin/sh\nexec sleep 30\n");
     chmodSync(sudo, 0o755);
@@ -125,7 +125,7 @@ describe("the package's own updater", () => {
     expect(Date.now() - started).toBeLessThan(5_000);
   });
 
-  // Review of INF-12012 (F8): sudo runs with root as its real user, so the account's kill can fail.
+  // Review of an earlier task (F8): sudo runs with root as its real user, so the account's kill can fail.
   it("reads not allowed at its limit even when sudo cannot be killed, and runs one read at a time", async () => {
     const spawned: string[][] = [];
     const spawnImpl = ((_command: string, args: string[]) => {

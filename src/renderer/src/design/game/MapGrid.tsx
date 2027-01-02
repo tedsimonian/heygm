@@ -35,7 +35,7 @@ export type MapGridProps = {
 };
 
 // Tiles with no color of their own still look apart; the tokens follow the theme.
-const SPARE = ["--bg-3", "--fg-3", "--hot", "--warn", "--accent", "--danger", "--captain", "--ok"];
+const SPARE = ["--bg-3", "--fg-3", "--hot", "--warn", "--accent", "--danger", "--person", "--ok"];
 export const tileColor = (tiles: readonly MapTile[], n: number): string =>
   tiles[n]?.color ?? `var(${SPARE[n % SPARE.length]})`;
 /** The lists of a map's tiles, whether a row is a text or a list. */

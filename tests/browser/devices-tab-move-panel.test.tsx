@@ -11,27 +11,27 @@ import { openSize, openWindow } from "./window";
 /**
  * The move panel under the destination's row in Settings -> Devices
  * (docs/devices.md, "Where a move stands"; design skill
- * components/devices/DevicesTab, "Moving your GM"). The captain:
+ * components/devices/DevicesTab, "Moving your GM"). The person:
  * "after move started, there's just one or two lines of text explaining the
  * progress. let's design a proper UI there. it should not simply blend into
  * the surrounding text. it should have a proper progress bar. it should also
  * fix the problem i reported yesterday where it showed 2/3 "moving first
  * task" for a long time when it was not doing that". The numbers are the
- * captain's own move: 3 started tasks, 2.3 GB of projects and a record of
+ * person's own move: 3 started tasks, 2.3 GB of projects and a record of
  * 154.6 GB in 1,204,311 files.
  */
 
 test("a move shows one panel with one bar, a row per step and the time left, read at once by a tab opened mid-move", async () => {
   const bridge = fakeBridge(freshHome());
   const label = deviceLabel(MINI);
-  bridge.answer("inf:devices:list", [AIR, MINI]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:home-move:cancel", { ok: true, text: "" });
+  bridge.answer("gm:devices:list", [AIR, MINI]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:home-move:cancel", { ok: true, text: "" });
   // Section: a tab opened mid-move reads where the move stands, with no push.
   bridge.answer(
-    "inf:home-move:now",
+    "gm:home-move:now",
     push(label, {
       move: { startedAt: STARTED, steps: copying(), rate: Math.round(1.1 * GB), secretsStay: true },
     }),
@@ -44,10 +44,10 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
 
   // Section: the head, the bar and the whole move's share. 5 + 5 + 5 for
   // the steps done, and 75 x 61.2 / 154.6 of the copy: 44.69, shown as 44%.
-  expect(panel.querySelector(".fm-move-panel-title")?.textContent).toBe(
+  expect(panel.querySelector(".gm-move-panel-title")?.textContent).toBe(
     m.devicesMovePanelTitle({ computer: label }),
   );
-  expect(panel.querySelector(".fm-move-panel-pct")?.textContent).toBe("44%");
+  expect(panel.querySelector(".gm-move-panel-pct")?.textContent).toBe("44%");
   const bar = panel.querySelector('[role="progressbar"]') as HTMLElement;
   expect(bar.getAttribute("aria-valuenow")).toBe("44");
   expect(bar.getAttribute("aria-valuetext")).toBe(
@@ -86,7 +86,7 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
   expect(panel.querySelector("[data-move-left]")?.textContent).toBe(
     m.devicesMovePanelLeft({ duration: "1 h 25 min" }),
   );
-  expect(panel.querySelector(".fm-move-panel-foot p")?.textContent).toBe(m.devicesMovePanelFoot());
+  expect(panel.querySelector(".gm-move-panel-foot p")?.textContent).toBe(m.devicesMovePanelFoot());
   // The Secrets that could not be sealed stay here, and the panel says so while the move runs.
   expect(document.querySelector("[data-home-move-secrets]")?.textContent).toBe(
     m.devicesMovePanelSecretsStay({ computer: label }),
@@ -95,7 +95,7 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
   // Section: the destination drops out: the copy row waits, and the move's own words say so.
   const away = `${label} is out of reach, so the copy waits for it. It carries on where it stopped once ${label} is back.`;
   bridge.push(
-    "inf:home-move:progress",
+    "gm:home-move:progress",
     push(label, {
       text: away,
       move: { startedAt: STARTED, steps: copying({ state: "waiting" }) },
@@ -104,17 +104,17 @@ test("a move shows one panel with one bar, a row per step and the time left, rea
   await expect.poll(() => rowOf(panel, "copy").dataset.state).toBe("waiting");
   expect(rowOf(panel, "copy").dataset.tone).toBe("warn");
   expect(
-    panel.querySelector('[data-step="copy"].fm-move-panel-segment')?.getAttribute("data-tone"),
+    panel.querySelector('[data-step="copy"].gm-move-panel-segment')?.getAttribute("data-tone"),
   ).toBe("warn");
   expect(panel.querySelector('[role="status"]')?.textContent).toBe(away);
   expect(panel.querySelector("[data-move-left]")?.textContent).toBe(
     m.devicesMovePanelWaitingFor({ computer: label }),
   );
   expect(panel.querySelector("[data-move-left]")?.getAttribute("data-tone")).toBe("warn");
-  expect(panel.querySelector(".fm-move-panel-pct")?.textContent).toBe("44%");
+  expect(panel.querySelector(".gm-move-panel-pct")?.textContent).toBe("44%");
 
   // Section: Cancel the move from the keyboard.
   button(panel, m.settingsDevicesMoveCancel()).focus();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:home-move:cancel")).toHaveLength(1);
+  await expect.poll(() => bridge.requests("gm:home-move:cancel")).toHaveLength(1);
 });

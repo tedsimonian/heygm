@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { placePlanStrips } from "./planPartsStrip";
 
 /**
- * Where a plan card's strips go in the author's body (INF-7986's plan, the
- * captain's pick "After the plan's questions, before its folded sections"):
- * the captain reads what the plan is before what its approval starts.
+ * Where a plan card's strips go in the author's body (a plan, the
+ * person's pick "After the plan's questions, before its folded sections"):
+ * the person reads what the plan is before what its approval starts.
  */
 describe("placePlanStrips", () => {
-  const STRIP = '<section class="inf-plan-parts" data-inf-plan-parts>…</section>';
+  const STRIP = '<section class="gm-plan-parts" data-gm-plan-parts>…</section>';
 
   it("puts the strips after the plan's words and questions, before its trailing folded sections", () => {
     const body =

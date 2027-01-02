@@ -1,4 +1,4 @@
-import type { PanelProps } from "@firstmate/contracts";
+import type { PanelProps } from "@heygm/contracts";
 import { useEffect, useRef, useState } from "react";
 
 /** How many times the panel tries, and how much taller each try makes it. */

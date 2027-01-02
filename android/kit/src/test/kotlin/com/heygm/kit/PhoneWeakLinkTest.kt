@@ -26,8 +26,8 @@ import java.security.cert.X509Certificate
 import kotlin.math.abs
 
 /**
- * The iPhone's `PhoneWeakLinkTests` on this kit (docs/ios.md, "Reaching the computer"): INF-2666's checks of a weak link,
- * INF-2669's large catch-up, INF-2832's long answer and stuck read and INF-6476's removal. They drive no screen and wait
+ * The iPhone's `PhoneWeakLinkTests` on this kit (docs/ios.md, "Reaching the computer"): An earlier task's checks of a weak link,
+ * an earlier task's large catch-up, an earlier task's long answer and stuck read and an earlier task's removal. They drive no screen and wait
  * out real links and silences, through the pinned transport and the relay of the disposable real-core home the Android
  * check's weak-link part starts (`scripts/android-journeys.ts`), which names it in `PHONE_TEST_HOME`; without one they skip.
  */
@@ -147,7 +147,7 @@ class PhoneWeakLinkTest {
     private fun assertNear(words: String, expected: Double, actual: Double, within: Double) =
         assertTrue("$words: $actual s, not $expected ± $within s", abs(actual - expected) <= within)
 
-    /** INF-2666: a link that carries the whole catch-up in about 40 s, at least 1 KB/s with 300 ms delay, stays in reach. */
+    /** A link that carries the whole catch-up in about 40 s, at least 1 KB/s with 300 ms delay, stays in reach. */
     @Test fun aSlowLinkReachesInReachAndStays() = check {
         val measuring = joined()
         val sizing = Watch(scope, measuring)
@@ -170,7 +170,7 @@ class PhoneWeakLinkTest {
     }
 
     /**
-     * INF-2669: a catch-up that outlasts two of the computer's own pings arrives on one connection, as the computer writes
+     * A catch-up that outlasts two of the computer's own pings arrives on one connection, as the computer writes
      * in pieces a phone still receiving answers. The home sends the lighter of a replay and a re-read, so the link is
      * sized to carry that one in about 85 s.
      */
@@ -199,7 +199,7 @@ class PhoneWeakLinkTest {
         assertEquals("Out of reach never shows while the catch-up arrives", 0, watch.said(PhoneReach.Lost))
     }
 
-    /** INF-2832: one answer longer than the phone's wait for a message arrives in parts, each heard, and nothing cuts it. */
+    /** One answer longer than the phone's wait for a message arrives in parts, each heard, and nothing cuts it. */
     @Test fun aLongAnswerOnASlowLinkArrivesOnOneConnection() = check {
         val session = joined()
         val heavy = home("heavy-card")
@@ -244,7 +244,7 @@ class PhoneWeakLinkTest {
     }
 
     /**
-     * INF-17322: two traced phone calls lost 3.2 s and 1.3 s of the captain's words, each after exactly the 20 pieces of
+     * Two traced phone calls lost 3.2 s and 1.3 s of the person's words, each after exactly the 20 pieces of
      * speech a phone then sent unanswered. The computer ends a frame it began before anything else, so its answers to speech
      * wait behind a long card list, while the speech itself arrives. The list of a megabyte takes about 8 s here.
      */
@@ -277,7 +277,7 @@ class PhoneWeakLinkTest {
         }
     }
 
-    /** INF-2832: a computer that answers the phone's pings but never a read, and sends nothing else, is stuck and is cut. */
+    /** A computer that answers the phone's pings but never a read, and sends nothing else, is stuck and is cut. */
     @Test fun aReadNeverAnsweredIsStillCut() = check {
         val session = joined()
         val watch = Watch(scope, session)
@@ -303,7 +303,7 @@ class PhoneWeakLinkTest {
         watch.inReach(within = 15.0)
     }
 
-    /** INF-2666: a drop on a 4 KB/s link comes back on one redial that replays and reads nothing again. */
+    /** A drop on a 4 KB/s link comes back on one redial that replays and reads nothing again. */
     @Test fun aDropOnAWeakLinkComesBackFromTheReplay() = check {
         val session = joined()
         val watch = Watch(scope, session)
@@ -332,7 +332,7 @@ class PhoneWeakLinkTest {
         assertEquals(PhoneReach.InReach, session.contact)
     }
 
-    /** INF-2666: a 3 s stall with a change of network during it, which is `start` on the running session, says nothing. */
+    /** A 3 s stall with a change of network during it, which is `start` on the running session, says nothing. */
     @Test fun aStallWithANetworkChangeKeepsTheConnection() = check {
         val session = joined()
         val watch = Watch(scope, session)
@@ -381,7 +381,7 @@ class PhoneWeakLinkTest {
         assertEquals("In reach shows with the route it reached, never the frozen one", setOf(direct), routes.toSet())
     }
 
-    /** INF-2666: a 50 s outage dials seldom, is named after the captain's 20 s, and its return taps once. */
+    /** A 50 s outage dials seldom, is named after the person's 20 s, and its return taps once. */
     @Test fun anOutageDialsSeldomAndFindsTheReturn() = check {
         val session = joined()
         val watch = Watch(scope, session)
@@ -397,14 +397,14 @@ class PhoneWeakLinkTest {
         assertTrue("At most 6 dials in 50 s: $tries", tries <= 6)
         val named = watch.seen.firstOrNull { it.at > gone && it.reach == PhoneReach.Lost }
         assertNotNull("Out of reach was named", named)
-        assertNear("Named once the computer was quiet for the captain's 20 s", 20.0, named!!.at - quiet, within = 1.5)
+        assertNear("Named once the computer was quiet for the person's 20 s", 20.0, named!!.at - quiet, within = 1.5)
         home("relay-online")
         watch.inReach(within = 15.0)
         watch.hold(0.5)
         assertEquals("One tap, for a return after Out of reach", 1, watch.returns)
     }
 
-    /** INF-2666: a drop that redials in milliseconds says and taps nothing. */
+    /** A drop that redials in milliseconds says and taps nothing. */
     @Test fun anInstantRedialSaysAndTapsNothing() = check {
         val session = joined()
         val watch = Watch(scope, session)
@@ -420,7 +420,7 @@ class PhoneWeakLinkTest {
     }
 
     /**
-     * A 32 s silence is cut after the captain's 20 s, named and redialed. That 20 s is for a connection with nothing out,
+     * A 32 s silence is cut after the person's 20 s, named and redialed. That 20 s is for a connection with nothing out,
      * so the silence starts once the phone has waited on nothing for a whole second.
      */
     @Test fun aLongSilenceIsStillCutAndRedialed() = check {
@@ -441,14 +441,14 @@ class PhoneWeakLinkTest {
         }
         assertEquals("Silence cut the connection", PhoneSession.Cut.Quiet, session.lastCut)
         val left = watch.seen.first { it.at > stalled && it.contact != PhoneReach.InReach }
-        assertNear("Cut once the computer was quiet for the captain's 20 s", 20.0, left.at - quiet, within = 1.5)
+        assertNear("Cut once the computer was quiet for the person's 20 s", 20.0, left.at - quiet, within = 1.5)
         val named = watch.seen.firstOrNull { it.at > stalled && it.reach != PhoneReach.InReach }
         assertNotNull("The line named it", named)
         assertTrue("within half a minute", named!!.at - stalled < 30)
         assertTrue("Redialed", readings().down.size >= 2)
     }
 
-    /** INF-6476: a removal right behind a frame the phone answers with a read is heard on that one connection. */
+    /** A removal right behind a frame the phone answers with a read is heard on that one connection. */
     @Test fun aRemovalRightBehindAFrameThePhoneAnswersIsHeard() = check {
         val session = joined()
         var removed = false

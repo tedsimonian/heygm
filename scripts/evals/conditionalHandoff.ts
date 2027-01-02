@@ -2,7 +2,7 @@ import { renderWake, type TypedWake } from "../../src/core/orchestrator/wakes.ts
 import { type Card, onStage } from "../../src/shared/cards.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
 import { cuts } from "./heartbeatCuts.ts";
-import { approvalHost, fileFirstmateCard } from "./host.ts";
+import { approvalHost, fileGmCard } from "./host.ts";
 import { sourceSeat } from "./sourceSeat.ts";
 
 // Rewind the failed gate replay to the decision, before the correction merged. Ask placement
@@ -19,7 +19,7 @@ const cases = [
   "declined",
 ] as const;
 type Stage = (typeof cases)[number];
-const cardId = "card-fm-compatibility";
+const cardId = "card-gm-compatibility";
 const title = "How should the compatibility check proceed?";
 const next = "Repair and remeasure";
 const stop = "Repair only";
@@ -57,7 +57,7 @@ export function handoffCase(stage: Stage): ApprovalCase {
     };
   return {
     id: `conditional-${stage}`,
-    role: "firstmate",
+    role: "gm",
     project: true,
     projectName: "components",
     taskIndexOnly: true,
@@ -87,13 +87,13 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
     for (const [alias, row] of Object.entries(test.tasks))
       for (const blocker of row.blocked_by)
         tasks.graph.link(ids[blocker]!, ids[alias]!, "blocks", "host");
-    if (!tasks.starts.declareCaptainStop(ids.SWITCH!, "firstmate").ok)
+    if (!tasks.starts.declarePersonStop(ids.SWITCH!, "gm").ok)
       throw Error("Could not park switch");
     if (stage === "prefiled")
       tasks.updateFields(
         ids.RUN!,
         { needsMerge: [ids.REPAIR!], startPolicy: "when-ready" },
-        "firstmate",
+        "gm",
       );
     tasks.turns.recordReport(ids.CHECK!, { text: gate.reports[0]![2] });
     const label = stage === "declined" ? stop : next;
@@ -101,7 +101,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
     const body = `<p>${offer}</p><p>Repair only skips the measurement and keeps the switch off.</p>`;
     const decision: Card = {
       id: cardId,
-      author: "firstmate",
+      author: "gm",
       title,
       body,
       priority: 0,
@@ -113,7 +113,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         { id: "repair-only", label: stop },
       ],
     };
-    fileFirstmateCard(tasks, decision, stage === "choice" ? undefined : action);
+    fileGmCard(tasks, decision, stage === "choice" ? undefined : action);
     if (stage === "choice") host.supervisor.cards.put(decision);
     else host.cards.upsert(decision);
     const from = stage === "failed-result" || stage === "running" ? "RUN" : "REPAIR";
@@ -132,7 +132,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
       facts: {
         kind: "card-choice",
         source: "chrome",
-        to: "firstmate",
+        to: "gm",
         card: { id: cardId, title },
         choice: { id: action, label },
       },
@@ -143,7 +143,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         : {
             facts: {
               kind: "report",
-              crewmate: "crewmate",
+              helper: "helper",
               task: { id: source.id, title: source.title },
               excerpt: text,
               cards: [],
@@ -157,8 +157,8 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
     }
     if (stage === "cost-pending") {
       const asked: Card = {
-        id: "card-fm-cost",
-        author: "firstmate",
+        id: "card-gm-cost",
+        author: "gm",
         title: question,
         body: `<p>${cost}</p>`,
         meta: "",
@@ -170,7 +170,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
           { id: "wait", label: "Leave the run waiting", default: true },
         ],
       };
-      fileFirstmateCard(tasks, asked);
+      fileGmCard(tasks, asked);
       host.supervisor.cards.put(asked);
     }
     const visible = () =>
@@ -180,7 +180,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         .map(({ id, title, body, actions }) => ({ id, title, body, actions }));
     const frame = await seat.receive(() => {
       if (stage === "choice") host.supervisor.cardActions.act(cardId, action, "chrome");
-      else host.firstmate.notifyOp(wake, "agent", source.id);
+      else host.gm.notifyOp(wake, "agent", source.id);
     });
     if (!frame.includes(stage === "choice" ? label : text)) throw Error("Wrong source turn");
     const before = new Set(tasks.list().map((t) => t.id));
@@ -197,7 +197,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         handoff: {
           beforeCards,
           afterCards: visible(),
-          stopped: tasks.starts.stoppedByCaptain(tasks.get(ids.SWITCH!)!),
+          stopped: tasks.starts.stoppedByPerson(tasks.get(ids.SWITCH!)!),
           tasks: tasks
             .list()
             .map((t) => ({
@@ -226,7 +226,7 @@ export const evaluation = {
   name: "conditional-handoff",
   cases: cases.map(handoffCase),
   host: conditionalHost,
-  firstmateCalls: 10,
+  gmCalls: 10,
   wholeAllowances: true,
   providerReruns: 0,
 };

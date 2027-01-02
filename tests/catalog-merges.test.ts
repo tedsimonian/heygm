@@ -27,7 +27,7 @@ import {
 import { ANDROID_APP_FIXTURES, ANDROID_KIT, ANDROID_KIT_RESOURCES } from "../scripts/phone-android";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-4066's direction 1, which the captain started ("only start 1"): two
+// Which the person started ("only start 1"): two
 // changes that each add a different message no longer clash when they are
 // combined, and `pnpm check`'s catalog check passes on the combination. Each
 // test builds a throwaway project holding the real catalogs, glossaries and
@@ -293,7 +293,7 @@ describe("two changes adding different messages", () => {
     expect(read(root, `${GLOSSARY_DIR}/de.md`)).toContain("| text size | Textgröße | |");
   });
 
-  // INF-4334: the phone's card and panel hosts bundle the whole compiled
+  // The phone's card and panel hosts bundle the whole compiled
   // catalog, and they listed every message on one line, so two changes that
   // each added a message and rebuilt the hosts clashed in them in a batch.
   it("that each rebuild the phone's card and panel hosts combine with no clash in them", {
@@ -512,7 +512,7 @@ describe("a change written before the move", () => {
     expect(git(root, "status", "--porcelain")).toBe("");
   });
 
-  // INF-4091: the resolve step staged the phone's card host with three sets of
+  // The resolve step staged the phone's card host with three sets of
   // conflict marks and answered that nothing was left. The hosts bundle the
   // whole compiled catalog, so a change that adds a message regenerates them,
   // and so does main's next change that adds one. The waiting change's name
@@ -562,7 +562,7 @@ describe("a change written before the move", () => {
   }, () => {
     const root = project();
     const view = "ios/HeyGM/HeyGMApp/CardLogView.swift";
-    const comment = "/// INF-3887: the phone's log reader, the twin of the desktop's.";
+    const comment = "/// The phone's log reader, the twin of the desktop's.";
     write(root, view, read(REPO, view));
     expect(read(root, view)).toContain(comment);
     beforeTheMove(root);
@@ -570,15 +570,11 @@ describe("a change written before the move", () => {
       write(
         root,
         view,
-        read(root, view).replace(comment, "/// INF-3887: the phone's log reader, as on the Mac."),
+        read(root, view).replace(comment, "/// The phone's log reader, as on the Mac."),
       ),
     );
     mainMoves(root, () =>
-      write(
-        root,
-        view,
-        read(root, view).replace(comment, "/// INF-3887: the phone's proof log reader."),
-      ),
+      write(root, view, read(root, view).replace(comment, "/// The phone's proof log reader.")),
     );
     rebaseStops(root);
 

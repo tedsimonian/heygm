@@ -11,11 +11,11 @@ import { expandDock, nowFrame, nowRow, nowRowGroup, openGroup, restOnRow } from 
 import { focusedRegion, focusOn, regionAfter } from "./windowKeys";
 
 /**
- * Pinning a task to the top of Tasks (INF-3127, the captain's words: "when a
+ * Pinning a task to the top of Tasks (the person's words: "when a
  * task is pinned, it always show in a "pinned" section in the tasks panel at
  * the top, no matter what state it's in. each task row in the tasks panel
  * should have a hover button to pin/unpin, the button should use a pin icon
- * no text"), the way the captain uses it: by keys - → from a focused row
+ * no text"), the way the person uses it: by keys - → from a focused row
  * reaches its buttons, → again its pin, Enter pins it and focus follows its
  * row into Pinned - and by the pointer, where resting on a row shows its pin,
  * done work closed long ago is found by a search and pinned, and a pinned
@@ -113,7 +113,7 @@ test("a row's pin keeps its task at the top of Tasks by keys and by the pointer,
       await restOnRow(page, secondKey);
       await expect(pin("pn-second")).toHaveCSS("opacity", "1");
       await expect(pin("pn-second")).toHaveAttribute("aria-pressed", "false");
-      // The captain's click gives the panel's page the window's focus;
+      // The person's click gives the panel's page the window's focus;
       // Chromium hands a hidden window's native click to a frame unreliably.
       await focusOn(pin("pn-second"));
       await pin("pn-second").evaluate((button) => (button as HTMLElement).click());

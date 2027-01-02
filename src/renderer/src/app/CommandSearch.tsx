@@ -11,13 +11,13 @@ import {
 } from "react";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
-import { crewRoster } from "../character/crew/crewSignal";
+import { studioRoster } from "../character/studio/studioSignal";
 import { Input, KeyCap, KeyWords } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { VISUALLY_HIDDEN } from "../design/core/visuallyHidden";
 import { usePopoverPresence } from "../design/motion";
-import { showFirstMate } from "../devices/FirstMateSwitcher";
+import { showGm } from "../devices/GmSwitcher";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { openStory } from "../story/openStory";
 import { bringForwardHeld } from "./bringForwardHeld";
@@ -36,7 +36,6 @@ import {
   selectedSearchIndex,
   stepSelection,
 } from "./commandRows";
-import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import {
   type StorySearchRow,
   storySearchRows,
@@ -45,6 +44,7 @@ import {
   type WorkSearchRow,
   workSearchRows,
 } from "./gameSearchRows";
+import { type GmSearchRow, gmSearchRows } from "./gmSearchRows";
 import { useProjectFocus } from "./projectFocus";
 import { useSettingSearchFacts } from "./settingSearchFacts";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
@@ -85,7 +85,7 @@ const NO_TRIGGER = { current: null };
 
 type SearchRow =
   | CommandRow
-  | FirstMateSearchRow
+  | GmSearchRow
   | CardSearchRow
   | SettingSearchRow
   | StorySearchRow
@@ -104,7 +104,7 @@ function rowIdentity(row: SearchRow): string {
   if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item ?? ""}`;
   if ("storyPage" in row) return `story:${row.storyPage.pageId}`;
   if ("taskId" in row) return `task:${row.taskId}`;
-  if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
+  if ("gmId" in row) return `gm:${row.gmId}`;
   return `command:${row.id}`;
 }
 
@@ -171,11 +171,11 @@ function SearchPanel({
             },
             panels,
             thisDesktop().keys,
-            // The crew's pages are project groups while the crew animation is grouped by project.
-            crewRoster().byProject
+            // The studio's pages are project groups while the studio animation is grouped by project.
+            studioRoster().byProject
               ? {
-                  "computers.previous": m.crewPreviousProjects(),
-                  "computers.next": m.crewNextProjects(),
+                  "computers.previous": m.studioPreviousProjects(),
+                  "computers.next": m.studioNextProjects(),
                 }
               : {},
           ),
@@ -200,8 +200,8 @@ function SearchPanel({
         placed,
       )
     : [];
-  // Each kept first mate by its computer's name, after the window's commands.
-  const firstMates = only ? [] : offered(firstMateSearchRows(shell.firstMates, query));
+  // Each kept GM by its computer's name, after the window's commands.
+  const gms = only ? [] : offered(gmSearchRows(shell.gms, query));
   const settings = includeSettings ? settingSearchRows(query, settingFacts) : [];
   const books = useStoryBooks(open && only === null);
   const board = useWholeBoard();
@@ -211,7 +211,7 @@ function SearchPanel({
   const groups: { heading?: string; rows: SearchRow[] }[] = typed
     ? [
         { heading: only ? undefined : m.shellFindDo(), rows: commands },
-        { heading: m.commandFirstMatesGroup(), rows: firstMates },
+        { heading: m.commandGmsGroup(), rows: gms },
         { heading: m.shellFindGame(), rows: story },
         { heading: m.shellFindWork(), rows: work },
         { heading: m.shellCardSearchGroup(), rows: only ? cards : cards.slice(0, TYPED) },
@@ -227,7 +227,7 @@ function SearchPanel({
         { heading: m.shellCardSearchGroup(), rows: cards },
         { heading: m.shellSettingSearchGroup(), rows: settings },
         { heading: m.shellFindEverything(), rows: commands.filter((row) => !isFirst(row)) },
-        { heading: m.commandFirstMatesGroup(), rows: firstMates },
+        { heading: m.commandGmsGroup(), rows: gms },
       ];
   const rows = groups.flatMap((group) => group.rows);
   const headings = new Map(
@@ -290,10 +290,10 @@ function SearchPanel({
       const shellNow = useShellStore.getState();
       if (shellNow.view !== "home") shellNow.setView("home");
       shellNow.openRecord(row.taskId);
-    } else if ("firstMateId" in row) {
+    } else if ("gmId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
-      void showFirstMate(row.firstMateId, { menu: true });
+      void showGm(row.gmId, { menu: true });
     } else if ("setting" in row) {
       closeCommandSearch();
       beginPointing();
@@ -433,7 +433,7 @@ function SearchPanel({
         {rows.map((row, index) => {
           const card = "cardId" in row ? row : undefined;
           const setting = "setting" in row ? row : undefined;
-          const firstMate = "firstMateId" in row ? row : undefined;
+          const gm = "gmId" in row ? row : undefined;
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
@@ -476,7 +476,7 @@ function SearchPanel({
                 data-command-card={card?.cardId}
                 data-command-setting={setting ? setting.setting.item : undefined}
                 data-command-setting-section={setting?.setting.section}
-                data-command-first-mate={firstMate?.firstMateId}
+                data-command-gm={gm?.gmId}
                 data-find-story={"storyPage" in row ? row.storyPage.pageId : undefined}
                 data-find-work={"taskId" in row ? row.taskId : undefined}
                 onPointerMove={() => {
@@ -513,7 +513,7 @@ function SearchPanel({
                   >
                     {row.label}
                   </span>
-                  {(card ?? setting ?? firstMate) && (
+                  {(card ?? setting ?? gm) && (
                     <span
                       style={{
                         fontSize: "var(--text-sm)",
@@ -521,7 +521,7 @@ function SearchPanel({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {(card ?? setting ?? firstMate)?.context}
+                      {(card ?? setting ?? gm)?.context}
                     </span>
                   )}
                   {row.refusal !== null && (

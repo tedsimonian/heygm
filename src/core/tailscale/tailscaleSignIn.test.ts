@@ -24,7 +24,7 @@ describe("built-in Tailscale sign-in with no link", () => {
   });
 
   function serviceReplaying(lines: string[]) {
-    const dir = mkdtempSync(join(tmpdir(), "inf-ts-sign-in-"));
+    const dir = mkdtempSync(join(tmpdir(), "gm-ts-sign-in-"));
     dirs.push(dir);
     const pidFile = join(dir, "helper.pid");
     let on = false;

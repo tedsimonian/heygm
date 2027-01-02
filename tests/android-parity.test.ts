@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ANDROID_PARTS, type AndroidPartRow } from "../scripts/android-test-plan.ts";
 import { PHONE_PARTS } from "../scripts/phone-test-plan.ts";
 
-// INF-10381 part 12 ends INF-10335’s phase-only exceptions: a new iPhone part needs its Android check.
+// An earlier task ends an earlier task’s phase-only exceptions: a new iPhone part needs its Android check.
 
 type LedgerRow = { part: string; iphoneTest: string; android: string };
 type IphonePart = { name: string; test?: string; suite?: string };

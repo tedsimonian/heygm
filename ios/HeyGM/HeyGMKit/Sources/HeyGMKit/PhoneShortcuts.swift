@@ -1,10 +1,10 @@
 import Foundation
 
-/// INF-7418, piece 2 of INF-7404's approved plan (docs/ios.md, "Shortcuts"): what the three Shortcuts actions send and
-/// say, apart from App Intents so the package's tests reach it. Message your first mate uses the phone's own pinned
+/// Piece 2 of an approved plan (docs/ios.md, "Shortcuts"): what the three Shortcuts actions send and
+/// say, apart from App Intents so the package's tests reach it. Message your GM uses the phone's own pinned
 /// connection; Check what's waiting and Open a waiting card read the Home Screen widget's record (`PhoneGlance`).
 public enum PhoneShortcut {
-    /// How long Message your first mate tries before it says nothing was sent. Apple documents no limit for an action;
+    /// How long Message your GM tries before it says nothing was sent. Apple documents no limit for an action;
     /// an Apple engineer's forum answer gives about 30 s, so this leaves half of it.
     public static let sendLimit: Duration = .seconds(15)
     /// How long Check what's waiting tries the computer before it answers from the record.
@@ -26,7 +26,7 @@ public enum PhoneShortcut {
         case tooLong
     }
 
-    /// Sends `words` to the first mate once, as the message box sends words alone, and answers only once the computer
+    /// Sends `words` to the GM once, as the message box sends words alone, and answers only once the computer
     /// accepted, refused, or `limit` passed. It never queues, keeps or sends the words again.
     @MainActor public static func send(_ words: String, on session: ReadOnlySession, within limit: Duration = sendLimit) async -> Sent {
         let trimmed = words.trimmingCharacters(in: .whitespacesAndNewlines)

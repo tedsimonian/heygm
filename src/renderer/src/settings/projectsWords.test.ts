@@ -3,8 +3,8 @@ import type { RepoView } from "@shared/repos";
 import { describe, expect, it } from "vitest";
 import { BATCH_HOLD_WORDS, PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 
-// INF-1495, the captain's approved direction A: a closed project row says only
-// what differs from a new project. The rows below are the shapes the captain's
+// The person's approved direction A: a closed project row says only
+// what differs from a new project. The rows below are the shapes the person's
 // own Settings -> Projects showed when they asked for a cleaner tab.
 const FOLDER = "/Users/kunchen/Library/Application Support/heygm/fleet";
 
@@ -46,7 +46,7 @@ describe("projectRowWords", () => {
     expect(projectRowWords({ ...cloned, rigor: "quick" }, FOLDER, null)).toEqual([
       PROJECT_ROW_WORDS.quick,
     ]);
-    // INF-2114: Require pull request checks off is a way the project differs.
+    // Require pull request checks off is a way the project differs.
     expect(projectRowWords({ ...cloned, noChecks: { at: 1 } }, FOLDER, null)).toEqual([
       PROJECT_ROW_WORDS.noChecks,
     ]);

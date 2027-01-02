@@ -14,11 +14,11 @@ import {
 import { FreezeTally, type VersionSummary } from "./freezeTally";
 import { isFreezeRecorderEnabled } from "./watchdog";
 
-// INF-2066: the captain's answer on INF-2061's first mate question, "activate
+// The person's answer on an earlier task's GM question, "activate
 // it only in alpha builds, and offer a fix task only if the canonical
 // heygm github repo is a project in the project list".
 
-/** INF-2059's freeze as the recorder names it (INF-2061's lab reading). */
+/** An earlier task's freeze as the recorder names it (an earlier task's lab reading). */
 const OPEN_MESSAGES: FreezeLine = {
   at: "2026-10-31T07:12:04.512Z",
   wallMs: 1_020,
@@ -67,7 +67,7 @@ describe("the project a freeze's fix goes to", () => {
     ["heygm-apps", "heygm"],
   ])("matches %s over %s when it is the active release source", (active, inactive) => {
     const other = project("other", `https://github.com/tedsimonian/${inactive}`);
-    const own = project("inf", `git@github.com:TedSimonian/${active}.git`);
+    const own = project("gm", `git@github.com:TedSimonian/${active}.git`);
     const repository = `tedsimonian/${active}`;
     expect(heygmProject([other, own], repository)).toBe(own);
     expect(heygmProject([other], repository)).toBeUndefined();
@@ -84,11 +84,11 @@ describe("the project a freeze's fix goes to", () => {
   });
 });
 
-describe("the first mate's wake about a version's freezes", () => {
+describe("the GM's wake about a version's freezes", () => {
   const own = { id: "heygm", name: "heygm" };
   const VERSION = "0.6.2-alpha.44";
 
-  /** A version's summary from the tally, as the next version's first start takes it (INF-3044). */
+  /** A version's summary from the tally, as the next version's first start takes it. */
   async function summaryOf(lines: FreezeIncident[], version = VERSION): Promise<VersionSummary> {
     const path = join(scratchDir("heygm-freeze-wake-"), "freeze-tally.json");
     const old = new FreezeTally(path, version);
@@ -103,7 +103,7 @@ describe("the first mate's wake about a version's freezes", () => {
     return summary;
   }
 
-  it("names every location with its counts, the project, and offers a fix task on the captain's choice", async () => {
+  it("names every location with its counts, the project, and offers a fix task on the person's choice", async () => {
     const shorter = {
       ...OPEN_MESSAGES,
       wallMs: 120,
@@ -124,7 +124,7 @@ describe("the first mate's wake about a version's freezes", () => {
     expect(text).not.toContain("marked waited");
   });
 
-  it("reports interruption without invented duration, CPU time or names (INF-2205)", async () => {
+  it("reports interruption without invented duration, CPU time or names", async () => {
     const text = renderWake(
       freezeWake(
         await summaryOf([
@@ -155,7 +155,7 @@ describe("the first mate's wake about a version's freezes", () => {
     expect(text).toContain("likely waiting outside JavaScript");
   });
 
-  // INF-2262: a busy interval does not time the short JavaScript in its stack.
+  // A busy interval does not time the short JavaScript in its stack.
   it("reports the retained misleading high-CPU location without assigning its duration to the lookup", async () => {
     const text = renderWake(freezeWake(await summaryOf([knowledgeFreeze]), own));
     expect(text).toContain(`${knowledgeFreeze.wallMs} ms in all`);
@@ -211,7 +211,7 @@ describe("the first mate's wake about a version's freezes", () => {
     expect(missing).toContain("captured: not recorded");
   });
 
-  it("uses the approved INF-2205 version-wide identity across different call paths", async () => {
+  it("uses the approved HGM-2205 version-wide identity across different call paths", async () => {
     const one = freezeWake(await summaryOf([OPEN_MESSAGES]), own);
     const other = freezeWake(
       await summaryOf([

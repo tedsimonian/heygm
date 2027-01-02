@@ -12,7 +12,7 @@ import {
 } from "./helpers/phoneSettings";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, each
+// An earlier task puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, each
 // saying what the computer holds in the computer's own words: the phone reads the computer's answers
 // and hands them to one script built from the computer's own row rules (docs/ios.md, "Settings pages
 // in the computer's words"). This file owns that composition: the answers a paired phone may ask for,
@@ -21,7 +21,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // as a paired phone reads it, over the published contract, so an answer a phone may not ask refuses
 // here. The script is the committed file the phone ships, run with nothing but the language itself,
 // as the phone runs it.
-// Budget: one local TLS home with two small git folders and a paired client, and the first mate's turn
+// Budget: one local TLS home with two small git folders and a paired client, and the GM's turn
 // on the reminder, which starts only after the inbox's fixed 3 s gathering window; the Mac's fastest
 // of ten runs took 5.8 s and its slowest 10.0 s.
 const HOME = "Test Mac mini";
@@ -116,17 +116,17 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         return line.value as Value;
       };
       const now = Date.now();
-      const list = await read<AutomationList>("inf:automation:list");
-      const projects = await read("inf:projects:list");
-      const books = await read<RunbookView[]>("inf:settings:runbooks:get");
-      const usage = await read("inf:usage:summary", [{ period: "30d", scope: "all" }]);
+      const list = await read<AutomationList>("gm:automation:list");
+      const projects = await read("gm:projects:list");
+      const books = await read<RunbookView[]>("gm:settings:runbooks:get");
+      const usage = await read("gm:usage:summary", [{ period: "30d", scope: "all" }]);
       const rules: Record<string, PhoneRule> = {};
       for (const rule of list.rules) {
-        const { dates } = await read<{ dates: number[] }>("inf:automation:preview", [rule.spec]);
+        const { dates } = await read<{ dates: number[] }>("gm:automation:preview", [rule.spec]);
         rules[rule.name ?? rule.id] = page<PhoneRule>("automationRule", {
           rule,
           dates,
-          runs: await read("inf:automation:history", [rule.id]),
+          runs: await read("gm:automation:history", [rule.id]),
           projects,
           integrations: null,
           home: HOME,
@@ -138,11 +138,11 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         rules,
         usage,
         intelligence: page<PhoneIntelligence>("intelligence", {
-          accounts: await read("inf:accounts:list"),
-          snapshot: await read("inf:quota:snapshot"),
-          providers: await read("inf:auth:providers"),
+          accounts: await read("gm:accounts:list"),
+          snapshot: await read("gm:quota:snapshot"),
+          providers: await read("gm:auth:providers"),
           devices: [],
-          firstmateAccount: await read("inf:settings:firstmate-account:get"),
+          gmAccount: await read("gm:settings:gm-account:get"),
           home: HOME,
           now,
         }),
@@ -150,9 +150,9 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         tokens: page<PhoneUsage>("usage", { summary: usage, unit: "tokens", home: HOME }),
         dollars: page<PhoneUsage>("usage", { summary: usage, unit: "usd", home: HOME }),
         projects: page<PhoneProjects>("projects", {
-          repos: await read("inf:repos:list"),
+          repos: await read("gm:repos:list"),
           projects,
-          folder: (await read<{ path: string }>("inf:repos:folder")).path,
+          folder: (await read<{ path: string }>("gm:repos:folder")).path,
           devices: null,
           home: HOME,
         }),
@@ -183,7 +183,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(work?.signIn).toBe(`Sign in on ${HOME}.`);
     expect(team).toMatchObject({ provider: "Grok", dot: "warn", verdict: { tone: "warn" } });
     expect(team?.meters).toMatchObject([{ text: "57%", stale: true }]);
-    // INF-10022: a pay-per-use account with no allowance reader says its month, its replies with no price counted.
+    // A pay-per-use account with no allowance reader says its month, its replies with no price counted.
     expect(metered?.state?.text).toBe(
       "API key set · HeyGM doesn't read the allowance for this provider. About $0.0036 this month, estimated · 1 reply had no price",
     );
@@ -227,7 +227,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     });
     expect(draft?.review?.facts.find((one) => one.term === "Next runs")?.lines).toHaveLength(3);
     expect(rules["Morning summary"]?.review).toBeUndefined();
-    // A rule that ran shows the run, with the prompt as the first mate got it.
+    // A rule that ran shows the run, with the prompt as the GM got it.
     const [run] = rules["Release notes reminder"]?.history.runs ?? [];
     expect(rules["Release notes reminder"]?.history.runs).toHaveLength(1);
     expect(run?.prompt).toMatch(
@@ -238,7 +238,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(rules["Morning summary"]?.history.runs).toEqual([]);
 
     const { tokens, dollars } = pages;
-    // Three models: the two the fixture booked, and the first mate's own, booked with no tokens by
+    // Three models: the two the fixture booked, and the GM's own, booked with no tokens by
     // its turn on the reminder, which fails on the invented sign-in and ends before the phone reads.
     expect(tokens.readouts.map((readout) => readout.value)).toEqual(["19.00M", "8", "3"]);
     expect(dollars.readouts[0]?.value).toBe("$29.54");
@@ -283,7 +283,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     ).toEqual(books.map((book) => [book.id, book.enabled]));
     const on = books.filter((book) => book.enabled).length;
     expect(runbooks.summary).toContain(`${on} on`);
-    // INF-14675's approved plan, part 1, done-when 7: a project's own runbooks are a group of their
+    // An approved plan, part 1, done-when 7: a project's own runbooks are a group of their
     // own, each naming its repository and commit, and one whose change waits carries Apply at it.
     const waiting = books.find((book) => book.id === PHONE_PROJECT_RUNBOOKS.release)?.project;
     const commit = waiting?.waiting?.commit ?? "";
@@ -296,7 +296,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       from: `From Website at ${waiting?.commit?.slice(0, 7)}`,
       notes: [
         `Its folder changed at ${commit.slice(0, 7)} in a change you did not merge. The version you added serves until you apply this change.`,
-        ".heygm/runbooks/release/crew.md changed",
+        ".heygm/runbooks/release/studio.md changed",
         // Apply on the phone serves this text, so the phone shows it, as the desktop does.
         "Before\nTag each release from main.\n",
         "After\nTag each release from main after its checks pass.\n",
@@ -306,7 +306,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(review).toMatchObject({ id: PHONE_PROJECT_RUNBOOKS.review, enabled: false });
     expect(review).not.toHaveProperty("apply");
 
-    // INF-17593's goal: in Arabic the app's own lines read right to left even when they open with a
+    // An earlier task's goal: in Arabic the app's own lines read right to left even when they open with a
     // Latin word. iOS gives a line the direction of its first letter, here the M of 19.00M, so the
     // script leads the line with a right-to-left mark; a figure with no Arabic in it takes none.
     vm.runInContext('PhoneSettingsWords.language("ar")', context);

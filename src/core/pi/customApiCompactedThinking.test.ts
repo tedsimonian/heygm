@@ -14,7 +14,7 @@ import { createPiSessionFactory } from "./session";
 
 /**
  * Outside issue #1393: on a custom Anthropic Messages connection, a long
- * crewmate run worked until its first automatic compaction, and then every
+ * helper run worked until its first automatic compaction, and then every
  * request failed with Claude's refusal of a thinking block "bound to a
  * different conversation", on every retry and after reopening the record.
  * The run must go on after compaction.

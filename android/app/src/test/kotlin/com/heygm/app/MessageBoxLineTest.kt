@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-14290, the captain's question on the Android message box: "why the blinking cursor is not vertically centered in
+ * The person's question on the Android message box: "why the blinking cursor is not vertically centered in
  * the text box?" The field is at least 32 dp tall and Compose set its one 22 dp line at the field's top, while the hint
  * stood centered in the box, so the cursor and a typed line stood 5 dp above the hint. Home reads a stand-in computer
  * through the real session; the pictures go into `build/outputs/roborazzi`.

@@ -12,20 +12,20 @@ import { TASK_BROWSER_TAKE_MARKER, taskBrowserJourneys } from "./scenarios/taskB
 import { closeSite, onPage, stopTaskBrowsers, browserView as view } from "./taskBrowser";
 
 /**
- * Copying from a task's browser while the captain holds it
- * (docs/task-browser.md, "Copy"), on the built-in engine. The captain's
+ * Copying from a task's browser while the person holds it
+ * (docs/task-browser.md, "Copy"), on the built-in engine. The person's
  * words: "currently i can't copy some text from within a task browser to my
- * desktop. we should fix this". INF-7386 found a drag on the view selected
+ * desktop. we should fix this". An earlier task found a drag on the view selected
  * nothing, a site's copy button was refused the clipboard, and a right click
  * showed no menu.
  *
  * The promised result: a drag on the view's picture selects the page's
  * words; a right click on them opens the window's own Copy, Paste and Select
  * all, whose pick reaches the page; and a site may write the clipboard once
- * the captain's press reaches it, until Return control takes that back. A
- * site's copy command, refused on the crewmate's click, runs on the
- * captain's press, in a page the captain reloaded too: INF-7386 found a
- * crewmate's click on a copy button wrote the clipboard. The window's menu
+ * the person's press reaches it, until Return control takes that back. A
+ * site's copy command, refused on the helper's click, runs on the
+ * person's press, in a page the person reloaded too: An earlier task found a
+ * helper's click on a copy button wrote the clipboard. The window's menu
  * is answered in the main process, which picks Select all, and the copy
  * command copies with nothing selected, so no person's clipboard is read or
  * written. The data is one page this Mac serves on a loopback port; it needs
@@ -77,8 +77,8 @@ const selection = (app: ElectronApplication, url: string) =>
 const answer = (app: ElectronApplication, url: string) =>
   onPage(app, url, "document.getElementById('answer')?.textContent ?? null");
 
-/** The site's Copy nothing button pressed by a script with a click behind it, as the crewmate's click is. */
-const pressWithoutCaptain = (app: ElectronApplication, url: string) =>
+/** The site's Copy nothing button pressed by a script with a click behind it, as the helper's click is. */
+const pressWithoutPerson = (app: ElectronApplication, url: string) =>
   app.evaluate(async ({ webContents }, siteUrl) => {
     const contents = webContents
       .getAllWebContents()
@@ -89,12 +89,12 @@ const pressWithoutCaptain = (app: ElectronApplication, url: string) =>
 const writePermission = (app: ElectronApplication, url: string) =>
   onPage(app, url, "navigator.permissions.query({ name: 'clipboard-write' }).then((p) => p.state)");
 
-test("a drag selects the page's words, a right click opens the window's menu, and a site may copy while the captain holds it", async () => {
+test("a drag selects the page's words, a right click opens the window's menu, and a site may copy while the person holds it", async () => {
   test.setTimeout(180_000);
   const launched = await launchApp({ withMockProvider: true, scenarios: [taskBrowserJourneys] });
   const { page, app } = launched;
   const site = createServer((request, response) => {
-    // The take journey's crewmate waits for words this page never says.
+    // The take journey's helper waits for words this page never says.
     if (request.url === "/ready") {
       response.end("no");
       return;
@@ -111,7 +111,7 @@ test("a drag selects the page's words, a right click opens the window's menu, an
       const row = (await window.heygm.tasks.board()).tasks.find((t) => t.title === wanted);
       return (row ? await window.heygm.tasks.detail(row.id) : null) as TaskDetail;
     }, title);
-  // The window's menu, answered here: what it offered, then the captain's pick of Select all.
+  // The window's menu, answered here: what it offered, then the person's pick of Select all.
   await app.evaluate(({ Menu }) => {
     const offered: string[][] = [];
     (globalThis as Record<string, unknown>).browserMenusOffered = offered;
@@ -127,7 +127,7 @@ test("a drag selects the page's words, a right click opens the window's menu, an
     app.evaluate(() => (globalThis as Record<string, unknown>).browserMenusOffered as string[][]);
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
-    const task = await test.step("the captain takes a task's browser on the page", async () => {
+    const task = await test.step("the person takes a task's browser on the page", async () => {
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
       await expect
@@ -135,8 +135,8 @@ test("a drag selects the page's words, a right click opens the window's menu, an
         .toMatchObject({ state: "open" });
       const opened = await detail();
       await expect.poll(() => answer(app, url), { timeout: 30_000 }).toBe("no answer");
-      // The crewmate drives: the site's copy command is refused.
-      await pressWithoutCaptain(app, url);
+      // The helper drives: the site's copy command is refused.
+      await pressWithoutPerson(app, url);
       await expect.poll(() => answer(app, url)).toBe("copy answered false");
       await expandDock(page, "now");
       await pressRow(page, opened.key);
@@ -146,14 +146,14 @@ test("a drag selects the page's words, a right click opens the window's menu, an
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageTake() })
         .click();
-      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "captain", {
+      await expect(view(page, opened.id)).toHaveAttribute("data-browser-state", "person", {
         timeout: 30_000,
       });
       return opened;
     });
 
     await test.step("a drag across the words on the picture selects them, and lets the site write the clipboard", async () => {
-      // Taking control alone lets no site write: the captain's press does.
+      // Taking control alone lets no site write: the person's press does.
       expect(await writePermission(app, url)).not.toBe("granted");
       const from = await onPicture(app, page, task.id, url, "words", 0.004);
       const to = await onPicture(app, page, task.id, url, "words", 1.1);
@@ -174,7 +174,7 @@ test("a drag selects the page's words, a right click opens the window's menu, an
       await expect.poll(() => selection(app, url)).toContain("Copy link");
     });
 
-    await test.step("the captain's press runs a site's copy command, in a page reloaded while the captain holds it", async () => {
+    await test.step("the person's press runs a site's copy command, in a page reloaded while the person holds it", async () => {
       await onPage(app, url, "setTimeout(() => location.reload(), 0)");
       await expect.poll(() => answer(app, url)).toBe("no answer");
       const at = await onPicture(app, page, task.id, url, "nothing", 0.5);
@@ -187,9 +187,9 @@ test("a drag selects the page's words, a right click opens the window's menu, an
         .locator("[data-browser-chrome]")
         .getByRole("button", { name: m.cardPageGive() })
         .click();
-      await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "captain");
+      await expect(view(page, task.id)).not.toHaveAttribute("data-browser-state", "person");
       await expect.poll(() => writePermission(app, url)).not.toBe("granted");
-      await pressWithoutCaptain(app, url);
+      await pressWithoutPerson(app, url);
       await expect.poll(() => answer(app, url)).toBe("copy answered false");
     });
   } finally {

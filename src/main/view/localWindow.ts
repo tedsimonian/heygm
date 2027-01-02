@@ -16,13 +16,13 @@ import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { taskUseReadArgsFor } from "./taskUseReadings";
 
 /**
- * The window on the first mate's own computer as a view of it
- * (docs/view.md, "The window on the first mate's own computer"): every
+ * The window on the GM's own computer as a view of it
+ * (docs/view.md, "The window on the GM's own computer"): every
  * core request the window makes goes over the connection, through the
- * local door, and every push the first mate makes comes back the same way,
+ * local door, and every push the GM makes comes back the same way,
  * as a view on another computer asks and hears. Admitted by the door's key,
  * it is no device on the list and asks what the window always could: every
- * request but a computer's work, as the captain himself, Secrets included.
+ * request but a computer's work, as the person himself, Secrets included.
  *
  * A task's browser is watched over the same connection, as one viewer for
  * every window here, and its pictures come back as the connection's `live`
@@ -43,16 +43,16 @@ export type LocalWindowOptions = {
   onBack?: () => void;
   /** The door refused the window's key twice: the link has stopped dialing for good. */
   onLost?: () => void;
-  /** The first mate welcomes the window, or no longer does. */
+  /** The GM welcomes the window, or no longer does. */
   onContact?: (inReach: boolean) => void;
-  /** The first mate moved to another computer; the shell starts the window over as its window. */
+  /** The GM moved to another computer; the shell starts the window over as its window. */
   onMoved?: () => void;
   /**
-   * Each welcome, on a connection the first mate never saw before: a drop
+   * Each welcome, on a connection the GM never saw before: a drop
    * it dialed through at once changes no contact, and is still a new one.
    */
   onWelcome?: () => void;
-  /** This computer's key reminder, which the first mate may ask this window to switch. */
+  /** This computer's key reminder, which the GM may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
   /** Opens the link; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
@@ -73,7 +73,7 @@ const DOOR_GRANT: DeviceGrant = {
 };
 
 /**
- * The waits between dials while the door does not answer. A first mate
+ * The waits between dials while the door does not answer. A GM
  * starting, or starting again, opens its door a few seconds after the
  * window first dials: the window dials every tenth of a second for the ten
  * seconds it waits for a welcome, so it is welcomed as soon as the door
@@ -108,8 +108,8 @@ export class LocalWindow {
     });
     this.browsers = new BrowserWatches((channel, args) => this.link.invoke(channel, args));
     this.calls = new CallsOverLink(
-      (live) => options.broadcast("inf:call:live", live, false),
-      (callId) => this.link.invoke("inf:call:end", [callId]),
+      (live) => options.broadcast("gm:call:live", live, false),
+      (callId) => this.link.invoke("gm:call:end", [callId]),
     );
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
@@ -132,11 +132,11 @@ export class LocalWindow {
       onPush: (channel, payload, replayed) =>
         options.broadcast(channel as PushChannel, payload, replayed),
       onLive: (channel, payload) => {
-        if (channel === "inf:browser:frame") this.browsers.show(payload);
+        if (channel === "gm:browser:frame") this.browsers.show(payload);
         // A call's state and speech: the window that started it plays it, by its call's id.
-        if (channel === "inf:call:live") this.calls.heard(payload);
-        // The key reminder the first mate asked to switch: the rest of this
-        // computer's look the first mate changes itself.
+        if (channel === "gm:call:live") this.calls.heard(payload);
+        // The key reminder the GM asked to switch: the rest of this
+        // computer's look the GM changes itself.
         if (channel === WINDOW_ASK_LIVE)
           void answerWindowAsk(
             payload,
@@ -145,18 +145,18 @@ export class LocalWindow {
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
               return answerKeyReminders(options.keyReminders?.(), asked, args);
             },
-            (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
+            (id, answer) => this.link.invoke("gm:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
-        if (channel === "inf:event") options.broadcast("inf:event", payload, false);
+        if (channel === "gm:event") options.broadcast("gm:event", payload, false);
         // The computers' live readings, outside the numbering.
-        if (channel === "inf:computers:resources")
-          options.broadcast("inf:computers:resources", payload, false);
+        if (channel === "gm:computers:resources")
+          options.broadcast("gm:computers:resources", payload, false);
         // An open card's draft another window changed, outside the numbering.
-        if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload, false);
+        if (channel === "gm:cards:draft") options.broadcast("gm:cards:draft", payload, false);
       },
       onCaughtUp: (catchUp) => {
-        // A new connection: the first mate forgot every watch with the last one.
+        // A new connection: the GM forgot every watch with the last one.
         this.browsers.again();
         // The first welcome comes before the window reads anything; a later
         // reload means pushes the journal no longer held were missed.
@@ -171,7 +171,7 @@ export class LocalWindow {
         options.onWelcome?.();
       },
       onDropped: () => this.calls.dropped(),
-      // The first mate moved to another computer (docs/devices.md, "Moving the first mate").
+      // The GM moved to another computer (docs/devices.md, "Moving the GM").
       onMoved: () => {
         if (!this.closed) options.onMoved?.();
       },
@@ -185,7 +185,7 @@ export class LocalWindow {
     this.link.start();
   }
 
-  /** Resolves once the first mate welcomed the window, or after `timeoutMs` regardless. */
+  /** Resolves once the GM welcomed the window, or after `timeoutMs` regardless. */
   ready(timeoutMs = 10_000): Promise<void> {
     return new Promise((resolve) => {
       const timer = setTimeout(() => {
@@ -210,7 +210,7 @@ export class LocalWindow {
     return this.link.connection();
   }
 
-  /** The contract changes the first mate's welcome listed; null before its first welcome. */
+  /** The contract changes the GM's welcome listed; null before its first welcome. */
   homeChanges(): readonly string[] | null {
     return this.link.state().homeChanges;
   }
@@ -223,7 +223,7 @@ export class LocalWindow {
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
     // The window's preload reads the answer against the contract, as before.
-    if (channel === "inf:call:start")
+    if (channel === "gm:call:start")
       return (await this.calls.start(
         () => this.link.invoke(channel, rawArgs),
         viewer,

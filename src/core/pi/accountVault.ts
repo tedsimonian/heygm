@@ -362,7 +362,7 @@ export class AccountVault {
     } catch (caught) {
       // Sweep now, and again once the backend's in-flight work settles: an aborted login rejects
       // while its runtime creation is still running, and that work re-creates the store dir after a
-      // lone immediate sweep - the orphan-store leak (fm3000-devmode-auth-message-s1).
+      // lone immediate sweep - the orphan-store leak (devmode-auth-message-s1).
       if (backend && id) {
         const accountId = id;
         const owner = backend;
@@ -540,7 +540,7 @@ export class AccountVault {
       );
       this.saveRegistry();
       // A sign-out waiting on a new write time may not see one: a store the
-      // app cannot read now has none to compare. The captain's Sign in is
+      // app cannot read now has none to compare. The person's Sign in is
       // itself the way back. A refusal is not.
       if (this.cutOff(accountId)?.class === "signed_out") this.clearCutOff(accountId);
       // The next read must see the fresh credential, not the cached rejection.
@@ -600,7 +600,7 @@ export class AccountVault {
   /**
    * Whether the account serves models, from the last status read: the one
    * serveability predicate (`servesModels`) the routing pool, the flagship
-   * and crew delivery read. undefined = not yet checked, which stays
+   * and studio delivery read. undefined = not yet checked, which stays
    * eligible where eligibility is asked.
    */
   servesSync(accountId: string): boolean | undefined {
@@ -635,7 +635,7 @@ export class AccountVault {
   }
 
   /**
-   * Record a typed cut-off a session observed on this account (crew
+   * Record a typed cut-off a session observed on this account (studio
    * transport, the seat): a durable fact that survives a restart and clears
    * only when a fact changes (`AccountCutOff`). `signed_out` and `refused`
    * withhold the account at once - it stays connected, since only proof
@@ -649,7 +649,7 @@ export class AccountVault {
     if (!account || !this.get(accountId)) return;
     const now = this.now();
     // The provider refused the allowance again, with or without a reset:
-    // what the captain tried is answered.
+    // what the person tried is answered.
     if (cutOff.class === "no_headroom" && account.goesByAnswers) {
       delete account.goesByAnswers;
       this.saveRegistry();
@@ -709,7 +709,7 @@ export class AccountVault {
 
   /**
    * Hear every cut-off recorded or cleared, on any account, once the fact
-   * is saved and after the caller's own work: crew delivery re-reads
+   * is saved and after the caller's own work: studio delivery re-reads
    * serveability at once rather than at the next tick. Returns the
    * unsubscription.
    */
@@ -865,7 +865,7 @@ export class AccountVault {
   }
 
   /**
-   * The captain's "Try Claude again": a refusal clears on their word, and
+   * The person's "Try Claude again": a refusal clears on their word, and
    * the next turn is the attempt. Answers whether a refusal stood.
    */
   tryAgain(accountId: string): boolean {
@@ -875,7 +875,7 @@ export class AccountVault {
   }
 
   /**
-   * The captain's Try again on a spent allowance a recheck saw unchanged:
+   * The person's Try again on a spent allowance a recheck saw unchanged:
    * the hold ends on their word, the account goes by its provider's
    * answers rather than its reading (`goesByAnswers`), and the next turn is
    * the attempt. A refusal of it is held again, as any other.

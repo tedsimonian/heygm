@@ -5,10 +5,10 @@ import { EMPTY_BATCH_RECORD } from "@shared/batches";
 import type { DecisionOutcome, DecisionState } from "@shared/decisions";
 import type { MergeReview } from "@shared/mergeReview";
 import { expect, it, vi } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { deferred } from "../../../tests/helpers/deferred";
 import { readingsNone } from "../../../tests/helpers/mergeReadings";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { combine } from "../batches/combine";
 import { combined, toldRebuild } from "../batches/line";
@@ -27,7 +27,7 @@ vi.setConfig({ testTimeout: 10_000 });
 
 // The approved merge-offer rule: only metadata reaches the question, and an offered yes cannot survive a new head, direction revision or disabled use.
 it("reads committed file counts, keeps the answer in the ledger and invalidates only its authority", async () => {
-  const h = setup(fakeCrewmate(), { realWorkspace: true });
+  const h = setup(fakeHelper(), { realWorkspace: true });
   const repo = gitRepo();
   try {
     const git = (...args: string[]) =>
@@ -66,7 +66,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       id: "d-meter",
       text: "Merge changes limited to meter.ts.",
       revision: 1,
-      origin: "captain-turn",
+      origin: "person-turn",
       heard: { from: "turn" },
       scope: project.id,
     };

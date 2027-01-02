@@ -15,9 +15,9 @@ import { PiAccountBackend } from "../pi/piAccountBackend";
 import type { QuotaHttp } from "../quota/http";
 import { createOwnAccounts } from "./ownAccounts";
 
-// INF-8661 part 10: the home and a computer that runs work build their own
+// The home and a computer that runs work build their own
 // sign-ins with one function, differing only in whether macOS may ask, so the
-// same facts read the same on both. INF-560, the captain's answer: "let the
+// same facts read the same on both. The person's answer: "let the
 // row say sign in again when the token has lapsed".
 const KIMI = "acct_kimi_lapsed";
 

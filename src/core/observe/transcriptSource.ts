@@ -10,19 +10,19 @@ import { SessionRecordStore } from "../storage/sessionRecordStore";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
- * Which file, if any, holds a crewmate's transcript. `tasks.session_file`
- * is the backend's opaque resume token: a Pi JSONL path for Pi crewmates,
+ * Which file, if any, holds a helper's transcript. `tasks.session_file`
+ * is the backend's opaque resume token: a Pi JSONL path for Pi helpers,
  * but a session id for Claude - which is why treating it as a path
- * rendered every Claude crewmate as a blank pane. A Claude crewmate's
- * transcript is read from the app's own copy, beside a Pi crewmate's file
+ * rendered every Claude helper as a blank pane. A Claude helper's
+ * transcript is read from the app's own copy, beside a Pi helper's file
  * in its task's record dir, which outlives the client's 30-day sweep; from
  * the client's own file before the first copy lands, and while it holds a
  * turn's tail the copy has not caught up with yet.
  */
-export type CrewmateTranscriptSource = {
+export type HelperTranscriptSource = {
   /**
    * The dialect of the task's record: its backend's, Pi for an Antigravity
-   * crewmate, whose record the app writes in the Pi dialect; null when its
+   * helper, whose record the app writes in the Pi dialect; null when its
    * account is gone.
    */
   backend: TranscriptDialect | null;
@@ -30,24 +30,24 @@ export type CrewmateTranscriptSource = {
   path: string | null;
 };
 
-export type CrewmateTranscriptResolver = (task: TaskRecord) => CrewmateTranscriptSource;
+export type HelperTranscriptResolver = (task: TaskRecord) => HelperTranscriptSource;
 
 /** The default when no broker is wired: every session file is Pi's. */
-export const piOnlyTranscriptResolver: CrewmateTranscriptResolver = (task) => ({
+export const piOnlyTranscriptResolver: HelperTranscriptResolver = (task) => ({
   backend: "pi",
   path: task.sessionFile,
 });
 
-export function createCrewmateTranscriptResolver(deps: {
+export function createHelperTranscriptResolver(deps: {
   backendOf: (accountId: string) => BackendId | undefined;
   /** The account's own config dir when its backend keeps one. */
   configDirOf: (accountId: string) => string | undefined;
-  /** Where the app keeps a task's session records (`crewmates/<task>/sessions/`). */
+  /** Where the app keeps a task's session records (`helpers/<task>/sessions/`). */
   recordDirOf: (taskId: string) => string;
-}): CrewmateTranscriptResolver {
+}): HelperTranscriptResolver {
   const clients = new Map<string, ClientFileSearch>();
   return (task) => {
-    // A crewmate on another computer: its token names that computer's file,
+    // A helper on another computer: its token names that computer's file,
     // so this Mac reads the copy it keeps of the record, by the same name.
     if (task.deviceId) {
       const path = placedCopyOf(deps.recordDirOf(task.id), task.sessionFile);
@@ -78,7 +78,7 @@ export function createCrewmateTranscriptResolver(deps: {
     return { backend, path: copy ?? client };
   };
 
-  // Every crew task read, the list poll's included, resolves on the main
+  // Every studio task read, the list poll's included, resolves on the main
   // thread, and an account's store can hold thousands of project folders. So
   // a read checks only the folders the client names after the worktree; the
   // walk for a session under any other name runs after the read, once for

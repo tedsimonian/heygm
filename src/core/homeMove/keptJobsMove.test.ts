@@ -13,11 +13,11 @@ import { handOverKeptJobs } from "./handOver";
 import { HandOverJournal } from "./handOverJournal";
 
 /**
- * Outside request #2057: after a first mate moves to another computer, Kept
+ * Outside request #2057: after a GM moves to another computer, Kept
  * running still lists every recorded kept job under the computer it runs on.
  * The rule, checked across every list of up to three jobs:
  *
- * After a first mate's move, each recorded kept job is listed under the
+ * After a GM's move, each recorded kept job is listed under the
  * computer it runs on: one the old home ran itself under the old home's new
  * entry, one on the destination under this computer, any other where it
  * was; a move that does not finish gives back the same list.
@@ -50,7 +50,7 @@ function job(index: number, kind: (typeof KINDS)[number]): KeptJob {
     remove: `launchctl bootout gui/501/com.example.backup-${index}`,
     folder: `/Users/someone/Library/Application Support/HeyGM/kept/task-${index}-s1-${where}`,
     task: `task-${index}`,
-    key: `INF-${index}`,
+    key: `HGM-${index}`,
     at: 1_700_000_000_000 + index,
     ...(kind.untilClose ? { untilClose: true as const } : {}),
   };
@@ -82,12 +82,12 @@ function write(file: string, jobs: readonly KeptJob[]): void {
 
 const BOUND = 3;
 
-describe("the kept jobs a first mate's move carries", () => {
+describe("the kept jobs a GM's move carries", () => {
   it(`lists each job under the computer it runs on, and gives the list back when the move does not finish, for every list of up to ${BOUND} jobs`, () => {
     const root = scratchDir("heygm-kept-jobs-move-");
-    const oldFile = keptJobsFile(join(root, "old", "crewmates"));
+    const oldFile = keptJobsFile(join(root, "old", "helpers"));
     const destinationHome = join(root, "destination");
-    const arrived = keptJobsFile(join(destinationHome, "crewmates"));
+    const arrived = keptJobsFile(join(destinationHome, "helpers"));
     mkdirSync(dirname(arrived), { recursive: true });
     const journal = new HandOverJournal([], () => {}, join(root, "made-since"));
     let cases = 0;

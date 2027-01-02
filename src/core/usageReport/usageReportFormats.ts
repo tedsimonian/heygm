@@ -14,7 +14,7 @@ export type UsageReportFormat = "claude-code" | "standard";
 export type OtlpSignal = "metrics" | "logs" | "traces";
 
 /** Who a row's work was for, as the report groups it. */
-export type UsageRole = "firstmate" | "crewmate" | "other";
+export type UsageRole = "gm" | "helper" | "other";
 
 /** A ledger row with the grouping the report adds; never a title, project or words. */
 export type ReportedRow = UsageRow & {
@@ -24,7 +24,7 @@ export type ReportedRow = UsageRow & {
   sessionId: string;
   /** The turn that made the request, as Claude Code's `prompt.id`. */
   promptId: string;
-  /** A custom connection model's provider name (`FmUsage.providerName`). */
+  /** A custom connection model's provider name (`GmUsage.providerName`). */
   providerName?: string;
   /** The turn span this call belongs to, when a session's turn was heard. */
   parent?: { traceId: string; spanId: string; since: number };
@@ -147,7 +147,7 @@ export function wordsAttributes(words: TurnWords): Record<string, string> {
 /**
  * The messages as JSON within the bound, keeping whole messages from one
  * end, else one message's first parts. Each message and part is serialized
- * once: a crewmate's turn runs from its start to idle and holds hundreds of
+ * once: a helper's turn runs from its start to idle and holds hundreds of
  * messages, read on the main process at each turn's end.
  */
 function boundedJson(

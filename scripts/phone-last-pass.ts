@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { checkJobFailures, type RunJob } from "./phone-request-jobs.ts";
 
 /**
- * Fix 4 of the daily velocity review (the captain's "After a pass, let a phone request find its last pass itself"): an
+ * Fix 4 of the daily velocity review (the person's "After a pass, let a phone request find its last pass itself"): an
  * affected phone request on a branch that names no `last_pass` takes the version of the branch's newest affected request
  * that passed, so only the change's own edits since it choose its parts (docs/testing.md, "The phone check on request").
  * `phone.yml`'s `run-name` gives exactly such a request this title; any other run on the branch, one of named parts,
@@ -32,7 +32,7 @@ export function lastPass(runs: readonly PhoneRun[], current: number): { commit: 
 export const NO_PARTS_REQUEST_TITLES = [AFFECTED_REQUEST_TITLE, "phone · whole request"] as const;
 
 /**
- * Fix 2 of the phone queue review (the captain's "a request after a failed one keeps the parts that passed, when edits
+ * Fix 2 of the phone queue review (the person's "a request after a failed one keeps the parts that passed, when edits
  * since reach none of them"): the newest request of no named parts among `runs` that started before the run `current`,
  * when it ended in a failure; undefined when the newest one passed or none is found. A cancelled run is passed over,
  * as the repeat guard passes it over, since a newer request replaced it before it ended, and so is a run that failed

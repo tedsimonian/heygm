@@ -10,17 +10,17 @@ import { renderAppToolReply } from "./appToolCommands";
 // runner.
 vi.setConfig({ testTimeout: 30_000 });
 
-// Intent: INF-11338, filed from INF-11090's gate rerun - a crewmate served task commands reads in
+// Intent: Filed from an earlier task's gate rerun - a helper served task commands reads in
 // its first key read every field the typed `tasks` key read shows whole, goal and outcome
 // included, so it spends no request on a field read (the rerun found the command form leaving out
 // a 557-character outcome and a 713-character goal the typed read kept). As two rules
 // (docs/axi-commands.md):
 // 1. the command answer keeps whole every field the typed key read keeps, unless keeping them all
-//    would pass the 30,000 characters a crewmate's shell shows whole;
+//    would pass the 30,000 characters a helper's shell shows whole;
 // 2. it never passes that band, and every field it leaves out is named with its exact size.
 // 3. a closing offer's own body is its words, beside every other part of the resolution as saved,
-//    and the omitted list names its markup with its size (INF-17284: markup was most of what a
-//    closed task's read cost the first mate).
+//    and the omitted list names its markup with its size (markup was most of what a
+//    closed task's read cost the GM).
 // Bounded check: goal, outcome, reports and brief each absent, at the typed read's 1,000-character
 // edge or one past it; card_words absent, at the edge, one past it or 14,000; the closing
 // resolution absent, carrying its offer in the card at 1,000, 1,001 or 14,000, or carrying its
@@ -55,7 +55,7 @@ function resolution(chars: number, offerInCard: boolean): Resolution {
     card: {
       id: "card-2b5db1dc-gate-verdict",
       taskId: "2b5db1dc",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Command gate verdict",
       meta: "",
@@ -66,7 +66,7 @@ function resolution(chars: number, offerInCard: boolean): Resolution {
     offer: {
       basis: "emitted",
       fingerprint: "fp-gate-verdict",
-      author: "crewmate",
+      author: "helper",
       title: "Command gate verdict",
       meta: "",
       actions: [{ id: "hold", label: "Hold and start the follow-ups", default: true }],
@@ -135,14 +135,14 @@ const CARD_MARKUP = `<p>${prose(2_000)}</p>`;
 
 function row(one: Case): TaskQueryRow {
   return {
-    key: "INF-11090",
+    key: "HGM-11090",
     task_id: "2b5db1dc",
     kind: "work",
     status: "done",
     title: "Repo rule: rerun command gate after the two command fixes",
-    project: "INF",
+    project: "HGM",
     priority: 1,
-    assignee: "crewmate",
+    assignee: "helper",
     branch: "heygm/rerun-command-gate",
     policies: {
       delivery: { value: "queue-pr", source: "project" },

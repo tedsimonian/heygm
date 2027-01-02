@@ -15,7 +15,7 @@ import { GLANCE_TITLE_CUT, glanceOf } from "./phoneGlance";
 import { APPLE_PAYLOAD_LIMIT, PhonePushes } from "./phonePush";
 
 /**
- * What each sealed push tells the phone's Home Screen widget (INF-7404's
+ * What each sealed push tells the phone's Home Screen widget (an earlier task's
  * approved plan, piece 3; docs/phone-push.md, "What the widget is told").
  * The board and cards are the desktop's recorded project-filter reading
  * (PhoneProjectFocus.generated.json), whose counts that fixture's own
@@ -73,16 +73,16 @@ describe("glanceOf", () => {
     const home = focus();
     const changed: Record<string, Partial<Card>> = {
       "card-1": { minimized: true },
-      "card-5": { ended: { by: "crewmate", line: "Its helper ended this card: done.", at: AT } },
-      "card-fm": { awaiting: "answer" },
+      "card-5": { ended: { by: "helper", line: "Its helper ended this card: done.", at: AT } },
+      "card-gm": { awaiting: "answer" },
     };
     const cards = home.cards.map((card) => ({ ...card, ...changed[card.id] }));
     const glance = glanceOf(home.board, cards, AT);
     expect(glance.cards.map((card) => card.id)).toEqual(["card-6", "card-7", "card-8", "card-99"]);
     expect(glance.open).toBe(4);
     // A card sent back to its author's answer is back on the stage.
-    const back = cards.map((card) => (card.id === "card-fm" ? { ...card, sentBackAt: AT } : card));
-    expect(glanceOf(home.board, back, AT).cards[0]?.id).toBe("card-fm");
+    const back = cards.map((card) => (card.id === "card-gm" ? { ...card, sentBackAt: AT } : card));
+    expect(glanceOf(home.board, back, AT).cards[0]?.id).toBe("card-gm");
   });
 
   it("lists the most recently written working task first, the board's order breaking a tie", () => {
@@ -94,10 +94,10 @@ describe("glanceOf", () => {
     expect(glance.tasks.map((task) => task.id)).toEqual(["t-7", "t-2", "t-4"]);
   });
 
-  // INF-9261, the captain's "Split by color: ember counts crew working now, cyan the rest": a crewmate waiting for its
+  // The person's "Split by color: ember counts studio working now, cyan the rest": a helper waiting for its
   // checks (t-13) or with nothing continuing (t-3) is idle, so it never takes a working row or counts as working,
   // however recently it was written.
-  it("gives an idle crewmate, a checks wait included, no working row and no working count", () => {
+  it("gives an idle helper, a checks wait included, no working row and no working count", () => {
     const home = focus();
     const written: Record<string, number> = { "t-13": AT, "t-3": AT - 10_000 };
     const tasks = home.board.tasks.map((task) =>
@@ -108,7 +108,7 @@ describe("glanceOf", () => {
     expect(glance.working).toBe(6);
   });
 
-  // INF-7418's review of the combined version: a task resting at Working's end, waiting on others (t-11) or put off by
+  // A review of the combined version: a task resting at Working's end, waiting on others (t-11) or put off by
   // you (t-12), is not working in the count, so it never takes a working row, however recently it was written.
   it("gives a task resting at Working's end no working row, however recently it was written", () => {
     const home = focus();
@@ -249,10 +249,10 @@ describe("the widget's facts in each push", () => {
       ids.map(
         (id): Card => ({
           id,
-          author: "crewmate",
+          author: "helper",
           priority: 15,
           title: "Plan the launch week",
-          meta: "crewmate",
+          meta: "helper",
           body: "Three dates fit; pick one.",
           actions: [],
           status: "ready",

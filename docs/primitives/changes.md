@@ -15,7 +15,7 @@ its checks,
 its reviews,
 its story,
 the consent given and the merge are facts about the change at a version rather than fields scattered over the task.
-A task carries one change on its own branch and one for every other pull request it names, whoever opened it (INF-2490): one change per pull request.
+A task carries one change on its own branch and one for every other pull request it names, whoever opened it: one change per pull request.
 A fork may use the same branch name as the task; its source and request number keep the review, checks and story separate.
 On a project that merges a person's approved changes in batches of their own,
 the task's own change is its pushed branch,
@@ -46,7 +46,7 @@ A click identifies who asked, not what landed; the change keeps its receipt acro
 Use the change whenever a feature needs a fact about a pushed version: a check reading, a verdict, a story, a consent or a receipt.
 Do not put a judgment in it:
 every value is a fact the host held or was told,
-and the crew's readiness,
+and the studio's readiness,
 flake,
 settlement and stopping judgments stay in the delivery guidance (`resources/runbooks/delivery`),
 what each care asks in the care guidance (`resources/runbooks/care`).
@@ -92,8 +92,8 @@ Work that ships nothing - an answer, a review the host raised, work in the perso
   `branch`),
   `check_change` (`pull`,
   or one of the task's change ids),
-  `prepare_change` and `show_merge_card` in the crewmate's tools ([`../src/core/pi/crewTools.ts`](../../src/core/pi/crewTools.ts)),
-  and a review commissioned with `spawn_crewmate review_of`.
+  `prepare_change` and `show_merge_card` in the helper's tools ([`../src/core/pi/studioTools.ts`](../../src/core/pi/studioTools.ts)),
+  and a review commissioned with `spawn_helper review_of`.
 - Which change is current:
   the task's own,
   or the one `delivery.checkTarget` selects,
@@ -101,7 +101,7 @@ Work that ships nothing - an answer, a review the host raised, work in the perso
   a named change id,
   a successful `open_change` (its `branch`,
   or the checked-out branch when it names none),
-  a saved-story merge card for the checked-out branch's change and the captain's click on a merge card naming a review set.
+  a saved-story merge card for the checked-out branch's change and the person's click on a merge card naming a review set.
 
 ## Operations and lifecycle
 
@@ -112,7 +112,7 @@ while the task is open - and `TaskStore` projects it again on every write that c
 Another pull request's change comes into being when the task first names it, by a review, a selection or an approval of it on another branch.
 One the task opened in another project the app manages is that project's change:
 its review names the project (`MergeReview.repoId`),
-and the record keeps it under that project's id (INF-2510;
+and the record keeps it under that project's id (an earlier task;
 [the forge seam](../forge.md),
 "A change in another project").
 Each head the project's host saw makes one version,
@@ -138,23 +138,23 @@ Every change takes a merged receipt from its own merge on the record, never from
 A merge that keeps the task open stays when the branch names its next pull request:
 the merged one keeps its handle and receipt as a change of its own,
 the own change follows the next one with every version the branch pushed,
-and leads the changes on its branch (INF-15132).
+and leads the changes on its branch.
 A batched change's merge is its batch's: the receipt names the change's own commit on the default branch where it could be read, and stays without one where it could not.
 A task's hard delete takes its change; a project removed keeps what its changes recorded.
 In this piece the record is still a projection:
 the delivery fields stay their writers' and readers' slot,
-and the change record keeps no second source (INF-1868 piece 5);
+and the change record keeps no second source;
 dropping those fields waits for readers that read the change first.
 
 A merge card names one change.
-Its merge effect's `after` says what follows (INF-2744):
+Its merge effect's `after` says what follows:
 `close` is a finishing merge,
 which closes the task once nothing else on it is open;
-`continue` keeps the task open and its crewmate hears the outcome once.
+`continue` keeps the task open and its helper hears the outcome once.
 A task may have several merge cards up at once, one per pull request.
 The host writes on each merge card which it is (`mergeClosesLine`, [`../src/shared/cards.ts`](../../src/shared/cards.ts)), from the card's own actions.
-A merge made elsewhere closes the task as merged when the crewmate's open merge card for it declared `after: close` and nothing is left,
-or when the first mate settles it and none of the task's pull requests is still open ([the forge seam](../forge.md),
+A merge made elsewhere closes the task as merged when the helper's open merge card for it declared `after: close` and nothing is left,
+or when the GM settles it and none of the task's pull requests is still open ([the forge seam](../forge.md),
 "A requested merge").
 
 ## Authority
@@ -165,22 +165,22 @@ while the existing change watcher follows the upstream maintainers' activity and
 Its fork route is a project choice captured on the task, never permission to merge upstream.
 A change holds facts,
 never permission:
-consent at a version is the captain's click on a card,
+consent at a version is the person's click on a card,
 an approval carried to a repaired version by a declared repair,
 or an override given for that version alone,
 and an override given for the whole task sits on the change ([delivery rigor](../delivery-rigor.md),
 "The record and its holds").
 A batched change's approval is kept at its version while the change waits in line and in its batch,
 and through a send-back from its batch:
-its crewmate is told the reason,
+its helper is told the reason,
 every earlier send-back and the checks that never ran on it,
 and declares its repair with `conflictRepair`.
 A story revised at that version keeps the change's place in line and in its batch, which takes the story's title and words.
 The host's holds read the record's typed facts - the checks, a kept approval's version, consent for an effect - and never the care's name.
-What a care asks of the crew - Default's procedure,
+What a care asks of the studio - Default's procedure,
 Careful's review and live proof - is served guidance,
-and the host neither orders nor refuses by it (the captain,
-INF-1868:
+and the host neither orders nor refuses by it (the person,
+an earlier task:
 "the host only knows the three names as typed fact - a metadata").
 A reading of another branch's pull request writes into the same slot,
 and an approval of it is consent to merge that pull request,
@@ -193,7 +193,7 @@ never by its head.
 
 - Tasks carry a change and inherit its project; a review is a task the host raises on a change at a version ([tasks.md](tasks.md)).
 - Projects and working copies supply where the change lives and its delivery posture ([projects-and-working-copies.md](projects-and-working-copies.md)).
-- Cards and consent: the merge card offers one version, and the captain's click is consent at that version ([cards-and-consent.md](cards-and-consent.md)).
+- Cards and consent: the merge card offers one version, and the person's click is consent at that version ([cards-and-consent.md](cards-and-consent.md)).
 - The forge seam reads the checks and opens, publishes and merges the change ([the forge seam](../forge.md)).
 - Batches of your own combine one person's approved changes of a project into one pull request and merge it;
   the line and the open batch are `Batches`' record on the project's row,
@@ -222,7 +222,7 @@ A remote version the host has not seen pushed carries nothing until it is; a rev
   and when that held note shows:
   the card stack draws both from the change's receipt,
   which keeps the merge's time even when the task stays open ([card authoring](../card-authoring.md),
-  "Work that closed without the captain's click").
+  "Work that closed without the person's click").
 
 ## Checks
 
@@ -241,9 +241,9 @@ A remote version the host has not seen pushed carries nothing until it is; a rev
   and its refusal where the story never reached the version that merged.
 - [`../src/core/orchestrator/changePublication.record.test.ts`](../../src/core/orchestrator/changePublication.record.test.ts):
   the review record at the end of a published story,
-  written only where the project's checks read it or a crewmate asked for it.
+  written only where the project's checks read it or a helper asked for it.
 - [`../src/core/orchestrator/mergeReviews.test.ts`](../../src/core/orchestrator/mergeReviews.test.ts):
-  a review of a pull request named by its number and the captain's click on it;
+  a review of a pull request named by its number and the person's click on it;
   [`mergeReviews.contributor.test.ts`](../../src/core/orchestrator/mergeReviews.contributor.test.ts) holds a reviewed contributor's pull request,
   and [`mergeReviews.skipRules.test.ts`](../../src/core/orchestrator/mergeReviews.skipRules.test.ts) a merge past the branch rules and the click on it.
 - [`../src/core/orchestrator/changeMerge.test.ts`](../../src/core/orchestrator/changeMerge.test.ts):
@@ -269,6 +269,6 @@ A remote version the host has not seen pushed carries nothing until it is; a rev
 ## Where the detail lives
 
 - [The task record](../task-record.md): "A task's change", "A task's change evidence and permissions".
-- [The forge seam](../forge.md): "Check facts and crew judgment", "Saved change stories", "A requested merge", "Batches of your own", "A held batch", "No-mistakes' attestation".
+- [The forge seam](../forge.md): "Check facts and studio judgment", "Saved change stories", "A requested merge", "Batches of your own", "A held batch", "No-mistakes' attestation".
 - [Delivery rigor](../delivery-rigor.md): "The three care names", "The review", "The record and its holds", "The holds".
 - [Runbooks](../runbooks.md): the delivery judgment and the Rigor levels runbook.

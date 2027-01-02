@@ -32,7 +32,7 @@ const LINKED: TailscaleStatus = { ...NO_LINK, authUrl: LINK };
 const HOME_ROW = '[data-device-way="tailscale"]';
 
 function summaryOf(row: Element): string {
-  return row.querySelector(".fm-devices-summary")?.textContent ?? "";
+  return row.querySelector(".gm-devices-summary")?.textContent ?? "";
 }
 
 function buttonsOf(row: Element): string[] {
@@ -41,10 +41,10 @@ function buttonsOf(row: Element): string[] {
 
 test("this computer's row waits for Tailscale's sign-in page, says when its service was not reached, and tries again", async () => {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:list", []);
-  bridge.answer("inf:devices:tailscale:get", NO_LINK);
-  bridge.answer("inf:devices:tailscale:set", UNREACHED);
-  bridge.answer("inf:app:open-external", { ok: true });
+  bridge.answer("gm:devices:list", []);
+  bridge.answer("gm:devices:tailscale:get", NO_LINK);
+  bridge.answer("gm:devices:tailscale:set", UNREACHED);
+  bridge.answer("gm:app:open-external", { ok: true });
   await openSize();
   await openWindow(bridge);
   await openDevices();
@@ -56,27 +56,27 @@ test("this computer's row waits for Tailscale's sign-in page, says when its serv
   expect(buttonsOf(waiting)).not.toContain("Try again");
   expect(waiting.querySelector("[data-tailscale-login-error]")).toBeNull();
 
-  bridge.push("inf:devices:tailscale", UNREACHED);
+  bridge.push("gm:devices:tailscale", UNREACHED);
   const unreached = await shown(`${HOME_ROW}[data-tailscale-sign-in-state="unreachable"]`);
   expect(summaryOf(unreached)).toBe("This computer could not reach Tailscale's sign-in service.");
   const said = unreached.querySelector<HTMLDetailsElement>("[data-tailscale-login-error]");
   expect(said?.open).toBe(false);
   await userEvent.click(page.getByText("What Tailscale said", { exact: true }));
   expect(said?.open).toBe(true);
-  expect(said?.querySelector(".fm-devices-tailscale-said-words")?.textContent).toBe(LOGIN_ERROR);
+  expect(said?.querySelector(".gm-devices-tailscale-said-words")?.textContent).toBe(LOGIN_ERROR);
   expect(buttonsOf(unreached)).not.toContain("Sign in to Tailscale");
 
   await userEvent.click(button(unreached, "Try again"));
   await expect
-    .poll(() => bridge.requests("inf:devices:tailscale:set"))
+    .poll(() => bridge.requests("gm:devices:tailscale:set"))
     .toEqual([[{ enabled: true }]]);
 
   // A link that comes later is the way on, whatever error came before it.
-  bridge.push("inf:devices:tailscale", LINKED);
+  bridge.push("gm:devices:tailscale", LINKED);
   const linked = await shown(`${HOME_ROW}[data-tailscale-sign-in-state="link"]`);
   await gone(`${HOME_ROW} [data-tailscale-login-error]`);
   expect(buttonsOf(linked)).toContain("Sign in to Tailscale");
   expect(buttonsOf(linked)).not.toContain("Try again");
   await userEvent.click(button(linked, "Sign in to Tailscale"));
-  await expect.poll(() => bridge.requests("inf:app:open-external")).toEqual([[LINK]]);
+  await expect.poll(() => bridge.requests("gm:app:open-external")).toEqual([[LINK]]);
 });

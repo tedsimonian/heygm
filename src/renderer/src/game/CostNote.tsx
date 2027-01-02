@@ -43,7 +43,7 @@ export function CostNote({ repoId, first = false }: { repoId?: string; first?: b
   }, [repoId]);
   const usd = read && limitUsd(read.limit);
   return (
-    <div className="fm-game-note fm-game-cost" data-game-cost={first ? "first" : "next"}>
+    <div className="gm-game-note gm-game-cost" data-game-cost={first ? "first" : "next"}>
       <p>
         {m.gameCostUses()}
         {first && (

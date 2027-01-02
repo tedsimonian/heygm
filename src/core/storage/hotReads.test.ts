@@ -32,7 +32,7 @@ function seekPlans<T>(db: Database.Database, table: string, read: () => T) {
   };
 }
 
-// INF-8155: the repeated Automation list needs one timestamp, not the rule's run history.
+// The repeated Automation list needs one timestamp, not the rule's run history.
 it("reads the last recorded fire without sorting or loading the run bodies", () => {
   const db = freshDatabase();
   try {
@@ -87,7 +87,7 @@ it("reads the last recorded fire without sorting or loading the run bodies", () 
   }
 });
 
-// INF-11576: the minute tick's waiting runs and a first mate turn's served inbox
+// The minute tick's waiting runs and a GM turn's served inbox
 // rows must seek their runs, not read every kept run and its prompt.
 it("seeks waiting runs and a served inbox row's run through their own indexes", () => {
   const db = freshDatabase();
@@ -134,7 +134,7 @@ it("seeks waiting runs and a served inbox row's run through their own indexes", 
       store.waiting(rule.id).map(({ id }) => id),
       store.runByInbox(41)?.id,
       store.runByInbox(42)?.id,
-      // A served captain message carries no run.
+      // A served person message carries no run.
       store.runByInbox(43),
     ]);
     expect(result).toEqual([[waiting], [waiting], handled, waiting, undefined]);
@@ -150,8 +150,8 @@ it("seeks waiting runs and a served inbox row's run through their own indexes", 
   }
 });
 
-// INF-8155: idle reconcile must seek stop lines, not walk an on-request task's timeline.
-it("checks for a captain stop through only the stop-line index", () => {
+// Idle reconcile must seek stop lines, not walk an on-request task's timeline.
+it("checks for a person stop through only the stop-line index", () => {
   const db = freshDatabase();
   try {
     const at = Date.parse("2026-12-01T12:00:00Z");
@@ -163,10 +163,7 @@ it("checks for a captain stop through only the stop-line index", () => {
       status: "queued",
       startPolicy: "on-request",
     });
-    const idleRead = () => [
-      tasks.starts.stoppedByCaptain(task),
-      tasks.starts.latestStopAt(task.id),
-    ];
+    const idleRead = () => [tasks.starts.stoppedByPerson(task), tasks.starts.latestStopAt(task.id)];
     const { result, plans } = seekPlans(db, "task_events", idleRead);
     expect(result).toEqual([false, undefined]);
     expect(plans).toEqual(
@@ -174,13 +171,13 @@ it("checks for a captain stop through only the stop-line index", () => {
         "SEARCH task_events USING INDEX task_events_stop_line (task_id=?)",
       ]),
     );
-    tasks.starts.declareCaptainStop(task.id, "firstmate");
-    tasks.note(task.id, "Reviewed the release draft.", { actor: "crewmate", news: false });
+    tasks.starts.declarePersonStop(task.id, "gm");
+    tasks.note(task.id, "Reviewed the release draft.", { actor: "helper", news: false });
     expect(idleRead()).toEqual([true, at]);
     events.insert({
       taskId: task.id,
       at,
-      actor: "firstmate",
+      actor: "gm",
       kind: "status",
       text: "The start failed; try again on request.",
       data: { startPolicy: "on-request" },
@@ -191,7 +188,7 @@ it("checks for a captain stop through only the stop-line index", () => {
   }
 });
 
-// INF-16413: the idle pass reads every live task's start go each minute, so
+// The idle pass reads every live task's start go each minute, so
 // it seeks the go lines alone, never every note and status line of the task.
 it("reads a task's start go through only the start-go index", () => {
   const db = freshDatabase();
@@ -204,22 +201,22 @@ it("reads a task's start go through only the start-go index", () => {
       status: "queued",
       startPolicy: "on-request",
     });
-    tasks.note(task.id, "Reviewed the release draft.", { actor: "crewmate", news: false });
+    tasks.note(task.id, "Reviewed the release draft.", { actor: "helper", news: false });
     const { result, plans } = seekPlans(db, "task_events", () => tasks.starts.goAt(task.id));
     expect(result).toBeUndefined();
     expect(plans.flat().filter((detail) => detail.includes("task_events"))).toEqual([
       "SEARCH task_events USING INDEX task_events_start_go (task_id=?)",
     ]);
-    tasks.starts.recordGo(task.id, "captain", { text: "You started it." }, true);
+    tasks.starts.recordGo(task.id, "person", { text: "You started it." }, true);
     expect(tasks.starts.goAt(task.id)).toBe(at);
   } finally {
     db.close();
   }
 });
 
-// INF-16759: the hold rules read each changed task's rules, and a presentation
+// The hold rules read each changed task's rules, and a presentation
 // pass changes every live task in one turn; compiling the read each time added
-// about 40 ms to the start's busiest turn on a record the captain's size
+// about 40 ms to the start's busiest turn on a record the person's size
 // (tests/e2e/main-thread-freeze.spec.ts).
 it("reads each task's hold rules again with no statement compiled again", async () => {
   const db = freshDatabase();
@@ -273,7 +270,7 @@ it("reads each task's hold rules again with no statement compiled again", async 
   }
 });
 
-// INF-17151's independent review: a merge card's redraw looked for approved versions by searching
+// An earlier task's independent review: a merge card's redraw looked for approved versions by searching
 // every change of the project once for each commit under the change, 0.6 s on the main thread for
 // 256 commits in a project of 15,000 changes.
 it("finds the approved versions under a change in one pass over the project's versions", () => {
@@ -307,7 +304,7 @@ it("finds the approved versions under a change in one pass over the project's ve
   }
 });
 
-// INF-17160: a merge card's redraw also asks for the approved versions a rebase may have replayed
+// A merge card's redraw also asks for the approved versions a rebase may have replayed
 // under the change, on the main thread of a record that keeps thousands of merged tasks.
 it("finds the project's approved versions through its live tasks and its last closed ones alone", () => {
   const db = freshDatabase();

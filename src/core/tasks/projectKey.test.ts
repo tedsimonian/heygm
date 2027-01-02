@@ -4,7 +4,7 @@ import { deriveProjectKey, normalizeProjectKey, PROJECT_KEY_PATTERN } from "./pr
 
 describe("deriveProjectKey", () => {
   it("takes two letters of the first word plus initials of the rest", () => {
-    expect(deriveProjectKey("firstmate-3000", [])).toBe("FI3");
+    expect(deriveProjectKey("pilot-3000", [])).toBe("PI3");
     expect(deriveProjectKey("harbor ledger", [])).toBe("HAL");
     expect(deriveProjectKey("meter-scan-cli-tool", [])).toBe("MESC");
   });
@@ -35,9 +35,9 @@ describe("normalizeProjectKey", () => {
   });
 });
 
-describe("task keys in text (FI3-594)", () => {
+describe("task keys in text", () => {
   it("reads every key a project key can make, and only those", () => {
-    const projects = ["FI3", "SCR", "IO", "ZE10", deriveProjectKey("meter-scan-cli-tool", [])];
+    const projects = ["PI3", "SCR", "IO", "ZE10", deriveProjectKey("meter-scan-cli-tool", [])];
     for (const project of projects) {
       expect(project).toMatch(PROJECT_KEY_PATTERN);
       expect(TASK_KEY_EXACT.test(`${project}-12`)).toBe(true);

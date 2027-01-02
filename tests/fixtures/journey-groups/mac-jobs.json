@@ -47,12 +47,12 @@
           "completed_at": "2026-11-07T18:19:13Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/node-headers",
           "started_at": "2026-11-07T18:19:13Z",
           "completed_at": "2026-11-07T18:19:13Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:19:13Z",
           "completed_at": "2026-11-07T18:19:18Z"
         },
@@ -62,7 +62,7 @@
           "completed_at": "2026-11-07T18:19:28Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/prove-node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/prove-node-headers",
           "started_at": "2026-11-07T18:19:28Z",
           "completed_at": "2026-11-07T18:19:28Z"
         },
@@ -172,7 +172,7 @@
           "completed_at": "2026-11-07T18:34:11Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
+          "name": "Run scripts/check-work-mode.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:34:11Z",
           "completed_at": "2026-11-07T18:34:11Z"
         },
@@ -182,7 +182,7 @@
           "completed_at": "2026-11-07T18:34:11Z"
         },
         {
-          "name": "Post Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Post Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:34:11Z",
           "completed_at": "2026-11-07T18:34:11Z"
         },
@@ -259,12 +259,12 @@
           "completed_at": "2026-11-07T18:19:42Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/node-headers",
           "started_at": "2026-11-07T18:19:42Z",
           "completed_at": "2026-11-07T18:19:42Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:19:42Z",
           "completed_at": "2026-11-07T18:19:48Z"
         },
@@ -274,7 +274,7 @@
           "completed_at": "2026-11-07T18:19:57Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/prove-node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/prove-node-headers",
           "started_at": "2026-11-07T18:19:57Z",
           "completed_at": "2026-11-07T18:19:57Z"
         },
@@ -384,7 +384,7 @@
           "completed_at": "2026-11-07T18:25:39Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
+          "name": "Run scripts/check-work-mode.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:25:39Z",
           "completed_at": "2026-11-07T18:26:03Z"
         },
@@ -394,7 +394,7 @@
           "completed_at": "2026-11-07T18:26:03Z"
         },
         {
-          "name": "Post Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Post Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:26:03Z",
           "completed_at": "2026-11-07T18:26:04Z"
         },
@@ -471,12 +471,12 @@
           "completed_at": "2026-11-07T18:20:07Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/node-headers",
           "started_at": "2026-11-07T18:20:07Z",
           "completed_at": "2026-11-07T18:20:07Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:20:07Z",
           "completed_at": "2026-11-07T18:20:39Z"
         },
@@ -486,7 +486,7 @@
           "completed_at": "2026-11-07T18:20:49Z"
         },
         {
-          "name": "Run ./Application Support/firstmate/.github/actions/prove-node-headers",
+          "name": "Run ./Application Support/gm/.github/actions/prove-node-headers",
           "started_at": "2026-11-07T18:20:49Z",
           "completed_at": "2026-11-07T18:20:49Z"
         },
@@ -596,7 +596,7 @@
           "completed_at": "2026-11-07T18:46:12Z"
         },
         {
-          "name": "Run scripts/check-helper.sh \"dist/mac-universal/HeyGM Dev.app\"",
+          "name": "Run scripts/check-work-mode.sh \"dist/mac-universal/HeyGM Dev.app\"",
           "started_at": "2026-11-07T18:46:12Z",
           "completed_at": "2026-11-07T18:46:12Z"
         },
@@ -606,7 +606,7 @@
           "completed_at": "2026-11-07T18:46:12Z"
         },
         {
-          "name": "Post Run ./Application Support/firstmate/.github/actions/electron-download",
+          "name": "Post Run ./Application Support/gm/.github/actions/electron-download",
           "started_at": "2026-11-07T18:46:12Z",
           "completed_at": "2026-11-07T18:46:12Z"
         },

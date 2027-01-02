@@ -28,7 +28,7 @@ export function appPanelTitleWords(id: string): (() => string) | undefined {
 
 /**
  * The same titles as saved facts (docs/i18n.md, "Saved facts"), for a line
- * saved now and read later, such as Activity's line for a change the captain
+ * saved now and read later, such as Activity's line for a change the person
  * made in one of these panels, which its reader words in its own language.
  * Written out by name rather than read from the table above, so a bundle
  * that words a title keeps only that title's message; `appPanelWords.test.ts`

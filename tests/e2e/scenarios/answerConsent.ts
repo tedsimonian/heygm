@@ -2,18 +2,18 @@ import { renderWake } from "../../../src/core/orchestrator/wakes";
 import type { Scenario } from "../mockProvider";
 
 /**
- * INF-1226: an answer task asks the captain's consent before it uses
- * something sensitive, and only then finds its answer. INF-1220 asked to
+ * An answer task asks the person's consent before it uses
+ * something sensitive, and only then finds its answer. An earlier task asked to
  * sign a test app with the Mac mini's Developer ID identity, and the
- * captain's "Allow signing on the Mac mini" closed the task answered before
- * anything was signed. A captain message carrying
- * the marker has the first mate start a task that only answers. Its
- * crewmate shows INF-1220's consent card, declared `continues`, and on the
- * captain's allow shows its answer on a card it does not go on from.
+ * person's "Allow signing on the Mac mini" closed the task answered before
+ * anything was signed. A person message carrying
+ * the marker has the GM start a task that only answers. Its
+ * helper shows an earlier task's consent card, declared `continues`, and on the
+ * person's allow shows its answer on a card it does not go on from.
  */
 export const ANSWER_CONSENT_MARKER = "find out once I allow it:";
 export const ANSWER_CONSENT_TITLE = "whether the Mac mini can sign the Secrets test app";
-/** INF-1220's consent card, its title and actions as the captain saw them. */
+/** An earlier task's consent card, its title and actions as the person saw them. */
 export const CONSENT_CARD_TITLE = "Allow signing the Secrets test app on the Mac mini?";
 export const CONSENT_ALLOW = {
   id: "allow-mac-mini-signing",
@@ -27,7 +27,7 @@ const SIGNED_RECHECK = { id: "recheck", label: "Check the signatures again" } as
 export const CONSENT_ALLOWED_STEER = renderWake({
   facts: {
     kind: "card-choice",
-    to: "crewmate",
+    to: "helper",
     source: "chrome",
     card: { title: CONSENT_CARD_TITLE },
     choice: CONSENT_ALLOW,
@@ -39,14 +39,14 @@ const ALLOWED_IN_BODY = JSON.stringify(CONSENT_ALLOWED_STEER).slice(1, -1);
 
 export const answerConsent: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream || hasToolResults) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (!latestUserTail.includes(ANSWER_CONSENT_MARKER)) return undefined;
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: ANSWER_CONSENT_TITLE,
               goal: "Sign the Secrets test app on the Mac mini once the user allows it, and say whether it worked.",

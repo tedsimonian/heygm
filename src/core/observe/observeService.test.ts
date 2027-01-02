@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import type { BackendId } from "@shared/providers";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,7 @@ import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { OBSERVE_DISABLED_MESSAGE } from "./gate";
 import { ObserveService } from "./observeService";
-import { createCrewmateTranscriptResolver } from "./transcriptSource";
+import { createHelperTranscriptResolver } from "./transcriptSource";
 
 function jsonl(lines: unknown[]): string {
   return `${lines.map((line) => JSON.stringify(line)).join("\n")}\n`;
@@ -31,11 +31,11 @@ const USAGE_INSERT =
 function taskRow(overrides: Partial<TaskSeed> & Pick<TaskSeed, "id" | "title">): TaskSeed {
   return {
     kind: "work",
-    prompt: `[fm-op] brief for ${overrides.id}`,
+    prompt: `[gm-op] brief for ${overrides.id}`,
     repoId: null,
     repoDir: "/w/default",
     worktreeDir: `/w/worktrees/${overrides.id}`,
-    branch: `fm/task-${overrides.id}`,
+    branch: `heygm/task-${overrides.id}`,
     sessionFile: null,
     accountId: null,
     difficulty: null,
@@ -78,18 +78,18 @@ function claudeJsonl(sessionId: string, cwd: string): string {
 }
 
 describe("ObserveService", () => {
-  it("lists the orchestrator and every crewmate with usage totals from usage_events", async () => {
+  it("lists the orchestrator and every helper with usage totals from usage_events", async () => {
     const root = scratchDir("heygm-observe-");
-    const fmDir = join(root, "firstmate", "sessions");
-    const crewDir = join(root, "crewmates", "ab12", "sessions");
-    mkdirSync(fmDir, { recursive: true });
-    mkdirSync(crewDir, { recursive: true });
-    const fmFile = join(fmDir, "session.jsonl");
-    const crewFile = join(crewDir, "session.jsonl");
+    const gmDir = join(root, "gm", "sessions");
+    const studioDir = join(root, "helpers", "ab12", "sessions");
+    mkdirSync(gmDir, { recursive: true });
+    mkdirSync(studioDir, { recursive: true });
+    const gmFile = join(gmDir, "session.jsonl");
+    const studioFile = join(studioDir, "session.jsonl");
     writeFileSync(
-      fmFile,
+      gmFile,
       jsonl([
-        { type: "session", version: 3, id: "fm-sess", timestamp: "2026-08-13T20:00:00.000Z" },
+        { type: "session", version: 3, id: "gm-sess", timestamp: "2026-08-13T20:00:00.000Z" },
         {
           type: "message",
           id: "u1",
@@ -97,15 +97,15 @@ describe("ObserveService", () => {
           message: {
             role: "user",
             content:
-              "[fm-op] context (not the user)\nrepos:\n- demo\ncrew:\n- none\nquota: ok\n\n[user]\nfix the flaky test",
+              "[gm-op] context (not the user)\nrepos:\n- demo\nstudio:\n- none\nquota: ok\n\n[user]\nfix the flaky test",
           },
         },
       ]),
     );
     writeFileSync(
-      crewFile,
+      studioFile,
       jsonl([
-        { type: "session", version: 3, id: "crew-sess", timestamp: "2026-08-13T20:01:00.000Z" },
+        { type: "session", version: 3, id: "studio-sess", timestamp: "2026-08-13T20:01:00.000Z" },
         {
           type: "message",
           id: "c1",
@@ -126,8 +126,8 @@ describe("ObserveService", () => {
     const settings = new SettingsStore(db);
     const tasks = new TaskService({ db, strict: true });
     const repos = new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused"));
-    settings.setFirstmateSessionFile(fmFile);
-    settings.setFirstmateModel({ provider: "anthropic", id: "claude-sonnet" });
+    settings.setGmSessionFile(gmFile);
+    settings.setGmModel({ provider: "anthropic", id: "claude-sonnet" });
     seedTask(tasks, {
       id: "ab12",
       title: "fix the flaky test",
@@ -135,15 +135,15 @@ describe("ObserveService", () => {
       repoId: null,
       repoDir: join(root, "default-workspace"),
       worktreeDir: join(root, "worktrees", "ab12"),
-      branch: "fm/task-ab12",
-      sessionFile: crewFile,
+      branch: "heygm/task-ab12",
+      sessionFile: studioFile,
       accountId: null,
       status: "idle",
       createdAt: 1_000,
     });
     db.prepare(
       "INSERT INTO usage_events (task_id, provider, model, input, output, cache_read, cache_write, cost, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    ).run(FIRSTMATE_SESSION_ID, "anthropic", "claude-sonnet", 1200, 80, 400, 0, 0.01, 2_000);
+    ).run(GM_SESSION_ID, "anthropic", "claude-sonnet", 1200, 80, 400, 0, 0.01, 2_000);
     db.prepare(
       "INSERT INTO usage_events (task_id, provider, model, input, output, cache_read, cache_write, cost, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).run("ab12", "openai", "gpt-5.5", 88000, 1200, 0, 0, null, 3_000);
@@ -155,24 +155,24 @@ describe("ObserveService", () => {
       settings,
       repos,
       liveStatus: () => ({
-        firstmateBusy: true,
-        firstmateModel: { provider: "anthropic", id: "claude-sonnet" },
+        gmBusy: true,
+        gmModel: { provider: "anthropic", id: "claude-sonnet" },
       }),
     });
 
     const sessions = await service.list();
     // No supervision row: nothing has written that transcript since S7c
     // retired the session, and this install never ran one.
-    expect(sessions.map((session) => session.id)).toEqual([FIRSTMATE_SESSION_ID, "ab12"]);
-    const firstmate = sessions[0];
-    expect(firstmate).toMatchObject({
+    expect(sessions.map((session) => session.id)).toEqual([GM_SESSION_ID, "ab12"]);
+    const gm = sessions[0];
+    expect(gm).toMatchObject({
       kind: "orchestrator",
       title: "GM",
       status: "streaming",
       model: "anthropic/claude-sonnet",
       authFailure: false,
     });
-    expect(firstmate?.usage).toMatchObject({
+    expect(gm?.usage).toMatchObject({
       input: 1200,
       output: 80,
       cacheRead: 400,
@@ -183,9 +183,9 @@ describe("ObserveService", () => {
       priced: 1,
       reported: { input: 1, output: 1, cacheRead: 1, cacheWrite: 1 },
     });
-    const crew = sessions[1];
-    expect(crew).toMatchObject({
-      kind: "crewmate",
+    const studio = sessions[1];
+    expect(studio).toMatchObject({
+      kind: "helper",
       title: "fix the flaky test",
       repo: "default workspace",
       status: "idle",
@@ -193,9 +193,9 @@ describe("ObserveService", () => {
       backend: "pi",
       transcriptNote: null,
     });
-    expect(crew?.usage?.input).toBe(88000);
+    expect(studio?.usage?.input).toBe(88000);
 
-    const detail = await service.detail(FIRSTMATE_SESSION_ID);
+    const detail = await service.detail(GM_SESSION_ID);
     expect(detail.turns.map((turn) => turn.kind)).toEqual(["context", "user"]);
     expect(detail.turns[1]?.text).toBe("fix the flaky test");
     expect((await service.detail("ab12")).turns.some((turn) => turn.kind === "assistant")).toBe(
@@ -289,18 +289,18 @@ describe("ObserveService", () => {
     });
     expect(service.enabled).toBe(false);
     await expect(service.list()).rejects.toThrow(OBSERVE_DISABLED_MESSAGE);
-    await expect(service.detail(FIRSTMATE_SESSION_ID)).rejects.toThrow(OBSERVE_DISABLED_MESSAGE);
+    await expect(service.detail(GM_SESSION_ID)).rejects.toThrow(OBSERVE_DISABLED_MESSAGE);
   });
 
   it("marks auth failures from the session transcript", async () => {
     const root = scratchDir("heygm-observe-auth-");
-    const crewDir = join(root, "sessions");
-    mkdirSync(crewDir, { recursive: true });
-    const crewFile = join(crewDir, "session.jsonl");
+    const studioDir = join(root, "sessions");
+    mkdirSync(studioDir, { recursive: true });
+    const studioFile = join(studioDir, "session.jsonl");
     writeFileSync(
-      crewFile,
+      studioFile,
       jsonl([
-        { type: "session", version: 3, id: "crew-sess", timestamp: "2026-08-13T20:01:00.000Z" },
+        { type: "session", version: 3, id: "studio-sess", timestamp: "2026-08-13T20:01:00.000Z" },
         {
           type: "message",
           id: "e1",
@@ -323,8 +323,8 @@ describe("ObserveService", () => {
       repoId: null,
       repoDir: root,
       worktreeDir: root,
-      branch: "fm/task-dead",
-      sessionFile: crewFile,
+      branch: "heygm/task-dead",
+      sessionFile: studioFile,
       accountId: null,
       status: "failed",
       createdAt: 1,
@@ -344,17 +344,17 @@ describe("ObserveService", () => {
 
   it("excludes the retired session from list/detail without deleting its evidence", async () => {
     const root = scratchDir("heygm-observe-sup-");
-    const fmFile = join(root, "firstmate.jsonl");
+    const gmFile = join(root, "gm.jsonl");
     const supFile = join(root, "supervision.jsonl");
     writeFileSync(
-      fmFile,
+      gmFile,
       jsonl([
-        { type: "session", version: 3, id: "fm-sess", timestamp: "2026-09-05T09:00:00.000Z" },
+        { type: "session", version: 3, id: "gm-sess", timestamp: "2026-09-05T09:00:00.000Z" },
         {
           type: "message",
           id: "u1",
           timestamp: "2026-09-05T09:00:01.000Z",
-          message: { role: "user", content: "[fm-op] context\nquota: ok\n\n[user]\nship it" },
+          message: { role: "user", content: "[gm-op] context\nquota: ok\n\n[user]\nship it" },
         },
       ]),
     );
@@ -379,19 +379,9 @@ describe("ObserveService", () => {
     );
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    settings.setFirstmateSessionFile(fmFile);
+    settings.setGmSessionFile(gmFile);
     settings.setSupervisionSessionFile(supFile);
-    db.prepare(USAGE_INSERT).run(
-      FIRSTMATE_SESSION_ID,
-      "xai",
-      "grok-4.6",
-      5000,
-      100,
-      0,
-      0,
-      null,
-      10,
-    );
+    db.prepare(USAGE_INSERT).run(GM_SESSION_ID, "xai", "grok-4.6", 5000, 100, 0, 0, null, 10);
     db.prepare(USAGE_INSERT).run("supervision", "openai", "gpt-5.5-mini", 900, 20, 0, 0, null, 20);
     const service = new ObserveService({
       enabled: true,
@@ -400,14 +390,14 @@ describe("ObserveService", () => {
       settings,
       repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
       liveStatus: () => ({
-        firstmateBusy: false,
-        firstmateModel: { provider: "xai", id: "grok-4.6" },
+        gmBusy: false,
+        gmModel: { provider: "xai", id: "grok-4.6" },
       }),
     });
 
     const [main] = await service.list();
     expect(main).toMatchObject({
-      id: FIRSTMATE_SESSION_ID,
+      id: GM_SESSION_ID,
       kind: "orchestrator",
       title: "GM",
       status: "idle",
@@ -426,7 +416,7 @@ describe("ObserveService", () => {
     settings.setSupervisionSessionFile(join(root, "missing.jsonl"));
     expect(await service.list()).toHaveLength(1);
     await expect(service.detail("supervision")).rejects.toThrow('Unknown session "supervision"');
-    const mainDetail = await service.detail(FIRSTMATE_SESSION_ID);
+    const mainDetail = await service.detail(GM_SESSION_ID);
     expect(mainDetail.turns.map((turn) => turn.kind)).toEqual(["context", "user"]);
     expect(mainDetail.turns.some((turn) => turn.toolName === "report_outcome")).toBe(false);
   });
@@ -440,21 +430,21 @@ describe("ObserveService", () => {
       settings: new SettingsStore(db),
       repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
     });
-    const main = await service.detail(FIRSTMATE_SESSION_ID);
+    const main = await service.detail(GM_SESSION_ID);
     expect(main.status).toBe("none");
     expect(main.transcriptNote).toMatch(/No session yet/);
     expect(main.turns).toEqual([]);
   });
 
-  it("reads a Claude-served Firstmate session through the one reader (W1 S11)", async () => {
+  it("reads a Claude-served GM session through the one reader (W1 S11)", async () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     // The Pi seat's rolling file is still recorded; the attached seat is Claude's.
-    const piFile = join(scratchDir("heygm-observe-fm-claude-"), "pi.jsonl");
+    const piFile = join(scratchDir("heygm-observe-gm-claude-"), "pi.jsonl");
     writeFileSync(piFile, jsonl([{ type: "session", id: "pi-1" }]));
-    settings.setFirstmateSessionFile(piFile);
-    const claudeFile = join(scratchDir("heygm-observe-fm-claude-"), "c1.jsonl");
-    writeFileSync(claudeFile, claudeJsonl("c1", "/app/firstmate/home"));
+    settings.setGmSessionFile(piFile);
+    const claudeFile = join(scratchDir("heygm-observe-gm-claude-"), "c1.jsonl");
+    writeFileSync(claudeFile, claudeJsonl("c1", "/app/gm/home"));
     let attached: string | null = claudeFile;
     const service = new ObserveService({
       enabled: true,
@@ -463,12 +453,12 @@ describe("ObserveService", () => {
       settings,
       repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
       liveStatus: () => ({
-        firstmateBusy: false,
-        firstmateModel: { provider: "anthropic-claude", id: "claude-opus-5-5" },
-        firstmateSessionFile: attached,
+        gmBusy: false,
+        gmModel: { provider: "anthropic-claude", id: "claude-opus-5-5" },
+        gmSessionFile: attached,
       }),
     });
-    const main = await service.detail(FIRSTMATE_SESSION_ID);
+    const main = await service.detail(GM_SESSION_ID);
     expect(main).toMatchObject({ backend: "claude", transcriptNote: null, status: "idle" });
     expect(main.turns.filter((turn) => turn.kind === "assistant")).toEqual([
       expect.objectContaining({
@@ -482,10 +472,10 @@ describe("ObserveService", () => {
     });
     // Nothing attached: the Pi seat's recorded file, read as Pi.
     attached = null;
-    expect(await service.detail(FIRSTMATE_SESSION_ID)).toMatchObject({ backend: "pi", turns: [] });
+    expect(await service.detail(GM_SESSION_ID)).toMatchObject({ backend: "pi", turns: [] });
   });
 
-  it("carries the routing facts onto a crewmate summary, and nothing onto the singletons (S5)", async () => {
+  it("carries the routing facts onto a helper summary, and nothing onto the singletons (S5)", async () => {
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db, strict: true });
     const service = new ObserveService({
@@ -531,9 +521,9 @@ describe("ObserveService", () => {
       reviewOf: null,
     });
     expect(byId.rt02?.routing).toBeNull();
-    // The Firstmate is not routed by the policy, so it claims no tier; nor
+    // The GM is not routed by the policy, so it claims no tier; nor
     // does the retired supervision session, which no longer lists at all.
-    expect(byId[FIRSTMATE_SESSION_ID]?.routing).toBeNull();
+    expect(byId[GM_SESSION_ID]?.routing).toBeNull();
     await expect(service.detail("supervision")).rejects.toThrow('Unknown session "supervision"');
     expect((await service.detail("rt01")).routing).toEqual(byId.rt01?.routing);
   });
@@ -642,7 +632,7 @@ describe("ObserveService", () => {
     expect(await reviewOf("rev2")).toBe("pass · risk low");
   });
 
-  describe("crewmates on non-Pi backends", () => {
+  describe("helpers on non-Pi backends", () => {
     function fixture() {
       const root = scratchDir("heygm-observe-backends-");
       const db = openInMemoryDatabase();
@@ -657,18 +647,18 @@ describe("ObserveService", () => {
         tasks,
         settings: new SettingsStore(db),
         repos: new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused")),
-        crewmateTranscript: createCrewmateTranscriptResolver({
+        helperTranscript: createHelperTranscriptResolver({
           backendOf: (accountId) => accounts[accountId]?.backend,
           configDirOf: (accountId) => accounts[accountId]?.dir,
-          recordDirOf: (taskId) => join(root, "crewmates", taskId, "sessions"),
+          recordDirOf: (taskId) => join(root, "helpers", taskId, "sessions"),
         }),
       });
       return { root, db, tasks, service, accounts };
     }
 
-    it("renders a Claude crewmate from the transcript its client wrote in the account store", async () => {
+    it("renders a Claude helper from the transcript its client wrote in the account store", async () => {
       const { tasks, service, accounts } = fixture();
-      // What the row really holds for a Claude crewmate: the minted session
+      // What the row really holds for a Claude helper: the minted session
       // id (the resume token), not a path - the shape that rendered blank.
       const sessionId = "9c1c2a4e-0000-4000-8000-000000000001";
       const cwd = "/w/worktrees/cl1";
@@ -686,10 +676,10 @@ describe("ObserveService", () => {
           status: "idle",
         }),
       );
-      // WI-11 retired the `delivered`/`finish` close: a Claude crewmate that
+      // WI-11 retired the `delivered`/`finish` close: a Claude helper that
       // finished is landed, which ends its session (its transcript stays in
       // the account store, keyed by the worktree cwd).
-      tasks.close("cl1", { status: "done", reason: "landed", actor: "captain" });
+      tasks.close("cl1", { status: "done", reason: "landed", actor: "person" });
 
       const row = (await service.list()).find((session) => session.id === "cl1");
       expect(row).toMatchObject({
@@ -703,12 +693,12 @@ describe("ObserveService", () => {
       expect(detail.endedAt).toBe(Date.parse("2026-09-05T10:00:02.000Z"));
     });
 
-    it("renders a crewmate on another computer from the copy this Mac keeps of its record", async () => {
+    it("renders a helper on another computer from the copy this Mac keeps of its record", async () => {
       const { root, tasks, service } = fixture();
       // Its token names the file on that computer, which this Mac cannot read.
       const there =
-        "/Users/builder/Library/Application Support/firstmate-3000/work/tasks/pl1/sessions/2026-10-04T08-00-00-000Z_pl1.jsonl";
-      const copy = join(root, "crewmates", "pl1", "sessions", "2026-10-04T08-00-00-000Z_pl1.jsonl");
+        "/Users/builder/Library/Application Support/heygm/work/tasks/pl1/sessions/2026-10-04T08-00-00-000Z_pl1.jsonl";
+      const copy = join(root, "helpers", "pl1", "sessions", "2026-10-04T08-00-00-000Z_pl1.jsonl");
       mkdirSync(join(copy, ".."), { recursive: true });
       writeFileSync(
         copy,
@@ -747,7 +737,7 @@ describe("ObserveService", () => {
       );
     });
 
-    it("renders a Claude crewmate from the app's copy first, and from its client's file until then", async () => {
+    it("renders a Claude helper from the app's copy first, and from its client's file until then", async () => {
       const { root, tasks, service, accounts } = fixture();
       const sessionId = "9c1c2a4e-0000-4000-8000-000000000003";
       const cwd = "/w/worktrees/cl3";
@@ -775,7 +765,7 @@ describe("ObserveService", () => {
 
       // The app's copy lands in the task's record dir, a turn behind the
       // client's file: the client's holds the tail, so it is what shows.
-      const recordDir = join(root, "crewmates", "cl3", "sessions");
+      const recordDir = join(root, "helpers", "cl3", "sessions");
       mkdirSync(recordDir, { recursive: true });
       const whole = readFileSync(clientFile, "utf8");
       const copy = join(recordDir, `${sessionId}.jsonl`);
@@ -808,17 +798,17 @@ describe("ObserveService", () => {
       expect(detail.backend).toBe("claude");
       expect(detail.transcriptNote).toMatch(/not written this session's transcript yet/);
       expect(detail.turns.map((turn) => turn.kind)).toEqual(["op"]);
-      expect(detail.turns[0]?.text).toBe("[fm-op] brief for cl2");
+      expect(detail.turns[0]?.text).toBe("[gm-op] brief for cl2");
     });
 
-    it("renders an Antigravity crewmate from the record the app writes for it", async () => {
-      // Intent: INF-3791's after-merge step for INF-3776's sign-in pull
-      // request - Observe reads an Antigravity crewmate's transcript through
+    it("renders an Antigravity helper from the record the app writes for it", async () => {
+      // Intent: An earlier task's after-merge step for an earlier task's sign-in pull
+      // request - Observe reads an Antigravity helper's transcript through
       // the Pi reader, from the record the app writes under the task.
       const { root, tasks, service } = fixture();
       const conversation = "0b8f3c1e-agy-conversation";
       const record = new AntigravityRecord(
-        join(root, "crewmates", "ag1", "sessions", `${conversation}.jsonl`),
+        join(root, "helpers", "ag1", "sessions", `${conversation}.jsonl`),
         conversation,
         "/w/worktrees/ag1",
       );
@@ -869,20 +859,20 @@ describe("ObserveService", () => {
         transcriptNote: expect.stringMatching(/missing or unreadable \(missing\.jsonl\)/),
       });
       expect((await service.detail("lost")).turns.map((turn) => turn.text)).toEqual([
-        "[fm-op] brief for lost",
+        "[gm-op] brief for lost",
       ]);
     });
   });
 
   it("opens a closed task's kept session (D2) and parses it once until the file changes (P5)", async () => {
     const root = scratchDir("heygm-observe-closed-");
-    const crewDir = join(root, "crewmates", "done1", "sessions");
-    mkdirSync(crewDir, { recursive: true });
-    const crewFile = join(crewDir, "session.jsonl");
+    const studioDir = join(root, "helpers", "done1", "sessions");
+    mkdirSync(studioDir, { recursive: true });
+    const studioFile = join(studioDir, "session.jsonl");
     writeFileSync(
-      crewFile,
+      studioFile,
       jsonl([
-        { type: "session", version: 3, id: "crew-sess", timestamp: "2026-08-13T20:01:00.000Z" },
+        { type: "session", version: 3, id: "studio-sess", timestamp: "2026-08-13T20:01:00.000Z" },
         {
           type: "message",
           id: "c1",
@@ -906,12 +896,17 @@ describe("ObserveService", () => {
     // session file is exactly where it was.
     seedTask(
       tasks,
-      taskRow({ id: "done1", title: "fix the meter", sessionFile: crewFile, status: "completed" }),
+      taskRow({
+        id: "done1",
+        title: "fix the meter",
+        sessionFile: studioFile,
+        status: "completed",
+      }),
     );
     tasks.close("done1", {
       status: "done",
       reason: "landed",
-      actor: "captain",
+      actor: "person",
       delivery: { landedMode: "merge" },
     });
     tasks.placement.markWorkspaceRemoved("done1");
@@ -920,7 +915,7 @@ describe("ObserveService", () => {
     const service = new ObserveService({ enabled: true, db, tasks, settings, repos });
     const listed = (await service.list()).find((session) => session.id === "done1");
     expect(listed).toMatchObject({
-      kind: "crewmate",
+      kind: "helper",
       status: "done",
       transcriptNote: null,
       model: "openai/gpt-5.5",
@@ -936,8 +931,8 @@ describe("ObserveService", () => {
     await service.list();
     expect(service.transcriptParses).toBe(parses);
     writeFileSync(
-      crewFile,
-      `${readFileSync(crewFile, "utf8")}${jsonl([{ type: "compaction", id: "x", timestamp: "2026-08-13T21:00:00.000Z", summary: "later" }])}`,
+      studioFile,
+      `${readFileSync(studioFile, "utf8")}${jsonl([{ type: "compaction", id: "x", timestamp: "2026-08-13T21:00:00.000Z", summary: "later" }])}`,
     );
     await service.list();
     expect(service.transcriptParses).toBe(parses + 1);
@@ -948,7 +943,7 @@ describe("ObserveService", () => {
     ]);
   });
 
-  it.each(["main", "live crew"])(
+  it.each(["main", "live studio"])(
     "caches unchanged %s files and invalidates append, truncate, replace, disappearance and rotation",
     async (kind) => {
       const root = scratchDir("heygm-observe-cache-");
@@ -966,11 +961,9 @@ describe("ObserveService", () => {
       const db = openInMemoryDatabase();
       const tasks = new TaskService({ db, strict: true });
       const settings = new SettingsStore(db);
-      const id = kind === "main" ? FIRSTMATE_SESSION_ID : "live";
+      const id = kind === "main" ? GM_SESSION_ID : "live";
       const point = (path: string) =>
-        kind === "main"
-          ? settings.setFirstmateSessionFile(path)
-          : tasks.turns.setSessionFile(id, path);
+        kind === "main" ? settings.setGmSessionFile(path) : tasks.turns.setSessionFile(id, path);
       if (kind !== "main")
         seedTask(tasks, taskRow({ id, title: "Running", status: "running", sessionFile: file }));
       else point(file);
@@ -1015,13 +1008,13 @@ describe("ObserveService", () => {
     const repos = new RepoRegistry(db, join(tmpdir(), "heygm-fleet-unused"));
     const threads = [
       {
-        cardId: "card-fm-1",
+        cardId: "card-gm-1",
         title: "Pick one",
         messages: [
           {
             id: 1,
-            cardId: "card-fm-1",
-            who: "captain" as const,
+            cardId: "card-gm-1",
+            who: "person" as const,
             text: "the second option is wrong",
             at: 1,
           },
@@ -1034,9 +1027,9 @@ describe("ObserveService", () => {
       tasks,
       settings,
       repos,
-      cardThreads: (sessionId) => (sessionId === FIRSTMATE_SESSION_ID ? threads : []),
+      cardThreads: (sessionId) => (sessionId === GM_SESSION_ID ? threads : []),
     });
     expect((await service.list())[0]).not.toHaveProperty("threads");
-    expect((await service.detail(FIRSTMATE_SESSION_ID)).threads).toEqual(threads);
+    expect((await service.detail(GM_SESSION_ID)).threads).toEqual(threads);
   });
 });

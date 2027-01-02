@@ -5,17 +5,17 @@ import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { helperName } from "@shared/helperNames";
 import type { TaskDetail } from "@shared/tasks";
-import { FORM_RESEND_CAPTAIN_WORDS } from "../../src/core/browser/taskBrowsers";
+import { FORM_RESEND_PERSON_WORDS } from "../../src/core/browser/taskBrowsers";
 import {
   BROWSER_GONE_OPENING,
   BROWSER_RETURNED_OPENING,
-} from "../../src/core/orchestrator/captainWakes";
-import { CREWMATE_BROWSER_LINE } from "../../src/core/pi/piResources";
+} from "../../src/core/orchestrator/personWakes";
+import { HELPER_BROWSER_LINE } from "../../src/core/pi/piResources";
 import { CardRefusedError, labeledActions } from "../../src/core/session/tools";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { viewDriverWords } from "../../src/shared/taskBrowser";
 import { browserShellMessages } from "./browserScript";
-import { launchClaudeCrew } from "./claudeCrew";
+import { launchClaudeStudio } from "./claudeStudio";
 import {
   BOOKING_REFERENCE,
   PAY_TOTAL,
@@ -30,7 +30,7 @@ import {
 import { type LaunchedApp, type LaunchOptions, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import {
-  CLAUDE_CREWMATE_MARKER,
+  CLAUDE_HELPER_MARKER,
   type MockProviderServer,
   SPAWN_PROMPT_MARKER,
   startMockProvider,
@@ -91,7 +91,7 @@ import {
 
 /**
  * The words every card refusal opens with, read from one the host words
- * (`labeledActions` refusing an action with no label): a crewmate's answer
+ * (`labeledActions` refusing an action with no label): a helper's answer
  * that carries them had a card refused.
  */
 const CARD_REFUSED = (() => {
@@ -106,17 +106,17 @@ const CARD_REFUSED = (() => {
 
 /**
  * A final submission in a task's browser (docs/task-browser.md, "A final
- * submission"), the captain's answer `submission: captain` on the FI3-835
- * design: a crewmate prepares a booking up to its last step and stops on an
- * ordinary review card; the captain makes the payment himself, on the
- * airline's own page, under his control; handed back, the crewmate reads
+ * submission"), the person's answer `submission: person` on the earlier task
+ * design: a helper prepares a booking up to its last step and stops on an
+ * ordinary review card; the person makes the payment himself, on the
+ * airline's own page, under his control; handed back, the helper reads
  * the confirmation. A payment the airline never confirms is checked and
  * asked about, never sent again - not by the browser, and not by the app
- * redelivering the crewmate's work after a restart.
+ * redelivering the helper's work after a restart.
  *
- * Each journey runs on a Pi crewmate and on a Claude crewmate, whose turns
- * cross the Claude client's real tool protocol (tests/e2e/claudeCrew.ts).
- * The crewmate is the mock provider's script (`taskBrowserBookingStep`,
+ * Each journey runs on a Pi helper and on a Claude helper, whose turns
+ * cross the Claude client's real tool protocol (tests/e2e/claudeStudio.ts).
+ * The helper is the mock provider's script (`taskBrowserBookingStep`,
  * `taskBrowserLostStep`), acting only on refs the real outline gave it.
  * The airline, its account and its card are invented
  * (tests/e2e/fakeAirline.ts); it counts every payment it is sent.
@@ -124,7 +124,7 @@ const CARD_REFUSED = (() => {
 
 type Runtime = {
   name: "Pi" | "Claude";
-  /** What a commission's title carries so its crewmate runs here. */
+  /** What a commission's title carries so its helper runs here. */
   suffix: string;
   launch: (
     options: Pick<LaunchOptions, "reuseMockProvider" | "userDataDir" | "homeDir" | "env">,
@@ -144,9 +144,9 @@ const RUNTIMES: Runtime[] = [
   },
   {
     name: "Claude",
-    suffix: ` ${CLAUDE_CREWMATE_MARKER}`,
+    suffix: ` ${CLAUDE_HELPER_MARKER}`,
     launch: (options) =>
-      launchClaudeCrew(
+      launchClaudeStudio(
         options.reuseMockProvider
           ? options
           : { ...options, scenarios: [taskBrowserBooking, taskBrowser] },
@@ -154,7 +154,7 @@ const RUNTIMES: Runtime[] = [
   },
 ];
 
-/** Ask Firstmate for one piece of work, and answer its record by the title it was given. */
+/** Ask GM for one piece of work, and answer its record by the title it was given. */
 async function commission(app: LaunchedApp, title: string): Promise<() => Promise<TaskDetail>> {
   const input = promptInput(app.page);
   await expect(input).toBeEnabled({ timeout: 30_000 });
@@ -185,7 +185,7 @@ async function reported(
   return detail();
 }
 
-/** The task's browser while it is open: its page's title and what the crewmate did last. */
+/** The task's browser while it is open: its page's title and what the helper did last. */
 function openBrowser(task: TaskDetail) {
   return task.browser?.state === "open" ? task.browser : undefined;
 }
@@ -197,22 +197,22 @@ async function cardTitled(page: Page, taskId: string, title: string) {
 }
 
 /**
- * Whether a model call is a crewmate's whose task has a browser: its
+ * Whether a model call is a helper's whose task has a browser: its
  * instructions carry the browser's one line (docs/axi-commands.md).
  */
 function withBrowser(body: string): boolean {
-  return body.includes(JSON.stringify(CREWMATE_BROWSER_LINE).slice(1, -1));
+  return body.includes(JSON.stringify(HELPER_BROWSER_LINE).slice(1, -1));
 }
 
-/** The model calls of a crewmate with a browser on this task: none may go out while the captain holds it. */
-function crewmateCalls(app: LaunchedApp, title: string): string[] {
+/** The model calls of a helper with a browser on this task: none may go out while the person holds it. */
+function helperCalls(app: LaunchedApp, title: string): string[] {
   return (app.mockProvider?.requestBodies() ?? []).filter(
     (body) => body.includes(title) && withBrowser(body),
   );
 }
 
 /**
- * Whether every model call of this task's crewmate came through the
+ * Whether every model call of this task's helper came through the
  * runtime the journey names: the Claude client says so in its user agent,
  * and Pi never does.
  */
@@ -241,13 +241,13 @@ async function takeControl(page: Page, taskId: string): Promise<void> {
     .locator("[data-browser-chrome]")
     .getByRole("button", { name: m.cardPageTake() })
     .click();
-  await expect(view(page, taskId)).toHaveAttribute("data-browser-state", "captain", {
+  await expect(view(page, taskId)).toHaveAttribute("data-browser-state", "person", {
     timeout: 30_000,
   });
   await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
 }
 
-/** The approved one-click handback; final submissions remain captain-only. */
+/** The approved one-click handback; final submissions remain person-only. */
 async function returnControl(page: Page, taskId: string): Promise<void> {
   await view(page, taskId)
     .locator("[data-browser-chrome]")
@@ -267,13 +267,13 @@ async function payOnPage(app: LaunchedApp, taskId: string, siteUrl: string): Pro
 }
 
 /**
- * Whether a crewmate's model calls carry what the captain typed: the card
+ * Whether a helper's model calls carry what the person typed: the card
  * number anywhere, and the expiry and code as words of their own, so a
  * port or a reference that merely contains their digits is not counted.
  */
 function callsHoldCard(app: LaunchedApp, title: string): string[] {
   const words = [SYNTHETIC_CARD, SYNTHETIC_EXPIRY, SYNTHETIC_CODE];
-  const texts = crewmateCalls(app, title).flatMap((body) =>
+  const texts = helperCalls(app, title).flatMap((body) =>
     providerMessages(body).map((message) => message.text),
   );
   return words.filter((word) => {
@@ -285,7 +285,7 @@ function callsHoldCard(app: LaunchedApp, title: string): string[] {
 async function openFromRecord(page: Page, task: TaskDetail): Promise<Locator> {
   await expandDock(page, "now");
   await pressRow(page, task.key);
-  // INF-1879: a waiting consent's row restores its live card; its task key opens the record.
+  // A waiting consent's row restores its live card; its task key opens the record.
   if (!(await recordCard(page).isVisible()))
     await page.locator(SHOWN_ENTRY).locator("[data-card-task]").first().click();
   await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
@@ -326,7 +326,7 @@ const SIGN_UP_PAGE = `<!doctype html>
 </html>`;
 
 for (const runtime of RUNTIMES) {
-  test.describe(`${runtime.name} crewmates`, () => {
+  test.describe(`${runtime.name} helpers`, () => {
     let launched: LaunchedApp;
 
     test.beforeAll(async () => {
@@ -338,9 +338,9 @@ for (const runtime of RUNTIMES) {
       await launched.close();
     });
 
-    // A Pi crewmate's local check is task-browser.spec.ts's first journey.
+    // A Pi helper's local check is task-browser.spec.ts's first journey.
     if (runtime.name === "Claude") {
-      test("a Claude crewmate checks a local page in its task's own browser", async () => {
+      test("a Claude helper checks a local page in its task's own browser", async () => {
         const site = createServer((_request, response) => {
           response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
           response.end(SIGN_UP_PAGE);
@@ -362,7 +362,7 @@ for (const runtime of RUNTIMES) {
           expect(task.outcome).toContain(
             `localhost:${new URL(siteUrl).port} ${MOCK_BROWSER_BLOCKED.local}.`,
           );
-          expect(task.browser).toMatchObject({ state: "stopped", stopped: "crewmate" });
+          expect(task.browser).toMatchObject({ state: "stopped", stopped: "helper" });
           expect(servedBy(launched, `${siteUrl} as Sam`, runtime)).toBe(true);
         } finally {
           await closeSite(site);
@@ -370,8 +370,8 @@ for (const runtime of RUNTIMES) {
       });
     }
 
-    test(`a ${runtime.name} crewmate books a flight, and the captain signs in and pays on the page himself`, async () => {
-      // One journey across five crewmate turns, the captain's sign-in and his payment.
+    test(`a ${runtime.name} helper books a flight, and the person signs in and pays on the page himself`, async () => {
+      // One journey across five helper turns, the person's sign-in and his payment.
       test.setTimeout(420_000);
       const { page } = launched;
       const shoot = photographer(runtime);
@@ -397,7 +397,7 @@ for (const runtime of RUNTIMES) {
             return current;
           });
 
-        await test.step("the airline needs a sign-in: the crewmate asks, and closing its card leaves the request reachable", async () => {
+        await test.step("the airline needs a sign-in: the helper asks, and closing its card leaves the request reachable", async () => {
           const current = await reported(detail, MOCK_AIRLINE_SIGN_IN_REPORT);
           expect(current.outcome).not.toContain(CARD_REFUSED);
           expect(current.browser).toMatchObject({
@@ -415,7 +415,7 @@ for (const runtime of RUNTIMES) {
               async () => (await cardTitled(page, task.id, MOCK_AIRLINE_SIGN_IN_TITLE))?.minimized,
             )
             .toBe(true);
-          // INF-1879: putting consent away sends no refusal or turn; its browser stays waiting.
+          // Putting consent away sends no refusal or turn; its browser stays waiting.
           const told = await detail();
           expect(told.browser).toMatchObject({ control: "waiting" });
           const line = await openFromRecord(page, told);
@@ -429,7 +429,7 @@ for (const runtime of RUNTIMES) {
 
         await test.step("he takes control from the view and signs in with an invented account that nothing keeps", async () => {
           await takeControl(page, task.id);
-          const calls = crewmateCalls(launched, title).length;
+          const calls = helperCalls(launched, title).length;
           await typeOnPage(launched.app, page, task.id, airline.url, "email", SYNTHETIC_EMAIL);
           await typeOnPage(
             launched.app,
@@ -442,15 +442,15 @@ for (const runtime of RUNTIMES) {
           await clickOnPage(launched.app, page, task.id, airline.url, "sign-in");
           await expect
             .poll(async () => (await detail()).browser, { timeout: 30_000 })
-            .toMatchObject({ title: "Passenger details", control: "captain" });
+            .toMatchObject({ title: "Passenger details", control: "person" });
           // Hide resumes nothing.
           await view(page, task.id).getByRole("button", { name: "Hide" }).click();
-          expect((await detail()).browser).toMatchObject({ control: "captain" });
+          expect((await detail()).browser).toMatchObject({ control: "person" });
           const line = await openFromRecord(page, await detail());
-          await expect(line).toContainText(viewDriverWords("captain", helperName("random")));
+          await expect(line).toContainText(viewDriverWords("person", helperName("random")));
           await line.locator("[data-browser-open]").click();
-          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain");
-          expect(crewmateCalls(launched, title)).toHaveLength(calls);
+          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person");
+          expect(helperCalls(launched, title)).toHaveLength(calls);
           expect(filesHolding(launched.userDataDir, SYNTHETIC_PASSWORD)).toEqual([]);
           expect(JSON.stringify(await detail())).not.toContain(SYNTHETIC_EMAIL);
           await returnControl(page, task.id);
@@ -464,7 +464,7 @@ for (const runtime of RUNTIMES) {
             );
             expect(current.outcome).not.toContain(CARD_REFUSED);
             // One wake for the one return.
-            const last = crewmateCalls(launched, title).at(-1) ?? "{}";
+            const last = helperCalls(launched, title).at(-1) ?? "{}";
             expect(
               providerMessages(last).filter(
                 (message) =>
@@ -482,7 +482,7 @@ for (const runtime of RUNTIMES) {
             expect(card?.actions.map((action) => action.label)).toEqual([
               MOCK_REVIEW_STOP_ACTION,
               MOCK_REVIEW_PAY_ACTION,
-              m.cardNewChoices(), // The app's own way to ask for others beside the crewmate's choices.
+              m.cardNewChoices(), // The app's own way to ask for others beside the helper's choices.
             ]);
             expect(card?.attachment).toMatchObject({ kind: "browser", handoff: true });
             await showCard(page, reviewTitle);
@@ -495,11 +495,11 @@ for (const runtime of RUNTIMES) {
             return reviewTitle;
           });
 
-        await test.step("the captain pays on the airline's page under his control, and it is paid once", async () => {
+        await test.step("the person pays on the airline's page under his control, and it is paid once", async () => {
           await shownCard(page, review)
             .getByRole("button", { name: MOCK_REVIEW_PAY_ACTION })
             .click();
-          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
             timeout: 30_000,
           });
           await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
@@ -529,7 +529,7 @@ for (const runtime of RUNTIMES) {
           expect(airline.payments).toHaveLength(1);
           for (const typed of [SYNTHETIC_PASSWORD, SYNTHETIC_CARD]) {
             expect(filesHolding(launched.userDataDir, typed)).toEqual([]);
-            expect(crewmateCalls(launched, title).some((body) => body.includes(typed))).toBe(false);
+            expect(helperCalls(launched, title).some((body) => body.includes(typed))).toBe(false);
           }
           expect(servedBy(launched, title, runtime)).toBe(true);
           const lines = current.events.map((event) => event.text);
@@ -554,7 +554,7 @@ for (const runtime of RUNTIMES) {
       }
     });
 
-    test(`card details the captain typed and never sent stay his when he hands a ${runtime.name} crewmate the page`, async () => {
+    test(`card details the person typed and never sent stay his when he hands a ${runtime.name} helper the page`, async () => {
       test.setTimeout(240_000);
       const { page } = launched;
       const shoot = photographer(runtime);
@@ -570,13 +570,13 @@ for (const runtime of RUNTIMES) {
             return current;
           });
 
-        await test.step("the captain types his card details, does not pay, and hands the page back", async () => {
+        await test.step("the person types his card details, does not pay, and hands the page back", async () => {
           const reviewTitle = reviewCardTitle(PAY_TOTAL, airline.site);
           await showCard(page, reviewTitle);
           await shownCard(page, reviewTitle)
             .getByRole("button", { name: MOCK_REVIEW_PAY_ACTION })
             .click();
-          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+          await expect(view(page, task.id)).toHaveAttribute("data-browser-state", "person", {
             timeout: 30_000,
           });
           await expect.poll(async () => (await canvasReading(page)).frames).toBeGreaterThan(0);
@@ -599,14 +599,14 @@ for (const runtime of RUNTIMES) {
             );
             writeFileSync(
               join(evidence, `${runtime.name}-unpaid-answers.txt`),
-              `${crewmateCalls(launched, title)
+              `${helperCalls(launched, title)
                 .flatMap((body) => providerMessages(body))
                 .filter((message) => message.role === "tool")
                 .map((message) => message.text)
                 .join("\n---\n")}\n`,
             );
           }
-          // The crewmate read the page it was handed: each field is there and filled.
+          // The helper read the page it was handed: each field is there and filled.
           for (const label of MOCK_UNPAID_FIELDS) {
             expect(current.outcome).toContain(`${label}: hidden`);
           }
@@ -617,7 +617,7 @@ for (const runtime of RUNTIMES) {
             existsSync(
               join(
                 launched.userDataDir,
-                "crewmates",
+                "helpers",
                 task.id,
                 "evidence",
                 `${MOCK_UNPAID_PICTURE}.png`,
@@ -661,12 +661,12 @@ for (const runtime of RUNTIMES) {
           });
         const reviewTitle = reviewCardTitle(PAY_TOTAL, airline.site);
 
-        await test.step("the captain pays, the airline never confirms, and his Reload sends nothing", async () => {
+        await test.step("the person pays, the airline never confirms, and his Reload sends nothing", async () => {
           await showCard(app.page, reviewTitle);
           await shownCard(app.page, reviewTitle)
             .getByRole("button", { name: MOCK_REVIEW_PAY_ACTION })
             .click();
-          await expect(view(app.page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+          await expect(view(app.page, task.id)).toHaveAttribute("data-browser-state", "person", {
             timeout: 30_000,
           });
           await expect.poll(async () => (await canvasReading(app.page)).frames).toBeGreaterThan(0);
@@ -684,7 +684,7 @@ for (const runtime of RUNTIMES) {
             .getByRole("button", { name: "Reload" })
             .click();
           await expect(view(app.page, task.id).getByRole("status")).toHaveText(
-            FORM_RESEND_CAPTAIN_WORDS,
+            FORM_RESEND_PERSON_WORDS,
           );
           await shoot(view(app.page, task.id), "view-reload-refused-dark.png");
           expect(airline.payments).toHaveLength(1);
@@ -695,9 +695,9 @@ for (const runtime of RUNTIMES) {
           await expect
             .poll(async () => openBrowser(await detail())?.did, { timeout: 90_000 })
             .toBe('waited for "Booking confirmed"');
-          // Read as the crewmate hears them: an answer past its shell's limit
-          // arrives as a background job's message (INF-1597).
-          const answers = crewmateCalls(app, title)
+          // Read as the helper hears them: an answer past its shell's limit
+          // arrives as a background job's message.
+          const answers = helperCalls(app, title)
             .flatMap((body) => browserShellMessages(providerMessages(body)).readings)
             .filter((message) => message.role === "tool")
             .map((message) => message.text);
@@ -746,13 +746,13 @@ for (const runtime of RUNTIMES) {
           expect(card?.actions.map((action) => action.label)).toEqual([
             MOCK_LOST_NOT_BOOKED_ACTION,
             MOCK_LOST_CHECK_ACTION,
-            m.cardNewChoices(), // The app's own way to ask for others beside the crewmate's choices.
+            m.cardNewChoices(), // The app's own way to ask for others beside the helper's choices.
           ]);
           await showCard(app.page, unknownCardTitle(airline.site));
           await shoot(app.page.locator(SHOWN_ENTRY), "card-unknown-dark.png");
         });
 
-        await test.step("the app quits again before the captain answers, and his click tells the crewmate its browser is gone", async () => {
+        await test.step("the app quits again before the person answers, and his click tells the helper its browser is gone", async () => {
           const { userDataDir, homeDir } = app;
           await app.close();
           app = await runtime.launch({
@@ -777,10 +777,10 @@ for (const runtime of RUNTIMES) {
             "restarted",
             { timeout: 30_000 },
           );
-          // Its crewmate hears the choice and that its browser was gone, once, and asks anew.
+          // Its helper hears the choice and that its browser was gone, once, and asks anew.
           const current = await reported(detail, MOCK_LOST_ASKED_AGAIN_REPORT, 120_000);
           expect(current.outcome).not.toContain(CARD_REFUSED);
-          const last = crewmateCalls(app, title).at(-1) ?? "{}";
+          const last = helperCalls(app, title).at(-1) ?? "{}";
           expect(
             providerMessages(last).filter(
               (message) => message.role === "user" && message.text.includes(BROWSER_GONE_OPENING),
@@ -813,11 +813,11 @@ for (const runtime of RUNTIMES) {
           await shoot(app.page.locator(SHOWN_ENTRY), "card-asked-anew-dark.png");
         });
 
-        await test.step("the captain checks in the browser himself", async () => {
+        await test.step("the person checks in the browser himself", async () => {
           await shownCard(app.page, unknownCardTitle(airline.site))
             .getByRole("button", { name: MOCK_LOST_CHECK_ACTION })
             .click();
-          await expect(view(app.page, task.id)).toHaveAttribute("data-browser-state", "captain", {
+          await expect(view(app.page, task.id)).toHaveAttribute("data-browser-state", "person", {
             timeout: 30_000,
           });
           await expect

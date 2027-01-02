@@ -1,7 +1,7 @@
 /**
  * The home's wiring where projects live (`startHomeForges`) between a
- * Bitbucket sign-in and the crew (docs/forge.md, "Bitbucket sign-in and
- * projects"). INF-5192: a task whose start git refused on bitbucket.org
+ * Bitbucket sign-in and the studio (docs/forge.md, "Bitbucket sign-in and
+ * projects"). A task whose start git refused on bitbucket.org
  * waits behind that sign-in, and a new token the person makes lets the same
  * task start, through the home's own sign-ins, cards and supervisor. Only
  * Bitbucket's API is a stand-in, answering as bitbucket.org does.
@@ -10,16 +10,16 @@ import type { HostCapabilities } from "@core/host";
 import { forgeSignInCardId } from "@shared/forges";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { SettingsStore } from "../storage/settingsStore";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 import { accountOpening, startHomeForges } from "./homeForges";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HOST = "bitbucket.org";
 const API = "https://api.bitbucket.test/2.0";
@@ -53,7 +53,7 @@ describe("a Bitbucket sign-in at the home", () => {
         return Response.json({ type: "user", nickname: "octo", display_name: "Octo Cat" });
       }),
     );
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const { supervisor, tasks, workspace, cards, sessions } = ctx;
     const forges = startHomeForges({
       host: {
@@ -63,7 +63,7 @@ describe("a Bitbucket sign-in at the home", () => {
       repos: ctx.repos,
       push: () => {},
     });
-    forges.attachCrew({
+    forges.attachStudio({
       supervisor,
       tasks,
       broadcastEvent: () => {},
@@ -90,7 +90,7 @@ describe("a Bitbucket sign-in at the home", () => {
     await supervisor.starts.dispatchQueuedTask(taskId);
     expect(tasks.get(taskId)).toMatchObject({
       status: "open",
-      gate: { kind: "captain", ref: `forge-sign-in:${HOST}` },
+      gate: { kind: "person", ref: `forge-sign-in:${HOST}` },
     });
     await vi.waitFor(() =>
       expect(cards().some((card) => card.id === forgeSignInCardId(HOST))).toBe(true),
@@ -116,7 +116,7 @@ describe("a Bitbucket sign-in at the home", () => {
   });
 });
 
-// INF-18500's approved plan, part logs-once: the home keeps a finished job's log "by sign-in".
+// An approved plan, part logs-once: the home keeps a finished job's log "by sign-in".
 // A host's first account is always kept under the host's name, so the key alone would hand one
 // account's kept logs to the next.
 describe("the stamp a project's kept answers are held under", () => {
@@ -133,7 +133,7 @@ describe("the stamp a project's kept answers are held under", () => {
         return Response.json({ type: "user", nickname: "octo", uuid: accounts[token ?? ""] });
       }),
     );
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const forges = startHomeForges({
       host: {
         app: { packaged: false, appDir: ctx.paths.fleetDir, resourcesDir: ctx.paths.fleetDir },
@@ -220,7 +220,7 @@ describe("the account a pasted project is added with, read from the host", () =>
         return Response.json({ type: "error" }, { status: 404 });
       }),
     );
-    const ctx = setup(fakeCrewmate());
+    const ctx = setup(fakeHelper());
     const forges = startHomeForges({
       host: {
         app: { packaged: false, appDir: ctx.paths.fleetDir, resourcesDir: ctx.paths.fleetDir },

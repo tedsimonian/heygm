@@ -16,10 +16,10 @@ import { guardMatches, guardRefusal, type HeldIdentifier } from "./guard";
 /**
  * What `heygm-feedback-axi` reaches for one task (docs/feedback.md;
  * docs/axi-commands.md, "The feedback command"): the diagnostics it would
- * carry, the project's similar issues, and a draft kept for the captain's
+ * carry, the project's similar issues, and a draft kept for the person's
  * click. Every decision is the host's: the destination is the build's own
  * public project, the guard runs before anything is kept, and a kept draft
- * is sent only by the click on the crewmate's card.
+ * is sent only by the click on the helper's card.
  */
 
 export type FeedbackAnswer = {
@@ -62,14 +62,14 @@ export type FeedbackHost = {
   signedIn: () => boolean;
   /** The project's issues matching a search, through the sign-in or GitHub's public search. */
   searchIssues: (taskId: string, query: string) => Promise<SimilarIssue[]>;
-  /** Keep the issue or comment for the captain's click; answers the ask's id. */
+  /** Keep the issue or comment for the person's click; answers the ask's id. */
   keep: (
     taskId: string,
     write: { path: string; body: string; feedback: FeedbackAskFacts },
   ) => string;
 };
 
-// i18n-exempt: the feedback command's answers are read by a crewmate, in English
+// i18n-exempt: the feedback command's answers are read by a helper, in English
 const SAY = {
   unknownTask: (key: string) => `No task ${key} is on the record. Name a task by its key.`,
   noWords: "Give a few words describing the problem.",
@@ -101,7 +101,7 @@ export function taskFeedback(host: FeedbackHost, taskId: string): TaskFeedback {
     similar: async ({ words }) => {
       const query = words.replace(/\s+/g, " ").trim().slice(0, 200);
       if (!query) return invalid(SAY.noWords);
-      // The search leaves the computer before the captain's click, so its
+      // The search leaves the computer before the person's click, so its
       // words pass the same guard a draft does.
       const matches = guardMatches(query, await host.held());
       if (matches.length > 0) return { text: guardRefusal(matches), refused: "refused" };

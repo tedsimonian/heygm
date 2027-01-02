@@ -4,9 +4,9 @@
  * `FRAME_BRIDGE_SCRIPT` (./frameScript.ts) after `FRAME_PICTURE_SCRIPT`, whose
  * `openPicture` it calls.
  *
- * A pair is a row of two pictures in a `table[data-inf-compare]`, which a
+ * A pair is a row of two pictures in a `table[data-gm-compare]`, which a
  * merge card's saved story writes for each changed view whose states are all
- * still pictures, or a `figure[data-inf-compare]` around exactly two pictures,
+ * still pictures, or a `figure[data-gm-compare]` around exactly two pictures,
  * which any card may write. Once both pictures decode, each pair draws as one
  * picture split by a line: Before at the line's start side, After at its end.
  * The same two `img` elements move into it, Before first, so the picture
@@ -27,14 +27,14 @@
  * stage is one Tab stop with the slider role: arrows move 10%, Shift arrows
  * 2%, Home shows all After and End all Before.
  *
- * One value moves the line: `--inf-compare-split` on the stage, the share of
+ * One value moves the line: `--gm-compare-split` on the stage, the share of
  * the width Before shows, read by the Before layer's clip and the line's
  * transform, so a move lays nothing out.
  *
  * The bridge carries no words: the switch's, the slider's spoken value and
  * the hatch's come from the document's `<html>` (`FRAME_COMPARE_WORDS_ATTRIBUTE`
  * in ./bridge.ts, written by ./frameDocument.ts), and the stylesheet draws a
- * shown word from `data-inf-word`, so the body's own text holds none of them.
+ * shown word from `data-gm-word`, so the body's own text holds none of them.
  */
 import { FRAME_COMPARE_MAX_HEIGHT, FRAME_COMPARE_WORDS_ATTRIBUTE } from "./bridge";
 
@@ -79,7 +79,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
   }
   // A pair's own pictures: none in a control or a demo, so a press on the pair is the pair's.
   function comparePictures(holder) {
-    if (holder.querySelector("figure[data-inf-demo], video, " + PICTURE_CONTROL)) return null;
+    if (holder.querySelector("figure[data-gm-demo], video, " + PICTURE_CONTROL)) return null;
     var found = holder.querySelectorAll("img");
     var pictures = [];
     for (var i = 0; i < found.length; i++) if (!found[i].closest("figcaption")) pictures.push(found[i]);
@@ -89,10 +89,10 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
   // and each marked figure of exactly two pictures.
   function comparePairs() {
     var pairs = [];
-    var tables = document.querySelectorAll("table[data-inf-compare]:not([data-inf-compare-read])");
+    var tables = document.querySelectorAll("table[data-gm-compare]:not([data-gm-compare-read])");
     for (var t = 0; t < tables.length; t++) {
       var table = tables[t];
-      table.setAttribute("data-inf-compare-read", "");
+      table.setAttribute("data-gm-compare-read", "");
       var heads = table.tHead ? table.tHead.querySelectorAll("th") : [];
       var caption = table.previousElementSibling && table.previousElementSibling.localName === "p" ? compareText(table.previousElementSibling) : "";
       var rows = [];
@@ -108,14 +108,14 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
         pairs.push({ table: table, row: rows[i], before: first[0], after: second[0], caption: caption,
           labels: [compareText(heads[0]), compareText(heads[1])], rows: rows.length });
       }
-      table.setAttribute("data-inf-compare-pairs", String(paired));
+      table.setAttribute("data-gm-compare-pairs", String(paired));
     }
-    var figures = document.querySelectorAll("figure[data-inf-compare]:not([data-inf-compare-read])");
+    var figures = document.querySelectorAll("figure[data-gm-compare]:not([data-gm-compare-read])");
     for (var f = 0; f < figures.length; f++) {
       var figure = figures[f];
-      figure.setAttribute("data-inf-compare-read", "");
+      figure.setAttribute("data-gm-compare-read", "");
       var pictures = comparePictures(figure);
-      if (!pictures || pictures.length !== 2 || figure.querySelector("figure[data-inf-compare]")) continue;
+      if (!pictures || pictures.length !== 2 || figure.querySelector("figure[data-gm-compare]")) continue;
       pairs.push({ figure: figure, before: pictures[0], after: pictures[1],
         caption: compareText(figure.querySelector("figcaption")) || figure.getAttribute("aria-label") || "", labels: ["", ""] });
     }
@@ -133,30 +133,30 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     return element;
   }
   function compareSay(element, word) {
-    element.setAttribute("data-inf-word", word);
+    element.setAttribute("data-gm-word", word);
   }
   // Only a new width changes a pair's scale, and the layout waits a frame: a
   // layout inside the observer's own call changes the block's height, which
   // the browser reports as a loop it could not finish.
   var compareSizes = typeof ResizeObserver === "function" ? new ResizeObserver(function (entries) {
     for (var i = 0; i < entries.length; i++) {
-      var compare = entries[i].target.infCompare;
+      var compare = entries[i].target.gmCompare;
       if (compare && compare.width !== entries[i].target.clientWidth) requestAnimationFrame(compare.layout);
     }
   }) : null;
   function drawCompare(pair, words) {
     var before = pair.before, after = pair.after;
     var labels = [pair.labels[0] || compareWord(words, "before"), pair.labels[1] || compareWord(words, "after")];
-    var block = compareElement("div", "inf-compare");
-    block.infCompare = { width: 0, layout: function () { layout(); } };
-    var head = compareElement("div", "inf-compare-head");
+    var block = compareElement("div", "gm-compare");
+    block.gmCompare = { width: 0, layout: function () { layout(); } };
+    var head = compareElement("div", "gm-compare-head");
     var beforeLabel = compareElement("span");
-    beforeLabel.setAttribute("data-inf-compare-label", "before");
+    beforeLabel.setAttribute("data-gm-compare-label", "before");
     compareSay(beforeLabel, labels[0]);
     var afterLabel = compareElement("span");
-    afterLabel.setAttribute("data-inf-compare-label", "after");
+    afterLabel.setAttribute("data-gm-compare-label", "after");
     compareSay(afterLabel, labels[1]);
-    var modes = compareElement("div", "inf-compare-switch");
+    var modes = compareElement("div", "gm-compare-switch");
     modes.setAttribute("role", "radiogroup");
     modes.setAttribute("aria-label", pair.caption ? compareWord(words, "modes") + ": " + pair.caption : compareWord(words, "modes"));
     var buttons = {};
@@ -164,7 +164,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
       var button = compareElement("button");
       button.type = "button";
       button.setAttribute("role", "radio");
-      button.setAttribute("data-inf-compare-to", mode);
+      button.setAttribute("data-gm-compare-to", mode);
       compareSay(button, compareWord(words, mode));
       button.setAttribute("aria-label", compareWord(words, mode));
       modes.appendChild(button);
@@ -173,29 +173,29 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     head.appendChild(beforeLabel);
     head.appendChild(modes);
     head.appendChild(afterLabel);
-    var stage = compareElement("div", "inf-compare-stage");
+    var stage = compareElement("div", "gm-compare-stage");
     stage.tabIndex = 0;
     stage.setAttribute("role", "slider");
     stage.setAttribute("aria-valuemin", "0");
     stage.setAttribute("aria-valuemax", "100");
     stage.setAttribute("aria-label", pair.caption ? pair.caption + ": " + compareWord(words, "pair") : compareWord(words, "pair"));
-    var layers = { before: compareElement("div", "inf-compare-layer"), after: compareElement("div", "inf-compare-layer") };
+    var layers = { before: compareElement("div", "gm-compare-layer"), after: compareElement("div", "gm-compare-layer") };
     var cells = { before: compareElement("div"), after: compareElement("div") };
-    var ends = { before: compareElement("span", "inf-compare-ends"), after: compareElement("span", "inf-compare-ends") };
+    var ends = { before: compareElement("span", "gm-compare-ends"), after: compareElement("span", "gm-compare-ends") };
     ["before", "after"].forEach(function (side, at) {
-      layers[side].setAttribute("data-inf-compare-side", side);
-      layers[side].setAttribute("data-inf-compare-where", labels[at]);
-      cells[side].setAttribute("data-inf-compare-side", side);
-      cells[side].setAttribute("data-inf-compare-where", labels[at]);
+      layers[side].setAttribute("data-gm-compare-side", side);
+      layers[side].setAttribute("data-gm-compare-where", labels[at]);
+      cells[side].setAttribute("data-gm-compare-side", side);
+      cells[side].setAttribute("data-gm-compare-where", labels[at]);
       ends[side].hidden = true;
       compareSay(ends[side], compareWord(words, side + "Ends"));
       layers[side].appendChild(ends[side]);
       stage.appendChild(layers[side]);
     });
-    var line = compareElement("div", "inf-compare-line");
-    line.appendChild(compareElement("span", "inf-compare-grip"));
+    var line = compareElement("div", "gm-compare-line");
+    line.appendChild(compareElement("span", "gm-compare-grip"));
     stage.appendChild(line);
-    var side = compareElement("div", "inf-compare-columns");
+    var side = compareElement("div", "gm-compare-columns");
     side.appendChild(cells.before);
     side.appendChild(cells.after);
     block.appendChild(head);
@@ -212,7 +212,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
       return percent ? percent.format(share / 100) : share + "%";
     }
     function draw(share, moving) {
-      stage.style.setProperty("--inf-compare-split", share + "%");
+      stage.style.setProperty("--gm-compare-split", share + "%");
       var whole = Math.round(share);
       if (whole !== spoken) {
         spoken = whole;
@@ -251,7 +251,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
       if (mode !== "slider") return;
       var room = block.clientWidth;
       if (!(room > 0)) return;
-      block.infCompare.width = room;
+      block.gmCompare.width = room;
       var fit = compareScale({ w: before.naturalWidth, h: before.naturalHeight }, { w: after.naturalWidth, h: after.naturalHeight }, room, COMPARE_MAX_HEIGHT);
       stage.style.width = Math.floor(fit.width) + "px";
       stage.style.height = Math.floor(fit.height) + "px";
@@ -271,7 +271,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     }
     function show(next) {
       mode = next;
-      block.setAttribute("data-inf-compare-mode", mode);
+      block.setAttribute("data-gm-compare-mode", mode);
       ["slider", "side"].forEach(function (name) {
         var on = name === mode;
         buttons[name].setAttribute("aria-checked", on ? "true" : "false");
@@ -287,7 +287,7 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
           picture.style.height = "";
           cells[pictured[0]].appendChild(picture);
           if (caps.pictures) {
-            picture.setAttribute("data-inf-picture", "");
+            picture.setAttribute("data-gm-picture", "");
             picture.setAttribute("tabindex", "0");
           } else picture.removeAttribute("tabindex");
         }
@@ -364,10 +364,10 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
       event.preventDefault();
     });
     modes.addEventListener("click", function (event) {
-      var button = event.target.closest && event.target.closest("[data-inf-compare-to]");
+      var button = event.target.closest && event.target.closest("[data-gm-compare-to]");
       if (!button) return;
       event.preventDefault();
-      var next = button.getAttribute("data-inf-compare-to");
+      var next = button.getAttribute("data-gm-compare-to");
       if (next !== mode) show(next);
     });
     modes.addEventListener("keydown", function (event) {
@@ -381,12 +381,12 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     if (pair.table) {
       var cell = compareElement("td");
       cell.colSpan = 2;
-      cell.setAttribute("data-inf-compare-cell", "");
+      cell.setAttribute("data-gm-compare-cell", "");
       for (var c = pair.row.cells.length - 1; c >= 0; c--) pair.row.cells[c].hidden = true;
       cell.appendChild(block);
       pair.row.appendChild(cell);
-      var drawn = Number(pair.table.getAttribute("data-inf-compare-drawn") || "0") + 1;
-      pair.table.setAttribute("data-inf-compare-drawn", String(drawn));
+      var drawn = Number(pair.table.getAttribute("data-gm-compare-drawn") || "0") + 1;
+      pair.table.setAttribute("data-gm-compare-drawn", String(drawn));
       // Every row is a pair with its own header: the table's header would only repeat it.
       if (pair.table.tHead && drawn === pair.rows) pair.table.tHead.hidden = true;
     } else {

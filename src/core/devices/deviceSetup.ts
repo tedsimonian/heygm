@@ -19,7 +19,7 @@ import {
   type FoundTools,
   reachFrom,
 } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { changeRequestKind } from "@shared/forgeKinds";
 import { forgeSignInCardId } from "@shared/forges";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
@@ -36,9 +36,9 @@ import type { WorkDeviceContact } from "../connection/connection";
  * sign-ins, and the projects whose Runs on names it. The card is raised
  * again under its id as those facts change, comes down by itself with one
  * feed line once every row is done, and stays down after Not now, which
- * the card's own resolution remembers across restarts. The Firstmate is
+ * the card's own resolution remembers across restarts. The GM is
  * never asked to write or judge any of it. A computer that joined from its
- * own first launch shows this Firstmate's subscription step first while no
+ * own first launch shows this GM's subscription step first while no
  * subscription answers it: its card waits, and goes up once one does
  * (docs/first-launch.md). One a command joined gets its card at once, since
  * that card is what its window shows in place of the step.
@@ -85,7 +85,7 @@ export type DeviceSetupOptions = {
     stored(id: string): Pick<Card, "body" | "actions"> | undefined;
     chosenAction(id: string): string | undefined;
   };
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /** A project that lives on a host is set to run on a computer with no sign-in of its own there. */
   forgeNeeded?: (deviceId: string, host: string, repo: { id: string; name: string }) => void;
   /** A computer reported its own sign-in for a host where projects live. */
@@ -99,7 +99,7 @@ export class DeviceSetup {
   private readonly raised = new Map<string, string | undefined>();
   /**
    * Each computer that joined from its own first launch, with its window,
-   * whose card has not gone up yet: that window shows this Firstmate's
+   * whose card has not gone up yet: that window shows this GM's
    * subscription step first while none answers.
    */
   private readonly fromFirstLaunch = new Set<string>();
@@ -111,7 +111,7 @@ export class DeviceSetup {
   /**
    * A device used its link: a computer that runs work gets its setup card,
    * from what the join found and nothing else yet. One that found this Mac
-   * again runs work as before, and a Mac that controls this Firstmate
+   * again runs work as before, and a Mac that controls this GM
    * needs no setup, nor one whose link's add form turned Can take work off
    * (docs/devices.md, "Choosing what it can do"). `fromFirstLaunch` when it
    * joined at its own first launch, with its window.
@@ -171,15 +171,15 @@ export class DeviceSetup {
 
   /**
    * The first launch says from here on whether its gate is up, as its last
-   * read found it: no subscription answers the Firstmate yet, and the card
+   * read found it: no subscription answers the GM yet, and the card
    * of a computer that joined from its own first launch waits until one does.
    */
   readsGate(gateUp: () => boolean): void {
     this.gateUp = gateUp;
   }
 
-  /** A subscription answers the Firstmate now: each card that waited for one goes up. */
-  firstmateAnswers(): void {
+  /** A subscription answers the GM now: each card that waited for one goes up. */
+  gmAnswers(): void {
     for (const deviceId of [...this.fromFirstLaunch]) this.refresh(deviceId);
   }
 
@@ -246,7 +246,7 @@ export class DeviceSetup {
    * rows as they stand, revised only when a row moved since it was last
    * raised, or down for good with one feed line once every row is done.
    * One that joined from its own first launch stays off the stack while
-   * the Firstmate cannot answer.
+   * the GM cannot answer.
    */
   refresh(
     deviceId: string,
@@ -263,7 +263,7 @@ export class DeviceSetup {
     if (deviceSetupDone(facts)) {
       if (up) this.options.cards.withdraw(id, "set up");
       if (up || this.raised.has(deviceId))
-        this.options.broadcastEvent({ type: "firstmate_note", text: deviceSetupDoneLine(facts) });
+        this.options.broadcastEvent({ type: "gm_note", text: deviceSetupDoneLine(facts) });
       this.raised.delete(deviceId);
       this.found.delete(deviceId);
       this.fromFirstLaunch.delete(deviceId);

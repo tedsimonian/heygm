@@ -1,12 +1,12 @@
 {
-  "firstCrewmateCards": "عندما تكون لديه إجابة، أو يحتاج إلى أن تختار، أعيد ذلك إليك هنا في بطاقة مثل هذه. البطاقات وحدها هي ما يحتاج إليك.",
-  "firstCrewmateHandoff": "سلّمت طلبك إلى أحد المساعدين. يعمل في الخلفية، وقد يستغرق ذلك بعض الوقت.",
-  "firstCrewmateLater": "لاحقًا",
-  "firstCrewmateLaterCard": "تعود بطاقة إلى هنا",
-  "firstCrewmateLaterWhat": "إجابة أو خيار",
-  "firstCrewmateNow": "الآن",
-  "firstCrewmateNowWatch": "لا داعي لمراقبته",
-  "firstCrewmateNowWorks": "مساعد يعمل",
-  "firstCrewmatePutAway": "يمكنك إخفاء هذه البطاقة. يستمر العمل، ويمكنك أن تطلب مني شيئًا آخر في الأثناء.",
-  "firstCrewmateTitle": "أحد المساعدين يتولى الأمر"
+  "firstHelperCards": "عندما تكون لديه إجابة، أو يحتاج إلى أن تختار، أعيد ذلك إليك هنا في بطاقة مثل هذه. البطاقات وحدها هي ما يحتاج إليك.",
+  "firstHelperHandoff": "سلّمت طلبك إلى أحد المساعدين. يعمل في الخلفية، وقد يستغرق ذلك بعض الوقت.",
+  "firstHelperLater": "لاحقًا",
+  "firstHelperLaterCard": "تعود بطاقة إلى هنا",
+  "firstHelperLaterWhat": "إجابة أو خيار",
+  "firstHelperNow": "الآن",
+  "firstHelperNowWatch": "لا داعي لمراقبته",
+  "firstHelperNowWorks": "مساعد يعمل",
+  "firstHelperPutAway": "يمكنك إخفاء هذه البطاقة. يستمر العمل، ويمكنك أن تطلب مني شيئًا آخر في الأثناء.",
+  "firstHelperTitle": "أحد المساعدين يتولى الأمر"
 }

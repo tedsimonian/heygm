@@ -32,10 +32,10 @@ export function DeviceSignInWait({ device, line }: { device: DeviceSignIns; line
     }
   };
   return (
-    <div className="fm-forges-box" data-device-sign-in-wait={device.deviceId}>
-      <div className="fm-forges-quiet">{line}</div>
+    <div className="gm-forges-box" data-device-sign-in-wait={device.deviceId}>
+      <div className="gm-forges-quiet">{line}</div>
       {fix && (
-        <div className="fm-forges-add">
+        <div className="gm-forges-add">
           <div>
             <Button
               variant="secondary"

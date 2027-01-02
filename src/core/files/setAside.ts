@@ -25,7 +25,7 @@ export class FileRefusal extends Error {}
 export type FileIdentity = { dev: number; ino: number };
 
 export type SetAsideOrder = {
-  /** The path as the crewmate named it, which a refusal's words name. */
+  /** The path as the helper named it, which a refusal's words name. */
   path: string;
   /** The checked file's real path. */
   file: string;

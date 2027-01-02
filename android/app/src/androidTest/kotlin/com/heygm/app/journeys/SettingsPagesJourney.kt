@@ -55,8 +55,8 @@ class SettingsPagesJourney : TalkJourney() {
         val books = start.getJSONObject("runbooks")
         val on = books.keys().asSequence().count { books.getBoolean(it) }
 
-        // The list opens on its First mate side: the computer's row, then its five sections, each row saying its state
-        // in the computer's words; Appearance waits on the This phone side (INF-14041).
+        // The list opens on its GM side: the computer's row, then its five sections, each row saying its state
+        // in the computer's words; Appearance waits on the This phone side.
         tap(By.res("settings-button"))
         val names = listOf("computer", "projects", "intelligence", "runbooks", "usage", "automation")
         val rows = names.map { By.res("settings-$it") }
@@ -65,7 +65,7 @@ class SettingsPagesJourney : TalkJourney() {
             settingsToTop()
             val tops = rows.map { settingsReveal(it, "$it").visibleBounds.top }
             requireThat(tops == tops.sorted(), "The rows stand in the order ${names.zip(tops)}")
-            requireThat(!exists(By.res("settings-appearance")), "Appearance shows on the First mate side")
+            requireThat(!exists(By.res("settings-appearance")), "Appearance shows on the GM side")
         }
         rowSays("projects", "2 projects")
         rowSays("intelligence", "4 accounts · 1 needs a sign-in")
@@ -160,7 +160,7 @@ class SettingsPagesJourney : TalkJourney() {
             for (account in accounts) requireThat(settingsReveal(account, "$account").findObjects(By.clickable(true)).isEmpty(), "$account has something to press")
             requireWordsIn(By.res("intelligence-foot"), "Sign-ins stay on Test Mac mini.", whole = false)
         }
-        // INF-10022: a pay-per-use account with no allowance reader says what it spent this month.
+        // A pay-per-use account with no allowance reader says what it spent this month.
         fact("A pay-per-use account says what it spent this month") {
             requireWordsIn(By.res("intelligence-state-acct_phone_metered"), "About $0.0036 this month, estimated · 1 reply had no price", whole = false)
         }
@@ -184,19 +184,19 @@ class SettingsPagesJourney : TalkJourney() {
     }
 
     /**
-     * INF-16373's approved plan, from the captain's "can we create tabs to organize different machines here?": with a
-     * second computer that runs work, Intelligence picks one computer at a time, the first mate's first, and a computer
+     * An approved plan, from the person's "can we create tabs to organize different machines here?": with a
+     * second computer that runs work, Intelligence picks one computer at a time, the GM's first, and a computer
      * waiting for a sign-in or out of reach reads why to TalkBack, as its tab does on the computer.
      */
     private fun computers(first: BySelector) {
         settingsToTop()
         val group = By.res("intelligence-group-dev_phone_builder")
-        fact("Intelligence opens on the first mate's computer and marks each computer that needs a look") {
-            val home = settingsReveal(By.res("intelligence-computers-home"), "the first mate's computer's pick")
+        fact("Intelligence opens on the GM's computer and marks each computer that needs a look") {
+            val home = settingsReveal(By.res("intelligence-computers-home"), "the GM's computer's pick")
             val other = settingsReveal(By.res("intelligence-computers-dev_phone_builder"), "Builder Mac's pick")
-            requireThat(home.visibleBounds.left < other.visibleBounds.left, "The first mate's computer comes first")
+            requireThat(home.visibleBounds.left < other.visibleBounds.left, "The GM's computer comes first")
             requireThat(home.isChecked, "Intelligence opened on another computer")
-            requireThat(home.spoken == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The first mate's computer reads \"${home.spoken}\"")
+            requireThat(home.spoken == "Test Mac mini: 4 accounts · 1 needs a sign-in", "The GM's computer reads \"${home.spoken}\"")
             // Never reached since its computer started, Builder Mac reads connecting or out of reach.
             requireThat(other.spoken?.startsWith("Builder Mac: ") == true, "Builder Mac reads \"${other.spoken}\"")
             requireThat(!device.hasObject(group), "Another computer's accounts show before it is picked")
@@ -204,7 +204,7 @@ class SettingsPagesJourney : TalkJourney() {
         fact("Picking another computer shows its accounts alone") {
             device.findObject(By.res("intelligence-computers-dev_phone_builder")).tapWhenStill()
             settingsReveal(group, "Builder Mac's accounts")
-            requireSoon("The first mate's computer's accounts still show") { !device.hasObject(first) }
+            requireSoon("The GM's computer's accounts still show") { !device.hasObject(first) }
             val away = settingsReveal(By.res("intelligence-away-dev_phone_builder"), "Builder Mac's away note").text
             val spoken = device.findObject(By.res("intelligence-computers-dev_phone_builder"))?.spoken
             requireThat(spoken == "Builder Mac: $away", "Builder Mac reads \"$spoken\" beside its note \"$away\"")
@@ -266,7 +266,7 @@ class SettingsPagesJourney : TalkJourney() {
         keeps("rules.morning.state", "paused")
 
         pressWhenOn(By.res("automation-rule-$morning"))
-        fact("A rule's page names it, its state, its facts and its prompt as the first mate gets it") {
+        fact("A rule's page names it, its state, its facts and its prompt as the GM gets it") {
             requireWordsIn(By.res("rule-state"), "Paused")
             requireWordsIn(By.res("phone-settings-page-name"), "Morning summary")
             settingsReveal(By.text("Website"), "the rule's project")
@@ -325,7 +325,7 @@ class SettingsPagesJourney : TalkJourney() {
         settingsReveal(total, "Usage's total")
         requireWordsIn(total, "19.00M", whole = false)
         fact("Usage names where the tokens went and the milestone") {
-            requireWordsIn(By.res("usage-where-firstmate"), "First mate", whole = false)
+            requireWordsIn(By.res("usage-where-gm"), "GM", whole = false)
             requireWordsIn(By.res("usage-milestone"), "8 tasks finished", whole = false)
             requireThat(count(By.clazz("android.widget.Switch")) == 0, "Usage only shows")
         }
@@ -429,7 +429,7 @@ class SettingsPagesJourney : TalkJourney() {
     }
 
     /**
-     * INF-14675's approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
+     * An approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
      * bring, one only offered, off, and one whose change waits for Apply.
      */
     private fun projectRunbooks() {

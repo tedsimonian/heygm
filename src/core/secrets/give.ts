@@ -109,7 +109,7 @@ type Kept = {
 };
 
 const callerOf = (task: string | null) =>
-  task ? ({ kind: "task", taskId: task } as const) : ({ kind: "firstmate" } as const);
+  task ? ({ kind: "task", taskId: task } as const) : ({ kind: "gm" } as const);
 
 const ENDED: Record<EndedUseReceipt["state"], SecretGiveEnded["state"]> = {
   completed: "given",
@@ -309,7 +309,7 @@ export class SecretGives {
     return kept && this.standing(kept);
   }
 
-  /** The first mate's give's own card, which its turn counts as shown; its gives join no other card. */
+  /** The GM's give's own card, which its turn counts as shown; its gives join no other card. */
   card(id: string): string | undefined {
     const kept = this.gives.get(giveIntent(null, id));
     return kept && `${SECRET_USE_CARD}${kept.request}`;

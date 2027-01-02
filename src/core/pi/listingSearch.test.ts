@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { listed, NOW } from "../../../tests/helpers/listedAdds";
 import { LISTINGS_FENCE, searchListings } from "./listingSearch";
 
-// The approved registry plan: the first mate searches listings "whose text arrives marked as
+// The approved registry plan: the GM searches listings "whose text arrives marked as
 // outside data with length limits".
 
 const COMMIT = "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d";
@@ -26,7 +26,7 @@ function rows(answer: ReturnType<typeof searchListings>): { id: string }[] {
     .map((line) => JSON.parse(line));
 }
 
-describe("the first mate's search of shared panels and runbooks", () => {
+describe("the GM's search of shared panels and runbooks", () => {
   it("puts those holding most of the words first, keeps one kind, and leaves out the withdrawn", () => {
     const all = view(
       one("panel", "world-clock", { name: "World clock", description: "Cities." }),

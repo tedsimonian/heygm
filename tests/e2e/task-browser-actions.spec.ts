@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { TASK_BROWSER_PAGE } from "../../src/shared/taskBrowser";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -68,7 +68,7 @@ test("guarded browser actions use real input and photograph one element", async 
     res.end(
       slowList(
         "Page",
-        // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the crewmate's browser, never by the spec.
+        // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the helper's browser, never by the spec.
         `<iframe title="Another site" width="500" height="300" src="http://localhost:${port}/frame-list"></iframe>`,
       ),
     );
@@ -80,7 +80,7 @@ test("guarded browser actions use real input and photograph one element", async 
   const url = `http://127.0.0.1:${port}/`;
   const launched = await launchApp();
   const transcript: string[] = [];
-  const evidence = process.env.FM_ACTION_EVIDENCE ?? info.outputPath("pictures");
+  const evidence = process.env.GM_ACTION_EVIDENCE ?? info.outputPath("pictures");
   try {
     await launched.app.evaluate(
       async ({ app }, input) => {
@@ -95,7 +95,7 @@ test("guarded browser actions use real input and photograph one element", async 
       },
       { bundle, evidence: resolve(evidence) },
     );
-    const call = async (method: keyof CrewmateBrowser, input: unknown = {}) => {
+    const call = async (method: keyof HelperBrowser, input: unknown = {}) => {
       const result = await launched.app.evaluate(
         async (_electron, args) => {
           const probe = (globalThis as typeof globalThis & { __actionProbe: TaskBrowsers })
@@ -168,7 +168,7 @@ test("guarded browser actions use real input and photograph one element", async 
     ).toContain("ref");
     expect(await pageSays(launched.app, url, "city", "value")).toBe("");
 
-    // Intent, INF-17519: a drag never waits for a frame at each of its moves,
+    // Intent, an earlier task: a drag never waits for a frame at each of its moves,
     // on the page and in a frame from another site, and the page still draws
     // where the drag went before the release. Another
     // desktop may draw a hidden page at full pace, with no slow page to wait for.
@@ -200,7 +200,7 @@ test("guarded browser actions use real input and photograph one element", async 
     await call("close");
   } finally {
     writeFileSync(info.outputPath("actions-transcript.txt"), transcript.join("\n\n"));
-    if (process.env.FM_ACTION_EVIDENCE)
+    if (process.env.GM_ACTION_EVIDENCE)
       writeFileSync(join(evidence, "after-transcript.txt"), transcript.join("\n\n"));
     await launched.app.evaluate(() =>
       (globalThis as typeof globalThis & { __actionProbe: TaskBrowsers }).__actionProbe.closeAll(),

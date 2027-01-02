@@ -77,7 +77,7 @@ describe("migration 46 (the two graph gaps)", () => {
       kind: "implement",
       kind_source: "classifier:test",
       basis: "plan",
-      // INF-1605: startup returned this unstarted fixture to the queue at its recorded update time.
+      // Startup returned this unstarted fixture to the queue at its recorded update time.
       start_wait_since: { policy: build?.updatedAt },
     });
     expect(build?.delivery).toMatchObject({ reviewVerdict: "findings" });
@@ -89,7 +89,7 @@ describe("migration 46 (the two graph gaps)", () => {
 });
 
 describe("migration 47 (the gate becomes a witness, the primitives review P2)", () => {
-  it("keeps legacy count history without creating retired captain gates (INF-1177)", () => {
+  it("keeps legacy count history without creating retired person gates", () => {
     const dir = tmpUserData();
     const at46 = openDatabase(dir, 46);
     const tasks = new TaskService({ db: at46 });
@@ -141,7 +141,7 @@ describe("migration 47 (the gate becomes a witness, the primitives review P2)", 
   });
 });
 
-describe("migration 63 (where a task's crewmate runs, multi-machine piece 8)", () => {
+describe("migration 63 (where a task's helper runs, multi-machine piece 8)", () => {
   it("adds the nullable column, keeps every task on this Mac, records a computer, and reverses", () => {
     const dir = tmpUserData();
     const at62 = openDatabase(dir, 62);
@@ -180,7 +180,7 @@ describe("migration 63 (where a task's crewmate runs, multi-machine piece 8)", (
   });
 });
 
-describe("migration 71 (whom an event concerns, FI3-1189's rule 1)", () => {
+describe("migration 71 (whom an event concerns, PI3-1189's rule 1)", () => {
   it("adds the table to a database with tasks, keeps every row, and drops back to v70", () => {
     const dir = tmpUserData();
     const at70 = openDatabase(dir, 70);
@@ -217,7 +217,7 @@ describe("migration 85 (a recorded wait holds the start)", () => {
     const old = openDatabase(dir, 84);
     expect(columnNames(old, "task_links")).not.toContain("holds_merge");
     const insert = old.prepare(
-      "INSERT INTO task_links (from_id, to_id, type, actor, created_at) VALUES (?, ?, ?, 'firstmate', 1)",
+      "INSERT INTO task_links (from_id, to_id, type, actor, created_at) VALUES (?, ?, ?, 'gm', 1)",
     );
     insert.run("waiter", "ship", "blocks");
     insert.run("note", "ship", "related");
@@ -234,7 +234,7 @@ describe("migration 85 (a recorded wait holds the start)", () => {
   });
 });
 
-// INF-416 L: removing published flags must preserve a saved placement's words.
+// An earlier task L: removing published flags must preserve a saved placement's words.
 it("migration 86 retains connecting in saved placement verdicts without the old flag", () => {
   const dir = tmpUserData();
   const old = openDatabase(dir, 85);
@@ -291,7 +291,7 @@ it("migration 86 retains connecting in saved placement verdicts without the old 
     JSON.parse(
       (
         upgraded
-          // Saved on the task's execution row since INF-1296 piece 3.
+          // Saved on the task's execution row since an earlier task
           .prepare("SELECT placement_json FROM task_execution WHERE task_id = ?")
           .get("connecting-placement") as { placement_json: string }
       ).placement_json,

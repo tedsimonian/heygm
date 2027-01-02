@@ -37,17 +37,17 @@ export const AMBIENT_MUSIC = contractChange("ambient-music");
 export const AMBIENT_PAUSE = contractChange("ambient-pause");
 export const AMBIENT_STYLE = contractChange("ambient-style");
 export const AMBIENT_AWAY = contractChange("ambient-away");
-export const CREW_GROUPING = contractChange("crew-grouping");
-/** No grouping in the look's crew grouping (`crew-grouping-none.md`). */
-export const CREW_GROUPING_NONE = contractChange("crew-grouping-none");
+export const STUDIO_GROUPING = contractChange("studio-grouping");
+/** No grouping in the look's studio grouping (`studio-grouping-none.md`). */
+export const STUDIO_GROUPING_NONE = contractChange("studio-grouping-none");
 /**
- * What `unreadLook` names for a view without `crew-grouping-none`: a value of
+ * What `unreadLook` names for a view without `studio-grouping-none`: a value of
  * a field rather than a field, so `lookFor` sends it by computer for none,
- * which its strict look and the crew grouping pair cannot read.
+ * which its strict look and the studio grouping pair cannot read.
  */
-export const CREW_GROUPING_NONE_UNREAD = "crewGroupingNone";
-/** What crew labels show in the look, and a panel's read of it (`crew-labels.md`). */
-export const CREW_LABELS = contractChange("crew-labels");
+export const STUDIO_GROUPING_NONE_UNREAD = "studioGroupingNone";
+/** What studio labels show in the look, and a panel's read of it (`studio-labels.md`). */
+export const STUDIO_LABELS = contractChange("studio-labels");
 /** The list view of the main stage in the look (`card-view.md`). */
 export const CARD_VIEW = contractChange("card-view");
 /** Side-by-side views on wide windows in the look (`side-by-side-views.md`). */
@@ -108,7 +108,7 @@ export const HOME_ADDED_ADDRESSES = contractChange("home-added-addresses");
 /** A phone's own Tailscale on its device entry (`phone-tailscale.md`). */
 export const PHONE_TAILSCALE = contractChange(PHONE_TAILSCALE_CHANGE);
 /** The answers and push of where devices find a home, which an older desktop reads strictly. */
-const ADDRESS_CHANNELS = new Set(["inf:devices:addresses", "inf:devices:address:set"]);
+const ADDRESS_CHANNELS = new Set(["gm:devices:addresses", "gm:devices:address:set"]);
 
 /** A view that can edit a local MCP command reads the row’s capability flag. */
 export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
@@ -148,7 +148,7 @@ export const DISCORD_INTEGRATION = contractChange("discord-integration");
 /** What `unreadLook` names for a view without `discord-integration`. */
 export const DISCORD_UNREAD = "discord";
 
-/** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
+/** A computer that runs work saves its own studio's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");
 /** A computer's save before its update answers past closed conversations it let go of (`work-update-save-past-let-go.md`). */
 export const WORK_UPDATE_SAVE_PAST_LET_GO = contractChange("work-update-save-past-let-go");
@@ -179,7 +179,7 @@ const ANDROID_UNREAD = "androidSystem";
  * A switch the organization's policy keeps closed reads fixed for `policy`
  * (`remote-allow-list.md`). An older view's strict device list cannot read
  * that reason, so `unreadLook` names it and the switch reaches it off with no
- * reason, as one the captain turned off.
+ * reason, as one the person turned off.
  */
 export const REMOTE_ALLOW_LIST = contractChange("remote-allow-list");
 const POLICY_FIXED_UNREAD = "abilityFixedPolicy";
@@ -230,28 +230,28 @@ function withoutPlaces(text: unknown, notes: readonly CardNote[]): Record<string
 /** A card button that carries the field's notes, files and pictures (`choice-attachments.md`). */
 const CHOICE_ATTACHMENTS_CHANGE = contractChange(CHOICE_ATTACHMENTS);
 
-/** The pictures a captain's line or choice sent, each read with `inf:pictures:sent` (`sent-pictures.md`). */
+/** The pictures a person's line or choice sent, each read with `gm:pictures:sent` (`sent-pictures.md`). */
 export const SENT_PICTURES = contractChange("sent-pictures");
 
-/** A captain's line's text files and their words apart from them (`sent-files.md`). */
+/** A person's line's text files and their words apart from them (`sent-files.md`). */
 export const SENT_FILES = contractChange("sent-files");
 
 /** A change link's fact beside its English label (`revision-link-said.md`). */
 export const REVISION_LINK_SAID = contractChange("revision-link-said");
 
-/** A plan card's steps for the captain drawn in its body, beside when each part starts (`plan-steps-in-body.md`). */
+/** A plan card's steps for the person drawn in its body, beside when each part starts (`plan-steps-in-body.md`). */
 export const PLAN_STEPS_IN_BODY = contractChange("plan-steps-in-body");
 
 /** The replies that may hold a past card. */
-const PAST_CARD_CHANNELS = new Set(["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]);
+const PAST_CARD_CHANNELS = new Set(["gm:cards:show", "gm:cards:past", "gm:cards:show-past"]);
 
 /** A past card's task key for its PAST strip (`past-card-task-key.md`). */
 export const PAST_CARD_TASK_KEY = contractChange("past-card-task-key");
 
 export const CARD_LABEL_FACTS = contractChange("card-label-facts");
-/** A past card's files for the captain (`past-card-files.md`). */
+/** A past card's files for the person (`past-card-files.md`). */
 export const PAST_CARD_FILES = contractChange("past-card-files");
-export const FIRSTMATE_CARD_EFFORT = contractChange("firstmate-card-effort");
+export const GM_CARD_EFFORT = contractChange("gm-card-effort");
 
 /**
  * A past card for its reader, which reads it strictly: one whose hello does not list
@@ -259,7 +259,7 @@ export const FIRSTMATE_CARD_EFFORT = contractChange("firstmate-card-effort");
  * `sent-pictures` gets what was carried without the pictures' `sent`, one that does not list
  * `sent-files` gets it without its text files' `files`, one that does not list
  * `past-card-task-key` gets it without its task key, which such a window reads for itself, and one
- * that does not list `past-card-files` gets it without its files for the captain. One that
+ * that does not list `past-card-files` gets it without its files for the person. One that
  * does not list `plan-steps-in-body` draws a plan's steps above the body itself, so it gets the body
  * without the host's panel of them.
  */
@@ -267,7 +267,7 @@ export function pastCardFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
-  readsModelEffort = listsChange(changes, FIRSTMATE_CARD_EFFORT),
+  readsModelEffort = listsChange(changes, GM_CARD_EFFORT),
 ): unknown {
   if (!PAST_CARD_CHANNELS.has(channel) || !value || typeof value !== "object") return value;
   const readsCarried = listsChange(changes, CHOICE_ATTACHMENTS_CHANGE);
@@ -318,19 +318,19 @@ export const MERGE_CARD_FILES = contractChange("merge-card-files");
 /** A card thread line's fact beside its English (`thread-line-said.md`). */
 export const THREAD_LINE_SAID = contractChange("thread-line-said");
 
-/** A crewmate card's declared live reads and views (`card-live-reads.md`). */
+/** A helper card's declared live reads and views (`card-live-reads.md`). */
 export const CARD_LIVE_READS = contractChange("card-live-reads");
 
 /** A note HeyGM wrote from its own copy, marked `appNote` (`card-app-note.md`). */
 export const CARD_APP_NOTE = contractChange("card-app-note");
 
-/** The app's own card answered by the crewmate that asked (`card-answered-by-crewmate.md`). */
-export const CARD_ANSWERED_BY_CREWMATE = contractChange("card-answered-by-crewmate");
+/** The app's own card answered by the helper that asked (`card-answered-by-helper.md`). */
+export const CARD_ANSWERED_BY_HELPER = contractChange("card-answered-by-helper");
 
 /** A card's origin line naming a reply's source card and carrying `cardId` (`card-asked-replied.md`). */
 export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 
-/** A call's voice answering the card in front: a captain's line marked `voice` (`card-voice-presses.md`). */
+/** A call's voice answering the card in front: a person's line marked `voice` (`card-voice-presses.md`). */
 export const CARD_VOICE_PRESSES = contractChange("card-voice-presses");
 
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
@@ -383,7 +383,7 @@ export function threadLinesFor(
         const fact = saidSchema.safeParse(said);
         if (fact.success) line.text = wordedLine({ text: line.text, said: fact.data });
       }
-      // A reader without the file rows reads the captain's words and the files' names, never the preview.
+      // A reader without the file rows reads the person's words and the files' names, never the preview.
       if (
         !reads.sentFiles &&
         Array.isArray(files) &&
@@ -466,11 +466,11 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   ];
   const forgeRows =
     [
-      "inf:forges",
-      "inf:forges:list",
-      "inf:forges:cancel",
-      "inf:forges:commit-identity",
-      "inf:forges:sign-out",
+      "gm:forges",
+      "gm:forges:list",
+      "gm:forges:cancel",
+      "gm:forges:commit-identity",
+      "gm:forges:sign-out",
     ].includes(channel) &&
     "signIns" in value &&
     Array.isArray(value.signIns);
@@ -484,10 +484,10 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       signIns: signInFields.length > 0 ? rows.map((row) => without(row, signInFields)) : rows,
     };
   }
-  if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
+  if (channel === "gm:settings:appearance:get") return appearanceFor(value, unread);
   if (
-    unread.includes(CREW_GROUPING_NONE_UNREAD) &&
-    (channel === "inf:settings:crew-grouping:get" || channel === "inf:settings:crew-grouping:set")
+    unread.includes(STUDIO_GROUPING_NONE_UNREAD) &&
+    (channel === "gm:settings:studio-grouping:get" || channel === "gm:settings:studio-grouping:set")
   )
     return (value as { grouping?: unknown }).grouping === "none" ? { grouping: "computer" } : value;
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
@@ -513,7 +513,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     };
     return Array.isArray(value) ? value.map(drop) : drop(value);
   }
-  if (channel === "inf:plugins:personal:list" || channel === "inf:plugins:personal") {
+  if (channel === "gm:plugins:personal:list" || channel === "gm:plugins:personal") {
     return unread.includes(SETTINGS_READ) ? panelsWithoutSettingsRead(value) : value;
   }
   if (integrationRowsRead(channel, unread)) {
@@ -553,7 +553,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     if (Array.isArray(view.integrations)) return strip(view as Listed);
     if (Array.isArray(view.view?.integrations)) return { ...view, view: strip(view.view) };
   }
-  if (channel !== "inf:shell:preferences") return value;
+  if (channel !== "gm:shell:preferences") return value;
   const look = value as Record<string, unknown>;
   return { ...look, appearance: appearanceFor(look.appearance, unread) };
 }
@@ -609,7 +609,7 @@ function withNarrowedKind(device: unknown): unknown {
 /** A device list's answer or push, or a device's, holding a field or a system word the view cannot read. */
 function devicesRead(channel: string, unread: readonly string[]): boolean {
   return (
-    channel.startsWith("inf:devices") &&
+    channel.startsWith("gm:devices") &&
     (unread.includes(ANDROID_UNREAD) ||
       unread.includes(POLICY_FIXED_UNREAD) ||
       DEVICE_FIELDS.some((field) => unread.includes(field)))
@@ -658,7 +658,7 @@ function withoutDiscord<T extends { integrations: object[]; addable?: object[] }
 
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
-    (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
+    (channel === "gm:integrations" || channel.startsWith("gm:integrations:")) &&
     (unread.includes(GOOGLE_ACCOUNTS_UNREAD) ||
       unread.includes(DISCORD_UNREAD) ||
       unread.includes("runsRevision") ||
@@ -679,19 +679,19 @@ function without(appearance: unknown, unread: readonly string[]): unknown {
 
 /**
  * The look a view reads: without the choices it cannot read, 100 for a size
- * below 100 it does not know, and no crew grouping, by computer, for a none it
+ * below 100 it does not know, and no studio grouping, by computer, for a none it
  * does not know.
  */
 function appearanceFor(appearance: unknown, unread: readonly string[]): unknown {
   const kept = without(appearance, unread);
   if (!kept || typeof kept !== "object") return kept;
-  const { size, crewGrouping } = kept as { size?: unknown; crewGrouping?: unknown };
+  const { size, studioGrouping } = kept as { size?: unknown; studioGrouping?: unknown };
   const sized =
     unread.includes(SIZES_BELOW_100) && typeof size === "number" && size < 100
       ? { ...kept, size: 100 }
       : kept;
-  if (!unread.includes(CREW_GROUPING_NONE_UNREAD) || crewGrouping !== "none") return sized;
-  const { crewGrouping: _none, ...grouped } = sized as Record<string, unknown>;
+  if (!unread.includes(STUDIO_GROUPING_NONE_UNREAD) || studioGrouping !== "none") return sized;
+  const { studioGrouping: _none, ...grouped } = sized as Record<string, unknown>;
   return grouped;
 }
 
@@ -720,18 +720,18 @@ export type CardReads = {
   /** Whether the view reads what a card file's bytes said it is (`CARD_FILE_KIND`). */
   fileKinds?: boolean;
   through: boolean;
-  /** Whether the view reads a captain's line marked `voice` (`CARD_VOICE_PRESSES`). */
+  /** Whether the view reads a person's line marked `voice` (`CARD_VOICE_PRESSES`). */
   throughVoice?: boolean;
   skipped: boolean;
   /** Whether the view reads a note's place and page (`card-note-places.md`). */
   places: boolean;
   /** A card's declared live reads and views (`CARD_LIVE_READS`). */
   liveReads: boolean;
-  /** A card answered by the crewmate that asked (`CARD_ANSWERED_BY_CREWMATE`). */
-  answeredByCrewmate: boolean;
-  /** A captain's line's pictures (`SENT_PICTURES`). */
+  /** A card answered by the helper that asked (`CARD_ANSWERED_BY_HELPER`). */
+  answeredByHelper: boolean;
+  /** A person's line's pictures (`SENT_PICTURES`). */
   sent: boolean;
-  /** A captain's line's text files and their own words (`SENT_FILES`). */
+  /** A person's line's text files and their own words (`SENT_FILES`). */
   sentFiles?: boolean;
   /** A thread line's fact beside its English (`THREAD_LINE_SAID`). */
   lineSaid?: boolean;
@@ -804,8 +804,8 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       // Such a view draws the card as before, with no reply row: it would put a
       // plain field beside a secret's masked one, whoever answers.
       ...(answeredBy &&
-      (reads.answeredByCrewmate ||
-        (answeredBy !== "crewmate" && !secretKeepFields({ ...card, actions })))
+      (reads.answeredByHelper ||
+        (answeredBy !== "helper" && !secretKeepFields({ ...card, actions })))
         ? { answeredBy }
         : {}),
     }),
@@ -820,7 +820,7 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.fileOrigins &&
     reads.fileKinds === true &&
     reads.liveReads &&
-    reads.answeredByCrewmate &&
+    reads.answeredByHelper &&
     reads.planSteps === true &&
     reads.fseventsd === true &&
     reads.fseventsdAutomatic === true &&
@@ -836,11 +836,11 @@ function readsEveryCardField(reads: CardReads): boolean {
  * wrote them.
  */
 export const THREAD_CHANNELS = new Set([
-  "inf:cards:show",
-  "inf:cards:thread",
-  "inf:cards:past",
-  "inf:cards:show-past",
-  "inf:cards:reply",
+  "gm:cards:show",
+  "gm:cards:thread",
+  "gm:cards:past",
+  "gm:cards:show-past",
+  "gm:cards:reply",
 ]);
 
 function readsEveryLineField(reads: CardReads, sharedCards: boolean): boolean {
@@ -889,7 +889,7 @@ export function cardPushFor(
   unread: readonly string[] = [],
 ): string {
   const spelled = lookPushFor(entry, spelling, unread);
-  const text = entry.channel.startsWith("inf:cards")
+  const text = entry.channel.startsWith("gm:cards")
     ? frameWithoutUnreadActions(spelled, actionReads)
     : spelled;
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
@@ -900,7 +900,7 @@ export function cardPushFor(
       payload: reads.fileKinds ? payload : withoutFileKinds(payload),
     });
   }
-  if (!readsEveryCardField(reads) && entry.channel === "inf:cards") {
+  if (!readsEveryCardField(reads) && entry.channel === "gm:cards") {
     const frame = JSON.parse(text);
     return JSON.stringify({ ...frame, payload: legacyCardSnapshot(frame.payload, reads) });
   }
@@ -917,7 +917,7 @@ export const CARD_FILE_KIND = contractChange("card-file-kind");
  * past card, or a task's cards in its detail read for its Files tab.
  */
 export function carriesFileKinds(channel: string): boolean {
-  return channel.startsWith("inf:cards") || channel.startsWith("inf:tasks");
+  return channel.startsWith("gm:cards") || channel.startsWith("gm:tasks");
 }
 
 const isCardFile = (value: Record<string, unknown>): boolean =>
@@ -977,9 +977,9 @@ function firstAccountRows(rows: readonly unknown[]): unknown[] {
 function lookPushFor(entry: JournalEntry, spelling: Spelling, unread: readonly string[]): string {
   const spelled = pushFrameIn(entry, spelling);
   const looks =
-    entry.channel === "inf:forges" ||
-    entry.channel === "inf:shell:preferences" ||
-    entry.channel === "inf:plugins:personal" ||
+    entry.channel === "gm:forges" ||
+    entry.channel === "gm:shell:preferences" ||
+    entry.channel === "gm:plugins:personal" ||
     ADDRESS_CHANNELS.has(entry.channel) ||
     integrationRowsRead(entry.channel, unread) ||
     devicesRead(entry.channel, unread);
@@ -1000,11 +1000,11 @@ export const DECISION_LAST_USE = contractChange("decision-last-use");
 export const DECISION_CATALOG = contractChange("decision-catalog");
 /** The answers that carry the Decisions view, which an older view reads strictly. */
 const DECISIONS_CHANNELS = new Set([
-  "inf:settings:decisions",
-  "inf:settings:decisions:set",
-  "inf:decisions:key:set",
-  "inf:decisions:key:remove",
-  "inf:decisions:use:set",
+  "gm:settings:decisions",
+  "gm:settings:decisions:set",
+  "gm:decisions:key:set",
+  "gm:decisions:key:remove",
+  "gm:decisions:use:set",
 ]);
 
 /** The Decisions view as a view from before `decision-catalog`, `decision-checks`, `decision-providers` or `decision-last-use` reads it. */

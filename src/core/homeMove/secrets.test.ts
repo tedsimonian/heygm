@@ -53,7 +53,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // the slowest test's fastest measured run (2.4 s), rounded up (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 15_000 });
 
-// Intent: part 1 of INF-7294's approved plan, from the captain's "can we truly
+// Intent: part 1 of an approved plan, from the person's "can we truly
 // not move secrets? that's a huge pain if the user needs to manually move
 // them": the Secrets cross in every move after one fresh confirmation on the
 // old computer at Move now, sealed to the destination's lock and taken there
@@ -61,7 +61,7 @@ vi.setConfig({ testTimeout: 15_000 });
 // the real owner, archive, sealing, orders and record files run.
 const MOVED_TOKEN = ["ya29", "invented-moved-token"].join(".");
 
-/** A first mate's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
+/** A GM's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
 function secretsAt(dir: string, custody: DisposableCustody) {
   const sent: string[] = [];
   const cards: { title: string; actions: { label: string; effect?: unknown }[] }[] = [];
@@ -139,7 +139,7 @@ function secretsAt(dir: string, custody: DisposableCustody) {
     await settings.decide(effect.arg);
     await settings.takeBrokerResult(receipt.request);
   };
-  /** Presses a card's button, as the captain's click does. */
+  /** Presses a card's button, as the person's click does. */
   const press = async (title: string, label: string) => {
     const effect = cards
       .findLast((card) => card.title === title)
@@ -192,7 +192,7 @@ async function secretsMove(
   return { old, oldSecrets, lock, to, ...moving };
 }
 
-/** The first mate on `userData` taking the Secrets sealed to `ownLock`, out of reach of the old home. */
+/** The GM on `userData` taking the Secrets sealed to `ownLock`, out of reach of the old home. */
 function takingOver(
   userData: string,
   secrets: ReturnType<typeof secretsAt>,
@@ -214,7 +214,7 @@ function takingOver(
   });
 }
 
-// Intent: INF-8542's approved plan, "A move to another computer: the same
+// Intent: An approved plan, "A move to another computer: the same
 // Move now confirmation as today; the moved values protected once the
 // destination runs the new version": a destination that lists the change
 // answers its lock's ML-KEM half, and its entry is hybrid.
@@ -290,14 +290,14 @@ describe("Secrets crossing in a move", () => {
     expect(oldSecrets.confirmation.reasons.slice(asked)).toEqual([
       HOME_MOVE_WORDS.secretsReason("Mac mini"),
     ]);
-    expect(orders.filter((order) => order === "inf:home:lock")).toEqual(["inf:home:lock"]);
+    expect(orders.filter((order) => order === "gm:home:lock")).toEqual(["gm:home:lock"]);
     // The move's lock is never one a copy is sealed to.
     expect(readStandbyLocks(to.homeData).locks).toEqual([]);
     const held = await readStandbyLock(lock);
     if (!held || held === "unavailable") throw new Error("The mini kept no lock.");
     expect(readSealedSecrets(to.homeData)?.keys.map((each) => each.device)).toEqual(["mini"]);
 
-    // The first mate there takes them, asking nobody there.
+    // The GM there takes them, asking nobody there.
     const newSecrets = secretsAt(join(to.homeData, "secrets"), disposableCustody());
     const taken = takingOver(to.homeData, newSecrets, lock, { pollMs: 5 });
     await taken.adopt();
@@ -317,12 +317,7 @@ describe("Secrets crossing in a move", () => {
       text: HOME_MOVE_WORDS.secretsRefused,
     });
     expect(progress).toEqual([]);
-    expect(orders).toEqual([
-      "inf:home:ready",
-      "inf:home:reach",
-      "inf:home:lock",
-      "inf:home:abandon",
-    ]);
+    expect(orders).toEqual(["gm:home:ready", "gm:home:reach", "gm:home:lock", "gm:home:abandon"]);
     expect(await readStandbyLock(lock)).toBeUndefined();
     expect(filesUnder(join(to.homeData, "work", HOME_ARRIVING_DIR))).toEqual([]);
     expect(readSealedSecrets(old.userData)).toBeUndefined();
@@ -347,14 +342,14 @@ describe("Secrets crossing in a move", () => {
     expect(await readStandbyLock(lock)).toBeUndefined();
   });
 
-  it("takes the destination's key out when the captain starts the first mate here again", async () => {
+  it("takes the destination's key out when the person starts the GM here again", async () => {
     let clock = 1_000_000;
     let arrives = 0;
     const { old, outgoing, progress, to } = await secretsMove({
       now: () => clock,
       inReach: () => false,
       ask: async (_id, channel, args) => {
-        if (channel === "inf:home:arrive") {
+        if (channel === "gm:home:arrive") {
           arrives++;
           throw new DeviceOutOfReachError();
         }
@@ -390,7 +385,7 @@ describe("Secrets crossing in a move", () => {
     await outgoing.start("mini");
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
     expect(oldSecrets.confirmation.reasons.length).toBe(asked);
-    expect(orders).not.toContain("inf:home:lock");
+    expect(orders).not.toContain("gm:home:lock");
   });
 
   it("asks nothing of a computer whose version does not take the Secrets, or that keeps no lock, and says why they stay", async () => {
@@ -441,7 +436,7 @@ describe("Secrets crossing in a move", () => {
     }
   });
 
-  it("says why the Secrets stay when they are not open here or this computer cannot confirm the captain, and asks nothing", async () => {
+  it("says why the Secrets stay when they are not open here or this computer cannot confirm the person, and asks nothing", async () => {
     const closed = await secretsMove();
     closed.outgoing = move(closed.old, closed.to, {
       secretsKept: () => true,
@@ -463,7 +458,7 @@ describe("Secrets crossing in a move", () => {
       text: HOME_MOVE_WORDS.startedSecretsStay("Mac mini"),
     });
     expect(headless.oldSecrets.confirmation.reasons).toEqual([]);
-    expect(headless.orders).not.toContain("inf:home:lock");
+    expect(headless.orders).not.toContain("gm:home:lock");
   });
 
   it("says in its first and last steps that the Secrets stayed when Move now could not ask for them after the Ready list said they go", async () => {
@@ -494,16 +489,16 @@ describe("Secrets crossing in a move", () => {
     }
   });
 
-  it("ends the pass and drops the lock when the captain cancels after confirming, before the stop, and seals nothing", async () => {
+  it("ends the pass and drops the lock when the person cancels after confirming, before the stop, and seals nothing", async () => {
     let moveId = "";
     const { oldSecrets, lock, old, to, outgoing, progress } = await secretsMove({
       localTasks: async () => [
-        { id: "task-1", handle: 'INF-1 "Fix the footer"', movable: true, moving: { to: "mini" } },
+        { id: "task-1", handle: 'HGM-1 "Fix the footer"', movable: true, moving: { to: "mini" } },
       ],
     });
     const answer = to.incoming.answer.bind(to.incoming);
     to.incoming.answer = (channel, args) => {
-      if (channel === "inf:home:lock") moveId = (args as [{ move: string }])[0].move;
+      if (channel === "gm:home:lock") moveId = (args as [{ move: string }])[0].move;
       return answer(channel, args);
     };
     expect((await outgoing.start("mini")).ok).toBe(true);
@@ -602,7 +597,7 @@ describe("Secrets crossing in a move", () => {
     },
   );
 
-  it("says before the move that the first mate there asks which Secrets to use, where it keeps its own", async () => {
+  it("says before the move that the GM there asks which Secrets to use, where it keeps its own", async () => {
     const { to, outgoing } = await secretsMove();
     mkdirSync(join(to.homeData, "secrets"), { recursive: true });
     writeFileSync(join(to.homeData, "secrets", "root.json"), "the mini's own Secrets");
@@ -628,7 +623,7 @@ describe("Secrets crossing in a move", () => {
   });
 });
 
-// Intent: part 2 of INF-7294's approved plan, from the same words: a move
+// Intent: part 2 of an approved plan, from the same words: a move
 // carries the approving devices, and the old computer becomes one after the
 // same confirmation at Move now, while a copy's takeover starts with none.
 // Keys and signatures are real P-256 ones, so the new home's verifier decides.
@@ -787,7 +782,7 @@ describe("approving devices crossing in a move", () => {
 });
 
 describe("the protected owner's pass for a move", () => {
-  it("seals only for the move the captain confirmed, once", async () => {
+  it("seals only for the move the person confirmed, once", async () => {
     const custody = disposableCustody();
     const dir = scratchDir("heygm-move-pass-");
     const owner = await ProtectedSecrets.open({

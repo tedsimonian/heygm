@@ -1,6 +1,6 @@
 # Panels read the app's settings
 
-The new request `inf:settings:current` answers the named app settings a panel may read, each cut to its panel value (`src/shared/panelSettings.ts`), and refuses any other name.
+The new request `gm:settings:current` answers the named app settings a panel may read, each cut to its panel value (`src/shared/panelSettings.ts`), and refuses any other name.
 It serves the new read `settings.current`.
 HeyGM on iPhone and iPad asks its home for every name.
 A window on another computer answers the settings its own look holds (the look's lines and the panels switch) from that look, and asks its home only for the rest (`settingsNowWithLook`, `src/main/view/windowLook.ts`).

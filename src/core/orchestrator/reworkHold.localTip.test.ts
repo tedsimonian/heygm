@@ -1,8 +1,8 @@
 /**
  * The rule a local-only change's reworked merge card keeps (outside issue
  * #483; docs/card-threads.md, "A reworked merge card"): the card stays away
- * while its crewmate's work, or the read after it, is pending; and, inside
- * the bound counted from the captain's reply, while the commit its working
+ * while its helper's work, or the read after it, is pending; and, inside
+ * the bound counted from the person's reply, while the commit its working
  * copy was read at since the shown version was offered is neither that
  * version nor the card's newest written one. Otherwise it returns.
  *
@@ -20,7 +20,7 @@ import { type ReworkHoldHost, reworkHold } from "./reworkHold";
 const TASK = "8e6a308a";
 const CARD = "card-8e6a308a-merge-meter";
 const LIFECYCLE = "lifecycle-1";
-/** The version the card showed the captain, its revision written while held, and a commit no card offers. */
+/** The version the card showed the person, its revision written while held, and a commit no card offers. */
 const SHOWN = "1f0c2a7be4d95c3b8e6f7a0d9c1b2e3f4a5b6c7d";
 const WRITTEN = "6a3e9d1c0b7f8e2d4c5a6b7e8f9d0c1b2a3e4f5d";
 const OTHER = "b49d2c7e1a0f3b6d8c9e0a1b2c3d4e5f6a7b8c9d";
@@ -46,7 +46,7 @@ const readings: { name: string; reading: Reading }[] = [
     })),
   ),
 ];
-/** Time since the captain's reply: inside the bound, its last millisecond, and at it. */
+/** Time since the person's reply: inside the bound, its last millisecond, and at it. */
 const elapsed = [0, JOB_BOUND_MS - 1, JOB_BOUND_MS];
 
 function offer(offerId: string, headSha: string, at: number): CompletionOffer {
@@ -80,7 +80,7 @@ function verdict(facts: {
   } as unknown as TaskRecord;
   const card = {
     id: CARD,
-    author: "crewmate",
+    author: "helper",
     taskId: TASK,
     lifecycleId: LIFECYCLE,
     offerId: facts.revised ? "offer-2" : "offer-1",

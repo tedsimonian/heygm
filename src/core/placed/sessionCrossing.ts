@@ -3,7 +3,7 @@ import type { ModelSession, SessionSpec } from "../session/session";
 import type { PlacedSession } from "./placedSession";
 
 /**
- * What of a session crosses to a computer that runs work (docs/helper.md,
+ * What of a session crosses to a computer that runs work (docs/work-mode.md,
  * "Holding a conversation"): each optional `ModelSession` member the home's
  * proxy (`PlacedSession`) serves, and each `SessionSpec` field the open
  * order carries (`askedSpec`, src/core/placed/placedSpecs.ts), or the listed
@@ -21,7 +21,7 @@ export type ListedReason =
   | "older"
   | "nobody-there"
   | "platform"
-  | "captain";
+  | "person";
 
 /** A member or field that stays, with its listed reason and why. */
 type Stays = { readonly stays: ListedReason; readonly why: string };
@@ -61,15 +61,15 @@ export const PLACED_SESSION_MEMBERS = {
   },
   shellCommands: {
     stays: "owns",
-    why: "each computer hears the shell commands of its own sessions for the audit stream (`OrgTelemetry`), and a computer that runs work sends them to the home with its browsers' audit events (docs/helper.md, `inf:work:browser-event`)",
+    why: "each computer hears the shell commands of its own sessions for the audit stream (`OrgTelemetry`), and a computer that runs work sends them to the home with its browsers' audit events (docs/work-mode.md, `gm:work:browser-event`)",
   },
   stopSafely: {
     stays: "owns",
-    why: "an update's safe stop is asked of each computer's own sessions by that computer before its own update (docs/helper.md, 'Saving its work before an update'); the home's cost-limit stop of a turn there interrupts it instead, as Interrupt does (`CostLimits.stopSafely`), and its lane row carries it on",
+    why: "an update's safe stop is asked of each computer's own sessions by that computer before its own update (docs/work-mode.md, 'Saving its work before an update'); the home's cost-limit stop of a turn there interrupts it instead, as Interrupt does (`CostLimits.stopSafely`), and its lane row carries it on",
   },
 } as const satisfies Record<OptionalMember<ModelSession>, "serves" | Stays>;
 
-/** The open order's own fields beside its spec (`inf:session:open`). */
+/** The open order's own fields beside its spec (`gm:session:open`). */
 type OrderField = "task";
 
 /**
@@ -132,7 +132,7 @@ export const PLACED_SPEC_FIELDS = {
   approval: { carries: ["approval"] },
   actionGate: {
     stays: "owns",
-    why: "a computer that runs work asks the home's gate for each call over its own channel (`homeActionGate`, `inf:work:action-gate`), so the home's gate decides there as here (docs/action-gate.md)",
+    why: "a computer that runs work asks the home's gate for each call over its own channel (`homeActionGate`, `gm:work:action-gate`), so the home's gate decides there as here (docs/action-gate.md)",
   },
   edits: {
     stays: "owns",
@@ -181,7 +181,7 @@ type RequiredMember<T> = Exclude<keyof T, OptionalMember<T>>;
 /**
  * Fails the build when a member named served is missing from
  * `PlacedSession` or optional there; the maps' `satisfies` fail it for a
- * member or field named nowhere or a name that is none (INF-11366's plan,
+ * member or field named nowhere or a name that is none (a plan,
  * part 3).
  */
 export type PlacedSessionCoverage = None<Exclude<Served, RequiredMember<PlacedSession>>>;

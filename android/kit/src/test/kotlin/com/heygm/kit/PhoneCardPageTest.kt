@@ -6,13 +6,13 @@ import org.junit.Test
 
 /**
  * What a card body's page on Android answers each request it makes (`docs/android.md`, "Home"): a body runs with no
- * network, and a press in it that tries to leave the card goes nowhere and the body stays (INF-13181).
+ * network, and a press in it that tries to leave the card goes nowhere and the body stays.
  */
 class PhoneCardPageTest {
     /** How the rule reads an address, typed by hand for each one below rather than read by the code under test. */
     private enum class Kind { Data, Runtime, Minted, Other }
 
-    // Formal verification, the containment rule (INF-13181): every request a card body's page makes is answered by the
+    // Formal verification, the containment rule: every request a card body's page makes is answered by the
     // app. The main frame's data address is the trusted page, which WebView loads; the runtime's exact address, asked for
     // with GET before the page finished loading, is the runtime; a minted name in the card's namespace, asked for with GET,
     // is the card's file; every other request, a web address the body's frame is sent to among them, gets an answer with

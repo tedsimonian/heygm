@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { AbilityChoice } from "@shared/deviceAbilities";
 import { COMPUTER } from "@shared/deviceNames";
 import { type DeviceChip, type DeviceView, deviceLabel, KEY_TEXT_PATTERN } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { HomeAtAnswer, HomeAtOptions } from "@shared/homeAt";
 import * as m from "@shared/i18n/messages.generated";
 import type { JoinAtOptions, LinkAtAnswer } from "@shared/joinByAddress";
@@ -76,9 +76,9 @@ import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPac
  * Adding a Mac or a Linux computer by its address over SSH (docs/devices.md,
  * "Adding a computer by its address"; design skill
  * `components/devices/AddAMac`), and, for a computer added that way,
- * updating Firstmate there and removing what Firstmate set up there. Every
- * step runs the captain's own SSH in batch mode (`./ssh.ts`) and is the
- * captain's own click: Firstmate only offers the card whose button does it
+ * updating GM there and removing what GM set up there. Every
+ * step runs the person's own SSH in batch mode (`./ssh.ts`) and is the
+ * person's own click: GM only offers the card whose button does it
  * in Settings -> Devices.
  *
  * Adding, in order, each said once in the feed:
@@ -86,21 +86,21 @@ import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPac
  *    computer - its system and chip, which choose its adapter
  *    (`./farSystems.ts`), what its work lacks there, the user it runs as,
  *    its own name, whether it is this computer itself (`./locality.ts`), and
- *    whether that user already runs work for a Firstmate: which one, by its
- *    key's pin, and the id that Firstmate gave it. Nothing is written there.
- *    A computer that did not let the captain's key in, and lets a user in
+ *    whether that user already runs work for a GM: which one, by its
+ *    key's pin, and the id that GM gave it. Nothing is written there.
+ *    A computer that did not let the person's key in, and lets a user in
  *    with a password, answers the password question instead; with that
- *    password, typed once, "Letting Firstmate's own key in on
- *    sam@mini.local." places Firstmate's own key there (`./sshPassword.ts`),
+ *    password, typed once, "Letting GM's own key in on
+ *    sam@mini.local." places GM's own key there (`./sshPassword.ts`),
  *    and the look runs again with that key.
- * 2. "Preparing Firstmate for Mac mini.": its Firstmate - this app's own for
+ * 2. "Preparing GM for Mac mini.": its GM - this app's own for
  *    its own system, or the one published for that system at this version,
- *    got and checked first ("Getting Firstmate for Mac mini's system…",
+ *    got and checked first ("Getting GM for Mac mini's system…",
  *    `./farBuilds.ts`) - then a one-use link for a computer that runs work,
- *    and the copy sent over the same SSH - "Sending Firstmate to Mac mini:
+ *    and the copy sent over the same SSH - "Sending GM to Mac mini:
  *    42.3 MB sent.", the count rewritten in place as it moves
  *    (docs/devices.md, "How far the copy has gone") - checked and unpacked
- *    in a temporary folder there and, with "Starting Firstmate on Mac
+ *    in a temporary folder there and, with "Starting GM on Mac
  *    mini.", started as `work join --fetched <app> --from-home`, which reads
  *    the link from its input - never from its arguments, where that
  *    computer's other users could read it - joins with it, keeps the copy and
@@ -108,17 +108,17 @@ import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPac
  * 3. The joined line pairing says, and, when nobody is logged in there as
  *    that user, when its work starts.
  *
- * A user there that runs this Firstmate's work already, as a computer on
+ * A user there that runs this GM's work already, as a computer on
  * the list out of reach, is found again instead (docs/devices.md, "Finding
  * the home again"): step 2 is "Telling Mac mini where this Mac is now.", and
  * the same link and copy, started the same way, find this Mac where it is
  * now as the same computer, whose id, sign-ins and projects stay. One in
  * reach is left as it is; one this Mac removed is set up anew.
  *
- * A user there that runs another Firstmate's work is asked about first
- * (docs/devices.md, "Another first mate's Mac"): Add it answers the question,
+ * A user there that runs another GM's work is asked about first
+ * (docs/devices.md, "Another GM's Mac"): Add it answers the question,
  * with nothing sent there, and only Add it again with `leave` sets it up,
- * telling the join there to leave that Firstmate should it not answer. The
+ * telling the join there to leave that GM should it not answer. The
  * join checks: one that still answers stays, and nothing changes there.
  *
  * A refusal is two feed lines, what happened and what to do, each `warn`,
@@ -126,7 +126,7 @@ import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPac
  */
 
 /** One step of an operation over Remote Login, as the feed says it. */
-export type DeviceSetupEvent = Extract<FmEvent, { type: "device_setup" }>;
+export type DeviceSetupEvent = Extract<GmEvent, { type: "device_setup" }>;
 
 export type RemoteLoginOptions = {
   remoteAccessDisabled?: () => boolean;
@@ -140,7 +140,7 @@ export type RemoteLoginOptions = {
    */
   appBundle: () => string | null;
   /**
-   * Which Firstmate each system gets (docs/devices.md, "Firstmate for another
+   * Which GM each system gets (docs/devices.md, "GM for another
    * system"): this app's own, or the one published for that system at this
    * version. Absent, only `appBundle`, so only a computer of this app's own
    * system is set up, as in a test.
@@ -176,7 +176,7 @@ export type RemoteLoginOptions = {
   sendTimeoutMs?: number;
   /** How often the copy's count is said while it moves; `COPY_EVERY_MS` unless a test says every chunk. */
   copyEveryMs?: number;
-  /** How often an update asks its crew's saved work there again while its copy moves; `STILL_SAVING_MS` unless a test says sooner. */
+  /** How often an update asks its studio's saved work there again while its copy moves; `STILL_SAVING_MS` unless a test says sooner. */
   stillSavingMs?: number;
   /** No movement for two minutes ends a Mac download or send. */
   idleTimeoutMs?: number;
@@ -185,7 +185,7 @@ export type RemoteLoginOptions = {
 };
 
 /**
- * Saves the crew's work there before anything there is sent or stops
+ * Saves the studio's work there before anything there is sent or stops
  * (docs/devices.md, "Saving work before an update"); `lost` refuses the
  * update as out of reach when that save could not finish.
  */
@@ -193,7 +193,7 @@ export type SaveBeforeUpdate = (lost: () => never) => Promise<void>;
 
 /**
  * What one look at the other Mac found (`LOOK`): with `joined`, the pin of
- * the Firstmate that user runs work for and the id it gave it, when its
+ * the GM that user runs work for and the id it gave it, when its
  * grant says them.
  */
 export type Look = {
@@ -223,7 +223,7 @@ export type Look = {
   device?: string;
   /**
    * With no grant kept for its work there, the home and id of the grant its
-   * window keeps, when that window joined a Firstmate as a Mac.
+   * window keeps, when that window joined a GM as a Mac.
    */
   windowHome?: string;
   windowDevice?: string;
@@ -252,7 +252,7 @@ const IDLE_TIMEOUT_MS = 2 * 60_000;
 export class RemoteLogin {
   /** Addresses and devices with an operation under way. */
   private readonly underWay = new Set<string>();
-  /** Which Firstmate each system gets: this app's own, or the one published for it. */
+  /** Which GM each system gets: this app's own, or the one published for it. */
   private readonly builds: FarBuilds;
   /** Setups from the welcome screen the person cancelled, by address, until they stop. */
   private readonly homeCancels = new Set<string>();
@@ -297,8 +297,8 @@ export class RemoteLogin {
   }
 
   /**
-   * Add it, as the captain's click asks it: the computer on the list, the
-   * question when that user runs another Firstmate's work and the captain
+   * Add it, as the person's click asks it: the computer on the list, the
+   * question when that user runs another GM's work and the person
    * has not agreed to `leave` it, or a rejection with the refusal.
    */
   async addOrAsk(
@@ -330,8 +330,8 @@ export class RemoteLogin {
       let look: Awaited<ReturnType<RemoteLogin["look"]>>;
       try {
         look = await this.look(address, here.path);
-        // That Mac did not let the captain's key in: its user's password,
-        // asked once, lets Firstmate's own key in, and the look runs again.
+        // That Mac did not let the person's key in: its user's password,
+        // asked once, lets GM's own key in, and the look runs again.
         if ("refusal" in look && look.refusal === "key-refused") {
           const methods = look.methods ?? null;
           if (methods?.length === 0) return step.refuse("password-off");
@@ -348,7 +348,7 @@ export class RemoteLogin {
         here.dispose();
       }
       if ("refusal" in look) return step.refuse(look.refusal, reachOf(look.reach));
-      // That computer's system decides how it is set up, and which Firstmate it gets.
+      // That computer's system decides how it is set up, and which GM it gets.
       const far = farSystemOf(look.os);
       const chip = far?.chips[look.arch ?? ""];
       if (!far || !chip) return step.refuse("other-system");
@@ -369,7 +369,7 @@ export class RemoteLogin {
         if (!this.builds.canSend(far, chip)) return step.refuse("cannot-send");
       }
       const locality = here.localityOf(look.here);
-      // That user runs work for a Firstmate already: this one's, it is found
+      // That user runs work for a GM already: this one's, it is found
       // again where this Mac is now; another's is asked about once, and one
       // whose key its grant does not say is refused.
       let found: DeviceView | undefined;
@@ -384,7 +384,7 @@ export class RemoteLogin {
         if (found && this.options.inReach?.(found.id))
           return step.refuse("in-reach", { name: deviceLabel(found) });
       } else if (look.windowHome === pairing.identity().pin) {
-        // Its window joined this Firstmate as that Mac, and its work never
+        // Its window joined this GM as that Mac, and its work never
         // kept the grant: the join there takes the window's, so this finishes
         // that same entry (docs/devices.md, "One computer, one entry").
         found = pairing
@@ -424,13 +424,13 @@ export class RemoteLogin {
    * Asks the HeyGM open on the computer at `text` for a one-use link
    * for this computer (docs/view.md, "Joining by its address"), as this
    * app's first launch joins it: the key line first, then a sign-in with the
-   * captain's own SSH, or the password asked once to let HeyGM's own key
+   * person's own SSH, or the password asked once to let HeyGM's own key
    * in, then the one fixed command (`COMPUTER_LINK_COMMAND`). Nothing is
    * written to the feed, and nothing is installed or started there. The link
    * comes back only to the program that asked, never a page: the main
    * process, or beside a command its window started, the command's program,
    * which answers it over the local door to the window's own program. It
-   * comes with the host the captain's SSH resolved the address to, which the
+   * comes with the host the person's SSH resolved the address to, which the
    * join dials first; a link this app made for itself is refused.
    */
   async linkAt(text: string, options: JoinAtOptions = {}): Promise<LinkAtAnswer> {
@@ -443,7 +443,7 @@ export class RemoteLogin {
   }
 
   /**
-   * Sets a first mate up on the computer at `text`, from the welcome
+   * Sets a GM up on the computer at `text`, from the welcome
    * screen's Another computer (`homeAt`, ./homeAt.ts): one step each call,
    * as Join by its address asks, the first five of seven.
    */
@@ -514,7 +514,7 @@ export class RemoteLogin {
       this.holding(
         deviceId,
         async (cut) => {
-          // Its connection stays up while its crew's work is saved over it and
+          // Its connection stays up while its studio's work is saved over it and
           // the copy moves, asking the save again so nothing new starts there,
           // and ends just before anything there is replaced: the controller
           // never runs from a copy being replaced.
@@ -695,7 +695,7 @@ export class RemoteLogin {
               }, this.options.copyEveryMs ?? COPY_EVERY_MS);
               // Starting waits for the copy's last count, whenever that computer
               // says it: a count said after it would put the row back to sending
-              // while the update ran there (INF-11233).
+              // while the update ran there.
               let counted = false;
               ran = await runSsh({
                 ...this.sshFor(address),
@@ -703,7 +703,7 @@ export class RemoteLogin {
                   "/bin/sh",
                   "-c",
                   script,
-                  "firstmate",
+                  "gm",
                   ...this.expected(deviceId),
                   onHomeMacWord(device),
                   ...(build.form === "bundle" ? [] : [build.sha256]),
@@ -743,7 +743,7 @@ export class RemoteLogin {
               if (ran.stopped && !starting) return step.stopped(name, ran.stopped);
             }
             const outcome = readWorkOutcome(ran.stdout);
-            if (outcome?.firstmate === "updated") {
+            if (outcome?.gm === "updated") {
               if (outcome.background === "unavailable" || outcome.background === "unknown") {
                 this.options.pairing.noteSystem(deviceId, { automaticStartup: outcome.background });
                 step.caution([remoteLoginSaid.startup(device, outcome.background)], { deviceId });
@@ -753,16 +753,13 @@ export class RemoteLogin {
                 step.caution(remoteLoginSaid.notInBackground(device, "update"), { deviceId });
               return this.device(deviceId);
             }
-            if (
-              outcome?.firstmate === "refused" &&
-              outcome.reason === REMOTE_ACCESS_DISABLED_REASON
-            )
+            if (outcome?.gm === "refused" && outcome.reason === REMOTE_ACCESS_DISABLED_REASON)
               return step.policyRefused();
-            if (outcome?.firstmate === "refused" && outcome.reason === POLICY_STABLE)
+            if (outcome?.gm === "refused" && outcome.reason === POLICY_STABLE)
               return step.policyStable(name, this.options.version ?? "");
             const yes = localYesUpdateState(outcome);
             if (yes) return step.localYes(name, yes);
-            if (outcome?.firstmate === "refused")
+            if (outcome?.gm === "refused")
               return step.refuse(
                 outcome.reason === "not-joined"
                   ? "not-set-up"
@@ -788,11 +785,11 @@ export class RemoteLogin {
   }
 
   /**
-   * Removes what Firstmate set up on a computer added by its address, over
+   * Removes what GM set up on a computer added by its address, over
    * Remote Login, for Remove now while it is out of reach of the connection
    * (docs/devices.md, "Remove"): `work remove` there checks it runs work for
    * this home as that computer, stops its run, lets the home go and removes
-   * what Firstmate set up, keeping a working copy that holds unmerged work.
+   * what GM set up, keeping a working copy that holds unmerged work.
    * Answers whether nothing is left there for the computer to hear; a
    * refusal is said, never thrown, so the removal goes on: a computer this
    * Mac reaches over its own SSH is tried again later
@@ -856,7 +853,7 @@ export class RemoteLogin {
   /**
    * Change address (docs/devices.md, "Changing its address"): this Mac
    * reaches a computer it reaches over its own SSH at `text` from now on,
-   * once one look there finds that same computer - a Mac whose Firstmate
+   * once one look there finds that same computer - a Mac whose GM
    * runs work for this home with this computer's id. Anything else changes
    * nothing: another home's, another computer's, none, or a Mac this Mac
    * cannot reach. Its connection waits while it is looked at, and is made
@@ -891,7 +888,7 @@ export class RemoteLogin {
   }
 
   /**
-   * Sets Firstmate up there over one SSH connection this Mac owns
+   * Sets GM up there over one SSH connection this Mac owns
    * (`SshMaster`): its own session runs its system's bootstrap
    * (`FarSystem.setup`), which makes
    * the join's private socket and a folder for the copy; this Mac forwards
@@ -907,7 +904,7 @@ export class RemoteLogin {
     locality: Locality;
     name: string;
     step: ReturnType<RemoteLogin["stepper"]>;
-    /** The captain agreed to leave the other Firstmate that user runs work for. */
+    /** The person agreed to leave the other GM that user runs work for. */
     leave: boolean;
     /** Set up anew, or a computer on the list found again, which the copy's lines name. */
     stage: "setting-up" | "finding";
@@ -944,7 +941,7 @@ export class RemoteLogin {
         copy,
         ...(run ? { run } : {}),
       });
-      // Its Firstmate first: this app's own for its own system, or the one
+      // Its GM first: this app's own for its own system, or the one
       // published for that system, got and checked before any link exists.
       // An Ubuntu package was installed above; the join runs that program.
       const download =
@@ -979,7 +976,7 @@ export class RemoteLogin {
           ssh: this.options.ssh,
           address,
           ...(trusted ? { options: trusted } : {}),
-          command: ["/bin/sh", "-c", at.package ? PACKAGE_SETUP : at.far.setup, "firstmate"],
+          command: ["/bin/sh", "-c", at.package ? PACKAGE_SETUP : at.far.setup, "gm"],
           onLine: (line) => {
             const match = /^heygm:(socket|stage)=(.*)$/.exec(line.trim());
             if (!match?.[1] || heard.has(match[1]) || !REMOTE_PATH.test(match[2] ?? "")) return;
@@ -1100,7 +1097,7 @@ export class RemoteLogin {
                 "/bin/sh",
                 "-c",
                 unpack,
-                "firstmate",
+                "gm",
                 stage,
                 ...(build.form === "bundle" ? [] : [build.sha256]),
               ],
@@ -1127,7 +1124,7 @@ export class RemoteLogin {
           step.say(at.stage, remoteLoginSaid.starting(name), said({ state: "starting" }));
           master.write(
             sshMessageLine({
-              firstmate: "join",
+              gm: "join",
               v: SSH_MESSAGE_VERSION,
               link: invite.link,
               socket,
@@ -1141,14 +1138,14 @@ export class RemoteLogin {
             ? pairing.list().find((entry) => entry.id === deviceId)
             : undefined;
           if (device) {
-            // It left the other Firstmate first: said once, and what it could not remove there.
-            if (outcome?.firstmate === "joined" && outcome.left) {
+            // It left the other GM first: said once, and what it could not remove there.
+            if (outcome?.gm === "joined" && outcome.left) {
               const [left, ...unremoved] = remoteLoginSaid.leftOther(device, outcome.left);
               if (left) step.say("done", left, { name, deviceId: device.id });
               step.caution(unremoved, { name, deviceId: device.id });
             }
             if (
-              outcome?.firstmate === "joined" &&
+              outcome?.gm === "joined" &&
               (outcome.background === "unavailable" || outcome.background === "unknown")
             ) {
               pairing.noteSystem(device.id, { automaticStartup: outcome.background });
@@ -1157,24 +1154,24 @@ export class RemoteLogin {
                 deviceId: device.id,
               });
             }
-            if (outcome?.firstmate === "joined" && outcome.background === "at-login")
+            if (outcome?.gm === "joined" && outcome.background === "at-login")
               step.say("done", remoteLoginSaid.atLogin(device), { name, deviceId: device.id });
-            if (outcome?.firstmate === "joined" && outcome.background === "failed")
+            if (outcome?.gm === "joined" && outcome.background === "failed")
               step.caution(remoteLoginSaid.notInBackground(device, "add"), {
                 name,
                 deviceId: device.id,
               });
-            if (lingersNot && outcome?.firstmate === "joined")
+            if (lingersNot && outcome?.gm === "joined")
               step.caution(
                 afterLogoutLines(device, device.user ?? at.package?.user, outcome.background),
                 { name, deviceId: device.id },
               );
             return device;
           }
-          if (outcome?.firstmate === "refused") {
+          if (outcome?.gm === "refused") {
             if (outcome.reason === REMOTE_ACCESS_DISABLED_REASON) return step.policyRefused(name);
             const refusal = joinRefusal(outcome.reason);
-            // The other Firstmate answered there after all, so it stays.
+            // The other GM answered there after all, so it stays.
             return step.refuse(
               at.leave && refusal === "already-joined" ? "still-answers" : refusal,
               {
@@ -1216,19 +1213,12 @@ export class RemoteLogin {
     if (await this.changedKey(address)) return "out-of-reach";
     const ran = await runSsh({
       ...this.sshFor(address),
-      command: [
-        "/bin/sh",
-        "-c",
-        RESTART,
-        "firstmate",
-        ...this.folder(),
-        ...this.expected(device.id),
-      ],
+      command: ["/bin/sh", "-c", RESTART, "gm", ...this.folder(), ...this.expected(device.id)],
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     const outcome = readWorkOutcome(ran.stdout);
-    if (outcome?.firstmate === "restarted") return "restarted";
-    if (outcome?.firstmate === "refused") {
+    if (outcome?.gm === "restarted") return "restarted";
+    if (outcome?.gm === "refused") {
       if (outcome.reason === REMOTE_ACCESS_DISABLED_REASON) return REMOTE_ACCESS_DISABLED_REASON;
       if (outcome.reason === "not-logged-in") return "not-logged-in";
       if (outcome.reason === "not-joined" || outcome.reason === "other-home") return "out-of-reach";
@@ -1253,16 +1243,16 @@ export class RemoteLogin {
     if (changed) return "failed";
     const ran = await runSsh({
       ...this.sshFor(address),
-      command: ["/bin/sh", "-c", REMOVE, "firstmate", ...this.folder(), ...this.expected(deviceId)],
+      command: ["/bin/sh", "-c", REMOVE, "gm", ...this.folder(), ...this.expected(deviceId)],
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     const outcome = readWorkOutcome(ran.stdout);
-    if (outcome?.firstmate === "refused" && outcome.reason === REMOTE_ACCESS_DISABLED_REASON)
+    if (outcome?.gm === "refused" && outcome.reason === REMOTE_ACCESS_DISABLED_REASON)
       return REMOTE_ACCESS_DISABLED_REASON;
-    if (outcome?.firstmate === "removed")
+    if (outcome?.gm === "removed")
       return outcome.unremoved?.length ? "unremoved" : outcome.kept.length;
     if (
-      outcome?.firstmate === "refused" &&
+      outcome?.gm === "refused" &&
       (outcome.reason === "not-joined" || outcome.reason === "other-home")
     )
       return "nothing";
@@ -1299,7 +1289,7 @@ export class RemoteLogin {
   > {
     const ran = await runSsh({
       ...this.sshFor(address),
-      command: ["/bin/sh", "-c", LOOK, "firstmate", ...this.folder(), here],
+      command: ["/bin/sh", "-c", LOOK, "gm", ...this.folder(), here],
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     if (ran.code === SSH_FAILED) {
@@ -1368,7 +1358,7 @@ export class RemoteLogin {
   /**
    * A remembered Mac that now answers unlike before, checked before a
    * sign-in. Null when nothing is remembered, so a Mac added before this
-   * check still uses the captain's own SSH.
+   * check still uses the person's own SSH.
    */
   private async changedKey(
     address: string,

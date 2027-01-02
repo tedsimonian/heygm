@@ -6,7 +6,7 @@ import {
   ownNameOf,
   wordedDeviceLabel,
 } from "@shared/devices";
-import { type MoveLeave, moveCandidates, runFixedFor } from "@shared/firstMateRoles";
+import { type MoveLeave, moveCandidates, runFixedFor } from "@shared/gmRoles";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { RemoteKind } from "@shared/remoteAccess";
@@ -21,9 +21,9 @@ import { Button, RowMenu } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { focusMoved, focusShowsRing } from "../design/focus";
 import { AdminStep } from "../devices/AdminStep";
-import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
+import { useGmName, useHereAs } from "../devices/useGmPlace";
 import { changesOff, isView } from "../devices/viewWords";
-import { DeviceAbilities, type FirstMateSwitches, HOME_ABILITIES } from "./DeviceAbilities";
+import { DeviceAbilities, type GmSwitches, HOME_ABILITIES } from "./DeviceAbilities";
 import { RenameQuestion, THIS_ROW } from "./DeviceRename";
 import { AddressChange, CarryQuestion, DeviceRow, RemoveQuestion } from "./DeviceRow";
 import {
@@ -113,7 +113,7 @@ export function DevicesTabView(
     .filter((device) => device.updating && !given.updating.includes(device.id))
     .map((device) => device.id);
   const here = useHereAs();
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const thisMac = useShellStore((s) => s.thisMac);
   const fromAView = isView(thisMac);
   const canMove = !fromAView || (thisMac.moveFromView === true && !changesOff(thisMac));
@@ -125,7 +125,7 @@ export function DevicesTabView(
       given.addresses?.addresses.some((entry) => entry.network === "private") ?? false,
       given.deviceTailscales,
     ),
-    homePlace: firstMateName ?? m.placeThisComputer(),
+    homePlace: gmName ?? m.placeThisComputer(),
   };
   const { addresses, busy, problem } = props;
   const devices = props.devices;
@@ -145,7 +145,7 @@ export function DevicesTabView(
     );
   }, [devices]);
   const [ownNames, readOwnNames] = useOwnComputerNames(devices);
-  const home = firstMateName ?? m.settingsDevicesThisComputerAlone();
+  const home = gmName ?? m.settingsDevicesThisComputerAlone();
   const localUsers = devices.filter((device) => deviceRunsWork(device.kind) && device.onThisMac);
   const peers = devices.filter((device) => !localUsers.includes(device));
   const changing = devices.find(
@@ -246,8 +246,8 @@ export function DevicesTabView(
     };
   const moveTo = (deviceId: string, leave: MoveLeave) =>
     ask((id: string | null) => homeMove.ask(id, leave))(deviceId);
-  const firstMateOf = (device: DeviceView): FirstMateSwitches | undefined => {
-    // A work service whose work could not join the first mate beside it is on that same computer.
+  const gmOf = (device: DeviceView): GmSwitches | undefined => {
+    // A work service whose work could not join the GM beside it is on that same computer.
     if (!canMove || device.joinFailed) return undefined;
     const standby = standbys.get(device.id);
     const fixed = standby ? undefined : runFixedFor(device);
@@ -324,19 +324,19 @@ export function DevicesTabView(
         }}
       />
     ) : (
-      <div className="fm-devices-row" data-device-row={THIS_ROW}>
-        <span className="fm-devices-dot" data-tone="ok" />
-        <span className="fm-devices-text">
-          <span className="fm-devices-name">{home}</span>
-          <span className="fm-devices-detail">{thisFacts(fromAView, ownNames)}</span>
+      <div className="gm-devices-row" data-device-row={THIS_ROW}>
+        <span className="gm-devices-dot" data-tone="ok" />
+        <span className="gm-devices-text">
+          <span className="gm-devices-name">{home}</span>
+          <span className="gm-devices-detail">{thisFacts(fromAView, ownNames)}</span>
           <DirectedLine directions={props.directions} computerId={null} />
         </span>
         {ownNames && (
           <RowMenu
-            className="fm-devices-more"
+            className="gm-devices-more"
             label={
-              firstMateName
-                ? m.settingsDevicesRowActions({ device: firstMateName })
+              gmName
+                ? m.settingsDevicesRowActions({ device: gmName })
                 : m.settingsDevicesRowActionsHere()
             }
             items={[
@@ -354,7 +354,7 @@ export function DevicesTabView(
     return (
       <div data-devices="" ref={reveal.tab}>
         {(!given.policyPending || given.policyFailed) && (
-          <div className="fm-devices-say" data-devices-remote-policy="" role="status">
+          <div className="gm-devices-say" data-devices-remote-policy="" role="status">
             {given.policyFailed ? m.settingsPolicyUnreadable() : remoteAllowsLine([])}
           </div>
         )}
@@ -362,14 +362,14 @@ export function DevicesTabView(
         {canMove && standbyViews.twoHomes && (
           <KeepHomeQuestion other={standbyViews.twoHomes} localOnly />
         )}
-        <div className="fm-devices-box" data-devices-list="">
+        <div className="gm-devices-box" data-devices-list="">
           {ownRow}
           {renaming !== THIS_ROW && ownWhile}
           {devices.map((device) => (
-            <div className="fm-devices-row" data-device-row={device.id} key={device.id}>
-              <span className="fm-devices-dot" />
-              <span className="fm-devices-text">
-                <span className="fm-devices-name">{wordedDeviceLabel(device)}</span>
+            <div className="gm-devices-row" data-device-row={device.id} key={device.id}>
+              <span className="gm-devices-dot" />
+              <span className="gm-devices-text">
+                <span className="gm-devices-name">{wordedDeviceLabel(device)}</span>
               </span>
             </div>
           ))}
@@ -388,7 +388,7 @@ export function DevicesTabView(
       </div>
     );
 
-  const homeFirstMate: FirstMateSwitches | undefined = !canMove
+  const homeGm: GmSwitches | undefined = !canMove
     ? undefined
     : {
         run: { on: true },
@@ -506,7 +506,7 @@ export function DevicesTabView(
             progressFor={progressFor}
             onSelect={(id) => (id === null ? props.onPlace?.("here") : select(id))}
           />
-          <div className="fm-devices-box">
+          <div className="gm-devices-box">
             <WaysSection {...props} />
             {firewall && !panelForAnotherComputer(props.panel) && (
               <FirewallLine firewall={firewall} under="address" />
@@ -516,7 +516,7 @@ export function DevicesTabView(
         </div>
       )}
       {(place === "here" || place === "peer") && (
-        <div className="fm-devices-box">
+        <div className="gm-devices-box">
           {/* biome-ignore lint/a11y/noStaticElementInteractions: Escape bubbles from the inspector controls. */}
           <div
             ref={inspector}
@@ -543,7 +543,7 @@ export function DevicesTabView(
               <>
                 {ownRow}
                 {renaming !== THIS_ROW && (
-                  <DeviceAbilities abilities={HOME_ABILITIES} firstMate={homeFirstMate} />
+                  <DeviceAbilities abilities={HOME_ABILITIES} gm={homeGm} />
                 )}
                 {renaming !== THIS_ROW && (
                   <WorkHoursLine
@@ -556,7 +556,7 @@ export function DevicesTabView(
                 {renaming !== THIS_ROW && ownWhile}
                 <AdminStep source={{ kind: "linger" }} />
                 {localUsers.length > 0 && (
-                  <div className="fm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
+                  <div className="gm-devices-local-users">{m.settingsDevicesLocalUsers()}</div>
                 )}
                 {props.thisComputerAlone && <ThisComputerAlone home={home} />}
               </>
@@ -590,7 +590,7 @@ export function DevicesTabView(
                       onAskCarry={props.onAskCarry ? ask(props.onAskCarry) : undefined}
                       onAskChangeAddress={ask(props.onAskChangeAddress)}
                       standby={standbys.get(device.id)}
-                      firstMate={firstMateOf(device)}
+                      gm={gmOf(device)}
                       onAskRename={ownNames ? ask(setRenaming) : undefined}
                       askAbility={
                         props.abilityAsk?.deviceId === device.id
@@ -603,7 +603,7 @@ export function DevicesTabView(
                       <PasswordQuestion {...props} question={props.passwording} />
                     )}
                     {props.packageUpdate?.id === device.id && workerAsks && (
-                      <div className="fm-devices-worker-update" data-worker-update={device.id}>
+                      <div className="gm-devices-worker-update" data-worker-update={device.id}>
                         {props.workerAskingAddress && (
                           <AddressQuestion
                             {...props}
@@ -659,20 +659,20 @@ export function DevicesTabView(
       {place === "add" && (
         <div data-devices-add="">
           {props.remoteAllows && <RemoteAllowsNotice allows={props.remoteAllows} />}
-          <div className="fm-devices-say" data-devices-intro="">
+          <div className="gm-devices-say" data-devices-intro="">
             {here(devicesIntro(fromAView))}
           </div>
-          <div className="fm-devices-box">
+          <div className="gm-devices-box">
             {props.adding
               .filter((mac) => !props.devices.some((device) => device.id === mac.deviceId))
               .map((mac) => (
                 <AddingRow key={mac.address} mac={mac} />
               ))}
-            <div className="fm-devices-foot">
+            <div className="gm-devices-foot">
               {addOpen(props.remoteAllows, "mac") && (
                 <button
                   type="button"
-                  className="fm-connect-chip"
+                  className="gm-connect-chip"
                   data-device-add="mac"
                   aria-expanded={props.askingAddress && !props.packageUpdate}
                   disabled={busy === "link" || !!packageOwner}
@@ -686,7 +686,7 @@ export function DevicesTabView(
                 (PHONE_APPS_LISTED || props.devices.some(isPhone)) && (
                   <button
                     type="button"
-                    className="fm-connect-chip"
+                    className="gm-connect-chip"
                     data-device-add="phone"
                     disabled={busy === "link" || !!packageOwner}
                     onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
@@ -698,7 +698,7 @@ export function DevicesTabView(
               {addOpen(props.remoteAllows, "user") && (
                 <button
                   type="button"
-                  className="fm-connect-chip"
+                  className="gm-connect-chip"
                   data-device-add="user"
                   disabled={busy === "link" || !!packageOwner}
                   onClick={() => reveal.onMake("user-command")}
@@ -724,11 +724,11 @@ export function DevicesTabView(
 }
 
 /**
- * What Your devices says first. On a computer that controls the first mate,
+ * What Your devices says first. On a computer that controls the GM,
  * "here" would name the wrong computer, so it names that one instead.
  */
 function devicesIntro(fromAView: boolean): string {
-  // A computer that controls the first mate does not know that computer's
+  // A computer that controls the GM does not know that computer's
   // system, so it says the sentence that holds on each.
   const reads = fromAView
     ? m.settingsDevicesUserReadsThere()

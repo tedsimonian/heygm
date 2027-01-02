@@ -2,8 +2,8 @@
   "id": "delivery",
   "name": "Delivery judgment",
   "description": "How helpers judge checks, repairs and readiness to merge.",
-  "crew": {
-    "file": "crew.md",
+  "studio": {
+    "file": "studio.md",
     "when": {
       "delivery": [
         "direct-pr",

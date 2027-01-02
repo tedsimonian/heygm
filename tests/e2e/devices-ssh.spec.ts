@@ -10,7 +10,7 @@ import { remoteLoginWords } from "@shared/remoteLogin";
 import { sshConnectionWords } from "@shared/sshConnection";
 import { COMPUTER } from "../../src/shared/deviceNames";
 import { SSH_SERVER_AVAILABLE } from "../helpers/sshServer";
-import { STAND_IN_JOINED, standInProgram } from "../helpers/standInFirstmate";
+import { STAND_IN_JOINED, standInProgram } from "../helpers/standInGm";
 import {
   addByAddress,
   addDevice,
@@ -25,8 +25,8 @@ import {
   workRuns,
 } from "./deviceFixtures";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import type { HelperRun } from "./helperRun";
-import { askFirstmate } from "./lastTurn";
+import type { WorkModeRun } from "./helperRun";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { feedLine } from "./rails";
@@ -35,7 +35,7 @@ import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 /**
  * A computer reached over this Mac's own SSH (docs/devices.md, "Reached over
  * your SSH"): it comes back by itself, says why SSH stopped, leaves for
- * another first mate, and one macOS holds on the local network comes back
+ * another GM, and one macOS holds on the local network comes back
  * by its address.
  */
 
@@ -43,11 +43,11 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   process.env.PI_OFFLINE = "1";
   const { sshd, work, env } = await otherMacOverSsh();
-  // The stand-in outlives each restart below, so the first mate still answers the card's ask
+  // The stand-in outlives each restart below, so the GM still answers the card's ask
   // after this Mac moves; a launch that started its own closes it with that app.
   const provider = await startMockProvider();
   let app: LaunchedApp = await launchApp({ reuseMockProvider: provider, env });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   // Its run there dials this Mac through the route its controller keeps.
   const run = workRuns(runs, work);
   try {
@@ -94,12 +94,12 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
     await expect(row().locator("[data-device-ssh-stopped]")).toHaveCount(0);
     expect(runner.state().contact).toBe("in-reach");
 
-    // INF-5355: the first mate's card for a new address chooses this Mac's row in Devices, where
-    // Change address is the captain's own button; nothing changes from the card.
+    // The GM's card for a new address chooses this Mac's row in Devices, where
+    // Change address is the person's own button; nothing changes from the card.
     await leaveSettings(app.page);
     const devices = await app.page.evaluate(() => window.heygm.devices.list());
     const offer = offeredCard("device-change-address", { deviceId: device.id }, devices);
-    await askFirstmate(
+    await askGm(
       app.page,
       APP_CATALOG_PROMPT_MARKER +
         JSON.stringify({ action: "device-change-address", value: { deviceId: device.id } }),
@@ -153,13 +153,13 @@ test("a Mac added by its address is reached over this Mac's own SSH: it comes ba
   }
 });
 
-test("a Mac added by its address that leaves for another Firstmate: this Mac stops trying and says so, and Remove takes it off the list now, without waiting for it", async () => {
+test("a Mac added by its address that leaves for another GM: this Mac stops trying and says so, and Remove takes it off the list now, without waiting for it", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   process.env.PI_OFFLINE = "1";
   // Removing it there is refused, as the work mode refuses another home's folder.
-  const { sshd, work, env } = await otherMacOverSsh({ firstmate: "refused", reason: "other-home" });
+  const { sshd, work, env } = await otherMacOverSsh({ gm: "refused", reason: "other-home" });
   let app: LaunchedApp = await launchApp({ withMockProvider: true, env });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   const run = workRuns(runs, work);
   try {
     await openDevices(app.page);
@@ -169,7 +169,7 @@ test("a Mac added by its address that leaves for another Firstmate: this Mac sto
     const ssh = async () => (await app.page.evaluate(() => window.heygm.devices.list()))[0]?.ssh;
     await expect.poll(ssh, { timeout: 30_000 }).toEqual({ state: "connected" });
 
-    // While this Mac is quit, that Mac leaves it for another Firstmate: its
+    // While this Mac is quit, that Mac leaves it for another GM: its
     // work for this one ends, and its grant names the other home.
     await runner.stop();
     const there = new JoinedHome(work, () => {});
@@ -198,7 +198,7 @@ test("a Mac added by its address that leaves for another Firstmate: this Mac sto
 
     await app.page.keyboard.press("Escape");
     for (const line of lines) await expect(feedLine(app.page, line).first()).toBeVisible();
-    // Its folder there is the other Firstmate's, so nothing there was removed.
+    // Its folder there is the other GM's, so nothing there was removed.
     await expect(feedLine(app.page, remoteLoginWords.nothingThere(device)).first()).toBeVisible();
   } finally {
     await Promise.all(runs.map((each) => each.stop()));
@@ -214,7 +214,7 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
   process.env.PI_OFFLINE = "1";
   const { sshd, them, work, bundle, env } = await otherMacOverSsh();
   let app: LaunchedApp = await launchApp({ withMockProvider: true, env });
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   try {
     await openDevices(app.page);
     await addDevice(app.page, "mac");
@@ -233,7 +233,7 @@ test("a Mac a command added that macOS holds on the local network: Devices says 
       ["work", "join", "--fetched", bundle, "--from-home"],
       {
         input: `${JSON.stringify({ link })}\n`,
-        env: { ...process.env, HOME: them, HEYGM_HELPER_DATA_DIR: work },
+        env: { ...process.env, HOME: them, HEYGM_WORK_MODE_DATA_DIR: work },
         encoding: "utf8",
       },
     );

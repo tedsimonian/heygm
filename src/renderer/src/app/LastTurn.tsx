@@ -3,7 +3,7 @@ import type { ConversationCard } from "@shared/conversation";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboard";
 import type { LastRound } from "@shared/lastTurn";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { PERSON_COMMAND } from "@shared/through";
 import {
   type MouseEvent,
   useCallback,
@@ -47,19 +47,19 @@ import { useStudio } from "./work/studio";
 import "./lastTurn.css";
 
 /**
- * The last turn above the input (FI3-1089's plan, redrawn as INF-1770's
- * Chat layout, the captain's Approve and build; behavior documented in
- * docs/composer.md "The last turn"): the captain's last two rounds. A
- * message round is the captain's words in a soft grey bubble on the right
- * and, under them, the reply as plain type beside the first mate's mark on
- * the left. A card round (./strip, INF-6337's plan) is one 22 px row: the
+ * The last turn above the input (a plan, redrawn as an earlier task's
+ * Chat layout, the person's Approve and build; behavior documented in
+ * docs/composer.md "The last turn"): the person's last two rounds. A
+ * message round is the person's words in a soft grey bubble on the right
+ * and, under them, the reply as plain type beside the GM's mark on
+ * the left. A card round (./strip, a plan) is one 22 px row: the
  * card's glyph and title, then the filled bubble (Chose “…” for a press of
- * the card's button, INF-9586's plan, or the typed words), with no reply
+ * the card's button, a plan, or the typed words), with no reply
  * line. The older round sits above at half strength; while a
  * card is up only the newest shows.
  *
- * While the Firstmate works, the newest round's mark turns the working color and its dots light up
- * (INF-2483's plan, the captain's Approve and build: "turn the mark to
+ * While the GM works, the newest round's mark turns the working color and its dots light up
+ * (a plan, the person's Approve and build: "turn the mark to
  * orange and spin it"); a message with no reply yet shows the working mark
  * and "Working…" in its reply's place. Working never hides a reply. Becoming the older round starts 15
  * seconds of visible reading time (./lastTurnFade), after which only that
@@ -67,7 +67,7 @@ import "./lastTurn.css";
  * reply line, and a card round's name, is a button that opens the
  * conversation at that round (./ConversationCard, docs/composer.md "The
  * conversation"), as a press on the round anywhere does unless it selected
- * words, so no press on the strip opens a card; the captain's words
+ * words, so no press on the strip opens a card; the person's words
  * are plain text. While the conversation is the shown entry, or stands in its own column, the strip is
  * not drawn: the conversation holds the same rounds whole. During a call each
  * of its turns is one round, from the first sound to the recorded answer
@@ -76,13 +76,13 @@ import "./lastTurn.css";
  * resting on a cut line shows its whole text and pauses the count.
  *
  * Its words and busy signal are shell state (./store `lastTurn`,
- * `firstmateBusy`); this component owns only the moves a class change
+ * `gmBusy`); this component owns only the moves a class change
  * cannot sequence: the rounds gliding up as a new one enters, the oldest
  * leaving, and the working words leaving before the reply rises in.
  */
 
 /**
- * The working words beside the working mark: the captain's own word. This
+ * The working words beside the working mark: the person's own word. This
  * and `PICTURE_ONLY_WORDS` are worded as the module loads (English, before
  * any language is set) for a spec; the rounds word them when shown.
  */
@@ -95,20 +95,20 @@ const LANE = "[data-last-turn]";
 const LEAVE_MS = 160;
 
 /**
- * The Firstmate's line: working, its words so far while the turn that read
- * the message writes them (`firstmate_writing`), or the reply line.
+ * The GM's line: working, its words so far while the turn that read
+ * the message writes them (`gm_writing`), or the reply line.
  */
-type Mate =
+type GM =
   | { kind: "working" }
   /** Words so far; on a call's turn `arriving` says whether more come. */
   | { kind: "writing"; text: string; arriving?: boolean }
   | { kind: "reply"; text: string; problem: boolean };
 
-function mateOf(
+function gmOf(
   busy: boolean,
   round: LastRound,
   writing: { askId: string; text: string } | null,
-): Mate | null {
+): GM | null {
   if (round.reply)
     return { kind: "reply", text: replyText(round.reply), problem: round.reply.problem === true };
   if (!busy) return null;
@@ -117,24 +117,24 @@ function mateOf(
     : { kind: "working" };
 }
 
-/** The first mate's line of a call's turn: the recorded answer, else what the live turn says. */
-function turnMate(
+/** The GM's line of a call's turn: the recorded answer, else what the live turn says. */
+function turnGm(
   round: LastRound,
   live: DrawnTurn | undefined,
   busy: boolean,
   writing: { askId: string; text: string } | null,
-): Mate | null {
-  if (!live || round.reply) return mateOf(busy, round, writing);
+): GM | null {
+  if (!live || round.reply) return gmOf(busy, round, writing);
   const line = turnLine(live);
   if (line?.kind === "answer") return { kind: "reply", text: line.text, problem: false };
   if (line?.kind === "said") return { kind: "writing", text: line.text, arriving: line.arriving };
   if (line?.kind !== "working") return null;
-  const mate = mateOf(true, round, writing);
-  return mate?.kind === "writing" ? { ...mate, arriving: true } : mate;
+  const gm = gmOf(true, round, writing);
+  return gm?.kind === "writing" ? { ...gm, arriving: true } : gm;
 }
 
 /**
- * Lucide's `undo-2`: the revert control's glyph, the captain's pick over a
+ * Lucide's `undo-2`: the revert control's glyph, the person's pick over a
  * button that says its words ("use a \"revert\" icon or something like that").
  */
 const REVERT_GLYPH = (
@@ -187,19 +187,19 @@ function RevertControl({ onRevert }: { onRevert: () => void }) {
  * grow, so each piece that arrives draws in place rather than replaying the
  * leave and rise.
  */
-function mateKey(mate: Mate | null): string {
-  if (mate === null) return "";
-  if (mate.kind === "reply") return `reply:${mate.problem}:${mate.text}`;
-  return mate.kind;
+function gmKey(gm: GM | null): string {
+  if (gm === null) return "";
+  if (gm.kind === "reply") return `reply:${gm.problem}:${gm.text}`;
+  return gm.kind;
 }
 
 /**
- * The first mate's mark beside each reply line: the GM's console, small.
- * While the first mate works it takes the working color and three dots of its
+ * The GM's mark beside each reply line: the GM's console, small.
+ * While the GM works it takes the working color and three dots of its
  * screen light up one after another (lastTurn.css); at rest the screen shows
  * its two eyes. Under reduced motion the dots stand still.
  */
-export function MateMark({ working }: { working: boolean }) {
+export function GmMark({ working }: { working: boolean }) {
   return (
     <svg
       className="mark"
@@ -239,7 +239,7 @@ function useCuttingRef(
   );
 }
 
-const REPLY_COMMAND_WORDS = KEYBOARD_COMMANDS["firstmate.reply"].label;
+const REPLY_COMMAND_WORDS = KEYBOARD_COMMANDS["gm.reply"].label;
 
 /**
  * A round's one button on the strip, the reply line or a card round's name,
@@ -253,7 +253,7 @@ function useOpensConversation(
   { older, cut, quiet = false }: { older: boolean; cut: string | undefined; quiet?: boolean },
 ) {
   const openConversation = useShellStore((s) => s.openConversation);
-  const keys = useCommandKeys(opens && !older ? "firstmate.reply" : null);
+  const keys = useCommandKeys(opens && !older ? "gm.reply" : null);
   const rest = useRestLabel(
     quiet ? undefined : (cut ?? (opens && keys.keys ? REPLY_COMMAND_WORDS : undefined)),
     { keys: keys.keys },
@@ -273,8 +273,8 @@ function useOpensConversation(
   return { rest, button };
 }
 
-/** The Firstmate's line, swapping its words with a leave and a rise. */
-function MateLine({
+/** The GM's line, swapping its words with a leave and a rise. */
+function GmLine({
   target,
   busy,
   announce,
@@ -282,8 +282,8 @@ function MateLine({
   opens,
   turn,
 }: {
-  target: Mate | null;
-  /** The Firstmate works: the mark shows it beside the working words or the reply. */
+  target: GM | null;
+  /** The GM works: the mark shows it beside the working words or the reply. */
   busy: boolean;
   announce: boolean;
   older: boolean;
@@ -292,17 +292,17 @@ function MateLine({
   /** The turn of a call the line belongs to, whose words are read out once as they settle. */
   turn?: string | undefined;
 }) {
-  const [shown, setShown] = useState<Mate | null>(target);
+  const [shown, setShown] = useState<GM | null>(target);
   const [leaving, setLeaving] = useState(false);
   const shownRef = useRef(shown);
   shownRef.current = shown;
   const targetRef = useRef(target);
   targetRef.current = target;
-  const key = mateKey(target);
+  const key = gmKey(target);
 
   useEffect(() => {
     const next = targetRef.current;
-    if (mateKey(shownRef.current) === key) {
+    if (gmKey(shownRef.current) === key) {
       setLeaving(false);
       return;
     }
@@ -330,11 +330,11 @@ function MateLine({
   const reply = shown?.kind === "reply" ? shown : null;
   // The words so far grow without a new key, so they are read from the target.
   // On the frame the line that follows them comes in, they stand as they last were.
-  const lastWriting = useRef<Extract<Mate, { kind: "writing" }> | null>(null);
+  const lastWriting = useRef<Extract<GM, { kind: "writing" }> | null>(null);
   if (target?.kind === "writing") lastWriting.current = target;
   const soFar = shown?.kind === "writing" ? (lastWriting.current ?? shown) : null;
   const writing = soFar?.text ?? null;
-  const mateWords = reply ? reply.text : (writing ?? m.shellLastTurnWorking());
+  const gmWords = reply ? reply.text : (writing ?? m.shellLastTurnWorking());
   // A reply that follows its own words so far keeps their place, with no
   // second rise: it stays one reply.
   const wrote = useRef(false);
@@ -348,32 +348,32 @@ function MateLine({
         : "working";
   const arriving = soFar?.arriving === true;
   const readOut = useReadOut(
-    `${turn}:mate`,
-    turn !== undefined && !arriving && shown && shown.kind !== "working" ? mateWords : undefined,
+    `${turn}:gm`,
+    turn !== undefined && !arriving && shown && shown.kind !== "working" ? gmWords : undefined,
   );
-  const parts = useMemo<TurnPart[]>(() => [{ text: mateWords, dim: false }], [mateWords]);
-  const mateFit = useOverflowTitle(shown ? mateWords : undefined);
-  const mateCut = useWholeWords(shown ? mateWords : undefined, LANE);
-  const mateRef = useCuttingRef(mateFit.ref, mateCut);
+  const parts = useMemo<TurnPart[]>(() => [{ text: gmWords, dim: false }], [gmWords]);
+  const gmFit = useOverflowTitle(shown ? gmWords : undefined);
+  const gmCut = useWholeWords(shown ? gmWords : undefined, LANE);
+  const gmRef = useCuttingRef(gmFit.ref, gmCut);
   // A reply is a button that opens it whole; the working words, and a reply that opens nothing, are not.
   const Bubble = reply && opens !== null ? "button" : "span";
   const replyButton = useOpensConversation(reply ? (opens ?? undefined) : undefined, {
     older,
-    cut: mateFit.title,
+    cut: gmFit.title,
     quiet: !reply,
   });
   return (
     <>
-      <div className="row mate">
+      <div className="row gm">
         {shown && (
           <>
-            <MateMark working={busy} />
+            <GmMark working={busy} />
             <span className="line">
               <Bubble
                 {...(replyButton.button
                   ? { ...replyButton.rest, ...replyButton.button }
-                  : { title: mateFit.title })}
-                data-last-turn-bubble="firstmate"
+                  : { title: gmFit.title })}
+                data-last-turn-bubble="gm"
                 data-state={
                   shown.kind === "reply" ? (reply?.problem ? "problem" : "reply") : shown.kind
                 }
@@ -386,10 +386,10 @@ function MateLine({
                   data-leaving={leaving ? "" : undefined}
                 >
                   {turn !== undefined && shown.kind !== "working" ? (
-                    <TurnWords parts={parts} arriving={arriving} settledRef={mateRef} />
+                    <TurnWords parts={parts} arriving={arriving} settledRef={gmRef} />
                   ) : (
-                    <span className="words" dir="auto" data-last-turn-words="" ref={mateRef}>
-                      {mateWords}
+                    <span className="words" dir="auto" data-last-turn-words="" ref={gmRef}>
+                      {gmWords}
                     </span>
                   )}
                 </span>
@@ -412,10 +412,10 @@ function MateLine({
 type RoundCard = Pick<ConversationCard, "id" | "title">;
 
 /**
- * The card's name before the captain's act on it (INF-6337's plan): a small
+ * The card's name before the person's act on it (a plan): a small
  * card glyph and the title. On a card round it is the round's one Tab stop
  * and opens the conversation at that round, as a reply line does
- * (INF-6623's plan: no press on the strip opens a card; the conversation's
+ * (a plan: no press on the strip opens a card; the conversation's
  * tile does). Where a message names the card, its reply line is that stop and
  * the name is plain text.
  */
@@ -481,7 +481,7 @@ export function LastTurnRound({
   onRevert,
 }: {
   round: LastRound;
-  /** The Firstmate works on the newest round. */
+  /** The GM works on the newest round. */
   busy: boolean;
   /** The round before the newest: drawn at half strength, never read out. */
   older?: boolean;
@@ -493,15 +493,15 @@ export function LastTurnRound({
   dissolving?: boolean;
   /** A remount of a reply already read out says nothing. */
   announce?: boolean;
-  /** The card the round acted on: its name stands before the captain's words. */
+  /** The card the round acted on: its name stands before the person's words. */
   card?: RoundCard;
   /**
-   * A card round that is not also a message (INF-6337's plan): a press of
+   * A card round that is not also a message (a plan): a press of
    * one of the card's buttons, drawn as Chose “…” in the filled bubble
-   * (INF-9586's plan), or a line typed under a crewmate's card. Either is
-   * one row, with no reply line; while it is the newest and the Firstmate
-   * works, the row starts with the working mark and no words (the captain's
-   * choice in INF-6365's review).
+   * (a plan), or a line typed under a helper's card. Either is
+   * one row, with no reply line; while it is the newest and the GM
+   * works, the row starts with the working mark and no words (the person's
+   * choice in a review).
    */
   act?: "choice" | "reply";
   /** The call's turn this round is, as it stands now (docs/live-voice/the-words.md). */
@@ -516,7 +516,7 @@ export function LastTurnRound({
   /** The newest message may still be taken back: the revert control stands beside it. */
   onRevert?: () => void;
 }) {
-  const writing = useShellStore((s) => s.firstmateWriting);
+  const writing = useShellStore((s) => s.gmWriting);
   const spoken = useMemo(
     () => (live && !round.takenBack ? turnWords(live.turn) : null),
     [live, round.takenBack],
@@ -526,7 +526,7 @@ export function LastTurnRound({
   const base =
     said || (file ? (file.pasted ? m.sentFilePasted() : file.name) : m.shellLastTurnPictureOnly());
   const you = act === "choice" ? m.shellConversationChose({ label: base }) : base;
-  // The bubble stands from the captain's first sound; a turn the voice opened has none until they speak.
+  // The bubble stands from the person's first sound; a turn the voice opened has none until they speak.
   const bubble = !spoken || said !== "" || live?.heard;
   const youFit = useOverflowTitle(leaving || (spoken && !said) ? undefined : you);
   const youCut = useWholeWords(you, LANE);
@@ -562,12 +562,12 @@ export function LastTurnRound({
       <div className="row you">
         {act && busy && !older ? (
           <span className="card-working" data-last-turn-card-working="">
-            <MateMark working />
+            <GmMark working />
           </span>
         ) : null}
         {round.through ? (
           <span className="through" data-last-turn-through="">
-            {m.shellLastTurnFromCommand({ command: CAPTAIN_COMMAND })}
+            {m.shellLastTurnFromCommand({ command: PERSON_COMMAND })}
           </span>
         ) : null}
         {card ? (
@@ -612,8 +612,8 @@ export function LastTurnRound({
         <PressRow press={press} older={older} leaving={leaving} opens={opens !== null} />
       ) : null}
       {act ? null : (
-        <MateLine
-          target={turnMate(round, live, busy && !older, writing)}
+        <GmLine
+          target={turnGm(round, live, busy && !older, writing)}
           busy={(busy && !older) || working}
           turn={turn}
           announce={announce && !older}
@@ -779,7 +779,7 @@ export function LastTurn() {
   const turnsLeaving = useEndedTurns((s) => s.leaving);
   const cards = useShellStore((s) => s.cards);
   const threads = useShellStore((s) => s.threads);
-  const busy = useShellStore((s) => s.firstmateBusy);
+  const busy = useShellStore((s) => s.gmBusy);
   const view = useShellStore((s) => s.view);
   const takeBackLast = useShellStore((s) => s.takeBackLast);
   const thisMac = useShellStore((s) => s.thisMac);
@@ -912,7 +912,7 @@ export function LastTurn() {
   // The leaving round goes once its leave has run, on a clock of its own:
   // kept on the push above, a card coming up during the leave changed the
   // strip, called the clock off, and left the round in the strip unseen
-  // until the next new round (INF-16804).
+  // until the next new round.
   useEffect(() => {
     if (!outgoing) return;
     const id = window.setTimeout(() => setOutgoing(null), LEAVE_MS + 60);

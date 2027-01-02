@@ -15,12 +15,12 @@ import {
 import { shownCard } from "./stack";
 
 /**
- * Outside report #1721: an installed app opens its window beside the first
- * mate a command runs (docs/run.md, "The window starts it"). Joining another
- * computer's first mate from there stops that command, and Leave then showed
+ * Outside report #1721: an installed app opens its window beside the
+ * GM a command runs (docs/run.md, "The window starts it"). Joining another
+ * computer's GM from there stops that command, and Leave then showed
  * a first launch in the window's own browser profile until the app was opened
  * again. Promised result: Leave starts the app again, and that launch starts
- * the command again and shows its first mate's card. Data: two throwaway data
+ * the command again and shows its GM's card. Data: two throwaway data
  * folders with one card each, the mock provider, and a stand-in for this
  * account's service manager that runs the job it is given
  * (tests/e2e/serviceManagerStandIn.ts). An isolated window never starts
@@ -43,13 +43,13 @@ test.afterEach(() => {
   );
 });
 
-/** A card on a first mate's stage, so its window is told apart and its first mate counts as used. */
+/** A card on a GM's stage, so its window is told apart and its GM counts as used. */
 function seedCard(dir: string, title: string) {
   const db = openDatabase(dir);
   try {
     new CardStore(db).upsert({
       id: `card-${title.replace(/\W+/g, "-").toLowerCase()}`,
-      author: "firstmate",
+      author: "gm",
       priority: 50,
       meta: "harbour",
       status: "ready",

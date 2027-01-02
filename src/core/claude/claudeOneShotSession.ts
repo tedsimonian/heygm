@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Query, query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { readClaudeWorkSettings } from "./claudeAccess";
@@ -206,7 +206,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
     // classifier reads the same truncated text and the parser takes the one
     // option word in it - and the client, left running, would ask for the
     // rest three more times. So it is read now and the client stopped.
-    const usage: FmUsage = {
+    const usage: GmUsage = {
       ...(this.request.input ? { input: this.request.input } : {}),
       ...(cut.output ? { output: cut.output } : {}),
     };

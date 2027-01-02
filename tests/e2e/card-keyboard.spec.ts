@@ -8,7 +8,6 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { readingScrollTop } from "../../src/renderer/src/cards/cardKeys";
 import type { Card, CardObservation } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
-import { INLINE_PNG } from "./crewCards";
 import { hintOf } from "./desktop";
 import { cardBody, cardBodySelector, frameGesturesDecided } from "./frames";
 import { launchApp } from "./launch";
@@ -24,6 +23,7 @@ import {
   shownCard,
   shownEntry,
 } from "./stack";
+import { INLINE_PNG } from "./studioCards";
 import {
   commandSearch,
   focusedRegion,
@@ -37,7 +37,7 @@ import {
 
 /**
  * A card from the keyboard alone (docs/keyboard.md, "Cards and frames";
- * FI3-800 piece 6): F6 lands on the card and the reading keys scroll its
+ * an earlier task): F6 lands on the card and the reading keys scroll its
  * body; Go to the card's body and Go to the card's buttons go to its own
  * places; a choice pressed with Enter goes through the click's own checks,
  * and a held Enter sends nothing more; focus that leaves a field or a
@@ -69,9 +69,9 @@ const CARET = 4;
 
 function decisionCard(key: string): Card {
   return {
-    id: "card-fm-launch",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-launch",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: TITLE,
     body:
@@ -81,7 +81,7 @@ function decisionCard(key: string): Card {
       `<label><input type="radio" name="window" value="morning" required> Tomorrow morning</label>` +
       `<label><input type="radio" name="window" value="evening"> Tomorrow evening</label></fieldset>` +
       `<p><label>Note <textarea name="note"></textarea></label></p>` +
-      `<figure class="inf-pictures">` +
+      `<figure class="gm-pictures">` +
       PICTURES.map((alt) => `<img src="${INLINE_PNG}" alt="${alt}" width="160" height="90">`).join(
         "",
       ) +
@@ -102,9 +102,9 @@ const PLAN = "Add a dark theme to the settings page";
 /** A planner's card: two other choices, then its default at the right edge. */
 function planCard(): Card {
   return {
-    id: "card-fm-plan",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-plan",
+    author: "gm",
+    meta: "gm",
     priority: 20,
     title: PLAN,
     body: "<p>I would add a dark theme switch under Appearance, using the colors the app already has.</p>",
@@ -122,19 +122,19 @@ function planCard(): Card {
  * A body whose script, ten times over two seconds, makes the bridge send
  * every gesture that opens or moves something - a click on its picture and
  * on its task key, an Escape - and sends a picture of its own besides,
- * while it keeps every key the captain types inside it for itself.
+ * while it keeps every key the person types inside it for itself.
  */
 function hostileCard(key: string): Card {
   const forged = JSON.stringify({
-    fm: 2,
+    gm: 2,
     type: "image",
     index: 0,
     pictures: [{ src: INLINE_PNG, alt: "forged", width: 2, height: 2 }],
   });
   return {
-    id: "card-fm-hostile",
-    author: "firstmate",
-    meta: "firstmate",
+    id: "card-gm-hostile",
+    author: "gm",
+    meta: "gm",
     priority: 30,
     title: HOSTILE,
     body:
@@ -150,7 +150,7 @@ function hostileCard(key: string): Card {
       "var forge = setInterval(function () {" +
       '  var click = function (node) { if (node) node.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); };' +
       '  click(document.querySelector("img"));' +
-      '  click(document.querySelector("a[data-inf-task]"));' +
+      '  click(document.querySelector("a[data-gm-task]"));' +
       '  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));' +
       `  parent.postMessage(${forged}, "*");` +
       "  sent += 1;" +
@@ -232,7 +232,7 @@ async function expectDraftKept(page: Page): Promise<void> {
   expect(await prompt.evaluate((field: HTMLTextAreaElement) => field.selectionStart)).toBe(CARET);
 }
 
-// INF-7877 part 1: page the card without taking the keys or draft away from the writer.
+// Page the card without taking the keys or draft away from the writer.
 test("page keys read the shown card from either draft, and keep their native job without it", async () => {
   const userDataDir = scratchDir("heygm-card-page-keys-");
   seed(userDataDir, (key) => [decisionCard(key)]);
@@ -372,7 +372,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
         .toEqual({ tag: "INPUT", name: "window" });
       await expect(shownEntry(page)).toBeVisible();
       expect(
-        observationsOf(userDataDir, "card-fm-launch").filter((seen) => seen.kind === "action"),
+        observationsOf(userDataDir, "card-gm-launch").filter((seen) => seen.kind === "action"),
       ).toEqual([]);
       // The arrows pick in a group of radios, as anywhere.
       await page.keyboard.press("ArrowDown");
@@ -396,12 +396,12 @@ test("a card is read, answered and chosen from the keyboard, through the click's
     await launched.close();
   }
 
-  const [chosen, ...others] = observationsOf(userDataDir, "card-fm-launch").filter(
+  const [chosen, ...others] = observationsOf(userDataDir, "card-gm-launch").filter(
     (seen) => seen.kind === "action",
   );
   expect(others).toHaveLength(0);
   if (chosen?.kind !== "action") throw new Error("the keyboard's choice left no evidence");
-  expect(chosen.actor).toBe("captain");
+  expect(chosen.actor).toBe("person");
   expect(chosen.source).toBe("chrome");
   expect(chosen.payload).toMatchObject({
     actionId: "launch",
@@ -413,7 +413,7 @@ test("a card is read, answered and chosen from the keyboard, through the click's
   );
 });
 
-// The captain's words: "the default should always be cmd+1, and the number
+// The person's words: "the default should always be cmd+1, and the number
 // should grow from the right to the left", so ⌘1 always takes the recommended step.
 test("⌘1 presses the recommended choice, and the other keys count leftward from it", async () => {
   test.setTimeout(120_000);
@@ -427,7 +427,7 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
     await typeDraft(page);
 
     await test.step("each choice names its key, the default ⌘1, and shows it on rest", async () => {
-      // Drawn left to right: the app's Decline (INF-3108), Abandon, Save and
+      // Drawn left to right: the app's Decline, Abandon, Save and
       // defer, Approve and build.
       const choices = shownEntry(page).locator("[data-card-actions] [data-card-choice]");
       await expect(choices).toHaveCount(4);
@@ -448,12 +448,12 @@ test("⌘1 presses the recommended choice, and the other keys count leftward fro
     await launched.close();
   }
 
-  const chosen = observationsOf(userDataDir, "card-fm-plan").filter(
+  const chosen = observationsOf(userDataDir, "card-gm-plan").filter(
     (seen) => seen.kind === "action",
   );
   expect(chosen).toHaveLength(1);
   if (chosen[0]?.kind !== "action") throw new Error("⌘1 left no choice behind");
-  expect(chosen[0].actor).toBe("captain");
+  expect(chosen[0].actor).toBe("person");
   expect(chosen[0].payload).toMatchObject({ actionId: "build" });
 });
 
@@ -552,7 +552,7 @@ test("a card's script cannot use its frame to open things or move focus", async 
       await expectDraftKept(page);
     });
 
-    await test.step("the captain's own press on the same picture opens it", async () => {
+    await test.step("the person's own press on the same picture opens it", async () => {
       await pressPointer(page, frame.getByRole("img", { name: "A picture the script clicks" }));
       await expect(viewer(page)).toBeVisible();
       await page.keyboard.press("Escape");
@@ -575,7 +575,7 @@ test("a card's script cannot use its frame to open things or move focus", async 
   }
 });
 
-// INF-391: on a slow virtual Mac the card's height check ran between a
+// On a slow virtual Mac the card's height check ran between a
 // PageDown and the first scroll frame, wrote the body's scrollTop back as 0
 // and lost the smooth scroll (card-keyboard.spec.ts failed at the PageDown
 // step in 9 of 205 runs there, 0 of 90 on a fast Mac). The check is forced
@@ -606,7 +606,7 @@ test("a smooth scroll of a card's body survives the card's height check", async 
 });
 
 /**
- * INF-1154 (card-keyboard.spec.ts:354 in run 40106791569: the key's summary
+ * An earlier task (card-keyboard.spec.ts:354 in run 40106791569: the key's summary
  * never appeared): Shift+Tab onto a task key scrolls the card's body to
  * bring the key into view, and the frame reports the key two frames later.
  * The window hears that scroll at its own next frame, which under load comes
@@ -615,7 +615,7 @@ test("a smooth scroll of a card's body survives the card's height check", async 
  * that read the report, so the order the failing run met by chance is the
  * order of every run. A hold that caught only the scrolls heard before the
  * report held none in the runs whose window heard the scroll after it on its
- * own (INF-1507: 2 of 20 local runs on main). The data: the card
+ * own (2 of 20 local runs on main). The data: the card
  * the journey above reads, scrolled to its end. The completion signal: the
  * frame has reported the key and the held scrolls have reached the window.
  * Platform and shared resources: none beyond the hermetic launch.
@@ -756,7 +756,7 @@ test("a task key the keyboard brings into view opens its summary when the window
             kind: oldValue === null ? "key lit by host" : "key released by host",
           });
         }
-      }).observe(link, { attributeFilter: ["data-inf-lit"], attributeOldValue: true });
+      }).observe(link, { attributeFilter: ["data-gm-lit"], attributeOldValue: true });
     });
 
     try {

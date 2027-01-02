@@ -5,7 +5,7 @@ import type { AccountRef } from "../../src/core/accounts/accountBackend";
 /** The key a seeded OpenAI connection holds: made up, and never a real one. */
 export const OPENAI_CONNECTION_KEY = ["sk", "made-up-for-tests"].join("-");
 
-const PROVIDER = "fm-custom-0123456789abcdef";
+const PROVIDER = "gm-custom-0123456789abcdef";
 
 /**
  * A saved connection under `accountsDir`, as Settings keeps one, for OpenAI's

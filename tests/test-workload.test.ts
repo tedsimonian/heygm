@@ -43,7 +43,7 @@ it("refuses incomplete or failed runs instead of treating early exits as speedup
 });
 
 it("prints the comparison through the actual command-line interface", () => {
-  const dir = scratchDir("fm-workload-");
+  const dir = scratchDir("gm-workload-");
   try {
     const before = join(dir, "before.json");
     const after = join(dir, "after.json");
@@ -65,7 +65,7 @@ it("prints the comparison through the actual command-line interface", () => {
 });
 
 it("stops the actual recorder after a failed unit command without starting desktop work", () => {
-  const dir = scratchDir("fm-workload-stop-");
+  const dir = scratchDir("gm-workload-stop-");
   try {
     const calls = join(dir, "calls.jsonl");
     const pnpm = join(dir, "pnpm");
@@ -102,7 +102,7 @@ process.exit(process.argv[2] === "test" ? 7 : 0);
 });
 
 it("records one complete desktop workload with the same command in serial and configured modes", () => {
-  const dir = scratchDir("fm-desktop-measure-");
+  const dir = scratchDir("gm-desktop-measure-");
   try {
     const pnpm = join(dir, "pnpm");
     writeFileSync(

@@ -7,7 +7,7 @@ import { scratchDir } from "./scratchDirs";
 /**
  * The project the combine's tests run real git on (src/core/batches/combine.test.ts
  * and the tests beside it): where it lives, its folder at home and a
- * crewmate's working copy, and the approved changes pushed to it.
+ * helper's working copy, and the approved changes pushed to it.
  */
 
 export const run = (cwd: string, ...args: string[]) =>
@@ -20,7 +20,7 @@ export type Host = {
   bare: string;
   /** The project's folder at home, where the combine runs. */
   home: string;
-  /** A crewmate's working copy, where branches are written and pushed. */
+  /** A helper's working copy, where branches are written and pushed. */
   work: string;
 };
 
@@ -32,7 +32,7 @@ export function host(): Host {
   const work = join(root, "work");
   execFileSync("git", ["init", "--bare", "--initial-branch=main", bare], { stdio: "pipe" });
   execFileSync("git", ["clone", bare, work], { stdio: "pipe" });
-  run(work, "config", "user.name", "Ada Crew");
+  run(work, "config", "user.name", "Ada Studio");
   run(work, "config", "user.email", "ada@example.com");
   write(work, "src/parser.ts", "export const parse = (text: string) => new Date(text);\n");
   write(work, "src/report.ts", "export const rows = ['date', 'total'];\n");
@@ -61,7 +61,7 @@ export function change(
     author?: string;
   },
 ): BatchChange {
-  const branch = `fm/${input.taskId}`;
+  const branch = `heygm/${input.taskId}`;
   run(at.work, "fetch", "--quiet", "origin");
   run(at.work, "checkout", "--quiet", "-B", branch, input.from ?? "origin/main");
   for (const [path, text] of Object.entries(input.files)) write(at.work, path, text);
@@ -69,7 +69,7 @@ export function change(
   run(
     at.work,
     "-c",
-    `user.name=${input.author ?? "Ada Crew"}`,
+    `user.name=${input.author ?? "Ada Studio"}`,
     "commit",
     "-m",
     `wip: ${input.taskId}`,

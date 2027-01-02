@@ -1723,126 +1723,6 @@
       <string>Изменение %2$@ затронет ещё %1$ld вещи.</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%2$@, %1$ld помощник</string>
-      <key>few</key>
-      <string>%2$@, %1$ld помощника</string>
-      <key>many</key>
-      <string>%2$@, %1$ld помощников</string>
-      <key>other</key>
-      <string>%2$@, %1$ld помощника</string>
-    </dict>
-  </dict>
-  <key>crewShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Показать %1$ld</string>
-      <key>few</key>
-      <string>Показать все %1$ld</string>
-      <key>many</key>
-      <string>Показать все %1$ld</string>
-      <key>other</key>
-      <string>Показать все %1$ld</string>
-    </dict>
-  </dict>
-  <key>crewmateCut</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Ещё %1$ld символ не показан.</string>
-      <key>few</key>
-      <string>Ещё %1$ld символа не показаны.</string>
-      <key>many</key>
-      <string>Ещё %1$ld символов не показано.</string>
-      <key>other</key>
-      <string>Ещё %1$ld символа не показаны.</string>
-    </dict>
-  </dict>
-  <key>crewmateEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld более ранняя строка не показана.</string>
-      <key>few</key>
-      <string>%1$ld более ранние строки не показаны.</string>
-      <key>many</key>
-      <string>%1$ld более ранних строк не показано.</string>
-      <key>other</key>
-      <string>%1$ld более ранние строки не показаны.</string>
-    </dict>
-  </dict>
-  <key>crewmateMoreLines</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>+%1$ld строка</string>
-      <key>few</key>
-      <string>+%1$ld строки</string>
-      <key>many</key>
-      <string>+%1$ld строк</string>
-      <key>other</key>
-      <string>+%1$ld строки</string>
-    </dict>
-  </dict>
-  <key>crewmatePicturesMissing</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.</string>
-      <key>few</key>
-      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
-      <key>many</key>
-      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
-      <key>other</key>
-      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
-    </dict>
-  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2281,6 +2161,86 @@
       <string>Судья нашёл, что %1$ld частей нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
       <key>other</key>
       <string>Судья нашёл, что %1$ld части нарушают эту строку вашего видения. Я могу добавить проверку, которая в следующий раз найдёт это сама.</string>
+    </dict>
+  </dict>
+  <key>helperCut</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ещё %1$ld символ не показан.</string>
+      <key>few</key>
+      <string>Ещё %1$ld символа не показаны.</string>
+      <key>many</key>
+      <string>Ещё %1$ld символов не показано.</string>
+      <key>other</key>
+      <string>Ещё %1$ld символа не показаны.</string>
+    </dict>
+  </dict>
+  <key>helperEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld более ранняя строка не показана.</string>
+      <key>few</key>
+      <string>%1$ld более ранние строки не показаны.</string>
+      <key>many</key>
+      <string>%1$ld более ранних строк не показано.</string>
+      <key>other</key>
+      <string>%1$ld более ранние строки не показаны.</string>
+    </dict>
+  </dict>
+  <key>helperMoreLines</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>+%1$ld строка</string>
+      <key>few</key>
+      <string>+%1$ld строки</string>
+      <key>many</key>
+      <string>+%1$ld строк</string>
+      <key>other</key>
+      <string>+%1$ld строки</string>
+    </dict>
+  </dict>
+  <key>helperPicturesMissing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображение сверх первых четырёх не попало в его папку. Отправьте его ещё раз, если оно нужно.</string>
+      <key>few</key>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
+      <key>many</key>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображений сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
+      <key>other</key>
+      <string>Сообщение помощнику %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3163,26 +3123,6 @@
       <string>%2$@ из %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld более ранняя запись не показана.</string>
-      <key>few</key>
-      <string>%1$ld более ранние записи не показаны.</string>
-      <key>many</key>
-      <string>%1$ld более ранних записей не показано.</string>
-      <key>other</key>
-      <string>%1$ld более ранние записи не показаны.</string>
-    </dict>
-  </dict>
   <key>phoneRecordDropPartsPlanned</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3401,6 +3341,26 @@
       <string>%1$ld строк · %2$@</string>
       <key>other</key>
       <string>%1$ld строки · %2$@</string>
+    </dict>
+  </dict>
+  <key>phoneRecordStudioEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld более ранняя запись не показана.</string>
+      <key>few</key>
+      <string>%1$ld более ранние записи не показаны.</string>
+      <key>many</key>
+      <string>%1$ld более ранних записей не показано.</string>
+      <key>other</key>
+      <string>%1$ld более ранние записи не показаны.</string>
     </dict>
   </dict>
   <key>phoneRowMoveMustFinishFirst</key>
@@ -4323,66 +4283,6 @@
       <string>%1$ld минуты назад</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Снова отвечает после %1$ld неудачной попытки у провайдера</string>
-      <key>few</key>
-      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
-      <key>many</key>
-      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
-      <key>other</key>
-      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
-    </dict>
-  </dict>
-  <key>recordNoteCrewLintAtCommit</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>линтер при коммите: %1$ld замечание — %2$@</string>
-      <key>few</key>
-      <string>линтер при коммите: %1$ld замечания — %2$@</string>
-      <key>many</key>
-      <string>линтер при коммите: %1$ld замечаний — %2$@</string>
-      <key>other</key>
-      <string>линтер при коммите: %1$ld замечания — %2$@</string>
-    </dict>
-  </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld непрочитанное сообщение</string>
-      <key>few</key>
-      <string>%1$ld непрочитанных сообщения</string>
-      <key>many</key>
-      <string>%1$ld непрочитанных сообщений</string>
-      <key>other</key>
-      <string>%1$ld непрочитанных сообщения</string>
-    </dict>
-  </dict>
   <key>recordNoteHostKeptCommits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4461,6 +4361,66 @@
       <string>Из приостановленного пакета возвращено %1$ld изменений, а изменение этой задачи объявлено его исправлением: %2$@</string>
       <key>other</key>
       <string>Из приостановленного пакета возвращено %1$ld изменения, а изменение этой задачи объявлено его исправлением: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Снова отвечает после %1$ld неудачной попытки у провайдера</string>
+      <key>few</key>
+      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
+      <key>many</key>
+      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
+      <key>other</key>
+      <string>Снова отвечает после %1$ld неудачных попыток у провайдера</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>линтер при коммите: %1$ld замечание — %2$@</string>
+      <key>few</key>
+      <string>линтер при коммите: %1$ld замечания — %2$@</string>
+      <key>many</key>
+      <string>линтер при коммите: %1$ld замечаний — %2$@</string>
+      <key>other</key>
+      <string>линтер при коммите: %1$ld замечания — %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld непрочитанное сообщение</string>
+      <key>few</key>
+      <string>%1$ld непрочитанных сообщения</string>
+      <key>many</key>
+      <string>%1$ld непрочитанных сообщений</string>
+      <key>other</key>
+      <string>%1$ld непрочитанных сообщения</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoverKeepsHanded</key>
@@ -6901,6 +6861,46 @@
       <string>%1$ld пунктов ждут вашего одобрения</string>
       <key>other</key>
       <string>%1$ld пункта ждёт вашего одобрения</string>
+    </dict>
+  </dict>
+  <key>studioAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld помощник</string>
+      <key>few</key>
+      <string>%2$@, %1$ld помощника</string>
+      <key>many</key>
+      <string>%2$@, %1$ld помощников</string>
+      <key>other</key>
+      <string>%2$@, %1$ld помощника</string>
+    </dict>
+  </dict>
+  <key>studioShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Показать %1$ld</string>
+      <key>few</key>
+      <string>Показать все %1$ld</string>
+      <key>many</key>
+      <string>Показать все %1$ld</string>
+      <key>other</key>
+      <string>Показать все %1$ld</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

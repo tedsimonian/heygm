@@ -19,11 +19,11 @@ import { cardReply, clickInBody, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Unsent picks follow you (INF-5446; docs/card-authoring.md). The captain's
+ * Unsent picks follow you (docs/card-authoring.md). The person's
  * ask: "it would be cool if the answers you selected on cards showed up on
  * other devices too (like if you don't finish the card completely)". Two
- * apps on this Mac, each with its own data, as two of the captain's Macs: the
- * second controls the first mate on the first (docs/view.md). A pick, the
+ * apps on this Mac, each with its own data, as two of the person's Macs: the
+ * second controls the GM on the first (docs/view.md). A pick, the
  * words in the card's field or a queued note on either shows on the other,
  * and a note removed on one leaves the other; picks and words come back
  * after either restarts; a press on the joined Mac sends every pick both
@@ -31,7 +31,7 @@ import { focusOn, pressKey } from "./windowKeys";
  *
  * Promised result: the other window shows each pick, the field's words and
  * the queued note, and none once it is removed; the press's answers hold
- * both windows' picks. Data: one first mate
+ * both windows' picks. Data: one GM
  * card with a radio question and a checkbox. Completion signal: the other
  * window's control reads checked, its field reads the words, its queued-note
  * line reads one note and then is gone, and the card's
@@ -55,8 +55,8 @@ function seedHome(dir: string) {
   try {
     new CardStore(db).upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: TITLE,
       priority: 20,
       status: "ready",
@@ -74,8 +74,8 @@ const harbour = (page: Page, name: string) =>
 const tide = (page: Page) =>
   cardBody(page, TITLE).getByRole("checkbox", { name: "Keep the tide table", exact: true });
 
-test("a card's unsent picks and words follow the captain between windows and across restarts", async () => {
-  // Five launches: the first mate's computer twice and the Mac that controls it three times.
+test("a card's unsent picks and words follow the person between windows and across restarts", async () => {
+  // Five launches: the GM's computer twice and the Mac that controls it three times.
   test.setTimeout(240_000);
   const homeDir = scratchDir("heygm-card-drafts-");
   seedHome(homeDir);
@@ -114,7 +114,7 @@ test("a card's unsent picks and words follow the captain between windows and acr
       const queued = (page: Page) => page.getByText(queuedNotesWords(1), { exact: true });
       await expect(queued(view)).toBeVisible();
       await expect(queued(pro.page)).toBeVisible();
-      // Removed on the first mate's computer, it leaves the joined Mac too.
+      // Removed on the GM's computer, it leaves the joined Mac too.
       await pro.page.getByRole("button", { name: NOTE_REMOVE, exact: true }).click();
       await expect(queued(pro.page)).toHaveCount(0);
       await expect(queued(view)).toHaveCount(0);
@@ -135,14 +135,14 @@ test("a card's unsent picks and words follow the captain between windows and acr
       await showCard(air.page, TITLE);
       await expect(harbour(air.page, "South Basin")).toBeChecked();
       await expect(tide(air.page)).toBeChecked();
-      // Kept on the joined Mac as they were typed, and at the first mate's computer.
+      // Kept on the joined Mac as they were typed, and at the GM's computer.
       await expect(cardReply(air.page).field).toHaveValue(WORDS);
     });
 
-    await test.step("the first mate's computer keeps them across its own restart", async () => {
+    await test.step("the GM's computer keeps them across its own restart", async () => {
       const line = (air as LaunchedApp).page.locator("[data-remote-control]");
       await pro.close();
-      // The joined Mac hears the first mate's computer go, so its later "live" is the link that came back.
+      // The joined Mac hears the GM's computer go, so its later "live" is the link that came back.
       await expect(line).toHaveAttribute("data-freshness", "out-of-reach");
       pro = await launchApp({ userDataDir: homeDir, reuseMockProvider: provider, env: PRO_ENV });
       await expect(line).toHaveAttribute("data-freshness", "live", { timeout: 30_000 });
@@ -178,7 +178,7 @@ test("a card's unsent picks and words follow the captain between windows and acr
     await provider.close();
   }
 
-  // What the first mate's computer kept: the answers the press sent, and no draft.
+  // What the GM's computer kept: the answers the press sent, and no draft.
   const kept = readSavedData(homeDir, (db) => ({
     answers: new CardStore(db).resolutionOf(CARD_ID)?.answers ?? [],
     drafts: new CardDrafts(db, () => {}).read(),

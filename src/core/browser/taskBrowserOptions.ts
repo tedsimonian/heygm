@@ -1,5 +1,5 @@
 /**
- * The shapes a task's browsers take from their host and give their crewmate:
+ * The shapes a task's browsers take from their host and give their helper:
  * the options `TaskBrowsers` is built with and what its wakes carry
  * (docs/task-browser.md).
  */
@@ -15,7 +15,7 @@ import type {
   BrowserCloseInput,
   BrowserInspectInput,
   BrowserNavigateInput,
-} from "./crewmateCommands";
+} from "./helperCommands";
 import type { KeptPages } from "./keptPages";
 import type { AnswerProbe } from "./pageAnswers";
 import type { PageStarts } from "./pageStarts";
@@ -23,10 +23,10 @@ import type { ProjectServer } from "./projectServer";
 import type { SignInStore } from "./savedSignInGrants";
 
 /**
- * One task's browser, as its crewmate's command reaches it
+ * One task's browser, as its helper's command reaches it
  * (`src/core/axi/browserCommands.ts`, through the task's channel).
  */
-export type CrewmateBrowser = {
+export type HelperBrowser = {
   navigate: (input: BrowserNavigateInput) => Promise<BrowserAnswer>;
   inspect: (input: BrowserInspectInput) => Promise<BrowserAnswer>;
   act: (input: BrowserActInput) => Promise<BrowserAnswer>;
@@ -45,12 +45,12 @@ export type TaskBrowsersOptions = {
    * managed policy key `disableBuiltInBrowserEngine` in the task's effective
    * policy: its home's and the computer it runs on), read at each open: the
    * browser then opens only in an installed Chrome or Edge, or not at all,
-   * and its crewmate and the captain are told why. A read that fails counts
+   * and its helper and the person are told why. A read that fails counts
    * as on.
    */
   installedOnly?: (taskId: string) => boolean | Promise<boolean>;
   /**
-   * The organization's rules for the crew's browser on this computer
+   * The organization's rules for the studio's browser on this computer
    * (docs/task-browser.md, "An organization's rules"): its own effective
    * policy, and on a computer that runs work the strictest of that and its
    * home's, read as each page, request, header and download is decided, so a
@@ -60,7 +60,7 @@ export type TaskBrowsersOptions = {
   /** Where a task's pictures go: its evidence folder, outside the working copy. */
   evidenceDir: (taskId: string) => string;
   /**
-   * The task's working copy: the only folder its crewmate may attach a file
+   * The task's working copy: the only folder its helper may attach a file
    * from when a page asks for one (docs/task-browser.md, "A page that asks
    * for a file"). With none, it attaches nothing.
    */
@@ -71,17 +71,17 @@ export type TaskBrowsersOptions = {
    */
   note?: (taskId: string, line: string | Said) => void;
   /**
-   * Each top-level page the crewmate's browser opens or is refused, and each
+   * Each top-level page the helper's browser opens or is refused, and each
    * download's start and end, for the organization's audit stream
-   * (docs/audit-stream.md); nothing while the captain holds the browser.
+   * (docs/audit-stream.md); nothing while the person holds the browser.
    */
   audit?: BrowserAudit;
   /** Whether anything takes `audit`'s events now: a managed setup with logs, or a home that hears the stream. */
   auditing?: () => boolean;
-  /** A task's browser changed for the captain: it opened, moved, acted or stopped. */
+  /** A task's browser changed for the person: it opened, moved, acted or stopped. */
   onChange?: (taskId: string) => void;
   /**
-   * The captain returned a task's browser: its crewmate's one wake, named
+   * The person returned a task's browser: its helper's one wake, named
    * by `once` so the inbox queues it once (docs/task-browser.md, "Taking
    * control").
    */
@@ -100,15 +100,15 @@ export type TaskBrowsersOptions = {
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
   /**
-   * The captain's private sites list (docs/task-browser.md, "Private
+   * The person's private sites list (docs/task-browser.md, "Private
    * sites"): the home's own, or the one it lends a computer that runs work,
-   * read as a task's browser opens and at each of its crewmate's opens.
+   * read as a task's browser opens and at each of its helper's opens.
    * With none, no private site is reached.
    */
   privateSites?: (taskId: string) => readonly string[] | Promise<readonly string[]>;
   /** The time, injected so a test drives which cookies are still alive. */
   now?: () => number;
-  /** Serves a project folder for a page the captain opens; the real loopback server when absent. */
+  /** Serves a project folder for a page the person opens; the real loopback server when absent. */
   serve?: (folder: string) => Promise<ProjectServer>;
   /**
    * Where each task's stopped page is kept, so a restart reads it as a
@@ -119,23 +119,23 @@ export type TaskBrowsersOptions = {
   /** Tries a loopback port, as this computer; the real connection attempt when absent. */
   probe?: AnswerProbe;
   /**
-   * Nothing answers at the loopback address the captain opened a task's
+   * Nothing answers at the loopback address the person opened a task's
    * page on, and he waits there (docs/task-browser.md, "When nothing
-   * answers"): its crewmate's one wake for that outage, named by `once`.
+   * answers"): its helper's one wake for that outage, named by `once`.
    * Told at each check while the outage lasts; the inbox queues it once.
    */
   onUnanswered?: (taskId: string, unanswered: PageUnanswered) => void;
   /**
    * Room came free on this computer, as a browser stopped or a start
-   * failed, while a task's crewmate waited for it under the limit
-   * (docs/task-browser.md, "What a crewmate has"): that crewmate's one
+   * failed, while a task's helper waited for it under the limit
+   * (docs/task-browser.md, "What a helper has"): that helper's one
    * wake for it, named by `once`.
    */
   onSlotFree?: (taskId: string, free: BrowserSlotFree) => void;
   /**
-   * The start commands crewmates saved with their pages, which the host
+   * The start commands helpers saved with their pages, which the host
    * runs when nothing answers there (docs/task-browser.md, "Starting a page
-   * again"); with none, `--start` is refused and only the crewmate is woken.
+   * again"); with none, `--start` is refused and only the helper is woken.
    */
   starts?: Pick<
     PageStarts,
@@ -143,7 +143,7 @@ export type TaskBrowsersOptions = {
   >;
 };
 
-/** Nothing answers at a task's page: what its crewmate's one wake for that outage says. */
+/** Nothing answers at a task's page: what its helper's one wake for that outage says. */
 export type PageUnanswered = {
   /** The page's host and port. */
   site: string;
@@ -155,31 +155,31 @@ export type PageUnanswered = {
   start?: { command: string; exit?: number | null; ranOut?: true; log: string };
 };
 
-/** Room came free for a browser a task was refused: what its crewmate's one wake says. */
+/** Room came free for a browser a task was refused: what its helper's one wake says. */
 export type BrowserSlotFree = {
   /** What freed the room: a stopped browser's run, task and generation, or a failed start's own name; each recipient's inbox keys it apart. */
   once: string;
 };
 
 /**
- * A page from a task's project the captain opens in its browser
+ * A page from a task's project the person opens in its browser
  * (docs/task-browser.md, "A page from the project"): the project folder and
  * the HTML file's path inside it.
  */
 export type ProjectPage = { folder: string; path: string };
 
-/** The captain handed a task's browser back: what its crewmate's one wake says. */
+/** The person handed a task's browser back: what its helper's one wake says. */
 export type BrowserReturned = {
-  /** The policy revoked this page, rather than the captain returning it. */
+  /** The policy revoked this page, rather than the person returning it. */
   cancelled?: TaskBrowserHandle;
-  /** The page's host and port, as the captain read it. */
+  /** The page's host and port, as the person read it. */
   site: string;
-  /** What the crewmate said it would do once control came back, when it asked. */
+  /** What the helper said it would do once control came back, when it asked. */
   after?: string;
-  /** The captain let it use the signed-in site, rather than signing in. */
+  /** The person let it use the signed-in site, rather than signing in. */
   saved?: true;
   /**
-   * With `saved`, the kept sign-in the captain chose when it is not the
+   * With `saved`, the kept sign-in the person chose when it is not the
    * page's own site, such as one offered on a shared sign-in page.
    */
   kept?: string;

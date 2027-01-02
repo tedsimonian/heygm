@@ -4,12 +4,12 @@ import { type PolicyHive, type PolicyIo, readRegistryKey } from "@core/policy/re
 
 /**
  * What an installed browser's own managed policy says that decides whether
- * the crew's browser can open in it under `disableBuiltInBrowserEngine`
+ * the studio's browser can open in it under `disableBuiltInBrowserEngine`
  * (docs/task-browser.md, "Installed browser engines"): whether it lets a
  * program drive it over its debugging pipe (RemoteDebuggingAllowed), and the
  * extensions it force-installs (ExtensionInstallForcelist, and
  * ExtensionSettings entries whose installation_mode is force_installed),
- * which the crew's browser waits for before its first page.
+ * which the studio's browser waits for before its first page.
  *
  * It is read from the same places the browser reads it, which only an
  * administrator writes. A place that is there but cannot be read adds

@@ -3,15 +3,15 @@ import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 
 /**
  * The calls of one Google action that finished before Google stopped a
- * later call to ask the captain (docs/integrations.md, "Google"): the retry
- * the captain's click runs takes their answers from here instead of
+ * later call to ask the person (docs/integrations.md, "Google"): the retry
+ * the person's click runs takes their answers from here instead of
  * sending them again, so an earlier read is not asked about again and an
  * earlier change never happens twice.
  */
 export type KeptCall = {
   /** The service the call went to: gmail, calendar, drive, docs or sheets. */
   service: string;
-  /** The service's name in words served to the crew, such as Google Drive. */
+  /** The service's name in words served to the studio, such as Google Drive. */
   label: string;
   tool: string;
   /** The call's arguments in their canonical form. */

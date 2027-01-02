@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type ComputerReportedSteps, computerReported } from "./computerReported";
 
-// INF-11366's plan, part 2 (gap 9): a computer's report re-checks the
+// A plan, part 2 (gap 9): a computer's report re-checks the
 // quota-reset gates, as a reading of the home's own does, rather than
 // leaving a task there waiting for the next tick.
 describe("a computer that runs work saying its sign-ins", () => {

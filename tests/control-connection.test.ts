@@ -7,7 +7,7 @@ import { setTimeout as pause } from "node:timers/promises";
 import { expect, it } from "vitest";
 import { keepControlConnection } from "./helpers/budgets";
 
-// INF-886 / the captain's quiet-run-grades choice: a disposable control server's
+// An earlier task / the person's quiet-run-grades choice: a disposable control server's
 // idle budget must not reset a phone POST queued while its owned process is frozen.
 async function frozenConnection(grades: boolean) {
   const child = fork(join(__dirname, "fixtures/control-connection.fixture.ts"), [], {
@@ -65,7 +65,7 @@ async function frozenConnection(grades: boolean) {
   }
 }
 
-// INF-886: headroom must not turn an unused control connection into an endless wait.
+// Headroom must not turn an unused control connection into an endless wait.
 it("closes an idle disposable control connection at a finite safety deadline", async () => {
   const server = createServer((_request, response) => response.end("complete"));
   server.keepAliveTimeout = 50;

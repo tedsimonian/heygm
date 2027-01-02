@@ -66,7 +66,7 @@ export const LIST_FILE = "devices.json";
 export const LIST_VERSION = 1;
 /**
  * When each device was last in reach, and the computers that run work the
- * captain chose to remove once they are back (docs/devices.md, "Remove"):
+ * person chose to remove once they are back (docs/devices.md, "Remove"):
  * files of their own beside the list, so a list an older app reads is
  * still the list it knows.
  */
@@ -76,8 +76,8 @@ export const seenFileSchema = z.strictObject({
   seen: z.record(z.string(), z.number().int().nonnegative()),
 });
 /**
- * The version of Firstmate that did not start on each computer that runs
- * work, which went back to the copy it kept (docs/helper.md, "A copy that
+ * The version of GM that did not start on each computer that runs
+ * work, which went back to the copy it kept (docs/work-mode.md, "A copy that
  * does not start"): never sent there again.
  */
 export const FAILED_UPDATES_FILE = "failed-updates.json";
@@ -85,7 +85,7 @@ export const failedUpdatesFileSchema = z.strictObject({
   version: z.literal(1),
   devices: z.record(z.string(), z.string().min(1).max(64)),
 });
-/** Computers the captain let run this Mac's source, asked once each (docs/devices.md). */
+/** Computers the person let run this Mac's source, asked once each (docs/devices.md). */
 export const SOURCE_ALLOWED_FILE = "source-builds.json";
 export const sourceAllowedFileSchema = z.strictObject({
   version: z.literal(1),
@@ -100,7 +100,7 @@ export const whenBackFileSchema = z.strictObject({
  * A computer removed while out of reach has not heard it was removed
  * (docs/devices.md, "Remove"): its key's pin is kept, so the home listens for
  * it and refuses it, which it reads as removed, and then removes what
- * Firstmate set up there. Kept until it has been refused `FAREWELL_TELLS`
+ * GM set up there. Kept until it has been refused `FAREWELL_TELLS`
  * times - a device needs two refusals in a row - or for `FAREWELL_MS`
  * (`PairingFarewells`, `./pairingFarewells.ts`).
  */
@@ -118,7 +118,7 @@ export const farewellFileSchema = z.strictObject({
 /**
  * How this Mac reaches each computer it set up over Remote Login
  * (docs/devices.md, "Kept with the device"): the address it was added at,
- * which the home updates Firstmate at and removes what it set up there
+ * which the home updates GM at and removes what it set up there
  * through, and its connection - `ssh` when that computer reaches this Mac
  * only through this Mac's own SSH connection to the address, `network` when
  * it dials this Mac's network address itself.
@@ -133,7 +133,7 @@ export const sshRecordSchema = z.strictObject({
 });
 export type SshRecord = z.infer<typeof sshRecordSchema>;
 /**
- * A computer this Mac removed while what Firstmate set up there could not be
+ * A computer this Mac removed while what GM set up there could not be
  * removed over SSH yet (docs/devices.md, "Removing it there"): bound to the
  * removed computer's id, never an active connection, and tried again until
  * thirty days after `at`. `name` is how the list named it, for the words.
@@ -189,7 +189,7 @@ export const androidFileSchema = z.strictObject({
 
 /**
  * The names the person chose (docs/devices.md, "A name the person chooses"):
- * one per device id, and `own` for the first mate's own computer, which has
+ * one per device id, and `own` for the GM's own computer, which has
  * no entry on its own list. A file of its own beside the list, so a list an
  * older app reads is still the list it knows.
  */
@@ -204,7 +204,7 @@ export type NamesFile = z.infer<typeof namesFileSchema>;
 /**
  * The hours each computer takes work the app places on its own
  * (docs/devices.md, "Work hours"): one entry per device id, and `own` for
- * the first mate's own computer, which has no entry on its own list. No
+ * the GM's own computer, which has no entry on its own list. No
  * entry is any time. A file of its own beside the list, so a list or the
  * switches an older app reads are still the ones it knows.
  */
@@ -217,11 +217,11 @@ export const workHoursFileSchema = z.strictObject({
 export type WorkHoursFile = z.infer<typeof workHoursFileSchema>;
 
 /**
- * What the captain allows each device (docs/devices.md, "What a computer can
+ * What the person allows each device (docs/devices.md, "What a computer can
  * do"): for each device whose switches changed, its true kind - the list
  * keeps the narrower one (`narrowedKind`, `src/shared/deviceAbilities.ts`) -
- * and both switches, and `ownFirstMate` for a computer that joined to
- * control only beside a first mate of its own. A file of its own beside the
+ * and both switches, and `ownGm` for a computer that joined to
+ * control only beside a GM of its own. A file of its own beside the
  * list, so a list an older app reads is still the list it knows.
  */
 export const ABILITIES_FILE = "abilities.json";
@@ -229,7 +229,7 @@ export const abilityRecordSchema = z.strictObject({
   kind: deviceKindSchema,
   control: z.boolean(),
   work: z.boolean(),
-  ownFirstMate: z.literal(true).optional(),
+  ownGm: z.literal(true).optional(),
 });
 export type AbilityRecord = z.infer<typeof abilityRecordSchema>;
 export const abilitiesFileSchema = z.strictObject({
@@ -241,7 +241,7 @@ export const abilitiesFileSchema = z.strictObject({
  * Addresses a window gave this home (docs/devices.md, "An address a window
  * gave"), newest first: each with the id of the device that gave it and
  * when. A file of its own, and never part of the record a move or a copy
- * carries: each address reaches this computer, not the first mate.
+ * carries: each address reaches this computer, not the GM.
  */
 export const ADDED_ADDRESSES_FILE = "added-addresses.json";
 export const addedAddressesFileSchema = z.strictObject({

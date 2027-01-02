@@ -14,7 +14,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-// INF-1122: actual failing phone runs could not start log show after XCTest tore
+// Actual failing phone runs could not start log show after XCTest tore
 // the simulator's domain down. A live stream must retain its earlier readings.
 const fixture = (onLine?: (line: string) => void) => {
   const child = Object.assign(new EventEmitter(), {
@@ -47,7 +47,7 @@ const fixture = (onLine?: (line: string) => void) => {
 
 describe("the native gate's pre-failure log", () => {
   it("delivers complete readings immediately for fault-time diagnostics", async () => {
-    // INF-1066: the sampler must hear the real timeout before the typing wait ends.
+    // The sampler must hear the real timeout before the typing wait ends.
     const onLine = vi.fn();
     const { child, observing } = fixture(onLine);
     child.stdout.write("Filtering the log data using the requested predicate\n");

@@ -23,7 +23,7 @@ export function PlayWork({
   return (
     <>
       {problem && (
-        <span role="alert" className="fm-play-problem">
+        <span role="alert" className="gm-play-problem">
           {problem}
         </span>
       )}

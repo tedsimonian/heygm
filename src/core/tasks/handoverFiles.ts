@@ -5,8 +5,8 @@ import { basename, extname, isAbsolute, join } from "node:path";
 import { HANDOVER_FILE_NAME, type HandoverFile } from "@shared/work";
 
 /**
- * Files one task hands another (INF-992, direction B): a crewmate names
- * files in its report, the host keeps verified copies, and the first mate's
+ * Files one task hands another: a helper names
+ * files in its report, the host keeps verified copies, and the GM's
  * steer delivers them into the waiting task's hand-over folder. A handed
  * file may hold secrets, so nothing here reads its content into a string,
  * logs it or names more than its kept name, size and sha256. Every copy is
@@ -67,7 +67,7 @@ async function copyVerified(from: string, to: string, size: number, sha256: stri
 }
 
 /**
- * Keeps verified copies of the files a crewmate's report names, in `dir`
+ * Keeps verified copies of the files a helper's report names, in `dir`
  * on the computer it runs on. Each must be an absolute path to a regular,
  * non-empty file of at most 1 GB; a refusal names the path, never content.
  */

@@ -14,7 +14,7 @@ import { input, vault } from "./customApiAccountsFixture";
 import { createPiSessionFactory } from "./session";
 
 /**
- * Outside issue #665: a crewmate's turn on a custom connection ended without
+ * Outside issue #665: a helper's turn on a custom connection ended without
  * running its tool when the server's call id was long, and a saved
  * conversation holding such an id could not go on.
  */
@@ -48,11 +48,11 @@ it.each([
     );
     if (!checking) resultIds.push(results.map((message) => message.tool_call_id));
     if (results.length)
-      sendCustomStream(response, customChatText(checking ? "FIRSTMATE_CUSTOM_API_OK" : "Done."));
+      sendCustomStream(response, customChatText(checking ? "GM_CUSTOM_API_OK" : "Done."));
     else if (checking)
       sendCustomStream(
         response,
-        customChatCall("firstmate_echo", JSON.stringify({ text: "FIRSTMATE_CUSTOM_API_OK" })),
+        customChatCall("gm_echo", JSON.stringify({ text: "GM_CUSTOM_API_OK" })),
       );
     else sendCustomStream(response, customChatCall("session_echo", '{"text":"value"}', id));
   });

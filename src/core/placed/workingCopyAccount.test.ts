@@ -17,9 +17,9 @@ describe("a placed start for a project with its own code-host account", () => {
         version: () => ({ changes }),
         ask: async (_deviceId: string, channel: string, args: unknown) => {
           sent.push(args);
-          return channel === "inf:working-copy:move-in"
-            ? { outcome: "ready", dir: "/copies/t-atlas", branch: "fm/task-atlas" }
-            : { dir: "/copies/t-atlas", branch: "fm/task-atlas", cloned: false };
+          return channel === "gm:working-copy:move-in"
+            ? { outcome: "ready", dir: "/copies/t-atlas", branch: "heygm/task-atlas" }
+            : { dir: "/copies/t-atlas", branch: "heygm/task-atlas", cloned: false };
         },
         takesCurrentWork: () => true,
       },
@@ -80,7 +80,12 @@ describe("a placed start for a project with its own code-host account", () => {
     ]);
   });
 
-  const moved = { repoId: "repo-atlas", head: "c".repeat(40), branch: "fm/task-atlas", pack: "p" };
+  const moved = {
+    repoId: "repo-atlas",
+    head: "c".repeat(40),
+    branch: "heygm/task-atlas",
+    pack: "p",
+  };
 
   it("names the project's account on a moved task's order to a computer that lists the change", async () => {
     const { placed, sent } = copies(["forge-accounts"]);

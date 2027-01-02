@@ -51,7 +51,7 @@ describe("the key or task the pointer rests on", () => {
     expect(taskPeek.get()).toBeNull();
   });
 
-  it("lights the task it rests on and clears it when the rest ends, and never what the stage lit (INF-237)", () => {
+  it("lights the task it rests on and clears it when the rest ends, and never what the stage lit", () => {
     const page = {} as HTMLElement;
     taskPeek.set({ taskId: "t1", box, page, pageFrame: null });
     expect(litTask.get()).toEqual({ taskId: "t1", by: "peek" });
@@ -60,7 +60,7 @@ describe("the key or task the pointer rests on", () => {
     litTask.set("t2", "stage");
     taskPeek.set({ taskId: "t1", box, page, pageFrame: null });
     taskPeek.release(page);
-    // The stage's crewmate was replaced by the rest and the rest's let-go clears it; a stage rest set after stays.
+    // The stage's helper was replaced by the rest and the rest's let-go clears it; a stage rest set after stays.
     litTask.set("t2", "stage");
     taskPeek.set(null);
     expect(litTask.get()).toEqual({ taskId: "t2", by: "stage" });

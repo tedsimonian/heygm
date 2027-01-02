@@ -2,24 +2,24 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { expect, it, vi } from "vitest";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Disconnect finding 1: a running turn must not ask to restore the account the person removed.
 it.each(["success", "signed_out", "unclassified", "no replacement"])(
   "moves at the idle boundary and retries only a failed turn (%s)",
   async (outcome) => {
     const model = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
-    const first = fakeCrewmate({ model });
-    const next = fakeCrewmate({ model });
+    const first = fakeHelper({ model });
+    const next = fakeHelper({ model });
     const { supervisor, tasks, ops, cards, specs } = setup(first, {
       routedModel: model,
-      crewmates: [next],
+      helpers: [next],
       accounts: {
         selectForSpawn: () => "max",
         reselectForResume: (_id, accountId) => ({

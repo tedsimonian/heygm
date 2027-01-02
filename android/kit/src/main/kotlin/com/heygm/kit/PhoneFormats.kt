@@ -107,7 +107,7 @@ object PhoneFormats {
     fun dateTime(at: Double, zone: ZoneId = ZoneId.systemDefault()): String =
         DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale).format(instant(at).atZone(zone))
 
-    /** INF-4207 piece 2: the time of day, with the month and day in front when it is not today: `3:12 PM`, `Oct 5, 3:12 PM`. */
+    /** The time of day, with the month and day in front when it is not today: `3:12 PM`, `Oct 5, 3:12 PM`. */
     fun since(at: Double, now: Double = System.currentTimeMillis().toDouble(), zone: ZoneId = ZoneId.systemDefault()): String =
         if (sameDay(at, now, zone)) time(at, zone) else pattern(monthDayTime(), at, zone)
 

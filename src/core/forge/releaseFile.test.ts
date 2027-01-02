@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RELEASE_UPLOAD_MAX_BYTES, releaseFileIn, releaseUploadSizeRefusal } from "./releaseFile";
 
-describe("a release file in the working copy (INF-205)", () => {
+describe("a release file in the working copy", () => {
   it("names a regular file and refuses a link, a directory and a path outside it", () => {
-    const dir = scratchDir("fm-release-file-");
+    const dir = scratchDir("gm-release-file-");
     writeFileSync(join(dir, "app.dmg"), "bytes");
     mkdirSync(join(dir, "nested"));
     writeFileSync(join(dir, "nested", "notes.txt"), "hi");

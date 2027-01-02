@@ -1,4 +1,4 @@
-import { KEEP_BOTH } from "@shared/firstMateRoles";
+import { KEEP_BOTH } from "@shared/gmRoles";
 import {
   type CoreInvokeChannel,
   type InvokeChannel,
@@ -19,7 +19,7 @@ import {
   readCatalog,
 } from "@shared/reads";
 import { RESOURCE_TASK_USE_DEMAND } from "@shared/resources";
-import type { FirstmateApi } from "@shared/windowApi";
+import type { GmApi } from "@shared/windowApi";
 import type { z } from "zod";
 import { createPushHub } from "./pushHub";
 import { readableRequest } from "./readableRequest";
@@ -62,7 +62,7 @@ function readAnswer(schema: z.ZodType, raw: unknown): unknown {
  * most of what a push costs the renderer's main thread.
  */
 const boardJson = new WeakMap<object, string>();
-function serializedBoard(board: PushPayload<"inf:tasks">): string {
+function serializedBoard(board: PushPayload<"gm:tasks">): string {
   let json = boardJson.get(board);
   if (json === undefined) {
     json = JSON.stringify(board);
@@ -75,7 +75,7 @@ function serializedBoard(board: PushPayload<"inf:tasks">): string {
  * The one window API (docs/architecture.md section 4) over an IPC. The
  * preload freezes it and exposes it as `window.heygm`.
  */
-export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
+export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
   async function invoke<C extends InvokeChannel>(
     channel: C,
     ...args: InvokeRequest<C>
@@ -136,467 +136,455 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         } catch {
           path = "";
         }
-        return path ? invoke("inf:files:inspect", path) : { kind: "no-path" as const };
+        return path ? invoke("gm:files:inspect", path) : { kind: "no-path" as const };
       },
-      choose: () => invoke("inf:files:choose"),
+      choose: () => invoke("gm:files:choose"),
     },
     app: {
-      healthcheck: () => invoke("inf:app:healthcheck"),
-      firstRun: () => invoke("inf:app:first-run"),
-      noteCrewWord: (word) => invoke("inf:app:first-run:crew-word", word),
-      openExternal: (url) => invoke("inf:app:open-external", url),
+      healthcheck: () => invoke("gm:app:healthcheck"),
+      firstRun: () => invoke("gm:app:first-run"),
+      noteStudioWord: (word) => invoke("gm:app:first-run:studio-word", word),
+      openExternal: (url) => invoke("gm:app:open-external", url),
       chooseFolder: (startAt) =>
         startAt === undefined
-          ? invoke("inf:app:choose-folder")
-          : invoke("inf:app:choose-folder", startAt),
+          ? invoke("gm:app:choose-folder")
+          : invoke("gm:app:choose-folder", startAt),
       chooseFile: (startAt) =>
         startAt === undefined
-          ? invoke("inf:app:choose-file")
-          : invoke("inf:app:choose-file", startAt),
-      savePicture: (name, png) => invoke("inf:app:save-picture", name, png),
-      startHere: () => invoke("inf:app:start-here"),
-      startDetails: (action) => invoke("inf:app:start-details", action),
-      restartCommand: () => invoke("inf:app:restart-command"),
-      stopCommand: () => invoke("inf:app:stop-command"),
-      quit: () => invoke("inf:app:quit"),
-      resetScope: () => invoke("inf:app:reset-scope"),
-      reset: () => invoke("inf:app:reset"),
-      controlWindow: (control) => invoke("inf:window:control", control),
-      windowState: () => invoke("inf:window:state"),
-      browserMenu: () => invoke("inf:window:browser-menu"),
-      copy: () => invoke("inf:window:copy"),
-      onWindowState: (listener) => subscribe("inf:window:state", listener),
-      presence: () => invoke("inf:window:presence"),
-      onPresence: (listener) => subscribe("inf:window:presence", listener),
-      idle: () => invoke("inf:window:idle"),
+          ? invoke("gm:app:choose-file")
+          : invoke("gm:app:choose-file", startAt),
+      savePicture: (name, png) => invoke("gm:app:save-picture", name, png),
+      startHere: () => invoke("gm:app:start-here"),
+      startDetails: (action) => invoke("gm:app:start-details", action),
+      restartCommand: () => invoke("gm:app:restart-command"),
+      stopCommand: () => invoke("gm:app:stop-command"),
+      quit: () => invoke("gm:app:quit"),
+      resetScope: () => invoke("gm:app:reset-scope"),
+      reset: () => invoke("gm:app:reset"),
+      controlWindow: (control) => invoke("gm:window:control", control),
+      windowState: () => invoke("gm:window:state"),
+      browserMenu: () => invoke("gm:window:browser-menu"),
+      copy: () => invoke("gm:window:copy"),
+      onWindowState: (listener) => subscribe("gm:window:state", listener),
+      presence: () => invoke("gm:window:presence"),
+      onPresence: (listener) => subscribe("gm:window:presence", listener),
+      idle: () => invoke("gm:window:idle"),
       // Main pushes the fence's token back behind every push it sent this
       // window before, so it resolves once they have all arrived. A fence that
       // cannot be asked holds nothing: what waits on it goes on as before.
       fence: () =>
         new Promise<void>((resolve) => {
           const token = ++fences;
-          const off = subscribe("inf:window:fence", (payload) => {
+          const off = subscribe("gm:window:fence", (payload) => {
             if (payload.token !== token) return;
             off();
             resolve();
           });
-          invoke("inf:window:fence", token).catch(() => {
+          invoke("gm:window:fence", token).catch(() => {
             off();
             resolve();
           });
         }),
     },
     conversation: {
-      send: (text) => invoke("inf:converse", text),
-      lastTurn: () => invoke("inf:conversation:last-turn"),
-      state: () => invoke("inf:conversation:state"),
-      thread: (request) => invoke("inf:conversation:thread", request),
-      takeBack: (askId) => invoke("inf:conversation:take-back", { askId }),
-      sentPicture: (owner, number) => invoke("inf:pictures:sent", owner, number),
+      send: (text) => invoke("gm:converse", text),
+      lastTurn: () => invoke("gm:conversation:last-turn"),
+      state: () => invoke("gm:conversation:state"),
+      thread: (request) => invoke("gm:conversation:thread", request),
+      takeBack: (askId) => invoke("gm:conversation:take-back", { askId }),
+      sentPicture: (owner, number) => invoke("gm:pictures:sent", owner, number),
     },
     task: {
-      abort: (taskId) => invoke("inf:task:abort", taskId),
-      delete: (taskId) => invoke("inf:task:delete", taskId),
+      abort: (taskId) => invoke("gm:task:abort", taskId),
+      delete: (taskId) => invoke("gm:task:delete", taskId),
       run: (taskId, op, review, from) =>
         from
-          ? invoke("inf:task:run", taskId, op, review, from)
+          ? invoke("gm:task:run", taskId, op, review, from)
           : review
-            ? invoke("inf:task:run", taskId, op, review)
-            : invoke("inf:task:run", taskId, op),
-      closeDone: (taskId) => invoke("inf:task:close-done", taskId),
-      leaveOut: (taskId) => invoke("inf:task:leave-out", taskId),
+            ? invoke("gm:task:run", taskId, op, review)
+            : invoke("gm:task:run", taskId, op),
+      closeDone: (taskId) => invoke("gm:task:close-done", taskId),
+      leaveOut: (taskId) => invoke("gm:task:leave-out", taskId),
       pin: (taskId, pinned, from) =>
-        from
-          ? invoke("inf:task:pin", taskId, pinned, from)
-          : invoke("inf:task:pin", taskId, pinned),
-      tags: (taskId, tagIds) => invoke("inf:task:tags", taskId, tagIds),
-      moveOptions: (taskId) => invoke("inf:task:move-options", taskId),
+        from ? invoke("gm:task:pin", taskId, pinned, from) : invoke("gm:task:pin", taskId, pinned),
+      tags: (taskId, tagIds) => invoke("gm:task:tags", taskId, tagIds),
+      moveOptions: (taskId) => invoke("gm:task:move-options", taskId),
       move: (taskId, to, options) =>
-        options
-          ? invoke("inf:task:move", taskId, to, options)
-          : invoke("inf:task:move", taskId, to),
+        options ? invoke("gm:task:move", taskId, to, options) : invoke("gm:task:move", taskId, to),
       steer: (taskId, text, more) =>
-        readableRequest("inf:task:steer", () =>
+        readableRequest("gm:task:steer", () =>
           more
-            ? invoke("inf:task:steer", taskId, text, more)
-            : invoke("inf:task:steer", taskId, text),
+            ? invoke("gm:task:steer", taskId, text, more)
+            : invoke("gm:task:steer", taskId, text),
         ),
-      interrupt: (taskId) => invoke("inf:task:interrupt", taskId),
-      switchModel: (taskId, to) => invoke("inf:task:switch-model", taskId, to),
-      switchOptions: (taskId) => invoke("inf:task:switch-options", taskId),
-      switchEffort: (taskId, to) => invoke("inf:task:switch-effort", taskId, to),
+      interrupt: (taskId) => invoke("gm:task:interrupt", taskId),
+      switchModel: (taskId, to) => invoke("gm:task:switch-model", taskId, to),
+      switchOptions: (taskId) => invoke("gm:task:switch-options", taskId),
+      switchEffort: (taskId, to) => invoke("gm:task:switch-effort", taskId, to),
     },
     automation: {
-      list: () => invoke("inf:automation:list"),
+      list: () => invoke("gm:automation:list"),
       preview: (spec, options) =>
         options
-          ? invoke("inf:automation:preview", spec, options)
-          : invoke("inf:automation:preview", spec),
+          ? invoke("gm:automation:preview", spec, options)
+          : invoke("gm:automation:preview", spec),
       watchPreview: (spec, options) =>
         options
-          ? invoke("inf:automation:watch-preview", spec, options)
-          : invoke("inf:automation:watch-preview", spec),
+          ? invoke("gm:automation:watch-preview", spec, options)
+          : invoke("gm:automation:watch-preview", spec),
       save: (rule) =>
-        readableRequest("inf:automation:save", () => invoke("inf:automation:save", rule)),
+        readableRequest("gm:automation:save", () => invoke("gm:automation:save", rule)),
       setState: (id, change) =>
-        readableRequest("inf:automation:state", () => invoke("inf:automation:state", id, change)),
+        readableRequest("gm:automation:state", () => invoke("gm:automation:state", id, change)),
       apply: (id, commit) =>
-        readableRequest("inf:automation:apply", () => invoke("inf:automation:apply", id, commit)),
+        readableRequest("gm:automation:apply", () => invoke("gm:automation:apply", id, commit)),
       saveNotes: (id, text) =>
-        readableRequest("inf:automation:notes-save", () =>
-          invoke("inf:automation:notes-save", id, text),
+        readableRequest("gm:automation:notes-save", () =>
+          invoke("gm:automation:notes-save", id, text),
         ),
-      pauseAll: () => invoke("inf:automation:pause-all"),
-      delete: (id) => invoke("inf:automation:delete", id),
-      kept: () => invoke("inf:automation:kept"),
-      checkKept: (id) => invoke("inf:automation:kept-check", id),
-      removeKept: (id) => invoke("inf:automation:kept-remove", id),
-      forgetKept: (id) => invoke("inf:automation:kept-forget", id),
+      pauseAll: () => invoke("gm:automation:pause-all"),
+      delete: (id) => invoke("gm:automation:delete", id),
+      kept: () => invoke("gm:automation:kept"),
+      checkKept: (id) => invoke("gm:automation:kept-check", id),
+      removeKept: (id) => invoke("gm:automation:kept-remove", id),
+      forgetKept: (id) => invoke("gm:automation:kept-forget", id),
     },
     game: {
-      list: () => invoke("inf:game:list"),
-      open: (repoId) => readableRequest("inf:game:open", () => invoke("inf:game:open", repoId)),
+      list: () => invoke("gm:game:list"),
+      open: (repoId) => readableRequest("gm:game:open", () => invoke("gm:game:open", repoId)),
       start: (repoId, spec) =>
-        readableRequest("inf:game:start", () => invoke("inf:game:start", repoId, spec)),
+        readableRequest("gm:game:start", () => invoke("gm:game:start", repoId, spec)),
       change: (repoId, change) =>
-        readableRequest("inf:game:change", () => invoke("inf:game:change", repoId, change)),
-      memory: () => readableRequest("inf:game:memory", () => invoke("inf:game:memory")),
+        readableRequest("gm:game:change", () => invoke("gm:game:change", repoId, change)),
+      memory: () => readableRequest("gm:game:memory", () => invoke("gm:game:memory")),
       remember: (change) =>
-        readableRequest("inf:game:remember", () => invoke("inf:game:remember", change)),
+        readableRequest("gm:game:remember", () => invoke("gm:game:remember", change)),
       notebook: (repoId) =>
-        readableRequest("inf:game:notebook", () => invoke("inf:game:notebook", repoId)),
+        readableRequest("gm:game:notebook", () => invoke("gm:game:notebook", repoId)),
       decide: (repoId, decision) =>
-        readableRequest("inf:game:decide", () => invoke("inf:game:decide", repoId, decision)),
+        readableRequest("gm:game:decide", () => invoke("gm:game:decide", repoId, decision)),
       firstVersion: (repoId) =>
-        readableRequest("inf:game:first-version", () => invoke("inf:game:first-version", repoId)),
+        readableRequest("gm:game:first-version", () => invoke("gm:game:first-version", repoId)),
       smallChange: (repoId, words) =>
-        readableRequest("inf:game:small-change", () =>
-          invoke("inf:game:small-change", repoId, words),
+        readableRequest("gm:game:small-change", () =>
+          invoke("gm:game:small-change", repoId, words),
         ),
       fixNote: (repoId, noteId) =>
-        readableRequest("inf:game:fix-note", () => invoke("inf:game:fix-note", repoId, noteId)),
-      rounds: () => invoke("inf:game:rounds"),
+        readableRequest("gm:game:fix-note", () => invoke("gm:game:fix-note", repoId, noteId)),
+      rounds: () => invoke("gm:game:rounds"),
       answerRound: (repoId, round, addCheck) =>
-        readableRequest("inf:game:round-answer", () =>
-          invoke("inf:game:round-answer", repoId, round, addCheck),
+        readableRequest("gm:game:round-answer", () =>
+          invoke("gm:game:round-answer", repoId, round, addCheck),
         ),
-      mail: (repoId) => readableRequest("inf:game:mail", () => invoke("inf:game:mail", repoId)),
+      mail: (repoId) => readableRequest("gm:game:mail", () => invoke("gm:game:mail", repoId)),
       saveMail: (repoId, setup) =>
-        readableRequest("inf:game:mail-save", () => invoke("inf:game:mail-save", repoId, setup)),
+        readableRequest("gm:game:mail-save", () => invoke("gm:game:mail-save", repoId, setup)),
       gatherMail: (repoId, answer) =>
-        readableRequest("inf:game:mail-gather", () =>
-          invoke("inf:game:mail-gather", repoId, answer ?? null),
+        readableRequest("gm:game:mail-gather", () =>
+          invoke("gm:game:mail-gather", repoId, answer ?? null),
         ),
-      onBuilding: (listener) => subscribe("inf:game:building-changed", listener),
-      onMail: (listener) => subscribe("inf:game:mail-changed", listener),
+      onBuilding: (listener) => subscribe("gm:game:building-changed", listener),
+      onMail: (listener) => subscribe("gm:game:mail-changed", listener),
       play: (repoId, of) =>
-        readableRequest("inf:game:play", () => invoke("inf:game:play", repoId, of)),
-      playable: (repoId, taskId) => invoke("inf:game:playable", repoId, taskId),
+        readableRequest("gm:game:play", () => invoke("gm:game:play", repoId, of)),
+      playable: (repoId, taskId) => invoke("gm:game:playable", repoId, taskId),
       freshChoices: (repoId, ask) =>
-        readableRequest("inf:game:fresh-choices", () =>
-          invoke("inf:game:fresh-choices", repoId, ask),
+        readableRequest("gm:game:fresh-choices", () =>
+          invoke("gm:game:fresh-choices", repoId, ask),
         ),
-      look: (path) => readableRequest("inf:game:look", () => invoke("inf:game:look", path)),
+      look: (path) => readableRequest("gm:game:look", () => invoke("gm:game:look", path)),
       lookArt: (path) =>
-        readableRequest("inf:game:look-art", () => invoke("inf:game:look-art", path)),
-      picture: (repoId, file) => invoke("inf:game:picture", repoId, file),
-      diaries: () => invoke("inf:game:diaries"),
-      diaryPicture: (taskId, id) => invoke("inf:game:diary-picture", taskId, id),
-      onDiaries: (listener) => subscribe("inf:game:diaries-changed", listener),
+        readableRequest("gm:game:look-art", () => invoke("gm:game:look-art", path)),
+      picture: (repoId, file) => invoke("gm:game:picture", repoId, file),
+      diaries: () => invoke("gm:game:diaries"),
+      diaryPicture: (taskId, id) => invoke("gm:game:diary-picture", taskId, id),
+      onDiaries: (listener) => subscribe("gm:game:diaries-changed", listener),
       addPicture: (repoId, from, mine) =>
-        readableRequest("inf:game:add-picture", () =>
-          invoke("inf:game:add-picture", repoId, from, mine),
+        readableRequest("gm:game:add-picture", () =>
+          invoke("gm:game:add-picture", repoId, from, mine),
         ),
-      editors: () => readableRequest("inf:game:editors", () => invoke("inf:game:editors")),
+      editors: () => readableRequest("gm:game:editors", () => invoke("gm:game:editors")),
       editor: (repoId, id) =>
-        readableRequest("inf:game:editor", () => invoke("inf:game:editor", repoId, id)),
+        readableRequest("gm:game:editor", () => invoke("gm:game:editor", repoId, id)),
       saveEditor: (change) =>
-        readableRequest("inf:game:editor-save", () => invoke("inf:game:editor-save", change)),
-      editorPicture: (repoId, path) => invoke("inf:game:editor-picture", repoId, path),
+        readableRequest("gm:game:editor-save", () => invoke("gm:game:editor-save", change)),
+      editorPicture: (repoId, path) => invoke("gm:game:editor-picture", repoId, path),
     },
     repos: {
       setup: (spec, accounts) =>
-        readableRequest("inf:repos:setup", () =>
+        readableRequest("gm:repos:setup", () =>
           accounts?.length
-            ? invoke("inf:repos:setup", spec, accounts)
-            : invoke("inf:repos:setup", spec),
+            ? invoke("gm:repos:setup", spec, accounts)
+            : invoke("gm:repos:setup", spec),
         ),
-      offerFolder: (path) => invoke("inf:repos:offer-folder", path),
-      removal: (repoId) => invoke("inf:repos:removal", repoId),
+      offerFolder: (path) => invoke("gm:repos:offer-folder", path),
+      removal: (repoId) => invoke("gm:repos:removal", repoId),
       remove: (repoId) =>
-        readableRequest("inf:repos:remove", () => invoke("inf:repos:remove", repoId)),
+        readableRequest("gm:repos:remove", () => invoke("gm:repos:remove", repoId)),
       move: (repoIds, target) =>
-        readableRequest("inf:repos:move", () => invoke("inf:repos:move", repoIds, target)),
-      list: () => invoke("inf:repos:list"),
+        readableRequest("gm:repos:move", () => invoke("gm:repos:move", repoIds, target)),
+      list: () => invoke("gm:repos:list"),
       configure: (repoId, changes) =>
-        readableRequest("inf:repos:configure", () =>
-          invoke("inf:repos:configure", repoId, changes),
-        ),
+        readableRequest("gm:repos:configure", () => invoke("gm:repos:configure", repoId, changes)),
       applyFileSettings: (repoId, commit) =>
-        readableRequest("inf:repos:apply-file-settings", () =>
-          invoke("inf:repos:apply-file-settings", repoId, commit),
+        readableRequest("gm:repos:apply-file-settings", () =>
+          invoke("gm:repos:apply-file-settings", repoId, commit),
         ),
       batchAnswer: (repoId, answer) =>
-        readableRequest("inf:repos:batch-answer", () =>
-          invoke("inf:repos:batch-answer", repoId, answer),
+        readableRequest("gm:repos:batch-answer", () =>
+          invoke("gm:repos:batch-answer", repoId, answer),
         ),
-      folder: () => invoke("inf:repos:folder"),
+      folder: () => invoke("gm:repos:folder"),
       setFolder: (path) =>
-        readableRequest("inf:repos:folder:set", () => invoke("inf:repos:folder:set", path)),
+        readableRequest("gm:repos:folder:set", () => invoke("gm:repos:folder:set", path)),
     },
     keyboard: {
-      onCommand: (listener) => subscribe("inf:keyboard:command", listener),
-      onMove: (listener) => subscribe("inf:keyboard:move", listener),
-      onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
-      run: (command) => invoke("inf:keyboard:run", command),
-      keymap: () => invoke("inf:keyboard:keymap"),
-      onKeymap: (listener) => subscribe("inf:keyboard:keymap", listener),
+      onCommand: (listener) => subscribe("gm:keyboard:command", listener),
+      onMove: (listener) => subscribe("gm:keyboard:move", listener),
+      onTaken: (listener) => subscribe("gm:keyboard:taken", () => listener()),
+      run: (command) => invoke("gm:keyboard:run", command),
+      keymap: () => invoke("gm:keyboard:keymap"),
+      onKeymap: (listener) => subscribe("gm:keyboard:keymap", listener),
       save: (keymap) =>
-        readableRequest("inf:keyboard:save", () => invoke("inf:keyboard:save", keymap)),
+        readableRequest("gm:keyboard:save", () => invoke("gm:keyboard:save", keymap)),
       setPanels: (panels) =>
         invoke(
-          "inf:keyboard:panels",
+          "gm:keyboard:panels",
           panels.map(({ words, ...command }) => ({
             ...command,
             keys: [...command.keys],
             ...(words ? { words: [...words] } : {}),
           })),
         ),
-      offer: (press, frame) => invoke("inf:keyboard:offer", press, frame),
-      send: (press, frame, asked) => invoke("inf:keyboard:send", press, frame, asked),
-      letterCommandRan: () => invoke("inf:keyboard:letter-ran"),
-      record: (recording) => invoke("inf:keyboard:record", recording),
-      onRecorded: (listener) => subscribe("inf:keyboard:recorded", listener),
-      reminders: () => invoke("inf:keyboard:reminders"),
-      onReminders: (listener) => subscribe("inf:keyboard:reminders", listener),
-      setReminders: (on) => invoke("inf:keyboard:reminders:set", on),
-      onNext: (listener) => subscribe("inf:keyboard:next", ({ next }) => listener(next)),
+      offer: (press, frame) => invoke("gm:keyboard:offer", press, frame),
+      send: (press, frame, asked) => invoke("gm:keyboard:send", press, frame, asked),
+      letterCommandRan: () => invoke("gm:keyboard:letter-ran"),
+      record: (recording) => invoke("gm:keyboard:record", recording),
+      onRecorded: (listener) => subscribe("gm:keyboard:recorded", listener),
+      reminders: () => invoke("gm:keyboard:reminders"),
+      onReminders: (listener) => subscribe("gm:keyboard:reminders", listener),
+      setReminders: (on) => invoke("gm:keyboard:reminders:set", on),
+      onNext: (listener) => subscribe("gm:keyboard:next", ({ next }) => listener(next)),
     },
     cardOverlay: {
-      settings: () => invoke("inf:overlay:settings"),
-      onSettings: (listener) => subscribe("inf:overlay:settings", listener),
-      set: (next) => invoke("inf:overlay:settings:set", next),
-      start: () => invoke("inf:overlay:start"),
-      ready: (cards) => invoke("inf:overlay:ready", { cards }),
-      hide: () => invoke("inf:overlay:hide"),
-      pointer: (over) => invoke("inf:overlay:pointer", over),
-      shape: (boxes) => invoke("inf:overlay:shape", boxes),
-      wide: (wide) => invoke("inf:overlay:wide", wide),
-      onLeave: (listener) => subscribe("inf:overlay:leave", () => listener()),
-      handBack: (lent) => invoke("inf:overlay:hand-back", lent),
-      onLendAsk: (listener) => subscribe("inf:composer:lend-ask", ({ ask }) => listener(ask)),
-      lend: (lent) => invoke("inf:composer:lent", lent),
-      onHandBack: (listener) => subscribe("inf:composer:hand-back", listener),
-      onKept: (listener) => subscribe("inf:composer:kept", () => listener()),
-      takeKept: () => invoke("inf:composer:take-kept"),
-      keep: (draft) => invoke("inf:composer:keep", draft),
+      settings: () => invoke("gm:overlay:settings"),
+      onSettings: (listener) => subscribe("gm:overlay:settings", listener),
+      set: (next) => invoke("gm:overlay:settings:set", next),
+      start: () => invoke("gm:overlay:start"),
+      ready: (cards) => invoke("gm:overlay:ready", { cards }),
+      hide: () => invoke("gm:overlay:hide"),
+      pointer: (over) => invoke("gm:overlay:pointer", over),
+      shape: (boxes) => invoke("gm:overlay:shape", boxes),
+      wide: (wide) => invoke("gm:overlay:wide", wide),
+      onLeave: (listener) => subscribe("gm:overlay:leave", () => listener()),
+      handBack: (lent) => invoke("gm:overlay:hand-back", lent),
+      onLendAsk: (listener) => subscribe("gm:composer:lend-ask", ({ ask }) => listener(ask)),
+      lend: (lent) => invoke("gm:composer:lent", lent),
+      onHandBack: (listener) => subscribe("gm:composer:hand-back", listener),
+      onKept: (listener) => subscribe("gm:composer:kept", () => listener()),
+      takeKept: () => invoke("gm:composer:take-kept"),
+      keep: (draft) => invoke("gm:composer:keep", draft),
     },
     devices: {
-      adminStep: (source) => invoke("inf:admin-step:read", source),
+      adminStep: (source) => invoke("gm:admin-step:read", source),
       runAdminStep: (offer, password) => {
         try {
-          return invoke("inf:admin-step:run", offer, password);
+          return invoke("gm:admin-step:run", offer, password);
         } finally {
           // Electron serializes invoke arguments before returning the promise.
           password.fill(0);
         }
       },
-      shown: () => invoke("inf:devices:shown"),
-      list: () => invoke("inf:devices:list"),
+      shown: () => invoke("gm:devices:shown"),
+      list: () => invoke("gm:devices:list"),
       invite: (request) =>
-        readableRequest("inf:devices:invite", () => invoke("inf:devices:invite", request)),
-      stop: (linkId) => invoke("inf:devices:stop", linkId),
+        readableRequest("gm:devices:invite", () => invoke("gm:devices:invite", request)),
+      stop: (linkId) => invoke("gm:devices:stop", linkId),
       add: (address, options) =>
-        readableRequest("inf:devices:add", () => invoke("inf:devices:add", address, options)),
+        readableRequest("gm:devices:add", () => invoke("gm:devices:add", address, options)),
       update: (deviceId, options) =>
-        readableRequest("inf:devices:update", () =>
-          invoke("inf:devices:update", deviceId, options),
-        ),
+        readableRequest("gm:devices:update", () => invoke("gm:devices:update", deviceId, options)),
       remove: (deviceId, when) =>
-        readableRequest("inf:devices:remove", () => invoke("inf:devices:remove", deviceId, when)),
-      ownName: () => invoke("inf:devices:own-name"),
+        readableRequest("gm:devices:remove", () => invoke("gm:devices:remove", deviceId, when)),
+      ownName: () => invoke("gm:devices:own-name"),
       rename: (target, name) =>
-        readableRequest("inf:devices:rename", () => invoke("inf:devices:rename", target, name)),
+        readableRequest("gm:devices:rename", () => invoke("gm:devices:rename", target, name)),
       setAbility: (deviceId, ability, on) =>
-        invoke("inf:devices:set-ability", deviceId, ability, on),
+        invoke("gm:devices:set-ability", deviceId, ability, on),
       setScheduler: (computerId, on, startWaiting) =>
-        invoke("inf:devices:set-scheduler", computerId, on, startWaiting),
+        invoke("gm:devices:set-scheduler", computerId, on, startWaiting),
       setHours: (target, hours) =>
-        readableRequest("inf:devices:set-hours", () =>
-          invoke("inf:devices:set-hours", target, hours),
+        readableRequest("gm:devices:set-hours", () =>
+          invoke("gm:devices:set-hours", target, hours),
         ),
-      keep: (deviceId) => invoke("inf:devices:keep", deviceId),
-      updateLater: (deviceId) => invoke("inf:devices:update-later", deviceId),
-      restart: (deviceId) => invoke("inf:devices:restart", deviceId),
-      carryOn: (from, to) => invoke("inf:devices:carry-on", from, to),
+      keep: (deviceId) => invoke("gm:devices:keep", deviceId),
+      updateLater: (deviceId) => invoke("gm:devices:update-later", deviceId),
+      restart: (deviceId) => invoke("gm:devices:restart", deviceId),
+      carryOn: (from, to) => invoke("gm:devices:carry-on", from, to),
       homeMove: {
         ready: (deviceId, leave, address) =>
           address
-            ? invoke("inf:home-move:ready", deviceId, leave ?? KEEP_BOTH, address)
+            ? invoke("gm:home-move:ready", deviceId, leave ?? KEEP_BOTH, address)
             : leave
-              ? invoke("inf:home-move:ready", deviceId, leave)
-              : invoke("inf:home-move:ready", deviceId),
+              ? invoke("gm:home-move:ready", deviceId, leave)
+              : invoke("gm:home-move:ready", deviceId),
         start: (deviceId, leave, address, startAtLogin) =>
           startAtLogin !== undefined
             ? invoke(
-                "inf:home-move:start",
+                "gm:home-move:start",
                 deviceId,
                 leave ?? KEEP_BOTH,
                 address ?? null,
                 startAtLogin,
               )
             : address
-              ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
+              ? invoke("gm:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
               : leave
-                ? invoke("inf:home-move:start", deviceId, leave)
-                : invoke("inf:home-move:start", deviceId),
-        now: () => invoke("inf:home-move:now"),
-        cancel: () => invoke("inf:home-move:cancel"),
-        startHere: () => invoke("inf:home-move:start-here"),
-        lookForSpace: (deviceId, line) => invoke("inf:home-move:look-for-space", deviceId, line),
-        onProgress: (listener) => subscribe("inf:home-move:progress", listener),
+                ? invoke("gm:home-move:start", deviceId, leave)
+                : invoke("gm:home-move:start", deviceId),
+        now: () => invoke("gm:home-move:now"),
+        cancel: () => invoke("gm:home-move:cancel"),
+        startHere: () => invoke("gm:home-move:start-here"),
+        lookForSpace: (deviceId, line) => invoke("gm:home-move:look-for-space", deviceId, line),
+        onProgress: (listener) => subscribe("gm:home-move:progress", listener),
       },
       standby: {
-        list: () => invoke("inf:standby:list"),
-        savedAddresses: (deviceId) => invoke("inf:standby:saved-addresses", deviceId),
-        name: (deviceId, on) => invoke("inf:standby:name", deviceId, on),
-        keepSecrets: (deviceId) => invoke("inf:standby:keep-secrets", deviceId),
-        ready: (deviceId) => invoke("inf:standby:ready", deviceId),
-        keepHome: (choice) => invoke("inf:standby:keep-home", choice),
-        onViews: (listener) => subscribe("inf:standby:views", listener),
+        list: () => invoke("gm:standby:list"),
+        savedAddresses: (deviceId) => invoke("gm:standby:saved-addresses", deviceId),
+        name: (deviceId, on) => invoke("gm:standby:name", deviceId, on),
+        keepSecrets: (deviceId) => invoke("gm:standby:keep-secrets", deviceId),
+        ready: (deviceId) => invoke("gm:standby:ready", deviceId),
+        keepHome: (choice) => invoke("gm:standby:keep-home", choice),
+        onViews: (listener) => subscribe("gm:standby:views", listener),
       },
       tryAgain: (deviceId) =>
-        readableRequest("inf:devices:try-again", () => invoke("inf:devices:try-again", deviceId)),
+        readableRequest("gm:devices:try-again", () => invoke("gm:devices:try-again", deviceId)),
       changeAddress: (deviceId, address) =>
-        readableRequest("inf:devices:change-address", () =>
-          invoke("inf:devices:change-address", deviceId, address),
+        readableRequest("gm:devices:change-address", () =>
+          invoke("gm:devices:change-address", deviceId, address),
         ),
-      onDevices: (listener) => subscribe("inf:devices", listener),
-      onResources: (listener) => subscribe("inf:computers:resources", listener),
-      resourcesForUse: () => invoke("inf:computers:resources", RESOURCE_TASK_USE_DEMAND),
-      directions: () => invoke("inf:computers:directions"),
-      nearby: (watching) => invoke("inf:devices:nearby", watching),
-      onNearby: (listener) => subscribe("inf:devices:nearby", listener),
-      addresses: () => invoke("inf:devices:addresses"),
+      onDevices: (listener) => subscribe("gm:devices", listener),
+      onResources: (listener) => subscribe("gm:computers:resources", listener),
+      resourcesForUse: () => invoke("gm:computers:resources", RESOURCE_TASK_USE_DEMAND),
+      directions: () => invoke("gm:computers:directions"),
+      nearby: (watching) => invoke("gm:devices:nearby", watching),
+      onNearby: (listener) => subscribe("gm:devices:nearby", listener),
+      addresses: () => invoke("gm:devices:addresses"),
       macPrompt: (taskId) =>
-        taskId ? invoke("inf:devices:mac-prompt", taskId) : invoke("inf:devices:mac-prompt"),
-      stopCommand: (taskId, token) => invoke("inf:devices:stop-command", taskId, token),
-      screenSharing: () => invoke("inf:devices:screen-sharing"),
-      onAddresses: (listener) => subscribe("inf:devices:addresses", listener),
-      tailscale: () => invoke("inf:devices:tailscale:get"),
-      tailscaleDevices: () => invoke("inf:devices:tailscale:devices"),
+        taskId ? invoke("gm:devices:mac-prompt", taskId) : invoke("gm:devices:mac-prompt"),
+      stopCommand: (taskId, token) => invoke("gm:devices:stop-command", taskId, token),
+      screenSharing: () => invoke("gm:devices:screen-sharing"),
+      onAddresses: (listener) => subscribe("gm:devices:addresses", listener),
+      tailscale: () => invoke("gm:devices:tailscale:get"),
+      tailscaleDevices: () => invoke("gm:devices:tailscale:devices"),
       setTailscale: (enabled: boolean, target?: string) =>
-        invoke("inf:devices:tailscale:set", target ? { enabled, deviceId: target } : { enabled }),
+        invoke("gm:devices:tailscale:set", target ? { enabled, deviceId: target } : { enabled }),
       logoutTailscale: (target?: string) =>
         target
-          ? invoke("inf:devices:tailscale:logout", { deviceId: target })
-          : invoke("inf:devices:tailscale:logout"),
-      onTailscale: (listener) => subscribe("inf:devices:tailscale", listener),
-      onTailscaleDevices: (listener) => subscribe("inf:devices:tailscale:devices", listener),
-      localTailscale: () => invoke("inf:devices:local-tailscale:get"),
-      setLocalTailscale: (enabled) => invoke("inf:devices:local-tailscale:set", { enabled }),
-      logoutLocalTailscale: () => invoke("inf:devices:local-tailscale:logout"),
-      onLocalTailscale: (listener) => subscribe("inf:devices:local-tailscale", listener),
+          ? invoke("gm:devices:tailscale:logout", { deviceId: target })
+          : invoke("gm:devices:tailscale:logout"),
+      onTailscale: (listener) => subscribe("gm:devices:tailscale", listener),
+      onTailscaleDevices: (listener) => subscribe("gm:devices:tailscale:devices", listener),
+      localTailscale: () => invoke("gm:devices:local-tailscale:get"),
+      setLocalTailscale: (enabled) => invoke("gm:devices:local-tailscale:set", { enabled }),
+      logoutLocalTailscale: () => invoke("gm:devices:local-tailscale:logout"),
+      onLocalTailscale: (listener) => subscribe("gm:devices:local-tailscale", listener),
       setAddress: (address) =>
-        readableRequest("inf:devices:address:set", () =>
-          invoke("inf:devices:address:set", address),
-        ),
+        readableRequest("gm:devices:address:set", () => invoke("gm:devices:address:set", address)),
       removeAddedAddress: (address) =>
-        readableRequest("inf:devices:added-address:remove", () =>
-          invoke("inf:devices:added-address:remove", address),
+        readableRequest("gm:devices:added-address:remove", () =>
+          invoke("gm:devices:added-address:remove", address),
         ),
       reachAt: (address) =>
-        readableRequest("inf:devices:reach-at", () => invoke("inf:devices:reach-at", address)),
+        readableRequest("gm:devices:reach-at", () => invoke("gm:devices:reach-at", address)),
       runsOn: (repoId, deviceId) =>
-        readableRequest("inf:devices:runs-on", () =>
-          invoke("inf:devices:runs-on", repoId, deviceId),
-        ),
-      thisMac: () => invoke("inf:devices:this-mac"),
-      onThisMac: (listener) => subscribe("inf:devices:this-mac", listener),
-      join: (link) => invoke("inf:devices:join", link),
-      joinAt: (address, options) => invoke("inf:devices:join-at", address, options),
-      homeAt: (address, options) => invoke("inf:devices:home-at", address, options),
-      cancelHomeAt: (address) => invoke("inf:devices:home-at-cancel", address),
-      joinHeld: (choice) => invoke("inf:devices:join-held", choice),
+        readableRequest("gm:devices:runs-on", () => invoke("gm:devices:runs-on", repoId, deviceId)),
+      thisMac: () => invoke("gm:devices:this-mac"),
+      onThisMac: (listener) => subscribe("gm:devices:this-mac", listener),
+      join: (link) => invoke("gm:devices:join", link),
+      joinAt: (address, options) => invoke("gm:devices:join-at", address, options),
+      homeAt: (address, options) => invoke("gm:devices:home-at", address, options),
+      cancelHomeAt: (address) => invoke("gm:devices:home-at-cancel", address),
+      joinHeld: (choice) => invoke("gm:devices:join-held", choice),
       leave: (id) =>
-        id === undefined ? invoke("inf:devices:leave") : invoke("inf:devices:leave", id),
-      firstMates: () => invoke("inf:devices:first-mates"),
-      onFirstMates: (listener) => subscribe("inf:devices:first-mates", listener),
-      showFirstMate: (id) => invoke("inf:devices:show-first-mate", id),
-      takeOver: (firstMate) => invoke("inf:devices:take-over", firstMate),
-      setUpWork: () => invoke("inf:devices:set-up-work"),
-      setUpHere: (reads) => invoke("inf:devices:set-up-here", reads),
-      openSharing: () => invoke("inf:devices:open-sharing"),
-      followAdded: () => invoke("inf:devices:follow-added"),
-      controlFromHere: () => invoke("inf:devices:control-from-here"),
-      fixWork: (deviceId) => invoke("inf:devices:fix-work", deviceId),
-      updateApp: (deviceId) => invoke("inf:devices:update-app", deviceId),
-      signIns: () => invoke("inf:devices:sign-ins"),
-      onSignIns: (listener) => subscribe("inf:devices:sign-ins", listener),
-      onSignIn: (listener) => subscribe("inf:devices:sign-in", listener),
+        id === undefined ? invoke("gm:devices:leave") : invoke("gm:devices:leave", id),
+      gms: () => invoke("gm:devices:gms"),
+      onGms: (listener) => subscribe("gm:devices:gms", listener),
+      showGm: (id) => invoke("gm:devices:show-gm", id),
+      takeOver: (gm) => invoke("gm:devices:take-over", gm),
+      setUpWork: () => invoke("gm:devices:set-up-work"),
+      setUpHere: (reads) => invoke("gm:devices:set-up-here", reads),
+      openSharing: () => invoke("gm:devices:open-sharing"),
+      followAdded: () => invoke("gm:devices:follow-added"),
+      controlFromHere: () => invoke("gm:devices:control-from-here"),
+      fixWork: (deviceId) => invoke("gm:devices:fix-work", deviceId),
+      updateApp: (deviceId) => invoke("gm:devices:update-app", deviceId),
+      signIns: () => invoke("gm:devices:sign-ins"),
+      onSignIns: (listener) => subscribe("gm:devices:sign-ins", listener),
+      onSignIn: (listener) => subscribe("gm:devices:sign-in", listener),
     },
     cards: {
-      list: () => invoke("inf:cards:list"),
+      list: () => invoke("gm:cards:list"),
       act: (cardId, actionId, source, value, submission) =>
-        readableRequest("inf:cards:act", () =>
-          invoke("inf:cards:act", cardId, actionId, source, value, submission),
+        readableRequest("gm:cards:act", () =>
+          invoke("gm:cards:act", cardId, actionId, source, value, submission),
         ),
-      minimize: (cardId, minimized) => invoke("inf:cards:minimize", cardId, minimized),
-      show: (cardId) => invoke("inf:cards:show", cardId),
-      places: () => invoke("inf:cards:places"),
-      close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
+      minimize: (cardId, minimized) => invoke("gm:cards:minimize", cardId, minimized),
+      show: (cardId) => invoke("gm:cards:show", cardId),
+      places: () => invoke("gm:cards:places"),
+      close: (cardId, submission) => invoke("gm:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
         value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
-      onCards: (listener) => subscribe("inf:cards", listener),
-      seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
+          ? invoke("gm:cards:note-done", cardId, submission, value)
+          : invoke("gm:cards:note-done", cardId, submission),
+      onCards: (listener) => subscribe("gm:cards", listener),
+      seen: (cardId, offerId) => invoke("gm:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
-        invoke("inf:cards:seen-update", cardId, lifecycleId, updateId),
-      thread: (cardId) => invoke("inf:cards:thread", cardId),
-      drafts: () => invoke("inf:cards:drafts"),
-      reviewModels: (cardId, actionId) => invoke("inf:cards:review-models", cardId, actionId),
-      draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
-      past: (cardId) => invoke("inf:cards:past", cardId),
-      showPast: (cardId) => invoke("inf:cards:show-past", cardId),
-      openPage: (cardId) => invoke("inf:cards:open-page", cardId),
-      data: (name) => invoke("inf:cards:data", name),
-      library: (name, offset, length) => invoke("inf:cards:library", name, offset, length),
-      log: (fileName) => invoke("inf:cards:log", fileName),
-      picture: (name) => invoke("inf:cards:picture", name),
+        invoke("gm:cards:seen-update", cardId, lifecycleId, updateId),
+      thread: (cardId) => invoke("gm:cards:thread", cardId),
+      drafts: () => invoke("gm:cards:drafts"),
+      reviewModels: (cardId, actionId) => invoke("gm:cards:review-models", cardId, actionId),
+      draft: (cardId, change) => invoke("gm:cards:draft", cardId, change),
+      past: (cardId) => invoke("gm:cards:past", cardId),
+      showPast: (cardId) => invoke("gm:cards:show-past", cardId),
+      openPage: (cardId) => invoke("gm:cards:open-page", cardId),
+      data: (name) => invoke("gm:cards:data", name),
+      library: (name, offset, length) => invoke("gm:cards:library", name, offset, length),
+      log: (fileName) => invoke("gm:cards:log", fileName),
+      picture: (name) => invoke("gm:cards:picture", name),
       saveFile: (cardId, fileId) =>
-        readableRequest("inf:cards:save-file", () => invoke("inf:cards:save-file", cardId, fileId)),
-      savePicture: (name, source) => invoke("inf:cards:save-picture", name, source),
-      viewFile: (cardId, fileId) => invoke("inf:cards:view-file", cardId, fileId),
-      viewPiece: (viewId, offset) => invoke("inf:cards:view-piece", viewId, offset),
-      closeView: (viewId) => invoke("inf:cards:view-close", viewId),
-      savedFiles: (cardId, fileIds) => invoke("inf:cards:saved-files", cardId, fileIds),
-      openSavedFile: (cardId, fileId) => invoke("inf:cards:open-saved-file", cardId, fileId),
+        readableRequest("gm:cards:save-file", () => invoke("gm:cards:save-file", cardId, fileId)),
+      savePicture: (name, source) => invoke("gm:cards:save-picture", name, source),
+      viewFile: (cardId, fileId) => invoke("gm:cards:view-file", cardId, fileId),
+      viewPiece: (viewId, offset) => invoke("gm:cards:view-piece", viewId, offset),
+      closeView: (viewId) => invoke("gm:cards:view-close", viewId),
+      savedFiles: (cardId, fileIds) => invoke("gm:cards:saved-files", cardId, fileIds),
+      openSavedFile: (cardId, fileId) => invoke("gm:cards:open-saved-file", cardId, fileId),
       saveTaskFiles: (taskId, files, name) =>
-        readableRequest("inf:cards:save-task-files", () =>
-          invoke("inf:cards:save-task-files", taskId, files, name),
+        readableRequest("gm:cards:save-task-files", () =>
+          invoke("gm:cards:save-task-files", taskId, files, name),
         ),
-      savedTaskFiles: (taskId, files) => invoke("inf:cards:saved-task-files", taskId, files),
-      openTaskFolder: (taskId) => invoke("inf:cards:open-task-folder", taskId),
+      savedTaskFiles: (taskId, files) => invoke("gm:cards:saved-task-files", taskId, files),
+      openTaskFolder: (taskId) => invoke("gm:cards:open-task-folder", taskId),
       saveFiles: (cardId, fileIds, name) =>
-        readableRequest("inf:cards:save-files", () =>
-          invoke("inf:cards:save-files", cardId, fileIds, name),
+        readableRequest("gm:cards:save-files", () =>
+          invoke("gm:cards:save-files", cardId, fileIds, name),
         ),
       reply: (cardId, payload, submission) =>
-        readableRequest("inf:cards:reply", () =>
-          invoke("inf:cards:reply", cardId, payload, submission),
+        readableRequest("gm:cards:reply", () =>
+          invoke("gm:cards:reply", cardId, payload, submission),
         ),
-      onThread: (listener) => subscribe("inf:cards:thread", listener),
-      onDraft: (listener) => subscribe("inf:cards:draft", listener),
-      takeNotified: () => invoke("inf:cards:take-notified"),
-      onNotified: (listener) => subscribe("inf:cards:notified", () => listener()),
+      onThread: (listener) => subscribe("gm:cards:thread", listener),
+      onDraft: (listener) => subscribe("gm:cards:draft", listener),
+      takeNotified: () => invoke("gm:cards:take-notified"),
+      onNotified: (listener) => subscribe("gm:cards:notified", () => listener()),
     },
     events: {
       on: (listener) => {
         // Keep the single-event carrier for a core/connection that sends it;
         // this desktop's transport sends a pass's events together.
-        const single = subscribe("inf:event", listener);
-        const batch = subscribe("inf:events", (events) => {
+        const single = subscribe("gm:event", listener);
+        const batch = subscribe("gm:events", (events) => {
           for (const event of events) {
             try {
               listener(event);
@@ -614,727 +602,710 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       },
     },
     feed: {
-      recent: () => invoke("inf:feed:recent"),
+      recent: () => invoke("gm:feed:recent"),
     },
-    crew: {
-      counts: () => invoke("inf:crew:counts"),
+    studio: {
+      counts: () => invoke("gm:studio:counts"),
     },
     tasks: {
-      board: (read) => (read ? invoke("inf:tasks:board", read) : invoke("inf:tasks:board")),
-      detail: (taskId) => invoke("inf:tasks:detail", taskId),
-      opened: (taskId) => invoke("inf:tasks:opened", taskId),
-      crewmateResult: (taskId, ref) => invoke("inf:tasks:crewmate:result", taskId, ref),
-      crewmatePicture: (taskId, ref) => invoke("inf:tasks:crewmate:picture", taskId, ref),
-      onBoard: (listener) => subscribe("inf:tasks", listener),
-      onBoardJson: (listener) =>
-        subscribe("inf:tasks", (board) => listener(serializedBoard(board))),
-      onBoardDelta: (listener) => subscribe("inf:tasks:delta", listener),
+      board: (read) => (read ? invoke("gm:tasks:board", read) : invoke("gm:tasks:board")),
+      detail: (taskId) => invoke("gm:tasks:detail", taskId),
+      opened: (taskId) => invoke("gm:tasks:opened", taskId),
+      helperResult: (taskId, ref) => invoke("gm:tasks:helper:result", taskId, ref),
+      helperPicture: (taskId, ref) => invoke("gm:tasks:helper:picture", taskId, ref),
+      onBoard: (listener) => subscribe("gm:tasks", listener),
+      onBoardJson: (listener) => subscribe("gm:tasks", (board) => listener(serializedBoard(board))),
+      onBoardDelta: (listener) => subscribe("gm:tasks:delta", listener),
     },
     browser: {
-      watch: (taskId) => invoke("inf:browser:watch", taskId),
-      unwatch: (taskId) => invoke("inf:browser:unwatch", taskId),
-      onFrame: (listener) => subscribe("inf:browser:frame", listener),
-      stop: (taskId) => invoke("inf:browser:stop", taskId),
-      reopen: (taskId) => invoke("inf:browser:reopen", taskId),
-      places: (taskId) => invoke("inf:browser:places", taskId),
-      take: (taskId, handle) => invoke("inf:browser:take", taskId, handle),
-      ask: (taskId, handle, id, answer) => invoke("inf:browser:ask", taskId, handle, id, answer),
+      watch: (taskId) => invoke("gm:browser:watch", taskId),
+      unwatch: (taskId) => invoke("gm:browser:unwatch", taskId),
+      onFrame: (listener) => subscribe("gm:browser:frame", listener),
+      stop: (taskId) => invoke("gm:browser:stop", taskId),
+      reopen: (taskId) => invoke("gm:browser:reopen", taskId),
+      places: (taskId) => invoke("gm:browser:places", taskId),
+      take: (taskId, handle) => invoke("gm:browser:take", taskId, handle),
+      ask: (taskId, handle, id, answer) => invoke("gm:browser:ask", taskId, handle, id, answer),
       return: (taskId, handle, options) =>
         options
-          ? invoke("inf:browser:return", taskId, handle, options)
-          : invoke("inf:browser:return", taskId, handle),
-      signIns: () => invoke("inf:browser:sign-ins"),
+          ? invoke("gm:browser:return", taskId, handle, options)
+          : invoke("gm:browser:return", taskId, handle),
+      signIns: () => invoke("gm:browser:sign-ins"),
       allowAutomaticSignIn: (site, id, automatic, deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:automatic", site, id, automatic, deviceId)
-          : invoke("inf:browser:sign-ins:automatic", site, id, automatic),
+          ? invoke("gm:browser:sign-ins:automatic", site, id, automatic, deviceId)
+          : invoke("gm:browser:sign-ins:automatic", site, id, automatic),
       removeSignIn: (site, deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:remove", site, deviceId)
-          : invoke("inf:browser:sign-ins:remove", site),
+          ? invoke("gm:browser:sign-ins:remove", site, deviceId)
+          : invoke("gm:browser:sign-ins:remove", site),
       removeAllSignIns: (deviceId) =>
         deviceId
-          ? invoke("inf:browser:sign-ins:remove-all", deviceId)
-          : invoke("inf:browser:sign-ins:remove-all"),
-      privateSites: () => invoke("inf:browser:private-sites"),
-      addPrivateSite: (site) => invoke("inf:browser:private-sites:add", site),
-      removePrivateSite: (site) => invoke("inf:browser:private-sites:remove", site),
+          ? invoke("gm:browser:sign-ins:remove-all", deviceId)
+          : invoke("gm:browser:sign-ins:remove-all"),
+      privateSites: () => invoke("gm:browser:private-sites"),
+      addPrivateSite: (site) => invoke("gm:browser:private-sites:add", site),
+      removePrivateSite: (site) => invoke("gm:browser:private-sites:remove", site),
       input: (taskId, input) =>
-        readableRequest("inf:browser:input", () => invoke("inf:browser:input", taskId, input)),
-      size: (taskId, size) => invoke("inf:browser:size", taskId, size),
+        readableRequest("gm:browser:input", () => invoke("gm:browser:input", taskId, input)),
+      size: (taskId, size) => invoke("gm:browser:size", taskId, size),
     },
     projects: {
-      list: () => invoke("inf:projects:list"),
+      list: () => invoke("gm:projects:list"),
       rename: (projectId, name) =>
-        readableRequest("inf:projects:rename", () =>
-          invoke("inf:projects:rename", projectId, name),
-        ),
+        readableRequest("gm:projects:rename", () => invoke("gm:projects:rename", projectId, name)),
       tags: (change) =>
-        readableRequest("inf:projects:tags", () => invoke("inf:projects:tags", change)),
+        readableRequest("gm:projects:tags", () => invoke("gm:projects:tags", change)),
       tagChecks: (read) =>
-        read ? invoke("inf:projects:tag-checks", read) : invoke("inf:projects:tag-checks"),
-      tagCheck: (change) => invoke("inf:projects:tag-check", change),
-      suggestTags: (request) => invoke("inf:projects:suggest-tags", request),
+        read ? invoke("gm:projects:tag-checks", read) : invoke("gm:projects:tag-checks"),
+      tagCheck: (change) => invoke("gm:projects:tag-check", change),
+      suggestTags: (request) => invoke("gm:projects:suggest-tags", request),
     },
     quota: {
-      snapshot: () => invoke("inf:quota:snapshot"),
-      refresh: () => readableRequest("inf:quota:refresh", () => invoke("inf:quota:refresh")),
-      opened: () => invoke("inf:quota:opened"),
-      models: () => invoke("inf:quota:models"),
-      onSnapshot: (listener) => subscribe("inf:quota", listener),
+      snapshot: () => invoke("gm:quota:snapshot"),
+      refresh: () => readableRequest("gm:quota:refresh", () => invoke("gm:quota:refresh")),
+      opened: () => invoke("gm:quota:opened"),
+      models: () => invoke("gm:quota:models"),
+      onSnapshot: (listener) => subscribe("gm:quota", listener),
     },
     settings: {
-      getRouting: () => invoke("inf:settings:routing:get"),
+      getRouting: () => invoke("gm:settings:routing:get"),
       setRouting: (settings) =>
-        readableRequest("inf:settings:routing:set", () =>
-          invoke("inf:settings:routing:set", settings),
+        readableRequest("gm:settings:routing:set", () =>
+          invoke("gm:settings:routing:set", settings),
         ),
-      getFirstmateModel: () => invoke("inf:settings:firstmate-model:get"),
-      setFirstmateModel: (model) =>
-        readableRequest("inf:settings:firstmate-model:set", () =>
-          invoke("inf:settings:firstmate-model:set", model),
+      getGmModel: () => invoke("gm:settings:gm-model:get"),
+      setGmModel: (model) =>
+        readableRequest("gm:settings:gm-model:set", () =>
+          invoke("gm:settings:gm-model:set", model),
         ),
-      getFirstmateAccount: () => invoke("inf:settings:firstmate-account:get"),
-      setFirstmateAccount: (accountId) =>
-        readableRequest("inf:settings:firstmate-account:set", () =>
-          invoke("inf:settings:firstmate-account:set", accountId),
+      getGmAccount: () => invoke("gm:settings:gm-account:get"),
+      setGmAccount: (accountId) =>
+        readableRequest("gm:settings:gm-account:set", () =>
+          invoke("gm:settings:gm-account:set", accountId),
         ),
-      getLocalOrchestrator: () => invoke("inf:settings:local-orchestrator:get"),
-      setLocalOrchestrator: (setting) => invoke("inf:settings:local-orchestrator:set", setting),
-      onDictation: (listener) => subscribe("inf:settings:dictation", listener),
-      getDictation: () => invoke("inf:settings:dictation:get"),
+      getLocalOrchestrator: () => invoke("gm:settings:local-orchestrator:get"),
+      setLocalOrchestrator: (setting) => invoke("gm:settings:local-orchestrator:set", setting),
+      onDictation: (listener) => subscribe("gm:settings:dictation", listener),
+      getDictation: () => invoke("gm:settings:dictation:get"),
       setDictation: (setting) =>
-        readableRequest("inf:settings:dictation:set", () =>
-          invoke("inf:settings:dictation:set", setting),
+        readableRequest("gm:settings:dictation:set", () =>
+          invoke("gm:settings:dictation:set", setting),
         ),
-      getRunbooks: () => invoke("inf:settings:runbooks:get"),
+      getRunbooks: () => invoke("gm:settings:runbooks:get"),
       runbookFiles: (id) =>
         invoke(
-          "inf:runbooks:files",
+          "gm:runbooks:files",
           id === undefined ? { kind: "personal" } : { kind: "builtin", id },
         ),
       readRunbook: (id, file, offset) =>
         invoke(
-          "inf:runbooks:read",
+          "gm:runbooks:read",
           id === undefined ? { kind: "personal" } : { kind: "builtin", id },
           file,
           offset,
         ),
-      openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
-      viewRunbook: (id) => invoke("inf:app:open-runbook-folder", { kind: "builtin", id }),
+      openRunbooksFolder: () => invoke("gm:app:open-runbook-folder", { kind: "personal" }),
+      viewRunbook: (id) => invoke("gm:app:open-runbook-folder", { kind: "builtin", id }),
       setRunbook: (id, enabled) =>
-        readableRequest("inf:settings:runbooks:set", () =>
-          invoke("inf:settings:runbooks:set", id, enabled),
+        readableRequest("gm:settings:runbooks:set", () =>
+          invoke("gm:settings:runbooks:set", id, enabled),
         ),
       applyRunbook: (id, commit) =>
-        readableRequest("inf:settings:runbooks:apply", () =>
-          invoke("inf:settings:runbooks:apply", id, commit),
+        readableRequest("gm:settings:runbooks:apply", () =>
+          invoke("gm:settings:runbooks:apply", id, commit),
         ),
-      getProjectPanels: () => invoke("inf:settings:project-panels:get"),
+      getProjectPanels: () => invoke("gm:settings:project-panels:get"),
       setProjectPanel: (id, enabled) =>
-        readableRequest("inf:settings:project-panels:set", () =>
-          invoke("inf:settings:project-panels:set", id, enabled),
+        readableRequest("gm:settings:project-panels:set", () =>
+          invoke("gm:settings:project-panels:set", id, enabled),
         ),
       applyProjectPanel: (id, commit) =>
-        readableRequest("inf:settings:project-panels:apply", () =>
-          invoke("inf:settings:project-panels:apply", id, commit),
+        readableRequest("gm:settings:project-panels:apply", () =>
+          invoke("gm:settings:project-panels:apply", id, commit),
         ),
       addPlugin: (typed) =>
-        readableRequest("inf:settings:runbooks:add", () =>
-          invoke("inf:settings:runbooks:add", typed),
+        readableRequest("gm:settings:runbooks:add", () =>
+          invoke("gm:settings:runbooks:add", typed),
         ),
       removeRunbook: (id) =>
-        readableRequest("inf:settings:runbooks:remove", () =>
-          invoke("inf:settings:runbooks:remove", id),
+        readableRequest("gm:settings:runbooks:remove", () =>
+          invoke("gm:settings:runbooks:remove", id),
         ),
-      getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
+      getPersonalResources: () => invoke("gm:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
-        readableRequest("inf:settings:personal-resources:set", () =>
-          invoke("inf:settings:personal-resources:set", enabled),
+        readableRequest("gm:settings:personal-resources:set", () =>
+          invoke("gm:settings:personal-resources:set", enabled),
         ),
-      getCrewActions: () => invoke("inf:settings:crew-actions:get"),
-      setCrewActions: (pick) => invoke("inf:settings:crew-actions:set", pick),
-      getHooks: () => invoke("inf:settings:hooks:get"),
-      changeHooks: (change) => invoke("inf:settings:hooks:change", change),
-      readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
-      getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
-      setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
-      getPaidJobLimit: () => invoke("inf:settings:paid-job-limit:get"),
-      setPaidJobLimit: (limit) => invoke("inf:settings:paid-job-limit:set", limit),
-      getImageGeneration: () => invoke("inf:settings:image-generation:get"),
+      getStudioActions: () => invoke("gm:settings:studio-actions:get"),
+      setStudioActions: (pick) => invoke("gm:settings:studio-actions:set", pick),
+      getHooks: () => invoke("gm:settings:hooks:get"),
+      changeHooks: (change) => invoke("gm:settings:hooks:change", change),
+      readHookFile: (id, sha256) => invoke("gm:settings:hooks:file", id, sha256),
+      getSummaryPoint: () => invoke("gm:settings:summary-point:get"),
+      setSummaryPoint: (point) => invoke("gm:settings:summary-point:set", point),
+      getPaidJobLimit: () => invoke("gm:settings:paid-job-limit:get"),
+      setPaidJobLimit: (limit) => invoke("gm:settings:paid-job-limit:set", limit),
+      getImageGeneration: () => invoke("gm:settings:image-generation:get"),
       setImageGeneration: (row, allowed) =>
-        invoke("inf:settings:image-generation:set", row, allowed),
-      getWebSearch: () => invoke("inf:settings:web-search:get"),
-      setWebSearch: (row, allowed) => invoke("inf:settings:web-search:set", row, allowed),
-      addWebSearchService: (service, key) => invoke("inf:settings:web-search:add", service, key),
-      removeWebSearchService: (service) => invoke("inf:settings:web-search:remove", service),
-      getCostLimit: () => invoke("inf:settings:cost-limit:get"),
+        invoke("gm:settings:image-generation:set", row, allowed),
+      getWebSearch: () => invoke("gm:settings:web-search:get"),
+      setWebSearch: (row, allowed) => invoke("gm:settings:web-search:set", row, allowed),
+      addWebSearchService: (service, key) => invoke("gm:settings:web-search:add", service, key),
+      removeWebSearchService: (service) => invoke("gm:settings:web-search:remove", service),
+      getCostLimit: () => invoke("gm:settings:cost-limit:get"),
       setCostLimit: (limit) =>
-        readableRequest("inf:settings:cost-limit:set", () =>
-          invoke("inf:settings:cost-limit:set", limit),
+        readableRequest("gm:settings:cost-limit:set", () =>
+          invoke("gm:settings:cost-limit:set", limit),
         ),
-      getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
-      saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
-      removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
-      getNotifications: () => invoke("inf:settings:notifications:get"),
+      getUsageConnection: () => invoke("gm:settings:usage-connection:get"),
+      saveUsageConnection: (input) => invoke("gm:settings:usage-connection:save", input),
+      removeUsageConnection: () => invoke("gm:settings:usage-connection:remove"),
+      getNotifications: () => invoke("gm:settings:notifications:get"),
       setNotifications: (enabled) =>
-        readableRequest("inf:settings:notifications:set", () =>
-          invoke("inf:settings:notifications:set", enabled),
+        readableRequest("gm:settings:notifications:set", () =>
+          invoke("gm:settings:notifications:set", enabled),
         ),
-      getAppearance: () => invoke("inf:settings:appearance:get"),
+      getAppearance: () => invoke("gm:settings:appearance:get"),
       setAppearance: (appearance) =>
-        readableRequest("inf:settings:appearance:set", () =>
-          invoke("inf:settings:appearance:set", appearance),
+        readableRequest("gm:settings:appearance:set", () =>
+          invoke("gm:settings:appearance:set", appearance),
         ),
       removeOwn: (removal) =>
-        readableRequest("inf:settings:own-list:remove", () =>
-          invoke("inf:settings:own-list:remove", removal),
+        readableRequest("gm:settings:own-list:remove", () =>
+          invoke("gm:settings:own-list:remove", removal),
         ),
-      getLayout: () => invoke("inf:settings:layout:get"),
-      setLayout: (layout, move) => invoke("inf:settings:layout:set", layout, move),
+      getLayout: () => invoke("gm:settings:layout:get"),
+      setLayout: (layout, move) => invoke("gm:settings:layout:set", layout, move),
       setPanels: (enabled) =>
-        readableRequest("inf:settings:panels:set", () =>
-          invoke("inf:settings:panels:set", enabled),
-        ),
-      getPreferences: () => invoke("inf:shell:preferences"),
-      onPreferences: (listener) => subscribe("inf:shell:preferences", listener),
-      getSharing: () => invoke("inf:settings:sharing:get"),
+        readableRequest("gm:settings:panels:set", () => invoke("gm:settings:panels:set", enabled)),
+      getPreferences: () => invoke("gm:shell:preferences"),
+      onPreferences: (listener) => subscribe("gm:shell:preferences", listener),
+      getSharing: () => invoke("gm:settings:sharing:get"),
       setSharing: (channel, enabled) =>
-        readableRequest("inf:settings:sharing:set", () =>
-          invoke("inf:settings:sharing:set", channel, enabled),
+        readableRequest("gm:settings:sharing:set", () =>
+          invoke("gm:settings:sharing:set", channel, enabled),
         ),
       markSharingViewed: (channel) =>
-        readableRequest("inf:settings:sharing:viewed", () =>
-          invoke("inf:settings:sharing:viewed", channel),
+        readableRequest("gm:settings:sharing:viewed", () =>
+          invoke("gm:settings:sharing:viewed", channel),
         ),
-      sharingPreview: () => invoke("inf:settings:sharing:preview"),
+      sharingPreview: () => invoke("gm:settings:sharing:preview"),
       answerSharingAsk: (answer) =>
-        readableRequest("inf:settings:sharing:ask", () =>
-          invoke("inf:settings:sharing:ask", answer),
-        ),
-      onSharing: (listener) => subscribe("inf:sharing", listener),
+        readableRequest("gm:settings:sharing:ask", () => invoke("gm:settings:sharing:ask", answer)),
+      onSharing: (listener) => subscribe("gm:sharing", listener),
     },
     models: {
-      onChanged: (listener) => subscribe("inf:models:changed", listener),
-      available: () => invoke("inf:models:available"),
+      onChanged: (listener) => subscribe("gm:models:changed", listener),
+      available: () => invoke("gm:models:available"),
       check: (accountId, deviceId) =>
-        readableRequest("inf:models:check", () =>
+        readableRequest("gm:models:check", () =>
           deviceId
-            ? invoke("inf:models:check", accountId, deviceId)
-            : invoke("inf:models:check", accountId),
+            ? invoke("gm:models:check", accountId, deviceId)
+            : invoke("gm:models:check", accountId),
         ),
-      slots: () => readableRequest("inf:models:slots", () => invoke("inf:models:slots")),
+      slots: () => readableRequest("gm:models:slots", () => invoke("gm:models:slots")),
       setSlotMembership: (key, slot, on) =>
-        readableRequest("inf:models:slots:set", () =>
-          invoke("inf:models:slots:set", key, slot, on),
-        ),
+        readableRequest("gm:models:slots:set", () => invoke("gm:models:slots:set", key, slot, on)),
       setSpeed: (key, speed) =>
-        readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
+        readableRequest("gm:models:speed:set", () => invoke("gm:models:speed:set", key, speed)),
       setReasoning: (key, slot, level) =>
-        readableRequest("inf:models:reasoning:set", () =>
-          invoke("inf:models:reasoning:set", key, slot, level),
+        readableRequest("gm:models:reasoning:set", () =>
+          invoke("gm:models:reasoning:set", key, slot, level),
         ),
       setPersistentReasoning: (key, slot) =>
-        readableRequest("inf:models:reasoning:persistent:set", () =>
-          invoke("inf:models:reasoning:persistent:set", key, slot),
+        readableRequest("gm:models:reasoning:persistent:set", () =>
+          invoke("gm:models:reasoning:persistent:set", key, slot),
         ),
       resetSlots: (providerId) =>
-        readableRequest("inf:models:slots:reset", () =>
+        readableRequest("gm:models:slots:reset", () =>
           providerId === undefined
-            ? invoke("inf:models:slots:reset")
-            : invoke("inf:models:slots:reset", providerId),
+            ? invoke("gm:models:slots:reset")
+            : invoke("gm:models:slots:reset", providerId),
         ),
       // Decision models hang off the frozen `settings` namespace rather than
       // a new top-level key (S7b): the window.heygm key set is pinned.
-      decisions: () => invoke("inf:settings:decisions"),
+      decisions: () => invoke("gm:settings:decisions"),
       setDecisions: (decisions) =>
-        readableRequest("inf:settings:decisions:set", () =>
-          invoke("inf:settings:decisions:set", decisions),
+        readableRequest("gm:settings:decisions:set", () =>
+          invoke("gm:settings:decisions:set", decisions),
         ),
       setDecisionKey: (id, key) =>
-        readableRequest("inf:decisions:key:set", () => invoke("inf:decisions:key:set", id, key)),
+        readableRequest("gm:decisions:key:set", () => invoke("gm:decisions:key:set", id, key)),
       removeDecisionKey: (id) =>
-        readableRequest("inf:decisions:key:remove", () => invoke("inf:decisions:key:remove", id)),
+        readableRequest("gm:decisions:key:remove", () => invoke("gm:decisions:key:remove", id)),
       setDecisionUse: (request) =>
-        readableRequest("inf:decisions:use:set", () => invoke("inf:decisions:use:set", request)),
-      liveVoice: () => invoke("inf:settings:live-voice"),
-      setLiveVoice: (sent) => invoke("inf:settings:live-voice:set", sent),
-      setLiveVoiceStyle: (sent) => invoke("inf:settings:live-voice:style", sent),
-      setLiveVoiceKey: (key) => invoke("inf:live-voice:key:set", key),
-      removeLiveVoiceKey: () => invoke("inf:live-voice:key:remove"),
+        readableRequest("gm:decisions:use:set", () => invoke("gm:decisions:use:set", request)),
+      liveVoice: () => invoke("gm:settings:live-voice"),
+      setLiveVoice: (sent) => invoke("gm:settings:live-voice:set", sent),
+      setLiveVoiceStyle: (sent) => invoke("gm:settings:live-voice:style", sent),
+      setLiveVoiceKey: (key) => invoke("gm:live-voice:key:set", key),
+      removeLiveVoiceKey: () => invoke("gm:live-voice:key:remove"),
     },
     update: {
-      status: () => invoke("inf:update:status"),
-      check: () => invoke("inf:update:check"),
+      status: () => invoke("gm:update:status"),
+      check: () => invoke("gm:update:check"),
       setChannel: (channel) =>
-        readableRequest("inf:update:channel", () => invoke("inf:update:channel", channel)),
-      openReleasePage: () => invoke("inf:update:open-release"),
-      install: (options) => invoke("inf:update:install", options),
-      later: () => invoke("inf:update:later"),
-      passwordFreeOff: () => invoke("inf:update:password-free-off"),
-      onAsked: (listener) => subscribe("inf:update:asked", listener),
-      unsent: (holds) => invoke("inf:update:unsent", holds),
+        readableRequest("gm:update:channel", () => invoke("gm:update:channel", channel)),
+      openReleasePage: () => invoke("gm:update:open-release"),
+      install: (options) => invoke("gm:update:install", options),
+      later: () => invoke("gm:update:later"),
+      passwordFreeOff: () => invoke("gm:update:password-free-off"),
+      onAsked: (listener) => subscribe("gm:update:asked", listener),
+      unsent: (holds) => invoke("gm:update:unsent", holds),
       home: {
-        status: () => invoke("inf:home-update:status"),
+        status: () => invoke("gm:home-update:status"),
         // Bare when not Update now, as every major's home reads it (`READ_ONLY_ASKS`).
         install: (options) =>
-          options ? invoke("inf:home-update:install", options) : invoke("inf:home-update:install"),
-        later: () => invoke("inf:home-update:later"),
-        check: () => invoke("inf:home-update:check"),
+          options ? invoke("gm:home-update:install", options) : invoke("gm:home-update:install"),
+        later: () => invoke("gm:home-update:later"),
+        check: () => invoke("gm:home-update:check"),
         setChannel: (channel) =>
-          readableRequest("inf:home-update:channel", () =>
-            invoke("inf:home-update:channel", channel),
+          readableRequest("gm:home-update:channel", () =>
+            invoke("gm:home-update:channel", channel),
           ),
       },
     },
     releaseNotes: {
-      list: () => invoke("inf:release-notes:list"),
-      show: (version) => invoke("inf:release-notes:show", version),
-      onChange: (listener) => subscribe("inf:release-notes", listener),
+      list: () => invoke("gm:release-notes:list"),
+      show: (version) => invoke("gm:release-notes:show", version),
+      onChange: (listener) => subscribe("gm:release-notes", listener),
     },
     listings: {
-      get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
+      get: (fresh = false) => invoke("gm:settings:listings:get", fresh),
     },
     playtest: {
-      get: () => invoke("inf:playtest:get"),
-      look: (may) => invoke("inf:playtest:look", may),
-      judge: (on) => invoke("inf:playtest:judge", on),
-      place: (engine, folder) => invoke("inf:playtest:place", engine, folder),
-      answer: (ask, answer) => invoke("inf:playtest:answer", ask, answer),
-      forget: (game) => invoke("inf:playtest:forget", game),
-      onChanged: (listener) => subscribe("inf:playtest:changed", listener),
+      get: () => invoke("gm:playtest:get"),
+      look: (may) => invoke("gm:playtest:look", may),
+      judge: (on) => invoke("gm:playtest:judge", on),
+      place: (engine, folder) => invoke("gm:playtest:place", engine, folder),
+      answer: (ask, answer) => invoke("gm:playtest:answer", ask, answer),
+      forget: (game) => invoke("gm:playtest:forget", game),
+      onChanged: (listener) => subscribe("gm:playtest:changed", listener),
     },
     star: {
-      get: () => invoke("inf:star:get"),
+      get: () => invoke("gm:star:get"),
     },
     cardLinks: {
-      get: () => invoke("inf:card-links:get"),
-      card: (cardId) => invoke("inf:card-links:card", cardId),
-      preview: (cardId, choices, look) => invoke("inf:card-links:preview", cardId, choices, look),
-      create: (cardId, choices, look) => invoke("inf:card-links:create", cardId, choices, look),
-      update: (linkId, choices, look) => invoke("inf:card-links:update", linkId, choices, look),
-      end: (linkId) => invoke("inf:card-links:end", linkId),
-      showDecision: (linkId, on) => invoke("inf:card-links:show-decision", linkId, on),
-      onChange: (listener) => subscribe("inf:card-links", listener),
-      inputCounts: () => invoke("inf:card-link-input:counts"),
-      input: (cardId) => invoke("inf:card-link-input:card", cardId),
-      removeNote: (cardId, noteId) => invoke("inf:card-link-input:remove", cardId, noteId),
-      onInput: (listener) => subscribe("inf:card-link-input", listener),
+      get: () => invoke("gm:card-links:get"),
+      card: (cardId) => invoke("gm:card-links:card", cardId),
+      preview: (cardId, choices, look) => invoke("gm:card-links:preview", cardId, choices, look),
+      create: (cardId, choices, look) => invoke("gm:card-links:create", cardId, choices, look),
+      update: (linkId, choices, look) => invoke("gm:card-links:update", linkId, choices, look),
+      end: (linkId) => invoke("gm:card-links:end", linkId),
+      showDecision: (linkId, on) => invoke("gm:card-links:show-decision", linkId, on),
+      onChange: (listener) => subscribe("gm:card-links", listener),
+      inputCounts: () => invoke("gm:card-link-input:counts"),
+      input: (cardId) => invoke("gm:card-link-input:card", cardId),
+      removeNote: (cardId, noteId) => invoke("gm:card-link-input:remove", cardId, noteId),
+      onInput: (listener) => subscribe("gm:card-link-input", listener),
     },
     policy: {
-      get: () => invoke("inf:policy:get"),
-      onChange: (listener) => subscribe("inf:policy", listener),
-      onWorkerChange: (listener) => subscribe("inf:policy:worker", listener),
+      get: () => invoke("gm:policy:get"),
+      onChange: (listener) => subscribe("gm:policy", listener),
+      onWorkerChange: (listener) => subscribe("gm:policy:worker", listener),
     },
     localYes: {
-      get: () => invoke("inf:local-yes:get"),
-      answer: (ask, answer) => invoke("inf:local-yes:answer", ask, answer),
-      end: (device) => invoke("inf:local-yes:end", device),
-      onChange: (listener) => subscribe("inf:local-yes", listener),
+      get: () => invoke("gm:local-yes:get"),
+      answer: (ask, answer) => invoke("gm:local-yes:answer", ask, answer),
+      end: (device) => invoke("gm:local-yes:end", device),
+      onChange: (listener) => subscribe("gm:local-yes", listener),
       work: {
-        get: () => invoke("inf:local-yes:work-get"),
-        answer: (ask, answer) => invoke("inf:local-yes:work-answer", ask, answer),
-        end: (device) => invoke("inf:local-yes:work-end", device),
-        onChange: (listener) => subscribe("inf:local-yes:work", listener),
+        get: () => invoke("gm:local-yes:work-get"),
+        answer: (ask, answer) => invoke("gm:local-yes:work-answer", ask, answer),
+        end: (device) => invoke("gm:local-yes:work-end", device),
+        onChange: (listener) => subscribe("gm:local-yes:work", listener),
       },
     },
     claudePolicy: {
-      get: () => invoke("inf:claude-policy:get"),
+      get: () => invoke("gm:claude-policy:get"),
     },
     presence: {
-      get: () => invoke("inf:presence:get"),
-      homeLogin: () => invoke("inf:home-login:get"),
-      setHomeLogin: (enabled) => invoke("inf:home-login:set", enabled),
+      get: () => invoke("gm:presence:get"),
+      homeLogin: () => invoke("gm:home-login:get"),
+      setHomeLogin: (enabled) => invoke("gm:home-login:set", enabled),
       set: (settings) =>
-        readableRequest("inf:presence:set", () => invoke("inf:presence:set", settings)),
+        readableRequest("gm:presence:set", () => invoke("gm:presence:set", settings)),
     },
     retention: {
-      purge: () => readableRequest("inf:retention:purge", () => invoke("inf:retention:purge")),
-      scope: () => invoke("inf:retention:scope"),
+      purge: () => readableRequest("gm:retention:purge", () => invoke("gm:retention:purge")),
+      scope: () => invoke("gm:retention:scope"),
       deleteOutside: (label) =>
-        readableRequest("inf:retention:delete-outside", () =>
+        readableRequest("gm:retention:delete-outside", () =>
           label === undefined
-            ? invoke("inf:retention:delete-outside")
-            : invoke("inf:retention:delete-outside", label),
+            ? invoke("gm:retention:delete-outside")
+            : invoke("gm:retention:delete-outside", label),
         ),
-      keptFiles: () => invoke("inf:retention:kept-files:get"),
-      keptFilesComputers: () => invoke("inf:retention:kept-files:computers"),
+      keptFiles: () => invoke("gm:retention:kept-files:get"),
+      keptFilesComputers: () => invoke("gm:retention:kept-files:computers"),
       setKeptFiles: (length) =>
-        readableRequest("inf:retention:kept-files:set", () =>
-          invoke("inf:retention:kept-files:set", length),
+        readableRequest("gm:retention:kept-files:set", () =>
+          invoke("gm:retention:kept-files:set", length),
         ),
       removeKeptFiles: () =>
-        readableRequest("inf:retention:kept-files:remove", () =>
-          invoke("inf:retention:kept-files:remove"),
+        readableRequest("gm:retention:kept-files:remove", () =>
+          invoke("gm:retention:kept-files:remove"),
         ),
       openKeptFiles: () =>
-        readableRequest("inf:app:open-kept-files", () => invoke("inf:app:open-kept-files")),
+        readableRequest("gm:app:open-kept-files", () => invoke("gm:app:open-kept-files")),
     },
     knowledge: {
-      enabled: () => invoke("inf:knowledge:enabled"),
+      enabled: () => invoke("gm:knowledge:enabled"),
     },
     story: {
-      shelf: () => invoke("inf:story:shelf"),
-      book: (projectId) => invoke("inf:story:book", projectId),
-      saveOutline: (save) => invoke("inf:story:outline:save", save),
-      savePage: (save) => invoke("inf:story:page:save", save),
-      approve: (page) => invoke("inf:story:page:approve", page),
-      remove: (page) => invoke("inf:story:page:remove", page),
-      answerSuggestion: (answer) => invoke("inf:story:suggestion:answer", answer),
-      write: (ask, untitled) => invoke("inf:story:write", ask, untitled),
-      check: (pageId) => invoke("inf:story:check", pageId),
-      sort: (pageId) => invoke("inf:story:sort", pageId),
-      taste: (ask) => invoke("inf:story:taste", ask),
-      sayOnPurpose: (said) => invoke("inf:story:on-purpose", said),
-      writer: () => invoke("inf:story:writer:get"),
-      setWriter: (model) => invoke("inf:story:writer:set", model),
-      onChange: (listener) => subscribe("inf:story:changed", () => listener()),
+      shelf: () => invoke("gm:story:shelf"),
+      book: (projectId) => invoke("gm:story:book", projectId),
+      saveOutline: (save) => invoke("gm:story:outline:save", save),
+      savePage: (save) => invoke("gm:story:page:save", save),
+      approve: (page) => invoke("gm:story:page:approve", page),
+      remove: (page) => invoke("gm:story:page:remove", page),
+      answerSuggestion: (answer) => invoke("gm:story:suggestion:answer", answer),
+      write: (ask, untitled) => invoke("gm:story:write", ask, untitled),
+      check: (pageId) => invoke("gm:story:check", pageId),
+      sort: (pageId) => invoke("gm:story:sort", pageId),
+      taste: (ask) => invoke("gm:story:taste", ask),
+      sayOnPurpose: (said) => invoke("gm:story:on-purpose", said),
+      writer: () => invoke("gm:story:writer:get"),
+      setWriter: (model) => invoke("gm:story:writer:set", model),
+      onChange: (listener) => subscribe("gm:story:changed", () => listener()),
     },
     voice: {
-      status: () => invoke("inf:voice:status"),
-      ensureModel: () => invoke("inf:voice:ensure-model"),
-      micAccess: () => invoke("inf:voice:mic-access"),
-      openMicSettings: () => invoke("inf:voice:open-mic-settings"),
-      recognizer: () => invoke("inf:voice:recognizer"),
-      warmUp: () => invoke("inf:voice:warm-up"),
-      windowFailure: (failure) => invoke("inf:voice:window-failure", failure),
+      status: () => invoke("gm:voice:status"),
+      ensureModel: () => invoke("gm:voice:ensure-model"),
+      micAccess: () => invoke("gm:voice:mic-access"),
+      openMicSettings: () => invoke("gm:voice:open-mic-settings"),
+      recognizer: () => invoke("gm:voice:recognizer"),
+      warmUp: () => invoke("gm:voice:warm-up"),
+      windowFailure: (failure) => invoke("gm:voice:window-failure", failure),
       // The window's clips are never backed by shared memory, which IPC cannot carry.
-      transcribe: (audio) => invoke("inf:voice:transcribe", audio as Float32Array<ArrayBuffer>),
-      onProgress: (listener) => subscribe("inf:voice:progress", listener),
-      callShown: () => invoke("inf:call:shown"),
-      callStart: (input) => invoke("inf:call:start", input),
-      callAudio: (callId, pcm) => invoke("inf:call:audio", callId, pcm),
-      callCard: (callId, cardId) => invoke("inf:call:card", callId, cardId),
-      callMoved: (callId, moveId, moved) => invoke("inf:call:moved", callId, moveId, moved),
-      callEnd: (callId) => invoke("inf:call:end", callId),
-      onCall: (listener) => subscribe("inf:call:live", listener),
-      sharedCall: () => invoke("inf:call:shared"),
-      onSharedCall: (listener) => subscribe("inf:call:shared", listener),
-      shareCall: (call) => invoke("inf:call:share", call),
-      askCall: (ask) => invoke("inf:call:ask", ask),
-      onCallAsked: (listener) => subscribe("inf:call:asked", listener),
+      transcribe: (audio) => invoke("gm:voice:transcribe", audio as Float32Array<ArrayBuffer>),
+      onProgress: (listener) => subscribe("gm:voice:progress", listener),
+      callShown: () => invoke("gm:call:shown"),
+      callStart: (input) => invoke("gm:call:start", input),
+      callAudio: (callId, pcm) => invoke("gm:call:audio", callId, pcm),
+      callCard: (callId, cardId) => invoke("gm:call:card", callId, cardId),
+      callMoved: (callId, moveId, moved) => invoke("gm:call:moved", callId, moveId, moved),
+      callEnd: (callId) => invoke("gm:call:end", callId),
+      onCall: (listener) => subscribe("gm:call:live", listener),
+      sharedCall: () => invoke("gm:call:shared"),
+      onSharedCall: (listener) => subscribe("gm:call:shared", listener),
+      shareCall: (call) => invoke("gm:call:share", call),
+      askCall: (ask) => invoke("gm:call:ask", ask),
+      onCallAsked: (listener) => subscribe("gm:call:asked", listener),
     },
     auth: {
-      providers: () => invoke("inf:auth:providers"),
-      missingClients: (deviceId) =>
-        deviceId
-          ? invoke("inf:auth:missing-clients", deviceId)
-          : invoke("inf:auth:missing-clients"),
-      hasWsl: (deviceId) => invoke("inf:auth:has-wsl", { deviceId }),
-      clientSetups: (deviceId) => invoke("inf:auth:client-setups", { deviceId }),
+      providers: () => invoke("gm:auth:providers"),
+      missingClients: (on) =>
+        on ? invoke("gm:auth:missing-clients", on) : invoke("gm:auth:missing-clients"),
+      hasWsl: (deviceId) => invoke("gm:auth:has-wsl", { deviceId }),
+      clientSetups: (deviceId) => invoke("gm:auth:client-setups", { deviceId }),
       installClient: (client, deviceId) =>
         deviceId
-          ? invoke("inf:auth:install-client", client, deviceId)
-          : invoke("inf:auth:install-client", client),
+          ? invoke("gm:auth:install-client", client, deviceId)
+          : invoke("gm:auth:install-client", client),
       replyPrompt: (promptId, value, signInId) =>
         signInId
-          ? invoke("inf:auth:prompt-reply", promptId, value, signInId)
-          : invoke("inf:auth:prompt-reply", promptId, value),
+          ? invoke("gm:auth:prompt-reply", promptId, value, signInId)
+          : invoke("gm:auth:prompt-reply", promptId, value),
       cancel: (signInId) =>
-        signInId ? invoke("inf:auth:cancel", signInId) : invoke("inf:auth:cancel"),
-      onPrompt: (listener) => subscribe("inf:auth:prompt", listener),
-      onNotice: (listener) => subscribe("inf:auth:notice", listener),
+        signInId ? invoke("gm:auth:cancel", signInId) : invoke("gm:auth:cancel"),
+      onPrompt: (listener) => subscribe("gm:auth:prompt", listener),
+      onNotice: (listener) => subscribe("gm:auth:notice", listener),
     },
     accounts: {
       custom: {
         profiles: (deviceId) =>
           deviceId
-            ? invoke("inf:accounts:custom:profiles", deviceId)
-            : invoke("inf:accounts:custom:profiles"),
+            ? invoke("gm:accounts:custom:profiles", deviceId)
+            : invoke("gm:accounts:custom:profiles"),
         review: (baseUrl, mode, pem, deviceId) =>
-          readableRequest("inf:accounts:custom:review", () =>
+          readableRequest("gm:accounts:custom:review", () =>
             deviceId
-              ? invoke("inf:accounts:custom:review", baseUrl, mode, pem ?? null, deviceId)
+              ? invoke("gm:accounts:custom:review", baseUrl, mode, pem ?? null, deviceId)
               : pem !== undefined
-                ? invoke("inf:accounts:custom:review", baseUrl, mode, pem)
-                : invoke("inf:accounts:custom:review", baseUrl, mode),
+                ? invoke("gm:accounts:custom:review", baseUrl, mode, pem)
+                : invoke("gm:accounts:custom:review", baseUrl, mode),
           ),
         address: (baseUrl, deviceId) =>
-          readableRequest("inf:accounts:custom:address", () =>
+          readableRequest("gm:accounts:custom:address", () =>
             deviceId
-              ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
-              : invoke("inf:accounts:custom:address", baseUrl),
+              ? invoke("gm:accounts:custom:address", baseUrl, deviceId)
+              : invoke("gm:accounts:custom:address", baseUrl),
           ),
         connect: (input, deviceId) =>
-          readableRequest("inf:accounts:custom:connect", () =>
+          readableRequest("gm:accounts:custom:connect", () =>
             deviceId
-              ? invoke("inf:accounts:custom:connect", input, deviceId)
-              : invoke("inf:accounts:custom:connect", input),
+              ? invoke("gm:accounts:custom:connect", input, deviceId)
+              : invoke("gm:accounts:custom:connect", input),
           ),
         prepare: (input) =>
-          readableRequest("inf:accounts:custom:prepare", () =>
-            invoke("inf:accounts:custom:prepare", input),
+          readableRequest("gm:accounts:custom:prepare", () =>
+            invoke("gm:accounts:custom:prepare", input),
           ),
         check: (draftId, modelId, deviceId) =>
-          readableRequest("inf:accounts:custom:check", () =>
+          readableRequest("gm:accounts:custom:check", () =>
             deviceId
-              ? invoke("inf:accounts:custom:check", draftId, modelId, deviceId)
-              : invoke("inf:accounts:custom:check", draftId, modelId),
+              ? invoke("gm:accounts:custom:check", draftId, modelId, deviceId)
+              : invoke("gm:accounts:custom:check", draftId, modelId),
           ),
         discover: (draftId, deviceId) =>
-          readableRequest("inf:accounts:custom:discover", () =>
+          readableRequest("gm:accounts:custom:discover", () =>
             deviceId
-              ? invoke("inf:accounts:custom:discover", draftId, deviceId)
-              : invoke("inf:accounts:custom:discover", draftId),
+              ? invoke("gm:accounts:custom:discover", draftId, deviceId)
+              : invoke("gm:accounts:custom:discover", draftId),
           ),
         cancel: (draftId, deviceId) =>
           deviceId
-            ? invoke("inf:accounts:custom:cancel", draftId, deviceId)
-            : invoke("inf:accounts:custom:cancel", draftId),
+            ? invoke("gm:accounts:custom:cancel", draftId, deviceId)
+            : invoke("gm:accounts:custom:cancel", draftId),
         save: (draftId, paused, deviceId) =>
-          readableRequest("inf:accounts:custom:save", () =>
+          readableRequest("gm:accounts:custom:save", () =>
             deviceId
-              ? invoke("inf:accounts:custom:save", draftId, paused, deviceId)
-              : invoke("inf:accounts:custom:save", draftId, paused),
+              ? invoke("gm:accounts:custom:save", draftId, paused, deviceId)
+              : invoke("gm:accounts:custom:save", draftId, paused),
           ),
         recheck: (accountId, deviceId) =>
-          readableRequest("inf:accounts:custom:recheck", () =>
+          readableRequest("gm:accounts:custom:recheck", () =>
             deviceId
-              ? invoke("inf:accounts:custom:recheck", accountId, deviceId)
-              : invoke("inf:accounts:custom:recheck", accountId),
+              ? invoke("gm:accounts:custom:recheck", accountId, deviceId)
+              : invoke("gm:accounts:custom:recheck", accountId),
           ),
-        list: () => invoke("inf:accounts:custom:list"),
-        file: () => invoke("inf:accounts:custom:file"),
-        setFile: (path) => invoke("inf:accounts:custom:file:set", path),
+        list: () => invoke("gm:accounts:custom:list"),
+        file: () => invoke("gm:accounts:custom:file"),
+        setFile: (path) => invoke("gm:accounts:custom:file:set", path),
       },
-      list: () => readableRequest("inf:accounts:list", () => invoke("inf:accounts:list")),
+      list: () => readableRequest("gm:accounts:list", () => invoke("gm:accounts:list")),
       add: ((
         providerId: string,
         type: "oauth" | "api_key",
         options?: { enterpriseHost?: string; deviceId?: string },
       ) =>
-        readableRequest("inf:accounts:add", () =>
+        readableRequest("gm:accounts:add", () =>
           options
-            ? invoke("inf:accounts:add", providerId, type, options)
-            : invoke("inf:accounts:add", providerId, type),
-        )) as FirstmateApi["accounts"]["add"],
+            ? invoke("gm:accounts:add", providerId, type, options)
+            : invoke("gm:accounts:add", providerId, type),
+        )) as GmApi["accounts"]["add"],
       signIn: ((accountId: string, options?: { another?: true; deviceId?: string }) =>
-        readableRequest("inf:accounts:sign-in", () =>
+        readableRequest("gm:accounts:sign-in", () =>
           options
-            ? invoke("inf:accounts:sign-in", accountId, options)
-            : invoke("inf:accounts:sign-in", accountId),
-        )) as FirstmateApi["accounts"]["signIn"],
+            ? invoke("gm:accounts:sign-in", accountId, options)
+            : invoke("gm:accounts:sign-in", accountId),
+        )) as GmApi["accounts"]["signIn"],
       remove: (accountId, deviceId) =>
-        readableRequest("inf:accounts:remove", () =>
+        readableRequest("gm:accounts:remove", () =>
           deviceId
-            ? invoke("inf:accounts:remove", accountId, deviceId)
-            : invoke("inf:accounts:remove", accountId),
+            ? invoke("gm:accounts:remove", accountId, deviceId)
+            : invoke("gm:accounts:remove", accountId),
         ),
       rename: (accountId, label, deviceId) =>
-        readableRequest("inf:accounts:rename", () =>
+        readableRequest("gm:accounts:rename", () =>
           deviceId
-            ? invoke("inf:accounts:rename", accountId, label, deviceId)
-            : invoke("inf:accounts:rename", accountId, label),
+            ? invoke("gm:accounts:rename", accountId, label, deviceId)
+            : invoke("gm:accounts:rename", accountId, label),
         ),
       setEnabled: (accountId, enabled, deviceId) =>
-        readableRequest("inf:accounts:set-enabled", () =>
+        readableRequest("gm:accounts:set-enabled", () =>
           deviceId
-            ? invoke("inf:accounts:set-enabled", accountId, enabled, deviceId)
-            : invoke("inf:accounts:set-enabled", accountId, enabled),
+            ? invoke("gm:accounts:set-enabled", accountId, enabled, deviceId)
+            : invoke("gm:accounts:set-enabled", accountId, enabled),
         ),
       pin: (providerId, accountId, deviceId) =>
-        readableRequest("inf:accounts:pin", () =>
+        readableRequest("gm:accounts:pin", () =>
           deviceId
-            ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
-            : invoke("inf:accounts:pin", providerId, accountId),
+            ? invoke("gm:accounts:pin", providerId, accountId, deviceId)
+            : invoke("gm:accounts:pin", providerId, accountId),
         ),
       keepGoing: (accountId, on, deviceId) =>
-        readableRequest("inf:accounts:keep-going", () =>
+        readableRequest("gm:accounts:keep-going", () =>
           deviceId
-            ? invoke("inf:accounts:keep-going", accountId, on, deviceId)
-            : invoke("inf:accounts:keep-going", accountId, on),
+            ? invoke("gm:accounts:keep-going", accountId, on, deviceId)
+            : invoke("gm:accounts:keep-going", accountId, on),
         ),
       setAllowanceReader: (accountId, command, deviceId) =>
-        readableRequest("inf:accounts:allowance-reader", () =>
+        readableRequest("gm:accounts:allowance-reader", () =>
           deviceId
-            ? invoke("inf:accounts:allowance-reader", accountId, command, deviceId)
-            : invoke("inf:accounts:allowance-reader", accountId, command),
+            ? invoke("gm:accounts:allowance-reader", accountId, command, deviceId)
+            : invoke("gm:accounts:allowance-reader", accountId, command),
         ),
       setBudget: (accountId, budget) =>
-        readableRequest("inf:accounts:budget", () =>
-          invoke("inf:accounts:budget", accountId, budget),
+        readableRequest("gm:accounts:budget", () =>
+          invoke("gm:accounts:budget", accountId, budget),
         ),
       checkAllowanceReader: (command, deviceId) =>
-        readableRequest("inf:accounts:allowance-reader-check", () =>
+        readableRequest("gm:accounts:allowance-reader-check", () =>
           deviceId
-            ? invoke("inf:accounts:allowance-reader-check", command, deviceId)
-            : invoke("inf:accounts:allowance-reader-check", command),
+            ? invoke("gm:accounts:allowance-reader-check", command, deviceId)
+            : invoke("gm:accounts:allowance-reader-check", command),
         ),
       setUseOn: (accountId, projects, deviceId) =>
-        readableRequest("inf:accounts:use-on", () =>
+        readableRequest("gm:accounts:use-on", () =>
           deviceId
-            ? invoke("inf:accounts:use-on", accountId, projects, deviceId)
-            : invoke("inf:accounts:use-on", accountId, projects),
+            ? invoke("gm:accounts:use-on", accountId, projects, deviceId)
+            : invoke("gm:accounts:use-on", accountId, projects),
         ),
       setUseSavedResets: (accountId, on, options) =>
-        readableRequest("inf:accounts:use-saved-resets", () =>
+        readableRequest("gm:accounts:use-saved-resets", () =>
           options
-            ? invoke("inf:accounts:use-saved-resets", accountId, on, options)
-            : invoke("inf:accounts:use-saved-resets", accountId, on),
+            ? invoke("gm:accounts:use-saved-resets", accountId, on, options)
+            : invoke("gm:accounts:use-saved-resets", accountId, on),
         ),
       redeemSavedReset: (accountId, options) =>
-        readableRequest("inf:accounts:use-saved-reset", () =>
+        readableRequest("gm:accounts:use-saved-reset", () =>
           options
-            ? invoke("inf:accounts:use-saved-reset", accountId, options)
-            : invoke("inf:accounts:use-saved-reset", accountId),
+            ? invoke("gm:accounts:use-saved-reset", accountId, options)
+            : invoke("gm:accounts:use-saved-reset", accountId),
         ),
     },
     forges: {
       projects: (host) =>
         // A view of an older home lists through its older request (`src/main/view/projectsListed.ts`).
-        readableRequest("inf:forges:projects-listed", () =>
-          invoke("inf:forges:projects-listed", host),
+        readableRequest("gm:forges:projects-listed", () =>
+          invoke("gm:forges:projects-listed", host),
         ),
-      list: () => invoke("inf:forges:list"),
+      list: () => invoke("gm:forges:list"),
       signIn: ((host: string, deviceId?: string) =>
         deviceId
-          ? invoke("inf:forges:sign-in", host, deviceId)
-          : invoke("inf:forges:sign-in", host)) as FirstmateApi["forges"]["signIn"],
+          ? invoke("gm:forges:sign-in", host, deviceId)
+          : invoke("gm:forges:sign-in", host)) as GmApi["forges"]["signIn"],
       signInWithBrowser: ((
-        input: InvokeRequest<"inf:forges:sign-in-browser">[0],
+        input: InvokeRequest<"gm:forges:sign-in-browser">[0],
         deviceId?: string,
       ) =>
         deviceId
-          ? invoke("inf:forges:sign-in-browser", input, deviceId)
-          : invoke(
-              "inf:forges:sign-in-browser",
-              input,
-            )) as FirstmateApi["forges"]["signInWithBrowser"],
+          ? invoke("gm:forges:sign-in-browser", input, deviceId)
+          : invoke("gm:forges:sign-in-browser", input)) as GmApi["forges"]["signInWithBrowser"],
       signInWithKey: (input, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-in-key", input, deviceId)
-          : invoke("inf:forges:sign-in-key", input),
+          ? invoke("gm:forges:sign-in-key", input, deviceId)
+          : invoke("gm:forges:sign-in-key", input),
       signInWithCli: (address, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-in-cli", address, deviceId)
-          : invoke("inf:forges:sign-in-cli", address),
-      cancel: (deviceId) => invoke("inf:forges:cancel", ...optionalTail(deviceId)),
+          ? invoke("gm:forges:sign-in-cli", address, deviceId)
+          : invoke("gm:forges:sign-in-cli", address),
+      cancel: (deviceId) => invoke("gm:forges:cancel", ...optionalTail(deviceId)),
       setCommitIdentity: (host, identity, revision, deviceId) =>
         deviceId
-          ? invoke("inf:forges:commit-identity", host, identity, revision, deviceId)
-          : invoke("inf:forges:commit-identity", host, identity, revision),
+          ? invoke("gm:forges:commit-identity", host, identity, revision, deviceId)
+          : invoke("gm:forges:commit-identity", host, identity, revision),
       signOut: (host, deviceId) =>
         deviceId
-          ? invoke("inf:forges:sign-out", host, deviceId)
-          : invoke("inf:forges:sign-out", host),
-      changes: () => invoke("inf:forges:changes"),
-      onChange: (listener) => subscribe("inf:forges", listener),
+          ? invoke("gm:forges:sign-out", host, deviceId)
+          : invoke("gm:forges:sign-out", host),
+      changes: () => invoke("gm:forges:changes"),
+      onChange: (listener) => subscribe("gm:forges", listener),
     },
     secrets: {
-      shown: () => invoke("inf:secrets:shown"),
-      view: () => invoke("inf:secrets:view"),
-      entry: (input) => invoke("inf:secrets:entry", input),
-      action: (input) => invoke("inf:secrets:action", input),
-      rehearse: (input) => invoke("inf:secrets:rehearse", input),
-      keep: (input) => invoke("inf:secrets:keep", input),
-      bring: (input) => invoke("inf:secrets:bring", input),
-      exportHistory: () => invoke("inf:secrets:export"),
-      onChange: (listener) => subscribe("inf:secrets:changed", listener),
+      shown: () => invoke("gm:secrets:shown"),
+      view: () => invoke("gm:secrets:view"),
+      entry: (input) => invoke("gm:secrets:entry", input),
+      action: (input) => invoke("gm:secrets:action", input),
+      rehearse: (input) => invoke("gm:secrets:rehearse", input),
+      keep: (input) => invoke("gm:secrets:keep", input),
+      bring: (input) => invoke("gm:secrets:bring", input),
+      exportHistory: () => invoke("gm:secrets:export"),
+      onChange: (listener) => subscribe("gm:secrets:changed", listener),
     },
     integrations: {
-      list: () => invoke("inf:integrations:list"),
+      list: () => invoke("gm:integrations:list"),
       addMcp: (server, how) =>
-        readableRequest("inf:integrations:add", () =>
-          how
-            ? invoke("inf:integrations:add", server, how)
-            : invoke("inf:integrations:add", server),
+        readableRequest("gm:integrations:add", () =>
+          how ? invoke("gm:integrations:add", server, how) : invoke("gm:integrations:add", server),
         ),
       signInAgain: (id) =>
-        readableRequest("inf:integrations:sign-in-again", () =>
-          invoke("inf:integrations:sign-in-again", id),
+        readableRequest("gm:integrations:sign-in-again", () =>
+          invoke("gm:integrations:sign-in-again", id),
         ),
       openSignInPage: (only) =>
         only
-          ? invoke("inf:integrations:sign-in-page", only)
-          : invoke("inf:integrations:sign-in-page"),
+          ? invoke("gm:integrations:sign-in-page", only)
+          : invoke("gm:integrations:sign-in-page"),
       // A target rides only beside a notice's accept: Google, the one kind that takes it, always has one.
       signIn: (kind, consent, target) =>
-        readableRequest("inf:integrations:sign-in", () =>
+        readableRequest("gm:integrations:sign-in", () =>
           target && consent
-            ? invoke("inf:integrations:sign-in", kind, consent, target)
-            : invoke("inf:integrations:sign-in", kind, consent),
+            ? invoke("gm:integrations:sign-in", kind, consent, target)
+            : invoke("gm:integrations:sign-in", kind, consent),
         ),
       answerOtherAccount: (kind, add) =>
-        readableRequest("inf:integrations:other-account", () =>
-          invoke("inf:integrations:other-account", kind, { add }),
+        readableRequest("gm:integrations:other-account", () =>
+          invoke("gm:integrations:other-account", kind, { add }),
         ),
       cancelSignIn: (only) =>
         only
-          ? invoke("inf:integrations:sign-in-cancel", only)
-          : invoke("inf:integrations:sign-in-cancel"),
-      signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
-      linkInbox: () => invoke("inf:integrations:inbox-link"),
+          ? invoke("gm:integrations:sign-in-cancel", only)
+          : invoke("gm:integrations:sign-in-cancel"),
+      signInReturn: (id, address) => invoke("gm:integrations:sign-in-return", { id, address }),
+      linkInbox: () => invoke("gm:integrations:inbox-link"),
       configure: (id, patch) =>
-        readableRequest("inf:integrations:configure", () =>
-          invoke("inf:integrations:configure", id, patch),
+        readableRequest("gm:integrations:configure", () =>
+          invoke("gm:integrations:configure", id, patch),
         ),
       rule: (id, action, allowed, expected) =>
         expected === undefined
-          ? invoke("inf:integrations:rule", id, action, allowed)
-          : invoke("inf:integrations:rule", id, action, allowed, expected),
+          ? invoke("gm:integrations:rule", id, action, allowed)
+          : invoke("gm:integrations:rule", id, action, allowed, expected),
       groupRule: (id, effect, allowed, expected) =>
         expected === undefined
-          ? invoke("inf:integrations:group-rule", id, effect, allowed)
-          : invoke("inf:integrations:group-rule", id, effect, allowed, expected),
-      places: () => invoke("inf:integrations:places"),
-      forgetPlace: (id, action, scope) =>
-        invoke("inf:integrations:forget-place", id, action, scope),
-      remove: (id) => invoke("inf:integrations:remove", id),
-      check: (id) => invoke("inf:integrations:check", id),
-      secret: (id, slot, value) => invoke("inf:integrations:secret", id, slot, value),
+          ? invoke("gm:integrations:group-rule", id, effect, allowed)
+          : invoke("gm:integrations:group-rule", id, effect, allowed, expected),
+      places: () => invoke("gm:integrations:places"),
+      forgetPlace: (id, action, scope) => invoke("gm:integrations:forget-place", id, action, scope),
+      remove: (id) => invoke("gm:integrations:remove", id),
+      check: (id) => invoke("gm:integrations:check", id),
+      secret: (id, slot, value) => invoke("gm:integrations:secret", id, slot, value),
       discord: (request) =>
-        readableRequest("inf:integrations:discord", () =>
-          invoke("inf:integrations:discord", request),
+        readableRequest("gm:integrations:discord", () =>
+          invoke("gm:integrations:discord", request),
         ),
       keepClient: (kind, file, target) =>
         target
-          ? invoke("inf:integrations:client", kind, file, target)
-          : invoke("inf:integrations:client", kind, file),
-      onChange: (listener) => subscribe("inf:integrations", listener),
+          ? invoke("gm:integrations:client", kind, file, target)
+          : invoke("gm:integrations:client", kind, file),
+      onChange: (listener) => subscribe("gm:integrations", listener),
     },
     observe: {
-      enabled: () => invoke("inf:observe:enabled"),
-      sessions: () => invoke("inf:observe:sessions"),
-      detail: (sessionId) => invoke("inf:observe:detail", sessionId),
+      enabled: () => invoke("gm:observe:enabled"),
+      sessions: () => invoke("gm:observe:sessions"),
+      detail: (sessionId) => invoke("gm:observe:detail", sessionId),
     },
     plugins: {
-      mountFrame: (request) => invoke("inf:frames:mount", request),
-      unmountFrame: (mountId) => invoke("inf:frames:unmount", mountId),
-      mainAlive: () => invoke("inf:frames:alive"),
-      focusedFrame: () => invoke("inf:frames:focused"),
+      mountFrame: (request) => invoke("gm:frames:mount", request),
+      unmountFrame: (mountId) => invoke("gm:frames:unmount", mountId),
+      mainAlive: () => invoke("gm:frames:alive"),
+      focusedFrame: () => invoke("gm:frames:focused"),
       read: <N extends ReadName>(name: N, args: ReadArgs<N>, grant?: ReadGrant, held?: string) =>
         invokeRead(name, args, grant, held) as Promise<ReadResult<N>>,
-      fetch: (call) => invoke("inf:plugins:fetch", call),
+      fetch: (call) => invoke("gm:plugins:fetch", call),
       personal: {
-        list: () => invoke("inf:plugins:personal:list"),
-        onSnapshot: (listener) => subscribe("inf:plugins:personal", listener),
-        reportMounts: (mounts) => invoke("inf:plugins:personal:mounts", mounts),
-        retry: (extensionId, options) => invoke("inf:plugins:retry", extensionId, options),
-        update: (extensionId) => invoke("inf:plugins:update", extensionId),
-        allow: (extensionId) => invoke("inf:plugins:allow", extensionId),
-        askFirstmate: (extensionId) => invoke("inf:plugins:ask-firstmate", extensionId),
-        pressed: (extensionId) => invoke("inf:plugins:pressed", extensionId),
-        offPanels: () => invoke("inf:plugins:off-panels"),
+        list: () => invoke("gm:plugins:personal:list"),
+        onSnapshot: (listener) => subscribe("gm:plugins:personal", listener),
+        reportMounts: (mounts) => invoke("gm:plugins:personal:mounts", mounts),
+        retry: (extensionId, options) => invoke("gm:plugins:retry", extensionId, options),
+        update: (extensionId) => invoke("gm:plugins:update", extensionId),
+        allow: (extensionId) => invoke("gm:plugins:allow", extensionId),
+        askGm: (extensionId) => invoke("gm:plugins:ask-gm", extensionId),
+        pressed: (extensionId) => invoke("gm:plugins:pressed", extensionId),
+        offPanels: () => invoke("gm:plugins:off-panels"),
         remove: (extensionId, source) =>
           source
-            ? invoke("inf:plugins:remove", extensionId, source)
-            : invoke("inf:plugins:remove", extensionId),
+            ? invoke("gm:plugins:remove", extensionId, source)
+            : invoke("gm:plugins:remove", extensionId),
         askAgain: (extensionId, integration, action) =>
-          invoke("inf:plugins:ask-again", extensionId, integration, action),
+          invoke("gm:plugins:ask-again", extensionId, integration, action),
       },
       integrations: (extensionId, request, options) =>
-        invoke("inf:plugins:integrations", extensionId, request, options),
+        invoke("gm:plugins:integrations", extensionId, request, options),
       changeSetting: (extensionId, action, value) =>
-        invoke("inf:plugins:settings:change", extensionId, action, value),
+        invoke("gm:plugins:settings:change", extensionId, action, value),
       viewKeptFile: (extensionId, fileId) =>
-        invoke("inf:plugins:view-kept-file", extensionId, fileId),
+        invoke("gm:plugins:view-kept-file", extensionId, fileId),
       saveKeptFile: (extensionId, fileId) =>
-        invoke("inf:plugins:save-kept-file", extensionId, fileId),
+        invoke("gm:plugins:save-kept-file", extensionId, fileId),
       invoke: (extensionId, action, input, options) =>
-        invoke("inf:plugins:invoke", extensionId, action, input, options),
+        invoke("gm:plugins:invoke", extensionId, action, input, options),
       db: {
-        request: (request) => invoke("inf:plugins:db", request),
-        onChange: (listener) => subscribe("inf:plugins:db", listener),
+        request: (request) => invoke("gm:plugins:db", request),
+        onChange: (listener) => subscribe("gm:plugins:db", listener),
       },
     },
   };

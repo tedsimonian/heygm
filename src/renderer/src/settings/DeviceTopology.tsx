@@ -18,7 +18,7 @@ import {
 } from "react";
 import { CONSOLE_EYES, CONSOLE_GRID, CONSOLE_SHELL } from "../design/core/consoleMark";
 import { focusWithRing } from "../design/focus";
-import { useFirstMateName } from "../devices/useFirstMatePlace";
+import { useGmName } from "../devices/useGmPlace";
 import "./deviceTopology.css";
 import { linkWithoutTailscale, onTailnet, type Tailnets, tailnetGap } from "./deviceTailnet";
 
@@ -229,7 +229,7 @@ export function DeviceTopology({
   onSelect: (id: string | null) => void;
   tailnets: Tailnets;
 }) {
-  const firstMateName = useFirstMateName();
+  const gmName = useGmName();
   const stage = useRef<HTMLDivElement>(null);
   const mapButton = useRef<HTMLButtonElement>(null);
   const listButton = useRef<HTMLButtonElement>(null);
@@ -413,12 +413,12 @@ export function DeviceTopology({
       <button
         key={device?.id ?? ""}
         type="button"
-        className="fm-topology-node"
+        className="gm-topology-node"
         style={
           { "--node-x": `${point[0] * 100}%`, "--node-y": `${point[1] * 100}%` } as CSSProperties
         }
         data-device-select={device?.id ?? "this-mac"}
-        data-says-this-computer={(!device && firstMateName === null) || undefined}
+        data-says-this-computer={(!device && gmName === null) || undefined}
         data-line-tone={line?.tone}
         data-tailscale-gap={(device ? line?.tone === "warn" : homeGap) || undefined}
         title={label}
@@ -426,25 +426,25 @@ export function DeviceTopology({
         onClick={() => onSelect(device?.id ?? null)}
       >
         {device ? <DeviceGlyph phone={isPhoneSystem(device.system)} /> : <HomeGlyph />}
-        <span className="fm-topology-name" dir="auto">
+        <span className="gm-topology-name" dir="auto">
           {label}
         </span>
         {(state || waitingForWork || (progress && progress !== state)) && (
-          <span className="fm-topology-state" data-contact={contact}>
+          <span className="gm-topology-state" data-contact={contact}>
             {state}
-            {waitingForWork && <span className="fm-topology-progress">{waitingForWork}</span>}
+            {waitingForWork && <span className="gm-topology-progress">{waitingForWork}</span>}
             {progress && progress !== state && (
-              <span className="fm-topology-progress">{progress}</span>
+              <span className="gm-topology-progress">{progress}</span>
             )}
           </span>
         )}
         {!device && homeGap && (
-          <span className="fm-topology-mark" data-tone="warn">
+          <span className="gm-topology-mark" data-tone="warn">
             {m.settingsDevicesMapNoTailscale()}
           </span>
         )}
         {map && line && (
-          <span className="fm-topology-hidden">
+          <span className="gm-topology-hidden">
             {line.words.map((word) => word.text).join(", ")}
           </span>
         )}
@@ -452,9 +452,9 @@ export function DeviceTopology({
     );
   };
   return (
-    <div ref={root} className="fm-topology" data-device-topology="">
-      <div className="fm-topology-bar">
-        <span className="fm-topology-count">
+    <div ref={root} className="gm-topology" data-device-topology="">
+      <div className="gm-topology-bar">
+        <span className="gm-topology-count">
           {m.settingsDevicesMapCount({
             count: formatNumber(peers.filter((device) => deviceContact(device) === "live").length),
             total: formatNumber(peers.length),
@@ -477,7 +477,7 @@ export function DeviceTopology({
             })}
           </span>
         </span>
-        <fieldset className="fm-topology-switch" aria-label={m.settingsDevicesMapLayout()}>
+        <fieldset className="gm-topology-switch" aria-label={m.settingsDevicesMapLayout()}>
           <button
             ref={mapButton}
             type="button"
@@ -497,9 +497,9 @@ export function DeviceTopology({
           </button>
         </fieldset>
       </div>
-      <div ref={stage} className="fm-topology-stage" data-layout={map ? "map" : "list"}>
+      <div ref={stage} className="gm-topology-stage" data-layout={map ? "map" : "list"}>
         {map && width > 0 && (
-          <svg className="fm-topology-edges" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+          <svg className="gm-topology-edges" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
             {shown.map((peer, i) => (
               <Edge
                 key={peer.id}
@@ -523,7 +523,7 @@ export function DeviceTopology({
             return (
               <span
                 key={peer.id}
-                className="fm-topology-line"
+                className="gm-topology-line"
                 data-topology-line={peer.id}
                 data-tone={line.tone}
                 aria-hidden="true"
@@ -542,8 +542,8 @@ export function DeviceTopology({
           })}
       </div>
       {map && (
-        <div className="fm-topology-foot">
-          <div className="fm-topology-legend">
+        <div className="gm-topology-foot">
+          <div className="gm-topology-legend">
             {(["live", "trying", "away"] as const).map((contact) => (
               <span key={contact}>
                 <svg viewBox="0 0 22 8" aria-hidden="true">
@@ -565,7 +565,7 @@ export function DeviceTopology({
             </span>
           </div>
           {last > 0 && (
-            <div ref={bindPager} className="fm-topology-pager">
+            <div ref={bindPager} className="gm-topology-pager">
               <button
                 type="button"
                 aria-disabled={page === 0}
@@ -601,7 +601,7 @@ export function DeviceTopology({
 function DeviceGlyph({ phone }: { phone: boolean }) {
   return (
     <svg
-      className="fm-topology-glyph"
+      className="gm-topology-glyph"
       data-device-glyph={phone ? "handset" : "computer"}
       viewBox="0 0 32 24"
       aria-hidden="true"
@@ -628,7 +628,7 @@ function line(start: Point, end: Point) {
 function HomeGlyph() {
   return (
     <svg
-      className="fm-topology-home"
+      className="gm-topology-home"
       viewBox={`0 0 ${CONSOLE_GRID} ${CONSOLE_GRID}`}
       aria-hidden="true"
     >
@@ -686,7 +686,7 @@ function LinkStroke({
     );
   return (
     <path
-      className="fm-topology-edge"
+      className="gm-topology-edge"
       data-contact={contact}
       data-tone={tone}
       d={

@@ -52,8 +52,8 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "[data-record-card] > :nth-child(2)",
       "[data-card-files-names]",
       "[data-card-file-line] > span:first-child",
-      ".fm-sent-gone-name",
-      "[data-crew-model-name]",
+      ".gm-sent-gone-name",
+      "[data-studio-model-name]",
       "[data-question-bubble-words]",
       "[data-voice-input-field]",
       "textarea",
@@ -63,7 +63,7 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       '[data-settings-foot] [data-settings-open="version"]',
       // An AI's own name reads the same in every language.
       "[data-connect-provider] > b",
-      ".fm-connect-account > b",
+      ".gm-connect-account > b",
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
       "[data-key-cap]",
@@ -80,7 +80,7 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       continue;
     const style = doc.defaultView?.getComputedStyle(el);
     if (!style) throw new Error("No layout window");
-    // Accessible-only crew names are clipped to zero ink, even with a nonempty layout box.
+    // Accessible-only studio names are clipped to zero ink, even with a nonempty layout box.
     if (style.clipPath === "inset(50%)") continue;
     const key =
       Array.from(el.attributes).find((a) => a.name.startsWith("data-"))?.name ??

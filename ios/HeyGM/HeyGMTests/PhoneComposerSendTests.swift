@@ -4,7 +4,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-7097: one Command-Return sends the message box's words once. In phone run 46043315869 a second Command-Return
+/// One Command-Return sends the message box's words once. In phone run 46043315869 a second Command-Return
 /// reached the Send button's shortcut before SwiftUI drew the emptied box, and the phone sent an empty message right
 /// after the real one. Here the shipped message box, joined to the disposable real-core home, takes Command-Return
 /// twice before it draws again, each press run the way UIKit runs a key command, as `PhonePagerKeysTests` presses its
@@ -101,11 +101,11 @@ import XCTest
         let (command, action, target) = try XCTUnwrap(commandReturn())
         XCTAssertTrue(UIApplication.shared.sendAction(action, to: target, from: command, for: nil))
         XCTAssertTrue(UIApplication.shared.sendAction(action, to: target, from: command, for: nil))
-        // The message's turn ends with the first mate's reply on it, so the home is idle for the tests after this one.
-        try await until("the first mate's reply to the message") {
+        // The message's turn ends with the GM's reply on it, so the home is idle for the tests after this one.
+        try await until("the GM's reply to the message") {
             session.lastTurn?.askId != earlier && session.lastTurn?.you == words && session.lastTurn?.reply != nil
         }
-        try await until("the first mate idle") { !session.firstmateBusy }
+        try await until("the GM idle") { !session.gmBusy }
         XCTAssertEqual(Array(sends.words.values), [words], "Two presses before the box redraws send the words once, and no empty message")
         XCTAssertEqual(box()?.text, "", "The send emptied the box")
     }

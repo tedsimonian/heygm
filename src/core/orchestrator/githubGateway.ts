@@ -17,7 +17,7 @@ import type {
 } from "@shared/writeAsk";
 import { replaceableAsk, replacesRefusal } from "@shared/writeAsk";
 import { appTool } from "../axi/appToolWords";
-import { CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS } from "../claude/claudeToolResults";
+import { CLAUDE_GM_TOOL_RESULT_CHARACTERS } from "../claude/claudeToolResults";
 import {
   API_RESPONSE_MAX_BYTES,
   type ApiRoute,
@@ -83,7 +83,7 @@ import { KIND_REST, SentWrites, startsAnyRun, startsRun } from "./sentWrites";
 const FILE_CHANGED_BEFORE_SEND = "The file changed before it was sent.";
 
 /**
- * The crewmate's two API tools over the app's own sign-in (`github_read`,
+ * The helper's two API tools over the app's own sign-in (`github_read`,
  * `github_write`, `docs/forge.md`): JSON REST, plus a release file, to the host where the
  * task's project lives - GitHub, or GitLab with the key made there, and
  * the github.com sign-in for a task with no project or none the app has an
@@ -91,10 +91,10 @@ const FILE_CHANGED_BEFORE_SEND = "The file changed before it was sent.";
  * policy's shape checks (`ForgeApi.route`), and the host's answer decides.
  * A write to the task's own project from a task that ships a change goes
  * at once, and so does a start or rerun of a run there from a task that only
- * answers (INF-729 way D); every other write is kept on the task as an ask
- * (FI3-1571 piece 4), which the captain's click on its card sends, once
+ * answers (an earlier task way D); every other write is kept on the task as an ask,
+ * which the person's click on its card sends, once
  * (`sendAsk`), or, for a kept write the soft hold `kept-write` holds, a
- * yes of the captain's that still stands when the crewmate names it
+ * yes of the person's that still stands when the helper names it
  * (`passOnYes`). The host caps request, answer and calls, and never lets the
  * caller name a host, token or header. A rerun of a workflow run or job - a
  * pipeline or job retry on GitLab - records an existing reservation and
@@ -122,10 +122,10 @@ export function readerFenceLabel(kind: ForgeKind): string {
 const READER_FENCE_LONGEST = "bitbucket-data";
 /** Random bytes in each answer's fence value, as the integrations draw theirs. */
 const READER_FENCE_BYTES = 8;
-/** The way on from an answer too long for the first mate. */
+/** The way on from an answer too long for the GM. */
 function seatNarrow(api: ForgeApi, fields?: readonly string[]): string {
   const pageParam = api.pageParam ?? "per_page";
-  // i18n-exempt: served to the first mate as a tool answer
+  // i18n-exempt: served to the GM as a tool answer
   return ` ${
     fields
       ? `Name fewer fields, or ask for fewer items with ${pageParam}.`
@@ -133,22 +133,22 @@ function seatNarrow(api: ForgeApi, fields?: readonly string[]): string {
   } A single value this long needs a helper.`;
 }
 const READER_READ_REFUSAL =
-  // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+  // i18n-exempt: served to the helper as a tool answer or write-answered outcome
   "Refused: an unsafe data reader reads only its own project, through its own sign-in: a /repos/{owner}/{repo}/... path of the task's project. Nothing was read.";
 const READER_WRITE_REFUSAL =
-  // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+  // i18n-exempt: served to the helper as a tool answer or write-answered outcome
   "Refused: an unsafe data reader writes only to its own project, through its own sign-in, as a JSON request. Nothing was kept or sent.";
 const READER_NO_PROJECT_REFUSAL =
-  // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+  // i18n-exempt: served to the helper as a tool answer or write-answered outcome
   "Refused: this unsafe data reader has no project, so it reads and writes nothing where projects live. Nothing was read, kept or sent.";
 const BUILD_ROW_GITHUB_ONLY =
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   "A Build row names an issue of an unsafe data reader's own project on GitHub, read through its own sign-in.";
 const REPLACES_KEPT_REFUSAL =
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   "Refused: replaces rewords an unsafe data reader's write waiting on its approval card, a JSON request with no allowance or file, so nothing was kept or sent.";
 const READER_VALIDATION_REFUSAL =
-  // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+  // i18n-exempt: served to the helper as a tool answer or write-answered outcome
   "Refused: an unsafe data reader's writes carry no validation effect. Nothing was kept or sent.";
 
 /**
@@ -164,11 +164,11 @@ const READER_ANSWER_MAX =
     at: 0,
   }).length;
 const READER_NARROW =
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   " Nothing was served. Ask for less: a smaller per_page, one item by its number, or a narrower path.";
 
-/** Whose share the first mate's own calls come from: it has no task. */
-const SEAT_CALLS = "seat:firstmate";
+/** Whose share the GM's own calls come from: it has no task. */
+const SEAT_CALLS = "seat:gm";
 
 /**
  * An Automation rule's look (`readForLook`): the host's own read on its
@@ -184,7 +184,7 @@ const LOOK_CALLS = "look:automation";
  */
 const PANEL_CALLS = "panel:";
 
-/** What the captain's click on a kept write did (`GithubGatewayService.sendAsk`). */
+/** What the person's click on a kept write did (`GithubGatewayService.sendAsk`). */
 export type WriteAskSent = {
   /** The host answered with a status under 300. */
   ok: boolean;
@@ -196,10 +196,10 @@ export type WriteAskSent = {
   outcome: WriteAskOutcome;
   /** The host's answer as github_write renders it, when it answered. */
   answer?: string;
-  /** The captain's Allow for the rest of this task the click kept (INF-2993). */
+  /** The person's Allow for the rest of this task the click kept. */
   allowance?: IntegrationAllowance;
   /**
-   * A reader's offer row: the offer it proposed and the choice the captain
+   * A reader's offer row: the offer it proposed and the choice the person
    * picked, or none when Not now declined the card (docs/agents-reach.md,
    * "A reader's offer rows").
    */
@@ -224,7 +224,7 @@ export class GithubGatewayService {
       accountForge?: (host?: string) => Forge;
       /** The host's permanent number for the account a sign-in key holds, where it named one. */
       accountOfSignIn?: (key: string) => string | undefined;
-      /** The crewmate's check reading (`check_change` with no declaration). */
+      /** The helper's check reading (`check_change` with no declaration). */
       readChecks: (taskId: string) => Promise<string>;
       now: () => number;
       /** Arm the independent run watch from an accepted own-project start or rerun. */
@@ -235,7 +235,7 @@ export class GithubGatewayService {
         write: ValidationForgeWrite,
       ) => Promise<void>;
       sleep?: (ms: number) => Promise<void>;
-      /** The standing directions, whose heard captain-origin rows a kept write may name as its yes. */
+      /** The standing directions, whose heard person-origin rows a kept write may name as its yes. */
       directions?: Pick<StandingDirections, "standing">;
     },
   ) {
@@ -248,7 +248,7 @@ export class GithubGatewayService {
 
   /**
    * Who puts an unsafe data reader's kept write on its task's approval card
-   * (`IntegrationAsks.askForge`): the crew, which is built after this gateway.
+   * (`IntegrationAsks.askForge`): the studio, which is built after this gateway.
    */
   presentReaderAsksWith(
     present: (taskId: string, ask: ForgeWriteAsk) => void,
@@ -303,7 +303,7 @@ export class GithubGatewayService {
   }
 
   /**
-   * Where a reader's call goes: its own project, never the captain's own
+   * Where a reader's call goes: its own project, never the person's own
    * sign-in, so a reader with no project is refused before any is chosen.
    */
   private readerTarget(taskId: string, through?: "account" | { host: string }): Target {
@@ -366,8 +366,8 @@ export class GithubGatewayService {
     );
   }
 
-  /** Transient failures reach the crewmate's bounded retry; refusals remain answers. */
-  readForCrew(taskId: string, input: GithubReadInput): Promise<string> {
+  /** Transient failures reach the helper's bounded retry; refusals remain answers. */
+  readForStudio(taskId: string, input: GithubReadInput): Promise<string> {
     if (this.isReader(taskId)) return this.readerRead(taskId, input, undefined, "transient");
     return this.answer(
       taskId,
@@ -378,10 +378,10 @@ export class GithubGatewayService {
   }
 
   /**
-   * The first mate's read through the github.com sign-in (the GitHub
+   * The GM's read through the github.com sign-in (the GitHub
    * integration, docs/integrations.md): it has no task, so its calls come
    * from the seat's own share, under the same shape checks and caps.
-   * An answer past what the first mate takes whole is refused, naming fields
+   * An answer past what the GM takes whole is refused, naming fields
    * as the way: served, it would arrive as a page that ends partway through
    * its JSON (`pageToolAnswers`).
    */
@@ -390,12 +390,12 @@ export class GithubGatewayService {
       () => this.accountTarget(host),
       async ({ api }) => {
         const answer = await this.readOn(SEAT_CALLS, api, input, { kept: clicked });
-        if (!fitsWhole(answer, CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS))
+        if (!fitsWhole(answer, CLAUDE_GM_TOOL_RESULT_CHARACTERS))
           throw new ForgeError(
             "refused",
             // Counted in bytes: `fitsWhole` checks characters and bytes, and an answer never has fewer bytes.
-            // i18n-exempt: served to the first mate as a tool answer
-            `The answer is ${servedNumber(Buffer.byteLength(answer))} bytes, over the ${servedNumber(CLAUDE_FIRSTMATE_TOOL_RESULT_CHARACTERS)} you take whole, so none of it is here.${seatNarrow(api, input.fields)}`,
+            // i18n-exempt: served to the GM as a tool answer
+            `The answer is ${servedNumber(Buffer.byteLength(answer))} bytes, over the ${servedNumber(CLAUDE_GM_TOOL_RESULT_CHARACTERS)} you take whole, so none of it is here.${seatNarrow(api, input.fields)}`,
           );
         return answer;
       },
@@ -419,9 +419,9 @@ export class GithubGatewayService {
   }
 
   /**
-   * The first mate's change through the same sign-ins (INF-1108): the
+   * The GM's change through the same sign-ins: the
    * integration let it run - its action Always allowed, a place Always
-   * allow here kept, or the captain's click on its held call - so nothing
+   * allow here kept, or the person's click on its held call - so nothing
    * here asks again. It has no
    * task, so its calls come from the seat's own share; merges and
    * default-branch moves keep the merge card, and an outcome lost after the
@@ -523,7 +523,7 @@ export class GithubGatewayService {
     let skip = 0;
     const pageParam = api.pageParam ?? "per_page";
     const bound = most ?? API_RESPONSE_MAX_BYTES;
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     const limit =
       most === undefined
         ? `${API_RESPONSE_MAX_BYTES / 1024} KiB read limit`
@@ -532,7 +532,7 @@ export class GithubGatewayService {
       most !== undefined ? READER_NARROW : caller === SEAT_CALLS ? seatNarrow(api, fields) : "";
     for (;;) {
       const asked = new URLSearchParams(route.path.split("?")[1]).get(pageParam);
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       const paged =
         served === undefined
           ? []
@@ -579,7 +579,7 @@ export class GithubGatewayService {
       }
       if (typeof outcome === "string") return outcome;
       const held = outcome;
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       const over = most === undefined ? held.message : `The answer exceeds the ${limit}.`;
       if (route.method !== "GET") throw new ForgeError("refused", `${over}${narrow}`);
       const smaller = smallerPage(path, held, api, bound, skip);
@@ -610,7 +610,7 @@ export class GithubGatewayService {
       async (target) => {
         const { api, forge } = target;
         // An unsafe data reader writes only to its own project, through its own
-        // sign-in, a JSON request alone: every one waits for the captain.
+        // sign-in, a JSON request alone: every one waits for the person.
         if (
           reader &&
           (through || target.integration || target.via !== "project" || input.file !== undefined)
@@ -648,7 +648,7 @@ export class GithubGatewayService {
           );
         if (reader && !route.own) throw new ForgeError("refused", READER_WRITE_REFUSAL);
         await this.guardWrite(taskId, target, route, parsed);
-        // The integration let this write run, on a yes or the captain's click, so nothing here asks again.
+        // The integration let this write run, on a yes or the person's click, so nothing here asks again.
         const covered =
           integrationAllowed && target.integration && !reader
             ? undefined
@@ -786,7 +786,7 @@ export class GithubGatewayService {
   }
 
   /**
-   * The captain's click on a `request_write` card (FI3-1571 piece 4): take
+   * The person's click on a `request_write` card: take
    * the kept write once - marked taken before anything is sent - and send
    * exactly what was kept, through the sign-in it was asked through. A call
    * that may have reached the host without an answer is unknown, and like
@@ -798,7 +798,7 @@ export class GithubGatewayService {
   }
 
   /**
-   * Send a kept write the captain's click already took (`sendAsk`), or one
+   * Send a kept write the person's click already took (`sendAsk`), or one
    * row of an approval card that lists an unsafe data reader's writes, whose
    * click took every row before the first was sent. Not now refuses it;
    * only Only this time sends it.
@@ -820,7 +820,7 @@ export class GithubGatewayService {
       // An integration's ask runs through its binding (`IntegrationsService.sendAsk`),
       // a reader's web page through its page reader (`ReaderWebService.sendTaken`),
       // and an offer row is answered by the host (`BuildRows.answer`).
-      // i18n-exempt: the why the crewmate's model hears in its write-answered wake
+      // i18n-exempt: the why the helper's model hears in its write-answered wake
       const why =
         taken.ask.kind === "web"
           ? "a web page is not a write where a project lives, so it was not sent"
@@ -846,12 +846,12 @@ export class GithubGatewayService {
       };
     };
     if (choice === "deny")
-      // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+      // i18n-exempt: served to the helper as a tool answer or write-answered outcome
       return done({ kind: "refused", why: "The user chose Not now. Nothing was sent." });
     if (choice !== "once")
       return done({
         kind: "refused",
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        // i18n-exempt: served to the helper as a tool answer or write-answered outcome
         why: "a write where a project lives is sent only once, on Only this time, so it was not sent",
       });
     let target: Target;
@@ -931,7 +931,7 @@ export class GithubGatewayService {
     }
     const answer = `${render(response, target.api)}${await this.sentWrites.afterWrite(taskId, target, route, response)}`;
     // A reader's sent write answers with words strangers wrote, such as an
-    // issue's body, and reaches it under the captain's click.
+    // issue's body, and reaches it under the person's click.
     return done(
       { kind: "answered", status: response.status, requestId: response.requestId },
       this.isReader(taskId) ? this.readerFenced(answer, target.forge.kind) : answer,
@@ -940,7 +940,7 @@ export class GithubGatewayService {
 
   /**
    * The answer a task's integrations call gets in place of an approval card
-   * (docs/integrations.md, "The rules"): the call the crewmate's own
+   * (docs/integrations.md, "The rules"): the call the helper's own
    * `github_read` or `github_write` makes at once with no card. That tool's
    * own check decides, so a call it would keep or refuse asks as its rule
    * says; nothing is sent here. The tool sends through the task's own
@@ -985,7 +985,7 @@ export class GithubGatewayService {
       return ownCallWords(route, body !== undefined);
     } catch (error) {
       if (error instanceof PlaceholderPathError) return placeholderPathWords(error.message);
-      // The crewmate's own tool would refuse it, so there is no call to name and it asks as before.
+      // The helper's own tool would refuse it, so there is no call to name and it asks as before.
       return undefined;
     }
   }
@@ -1031,7 +1031,7 @@ export class GithubGatewayService {
         "refused",
         `Use ${appTool("prepare_change")} and ${appTool("open_change")} to publish this task's saved story with its ${CHANGE_REQUEST_HOSTS[rawApiKind(forge.kind) ?? "github"].changeWord}. Native media hosts confirm every selected attachment first.`,
       );
-    // Every change keeps its own story (INF-2490), so each one's description is guarded.
+    // Every change keeps its own story, so each one's description is guarded.
     const delivery = record?.delivery;
     const changes = record ? this.options.tasks.changesFor(taskId) : [];
     const guarded = storyLedgers(delivery).map(
@@ -1043,10 +1043,10 @@ export class GithubGatewayService {
           : changes.find((change) => change.head.branch === (ledger.branch ?? record?.branch))
               ?.handle?.number),
     );
-    // Compare by value: GitHub reads pulls/036 as pull request 36 (INF-285 G1).
+    // Compare by value: GitHub reads pulls/036 as pull request 36 (an earlier task G1).
     const description = KIND_REST[kind].description;
     const named = description.path.exec(rest);
-    // GitLab also reads a field from the query string (INF-290 F1), so either place names it.
+    // GitLab also reads a field from the query string (an earlier task F1), so either place names it.
     const query = new URLSearchParams(route.path.split("?")[1] ?? "");
     if (
       route.method === description.method &&
@@ -1066,7 +1066,7 @@ export class GithubGatewayService {
    * What the one check (`cover`, src/core/yeses/outsideYeses.ts) answers
    * for a write from this task: the sign-in that carries it, whether it
    * stays on the task's own project or starts a run there, the task's own
-   * facts, and the yes the crewmate named.
+   * facts, and the yes the helper named.
    */
   private cover(
     taskId: string,
@@ -1125,7 +1125,7 @@ export class GithubGatewayService {
 
   /**
    * A reword (`GithubWriteInput.replaces`) is an unsafe data reader's JSON
-   * write kept for the captain's click; which waiting write it may replace
+   * write kept for the person's click; which waiting write it may replace
    * `keepAsk` checks once the call is built (`replaceableAsk`).
    */
   private guardReplaces(taskId: string, input: GithubWriteInput): void {
@@ -1135,8 +1135,8 @@ export class GithubGatewayService {
 
   /**
    * Act on the one check's answer for a write it did not let go at once:
-   * keep it for the captain's click, or send it once on the yes the
-   * crewmate named. The ask is kept first and taken before anything is
+   * keep it for the person's click, or send it once on the yes the
+   * helper named. The ask is kept first and taken before anything is
    * sent, so like a clicked ask it is never sent again; a named yes that no
    * longer stands keeps and sends nothing, and on a keep that is not soft
    * it passes nothing and the write is kept as without it.
@@ -1162,7 +1162,7 @@ export class GithubGatewayService {
           ? gateYesWords(covered.allowance)
           : notStandingWords(covered.allowance);
     if ("goes" in covered) return this.passOnYes(taskId, target, route, covered.yes, call);
-    // A named yes the crew's mode kept passed nothing because of the mode, which the
+    // A named yes the studio's mode kept passed nothing because of the mode, which the
     // line says in place of where a yes in words may pass.
     const mode = modeKeepOf(covered);
     const passed =
@@ -1209,7 +1209,7 @@ export class GithubGatewayService {
 
   /**
    * A /feedback report's issue or comment (docs/feedback.md): always kept for
-   * the captain's click, through the github.com sign-in, whatever the task's
+   * the person's click, through the github.com sign-in, whatever the task's
    * own project is, so not even a task on HeyGM's own project sends one
    * at once. The click sends it through `sendAsk` like any kept write.
    */
@@ -1261,7 +1261,7 @@ export class GithubGatewayService {
     };
   }
 
-  /** Keep a write for the captain's click and tell the crewmate how to ask. */
+  /** Keep a write for the person's click and tell the helper how to ask. */
   private keepAsk(
     taskId: string,
     target: Target,
@@ -1288,16 +1288,16 @@ export class GithubGatewayService {
     const replaced =
       call.replaces === undefined
         ? ""
-        : // i18n-exempt: served to the crewmate as a tool answer
+        : // i18n-exempt: served to the helper as a tool answer
           ` These words replace its earlier ones in its row, which are never sent.`;
     if (this.isReader(taskId) && this.presentReaderAsk) {
       this.presentReaderAsk(taskId, kept);
       return [
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        // i18n-exempt: served to the helper as a tool answer or write-answered outcome
         `Not sent: ${why}. Kept as ask ${kept.id}: ${ask.method} ${ask.path} on ${ask.place}.${replaced}`,
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        // i18n-exempt: served to the helper as a tool answer or write-answered outcome
         "The app put it on its own approval card for the user, joined with this task's other waiting writes. Do not emit a card for it.",
-        // i18n-exempt: served to the crewmate as a tool answer or write-answered outcome
+        // i18n-exempt: served to the helper as a tool answer or write-answered outcome
         `Only the user's click sends it, once, and you then hear what came of it (write-answered). Never send it another way.`,
       ].join("\n");
     }
@@ -1310,9 +1310,9 @@ export class GithubGatewayService {
     return [
       `Not sent: ${why}. Kept as ask ${ask.id}: ${ask.method} ${ask.path} on ${ask.place}.${byNumber}`,
       `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body what it does and why, for a user who has forgotten the task, naming any choice of theirs it changes.`,
-      // i18n-exempt: served to the crewmate as a tool answer
+      // i18n-exempt: served to the helper as a tool answer
       keep.soft
-        ? `The user's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate", appTool("github_write"))}`
+        ? `The user's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "helper", appTool("github_write"))}`
         : `Only the user's click sends it, once, and you then hear ${ask.place}'s answer. Never send it another way.`,
     ].join("\n");
   }
@@ -1321,7 +1321,7 @@ export class GithubGatewayService {
    * Where the task's calls go: the host where its project lives, or the
    * github.com sign-in for a task with no project or one whose project
    * lives where the app has no JSON API - kept on this computer, or on a
-   * plain Git host (FI3-1571 pieces 3 and 4).
+   * plain Git host.
    */
   private targetOf(taskId: string, through?: "account" | { host: string }): Target {
     const task = this.options.tasks.get(taskId);
@@ -1390,7 +1390,7 @@ export class GithubGatewayService {
       located.size === 0
         ? Readable.from([])
         : createReadStream(located.path, { start: 0, end: located.size - 1 });
-    // Bytes read for the upload are a crewmate request's progress at the
+    // Bytes read for the upload are a helper request's progress at the
     // home's limit, whichever host takes them.
     const counted = progressCounter();
     const file: ReleaseUpload = {
@@ -1537,7 +1537,7 @@ export class GithubGatewayService {
  * Destroy a release file's stream and wait until it has closed. A stream the
  * host refused before reading (a missing release, a refused sign-in) may still
  * have its open queued; the upload's answer is already decided, so a late open
- * error is dropped rather than left with no listener (INF-773, INF-777).
+ * error is dropped rather than left with no listener.
  */
 function closed(stream: Readable): Promise<void> {
   stream.on("error", () => {});
@@ -1553,7 +1553,7 @@ function isOwnProject(covered: ApiCover): covered is { goes: "own-project" } {
   return "goes" in covered && covered.goes === "own-project";
 }
 
-/** The integration a write through the captain's sign-in goes through, as the person names it. */
+/** The integration a write through the person's sign-in goes through, as the person names it. */
 function integrationName(forge: Forge): string {
   const facts = changeHostOf(forge.kind);
   return facts.publicHostIsServerRow || (forge.host && forge.host !== facts.publicHost)

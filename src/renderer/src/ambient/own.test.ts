@@ -7,7 +7,7 @@ import {
 } from "@shared/ambientOwn";
 import { AMBIENT_STYLES } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
-import { type Bar, Composer, type CrewLevel, pitchClass } from "./composer";
+import { type Bar, Composer, pitchClass, type StudioLevel } from "./composer";
 import { styleFromOwn } from "./own";
 import bossa from "./own-samples/bossa.json";
 import bowls from "./own-samples/bowls.json";
@@ -18,10 +18,10 @@ import type { Style } from "./player";
 import { STYLES } from "./styles/catalog";
 import { PALETTE } from "./styles/palette";
 
-// The approved plan for a person's own ambient styles (INF-5541, "Tests"):
-// the reader and the check, held on four styles the first mate wrote from
+// The approved plan for a person's own ambient styles ("Tests"):
+// the reader and the check, held on four styles the GM wrote from
 // a person's words while the plan was made - lofi beats, singing bowls, a
-// bossa nova, and Cold sleep made warmer - each played at every crew level
+// bossa nova, and Cold sleep made warmer - each played at every studio level
 // with the waiting chime and merge sparks, and a faulty style refused in
 // words.
 
@@ -35,10 +35,10 @@ const SAMPLES: [string, unknown][] = [
 
 const UNPITCHED = new Set(["drum", "wood", "tick"]);
 
-/** Bars at a crew level that moves as a session's crew does: idle, one, three, idle. */
+/** Bars at a studio level that moves as a session's studio does: idle, one, three, idle. */
 function session(style: Style, seed: number): Bar[] {
   const composer = new Composer(style, seed);
-  const levels: CrewLevel[] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0];
+  const levels: StudioLevel[] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0];
   return levels.map((level) => composer.bar(level));
 }
 
@@ -50,7 +50,7 @@ describe.each(SAMPLES)("a person's own style: %s", (_name, sample) => {
     expect(ownStyleFaults(own)).toEqual([]);
   });
 
-  it("plays in key at every crew level, and each part's voice is one the style defines", () => {
+  it("plays in key at every studio level, and each part's voice is one the style defines", () => {
     const scale = new Set(style.scale.map((step) => pitchClass(style.tonic + step)));
     const levelsHeard = new Set<number>();
     for (let seed = 1; seed <= 20; seed += 1)
@@ -66,8 +66,8 @@ describe.each(SAMPLES)("a person's own style: %s", (_name, sample) => {
     expect([...levelsHeard].sort()).toEqual([0, 1, 2]);
   });
 
-  it("plays more as more of the crew works", () => {
-    const busy = (level: CrewLevel) =>
+  it("plays more as more of the studio works", () => {
+    const busy = (level: StudioLevel) =>
       Object.values(style.levels[level].layers).filter((on) => on > 0).length;
     expect(busy(2)).toBeGreaterThan(busy(0));
   });
@@ -82,7 +82,7 @@ describe.each(SAMPLES)("a person's own style: %s", (_name, sample) => {
 });
 
 // A person's report: asking for "hard techno, pump up music" froze the window,
-// and every launch after stayed black, because the first mate's style gave
+// and every launch after stayed black, because the GM's style gave
 // the pad two notes and the composer looked for a third that never came.
 describe("a person's own pad with any number of notes the check accepts", () => {
   it.each([1, 2, 3, 4])("plays one note on each of %i pad voices", (count) => {
@@ -91,7 +91,7 @@ describe("a person's own pad with any number of notes the check accepts", () => 
     own.pad.anchors = [33, 45, 52, 57].slice(0, count);
     expect(ownStyleFaults(own)).toEqual([]);
     const composer = new Composer(styleFromOwn(own), 7);
-    for (const level of [0, 1, 2, 2, 1, 0] as CrewLevel[]) {
+    for (const level of [0, 1, 2, 2, 1, 0] as StudioLevel[]) {
       const { pad } = composer.bar(level);
       expect(pad).toHaveLength(count);
       for (const note of pad) expect(Number.isInteger(note)).toBe(true);
@@ -173,9 +173,9 @@ describe("what a person's style can start from and play", () => {
   });
 });
 
-// INF-5569's approved answer: soft rain or wind only where it improves a
+// An earlier task's approved answer: soft rain or wind only where it improves a
 // shipped style - Tavern embers rain at 50%, Cold sleep wind at 60%, and
-// Moonlit deck wind at 60% (the captain's own amount) - and a person's
+// Moonlit deck wind at 60% (the person's own amount) - and a person's
 // own style started from one of them keeps it.
 describe("rain and wind in the shipped styles", () => {
   it("plays rain in Tavern embers alone, and wind in Cold sleep and Moonlit deck alone", () => {

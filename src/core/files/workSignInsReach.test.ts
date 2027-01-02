@@ -20,21 +20,21 @@ import { FileReach, FileRefusal, isProtectedFile, protectedPlaces } from "./file
 
 /**
  * The files command refuses the work folder's signed-in sites
- * (`web-sign-ins/`) and what an undone take of the sign-ins a first mate
+ * (`web-sign-ins/`) and what an undone take of the sign-ins a GM
  * left found made again (`sign-ins-made-since/`), as it refuses the app
  * data folder's signed-in sites, so the sign-ins a work half takes from a
- * first mate that left stay refused (the follow-up filed from INF-15884,
+ * GM that left stay refused (the follow-up filed from an earlier task,
  * found when the take moved a site record from `web-sign-ins/` into
  * `work/web-sign-ins/`, where the command copied it).
  *
  * A bounded check over the real take (`takeSignInsLeftHere`) on one
- * computer the first mate left: the whole take, and the app ending before
+ * computer the GM left: the whole take, and the app ending before
  * each one of its steps, then signing in again at every place the steps
  * done had emptied, before the next start takes them back and takes the
  * sign-ins again. Every file refused before is still refused wherever it
  * went, by the reach the work run answers files orders with and by the
  * check a card's files pass. Where a file goes under `moved-away/` is
- * INF-15884's check.
+ * an earlier task's check.
  */
 
 const CLAUDE = "anthropic-claude";
@@ -63,7 +63,7 @@ function place(
 }
 
 /**
- * A computer the first mate left, with its stores still in the main folder:
+ * A computer the GM left, with its stores still in the main folder:
  * a Claude login the work half holds too under its own id, a Codex account
  * only it held, GitHub (which the work half signed in to again) and GitLab,
  * its two kept profiles, and three signed-in sites, one the work half holds
@@ -99,7 +99,7 @@ function leftWithSignIns() {
     version: 2,
     site: "status.example.net",
   });
-  // As the work run builds its reach (`startHelper`).
+  // As the work run builds its reach (`startWorkMode`).
   const places = protectedPlaces({
     userData: dirname(workDir),
     home: join(homeData, ".."),
@@ -149,8 +149,8 @@ function whereNow(homeData: string): Map<string, string> {
 /** A refusal for another reason, such as an empty file, does not establish that the place is closed. */
 async function refused(reach: FileReach, path: string): Promise<boolean> {
   try {
-    const copy = await reach.answer("inf:files:snapshot", [{ path }]);
-    await reach.answer("inf:files:release", [{ id: copy.id }]);
+    const copy = await reach.answer("gm:files:snapshot", [{ path }]);
+    await reach.answer("gm:files:release", [{ id: copy.id }]);
     return false;
   } catch (error) {
     if (!(error instanceof FileRefusal)) throw error;
@@ -203,7 +203,7 @@ function signInAgain(at: Computer): void {
   }
 }
 
-describe("the files command once the work half took the sign-ins a first mate left", () => {
+describe("the files command once the work half took the sign-ins a GM left", () => {
   it("keeps every sign-in refused wherever the take puts it, whole or after the app ended at any step", async () => {
     const start = leftWithSignIns();
     const before = await refusedMarks(start);

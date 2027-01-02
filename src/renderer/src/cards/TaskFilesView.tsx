@@ -99,14 +99,14 @@ export function TaskFilesView({
 
   if (list.count === 0)
     return (
-      <p data-task-files="" data-task-files-empty="" className="fm-task-files-none">
+      <p data-task-files="" data-task-files-empty="" className="gm-task-files-none">
         {m.taskFilesNone()}
       </p>
     );
   const pictures = list.pictures.map(({ picture }) => framePicture(picture));
   const openPicture: OnPicture = (set, opener) => onPicture?.(set, opener, detail.title);
   return (
-    <div data-task-files="" className="fm-task-files">
+    <div data-task-files="" className="gm-task-files">
       {list.files.length > 1 && (
         <TaskFilesSaveAll
           taskId={detail.id}

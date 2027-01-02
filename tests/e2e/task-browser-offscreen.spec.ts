@@ -2,14 +2,14 @@ import { createServer, type Server } from "node:http";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { closeSite, pageSays } from "./taskBrowser";
 
 /**
- * A crewmate's browser where Chromium draws on Wayland (docs/task-browser.md,
- * "The page itself"). Intent, INF-17507: the built-in engine's pictures and
+ * A helper's browser where Chromium draws on Wayland (docs/task-browser.md,
+ * "The page itself"). Intent, an earlier task: the built-in engine's pictures and
  * wheel answer there, "with clicks into frames from another site still
  * reaching them". A Wayland compositor gives a never-shown window no frame, so
  * the host draws its pages offscreen, and the browser itself passes no click
@@ -68,19 +68,19 @@ test("on a page drawn offscreen, clicks reach frames from other sites and pictur
   const bank = await listen(() => page(button("Approve", "Payment approved")));
   const pay = await listen(() =>
     page(
-      // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the crewmate's browser, never by the spec.
+      // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the helper's browser, never by the spec.
       `${button("Pay now", "Payment sent")}<label>Name on card <input></label><p><iframe title="Bank check" width="400" height="120" src="http://localhost:${bank.port}/"></iframe></p>`,
     ),
   );
   const shop = await listen(() =>
     page(
-      // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the crewmate's browser, never by the spec.
+      // biome-ignore lint/plugin/e2e-frame-door: the site's own frame is this journey's subject, read by the helper's browser, never by the spec.
       `<h1>Checkout</h1><p id="at">0</p><iframe title="Card payment" width="520" height="300" src="http://127.0.0.1:${pay.port}/"></iframe><p><a href="/terms" target="_blank">Read the terms</a></p><script>addEventListener('scroll', () => { document.getElementById('at').textContent = Math.round(scrollY); });</script>`,
       // The frames sit below the first screen, so every click in one is on a scrolled page.
       `body{height:3000px;background:rgb(${PAGE_COLOR.join(",")})}#at{margin-bottom:900px}`,
     ),
   );
-  const evidence = resolve(process.env.FM_OFFSCREEN_EVIDENCE ?? info.outputPath("pictures"));
+  const evidence = resolve(process.env.GM_OFFSCREEN_EVIDENCE ?? info.outputPath("pictures"));
   const launched = await launchApp();
   type Held = typeof globalThis & { __offscreenProbe: { browsers: TaskBrowsers; bound: number } };
   try {
@@ -102,7 +102,7 @@ test("on a page drawn offscreen, clicks reach frames from other sites and pictur
       },
       { bundle, evidence },
     );
-    const call = (method: keyof CrewmateBrowser, input: unknown = {}) =>
+    const call = (method: keyof HelperBrowser, input: unknown = {}) =>
       launched.app.evaluate(
         async (_electron, args) => {
           const { browsers, bound } = (globalThis as Held).__offscreenProbe;
@@ -158,7 +158,7 @@ test("on a page drawn offscreen, clicks reach frames from other sites and pictur
         ).toBe(true);
     };
 
-    // The crewmate opens each frame's site first, so the page may load it as a frame.
+    // The helper opens each frame's site first, so the page may load it as a frame.
     await call("navigate", { url: `http://localhost:${bank.port}/` });
     await call("navigate", { url: `http://127.0.0.1:${pay.port}/` });
     const shopUrl = `http://localhost:${shop.port}/`;

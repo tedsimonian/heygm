@@ -9,7 +9,7 @@ export type FilePiece = { data: string; offset: number; size: number };
  * with `mode` when absent and never through a link. A task's evidence,
  * source and handed files, a card's recording, and a working copy's seed,
  * artifact and bundle are received with it, on the home and on a computer
- * that runs work alike (docs/helper.md, "A new feature"). Refused before any
+ * that runs work alike (docs/work-mode.md, "A new feature"). Refused before any
  * byte is written: a piece that runs past the whole's size, or one that
  * starts past what the file holds (a gap, as after a restart lost the
  * earlier pieces). A short

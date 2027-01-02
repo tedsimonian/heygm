@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { linuxSwapFromMeminfo, macSwapFromSysctl, withMacMemoryFacts } from "./resourceMemory";
 
-// INF-1621: swap occupancy is a separate physical observation, never an installed-memory allowance.
+// Swap occupancy is a separate physical observation, never an installed-memory allowance.
 describe("swap occupancy", () => {
   it("reads this Mac's zero-swap response without mistaking an unavailable response for zero", () => {
     expect(macSwapFromSysctl("total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n")).toBe(0);

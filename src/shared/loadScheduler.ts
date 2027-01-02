@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Turning a computer's System resource scheduler on or off, as the first
- * mate's computer answers it (`inf:devices:set-scheduler`, docs/heavy-runs.md,
+ * Turning a computer's System resource scheduler on or off, as the
+ * GM's computer answers it (`gm:devices:set-scheduler`, docs/heavy-runs.md,
  * "When the scheduler is off"). Turning it off while runs wait in its line is
  * refused as `waiting`, naming how many, until the request says to start
  * them (`startWaiting`), so Settings asks first. `unknown` is a computer not

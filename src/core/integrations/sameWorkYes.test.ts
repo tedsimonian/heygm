@@ -1,7 +1,7 @@
 /**
- * INF-8232's plan, part 3: "A typed task yes carries to the same work
+ * A plan, part 3: "A typed task yes carries to the same work
  * through sameWorkLineage". Driven through the whole core, so the home's
- * wiring of the integrations' task yeses is what answers: the captain's
+ * wiring of the integrations' task yeses is what answers: the person's
  * Allow for this task on one task's approval card lets the same call run on
  * the task that takes over its work once the first closed, and a follow-up
  * that task filed still asks.
@@ -56,7 +56,7 @@ describe("a task's Allow for this task, through the home's integrations", () => 
     const notes = join(scratchDir("same-work-yes-"), "notes.json");
     writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
     const runs = `'${process.execPath}' '${join(process.cwd(), "tests/helpers/mcpStandIn.ts")}' stdio modern '${notes}'`;
-    await core.dispatch("inf:integrations:add", [{ name: "Kitchen notes", runs }]);
+    await core.dispatch("gm:integrations:add", [{ name: "Kitchen notes", runs }]);
     const integrations = core.services.integrations;
     const row = integrations.view().integrations.find((entry) => entry.name === "Kitchen notes");
     if (!row) throw new Error("Missing the Kitchen notes row");
@@ -71,10 +71,10 @@ describe("a task's Allow for this task, through the home's integrations", () => 
       expect(sent.ok).toBe(true);
 
       const takeover = seedTask(tasks, { id: "takeover", title: "Carry it on", status: "running" });
-      tasks.graph.link(given.id, takeover.id, "replaced-by", "firstmate");
-      tasks.close(given.id, { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      tasks.graph.link(given.id, takeover.id, "replaced-by", "gm");
+      tasks.close(given.id, { status: "dropped", reason: "cancelled", actor: "gm" });
       const followUp = seedTask(tasks, { id: "follow-up", title: "Tidy up", status: "running" });
-      tasks.graph.link(followUp.id, given.id, "discovered-from", "crewmate");
+      tasks.graph.link(followUp.id, given.id, "discovered-from", "helper");
 
       const carried = await add(takeover.id, "Call the plumber");
       expect(carried.refused).toBeUndefined();

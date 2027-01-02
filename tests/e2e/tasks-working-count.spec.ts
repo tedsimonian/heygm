@@ -89,7 +89,7 @@ test("Tasks counts working tasks without counting their contextual tree", async 
     );
     await panel.screenshot({ path: test.info().outputPath("collapsed-header.png") });
     // Read the calculation through the shared owner of a task's own state:
-    // only the child counts, working now or idle by its row's mark (INF-9261).
+    // only the child counts, working now or idle by its row's mark.
     const counts = workingCountsOf(board.tasks);
     expect(counts.working + counts.idle).toBe(1);
     // The panel says waiting, working and idle, as the parts of its collapsed header.

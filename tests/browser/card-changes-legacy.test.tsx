@@ -8,7 +8,7 @@ import { openSize, openWindow } from "./window";
  * Card changes, moved from `tests/e2e/card-changes.spec.ts`: a card revised
  * before revisions carried their links says its change links are
  * unavailable and guesses none, and its plain-text body keeps its paragraph
- * breaks. One window with the first mate's card, whose thread holds the
+ * breaks. One window with the GM's card, whose thread holds the
  * host's plain note of an earlier revision.
  */
 
@@ -20,12 +20,12 @@ test("legacy revisions have no guessed links and keep plain-text paragraph break
     subscribed(
       await seededHome({
         first: { title: TITLE, body: PARAGRAPHS.join("\n\n") },
-        captain: "Check the connected account before starting.",
+        person: "Check the connected account before starting.",
         earlier: "An earlier revision",
       }),
     ),
   );
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect
@@ -42,7 +42,7 @@ test("legacy revisions have no guessed links and keep plain-text paragraph break
     .toEqual(PARAGRAPHS);
   // The core's own reading of the thread the window drew names no revision
   // on any message.
-  const [cardId] = bridge.requests("inf:cards:thread")[0] ?? [];
+  const [cardId] = bridge.requests("gm:cards:thread")[0] ?? [];
   if (!cardId) throw new Error("The window read no thread");
   const { messages } = await bridge.api.cards.thread(cardId);
   expect(messages.length).toBeGreaterThan(0);

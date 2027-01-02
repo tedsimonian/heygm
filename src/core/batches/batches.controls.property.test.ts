@@ -7,16 +7,16 @@ import {
 import { describe, expect, it } from "vitest";
 import { failed, passed, REPO, running, setup } from "../../../tests/helpers/batchesHarness";
 
-// Intent: the captain's ask for manual control of their batches and their answer on Stop ("Close
+// Intent: the person's ask for manual control of their batches and their answer on Stop ("Close
 // it: changes go back in line, paused"), as the approved plan writes its three rules:
 // 1. While new batches are paused, no batch forms, and no change waiting in line joins one, except
 //    a held batch's own approved fix, which still joins its held batch.
 // 2. Start now forms a batch only when no batch is open.
 // 3. A stopped batch never merges at the stopped version, and its changes go back to the front of
 //    the line in their order, each with its approval.
-// 4. The app cancels a batch's running checks only at a version the captain stopped, after its
+// 4. The app cancels a batch's running checks only at a version the person stopped, after its
 //    pull request read closed, and once for each stop (part 2 of the plan).
-// Each case is a seeded sequence of what the captain, the host and the app's passes do, applied
+// Each case is a seeded sequence of what the person, the host and the app's passes do, applied
 // to the real Batches service; the rules are checked after every step.
 
 const HOUR = 60 * 60 * 1000;
@@ -44,7 +44,7 @@ const CHANGES: BatchChange[] = [
   ["cache", "perf(cache): keep the last report in memory"],
 ].map(([name, title], index) => ({
   taskId: `t-${name}`,
-  branch: `fm/task-${name}`,
+  branch: `heygm/task-${name}`,
   head: `${(index + 1).toString(16)}`.repeat(40),
   title: title as string,
   body: `- ${title}`,
@@ -110,7 +110,7 @@ async function runCase(seed: number) {
   const home = setup();
   home.repos.configure(REPO, { batchGap: 180 });
   const unapproved = [...CHANGES];
-  /** Every version the captain stopped. */
+  /** Every version the person stopped. */
   const stopped = new Set<string>();
   /** How many Stops the app answered without a refusal. */
   let stops = 0;
@@ -178,7 +178,7 @@ async function runCase(seed: number) {
     const after = home.record();
     const where = `seed ${seed}, step ${n}: ${JSON.stringify(trail)}`;
 
-    // Rule 1: while paused, no batch forms and the line joins none - but by the captain's own
+    // Rule 1: while paused, no batch forms and the line joins none - but by the person's own
     // Start now or Resume. No step here approves a held batch's fix, so none joins one.
     const lifts =
       step.kind === "control" && (step.control === "start-now" || step.control === "resume");
@@ -228,7 +228,7 @@ describe("batch controls, across seeded sequences", () => {
   });
 });
 
-// Intent: INF-9435 approved plan part 2 (held-repair-set), formal verification rule:
+// Intent: An earlier task (held-repair-set), formal verification rule:
 // Every version pushed for a held batch carries exactly its repair set's approved members
 // less those sent back plus its approved fixes, and only an answer changes the set.
 const HELD_SEED = 0x9435;
@@ -240,7 +240,7 @@ const FIX_CHANGES: BatchChange[] = [
   ["fix-b", "fix(export): repair held batch collision B"],
 ].map(([name, title], index) => ({
   taskId: `t-${name}`,
-  branch: `fm/task-${name}`,
+  branch: `heygm/task-${name}`,
   head: `${(index + 0xa).toString(16)}`.repeat(40),
   title: title as string,
   body: `- ${title}`,

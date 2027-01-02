@@ -45,9 +45,9 @@ function localLinkCardToolCalls(): ScriptedCall[] {
 
 export const localLinkCards: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    // The first mate commissions the crewmate through the shared stand-in.
-    if (isFirstmate) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    // The GM commissions the helper through the shared stand-in.
+    if (isGm) return undefined;
     if (latestUserTail.includes(LOCAL_LINK_CARDS_PROMPT_MARKER) && !hasToolResults && wantsStream) {
       return { calls: localLinkCardToolCalls() };
     }

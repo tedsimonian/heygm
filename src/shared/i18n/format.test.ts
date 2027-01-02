@@ -11,7 +11,7 @@ import {
   servedNumber,
 } from "./format.ts";
 
-// The approved plan (INF-3674, "What done looks like"): dates, numbers and
+// The approved plan ("What done looks like"): dates, numbers and
 // money follow the chosen language, and English stays as the app wrote it.
 const AT = Date.UTC(2026, 10, 11, 17, 5);
 

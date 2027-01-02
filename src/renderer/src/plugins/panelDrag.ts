@@ -4,7 +4,7 @@ import { TRASH_PATHS } from "./RemoveQuestion";
 import { RAIL_CONTENTS_SELECTOR } from "./railRoom";
 
 /**
- * Moving a panel by hand (INF-2344; design skill
+ * Moving a panel by hand (design skill
  * `components/panel/Panel.prompt.md`, "Moving a panel"): a press on a
  * panel's header on the rails, or on its row in Settings → Panels, that
  * travels a few pixels picks the panel up. A ghost follows the pointer, the
@@ -106,7 +106,7 @@ export type PanelDrag = {
   drop: (move: PanelMove) => void;
   /**
    * The remove zone above the message box, offered only for a panel the
-   * captain may remove (design skill `components/panel/Panel.prompt.md`,
+   * person may remove (design skill `components/panel/Panel.prompt.md`,
    * "Removing a panel"). Letting go over it puts the panel back and asks.
    */
   remove?: PanelRemoveZone;

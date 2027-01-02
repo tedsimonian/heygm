@@ -1,14 +1,14 @@
 import { Type } from "typebox";
-import { callWithSignal, crewmateTool } from "../session/tools";
+import { callWithSignal, helperTool } from "../session/tools";
 
 /**
  * An unsafe data reader's one way onto the web (docs/agents-reach.md, "An
  * unsafe data reader"): a signed-out GET of a public https page, its text
- * marked as data from outside. Served only to a reader; every other crewmate
+ * marked as data from outside. Served only to a reader; every other helper
  * keeps its own shell and browser.
  */
-// i18n-exempt: a tool definition served to the crewmate's model
-export const WEB_READ_TOOL = crewmateTool({
+// i18n-exempt: a tool definition served to the helper's model
+export const WEB_READ_TOOL = helperTool({
   name: "web_read",
   label: "Read a web page",
   description:

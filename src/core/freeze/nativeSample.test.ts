@@ -9,10 +9,10 @@ import { RECORD_WRITER_SOURCE } from "./recordWriter";
 import { SYSTEM_READER_SOURCE } from "./systemReader";
 import { WATCHDOG_SOURCE } from "./watchdog";
 
-// INF-16244: "When a core main-thread stall passes a few seconds with no
+// "When a core main-thread stall passes a few seconds with no
 // JavaScript frame captured, the freeze recorder keeps a native stack sample
 // of the main thread beside the stall, so a wait outside JavaScript names its
-// native frames." INF-16226 met one of 48 seconds the record could not name.
+// native frames." an earlier task met one of 48 seconds the record could not name.
 
 /**
  * Two real reports of `/usr/bin/sample` on Electron's main thread, cut to the
@@ -501,12 +501,12 @@ function useBenchClock(): void {
   });
 }
 
-// INF-17299: "The freeze recorder asks for the call path of every stall while
+// "The freeze recorder asks for the call path of every stall while
 // it goes on, even when its own write of the record waits on the disk."
 describe("a stall's call path", () => {
   useBenchClock();
 
-  // INF-15537: heartbeats at rest post nothing, and the watchdog sleeps
+  // Heartbeats at rest post nothing, and the watchdog sleeps
   // between looks. The spins of freezeRecorder.integration.test.ts have the
   // same lengths on the real clock, where a busy computer decides when each
   // thread runs. Here each look comes exactly when it is set.
@@ -696,7 +696,7 @@ describe("a stall's native sample", () => {
     expect(kept(["time"], 8, 2)).toEqual(new Set([IN_WAIT, IN_WORK]));
   }, 60_000);
 
-  // INF-17252: a write of the record waited on the disk through the whole of
+  // A write of the record waited on the disk through the whole of
   // the next, longer stall.
   it("stays with a stall that came and went while the write before it was held", () => {
     expect(kept(["hold write", "time"], 8, 3)).toEqual(new Set([IN_WAIT, IN_WORK]));

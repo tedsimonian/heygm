@@ -1,6 +1,6 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { delimiter, dirname, join } from "node:path";
-import { SETTING_PREFIXES } from "@shared/envSettings";
+import { SETTING_PREFIX } from "@shared/envSettings";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { installerDirs } from "./userBin";
@@ -40,7 +40,7 @@ beforeAll(async () => {
   claude = await import("./claude/claudeCli");
 });
 
-const CLAUDE_OVERRIDES = SETTING_PREFIXES.map((prefix) => `${prefix}CLAUDE_CLI`);
+const CLAUDE_OVERRIDES = [`${SETTING_PREFIX}CLAUDE_CLI`];
 const started = Object.fromEntries(
   ["PATH", "HOME", ...CLAUDE_OVERRIDES].map((name) => [name, process.env[name]]),
 );

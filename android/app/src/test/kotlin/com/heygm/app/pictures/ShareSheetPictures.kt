@@ -61,7 +61,7 @@ private const val WEEK_ENDS = 1_798_286_400_000.0
 
 /**
  * Link lasts as a sharer sees it before their first link, in their first week once a link started it, and after the
- * week (INF-15953): the lengths past 7 days held off with the day they open, then every length open.
+ * week: the lengths past 7 days held off with the day they open, then every length open.
  */
 @Composable
 fun ShareDaysPicture() = PhoneLook {

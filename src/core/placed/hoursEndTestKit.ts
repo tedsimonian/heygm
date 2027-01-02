@@ -6,7 +6,7 @@ import { quarterHourOf } from "./computerChoice";
 import { HoursEnd, type HoursEndHost } from "./hoursEnd";
 
 /**
- * A stand-in for the crew around the hours-end sweep: tasks as the record
+ * A stand-in for the studio around the hours-end sweep: tasks as the record
  * keeps them and the person's two computers. A move it is asked for lands
  * at once on the computer asked, the way the move path's commit moves the
  * record and keeps its mark without a pause (`commitComputerMove`), unless

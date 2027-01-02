@@ -163,14 +163,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           expect(found.total).toBe(1);
         }
         expect(processSearch).toHaveBeenCalledTimes(state === "absent" ? 0 : 1);
-        // The window's search of earlier work reads the same way (`inf:tasks:search`).
+        // The window's search of earlier work reads the same way (`gm:tasks:search`).
         const windowSearch = vi.spyOn(booted.services.recordReader, "closed");
-        const earlier = booted.dispatch("inf:tasks:search", ["audit"]);
+        const earlier = booted.dispatch("gm:tasks:search", ["audit"]);
         if (state === "failed") await expect(earlier).rejects.toThrow("configured reader failed");
         else expect((await earlier).map((task) => task.id)).toEqual(["archived-audit"]);
         expect(windowSearch).toHaveBeenCalledTimes(state === "absent" ? 0 : 1);
-        // So does the first mate's card search (`open_work` search).
-        const shown = booted.services.supervisor.cards.addFirstmateCard({
+        // So does the GM's card search (`open_work` search).
+        const shown = booted.services.supervisor.cards.addGmCard({
           id: "audit-export",
           title: "Send the audit export?",
           body: "<p>The export is drafted.</p>",
@@ -203,14 +203,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     60_000,
   );
 
-  it("an unpackaged checkout seats the Firstmate on the named model: the gate closes and the feed says where", async () => {
+  it("an unpackaged checkout seats the GM on the named model: the gate closes and the feed says where", async () => {
     const booted = await boot(false);
-    const feed = await booted.dispatch("inf:feed:recent", []);
+    const feed = await booted.dispatch("gm:feed:recent", []);
     expect(feed.map((line) => line.text)).toContain(LINE);
     expect(feed.map((line) => line.text)).not.toContain(`GM · note: ${LINE}`);
     // No account, no custom provider in the app's own models.json - only
     // the seat can answer, and that closes the first-run gate.
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(false);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
     expect(existsSync(join(userDataDir, "auth", "models.json"))).toBe(false);
   }, 60_000);
@@ -223,25 +223,25 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       const open = vi.fn<HostTaskBrowser["open"]>();
       const booted = await boot(false, false, { browser: { open } });
       expect(booted.services.browsers).toBeUndefined();
-      expect(await booted.dispatch("inf:browser:reopen", ["task"])).toMatchObject({ ok: false });
+      expect(await booted.dispatch("gm:browser:reopen", ["task"])).toMatchObject({ ok: false });
       const paths = appPathsFor(userDataDir);
       const signIns = new WebSignIns(paths.webSignInsDir);
       signIns.record("aurora.example", { automatic: true });
       const privateSites = new PrivateSites(paths.privateSitesFile);
       privateSites.add("wiki.corp.example");
-      expect(await booted.dispatch("inf:browser:private-sites", [])).toEqual({
+      expect(await booted.dispatch("gm:browser:private-sites", [])).toEqual({
         available: true,
         sites: ["wiki.corp.example"],
       });
-      expect(await booted.dispatch("inf:browser:sign-ins", [])).toMatchObject({
+      expect(await booted.dispatch("gm:browser:sign-ins", [])).toMatchObject({
         available: true,
         signIns: [{ site: "aurora.example", automatic: true }],
       });
+      expect(await booted.dispatch("gm:browser:sign-ins:remove", ["aurora.example"])).toMatchObject(
+        { ok: true },
+      );
       expect(
-        await booted.dispatch("inf:browser:sign-ins:remove", ["aurora.example"]),
-      ).toMatchObject({ ok: true });
-      expect(
-        await booted.dispatch("inf:browser:private-sites:remove", ["wiki.corp.example"]),
+        await booted.dispatch("gm:browser:private-sites:remove", ["wiki.corp.example"]),
       ).toEqual({ ok: true, sites: [] });
       expect(signIns.list()).toEqual([]);
       expect(privateSites.list()).toEqual([]);
@@ -252,7 +252,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   }, 60_000);
 
   it("every build keeps task browsers on a host that has one, and a host with none keeps none", async () => {
-    // The captain lifted the development gate (2026-10-07): an installed
+    // The person lifted the development gate (2026-10-07): an installed
     // build keeps task browsers exactly as a development one does. Only a
     // host with no browser engine keeps none.
     for (const { packaged, hasBrowser } of [
@@ -270,7 +270,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         },
       };
       const booted = await boot(packaged, false, hasBrowser ? { browser } : {});
-      // A core with task browsers hands a crewmate one, so its five tools are served.
+      // A core with task browsers hands a helper one, so its five tools are served.
       expect(booted.services.browsers !== undefined).toBe(hasBrowser);
       if (hasBrowser) {
         const answer = await booted.services.browsers
@@ -286,26 +286,26 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         expect(await listening(proxies[0]?.port ?? 0)).toBe(false);
       }
       expect(opened).toBe(hasBrowser ? 1 : 0);
-      // The captain's view of a task's browser (piece 2): Stop browser and
+      // The person's view of a task's browser (piece 2): Stop browser and
       // Open again reach a task browser wherever the host has one.
-      expect(await booted.dispatch("inf:browser:stop", ["t1"])).toEqual(
+      expect(await booted.dispatch("gm:browser:stop", ["t1"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This task's browser is not running." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
-      expect(await booted.dispatch("inf:browser:reopen", ["t1"])).toEqual(
+      expect(await booted.dispatch("gm:browser:reopen", ["t1"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This task has no browser to open again." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
       // Taking control and handing it back (piece 4) do too.
       const handle = { session: "run-1", generation: 1 };
-      expect(await booted.dispatch("inf:browser:take", ["t1", handle])).toEqual(
+      expect(await booted.dispatch("gm:browser:take", ["t1", handle])).toEqual(
         hasBrowser
           ? { ok: false, text: "This browser is no longer running, so there is nothing to take." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
-      expect(await booted.dispatch("inf:browser:return", ["t1", handle])).toEqual(
+      expect(await booted.dispatch("gm:browser:return", ["t1", handle])).toEqual(
         hasBrowser
           ? {
               ok: false,
@@ -313,20 +313,20 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
             }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
-      // Signed-in sites (INF-4585): Settings lists them wherever the Mac
+      // Signed-in sites: Settings lists them wherever the Mac
       // keeps task browsers, in a folder of their own that nothing writes
-      // until the captain returns control from the kept profile.
-      expect(await booted.dispatch("inf:browser:sign-ins", [])).toEqual({
+      // until the person returns control from the kept profile.
+      expect(await booted.dispatch("gm:browser:sign-ins", [])).toEqual({
         available: hasBrowser,
         signIns: [],
       });
-      expect(await booted.dispatch("inf:browser:sign-ins:remove", ["aurora.example"])).toEqual(
+      expect(await booted.dispatch("gm:browser:sign-ins:remove", ["aurora.example"])).toEqual(
         hasBrowser
           ? { ok: false, text: "This computer keeps no sign-in for aurora.example." }
           : { ok: false, text: "This computer keeps no task browsers." },
       );
       expect(
-        await booted.dispatch("inf:browser:return", [
+        await booted.dispatch("gm:browser:return", [
           "t1",
           handle,
           { site: "aurora.example", automatic: false },
@@ -342,14 +342,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(existsSync(join(userDataDir, "web-sign-ins"))).toBe(false);
       expect(opened).toBe(hasBrowser ? 1 : 0);
       // A card's door to the browser (piece 3) needs a browser to name: a
-      // crewmate is handed one only from this core's browsers, and only
+      // helper is handed one only from this core's browsers, and only
       // with one does its emit_card offer browser_button.
       const emitCard = bindTool(EMIT_CARD_TOOL, {
         onCard: () => "card-t1-1",
         ...(booted.services.browsers ? { browser: booted.services.browsers.forTask("t1") } : {}),
       });
       expect(Object.hasOwn(emitCard.parameters.properties, "browser_button")).toBe(hasBrowser);
-      // So does its request that the captain take the browser over.
+      // So does its request that the person take the browser over.
       expect(Object.hasOwn(emitCard.parameters.properties, "browser_handoff")).toBe(hasBrowser);
       await booted.dispose();
       core = undefined;
@@ -360,14 +360,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
   it("every build offers every device channel and card, packaged or not", async () => {
     for (const packaged of [true, false]) {
       const booted = await boot(packaged, false);
-      // + A phone too, now the phone app is on TestFlight (the captain's
-      // "Show it now, as you chose for TestFlight", INF-279).
-      expect(await booted.dispatch("inf:devices:shown", [])).toEqual({
+      // + A phone too, now the phone app is on TestFlight (the person's
+      // "Show it now, as you chose for TestFlight").
+      expect(await booted.dispatch("gm:devices:shown", [])).toEqual({
         shown: true,
       });
       // Joining by a command: another user on this Mac runs this one.
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "work", command: "another-user" }]),
+        booted.dispatch("gm:devices:invite", [{ kind: "work", command: "another-user" }]),
       ).resolves.toMatchObject({
         kind: "work",
         command: {
@@ -376,14 +376,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         },
       });
       // A development copy, outside an app bundle, cannot send itself to
-      // another computer; an installed release sends the Firstmate published
-      // for that computer's system (docs/devices.md, "Firstmate for another
+      // another computer; an installed release sends the GM published
+      // for that computer's system (docs/devices.md, "GM for another
       // system"). A command adds only a computer that runs work.
       if (packaged) {
         await expect(
-          booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
+          booted.dispatch("gm:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).resolves.toMatchObject({ kind: "mac", command: { for: "another-mac" } });
-        // INF-14705: this link's announcement ran the stand-in, never macOS's own dns-sd.
+        // This link's announcement ran the stand-in, never macOS's own dns-sd.
         // Only a Mac's packaged core picks that program, so this file is on the Mac lane's
         // list (scripts/mac-unit-tests.ts).
         if (process.platform === "darwin") {
@@ -398,63 +398,60 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         }
       } else
         await expect(
-          booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
+          booted.dispatch("gm:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).rejects.toThrow("cannot send itself to another computer");
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-user" }]),
+        booted.dispatch("gm:devices:invite", [{ kind: "mac", command: "another-user" }]),
       ).rejects.toThrow(
         "Only the command for another user on this computer adds one that only runs work",
       );
       await expect(
-        booted.dispatch("inf:devices:invite", [{ kind: "work", command: "another-mac" }]),
+        booted.dispatch("gm:devices:invite", [{ kind: "work", command: "another-mac" }]),
       ).rejects.toThrow(
         "Only the command for another user on this computer adds one that only runs work",
       );
-      await expect(booted.dispatch("inf:devices:invite", [{ kind: "view" }])).rejects.toThrow(
+      await expect(booted.dispatch("gm:devices:invite", [{ kind: "view" }])).rejects.toThrow(
         "A new link adds a computer that can control your GM and run work",
       );
-      expect(await booted.dispatch("inf:devices:list", [])).toEqual([]);
+      expect(await booted.dispatch("gm:devices:list", [])).toEqual([]);
       expect(booted.services.appBundle()).toBeNull();
-      await expect(booted.dispatch("inf:devices:keep", ["mini"])).rejects.toThrow(
+      await expect(booted.dispatch("gm:devices:keep", ["mini"])).rejects.toThrow(
         "No device with that id",
       );
       // Adding a computer by its address, its yes to leaving another
-      // Firstmate there, and updating Firstmate there: a development copy
+      // GM there, and updating GM there: a development copy
       // reaches no computer. An installed release asks the computer's system
       // first, so it is not asked here, where it would reach the network.
       if (!packaged) {
-        await expect(booted.dispatch("inf:devices:add", ["sam@mini.local"])).rejects.toThrow(
+        await expect(booted.dispatch("gm:devices:add", ["sam@mini.local"])).rejects.toThrow(
           "This copy of HeyGM cannot send itself to another computer.",
         );
         await expect(
-          booted.dispatch("inf:devices:add", ["sam@mini.local", { leave: true }]),
+          booted.dispatch("gm:devices:add", ["sam@mini.local", { leave: true }]),
         ).rejects.toThrow("This copy of HeyGM cannot send itself to another computer.");
       }
-      await expect(booted.dispatch("inf:devices:update", ["mini"])).rejects.toThrow(
+      await expect(booted.dispatch("gm:devices:update", ["mini"])).rejects.toThrow(
         "No device with that id",
       );
-      await expect(booted.dispatch("inf:devices:add", ["-oProxyCommand=x"])).rejects.toThrow();
+      await expect(booted.dispatch("gm:devices:add", ["-oProxyCommand=x"])).rejects.toThrow();
       // This Mac's own SSH connections: the core starts none by itself -
       // only the shell does, once it attached the paired connection.
-      await expect(booted.dispatch("inf:devices:try-again", [])).resolves.toEqual({ tried: 0 });
+      await expect(booted.dispatch("gm:devices:try-again", [])).resolves.toEqual({ tried: 0 });
       await expect(
-        booted.dispatch("inf:devices:change-address", ["mini", "sam@studio.local"]),
+        booted.dispatch("gm:devices:change-address", ["mini", "sam@studio.local"]),
       ).rejects.toThrow("No device with that id");
       expect(booted.services.sshConnections.state("mini")).toBeUndefined();
       // A computer's own sign-in where projects live, asked whole.
       await expect(
-        booted.dispatch("inf:devices:forge-sign-in", ["mini", "github.com"]),
+        booted.dispatch("gm:devices:forge-sign-in", ["mini", "github.com"]),
       ).rejects.toThrow("No computer that runs work has that id");
-      // A crewmate's conversation on a computer that runs work: every work
+      // A helper's conversation on a computer that runs work: every work
       // request is read, here refused only for its malformed request. The Web
       // search list's and Image generation's asks carry nothing beyond the
       // task and its call, so they read whole and are refused for the task
       // that is not on that computer.
       const device = { kind: "device" as const, deviceId: "mini" };
-      const nothingToRead = new Set<string>([
-        "inf:work:web-search-choice",
-        "inf:work:image-choice",
-      ]);
+      const nothingToRead = new Set<string>(["gm:work:web-search-choice", "gm:work:image-choice"]);
       for (const channel of WORK_INVOKE_CHANNELS)
         await expect(
           booted.dispatch(channel, [{ task: "t1", callId: "c1" }], device),
@@ -465,7 +462,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         );
       // A task whose record places it on such a computer never runs here
       // instead; no computer is ever in reach, and no Mac controls this
-      // Firstmate, before the shell attaches the connection.
+      // GM, before the shell attaches the connection.
       seedTask(booted.services.tasks, {
         id: "t-placed",
         title: "website",
@@ -497,7 +494,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       const detach = booted.services.workDevices.attach({
         ask: async (_deviceId, channel) => {
           orders.push(channel);
-          if (channel === "inf:sign-ins:list")
+          if (channel === "gm:sign-ins:list")
             return {
               providers: [],
               accounts: [
@@ -551,12 +548,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       });
       expect(placed.signInWait("mini")).toBeUndefined();
       detach();
-      expect(orders.includes("inf:session:close")).toBe(true);
-      expect(orders.includes("inf:sign-ins:list")).toBe(true);
+      expect(orders.includes("gm:session:close")).toBe(true);
+      expect(orders.includes("gm:sign-ins:list")).toBe(true);
       const offered: string[] = [];
       const tools = createAppTools({
         dispatch: booted.dispatch,
-        actor: () => ({ kind: "firstmate", wake: "captain" }),
+        actor: () => ({ kind: "gm", wake: "person" }),
         handover: (_target, offer) => {
           offered.push(offer.cardId);
           return "offered";
@@ -574,8 +571,8 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           ?.text ?? "[]",
       ) as { action: string }[];
       expect(intelligence.some((line) => line.action === "device-sign-in")).toBe(true);
-      expect(await booted.dispatch("inf:devices:sign-ins", [])).toEqual([]);
-      // Each device line offers its card, and the captain's click alone acts.
+      expect(await booted.dispatch("gm:devices:sign-ins", [])).toEqual([]);
+      // Each device line offers its card, and the person's click alone acts.
       const change = tools.find((tool) => tool.name === "app_change");
       for (const [value, evidence] of [
         [{ name: "MacBook Air" }, "connect my MacBook Air"],
@@ -593,16 +590,14 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(signIn?.text).toBe(
         "No computer that runs work has that deviceId. Look with app_state.",
       );
-      // A project's Runs on is offered to the Firstmate and asked by the captain.
+      // A project's Runs on is offered to the GM and asked by the person.
       const projects = JSON.parse(
         (await tools.find((tool) => tool.name === "app_state")?.run({ area: "projects" }))?.text ??
           "[]",
       ) as { action: string }[];
       expect(projects.some((line) => line.action === "project-runs-on")).toBe(true);
       expect(projects.some((line) => line.action === "project-settings")).toBe(true);
-      const { repo } = await booted.dispatch("inf:repos:setup", [
-        { kind: "init", name: "website" },
-      ]);
+      const { repo } = await booted.dispatch("gm:repos:setup", [{ kind: "init", name: "website" }]);
       const runsOn = await change?.run({
         action: "project-runs-on",
         value: { repoId: repo.id, deviceId: "mini" },
@@ -612,12 +607,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       expect(runsOn?.text).toBe(
         "No computer that runs work has that deviceId. Look with app_state.",
       );
-      await expect(booted.dispatch("inf:devices:runs-on", [repo.id, null])).resolves.toMatchObject({
+      await expect(booted.dispatch("gm:devices:runs-on", [repo.id, null])).resolves.toMatchObject({
         id: repo.id,
         runsOn: null,
       });
       expect(
-        (await booted.dispatch("inf:repos:list", [])).every((entry) => entry.runsOn === null),
+        (await booted.dispatch("gm:repos:list", [])).every((entry) => entry.runsOn === null),
       ).toBe(true);
       expect(offered).toEqual(["app-device-invite", "app-device-invite", "app-device-invite"]);
       // Devices says of a Mac a command added that macOS holds it on the
@@ -641,7 +636,7 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         } as unknown as IncomingMessage,
       );
       if (!held.ok) throw new Error(held.reason);
-      expect(await booted.dispatch("inf:devices:list", [])).toEqual([
+      expect(await booted.dispatch("gm:devices:list", [])).toEqual([
         expect.objectContaining({ id: held.grant.deviceId, heldOnLocalNetwork: true }),
       ]);
       await booted.dispose();
@@ -658,22 +653,22 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
     );
     // An older view's strict reader, from before this field.
     const older = remoteLoginRefusedAnswerSchema.omit({ uncertain: true });
-    const plain = await booted.dispatch("inf:devices:update", ["mini"]);
+    const plain = await booted.dispatch("gm:devices:update", ["mini"]);
     expect(older.parse(plain)).toEqual({ refused: "failed", lines: [...said] });
     expect(plain).toEqual({ refused: "failed", lines: [...said] });
     for (const options of [{ packageFallback: true as const }, { address: "sam@ubuntu.local" }])
-      expect(await booted.dispatch("inf:devices:update", ["mini", options])).toEqual({
+      expect(await booted.dispatch("gm:devices:update", ["mini", options])).toEqual({
         refused: "failed",
         lines: [...said],
         uncertain: true,
       });
   });
 
-  // The review of INF-4930: a home that adds this computer takes it over in place only while
+  // The review of an earlier task: a home that adds this computer takes it over in place only while
   // nothing was saved here, so a paired device counts as a model account does, read with no secret.
   it("calls a first launch untouched until a device is paired here", async () => {
     const booted = await boot(true);
-    expect(await booted.dispatch("inf:app:first-run", [])).toMatchObject({
+    expect(await booted.dispatch("gm:app:first-run", [])).toMatchObject({
       gateOpen: true,
       untouched: true,
     });
@@ -696,39 +691,39 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       } as unknown as IncomingMessage,
     );
     if (!held.ok) throw new Error(held.reason);
-    const after = await booted.dispatch("inf:app:first-run", []);
+    const after = await booted.dispatch("gm:app:first-run", []);
     expect(after.gateOpen).toBe(true);
     expect(after.untouched).toBeUndefined();
   }, 60_000);
 
   it("a packaged build cannot enable it: the same environment seats nothing, the Settings control is absent, and the write is refused", async () => {
     const booted = await boot(true);
-    const feed = await booted.dispatch("inf:feed:recent", []);
+    const feed = await booted.dispatch("gm:feed:recent", []);
     expect(feed.map((line) => line.text)).not.toContain(LINE);
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(true);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator"))).toBe(false);
-    expect(await booted.dispatch("inf:settings:local-orchestrator:get", [])).toEqual({
+    expect(await booted.dispatch("gm:settings:local-orchestrator:get", [])).toEqual({
       available: false,
       setting: { enabled: false, baseUrl: "http://localhost:11434/v1", model: "" },
       active: null,
       problem: null,
     });
     await expect(
-      booted.dispatch("inf:settings:local-orchestrator:set", [
+      booted.dispatch("gm:settings:local-orchestrator:set", [
         { enabled: true, baseUrl: "http://127.0.0.1:9/v1", model: "local-test" },
       ]),
     ).rejects.toThrow(/packaged build has none/);
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(true);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator"))).toBe(false);
   }, 60_000);
 
-  it("an unpackaged checkout seats the Firstmate from the Settings row, and unseats it: the gate follows", async () => {
+  it("an unpackaged checkout seats the GM from the Settings row, and unseats it: the gate follows", async () => {
     // No environment at all: the row is the only way to ask for the seat.
     const booted = await boot(false, false);
-    const before = await booted.dispatch("inf:settings:local-orchestrator:get", []);
+    const before = await booted.dispatch("gm:settings:local-orchestrator:get", []);
     expect(before).toMatchObject({ available: true, active: null, problem: null });
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
-    const on = await booted.dispatch("inf:settings:local-orchestrator:set", [
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(true);
+    const on = await booted.dispatch("gm:settings:local-orchestrator:set", [
       { enabled: true, baseUrl: "http://127.0.0.1:9/v1/", model: " local-test " },
     ]);
     expect(on).toEqual({
@@ -737,17 +732,17 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       active: { model: "local-test", host: "127.0.0.1:9", source: "setting" },
       problem: null,
     });
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(false);
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(false);
     expect(existsSync(join(userDataDir, "dev", "local-orchestrator", "models.json"))).toBe(true);
-    const feedOn = await booted.dispatch("inf:feed:recent", []);
+    const feedOn = await booted.dispatch("gm:feed:recent", []);
     expect(feedOn.map((line) => line.text)).toContain(LINE);
     expect(feedOn.map((line) => line.text)).not.toContain(`GM · note: ${LINE}`);
-    const off = await booted.dispatch("inf:settings:local-orchestrator:set", [
+    const off = await booted.dispatch("gm:settings:local-orchestrator:set", [
       { enabled: false, baseUrl: "http://127.0.0.1:9/v1/", model: "local-test" },
     ]);
     expect(off.active).toBeNull();
-    expect((await booted.dispatch("inf:app:first-run", [])).gateOpen).toBe(true);
-    const feedOff = await booted.dispatch("inf:feed:recent", []);
+    expect((await booted.dispatch("gm:app:first-run", [])).gateOpen).toBe(true);
+    const feedOff = await booted.dispatch("gm:feed:recent", []);
     expect(feedOff.map((line) => line.text)).toContain(
       "Your GM is back on its usual model; the local seat is off.",
     );
@@ -756,12 +751,12 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
 
 /**
  * One switch for every plugin, and safe mode counts them all (one plugin
- * vehicle, Phase A, the captain's A3a): a panel the captain added comes up
+ * vehicle, Phase A, the person's A3a): a panel the person added comes up
  * off after two launches that never settled, exactly like his own, and the
  * switch in Settings brings both back. The record of what he added is
  * untouched by the switch.
  */
-describe("safe mode takes back the panels the captain added", () => {
+describe("safe mode takes back the panels the person added", () => {
   let core: Core | undefined;
   let userDataDir: string;
   let quotaDir: string;
@@ -775,7 +770,7 @@ describe("safe mode takes back the panels the captain added", () => {
     delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
-  it("boots an added panel off with the captain's own, then serves both again on the switch", async () => {
+  it("boots an added panel off with the person's own, then serves both again on the switch", async () => {
     userDataDir = scratchDir("heygm-core-safe-");
     quotaDir = scratchDir("heygm-core-safe-quota-");
     writeFileSync(
@@ -788,7 +783,7 @@ describe("safe mode takes back the panels the captain added", () => {
     // record through the record's one writer - beside one of his own, and
     // a launch record that says the last launch did not settle either.
     const panel =
-      'import type { PanelProps } from "@firstmate/contracts";\nexport default (props: PanelProps) => props.id;\n';
+      'import type { PanelProps } from "@heygm/contracts";\nexport default (props: PanelProps) => props.id;\n';
     const added = join(userDataDir, "plugins", "meter");
     mkdirSync(added, { recursive: true });
     writeFileSync(
@@ -815,21 +810,21 @@ describe("safe mode takes back the panels the captain added", () => {
 
     core = await startCore(fakeHost(userDataDir).host);
     const listed = async () =>
-      (await core?.dispatch("inf:plugins:personal:list", []))?.extensions.map(
+      (await core?.dispatch("gm:plugins:personal:list", []))?.extensions.map(
         (view) => `${view.source}:${view.id}`,
       );
-    expect(await core.dispatch("inf:shell:preferences", [])).toMatchObject({
+    expect(await core.dispatch("gm:shell:preferences", [])).toMatchObject({
       panels: { enabled: false, offReason: "safe-mode" },
     });
     expect(await listed()).toEqual([]);
 
-    await core.dispatch("inf:settings:panels:set", [true]);
+    await core.dispatch("gm:settings:panels:set", [true]);
     await waitFor(() => core?.services.personal.snapshot().extensions.length === 2, 10_000);
     expect(await listed()).toEqual(["yours:clock", "installed:meter"]);
   });
 });
 
-// The captain, ending the alpha gate on the desktop call: "make a change to make
+// The person, ending the alpha gate on the desktop call: "make a change to make
 // it available in every build".
 describe("calls, offered by every build", () => {
   let core: Core | undefined;
@@ -851,15 +846,15 @@ describe("calls, offered by every build", () => {
       process.env.PI_OFFLINE = "1";
       const { host } = fakeHost(userDataDir, true);
       core = await startCore({ ...host, app: { ...host.app, version } });
-      expect(await core.dispatch("inf:call:shown", [])).toEqual({ shown: true });
+      expect(await core.dispatch("gm:call:shown", [])).toEqual({ shown: true });
       const state = createAppTools({
         dispatch: core.dispatch,
-        actor: () => ({ kind: "firstmate", wake: "captain" }),
+        actor: () => ({ kind: "gm", wake: "person" }),
         platform: "darwin",
       }).find((tool) => tool.name === "app_state");
       const keys = JSON.parse((await state?.run({ read: "keyboard.keys" }))?.text ?? "").value;
       const ids = keys.commands.map((command: { id: string }) => command.id);
-      expect(ids).toContain("firstmate.reply");
+      expect(ids).toContain("gm.reply");
       expect(ids).toContain("call.toggle");
       expect(ids).toContain("call.mute");
     },
@@ -897,25 +892,25 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   });
 
   const READS = [
-    ["inf:knowledge:collections", []],
-    ["inf:knowledge:graph", [{ scope: "captain" }]],
-    ["inf:knowledge:concepts", [{ scope: "captain" }]],
-    ["inf:knowledge:findings", [{ scope: "captain", filter: "recheck" }]],
-    ["inf:knowledge:entry", [{ id: "c-abcdef" }]],
-    ["inf:knowledge:directions", [{ scope: "captain" }]],
-    ["inf:knowledge:refs", [{ ids: ["f-abcdef"] }]],
-    ["inf:knowledge:uses", [{ task: "t-1" }]],
+    ["gm:knowledge:collections", []],
+    ["gm:knowledge:graph", [{ scope: "person" }]],
+    ["gm:knowledge:concepts", [{ scope: "person" }]],
+    ["gm:knowledge:findings", [{ scope: "person", filter: "recheck" }]],
+    ["gm:knowledge:entry", [{ id: "c-abcdef" }]],
+    ["gm:knowledge:directions", [{ scope: "person" }]],
+    ["gm:knowledge:refs", [{ ids: ["f-abcdef"] }]],
+    ["gm:knowledge:uses", [{ task: "t-1" }]],
   ] as const;
 
   it("a stable build answers every Knowledge read", async () => {
     const booted = await boot("0.2.0");
-    expect(await booted.dispatch("inf:knowledge:enabled", [])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:enabled", [])).toEqual({
       enabled: true,
       held: false,
     });
     for (const [channel, args] of READS) {
       await expect(booted.dispatch(channel, [...args] as never)).resolves.toHaveProperty("state");
-      // A view of this first mate asks them too (INF-1352's plan, piece 2).
+      // A view of this GM asks them too (a plan, piece 2).
       expect(invokeContract[channel].reach).toBe("views");
     }
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
@@ -924,15 +919,15 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
   it("an alpha answers them, and reading them makes no collection file", async () => {
     const booted = await boot("0.2.0-alpha.1");
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
-    expect(await booted.dispatch("inf:knowledge:enabled", [])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:enabled", [])).toEqual({
       enabled: true,
       held: false,
     });
-    expect(await booted.dispatch("inf:knowledge:collections", [])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:collections", [])).toEqual({
       state: "ready",
       collections: [
         {
-          scope: "captain",
+          scope: "person",
           name: "",
           private: true,
           concepts: 0,
@@ -940,7 +935,7 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
           directions: 0,
         },
         // The personal workspace is a project from the first start, so a
-        // panel instruction can be a direction scoped to it (INF-1054).
+        // panel instruction can be a direction scoped to it.
         {
           scope: expect.any(String),
           name: PERSONAL_WORKSPACE_NAME,
@@ -953,30 +948,30 @@ describe("the knowledge browser's reads, gated at the protocol", () => {
     });
     // Reading makes nothing: the first write makes the collection's file.
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
-    expect(await booted.dispatch("inf:knowledge:entry", [{ id: "c-abcdef" }])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:entry", [{ id: "c-abcdef" }])).toEqual({
       state: "missing",
     });
-    expect(await booted.dispatch("inf:knowledge:refs", [{ ids: ["f-abcdef"] }])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:refs", [{ ids: ["f-abcdef"] }])).toEqual({
       state: "ready",
       refs: [],
     });
-    expect(await booted.dispatch("inf:knowledge:uses", [{ task: "t-1" }])).toEqual({
+    expect(await booted.dispatch("gm:knowledge:uses", [{ task: "t-1" }])).toEqual({
       state: "ready",
       uses: [],
       total: 0,
     });
     expect(existsSync(join(userDataDir, "knowledge"))).toBe(false);
     await expect(
-      booted.dispatch("inf:knowledge:graph", [{ scope: "repo-elsewhere" }]),
+      booted.dispatch("gm:knowledge:graph", [{ scope: "repo-elsewhere" }]),
     ).rejects.toThrow("No collection repo-elsewhere");
   }, 60_000);
 });
 
 /**
- * Directions saved before HeyGM recorded where it heard the captain
- * (INF-6987's approved plan, piece P, and the captain's pick to confirm
- * them once on one card): the first start that finds them asks the first
- * mate once, through the real boot, and a later start does not ask again.
+ * Directions saved before HeyGM recorded where it heard the person
+ * (an approved plan, piece P, and the person's pick to confirm
+ * them once on one card): the first start that finds them asks the
+ * GM once, through the real boot, and a later start does not ask again.
  */
 describe("directions saved before heard marks", () => {
   let core: Core | undefined;
@@ -992,7 +987,7 @@ describe("directions saved before heard marks", () => {
     delete process.env.HEYGM_QUOTA_FIXTURE_DIR;
   });
 
-  it("ask the first mate to confirm them at the first start, and not after a restart", async () => {
+  it("ask the GM to confirm them at the first start, and not after a restart", async () => {
     userDataDir = scratchDir("heygm-core-heard-");
     quotaDir = quotaFixture("heygm-core-heard-quota-");
     process.env.PI_OFFLINE = "1";
@@ -1004,7 +999,7 @@ describe("directions saved before heard marks", () => {
       ["squash", "Squash-merge every pull request."],
       ["quiet", "Never post to the team channel."],
     ] as const)
-      earlier.directions.change({ op: "add", id, scope: "captain", text, reason: "Kept." });
+      earlier.directions.change({ op: "add", id, scope: "person", text, reason: "Kept." });
     earlier.close();
     // The collection as a build before heard marks left it.
     const older = new Database(join(dir, "knowledge.db"));
@@ -1030,7 +1025,7 @@ describe("directions saved before heard marks", () => {
     const asked = asks(first);
     expect(asked).toEqual([{ id: expect.any(Number), directions: ["d:quiet", "d:squash"] }]);
     await first.dispose();
-    // The captain ticked one on the confirm card; the other stays unmarked,
+    // The person ticked one on the confirm card; the other stays unmarked,
     // and the next start still asks nothing.
     const answered = new KnowledgeService({ dir, projects });
     answered.directions.change({
@@ -1050,7 +1045,7 @@ describe("directions saved before heard marks", () => {
 });
 
 /**
- * The idle ladder's clock survives the app closing (the captain's Q8,
+ * The idle ladder's clock survives the app closing (the person's Q8,
  * "durable next tick"): a record the ladder should already have acted on
  * while the app was shut acts at boot, from its saved clock and rung, once.
  * Driven through the real boot - migrations, the task writer, the boot
@@ -1062,7 +1057,7 @@ describe("the idle ladder across a restart", () => {
   let quotaDir: string;
 
   afterEach(async () => {
-    // Keep userData until the crew, the pool's background reset of the
+    // Keep userData until the studio, the pool's background reset of the
     // dropped task's working copy, and its trash deletion have finished:
     // git still reading a tree this removes logs a late failure.
     await core?.dispose();
@@ -1090,7 +1085,7 @@ describe("the idle ladder across a restart", () => {
     const tree = await new WorkspaceService(appPathsFor(userDataDir), {
       pool: false,
     }).createTaskWorktree("stuck-task");
-    // A crewmate idle for an hour and a half when the app last closed; the
+    // A helper idle for an hour and a half when the app last closed; the
     // ladder had nudged it and sent both wakes, the second 35 minutes ago.
     const db = openDatabase(userDataDir);
     const tasks = new TaskService({ db });
@@ -1114,7 +1109,7 @@ describe("the idle ladder across a restart", () => {
     core = await startCore(fakeHost(userDataDir).host);
     const booted = core;
     const stallCards = async () =>
-      (await booted.dispatch("inf:cards:list", [])).filter(
+      (await booted.dispatch("gm:cards:list", [])).filter(
         (card) => card.id === "card-stall-stuck-task",
       );
     await waitFor(() => booted.services.supervisor.cards.snapshot().length > 0, 10_000);
@@ -1129,7 +1124,7 @@ describe("the idle ladder across a restart", () => {
     booted.services.supervisor.watch.reconcileIdle(Date.now());
     expect(await stallCards()).toHaveLength(1);
 
-    await booted.dispatch("inf:cards:act", ["card-stall-stuck-task", "discard", "chrome"]);
+    await booted.dispatch("gm:cards:act", ["card-stall-stuck-task", "discard", "chrome"]);
     await waitFor(() => booted.services.tasks.get("stuck-task")?.status === "dropped", 10_000);
     expect(booted.services.tasks.get("stuck-task")?.closedReason).toBe("discarded");
     expect(await stallCards()).toEqual([]);
@@ -1145,7 +1140,7 @@ describe("the idle ladder across a restart", () => {
   // sweep asks whether work on a cut-off account moves by itself, which reads
   // each computer's accounts through the computer port, so the port is there
   // before boot recovery runs.
-  it("boots with work open on a home account a cut-off still holds, and tells the first mate once", async () => {
+  it("boots with work open on a home account a cut-off still holds, and tells the GM once", async () => {
     userDataDir = scratchDir("heygm-core-cut-off-");
     quotaDir = scratchDir("heygm-core-cut-off-quota-");
     writeFileSync(
@@ -1232,7 +1227,7 @@ describe("a microphone card an earlier version left", () => {
       "macOS will ask for microphone access the first time you hold to talk.",
     );
     const ids = async (booted: Core) =>
-      (await booted.dispatch("inf:cards:list", [])).map((card) => card.id);
+      (await booted.dispatch("gm:cards:list", [])).map((card) => card.id);
     expect(await ids(earlier)).toContain("card-voice-mic-primer");
     await earlier.dispose();
 
@@ -1244,11 +1239,11 @@ describe("a microphone card an earlier version left", () => {
 
 /**
  * The review of the language choice (docs/i18n.md, "The language choice"):
- * the captain's saved choice is the language from the moment the settings
- * open, so boot recovery and the first mate's inbox word their turns in it,
+ * the person's saved choice is the language from the moment the settings
+ * open, so boot recovery and the GM's inbox word their turns in it,
  * never in the computer's own.
  */
-describe("the captain's language choice at boot", () => {
+describe("the person's language choice at boot", () => {
   let core: Core | undefined;
   let userDataDir: string;
 
@@ -1278,7 +1273,7 @@ describe("the captain's language choice at boot", () => {
  * nothing is saved, and that key outlives an uninstall and a data wipe.
  * A key only the environment holds is no account the person added, so the
  * gate stays open (docs/first-launch.md), no session without an account runs
- * on it, and it never steers the first mate's automatic pick.
+ * on it, and it never steers the GM's automatic pick.
  */
 describe("a provider key in the environment at first launch", () => {
   let core: Core | undefined;
@@ -1319,10 +1314,10 @@ describe("a provider key in the environment at first launch", () => {
     core = await startCore(fakeHost(userDataDir, true).host);
     const { auth } = core.services;
     expect(auth.accountless().accountlessModels()).toEqual([]);
-    expect(await core.dispatch("inf:app:first-run", [])).toMatchObject({ gateOpen: true });
+    expect(await core.dispatch("gm:app:first-run", [])).toMatchObject({ gateOpen: true });
   }, 60_000);
 
-  it("picks the first mate's model from the OpenRouter account alone with OpenAI and Gemini keys set", async () => {
+  it("picks the GM's model from the OpenRouter account alone with OpenAI and Gemini keys set", async () => {
     userDataDir = scratchDir("heygm-core-env-key-");
     quotaDir = quotaFixture("heygm-core-env-key-quota-");
     process.env.PI_OFFLINE = "1";
@@ -1330,23 +1325,19 @@ describe("a provider key in the environment at first launch", () => {
     process.env.GEMINI_API_KEY = "not-a-real-key";
     seedOpenRouterKey(userDataDir);
     core = await startCore(fakeHost(userDataDir, true).host);
-    const { firstmate, settings, vault } = core.services;
+    const { gm, settings, vault } = core.services;
     await waitFor(() => vault.availableModels().length > 0, 30_000);
     expect(new Set(vault.availableModels().map((model) => model.provider))).toEqual(
       new Set(["openrouter"]),
     );
-    expect(firstmate.preflightModel()).toMatchObject({ provider: "openrouter" });
-    expect(settings.getFirstmateModel()).toMatchObject({ provider: "openrouter" });
+    expect(gm.preflightModel()).toMatchObject({ provider: "openrouter" });
+    expect(settings.getGmModel()).toMatchObject({ provider: "openrouter" });
   }, 60_000);
 
   it.each([
-    [
-      "moves a first mate an earlier version saved on the computer's OpenAI key",
-      false,
-      "openrouter",
-    ],
+    ["moves a GM an earlier version saved on the computer's OpenAI key", false, "openrouter"],
     // The person's own definition, on a start without the variable its key names.
-    ["keeps a first mate on an OpenAI models.json defines", true, "openai"],
+    ["keeps a GM on an OpenAI models.json defines", true, "openai"],
   ])(
     "%s",
     async (_what, defined, provider) => {
@@ -1362,14 +1353,14 @@ describe("a provider key in the environment at first launch", () => {
           JSON.stringify({ providers: { openai: { apiKey: "$OPENAI_API_KEY" } } }),
         );
       const database = openDatabase(userDataDir);
-      new SettingsStore(database).setFirstmateModel({ provider: "openai", id: "chat-latest" });
+      new SettingsStore(database).setGmModel({ provider: "openai", id: "chat-latest" });
       database.close();
       core = await startCore(fakeHost(userDataDir, true).host);
-      const { firstmate, settings, vault } = core.services;
+      const { gm, settings, vault } = core.services;
       await waitFor(() => vault.availableModels().length > 0, 30_000);
       expect(vault.availableModels().some((model) => model.provider === "openai")).toBe(false);
-      expect(firstmate.preflightModel()).toMatchObject({ provider });
-      expect(settings.getFirstmateModel()).toMatchObject({ provider });
+      expect(gm.preflightModel()).toMatchObject({ provider });
+      expect(settings.getGmModel()).toMatchObject({ provider });
     },
     60_000,
   );
@@ -1389,12 +1380,12 @@ describe("a provider key in the environment at first launch", () => {
       () => auth.customProviderModels().some((model) => model.provider === MOCK_PROVIDER_ID),
       30_000,
     );
-    expect(await core.dispatch("inf:app:first-run", [])).toMatchObject({ gateOpen: false });
+    expect(await core.dispatch("gm:app:first-run", [])).toMatchObject({ gateOpen: false });
   }, 60_000);
 });
 
 /**
- * pnpm dev on the person's own data (INF-5635's plan, piece 1): the source's
+ * pnpm dev on the person's own data (a plan, piece 1): the source's
  * package.json version names no release, so the record keeps the version the
  * installed app last opened it on, and the installed app's next start is no
  * upgrade from the source's version.
@@ -1429,7 +1420,7 @@ describe("a run from source on the person's own data", () => {
 });
 
 /**
- * The ask (INF-15353): a purged task's folder that a session still closing
+ * The ask: a purged task's folder that a session still closing
  * when the app quit wrote into, after the purge's removal, goes at the next
  * start. What the record keeps of it is the purge's hold (`PurgedFolderHolds`).
  */
@@ -1449,13 +1440,13 @@ describe("a purged task's folder a quit left", () => {
     process.env.PI_OFFLINE = "1";
     const paths = appPathsFor(userDataDir);
     const sessionRecord = (taskId: string, words: string) => {
-      const sessions = join(paths.crewmatesDir, taskId, "sessions");
+      const sessions = join(paths.helpersDir, taskId, "sessions");
       mkdirSync(sessions, { recursive: true });
       writeFileSync(
         join(sessions, "11111111-2222-4333-8444-555555555555.jsonl"),
         `${JSON.stringify({ type: "assistant", uuid: `${taskId}-c`, message: { content: words } })}\n`,
       );
-      return join(paths.crewmatesDir, taskId);
+      return join(paths.helpersDir, taskId);
     };
     // The session's last copy, written after the purge removed its task.
     const purged = sessionRecord("3f9a1c2e", "Counting");
@@ -1475,7 +1466,7 @@ describe("a purged task's folder a quit left", () => {
 
 describe("unsupported saved work stops before services start", () => {
   it("leaves accounts, conversations and launch state untouched", async () => {
-    const userData = scratchDir("fm-core-refusal-");
+    const userData = scratchDir("gm-core-refusal-");
     const db = openDatabase(userData);
     recordNewerMigration(db);
     db.close();
@@ -1492,15 +1483,15 @@ describe("unsupported saved work stops before services start", () => {
     await expect(startCore(host)).rejects.toMatchObject({ code: "unsupported-saved-data" });
     expect(existsSync(join(userData, "accounts"))).toBe(false);
     expect(existsSync(join(userData, "auth"))).toBe(false);
-    expect(existsSync(join(userData, "firstmate"))).toBe(false);
+    expect(existsSync(join(userData, "gm"))).toBe(false);
   });
 });
 
-// INF-13043 (INF-13035's approved plan, part 2): the record never opens over a join of this
+// An earlier task (an approved plan, part 2): the record never opens over a join of this
 // computer's work service a step of which could not be taken back yet; the next start tries again.
-describe("a join of the work beside the first mate held part way", () => {
+describe("a join of the work beside the GM held part way", () => {
   it("stops before the record opens, keeping the step for the next start", async () => {
-    const userData = scratchDir("fm-core-join-held-");
+    const userData = scratchDir("gm-core-join-held-");
     mkdirSync(join(userData, "work"), { mode: 0o700 });
     // The copy that step puts back cannot be read, as after a lost permission.
     const copy = join(userData, "moved-away", "joined-1", "kept-copy");
@@ -1518,16 +1509,16 @@ describe("a join of the work beside the first mate held part way", () => {
         joinWork: { version: "1.0.0", service: null, log: () => {} },
       }),
     ).rejects.toBeInstanceOf(JoinHeldError);
-    expect(existsSync(join(userData, "firstmate.db"))).toBe(false);
+    expect(existsSync(join(userData, "gm.db"))).toBe(false);
     expect(readFileSync(join(userData, JOINING_STEPS_FILE), "utf8")).toBe(steps);
   });
 });
 
-// INF-14072: a computer whose work an earlier version handed over to its first mate keeps the
+// A computer whose work an earlier version handed over to its GM keeps the
 // project folders that version left short, so the start after the update repairs them.
 describe("a project folder an earlier hand-over left short", () => {
   it("holds what its working copy names after the next start", async () => {
-    const userData = realpathSync(scratchDir("fm-core-hand-over-"));
+    const userData = realpathSync(scratchDir("gm-core-hand-over-"));
     const { project, copy } = await serviceCopy(userData, 2);
     await WORK.rebase(copy, "Hello");
     expect(await relinkCopy(userData)).toBe("linked");
@@ -1545,7 +1536,7 @@ describe("a project folder an earlier hand-over left short", () => {
 });
 
 /**
- * INF-4754's approved plan with the captain's answers: Batched pull requests
+ * An approved plan with the person's answers: Batched pull requests
  * starts off, so a project cannot newly choose them, and the start after the
  * update keeps it on for a home with a project already batching, which then
  * cannot turn it off while that project still uses it.
@@ -1567,22 +1558,22 @@ describe("Batched pull requests across the update that starts it off", () => {
     const earlier = await startCore(fakeHost(userDataDir).host);
     core = earlier;
     const batches = async (booted: Core) =>
-      (await booted.dispatch("inf:settings:runbooks:get", [])).find((book) => book.id === "batches")
+      (await booted.dispatch("gm:settings:runbooks:get", [])).find((book) => book.id === "batches")
         ?.enabled;
     expect(await batches(earlier)).toBe(false);
     const { repo } = await earlier.services.repos.setup({ kind: "init", name: "meter" });
     const origin = "https://github.com/o/meter.git";
     await git(repo.path, ["remote", "add", "origin", origin]);
-    await earlier.dispatch("inf:repos:configure", [repo.id, { origin, delivery: "direct-pr" }]);
+    await earlier.dispatch("gm:repos:configure", [repo.id, { origin, delivery: "direct-pr" }]);
     expect(
-      (await earlier.dispatch("inf:repos:list", [])).find((each) => each.id === repo.id),
+      (await earlier.dispatch("gm:repos:list", [])).find((each) => each.id === repo.id),
     ).toMatchObject({ batchesOffered: false });
     await expect(
-      earlier.dispatch("inf:repos:configure", [repo.id, { delivery: "queue-pr" }]),
+      earlier.dispatch("gm:repos:configure", [repo.id, { delivery: "queue-pr" }]),
     ).rejects.toThrow(BATCHES_OFF_REFUSAL);
-    await earlier.dispatch("inf:settings:runbooks:set", ["batches", true]);
+    await earlier.dispatch("gm:settings:runbooks:set", ["batches", true]);
     expect(
-      await earlier.dispatch("inf:repos:configure", [repo.id, { delivery: "queue-pr" }]),
+      await earlier.dispatch("gm:repos:configure", [repo.id, { delivery: "queue-pr" }]),
     ).toMatchObject({ delivery: "queue-pr", batchesOffered: true });
     // What an earlier version saved: a batched project and no switch for the runbook.
     earlier.services.settings.setRunbookStates({});
@@ -1591,7 +1582,7 @@ describe("Batched pull requests across the update that starts it off", () => {
     const next = await startCore(fakeHost(userDataDir).host);
     core = next;
     expect(await batches(next)).toBe(true);
-    await expect(next.dispatch("inf:settings:runbooks:set", ["batches", false])).rejects.toThrow(
+    await expect(next.dispatch("gm:settings:runbooks:set", ["batches", false])).rejects.toThrow(
       offerInUse(BATCHED_PULL_REQUESTS_OFFER, ["meter"]),
     );
     expect(await batches(next)).toBe(true);

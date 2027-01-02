@@ -44,7 +44,7 @@ export type CompactedEventData = {
   /**
    * Every inbox row a folded note named delivered, so a steer kept for the
    * next turn, which is never folded, still reads delivered
-   * (`CrewTurns.noteKeptGuidance`).
+   * (`StudioTurns.noteKeptGuidance`).
    */
   delivered?: number[];
 };

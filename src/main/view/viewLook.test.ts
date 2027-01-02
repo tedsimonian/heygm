@@ -14,7 +14,7 @@ function obstructed(): { look: ViewLook; told: ShellPreferences[] } {
   const told: ShellPreferences[] = [];
   const look = new ViewLook(new JoinedHome(dir), (value) => told.push(value));
   const { appearance } = DEFAULT_SHELL_PREFERENCES;
-  answerOwnLook(look, "inf:settings:appearance:set", [{ ...appearance, size: 110 }]);
+  answerOwnLook(look, "gm:settings:appearance:set", [{ ...appearance, size: 110 }]);
   expect(new ViewLook(new JoinedHome(dir), () => {}).get().appearance.size).toBe(110);
   rmSync(join(dir, "appearance.json"));
   mkdirSync(join(dir, "appearance.json"));
@@ -22,12 +22,12 @@ function obstructed(): { look: ViewLook; told: ShellPreferences[] } {
   return { look, told };
 }
 
-// INF-8433: the controlling window kept and showed a size its local write never saved, so
+// The controlling window kept and showed a size its local write never saved, so
 // Settings could not show its refusal and the saved look again.
 it("refuses the controlling window's appearance save when this Mac cannot write it", () => {
   const { look, told } = obstructed();
   const tried = { ...look.get().appearance, size: 125 as const };
-  expect(() => answerOwnLook(look, "inf:settings:appearance:set", [tried])).toThrow();
+  expect(() => answerOwnLook(look, "gm:settings:appearance:set", [tried])).toThrow();
   expect(look.get().appearance.size).toBe(110);
   expect(told).toEqual([]);
 });
@@ -36,14 +36,14 @@ it("refuses the controlling window's layout save when this Mac cannot write it",
   const { look, told } = obstructed();
   const was = look.get().layout;
   const tried = { ...was, focusedProjectId: "project-1" };
-  expect(() => answerOwnLook(look, "inf:settings:layout:set", [tried])).toThrow();
+  expect(() => answerOwnLook(look, "gm:settings:layout:set", [tried])).toThrow();
   expect(look.get().layout).toEqual(was);
   expect(told).toEqual([]);
 });
 
-// The beside window's look is kept by the first mate it follows; this Mac's copy only keeps
+// The beside window's look is kept by the GM it follows; this Mac's copy only keeps
 // drawing with it, so a failed copy stays quiet (docs/run.md, "The window opened beside it").
-it("still follows the first mate's kept appearance when this Mac cannot copy it", () => {
+it("still follows the GM's kept appearance when this Mac cannot copy it", () => {
   const { look, told } = obstructed();
   const kept = { ...look.get().appearance, size: 125 as const };
   expect(look.followAppearance(kept)).toEqual(kept);
@@ -60,7 +60,7 @@ const HARBOUR = {
     accent: "#3fd0c9",
     hot: "#ffd23d",
     danger: "#ff5a4d",
-    captain: "#c79bff",
+    person: "#c79bff",
   },
 };
 const RAIN = {
@@ -73,64 +73,64 @@ const RAIN = {
 const listed = (has: boolean): OwnList =>
   has ? { styles: [RAIN], themes: [HARBOUR] } : NO_OWN_LIST;
 
-type Mate = "studio" | "pro";
-type Step = { kind: "show" | "toggle"; mate: Mate } | { kind: "wear" | "base" | "save" };
+type GM = "studio" | "pro";
+type Step = { kind: "show" | "toggle"; gm: GM } | { kind: "wear" | "base" | "save" };
 const STEPS: readonly Step[] = [
-  { kind: "show", mate: "studio" },
-  { kind: "show", mate: "pro" },
-  { kind: "toggle", mate: "studio" },
-  { kind: "toggle", mate: "pro" },
+  { kind: "show", gm: "studio" },
+  { kind: "show", gm: "pro" },
+  { kind: "toggle", gm: "studio" },
+  { kind: "toggle", gm: "pro" },
   { kind: "wear" },
   { kind: "base" },
   { kind: "save" },
 ];
-const said = (step: Step) => ("mate" in step ? `${step.kind} ${step.mate}` : step.kind);
+const said = (step: Step) => ("gm" in step ? `${step.kind} ${step.gm}` : step.kind);
 
 /**
  * The rule as the person meets it, apart from the code: what they wear
- * changes when they pick, or when a first mate whose list held it, as this
+ * changes when they pick, or when a GM whose list held it, as this
  * computer last heard that list, is heard without it.
  */
 type Model = {
-  lists: Record<Mate, boolean>;
-  heard: Record<Mate, boolean>;
-  shown: Mate;
+  lists: Record<GM, boolean>;
+  heard: Record<GM, boolean>;
+  shown: GM;
   wearing: boolean;
 };
-function hearModel(model: Model, mate: Mate): void {
-  if (model.wearing && model.heard[mate] && !model.lists[mate]) model.wearing = false;
-  model.heard[mate] = model.lists[mate];
+function hearModel(model: Model, gm: GM): void {
+  if (model.wearing && model.heard[gm] && !model.lists[gm]) model.wearing = false;
+  model.heard[gm] = model.lists[gm];
 }
 function stepModel(model: Model, step: Step): void {
   if (step.kind === "show") {
-    model.shown = step.mate;
-    hearModel(model, step.mate);
+    model.shown = step.gm;
+    hearModel(model, step.gm);
   } else if (step.kind === "toggle") {
-    model.lists[step.mate] = !model.lists[step.mate];
-    if (model.shown === step.mate) hearModel(model, step.mate);
+    model.lists[step.gm] = !model.lists[step.gm];
+    if (model.shown === step.gm) hearModel(model, step.gm);
   } else if (step.kind === "wear") {
     if (model.heard[model.shown]) model.wearing = true;
   } else if (step.kind === "base") model.wearing = false;
 }
 
 /**
- * One computer with no first mate of its own that keeps two, Studio in the
+ * One computer with no GM of its own that keeps two, Studio in the
  * top folder beside the look and MacBook Pro under `kept/`, as `ViewBackend`
  * opens a look for each: Studio joined first with its list, then MacBook Pro,
  * whose join adds what this computer then showed, and the window shows it.
  */
-function twoFirstMates(studio: boolean, pro: boolean) {
-  const top = scratchDir("view-look-mates-");
-  const folders: Record<Mate, JoinedHome> = {
+function twoGms(studio: boolean, pro: boolean) {
+  const top = scratchDir("view-look-gms-");
+  const folders: Record<GM, JoinedHome> = {
     studio: new JoinedHome(top),
     pro: new JoinedHome(join(top, "kept", "pro")),
   };
-  const open = (mate: Mate) =>
+  const open = (gm: GM) =>
     new ViewLook(
       new JoinedHome(top),
       () => {},
       () => true,
-      folders[mate],
+      folders[gm],
     );
   const lists = { studio, pro: pro || studio };
   const first = open("studio");
@@ -144,11 +144,11 @@ function twoFirstMates(studio: boolean, pro: boolean) {
   const model: Model = { lists: { ...lists }, heard: { ...lists }, shown: "pro", wearing: false };
   const step = (taken: Step) => {
     if (taken.kind === "show") {
-      shown = open(taken.mate);
-      shown.keepList(listed(lists[taken.mate]));
+      shown = open(taken.gm);
+      shown.keepList(listed(lists[taken.gm]));
     } else if (taken.kind === "toggle") {
-      lists[taken.mate] = !lists[taken.mate];
-      if (model.shown === taken.mate) shown.keepList(listed(lists[taken.mate]));
+      lists[taken.gm] = !lists[taken.gm];
+      if (model.shown === taken.gm) shown.keepList(listed(lists[taken.gm]));
     } else {
       const now = shown.get().appearance;
       // Settings offers only what the window lists, and saves the whole look it was served.
@@ -169,10 +169,10 @@ function twoFirstMates(studio: boolean, pro: boolean) {
 const stateOf = (model: Model) =>
   JSON.stringify([model.lists, model.heard, model.shown, model.wearing]);
 
-// INF-9845, from review INF-9815's S3: a switch dropped the worn own theme and played own style.
+// From review an earlier task's S3: a switch dropped the worn own theme and played own style.
 // Every state the model can reach from each start the two joins can leave, and every step from
 // each, run on the real look and its saved files by the shortest steps that reach that state.
-it("changes what this computer wears and plays only on the person's pick, or when a first mate whose list held it is heard without it", () => {
+it("changes what this computer wears and plays only on the person's pick, or when a GM whose list held it is heard without it", () => {
   const starts = [
     [false, false],
     [false, true],
@@ -181,7 +181,7 @@ it("changes what this computer wears and plays only on the person's pick, or whe
   const seen = new Set<string>();
   const queue: { start: (typeof starts)[number]; steps: Step[] }[] = [];
   for (const start of starts) {
-    const run = twoFirstMates(start[0], start[1]);
+    const run = twoGms(start[0], start[1]);
     if (!seen.has(stateOf(run.model))) queue.push({ start, steps: [] });
     seen.add(stateOf(run.model));
   }
@@ -190,7 +190,7 @@ it("changes what this computer wears and plays only on the person's pick, or whe
     for (const last of STEPS) {
       const steps = [...next.steps, last];
       const [studio, pro] = next.start;
-      const run = twoFirstMates(studio, pro);
+      const run = twoGms(studio, pro);
       for (const [index, taken] of steps.entries()) {
         run.step(taken);
         const look = run.look();
@@ -200,7 +200,7 @@ it("changes what this computer wears and plays only on the person's pick, or whe
           .join(", ")}`;
         expect(look.colorTheme === HARBOUR.id, `wears, ${at}`).toBe(run.model.wearing);
         expect(look.ambientStyle === RAIN.id, `plays, ${at}`).toBe(run.model.wearing);
-        // Settings lists the shown first mate's own list, as last heard.
+        // Settings lists the shown GM's own list, as last heard.
         expect(look.ownColorThemes?.map((theme) => theme.id) ?? [], `lists, ${at}`).toEqual(
           run.model.heard[run.model.shown] ? [HARBOUR.id] : [],
         );

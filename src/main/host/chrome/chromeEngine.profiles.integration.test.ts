@@ -136,8 +136,8 @@ fs.createReadStream(null, { fd: 3 }).on("data", (chunk) => {
  * Under the managed key disableBuiltInBrowserEngine each browser is its own
  * Chrome in a fresh profile on disk, removed when it closes, and the
  * browser's own managed policy decides whether it may open at all
- * (docs/task-browser.md, "Installed browser engines"; INF-10824's goal and
- * the captain's profile-per-browser answer).
+ * (docs/task-browser.md, "Installed browser engines"; an earlier task's goal and
+ * the person's profile-per-browser answer).
  */
 describe.skipIf(!chrome)("one browser's own Chrome under the managed key", () => {
   /** A fresh-profile engine as the host makes one, with a stand-in for the browser's own policy. */
@@ -221,7 +221,7 @@ describe.skipIf(!chrome)("one browser's own Chrome under the managed key", () =>
     expect(existsSync(profileDir)).toBe(false);
   });
 
-  // INF-10824's review, F4: a Chrome that fails at its start never reaches
+  // A review, F4: a Chrome that fails at its start never reaches
   // its stop, yet docs/task-browser.md says its folder goes once it exits.
   it("removes the profile and tells its owner when Chrome ends at its start", async () => {
     const dir = scratchDir("chrome-ends-at-start-");
@@ -237,7 +237,7 @@ describe.skipIf(!chrome)("one browser's own Chrome under the managed key", () =>
     expect(existsSync(downloadsDir)).toBe(false);
   });
 
-  // INF-10824's review, F3: the kept profile's Chrome outlives a missed
+  // A review, F3: the kept profile's Chrome outlives a missed
   // extension wait, so the next open waits again instead of refusing at once.
   it("waits again in the kept profile once an extension that missed its wait installs", async () => {
     const missing = "abcdefghijklmnopabcdefghijklmnop";
@@ -270,7 +270,7 @@ describe.skipIf(!chrome)("one browser's own Chrome under the managed key", () =>
 
 /**
  * Where Chrome keeps a profile's disk cache (docs/task-browser.md, "Installed
- * browser engines"; INF-16035): inside the profile folder. For a profile under
+ * browser engines"): inside the profile folder. For a profile under
  * the app data folder, as the app's are on a Mac and on Linux, Chrome would
  * otherwise keep it in the cache folder, which the files command does not
  * refuse and a fresh profile's stop left behind. Each profile sits under a

@@ -55,7 +55,7 @@ describe("the phone's quota read for a panel", () => {
       { onValue: (value) => seen.push(value), onError: () => {} },
     );
     await expect.poll(() => seen.length).toBe(1);
-    expect(asked).toEqual(["inf:quota:snapshot"]);
+    expect(asked).toEqual(["gm:quota:snapshot"]);
     expect(seen[0]).toStrictEqual({
       fetchedAt: 1_795_000_000_000,
       providers: [
@@ -76,7 +76,7 @@ describe("the phone's quota read for a panel", () => {
 });
 
 /**
- * INF-10410: a phone that comes back after a long gap often reads everything
+ * A phone that comes back after a long gap often reads everything
  * again instead of hearing the pushes it missed, and a drawn panel's store
  * changes come only as pushes. The panel page's store hears that reload.
  */
@@ -90,7 +90,7 @@ describe("a panel page's store on the phone", () => {
     const ask = async (channel: string, args: unknown[]) => {
       asked.push([channel, ...args]);
       const request = args[0] as PersonalStoreRequest;
-      if (channel !== "inf:plugins:db" || request.op !== "list") return {};
+      if (channel !== "gm:plugins:db" || request.op !== "list") return {};
       return {
         entries: Object.entries(rows).map(([key, value]) => ({ key, value, updatedAt: 1 })),
       };
@@ -115,20 +115,20 @@ describe("a panel page's store on the phone", () => {
     );
     const notices = () =>
       posted.flatMap((message) => (message.type === "store" ? [message.key] : []));
-    controller.receive({ fm: 2, type: "ready" });
-    reads.push("inf:plugins:db", { extensionId: "rolling-alpha", key: "now" });
+    controller.receive({ gm: 2, type: "ready" });
+    reads.push("gm:plugins:db", { extensionId: "rolling-alpha", key: "now" });
     expect(notices()).toEqual(["now"]);
     posted.length = 0;
 
     reads.resync();
     await expect.poll(() => notices()).toEqual(["now", "ios"]);
-    expect(asked).toEqual([["inf:plugins:db", { op: "list", extensionId: "rolling-alpha" }]]);
+    expect(asked).toEqual([["gm:plugins:db", { op: "list", extensionId: "rolling-alpha" }]]);
     controller.dispose();
   });
 });
 
 /**
- * The ask (INF-11605): a panel or a card is never handed a Claude account's
+ * The ask: a panel or a card is never handed a Claude account's
  * sign-in email in its feed or a task's record, while the app's own panels
  * keep it. Every frame host reads through `FrameSubscriptions`, so a page on
  * the phone asks as the desktop window does; a home without the change
@@ -139,7 +139,7 @@ describe("a frame's feed read on the phone", () => {
     kind: "info",
     text: "Noted: Account 1 ran out of allowance, so this task moved by itself to the Claude account Account 2; it keeps its conversation",
     at: 1_796_950_000_000,
-    taskKey: "INF-12",
+    taskKey: "HGM-12",
     event: "note",
   };
 
@@ -152,9 +152,9 @@ describe("a frame's feed read on the phone", () => {
       { executor: reads.executor, fetch: async () => ({ ok: false }) as never },
       { post: (message) => posted.push(message) },
     );
-    controller.receive({ fm: 2, type: "ready" });
+    controller.receive({ gm: 2, type: "ready" });
     controller.receive({
-      fm: 2,
+      gm: 2,
       type: "request",
       id: 1,
       verb: "subscribe",
@@ -170,11 +170,11 @@ describe("a frame's feed read on the phone", () => {
 
   it("asks the home for named lines for every frame but the app's own", async () => {
     for (const [pluginId, asks] of [
-      ["personal-crew-reports", [{ panel: true }]],
+      ["personal-studio-reports", [{ panel: true }]],
       ["installed-standup", [{ panel: true }]],
       ["host", [{ panel: true }]],
-      ["firstmate", []],
-      ["firstmate-gated-batches", []],
+      ["gm", []],
+      ["gm-gated-batches", []],
     ] as const) {
       const asked: unknown[][] = [];
       const { controller, values } = subscribed(pluginId, async (channel, args) => {
@@ -182,20 +182,20 @@ describe("a frame's feed read on the phone", () => {
         return [LINE];
       });
       await expect.poll(() => values()).toEqual([[LINE]]);
-      expect(asked, pluginId).toEqual([["inf:feed:recent", ...asks]]);
+      expect(asked, pluginId).toEqual([["gm:feed:recent", ...asks]]);
       controller.dispose();
     }
   });
 
   it("reads the lines as recorded from a home that refuses the argument", async () => {
     const asked: unknown[][] = [];
-    const { controller, values } = subscribed("personal-crew-reports", async (channel, args) => {
+    const { controller, values } = subscribed("personal-studio-reports", async (channel, args) => {
       asked.push([channel, ...args]);
-      if (args.length > 0) throw new Error("inf:feed:recent: too many arguments");
+      if (args.length > 0) throw new Error("gm:feed:recent: too many arguments");
       return [LINE];
     });
     await expect.poll(() => values()).toEqual([[LINE]]);
-    expect(asked).toEqual([["inf:feed:recent", { panel: true }], ["inf:feed:recent"]]);
+    expect(asked).toEqual([["gm:feed:recent", { panel: true }], ["gm:feed:recent"]]);
     controller.dispose();
   });
 });
@@ -240,7 +240,7 @@ describe("a panel page that shows again after updates it never heard", () => {
   const gauge: Card = {
     id: "gauge-card",
     taskId: "harbour",
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: "Which gauge should the reading come from",
     meta: "Read the harbour gauge",
@@ -270,10 +270,10 @@ describe("a panel page that shows again after updates it never heard", () => {
     let music = false;
     // In milliseconds: the cards arrive while the board's own answer is still on its way.
     const answers: Record<string, [number, () => unknown]> = {
-      "inf:cards:list": [80, () => cards],
-      "inf:tasks:board": [120, () => board],
-      "inf:feed:recent": [20, () => feed],
-      "inf:settings:current": [20, () => ({ "ambient-music": { on: music } })],
+      "gm:cards:list": [80, () => cards],
+      "gm:tasks:board": [120, () => board],
+      "gm:feed:recent": [20, () => feed],
+      "gm:settings:current": [20, () => ({ "ambient-music": { on: music } })],
     };
     const reads = phoneReads(async (channel) => {
       const [ms, answer] = answers[channel] ?? [0, () => undefined];
@@ -311,7 +311,7 @@ describe("a panel page that shows again after updates it never heard", () => {
       reads.resync();
       if (at !== null) {
         await vi.advanceTimersByTimeAsync(at);
-        reads.push("inf:cards", cards);
+        reads.push("gm:cards", cards);
       }
       await vi.advanceTimersByTimeAsync(1_000);
 

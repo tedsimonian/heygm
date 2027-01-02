@@ -4,11 +4,6 @@ import { join } from "node:path";
 
 /** The folder downloaded workflow artifacts go in, at the top of a task's working copy. */
 export const ARTIFACTS_FOLDER = ".heygm-artifacts";
-/**
- * The folder a computer from before the HeyGM rename writes them in
- * (`HEYGM_NAMES_SINCE`), so the home names that path to its crewmate.
- */
-export const OLDER_ARTIFACTS_FOLDER = ".firstmate-artifacts";
 
 /** A selection's name in its path: the first twelve hex digits of its SHA-256. */
 export const ARTIFACT_PART = /^[0-9a-f]{12}$/;
@@ -19,15 +14,10 @@ export const ARTIFACT_PART = /^[0-9a-f]{12}$/;
  * chose. A selection of its files (`part`, the start of the saved
  * archive's SHA-256) sits beside the whole archive.
  */
-export function artifactPath(
-  runId: number,
-  artifactId: number,
-  folder: string = ARTIFACTS_FOLDER,
-  part?: string,
-): string {
+export function artifactPath(runId: number, artifactId: number, part?: string): string {
   if (part !== undefined && !ARTIFACT_PART.test(part))
     throw new Error("An artifact part is twelve hexadecimal digits.");
-  return `${folder}/run-${runId}/artifact-${artifactId}${part ? `-${part}` : ""}.zip`;
+  return `${ARTIFACTS_FOLDER}/run-${runId}/artifact-${artifactId}${part ? `-${part}` : ""}.zip`;
 }
 
 export class ArtifactFolderError extends Error {
@@ -39,7 +29,7 @@ export class ArtifactFolderError extends Error {
 
 /**
  * Writes a downloaded artifact into the working copy at `cwd`, the same on
- * this Mac and on a computer that runs work (docs/helper.md, "Its working
+ * this Mac and on a computer that runs work (docs/work-mode.md, "Its working
  * copies"): each folder made 0700 and refused when it is a link, and the
  * file created 0600, never following a link and never over a file already
  * there (`EEXIST`). Answers the path it wrote, relative to the working copy.
@@ -60,7 +50,7 @@ export async function writeArtifact(
     const stat = await lstat(dir);
     if (stat.isSymbolicLink() || !stat.isDirectory()) throw new ArtifactFolderError();
   }
-  const relativePath = artifactPath(runId, artifactId, ARTIFACTS_FOLDER, part);
+  const relativePath = artifactPath(runId, artifactId, part);
   const file = await open(
     join(root, relativePath),
     constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY | constants.O_NOFOLLOW,

@@ -1,4 +1,4 @@
-// Voice regression measured by FI3-1054: seven budgets on the threads and
+// Voice regression measured by an earlier task: seven budgets on the threads and
 // processes that draw the window, while the real model transcribes.
 // Needs the real 1.6 GB model: HEYGM_VOICE_MODEL_DIR=<.../models/whisper-large-v3-turbo>.
 // macOS only (reads process footprints with `footprint`).
@@ -136,7 +136,7 @@ test("starting and ending voice input leaves the window thread free", {
         { timeout: 120_000 },
       );
 
-    // First use, traced: the model loads while the captain talks.
+    // First use, traced: the model loads while the person talks.
     await app.evaluate(async ({ contentTracing }, config) => {
       await contentTracing.startRecording(config);
     }, TRACE);

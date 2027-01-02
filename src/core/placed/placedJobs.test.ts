@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -18,13 +18,12 @@ import {
   scriptedClaudeWorld,
 } from "../../../tests/helpers/scriptedClaudeContract";
 import { renderDirections } from "../knowledge/directions";
-import { crewmateRenewedNote, crewmateRestartText } from "../orchestrator/crewSession";
 import { JOB_BOUND_MS } from "../orchestrator/idleLadder";
 import { unnamedBackgroundWork } from "../orchestrator/jobWakes";
-import { crewmateSessionsDir } from "../paths";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
-import { crewmateComputersNote } from "../pi/piResources";
-import type { CrewmateTool } from "../session/tools";
+import { helperRenewedNote, helperRestartText } from "../orchestrator/studioSession";
+import { HELPER_TOOLS } from "../pi/helperTaskTools";
+import { helperComputersNote } from "../pi/piResources";
+import type { HelperTool } from "../session/tools";
 
 /**
  * A task that runs on a computer that runs work (`tests/helpers/placedWorld.ts`):
@@ -61,9 +60,9 @@ placedWorldHooks({
   },
 });
 
-/** The crewmate tools a newer version binds, with one of them described in other words. */
-function reworded(name: string): CrewmateTool[] {
-  return CREWMATE_TOOLS.map((tool: CrewmateTool): CrewmateTool => {
+/** The helper tools a newer version binds, with one of them described in other words. */
+function reworded(name: string): HelperTool[] {
+  return HELPER_TOOLS.map((tool: HelperTool): HelperTool => {
     if (tool.name !== name) return tool;
     const description = `${tool.description} Updated.`;
     return {
@@ -78,10 +77,10 @@ function reworded(name: string): CrewmateTool[] {
 }
 
 describe("a task that runs on a computer that runs work", () => {
-  // INF-1536: INF-1534's Pi crewmate there, whose Gmail read became a
+  // An earlier task's Pi helper there, whose Gmail read became a
   // background job, was asked when it would look again at "background work
   // in the Claude client".
-  describe("words about a Pi crewmate's background job there (INF-1536)", () => {
+  describe("words about a Pi helper's background job there", () => {
     async function endTurnWithJob(at: Awaited<ReturnType<typeof world>>, taskId: string) {
       const answered = "I pick up its result when it ends.";
       model([
@@ -108,12 +107,12 @@ describe("a task that runs on a computer that runs work", () => {
     /** The words of a job's command in a steer, as its JSON request carries them. */
     const quoted = (command: string) => JSON.stringify(`: "${command}".`).slice(1, -1);
 
-    it("names the job's command in the check-back ask, the crew line and the job bound's wake", async () => {
+    it("names the job's command in the check-back ask, the studio line and the job bound's wake", async () => {
       const at = await world(undefined, { jobs: true });
       const ask = await endTurnWithJob(at, "t-job-named");
       const home = at.home();
       expect(ask).toContain(quoted("sleep 600"));
-      expect(home.supervisor.facts.crewStatus("t-job-named")[0]?.job).toMatch(/: sleep 600$/);
+      expect(home.supervisor.facts.studioStatus("t-job-named")[0]?.job).toMatch(/: sleep 600$/);
       const wakes = home.wakes.length;
       home.supervisor.watch.reconcileIdle(now() + JOB_BOUND_MS);
       expect(
@@ -134,7 +133,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
   });
 
-  // INF-17742: a purge leaves none of a task's command output on the
+  // A purge leaves none of a task's command output on the
   // computer it ran on, nor does a command that outlives the purge write more.
   it("removes a purged task's long command output there, and a command still running then writes no more", async () => {
     const project = await gitProject();
@@ -182,10 +181,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(existsSync(root)).toBe(false);
   });
 
-  // INF-367: a computer's restart reports each background job it cut off
-  // once to its task, so an idle crewmate never waits for an exit that
+  // A computer's restart reports each background job it cut off
+  // once to its task, so an idle helper never waits for an exit that
   // cannot arrive.
-  it("tells a crewmate waiting on a background job, as its next turn and once, that its computer's restart stopped the job (INF-367)", async () => {
+  it("tells a helper waiting on a background job, as its next turn and once, that its computer's restart stopped the job", async () => {
     const at = await world(undefined, { jobs: true });
     const waiting = "The suite runs as a background job; I will pick up its result.";
     const answered = "I pick up its result when it ends.";
@@ -199,7 +198,7 @@ describe("a task that runs on a computer that runs work", () => {
         ],
       },
       { text: waiting },
-      // Its turn ended with the job running: the one check-back ask (INF-1244).
+      // Its turn ended with the job running: the one check-back ask.
       { text: answered },
       { text: "Running the suite again." },
     ]);
@@ -225,10 +224,10 @@ describe("a task that runs on a computer that runs work", () => {
     expect(api.requests.length - requests).toBe(4);
   });
 
-  // INF-379: a Claude crewmate's background work runs inside its client,
+  // A Claude helper's background work runs inside its client,
   // which the computer's restart ends; as for a background job, the next
-  // start tells its task once, so the crewmate never waits on work that ended.
-  it("tells a Claude crewmate waiting on its background work, as its next turn and once, that its computer's restart stopped it (INF-379)", async () => {
+  // start tells its task once, so the helper never waits on work that ended.
+  it("tells a Claude helper waiting on its background work, as its next turn and once, that its computer's restart stopped it", async () => {
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, { claude });
@@ -266,11 +265,11 @@ describe("a task that runs on a computer that runs work", () => {
     expect(claude.served().length - asked).toBe(1);
   });
 
-  // INF-405: the home's quit lets go of each conversation it holds there,
+  // The home's quit lets go of each conversation it holds there,
   // and an idle Claude client ends with its background work while that
-  // computer runs on; the crewmate is told once, as its next turn, when the
+  // computer runs on; the helper is told once, as its next turn, when the
   // home is back.
-  it("tells a Claude crewmate once, as its next turn, that its background work there ended when the home's restart let go of its client (INF-405)", async () => {
+  it("tells a Claude helper once, as its next turn, that its background work there ended when the home's restart let go of its client", async () => {
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, { claude });
@@ -309,7 +308,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(claude.served().length - asked).toBe(1);
   });
 
-  it("tells a Claude crewmate its brief and where its earlier conversation is when that computer's update starts it over, and only once (INF-296)", async () => {
+  it("tells a Claude helper its brief and where its earlier conversation is when that computer's update starts it over, and only once", async () => {
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
     const at = await world(undefined, { claude });
@@ -319,7 +318,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-renew")?.activity).toBe("idle");
     const earlier = home.tasks.get("t-renew")?.sessionFile ?? "";
     expect(earlier).not.toBe("");
-    // INF-1295/F1: identity follows the resume token, not a placed proxy's construction id.
+    // An earlier task/F1: identity follows the resume token, not a placed proxy's construction id.
     const initialSessions = home.tasks.archive.sessions("t-renew");
     expect(initialSessions).toMatchObject([
       { conversation: earlier, device_id: at.deviceId, began: "start", current: true },
@@ -364,9 +363,7 @@ describe("a task that runs on a computer that runs work", () => {
     const moved = () =>
       home.tasks
         .timeline("t-renew")
-        .filter(
-          (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
-        );
+        .filter((event) => event.kind === "note" && event.text === helperRenewedNote(renewal).text);
     expect(moved()).toHaveLength(1);
     expect(moved()[0]?.data).toMatchObject({ conversation: renewal });
 
@@ -376,7 +373,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(readFileSync(transcript, "utf8")).toContain("Fix the footer.");
     // After the brief, the task's yeses and policies as they stand now (#1523): none recorded.
     const policies = home.tasks.policiesOf(home.tasks.get("t-renew"));
-    const told = crewmateRestartText({
+    const told = helperRestartText({
       restart: renewal,
       taskKey: home.tasks.get("t-renew")?.key ?? "",
       brief,
@@ -384,10 +381,10 @@ describe("a task that runs on a computer that runs work", () => {
       now: { allowed: { allowances: [] }, ...(policies ? { policies } : {}) },
     });
     const asked = claude.served().length;
-    await home.supervisor.steer.steerCrewmate("t-renew", "Make it blue too.");
+    await home.supervisor.steer.steerHelper("t-renew", "Make it blue too.");
     await expect.poll(() => claude.served().length).toBe(asked + 1);
-    // The new conversation has never read the captain's computers, so its first turn carries them.
-    const computers = crewmateComputersNote({
+    // The new conversation has never read the person's computers, so its first turn carries them.
+    const computers = helperComputersNote({
       here: "Builder",
       workers: [{ name: "Builder", sameComputer: true }],
     });
@@ -400,7 +397,7 @@ describe("a task that runs on a computer that runs work", () => {
     // A home restart while that computer still holds it: the same conversation, said nothing again.
     await at.restartHome();
     const after = at.home();
-    await after.supervisor.steer.steerCrewmate("t-renew", "And the header.");
+    await after.supervisor.steer.steerHelper("t-renew", "And the header.");
     await expect.poll(() => claude.served().length).toBe(asked + 2);
     const since = claude.served().at(-1)?.said ?? "";
     expect(since).toContain("And the header.");
@@ -414,23 +411,21 @@ describe("a task that runs on a computer that runs work", () => {
       completedSessions.map(({ last_at: _last, ...row }) => row),
     );
     console.info(
-      "INF-1295 remote Claude association lifecycle",
+      "HGM-1295 remote Claude association lifecycle",
       JSON.stringify({ initialSessions, renewedSessions, completedSessions, restartedSessions }),
     );
     expect(
       after.tasks
         .timeline("t-renew")
-        .filter(
-          (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
-        ),
+        .filter((event) => event.kind === "note" && event.text === helperRenewedNote(renewal).text),
     ).toHaveLength(1);
   });
 
-  // INF-2599, the captain: "Send a crewmate its directions once, and again
+  // The person: "Send a helper its directions once, and again
   // only when they change". The home holds what a placed conversation was
   // told by the session it holds, which a computer's restart keeps while the
-  // conversation there starts over (INF-2842's finding).
-  it("tells a Claude crewmate its project's directions again when that computer's update starts its conversation over (INF-2599)", async () => {
+  // conversation there starts over (an earlier task's finding).
+  it("tells a Claude helper its project's directions again when that computer's update starts its conversation over", async () => {
     const project = await gitProject();
     const claude = await scriptedClaudeWorld();
     stops.push(scriptedClaudeCleanup);
@@ -448,7 +443,7 @@ describe("a task that runs on a computer that runs work", () => {
     });
     const directions =
       renderDirections(
-        knowledge.directions.standing({ kind: "crewmate", taskId: "t-told", repoId: repo.id }),
+        knowledge.directions.standing({ kind: "helper", taskId: "t-told", repoId: repo.id }),
       ) ?? "";
     expect(directions).toContain("Do not re-review a task only because main moved.");
     claude.answer({ text: "Looking at the footer." });
@@ -460,7 +455,7 @@ describe("a task that runs on a computer that runs work", () => {
     expect(copies()).toBe(1);
     const steer = async (text: string) => {
       const asked = claude.served().length;
-      await home.supervisor.steer.steerCrewmate("t-told", text);
+      await home.supervisor.steer.steerHelper("t-told", text);
       await expect.poll(() => claude.served().length).toBe(asked + 1);
       await expect.poll(() => home.tasks.get("t-told")?.activity).toBe("idle");
     };
@@ -478,88 +473,5 @@ describe("a task that runs on a computer that runs work", () => {
     expect(copies()).toBe(1);
     await steer("And the links.");
     expect(copies()).toBe(1);
-  });
-
-  // INF-284: after its update moves Firstmate 3000's folder into
-  // HeyGM's, a conversation held there must go on in the new folder,
-  // never in the older one the move keeps as its recovery copy.
-  // Protocol 9 requires the home and work computer to update together.
-  it("goes on from the migrated record after both computers update (INF-416 L)", async () => {
-    const at = await world(undefined, { inOlderFolder: true });
-    model([
-      { text: "Started on the footer." },
-      {
-        tools: [{ name: "report", args: { text: "The header is fixed too.", summary: "Fixed." } }],
-      },
-      { text: "Reported." },
-      {
-        tools: [{ name: "report", args: { text: "The footer still holds.", summary: "Held." } }],
-      },
-      { text: "Reported." },
-    ]);
-    await at.start("t-moved");
-    await expect.poll(() => at.home().tasks.get("t-moved")?.activity).toBe("idle");
-    const older = at.folders("t-moved");
-    const before = at.home().tasks.get("t-moved")?.sessionFile ?? "";
-    expect(before.startsWith(`${older.sessions}/`)).toBe(true);
-    const kept = readFileSync(before, "utf8");
-    const initialSessions = at.home().tasks.archive.sessions("t-moved");
-    expect(initialSessions).toHaveLength(1);
-
-    await at.stopComputer();
-    await at.restartHome(() => at.moveComputer());
-    await at.inReach("t-moved");
-    const requests = api.requests.length;
-    await at.home().supervisor.steer.steerCrewmate("t-moved", "Fix the header too.");
-    await expect
-      .poll(() => at.home().tasks.get("t-moved")?.outcome)
-      .toBe("The header is fixed too.");
-
-    const moved = at.folders("t-moved");
-    const file = join(moved.sessions, relative(older.sessions, before));
-    const now = readFileSync(file, "utf8");
-    expect(now.startsWith(kept)).toBe(true);
-    expect(now).toContain("Fix the header too.");
-    expect(readFileSync(before, "utf8")).toBe(kept);
-    await expect.poll(() => at.home().tasks.get("t-moved")?.sessionFile).toBe(file);
-    const copy = join(
-      crewmateSessionsDir(at.home().paths, "t-moved"),
-      relative(moved.sessions, file),
-    );
-    await expect.poll(() => readFileSync(copy, "utf8")).toBe(readFileSync(file, "utf8"));
-    const system = JSON.stringify(api.requests[requests]?.body.system);
-    expect(system).toContain(moved.evidence);
-    expect(system).toContain(moved.cardBodies);
-    expect(system).toContain(moved.temp);
-    expect(system).not.toContain(`${join(older.root, "..", "..", "..")}/`);
-    expect(said(api.requests[requests])).not.toContain("Your working copy was");
-
-    // That computer restarts again: its conversation opens there with the
-    // same paths mapped, and its crewmate is not told a second time.
-    await at.restartComputer();
-    await at.inReach("t-moved");
-    await at.home().supervisor.steer.steerCrewmate("t-moved", "Check the footer again.");
-    await expect
-      .poll(() => at.home().tasks.get("t-moved")?.outcome)
-      .toBe("The footer still holds.");
-    const asked = ["Fix the footer.", "Fix the header too.", "Check the footer again."];
-    for (const text of asked) {
-      expect(said(api.requests.at(-1))).toContain(text);
-      expect(readFileSync(file, "utf8")).toContain(text);
-    }
-    expect(readFileSync(before, "utf8")).toBe(kept);
-    const restartedSessions = at.home().tasks.archive.sessions("t-moved");
-    expect(restartedSessions).toHaveLength(1);
-    expect(restartedSessions[0]).toMatchObject({
-      conversation: initialSessions[0]?.conversation,
-      file,
-      device_id: at.deviceId,
-      began: "start",
-      current: true,
-    });
-    console.info(
-      "INF-1295 remote Pi association continuity",
-      JSON.stringify({ initialSessions, restartedSessions }),
-    );
   });
 });

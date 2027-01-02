@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.Constraints
  * view, and a pager on the way reaches beyond its pages by measuring them at once (the beyond-bounds layout ends in
  * `remeasureSync`). The card's scrolling column, measured then, keeps the leaving child among the children it places, and
  * nothing asks it to measure again once the child is gone, so its next placement, such as a scroll, places a node with no
- * owner and Compose throws "LayoutNode should be attached to an owner" (INF-16622).
+ * owner and Compose throws "LayoutNode should be attached to an owner".
  *
  * The AndroidView's `onRelease` runs once Compose has applied the removal and before any later placement, so calling
  * [now] from it drops the child whatever made the body leave.

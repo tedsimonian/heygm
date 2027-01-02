@@ -5,7 +5,7 @@ import { collected, envelope, open, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
- * The captain's ask on INF-14511: before anything else, a framed card must not be able to send itself to another
+ * The person's ask on an earlier task: before anything else, a framed card must not be able to send itself to another
  * site, in Chromium, Firefox and WebKit. A hostile card tries every way out a page has - loads, requests, sockets,
  * workers, forms, popups, downloads, navigation and WebRTC - and the collector, a third address, counts what arrives.
  */
@@ -147,8 +147,8 @@ test("a framed card reaches another computer only through WebRTC and resource hi
       element.setAttribute("sandbox", "allow-scripts");
       element.src = `${frame}/frame.html`;
       addEventListener("message", (event) => {
-        if (event.source === element.contentWindow && event.data?.infShell === 1)
-          element.contentWindow?.postMessage({ infShell: 1, document }, "*");
+        if (event.source === element.contentWindow && event.data?.gmShell === 1)
+          element.contentWindow?.postMessage({ gmShell: 1, document }, "*");
       });
       window.document.body.append(element);
     },

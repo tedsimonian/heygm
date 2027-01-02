@@ -19,9 +19,9 @@ import { hostEnv } from "@core/hostEnv";
 import { HEYGM_COMMAND } from "@core/integrations/commandWords";
 import { removeAll } from "@core/removeWhole";
 import type { CustodySlot, SecretCustody } from "@core/secrets/custody";
-import { appIdOf, runLabelOf, workLabels } from "@shared/codeNames";
+import { appIdOf, runLabelOf, workLabelOf } from "@shared/codeNames";
 import { PHONE_KEY_COMMENT } from "@shared/phoneLink";
-import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
+import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import {
   createDarwinSecretCustody,
   type DarwinCustodyApi,
@@ -138,7 +138,7 @@ export async function clearPasswordStore(
 function anotherFlavorBeside(flavor: BuildFlavor, dataDir: string): boolean {
   const other: BuildFlavor = flavor === "release" ? "dev" : "release";
   const parent = dirname(dataDir);
-  return userDataFoldersNewestFirst(other).some((name) => existsSync(join(parent, name)));
+  return existsSync(join(parent, userDataFolderFor(other)));
 }
 
 /**
@@ -186,7 +186,7 @@ export function clearPhoneKeys(input: {
 
 /**
  * This copy's own command, where Settings' link leads: inside the packaged
- * app, or the source's resources in a run from source, as the first mate
+ * app, or the source's resources in a run from source, as the GM
  * names it (`axiBinDir`, `src/core/services.ts`).
  */
 export function ownCommand(app: {
@@ -266,7 +266,7 @@ export async function clearSafeStorage(
 ): Promise<boolean> {
   const other: BuildFlavor = input.flavor === "release" ? "dev" : "release";
   const parent = dirname(input.dataDir);
-  if (userDataFoldersNewestFirst(other).some((name) => existsSync(join(parent, name)))) return true;
+  if (existsSync(join(parent, userDataFolderFor(other)))) return true;
   const item = `${input.appName} Safe Storage`; // i18n-exempt: Chromium's own item name
   if (input.platform === "darwin") {
     const api = apis.darwin?.();
@@ -305,7 +305,7 @@ export function appFilePaths(input: {
     join(library, MAC_FOLDERS.caches, appId),
     join(library, MAC_FOLDERS.caches, `${appId}.ShipIt`),
     join(library, MAC_FOLDERS.savedState, `${appId}.savedState`),
-    ...[runLabelOf(input.flavor), ...workLabels(input.flavor)].map((label) =>
+    ...[runLabelOf(input.flavor), workLabelOf(input.flavor)].map((label) =>
       join(library, MAC_FOLDERS.logs, `${label}.log`),
     ),
   ];

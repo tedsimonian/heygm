@@ -36,7 +36,7 @@ import { browserNames } from "./findChrome";
 
 /**
  * The oldest Chrome or Edge the engine drives: the version whose page draws a
- * dropdown's list itself (`appearance: base-select`), which the captain's
+ * dropdown's list itself (`appearance: base-select`), which the person's
  * view needs, since Chrome's own list is never in the page's pictures.
  */
 const MIN_CHROME_MAJOR = 135;
@@ -44,7 +44,7 @@ const MIN_CHROME_MAJOR = 135;
  * The oldest Chrome or Edge the engine drives on a Mac: the first version that
  * draws a window created minimized, as every task browser's window is. An
  * older one runs the page but answers no screenshot and streams no frame, so
- * the captain's view stays black and the crewmate sees nothing.
+ * the person's view stays black and the helper sees nothing.
  */
 const MIN_MAC_CHROME_MAJOR = 156;
 
@@ -356,7 +356,7 @@ export type ChromeEngineOptions = {
 
 /**
  * Where the kept profile's Chrome sends its own connections when it starts
- * only to sign the captain out of a site, with no browser open: nowhere.
+ * only to sign the person out of a site, with no browser open: nowhere.
  */
 const NOWHERE_PROXY = "127.0.0.1:9";
 
@@ -413,7 +413,7 @@ type Context = {
   downloads: Map<string, Download>;
   downloadDir: string;
   cookies: HostBrowserCookies;
-  /** What the captain let this browser's sites use, set in Chrome for its context. */
+  /** What the person let this browser's sites use, set in Chrome for its context. */
   grants: AskGrants;
   ended: boolean;
 };
@@ -561,7 +561,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
       throw new ChromeUnavailable("would-not-start", String(error));
     }
     spawned.child = child;
-    // A site the person let use the microphone here is no crewmate's program (docs/macos-privacy.md).
+    // A site the person let use the microphone here is no helper's program (docs/macos-privacy.md).
     if (child.pid) child.once("exit", processRoots.addOwnBrowser(child.pid));
     let stderr = "";
     child.stderr?.on("data", (chunk: Buffer) => {
@@ -1135,7 +1135,7 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
 
   /**
    * Chrome's window for a page comes out of the Dock and to the front, for
-   * the captain to answer a passkey's prompt Chrome draws there
+   * the person to answer a passkey's prompt Chrome draws there
    * (docs/task-browser.md, "A passkey in Chrome"), or goes back to the Dock.
    */
   const showWindow = async (

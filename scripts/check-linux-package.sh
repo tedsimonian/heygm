@@ -1,6 +1,6 @@
 #!/bin/bash
 # check-linux-package.sh - installs one Linux package the way a person would
-# on its system, then opens it and runs a crew turn
+# on its system, then opens it and runs a studio turn
 # (tests/installed/installed-package.spec.ts; docs/linux-packages.md, "The
 # checks"). linux-packages.yml runs it once a system.
 #
@@ -17,7 +17,7 @@
 #                pacman in a clean Arch container (Omarchy's base)
 #   appimage     the AppImage in a clean container of IMAGE with a desktop's
 #                libraries and no git: it must ask for git and quit when told
-#                to; then, with git installed, it runs the crew turn. The
+#                to; then, with git installed, it runs the studio turn. The
 #                container's own xdotool and ImageMagick work the question,
 #                so the runner needs only Xvfb
 #   nix          the Nix package built against NIXPKGS with the command its
@@ -83,17 +83,6 @@ package_in_box() { in_box "timeout --kill-after=5s 5m $1"; }
 on_screen() {
   docker exec -u "$(id -u):$(id -g)" -e HOME=/tmp/person -e DISPLAY="$DISPLAY" "$NAME" "$@"
 }
-
-# The Ubuntu and Fedora packages replace Firstmate 3000's and leave its
-# program path, /opt/firstmate-3000/firstmate-3000, and its command,
-# /usr/bin/firstmate-3000, leading to their own program, so an older app
-# that installed one as its update starts again (docs/linux-packages.md,
-# "The old program path").
-# shellcheck disable=SC2016 # the shell in the box expands it
-OLD_PATH='for old in /opt/firstmate-3000/firstmate-3000 /usr/bin/firstmate-3000; do
-  to="$(readlink -f "$old" || true)"
-  [ "$to" = /opt/heygm/heygm ] || { echo "$old leads to ${to:-nothing}, not /opt/heygm/heygm" >&2; exit 1; }
-done'
 
 # The menu entry starts the package's launcher, as /usr/bin/heygm
 # does, so a start from the menu turns the sandbox off only where it cannot
@@ -396,7 +385,6 @@ case "$SYSTEM" in
     deb_recommends_store
     "$WORKSPACE/scripts/apt-install.sh" "$DEB"
     [[ -f /etc/apparmor.d/heygm ]] || fail "the package loaded no AppArmor profile"
-    bash -euo pipefail -c "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     bash -euo pipefail -c "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     bash -euo pipefail -c "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     cat /etc/os-release > "$EVIDENCE/os-release.txt"
@@ -409,7 +397,6 @@ case "$SYSTEM" in
     deb_recommends_store
     in_box "'$WORKSPACE/scripts/linux-store-case.sh' '$DEB' none" | tee "$EVIDENCE/store-none.txt"
     judge_store_case none "" gnome-keyring no
-    in_box "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     # Only Ubuntu 24.04 keeps KeePassXC whole and KWallet at version 5; every
@@ -458,7 +445,6 @@ case "$SYSTEM" in
     judge_store_case kwallet kf6-kwallet "" no
     store_case "$RPM" keepassxc-full
     judge_store_case keepassxc-full keepassxc "" no
-    in_box "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     in_box "command -v git"
@@ -475,7 +461,6 @@ case "$SYSTEM" in
     # from a local file unless told.
     package_in_box "zypper --non-interactive --no-refresh install --allow-unsigned-rpm '$RPM'" | tee "$EVIDENCE/zypper-install.txt"
     in_box "rpm -q heygm" | tee "$EVIDENCE/rpm-installed.txt"
-    in_box "$OLD_PATH" || fail "the package left no link at Firstmate 3000's program path"
     in_box "$MENU_ENTRY" || fail "the menu entry does not start the package's launcher"
     in_box "$MENU_ICON" | tee "$EVIDENCE/menu-icon.txt" || fail "a desktop finds no picture of the menu entry's icon"
     in_box "command -v git"

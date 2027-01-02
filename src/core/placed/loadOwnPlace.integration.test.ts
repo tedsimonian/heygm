@@ -14,7 +14,7 @@ import { LoadLine } from "./loadLine";
 
 vi.setConfig({ testTimeout: 35_000 });
 
-// INF-11058 fix 4, the captain's pick "wrapping never delays a command placing itself":
+// The person's pick "wrapping never delays a command placing itself":
 // a project lists in its .heygm/settings.json the commands that take their own place
 // in the line, and heygm-load-axi run starts a listed command at once, with no hold.
 // Fixture: the real native wrapper, task channel, command process and line, in a working
@@ -74,7 +74,7 @@ async function setup(settings: object | undefined) {
     keysDir: join(dir, "keys"),
   });
   stops.push(() => channel.close());
-  const shell = channel.grant("INF-11058", { load: line.forTask("INF-11058") });
+  const shell = channel.grant("HGM-11058", { load: line.forTask("HGM-11058") });
   const journal = () => readLoadJournal(dir);
   return { dir, shell, journal };
 }

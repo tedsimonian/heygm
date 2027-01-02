@@ -26,7 +26,7 @@ const GRID = 24;
 /** Two shapes that share this much of the cells either one fills look nearly the same. */
 const ALIKE = 0.88;
 
-// i18n-exempt: every sentence below is read by a crewmate, in English
+// i18n-exempt: every sentence below is read by a helper, in English
 
 /** The solid part of a sprite's first frame, cut to its edges. */
 export function shapeOf(id: string, png: Buffer, frame?: { w: number; h: number }): Shape {

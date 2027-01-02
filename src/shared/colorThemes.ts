@@ -15,18 +15,18 @@ export type ThemeSeed = {
   /** The window's own color; every surface steps from it in its hue. */
   readonly background: string;
   readonly text: string;
-  /** Calm: done, links, the first mate's light. */
+  /** Calm: done, links, the GM's light. */
   readonly accent: string;
   /** Working and attention. */
   readonly hot: string;
   /** Errors. */
   readonly danger: string;
   /** The person's own activity. */
-  readonly captain: string;
+  readonly person: string;
 };
 
 export type BuiltInTheme = {
-  /** Its maker's name, shown untranslated: the captain chose makers' names for all. */
+  /** Its maker's name, shown untranslated: the person chose makers' names for all. */
   readonly name: string;
   /** The published theme its six colors come from, as NOTICE credits it. */
   readonly source: string;
@@ -50,7 +50,7 @@ export const BUILT_IN_THEMES = {
       accent: "#9ccfd8",
       hot: "#f6c177",
       danger: "#eb6f92",
-      captain: "#c4a7e7",
+      person: "#c4a7e7",
     },
   },
   "rose-pine-moon": {
@@ -62,7 +62,7 @@ export const BUILT_IN_THEMES = {
       accent: "#9ccfd8",
       hot: "#f6c177",
       danger: "#eb6f92",
-      captain: "#c4a7e7",
+      person: "#c4a7e7",
     },
   },
   "rose-pine-dawn": {
@@ -74,7 +74,7 @@ export const BUILT_IN_THEMES = {
       accent: "#56949f",
       hot: "#ea9d34",
       danger: "#b4637a",
-      captain: "#907aa9",
+      person: "#907aa9",
     },
   },
   "catppuccin-latte": {
@@ -86,7 +86,7 @@ export const BUILT_IN_THEMES = {
       accent: "#8839ef",
       hot: "#fe640b",
       danger: "#d20f39",
-      captain: "#1e66f5",
+      person: "#1e66f5",
     },
   },
   "catppuccin-frappe": {
@@ -98,7 +98,7 @@ export const BUILT_IN_THEMES = {
       accent: "#ca9ee6",
       hot: "#ef9f76",
       danger: "#e78284",
-      captain: "#8caaee",
+      person: "#8caaee",
     },
   },
   "catppuccin-macchiato": {
@@ -110,7 +110,7 @@ export const BUILT_IN_THEMES = {
       accent: "#c6a0f6",
       hot: "#f5a97f",
       danger: "#ed8796",
-      captain: "#8aadf4",
+      person: "#8aadf4",
     },
   },
   "catppuccin-mocha": {
@@ -122,7 +122,7 @@ export const BUILT_IN_THEMES = {
       accent: "#cba6f7",
       hot: "#fab387",
       danger: "#f38ba8",
-      captain: "#89b4fa",
+      person: "#89b4fa",
     },
   },
   "one-dark": {
@@ -134,7 +134,7 @@ export const BUILT_IN_THEMES = {
       accent: "#61afef",
       hot: "#d19a66",
       danger: "#e06c75",
-      captain: "#c678dd",
+      person: "#c678dd",
     },
   },
   "one-light": {
@@ -146,7 +146,7 @@ export const BUILT_IN_THEMES = {
       accent: "#4078f2",
       hot: "#c18401",
       danger: "#e45649",
-      captain: "#a626a4",
+      person: "#a626a4",
     },
   },
   dracula: {
@@ -158,7 +158,7 @@ export const BUILT_IN_THEMES = {
       accent: "#bd93f9",
       hot: "#ffb86c",
       danger: "#ff5555",
-      captain: "#ff79c6",
+      person: "#ff79c6",
     },
   },
   "night-owl": {
@@ -170,7 +170,7 @@ export const BUILT_IN_THEMES = {
       accent: "#82aaff",
       hot: "#ffcb8b",
       danger: "#ef5350",
-      captain: "#c792ea",
+      person: "#c792ea",
     },
   },
   "night-owl-light": {
@@ -182,7 +182,7 @@ export const BUILT_IN_THEMES = {
       accent: "#2aa298",
       hot: "#daaa01",
       danger: "#de3d3b",
-      captain: "#994cc3",
+      person: "#994cc3",
     },
   },
   "tokyo-night": {
@@ -194,7 +194,7 @@ export const BUILT_IN_THEMES = {
       accent: "#7aa2f7",
       hot: "#e0af68",
       danger: "#f7768e",
-      captain: "#bb9af7",
+      person: "#bb9af7",
     },
   },
 } as const satisfies Record<string, BuiltInTheme>;
@@ -221,7 +221,7 @@ export const FLOORS = {
   text: 7,
   quietText: 4.5,
   faintText: 3,
-  /** Accent, hot, danger and captain, on the card surface. */
+  /** Accent, hot, danger and person, on the card surface. */
   state: 3,
   onAccent: 4.5,
 } as const;
@@ -233,7 +233,7 @@ export const APART = { accentHot: 0.12, accentDanger: 0.12, hotDanger: 0.06 } as
 export const COLOR_THEME_ATTRIBUTE = "data-color-theme";
 
 /** The id of the window's sheet that lays its color theme, and the attribute on it naming the base it was laid on. */
-export const COLOR_THEME_SHEET = { id: "inf-color-theme", base: "data-base" } as const;
+export const COLOR_THEME_SHEET = { id: "gm-color-theme", base: "data-base" } as const;
 
 /** Words on accent-filled controls in Dark and Light, as colors.css has them. */
 export const SHIPPED_ON_ACCENT = "#05070d";
@@ -420,7 +420,7 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
   const accent = hold("accent", seed.accent, FLOORS.state, bg2);
   const hot = hold("hot", seed.hot, FLOORS.state, bg2);
   const danger = hold("danger", seed.danger, FLOORS.state, bg2);
-  const captain = hold("captain", seed.captain, FLOORS.state, bg2);
+  const person = hold("person", seed.person, FLOORS.state, bg2);
   const a = toLch(accent);
   const accentStrong = fromLch({
     L: a.L - (dark ? 0.148 : 0.093),
@@ -499,8 +499,8 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
     "--warn-dim": rgba(hot, dark ? 0.14 : 0.12),
     "--danger": danger,
     "--danger-dim": rgba(danger, dark ? 0.12 : 0.1),
-    "--captain": captain,
-    "--captain-dim": rgba(captain, dark ? 0.14 : 0.12),
+    "--person": person,
+    "--person-dim": rgba(person, dark ? 0.14 : 0.12),
     "--idle": idle,
     "--slot-premium": danger,
     "--slot-high": hot,

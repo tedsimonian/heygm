@@ -1,4 +1,5 @@
 import { KEY_FORMATS } from "../../shared/keyFormats.ts";
+import { OLDER_PROMPT_OPENINGS } from "../../shared/olderWords.ts";
 import { AFTER_CODE } from "../../shared/writtenCodes.ts";
 
 const SYSTEM_PROMPT_MARKERS = [
@@ -6,11 +7,7 @@ const SYSTEM_PROMPT_MARKERS = [
   "You are the GM aboard HeyGM",
   // i18n-exempt: matched in a model's prompt, never shown to a person
   "You are a helper: a background worker aboard HeyGM",
-  // Sessions saved under the older words.
-  "You are the first mate aboard HeyGM, the user's calm desktop first officer",
-  "You are a crewmate: a background worker aboard HeyGM",
-  "You are Firstmate 3000, the user's calm desktop first officer",
-  "You are a crewmate: a background worker aboard Firstmate 3000",
+  ...OLDER_PROMPT_OPENINGS,
 ];
 
 // Explicit best-effort enumeration, not a completeness claim. Values under

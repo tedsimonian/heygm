@@ -13,9 +13,9 @@ import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ViewBackend } from "./viewBackend";
 
-// Found while reproducing outside report #212 (INF-8347): a window on
+// Found while reproducing outside report #212: a window on
 // another computer drew a Secrets use card it read at its start or after a
-// reload with every answer the first mate's computer offers, Always allow
+// reload with every answer the GM's computer offers, Always allow
 // included, and no line saying where to answer, until the next card push;
 // docs/view.md says such a window offers only the answers it gives. Here the
 // window's own list read goes through `ViewBackend.dispatch` with the real
@@ -31,7 +31,7 @@ const PASSES = {
   task: "allow-task:44444444-4444-4444-8444-444444444444",
 };
 
-/** A use card as the first mate's computer raises it, every answer it offers there. */
+/** A use card as the GM's computer raises it, every answer it offers there. */
 const useCard: Card = {
   id: USE_CARD,
   author: "host",
@@ -69,7 +69,7 @@ afterEach(() => {
 type Answers = (channel: string, args: unknown[]) => unknown;
 
 /**
- * A window joined to a stand-in first mate's computer named `HOME`, which
+ * A window joined to a stand-in GM's computer named `HOME`, which
  * answers each request with `answers`; `approver` is this computer's own
  * approval key, or none where it cannot keep one.
  */
@@ -124,7 +124,7 @@ function windowOf(answers: Answers, approver?: MacApproverHost) {
   });
   views.push(view);
   const cardsTold = () =>
-    told.filter(([channel]) => channel === "inf:cards").map(([, cards]) => cards as Card[]);
+    told.filter(([channel]) => channel === "gm:cards").map(([, cards]) => cards as Card[]);
   const push = (channel: string, payload: unknown) => hear(channel as never, payload, false);
   return { view, asked, told, push, cardsTold };
 }
@@ -160,45 +160,45 @@ function approvingKey() {
 
 it("draws a use card read at the window's start with only Not now and where to answer, where this computer cannot approve", async () => {
   const { view, asked } = windowOf((channel) => {
-    if (channel === "inf:cards:list") return [useCard];
-    if (channel === "inf:secrets:approvals") return { waiting: [] };
+    if (channel === "gm:cards:list") return [useCard];
+    if (channel === "gm:secrets:approvals") return { waiting: [] };
     return {};
   });
 
-  const listed = (await view.dispatch("inf:cards:list", [])) as Card[];
+  const listed = (await view.dispatch("gm:cards:list", [])) as Card[];
   expect(labels(listed)).toEqual([[SECRETS_WORDS.deny]]);
   expect(listed[0]?.body).toContain(SECRET_MAC_WORDS.cannotApprove(HOME));
 
   // A reload reads the list again and draws it the same way.
-  expect(labels(await view.dispatch("inf:cards:list", []))).toEqual([[SECRETS_WORDS.deny]]);
+  expect(labels(await view.dispatch("gm:cards:list", []))).toEqual([[SECRETS_WORDS.deny]]);
 
   // An Allow pressed anyway is refused here with the same words, and never reaches the home.
-  expect(await view.dispatch("inf:cards:act", [USE_CARD, PASSES.once, "card"] as never)).toEqual({
+  expect(await view.dispatch("gm:cards:act", [USE_CARD, PASSES.once, "card"] as never)).toEqual({
     refusal: SECRET_MAC_WORDS.cannotApprove(HOME),
   });
-  expect(asked.filter(([channel]) => channel === "inf:cards:act")).toEqual([]);
+  expect(asked.filter(([channel]) => channel === "gm:cards:act")).toEqual([]);
 });
 
 it("redraws a use card read at the window's start with Only this time once it reads that this computer approves", async () => {
   const { host, approvals } = approvingKey();
   const { view, push, cardsTold } = windowOf((channel) => {
-    if (channel === "inf:cards:list") return [useCard];
-    if (channel === "inf:secrets:approvals") return approvals;
+    if (channel === "gm:cards:list") return [useCard];
+    if (channel === "gm:secrets:approvals") return approvals;
     return {};
   }, host);
 
   // Read before this computer's standing is: it offers no Allow yet.
-  expect(labels(await view.dispatch("inf:cards:list", []))).toEqual([[SECRETS_WORDS.deny]]);
+  expect(labels(await view.dispatch("gm:cards:list", []))).toEqual([[SECRETS_WORDS.deny]]);
 
   // Its standing read, as at each welcome or Secrets change, redraws the cards the list gave.
-  push("inf:secrets:changed", {});
+  push("gm:secrets:changed", {});
   await vi.waitFor(() => expect(cardsTold().length).toBeGreaterThan(0));
   const redrawn = cardsTold().at(-1);
   expect(labels(redrawn)).toEqual([[SECRETS_WORDS.once, SECRETS_WORDS.deny, SECRETS_WORDS.task]]);
   expect(redrawn?.[0]?.body).toContain(SECRET_MAC_WORDS.saveOnHomeTask(HOME));
 
   // A list read once the standing is known draws the same answers at once.
-  expect(labels(await view.dispatch("inf:cards:list", []))).toEqual([
+  expect(labels(await view.dispatch("gm:cards:list", []))).toEqual([
     [SECRETS_WORDS.once, SECRETS_WORDS.deny, SECRETS_WORDS.task],
   ]);
 });
@@ -207,20 +207,20 @@ it("keeps a push that overtook a list read as the cards it redraws", async () =>
   const { host, approvals } = approvingKey();
   let answerList: ((cards: Card[]) => void) | undefined;
   const { view, push, cardsTold } = windowOf((channel) => {
-    if (channel === "inf:cards:list") return new Promise((resolve) => (answerList = resolve));
-    if (channel === "inf:secrets:approvals") return approvals;
+    if (channel === "gm:cards:list") return new Promise((resolve) => (answerList = resolve));
+    if (channel === "gm:secrets:approvals") return approvals;
     return {};
   }, host);
 
-  const reading = view.dispatch("inf:cards:list", []);
+  const reading = view.dispatch("gm:cards:list", []);
   await vi.waitFor(() => expect(answerList).toBeDefined());
   // The use is answered there while the read is out: the push says no card waits.
-  push("inf:cards", []);
+  push("gm:cards", []);
   answerList?.([useCard]);
   expect(labels(await reading)).toEqual([[SECRETS_WORDS.deny]]);
 
   const told = cardsTold().length;
-  push("inf:secrets:changed", {});
+  push("gm:secrets:changed", {});
   await vi.waitFor(() => expect(cardsTold().length).toBeGreaterThan(told));
   expect(cardsTold().at(-1)).toEqual([]);
 });
@@ -275,36 +275,34 @@ it("redraws the newest cards heard when this computer's standing changes, in eve
     const { host, approvals } = approvingKey();
     let answerList: ((cards: Card[]) => void) | undefined;
     const { view, push, told } = windowOf((channel) => {
-      if (channel === "inf:cards:list") return new Promise((resolve) => (answerList = resolve));
-      if (channel === "inf:secrets:approvals") return approvals;
+      if (channel === "gm:cards:list") return new Promise((resolve) => (answerList = resolve));
+      if (channel === "gm:secrets:approvals") return approvals;
       return {};
     }, host);
     let reading: Promise<unknown> | undefined;
     let redrawn: string[] | undefined;
     for (const step of order) {
       if (step === "read") {
-        reading = view.dispatch("inf:cards:list", []);
+        reading = view.dispatch("gm:cards:list", []);
         await vi.waitFor(() => expect(answerList).toBeDefined(), fast);
       } else if (step === "answer") {
         answerList?.(cardsOf(HEARD.answer));
         await reading;
       } else if (step === "standing") {
         const from = told.length;
-        push("inf:secrets:changed", {});
+        push("gm:secrets:changed", {});
         // The push itself is told on, then the approver's redraw ends with its own.
         const after = () => told.slice(from);
         await vi.waitFor(
           () =>
-            expect(after().filter(([channel]) => channel === "inf:secrets:changed")).toHaveLength(
-              2,
-            ),
+            expect(after().filter(([channel]) => channel === "gm:secrets:changed")).toHaveLength(2),
           fast,
         );
         redrawn = after()
-          .filter(([channel]) => channel === "inf:cards")
+          .filter(([channel]) => channel === "gm:cards")
           .map(([, cards]) => (cards as Card[]).map((card) => card.id))
           .at(-1);
-      } else push("inf:cards", cardsOf(HEARD[step]));
+      } else push("gm:cards", cardsOf(HEARD[step]));
     }
     const newest = newestHeard(order);
     if (JSON.stringify(redrawn) !== JSON.stringify(newest))

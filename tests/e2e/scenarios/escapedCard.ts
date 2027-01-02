@@ -1,11 +1,11 @@
 import { completionCardBody } from "../../helpers/completionCard";
 import type { ScriptedCardAction } from "../../helpers/scriptedCalls";
-import { CAPTAIN_DECIDES } from "../crewCards";
 import type { Scenario } from "../mockProvider";
+import { PERSON_DECIDES } from "../studioCards";
 
 /**
- * The Sep 15 Claude crewmate case (contract v2.0): a completion card whose
- * body arrives entity-escaped. The mock crewmate emits it that way first,
+ * The Sep 15 Claude helper case (contract v2.0): a completion card whose
+ * body arrives entity-escaped. The mock helper emits it that way first,
  * and emits the raw-tag version only after the tool result names the
  * escaping - so the corrected card on screen is proof the refusal said so.
  */
@@ -20,7 +20,7 @@ const MOCK_ESCAPED_CARD_ACTIONS: ScriptedCardAction[] = [
     id: "merge",
     label: "Add it to the game",
     default: true,
-    effect: { kind: "merge", after: "close", asks_first: CAPTAIN_DECIDES },
+    effect: { kind: "merge", after: "close", asks_first: PERSON_DECIDES },
   },
   { id: "discard", label: "Discard", danger: true, effect: { kind: "settle", mode: "discard" } },
 ];
@@ -39,9 +39,9 @@ const ESCAPED_BODY_REFUSAL_PHRASE = "arrived HTML-escaped";
 
 export const escapedCard: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream) return undefined;
-    if (!isFirstmate && latestUserTail.includes(ESCAPED_CARD_PROMPT_MARKER) && wantsStream) {
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream) return undefined;
+    if (!isGm && latestUserTail.includes(ESCAPED_CARD_PROMPT_MARKER) && wantsStream) {
       if (!hasToolResults) {
         return {
           calls: [

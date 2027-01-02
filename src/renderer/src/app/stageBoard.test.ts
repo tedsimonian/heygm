@@ -3,15 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "../plugins/reads/executor";
 import { followStageBoard } from "./stageBoard";
 
-// INF-16804: on a record the captain's size a window's start asked the first
-// mate for the board twice, the stage's seating read and the shared board
+// On a record the person's size a window's start asked the
+// GM for the board twice, the stage's seating read and the shared board
 // another reader had already subscribed to, and both answers held one turn
 // of its main thread.
 
 function row(id: string, activity: TaskView["activity"]): TaskView {
   return {
     id,
-    key: `INF-${id}`,
+    key: `HGM-${id}`,
     projectId: "heygm",
     parentId: null,
     kind: "work",
@@ -44,7 +44,7 @@ function board(seq: number, tasks: TaskView[]): TaskBoard {
   return { seq, at: 2_000, projects: [], tasks, links: [], closedLeftOut: { done: {} } };
 }
 
-/** A first mate whose board answer comes when the test sends it, and whose pushes the test sends. */
+/** A GM whose board answer comes when the test sends it, and whose pushes the test sends. */
 function home() {
   const pushes = new Map<string, Set<(payload: unknown) => void>>();
   let answer: (value: TaskBoard) => void = () => {};
@@ -81,7 +81,7 @@ describe("the stage's board", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it("seats the crew from the board another reader already asked for, asking nothing of its own", async () => {
+  it("seats the studio from the board another reader already asked for, asking nothing of its own", async () => {
     const first = home();
     const names: TaskBoard[] = [];
     first.executor.subscribe(
@@ -106,7 +106,7 @@ describe("the stage's board", () => {
     expect(names).toEqual([start]);
   });
 
-  it("seats the crew from a board already held when it opens, then moves them with each board after it", async () => {
+  it("seats the studio from a board already held when it opens, then moves them with each board after it", async () => {
     const first = home();
     first.executor.subscribe(
       "tasks.board",
@@ -124,7 +124,7 @@ describe("the stage's board", () => {
     });
     await settle();
     const next = board(5, [row("t-busy", "idle")]);
-    first.push("inf:tasks", next);
+    first.push("gm:tasks", next);
 
     expect(first.read).toHaveBeenCalledTimes(1);
     expect(seated).toEqual([start]);

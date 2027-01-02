@@ -1,5 +1,5 @@
 /**
- * Where a card's thread goes (cards-as-threads phase 1; the captain's C8
+ * Where a card's thread goes (cards-as-threads phase 1; the person's C8
  * answer "A beside the card where it fits, C in place below that", with his
  * three tweaks). The arithmetic lives here, away from the DOM, because it
  * is the whole of the behaviour worth pinning - `threadGeometry.test.ts`
@@ -71,7 +71,7 @@ function pairIn(stage: number, cardMax: number): { card: number; thread: number;
  * a window whose rails ask for none passes 0 and can never fold.
  *
  * `cardMax` is the width the card asks for (`requestedCardWidth`): 560 for
- * a regular card, more for a wide or full one or one the captain dragged.
+ * a regular card, more for a wide or full one or one the person dragged.
  * The arithmetic is the same with it in place of 560; only the card column
  * grows, and only where the stage has the room.
  */

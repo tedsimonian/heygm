@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { feedLineFrom } from "@shared/feed";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, said } from "@shared/i18n/said";
@@ -23,7 +23,7 @@ import { saveFollowingFolder } from "./projectFolder";
  * work is not in the new folder is refused by name with nothing changed, and
  * the missing folder's own repair closes itself.
  *
- * Through the booted core's own `inf:repos:configure`, over its real record
+ * Through the booted core's own `gm:repos:configure`, over its real record
  * and real git. What the links between a copy and the folder do in every
  * case is `workspace/folderFollow.bounded.test.ts`'s.
  */
@@ -38,7 +38,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 describe("a project whose folder moved, told where it is", () => {
   let userDataDir: string;
   let core: Core;
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
 
   beforeAll(async () => {
     userDataDir = scratchDir("heygm-project-folder-");
@@ -46,7 +46,7 @@ describe("a project whose folder moved, told where it is", () => {
     quotaFixture("heygm-project-folder-quota-");
     core = await startCore(fakeHost(userDataDir).host);
     core.events.subscribe((channel, event) => {
-      if (channel === "inf:event") events.push(event as FmEvent);
+      if (channel === "gm:event") events.push(event as GmEvent);
     });
   }, 60_000);
 
@@ -72,7 +72,7 @@ describe("a project whose folder moved, told where it is", () => {
       ...["-c", "user.name=T", "-c", "user.email=t@l"],
       ...["commit", "-q", "-m", "docs: start"],
     ]);
-    const { repo } = await core.dispatch("inf:repos:setup", [
+    const { repo } = await core.dispatch("gm:repos:setup", [
       { kind: "adopt", path: join(holder, name) },
     ]);
     const add = (id: string, seed: Partial<TaskSeed>) =>
@@ -102,7 +102,7 @@ describe("a project whose folder moved, told where it is", () => {
       renameSync(repo.path, moved);
       return moved;
     };
-    const follow = (path: string) => core.dispatch("inf:repos:configure", [repo.id, { path }]);
+    const follow = (path: string) => core.dispatch("gm:repos:configure", [repo.id, { path }]);
     const rows = () =>
       core.services.tasks
         .list()
@@ -119,7 +119,7 @@ describe("a project whose folder moved, told where it is", () => {
     p.add("eta00001", {});
     const moved = p.move();
     events.length = 0;
-    await core.dispatch("inf:repos:configure", [p.repo.id, { path: moved, name: "theta" }]);
+    await core.dispatch("gm:repos:configure", [p.repo.id, { path: moved, name: "theta" }]);
     const line = said("projectsFolderFollowed", { project: "theta", count: 1 });
     expect(linesSaid().map((each) => each.text)).toEqual([
       englishOf(line),
@@ -197,7 +197,7 @@ describe("a project whose folder moved, told where it is", () => {
     const copy = await p.start("epsilon1");
     const moved = p.move();
     const before = p.saved();
-    const db = new Database(join(userDataDir, "firstmate.db"));
+    const db = new Database(join(userDataDir, "gm.db"));
     try {
       db.exec(
         "CREATE TRIGGER disk_full BEFORE UPDATE ON repos BEGIN SELECT RAISE(ABORT, 'disk full'); END",
@@ -242,7 +242,7 @@ describe("a project whose folder moved, told where it is", () => {
     await closing.closeTask("iota0001", {
       status: "dropped",
       reason: "discarded",
-      actor: "captain",
+      actor: "person",
     });
     // Nothing could be saved while the folder was gone, so the close kept the copy.
     expect(await closing.retireWorkspace("iota0001", { noteKept: false })).toBe("kept");

@@ -4,7 +4,7 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 
-// The review of INF-4930: a Windows home says it adds no computer by its address
+// The review of an earlier task: a Windows home says it adds no computer by its address
 // (`device-adds-by-address`), and a desktop from before reads where devices find a home
 // strictly, so it is never answered or pushed the new field and keeps its addresses and
 // firewall line; a view naming the change reads it.
@@ -25,7 +25,7 @@ it("leaves addsByAddress out of where devices find a home for a view without the
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:addresses" || channel === "inf:devices:address:set")
+      if (channel === "gm:devices:addresses" || channel === "gm:devices:address:set")
         return addresses;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
@@ -35,15 +35,15 @@ it("leaves addsByAddress out of where devices find a home for a view without the
   const current = await connectClient(grant, { changes: ["device-adds-by-address"] });
   const olderAddresses = deviceAddressesSchema.omit({ addsByAddress: true });
   const { addsByAddress: _adds, ...without } = addresses;
-  expect(olderAddresses.parse(await older.invoke("inf:devices:addresses", []))).toEqual(without);
-  expect(olderAddresses.parse(await older.invoke("inf:devices:address:set", [null]))).toEqual(
+  expect(olderAddresses.parse(await older.invoke("gm:devices:addresses", []))).toEqual(without);
+  expect(olderAddresses.parse(await older.invoke("gm:devices:address:set", [null]))).toEqual(
     without,
   );
-  expect(await current.invoke("inf:devices:addresses", [])).toEqual(addresses);
-  at.events.emit("inf:devices:addresses", addresses);
-  const pushed = await older.push((push) => push.channel === "inf:devices:addresses");
+  expect(await current.invoke("gm:devices:addresses", [])).toEqual(addresses);
+  at.events.emit("gm:devices:addresses", addresses);
+  const pushed = await older.push((push) => push.channel === "gm:devices:addresses");
   expect(olderAddresses.parse(pushed.payload)).toEqual(without);
-  expect((await current.push((push) => push.channel === "inf:devices:addresses")).payload).toEqual(
+  expect((await current.push((push) => push.channel === "gm:devices:addresses")).payload).toEqual(
     addresses,
   );
   await older.close();

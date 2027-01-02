@@ -1,6 +1,6 @@
 import XCTest
 
-/// INF-209 / INF-230: one real composer keeps the talk journey's unsent text/photo across tabs and rotation.
+/// One real composer keeps the talk journey's unsent text/photo across tabs and rotation.
 /// Called by the composed journey after typing its real ask, before sending it to the disposable computer.
 @MainActor func verifyPhoneComposerDrafts(
     app: XCUIApplication, words: String, tab: (String) -> Void, picture: (String) -> Void,
@@ -26,7 +26,7 @@ import XCTest
     XCTAssertFalse(app.navigationBars[phoneWaitingPhotosTitle].exists, "The cross opens nothing")
     XCTAssertEqual(input.value as? String, words)
     addPhoneJourneyPhoto(app: app)
-    // INF-944 item 6: the tabs in their order, Activity last. INF-1062: the message box is Home's alone, so Tasks and
+    // The tabs in their order, Activity last. the message box is Home's alone, so Tasks and
     // Activity show none, and the draft waits out of view until Home comes back.
     let column = phoneReadingColumn(app: app)
     for name in ["Tasks", "Activity", "Home"] {
@@ -48,21 +48,21 @@ import XCTest
         }
     }
     picture("draft-after-tabs")
-    // INF-1541 piece 1: the message box moves to the foot of the turned screen, so the turn waits for it to settle there.
+    // The message box moves to the foot of the turned screen, so the turn waits for it to settle there.
     turnPhone(to: .landscapeLeft, in: app, moving: input)
     XCTAssertTrue(input.waitForPresence(timeout: 10))
-    // INF-4241: the layout the turned app shows decides, never the kind of device.
+    // The layout the turned app shows decides, never the kind of device.
     let wide = phoneShownLayout(app) == .wide
     if wide {
         let sidebar = phoneSidebar(app)
         XCTAssertTrue(sidebar.waitForPresence(timeout: 10))
-        // INF-1062: the landscape iPad shows the stage and its sidebar, so the bar carries no strip.
+        // The landscape iPad shows the stage and its sidebar, so the bar carries no strip.
         XCTAssertFalse(app.buttons["tab-home"].exists, "Landscape columns have no strip above them")
         XCTAssertLessThanOrEqual(sidebar.frame.maxX, input.frame.minX,
             "The landscape composer belongs to the stage beside the sidebar")
         verifyPhoneCardWidth(app.scrollViews["card-scroll"], app: app, after: sidebar)
         tapOnPhone(phoneSidebarRail("Tasks", in: sidebar))
-        // The search waits above the list until it is pulled down (INF-589 item 9), so the list's column stands for Tasks.
+        // The search waits above the list until it is pulled down, so the list's column stands for Tasks.
         let tasks = phoneTasksColumn(sidebar)
         XCTAssertTrue(tasks.waitForPresence(timeout: 10), "The Tasks rail shows Tasks in the landscape sidebar")
         XCTAssertTrue(waitForPhonePress(tasks))
@@ -73,10 +73,10 @@ import XCTest
     XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 1)
     XCTAssertEqual(app.textFields.matching(identifier: "message-box").count, 1)
     verifyPhoneComposerBounds(app: app)
-    // INF-82: draft retention alone missed a card reduced to a thin attribution strip.
+    // Draft retention alone missed a card reduced to a thin attribution strip.
     // Read the complete native heading, then scroll actual body text and an action into view.
     if !wide {
-        // INF-944 items 1 and 2: the card's frame holds its head and choices; its body scrolls inside it.
+        // The card's frame holds its head and choices; its body scrolls inside it.
         // A short card scrolls whole, its frame then being its scroller.
         let card = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier == 'card-frame' OR identifier == 'card-scroll'")).firstMatch
@@ -120,7 +120,7 @@ import XCTest
     try await pressPhoneKey("i", modifiers: .command, in: app)
     let closeDetails = app.buttons["close-phone-settings"]
     XCTAssertTrue(closeDetails.waitForPresence(timeout: 10))
-    // INF-499 #8: one real press must not send the retained text/photo behind a native sheet.
+    // An earlier task #8: one real press must not send the retained text/photo behind a native sheet.
     try await pressPhoneKey(XCUIKeyboardKey.return.rawValue, modifiers: .command, in: app)
     picture("sheet-after-command-return")
     tapOnPhone(closeDetails)
@@ -159,7 +159,7 @@ import XCTest
     }
 }
 
-/// INF-1832: selection and a visible preview outrank a settled grid; absence alone proves nothing.
+/// Selection and a visible preview outrank a settled grid; absence alone proves nothing.
 enum PhonePhotoOutcome: String { case selected, preview, settled }
 
 enum PhonePhotoRecoveryFailure: String {
@@ -217,12 +217,12 @@ struct PhonePhotoObservation {
     }
 }
 
-/// INF-1477 (the captain's choice "Allow one more photo tap"): a photo tap the iPhone delivered can reach the picker as a
+/// An earlier task (the person's choice "Allow one more photo tap"): a photo tap the iPhone delivered can reach the picker as a
 /// press-and-hold when its lift arrives late, as in phone run 40486884004, and the picker then previews the photo and
 /// chooses nothing. Only the picker's own line for that press (the test home's picker-preview) sends one more tap, once the
 /// photo holds still again and is still not chosen: the iPad's picker in the same run logged that line and chose the photo.
 /// The preview stays open after the lift and hides the photo from the accessibility tree, as a 1.8 second press showed on
-/// the iPhone, so a tap on the dimmed screen below it closes it first (closePhonePickerPreview; the captain's choice
+/// the iPhone, so a tap on the dimmed screen below it closes it first (closePhonePickerPreview; the person's choice
 /// "Allow the closing tap").
 @MainActor private func pickPhoneJourneyPhoto(_ photo: XCUIElement, add: XCUIElement, in app: XCUIApplication) {
     // iOS 26 exposes the real asset frame, but not a hittable AX point; never guess a screen coordinate.
@@ -301,12 +301,12 @@ struct PhonePhotoObservation {
     }
     XCTAssertTrue(waitForPhonePress(photos)); tapOnPhone(photos)
     choosePhoneLibraryPhoto(app: app)
-    // INF-662 piece 2: with other simulators beside this one, Photos has taken just over 10 seconds
+    // With other simulators beside this one, Photos has taken just over 10 seconds
     // to hand the picked photo's bytes over; the chip appears once they have loaded.
     XCTAssertTrue(app.buttons["photo-chip"].waitForPresence(timeout: 30), app.debugDescription)
 }
 
-/// INF-10513, the captain: "people can't paste into heygm ios app". With a screenshot copied, the message box's menu
+/// The person: "people can't paste into heygm ios app". With a screenshot copied, the message box's menu
 /// offered no Paste, since its field pastes only words. The runner copies a screenshot, as a person copies one, and pastes
 /// it from the box's menu: it joins the box's photos as one more chip, and the typed words stay as they were.
 @MainActor func pastePhoneJourneyScreenshot(app: XCUIApplication, words: String) async throws {
@@ -362,7 +362,7 @@ extension PhoneJourney {
     }
 }
 
-/// INF-5608 piece 2: a library photo added to a card's field, through its photo menu's Choose photos; its chip appears
+/// A library photo added to a card's field, through its photo menu's Choose photos; its chip appears
 /// once Photos handed the bytes over, as the message box's does.
 @MainActor func addPhoneCardPhoto(app: XCUIApplication) {
     let menu = app.buttons["reply-photos"]
@@ -387,7 +387,7 @@ extension PhoneJourney {
 
 /// Chooses the library's first photo in the open picker and adds it.
 @MainActor private func choosePhoneLibraryPhoto(app: XCUIApplication) {
-    // INF-1576: a library photo's cell reads its kind, a comma and its date ("Photo, October 27, 12:04 AM"); the iPad
+    // A library photo's cell reads its kind, a comma and its date ("Photo, October 27, 12:04 AM"); the iPad
     // picker's sidebar comes first with an icon read "Photo on a rectangle", and pressing it picks nothing.
     let photo = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo, ' OR label BEGINSWITH 'Screenshot, '")).firstMatch
     XCTAssertTrue(photo.waitForPresence(timeout: 10), app.debugDescription)
@@ -401,7 +401,7 @@ extension PhoneJourney {
     app.buttons.matching(NSPredicate(format: "identifier IN %@", ["send-message", "call-start"])).firstMatch
 }
 
-/// INF-230: the actual footer contains every visible row and does not overlap the keyboard; INF-1062: it sits in Home's
+/// The actual footer contains every visible row and does not overlap the keyboard; an earlier task: it sits in Home's
 /// own column with no bar under it.
 @MainActor func verifyPhoneComposerBounds(app: XCUIApplication) {
     let footer = app.otherElements["phone-composer"].firstMatch
@@ -414,14 +414,14 @@ extension PhoneJourney {
         XCTAssertTrue(phoneAccessibilityBounds(footer.frame).contains(phoneAccessibilityBounds(control.frame)),
             "The footer clips \(control.identifier): \(control.frame) outside \(footer.frame)")
         if control.elementType == .button && control.isEnabled {
-            // INF-1541 piece 1: XCTest no longer waits out the stage's change, so a press's check waits, as a tap does, for
+            // XCTest no longer waits out the stage's change, so a press's check waits, as a tap does, for
             // its target to hold still. Right after the last card closed on the iPad, the reply line had no tap point yet.
             waitForSteadyTarget(control)
             XCTAssertTrue(control.isHittable, "The footer control \(control.identifier) can be pressed")
         }
     }
     XCTAssertTrue(app.frame.contains(footer.frame), "The footer fits inside the window")
-    // INF-230 review: the card's pager belongs between its scrollable body and the composer,
+    // An earlier task review: the card's pager belongs between its scrollable body and the composer,
     // including the iPad's top-tab and landscape layouts, not underneath the overlay.
     let card = app.scrollViews["card-scroll"]
     let pager = app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch
@@ -459,7 +459,7 @@ extension PhoneJourney {
     if keyboard.exists {
         XCTAssertLessThanOrEqual(footer.frame.maxY, keyboard.frame.minY, "The composer stays above the keyboard")
     } else {
-        // INF-1062: with no bar under it, the message box sits at the foot of the window, above only the home indicator.
+        // With no bar under it, the message box sits at the foot of the window, above only the home indicator.
         XCTAssertLessThan(app.frame.maxY - footer.frame.maxY, 60, "The composer \(footer.frame) sits at the foot of \(app.frame)")
     }
 }
@@ -480,14 +480,14 @@ extension PhoneJourney {
     XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10))
 }
 
-/// INF-589 item 15: the reading column, read from the message box on Home, where it is (INF-1062).
+/// The reading column, read from the message box on Home, where it is.
 @MainActor func phoneReadingColumn(app: XCUIApplication) -> ClosedRange<CGFloat> {
     let left = phoneAccessibilityBounds(app.buttons["add-photos"].frame).minX
     let right = phoneAccessibilityBounds(phoneMessageBoxEnd(app).frame).maxX
     return left...right
 }
 
-/// INF-3110, the captain's "widen the card only": the card takes its stage's whole width less the stage's 16-point
+/// The person's "widen the card only": the card takes its stage's whole width less the stage's 16-point
 /// gutters (`PhoneTheme.space4`), so on an iPad it is wider than the message box and the next card shows only its edge.
 /// The stage starts after the landscape iPad's sidebar and the 1-point line beside it.
 @MainActor func verifyPhoneCardWidth(_ card: XCUIElement, app: XCUIApplication, after sidebar: XCUIElement? = nil) {
@@ -498,7 +498,7 @@ extension PhoneJourney {
     XCTAssertEqual(frame.maxX, window.maxX - gutter, accuracy: 1, "The card \(card.frame) ends one gutter before the window's edge")
 }
 
-/// INF-589 item 15: the Tasks list and the message box share one centred reading column on any width.
+/// The Tasks list and the message box share one centred reading column on any width.
 @MainActor func verifyPhoneReadingColumn(_ surface: XCUIElement, column: ClosedRange<CGFloat>) {
     let frame = phoneAccessibilityBounds(surface.frame)
     XCTAssertEqual(frame.minX, column.lowerBound, accuracy: 1, "\(surface.identifier) \(surface.frame) starts where the message box does")
@@ -510,12 +510,12 @@ extension PhoneJourney {
     app.descendants(matching: .any).matching(identifier: "phone-sidebar").firstMatch
 }
 
-/// INF-2928 piece 1: the Tasks list's reading column, which stands for Tasks whichever groups have rows: only those show.
+/// The Tasks list's reading column, which stands for Tasks whichever groups have rows: only those show.
 @MainActor func phoneTasksColumn(_ root: XCUIElement) -> XCUIElement {
     root.descendants(matching: .any).matching(identifier: "tasks-column").firstMatch
 }
 
-/// INF-209: read the sidebar's own Activity or Tasks segment, never the identically named tab.
+/// Read the sidebar's own Activity or Tasks segment, never the identically named tab.
 @MainActor func phoneSidebarRail(_ name: String, in sidebar: XCUIElement) -> XCUIElement {
     sidebar.buttons[name]
 }

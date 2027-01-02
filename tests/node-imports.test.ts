@@ -7,11 +7,11 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 const ROOT = resolve(import.meta.dirname, "..");
 
 /**
- * The lint of imports plain Node can load (INF-4500's weekly audit, addition
- * 5, which the captain chose: "Two more pnpm check lints: contract up to
+ * The lint of imports plain Node can load (an earlier task's weekly audit, addition
+ * 5, which the person chose: "Two more pnpm check lints: contract up to
  * date, imports Node can load"). Three relative imports without their file's
  * extension passed the pull request check and failed later, in scripts that
- * plain Node starts (INF-4131). Here the lint reads the real project, and a
+ * plain Node starts. Here the lint reads the real project, and a
  * copy of the real classifier script with that one import changed.
  */
 describe("imports plain Node can load", () => {

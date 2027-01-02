@@ -1,7 +1,7 @@
 import type { AfterMergeShown } from "@shared/afterMerge";
 import type { CardPlace } from "@shared/cardPlace";
 import { type Card, type CardThread, mergeEffectOf } from "@shared/cards";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { FolderNoticed, FolderRefreshRefusal } from "@shared/folderRefresh";
 import { mergeActionsOf } from "@shared/mergeHeld";
 import type { MergeReview } from "@shared/mergeReview";
@@ -44,12 +44,12 @@ export type SettleOutcome = Omit<PrOutcome, "signIn"> & {
    * the settle left behind.
    */
   followup?: string;
-  /** The merge went through and the task stays open (INF-2490, INF-2525). */
+  /** The merge went through and the task stays open. */
   continued?: boolean;
   /**
    * What on the task is still open after a merge that kept it open, as a
-   * clause - a question, by its title, or another pull request (INF-2525) -
-   * which its crewmate judges what to do about.
+   * clause - a question, by its title, or another pull request -
+   * which its helper judges what to do about.
    */
   stillOpen?: string;
 };
@@ -60,7 +60,7 @@ export type SettleOutcome = Omit<PrOutcome, "signIn"> & {
  */
 export type SettleCards = {
   get(id: string): Card | undefined;
-  /** Where a card stands for the captain (`CardService.place`); absent reads every card as theirs. */
+  /** Where a card stands for the person (`CardService.place`); absent reads every card as theirs. */
   place?(id: string): CardPlace | undefined;
   values(): IterableIterator<Card>;
   snapshot(): Card[];
@@ -75,11 +75,11 @@ export type SettleCards = {
     ): void;
     withdrawHostCard(id: string, reason: string): void;
   };
-  addFirstmateCard(input: EmittedCardInput): string;
-  /** The first mate's thread line on a card that is not its question's answer (`writeCancelledLine`). */
+  addGmCard(input: EmittedCardInput): string;
+  /** The GM's thread line on a card that is not its question's answer (`writeCancelledLine`). */
   stored(id: string): Card | undefined;
   replyAs: CardService["replyAs"];
-  closedByCaptain(taskId: string): Card[];
+  closedByPerson(taskId: string): Card[];
   /** A card's thread, oldest line first. */
   thread(cardId: string): CardThread;
   openMergeAction(taskId: string, scope?: { review?: string }): OpenMergeAction | undefined;
@@ -91,8 +91,8 @@ export type SettleCards = {
 };
 
 /**
- * The open merge card on a task (INF-2744): its button, and what it
- * declared follows the merge and whether the captain decides it.
+ * The open merge card on a task: its button, and what it
+ * declared follows the merge and whether the person decides it.
  */
 export type OpenMergeAction = {
   cardId: string;
@@ -103,15 +103,15 @@ export type OpenMergeAction = {
   /** The reviewed pull request it merges; absent means the task's current change. */
   review?: string;
   asksFirst?: string;
-  /** The app holds this Merge on a card behind its change (INF-4031): the card shows no such button. */
+  /** The app holds this Merge on a card behind its change: the card shows no such button. */
   held?: true;
 };
 
 /**
- * The crewmate's open merge card's merge action among a task's cards, found
+ * The helper's open merge card's merge action among a task's cards, found
  * by its declared EFFECT like every host dispatch, never by an action id.
  * A scoped read asks only about that pull request: one open merge card per
- * pull request (INF-2744).
+ * pull request.
  */
 export function openMergeActionIn(
   cards: Iterable<Card>,
@@ -119,8 +119,8 @@ export function openMergeActionIn(
   scope?: { review?: string },
 ): OpenMergeAction | undefined {
   for (const card of cards) {
-    if (card.taskId !== taskId || card.author !== "crewmate") continue;
-    // A held Merge still names the open merge card (INF-4031, `mergeActionsOf`).
+    if (card.taskId !== taskId || card.author !== "helper") continue;
+    // A held Merge still names the open merge card (`mergeActionsOf`).
     for (const action of mergeActionsOf(card)) {
       const effect = action.passes ? undefined : mergeEffectOf(action);
       if (!effect || (scope && effect.review !== scope.review)) continue;
@@ -148,31 +148,31 @@ export type SettleServiceHost = {
   now: () => number;
   tasks: TaskService;
   inbox: InboxStore;
-  /** Why lane row `row` would not fit its task's link now, if it would not (`CrewFacts.guidanceUnfit`). */
+  /** Why lane row `row` would not fit its task's link now, if it would not (`StudioFacts.guidanceUnfit`). */
   guidanceUnfit?: (taskId: string, row: number) => GuidanceUnfit | undefined;
   workspace: WorkspaceService;
   repos: RepoRegistry;
   cards: SettleCards;
-  /** How each captain's message ends: where a close's outcome goes (INF-1610). */
+  /** How each person's message ends: where a close's outcome goes. */
   askEnding: AskEnding;
-  /** A close moved a message's work: the first mate's check reads it when it can. */
+  /** A close moved a message's work: the GM's check reads it when it can. */
   asksMoved?: () => void;
-  /** The after-merge steps one offer of a merge card showed the captain, as that offer was recorded. */
+  /** The after-merge steps one offer of a merge card showed the person, as that offer was recorded. */
   offeredAfterMerge?(cardId: string, offerId: string): AfterMergeShown[];
-  /** The task's live crewmate turn state, when a runtime holds it. */
+  /** The task's live helper turn state, when a runtime holds it. */
   runtimeState(taskId: string): "starting" | "streaming" | "idle" | undefined;
   /**
-   * Stop the task's live crewmate - its turn aborted, its runtime gone - or
+   * Stop the task's live helper - its turn aborted, its runtime gone - or
    * undefined when there is none.
    */
   stopRuntime(taskId: string): Promise<void> | undefined;
-  /** Something reached the task's crewmate: the center's spark flies to it (INF-759). */
+  /** Something reached the task's helper: the center's spark flies to it. */
   announceReach?: (taskId: string) => void;
   killJobs?: (taskId: string) => void;
   hasRunningJobs?: (taskId: string) => boolean;
   /**
    * What a closed task left running on this Mac (docs/leftover-programs.md):
-   * the close begins its sweep as the record closes, once its crewmate has
+   * the close begins its sweep as the record closes, once its helper has
    * stopped, and waits for it before the working copy goes.
    */
   leftovers?: {
@@ -181,7 +181,7 @@ export type SettleServiceHost = {
   };
   /**
    * A task whose working copy is on a computer that runs work
-   * (docs/helper.md, "Its working copies"): what it holds unmerged there,
+   * (docs/work-mode.md, "Its working copies"): what it holds unmerged there,
    * null while nobody can tell, and its branch brought here before this
    * Mac's own git reads it, in the repository it answers.
    */
@@ -230,14 +230,14 @@ export type SettleServiceHost = {
     boundary?: MergeBoundary,
   ) => Promise<PrOutcome>;
   /**
-   * Merge one stored review (FI3-1543): a continuing merge, so the task
-   * stays open (INF-2490).
+   * Merge one stored review: a continuing merge, so the task
+   * stays open.
    */
   mergeReview?: (taskId: string, reviewId: string, guard?: MergeGuard) => Promise<PrOutcome>;
   /**
-   * The requested merge's outcome reaches its still-open crewmate, including
+   * The requested merge's outcome reaches its still-open helper, including
    * a kept merge; `change` names the pull requests it is about when the
-   * review alone does not (INF-2746).
+   * review alone does not.
    */
   mergeContinued?: (
     taskId: string,
@@ -248,14 +248,14 @@ export type SettleServiceHost = {
   /**
    * A kept merge stopped on something only a new version clears (a conflict,
    * a moved version, a removal from the host's merge queue): the task's own
-   * lane gets one typed repair row (INF-10951 part 2).
+   * lane gets one typed repair row.
    */
   keptStopped?: (taskId: string, wake: import("./wakes").TypedWake) => void;
   removeQueuedApproval?: (taskId: string, removal: QueueApprovalRemoval) => Promise<void>;
   closePullRequest?: (taskId: string) => Promise<PrOutcome>;
   /**
-   * The pinned pull request by its number, for a kept approval's reconcile
-   * (FI3-304), in the repository it pinned (`place`) when named. `mergeTask`
+   * The pinned pull request by its number, for a kept approval's reconcile,
+   * in the repository it pinned (`place`) when named. `mergeTask`
    * asks the host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskFailed`,
    * `ForgePull.mergeTaskRefused`).
    */
@@ -267,19 +267,19 @@ export type SettleServiceHost = {
   ) => Promise<ForgePull | undefined>;
   /**
    * The merge card a pull request `readPull` read merged can show, or why it
-   * has none (INF-3799), which the merge's wake words as check_change does.
+   * has none, which the merge's wake words as check_change does.
    */
   mergedStory?: (taskId: string, pull: ForgePull) => MergedStory | undefined;
   /**
    * A kept approval read its undecided repair: the supervisor sees that one
-   * independent assessment decides it (FI3-663) - commissioned once, ended
+   * independent assessment decides it - commissioned once, ended
    * when it stopped or ran past its bound without answering.
    */
   assessRepair?: (taskId: string) => void;
   /**
    * A merge's project folder could not be brought up to date: the in-place
    * work (`InPlaceWork`) files the task that does it, or updates the one
-   * standing (INF-549).
+   * standing.
    */
   fileFolderRepair?: (
     merged: TaskRecord,
@@ -288,12 +288,12 @@ export type SettleServiceHost = {
   /**
    * Work found the project's folder missing: the in-place work files the
    * task that brings it back, or names the one standing, and answers the
-   * words refusing that work (INF-572).
+   * words refusing that work.
    */
   folderMissing?: (repoId: string, noticed: FolderNoticed, by?: TaskRecord) => string;
   /**
    * An abandoned task's pull request could not be closed: the in-place work
-   * files the task that closes it, or names the one standing (INF-549's
+   * files the task that closes it, or names the one standing (an earlier task's
    * sibling).
    */
   filePullRepair?: (
@@ -314,6 +314,6 @@ export type SettleServiceHost = {
   pokeInbox(): void;
   /** Any close may release a queued row waiting on the task (R1). */
   sweepGates(now: number): Promise<unknown>;
-  broadcastCrewCounts(): void;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastStudioCounts(): void;
+  broadcastEvent: (event: GmEvent) => void;
 };

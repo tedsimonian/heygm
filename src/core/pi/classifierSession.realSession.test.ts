@@ -7,7 +7,7 @@ import type { ModelRuntime } from "./types";
  * The classifier session's contract test (intelligence-bucket routing S3) -
  * the question's one-shot session (`questionSessionSpec`) opened on Pi's
  * session factory, as the adapted decision model opens it -
- * the same pin the Firstmate, crewmate and supervision sessions carry: the
+ * the same pin the GM, helper and supervision sessions carry: the
  * exact production call shape into Pi's createAgentSession. What is load
  * bearing here, and what the S3 design asked for by name:
  *
@@ -77,8 +77,8 @@ function modelOf(call: Record<string, unknown> | undefined): { maxTokens?: numbe
 }
 
 const SPEC = {
-  cwd: "/tmp/fm/firstmate",
-  agentDir: "/tmp/fm/pi-agent",
+  cwd: "/tmp/heygm/gm",
+  agentDir: "/tmp/heygm/pi-agent",
   model: { provider: "xai", id: "grok-cheap" },
   // Since S7a the instruction is the QUESTION's, not the factory's: the
   // kind question pins the exact text S3 served, which is what keeps the
@@ -188,7 +188,7 @@ describe("the classifier instruction", () => {
       expect(instruction).toContain(kind);
     }
     // The classifier must not learn what its answer buys, or it starts
-    // judging the tier - exactly what the redesign took off the Firstmate.
+    // judging the tier - exactly what the redesign took off the GM.
     expect(instruction).not.toMatch(/\bpremium\b|\btier\b|\bquota\b|\bcheap\b|\bexpensive\b/i);
   });
 });

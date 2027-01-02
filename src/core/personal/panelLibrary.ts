@@ -70,7 +70,7 @@ export function appPanelFilePins(pins: FrameLibPins, id: string): Record<string,
  * a view that carries no copy of this build (docs/view.md, "The app's own
  * panels on the phone"): every pinned file under its folder, by its path
  * inside that folder, each with its pin, so the view mounts it as it mounts
- * one of the captain's panels. A file whose bytes no longer match its pin is
+ * one of the person's panels. A file whose bytes no longer match its pin is
  * refused, as the library is.
  */
 export async function readAppPanelFiles(

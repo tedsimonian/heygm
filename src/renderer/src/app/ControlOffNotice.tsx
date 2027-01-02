@@ -6,10 +6,10 @@ import { useShellStore } from "./store";
 
 /**
  * The note in a computer's own window whose work takes work for another
- * computer's first mate that turned off its Can control your first mate
+ * computer's GM that turned off its Can control your GM
  * (docs/view.md, "A computer that cannot control"): under the input, it
  * says so and where to turn it on; once it is on again, it offers Control it
- * from here, which follows that first mate with no new link.
+ * from here, which follows that GM with no new link.
  */
 export function ControlOffNotice({ width }: { width: string }) {
   const workFor = useShellStore((s) =>

@@ -5,15 +5,15 @@ import { currentChange, mergingClose } from "../storage/changeProjection";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import type { HeldMergeFact } from "./heldMergeWake";
 import { candidateHead, standingApprovals, standingAuthorization } from "./mergeAuthorization";
 import { endedByNewWork } from "./replacedApprovals";
 import { storyNoteMergeReceipt } from "./settleCardFacts";
 import { contributionStatusLine, hasMergeLine, receiptMergedLine } from "./settleWords";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { taskContributesUpstream } from "./workShape";
 
-/** A story note held off the stack for its task's merge (INF-2533). */
+/** A story note held off the stack for its task's merge. */
 function heldForMerge(place: CardPlace | undefined): boolean {
   return place?.place === "waiting" && place.wait.for === "merge";
 }
@@ -27,7 +27,7 @@ export function heldMergeFact(
   const approval = standingAuthorization(record.delivery);
   if (
     !approval ||
-    approval.issuer === "captain" ||
+    approval.issuer === "person" ||
     (approval.issuer === "autonomy" && !policies.taskAutonomy(record.id))
   )
     return undefined;
@@ -58,7 +58,7 @@ export function heldMergeFact(
 
 /** What the story note reads from the supervisor that builds it. */
 export interface StoryNoteReadsHost {
-  readonly options: CrewSupervisorOptions;
+  readonly options: StudioSupervisorOptions;
   taskAutonomy: (taskId: string) => boolean;
   /** Whether the direction behind an ended approval may still approve the newer version (`MergeDirections.mayApproveAgain`). */
   mayApproveAgain: (record: TaskRecord, ended: MergeAuthorization) => boolean;
@@ -74,10 +74,10 @@ export class StoryNoteReads {
 
   /**
    * Whether a story note stays off the stack until its task's merge has a
-   * result (INF-2533): a task that merges on its own, open, with a saved
+   * result: a task that merges on its own, open, with a saved
    * story, whose change has not merged. A change a standing direction
    * merges keeps its note off the stack while that direction has yet to
-   * approve a newer version, too (INF-17450).
+   * approve a newer version, too.
    */
   holdsUntilMerge(card: Card): boolean {
     if (!card.taskId || !isStoryNote(card)) return false;
@@ -111,9 +111,9 @@ export class StoryNoteReads {
   private readonly closes = new Map<string, { actor?: string; sentence?: string }>();
 
   /**
-   * A story note's merge line once its change's receipt says merged
-   * (INF-2678): the card stack draws it whenever the task's record changes.
-   * The close that merged adds who closed it and the first mate's closing
+   * A story note's merge line once its change's receipt says merged:
+   * the card stack draws it whenever the task's record changes.
+   * The close that merged adds who closed it and the GM's closing
    * sentence; a merge that kept the task open says the task continued.
    */
   mergedLineOf(card: Card): string | undefined {
@@ -157,7 +157,7 @@ export class StoryNoteReads {
 
   /**
    * Another pull request the task's record keeps that has not ended,
-   * besides its current one (INF-2525): its merge card's line reads it.
+   * besides its current one: its merge card's line reads it.
    */
   otherChangeOpen(taskId: string): boolean {
     const current = this.host.options.tasks.get(taskId)?.delivery?.prNumber;

@@ -18,7 +18,7 @@ export const FRAME_WORDS_SCRIPT = `
     wordLines.timer = 0;
     wordLines.found.clear();
     if (!globalThis.CSS || !CSS.highlights) return;
-    if (!wordLines.pattern || !document.body) { CSS.highlights.delete("inf-word"); return; }
+    if (!wordLines.pattern || !document.body) { CSS.highlights.delete("gm-word"); return; }
     var seen = new Set();
     var lines = new Highlight();
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -44,7 +44,7 @@ export const FRAME_WORDS_SCRIPT = `
         wordLines.found.set(node, held);
       }
     }
-    CSS.highlights.set("inf-word", lines);
+    CSS.highlights.set("gm-word", lines);
   }
   function wordsSoon() { if (wordLines.pattern && !wordLines.timer) wordLines.timer = setTimeout(wordsRead, 200); }
   function wordsSet(sent) {
@@ -92,6 +92,6 @@ export const FRAME_WORDS_SCRIPT = `
     if (hit && (!chosen || chosen.isCollapsed)) wordsPoint(hit, true);
   });
   var wordsStyle = document.createElement("style");
-  wordsStyle.textContent = "::highlight(inf-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
+  wordsStyle.textContent = "::highlight(gm-word){text-decoration:underline dotted 2px var(--accent);text-underline-offset:3px}";
   document.head.appendChild(wordsStyle);
 `;

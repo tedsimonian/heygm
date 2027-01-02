@@ -23,7 +23,7 @@ import { LoadLine, workLoadLine } from "./loadLine";
 import { RESTART_PLACES_FILE } from "./loadRestartPlaces";
 import { processesFromPs } from "./processResources";
 
-// INF-1621 piece 2: the home's reader must not invent completion when contact is lost.
+// The home's reader must not invent completion when contact is lost.
 // This is the declaration exercised by the real native-command integration, not measured use.
 const snapshot: LoadSnapshot = {
   runs: [
@@ -36,7 +36,7 @@ const snapshot: LoadSnapshot = {
     },
   ],
 };
-// The name an older major advertised before INF-1109 absorbed it into the work major.
+// The name an older major advertised before an earlier task absorbed it into the work major.
 const change = "heavy-run-line";
 const cleanups: (() => void)[] = [];
 afterEach(() => {
@@ -63,7 +63,7 @@ function fixture() {
   const reader = new ComputerLoads({
     local: { snapshot: localReads, taskIds, reconsider: () => {} },
     changed,
-    overrides: () => ["captain-approved"],
+    overrides: () => ["person-approved"],
     moving: () => moving,
     work: {
       ask,
@@ -106,14 +106,14 @@ function fixture() {
   };
 }
 
-// Recorded Mac rows: a crewmate's wrapper (parent 4210) leading a run's group.
+// Recorded Mac rows: a helper's wrapper (parent 4210) leading a run's group.
 const leaderRows = (pid: number) =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
   ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
 `) ?? [];
 
 describe("a computer's declared runs at the home", () => {
-  // INF-2186: crewStatus's job check rebuilt the local declared-run queue per row.
+  // studioStatus's job check rebuilt the local declared-run queue per row.
   it("shares declared-run facts across one roster read without carrying freshness across reads", async () => {
     const f = fixture();
     for (let row = 0; row < 40; row += 1) expect(f.reader.hasTask("first", null)).toBe(true);
@@ -140,7 +140,7 @@ describe("a computer's declared runs at the home", () => {
     expect(f.localReads).not.toHaveBeenCalled();
     console.info(
       JSON.stringify({
-        intent: "INF-2186 running-job checks",
+        intent: "HGM-2186 running-job checks",
         baseline,
         projected,
         capacitySnapshots: f.localReads.mock.calls.length,
@@ -152,7 +152,7 @@ describe("a computer's declared runs at the home", () => {
     expect(f.reader.read("mini")).toBeUndefined();
     await f.reader.refresh("mini");
     expect(f.ask).toHaveBeenCalledExactlyOnceWith("mini", LOAD_ORDER, [
-      { overrides: ["captain-approved"], moving: ["moving-away"] },
+      { overrides: ["person-approved"], moving: ["moving-away"] },
     ]);
     expect(f.reader.read("mini")).toEqual({ status: "fresh", ...snapshot });
     expect(f.reader.hasTask("first", "mini")).toBe(true);
@@ -162,7 +162,7 @@ describe("a computer's declared runs at the home", () => {
     expect(f.ask).toHaveBeenCalledTimes(1);
   });
 
-  // The captain's approved plan for long heavy-run line waits, part 3: a move asked or
+  // The person's approved plan for long heavy-run line waits, part 3: a move asked or
   // cancelled reaches that computer's line before its wrappers' next claims, even while
   // a round carrying the old list is still on its way.
   it("sends a changed moving list at once beside the round on its way, resolving only on its own reply", async () => {
@@ -178,8 +178,8 @@ describe("a computer's declared runs at the home", () => {
     });
     await Promise.resolve();
     expect(f.ask.mock.calls.map((call) => call[2])).toEqual([
-      [{ overrides: ["captain-approved"], moving: ["moving-away"] }],
-      [{ overrides: ["captain-approved"], moving: [] }],
+      [{ overrides: ["person-approved"], moving: ["moving-away"] }],
+      [{ overrides: ["person-approved"], moving: [] }],
     ]);
     const after: LoadSnapshot = { runs: [] };
     changed.resolve(after);
@@ -204,7 +204,7 @@ describe("a computer's declared runs at the home", () => {
     expect(f.reader.hasTask("first", "mini")).toBe(true);
   });
 
-  // The captain's choice on the review of the move's part 3: a move counts once the
+  // The person's choice on the review of the move's part 3: a move counts once the
   // line it leaves answered the order naming it, never a round sent before it.
   it("confirms a changed moving list only on a reply to an order sent with it or later", async () => {
     const f = fixture();
@@ -229,7 +229,7 @@ describe("a computer's declared runs at the home", () => {
     // The feed's next round carries the changed list, and its reply confirms it.
     expect(await f.reader.refresh("mini")).toBe(true);
     await told.applied;
-    expect(f.ask.mock.calls.at(-1)?.[2]).toEqual([{ overrides: ["captain-approved"], moving: [] }]);
+    expect(f.ask.mock.calls.at(-1)?.[2]).toEqual([{ overrides: ["person-approved"], moving: [] }]);
   });
 
   it("keeps the resend pending until the changed order's own reply", async () => {
@@ -250,7 +250,7 @@ describe("a computer's declared runs at the home", () => {
     expect(answered).toBe(true);
   });
 
-  it("does not grant a load command to an older-major computer even when it lists the retired name (INF-1109)", async () => {
+  it("does not grant a load command to an older-major computer even when it lists the retired name", async () => {
     const f = fixture();
     f.version({
       contract: `${Number(PROTOCOL_VERSION.split(".")[0]) - 1}.0.0`,
@@ -302,7 +302,7 @@ describe("a computer's declared runs at the home", () => {
     expect(f.reader.read("mini")).toEqual({ status: "fresh", runs: [] });
   });
 
-  // INF-10149, the captain's pick: a run waiting for room on a work computer
+  // The person's pick: a run waiting for room on a work computer
   // re-read every live task every two seconds, because the room its line had
   // free moved on each reading. Only runs that move change the task list.
   it("changes the task list when a computer's runs move, not when only a waiting run's free room or age does", async () => {
@@ -358,7 +358,7 @@ describe("a computer's declared runs at the home", () => {
   });
 });
 
-// INF-10591's plan part 2: the order names each of the computer's tasks not at normal, a
+// The order names each of the computer's tasks not at normal, a
 // computer that runs work starts its waiting runs by them, and an order without them, as an
 // older home sends, keeps arrival order.
 describe("a computer's line ranked by the home's priorities", () => {
@@ -377,7 +377,7 @@ describe("a computer's line ranked by the home's priorities", () => {
       memoryPressure: "normal",
     },
   };
-  // Recorded Mac rows: a crewmate's wrapper (parent 4210) leading each run's group.
+  // Recorded Mac rows: a helper's wrapper (parent 4210) leading each run's group.
   const leader = (pid: number) =>
     processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
   ${pid}  ${pid - 1}  ${pid} 0:00.03  3100 Tue Nov  3 21:25:10 2026
@@ -599,7 +599,7 @@ describe("a computer's line ranked by the home's priorities", () => {
     tasks.close("urgent-closed-here", { status: "dropped", reason: "cancelled", actor: "host" });
     seeded("urgent-elsewhere", "studio", 0);
     expect(placedPriorities(tasks, "mini")).toEqual({ "urgent-here": 0, "low-here": 3 });
-    // INF-17248: every task change asks this, so it reads no other computer's task, also after
+    // Every task change asks this, so it reads no other computer's task, also after
     // another connection's commit dropped every kept record.
     KeptTaskRecords.of(db).forgetAll();
     const { runs } = statementsDuring(db, () => placedPriorities(tasks, "mini"));
@@ -810,10 +810,10 @@ describe("whether a line still needs the feed's rounds", () => {
     expect(loads.keepsAsking()).toBe(false);
   });
 
-  // INF-16387's approved plan: the home keeps each computer's System resource scheduler switch
+  // An approved plan: the home keeps each computer's System resource scheduler switch
   // and sends it in the line's order; with it off that computer's line starts a claim at once, and
   // the first answer an updated home hears decides a computer that ran work before the update:
-  // "Off at the update, except a computer whose line holds runs then" (the captain's answer).
+  // "Off at the update, except a computer whose line holds runs then" (the person's answer).
   const schedulerPair = (folder: string) => {
     const rows = [...leaderRows(5302)];
     const work = workLoadLine({
@@ -889,7 +889,7 @@ describe("whether a line still needs the feed's rounds", () => {
     const onRun = await work.line.forTask("other").claim({ pid: 5302, demand: tooBig });
     expect(onRun.state).not.toBe("running");
     expect(work.line.snapshot().scheduler).toBeUndefined();
-    // An older first mate sends no switch: the line stays on.
+    // An older GM sends no switch: the line stays on.
     work.answer([{ overrides: [], moving: [] }]);
     expect(work.line.snapshot().scheduler).toBeUndefined();
   });

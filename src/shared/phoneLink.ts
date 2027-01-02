@@ -81,7 +81,6 @@ export const PHONE_DOOR_FOLDER = "phone-door";
 /**
  * Where an account's HeyGM keeps its data: the folder this app was told
  * to use, then the release's and a development run's, on a Mac and on Linux.
- * Firstmate 3000's are only looked at for a running app that is too old.
  */
 const DATA_FOLDERS = [
   '"$HEYGM_USER_DATA_DIR"',
@@ -90,10 +89,6 @@ const DATA_FOLDERS = [
   '"$HOME/.config/heygm"',
   '"$HOME/Library/Application Support/heygm-dev"',
   '"${XDG_CONFIG_HOME:-$HOME/.config}/heygm-dev"',
-];
-const OLDER_FOLDERS = [
-  '"$HOME/Library/Application Support/firstmate-3000"',
-  '"$HOME/.config/firstmate-3000"',
 ];
 
 const say = (words: string) => `echo "$h ${PHONE_LINK_VERSION} ${words}"`;
@@ -110,7 +105,7 @@ const LINK_SCRIPT = [
   `set -- ${DATA_FOLDERS.join(" ")}`,
   "d=",
   `for c do if [ -n "$c" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.key}" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}" ]; then d=$c; break; fi; done`,
-  `if [ -z "$d" ]; then for c in "$@" ${OLDER_FOLDERS.join(" ")}; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { ${say(`none ${PHONE_LINK_NONE.tooOld}`)}; exit 0; }; done; ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0; fi`,
+  `if [ -z "$d" ]; then for c in "$@"; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { ${say(`none ${PHONE_LINK_NONE.tooOld}`)}; exit 0; }; done; ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0; fi`,
   `read -r a < "$d/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}"`,
   `case $a in 127.0.0.1:*) ;; *) ${say(`none ${PHONE_LINK_NONE.notOpen}`)}; exit 0 ;; esac`,
   "u=/usr/bin/curl",
@@ -163,7 +158,7 @@ const COMPUTER_LINK_SCRIPT_TEXT = [
   `set -- ${DATA_FOLDERS.join(" ")}`,
   "d=",
   `for c do if [ -n "$c" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.key}" ] && [ -r "$c/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}" ]; then d=$c; break; fi; done`,
-  `if [ -z "$d" ]; then for c in "$@" ${OLDER_FOLDERS.join(" ")}; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { [ -e "$c/joined/home.json" ] && { ${sayComputer(`none ${COMPUTER_LINK_NONE.controls}`)}; exit 0; }; ${sayComputer(`none ${COMPUTER_LINK_NONE.tooOld}`)}; exit 0; }; done; ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0; fi`,
+  `if [ -z "$d" ]; then for c in "$@"; do l=$(readlink "$c/SingletonLock" 2>/dev/null) && [ -n "$c" ] && kill -0 "\${l##*-}" 2>/dev/null && { [ -e "$c/joined/home.json" ] && { ${sayComputer(`none ${COMPUTER_LINK_NONE.controls}`)}; exit 0; }; ${sayComputer(`none ${COMPUTER_LINK_NONE.tooOld}`)}; exit 0; }; done; ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0; fi`,
   `read -r a < "$d/${PHONE_DOOR_FOLDER}/${PHONE_DOOR_FILES.address}"`,
   `case $a in 127.0.0.1:*) ;; *) ${sayComputer(`none ${COMPUTER_LINK_NONE.notOpen}`)}; exit 0 ;; esac`,
   "u=/usr/bin/curl",

@@ -1,9 +1,9 @@
 /**
- * Formal verification (bounded checks, INF-16089; outside request #422).
+ * Formal verification (bounded checks, an earlier task; outside request #422).
  * Rules, from the plan's part 1:
  * 1. "Under wait-15, a watch runs at most once in any 15 minutes, however
  *    often its answer changes."
- * 2. "No added line of a watched answer is sent to the first mate twice."
+ * 2. "No added line of a watched answer is sent to the GM twice."
  * 3. "No watch on a sign-in looks before the time its host named."
  *
  * Each runs the real Scheduler, `lookAtAnswer`, `WatchGate`, `LookHolds`
@@ -135,7 +135,7 @@ describe("a watch's runs (rules 1 and 2)", () => {
       }
       const ids = sent.flatMap((run) => run.ids);
       expect(new Set(ids).size, `changes at ${changes}`).toBe(ids.length);
-      // Every change reaches the first mate within 15 minutes of the run before it.
+      // Every change reaches the GM within 15 minutes of the run before it.
       expect(ids.length, `changes at ${changes}`).toBe(changes.length);
     }
   });

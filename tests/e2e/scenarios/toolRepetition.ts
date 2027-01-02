@@ -1,28 +1,28 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { POSSIBLE_REPETITION_OPENING } from "../../../src/core/orchestrator/turnWakes";
-import { writeFilesCalls } from "../crewCards";
 import type { Scenario } from "../mockProvider";
+import { writeFilesCalls } from "../studioCards";
 
 export const REPETITION_MARKER = "compare this picture with eleven prescribed reads";
 export const REPETITION_TITLE = "Prescribed picture rereads";
 export const REPETITION_REPLY =
   "These are prescribed rereads. The observation does not require stopping the task.";
 
-/** INF-1996: real read calls continue actively while the first mate receives a possible-loop fact. */
+/** Real read calls continue actively while the GM receives a possible-loop fact. */
 export const toolRepetition: Scenario = () => {
   let spawned = false;
   let call = 0;
-  return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  return ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream) return undefined;
-    if (isFirstmate) {
+    if (isGm) {
       if (latestUserTail.includes(POSSIBLE_REPETITION_OPENING)) return { text: REPETITION_REPLY };
       if (!spawned && !hasToolResults && latestUserTail.includes(REPETITION_MARKER)) {
         spawned = true;
         return {
           calls: [
             {
-              name: "spawn_crewmate",
+              name: "spawn_helper",
               args: {
                 title: REPETITION_TITLE,
                 goal: REPETITION_MARKER,

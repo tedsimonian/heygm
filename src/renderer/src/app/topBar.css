@@ -33,7 +33,7 @@
   padding-inline-start: var(--bar-left);
 }
 
-[data-topbar-start] > .fm-update-chip {
+[data-topbar-start] > .gm-update-chip {
   flex: none;
 }
 
@@ -51,7 +51,7 @@
   padding-inline-end: var(--bar-left);
 }
 
-.fm-bar-word {
+.gm-bar-word {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -70,14 +70,14 @@
   -webkit-app-region: no-drag;
 }
 
-.fm-bar-word:hover {
+.gm-bar-word:hover {
   background: var(--bg-2);
   color: var(--fg-1);
 }
 
 /* Where the person is, and Panels while they show: one step above a word the mouse only rests on. */
-.fm-bar-word[aria-current],
-.fm-bar-word[aria-expanded="true"] {
+.gm-bar-word[aria-current],
+.gm-bar-word[aria-expanded="true"] {
   background: var(--bg-3);
   color: var(--fg-1);
 }
@@ -92,24 +92,24 @@
 
 /* However long a game's name is, its closed pill ends before the bar's words. */
 [data-topbar] [data-project-focus="closed"],
-[data-topbar] [data-project-focus="closed"] .fm-pf-pill {
+[data-topbar] [data-project-focus="closed"] .gm-pf-pill {
   min-width: 0;
   max-width: 100%;
 }
 /* The words after it give up their room first, and its name only when the button has all of it;
    what waits and the arrow stay whole. */
-[data-topbar] [data-project-focus="closed"] .fm-pf-tail {
+[data-topbar] [data-project-focus="closed"] .gm-pf-tail {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-[data-topbar] [data-project-focus="closed"] > .fm-pf-pill,
-[data-topbar] [data-project-focus="closed"] .fm-pf-pill > :not(.fm-pf-name),
+[data-topbar] [data-project-focus="closed"] > .gm-pf-pill,
+[data-topbar] [data-project-focus="closed"] .gm-pf-pill > :not(.gm-pf-name),
 [data-topbar] [data-project-focus="closed"] > [data-project-focus-clear] {
   flex: none;
 }
 /* Beside the button that shows every game again: its 22 pixels and the gap. */
-[data-topbar] [data-project-focus="closed"]:has(> [data-project-focus-clear]) > .fm-pf-pill {
+[data-topbar] [data-project-focus="closed"]:has(> [data-project-focus-clear]) > .gm-pf-pill {
   max-width: calc(100% - 28px);
 }
 
@@ -124,12 +124,12 @@
 
 /* A narrow window keeps every word and gives up Wrapped's, which its mark names, then air. */
 @media (max-width: 1280px) {
-  .fm-wrapped-door > span {
+  .gm-wrapped-door > span {
     display: none;
   }
 }
 @media (max-width: 1100px) {
-  .fm-bar-word {
+  .gm-bar-word {
     padding: 0 9px;
   }
 }
@@ -145,14 +145,14 @@
   [data-topbar-actions] {
     gap: 0;
   }
-  .fm-bar-word {
+  .gm-bar-word {
     padding: 0 6px;
     font-size: var(--text-sm);
   }
 }
 @media (max-width: 900px) {
   /* The studio's facts say the closed pill's counts, so its name takes the room. */
-  [data-topbar] [data-project-focus="closed"] .fm-pf-n {
+  [data-topbar] [data-project-focus="closed"] .gm-pf-n {
     display: none;
   }
 }

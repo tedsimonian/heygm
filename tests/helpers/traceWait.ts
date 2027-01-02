@@ -9,7 +9,7 @@ import { budgetTimer } from "./budgets";
  * The budget counts on that process's load clock (`browserCommandClock.ts`),
  * never the wall clock: other pages' seeded homes boot in the same process and
  * block it for over a second at a time, which ended these waits while the work
- * behind them needed tens of milliseconds (INF-10234).
+ * behind them needed tens of milliseconds.
  */
 export async function untilHolds(
   holds: () => boolean,

@@ -1,9 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { appTool } from "../axi/appToolWords";
-import { crewmateJobEndWake } from "../jobs/jobManager";
+import { helperJobEndWake } from "../jobs/jobManager";
 import type { TypedWake } from "../orchestrator/wakes";
 
-/** How long the crewmate's call waits before the work goes on without it. */
+/** How long the helper's call waits before the work goes on without it. */
 export const VERSION_WAIT_MS = 20_000;
 
 type Run<T> = { head: string; abort: AbortController; done: Promise<T>; told: boolean };
@@ -11,7 +11,7 @@ type Run<T> = { head: string; abort: AbortController; done: Promise<T>; told: bo
 /**
  * Work of the app on the version a task offers, one run for each task: its
  * merge card waits a short while, and a longer run goes on without the
- * crewmate and wakes it as a finished job does. A newer version stops the
+ * helper and wakes it as a finished job does. A newer version stops the
  * run of the one before.
  */
 export class VersionRuns<T> {
@@ -19,7 +19,7 @@ export class VersionRuns<T> {
 
   constructor(
     private readonly host: {
-      /** What the crewmate's wake calls this work. */
+      /** What the helper's wake calls this work. */
       name: string;
       /** How a finished run reads in that wake. */
       ended: (result: T) => { failed: boolean; words: string };
@@ -43,7 +43,7 @@ export class VersionRuns<T> {
 
   /**
    * The result at `head`, or undefined while the run goes on without the
-   * crewmate, which hears its end. `whole` waits to the end instead.
+   * helper, which hears its end. `whole` waits to the end instead.
    */
   async result(
     taskId: string,
@@ -82,13 +82,13 @@ export class VersionRuns<T> {
       if (!run.told || abort.signal.aborted) return;
       this.host.steer?.(
         taskId,
-        crewmateJobEndWake({
+        helperJobEndWake({
           jobId: randomBytes(4).toString("hex"),
           ownerId: taskId,
           command: this.host.name,
           exitCode,
           durationMs: this.host.now() - startedAt,
-          // i18n-exempt: served to the crewmate in its wake
+          // i18n-exempt: served to the helper in its wake
           tail: `${words} Call ${appTool("show_merge_card")} again.`,
         }),
       );

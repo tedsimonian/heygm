@@ -7,7 +7,7 @@ import { SettingsStore } from "./storage/settingsStore";
 
 // The approved plan for organizations adopting the app (docs/managed-policy.md):
 // under disablePersonalResources, Global instructions and skills reads off
-// whatever was saved, and turning it on - from Settings or the first mate's
+// whatever was saved, and turning it on - from Settings or the GM's
 // personal-resources action, which sends this channel - is refused with the
 // policy's typed reason, leaving the saved switch alone.
 it("reads Global instructions and skills off under the policy and refuses turning it on", () => {
@@ -20,8 +20,8 @@ it("reads Global instructions and skills off under the policy and refuses turnin
     policy: { current: () => ({ sources: [], effective }) },
     placed: { bringPersonal },
   } as unknown as Parameters<typeof plainSettingsChannels>[0] & Partial<CoreServices>);
-  const get = channels["inf:settings:personal-resources:get"];
-  const set = channels["inf:settings:personal-resources:set"];
+  const get = channels["gm:settings:personal-resources:get"];
+  const set = channels["gm:settings:personal-resources:set"];
 
   expect(get()).toBe(false);
   let refusal: unknown;

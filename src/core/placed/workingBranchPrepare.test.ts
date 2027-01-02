@@ -9,7 +9,7 @@ describe("a placed start from the working branch", () => {
   function copies(
     changes: string[],
     branch: string | null | (() => string | undefined) = "staging",
-    answer: unknown = { dir: "/copies/t-staged", branch: "fm/task-staged", cloned: false },
+    answer: unknown = { dir: "/copies/t-staged", branch: "heygm/task-staged", cloned: false },
   ) {
     const sent: unknown[] = [];
     const placed = new PlacedCopies({
@@ -41,7 +41,7 @@ describe("a placed start from the working branch", () => {
   it("sends staging to a computer that lists the prepare change", async () => {
     const { placed, sent } = copies(["working-branch-prepare"]);
     const made = await placed.prepare("device-1", "t-staged", "repo-meter");
-    expect(made).toMatchObject({ cwd: "/copies/t-staged", branch: "fm/task-staged" });
+    expect(made).toMatchObject({ cwd: "/copies/t-staged", branch: "heygm/task-staged" });
     expect(sent).toEqual([
       [
         expect.objectContaining({
@@ -53,7 +53,7 @@ describe("a placed start from the working branch", () => {
     ]);
   });
 
-  // The start waits for that computer's update on this typed refusal (docs/helper.md, "Waiting for its update").
+  // The start waits for that computer's update on this typed refusal (docs/work-mode.md, "Waiting for its update").
   it("asks an older computer to update and does not send the field", async () => {
     const { placed, sent } = copies([]);
     await expect(placed.prepare("device-1", "t-staged", "repo-meter")).rejects.toThrow(
@@ -79,11 +79,11 @@ describe("a placed start from the working branch", () => {
   it("sends no field and does not refuse an older computer when no working branch is set", async () => {
     const { placed, sent } = copies([], null);
     const made = await placed.prepare("device-1", "t-staged", "repo-meter");
-    expect(made).toMatchObject({ cwd: "/copies/t-staged", branch: "fm/task-staged" });
+    expect(made).toMatchObject({ cwd: "/copies/t-staged", branch: "heygm/task-staged" });
     expect(sent).toEqual([[expect.not.objectContaining({ workingBranch: expect.anything() })]]);
   });
 
-  // The captain's choice on the review of a project's working branch: a
+  // The person's choice on the review of a project's working branch: a
   // review on that computer measures from the working branch, so the
   // revision order names it, and an older computer is asked to update.
   const head = "a".repeat(40);
@@ -109,7 +109,7 @@ describe("a placed start from the working branch", () => {
     expect(sent).toEqual([[{ task: "t-staged", headSha: head }]]);
   });
 
-  // INF-11899's plan, part b: a review handoff asks the computer that runs the builder for the
+  // A plan, part b: a review handoff asks the computer that runs the builder for the
   // commits since the reviewer's last read; one on an older build is not asked, and the
   // handoff names the git commands instead.
   it("sends the version a reviewer last read only to a computer that lists the change", async () => {

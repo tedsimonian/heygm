@@ -11,8 +11,8 @@ import { forkChildProcess } from "../sql/forkChildProcess";
 import { KEPT_PLACE_MS, LoadLine, loadGroupExists } from "./loadLine";
 import { readProcesses } from "./processResources";
 
-// Outside request #2120 (reproduced by INF-15773): after an app restart the queued heavy runs
-// lost their order. The approved plan (INF-15829, "keep its place until its task runs it again")
+// Outside request #2120 (reproduced by an earlier task): after an app restart the queued heavy runs
+// lost their order. The approved plan ("keep its place until its task runs it again")
 // keeps the place of a waiting run the restart ended until its task asks again with the same
 // declaration. Real native wrappers, the real task channel and its command process, and the
 // real line on its saved state file; the restart is the app's quit order (channel closed, line
@@ -166,7 +166,7 @@ it("keeps queued runs' order across an app restart when their tasks ask again 3 
   await once(running.child, "exit");
 });
 
-// INF-17495: a run that had waited 272 minutes and started was killed as the app ended, and its
+// A run that had waited 272 minutes and started was killed as the app ended, and its
 // task's same command joined the back of the line. It takes its place back as a waiting run does;
 // a run that had finished by itself before the app ended keeps none.
 it("gives a started run the app's end killed its place back, and a finished one none", async () => {

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { CostLimitStore } from "../../src/core/storage/costLimitStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -21,7 +21,6 @@ import {
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_PAID_JOB_LIMIT } from "../../src/shared/paidJobs";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { regionShot } from "./pictures";
@@ -35,19 +34,20 @@ import { BASIS_PROBE, basisPlacement } from "./scenarios/basisPlacement";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { expectNoCard, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { openUsageNumbers, SEEDED_USAGE_TASKS, seedUsageLedger } from "./usage";
 import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * The app's own cost limit in Settings → Intelligence (INF-3112's plan,
- * built by INF-3131; docs/usage.md, "The cost limit"): over a seeded
+ * The app's own cost limit in Settings → Intelligence (a plan,
+ * built by an earlier task; docs/usage.md, "The cost limit"): over a seeded
  * ledger whose dearest task spent $10.50, the row shows the $50 default and
- * that none of the recent tasks would have asked; the captain lowers it to
+ * that none of the recent tasks would have asked; the person lowers it to
  * $8 by keys, the row then counts the two tasks that spent that much, and
  * the switch turns the asking off. Each answer is read back from the saved
  * settings.
  */
-test("the captain sets the app's cost limit by keys and sees which recent tasks it would ask about", async () => {
+test("the person sets the app's cost limit by keys and sees which recent tasks it would ask about", async () => {
   const userDataDir = scratchDir("heygm-cost-limit-");
   seedUsageLedger(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -133,12 +133,12 @@ test("the person sets when a paid art or sound job asks, by keys", async () => {
 });
 
 /**
- * INF-3112's approved second piece: a project's choice applies to its
+ * An earlier task's approved second piece: a project's choice applies to its
  * task records, includes the work under each task, and persists by keys.
  * Uses the same reported-usage ledger as Usage, with its review under the
  * implementation it reviews; no provider, account or external service.
  */
-test("the captain sets a project's cost limit by keys and reads family spend in its task record", async () => {
+test("the person sets a project's cost limit by keys and reads family spend in its task record", async () => {
   const userDataDir = scratchDir("heygm-project-cost-");
   seedUsageLedger(userDataDir);
   const db = openDatabase(userDataDir);
@@ -154,13 +154,13 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
   try {
     const { app, page } = launched;
     const saved = () =>
-      readSavedData(userDataDir, (db) => new CostLimitStore(db).limitOf("project", "repo-fm"));
+      readSavedData(userDataDir, (db) => new CostLimitStore(db).limitOf("project", "repo-gm"));
     await pressWindowKey(app, ",", ["meta"]);
     await openSettingsPlace(page, "projects", { keys: true });
-    const expand = projectLine(page, "repo-fm").getByRole("button");
+    const expand = projectLine(page, "repo-gm").getByRole("button");
     await focusOn(expand);
     await pressKey(expand, "Enter");
-    const project = projectSettings(page, "repo-fm");
+    const project = projectSettings(page, "repo-gm");
     const control = project.locator("[data-project-cost-limit]");
     const follow = control.getByRole("radio", {
       name: PROJECT_COST_WORDS.choices[0].label,
@@ -221,7 +221,7 @@ test("the captain sets a project's cost limit by keys and reads family spend in 
 
 /**
  * A plan's round counts with its plan, found on Windows with a real plan: the
- * first mate files the round beside the approved plan, on its basis, so the
+ * GM files the round beside the approved plan, on its basis, so the
  * round used to begin a limit of its own. The plan alone spent past the
  * limit, the round is started for real, and its first response stops it on a
  * card naming the plan; Allow more by its key lets it finish.
@@ -232,7 +232,7 @@ test("a round built from an approved plan stops at the limit they share, and goe
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db });
   seedTask(tasks, { id: "plan", title: planTitle, status: "idle" });
-  tasks.close("plan", { status: "done", reason: "answered", actor: "captain" });
+  tasks.close("plan", { status: "done", reason: "answered", actor: "person" });
   new UsageStore(db).record({
     taskId: "plan",
     usage: { input: 900_000, output: 40_000, cost: 50.5 },
@@ -249,14 +249,14 @@ test("a round built from an approved plan stops at the limit they share, and goe
   try {
     const { page, mockProvider } = launched;
     if (!mockProvider) throw new Error("The round needs the stand-in provider");
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const title = "Build round 1";
     const words = `${BASIS_PROBE}: build round 1 of the plan`;
-    const turn = mockProvider.scriptFirstmateTurn(
-      served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+    const turn = mockProvider.scriptGmTurn(
+      served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
       [
         {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title,
             goal: words,

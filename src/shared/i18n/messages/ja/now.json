@@ -166,8 +166,8 @@
     "plural": "count",
     "other": "{count}件が開始できません"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "{key} で発見",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "保留中",
   "nowPanelRowMaintainers": "メンテナー",
   "nowPanelRowNewCount": {

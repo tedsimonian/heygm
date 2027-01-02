@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { ComputerResourcesView } from "@shared/resources";
 import { expect, it, vi } from "vitest";
-import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
+import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/gmHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LineWait } from "./lineWait";
 import { LoadLine } from "./loadLine";
@@ -25,11 +25,11 @@ const observation = {
   },
 } as const;
 
-// INF-10198 finding 1 asked for one move card per computer's line, revised in
-// place. Once the captain answers that card with a choice, emit_card refuses a
+// An earlier task asked for one move card per computer's line, revised in
+// place. Once the person answers that card with a choice, emit_card refuses a
 // card with actions under its id, so the next long wait on that line offers the
-// next id in the card's series instead of one the first mate cannot raise.
-it("offers the next card id once the captain answered the line's move card", async () => {
+// next id in the card's series instead of one the GM cannot raise.
+it("offers the next card id once the person answered the line's move card", async () => {
   const f = setup({ silent: true });
   const dir = scratchDir("line-move-card-");
   let now = Date.parse("2026-12-07T09:40:00Z");
@@ -85,10 +85,10 @@ it("offers the next card id once the captain answered the line's move card", asy
         { id: "leave", label: "Leave it" },
       ],
     };
-    const raised = f.supervisor.cards.addFirstmateCard({ id: first, ...card });
+    const raised = f.supervisor.cards.addGmCard({ id: first, ...card });
     f.supervisor.cardActions.act(raised, "leave", "chrome");
     await tick();
-    expect(() => f.supervisor.cards.addFirstmateCard({ id: first, ...card })).toThrow(
+    expect(() => f.supervisor.cards.addGmCard({ id: first, ...card })).toThrow(
       "the user already answered card",
     );
 
@@ -96,12 +96,12 @@ it("offers the next card id once the captain answered the line's move card", asy
     now += WAIT;
     watch.observe(view());
     await vi.waitFor(() => expect(notify).toHaveBeenCalledTimes(2));
-    // INF-16813 part quiet-line-wakes: the answered card's tasks are new to the next card.
+    // An earlier task part quiet-line-wakes: the answered card's tasks are new to the next card.
     const next = notify.mock.calls[1]?.[0].facts;
     expect(next.card).toBe("line-move-mac-mini-2");
     expect(next.movable.map(({ taskId }: { taskId: string }) => taskId)).toContain("5eed5eed");
-    expect(f.supervisor.cards.addFirstmateCard({ id: next.card, ...card })).toBe(
-      "card-fm-line-move-mac-mini-2",
+    expect(f.supervisor.cards.addGmCard({ id: next.card, ...card })).toBe(
+      "card-gm-line-move-mac-mini-2",
     );
   } finally {
     line.dispose();

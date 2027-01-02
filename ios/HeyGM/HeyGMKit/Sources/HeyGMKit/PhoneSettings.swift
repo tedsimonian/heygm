@@ -77,7 +77,7 @@ import Observation
     // MARK: - Intelligence
 
     private func readIntelligence() async {
-        async let accounts = ask(.accounts), quota = ask(.quota), providers = ask(.providers), flagship = ask(.firstmateAccount)
+        async let accounts = ask(.accounts), quota = ask(.quota), providers = ask(.providers), flagship = ask(.gmAccount)
         let devices = await readDevices()
         let own = [(Reading.accounts, await accounts), (.quota, await quota), (.providers, await providers)]
         let first = await flagship
@@ -94,7 +94,7 @@ import Observation
         guard let accounts = answers[.accounts], let quota = answers[.quota], let providers = answers[.providers] else { return }
         intelligence = page("intelligence", [
             "accounts": accounts, "snapshot": quota, "providers": providers,
-            "devices": .array(answers[.devices]?.list ?? []), "firstmateAccount": answers[.flagship] ?? .null,
+            "devices": .array(answers[.devices]?.list ?? []), "gmAccount": answers[.flagship] ?? .null,
             "home": .string(session.mac.name), "now": .number(Date().timeIntervalSince1970 * 1000),
         ], keeping: intelligence)
     }

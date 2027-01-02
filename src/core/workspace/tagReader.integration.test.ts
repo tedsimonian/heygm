@@ -1,7 +1,7 @@
 /**
  * What one tag look asks of git and of worker threads (docs/task-record.md,
  * "A tag wait"). The freeze recorder on a Mac with 156 open tag waits and
- * 197 tags (INF-15439) found every look starting a git and a thread for
+ * 197 tags found every look starting a git and a thread for
  * each wait in one turn, and the first look after a start asking git about
  * each tag in turn: 23,602 processes and five seconds of stalls. Each case
  * builds real git in scratch folders and counts the processes the reader

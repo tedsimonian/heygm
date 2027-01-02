@@ -31,7 +31,7 @@ export function signInThere(deviceId: string, to: { providerId: string } | { hos
 export function SignInsThere({ deviceId, missing }: { deviceId: string; missing: SignInsMissing }) {
   if (!missing.providers.length && !missing.forges.length) return null;
   return (
-    <div className="fm-devices-aside-actions">
+    <div className="gm-devices-aside-actions">
       {missing.providers.map((provider) => (
         <Button
           key={provider.id}

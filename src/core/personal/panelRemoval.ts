@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { PersonalSnapshot } from "@shared/personal/manifest";
 import {
   type OffPanel,
@@ -11,9 +11,9 @@ import { panelRemovedLine, personalPanelRemovedLine } from "./panelLines";
 import type { PersonalRemoval } from "./personalExtensions";
 
 /**
- * Removing one of the captain's panels: the one owner behind every door -
- * the first mate's `personalize remove`, a Settings row and the main
- * window's remove zone (`inf:plugins:remove`) - so each takes away the
+ * Removing one of the person's panels: the one owner behind every door -
+ * the GM's `personalize remove`, a Settings row and the main
+ * window's remove zone (`gm:plugins:remove`) - so each takes away the
  * same things and leaves the same feed line (docs/personal-panels.md, "Fix
  * forward, remove").
  *
@@ -21,7 +21,7 @@ import type { PersonalRemoval } from "./personalExtensions";
  * saved data (`PersonalExtensions.remove`); one added from elsewhere goes
  * with its files, its record and its saved data (`PluginInstaller.uninstallPanel`).
  * Shared data and layout records stay while another panel owns them. The app's own
- * panels and a runbook's are never removed here: the first mate hides the
+ * panels and a runbook's are never removed here: the GM hides the
  * one and points to Runbooks for the other, and the window offers neither.
  * Only an id the core serves as a panel now reaches the disk.
  */
@@ -34,10 +34,10 @@ export type PanelRemovalDeps = {
     confirm?: OffPanel,
   ) => Promise<{ removed: boolean; keptSharedState?: boolean }>;
   clearPanel: (id: string) => void;
-  /** Forgets the captain's press in the panel (`PersonalExtensions.forgetPressed`). */
+  /** Forgets the person's press in the panel (`PersonalExtensions.forgetPressed`). */
   forgetPress: (source: RemovablePanelSource, id: string) => void;
   runbookOwnsLayout?: (id: string) => boolean;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   /** A task's key and title, to name the one building a panel. */
   task?: (id: string) => { key: string; title: string } | undefined;
 };
@@ -107,7 +107,7 @@ export type PanelRemovalParts = {
   };
   runbooks?: { ownsPanelLayout: (id: string) => boolean };
   preferences: { clearPanel: (id: string) => unknown };
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   tasks: { get: (id: string) => { key: string; title: string } | undefined | null };
 };
 

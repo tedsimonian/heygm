@@ -13,13 +13,13 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { git } from "../workspace/git";
 import { KEPT_REF_PREFIX, keptRefFor, sourceRefFor } from "../workspace/workspaceService";
 
 /**
  * A task's working copy on a computer that runs work, as the one shape the
- * port reads (docs/helper.md, "Its working copies"): a stronger-model retry
+ * port reads (docs/work-mode.md, "Its working copies"): a stronger-model retry
  * gets the work its predecessor left there, a copy kept there is named and
  * can be discarded as one kept here, and a task branch left there with no
  * folder goes by the same rule.
@@ -64,7 +64,7 @@ async function keptHere(repoDir: string, taskId: string, sha: string): Promise<b
 }
 
 describe("a stronger-model retry of a task that ran on a computer that runs work", () => {
-  // Goal (INF-11366's plan, part copy-shape, gap 18): the retry gets the
+  // Goal (a plan, part copy-shape, gap 18): the retry gets the
   // previous work and waits for its save.
   /** The person asks for a stronger model on the task: the real escalation, through intake. */
   async function retry(home: ReturnType<Awaited<ReturnType<typeof world>>["home"]>, from: string) {
@@ -106,7 +106,7 @@ describe("a stronger-model retry of a task that ran on a computer that runs work
     expect(at.holds().workingCopies).not.toContain("t-quiet");
   });
 
-  // Review INF-11437 finding F4, the captain's choice: carry the saved work
+  // Review an earlier task, the person's choice: carry the saved work
   // to the retry's computer at its start.
   it("carries the saved work into the retry's own copy there, and its brief names it there", async () => {
     const { project, at, home, repo, tip } = await startedWithCommit("t-carry");
@@ -121,7 +121,7 @@ describe("a stronger-model retry of a task that ran on a computer that runs work
     await expect
       .poll(() => home.tasks.get(handle.taskId)?.activity, { timeout: 10_000 })
       .toBe("idle");
-    const carried = sourceRefFor(handle.taskId, "t-carry", true);
+    const carried = sourceRefFor(handle.taskId, "t-carry");
     expect(await git(at.folders(handle.taskId).work, ["rev-parse", carried])).toBe(
       await git(project.home, ["rev-parse", keptRefFor("t-carry")]),
     );
@@ -157,7 +157,7 @@ describe("a working copy kept on a computer that runs work", () => {
         .map((event) => event.text);
     const listed = () => feed(home).filter((line) => line.includes("could not be saved"));
 
-    home.tasks.close("t-kept", { status: "dropped", reason: "cancelled", actor: "captain" });
+    home.tasks.close("t-kept", { status: "dropped", reason: "cancelled", actor: "person" });
 
     await expect
       .poll(closeLines)
@@ -184,7 +184,7 @@ describe("a working copy kept on a computer that runs work", () => {
 
     // The person's drop of the closed task removes it there, with what it holds.
     const dropped = await home.supervisor.settling.drops.drop("t-kept", {
-      actor: "captain",
+      actor: "person",
       reason: "discarded",
     });
     expect(dropped.ok).toBe(true);
@@ -195,7 +195,7 @@ describe("a working copy kept on a computer that runs work", () => {
   it("refuses the discard while that computer is out of reach, and the record keeps naming the copy", async () => {
     const { at, home, work } = await startedWithCommit("t-away");
     await breakSaveThere(work, "t-away");
-    home.tasks.close("t-away", { status: "dropped", reason: "cancelled", actor: "captain" });
+    home.tasks.close("t-away", { status: "dropped", reason: "cancelled", actor: "person" });
     await expect
       .poll(() =>
         home.tasks.timeline("t-away").some((event) => event.text.startsWith("working copy kept")),
@@ -205,7 +205,7 @@ describe("a working copy kept on a computer that runs work", () => {
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
 
     const dropped = await home.supervisor.settling.drops.drop("t-away", {
-      actor: "captain",
+      actor: "person",
       reason: "discarded",
     });
 
@@ -229,7 +229,7 @@ describe("a task branch left on a computer that runs work with no folder", () =>
     await at.stopComputer();
     await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
     await git(common, ["worktree", "remove", "--force", work]);
-    home.tasks.close("t-branch", { status: "dropped", reason: "cancelled", actor: "captain" });
+    home.tasks.close("t-branch", { status: "dropped", reason: "cancelled", actor: "person" });
 
     await at.restartComputer();
 
@@ -248,7 +248,7 @@ describe("a task branch left on a computer that runs work with no folder", () =>
 });
 
 describe("the resource sample's task folders on a computer that runs work", () => {
-  // Goal (gap 13, INF-9989): the sample reads each task's real folder.
+  // Goal (gap 13): the sample reads each task's real folder.
   it("names a task's working copy under worktrees while it has one, and no work folder without", () => {
     const dataDir = scratchDir("heygm-sampled-");
     const worktrees = join(dataDir, "worktrees");

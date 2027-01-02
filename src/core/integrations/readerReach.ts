@@ -37,8 +37,8 @@ export const READER_INTEGRATION_ANSWER_MAX = ANSWER_WHOLE_MAX_CHARACTERS;
 /**
  * An action's rule as it holds for an unsafe data reader: an integration
  * rule, or `closed` for an action that saves a file, which no setting opens
- * to a reader (INF-6749 finding 2: a reader that read "never" took it for
- * the captain's Never setting).
+ * to a reader (a reader that read "never" took it for
+ * the person's Never setting).
  */
 export type ReaderRule = IntegrationRule | "closed";
 

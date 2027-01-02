@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { claimFreeDisplay } from "./ownDisplay";
 
-// Intent: INF-17443 - three runs started together on a Linux computer with no screen, where an
+// Intent: Three runs started together on a Linux computer with no screen, where an
 // ended run had left its display lock, and one ended with "Cannot establish any listening
 // sockets". Two had judged that lock abandoned, and the second removed the lock the first had
 // just made in its place; a start's try of a socket name could also hold it just as another's
 // Xvfb came to take it. The rule, in one sentence: of the runs that start on one computer, no two
 // are ever given the same display, and each that is not killed gets one, whatever order their
 // steps fall in, whether or not an ended run left its lock, and wherever one of them is killed
-// (docs/helper/a-display-for-each-start.md). None leaves its turn behind either, which every
+// (docs/work-mode/a-display-for-each-start.md). None leaves its turn behind either, which every
 // later run would take for a start at work and skip that display.
 //
 // A bounded check: starts of the app's own claim, each with a process number of its own, over one

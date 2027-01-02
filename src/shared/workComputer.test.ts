@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { resolveWorkComputer } from "./workComputer";
 
-// INF-1582: starting or placing work accepts a computer's name, without guessing a target.
+// Starting or placing work accepts a computer's name, without guessing a target.
 const computers = [
   { id: "mini-1", name: "Kun's Mac mini" },
   { id: "studio-1", name: "Mac Studio" },

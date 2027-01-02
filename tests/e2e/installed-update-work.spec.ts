@@ -8,7 +8,7 @@ import {
 } from "../fixtures/installed-updates/runningWork";
 import { launchApp } from "./launch";
 
-// INF-643: the signed-update probe must reach its update while a provider stream remains open.
+// The signed-update probe must reach its update while a provider stream remains open.
 // A fresh hermetic app and loopback provider need no account, signing, keychain, or shared state.
 // Completion is a prepared active stream followed by its closure when the app stops.
 test("the installed-update probe prepares live work without waiting for it to finish", async () => {

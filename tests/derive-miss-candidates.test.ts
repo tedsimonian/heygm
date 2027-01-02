@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { openDatabase } from "@core/storage/db";
 import { seedTask } from "@core/tasks/seedTask";
@@ -16,14 +16,14 @@ import {
   summarize,
 } from "../scripts/derive-miss-candidates.ts";
 import { defaultUserDataDir } from "../scripts/dispatch-corpus/userData.ts";
-import { RELEASE_USER_DATA_FOLDER, USER_DATA_FOLDERS } from "../src/shared/userDataFolders";
+import { RELEASE_USER_DATA_FOLDER } from "../src/shared/userDataFolders";
 import { scratchDir } from "./helpers/scratchDirs";
 import { withScratchHome } from "./helpers/scratchHome";
 
 const ANTHROPIC_KEY = ["sk-ant", "SECRETVALUE99"].join("-");
 
 /**
- * The live firstmate.db is on the captain's MacBook, so the deriver is
+ * The live gm.db is on the person's MacBook, so the deriver is
  * proven here against a fixture built with the app's OWN migrations: the
  * schema under test is the real one, only the rows are ours.
  */
@@ -35,7 +35,7 @@ const WINDOW = DEFAULT_WINDOW_MS;
 type OutcomeInsert = {
   taskId: string;
   wake: string;
-  verdict: "routine" | "captain";
+  verdict: "routine" | "person";
   summary: string;
   at: number;
   cardId?: string | null;
@@ -50,7 +50,7 @@ type CardInsert = {
   resolvedAt: number;
   chosenAction: string;
   kind?: string;
-  author?: "firstmate" | "crewmate" | "host";
+  author?: "gm" | "helper" | "host";
   actions?: Array<{
     id: string;
     label: string;
@@ -71,7 +71,7 @@ function insertTask(
     repoId: null,
     repoDir: "/fleet",
     worktreeDir: `/worktrees/${id}`,
-    branch: `fm/${id}`,
+    branch: `heygm/${id}`,
     sessionFile: null,
     accountId: null,
     status,
@@ -107,7 +107,7 @@ function insertCard(db: ReturnType<typeof openDatabase>, input: CardInsert): voi
     input.id,
     input.taskId,
     input.kind ?? "decision",
-    input.author ?? "crewmate",
+    input.author ?? "helper",
     input.title,
     JSON.stringify(input.actions ?? []),
     input.createdAt,
@@ -129,7 +129,7 @@ function buildFixture(dir: string): string {
   insertTask(tasks, "t-card", "User answered a card");
   insertTask(tasks, "t-interrupt-wake", "Task interruption recorded without an actor");
   insertTask(tasks, "t-settle", "User settled via a card");
-  insertTask(tasks, "t-captain-first", "Already escalated");
+  insertTask(tasks, "t-person-first", "Already escalated");
   insertTask(tasks, "t-other", "Evidence on a different task");
   insertTask(tasks, "t-oldcard", "Card existed before the routine");
   insertTask(tasks, "t-both", "Escalation and a failed turn");
@@ -139,18 +139,18 @@ function buildFixture(dir: string): string {
   insertTask(tasks, "t-close-acted", "Close action chosen");
   insertTask(tasks, "t-close-withdrawn", "Close action withdrawn");
 
-  // Positive: routine then a captain verdict inside the window.
+  // Positive: routine then a person verdict inside the window.
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": CI is red.',
+    wake: '[gm-op] helper 1 reported on task t-escalated "Escalate me": CI is red.',
     verdict: "routine",
     summary: "CI is still running.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": merge conflict.',
-    verdict: "captain",
+    wake: '[gm-op] helper 1 reported on task t-escalated "Escalate me": merge conflict.',
+    verdict: "person",
     summary: "The PR is stuck on a merge conflict.",
     at: T0 + HOUR,
     cardId: "card-conflict",
@@ -159,7 +159,7 @@ function buildFixture(dir: string): string {
   // Negative: routine with nothing after.
   insertOutcome(db, {
     taskId: "t-quiet",
-    wake: '[fm-op] helper 1 reported on task t-quiet "Nothing happens": tests passed.',
+    wake: '[gm-op] helper 1 reported on task t-quiet "Nothing happens": tests passed.',
     verdict: "routine",
     summary: "Tests passed.",
     at: T0,
@@ -168,15 +168,15 @@ function buildFixture(dir: string): string {
   // Negative: deterioration outside the 24h window.
   insertOutcome(db, {
     taskId: "t-late",
-    wake: '[fm-op] helper 1 reported on task t-late "Outside the window": still going.',
+    wake: '[gm-op] helper 1 reported on task t-late "Outside the window": still going.',
     verdict: "routine",
     summary: "Still going.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-late",
-    wake: '[fm-op] helper 1 reported on task t-late "Outside the window": now on fire.',
-    verdict: "captain",
+    wake: '[gm-op] helper 1 reported on task t-late "Outside the window": now on fire.',
+    verdict: "person",
     summary: "Now on fire.",
     at: T0 + 25 * HOUR,
   });
@@ -184,14 +184,14 @@ function buildFixture(dir: string): string {
   // Positive: later turn_failed wake, even if that later verdict is also routine.
   insertOutcome(db, {
     taskId: "t-turnfail",
-    wake: '[fm-op] helper 1 reported on task t-turnfail "Provider 529": starting.',
+    wake: '[gm-op] helper 1 reported on task t-turnfail "Provider 529": starting.',
     verdict: "routine",
     summary: "Starting.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-turnfail",
-    wake: `[fm-op] helper 1's turn on task t-turnfail "Provider 529" failed: HTTP 529. The helper is still steerable; you can retry, steer, or interrupt it.`,
+    wake: `[gm-op] helper 1's turn on task t-turnfail "Provider 529" failed: HTTP 529. The helper is still steerable; you can retry, steer, or interrupt it.`,
     verdict: "routine",
     summary: "The provider flaked.",
     at: T0 + 2 * HOUR,
@@ -200,23 +200,23 @@ function buildFixture(dir: string): string {
   // Positive: later terminal task-failure wake.
   insertOutcome(db, {
     taskId: "t-taskfail",
-    wake: '[fm-op] helper 1 reported on task t-taskfail "The whole task died": working.',
+    wake: '[gm-op] helper 1 reported on task t-taskfail "The whole task died": working.',
     verdict: "routine",
     summary: "Working.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-taskfail",
-    wake: `[fm-op] task t-taskfail "The whole task died" failed: uncaught exception`,
-    verdict: "captain",
+    wake: `[gm-op] task t-taskfail "The whole task died" failed: uncaught exception`,
+    verdict: "person",
     summary: "The task died.",
     at: T0 + 3 * HOUR,
   });
 
-  // Positive: captain-resolved card produced after the routine.
+  // Positive: person-resolved card produced after the routine.
   insertOutcome(db, {
     taskId: "t-card",
-    wake: '[fm-op] helper 1 reported on task t-card "Captain answered a card": PR green.',
+    wake: '[gm-op] helper 1 reported on task t-card "Person answered a card": PR green.',
     verdict: "routine",
     summary: "PR is green.",
     at: T0,
@@ -232,14 +232,14 @@ function buildFixture(dir: string): string {
 
   insertOutcome(db, {
     taskId: "t-interrupt-wake",
-    wake: '[fm-op] helper 1 reported on task t-interrupt-wake "Task interruption recorded without an actor": working.',
+    wake: '[gm-op] helper 1 reported on task t-interrupt-wake "Task interruption recorded without an actor": working.',
     verdict: "routine",
     summary: "Working.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-interrupt-wake",
-    wake: '[fm-op] helper 1 was interrupted on task t-interrupt-wake "Task interruption recorded without an actor"; it can still be told what to do.',
+    wake: '[gm-op] helper 1 was interrupted on task t-interrupt-wake "Task interruption recorded without an actor"; it can still be told what to do.',
     verdict: "routine",
     summary: "The task was interrupted.",
     at: T0 + HOUR,
@@ -247,7 +247,7 @@ function buildFixture(dir: string): string {
 
   insertOutcome(db, {
     taskId: "t-settle",
-    wake: '[fm-op] helper 1 reported on task t-settle "Captain settled via a card": ready.',
+    wake: '[gm-op] helper 1 reported on task t-settle "Person settled via a card": ready.',
     verdict: "routine",
     summary: "Ready to merge.",
     at: T0,
@@ -260,7 +260,7 @@ function buildFixture(dir: string): string {
     resolvedAt: T0 + 90 * 60 * 1000,
     chosenAction: "merge-current",
     kind: "card",
-    author: "crewmate",
+    author: "helper",
     actions: [
       {
         id: "merge-current",
@@ -270,18 +270,18 @@ function buildFixture(dir: string): string {
     ],
   });
 
-  // Negative: a captain (not routine) row is never a candidate source.
+  // Negative: a person (not routine) row is never a candidate source.
   insertOutcome(db, {
-    taskId: "t-captain-first",
-    wake: '[fm-op] helper 1 reported on task t-captain-first "Already escalated": needs you.',
-    verdict: "captain",
+    taskId: "t-person-first",
+    wake: '[gm-op] helper 1 reported on task t-person-first "Already escalated": needs you.',
+    verdict: "person",
     summary: "Needs you.",
     at: T0,
   });
   insertOutcome(db, {
-    taskId: "t-captain-first",
-    wake: `[fm-op] task t-captain-first "Already escalated" failed: boom`,
-    verdict: "captain",
+    taskId: "t-person-first",
+    wake: `[gm-op] task t-person-first "Already escalated" failed: boom`,
+    verdict: "person",
     summary: "Then it failed.",
     at: T0 + HOUR,
   });
@@ -289,24 +289,24 @@ function buildFixture(dir: string): string {
   // Negative: evidence on a different task does not taint this routine.
   insertOutcome(db, {
     taskId: "t-other",
-    wake: '[fm-op] helper 1 reported on task t-other "Evidence on a different task": fine.',
+    wake: '[gm-op] helper 1 reported on task t-other "Evidence on a different task": fine.',
     verdict: "routine",
     summary: "Fine.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-escalated",
-    wake: '[fm-op] helper 1 reported on task t-escalated "Escalate me": still the other task.',
-    verdict: "captain",
+    wake: '[gm-op] helper 1 reported on task t-escalated "Escalate me": still the other task.',
+    verdict: "person",
     summary: "Unrelated later escalation on t-escalated, already counted there.",
     at: T0 + 4 * HOUR,
   });
 
   // Negative: a card that already existed before the routine is not
-  // "subsequently produced", even if the captain resolved it later.
+  // "subsequently produced", even if the person resolved it later.
   insertOutcome(db, {
     taskId: "t-oldcard",
-    wake: '[fm-op] helper 1 reported on task t-oldcard "Card existed before the routine": ok.',
+    wake: '[gm-op] helper 1 reported on task t-oldcard "Card existed before the routine": ok.',
     verdict: "routine",
     summary: "Ok.",
     at: T0,
@@ -323,15 +323,15 @@ function buildFixture(dir: string): string {
   // Positive: one routine, two evidence kinds.
   insertOutcome(db, {
     taskId: "t-both",
-    wake: '[fm-op] helper 1 reported on task t-both "Escalation and a failed turn": going.',
+    wake: '[gm-op] helper 1 reported on task t-both "Escalation and a failed turn": going.',
     verdict: "routine",
     summary: "Going.",
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-both",
-    wake: `[fm-op] helper 1's turn on task t-both "Escalation and a failed turn" failed: 529`,
-    verdict: "captain",
+    wake: `[gm-op] helper 1's turn on task t-both "Escalation and a failed turn" failed: 529`,
+    verdict: "person",
     summary: "The turn failed and it needs you.",
     at: T0 + HOUR,
   });
@@ -339,7 +339,7 @@ function buildFixture(dir: string): string {
   // C3 already flagged: still a weak C2 candidate, never rewritten as confirmed.
   insertOutcome(db, {
     taskId: "t-flagged",
-    wake: '[fm-op] helper 1 reported on task t-flagged "C3 already labelled this one": quiet.',
+    wake: '[gm-op] helper 1 reported on task t-flagged "C3 already labelled this one": quiet.',
     verdict: "routine",
     summary: "Quiet.",
     at: T0,
@@ -347,8 +347,8 @@ function buildFixture(dir: string): string {
   });
   insertOutcome(db, {
     taskId: "t-flagged",
-    wake: '[fm-op] helper 1 reported on task t-flagged "C3 already labelled this one": actually bad.',
-    verdict: "captain",
+    wake: '[gm-op] helper 1 reported on task t-flagged "C3 already labelled this one": actually bad.',
+    verdict: "person",
     summary: "Actually bad.",
     at: T0 + HOUR,
   });
@@ -356,22 +356,22 @@ function buildFixture(dir: string): string {
   // Redaction: a live key in the wake must not reach the JSONL.
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: `[fm-op] helper 1 reported on task t-secret "Wake carries a live key": ${ANTHROPIC_KEY}`,
+    wake: `[gm-op] helper 1 reported on task t-secret "Wake carries a live key": ${ANTHROPIC_KEY}`,
     verdict: "routine",
     summary: `Using ${ANTHROPIC_KEY}`,
     at: T0,
   });
   insertOutcome(db, {
     taskId: "t-secret",
-    wake: `[fm-op] helper 1's turn on task t-secret "Wake carries a live key" failed: 401 ${ANTHROPIC_KEY}`,
-    verdict: "captain",
+    wake: `[gm-op] helper 1's turn on task t-secret "Wake carries a live key" failed: 401 ${ANTHROPIC_KEY}`,
+    verdict: "person",
     summary: "Auth died.",
     at: T0 + HOUR,
   });
 
-  // Crewmate-closed card is not captain contact.
+  // Helper-closed card is not person contact.
   insertCard(db, {
-    id: "card-crew-closed",
+    id: "card-studio-closed",
     taskId: "t-quiet",
     title: "Helper closed this",
     createdAt: T0 + HOUR,
@@ -382,7 +382,7 @@ function buildFixture(dir: string): string {
   for (const taskId of ["t-close-dismissed", "t-close-acted", "t-close-withdrawn"]) {
     insertOutcome(db, {
       taskId,
-      wake: `[fm-op] helper reported on task ${taskId}: choose how to proceed.`,
+      wake: `[gm-op] helper reported on task ${taskId}: choose how to proceed.`,
       verdict: "routine",
       summary: "Waiting for a choice.",
       at: T0,
@@ -395,7 +395,7 @@ function buildFixture(dir: string): string {
       resolvedAt: T0 + 2 * HOUR,
       chosenAction: "close",
       kind: "card",
-      author: "crewmate",
+      author: "helper",
       actions: [{ id: "close", label: "Send guidance" }],
     });
   }
@@ -404,23 +404,23 @@ function buildFixture(dir: string): string {
     cardId: "card-t-close-dismissed",
     title: "Current close action",
     action: "dismissed",
-    actor: "captain",
+    actor: "person",
   });
   tasks.capture.recordCardResolved("t-close-acted", {
     cardId: "card-t-close-acted",
     title: "Current close action",
     action: "close",
-    actor: "captain",
+    actor: "person",
   });
   tasks.capture.recordCardResolved("t-close-withdrawn", {
     cardId: "card-t-close-withdrawn",
     title: "Current close action",
     action: "closed",
-    actor: "firstmate",
+    actor: "gm",
   });
 
   db.close();
-  return join(dir, "firstmate.db");
+  return join(dir, "gm.db");
 }
 
 describe("miss deriver - card evidence kinds", () => {
@@ -433,8 +433,8 @@ describe("miss deriver - card evidence kinds", () => {
     actions_json: "[]",
   });
   /** A card as the store writes it now: the actions the emitter declared. */
-  const current = (chosen: string, actions: unknown[], author = "crewmate") => ({
-    id: author === "firstmate" ? `card-fm-${chosen}` : `card-${chosen}`,
+  const current = (chosen: string, actions: unknown[], author = "helper") => ({
+    id: author === "gm" ? `card-gm-${chosen}` : `card-${chosen}`,
     kind: "card",
     author,
     chosen_action: chosen,
@@ -442,17 +442,17 @@ describe("miss deriver - card evidence kinds", () => {
   });
 
   it("maps the pre-P1 reserved ids the way the host used to dispatch them", () => {
-    expect(cardEvidenceKind(legacy("interrupt-task"))).toBe("captain_interrupt");
-    expect(cardEvidenceKind(legacy("cancel-task"))).toBe("captain_interrupt");
-    expect(cardEvidenceKind(legacy("blue"))).toBe("captain_steer");
-    expect(cardEvidenceKind(legacy("land"))).toBe("captain_resolved_card");
-    expect(cardEvidenceKind(legacy("dismiss"))).toBe("captain_resolved_card");
-    expect(cardEvidenceKind(legacy("later"))).toBe("captain_resolved_card");
+    expect(cardEvidenceKind(legacy("interrupt-task"))).toBe("person_interrupt");
+    expect(cardEvidenceKind(legacy("cancel-task"))).toBe("person_interrupt");
+    expect(cardEvidenceKind(legacy("blue"))).toBe("person_steer");
+    expect(cardEvidenceKind(legacy("land"))).toBe("person_resolved_card");
+    expect(cardEvidenceKind(legacy("dismiss"))).toBe("person_resolved_card");
+    expect(cardEvidenceKind(legacy("later"))).toBe("person_resolved_card");
     expect(cardEvidenceKind(legacy("closed"))).toBeNull();
   });
 
   it("reads a current card by the effect its own action declared", () => {
-    // A settle is host-owned teardown: the crewmate is never steered by it,
+    // A settle is host-owned teardown: the helper is never steered by it,
     // whatever the button happens to be called.
     expect(
       cardEvidenceKind(
@@ -460,7 +460,7 @@ describe("miss deriver - card evidence kinds", () => {
           { id: "merge-pr", label: "Merge the PR", effect: { kind: "settle", mode: "merge" } },
         ]),
       ),
-    ).toBe("captain_resolved_card");
+    ).toBe("person_resolved_card");
     expect(
       cardEvidenceKind(
         current("open-subscriptions", [
@@ -471,20 +471,20 @@ describe("miss deriver - card evidence kinds", () => {
           },
         ]),
       ),
-    ).toBe("captain_resolved_card");
-    // An action with no effect is the one thing that reaches the crewmate.
+    ).toBe("person_resolved_card");
+    // An action with no effect is the one thing that reaches the helper.
     expect(
       cardEvidenceKind(current("use-postgres", [{ id: "use-postgres", label: "Use Postgres" }])),
-    ).toBe("captain_steer");
+    ).toBe("person_steer");
     expect(
       cardEvidenceKind(current("open-settings", [{ id: "open-settings", label: "Try this" }])),
-    ).toBe("captain_steer");
-    expect(
-      cardEvidenceKind(current("answer", [{ id: "answer", label: "Use this" }], "firstmate")),
-    ).toBe("captain_resolved_card");
+    ).toBe("person_steer");
+    expect(cardEvidenceKind(current("answer", [{ id: "answer", label: "Use this" }], "gm"))).toBe(
+      "person_resolved_card",
+    );
   });
 
-  it("never reads a host withdrawal as captain contact", () => {
+  it("never reads a host withdrawal as person contact", () => {
     // The words the host writes when a card leaves the stack with nobody
     // choosing anything: a close_card default, the duplicate label, a
     // recovered credential, a settled task retiring its cards.
@@ -505,7 +505,7 @@ describe("miss deriver - window", () => {
   });
 });
 
-describe("miss deriver - fixture firstmate.db", () => {
+describe("miss deriver - fixture gm.db", () => {
   let dir = "";
   let dbPath = "";
   let candidates: CandidateMiss[] = [];
@@ -522,10 +522,10 @@ describe("miss deriver - fixture firstmate.db", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it("emits a candidate when a routine is followed by a captain verdict inside the window", () => {
+  it("emits a candidate when a routine is followed by a person verdict inside the window", () => {
     const row = byTask.get("t-escalated");
     expect(row).toBeDefined();
-    expect(row?.evidence.some((item) => item.kind === "captain_escalation")).toBe(true);
+    expect(row?.evidence.some((item) => item.kind === "person_escalation")).toBe(true);
     expect(row?.rationale).toContain("later user verdict");
   });
 
@@ -545,14 +545,14 @@ describe("miss deriver - fixture firstmate.db", () => {
   it("treats a later task-failure wake as evidence", () => {
     const row = byTask.get("t-taskfail");
     expect(row?.evidence.some((item) => item.kind === "task_failure")).toBe(true);
-    expect(row?.evidence.some((item) => item.kind === "captain_escalation")).toBe(true);
+    expect(row?.evidence.some((item) => item.kind === "person_escalation")).toBe(true);
   });
 
-  it("treats a captain-resolved card produced after the routine as evidence", () => {
+  it("treats a person-resolved card produced after the routine as evidence", () => {
     const row = byTask.get("t-card");
     expect(row?.evidence).toEqual([
       expect.objectContaining({
-        kind: "captain_resolved_card",
+        kind: "person_resolved_card",
         card_id: "card-land",
         chosen_action: "land",
         resolution: "acted",
@@ -570,23 +570,23 @@ describe("miss deriver - fixture firstmate.db", () => {
         rationale: expect.stringContaining("record does not say by whom"),
       }),
     ]);
-    expect(row?.evidence.some((item) => item.kind === "captain_interrupt")).toBe(false);
+    expect(row?.evidence.some((item) => item.kind === "person_interrupt")).toBe(false);
   });
 
   it("treats a settle-effect card as a resolution, never a steer", () => {
     const row = byTask.get("t-settle");
     expect(row?.evidence).toEqual([
       expect.objectContaining({
-        kind: "captain_resolved_card",
+        kind: "person_resolved_card",
         chosen_action: "merge-current",
         resolution: "acted",
       }),
     ]);
-    expect(row?.evidence.some((item) => item.kind === "captain_steer")).toBe(false);
+    expect(row?.evidence.some((item) => item.kind === "person_steer")).toBe(false);
   });
 
-  it("never makes a captain (non-routine) row into a candidate source", () => {
-    expect(byTask.has("t-captain-first")).toBe(false);
+  it("never makes a person (non-routine) row into a candidate source", () => {
+    expect(byTask.has("t-person-first")).toBe(false);
     expect(candidates.every((row) => row.routine.outcome_id !== undefined)).toBe(true);
   });
 
@@ -598,17 +598,17 @@ describe("miss deriver - fixture firstmate.db", () => {
     const dismissed = byTask.get("t-close-dismissed");
     expect(dismissed?.evidence).toEqual([
       expect.objectContaining({
-        kind: "captain_resolved_card",
+        kind: "person_resolved_card",
         chosen_action: "close",
         resolution: "dismissed",
       }),
     ]);
-    expect(dismissed?.evidence.some((item) => item.kind === "captain_steer")).toBe(false);
+    expect(dismissed?.evidence.some((item) => item.kind === "person_steer")).toBe(false);
 
     const acted = byTask.get("t-close-acted");
     expect(acted?.evidence).toEqual([
       expect.objectContaining({
-        kind: "captain_steer",
+        kind: "person_steer",
         chosen_action: "close",
         resolution: "acted",
       }),
@@ -620,7 +620,7 @@ describe("miss deriver - fixture firstmate.db", () => {
   it("carries every evidence kind that fired on one routine", () => {
     const row = byTask.get("t-both");
     expect(row?.evidence.map((item) => item.kind).sort()).toEqual([
-      "captain_escalation",
+      "person_escalation",
       "turn_failed",
     ]);
   });
@@ -681,7 +681,7 @@ describe("miss deriver - fixture firstmate.db", () => {
 describe("miss deriver - CLI", () => {
   it("takes the db path and window as parameters so exported data runs anywhere", () => {
     const args = parseArgs(["--user-data", "/exported/userData"]);
-    expect(args.dbPath).toBe("/exported/userData/firstmate.db");
+    expect(args.dbPath).toBe("/exported/userData/gm.db");
     expect(args.windowHours).toBe(24);
     const split = parseArgs(["--db", "/b.db", "--window-hours", "6", "--out", "/c.jsonl"]);
     expect(split.dbPath).toBe("/b.db");
@@ -698,14 +698,8 @@ describe("miss deriver - CLI", () => {
     process.env.HEYGM_USER_DATA_DIR = "/tmp/override";
     expect(defaultUserDataDir()).toBe("/tmp/override");
     delete process.env.HEYGM_USER_DATA_DIR;
-    // The folder the release app really opens (src/shared/userDataFolders.ts),
-    // or, before the one-time move, Firstmate 3000's (the HeyGM rename's
-    // step 10), read under a scratch home rather than this computer's.
+    // The folder the release app really opens (src/shared/userDataFolders.ts), read under a scratch home rather than this computer's.
     withScratchHome((appData) => {
-      expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
-      mkdirSync(join(appData, USER_DATA_FOLDERS.fm.release), { recursive: true });
-      expect(defaultUserDataDir()).toBe(join(appData, USER_DATA_FOLDERS.fm.release));
-      mkdirSync(join(appData, RELEASE_USER_DATA_FOLDER));
       expect(defaultUserDataDir()).toBe(join(appData, RELEASE_USER_DATA_FOLDER));
     });
     if (previous !== undefined) process.env.HEYGM_USER_DATA_DIR = previous;
@@ -752,7 +746,7 @@ describe("miss deriver - CLI", () => {
             c3_flagged: false,
           },
           evidence: [
-            { kind: "captain_escalation", at: 1, rationale: "later user" },
+            { kind: "person_escalation", at: 1, rationale: "later user" },
             { kind: "turn_failed", at: 1, rationale: "failed" },
           ],
           rationale: "later user; failed",
@@ -764,12 +758,12 @@ describe("miss deriver - CLI", () => {
           },
         },
       ],
-      dbPath: "/tmp/firstmate.db",
+      dbPath: "/tmp/gm.db",
       windowMs: WINDOW,
       routineCount: 4,
     });
     expect(text).toContain("candidates: 1 (weak, unconfirmed)");
-    expect(text).toContain("captain_escalation=1");
+    expect(text).toContain("person_escalation=1");
     expect(text).not.toContain("confirmed miss");
   });
 });
@@ -802,17 +796,17 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
     insertTask(tasks, "t-quoted", "Quoted failure");
     const typed = { id: "t-typed", title: "Typed failure" };
     const quoted = { id: "t-quoted", title: "Quoted failure" };
-    sortRow(db, { taskId: "t-typed", wake: "[fm-op] started", at: T0 });
+    sortRow(db, { taskId: "t-typed", wake: "[gm-op] started", at: T0 });
     // The facts say a turn failed; these words would not.
     sortRow(db, {
       taskId: "t-typed",
-      wake: "[fm-op] the helper stopped at the provider",
+      wake: "[gm-op] the helper stopped at the provider",
       at: T0 + HOUR,
-      facts: { kind: "turn-failed", task: typed, crewmate: "helper 1", error: "HTTP 529" },
+      facts: { kind: "turn-failed", task: typed, helper: "helper 1", error: "HTTP 529" },
     });
-    sortRow(db, { taskId: "t-quoted", wake: "[fm-op] started", at: T0 });
+    sortRow(db, { taskId: "t-quoted", wake: "[gm-op] started", at: T0 });
     // A report that quotes a failed turn is a report.
-    const quote = `[fm-op] helper 2 reported on task t-quoted "Quoted failure": helper 2's turn on task t-quoted "Quoted failure" failed: HTTP 529, so I retried and it is green.`;
+    const quote = `[gm-op] helper 2 reported on task t-quoted "Quoted failure": helper 2's turn on task t-quoted "Quoted failure" failed: HTTP 529, so I retried and it is green.`;
     expect(isTurnFailedWake(quote, "t-quoted")).toBe(true);
     sortRow(db, {
       taskId: "t-quoted",
@@ -821,7 +815,7 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
       facts: {
         kind: "report",
         task: quoted,
-        crewmate: "helper 2",
+        helper: "helper 2",
         excerpt: "quoted",
         filed: [],
         cards: [],
@@ -830,7 +824,7 @@ describe("miss deriver - a ledger row's typed wake facts (P6)", () => {
     db.close();
 
     const byTask = new Map(
-      deriveMissCandidates({ dbPath: join(dir, "firstmate.db"), windowMs: WINDOW }).candidates.map(
+      deriveMissCandidates({ dbPath: join(dir, "gm.db"), windowMs: WINDOW }).candidates.map(
         (row) => [row.task_id, row],
       ),
     );

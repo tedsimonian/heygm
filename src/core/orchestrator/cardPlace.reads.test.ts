@@ -1,28 +1,28 @@
 /**
- * INF-15559, tonight's case: the captain put aside the automation card
- * whose one row was another task's question, and the first mate, reading
- * the row with no mark, told the captain it was on their stack. The
- * captain: "We need to be very clear about which cards are actually visible
+ * Tonight's case: the person put aside the automation card
+ * whose one row was another task's question, and the GM, reading
+ * the row with no mark, told the person it was on their stack. The
+ * person: "We need to be very clear about which cards are actually visible
  * by the user versus like it's put aside, waiting." Each agent's read of
- * the row, driven through a real CrewSupervisor (tests/helpers/crewHarness.ts),
+ * the row, driven through a real StudioSupervisor (tests/helpers/studioHarness.ts),
  * names the same place: inside the automation card, wherever that card is.
  */
 
 import { cardPlaceWords } from "@shared/cardPlace";
 import { describe, expect, it } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import type { SavedOrigin } from "../tasks/taskOrigin";
 import { type OpenWorkHost, readOpenWork } from "./openWork";
 import { runCardIdOf } from "./runCards";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const RUN: SavedOrigin = {
   kind: "automation",
@@ -35,10 +35,10 @@ const RUN_CARD = runCardIdOf("r-weekly-reach");
 /** An open_work answer's body, below the line saying when it was read. */
 const afterReadAt = (text: string) => text.slice(text.indexOf("\n") + 1);
 
-/** An automation run's crew task asks a question, which the rule's card draws as its row. */
+/** An automation run's studio task asks a question, which the rule's card draws as its row. */
 async function runWithOneRow() {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const helper = fakeHelper();
+  const h = setup(helper);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Send the weekly reach export",
     intent: intentOf("send the weekly reach export"),
@@ -58,7 +58,7 @@ async function runWithOneRow() {
         { id: "hold", label: "Hold it" },
       ],
     } as never);
-  await reportTurn(crewmate, taskId, "I asked whether to send the export.");
+  await reportTurn(helper, taskId, "I asked whether to send the export.");
   h.supervisor.cards.flushBroadcast();
   const key = h.tasks.get(taskId)?.key || taskId;
   const host: OpenWorkHost = {
@@ -94,7 +94,7 @@ describe("a row's place in every agent's read", () => {
     expect(h.cards().map((card) => card.id)).toContain(RUN_CARD);
     expect(h.cards().map((card) => card.id)).not.toContain(cardId);
 
-    // The captain's minus on the automation card.
+    // The person's minus on the automation card.
     h.supervisor.cards.setMinimized(RUN_CARD, true);
     const inside = { place: "inside", holder: RUN_CARD, holderPlace: { place: "aside" } } as const;
     expect(h.supervisor.cards.place(cardId)).toEqual(inside);
@@ -110,7 +110,7 @@ describe("a row's place in every agent's read", () => {
     });
     // The rows the views' stack leaves out come with their places.
     expect(h.supervisor.cards.places().rows.map((card) => card.id)).toEqual([cardId]);
-    // Neither the report wake's list nor the steer check treats it as on the captain's screen.
+    // Neither the report wake's list nor the steer check treats it as on the person's screen.
     expect(h.supervisor.cards.shownCards(taskId)).toEqual([]);
 
     // Showing the row brings its automation card back, and the row with it.

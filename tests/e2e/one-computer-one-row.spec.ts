@@ -3,23 +3,23 @@ import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
 import { openDatabase } from "../../src/core/storage/db";
+import { joinHome } from "../../src/core/workMode/join";
 import { COMPUTER } from "../../src/shared/deviceNames";
 import { type DeviceView, deviceFoldedLine } from "../../src/shared/devices";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { seedRepo } from "./githubStub";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * One computer, one row (docs/devices.md, "One computer, one entry"; INF-4835's
- * plan, piece 3, captain: "Fold them into one row by itself, keeping the one
+ * One computer, one row (docs/devices.md, "One computer, one entry"; an earlier task's
+ * plan, piece 3, person: "Fold them into one row by itself, keeping the one
  * that runs work"). A Mac whose window joined with a pasted link and whose
  * work kept no grant, joined again by its command, stays the same row. A Mac
  * already on the list twice - once for its window, once for its work - folds
@@ -53,7 +53,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
   });
   seedHostedOrigins(db, proData);
   db.close();
-  // The Mac where Firstmate lives takes every app that joins it for another Mac.
+  // The Mac where GM lives takes every app that joins it for another Mac.
   const pro = await launchApp({
     userDataDir: proData,
     env: { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" },
@@ -64,9 +64,9 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
     );
   const invite = async () =>
     (await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }))).link;
-  const runs: HelperRun[] = [];
+  const runs: WorkModeRun[] = [];
   const runWork = (dataDir: string) => {
-    const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+    const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
     if (!started.ok) throw new Error(started.reason);
     runs.push(started.run);
     return started.run;
@@ -78,7 +78,7 @@ test("a Mac joined twice keeps one row, and a Mac on the list twice folds into t
     await test.step("a Mac whose window joined, joined again by its command, stays the same row", async () => {
       air = await launchApp({ env: { HEYGM_DEVICE_NAME: AIR } });
       const { page } = air;
-      await chooseWhereFirstMateLives(page, "running");
+      await chooseWhereGmLives(page, "running");
       await page.locator("[data-join-chip]").click();
       await page.getByLabel(`The link from your other ${COMPUTER.one}`).fill(await invite());
       await page.getByRole("button", { name: "Continue" }).click();

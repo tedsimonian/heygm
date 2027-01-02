@@ -3,7 +3,7 @@ import { eligibility } from "./diskBrake";
 import type { ProcessReading } from "./processResources";
 
 /**
- * INF-9163's protection, as one rule: a program a model client started is
+ * An earlier task's protection, as one rule: a program a model client started is
  * paused like any task program, and the model client itself never is. The app
  * and every program above it are never paused, and below the app only a program
  * at or under a task's root is.

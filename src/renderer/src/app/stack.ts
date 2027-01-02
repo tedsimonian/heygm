@@ -35,7 +35,7 @@ export type PanelCardEntry = {
    */
   kept: StoreValue;
   /**
-   * The task its view aims the captain's next message at while it is the
+   * The task its view aims the person's next message at while it is the
    * shown entry (`point.aim`), as a shown record does; null for none.
    */
   aim: string | null;
@@ -81,9 +81,9 @@ export type CenterView = (typeof CENTER_VIEWS)[number];
 
 /**
  * Shell-held views at the front of the stack; never persisted or emitted as
- * cards. A task's record, a closed card read again as a past card
- * (FI3-579), a task's own browser (docs/task-browser.md, "The view"), a
- * task's Crewmate tab (docs/task-card-tabs.md), or a panel's card - the
+ * cards. A task's record, a closed card read again as a past card,
+ * a task's own browser (docs/task-browser.md, "The view"), a
+ * task's Helper tab (docs/task-card-tabs.md), or a panel's card - the
  * task board is the Tasks panel's (docs/task-board.md): one entry per task,
  * whichever of its tabs it shows, one per saved card, and any number of each
  * panel's cards, one per card id. The conversation is no entry of the stack:
@@ -91,19 +91,19 @@ export type CenterView = (typeof CENTER_VIEWS)[number];
  */
 /**
  * The views of a task's record entry: Info, Timeline, Cards, Files and Activity share
- * its one frame (INF-2261; the Files tab, docs/task-card-tabs.md).
+ * its one frame (the Files tab, docs/task-card-tabs.md).
  */
 export type RecordView = "info" | "timeline" | "cards" | "files" | "activity";
 export type OpenRecord =
   | { taskId: string; from?: EntryFrom; view?: RecordView }
   | { pastCardId: string; from?: EntryFrom }
   | { browserTaskId: string; from?: EntryFrom | BrowserViewFrom; arrived?: string }
-  | { crewmateTaskId: string; from?: EntryFrom }
+  | { helperTaskId: string; from?: EntryFrom }
   | { restartLock: RestartLock }
   | { panelCard: PanelCardEntry };
 /**
  * The card one of a task's tabs was opened from (docs/task-card-tabs.md,
- * "From a card"): the key in the card's head, Show Info, Show Crewmate or
+ * "From a card"): the key in the card's head, Show Info, Show Helper or
  * Show Browser on it, or its live attachment. Hide or Esc on that tab
  * returns to the card while it is still shown, and the task's next tab
  * keeps it.
@@ -122,7 +122,7 @@ export type BrowserViewFrom = EntryFrom & { session: string; generation: number 
  */
 export type StackEntry = Card & {
   recordTaskId?: string;
-  /** Which of the record's views it shows: Info, Timeline, Cards, Files or Activity (INF-2261); absent is Info. */
+  /** Which of the record's views it shows: Info, Timeline, Cards, Files or Activity; absent is Info. */
   recordView?: RecordView;
   pastCardId?: string;
   conversation?: ConversationEntry;
@@ -133,7 +133,7 @@ export type StackEntry = Card & {
    * docks beside its page (docs/task-browser.md, "A card beside the page").
    */
   browserArrived?: string;
-  crewmateTaskId?: string;
+  helperTaskId?: string;
   panelCard?: PanelCardEntry;
   restartLock?: RestartLock;
 };
@@ -153,7 +153,7 @@ type HeldEntry = Pick<StackEntry, "id"> &
       | "browserTaskId"
       | "browserFrom"
       | "browserArrived"
-      | "crewmateTaskId"
+      | "helperTaskId"
       | "panelCard"
       | "restartLock"
     >
@@ -179,11 +179,11 @@ function heldEntry(held: OpenRecord): HeldEntry {
       ...(held.arrived ? { browserArrived: held.arrived } : {}),
       width: "full",
     };
-  if ("crewmateTaskId" in held)
+  if ("helperTaskId" in held)
     // A transcript reads best wide, as the browser view does.
     return {
-      id: `crewmate:${held.crewmateTaskId}`,
-      crewmateTaskId: held.crewmateTaskId,
+      id: `helper:${held.helperTaskId}`,
+      helperTaskId: held.helperTaskId,
       width: "full",
     };
   // As wide as its panel asked: the stack's own widths. Wide, the default, is
@@ -236,7 +236,7 @@ export function conversationShown(
 
 /**
  * Whether words are found in a stage entry: a card, a past card, or a task's
- * record or Crewmate tab, or the conversation (docs/keyboard.md, "Finding in
+ * record or Helper tab, or the conversation (docs/keyboard.md, "Finding in
  * the shown card"). A panel's card, a task's browser and the restart card are not.
  */
 export function cardFindable(entry: {
@@ -253,14 +253,14 @@ export const isHeldEntry = (entry: StackEntry | undefined): boolean =>
   entry?.pastCardId !== undefined ||
   entry?.conversation !== undefined ||
   entry?.browserTaskId !== undefined ||
-  entry?.crewmateTaskId !== undefined ||
+  entry?.helperTaskId !== undefined ||
   entry?.panelCard !== undefined ||
   entry?.restartLock !== undefined;
 
 export const isTaskTab = (held: OpenRecord, taskId: string): boolean =>
   ("taskId" in held && held.taskId === taskId) ||
   ("browserTaskId" in held && held.browserTaskId === taskId) ||
-  ("crewmateTaskId" in held && held.crewmateTaskId === taskId);
+  ("helperTaskId" in held && held.helperTaskId === taskId);
 
 /**
  * The card the open tab of `taskId` came from, for the tab that replaces it
@@ -409,7 +409,7 @@ export function unreadAround(
 
 /**
  * Where an arrow goes from `index` on a pager of `count` entries: one step
- * `dir`, going round past either end (INF-4541), so the last entry's next is
+ * `dir`, going round past either end, so the last entry's next is
  * the first and the first entry's previous is the last.
  */
 export function pagedIndex(index: number, count: number, dir: 1 | -1): number {
@@ -419,7 +419,7 @@ export function pagedIndex(index: number, count: number, dir: 1 | -1): number {
 
 /**
  * What a press on "N new" marks an entry with: its update, so an update that
- * arrives later is new to "N new" again, as on the phone (INF-7399).
+ * arrives later is new to "N new" again, as on the phone.
  */
 export function newKey(entry: Pick<StackEntry, "id" | "currentUpdateId" | "offerId">): string {
   return `${entry.id}\u001f${entry.currentUpdateId ?? entry.offerId ?? ""}`;
@@ -440,11 +440,11 @@ export function newCardOrigin(conversationOn: boolean, visibleIndex: number): nu
 }
 
 /**
- * The entry a press on "N new" shows (INF-4541, the phone's rule): the first
+ * The entry a press on "N new" shows (the phone's rule): the first
  * new entry in the pager's order besides the shown one, most important
  * first, or -1 when none is left. It passes over the entries earlier presses
  * left or showed, whether or not those sightings reached the owner, and never
- * goes round to them again (INF-7399): a card whose seen mark did not land
+ * goes round to them again: a card whose seen mark did not land
  * stays new, so going round would show the same cards without end. Once it
  * has shown each, it comes back once to one it passed before its body drew,
  * since nobody read that one.
@@ -552,7 +552,7 @@ function firstCardIndex(shown: StackEntry[]): number {
 /**
  * The ids to try, in order, when `left` leaves a stack shown in `ids` order:
  * the cards after it, nearest first, then those before it, nearest first -
- * the next arrow's card, and at the last card the one before it (INF-3155).
+ * the next arrow's card, and at the last card the one before it.
  */
 export function neighboursOf(ids: readonly string[], left: string | undefined): string[] {
   const at = left === undefined ? -1 : ids.indexOf(left);
@@ -561,12 +561,12 @@ export function neighboursOf(ids: readonly string[], left: string | undefined): 
 }
 
 /**
- * Where the stack goes when the shown card leaves it (the captain's FI3-711
- * answer, first unread anywhere, and INF-3155, stay in place): the first
+ * Where the stack goes when the shown card leaves it (the person's an earlier task
+ * answer, first unread anywhere, and an earlier task, stay in place): the first
  * unread card in stack order, else the card nearest after where the shown
  * card was (`neighbours`, from `neighboursOf`), else the nearest before it,
  * else the first card; a task record or past card only when no card is
- * left. A reply never moves a card (INF-770). The one rule for the stack
+ * left. A reply never moves a card. The one rule for the stack
  * and for the successor the stage prepares (`dismissalSuccessor`); a card
  * the conversation opened brings the conversation back as it leaves
  * (`ConversationEntry.opened`), over the stack this rule left. Hide instead uses
@@ -592,7 +592,7 @@ export function departureIndex(
 
 /**
  * The entry a close or Hide of the shown card would bring up, by `departureIndex`
- * over the stack without it: what the stage prepares while the captain
+ * over the stack without it: what the stage prepares while the person
  * reads. Never the shown entry itself; undefined when nothing would remain.
  */
 export function dismissalSuccessor(

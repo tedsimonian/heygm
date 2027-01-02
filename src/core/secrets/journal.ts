@@ -61,7 +61,7 @@ export type JournalEntry =
        */
       brought?: string;
       /**
-       * The captain copied the value in Settings (docs/secrets.md, "Copying a
+       * The person copied the value in Settings (docs/secrets.md, "Copying a
        * value"): no program ran, and `program` is empty. It rides the request,
        * as `brought` does, so a build that predates it reads a use.
        */
@@ -129,7 +129,7 @@ export type HistoryItem = {
   computer?: string;
   /** A bring, by the tool it brought secrets from (docs/secrets.md, "Bringing secrets from another tool"). */
   brought?: string;
-  /** The captain copied the value in Settings (docs/secrets.md, "Copying a value"). */
+  /** The person copied the value in Settings (docs/secrets.md, "Copying a value"). */
   copied?: true;
   /** Every secret it named is set to Always allowed, which allowed it (docs/secrets.md, "Always allowed"). */
   bySetting?: true;
@@ -233,7 +233,7 @@ function unheld(
  * `consumed` is written before any launch; a journal that cannot be written
  * refuses the launch. At open, a use consumed with no recorded end becomes
  * `unknown` - its effect may have happened - and a use still waiting becomes
- * `invalidated`. Nothing is ever replayed. It keeps history until the captain
+ * `invalidated`. Nothing is ever replayed. It keeps history until the person
  * deletes it; it is local evidence, not an immutable audit log, and truncating
  * its last lines is not detected. An app sign-in's uses past the newest of
  * each service are counted by day, and a fold rewrites them as counted lines
@@ -546,13 +546,13 @@ export class UseJournal {
     return bytes;
   }
 
-  /** The history as the captain exports it: metadata only. */
+  /** The history as the person exports it: metadata only. */
   export(): string {
     return `${JSON.stringify({ exportedAt: this.now(), uses: this.history() }, null, 2)}\n`;
   }
 
   /**
-   * The captain's deletion shares the append writer. Pending and running uses
+   * The person's deletion shares the append writer. Pending and running uses
    * keep their request metadata, so a later outcome still has its durable identity.
    * The protected owner supplies retained history paths from earlier generations.
    */

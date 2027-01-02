@@ -35,7 +35,7 @@ export const spentStartsViewSchema = z.array(spentStartViewSchema);
 export const spentStartChoiceSchema = z.string().trim().min(1).max(256);
 
 /**
- * The first mate's answer on the app's spent-start card from the captain's
+ * The GM's answer on the app's spent-start card from the person's
  * words, as the cost limit card takes theirs through `update_task`: the app
  * runs the card's own answer and takes it down as answered.
  */
@@ -43,14 +43,14 @@ export const spentStartLines = {
   "spent-start": {
     area: "intelligence",
     tier: "asked",
-    change: "inf:spent-starts:answer",
-    current: "inf:spent-starts",
+    change: "gm:spent-starts:answer",
+    current: "gm:spent-starts",
     value: z.strictObject({
       computer: z.string().min(1).max(64),
       level: slotSchema,
       choice: spentStartChoiceSchema,
     }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: `Answer the app's own spent-start card (a spent allowance stopped starts on one computer at one level) from the user's words, in place of their click: computer and level as current lists them, and choice a model key from its models to run that work on until the reset, or "${SPENT_START_WAIT}" to keep it stopped until the allowance resets, when the app tells you to start it. The app runs the card's answer and takes the card down; close_card never ends it.`,
     toRequest: (v) => [v.computer, v.level, v.choice],
     readValue: (current) => ({ cards: current as SpentStartView[] }),

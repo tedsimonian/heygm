@@ -4,7 +4,7 @@ import Security
 import Testing
 @testable import HeyGMKit
 
-/// INF-1109's review of the phone's approval key, repaired by INF-1250: a device keeps and signs only Secure
+/// A review of the phone's approval key, repaired by an earlier task: a device keeps and signs only Secure
 /// Enclave keys, and replacing a key never loses the one the phone keeps. The stand-in answers as the phone's
 /// Keychain does, with its own statuses, so no Mac Keychain is touched.
 struct ApprovalStorageTests {
@@ -101,7 +101,7 @@ struct ApprovalStorageTests {
         #expect(keychain.record == record.prefix(record.count / 2))
     }
 
-    /// INF-1109's decision on a damaged record: bytes the Keychain gives back that do not decode are their own
+    /// An earlier task's decision on a damaged record: bytes the Keychain gives back that do not decode are their own
     /// fact, never a read that failed, and neither ordinary path writes over them.
     /// The damaged record an error names, if it names one.
     static func damage(_ error: PhoneError?) -> ApprovalKey.Damage? {

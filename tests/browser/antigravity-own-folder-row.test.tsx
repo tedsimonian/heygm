@@ -8,7 +8,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { severalAntigravityAccounts } from "./severalAntigravity";
 import { APP_WINDOW, openWindow } from "./window";
 
-// Intent: INF-9071 part 2 (approved plan, first_account=own-folder) —
+// Intent: An earlier task (approved plan, first_account=own-folder) —
 // an Antigravity row's "Sign in with another Google account" menu item says it
 // signs into that row's own folder and leaves Terminal's Antigravity untouched;
 // a legacy terminal row shows its terminal login sub-line and inline Sign in
@@ -43,8 +43,8 @@ test("Antigravity rows show own-folder vs terminal login and updated Sign in wit
   };
   const bridge = fakeBridge({
     ...home,
-    "inf:accounts:list": [ownFolderAccount, terminalAccount],
-    "inf:quota:opened": {
+    "gm:accounts:list": [ownFolderAccount, terminalAccount],
+    "gm:quota:opened": {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
       providers: [

@@ -20,7 +20,7 @@ import { commandWords, workCommand } from "./workCommand";
 /**
  * The main entry: it decides which app this process is, and loads only
  * that one. Started as `<app> work ...`, it runs work for another Mac's
- * Firstmate with no window (./work.ts, docs/helper.md); started as
+ * GM with no window (./work.ts, docs/work-mode.md); started as
  * `<app> run`, it is the app itself with no window (./runCommand.ts,
  * docs/run.md); `<app> status` and `<app> link` read that app's status or ask
  * it for a link, and start nothing (./runStatus.ts, ./linkCommand.ts);
@@ -87,14 +87,13 @@ async function commandDataDir(): Promise<string> {
 
 async function commandDataChoice() {
   const { app } = await import("electron");
-  const { chooseUserDataDir, folderSpellingFor, readPackageJsonAt } = await import("./userDataDir");
+  const { chooseUserDataDir, readPackageJsonAt } = await import("./userDataDir");
   const choice = chooseUserDataDir({
     packaged: app.isPackaged,
     env: process.env,
     hasUserDataDirSwitch: app.commandLine.hasSwitch("user-data-dir"),
     appData: app.getPath("appData"),
     readAppPackageJson: readPackageJsonAt(app.getAppPath()),
-    spelling: folderSpellingFor({ packaged: app.isPackaged, env: process.env }),
   });
   return { choice, dataDir: choice.kind === "switch" ? app.getPath("userData") : choice.dir };
 }
@@ -154,7 +153,7 @@ if (word) {
     process.exit(1);
   }
 } else if (terminal?.[0] === "allow") {
-  const { answerLocalYes } = await import("@core/helper/cli");
+  const { answerLocalYes } = await import("@core/workMode/cli");
   const result = await answerLocalYes(
     await commandDataDir(),
     "home-allow",

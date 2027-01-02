@@ -1,6 +1,6 @@
 /**
  * The card stack as a browser test reads it (docs/renderer.md, the stage):
- * the shown entry is the only one the captain can act on, while the stage may
+ * the shown entry is the only one the person can act on, while the stage may
  * also hold, inert and hidden, the successor it prepares and the drawing that
  * is leaving.
  */
@@ -63,7 +63,7 @@ export const inCardBody = <T, A = null>(title: string, read: (argument: A) => T,
 /** Opens the rest of a long body, folded behind Read more (`cards/bodyFold.ts`), as the person does. */
 export async function openReadMore(title: string): Promise<void> {
   await inCardBody(title, () =>
-    document.querySelector<HTMLElement>("details.inf-more > summary")?.click(),
+    document.querySelector<HTMLElement>("details.gm-more > summary")?.click(),
   );
   await stageAtRest();
 }
@@ -74,7 +74,7 @@ export async function openReadMore(title: string): Promise<void> {
  * so the panel is told there is none and shows what the card itself carries.
  */
 export async function openAdvanced(bridge: FakeBridge, tab: string): Promise<void> {
-  bridge.answer("inf:tasks:detail", () => {
+  bridge.answer("gm:tasks:detail", () => {
     throw new Error("No such job");
   });
   onTestFinished(() => setAdvancedOpen("card", false));
@@ -86,10 +86,10 @@ export async function openAdvanced(bridge: FakeBridge, tab: string): Promise<voi
   await stageAtRest();
 }
 
-/** INF-1879: read the shown card's shared minus through its chrome owner. */
+/** Read the shown card's shared minus through its chrome owner. */
 export const cardLeave = (): HTMLElement => inShown("[data-card-leave]");
 
-/** Picks `row` in the shown card's ⋯ menu (INF-15064), the way a pointer does: the kebab, then the row. */
+/** Picks `row` in the shown card's ⋯ menu, the way a pointer does: the kebab, then the row. */
 export async function pickFromCardMenu(row: string): Promise<void> {
   await userEvent.click(inShown('[data-card-menu] [aria-haspopup="menu"]'));
   await userEvent.click(page.getByRole("menuitem", { name: row, exact: true }));
@@ -133,8 +133,8 @@ export async function stageAtRest(): Promise<void> {
 }
 
 /**
- * Pages to the card titled `title` with the next arrow, as the captain walks
- * the pager. The arrows go round past either end (INF-4541), so it walks at
+ * Pages to the card titled `title` with the next arrow, as the person walks
+ * the pager. The arrows go round past either end, so it walks at
  * most once round the pager, by its count, and the card must be in the stack.
  */
 export async function showCard(title: string): Promise<void> {
@@ -157,14 +157,14 @@ export async function showCard(title: string): Promise<void> {
  * the stack the core holds now, and each drawn update is accepted.
  */
 export function answerStack(bridge: FakeBridge, home: Answers): void {
-  const listed = home["inf:cards:list"];
+  const listed = home["gm:cards:list"];
   if (!Array.isArray(listed)) throw new Error("The seeded home read no cards");
   let cards = listed;
-  bridge.answer("inf:cards:close", (id) => {
+  bridge.answer("gm:cards:close", (id) => {
     cards = cards.filter((card) => card.id !== id);
     const held = cards;
-    setTimeout(() => bridge.push("inf:cards", held));
+    setTimeout(() => bridge.push("gm:cards", held));
     return { ok: true };
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
 }

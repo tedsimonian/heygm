@@ -13,10 +13,10 @@ import type { ModelSession, SessionEvent, SessionSpec } from "../session/session
 import { encodeClaudeProjectDir } from "./claudeTranscript";
 
 /**
- * Intent (INF-8535, the captain's report "claude as first mate no longer
+ * Intent (the person's report "claude as GM no longer
  * works ... retry doesn't work either"): an account's own-folder sign-in
- * moves it out of the Terminal's folder while the first mate's session, or a
- * crewmate's, stays open. The next turn on that same session continues the
+ * moves it out of the Terminal's folder while the GM's session, or a
+ * helper's, stays open. The next turn on that same session continues the
  * conversation in the new folder, with no restart or model switch.
  *
  * The stand-in client does what the real one was measured doing (the
@@ -28,7 +28,7 @@ import { encodeClaudeProjectDir } from "./claudeTranscript";
 
 afterEach(scriptedRecordsFlushed);
 
-const CWD = "/tmp/firstmate/home";
+const CWD = "/tmp/gm/home";
 
 function transcriptAt(folder: string, id: string): string {
   return join(folder, "projects", encodeClaudeProjectDir(CWD), `${id}.jsonl`);
@@ -91,8 +91,8 @@ function moveBox() {
 function seat(home: string): SessionSpec {
   return seatSpec({
     cwd: CWD,
-    sessionsDir: join(home, "firstmate", "sessions"),
-    claudeDir: join(home, "firstmate", "claude"),
+    sessionsDir: join(home, "gm", "sessions"),
+    claudeDir: join(home, "gm", "claude"),
     binding: { backend: "claude", accountId: "acct" },
     model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
     tools: [],
@@ -100,11 +100,11 @@ function seat(home: string): SessionSpec {
   });
 }
 
-function crewmate(home: string): SessionSpec {
+function helper(home: string): SessionSpec {
   return codingSpec({
     binding: { backend: "claude", accountId: "acct" },
     cwd: CWD,
-    recordDir: join(home, "crewmates", "task", "sessions"),
+    recordDir: join(home, "helpers", "task", "sessions"),
   });
 }
 
@@ -116,7 +116,7 @@ async function closeAll(session: ModelSession): Promise<void> {
 describe("a live Claude session whose account moves into its own folder", () => {
   it.each([
     ["the GM's", seat],
-    ["a helper's", crewmate],
+    ["a helper's", helper],
   ])(
     "%s session continues its conversation in the new folder on its next turn",
     async (_role, specOf) => {
@@ -153,7 +153,7 @@ describe("a live Claude session whose account moves into its own folder", () => 
     await session.prompt("Remember the word cobalt.");
     await session.detach?.();
     box.account.folder = box.own;
-    // The new folder refuses the copy: the turn fails as the captain saw it.
+    // The new folder refuses the copy: the turn fails as the person saw it.
     chmodSync(box.own, 0o500);
     try {
       const stuck = await session.prompt("Which word?").then(
@@ -167,7 +167,7 @@ describe("a live Claude session whose account moves into its own folder", () => 
     const attaches = box.scripted.attachments.length;
 
     // The same open session's next turn tries the carry again (Retry on the
-    // first mate's problem card reopens the session instead: the seat test
+    // GM's problem card reopens the session instead: the seat test
     // and tests/e2e/claude-folder-move.spec.ts own that).
     await session.prompt("Which word?");
 

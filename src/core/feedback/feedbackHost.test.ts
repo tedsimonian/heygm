@@ -6,7 +6,7 @@ import { guardMatches } from "./guard";
 
 /**
  * Intent: the approved /feedback plan's guard reads the computer's name as
- * the person writes it (the captain: "it should not send any personal
+ * the person writes it (the person: "it should not send any personal
  * identifiable information"). A Mac's network name is held as name.local,
  * while a draft writes the bare name; both are refused.
  */
@@ -52,7 +52,7 @@ describe("the facts the home reads for a report", () => {
   it("carries a task's delivery, care and each check's state, never a check's name", () => {
     const record = {
       id: "task-1",
-      key: "INF-812",
+      key: "HGM-812",
       kind: "work",
       status: "active",
       closedReason: null,
@@ -75,7 +75,7 @@ describe("the facts the home reads for a report", () => {
       ...deps(),
       task: () => record,
       policies: () => ({ delivery: "queue-pr", care: "careful" }),
-    }).diagnostics("INF-812");
+    }).diagnostics("HGM-812");
     expect(facts).toMatchObject({
       system: { name: "macOS", release: "26.1" },
       task: { delivery: "queue-pr", care: "careful", ci: "red", checks: ["failure", "success"] },
@@ -83,9 +83,9 @@ describe("the facts the home reads for a report", () => {
     expect(JSON.stringify(facts)).not.toContain("harbor-ledger");
   });
 
-  // The captain's choice on INF-7426's review: a report says how this computer's background first
-  // mate last started on a Mac, as typed facts with no job name, path or launchd answer.
-  it("carries the latest Mac start of the background first mate as typed facts", () => {
+  // The person's choice on a review: a report says how this computer's background
+  // GM last started on a Mac, as typed facts with no job name, path or launchd answer.
+  it("carries the latest Mac start of the background GM as typed facts", () => {
     const lines = (read: FeedbackHostDeps["macStart"]) => {
       const facts = homeFeedbackHost({ ...deps(), macStart: read }).diagnostics();
       if ("unknownTask" in facts) throw new Error("a report about no task names none");
@@ -111,7 +111,7 @@ describe("the facts the home reads for a report", () => {
  */
 describe("a Custom API connection in a report (#517)", () => {
   const custom = {
-    providerId: "fm-custom-0315b0e8f9e9cb34",
+    providerId: "gm-custom-0315b0e8f9e9cb34",
     label: "Acme team gateway",
   };
   const host = () =>
@@ -125,7 +125,7 @@ describe("a Custom API connection in a report (#517)", () => {
     if ("unknownTask" in facts) throw new Error("a report about no task names none");
     const lines = diagnosticsLines(facts);
     expect(lines).toContain("- Model connections: anthropic-claude, custom API");
-    expect(lines.join("\n")).not.toContain("fm-custom-0315b0e8f9e9cb34");
+    expect(lines.join("\n")).not.toContain("gm-custom-0315b0e8f9e9cb34");
   });
 
   it("refuses words naming the connection's chosen name or identity", async () => {
@@ -135,10 +135,10 @@ describe("a Custom API connection in a report (#517)", () => {
       text: "Acme team gateway",
     });
     expect(
-      guardMatches("It stops after I connected fm-custom-0315b0e8f9e9cb34.", held),
+      guardMatches("It stops after I connected gm-custom-0315b0e8f9e9cb34.", held),
     ).toContainEqual({
       kind: "connection name",
-      text: "fm-custom-0315b0e8f9e9cb34",
+      text: "gm-custom-0315b0e8f9e9cb34",
     });
     expect(guardMatches("It stops after I connected Claude.", held)).toEqual([]);
   });

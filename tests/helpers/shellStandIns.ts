@@ -25,7 +25,7 @@ import { WINDOW_ASK_LIVE, type WindowChannel } from "@shared/windowAsks";
 import { WORK_SETUP_LIVE } from "@shared/workSetup";
 import { afterEach, type Mock, vi } from "vitest";
 import { claimedPort } from "./claimedPort";
-import { answerInOwnWords } from "./firstMatesOwnWords";
+import { answerInOwnWords } from "./gmsOwnWords";
 import { scratchDir } from "./scratchDirs";
 
 /**
@@ -49,10 +49,10 @@ export function stopEachTest(): void {
 export function shown(id: string, overrides: Partial<Card> = {}): Card {
   return {
     id,
-    author: "firstmate",
+    author: "gm",
     priority: 15,
     title: id,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>First line.</p><p>Second line.</p>",
     actions: [],
     status: "ready",
@@ -61,7 +61,7 @@ export function shown(id: string, overrides: Partial<Card> = {}): Card {
   };
 }
 
-/** The Mac where Firstmate lives: what it was asked, its pairing, and links to it. */
+/** The Mac where GM lives: what it was asked, its pairing, and links to it. */
 export async function otherMac(
   options: { protocolVersion?: string; viewFloor?: number; changes?: readonly string[] } = {},
   pairingOptions: { joinsFromAnotherMac?: boolean } = {},
@@ -100,54 +100,53 @@ export async function otherMac(
   /** What each Mac's window said of its work half, by the Mac the connection named. */
   const workSetups: { view: string | undefined; report: unknown }[] = [];
   /** What each computer's window said of itself, newest last: whether it is in front and whether someone is there. */
-  const windowSaid: { channel: "inf:window:front" | "inf:window:someone-here"; said: unknown }[] =
-    [];
+  const windowSaid: { channel: "gm:window:front" | "gm:window:someone-here"; said: unknown }[] = [];
   /** Each window's answer to an ask this Mac sent it, by the ask's id. */
   const windowAnswers: { id: string; answer: unknown }[] = [];
   const dispatch = (async (channel, args, actor, viewer) => {
     asked.push(channel);
-    if (channel === "inf:view:answer") {
+    if (channel === "gm:view:answer") {
       const [id, answer] = args as [string, unknown];
       windowAnswers.push({ id, answer });
       return { ok: true };
     }
-    if (channel === "inf:window:front" || channel === "inf:window:someone-here") {
+    if (channel === "gm:window:front" || channel === "gm:window:someone-here") {
       windowSaid.push({ channel, said: (args as unknown[])[0] });
       return { ok: true };
     }
-    if (channel === "inf:devices:work-setup") {
+    if (channel === "gm:devices:work-setup") {
       workSetups.push({
-        view: actor?.kind === "captain" ? actor.view : undefined,
+        view: actor?.kind === "person" ? actor.view : undefined,
         report: (args as unknown[])[0],
       });
       return { ok: true };
     }
-    if (viewer && channel === "inf:browser:watch")
+    if (viewer && channel === "gm:browser:watch")
       return views.watch(viewer, (args as string[])[0] as string);
-    if (viewer && channel === "inf:browser:unwatch") {
+    if (viewer && channel === "gm:browser:unwatch") {
       views.unwatch(viewer, (args as string[])[0] as string);
       return { ok: true };
     }
-    if (viewer && channel === "inf:browser:size") {
+    if (viewer && channel === "gm:browser:size") {
       const [taskId, size] = args as [string, null];
       views.size(viewer, taskId, size);
       return { ok: true };
     }
-    if (channel === "inf:cards:list") return stage.cards;
-    if (channel === "inf:integrations:sign-in-return") {
+    if (channel === "gm:cards:list") return stage.cards;
+    if (channel === "gm:integrations:sign-in-return") {
       returns.push((args as unknown[])[0]);
       return { status: 200, page: "Signed in to Google." };
     }
-    if (channel === "inf:settings:notifications:get") return stage.notifications;
+    if (channel === "gm:settings:notifications:get") return stage.notifications;
     // A panel's settings, each line read from its own current answer, as the core reads them.
-    if (channel === "inf:settings:current")
+    if (channel === "gm:settings:current")
       return panelSettingsNow((args as [PanelSettingName[]])[0], (name) =>
         dispatch(ACTIONS[name].current as CoreInvokeChannel, [], actor),
       );
     const said = answerInOwnWords(channel);
     if (said !== undefined) return said;
-    if (channel === "inf:plugins:files") return stage.panel;
-    if (channel === "inf:app:healthcheck")
+    if (channel === "gm:plugins:files") return stage.panel;
+    if (channel === "gm:app:healthcheck")
       return {
         ok: true,
         version: "9.9.9",
@@ -155,7 +154,7 @@ export async function otherMac(
         protocolVersion: "1.59.0",
         capabilities: [...HOME_CAPABILITIES],
       };
-    if (channel === "inf:shell:preferences")
+    if (channel === "gm:shell:preferences")
       return {
         ...DEFAULT_SHELL_PREFERENCES,
         appearance: { ...DEFAULT_SHELL_PREFERENCES.appearance, theme: "light", size: 125 },
@@ -196,7 +195,7 @@ export async function otherMac(
     windowSaid,
     windowAnswers,
     /** The newest word a window said on `channel`, or undefined while none has. */
-    lastSaid: (channel: "inf:window:front" | "inf:window:someone-here") =>
+    lastSaid: (channel: "gm:window:front" | "gm:window:someone-here") =>
       windowSaid.filter((each) => each.channel === channel).at(-1)?.said,
     events,
     pairing,
@@ -218,7 +217,7 @@ export async function otherMac(
       ) ?? false,
     show: (cards: Card[]) => {
       stage.cards = cards;
-      events.emit("inf:cards", cards);
+      events.emit("gm:cards", cards);
     },
     link: async (kind: DeviceKind = "view") => {
       const { link } = pairing.invite({ kind, at });
@@ -229,7 +228,7 @@ export async function otherMac(
       await connection?.close();
       connection = null;
     },
-    /** Firstmate starts there again: a new run, with nothing to replay. */
+    /** GM starts there again: a new run, with nothing to replay. */
     restart: () => {
       connection = startConnection({
         dispatch,
@@ -287,9 +286,9 @@ export function ownCore(): OwnCore {
   const follow = vi.fn(() => unfollow);
   const goodbye = vi.fn(async () => {});
   const cardLinkInput = { resumed: vi.fn() };
-  // A first mate just started, with nothing done yet (`FirstRunView.untouched`), as at a first launch.
+  // A GM just started, with nothing done yet (`FirstRunView.untouched`), as at a first launch.
   const dispatch = vi.fn((async (channel) =>
-    channel === "inf:app:first-run"
+    channel === "gm:app:first-run"
       ? { gateOpen: true, firstTurnAt: null, untouched: true }
       : { ownCore: channel }) as CoreDispatch);
   const tailscale = {
@@ -322,7 +321,7 @@ export function ownCore(): OwnCore {
       // This Mac's own built-in Tailscale, which another computer's Settings -> Devices can switch.
       tailscale,
     },
-    paths: { crewmatesDir: "/own/crewmates" },
+    paths: { helpersDir: "/own/helpers" },
     events: new CoreEventBus(),
     dispatch,
     dispose,
@@ -346,7 +345,7 @@ export function ownCore(): OwnCore {
 /** The version the public tap offers this Mac's alpha installation. */
 export const OFFERED = buildUpdateTarget({
   version: "0.1.30-alpha.5",
-  assetName: "Firstmate-3000-0.1.30-alpha.5-universal.zip",
+  assetName: "HeyGM-0.1.30-alpha.5-universal.zip",
   sha256: "5".repeat(64),
   sourceCommit: "7".repeat(40),
 });

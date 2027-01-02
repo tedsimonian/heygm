@@ -39,7 +39,7 @@ export type CloseInput = {
 };
 
 /**
- * The close of work another task carries on (INF-1825): done, superseded,
+ * The close of work another task carries on: done, superseded,
  * with the replaced-by link's end and its key, so Activity says "Carried on
  * by KEY" and no closing note goes up (`closedWithoutClick`).
  */
@@ -108,13 +108,13 @@ export class RecordCloses {
   ) {}
 
   /**
-   * Drop an open row and, with the captain's confirm, its open descendants
-   * as superseded (design section 7). Rows a crewmate holds are never
+   * Drop an open row and, with the person's confirm, its open descendants
+   * as superseded (design section 7). Rows a helper holds are never
    * touched here - the supervisor's settle path owns those - so the caller
    * checks `closeRefusal` and the descendants' states first. `replacedBy`
    * names the task that does its work instead: a `replaced-by` link is
    * written before the close, so the close and that task's milestones reach
-   * whatever the dropped one concerned (FI3-1189's rule 1).
+   * whatever the dropped one concerned (an earlier task's rule 1).
    */
   dropWithChildren(
     id: string,
@@ -146,17 +146,17 @@ export class RecordCloses {
         });
         dropped.push(this.writer.mustGet(descendant.id));
       }
-      const action = record.delivery?.captainAction;
+      const action = record.delivery?.personAction;
       const unconfirmedAction =
         action && action.state !== "confirmed" && action.state !== "checked";
-      // A replacement can carry the work, but it cannot confirm the captain’s step.
+      // A replacement can carry the work, but it cannot confirm the person’s step.
       if (replacement && !unconfirmedAction) {
         this.tasks.close(id, carriedOnClose(replacement, input.actor));
         return dropped;
       }
-      // The first mate's reason is its closing sentence (INF-547): what
+      // The GM's reason is its closing sentence: what
       // Activity's line for the drop says.
-      const closingSentence = input.actor === "firstmate" ? input.reason.trim() : "";
+      const closingSentence = input.actor === "gm" ? input.reason.trim() : "";
       this.tasks.close(id, {
         status: "dropped",
         reason: replacement ? "superseded" : "cancelled",
@@ -209,7 +209,7 @@ export class RecordCloses {
 
   /**
    * Close the record: done (landed, merged, released, answered, settled) or dropped
-   * (cancelled, discarded, failed, superseded). An idle crewmate with
+   * (cancelled, discarded, failed, superseded). An idle helper with
    * unlanded work is not a close - it stays `active` and resumable until
    * merged, landed or discarded (WI-11). Never a delete - the row, its
    * timeline and its session JSONL survive (D2).
@@ -222,7 +222,7 @@ export class RecordCloses {
       given === undefined ? saidLine(defaultCloseSaid(input)) : { text: given, said: input.said };
     const run = this.writer.write(() => {
       const record = this.writer.mustGet(id);
-      const action = record.delivery?.captainAction;
+      const action = record.delivery?.personAction;
       if (
         action &&
         input.status === "done" &&
@@ -233,11 +233,11 @@ export class RecordCloses {
           `A step closes as done only on the user’s confirmation or a supported HeyGM check. To take it down, use ${seatTool("update_task")} drop with a reason and replaced_by if another task carries its work.`,
         );
       const closedPolicies = this.tasks.policiesOf(record);
-      // A closed task's writes that were never sent can no longer be (FI3-1571):
-      // only the ones its captain's click took stay, as the record of it.
+      // A closed task's writes that were never sent can no longer be:
+      // only the ones its person's click took stay, as the record of it.
       const asks = record.delivery?.writeAsks;
       const unsent = asks?.some((ask) => ask.sentAt === undefined) ?? false;
-      // A closed task's turned-down asks end with it (INF-2993). Its Allow for
+      // A closed task's turned-down asks end with it. Its Allow for
       // the rest of this task stays on the record, where a task doing the same
       // work again reads it (`sameWorkAllowances`), and lets no call of its own run.
       const allowed = (record.delivery?.integrationDeclines?.length ?? 0) > 0;
@@ -254,9 +254,9 @@ export class RecordCloses {
           : record.delivery
             ? { ...record.delivery }
             : null;
-      if (input.status === "dropped" && delivery?.captainAction) {
-        delivery.captainAction = {
-          ...delivery.captainAction,
+      if (input.status === "dropped" && delivery?.personAction) {
+        delivery.personAction = {
+          ...delivery.personAction,
           state: "cancelled",
           completedAt: at,
           cancelledReason: given ?? input.reason,
@@ -264,11 +264,10 @@ export class RecordCloses {
         };
       }
       // A closed task never runs, so the room its start set aside ends with
-      // it, whatever its preparation reached: nothing else may ever free it
-      // (INF-3366).
+      // it, whatever its preparation reached: nothing else may ever free it.
       if (record.placement)
         this.tasks.placement.releasePlacement(id, record.placement.snapshot.orderId, "ended");
-      // Its start attempt ends too: a Start still waiting for the first mate
+      // Its start attempt ends too: a Start still waiting for the GM
       // when the task closed would otherwise read Starting beside the close.
       this.tasks.starts.clearStartAttempt(id);
       this.writer.patch(id, {
@@ -285,12 +284,12 @@ export class RecordCloses {
         pendingSettle: null,
         updatedAt: at,
       });
-      // Every close ends the task's stay in its own write (docs/helper/stay-holder.md).
+      // Every close ends the task's stay in its own write (docs/work-mode/stay-holder.md).
       this.tasks.placement.endStay(id);
       if (input.reason === "merged" || input.reason === "landed") {
         this.tasks.delivery.activateRequiredActions(id, undefined, true);
         this.tasks.delivery.activateAfterMergeSteps(id, input.actor);
-        this.tasks.delivery.activateFirstmateSteps(id);
+        this.tasks.delivery.activateGmSteps(id);
       }
       this.writer.addEvent({
         taskId: id,

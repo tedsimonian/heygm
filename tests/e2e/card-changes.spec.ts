@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { clock, revisedLine as revisedWords } from "../../src/renderer/src/cards/revisedLine";
 import { cardBody, cardBodyElement } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { pseudoBox } from "./layout";
 import { readSavedData } from "./savedData";
@@ -58,7 +58,7 @@ async function shownOffer(page: Page): Promise<string | undefined> {
 
 // The whole journey is one test: each revision is compared with what the
 // window last showed, so the sections depend on one another by design.
-test("a revised card says what is new since the captain last saw it, and marks it", async () => {
+test("a revised card says what is new since the person last saw it, and marks it", async () => {
   const launched = await launchApp({ withMockProvider: true, scenarios: [changeMarkVersions] });
   const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
   const shot = async (name: string) => {
@@ -75,12 +75,12 @@ test("a revised card says what is new since the captain last saw it, and marks i
     // shows are.
     const show = async (version: keyof typeof CHANGE_MARKS_SIGNS) => {
       const text = CHANGE_MARKS_SIGNS[version];
-      await askFirstmate(page, `${CHANGE_MARKS_PROMPT_MARKER}${version}`);
+      await askGm(page, `${CHANGE_MARKS_PROMPT_MARKER}${version}`);
       await expect(frame.getByText(text).or(frame.getByRole("img", { name: text }))).toBeVisible({
         timeout: 30_000,
       });
     };
-    // The window reports the version in front of the captain; wait for the record to hold it.
+    // The window reports the version in front of the person; wait for the record to hold it.
     const recordedSeen = async () => {
       const offer = await shownOffer(page);
       await expect.poll(() => seenOffers(userDataDir).at(-1)).toBe(offer);

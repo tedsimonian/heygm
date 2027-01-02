@@ -33,7 +33,7 @@ internal class PhoneSessionAttention(
     /** The first cards read since the phone joined or the computer reloaded were learned, not announced. */
     private var primed = false
     /**
-     * Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399), as the iPhone's
+     * Sightings the computer did not take, sent again the next time it comes back in reach, as the iPhone's
      * `owedSightings`: without them a card the person read stayed new on the phone.
      */
     private val owedSightings = mutableSetOf<PhoneIntent.Kind.Seen>()
@@ -60,7 +60,7 @@ internal class PhoneSessionAttention(
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
         val news = live.filter { !it.minimized && primed && (notified[it.id] == null || (notified[it.id] == true && it.awaiting == null)) }
         val newest = news.lastOrNull()
-        // A card back from waiting on its author after the captain's reply, kept on the stage or awaited off it, is a reply.
+        // A card back from waiting on its author after the person's reply, kept on the stage or awaited off it, is a reply.
         val reply = newest != null && (notified[newest.id] == true || newest.id in awaited)
         notified = live.associate { it.id to (it.awaiting != null) }
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }

@@ -84,7 +84,7 @@ export class KeptFilesElsewhere {
     // An unreadable list holds no device yet loses none, so it drops no saved answer.
     if (computers === null) return;
     const listed = new Set(computers);
-    // A computer taken off the list deleted what it kept (docs/helper.md, "Removed").
+    // A computer taken off the list deleted what it kept (docs/work-mode.md, "Removed").
     const before = this.held.size;
     for (const deviceId of this.held.keys()) if (!listed.has(deviceId)) this.held.delete(deviceId);
     if (this.held.size !== before) this.save();

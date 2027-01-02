@@ -9,7 +9,7 @@ import {
 
 /**
  * Windows Defender Firewall on a Windows home (docs/devices.md, "A home's
- * firewall"; INF-4260 piece 9): Windows asks its person when the app first
+ * firewall"): Windows asks its person when the app first
  * listens and writes a rule from the answer, so a PC whose person did not
  * let it in keeps every other computer out, and the home says how to fix it.
  */

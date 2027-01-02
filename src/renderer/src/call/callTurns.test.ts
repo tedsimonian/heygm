@@ -14,9 +14,9 @@ import {
 } from "./callTurns";
 
 /**
- * Intent: the captain's Approve and build on INF-15922's plan, "Open turns:
+ * Intent: the person's Approve and build on a plan, "Open turns:
  * one bubble and one line per exchange", its ten rules (docs/live-voice.md,
- * "The words"). Fixture: turns as the first mate's computer sends them for
+ * "The words"). Fixture: turns as the GM's computer sends them for
  * the plan's own scenes. Failure, for each: the line shows other words, in
  * another ink, or a turn stands in another place.
  */
@@ -46,7 +46,7 @@ const drawn = (one: CallTurn, said = ""): DrawnTurn => ({
   said,
 });
 
-describe("the captain's words in a turn (rules 3, 4 and 5)", () => {
+describe("the person's words in a turn (rules 3, 4 and 5)", () => {
   it("are dim and arriving until a request takes them, then the request as recorded", () => {
     const words = [word("i1", "show me what is waiting on me", { settled: false })];
     expect(turnWords(turn({ words }))).toEqual({
@@ -106,7 +106,7 @@ describe("the captain's words in a turn (rules 3, 4 and 5)", () => {
   });
 });
 
-describe("the first mate's line in a turn (rule 6)", () => {
+describe("the GM's line in a turn (rule 6)", () => {
   const voice = { reply: "v1", text: "On it, one moment." };
   it("is its answer, else Working while a request is open, else the voice's heard words", () => {
     expect(turnLine(drawn(turn({ voice }), "On it,"))).toEqual({
@@ -122,7 +122,7 @@ describe("the first mate's line in a turn (rule 6)", () => {
     expect(turnLine(drawn(turn({ voice })))).toBeNull();
   });
 
-  it("settles where the captain cut in", () => {
+  it("settles where the person cut in", () => {
     expect(turnLine(drawn(turn({ voice: { ...voice, ended: "cut" } }), "On it,"))).toEqual({
       kind: "said",
       text: "On it,",
@@ -271,11 +271,11 @@ it("settles every turn as its call ends, its voice's line at the last word heard
 // drawing the call's words from its `words` pushes."
 it("draws one exchange at a time from the words of a computer that sends no turns", () => {
   const steps = [
-    ["captain", " Show me the bo"],
-    ["captain", "ard."],
-    ["first-mate", "It is "],
-    ["first-mate", "up."],
-    ["captain", "Thanks."],
+    ["person", " Show me the bo"],
+    ["person", "ard."],
+    ["gm", "It is "],
+    ["gm", "up."],
+    ["person", "Thanks."],
   ] as const;
   const turns = steps.reduce<DrawnTurn[]>(
     (now, [who, text]) => turnsFromWords(now, who, text, NOW),

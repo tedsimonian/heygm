@@ -30,7 +30,7 @@ runs:
         # Chromium parses the helper as a command prefix and splits a
         # helper path containing spaces. The app/checkout may stay under
         # Application Support; only this pinned helper gets a plain path.
-        helper="$RUNNER_TEMP/firstmate-chrome-sandbox"
+        helper="$RUNNER_TEMP/gm-chrome-sandbox"
         case "$helper" in *' '*) echo 'Sandbox helper path must have no spaces'; exit 1;; esac
         sudo install -o root -g root -m 4755 "$sandbox" "$helper"
         # An adjacent helper wins over CHROME_DEVEL_SANDBOX even when

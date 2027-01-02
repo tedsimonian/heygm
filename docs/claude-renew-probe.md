@@ -31,7 +31,7 @@ Login and logout retain the same single store slot, a model list read counts as 
 
 Each renewal past the reason gate appends one JSON line to `logs/claude-renewals.jsonl` in the app’s data folder on the computer that ran it (`AppPaths.claudeRenewalRecordPath`; a computer that runs work for another Mac keeps its own in its data folder).
 `ClaudeRenewalRecord` (`src/core/claude/claudeRenewalRecord.ts`), a `KeptRecord` (`src/core/keptRecord.ts`), is the file’s one writer: appends are serialized, each write is whole, the newest 200 lines are kept, and a line that cannot be written is lost without changing the renewal’s outcome.
-Nothing sends it anywhere; a person or a crewmate looking into why a renewal did not renew reads it on that computer.
+Nothing sends it anywhere; a person or a helper looking into why a renewal did not renew reads it on that computer.
 
 The file is 0600 in a 0700 folder.
 A line holds the time, the account by its internal id, the outcome, how the client step ended (`answered`, `failed`, `timed_out` or `no_client`, absent when no step ran), whether the usage answer carried plan windows (`rate_limits` present), the client’s version, the duration in milliseconds, and the step’s error.
@@ -75,7 +75,7 @@ It runs the step once and reports the step’s name, whether the client answered
 A missing or unreadable credential after the step fails rather than counting as renewal.
 One run sends at most a couple of usage requests to Anthropic and no model turn.
 
-Never use or copy the captain’s login, even into a throwaway directory.
+Never use or copy the person’s login, even into a throwaway directory.
 A refresh token is single use, so this leg needs a separate disposable subscription nobody depends on and its own consent.
 A path check cannot establish ownership.
 The client accepts only Anthropic’s own sign-in addresses, so no local stand-in can play a real renewal: an ordinary stand-in run proves isolation and scheduling, not that an installed client version will refresh a real account.

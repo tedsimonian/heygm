@@ -36,7 +36,7 @@ export const phoneStandbySchema = z.object({
 });
 export type PhoneStandby = z.infer<typeof phoneStandbySchema>;
 
-/** Every computer that keeps a copy and said where it listens, as a welcome or `inf:home:routes` lists them for a phone. */
+/** Every computer that keeps a copy and said where it listens, as a welcome or `gm:home:routes` lists them for a phone. */
 export const phoneStandbysSchema = z.array(phoneStandbySchema).max(64);
 
 /** How the work there answered a takeover: still running, started, or refused, in its words. */
@@ -45,8 +45,8 @@ export const takeOverAskedSchema = z.object({
   text: z.string().min(1).max(600),
 });
 
-export const STANDBY_PHONE_OFFER = "inf:standby:offer";
-export const STANDBY_PHONE_TAKE_OVER = "inf:standby:take-over";
+export const STANDBY_PHONE_OFFER = "gm:standby:offer";
+export const STANDBY_PHONE_TAKE_OVER = "gm:standby:take-over";
 
 /**
  * What a copy tells a phone Take over is based on, as its own window shows
@@ -92,7 +92,7 @@ export const standbyPhoneOrders = {
   /**
    * The person's Take over, confirmed on the phone: `id` names the ask, so
    * one asked again after a dropped link is the same takeover. Answered once
-   * the work there started the first mate or refused; while it still runs
+   * the work there started the GM or refused; while it still runs
    * the answer says so.
    */
   [STANDBY_PHONE_TAKE_OVER]: {

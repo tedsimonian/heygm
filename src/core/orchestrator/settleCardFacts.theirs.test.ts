@@ -7,19 +7,19 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { SettleFacts } from "./settleCardFacts";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 const HEAD = "5b69b7e32257d7e49adb27d02ea21019ca45d3f4";
 const EARLIER = "9c551a6d0b2f4e1a8c3d5b7e9f1a2c4e6b8d0f13";
 
-// Intent: INF-16705's approved plan, part 1, from the captain: "I want to be
+// Intent: An approved plan, part 1, from the person: "I want to be
 // able to very easily tell this is someone else's PR, not mine, and then
 // everything else should render as if it's my PR."
 describe("someone else's pull request on a merge card", () => {
   const now = Date.parse("2026-12-22T18:00:00Z");
   const MINE = "583231";
-  const author = { id: "9919", handle: "octo-crew" };
+  const author = { id: "9919", handle: "octo-studio" };
   const target = (patch: Record<string, unknown> = {}) => ({
     id: "rev-1787",
     kind: "github" as const,
@@ -52,13 +52,13 @@ describe("someone else's pull request on a merge card", () => {
         tasks,
         repos: { get: () => undefined },
         forgeAccounts: (host: string) => [{ key: "gh", host, user: MINE, createdAt: 1 }],
-      } as unknown as CrewSupervisorOptions,
+      } as unknown as StudioSupervisorOptions,
       { now: () => now, taskDelivery: () => "direct-pr", reviewOpen: () => false },
     );
     return { facts, tasks };
   };
   const review = (html: string) =>
-    /(<span class="inf-foot-state[^"]*" data-fact="review"[^>]*? data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/.exec(
+    /(<span class="gm-foot-state[^"]*" data-fact="review"[^>]*? data-level="(\w+)"[^>]*>)<svg.*?<\/svg>(.*?)<\/span><\/span>/.exec(
       html,
     );
   const care = (html: string) =>
@@ -86,10 +86,10 @@ describe("someone else's pull request on a merge card", () => {
     // The words on rest say "Review bestanden" too, so the open words are read from the state alone.
     expect(review(german)?.[3]?.replace(/<[^>]*>/g, "")).toBe("Review bestanden");
     expect(german).toContain(
-      `title="Der HeyGM-Nachweis von @octo-crew bei ${HEAD.slice(0, 7)} sagt: Review bestanden, Live-Prüfung go, 6 von 7 live.`,
+      `title="Der HeyGM-Nachweis von @octo-studio bei ${HEAD.slice(0, 7)} sagt: Review bestanden, Live-Prüfung go, 6 von 7 live.`,
     );
     expect(german).toContain(
-      'title="Aus dem HeyGM-Nachweis von @octo-crew; deine Helfer haben diese Sorgfalt nicht gesetzt."',
+      'title="Aus dem HeyGM-Nachweis von @octo-studio; deine Helfer haben diese Sorgfalt nicht gesetzt."',
     );
   });
 
@@ -101,7 +101,7 @@ describe("someone else's pull request on a merge card", () => {
     expect(care(html)).toBeNull();
   });
 
-  it("says none recorded when neither the crew nor the author recorded a review", () => {
+  it("says none recorded when neither the studio nor the author recorded a review", () => {
     const { facts } = setup({ checkTarget: target() });
     const state = review(facts.strip("t1") ?? "");
     // An idle dot sorts as waiting on the line.
@@ -109,7 +109,7 @@ describe("someone else's pull request on a merge card", () => {
     expect(state?.[3]?.replace(/<[^>]*>/g, "")).toContain(m.settleReviewNoneRecorded());
   });
 
-  it("never hides the crew's own finding behind the author's record", () => {
+  it("never hides the studio's own finding behind the author's record", () => {
     const { facts } = setup({
       checkTarget: target({ authorRecord: { head: HEAD } }),
       reviewVerdict: "findings",
@@ -120,7 +120,7 @@ describe("someone else's pull request on a merge card", () => {
     expect(state?.[2]).not.toBe("ok");
   });
 
-  it("draws none of it on the captain's own pull request", () => {
+  it("draws none of it on the person's own pull request", () => {
     const { facts } = setup({
       checkTarget: target({ author: { id: MINE, handle: "me" }, authorRecord: { head: HEAD } }),
     });
@@ -133,14 +133,14 @@ describe("someone else's pull request on a merge card", () => {
   it("marks the card with the author's handle and whether their record covers the version", () => {
     const covered = setup({ checkTarget: target({ authorRecord: { head: HEAD } }) });
     expect(covered.facts.theirMark({ taskId: "t1", actions: [] })).toEqual({
-      handle: "octo-crew",
+      handle: "octo-studio",
       host: "github.com",
       request: "pull",
       careful: true,
     });
     const earlier = setup({ checkTarget: target({ authorRecord: { head: EARLIER } }) });
     expect(earlier.facts.theirMark({ taskId: "t1", actions: [] })).toEqual({
-      handle: "octo-crew",
+      handle: "octo-studio",
       host: "github.com",
       request: "pull",
     });

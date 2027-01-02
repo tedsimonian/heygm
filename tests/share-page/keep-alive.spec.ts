@@ -30,5 +30,5 @@ test("a page left open past ten keep-alives keeps its live connection and still 
   await expect(page.locator(".banner")).toBeHidden();
 
   await (await option(frame, "pace", "monthly")).click();
-  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
+  await expect(frame.locator("[data-gm-vote-mine]")).toHaveCount(1);
 });

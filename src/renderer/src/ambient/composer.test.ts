@@ -1,11 +1,18 @@
 import { AMBIENT_STYLES, type AmbientStyle } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
-import { type Bar, Composer, type CrewLevel, crewLevel, type Note, pitchClass } from "./composer";
+import {
+  type Bar,
+  Composer,
+  type Note,
+  pitchClass,
+  type StudioLevel,
+  studioLevel,
+} from "./composer";
 import type { Style } from "./player";
 import { STYLES } from "./styles/catalog";
 
-// The approved ambient music plan (INF-4741, the builder's spec "Tests"),
-// held for each of the styles the captain kept (INF-5056, INF-4749): every note in
+// The approved ambient music plan (the builder's spec "Tests"),
+// held for each of the styles the person kept: every note in
 // the style's key, idle bars hold no drums, a waiting card brings the chime
 // at most once every two bars, a merge resolves through the style's cadence,
 // and one seed gives the same bars.
@@ -16,10 +23,10 @@ const DRUM_BUSES = new Set(["kick", "rim", "tick"]);
 /** Whether a note is a drum: one the style plays on a drum, a wood block or a shaker. */
 const isDrum = (style: Style, note: Note) => UNPITCHED.has(style.voices[note.voice]?.[0] ?? "");
 
-/** Bars at a crew level that moves as a session's crew does: idle, one, three, idle. */
+/** Bars at a studio level that moves as a session's studio does: idle, one, three, idle. */
 function session(style: Style, seed: number): Bar[] {
   const composer = new Composer(style, seed);
-  const levels: CrewLevel[] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0];
+  const levels: StudioLevel[] = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0];
   return levels.map((level) => composer.bar(level));
 }
 
@@ -58,7 +65,7 @@ describe.each(EACH)("the ambient music's composer playing %s", (_id, style) => {
   it("holds no drums or tune while nobody works, after the bar a leaving pulse plays out", () => {
     for (let seed = 1; seed <= 10; seed += 1) {
       const composer = new Composer(style, seed);
-      const bars = [2, 2, 0, 0, 0, 0].map((level) => composer.bar(level as CrewLevel));
+      const bars = [2, 2, 0, 0, 0, 0].map((level) => composer.bar(level as StudioLevel));
       for (const bar of bars.slice(2))
         for (const layer of DRUM_BUSES) expect(bar.layers[layer as "kick"]).toBe(0);
       for (const bar of bars.slice(3)) {
@@ -71,8 +78,8 @@ describe.each(EACH)("the ambient music's composer playing %s", (_id, style) => {
     }
   });
 
-  it("warms up as more of the crew works", () => {
-    expect([0, 1, 2, 3, 5].map(crewLevel)).toEqual([0, 1, 1, 2, 2]);
+  it("warms up as more of the studio works", () => {
+    expect([0, 1, 2, 3, 5].map(studioLevel)).toEqual([0, 1, 1, 2, 2]);
     const heat = ([0, 1, 2] as const).map((level) => style.levels[level].heat);
     expect(heat).toEqual([...heat].sort((a, b) => a - b));
     expect(heat[2]).toBeGreaterThan(heat[0] as number);

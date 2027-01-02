@@ -1,6 +1,6 @@
 {
   "source": {
-    "intent": "INF-1109 / INF-1801: only affirmative unfinished-contact proof permits another tap",
+    "intent": "HGM-1109 / HGM-1801: only affirmative unfinished-contact proof permits another tap",
     "run": 40817658834,
     "log": "iphone/join/simulator-live.log",
     "clock": "Original virtual Mac UTC; compact millisecond timestamps expressed in the observer record format."

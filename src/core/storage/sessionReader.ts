@@ -14,20 +14,20 @@ import { join } from "node:path";
 /**
  * The one reader of a rolling session's record (W1 S11; the session
  * contract's step 6), whichever role it served. Every offline consumer - the
- * replay engine (the Firstmate's recording and each crewmate's), the
+ * replay engine (the GM's recording and each helper's), the
  * dispatch extractor (C5) and the corpus export over it, the kind-classifier
- * scorer and dev Observe's Firstmate pane - opens a session through here,
- * and so does a task record's Activity, which reads a crewmate's calls
- * (`sessionToolCalls`; docs/task-record.md, "A crewmate's actions"), and
+ * scorer and dev Observe's GM pane - opens a session through here,
+ * and so does a task record's Activity, which reads a helper's calls
+ * (`sessionToolCalls`; docs/task-record.md, "A helper's actions"), and
  * so does the usage report's words for the person's own connection
  * (`sessionEntriesBetween`; docs/usage-report.md, "Prompts and replies"),
  * whichever backend served it:
  *
- * - **pi**: the Pi session JSONL (`firstmate/sessions/`,
- *   `crewmates/<task>/sessions/`), read exactly as it was written;
+ * - **pi**: the Pi session JSONL (`gm/sessions/`,
+ *   `helpers/<task>/sessions/`), read exactly as it was written;
  * - **claude**: the app's copy of the Claude client's transcript
- *   (`SessionRecordStore`: the seat's under `firstmate/claude/`, a
- *   crewmate's beside a Pi crewmate's under `crewmates/<task>/sessions/`),
+ *   (`SessionRecordStore`: the seat's under `gm/claude/`, a
+ *   helper's beside a Pi helper's under `helpers/<task>/sessions/`),
  *   joined to its served sidecar.
  *
  * The dialect is read from the file's own first line, never from its path.
@@ -42,8 +42,7 @@ import { join } from "node:path";
  *   `commandMode` (`task-notification`) on that message, because nobody
  *   served it: the turn carried on by itself;
  * - an `assistant` line's `tool_use` blocks are `toolCall`s, their names
- *   without the app tool server's `mcp__heygm__` prefix (or the older
- *   `mcp__firstmate__`), and the client's
+ *   without the app tool server's `mcp__heygm__` prefix, and the client's
  *   several lines of one message are one message;
  * - a `tool_result` block inside a `user` line is a `toolResult` message;
  * - the model rides each assistant message (the client writes no model
@@ -51,7 +50,7 @@ import { join } from "node:path";
  *   the latest reported counter per field across that message's blocks,
  *   never summing repeated usage or inventing a missing counter;
  * - the contract that served a turn, when its role stamps one, comes from
- *   the sidecar, as a Pi session's `fm-contract` custom entry. The client
+ *   the sidecar, as a Pi session's `gm-contract` custom entry. The client
  *   writes its transcript on its own schedule, so the join is by the uuid
  *   the session gave each message, kept in the sidecar's served stamps,
  *   never by a location the session read back at the turn's end; a turn no
@@ -79,21 +78,15 @@ export type SessionRead = {
   text: string;
 };
 
-/** The server the Claude seat serves the Firstmate's tools on. */
+/** The server the Claude seat serves the GM's tools on. */
 export const CLAUDE_SEAT_TOOL_SERVER = "heygm";
 
 export const CLAUDE_SEAT_TOOL_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
-/**
- * Every prefix a Claude transcript names the app's tools by: HeyGM's,
- * and `mcp__firstmate__`, the server's name before the HeyGM rename,
- * which a conversation recorded or resumed from then still carries.
- */
-const CLAUDE_SEAT_TOOL_PREFIXES = [CLAUDE_SEAT_TOOL_PREFIX, "mcp__firstmate__"] as const;
-
 export function bareToolName(name: string): string {
-  const prefix = CLAUDE_SEAT_TOOL_PREFIXES.find((candidate) => name.startsWith(candidate));
-  return prefix ? name.slice(prefix.length) : name;
+  return name.startsWith(CLAUDE_SEAT_TOOL_PREFIX)
+    ? name.slice(CLAUDE_SEAT_TOOL_PREFIX.length)
+    : name;
 }
 
 /**
@@ -116,8 +109,8 @@ const CLAUDE_PROVIDER = "anthropic-claude";
 /** How much of a session file a first-line read takes at a time. */
 const FIRST_LINE_CHUNK = 64 * 1024;
 
-/** The Pi session's contract stamp (`FIRSTMATE_CONTRACT_ENTRY`, src/core/pi/session.ts). */
-const CONTRACT_ENTRY = "fm-contract";
+/** The Pi session's contract stamp (`GM_CONTRACT_ENTRY`, src/core/pi/session.ts). */
+const CONTRACT_ENTRY = "gm-contract";
 
 /** How a served sidecar's name ends, beside its transcript copy's `<sessionId>.jsonl`. */
 export const SIDECAR_SUFFIX = ".served.jsonl";
@@ -229,7 +222,7 @@ export type SessionAssistantLine = {
 /**
  * The assistant lines of a session's own conversation, in file order, read
  * as `sessionToolCalls` reads them, with the words each wrote beside its
- * calls (INF-557: a crewmate's Now line reads its last sentence).
+ * calls (a helper's Now line reads its last sentence).
  */
 export function sessionAssistantLines(
   text: string,
@@ -515,7 +508,7 @@ class ClaudeSessionMapper {
  * The newest generation any follower took. One count for every follower, so
  * two followers never answer the same generation for different entries: the
  * Claude client's own file and the app's copy of it share a name, and a
- * reader that reads one in the other's place (the Crewmate tab) would
+ * reader that reads one in the other's place (the Helper tab) would
  * otherwise take a moved session for the one it already holds.
  */
 let lastGeneration = 0;
@@ -609,8 +602,8 @@ const AHEAD_SLICE = 512 * 1024;
  * session's entries in the Pi dialect as `readSession` maps them (a Claude
  * session's several lines of one message are one entry), leaving out the
  * served sidecar's contract stamps, which say nothing about the
- * conversation. The task card's Crewmate tab reads a crewmate's sessions through
- * this (docs/task-card-tabs.md, "The Crewmate tab").
+ * conversation. The task card's Helper tab reads a helper's sessions through
+ * this (docs/task-card-tabs.md, "The Helper tab").
  */
 export class SessionFollower {
   private readonly tail: SessionTail;

@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { type ApiProject, nextPagePath, parseApiRequest } from "./api";
 
 /**
- * Bounded check of INF-8685's two rules for GitHub's next page
+ * Bounded check of an earlier task's two rules for GitHub's next page
  * (docs/forge.md, "The gateway"):
  *
  * 1. A next page that continues a read of the task's own project's listing

@@ -3,7 +3,7 @@ import { panelSlot } from "@shared/panelArrangement";
 import type { PanelMountState } from "@shared/personal/mounts";
 import { surfaceWord } from "../../src/core/personal/panelMounts";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { expectClearOf, resizeWindow } from "./layout";
 import { movePanelTo } from "./panelLayout";
@@ -21,7 +21,7 @@ const cities = [
 ];
 
 /**
- * INF-609, accepted direction B and write-move: five genuine personal clock
+ * Accepted direction B and write-move: five genuine personal clock
  * fixtures dock, fold, remain reachable by keys through More, and restore.
  * Data: the existing clock skill fixture with five real cities/time zones.
  * Completion: body/header reachability, the More count, saved order after a
@@ -90,7 +90,7 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
     if (!city) throw new Error("Unknown fixture clock");
     await pressKey(menu.getByRole("menuitem", { name: city.title, exact: true }), "Enter");
     await expect(page.locator(`[data-side-panel="${chosen}"]`)).toBeVisible();
-    // INF-2344, captain: "Yes, to the end of its slot, saved in the layout
+    // Person: "Yes, to the end of its slot, saved in the layout
     // where you can see it." The pick is saved, and the panel sits at its
     // slot's end at the window's edge.
     const picked = async (on: typeof page) => {
@@ -137,16 +137,16 @@ test("crowded rails fold, own expand pins, and a More pick survives relaunch on 
 });
 
 /**
- * INF-711: the first mate's surfaces list says which panels a short rail
+ * The GM's surfaces list says which panels a short rail
  * folded to their headers and which it gathered into its More row, read
  * from the window's own measure, so it never calls a panel drawn whose body
  * is out of sight. Data: the same five clock fixtures. Completion: the
- * first mate's next turn carries the window's answer for each clock, set
+ * GM's next turn carries the window's answer for each clock, set
  * against what the rail draws at that moment. Platform: hermetic hidden
  * Electron with resizable content and the mock provider. Shared resources:
  * none beyond the default serial desktop lane.
  */
-test("the first mate hears which panels a short rail folded for room and which it gathered into More", async () => {
+test("the GM hears which panels a short rail folded for room and which it gathered into More", async () => {
   const userDataDir = scratchDir("heygm-rail-room-said-");
   seedClockPanels(userDataDir, cities);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -193,7 +193,7 @@ test("the first mate hears which panels a short rail folded for room and which i
     expect(Object.values(onRail)).toContain("folded");
 
     const before = mockProvider.requestBodies().length;
-    await askFirstmate(page, "Where are my clocks?");
+    await askGm(page, "Where are my clocks?");
     const context = latestContext(mockProvider.requestBodies()[before] ?? "") as
       | { surfaces?: { panels?: { id: string; state: string }[] } }
       | undefined;
@@ -202,7 +202,7 @@ test("the first mate hears which panels a short rail folded for room and which i
         .filter((panel) => panel.id.startsWith("clock-"))
         .map((panel) => [panel.id, panel.state]),
     );
-    // The rail drew the same while the first mate was asked.
+    // The rail drew the same while the GM was asked.
     expect(await drawnAs()).toEqual(onRail);
     expect(said).toEqual(
       Object.fromEntries(

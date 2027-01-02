@@ -13,7 +13,7 @@ import { readLoadJournal } from "../../../tests/helpers/loadJournal";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { verifyPowerShellTaskCommands } from "../../../tests/windows/powershellAxiCheck";
 import { AxiChannel } from "../axi/channel";
-import { withCrewShell } from "../claude/claudeCrewShell";
+import { withStudioShell } from "../claude/claudeStudioShell";
 import { hostEnv } from "../hostEnv";
 import { JobManager } from "../jobs/jobManager";
 import { windowsBash } from "../pi/windowsBash";
@@ -35,7 +35,7 @@ import { readWorkingFolders } from "./workingFolders";
 vi.setConfig({ testTimeout: 60_000 });
 
 /**
- * INF-4243 piece 2: one Windows reading of programs serves the crew command
+ * One Windows reading of programs serves the studio command
  * check, heavy runs and leftover-program stops. Fixture: real Node programs
  * this test starts, a real loopback connection, a real Git Bash shell through
  * the production JobManager, and the system's own table, connections and
@@ -233,11 +233,11 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     const socket = await server.next();
     const ends = { clientPort: socket.remotePort ?? 0, serverPort: socket.localPort ?? 0 };
     expect(readWindowsLoopbackOwners(ends)).toEqual([child.pid]);
-    // This test started it, so it is the crew's; read as another app's, it is not.
-    expect(await loopbackCaller(ends)).toEqual({ status: "checked", crew: true });
+    // This test started it, so it is the studio's; read as another app's, it is not.
+    expect(await loopbackCaller(ends)).toEqual({ status: "checked", studio: true });
     expect(await loopbackCaller(ends, { appPid: child.pid ?? 0 })).toEqual({
       status: "checked",
-      crew: false,
+      studio: false,
     });
   });
 
@@ -265,15 +265,15 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
       const rows = (await readProcesses()) ?? [];
       const row = rows.find((candidate) => candidate.pid === grandchild);
       expect(row).toMatchObject({ parent: 0, group: leader });
-      // Started outside every tree this app reads: only its shell's group makes it the crew's.
+      // Started outside every tree this app reads: only its shell's group makes it the studio's.
       const shells = new ShellGroups();
       expect(
         await loopbackCaller(ends, { appPid: 4, shells: (group) => shells.of(group) }),
-      ).toEqual({ status: "checked", crew: false });
+      ).toEqual({ status: "checked", studio: false });
       shells.add(leader, "task", started);
       expect(
         await loopbackCaller(ends, { appPid: 4, shells: (group) => shells.of(group) }),
-      ).toEqual({ status: "checked", crew: true });
+      ).toEqual({ status: "checked", studio: true });
       // The app finds the job again by name after a restart.
       const restarted = new WindowsJobs();
       expect(restarted.adopt(leader, started ?? "")).toBe(true);
@@ -323,10 +323,10 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     }
   });
 
-  it("refuses the crew a program its Git Bash shell left running after the shell ended", async () => {
+  it("refuses the studio a program its Git Bash shell left running after the shell ended", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
-    const dir = scratchDir("heygm-windows-crew-");
+    const dir = scratchDir("heygm-windows-studio-");
     const server = await listen();
     const program = join(dir, "left.js");
     writeFileSync(program, `${connect(server.port)}setInterval(()=>{},1000);`);
@@ -355,13 +355,13 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
       // Its shell ended, so no tree this app started holds it: its group does.
       expect(
         await loopbackCaller(ends, { appPid: 4, shells: (group) => shells.of(group) }),
-      ).toEqual({ status: "checked", crew: true });
+      ).toEqual({ status: "checked", studio: true });
     } finally {
       if (left) process.kill(left);
     }
   });
 
-  it("refuses the crew a program a Claude crewmate's command left running through the crew shell", async () => {
+  it("refuses the studio a program a Claude helper's command left running through the studio shell", async () => {
     // The client runs each command as Git Bash's bash with the app's prefix
     // and the command, each quoted, after -c; the prefix tells the channel
     // its Windows number and the app makes it lead a job before the command runs.
@@ -380,9 +380,9 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
     const program = join(dir, "left.js");
     writeFileSync(program, `${connect(server.port)}setInterval(()=>{},1000);`);
     const grant = channel.grant("task", {});
-    const env = withCrewShell(hostEnv(grant.env), { path: [AXI_BIN] });
+    const env = withStudioShell(hostEnv(grant.env), { path: [AXI_BIN] });
     const prefix = env.CLAUDE_CODE_SHELL_PREFIX ?? "";
-    expect(prefix).toMatch(/heygm-crew-shell$/);
+    expect(prefix).toMatch(/heygm-studio-shell$/);
     const node = process.execPath.replace(/\\/g, "/");
     const command = `"${node}" "${program.replace(/\\/g, "/")}" > /dev/null 2>&1 & echo started`;
     const child = spawn(bash ?? "bash", ["-c", `'${prefix}' '${command}'`], {
@@ -410,7 +410,7 @@ describe.skipIf(!windows)("the Windows reading of programs", () => {
       expect(shells.of(row?.group ?? 0)).toMatchObject({ owner: "task" });
       expect(
         await loopbackCaller(ends, { appPid: 4, shells: (group) => shells.of(group) }),
-      ).toEqual({ status: "checked", crew: true });
+      ).toEqual({ status: "checked", studio: true });
     } finally {
       if (left) process.kill(left);
       channel.close();
@@ -571,7 +571,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
         keysDir: join(dir, "keys"),
       });
       const shell = channel.grant("heavy", { load: line.forTask("heavy") });
-      // Git Bash names a program by its last `/` part, as a crewmate's PATH gives it.
+      // Git Bash names a program by its last `/` part, as a helper's PATH gives it.
       const launcher = resolve(__dirname, "../../../resources/axi-bin/heygm-load-axi").replace(
         /\\/g,
         "/",
@@ -621,7 +621,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
         expect(await journalEvents(dir)).not.toContain("exited");
         child.stdin?.end("finish\n");
         expect(await ended).toBe(7);
-        // INF-10486 part run-peak-line: the wrapper's last line names the peak of the one
+        // An earlier task part run-peak-line: the wrapper's last line names the peak of the one
         // reading above, as the run's release entry writes it, after the program's output.
         const release = (await readLoadJournal(dir)).find((entry) => entry.event === "release");
         expect(release?.readings).toBe(1);
@@ -832,7 +832,7 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
       );
       const caller = held?.caller?.pid ?? 0;
       expect(caller).toBeGreaterThan(0);
-      // The crewmate's command is stopped: the wrapper that asked ends.
+      // The helper's command is stopped: the wrapper that asked ends.
       process.kill(caller);
       await expect
         .poll(
@@ -858,8 +858,8 @@ describe.skipIf(!windows)("a heavy run on Windows through its command", () => {
   });
 });
 
-describe.skipIf(!windows)("Windows PowerShell task command launchers (INF-9314 part 2)", () => {
-  it("runs every crew command by name, preserves quotes and JSON, refuses heygm-axi at the door, and claims the shell job for heavy runs", async () => {
+describe.skipIf(!windows)("Windows PowerShell task command launchers", () => {
+  it("runs every studio command by name, preserves quotes and JSON, refuses heygm-axi at the door, and claims the shell job for heavy runs", async () => {
     const bash = windowsBash();
     expect(bash).toBeDefined();
     const shells = [{ name: "Windows PowerShell 5.1", exe: "powershell.exe" }];

@@ -21,7 +21,7 @@ import { showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * Personal details hidden on screen (docs/private-details.md). The captain's ask: "i want every PII to be hidden behind
+ * Personal details hidden on screen (docs/private-details.md). The person's ask: "i want every PII to be hidden behind
  * a tooltip or something, not displayed directly on the surface. this is so that if people share or record or live
  * stream their screen, they don't have to worry about privacy", counting "only information that when exposed can be
  * used to affect the user. like email, ip address, keys etc. user’s first name, local machine names, user name etc
@@ -55,7 +55,7 @@ const COUNTED = [
   PRINTER,
   RELAY,
 ];
-/** Words the captain said are fine to show. */
+/** Words the person said are fine to show. */
 const FINE = ["Sam’s MacBook Pro", "~/Projects/studio-site", "Sam Rivera"];
 
 const evidence = process.env.HEYGM_TASK_EVIDENCE_DIR;
@@ -64,11 +64,11 @@ const picture = (name: string) => (evidence ? join(evidence, name) : test.info()
 type Bars = { found: number; open: string[]; barred: string[] };
 
 /**
- * Each counted detail the page draws, and whether a bar of the `inf-private` highlight covers it; the words the bars
+ * Each counted detail the page draws, and whether a bar of the `gm-private` highlight covers it; the words the bars
  * cover. The details are looked for by their own words, never by the app's finder.
  */
 const readBars = (body: HTMLElement, counted: readonly string[]): Bars => {
-  const bars = [...(CSS.highlights.get("inf-private") ?? [])].filter(
+  const bars = [...(CSS.highlights.get("gm-private") ?? [])].filter(
     (range) => range instanceof Range && range.startContainer.isConnected,
   ) as Range[];
   const covered = (node: Text, start: number, end: number) =>
@@ -223,8 +223,8 @@ function seed(): string {
     const store = new CardStore(db);
     store.upsert({
       id: "card-private",
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body: BODY,
@@ -234,7 +234,7 @@ function seed(): string {
     });
     store.appendMessage({
       cardId: "card-private",
-      who: "captain",
+      who: "person",
       text: `Use ${EMAIL}, and the printer at ${PRINTER}.`,
     });
     seedTask(new TaskService({ db, strict: true }), {
@@ -288,13 +288,13 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     // A field holding a detail draws dots until it has the focus.
     await focusOn(promptInput(page));
     await typeInto(promptInput(page), `Write to ${EMAIL}`);
-    await expect(promptInput(page)).not.toHaveAttribute("data-inf-private-field");
+    await expect(promptInput(page)).not.toHaveAttribute("data-gm-private-field");
     await entry.locator("[data-card-title]").click();
-    await expect(promptInput(page)).toHaveAttribute("data-inf-private-field", "");
+    await expect(promptInput(page)).toHaveAttribute("data-gm-private-field", "");
     await focusOn(promptInput(page));
-    await expect(promptInput(page)).not.toHaveAttribute("data-inf-private-field");
+    await expect(promptInput(page)).not.toHaveAttribute("data-gm-private-field");
     await entry.locator("[data-card-title]").click();
-    await expect(promptInput(page)).toHaveAttribute("data-inf-private-field", "");
+    await expect(promptInput(page)).toHaveAttribute("data-gm-private-field", "");
     await regionShot(promptInput(page), picture("after-field.png"));
     await regionShot(entry.locator("[data-card-surface]"), picture("after-card.png"));
     if (evidence)
@@ -362,7 +362,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await page.mouse.click(email.x, email.y);
     await expect.poll(async () => (await windowBars(page)).open).toContain(EMAIL);
     await expect(cardBody(page, TITLE).locator("html")).toHaveAttribute(
-      "data-inf-private-shown",
+      "data-gm-private-shown",
       "",
     );
     await pressInPage(body, "Escape");
@@ -370,7 +370,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     // The page's Esc reaches the window first, and the window's moved count comes back to the page a moment later and
     // hides what the page shows then; a press before it arrives would be hidden again by it.
     await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
-      "data-inf-private-shown",
+      "data-gm-private-shown",
     );
 
     // Once a shown detail has left the page, Esc goes on to the page's own keys.
@@ -386,7 +386,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
       .toEqual(["10.9.8.7"]);
     await body.evaluate((element) => element.ownerDocument.getElementById("gone")?.remove());
     await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
-      "data-inf-private-shown",
+      "data-gm-private-shown",
     );
     await hearEscape(body);
     await pressInPage(body, "Escape");
@@ -415,25 +415,25 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await expect.poll(async () => (await pageBars(page)).open).toEqual([]);
 
     // Showing and hiding details leaves a card's theme listeners alone, since the theme did not change
-    // (docs/card-authoring.md: inf.onTheme fires when it changes).
+    // (docs/card-authoring.md: gm.onTheme fires when it changes).
     await body.evaluate((element) => {
       const page = element.ownerDocument.defaultView as unknown as Window & {
-        inf: { onTheme: (listener: () => void) => void };
+        gm: { onTheme: (listener: () => void) => void };
         themeHeard?: number;
       };
       page.themeHeard = 0;
-      page.inf.onTheme(() => {
+      page.gm.onTheme(() => {
         page.themeHeard = (page.themeHeard ?? 0) + 1;
       });
     });
     await page.mouse.click(email.x, email.y);
     await expect(cardBody(page, TITLE).locator("html")).toHaveAttribute(
-      "data-inf-private-shown",
+      "data-gm-private-shown",
       "",
     );
     await page.keyboard.press("Escape");
     await expect(cardBody(page, TITLE).locator("html")).not.toHaveAttribute(
-      "data-inf-private-shown",
+      "data-gm-private-shown",
     );
     expect(
       await body.evaluate(
@@ -464,7 +464,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
         }
         await new Promise((drawn) => requestAnimationFrame(drawn));
         const tookMs = performance.now() - started;
-        const bars = [...(CSS.highlights.get("inf-private") ?? [])].length;
+        const bars = [...(CSS.highlights.get("gm-private") ?? [])].length;
         for (const line of added) line.remove();
         return { tookMs, bars };
       }, COUNTED);
@@ -531,12 +531,12 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
     await openSettingsPlace(page, "accounts", { keys: true });
     const list = page.locator("[data-subscriptions-list]");
     await expect(list.locator("[data-account-row]")).toHaveCount(2);
-    const names = list.locator("[data-account-name] [data-inf-private-stand-in] > [aria-hidden]");
+    const names = list.locator("[data-account-name] [data-gm-private-stand-in] > [aria-hidden]");
     await expect(names).toHaveText([
       m.privateDetailsStandInEmail({ number: "1" }),
       m.privateDetailsStandInEmail({ number: "2" }),
     ]);
-    await expect(list.locator("[data-account-name] [data-inf-private-real]")).toHaveText([
+    await expect(list.locator("[data-account-name] [data-gm-private-real]")).toHaveText([
       OTHER_EMAIL,
       EMAIL,
     ]);
@@ -545,7 +545,7 @@ test("emails, network addresses and keys are hidden on screen until shown", asyn
 
     // Shown, the rows read the real emails, and the choice is kept across a relaunch.
     await pressWindowKey(app, "s", ["meta", "alt"]);
-    await expect(list.locator("[data-inf-private-stand-in]")).toHaveCount(0);
+    await expect(list.locator("[data-gm-private-stand-in]")).toHaveCount(0);
     await expect(list.locator("[data-account-name]")).toHaveText([
       `Claude · ${OTHER_EMAIL}`,
       `Claude · ${EMAIL}`,

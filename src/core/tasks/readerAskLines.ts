@@ -14,7 +14,7 @@ type AskTasks = {
 type ReplyUnder = Pick<TaskTimeline, "replyUnder">;
 
 /**
- * A captain's message as an agent reads it on any task it reached (the
+ * A person's message as an agent reads it on any task it reached (the
  * `ask` event): one typed under a card whose words a reader wrote carries
  * those words, marked as every read of the reply marks them
  * (`servedTypedReply`).
@@ -34,7 +34,7 @@ function servedAsk(
 
 /**
  * A task's timeline as an agent reads it (the `tasks` read's `timeline`
- * field), every captain's message typed under a reader's card served with
+ * field), every person's message typed under a reader's card served with
  * the card's words marked (`servedAsk`). Its summary stays when it is
  * the served line's first line, which then holds none of the card's words,
  * and is marked whole otherwise, as when it names a note's excerpt.

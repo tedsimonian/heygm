@@ -46,12 +46,12 @@ import {
   RETIRE_LIVE_PROTOTYPE_KIND,
 } from "./cardSchemaMigrations";
 import { computerCleanupStaysOn } from "./computerCleanupMigration";
-import { addOriginalCaptainText } from "./correctionMigrations";
+import { addOriginalPersonText } from "./correctionMigrations";
 import type { AppDatabase } from "./db";
 import {
   addCrashCounts,
-  addCrewResponses,
   addProviderRefusals,
+  addStudioResponses,
   migrateIdleRecovery,
   migrateInboxContentHash,
   migrateInboxOrigin,
@@ -95,13 +95,13 @@ import { addRunbookRuleColumns } from "./runbookRuleMigration";
 import {
   addScheduleAlsoAt,
   addScheduleCalendars,
-  addScheduleCaptainRequested,
   addScheduleDeliveries,
   addScheduleEventConnection,
   addScheduleEventFilter,
   addScheduleEventReadYes,
   addScheduleEvents,
   addScheduleEventWaitsFor,
+  addSchedulePersonRequested,
   addScheduleRules,
   addScheduleRunFound,
   addScheduleStandingStarts,
@@ -142,7 +142,7 @@ import { addTaskTimeTotals } from "./taskTimeMigration";
 import { migratePublishedViews } from "./views";
 
 /**
- * The embedded migration ledger of userData/firstmate.db (docs/architecture.md
+ * The embedded migration ledger of userData/gm.db (docs/architecture.md
  * section 7): forward-only, each step run once, in order, inside a
  * transaction (db.ts's `migrate`). A migration is SQL text, or a function
  * when the step needs code (a backfill that reads rows and maps them, as the
@@ -168,8 +168,8 @@ export const keyboardPresets = (db: AppDatabase, fresh: boolean): void => {
 };
 
 /**
- * INF-6115 piece 2 (docs/task-capture.md "How a message ends"): every
- * captain message is its own thread, and `continues` is never written or
+ * An earlier task (docs/task-capture.md "How a message ends"): every
+ * person message is its own thread, and `continues` is never written or
  * read again. Each followed message open at this update is listed once,
  * with the message whose merged thread it was in, so one step after the
  * update keeps that thread's still-open work as the message's own and
@@ -184,7 +184,7 @@ export const ASK_THREAD_CARRIES = `
     carried_at INTEGER
   ) WITHOUT ROWID;
   INSERT OR IGNORE INTO ask_thread_carries (ask_id, root_id)
-    SELECT id, COALESCE(continues, id) FROM captain_asks
+    SELECT id, COALESCE(continues, id) FROM person_asks
     WHERE followed = 1 AND answered_at IS NULL AND delivery != 'unresolved';
 `;
 
@@ -206,7 +206,7 @@ export function MERGE_RECEIPTS(db: AppDatabase): void {
   // i18n-exempt: SQL, never shown to a person
   db.exec(`
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.approved',
-    json(CASE WHEN json_extract(receipt_json,'$.by')='captain' THEN 'true' ELSE 'false' END))
+    json(CASE WHEN json_extract(receipt_json,'$.by')='person' THEN 'true' ELSE 'false' END))
   WHERE json_extract(receipt_json,'$.outcome')='merged' AND json_type(receipt_json,'$.approved') IS NULL;
   UPDATE changes SET receipt_json=json_set(receipt_json,'$.origin',
     CASE WHEN json_extract(receipt_json,'$.approved')=1 THEN 'app' ELSE 'unknown' END)
@@ -273,11 +273,11 @@ export const MIGRATIONS: readonly Migration[] = [
     value TEXT NOT NULL
   );
   `,
-  // 4: the Firstmate agent's durable operational inbox - crewmate lifecycle
+  // 4: the GM agent's durable operational inbox - helper lifecycle
   // events queued for injection into the orchestrator session. Rows are
   // deleted only after delivery, so a quit mid-stream loses nothing.
   `
-  CREATE TABLE fm_inbox (
+  CREATE TABLE gm_inbox (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     payload TEXT NOT NULL,
     created_at INTEGER NOT NULL
@@ -325,7 +325,7 @@ export const MIGRATIONS: readonly Migration[] = [
   `,
   // 8: the task graph (R1) - work that exists but must not run yet. A task
   // row can now be kind 'work' or 'decision' (a parked decision card), hold
-  // a gate (after-task, quota-reset, at-time, captain) with an optional
+  // a gate (after-task, quota-reset, at-time, person) with an optional
   // expiry, and sit in the queued state until one ready sweep clears it.
   `
   ALTER TABLE tasks ADD COLUMN kind TEXT NOT NULL DEFAULT 'work';
@@ -348,8 +348,8 @@ export const MIGRATIONS: readonly Migration[] = [
   );
   `,
   REPO_FLEET_MODEL,
-  // 12: the durable inbox - fm_inbox generalized to every recipient
-  // (firstmate lane, one lane per task) with acknowledge-after-handling
+  // 12: the durable inbox - gm_inbox generalized to every recipient
+  // (gm lane, one lane per task) with acknowledge-after-handling
   // semantics: a row is deleted only when the turn that consumed it ended
   // without error, so a failed turn or a quit re-presents the message
   // instead of losing it. Not an event bus: every row has exactly one
@@ -367,8 +367,8 @@ export const MIGRATIONS: readonly Migration[] = [
   );
   CREATE INDEX inbox_recipient ON inbox (recipient, delivered_at);
   INSERT INTO inbox (recipient, payload, created_at)
-    SELECT 'firstmate', payload, created_at FROM fm_inbox ORDER BY id;
-  DROP TABLE fm_inbox;
+    SELECT 'gm', payload, created_at FROM gm_inbox ORDER BY id;
+  DROP TABLE gm_inbox;
   `,
   // 13: the supervision session (design B) - the durable outcome store for
   // triaged fleet events (append-only; effects commit in the same
@@ -386,7 +386,7 @@ export const MIGRATIONS: readonly Migration[] = [
   );
   ALTER TABLE inbox ADD COLUMN ref TEXT;
   `,
-  // 14: durable captain-scope notes (stage 0). The memories row is a cache
+  // 14: durable person-scope notes (stage 0). The memories row is a cache
   // of the latest revision; memory_revisions is authoritative, append-only,
   // and transactional with the current-row update. Origin is a closed
   // enum stamped by code, never by model prose.
@@ -428,8 +428,8 @@ export const MIGRATIONS: readonly Migration[] = [
   `,
   // 16: the confirmed missed-escalation label (PoC-2 C3). Under-escalation is
   // otherwise unobservable: a routine verdict produces one feed line and no
-  // captain contact. The Firstmate's flag_missed_escalation tool stamps the
-  // routine row the captain confirmed should have reached him. Nullable and
+  // person contact. The GM's flag_missed_escalation tool stamps the
+  // routine row the person confirmed should have reached him. Nullable and
   // additive, exactly like migration 15: an unflagged row stays null, which
   // is "no label", never "not a miss".
   `
@@ -437,7 +437,7 @@ export const MIGRATIONS: readonly Migration[] = [
   ALTER TABLE supervision_outcomes ADD COLUMN missed_note TEXT;
   ALTER TABLE supervision_outcomes ADD COLUMN missed_at INTEGER;
   `,
-  // 17: the task record (task-system design P0, captain decisions D2/D5/D6).
+  // 17: the task record (task-system design P0, person decisions D2/D5/D6).
   // A task is a record, not a runtime handle: projects (Scratch plus one per
   // managed repo) mint per-project keys, and tasks gain the record columns -
   // key, project, parent, the five-value status with activity and close
@@ -451,7 +451,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // related, discovered-from); the one-to-one after-task gate becomes a
   // blocks edge and its gate columns clear. `task_events` is the per-task
   // timeline written in the same transaction as the change it describes.
-  // `captain_asks` is the capture table (P1 writes it; the schema lands
+  // `person_asks` is the capture table (P1 writes it; the schema lands
   // with its siblings so one migration set defines the record).
   migrateTaskGraph,
   // 19: one `created` event per pre-existing task, so every timeline starts
@@ -494,10 +494,10 @@ export const MIGRATIONS: readonly Migration[] = [
   migrateTaskHygiene,
   CARD_REVISIONS_TABLE,
   CARD_DUPLICATE_LABEL,
-  // 26: follow-ups stop being children (captain, 2026-09-14). P2 filed a
-  // crewmate's follow-up as a CHILD of the task it was discovered from as
+  // 26: follow-ups stop being children (person, 2026-09-14). P2 filed a
+  // helper's follow-up as a CHILD of the task it was discovered from as
   // well as discovered-from it, and the parent close rule then refused to
-  // close that task while any follow-up stayed open - so work the captain
+  // close that task while any follow-up stayed open - so work the person
   // asked for could not land behind planned work nobody had chosen, with
   // no card to say why. Discovery is provenance: the discovered-from edge
   // carries it, and only a `blocks` edge holds an origin up. This detaches
@@ -508,9 +508,9 @@ export const MIGRATIONS: readonly Migration[] = [
   // parent is recorded in `followup_parent_backfill`.
   migrateDetachFollowups,
   RETIRE_LIVE_PROTOTYPE_KIND,
-  // 28: the park machinery is gone (cards/tasks/agents P0, WI-1; captain
+  // 28: the park machinery is gone (cards/tasks/agents P0, WI-1; person
   // ruling D3 a, 2026-09-15). "Later" used to park a decision card as an
-  // open `park-<cardId>` decision row (R1), or hold the Firstmate's own
+  // open `park-<cardId>` decision row (R1), or hold the GM's own
   // decision row with a `gate_until`, and a sweep brought the card back a
   // day later. Nothing resurfaces a card any more, so every row still
   // waiting on a park is a wait that can never end: it closes as
@@ -519,10 +519,10 @@ export const MIGRATIONS: readonly Migration[] = [
   // gate it carried, so restoring status/closed_reason/closed_at/gate per
   // row and dropping the table undoes it.
   migrateClosePark,
-  // 29: one card, actions with effects (cards/tasks/agents P1; captain
+  // 29: one card, actions with effects (cards/tasks/agents P1; person
   // rulings D1 a and D2, 2026-09-15). The wire lost its `kind`: a card with
   // actions is a decision, one without a note, and the badge derives from
-  // the actions and the new `author` column (crewmate, firstmate, host -
+  // the actions and the new `author` column (helper, gm, host -
   // backfilled from the id shapes each writer used). The host no longer
   // dispatches on an action id, so every OPEN card's reserved ids become
   // the effects they meant (`migrateLegacyActions`: merge-pr/land -> settle
@@ -534,10 +534,10 @@ export const MIGRATIONS: readonly Migration[] = [
   // restoring `actions_json` per row, dropping `author`, and dropping the
   // table undoes it.
   migrateCardEffects,
-  // 30: retire the `delivered` status (cards/tasks/agents P2, WI-11; captain
-  // ruling D5′). `finish` was its only producer, and the captain reads a
+  // 30: retire the `delivered` status (cards/tasks/agents P2, WI-11; person
+  // ruling D5′). `finish` was its only producer, and the person reads a
   // finished task that needs nothing from him as clutter ("if it's finished
-  // and doesn't need me, why is it even there?"); an idle crewmate with
+  // and doesn't need me, why is it even there?"); an idle helper with
   // unlanded work now stays `active` and resumable until merged, landed, or
   // discarded. Every historical `delivered` row becomes `done` - its
   // `closed_reason` (finished) already records how it closed and its
@@ -545,14 +545,14 @@ export const MIGRATIONS: readonly Migration[] = [
   // reversible: each rewritten row is recorded in `delivered_status_backfill`,
   // so restoring `status` per row and dropping the table undoes it.
   migrateRetireDelivered,
-  // 31: a captain's merge click survives an in-flight crewmate turn and an
+  // 31: a person's merge click survives an in-flight helper turn and an
   // app restart. New databases already receive the column with the task
   // record; this adds it to databases that predate the intent queue.
   (db) => addColumn(db, "tasks", "pending_settle_json", "TEXT"),
-  // 32: every firstmate- and supervision-lane inbox row carries its
+  // 32: every gm- and supervision-lane inbox row carries its
   // `origin` (the served frame's finer sub-type, `ServedOrigin`), stamped by
   // the emitter, so origin classification reads a column instead of the
-  // `[fm-op]`/`[user]` wording. Rows already queued when the app upgrades
+  // `[gm-op]`/`[user]` wording. Rows already queued when the app upgrades
   // were written before the column; they are translated ONCE here by the
   // text rules the classifier used to apply at read time
   // (`legacyInboxOrigin`), so a pending scheduled wake keeps its create
@@ -575,9 +575,9 @@ export const MIGRATIONS: readonly Migration[] = [
   );
   `,
   // 34: the work shape a task was routed from, and the rule that decided
-  // its tier (intelligence-bucket routing S2, captain-approved 2026-09-18).
+  // its tier (intelligence-bucket routing S2, person-approved 2026-09-18).
   // `tasks.shape_json` holds the `WorkShape` the host computed at
-  // commission - the Firstmate's facts (basis, premium ask, model
+  // commission - the GM's facts (basis, premium ask, model
   // override) plus the host's kind and basis verdict - so a queued row
   // dispatches from the same shape it was commissioned with, and the
   // offline corpus finally has the input beside the outcome.
@@ -600,7 +600,7 @@ export const MIGRATIONS: readonly Migration[] = [
   migrateRoutingServed,
   // 36: the repository's own delivery rigor (delivery rigor phase 3). Null
   // was historically treated as a derived value; migration 44 backfills it
-  // to standard. A value is the standing answer the captain set
+  // to standard. A value is the standing answer the person set
   // by talking (`configure_repo rigor`), read by `rigorFor` as `repoRigor`
   // in place of phase 2's repo-note convention. Additive and reversible:
   // dropping the column undoes it.
@@ -608,13 +608,13 @@ export const MIGRATIONS: readonly Migration[] = [
   // 37: the workspace KIND (`project` | `personal`), lifting the personal
   // workspace out of `delivery` where it had been a third posture. Delivery
   // says only where a change lands; a personal workspace lands nothing,
-  // because a crewmate there builds in place. Existing `live` rows become
+  // because a helper there builds in place. Existing `live` rows become
   // the personal kind on the local-only posture nobody reads. Additive and
   // reversible: dropping the column and restoring `live` undoes it.
   migrateRepoKind,
   CARD_MESSAGES_TABLE,
   // 39: saved GPT-5.6 slot picks follow the GPT-6 rows the starter map now
-  // names (captain, 2026-09-22). gpt-5.6-sol moves to gpt-6-sol,
+  // names (person, 2026-09-22). gpt-5.6-sol moves to gpt-6-sol,
   // gpt-5.6-terra and gpt-5.6-luna both move to gpt-6-luna, and each pick
   // keeps the slots the user chose. The old id stays in `seen` and the new
   // id is marked seen too, so a turned-off row is not seeded back on.
@@ -625,7 +625,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // 40: where each project lives (git integration PR 1.1): the host kind
   // (`github | gitlab | bitbucket | git | none`) and host name, read from
   // the row's own `origin` through `forgeOf` - the same parser the forge
-  // seam and the Firstmate's context read. Every backfilled value is logged
+  // seam and the GM's context read. Every backfilled value is logged
   // in `forge_backfill` beside the origin it came from, like migration 23's
   // hygiene log. Additive and reversible: dropping the two columns and the
   // log undoes it.
@@ -639,8 +639,8 @@ export const MIGRATIONS: readonly Migration[] = [
   // reads can still be dropped or renamed. Additive and reversible:
   // dropping the views and the three indexes undoes it.
   migratePublishedViews,
-  // 43: the installed plugins (one plugin vehicle, Phase A; captain calls
-  // A1a-A3a of 2026-09-24). One row per plugin the captain added from npm,
+  // 43: the installed plugins (one plugin vehicle, Phase A; person calls
+  // A1a-A3a of 2026-09-24). One row per plugin the person added from npm,
   // a git address or a folder: where it came from (`source` + the `spec`
   // he named), what it was pinned to (`pinned`: a version and its
   // integrity, a commit, or a content hash), its name and version, the
@@ -664,7 +664,7 @@ export const MIGRATIONS: readonly Migration[] = [
   );
   `,
   setStandardRigor,
-  // 45: idle crew recovery (captain-approved 2026-09-26; docs/inbox.md and
+  // 45: idle studio recovery (person-approved 2026-09-26; docs/inbox.md and
   // docs/report-sort.md). The inbox gains the honest retry's state: a
   // provider-failed delivery counts in `failures` instead of spending an
   // attempt, `failing_since` is when that row first failed at the provider,
@@ -693,7 +693,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // 47: the gate becomes a witness (the primitives review, P2): a round
   // cap is a hold on the gate that exists, so an active builder whose cap
   // stands unanswered - `ciCapAt` / `reviewCapAt` past any `capAnsweredAt` -
-  // gets the `captain` gate the cap now places (ref the head it was reached
+  // gets the `person` gate the cap now places (ref the head it was reached
   // at). Only rows with no gate are touched. Additive and reversible: each
   // row is logged in `cap_gate_backfill`, so clearing the gate of every
   // logged row and dropping the log undoes it.
@@ -714,7 +714,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // the wake's task here, in the transaction that queues the row. It
   // replaces two in-memory markers. No record that already exists holds
   // it: `inbox_acks` keeps one ack per lane for five minutes, the task
-  // timeline is the captain's history, and the whose-turn ledger names no
+  // timeline is the person's history, and the whose-turn ledger names no
   // fact and records no outage wake. Additive and reversible: dropping the
   // table undoes it.
   `
@@ -729,7 +729,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // "The decision ledger"). `routing_decisions`, `account_decisions` and
   // `supervision_outcomes` become one `decisions` table with a `kind`
   // (`routing`, `account`, `sort`), written only by `DecisionStore`. Every
-  // row moves: a sort row keeps its id, because the Firstmate's log and the
+  // row moves: a sort row keeps its id, because the GM's log and the
   // `decided` events name it; routing and account rows are numbered after
   // them in their own order. A rule-sorted row's `rule:<id>` stamp moves
   // from `model` to `rule`, where a routing row's rule already sits. A sort
@@ -753,16 +753,16 @@ export const MIGRATIONS: readonly Migration[] = [
   ALTER TABLE pushed_quota ADD COLUMN status TEXT;
   `,
   addCardAwaiting,
-  // 53: the quiet ledger (FI3-152, direction A). `test_path` is the failing
+  // 53: the quiet ledger. `test_path` is the failing
   // test a filing names; the host refuses a second open row for the same
-  // path. `captain_opened_at` is the seen mark: Charted counts crew-filed
-  // rows the captain has not opened. `verdict` is the one line the
-  // Firstmate records when leaving a filing planned. All nullable. No
+  // path. `person_opened_at` is the seen mark: Charted counts studio-filed
+  // rows the person has not opened. `verdict` is the one line the
+  // GM records when leaving a filing planned. All nullable. No
   // published view reads them. Additive and reversible: dropping the
   // columns undoes it.
   (db) => {
     addColumn(db, "tasks", "test_path", "TEXT");
-    addColumn(db, "tasks", "captain_opened_at", "INTEGER");
+    addColumn(db, "tasks", "person_opened_at", "INTEGER");
     addColumn(db, "tasks", "verdict", "TEXT");
   },
   addCardAnswers,
@@ -783,7 +783,7 @@ export const MIGRATIONS: readonly Migration[] = [
     );
   },
   addCardSentBack,
-  addScheduleCaptainRequested,
+  addSchedulePersonRequested,
   // 61: durable release tracking (docs/release-notes.md "Version tracking").
   // The one place a profile created after tracking began is told apart from
   // one that already had saved work, so the classification is recorded here,
@@ -804,21 +804,21 @@ export const MIGRATIONS: readonly Migration[] = [
       }),
     );
   },
-  // 62: the answer-delivery check's saved state, one set per captain message
+  // 62: the answer-delivery check's saved state, one set per person message
   // (docs/task-capture.md "Answer delivery"). `delivery` is where the message
   // stands (`AskDelivery`); `delivery_facts` the actions that took effect and
-  // the refused attempts after Firstmate read it (JSON); `notice_card_id` the
+  // the refused attempts after GM read it (JSON); `notice_card_id` the
   // one notice raised for it. Every row that exists now is `legacy` and never
   // checked; the opener writes `pending` on the rows that follow. No published
   // view reads the columns. Additive and reversible: dropping the three
   // columns undoes it.
   (db) => {
-    addColumn(db, "captain_asks", "delivery", "TEXT NOT NULL DEFAULT 'legacy'");
-    addColumn(db, "captain_asks", "delivery_facts", "TEXT");
-    addColumn(db, "captain_asks", "notice_card_id", "TEXT");
+    addColumn(db, "person_asks", "delivery", "TEXT NOT NULL DEFAULT 'legacy'");
+    addColumn(db, "person_asks", "delivery_facts", "TEXT");
+    addColumn(db, "person_asks", "notice_card_id", "TEXT");
   },
-  // 63: where a task's crewmate runs (multi-machine piece 8, FI3-687;
-  // docs/helper.md "Holding a conversation"): the id of the paired computer
+  // 63: where a task's helper runs (multi-machine piece 8, an earlier task;
+  // docs/work-mode.md "Holding a conversation"): the id of the paired computer
   // that runs work holding its conversation, or null for this Mac. Every row
   // that exists runs here, so nothing is backfilled. Written only by
   // `TaskService.placement.setDevice`. No published view reads the column. Additive
@@ -845,16 +845,16 @@ export const MIGRATIONS: readonly Migration[] = [
     addColumn(db, "usage_events", "cost_cache_write", "REAL");
   },
   addCardPlace,
-  // 68: the Firstmate's reply line beside each captain message (FI3-1089's
+  // 68: the GM's reply line beside each person message (an earlier task's
   // plan; docs/composer.md "The last turn"), as JSON `{ text, problem? }`,
   // so the last turn above the input comes back after a relaunch. Null
   // until a turn that read the message ends, and on every row written
   // before it. Written only by `TaskService.capture.setAskReply`. No published view
   // reads the column. Additive and reversible: dropping the column undoes it.
-  (db) => addColumn(db, "captain_asks", "reply", "TEXT"),
+  (db) => addColumn(db, "person_asks", "reply", "TEXT"),
   addCardRisk,
   addCardReplies,
-  // 71: whom a task's event concerns (FI3-1189's rule 1; docs/task-record.md
+  // 71: whom a task's event concerns (an earlier task's rule 1; docs/task-record.md
   // "Whom an event concerns"). An event is written once, on its own task;
   // each row here names one other task it concerns, how the event's task
   // stands to it (`relation`, from the typed links when it was written),
@@ -881,14 +881,14 @@ export const MIGRATIONS: readonly Migration[] = [
   // 74: a turn a quit or crash cut (docs/inbox.md, "A turn a quit or crash
   // cut"). `cuts` counts the turns serving an inbox row that a quit or crash
   // cut short: the boot reset gives each one's attempt back and adds one
-  // here, and a crewmate's replay says it is one. Every row that exists
+  // here, and a helper's replay says it is one. Every row that exists
   // starts at 0, so a row a quit left in flight before this build keeps the
   // attempt it spent. Written only by `InboxStore`. No published view reads
   // the column. Additive and reversible: dropping the column undoes it.
   (db) => addColumn(db, "inbox", "cuts", "INTEGER NOT NULL DEFAULT 0"),
   // 75: a background job the app's own quit stopped; its own comment says what and how to undo it.
   addJobStoppedByQuit,
-  // 76: a confirmed manual start that did not begin (FI3-1478). JSON
+  // 76: a confirmed manual start that did not begin. JSON
   // `{ reason }` on the open row, so reopening the board or the record
   // keeps the reason. Null once the attempt is retried or resolved, and
   // on every row written before it. Written only by `TaskService`. No
@@ -917,7 +917,7 @@ export const MIGRATIONS: readonly Migration[] = [
       "CREATE INDEX tasks_pending_placement ON tasks(id) WHERE json_extract(placement_json, '$.reservation') = 'pending'",
     );
   },
-  // 85: a recorded wait holds the start, never the merge (INF-416 piece E).
+  // 85: a recorded wait holds the start, never the merge.
   // Every blocks edge already in place keeps holding the close, so no hold
   // changes under an existing row. A new link holds the close only where
   // someone promised it.
@@ -957,7 +957,7 @@ export const MIGRATIONS: readonly Migration[] = [
   addScheduleEventConnection,
   addRepoScope,
   addCardContinues,
-  // One durable association per task conversation (INF-1288).
+  // One durable association per task conversation.
   `CREATE TABLE task_sessions (
     task_id TEXT NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
     conversation TEXT NOT NULL,
@@ -973,7 +973,7 @@ export const MIGRATIONS: readonly Migration[] = [
     began TEXT NOT NULL,
     PRIMARY KEY (task_id, conversation)
   );`,
-  // The checked relationships a task names one of (INF-1296 piece 2,
+  // The checked relationships a task names one of (an earlier task,
   // docs/task-record.md "Relationships"): its basis, the task it branches
   // from and the attempt it retries leave the work shape for a row each.
   // The name moves exactly as the shape kept it, with the task it resolves
@@ -983,12 +983,12 @@ export const MIGRATIONS: readonly Migration[] = [
   // one writer. Reversible: write each `ref` back into its shape field and
   // drop the table.
   migrateTaskReferences,
-  // INF-1348: the minute pass and its feed refresh should seek their rows,
+  // The minute pass and its feed refresh should seek their rows,
   // not scan historical card bodies and every task event. Derived indexes
   // only; dropping them reverses this migration without changing saved data.
   addHousekeepingIndexes,
   // A task's running work leaves the task row for a row of its own
-  // (INF-1296 piece 3, docs/task-record.md "A task's execution record"):
+  // (docs/task-record.md "A task's execution record"):
   // the resume token, the computer and account, the committed placement,
   // the idle clock and recovery rung, a start that did not begin, and the
   // current turn's declarations out of the delivery facts. Each value moves
@@ -999,14 +999,14 @@ export const MIGRATIONS: readonly Migration[] = [
   // and field and drop the table.
   migrateTaskExecution,
   // A task's policy inputs leave the work shape for a row of their own
-  // (INF-1296 piece 3, docs/task-record.md "A task's policy record"): the
+  // (docs/task-record.md "A task's policy record"): the
   // delivery, merging and care asked for at filing and the live edits since,
   // each as saved. A value of another type than its field declares stays in
   // the shape. The closed snapshot stays on the delivery facts. Reversible:
   // write each value back into its shape field and drop the table.
   migrateTaskPolicies,
   // A task's delivery facts leave the delivery column for two records of
-  // their own (INF-1296 piece 4, docs/task-record.md "A task's change
+  // their own (docs/task-record.md "A task's change
   // evidence and permissions"): its change evidence - how it delivers, the
   // change, the version its readings were taken at, checks, reviews,
   // ledgers, validation, the story, risk and watches - and its permissions
@@ -1019,58 +1019,58 @@ export const MIGRATIONS: readonly Migration[] = [
   // or resumed here. Reversible: merge each row's fields back into the
   // column (the settle into its own) and drop the tables.
   migrateTaskDeliveryRecords,
-  // INF-1296 piece 5: immutable specifications and owned shape records replace mixed columns.
+  // Immutable specifications and owned shape records replace mixed columns.
   migrateTaskRecordRetirement,
   addCardAnswering,
-  // INF-1610 piece 2 (docs/task-capture.md "How a message ends"): each
-  // captain message is followed until a card the captain accepts answers
+  // An earlier task (docs/task-capture.md "How a message ends"): each
+  // person message is followed until a card the person accepts answers
   // it. `followed` marks the messages saved from now on - every existing
   // row stays null and is never asked about again; `continues` the earlier
   // message whose open work it joined; `answer_card_id` with `accepted_at`
   // the card they accepted, and `answered_at` when that became final;
-  // `crewmate_asked_at` the one time its last crewmate was asked for the
+  // `helper_asked_at` the one time its last helper was asked for the
   // answering card. No published view reads them. Dropping the six
   // columns reverses it.
   (db) => {
-    addColumn(db, "captain_asks", "followed", "INTEGER");
-    addColumn(db, "captain_asks", "continues", "TEXT");
-    addColumn(db, "captain_asks", "answer_card_id", "TEXT");
-    addColumn(db, "captain_asks", "accepted_at", "INTEGER");
-    addColumn(db, "captain_asks", "answered_at", "INTEGER");
-    addColumn(db, "captain_asks", "crewmate_asked_at", "INTEGER");
+    addColumn(db, "person_asks", "followed", "INTEGER");
+    addColumn(db, "person_asks", "continues", "TEXT");
+    addColumn(db, "person_asks", "answer_card_id", "TEXT");
+    addColumn(db, "person_asks", "accepted_at", "INTEGER");
+    addColumn(db, "person_asks", "answered_at", "INTEGER");
+    addColumn(db, "person_asks", "helper_asked_at", "INTEGER");
   },
-  // INF-1670: who answers a reply under a card whose author cannot
-  // (`Card.answeredBy`), as text: "firstmate" on the host's stuck alert.
+  // Who answers a reply under a card whose author cannot
+  // (`Card.answeredBy`), as text: "gm" on the host's stuck alert.
   // Null keeps existing cards as they were; CardStore is the only writer and
   // no published view reads it. Dropping the column reverses it.
   addCardAnswerer,
-  // INF-1482: the existing installer record distinguishes guidance from panels.
+  // The existing installer record distinguishes guidance from panels.
   // Existing rows remain panels; no published view reads it. Drop kind to reverse.
   addPluginKind,
   // Preserve existing continuing work while retiring its feature-specific kind.
   migrateOngoingWork,
-  // INF-1868 piece 1: the host's typed change record, one change per open
+  // The host's typed change record, one change per open
   // task that carries one, read out of its delivery facts; the facts stay
   // where they were and every reader reads them there. Dropping the two
   // tables reverses it.
   migrateChanges,
-  // INF-1876: the host holds nothing on a builder for its review, so the
+  // The host holds nothing on a builder for its review, so the
   // `blocks` edge every host review carried onto its builder goes; the
   // parent edge stays the one join. Nothing reverses it: the edge was the
   // retired hold's own record.
   retireReviewEdges,
   // Incremental completed-operation observations; TaskService is the writer.
   REPETITION_TABLES,
-  // INF-2062: when a started task went back to the backlog, on its running
+  // When a started task went back to the backlog, on its running
   // work's row. Null on every existing row, which is not in the backlog.
   // Written only by `TaskService`. No published view reads the column.
   // Additive and reversible: dropping the column undoes it.
   (db) => addColumn(db, "task_execution", "backlog_since", "INTEGER"),
-  // INF-2205 piece B: the panels the host stopped (docs/personal-panels.md,
+  // The panels the host stopped (docs/personal-panels.md,
   // "A stopped panel"), one row per stopped runtime, keyed by where the
   // panel came from, its id, live or draft, and the code version stopped,
   // with the incident that stopped it. `PanelStops` is the only writer; a
-  // row stays until the captain's Retry or the panel's removal. No
+  // row stays until the person's Retry or the panel's removal. No
   // published view reads it. Additive and reversible: dropping the table
   // undoes it.
   `
@@ -1087,20 +1087,20 @@ export const MIGRATIONS: readonly Migration[] = [
     PRIMARY KEY (source, panel_id, runtime, version)
   );
   `,
-  addCrewResponses,
+  addStudioResponses,
   addCardContributions,
-  // INF-2730: an interim line answers no captain message. Clears the
+  // An interim line answers no person message. Clears the
   // message an author's interim line named, read from the line's own
   // `message_ref` observation; every other line keeps what it answers.
   // Nothing reverses it: the cleared value was never a real answer.
   clearInterimAnswers,
-  // INF-2796: the after-merge steps a merge card draws from its saved story.
+  // The after-merge steps a merge card draws from its saved story.
   // Null on every existing card, which declared none. CardStore is the only
   // writer and no published view reads it. Dropping the column reverses it.
   addCardAfterMerge,
   addRepoQueueFacts,
   addRepoQueuePending,
-  // INF-2744: one merge effect. Every OPEN card's settle merge becomes a
+  // One merge effect. Every OPEN card's settle merge becomes a
   // merge of the task's current change that closes it, and its
   // `request_merge` a merge of that review that continues it
   // (`migrateLegacyActions`). Closed cards are history and untouched; a
@@ -1110,7 +1110,7 @@ export const MIGRATIONS: readonly Migration[] = [
   migrateOneMergeEffect,
   addRepoQueuePause,
   addCardEnded,
-  // INF-3131: the per-task cost limit (docs/usage.md, "The cost limit"). A
+  // The per-task cost limit (docs/usage.md, "The cost limit"). A
   // limit set on one task or one project, and the holds a limit placed on
   // a task that passed it. Empty on every existing install, whose tasks
   // follow the app's own limit (settings). `CostLimitStore` is the only
@@ -1130,7 +1130,7 @@ export const MIGRATIONS: readonly Migration[] = [
     at INTEGER NOT NULL
   );
   `,
-  // INF-3108 piece 1: the Not now, Keep and Dismiss buttons the 0.6.4
+  // The Not now, Keep and Dismiss buttons the 0.6.4
   // upgrade dropped come back on every open card still exactly as that
   // upgrade left it (`restoreCloseControls`). A card revised or closed
   // since is untouched. Reversible: each restored card's actions before it
@@ -1138,8 +1138,8 @@ export const MIGRATIONS: readonly Migration[] = [
   restoreCloseControls,
   addTaskPin,
   addCardMessageNotes,
-  // Original captain captions stay separate from attachment decoration; old rows remain unknown.
-  addOriginalCaptainText,
+  // Original person captions stay separate from attachment decoration; old rows remain unknown.
+  addOriginalPersonText,
   // Unacknowledged queue eligibility removals remain effects on the approval record, including after close.
   // The expression seek and partial index read only those tasks, never all closed history.
   `CREATE INDEX task_permissions_queue_removals ON task_permissions (
@@ -1153,7 +1153,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task lane stuck at its provider after the same refusal three times in a row.
   addProviderRefusals,
   addCardFiles,
-  // INF-3846 piece 3: a put-off choice ("Not until…") the host keeps on the
+  // A put-off choice ("Not until…") the host keeps on the
   // closed card's row until an Automation rule raises the same card again
   // (`PutOffs`, docs/card-authoring.md "Not until"), and the rule names the
   // card it raises in `schedules.card_id` (docs/automation.md, "A rule that
@@ -1168,21 +1168,21 @@ export const MIGRATIONS: readonly Migration[] = [
     );
     addColumn(db, "schedules", "card_id", "TEXT");
   },
-  // INF-3898 piece 2 (docs/axi-commands.md, "HeyGM from your terminal"):
-  // the captain's own command marks what it says and chooses, as it marks
+  // An earlier task (docs/axi-commands.md, "HeyGM from your terminal"):
+  // the person's own command marks what it says and chooses, as it marks
   // task events. A message, a thread line and a card's choice record
   // `command` when `heygm-axi` sent them; every older row and every
   // window click stays null, unmarked. Their stores are the only writers.
   // Dropping the three columns reverses it.
   (db) => {
-    addColumn(db, "captain_asks", "through", "TEXT");
+    addColumn(db, "person_asks", "through", "TEXT");
     addColumn(db, "card_messages", "through", "TEXT");
     addColumn(db, "cards", "resolved_through", "TEXT");
   },
   addScheduleRunFound,
   addScheduleEventWaitsFor,
   REPO_BATCH,
-  // INF-4104 piece 1 (docs/quota.md, "Credits past the allowance"): what a
+  // An earlier task (docs/quota.md, "Credits past the allowance"): what a
   // pushed Claude reading said about extra usage beside its plan window -
   // `overage_status` (`allowed`, `allowed_warning`, `rejected`), the
   // client's `overage_reason` code when it cannot answer, and
@@ -1211,34 +1211,34 @@ export const MIGRATIONS: readonly Migration[] = [
   addScheduleTask,
   CARD_DRAFTS_TABLE,
   addCardLiveReads,
-  // What the captain agreed each panel of an added runbook may do, by its
+  // What the person agreed each panel of an added runbook may do, by its
   // folder (docs/runbooks.md, "Panels"), from the runbook's own add card.
   // Null on every existing row: an added runbook's panels show nothing until
   // the runbook is added again and its card asks. `PluginRecords` is the only
   // writer; no published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "plugins", "panels_json", "TEXT"),
-  // INF-5578 finding 4 (docs/report-sort.md, "Holding a started task until
+  // An earlier task (docs/report-sort.md, "Holding a started task until
   // a time"): the app update a started task's hold also ends on - the
   // computer, the version it ran when held, and the version named - as JSON
   // (`TaskGate.update`). Null on every existing row, whose hold ends as
   // before. `TaskService` is the only writer; no published view reads it.
   // Dropping the column reverses it.
   (db) => addColumn(db, "tasks", "gate_update_json", "TEXT"),
-  // INF-6115 piece 2: one thread per message (`ASK_THREAD_CARRIES`).
+  // One thread per message (`ASK_THREAD_CARRIES`).
   ASK_THREAD_CARRIES,
-  // INF-6115 piece 3 (docs/task-capture.md, "Where a reply was typed"): the
-  // card a captain's message was typed under and its line's number in that
+  // An earlier task (docs/task-capture.md, "Where a reply was typed"): the
+  // card a person's message was typed under and its line's number in that
   // card's thread. Null on every existing row and on a message typed in the
   // main input. `TaskService` is the only writer; no published view reads
   // it. Dropping the two columns reverses it.
   (db) => {
-    addColumn(db, "captain_asks", "typed_card_id", "TEXT");
-    addColumn(db, "captain_asks", "typed_line", "INTEGER");
+    addColumn(db, "person_asks", "typed_card_id", "TEXT");
+    addColumn(db, "person_asks", "typed_line", "INTEGER");
   },
   // Task tags (docs/task-tags.md): each project's own tags, and the tags
   // each task carries, one row per task and tag with who set it and the
   // tag's description revision it was judged at. A row whose state is off
-  // keeps a tag a person or the first mate removed, so the decision model
+  // keeps a tag a person or the GM removed, so the decision model
   // never puts it back. The tag index holds each row's state, so a tag's
   // count of the tasks carrying it reads the index alone. Empty on every
   // existing install. `ProjectStore` is the only writer of `project_tags`
@@ -1268,19 +1268,19 @@ export const MIGRATIONS: readonly Migration[] = [
   `,
   addRepoContributorDisclosure,
   // Taking back a message (docs/task-capture.md, "Taking back a message"):
-  // when the captain took a message back, and the message a replacement
+  // when the person took a message back, and the message a replacement
   // took back, found by its partial index. Null on every existing row.
   // `TaskService` is the only writer; no published view reads them.
   // Dropping the index and the two columns reverses it.
   (db) => {
-    addColumn(db, "captain_asks", "taken_back_at", "INTEGER");
-    addColumn(db, "captain_asks", "correction_of", "TEXT");
+    addColumn(db, "person_asks", "taken_back_at", "INTEGER");
+    addColumn(db, "person_asks", "correction_of", "TEXT");
     // i18n-exempt: SQL, never shown to a person
     db.exec(
-      "CREATE INDEX IF NOT EXISTS captain_asks_correction_of ON captain_asks (correction_of) WHERE correction_of IS NOT NULL",
+      "CREATE INDEX IF NOT EXISTS person_asks_correction_of ON person_asks (correction_of) WHERE correction_of IS NOT NULL",
     );
   },
-  // Pictures you sent: a card line's kept copies, and older first mate
+  // Pictures you sent: a card line's kept copies, and older GM
   // replies linked from their message (`addCardMessagePictures`). `CardStore`
   // is the only writer; no published view reads it. Dropping the column
   // reverses it.
@@ -1324,7 +1324,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // Release waits move to tags once (docs/saved-data-compatibility.md,
   // "Release waits moved to tags"); its own comment says what and how to undo it.
   moveReleaseWaitsToTags,
-  // Files you sent: a card line's text files, and older first mate replies
+  // Files you sent: a card line's text files, and older GM replies
   // linked from their message, and a receipt for each older message that
   // sent files (`addCardMessageFiles`). `CardStore` and `AskStore` are the
   // writers; no published view reads either. Dropping the column and the
@@ -1366,10 +1366,10 @@ export const MIGRATIONS: readonly Migration[] = [
   // serving until it is added again. `PluginRecords` is the only writer; no
   // published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "plugins", "registry", "TEXT"),
-  // A message the captain spoke on a call (docs/live-voice.md): 1 on a spoken
+  // A message the person spoke on a call (docs/live-voice.md): 1 on a spoken
   // message, null on every existing row, which reads typed. `AskStore` is the
   // only writer; no published view reads it. Dropping the column reverses it.
-  (db) => addColumn(db, "captain_asks", "spoken", "INTEGER"),
+  (db) => addColumn(db, "person_asks", "spoken", "INTEGER"),
   // Cards shared as links and the share fingerprint; its own comment says what and how to undo it.
   addCardLinks,
   // What came in from shared cards' links; its own comment says what and how to undo it.
@@ -1393,7 +1393,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // "Turns"): null on every existing row, which reads as no turn, as a
   // message saved before turns were kept. `AskStore` is the only writer; no
   // published view reads it. Dropping the column reverses it.
-  (db) => addColumn(db, "captain_asks", "call_turn", "TEXT"),
+  (db) => addColumn(db, "person_asks", "call_turn", "TEXT"),
   addCardMessageSaid,
   ...MIGRATION_STEPS,
 ];

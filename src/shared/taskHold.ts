@@ -6,15 +6,15 @@ import type { Slot } from "./modelSlots";
  * What a gate holding queued work waits on, read from typed facts alone -
  * the gate and the work's own ask - never from words (`holdOf` in
  * src/core/tasks/taskDetail.ts; docs/task-record.md, "A held task says why"):
- * - `premium`: the captain asked for an on demand model, and the work waits
+ * - `premium`: the person asked for an on demand model, and the work waits
  *   for one with allowance rather than starting lower (P7 + R1);
  * - `retry`: a stronger-model retry of `from` waits the same way for its
  *   own level (S4);
  *   either one carries its gate's `cause` when no allowance reset can end
  *   the wait (`LevelWaitCause`);
- * - `level`: Firstmate set it to start once a model at a level has allowance;
- * - `plan`: Firstmate set it to start once a provider's allowance is back;
- * - `time`: Firstmate set it to start at a moment (epoch ms).
+ * - `level`: GM set it to start once a model at a level has allowance;
+ * - `plan`: GM set it to start once a provider's allowance is back;
+ * - `time`: GM set it to start at a moment (epoch ms).
  */
 export type TaskHold =
   | { kind: "premium"; cause?: LevelWaitCause }
@@ -32,13 +32,13 @@ export type TaskHold =
  */
 export type LevelWaitCause = "empty" | "pictures";
 
-/** A hold in the captain's words: what the work waits for, then what ends the wait. */
+/** A hold in the person's words: what the work waits for, then what ends the wait. */
 export type TaskHoldWords = { title: string; text: string };
 
-/** The ask's own way out: Firstmate may start it lower with the captain's word. */
+/** The ask's own way out: GM may start it lower with the person's word. */
 const SOONER = "Ask your GM to start it sooner on another model.";
 
-/** Where the captain places a model at a level. */
+/** Where the person places a model at a level. */
 const MODELS_PLACE = "Settings → AI and spending → Models";
 
 /**

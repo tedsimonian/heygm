@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export const FOLLOW_EVERY_MS = 5_000;
 /**
  * While the answer promises nothing (`afterAdd` "unknown": no answer yet, or
- * a join not offered with no first mate started outside named), the shell's
+ * a join not offered with no GM started outside named), the shell's
  * next reading usually settles it, as a command this window started settles
  * once it has welcomed the window: asked this often, the join chips follow
  * within a second instead of standing unavailable until the five-second ask.

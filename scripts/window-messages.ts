@@ -7,7 +7,7 @@ import ts from "typescript";
  * pull request", rule 7). A journey calls the window's interface directly -
  * `window.heygm.retention.scope()` - so a changed answer breaks it with
  * no hook, sentence or symbol of its own changing. knowledge-gate compares
- * that answer whole, so a new field in it breaks the journey (INF-1136).
+ * that answer whole, so a new field in it breaks the journey.
  *
  * A message is a channel of the contract (`invokeContract` or
  * `pushContract` in `src/shared/ipc.ts`, with the groups of channels it
@@ -238,7 +238,7 @@ function windowMethods(file: string, text: string): Map<string, Part> {
 
 function channelsOf(part: Part): string[] {
   return [
-    ...new Set([...part.code.matchAll(/["'`](inf:[^"'`\s]+)["'`]/g)].map((match) => match[1] ?? "")),
+    ...new Set([...part.code.matchAll(/["'`](gm:[^"'`\s]+)["'`]/g)].map((match) => match[1] ?? "")),
   ];
 }
 
@@ -324,5 +324,5 @@ export function callsMethod(text: string, method: string): boolean {
     .split(".")
     .map((part) => part.replace(/[$]/g, "\\$"))
     .join("\\??\\.");
-  return new RegExp(`\\bwindow\\??\\.(?:heygm|firstmate)\\??\\.${path}(?![\\w$])`).test(text);
+  return new RegExp(`\\bwindow\\??\\.(?:heygm|gm)\\??\\.${path}(?![\\w$])`).test(text);
 }

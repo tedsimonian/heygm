@@ -9,14 +9,14 @@ import {
 } from "@shared/cardFiles";
 import type { Card } from "@shared/cards";
 import type { FileSnapshot } from "@shared/files";
-import { type AppPaths, crewmateCardPicturesDir } from "../paths";
+import { type AppPaths, helperCardPicturesDir } from "../paths";
 import type { FileRouter } from "./fileRouter";
 
 /**
  * The home's side of handing over a card's file (docs/card-authoring.md,
- * "Files for the captain"): a window whose Save the captain clicked, or a
- * phone whose Open the captain pressed (docs/ios.md, "Files on a card"), asks
- * for the file a piece at a time (`inf:cards:file`), and this reads it from
+ * "Files for the person"): a window whose Save the person clicked, or a
+ * phone whose Open the person pressed (docs/ios.md, "Files on a card"), asks
+ * for the file a piece at a time (`gm:cards:file`), and this reads it from
  * wherever its kept copy is - the home's own card copies, or a computer that
  * runs work, where it is set aside and read by the file orders
  * (docs/files.md). Nothing is read before that click or press, and nothing is
@@ -56,7 +56,7 @@ export function homeCardFileReads(
 ): CardFileReads {
   return new CardFileReads({
     card,
-    localDir: (taskId) => crewmateCardPicturesDir(paths, taskId),
+    localDir: (taskId) => helperCardPicturesDir(paths, taskId),
     router,
   });
 }
@@ -127,7 +127,7 @@ export class CardFileReads {
       const fresh: Reading = {
         machine,
         snapshot: this.options.router.setAsideThere(machine, file.path).catch((caught) => {
-          // That computer's refusal names its own folder; the captain is told what it means.
+          // That computer's refusal names its own folder; the person is told what it means.
           if (
             caught instanceof Error &&
             caught.message.includes(`There is nothing at ${file.path}.`)

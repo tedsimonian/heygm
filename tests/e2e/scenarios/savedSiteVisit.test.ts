@@ -10,7 +10,7 @@ import type { ScenarioAnswer } from "../mockProvider";
 import { SAVED_SITE_VISIT, savedSiteVisit } from "./savedSiteVisit";
 
 /**
- * INF-1689: the failed sign-in journey reported `running: open` instead of
+ * The failed sign-in journey reported `running: open` instead of
  * reading the kept page. Replay that reply through the scenario's request
  * interface, including BUSY and a shell exit, without a clock or Electron.
  * The existing journey owns the real club page and permission lifecycle.
@@ -28,7 +28,7 @@ for (const completion of ["direct", "kept", "shell", "kept shell"] as const) {
       const body = JSON.stringify({ messages });
       last = answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body,
         hasToolResults: messages.length > 1,
@@ -96,7 +96,7 @@ for (const completion of ["direct", "kept", "shell", "kept shell"] as const) {
             body: renderWake({
               facts: {
                 kind: "job-exit",
-                to: "crewmate",
+                to: "helper",
                 jobId,
                 command: commands.at(-1) ?? "",
                 exitCode: 0,

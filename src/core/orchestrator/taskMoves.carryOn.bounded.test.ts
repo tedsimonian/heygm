@@ -1,7 +1,6 @@
 import { offeringKey, type Slot } from "@shared/modelSlots";
-import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { STUDIO_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import {
   grok,
   HARD_MODELS,
@@ -11,14 +10,15 @@ import {
   slotsOf,
   sonnet,
 } from "../../../tests/helpers/levelPool";
+import { fakeHelper, fakeStudioTimersEachTest, setup } from "../../../tests/helpers/studioHarness";
 import { seedTask } from "../tasks/seedTask";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Bounded checks of the two rules INF-17071's approved plan (#657) names for
+// Bounded checks of the two rules an approved plan (#657) names for
 // its carry-on move, run on the real router and TaskMoves over every
 // allowance band of the pool #657 met: spent, at the near-floor, with room.
-const BANDS = [0, CREW_NEAR_FLOOR_PERCENT / 2, 60] as const;
+const BANDS = [0, STUDIO_NEAR_FLOOR_PERCENT / 2, 60] as const;
 const MOVES = [
   { name: "off its provider", args: [] },
   { name: "to its level", args: [undefined, "high"] },
@@ -32,7 +32,7 @@ function bandsOf(count: number): number[][] {
 
 function world() {
   const left = new Map<string, number>();
-  const h = setup(fakeCrewmate(), { realRouter: (db) => levelPoolRouter(db, left) });
+  const h = setup(fakeHelper(), { realRouter: (db) => levelPoolRouter(db, left) });
   return { h, left };
 }
 
@@ -51,7 +51,7 @@ function startedOn(
   seedTask(h.tasks, {
     id,
     title: "Build the meter",
-    branch: `fm/task-${id}`,
+    branch: `heygm/task-${id}`,
     worktreeDir: `/work/${id}`,
     sessionFile: `/sessions/${id}.jsonl`,
     model,
@@ -120,8 +120,8 @@ describe("a moved review never lands on its builder's provider while another pro
         const at = `${move.name}: grok ${hard[0]}, sol ${hard[1]}, sonnet ${hard[2]}`;
         const leaves = move.name === "off its provider";
         const elsewhere =
-          (hard[1] as number) > CREW_NEAR_FLOOR_PERCENT ||
-          (!leaves && (hard[2] as number) > CREW_NEAR_FLOOR_PERCENT);
+          (hard[1] as number) > STUDIO_NEAR_FLOOR_PERCENT ||
+          (!leaves && (hard[2] as number) > STUDIO_NEAR_FLOOR_PERCENT);
         if (elsewhere && plan.choice) {
           expect(plan.choice.provider, at).not.toBe(grok.provider);
           if (!plan.refused) {
@@ -141,8 +141,8 @@ describe("a moved review never lands on its builder's provider while another pro
       const at = `menu: grok ${hard[0]}, sol ${hard[1]}, sonnet ${hard[2]}`;
       const auto = menu.ok ? menu.levels.find((row) => row.level === "high")?.auto : undefined;
       const elsewhere =
-        (hard[1] as number) > CREW_NEAR_FLOOR_PERCENT ||
-        (hard[2] as number) > CREW_NEAR_FLOOR_PERCENT;
+        (hard[1] as number) > STUDIO_NEAR_FLOOR_PERCENT ||
+        (hard[2] as number) > STUDIO_NEAR_FLOOR_PERCENT;
       if (elsewhere && auto) expect(auto.key.split("/")[0], at).not.toBe(grok.provider);
       cases++;
     }
@@ -151,7 +151,7 @@ describe("a moved review never lands on its builder's provider while another pro
   });
 });
 
-// Review INF-17099 (named-move-label): a review switched to a named model is
+// Review an earlier task (named-move-label): a review switched to a named model is
 // placed by rule R0 alone, so Why this model keeps "You asked for this model".
 describe("a review moved to a named model", () => {
   it("is routed by rule R0, not reviewer placement", async () => {

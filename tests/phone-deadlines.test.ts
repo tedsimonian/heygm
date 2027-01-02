@@ -15,7 +15,7 @@ import { PHONE_PART_TIMES, partTimes } from "../scripts/phone-test-plan";
 import { hostEnv } from "../src/core/hostEnv";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-5387's plan, piece 1 (the captain: "how can we make them last <30m at max"): a phone check whose screenshot froze
+// A plan, piece 1 (the person: "how can we make them last <30m at max"): a phone check whose screenshot froze
 // a simulator waited 3 hours 50 minutes on a test program that could never start again (run 44682920550). The fault
 // cannot be made on request, so a stand-in command that never returns, with a child of its own, plays it here.
 const STAND_IN = `require("node:child_process").spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
@@ -79,7 +79,7 @@ describe("a frozen simulator's command ends at its deadline", () => {
     expect(alive(grandchild!)).toBe(false);
   }, 25_000);
 
-  // INF-12060: the iPhone panels-files part in run 48717586309 failed when its simulator's screen froze, and its
+  // The iPhone panels-files part in run 48717586309 failed when its simulator's screen froze, and its
   // xcodebuild then waited eight minutes on a test program it could not start again, until the part's deadline. The
   // stand-in plays that xcodebuild once every test it selected has ended. 25 s, as the case above.
   it("ends a part's command that never returns a minute after its tests ended, long before the part's deadline", async () => {

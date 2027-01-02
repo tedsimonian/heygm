@@ -28,7 +28,7 @@ const MODEL = "claude-haiku-4-5";
 const READY: ClaudeClientCheck = { state: "ready", executable: "/usr/local/bin/claude" };
 
 const spec = questionSessionSpec({
-  homeDir: "/tmp/fm-home",
+  homeDir: "/tmp/gm-home",
   binding: { backend: "claude", accountId: "acct_claude" },
   model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
   instruction: "Answer with exactly one of: left, right.",
@@ -105,20 +105,20 @@ describe("the Claude classifier session", () => {
     expect(attachments).toHaveLength(1);
     const options = harness().options;
     expect(options).toMatchObject({
-      cwd: "/tmp/fm-home",
+      cwd: "/tmp/gm-home",
       systemPrompt: "Answer with exactly one of: left, right.",
       tools: [],
       strictMcpConfig: true,
       settingSources: [],
       maxTurns: 1,
       effort: "low",
-      // INF-1451: low effort, but no claim that every model can disable thinking.
+      // Low effort, but no claim that every model can disable thinking.
       // The typed stop of a request rides its streamed `message_delta`.
       includePartialMessages: true,
       persistSession: false,
       model: MODEL,
     });
-    // INF-1451: hidden thinking must not consume an answer-only cap, even
+    // Hidden thinking must not consume an answer-only cap, even
     // when the shell that started the session had that cap set.
     expect(options.env?.CLAUDE_CODE_MAX_OUTPUT_TOKENS).toBeUndefined();
     expect(options.env).toHaveProperty("CLAUDE_CODE_MAX_OUTPUT_TOKENS", undefined);
@@ -126,7 +126,7 @@ describe("the Claude classifier session", () => {
     // Not the person's servers, notes or ambient credentials: the machine's default login only.
     expect(options.mcpServers).toBeUndefined();
     expect(options.env?.CLAUDE_CODE_DISABLE_AUTO_MEMORY).toBe("1");
-    // INF-10096: a one-shot question makes no session-title request either.
+    // A one-shot question makes no session-title request either.
     expect(options.env?.CLAUDE_CODE_DISABLE_TERMINAL_TITLE).toBe("1");
     expect(options.env?.MAX_MCP_OUTPUT_TOKENS).toBeUndefined();
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
@@ -145,7 +145,7 @@ describe("the Claude classifier session", () => {
       });
       const session = await factoryWith(factory).open(
         questionSessionSpec({
-          homeDir: "/tmp/fm-home",
+          homeDir: "/tmp/gm-home",
           binding: { backend: "claude", accountId: "acct_claude" },
           model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
           instruction: "Answer with exactly one of: left, right.",
@@ -172,7 +172,7 @@ describe("the Claude classifier session", () => {
     expect(events).toEqual([
       {
         type: "turn_end",
-        taskId: "firstmate",
+        taskId: "gm",
         usage: expect.objectContaining({ input: 300, output: 2 }),
       },
       { type: "turn_closed", text: "right" },
@@ -194,7 +194,7 @@ describe("the Claude classifier session", () => {
     expect(events.filter((event) => event.type === "turn_failed")).toEqual([
       {
         type: "turn_failed",
-        taskId: "firstmate",
+        taskId: "gm",
         error: "Your organization does not allow this.",
         cutOff: { class: "refused" },
       },
@@ -228,7 +228,7 @@ describe("the Claude classifier session", () => {
     session.dispose();
   });
 
-  it("labels its model by the catalog's name, and has none for a model the catalog does not name (INF-2625's guardrail)", async () => {
+  it("labels its model by the catalog's name, and has none for a model the catalog does not name (HGM-2625's guardrail)", async () => {
     const { factory } = scriptedQuery({ onInput: () => {} });
     // The pair is the shipped catalog's (claudeModelCatalog.test.ts owns its names).
     const haiku = CLAUDE_MODELS.find((model) => model.id.includes("haiku"));
@@ -245,7 +245,7 @@ describe("the Claude classifier session", () => {
     unnamed.dispose();
   });
 
-  it("speaks the spec's tools by their bare names (INF-2625's guardrail)", async () => {
+  it("speaks the spec's tools by their bare names (HGM-2625's guardrail)", async () => {
     const { factory } = scriptedQuery({
       onInput: (_message, emit) => {
         emit({
@@ -376,7 +376,7 @@ describe("the Claude classifier session", () => {
     );
     expect(harness().options.thinking).toEqual({ type: "disabled" });
     expect(events.filter((event) => event.type !== "assistant_delta")).toEqual([
-      { type: "turn_end", taskId: "firstmate", usage: { input: 300, output: 64 } },
+      { type: "turn_end", taskId: "gm", usage: { input: 300, output: 64 } },
       { type: "turn_closed", text: "chore - a dependency bump, so" },
     ]);
     expect(harness().closed()).toBe(true);

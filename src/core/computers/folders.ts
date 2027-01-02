@@ -47,16 +47,16 @@ export function deviceFolders(
 ): ComputerFoldersSide {
   return {
     look: async (path) =>
-      fileOrders["inf:files:folder"].response.parse(await ask("inf:files:folder", [{ path }])),
+      fileOrders["gm:files:folder"].response.parse(await ask("gm:files:folder", [{ path }])),
     bundle: async (path) =>
-      fileOrders["inf:files:bundle"].response.parse(await ask("inf:files:bundle", [{ path }])),
+      fileOrders["gm:files:bundle"].response.parse(await ask("gm:files:bundle", [{ path }])),
     read: async (id, offset) =>
-      fileOrders["inf:files:read"].response.parse(await ask("inf:files:read", [{ id, offset }])),
+      fileOrders["gm:files:read"].response.parse(await ask("gm:files:read", [{ id, offset }])),
     release: async (id) => {
-      await ask("inf:files:release", [{ id }]);
+      await ask("gm:files:release", [{ id }]);
     },
     find: async (name) =>
-      fileOrders["inf:files:find"].response.parse(await ask("inf:files:find", [{ name }])).folders,
+      fileOrders["gm:files:find"].response.parse(await ask("gm:files:find", [{ name }])).folders,
   };
 }
 

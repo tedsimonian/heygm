@@ -104,7 +104,7 @@ import * as m from "../messages.generated";
  * lanes and every tile's status with the panel's words.
  *
  * A click or Enter on a tile opens its task as a Tasks row does
- * (`point.openTask`), and resting on it opens the crew summary beside the
+ * (`point.openTask`), and resting on it opens the studio summary beside the
  * tile (`point.peekTask`). The selected tile is the turn's hint while the
  * card is shown (`point.aim`). The tiles are one Tab stop and the arrows
  * move through them, turning a lane's page to reach the tile they name
@@ -315,7 +315,7 @@ function signatureOf(task: PanelTaskRow): string {
     task.blockedBy,
     task.children,
     task.waitingCardId,
-    task.captainWait ?? false,
+    task.personWait ?? false,
     task.startedAt,
     task.updatedAt,
   ]);
@@ -720,7 +720,7 @@ export default function TaskBoardCard({
   }, [asked]);
 
   // Resting on a tile, with the pointer or the keyboard: the app opens the
-  // crew summary beside it, level with the tile. The board lets it go when
+  // studio summary beside it, level with the tile. The board lets it go when
   // the pointer leaves, on a press, on Esc, and when the tile moves or
   // leaves - a scroll of the body or a list among them. A scroll that left
   // the tile where the summary was placed keeps it: the event can come a
@@ -1111,26 +1111,26 @@ export default function TaskBoardCard({
     const wait = showsKanbanWait(task, row);
     return (
       <>
-        <span className="fm-board-tile-head">
+        <span className="gm-board-tile-head">
           <TaskStatusMark reading={reading} nativeTitle={false} />
           <TaskPriorityMark task={task} />
-          <span className="fm-board-tile-key">{task.key}</span>
+          <span className="gm-board-tile-key">{task.key}</span>
           {word && (
-            <span className="fm-board-tile-word" data-board-word={word.split(" ")[0]}>
+            <span className="gm-board-tile-word" data-board-word={word.split(" ")[0]}>
               {`· ${word}`}
             </span>
           )}
           {showProject && project && (
-            <span className="fm-board-tile-project" data-board-project="">
+            <span className="gm-board-tile-project" data-board-project="">
               {project}
             </span>
           )}
         </span>
-        <span className="fm-board-tile-title" data-board-title="">
+        <span className="gm-board-tile-title" data-board-title="">
           {task.title}
         </span>
         <span
-          className="fm-board-tile-status"
+          className="gm-board-tile-status"
           data-board-status=""
           data-board-structured-wait={wait ? "" : undefined}
           data-board-queue-wait={task.queueWait?.line === reading.reason ? "" : undefined}
@@ -1140,7 +1140,7 @@ export default function TaskBoardCard({
             <KanbanWait task={task} word={reading.word} />
           ) : (
             <>
-              <span className="fm-board-tile-word-status">{reading.word}</span>
+              <span className="gm-board-tile-word-status">{reading.word}</span>
               {task.program &&
                 ` · ${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
               {reading.reason && ` · ${reading.reason}`}
@@ -1151,26 +1151,26 @@ export default function TaskBoardCard({
           task.queueWait &&
           (reading.mark === "queued" || reading.mark === "backlog") &&
           reading.reason !== task.queueWait.line && (
-            <span className="fm-board-tile-status" data-board-queue-wait="">
+            <span className="gm-board-tile-status" data-board-queue-wait="">
               {task.queueWait.line}
             </span>
           )}
-        {!row && task.crewFiling?.verdict && (
-          // The first mate's verdict on a crew filing left for Start: a kanban
+        {!row && task.studioFiling?.verdict && (
+          // The GM's verdict on a studio filing left for Start: a kanban
           // tile only, so list rows stay one line. Cut to one line here, it reads
           // whole in the tile's summary and its record, and rides the tile's
           // description for assistive technology.
           <span
             id={`verdict-${task.id}`}
-            className="fm-board-tile-verdict"
+            className="gm-board-tile-verdict"
             data-board-filing-verdict=""
           >
-            {m.nowPanelBoardTileVerdict({ verdict: task.crewFiling.verdict })}
+            {m.nowPanelBoardTileVerdict({ verdict: task.studioFiling.verdict })}
           </span>
         )}
         {!wait && reading.since !== undefined && (
-          // When the one wait was recorded, never when work stopped (INF-38).
-          <span className="fm-board-tile-since" data-board-wait-since="">
+          // When the one wait was recorded, never when work stopped.
+          <span className="gm-board-tile-since" data-board-wait-since="">
             {m.nowPanelBoardWaitRecorded({ when: waitRecordedTime(reading.since, Date.now()) })}
           </span>
         )}
@@ -1190,7 +1190,7 @@ export default function TaskBoardCard({
     return (
       <div
         key={task.id}
-        className="fm-board-card"
+        className="gm-board-card"
         data-board-card={task.id}
         data-board-pending={asking ? "" : undefined}
         data-board-lifted={dragging?.taskId === task.id ? "" : undefined}
@@ -1202,13 +1202,13 @@ export default function TaskBoardCard({
       >
         <button
           type="button"
-          className="fm-board-tile"
+          className="gm-board-tile"
           data-board-tile={task.id}
           data-board-key={task.key}
           data-board-lane={tileLane}
           data-board-row={row ? "" : undefined}
           data-board-selected={selected === task.id ? "" : undefined}
-          // A rest anywhere in the window lights the tile as its own rest does (INF-237).
+          // A rest anywhere in the window lights the tile as its own rest does.
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
@@ -1216,7 +1216,7 @@ export default function TaskBoardCard({
           aria-describedby={
             [
               showsKanbanWait(task, row) ? `wait-${task.id}` : "",
-              !row && task.crewFiling?.verdict ? `verdict-${task.id}` : "",
+              !row && task.studioFiling?.verdict ? `verdict-${task.id}` : "",
             ]
               .filter(Boolean)
               .join(" ") || undefined
@@ -1271,7 +1271,7 @@ export default function TaskBoardCard({
           {face(task, word, row)}
         </button>
         {items.length > 0 && (
-          <span className="fm-board-more" data-board-more={task.id}>
+          <span className="gm-board-more" data-board-more={task.id}>
             <RowMenu
               label={m.nowPanelBoardTileActions({ key: task.key })}
               {...keys["board-move"]}
@@ -1283,9 +1283,9 @@ export default function TaskBoardCard({
           </span>
         )}
         {asking && (
-          <div className="fm-board-confirm" data-board-confirm={asking.op}>
-            <p className="fm-board-confirm-text">{asking.sentence}</p>
-            <div className="fm-board-confirm-acts">
+          <div className="gm-board-confirm" data-board-confirm={asking.op}>
+            <p className="gm-board-confirm-text">{asking.sentence}</p>
+            <div className="gm-board-confirm-acts">
               <span data-board-confirm-act="cancel">
                 <Button
                   variant="secondary"
@@ -1320,13 +1320,13 @@ export default function TaskBoardCard({
 
   const failed = failedInBacklog(tiles);
   const laneHead = (name: BoardLane, extra?: ReactNode) => (
-    <div className="fm-board-lane-head" data-board-lane-head={name}>
-      <span className="fm-board-lane-label">{BOARD_LANE_LABELS[name]}</span>
-      <span className="fm-board-n" data-board-count={name}>
+    <div className="gm-board-lane-head" data-board-lane-head={name}>
+      <span className="gm-board-lane-label">{BOARD_LANE_LABELS[name]}</span>
+      <span className="gm-board-n" data-board-count={name}>
         {lane(name).length}
       </span>
       {name === "backlog" && failed > 0 && (
-        <span className="fm-board-n" data-board-failed={name}>
+        <span className="gm-board-n" data-board-failed={name}>
           {`· ${m.nowPanelSummaryFailed({ count: failed })}`}
         </span>
       )}
@@ -1334,7 +1334,7 @@ export default function TaskBoardCard({
     </div>
   );
   const empty = (name: BoardLane) => (
-    <div className="fm-board-empty" data-board-empty={name}>
+    <div className="gm-board-empty" data-board-empty={name}>
       {BOARD_EMPTY_WORDS[name]}
     </div>
   );
@@ -1350,15 +1350,15 @@ export default function TaskBoardCard({
   const column = ({ lane: name, page: at }: DrawnLane) => (
     <div
       key={name}
-      className="fm-board-column fm-board-lane"
+      className="gm-board-column gm-board-lane"
       data-board-lane={name}
       {...dropProps(name as BoardTarget)}
     >
       {laneHead(name)}
       {at.tiles.length > 0 ? at.tiles.map((t) => tile(t, name)) : empty(name)}
       {at.pages > 1 ? (
-        <div className="fm-board-column-foot" data-board-column-foot={name}>
-          <span className="fm-board-n" data-board-range={name}>
+        <div className="gm-board-column-foot" data-board-column-foot={name}>
+          <span className="gm-board-n" data-board-range={name}>
             {range(at)}
           </span>
           {pager(name, at)}
@@ -1370,37 +1370,37 @@ export default function TaskBoardCard({
   const list = ({ lane: name, page: at }: DrawnLane) => {
     const note =
       name !== "earlier" ? null : found?.failed && !found.tasks ? (
-        <p className="fm-board-list-note" data-board-earlier-note="unavailable">
+        <p className="gm-board-list-note" data-board-earlier-note="unavailable">
           {m.nowPanelBoardEarlierUnavailable()}
         </p>
       ) : !earlier ? (
-        <p className="fm-board-list-note" data-board-earlier-note="reading">
+        <p className="gm-board-list-note" data-board-earlier-note="reading">
           {m.nowPanelBoardEarlierReading()}
         </p>
       ) : earlier.capped ? (
-        <p className="fm-board-list-note" data-board-earlier-note="capped">
+        <p className="gm-board-list-note" data-board-earlier-note="capped">
           {m.nowPanelBoardEarlierCapped()}
         </p>
       ) : null;
     return (
       <section
         key={name}
-        className="fm-board-list"
+        className="gm-board-list"
         data-board-list={name}
         aria-label={m.nowPanelBoardListLabel({ lane: laneName(name), count: at.total })}
       >
-        <div className="fm-board-list-head">
+        <div className="gm-board-list-head">
           {laneHead(
             name,
             <>
               {name === "backlog" && fresh > 0 && (
                 <span
-                  className="fm-board-n"
+                  className="gm-board-n"
                   data-board-new=""
                 >{`· ${m.nowPanelBoardNewCount({ count: fresh })}`}</span>
               )}
               {name === "dropped" && (
-                <span className="fm-board-lane-note">{m.nowPanelBoardReadOnly()}</span>
+                <span className="gm-board-lane-note">{m.nowPanelBoardReadOnly()}</span>
               )}
               {pager(name, at)}
             </>,
@@ -1409,7 +1409,7 @@ export default function TaskBoardCard({
         {note}
         <div
           key={`${name}:${at.page}`}
-          className="fm-board-rows fm-board-list-rows"
+          className="gm-board-rows gm-board-list-rows"
           data-board-list-rows=""
           onScroll={letGoIfMoved}
         >
@@ -1418,8 +1418,8 @@ export default function TaskBoardCard({
             : (name !== "earlier" || earlier) && empty(name)}
         </div>
         {at.total > 0 && (
-          <div className="fm-board-list-foot">
-            <span className="fm-board-n" data-board-range={name}>
+          <div className="gm-board-list-foot">
+            <span className="gm-board-n" data-board-range={name}>
               {range(at)}
             </span>
             {pager(name, at)}
@@ -1439,7 +1439,7 @@ export default function TaskBoardCard({
     return (
       <button
         type="button"
-        className="fm-board-view"
+        className="gm-board-view"
         data-board-view-tab={target}
         aria-pressed={view === target ? "true" : "false"}
         aria-keyshortcuts={key?.["aria-keyshortcuts"]}
@@ -1448,7 +1448,7 @@ export default function TaskBoardCard({
       >
         {label}
         {extra && (
-          <span className="fm-board-n" data-board-view-count={target}>
+          <span className="gm-board-n" data-board-view-count={target}>
             {extra}
           </span>
         )}
@@ -1463,24 +1463,24 @@ export default function TaskBoardCard({
   return (
     <section
       ref={rootRef}
-      className="fm-board"
+      className="gm-board"
       data-task-board=""
       data-board-view={view}
       data-board-dragging={dragging ? "" : undefined}
       aria-label={m.nowPanelBoardLabel()}
     >
       <style>{styles}</style>
-      <div className="fm-board-chrome" data-board-chrome="">
-        <span className="fm-board-n" data-board-total="">
+      <div className="gm-board-chrome" data-board-chrome="">
+        <span className="gm-board-n" data-board-total="">
           {boardCountOf(tiles)}
         </span>
         {chips.length > 0 && (
-          <div className="fm-board-chips" data-board-chips="">
+          <div className="gm-board-chips" data-board-chips="">
             {chips.map((chip) => (
               <button
                 key={chip.id ?? "all"}
                 type="button"
-                className="fm-board-chip"
+                className="gm-board-chip"
                 // A chip's handle is its project's key, as on the Tasks panel.
                 data-board-chip={chip.id === null ? "all" : chip.label}
                 aria-pressed={projectId === chip.id ? "true" : "false"}
@@ -1491,11 +1491,11 @@ export default function TaskBoardCard({
             ))}
           </div>
         )}
-        <span className="fm-board-find-field">
+        <span className="gm-board-find-field">
           <input
             ref={findRef}
             type="search"
-            className="fm-board-find"
+            className="gm-board-find"
             data-board-find=""
             placeholder={m.nowPanelBoardFindPlaceholder()}
             aria-label={m.nowPanelBoardFindLabel()}
@@ -1517,7 +1517,7 @@ export default function TaskBoardCard({
       {view !== "tags" && (
         <BoardTagChips chips={tagChips} held={heldTag} onPress={(tagId) => pressTag(tagId)} />
       )}
-      <nav className="fm-board-views" data-board-views="" aria-label={m.nowPanelBoardViews()}>
+      <nav className="gm-board-views" data-board-views="" aria-label={m.nowPanelBoardViews()}>
         {viewTab("board", m.nowPanelBoardViewBoard())}
         {viewTab(
           "backlog",
@@ -1536,7 +1536,7 @@ export default function TaskBoardCard({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between the tiles inside */}
       <div
         ref={bodyRef}
-        className="fm-board-body"
+        className="gm-board-body"
         data-board-body=""
         onKeyDown={onTileKey}
         onScroll={(event) => {
@@ -1552,18 +1552,18 @@ export default function TaskBoardCard({
         {view !== "waiting" && view !== "tags" && view !== "asks" && (
           <>
             <div
-              className="fm-board-lane fm-board-band"
+              className="gm-board-lane gm-board-band"
               data-board-lane="waiting"
               {...dropProps("waiting")}
             >
               {laneHead(
                 "waiting",
                 <>
-                  <span className="fm-board-lane-note">{m.nowPanelBoardWaitingNote()}</span>
+                  <span className="gm-board-lane-note">{m.nowPanelBoardWaitingNote()}</span>
                   {waitingAll.length > band.length && (
                     <button
                       type="button"
-                      className="fm-board-page"
+                      className="gm-board-page"
                       data-board-browse="waiting"
                       onClick={() => showView("waiting")}
                     >
@@ -1573,12 +1573,12 @@ export default function TaskBoardCard({
                 </>,
               )}
               {band.length > 0 ? (
-                <div className="fm-board-rows">{band.map((t) => tile(t, "waiting", true))}</div>
+                <div className="gm-board-rows">{band.map((t) => tile(t, "waiting", true))}</div>
               ) : (
                 empty("waiting")
               )}
             </div>
-            <hr className="fm-board-rule" />
+            <hr className="gm-board-rule" />
           </>
         )}
         {view === "tags" ? (
@@ -1600,15 +1600,15 @@ export default function TaskBoardCard({
             onLanded={() => setAsksFocus(0)}
           />
         ) : view === "board" ? (
-          <div className="fm-board-columns">{drawn.map(column)}</div>
+          <div className="gm-board-columns">{drawn.map(column)}</div>
         ) : (
           drawn.map(list)
         )}
       </div>
-      <div className="fm-board-foot" data-board-foot="">
+      <div className="gm-board-foot" data-board-foot="">
         <button
           type="button"
-          className="fm-board-dropped-toggle"
+          className="gm-board-dropped-toggle"
           data-board-dropped-toggle=""
           aria-pressed={view === "dropped" ? "true" : "false"}
           aria-keyshortcuts={droppedKey?.["aria-keyshortcuts"]}
@@ -1619,20 +1619,20 @@ export default function TaskBoardCard({
           {droppedKey && <CommandKey target="dropped" drawn={droppedKey.keys} />}
         </button>
         {dragging && (
-          <div className="fm-board-tray" data-board-drop-tray="" {...dropProps("drop")}>
+          <div className="gm-board-tray" data-board-drop-tray="" {...dropProps("drop")}>
             {DROP_WORDS.task}
           </div>
         )}
         {/* The tiles' keys; By tag draws no tiles, and its rows open with Enter alone. */}
         {view === "asks" && (
-          <span className="fm-board-hint" data-board-hint="">
+          <span className="gm-board-hint" data-board-hint="">
             {filled(m.nowPanelBoardAsksHint({ enter: fill(0) }), [
               <KeyCap key="enter">{"Enter"}</KeyCap>,
             ])}
           </span>
         )}
         {view !== "tags" && view !== "asks" && (
-          <span className="fm-board-hint" data-board-hint="">
+          <span className="gm-board-hint" data-board-hint="">
             {filled(m.nowPanelBoardHint({ enter: fill(0), space: fill(1) }), [
               <KeyCap key="enter">{"Enter"}</KeyCap>,
               <KeyCap key="space">{"Space"}</KeyCap>,
@@ -1641,7 +1641,7 @@ export default function TaskBoardCard({
         )}
       </div>
       <p
-        className="fm-board-live"
+        className="gm-board-live"
         data-board-live={live.text ? live.tone : undefined}
         role="status"
         aria-live="polite"
@@ -1651,7 +1651,7 @@ export default function TaskBoardCard({
       {drag.ghost && dragged && (
         <div
           ref={drag.ghostRef}
-          className="fm-board-tile fm-board-ghost"
+          className="gm-board-tile gm-board-ghost"
           aria-hidden="true"
           style={{ left: drag.ghost.left, top: drag.ghost.top, width: drag.ghost.width }}
         >
@@ -1684,7 +1684,7 @@ const VIEW_COMMANDS: Partial<Record<BoardView, string>> = {
  */
 function CommandKey({ target, drawn }: { target: string; drawn: string }) {
   return (
-    <span className="fm-board-key" data-board-command-key={target} aria-hidden="true">
+    <span className="gm-board-key" data-board-command-key={target} aria-hidden="true">
       <KeyCap>{drawn}</KeyCap>
     </span>
   );
@@ -1700,29 +1700,29 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
   const now = useMinute();
   const wait = taskWaitSummary(task.waits ?? [], now);
   if (!wait) return null;
-  // A lone task wait names where its line stops and until when (INF-5578 finding 4),
+  // A lone task wait names where its line stops and until when,
   // only when that says more than the task it waits on: a further task, a time or an update.
   const stops = waitStopsOf(task);
   const chain = stops ? waitChainWords(stops.line, now) : undefined;
   return (
     <span
-      className="fm-board-wait"
+      className="gm-board-wait"
       data-board-wait=""
-      data-board-filing-wait={task.crewFiling ? "" : undefined}
+      data-board-filing-wait={task.studioFiling ? "" : undefined}
       id={`wait-${task.id}`}
     >
-      <span className="fm-board-wait-head">
-        <span className="fm-board-tile-word-status">
+      <span className="gm-board-wait-head">
+        <span className="gm-board-tile-word-status">
           {word}
           {task.program &&
             ` · ${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
         </span>
         {/* A flex item drops a leading plain space, so the dot's space before it is a no-break one. */}
-        <span className="fm-board-wait-names">{`\u00a0· ${wait.names}`}</span>
+        <span className="gm-board-wait-names">{`\u00a0· ${wait.names}`}</span>
       </span>
       {(chain ?? wait.event) && (
         <span
-          className="fm-board-wait-event"
+          className="gm-board-wait-event"
           data-board-wait-event=""
           data-board-wait-chain={chain ? "" : undefined}
         >

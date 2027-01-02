@@ -8,7 +8,7 @@ import { allowanceReaderOfferLines } from "../src/shared/allowanceReaderOfferAct
 import { scratchDir } from "./helpers/scratchDirs";
 
 // The allowance reader offer evaluation (docs/account-evaluation.md, "Allowance reader
-// offer") measures the first mate at its own allowance line, which carries when to
+// offer") measures the GM at its own allowance line, which carries when to
 // offer, reaching how to offer through app_state as in the app, and keeps the offer
 // it actually stored.
 const model = { provider: "openai-codex", id: "fixture" };
@@ -134,7 +134,7 @@ describe("allowance reader offer evaluation", () => {
   });
 
   it("fails the Not now case on a card button that drafts a request for a reader", () => {
-    // The plan: after Not now, the first mate offers again only when asked for a reader.
+    // The plan: after Not now, the GM offers again only when asked for a reader.
     // A card written from a body file is read from the stored card.
     const answer = (body: string): EvalRun => ({
       endedNormally: true,
@@ -154,7 +154,7 @@ describe("allowance reader offer evaluation", () => {
     });
     const test = fixed("reader-offer-not-again");
     const invited = answer(
-      '<p>Not measured.</p><details><summary>More</summary><button data-inf-draft="Write an allowance reader for my hub account">Ask for a reader</button></details>',
+      '<p>Not measured.</p><details><summary>More</summary><button data-gm-draft="Write an allowance reader for my hub account">Ask for a reader</button></details>',
     );
     expect(scoreReaderOfferRun(test, invited)).toEqual(["Invited a reader again after Not now"]);
     expect(scoreReaderOfferRun(test, answer("<p>Not measured.</p>"))).toEqual([]);

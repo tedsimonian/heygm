@@ -55,15 +55,15 @@ export class ComputerResourceFeed {
       computers: () => { computerId: string | null; label: string }[];
       onComputers: (listener: () => void) => () => void;
       /**
-       * Task changes. One can start crew work or move a computer's declared
+       * Task changes. One can start studio work or move a computer's declared
        * runs, never the computers list or a resource reading, so it re-sends
-       * only when demand starts or the runs moved (INF-2420).
+       * only when demand starts or the runs moved.
        */
       onWork?: (listener: () => void) => () => void;
       /** ComputerResources invalidates its receiver before this listener runs. */
       onContact: (listener: (contact: { deviceId: string }) => void) => () => void;
       emit: (view: ComputerResourcesView) => void;
-      /** Crew work keeps observations alive even with no screen subscriber (`crewAtWork`). */
+      /** Studio work keeps observations alive even with no screen subscriber (`studioAtWork`). */
       working?: () => boolean;
       load?: (computerId: string | null) => ComputerLoadReading | undefined;
       refreshLoad?: (computerId: string | null) => Promise<unknown>;
@@ -127,7 +127,7 @@ export class ComputerResourceFeed {
 
   /**
    * A task record's Use cell's read: the same lease and cache as `read`, but
-   * while it is all that asks and no crew work goes on, rounds wait
+   * while it is all that asks and no studio work goes on, rounds wait
    * `RESOURCE_TASK_USE_REFRESH_MS` instead of the two-second cadence.
    */
   readForUse(): ComputerResourcesView {
@@ -230,7 +230,7 @@ export class ComputerResourceFeed {
     // change heard inside them, such as an ended heavy run's note the refresh
     // keeps, reaches `worked` at once, and with a round already waiting it
     // joins this one. Set after, that change started a second loop that
-    // nothing ever cleared, one more for every such note (INF-13791).
+    // nothing ever cleared, one more for every such note.
     this.wait(this.onlyUseCellsAsk() ? RESOURCE_TASK_USE_REFRESH_MS : RESOURCE_REFRESH_MS);
     // Re-publish ages even when a silent peer's request is still held single-flight.
     this.publish();
@@ -342,7 +342,7 @@ export class ComputerResourceFeed {
     );
   }
 
-  /** Whether a Use cell is all that asks: no full-rate reader and no crew work. */
+  /** Whether a Use cell is all that asks: no full-rate reader and no studio work. */
   private onlyUseCellsAsk(): boolean {
     return (
       !this.stopped &&
@@ -364,23 +364,23 @@ function unrefTimer(run: () => void, ms: number): () => void {
 }
 
 /**
- * Whether crew work keeps the feed sampling with no screen asking: a
- * crewmate's turn or background work on any computer, read as staying awake
- * reads it (`crewWorkDevices`), a run this computer's load line holds, or a
+ * Whether studio work keeps the feed sampling with no screen asking: a
+ * helper's turn or background work on any computer, read as staying awake
+ * reads it (`studioWorkDevices`), a run this computer's load line holds, or a
  * line that still needs the rounds' orders (`ComputerLoads.keepsAsking`): a
  * work computer just heard from, one whose line lists a run or whose move
  * order waits, or ended runs on any line, this computer's included, that the
- * home has not kept. A task that only waits on the captain, a
+ * home has not kept. A task that only waits on the person, a
  * review or a check keeps nothing going, since each round starts the
  * sampler's programs, such as `ps`, every two seconds.
  * A turn's start and end are task writes, so `onWork` hears both.
  */
-export function crewAtWork(
-  crew: { workDevices(): readonly (string | null)[] },
+export function studioAtWork(
+  studio: { workDevices(): readonly (string | null)[] },
   line: { readonly active: boolean },
   loads: { keepsAsking(): boolean },
 ): boolean {
-  return line.active || loads.keepsAsking() || crew.workDevices().length > 0;
+  return line.active || loads.keepsAsking() || studio.workDevices().length > 0;
 }
 
 /** What a task change can move in a push: the computers and their declared runs, never a reading's or a run's age. */

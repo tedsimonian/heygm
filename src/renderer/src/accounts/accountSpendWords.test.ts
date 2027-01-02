@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { spendParts } from "./accountSpendWords";
 
-// INF-9941's plan, part 1: a pay-per-use row says this month's estimated
+// A plan, part 1: a pay-per-use row says this month's estimated
 // spend, counts replies with no price or no token counts without reading them
 // as free, and says when a model on the connection has no price.
 describe("a pay-per-use row's month", () => {

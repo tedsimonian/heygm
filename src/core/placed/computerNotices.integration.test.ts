@@ -5,7 +5,7 @@ import type { DiskPause, DiskReceipt } from "@shared/diskResources";
 import { DISK_ORDER, resourceOrders } from "@shared/resources";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { TaskEventStore } from "../storage/taskEventStore";
 import { seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
@@ -52,7 +52,7 @@ function home() {
 }
 
 it("retains an unresolved pause beside a recorded one and delivers it once when its task appears", async () => {
-  // Captain's acknowledgment repair: a matching home record, not receipt of the sample, permits acknowledgment.
+  // Person's acknowledgment repair: a matching home record, not receipt of the sample, permits acknowledgment.
   const known = pauseAt(0);
   const delayed = pauseAt(1);
   const { db, tasks, inbox, events, add } = home();
@@ -108,7 +108,7 @@ it("retains an unresolved pause beside a recorded one and delivers it once when 
       here: { list: nothingLeftBehind },
       moves: noMoveRead,
       work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
-      notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
+      notify: (wake) => inbox.enqueueWake(GM_RECIPIENT, wake, "scheduled"),
       steer: () => undefined,
       steerOverAsk: () => undefined,
       broadcast: () => {},
@@ -146,7 +146,7 @@ it("retains an unresolved pause beside a recorded one and delivers it once when 
     const notes = tasks.timeline(task.id).filter((entry) => entry.data?.diskPause);
     expect(notes.map((entry) => entry.data?.diskPause)).toEqual([delayed]);
     const wakes = inbox
-      .pending(FIRSTMATE_RECIPIENT)
+      .pending(GM_RECIPIENT)
       .flatMap(({ facts }) => (facts?.kind === "disk-floor-paused" ? [facts.pause] : []));
     expect(wakes).toEqual([known, delayed]);
     expect(
@@ -163,7 +163,7 @@ it("retains an unresolved pause beside a recorded one and delivers it once when 
 });
 
 it("acknowledges exactly the recorded subset across bounded mixed-sample orders", () => {
-  // Captain's rule: neither order nor a repeated observation permits an unresolved acknowledgment.
+  // Person's rule: neither order nor a repeated observation permits an unresolved acknowledgment.
   const orders = [
     [0, 1, 2],
     [0, 2, 1],
@@ -195,7 +195,7 @@ it("acknowledges exactly the recorded subset across bounded mixed-sample orders"
           here: { list: nothingLeftBehind },
           moves: noMoveRead,
           work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
-          notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
+          notify: (wake) => inbox.enqueueWake(GM_RECIPIENT, wake, "scheduled"),
           steer: () => undefined,
           steerOverAsk: () => undefined,
           broadcast: () => {},

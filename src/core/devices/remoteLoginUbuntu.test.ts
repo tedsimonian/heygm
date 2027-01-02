@@ -31,10 +31,10 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { standInFirstmate, standInProgram } from "../../../tests/helpers/standInFirstmate";
-import { writeInstalled } from "../helper/background";
+import { standInGm, standInProgram } from "../../../tests/helpers/standInGm";
 import { BUILDS_FILE } from "../update/releaseBuilds";
 import { publicTagFor } from "../update/updateChannels";
+import { writeInstalled } from "../workMode/background";
 import { claimLink } from "./dial";
 import { FarBuilds } from "./farBuilds";
 import { JoinedHome } from "./joinedHome";
@@ -78,7 +78,7 @@ describe("sending the package's bytes", () => {
 });
 
 describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address", () => {
-  /** What `loginctl` says where systemd is not PID 1, as on INF-1194's Ubuntu 24.04 container. */
+  /** What `loginctl` says where systemd is not PID 1, as on an earlier task's Ubuntu 24.04 container. */
   const NO_SYSTEMD = [
     "System has not been booted with systemd as init system (PID 1). Can't operate.",
     "Failed to connect to bus: Host is down",
@@ -90,7 +90,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
    * `uname`, `dpkg-query`, `sudo` (which runs what it is given as this user,
    * as root would), `apt-get` and `loginctl`, each writing down what it was
    * asked, and its `/etc/os-release`. Where systemd does not run, `loginctl`
-   * says so and fails. The package's program is the stand-in Firstmate.
+   * says so and fails. The package's program is the stand-in GM.
    */
   function ubuntu(record: string, linger: "on" | "no-systemd", arch = "x86_64") {
     const bin = scratchDir("heygm-ubuntu-bin-");
@@ -175,7 +175,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     const them = otherUser();
     const record = scratchDir(`heygm-ubuntu-${label}-record-`);
     const standIn = standInProgram(
-      standInFirstmate(join(record, "started"), THEIR_UID, {
+      standInGm(join(record, "started"), THEIR_UID, {
         joined: "at-login",
         updated: "running",
         ...(ask.answer ? { askAnswer: ask.answer } : {}),
@@ -260,7 +260,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     });
     const joined = new JoinedHome(them.work, () => {});
     joined.join(grant, Date.now());
-    // Its crew's work is saved there before the package is sent and installed.
+    // Its studio's work is saved there before the package is sent and installed.
     const installedWhenSaved: boolean[] = [];
     const pause = vi.fn(async () => {
       installedWhenSaved.push(readdirSync(record).includes("installed.deb"));
@@ -328,8 +328,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
         .filter((dir) => dir.includes("heygm-stage-"));
     const stagedNow = () => stagingFolders().some((dir) => existsSync(join(dir, "heygm.deb")));
     const cache = join(worker.them.home, ".cache");
-    mkdirSync(join(cache, "firstmate-earlier"), { recursive: true });
-    writeFileSync(join(cache, "firstmate-earlier", "heygm.deb"), "another installer");
+    mkdirSync(join(cache, "gm-earlier"), { recursive: true });
+    writeFileSync(join(cache, "gm-earlier", "heygm.deb"), "another installer");
     writeFileSync(join(cache, "notes"), "kept");
     const cacheNow = () =>
       readdirSync(cache, { recursive: true, encoding: "utf8" })
@@ -408,7 +408,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   });
 
   // A yes on that computer (docs/managed-policy.md, "A yes on this computer";
-  // INF-10846's approved plan: another device drives no update there until the
+  // an approved plan: another device drives no update there until the
   // person there says yes): the home asks before it saves or installs anything,
   // and says why it stopped.
   it.each([
@@ -419,7 +419,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     "installs nothing on an Ubuntu worker whose person has not allowed the update (%s)",
     async (reason, state) => {
       const worker = await joinedWorker(`yes-${state}`, "x86_64", {
-        answer: { firstmate: "refused", reason },
+        answer: { gm: "refused", reason },
       });
       const { at, grant, record, pause } = worker;
       const confirmed = await worker.confirm();
@@ -440,7 +440,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
   );
 
   // A question that was never answered is no yes: a connection lost while it
-  // is asked installs nothing (INF-10846's approved plan).
+  // is asked installs nothing (an approved plan).
   it("installs nothing on an Ubuntu worker when the connection is lost while its person is asked", async () => {
     const worker = await joinedWorker("yes-lost", "x86_64", { hangs: true });
     const { at, grant, record, pause, sshd } = worker;
@@ -674,7 +674,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     const sshd = await server();
     const them = otherUser();
     const record = scratchDir("heygm-ubuntu-limits-record-");
-    const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
+    const program = standInProgram(standInGm(join(record, "started"), THEIR_UID));
     const there = ubuntu(record, "on");
     writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
     // Root's receive of the package, and the installer, each take as long as their file says.
@@ -742,7 +742,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     const sshd = await server();
     const them = otherUser();
     const record = scratchDir("heygm-ubuntu-slow-record-");
-    const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
+    const program = standInProgram(standInGm(join(record, "started"), THEIR_UID));
     const there = ubuntu(record, "on");
     writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
     // The installer outlasts the time limit there.
@@ -805,7 +805,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       const sshd = await server();
       const them = otherUser();
       const record = scratchDir("heygm-ubuntu-lost-record-");
-      const started = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
+      const started = standInProgram(standInGm(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, "on");
       writeFileSync(join(there.bin, "dpkg-query"), "#!/bin/sh\necho 0.12.0\n");
       // Root's folders are made under this test's own scratch folder, not the system's.
@@ -903,7 +903,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     },
   );
 
-  // INF-1240, from INF-1194's live run: on Ubuntu 24.04 with no systemd running, apt had
+  // From an earlier task's live run: on Ubuntu 24.04 with no systemd running, apt had
   // installed the package when linger failed, and the add said nothing changed there.
   it.each(["on", "no-systemd"] as const)(
     "installs the package, joins and updates with linger %s, naming the one sudo line only where linger could not be turned on",
@@ -911,7 +911,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       const sshd = await server();
       const them = otherUser();
       const record = scratchDir("heygm-ubuntu-record-");
-      const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
+      const program = standInProgram(standInGm(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, linger);
       const deb = randomBytes(64_000);
       const builds = new FarBuilds({
@@ -955,7 +955,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       expect(readFileSync(join(record, "installed.deb"))).toEqual(deb);
       expect(cacheNow()).toEqual(cacheBefore);
       expect(readFileSync(join(record, "loginctl"), "utf8")).toContain("enable-linger");
-      // The package's own program joined on the captain's yes here, asking nothing there,
+      // The package's own program joined on the person's yes here, asking nothing there,
       // and starts at the next login there.
       expect(readFileSync(join(record, "started"), "utf8")).toMatch(
         /^started: work join --from-home --agreed$/m,
@@ -983,7 +983,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
     },
   );
 
-  // INF-9050 part 3 (arm64-devices): adding and updating Ubuntu over SSH picks the computer's chip.
+  // An earlier task (arm64-devices): adding and updating Ubuntu over SSH picks the computer's chip.
   it.each([
     { arch: "x86_64" as const, chip: "x64" as const },
     { arch: "aarch64" as const, chip: "arm64" as const },
@@ -993,7 +993,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding an Ubuntu computer by its address",
       const sshd = await server();
       const them = otherUser();
       const record = scratchDir(`heygm-ubuntu-${chip}-record-`);
-      const program = standInProgram(standInFirstmate(join(record, "started"), THEIR_UID));
+      const program = standInProgram(standInGm(join(record, "started"), THEIR_UID));
       const there = ubuntu(record, "on", arch);
       const debX64 = Buffer.from("x64-ubuntu-deb-payload".repeat(3000));
       const debArm64 = Buffer.from("arm64-ubuntu-deb-payload".repeat(3000));

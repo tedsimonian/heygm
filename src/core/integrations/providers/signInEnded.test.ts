@@ -77,7 +77,7 @@ async function expectOneSignInKept(world: Awaited<ReturnType<typeof mcpWorld>>) 
 }
 
 /**
- * INF-8837 problem 2's review: the time limit, like Cancel, only aborted the
+ * An earlier task problem 2's review: the time limit, like Cancel, only aborted the
  * wait, so a sign-in whose browser came back just before it ended could
  * still be saved after it. A sign-in whose wait ended is never saved: an
  * MCP server's is checked before it is saved, and Google's account is read
@@ -109,7 +109,7 @@ describe("a sign-in whose wait ends as its browser comes back", () => {
     expect(world.standIn.lasting.size).toBe(1);
   });
 
-  // INF-16725: Studio's key saved between the moment the ended sign-in's
+  // Studio's key saved between the moment the ended sign-in's
   // revoke is prepared and the moment it starts once dropped that revoke,
   // so the ended sign-in's lasting key stayed valid at the service.
   it("revokes the ended sign-in's key when the other sign-in keeps its own meanwhile", async () => {
@@ -179,7 +179,7 @@ describe("a sign-in whose wait ends as its browser comes back", () => {
     vi.spyOn(world.secrets.keys, "keepHidden")
       .mockImplementationOnce(async (input) => {
         // Kept before the second press starts: two keeps under one label at
-        // once can share a reference in Secrets (INF-8876).
+        // once can share a reference in Secrets.
         const ref = await keep(input);
         later = world.integrations.signInAgain("mcp-notes");
         await laterHasKept;
@@ -269,7 +269,7 @@ describe("a sign-in whose wait ends as its browser comes back", () => {
 });
 
 /**
- * INF-8844's review: a Google sign-in whose wait ended told Google to forget
+ * A review: a Google sign-in whose wait ended told Google to forget
  * what it granted and forgot the sign-in it would have replaced, and one
  * ending while the earlier sign-in was let go could still be saved. The
  * earlier sign-in stays, as it was, and the ended one is not saved.
@@ -311,7 +311,7 @@ describe("a Google sign-in whose wait ends while an earlier one stands", () => {
     // which letting it go cancels: the wait ends at that moment, after
     // Gmail answered whose account the new sign-in is. Only the same account
     // lets the earlier sign-in go; another account is offered as a row of
-    // its own (INF-14501's approved plan, part 2).
+    // its own (an approved plan, part 2).
     world.google.knobs.account = STAND_IN_ACCOUNT;
     world.google.knobs.off.add("calendar");
     await world.integrations.check("google");

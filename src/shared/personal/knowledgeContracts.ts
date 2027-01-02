@@ -1,9 +1,9 @@
 // --- knowledge, in every build ----------------------------------------------
 
 /**
- * The captain's personal facts and saved references: concepts and findings
- * with their evidence in the captain's collection. Standing directions use
- * the captain's scope or an exact project identifier. A panel reads them;
+ * The person's personal facts and saved references: concepts and findings
+ * with their evidence in the person's collection. Standing directions use
+ * the person's scope or an exact project identifier. A panel reads them;
  * it never writes them. A collection that cannot be read answers
  * `unavailable` with the app's words for why, never an empty one.
  */
@@ -37,7 +37,7 @@ export type PanelKnowledgeAttention = { recheck: boolean; differing: boolean };
 
 /** One collection and its active entries, counted. */
 export type PanelKnowledgeCollection = {
-  /** `captain` for the private collection, else the project's id. */
+  /** `person` for the private collection, else the project's id. */
   scope: string;
   /** The project's name; empty for the private collection. */
   name: string;
@@ -265,12 +265,12 @@ export type PanelKnowledgeEntryRead =
   | PanelKnowledgeUnavailable;
 
 /**
- * Where the captain's own words for a revision of a direction were heard: their words to the first
- * mate, their reply or click on a card (by id and title), a line they typed in a task's Crewmate tab,
+ * Where the person's own words for a revision of a direction were heard: their words to the
+ * GM, their reply or click on a card (by id and title), a line they typed in a task's Helper tab,
  * their standing reply on a task (by key), or their own change in the window.
  */
 export type PanelKnowledgeDirectionHeard = {
-  from: "turn" | "card" | "crewmate-tab" | "standing" | "window";
+  from: "turn" | "card" | "helper-tab" | "standing" | "window";
   card?: string;
   title?: string;
   task?: string;
@@ -287,7 +287,7 @@ export type PanelKnowledgeDirectionRow = {
   authority: "instruction" | "advice";
   revision: number;
   updatedAt: number;
-  /** Where the current revision was heard from the captain; absent when it was not. */
+  /** Where the current revision was heard from the person; absent when it was not. */
   heard?: PanelKnowledgeDirectionHeard;
   /** The task whose finish retires the direction, by id and key; absent when none does. */
   until?: PanelKnowledgeDirectionUntil;

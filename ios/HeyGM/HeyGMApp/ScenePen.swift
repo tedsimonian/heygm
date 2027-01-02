@@ -2,10 +2,10 @@ import Accelerate
 import CoreGraphics
 import SwiftUI
 
-/// INF-2566 (approved B): the scene's painters draw through this pen, so the same drawing runs in a SwiftUI Canvas
+/// An earlier task (approved B): the scene's painters draw through this pen, so the same drawing runs in a SwiftUI Canvas
 /// (through `withCGContext`) and on the scene's own render thread, which SwiftUI's `GraphicsContext` cannot reach.
 /// It keeps `GraphicsContext`'s value semantics: a copy carries its own transform, opacity and blend mode.
-/// It has two surfaces (INF-3851 piece 2, the captain's "Our own graphics-chip pen"): a Core Graphics context, where
+/// It has two surfaces (the person's "Our own graphics-chip pen"): a Core Graphics context, where
 /// every operation applies them to the shared context and puts it back, for a Canvas, the first screen and the tests'
 /// pictures; and a `PenBatch`, which records each operation for the graphics chip, for the scene's render thread.
 struct ScenePen {

@@ -2,7 +2,7 @@ import type { ForgeKind } from "@shared/forge";
 
 /**
  * The areas of a public GitHub repository anyone may read, as paths under
- * `/repos/{owner}/{repo}` (docs/agents-reach.md, "Web pages"). The captain's
+ * `/repos/{owner}/{repo}` (docs/agents-reach.md, "Web pages"). The person's
  * sign-in reads more of the same repository - secret-scanning, code-scanning
  * and Dependabot alerts, draft advisories, Actions variables, hooks and keys
  * among them - so a path outside this list marks the reader as holding.
@@ -65,7 +65,7 @@ export function publicProjectRead(kind: ForgeKind, rest: string): boolean {
 /** What a read beyond the public areas leaves the reader holding, for its tool answers and record. */
 export function projectReadHeld(rest: string): string {
   const area = rest.split("/").slice(0, 2).join("/");
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   return area
     ? `its project's ${area}, which the public may not see`
     : "its project's own settings, which the public may not see";

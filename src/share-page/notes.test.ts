@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { noteThreads, type OpenNote } from "./notes";
 
-// The plan's spec on INF-14427: replies are flat, and after a revision "notes on changed parts move under 'On an
+// The plan's spec on an earlier task: replies are flat, and after a revision "notes on changed parts move under 'On an
 // earlier version'".
 
 function note(

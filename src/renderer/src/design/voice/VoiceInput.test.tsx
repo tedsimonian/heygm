@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { VoiceInput } from "./VoiceInput";
 
-// INF-8787: the captain expected the Continue writing mark "would only show when there's
+// The person expected the Continue writing mark "would only show when there's
 // something already typed in the input", since an empty box already shows its placeholder.
 it("shows the Continue writing mark only beside words in the message box", () => {
   const box = (value: string) =>

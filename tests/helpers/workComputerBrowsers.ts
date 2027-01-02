@@ -2,8 +2,8 @@ import { join } from "node:path";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { afterEach } from "vitest";
-import { ComputerBrowsers } from "../../src/core/helper/browsers";
 import { PlacedBrowsers } from "../../src/core/placed/placedBrowsers";
+import { ComputerBrowsers } from "../../src/core/workMode/browsers";
 import { scratchDir } from "./scratchDirs";
 import { FakePage, flush } from "./taskBrowserStandIn";
 
@@ -17,7 +17,7 @@ afterEach(() => {
  * The home's view of a computer whose task browser it reaches
  * (docs/task-browser.md, "On another computer"), wired to that computer's own
  * browsers: a real `PlacedBrowsers` over a real `ComputerBrowsers`, whose
- * pages are the stand-in host's. Task `t1`'s crewmate there has opened `url`.
+ * pages are the stand-in host's. Task `t1`'s helper there has opened `url`.
  */
 export async function workComputerBrowsers({ url, changes }: { url: string; changes: string[] }) {
   const dir = scratchDir("heygm-work-browsers-");
@@ -56,7 +56,7 @@ export async function workComputerBrowsers({ url, changes }: { url: string; chan
     taskFolder: (task) => join(dir, task),
     heldTasks: () => ["t1"],
     tell: async (channel, args) => {
-      if (channel !== "inf:work:browser") return;
+      if (channel !== "gm:work:browser") return;
       const [{ task, fact }] = args as [{ task: string; fact: TaskBrowserFact | null }];
       home.heardFact("work", task, fact);
     },

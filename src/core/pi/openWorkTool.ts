@@ -3,8 +3,8 @@ import type { OpenWorkAnswer, OpenWorkInput } from "../orchestrator/openWork";
 import { boundTool } from "../session/tools";
 
 /**
- * `open_work` (INF-1712): the first mate reads what is still open - the
- * captain's messages that have not ended and every open card - from the
+ * `open_work`: the GM reads what is still open - the
+ * person's messages that have not ended and every open card - from the
  * app, rather than from a conversation a fold may have summarized. The
  * host renders it (`orchestrator/openWork.ts`); the read changes nothing.
  */
@@ -22,7 +22,7 @@ export function createOpenWorkTool(read: (input: OpenWorkInput) => Promise<OpenW
       index: Type.Optional(Type.Boolean()),
       search: Type.Optional(
         Type.String({
-          // i18n-exempt: served to the first mate model, not shown to a person
+          // i18n-exempt: served to the GM model, not shown to a person
           description:
             "Words from the user's ask; lists cards whose title or task's title holds every word, newest first",
         }),

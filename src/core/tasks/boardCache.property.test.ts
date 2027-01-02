@@ -9,8 +9,8 @@ import type { TaskLinkType } from "../storage/taskLinkStore";
 import { TaskGraphRefusal } from "./taskGraph";
 
 /**
- * INF-15077 asks a board push to cost only what its change reached, and the
- * board keeps its rows, edges and counts between pushes for that (INF-2078).
+ * An earlier task asks a board push to cost only what its change reached, and the
+ * board keeps its rows, edges and counts between pushes for that.
  * Two rules, checked over seeded random records and random orders of the
  * changes a board can see:
  *
@@ -30,7 +30,7 @@ const STEPS = 20;
 
 const LINKS: TaskLinkType[] = ["blocks", "blocks", "blocks", "discovered-from", "related"];
 const POSTURES: WorkPosture[] = [
-  { state: "idle", reason: "captain" },
+  { state: "idle", reason: "person" },
   { state: "active", reason: "turn" },
   { state: "idle", reason: "inactive" },
 ];
@@ -40,7 +40,7 @@ const WAITS = [0, 0, 1, 60_000, BOARD_RECENT_MS / 2, BOARD_RECENT_MS + 1];
 function card(id: string, extra: Partial<Card>): Card {
   return {
     id,
-    author: "firstmate",
+    author: "gm",
     priority: 1,
     title: "Which records should the export include?",
     meta: "",
@@ -58,7 +58,7 @@ function world(seed: number) {
   const f = taskProtocolFixture({
     workPosture: (record) =>
       record.status === "active"
-        ? (postures.get(record.id) ?? { state: "idle", reason: "captain" })
+        ? (postures.get(record.id) ?? { state: "idle", reason: "person" })
         : { state: "idle", reason: "inactive" },
     boardPage: 3,
   });
@@ -131,7 +131,7 @@ function world(seed: number) {
     },
     title: () => {
       const id = some(live);
-      if (id) tasks.updateFields(id, { title: `Renamed ${Math.floor(next() * 1e6)}` }, "firstmate");
+      if (id) tasks.updateFields(id, { title: `Renamed ${Math.floor(next() * 1e6)}` }, "gm");
     },
     note: () => {
       const id = some(live);
@@ -149,31 +149,30 @@ function world(seed: number) {
       if (id && by && id !== by)
         tasks.dropWithChildren(id, {
           reason: "moved to its carrier",
-          actor: "firstmate",
+          actor: "gm",
           replacedBy: by,
         });
     },
     link: () => {
       const from = some();
       const to = some();
-      if (from && to) tasks.graph.link(from, to, pickFrom(next, LINKS), "firstmate");
+      if (from && to) tasks.graph.link(from, to, pickFrom(next, LINKS), "gm");
     },
     unlink: () => {
       const id = some();
       const links = id ? tasks.graph.linksTouching([id]) : [];
       if (links.length === 0) return;
       const link = pickFrom(next, links);
-      tasks.graph.unlink(link.fromId, link.toId, link.type, "firstmate");
+      tasks.graph.unlink(link.fromId, link.toId, link.type, "gm");
     },
     parent: () => {
       const id = some(live);
       const under = next() < 0.3 ? null : some(live);
-      if (id && under !== undefined) tasks.setParent(id, under, "firstmate");
+      if (id && under !== undefined) tasks.setParent(id, under, "gm");
     },
     project: () => {
       const id = some(live);
-      if (id)
-        tasks.moveToProject(id, tasks.get(id)?.projectId === scratch ? home : scratch, "firstmate");
+      if (id) tasks.moveToProject(id, tasks.get(id)?.projectId === scratch ? home : scratch, "gm");
     },
     baseline: () => {
       const id = some((status) => status === "active");
@@ -200,13 +199,13 @@ function world(seed: number) {
     },
     pin: () => {
       const id = some();
-      if (id) tasks.setPinned(id, tasks.get(id)?.pinnedAt == null, { actor: "captain" });
+      if (id) tasks.setPinned(id, tasks.get(id)?.pinnedAt == null, { actor: "person" });
     },
     gate: () => {
       const id = some(live);
       if (!id) return;
       const ref = `gate-${id}`;
-      tasks.placement.setGate(id, next() < 0.7 ? { kind: "captain", ref } : null);
+      tasks.placement.setGate(id, next() < 0.7 ? { kind: "person", ref } : null);
       if (next() < 0.7 && !cards.some((each) => each.id === ref)) cards.push(card(ref, {}));
       tasks.invalidatePresentation("cards");
     },
@@ -263,7 +262,7 @@ function world(seed: number) {
   return { f, next, change };
 }
 
-describe("the board kept between changes (INF-15077)", () => {
+describe("the board kept between changes", () => {
   // Found by the random orders: a part closed before the board's week stayed
   // in hand only as the other end of a shown task's link, and its parent
   // kept dating its wait from it once that task had left the board too.
@@ -290,7 +289,7 @@ describe("the board kept between changes (INF-15077)", () => {
       create("parent");
       create("part", { parentId: "parent" });
       create("linked");
-      f.tasks.graph.link("part", "linked", "related", "firstmate");
+      f.tasks.graph.link("part", "linked", "related", "gm");
       const partClosed = f.tick();
       close("part");
       f.tick(BOARD_RECENT_MS / 2);
@@ -333,7 +332,7 @@ describe("the board kept between changes (INF-15077)", () => {
               for (const { channel, payload } of sent) {
                 const base: TaskBoard | null = held;
                 held =
-                  channel === "inf:tasks"
+                  channel === "gm:tasks"
                     ? (payload as TaskBoard)
                     : base && applyTaskBoardDelta(base, payload as never);
                 expect(held, at).not.toBeNull();

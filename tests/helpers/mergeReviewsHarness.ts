@@ -20,7 +20,7 @@ import { seedDelivery } from "./taskDelivery";
  * The task on a GitHub project whose pull requests its merge reviews name
  * (src/core/orchestrator/mergeReviews.test.ts and the mergeReviews tests beside
  * it): the host it reads them from, and a reviewed fork pull request whose story
- * the crew published.
+ * the studio published.
  */
 export const HEAD = "4f1c2a9e8b7d6c5f4e3d2c1b0a9f8e7d6c5b4a39";
 export const MERGED = "b2e6d0c94a8f7e6d5c4b3a2918f7e6d5c4b3a201";
@@ -32,9 +32,9 @@ export function openPull(overrides: Partial<ForgePull> = {}): ForgePull {
     merged: false,
     headSha: HEAD,
     base: "main",
-    branch: "fm/task-ab12cd34",
+    branch: "heygm/task-ab12cd34",
     headRepo: "x/y",
-    title: "fix(crew): keep a renewed conversation's reason across a restart",
+    title: "fix(studio): keep a renewed conversation's reason across a restart",
     readiness: "clean",
     ...overrides,
   };
@@ -113,14 +113,14 @@ export async function onGitHub(
     skipRules: { headSha: HEAD, method: "squash" as const, ...overrides },
   });
   const prepareSkip = async (): Promise<MergeReview> => {
-    const answer = await harness.service.checkTool.checkForCrew(task.id, skipInput());
+    const answer = await harness.service.checkTool.checkForStudio(task.id, skipInput());
     expect(answer).toContain("skipping the branch rules");
     const review = reviews().find((item) => item.skips);
     if (!review) throw new Error(`no review stored: ${answer}`);
     return review;
   };
   const prepare = async (): Promise<MergeReview> => {
-    const answer = await harness.service.checkTool.checkForCrew(task.id, { pull: 23 });
+    const answer = await harness.service.checkTool.checkForStudio(task.id, { pull: 23 });
     expect(answer).toContain("Merge review mr");
     const review = reviews().find((item) => !item.skips);
     if (!review) throw new Error(`no review stored: ${answer}`);
@@ -170,7 +170,7 @@ export async function onGitHubInBatches() {
 export type ForkCard = "review" | "story";
 
 /**
- * The captain's kept approval of a reviewed fork pull request on x/y, with
+ * The person's kept approval of a reviewed fork pull request on x/y, with
  * the updates it was carried to since: a saved-story card's approval names
  * the pull request alone.
  */
@@ -185,7 +185,7 @@ export function approveFork(
       version: 1,
       id: "approval-fork",
       generation: 1,
-      issuer: "captain",
+      issuer: "person",
       at: 1,
       card: { id: "merge-outside-pr-23", offerId: "offer-1", actionId: "merge" },
       target: {
@@ -208,7 +208,7 @@ export function approveFork(
 }
 
 /**
- * A reviewed fork pull request on x/y whose story the crew published
+ * A reviewed fork pull request on x/y whose story the studio published
  * (`publishForkStory`), with the project's saved disclosure set first when given.
  */
 export async function publishedForkStory(
@@ -229,7 +229,7 @@ export async function publishedForkStory(
 }
 
 /**
- * Publish the crew's story of a reviewed fork pull request through open_change,
+ * Publish the studio's story of a reviewed fork pull request through open_change,
  * at the version reviewed. The comment stand-in keeps the one comment the story
  * writes and every write. `publishAt` publishes the story again under a new title,
  * prepared at the version named, and answers what open_change said.
@@ -293,7 +293,7 @@ export async function publishForkStory(
   return { writes, comment: () => comment?.body, publishAt };
 }
 
-/** The crew's story of the fork's change, a text correction with no picture. */
+/** The studio's story of the fork's change, a text correction with no picture. */
 function forkStory(base: string, head: string, title: string): ChangePresentationDraft {
   return {
     title,

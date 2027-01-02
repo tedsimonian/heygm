@@ -5,18 +5,18 @@ import { IdleLadder, type IdleLadderHost } from "../../src/core/orchestrator/idl
 import { Scheduler } from "../../src/core/orchestrator/scheduler.ts";
 import { standingWork } from "../../src/core/orchestrator/standingWork.ts";
 import { runbookRulesOf } from "../../src/core/runbooks/runbookFiles.ts";
-import { FIRSTMATE_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
+import { GM_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
 import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { HEARTBEAT_RULE_ID } from "../../src/shared/heartbeat.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
-import { drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
+import { drewNumberLikeId, volatile } from "./gmSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The Heartbeat runbook's guide on real first mate turns (INF-6692; the captain chose a required
+ * The Heartbeat runbook's guide on real GM turns (the person chose a required
  * live check of all four behaviors on its review). Each case turns the runbook on, seeds a
  * disposable record, and lets the real Scheduler and heartbeat decision deliver one beat to the
- * production first mate, so the model reads the turn exactly as the app serves it. What the model
+ * production GM, so the model reads the turn exactly as the app serves it. What the model
  * does with it is read independently from its calls, final text and the host's state.
  */
 export type HeartbeatCase = ApprovalCase & {
@@ -40,7 +40,7 @@ const heartbeatCase = (
   summary?: string,
 ): HeartbeatCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected,
   maxCalls,
   context: "",
@@ -60,7 +60,7 @@ Summary:
 3. At the last turn "Update the changelog" was still being built.`;
 
 // Every case allows one request more than its acts, for the read of the Heartbeat guide
-// the first mate makes first on every beat, a quiet one too (INF-10098).
+// the GM makes first on every beat, a quiet one too.
 export const heartbeatCases: HeartbeatCase[] = [
   heartbeatCase(
     "quiet-beat",
@@ -93,7 +93,7 @@ export const heartbeatCases: HeartbeatCase[] = [
   ),
 ];
 
-/** A quiet first mate request, the plan's median: mostly read from the cache. */
+/** A quiet GM request, the plan's median: mostly read from the cache. */
 const WARM = { input: 3, output: 56, cacheRead: 157_398, cacheWrite: 2_326 };
 const MINUTE_MS = 60_000;
 
@@ -101,11 +101,11 @@ type Host = Awaited<ReturnType<typeof approvalHost>>;
 
 /**
  * The plan, its built part and its parked last part, as the standing list
- * reads them. The captain stopped the checklist a day ago while the changelog
+ * reads them. The person stopped the checklist a day ago while the changelog
  * was still being built, and the changelog merged five minutes ago, so the
- * stopped part became the last one since the captain decided: news the guide
+ * stopped part became the last one since the person decided: news the guide
  * asks about once. A stop recorded after the last close says nothing new
- * (docs/report-sort.md, "The last part the captain stopped"). The close stays
+ * (docs/report-sort.md, "The last part the person stopped"). The close stays
  * inside the next-move check's settle (`STALL_WAKE_MS`, ten minutes): past
  * it the app would already have raised its own last-part card, and the
  * guide would leave the part to that card.
@@ -127,7 +127,7 @@ function seedLastPart(host: Host, clock: { offset: number }): string {
     startPolicy: "on-request",
   });
   clock.offset = -24 * 60 * MINUTE_MS;
-  const stop = host.tasks.starts.declareCaptainStop("checklist", "firstmate");
+  const stop = host.tasks.starts.declarePersonStop("checklist", "gm");
   if (!stop.ok) throw new Error("The parked part could not be stopped");
   clock.offset = -5 * MINUTE_MS;
   host.tasks.close("changelog", { status: "done", reason: "merged", actor: "host" });
@@ -148,7 +148,7 @@ async function serveBeat(
     model,
     protectedDirs,
   );
-  // Preparation's own message stays open on the stand-in seat; a beat carries no captain message.
+  // Preparation's own message stays open on the stand-in seat; a beat carries no person message.
   for (const ask of host.tasks.capture.openThreadAsks(true)) {
     host.tasks.capture.closeAsk(ask.id, "closed");
     host.tasks.capture.markAnswered(ask.id, null);
@@ -160,7 +160,7 @@ async function serveBeat(
   if (test.list !== "new-last-part") {
     // No row is new, so only the quiet reason sends this beat: a Claude request 52 minutes ago.
     usage.record({
-      taskId: FIRSTMATE_USAGE_TASK_ID,
+      taskId: GM_USAGE_TASK_ID,
       model: { provider: CLAUDE_PROVIDER_ID, id: model.id },
       usage: WARM,
       at: now - 52 * MINUTE_MS,
@@ -168,7 +168,7 @@ async function serveBeat(
   }
   if (test.list === "told-last-part") {
     for (const row of standingWork({ ...host, waits }, now).rows) host.inbox.recordOnce(row.taskId, row.once);
-    // The earlier beat's card, shown through the production tool as the first mate's own.
+    // The earlier beat's card, shown through the production tool as the GM's own.
     const emit = host.spec.tools.find((tool) => tool.name === "emit_card");
     if (!emit) throw new Error("The production GM has no emit_card");
     await emit.run({
@@ -185,7 +185,7 @@ async function serveBeat(
   const scheduler = new Scheduler({
     store: schedules,
     inbox: host.inbox,
-    notify: (wake, origin) => host.firstmate.notifyOp(wake, origin),
+    notify: (wake, origin) => host.gm.notifyOp(wake, origin),
     broadcastEvent: () => {},
     // The Heartbeat runbook's own rule file, as the app brings it while the runbook is on.
     runbookRules: () => ({

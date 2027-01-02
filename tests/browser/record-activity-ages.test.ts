@@ -35,7 +35,7 @@ const TIMES = {
   noted: NOW - 20_000,
 };
 
-type RecordWindow = Window & typeof globalThis & { inf: unknown };
+type RecordWindow = Window & typeof globalThis & { gm: unknown };
 
 /** Waits for `view` to lay out and paint twice, so a resize observer's change has landed. */
 function painted(view: Window): Promise<void> {
@@ -60,7 +60,7 @@ async function drawRecord(tag: string, detail: TaskDetail): Promise<Document> {
   const doc = frame.contentDocument as Document;
   view.Date.now = () => NOW;
   let publish: (value: TaskDetail) => void = () => {};
-  view.inf = {
+  view.gm = {
     state: { view: "activity" },
     onState: () => () => {},
     action: () => Promise.resolve(),
@@ -108,7 +108,7 @@ function readAges(doc: Document, rtl: boolean) {
 
 test("every Activity age reads on one line in every catalog language, its words at one edge", async () => {
   const home = await seededHome(TIMES);
-  const detailOf = home["inf:tasks:detail"];
+  const detailOf = home["gm:tasks:detail"];
   if (typeof detailOf !== "function") throw new Error("the seeded home answers its task's record");
   const detail = (await detailOf("record-activity-ages")) as TaskDetail;
 

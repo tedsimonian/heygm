@@ -31,14 +31,14 @@ import { ProviderDecisionModel } from "./providerDecisionModel";
  * since W1 S10, by the machine's own Claude client on its default login.
  */
 export function startHomeDecisions(options: {
-  paths: Pick<AppPaths, "firstmateHomeDir" | "userData">;
+  paths: Pick<AppPaths, "gmHomeDir" | "userData">;
   standIns: Pick<
     StandIns,
     "jevUrl" | "geminiUrl" | "openRouterDecisionsBaseUrl" | "openCodeGoDecisionsBaseUrl"
   >;
   settings: Pick<
     SettingsStore,
-    | "getFirstmateAccount"
+    | "getGmAccount"
     | "getDecisions"
     | "setDecisions"
     | "getDecisionUses"
@@ -68,10 +68,10 @@ export function startHomeDecisions(options: {
 }): { decisions: DecisionModels; moveKeys: () => Promise<void> } {
   const { paths, standIns, settings, vault, baseRuntime, selectAccount } = options;
   const adaptedDecisionModel = new AdaptedDecisionModel({
-    homeDir: paths.firstmateHomeDir,
+    homeDir: paths.gmHomeDir,
     ...options.adapted,
     selectAccount,
-    flagshipAccountId: () => settings.getFirstmateAccount(),
+    flagshipAccountId: () => settings.getGmAccount(),
     runtimeFor: (accountId) => vault.runtimeFor(accountId),
     baseRuntime,
     offering: () => {
@@ -79,7 +79,7 @@ export function startHomeDecisions(options: {
       return answerer.kind === "adapted" ? answerer.offering : "auto";
     },
     prepareHome: async () => {
-      await mkdir(paths.firstmateHomeDir, { recursive: true });
+      await mkdir(paths.gmHomeDir, { recursive: true });
     },
   });
   // The native option (S7b): OFF by default and off by construction. The

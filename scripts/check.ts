@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 /**
  * The full lint, `pnpm check`: every step it names runs, one after another,
- * even after one fails, and the end names each step that failed (INF-5379's
+ * even after one fails, and the end names each step that failed (an earlier task's
  * plan, piece 3). As an `&&` chain it stopped at the first failure, so a
  * file-size refusal hid the eighteen lints after it, and each repair of a
  * held batch found only the next failure on its next round.

@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { WorkPosture } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
@@ -8,8 +8,8 @@ import { TaskService } from "./taskService";
 import { PRESENTATION_WAIT_MS, WorkPresentation } from "./workPresentation";
 
 /**
- * INF-1073: the captain still saw keystrokes lag in the message box while
- * crewmates were started and messaged, and asked for a guard that cannot
+ * The person still saw keystrokes lag in the message box while
+ * helpers were started and messaged, and asked for a guard that cannot
  * fail on a busy Mac. These tests count work, never time: how many
  * presentation passes one change runs and how many postures they read.
  */
@@ -17,9 +17,9 @@ import { PRESENTATION_WAIT_MS, WorkPresentation } from "./workPresentation";
 function setup() {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, now: () => 10_000 });
-  // Three crewmates waiting on their next request and two planned tasks,
-  // the shape of a fleet the captain types beside.
-  for (const id of ["crew-1", "crew-2", "crew-3"])
+  // Three helpers waiting on their next request and two planned tasks,
+  // the shape of a fleet the person types beside.
+  for (const id of ["studio-1", "studio-2", "studio-3"])
     seedTask(tasks, {
       id,
       title: `Inspect the input preparation ${id}`,
@@ -30,7 +30,7 @@ function setup() {
     seedTask(tasks, { id, title: `Review ${id}`, status: "queued", startPolicy: "on-request" });
   const postures = new Map<string, WorkPosture>();
   const reads: string[] = [];
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   let passes = 0;
   const protocol = new TaskProtocol({
     tasks,
@@ -52,10 +52,10 @@ function setup() {
   };
   let onCounts: (() => void) | undefined;
   // The event seam as services wires it: every event reaches the pass.
-  const broadcast = (event: FmEvent) => {
+  const broadcast = (event: GmEvent) => {
     events.push(event);
     presentation.heard(event);
-    if (event.type === "crew_counts") onCounts?.();
+    if (event.type === "studio_counts") onCounts?.();
   };
   const durations: number[] = [];
   const presentation = new WorkPresentation({
@@ -90,15 +90,15 @@ function setup() {
   };
 }
 
-const changedEvents = (events: FmEvent[]) => events.filter((e) => e.type === "task_changed");
+const changedEvents = (events: GmEvent[]) => events.filter((e) => e.type === "task_changed");
 
-describe("the presentation pass (INF-1073)", () => {
-  // INF-1348: yielding between housekeeping registrations must not multiply
+describe("the presentation pass", () => {
+  // Yielding between housekeeping registrations must not multiply
   // the expensive derived refresh; publish once after the whole sweep.
   it("shares one measured refresh across a sweep's turns and releases queued work only once", async () => {
     const f = setup();
     const release = f.presentation.hold();
-    for (const id of ["crew-1", "crew-2", "crew-3"]) {
+    for (const id of ["studio-1", "studio-2", "studio-3"]) {
       f.postures.set(id, { state: "active", reason: "turn" });
       f.tasks.turns.setActivity(id, "running");
       await f.settled();
@@ -110,8 +110,8 @@ describe("the presentation pass (INF-1073)", () => {
     expect(f.passes()).toBe(1);
     expect(f.durations).toHaveLength(1);
     expect(f.durations[0]).toBeGreaterThanOrEqual(0);
-    expect(f.events.filter((event) => event.type === "crew_counts")).toEqual([
-      { type: "crew_counts", working: 3, idle: 0, queued: 2 },
+    expect(f.events.filter((event) => event.type === "studio_counts")).toEqual([
+      { type: "studio_counts", working: 3, idle: 0, queued: 2 },
     ]);
     // Releasing before an already queued pass runs also shares it.
     f.presentation.schedule();
@@ -126,24 +126,24 @@ describe("the presentation pass (INF-1073)", () => {
     await f.settled();
     expect(f.passes()).toBe(2);
   });
-  it("reads each live row's posture once for one task write, and counts the crew from those readings", async () => {
+  it("reads each live row's posture once for one task write, and counts the studio from those readings", async () => {
     const f = setup();
     f.presentation.schedule();
     await f.settled();
     f.reset();
-    const changedId = "crew-1";
+    const changedId = "studio-1";
     f.postures.set(changedId, { state: "active", reason: "turn" });
     f.tasks.turns.setActivity(changedId, "running");
     await f.settled();
     expect(f.passes()).toBe(1);
-    // INF-2186: one read for the write, then each live row exactly once.
+    // One read for the write, then each live row exactly once.
     // Republish reuses that reading; requiring another would restore the freeze.
     expect([...f.reads].sort()).toEqual(
       [changedId, ...f.tasks.listLive().map((record) => record.id)].sort(),
     );
     expect(changedEvents(f.events).length).toBe(2);
-    expect(f.events.filter((e) => e.type === "crew_counts")).toEqual([
-      { type: "crew_counts", working: 1, idle: 2, queued: 2 },
+    expect(f.events.filter((e) => e.type === "studio_counts")).toEqual([
+      { type: "studio_counts", working: 1, idle: 2, queued: 2 },
     ]);
     f.close();
   });
@@ -153,14 +153,14 @@ describe("the presentation pass (INF-1073)", () => {
     f.presentation.schedule();
     await f.settled();
     f.reset();
-    for (const id of ["crew-1", "crew-2", "crew-3"]) {
+    for (const id of ["studio-1", "studio-2", "studio-3"]) {
       f.postures.set(id, { state: "active", reason: "turn" });
       f.tasks.turns.setActivity(id, "running");
     }
     await f.settled();
     expect(f.passes()).toBe(1);
-    expect(f.events.filter((e) => e.type === "crew_counts")).toEqual([
-      { type: "crew_counts", working: 3, idle: 0, queued: 2 },
+    expect(f.events.filter((e) => e.type === "studio_counts")).toEqual([
+      { type: "studio_counts", working: 3, idle: 0, queued: 2 },
     ]);
     f.close();
   });
@@ -176,7 +176,7 @@ describe("the presentation pass (INF-1073)", () => {
     await f.settled();
     f.reset();
     await new Promise<void>((resolve) => {
-      const ids = ["crew-1", "crew-2", "crew-3"];
+      const ids = ["studio-1", "studio-2", "studio-3"];
       for (const id of ids)
         setImmediate(() => {
           f.postures.set(id, { state: "active", reason: "turn" });
@@ -186,8 +186,8 @@ describe("the presentation pass (INF-1073)", () => {
     });
     await f.settled();
     expect(f.passes()).toBe(1);
-    expect(f.events.filter((e) => e.type === "crew_counts")).toEqual([
-      { type: "crew_counts", working: 3, idle: 0, queued: 2 },
+    expect(f.events.filter((e) => e.type === "studio_counts")).toEqual([
+      { type: "studio_counts", working: 3, idle: 0, queued: 2 },
     ]);
     f.close();
   });
@@ -201,15 +201,15 @@ describe("the presentation pass (INF-1073)", () => {
     f.onCounts(() => {
       if (reacted) return;
       reacted = true;
-      f.postures.set("crew-2", { state: "active", reason: "job" });
-      f.tasks.turns.setActivity("crew-2", "running");
+      f.postures.set("studio-2", { state: "active", reason: "job" });
+      f.tasks.turns.setActivity("studio-2", "running");
     });
-    f.postures.set("crew-1", { state: "active", reason: "turn" });
-    f.tasks.turns.setActivity("crew-1", "running");
+    f.postures.set("studio-1", { state: "active", reason: "turn" });
+    f.tasks.turns.setActivity("studio-1", "running");
     await f.settled();
     expect(f.passes()).toBe(2);
-    expect(f.events.filter((e) => e.type === "crew_counts").at(-1)).toEqual({
-      type: "crew_counts",
+    expect(f.events.filter((e) => e.type === "studio_counts").at(-1)).toEqual({
+      type: "studio_counts",
       working: 2,
       idle: 1,
       queued: 2,
@@ -217,14 +217,14 @@ describe("the presentation pass (INF-1073)", () => {
     // The supervisor's own counts (a turn ended without a write) ask too.
     f.reset();
     f.onCounts(() => {});
-    f.postures.set("crew-1", { state: "idle", reason: "inactive" });
-    f.presentation.heard({ type: "crew_counts", working: 1, idle: 2, queued: 2 });
+    f.postures.set("studio-1", { state: "idle", reason: "inactive" });
+    f.presentation.heard({ type: "studio_counts", working: 1, idle: 2, queued: 2 });
     await f.settled();
     expect(f.passes()).toBe(1);
     f.close();
   });
 
-  // INF-11133: the stalls recorded in 0.8.17-alpha.148. A pass that ran at the end of the turn
+  // The stalls recorded in 0.8.17-alpha.148. A pass that ran at the end of the turn
   // whose write asked for it added its time to that turn's, and ran inside 81% of the main
   // thread's stalls. The freeze recorder's 10 ms heartbeat stands for the work already waiting.
   it("runs in a turn of its own after work already waiting, and asks over its wait share it", async () => {
@@ -240,20 +240,20 @@ describe("the presentation pass (INF-1073)", () => {
         f.postures.set(id, { state: "active", reason: "turn" });
         f.tasks.turns.setActivity(id, "running");
       };
-      write("crew-1");
+      write("studio-1");
       await vi.advanceTimersByTimeAsync(10);
       expect(heartbeats).toEqual([0]);
       // Writes in later turns within the wait share the pass and do not put it off.
       await vi.advanceTimersByTimeAsync(90);
-      write("crew-2");
+      write("studio-2");
       await vi.advanceTimersByTimeAsync(100);
-      write("crew-3");
+      write("studio-3");
       await vi.advanceTimersByTimeAsync(PRESENTATION_WAIT_MS - 201);
       expect(f.passes()).toBe(0);
       await vi.advanceTimersByTimeAsync(1);
       expect(f.passes()).toBe(1);
-      expect(f.events.filter((e) => e.type === "crew_counts")).toEqual([
-        { type: "crew_counts", working: 3, idle: 0, queued: 2 },
+      expect(f.events.filter((e) => e.type === "studio_counts")).toEqual([
+        { type: "studio_counts", working: 3, idle: 0, queued: 2 },
       ]);
       f.close();
     } finally {
@@ -261,20 +261,20 @@ describe("the presentation pass (INF-1073)", () => {
     }
   });
 
-  // INF-11967: on 0.8.18-alpha.161 the board went out 48 times a minute against 33 on alpha.152
-  // at the same crew load. The pass, now PRESENTATION_WAIT_MS after the write that asked for it,
+  // On 0.8.18-alpha.161 the board went out 48 times a minute against 33 on alpha.152
+  // at the same studio load. The pass, now PRESENTATION_WAIT_MS after the write that asked for it,
   // published again the row that write's own push had already carried, and sent a second push.
-  it("sends one board push for a write that moves its own row, and still counts the crew", async () => {
+  it("sends one board push for a write that moves its own row, and still counts the studio", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setImmediate", "clearImmediate"] });
     try {
       const db = openInMemoryDatabase();
       const tasks = new TaskService({ db, now: () => 10_000 });
-      for (const id of ["crew-1", "crew-2", "crew-3"])
+      for (const id of ["studio-1", "studio-2", "studio-3"])
         seedTask(tasks, { id, title: `Inspect the input preparation ${id}`, status: "idle" });
       for (const id of ["planned-1", "planned-2"])
         seedTask(tasks, { id, title: `Review ${id}`, status: "queued", startPolicy: "on-request" });
       const postures = new Map<string, WorkPosture>();
-      const events: FmEvent[] = [];
+      const events: GmEvent[] = [];
       const pushes: string[] = [];
       const protocol = new TaskProtocol({
         tasks,
@@ -290,7 +290,7 @@ describe("the presentation pass (INF-1073)", () => {
           return () => {};
         },
       });
-      const broadcast = (event: FmEvent) => {
+      const broadcast = (event: GmEvent) => {
         events.push(event);
         presentation.heard(event);
       };
@@ -302,19 +302,19 @@ describe("the presentation pass (INF-1073)", () => {
       pushes.length = 0;
       events.length = 0;
 
-      postures.set("crew-1", { state: "active", reason: "turn" });
-      tasks.turns.setActivity("crew-1", "running");
+      postures.set("studio-1", { state: "active", reason: "turn" });
+      tasks.turns.setActivity("studio-1", "running");
       await vi.advanceTimersByTimeAsync(BOARD_PUSH_COALESCE_MS);
-      expect(pushes).toEqual(["inf:tasks:delta"]);
+      expect(pushes).toEqual(["gm:tasks:delta"]);
       await vi.advanceTimersByTimeAsync(PRESENTATION_WAIT_MS + BOARD_PUSH_COALESCE_MS);
-      expect(pushes).toEqual(["inf:tasks:delta"]);
+      expect(pushes).toEqual(["gm:tasks:delta"]);
       expect(
         changedEvents(events).map((event) =>
           event.type === "task_changed" ? [event.taskId, event.workPosture] : [],
         ),
-      ).toEqual([["crew-1", { state: "active", reason: "turn" }]]);
-      expect(events.filter((e) => e.type === "crew_counts")).toEqual([
-        { type: "crew_counts", working: 1, idle: 2, queued: 2 },
+      ).toEqual([["studio-1", { state: "active", reason: "turn" }]]);
+      expect(events.filter((e) => e.type === "studio_counts")).toEqual([
+        { type: "studio_counts", working: 1, idle: 2, queued: 2 },
       ]);
       presentation.dispose();
       protocol.dispose();
@@ -324,7 +324,7 @@ describe("the presentation pass (INF-1073)", () => {
     }
   });
 
-  // INF-17250: a busy computer makes a close's board update and this pass late together, and run
+  // A busy computer makes a close's board update and this pass late together, and run
   // from the wait's own timer the two were one stretch of the main thread.
   it("waits for a turn past the timers due with its wait, which a hold or the stop still ends", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -375,7 +375,7 @@ describe("the presentation pass (INF-1073)", () => {
     }
   });
 
-  // INF-11133's rule for the pass that waits: no pass runs while a hold is kept or after the pass
+  // An earlier task's rule for the pass that waits: no pass runs while a hold is kept or after the pass
   // stops, each pass answers an ask not yet answered, and each ask is answered by the end of the
   // first PRESENTATION_WAIT_MS, from the ask on, in which no hold is kept, unless the pass stopped.
   // A bounded check: every sequence of up to six events, each an ask, a hold, the release of the
@@ -463,31 +463,31 @@ describe("the presentation pass (INF-1073)", () => {
     }
   });
 
-  // The turn-end stalls recorded in 0.8.16-alpha.135: a crew change asks the pass for its counts
+  // The turn-end stalls recorded in 0.8.16-alpha.135: a studio change asks the pass for its counts
   // instead of reading them where it happens. A planned task claimed to start reads the same
   // posture as before, as an open row and an active row with nothing running do, yet it moves a
   // count from planned to idle.
-  it("announces a crew change's counts when the change moved no row's posture", async () => {
+  it("announces a studio change's counts when the change moved no row's posture", async () => {
     const f = setup();
     f.presentation.schedule();
     await f.settled();
     f.reset();
     expect(f.tasks.starts.claimForDispatch("planned-1")).toBe(true);
-    f.presentation.crewChanged();
+    f.presentation.studioChanged();
     await f.settled();
     expect(f.passes()).toBe(1);
-    expect(f.events.filter((e) => e.type === "crew_counts")).toEqual([
-      { type: "crew_counts", working: 0, idle: 4, queued: 1 },
+    expect(f.events.filter((e) => e.type === "studio_counts")).toEqual([
+      { type: "studio_counts", working: 0, idle: 4, queued: 1 },
     ]);
     f.close();
   });
 
-  // INF-9428's captain pick: name what triggered each presentation-refresh and board-push run,
+  // An earlier task's person pick: name what triggered each presentation-refresh and board-push run,
   // including the enclosing step when one is active.
   it("names what triggered each presentation-refresh and board-push run", async () => {
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db, now: () => 10_000 });
-    seedTask(tasks, { id: "crew-1", title: "Run check", status: "idle" });
+    seedTask(tasks, { id: "studio-1", title: "Run check", status: "idle" });
     const recorded: { name: string; triggers?: readonly string[] }[] = [];
     let current: string | null = null;
     const protocol = new TaskProtocol({
@@ -520,7 +520,7 @@ describe("the presentation pass (INF-1073)", () => {
     recorded.length = 0;
 
     current = "turn-end";
-    tasks.turns.setActivity("crew-1", "running");
+    tasks.turns.setActivity("studio-1", "running");
     presentation.schedule("inbox");
     current = null;
 

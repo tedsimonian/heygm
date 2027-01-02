@@ -14,11 +14,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `cards-diagram` part (scripts/android-test-plan.ts), what the iPhone's `testCardDiagramCover` checks: INF-3881, the
- * captain: "the diagram part needs the ability to full screen like picture views. don't let scroll zoom it because that
+ * The `cards-diagram` part (scripts/android-test-plan.ts), what the iPhone's `testCardDiagramCover` checks: The
+ * person: "the diagram part needs the ability to full screen like picture views. don't let scroll zoom it because that
  * breaks the card scroll flow ... also take care of the same on phone".
  *
- * Data: a first mate card holding the Advanced architecture map part filled with this project's own map files, with
+ * Data: a GM card holding the Advanced architecture map part filled with this project's own map files, with
  * words under it so the card is taller than the screen. Completion: one finger dragged up from the map in the card
  * scrolls the card and opens nothing; a tap on the map opens the Card diagram cover with the live map, where a pinch
  * enlarges a box, a drag moves it, Fit fits it again, a tap chooses the box, a tap on the chosen box goes into it, and
@@ -172,9 +172,9 @@ class CardsDiagramJourney : Journey() {
     }
 
     /**
-     * INF-16998's approved plan, what the iPhone's `verifyCompareDrag` checks: a finger dragged sideways on a Before and
+     * An approved plan, what the iPhone's `verifyCompareDrag` checks: a finger dragged sideways on a Before and
      * After pair moves its line, and the pair's stage claims `pan-y`, so a finger dragged up from the pair scrolls the
-     * card and leaves the line where it was. Data: a first mate card holding one pair with words under it, whose own
+     * card and leaves the line where it was. Data: a GM card holding one pair with words under it, whose own
      * script writes where the line stands. Completion: the sideways drag moves the line toward where the finger rests;
      * the drag up moves the pair up the screen, the words still say where the sideways drag left the line, and no
      * picture viewer opened. It runs inside the part's one test, as each Android journey class is one run of one test

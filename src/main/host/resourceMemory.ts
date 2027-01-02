@@ -48,8 +48,8 @@ export function macPressureFromSysctl(text: string): MacMemoryPressure | null {
  * The pressure level a development or end-to-end run stands in for macOS's
  * with HEYGM_MEMORY_PRESSURE (`normal`, `warning` or `critical`), as it
  * does the microphone's answer: the computer running a test is not the one
- * the test describes, and its own load would otherwise wake the app's first
- * mate partway through. A packaged build always reads macOS.
+ * the test describes, and its own load would otherwise wake the app's
+ * GM partway through. A packaged build always reads macOS.
  */
 export function memoryPressureStandIn(
   env: Readonly<Record<string, string | undefined>>,

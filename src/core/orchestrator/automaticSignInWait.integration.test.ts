@@ -22,19 +22,19 @@ import {
   requestDeadlinesOnLoadClock,
   unitLoadClock,
 } from "../../../tests/helpers/budgets";
-import { fakeCrewmate, intentOf, setup } from "../../../tests/helpers/crewHarness";
 import { tickedLoadClock } from "../../../tests/helpers/loadClock";
 import {
   orderPolicyOnlyRoute,
   preparePolicyOnlyRoute,
 } from "../../../tests/helpers/policyOnlyRouting";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, intentOf, setup } from "../../../tests/helpers/studioHarness";
 import { type GitRouteHandle, openGitRoute } from "../forge/gitEndpoint/openGitRoute";
 import { captureLoginPath } from "../hostEnv";
 import { AutomaticPlacement } from "../placed/automaticPlacement";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { WorkDevices } from "../placed/workDevices";
 import { thisDeviceSystem } from "../platform";
 import type { RoutePreview, Router } from "../routing/router";
@@ -47,11 +47,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
- * INF-9012, from a user's report: on a fresh install with no GitHub sign-in,
+ * From a user's report: on a fresh install with no GitHub sign-in,
  * a task for a private GitHub project on Automatic, a new project's default,
  * waited with "Waiting for a computer that can take this task. This
  * computer: project access could not be checked." and no card, until the
- * first mate was asked. Automatic reads project access with `git ls-remote`,
+ * GM was asked. Automatic reads project access with `git ls-remote`,
  * which GitHub refuses for want of a sign-in, and read that refusal as
  * unknown; only a start's own fetch, which Automatic never reached, held the
  * task on the sign-in and raised its card.
@@ -253,7 +253,7 @@ async function commission(
   const here = thisDeviceSystem().system;
   const there = here === "linux" ? "macos" : "linux";
   let placement: AutomaticPlacement | undefined;
-  const ctx = setup(fakeCrewmate(), {
+  const ctx = setup(fakeHelper(), {
     realWorkspace: true,
     automatic: {
       choose: (...args: Parameters<AutomaticPlacement["choose"]>) =>
@@ -265,7 +265,7 @@ async function commission(
             computers: () => [],
             nameOf: () => macMini.name,
             placeOf: () => ({ label: macMini.name, where: "on Mac mini", who: macMini.name }),
-          } as unknown as CrewMachines,
+          } as unknown as StudioMachines,
         }
       : {}),
   });
@@ -357,7 +357,7 @@ describe("an Automatic task for a project whose host asks for a sign-in this com
     try {
       await vi.waitFor(() =>
         expect(tasks.get(taskId)?.gate).toMatchObject({
-          kind: "captain",
+          kind: "person",
           ref: `forge-sign-in:${HOST}`,
         }),
       );
@@ -373,7 +373,7 @@ describe("an Automatic task for a project whose host asks for a sign-in this com
   });
 
   /**
-   * INF-9188: on a Mac loaded by other runs, the case above failed 5 times
+   * On a Mac loaded by other runs, the case above failed 5 times
    * in 115. The read's git ran past Automatic's 5 s limit on the wall clock,
    * project access read unknown, and no sign-in wait came. Here other work
    * holds the run through the whole read: its clock counts none of it, and
@@ -396,7 +396,7 @@ describe("an Automatic task for a project whose host asks for a sign-in this com
     try {
       await vi.waitFor(() =>
         expect(tasks.get(taskId)?.gate).toMatchObject({
-          kind: "captain",
+          kind: "person",
           ref: `forge-sign-in:${HOST}`,
         }),
       );
@@ -413,7 +413,7 @@ describe("an Automatic task for a project whose host asks for a sign-in this com
     try {
       await vi.waitFor(() =>
         expect(tasks.get(taskId)?.gate).toMatchObject({
-          kind: "captain",
+          kind: "person",
           ref: deviceForgeGateRef(HOST, macMini.id),
         }),
       );

@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { firstmatePauseTitle } from "../../src/core/orchestrator/hostCards";
+import { gmPauseTitle } from "../../src/core/orchestrator/hostCards";
 import { KEYCHAIN_VALUE_FAILURE_DETAIL, type QuotaProviderView } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
@@ -101,7 +101,7 @@ test("a locked store says so, offers Retry, and never asks for Always Allow", as
     // No Sign in beside Retry: Retry and the row's menu are its only buttons.
     await expect(row.getByRole("button")).toHaveCount(2);
     const titles = await cardTitles(app.page);
-    expect(titles).not.toContain(firstmatePauseTitle("signed_out", "Claude"));
+    expect(titles).not.toContain(gmPauseTitle("signed_out", "Claude"));
     await row.screenshot({ path: test.info().outputPath("dark-settings-claude-locked-store.png") });
   } finally {
     await app.close();

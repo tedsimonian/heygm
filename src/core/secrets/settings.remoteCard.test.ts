@@ -11,7 +11,7 @@ import { decisionMessage } from "./approvals";
 import { ProtectedSecrets } from "./protected";
 import { SecretsSettings } from "./settings";
 
-// The captain's gray phone buttons (reproduced in INF-8083): an accepted
+// The person's gray phone buttons (reproduced in an earlier task): an accepted
 // remote Allow takes the card down without waiting for the recipient to exit.
 it("withdraws a remotely allowed card within 500 ms while its program is still running", async () => {
   const dir = scratchDir("secrets-remote-card-");

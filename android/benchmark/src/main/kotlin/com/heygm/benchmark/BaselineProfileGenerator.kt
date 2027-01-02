@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
 
 /**
  * Writes the app's Baseline Profile, `app/src/main/generated/baselineProfiles/baseline-prof.txt`, from the paths a
- * person takes first: the app's start, joining a computer, Home's cards, the crew scene drawing and scrolling Tasks.
+ * person takes first: the app's start, joining a computer, Home's cards, the studio scene drawing and scrolling Tasks.
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
@@ -25,12 +25,12 @@ class BaselineProfileGenerator {
             pressHome()
             startActivityAndWait()
             join()
-            // Seeds 24 crewmates and raises a card on every pass; answering it leaves the stage to the crew scene.
+            // Seeds 24 helpers and raises a card on every pass; answering it leaves the stage to the studio scene.
             TestHome.post("scene-drift-card")
             check(device.wait(Until.hasObject(By.res("card-row")), 30_000)) { "Home's card row never showed" }
             clearStage()
             Thread.sleep(3_000)
-            // The same 24 crewmates fill Tasks past one screen, so its rows compile ahead of a first scroll.
+            // The same 24 helpers fill Tasks past one screen, so its rows compile ahead of a first scroll.
             device.findObject(By.res("tab-tasks")).click()
             check(device.wait(Until.hasObject(By.res("tasks-list")), 10_000)) { "Tasks never showed its list" }
             val list = device.findObject(By.res("tasks-list"))

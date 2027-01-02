@@ -10,7 +10,7 @@ import { CustomApiError } from "./customApiPolicy";
 import { createPiSessionFactory } from "./session";
 import { UNANSWERED_CALL_TEXT } from "./unansweredCalls";
 
-/** English prose, repeated to a byte size. INF-202's paste, not a repeated letter. */
+/** English prose, repeated to a byte size. An earlier task's paste, not a repeated letter. */
 function englishPaste(bytes: number): string {
   const prose = readFileSync(join(__dirname, "../../../docs/architecture.md"), "utf8").replace(
     /[^\x20-\x7e\n]/g,
@@ -77,7 +77,7 @@ it("sends a paste the old context check refused, and answers it", async () => {
 });
 
 it("shows a server overflow as the context refusal, not a general server error", async () => {
-  // INF-447: exhausted recovery also names the overflow for the session's owner.
+  // Exhausted recovery also names the overflow for the session's owner.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.enforce(20_000, 300, 2.5);
   try {
@@ -101,7 +101,7 @@ it("shows a server overflow as the context refusal, not a general server error",
 });
 
 it("shortens the chat and answers when the server counts more tokens than Pi estimates", async () => {
-  // INF-202: the server counts more strictly and reports nothing, so Pi sends
+  // The server counts more strictly and reports nothing, so Pi sends
   // on its own estimate, the server refuses, and the shortened retry is answered.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.enforce(20_000, 0, 2.5, false);
@@ -136,7 +136,7 @@ it("shortens the chat and answers when the server counts more tokens than Pi est
 });
 
 it("shows a refusal instead of a trimmed reply when the retry cannot recover", async () => {
-  // INF-447: the owner may renew only after Pi's own recovery has failed.
+  // The owner may renew only after Pi's own recovery has failed.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.enforce(20_000, 300);
   try {
@@ -163,7 +163,7 @@ it("shows a refusal instead of a trimmed reply when the retry cannot recover", a
 });
 
 it("compacts a small custom window instead of filling it on the first turns", async () => {
-  // INF-202: a small window compacts from the server's count, not on the first turn.
+  // A small window compacts from the server's count, not on the first turn.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.count();
   try {
@@ -193,7 +193,7 @@ it("compacts a small custom window instead of filling it on the first turns", as
 });
 
 it("keeps a full-length reply when the server sends no usage", async () => {
-  // INF-202: a full-length reply with no usage count is kept, not run again.
+  // A full-length reply with no usage count is kept, not run again.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.lengthWithoutUsage();
   try {
@@ -223,7 +223,7 @@ it("keeps a full-length reply when the server sends no usage", async () => {
 });
 
 it("still compacts after a full-length reply when the server sends no usage", async () => {
-  // INF-202: that kept reply does not become the size later turns measure from.
+  // That kept reply does not become the size later turns measure from.
   const { api, session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   api.lengthWithoutUsage();
   try {
@@ -249,7 +249,7 @@ it("still compacts after a full-length reply when the server sends no usage", as
 });
 
 it("compacts a small window from the character estimate when the server sends no usage", async () => {
-  // INF-202: a server that sends no usage still shortens the chat from the character estimate.
+  // A server that sends no usage still shortens the chat from the character estimate.
   const { session, events } = await smallWindowSession({ context: 20_000, output: 4_000 });
   try {
     for (let turn = 1; turn <= 12; turn++) {
@@ -269,7 +269,7 @@ it("compacts a small window from the character estimate when the server sends no
   }
 });
 
-// INF-3089: a quit while a tool runs saves the call with no result, and a
+// A quit while a tool runs saves the call with no result, and a
 // custom connection refused every later turn of that record.
 it.each([0, 3])(
   "answers a call a quit left unanswered as unknown, and sends the next turn after %i refused",
