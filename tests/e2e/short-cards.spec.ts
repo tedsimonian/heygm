@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { verifyCardImages } from "../../src/core/pi/cardImages";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -12,6 +12,7 @@ import { REVIEW_CAREFULLY_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
 import { encodePng } from "./pictureFixtures";
 import { shownCard, shownCardFrame } from "./stack";
 import { runFromSearch } from "./windowKeys";
@@ -214,6 +215,109 @@ test("a job's page shows how the work looks now, in plain words", async () => {
     await expect(quest.getByRole("button", { name: "after" })).toBeVisible();
     await expect(quest.locator('[data-task-fact="now"]')).toContainText(GLOWS);
     await expect(page.locator("[data-record-context]")).toContainText(m.jobAdded());
+  } finally {
+    await app.close();
+  }
+});
+
+const KEYS = ["Steam", "Itch", "Epic", "Sound"];
+
+/** Three cards whose own rows leave little room for their words: a red warning, five long answers, four fields. */
+function seedCrowded(userDataDir: string) {
+  const db = openDatabase(userDataDir);
+  try {
+    seedTask(new TaskService({ db, strict: true }), {
+      id: "bees",
+      title: "Build the bees",
+      status: "idle",
+    });
+    const cards = new CardStore(db);
+    const words = `<div>${`<p>${LONG}</p>`.repeat(3)}<canvas width="600" height="300"></canvas><p>The very last line.</p></div>`;
+    const card = { taskId: "bees", meta: "", status: "ready" as const, createdAt: Date.now() };
+    cards.upsert({
+      ...card,
+      id: "warned",
+      author: "helper",
+      priority: 90,
+      title: "Your bees have a whole year",
+      body: words,
+      risk: RISK,
+      actions: [
+        { id: "add", label: "Add it to the game", variant: "primary", default: true },
+        { id: "later", label: "Not yet" },
+      ],
+    });
+    cards.upsert({
+      ...card,
+      id: "answers",
+      author: "helper",
+      priority: 80,
+      title: "Which bees do you want?",
+      body: words,
+      actions: ["sleep", "fly", "sing", "dig", "hide"].map((does) => ({
+        id: does,
+        label: `Bees that ${does} all winter and wake up in the first warm week`,
+      })),
+    });
+    const fields = KEYS.map((name, at) => ({ id: `f${at}`, name, place: "The store page" }));
+    cards.upsert({
+      ...card,
+      id: "fields",
+      author: "host",
+      priority: 70,
+      title: "Keys for your stores",
+      body: words,
+      actions: [
+        {
+          id: "keep",
+          label: "Keep",
+          effect: { kind: "host", op: "secrets-keep", arg: JSON.stringify({ fields }) },
+        },
+        { id: "no", label: "Not now" },
+      ],
+    });
+  } finally {
+    db.close();
+  }
+}
+
+test("in the smallest window the wheel reaches every word and every button of a crowded card", async () => {
+  const userDataDir = scratchDir("heygm-short-cards-crowded-");
+  seedCrowded(userDataDir);
+  const { app, page } = await launchApp({ userDataDir, lists: "new-profile" });
+  try {
+    await resizeWindow(app, page, { width: 960, height: 640 });
+    /** Turns the wheel over `place` a notch at a time until `seen` stands whole in sight, as a person would. */
+    const wheelTo = async (place: Locator, seen: Locator) => {
+      await place.hover();
+      await expect(async () => {
+        await page.mouse.wheel(0, 60);
+        await expect(seen).toBeInViewport({ ratio: 1, timeout: 150 });
+      }).toPass({ timeout: 15_000 });
+    };
+    const reach = async (title: string, last: Locator) => {
+      const card = shownCard(page, title);
+      const body = card.locator("[data-card-body]");
+      // Its words are there to read before anyone scrolls.
+      await expect(shownCardFrame(page).getByText(LONG.trim()).first()).toBeInViewport();
+      await wheelTo(body, shownCardFrame(page).getByText("The very last line."));
+      await wheelTo(card.locator("[data-card-head]"), last);
+    };
+    const warned = shownCard(page, "Your bees have a whole year");
+    await test.step("the wheel works on the red warning too, which moves with the words", async () => {
+      const end = shownCardFrame(page).getByText("The very last line.");
+      await expect(end).not.toBeInViewport();
+      await wheelTo(warned.getByText(m.cardRiskHigh()), end);
+      await expect(warned.locator("[data-risk-band]")).not.toBeInViewport();
+    });
+    await shownCardFrame(page).getByText(LONG.trim()).first().scrollIntoViewIfNeeded();
+    await reach("Your bees have a whole year", warned.locator('[data-card-press="add"]'));
+    await page.getByRole("button", { name: "Next card" }).click();
+    const answers = shownCard(page, "Which bees do you want?");
+    await reach("Which bees do you want?", answers.locator('[data-card-press="hide"]'));
+    await page.getByRole("button", { name: "Next card" }).click();
+    const fields = shownCard(page, "Keys for your stores");
+    await reach("Keys for your stores", fields.locator('[data-card-press="keep"]'));
   } finally {
     await app.close();
   }

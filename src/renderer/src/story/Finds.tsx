@@ -267,7 +267,7 @@ export function Finds({ book }: { book: StoryBook }) {
         ) : null}
         <FoundPieces book={book} />
         {all.length === 0 && !adding ? <p data-story-hint="">{m.storyFindsEmpty()}</p> : null}
-        <div data-story-grid="">
+        <div data-story-grid="" data-card-row="">
           {pages.map((page) => (
             <FoundOn key={page.id} book={book} page={page} only={shown?.id ?? null} />
           ))}

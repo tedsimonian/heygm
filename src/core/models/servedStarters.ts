@@ -1,12 +1,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import {
+  CODEX_CLIENT_VERSION_PATTERN,
   putServedStarters,
   type SavedServedStarters,
   savedServedStartersSchema,
   servedStartersSchema,
 } from "@shared/modelSlots";
+import { isNewerVersion } from "@shared/semver";
 import { STARTERS_URL } from "../update/updateChannels";
-import { putServedCodexClientVersion } from "./piAccountLists";
+import { codexClientVersion, putServedCodexClientVersion } from "./piAccountLists";
 
 /**
  * The served starter list (docs/model-lists.md, "The served starter list"):
@@ -22,10 +24,19 @@ import { putServedCodexClientVersion } from "./piAccountLists";
  *
  * The same file names the Codex client version Codex's model list is asked
  * as (`codexClientVersion`), so a new Codex model reaches every install
- * with no release too; the shipped version stays the floor.
+ * with no release too; the shipped version stays the floor. Codex's own
+ * newest release (`CODEX_RELEASE_URL`) raises it with nobody editing the
+ * file: the newer of the two is asked as.
  */
 
 export const STARTERS_REFRESH_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Codex's own newest release, as its public package registry names it. Codex
+ * hides a model from a client older than the one it needs, so HeyGM asks as
+ * the newest and a new model shows with no release of ours.
+ */
+export const CODEX_RELEASE_URL = "https://registry.npmjs.org/@openai/codex/latest";
 
 export type ServedStartersStore = {
   getServedStarters(): SavedServedStarters | null;
@@ -61,6 +72,11 @@ export type ServedStartersOptions = {
   settings: ServedStartersStore;
   /** The served file; this build's own tap's by default. */
   url?: string;
+  /**
+   * Where Codex's newest release is named. A run that names its own served
+   * file asks only that file unless it names this too.
+   */
+  codexReleaseUrl?: string;
   fetchImpl?: typeof fetch;
   now: () => number;
   /**
@@ -81,6 +97,7 @@ export type ServedStartersReader = {
 
 export function createServedStarters(options: ServedStartersOptions): ServedStartersReader {
   const url = options.url ?? STARTERS_URL;
+  const codexReleaseUrl = options.codexReleaseUrl ?? (options.url ? undefined : CODEX_RELEASE_URL);
   const fetchImpl: typeof fetch =
     options.fetchImpl ?? ((input, init) => globalThis.fetch(input, init));
   const putsStarters = options.starters !== false;
@@ -106,7 +123,35 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
     inForce(saved);
   };
 
+  /** Codex's newest release, or none: a failed answer is no answer. */
+  const codexRelease = async (): Promise<string | undefined> => {
+    if (!codexReleaseUrl) return undefined;
+    try {
+      const response = await fetchImpl(codexReleaseUrl, { headers: { "User-Agent": "heygm" } });
+      if (!response.ok) return undefined;
+      const version = ((await response.json()) as { version?: unknown } | null)?.version;
+      return typeof version === "string" && CODEX_CLIENT_VERSION_PATTERN.test(version)
+        ? version
+        : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+
   const ask = async () => {
+    const released = await codexRelease();
+    await askStarters((named) =>
+      released && (!named || isNewerVersion(released, named)) ? released : named,
+    );
+    // The file did not answer, so what it last said stays; the release still counts.
+    const saved = options.settings.getServedStarters();
+    if (released && isNewerVersion(released, codexClientVersion())) {
+      putServedCodexClientVersion(released);
+      if (saved) options.settings.setServedStarters({ ...saved, codexClientVersion: released });
+    }
+  };
+
+  const askStarters = async (newest: (named: string | undefined) => string | undefined) => {
     let response: Response;
     try {
       response = await fetchImpl(url, { headers: { "User-Agent": "heygm" } });
@@ -114,7 +159,7 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
       return;
     }
     if (response.status === 404) {
-      keep(null, undefined);
+      keep(null, newest(undefined));
       return;
     }
     if (!response.ok) return;
@@ -125,7 +170,7 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
       return;
     }
     const parsed = servedStartersSchema.safeParse(payload);
-    if (parsed.success) keep(parsed.data.starters, parsed.data.codexClientVersion);
+    if (parsed.success) keep(parsed.data.starters, newest(parsed.data.codexClientVersion));
   };
 
   return {

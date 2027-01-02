@@ -709,6 +709,11 @@ public enum PhoneMessages {
     public static func `cardAdvanced`() -> String { PhoneWords.format("cardAdvanced", []) }
     public static func `cardAdvancedAi`() -> String { PhoneWords.format("cardAdvancedAi", []) }
     public static func `cardAdvancedAsked`() -> String { PhoneWords.format("cardAdvancedAsked", []) }
+    public static func `cardAdvancedBranchDrawing`() -> String { PhoneWords.format("cardAdvancedBranchDrawing", []) }
+    public static func `cardAdvancedBranchEmpty`() -> String { PhoneWords.format("cardAdvancedBranchEmpty", []) }
+    public static func `cardAdvancedBranchGone`() -> String { PhoneWords.format("cardAdvancedBranchGone", []) }
+    public static func `cardAdvancedBranchMore`(`count`: Int) -> String { PhoneWords.format("cardAdvancedBranchMore", [`count`]) }
+    public static func `cardAdvancedBranchStarts`(`names`: String) -> String { PhoneWords.format("cardAdvancedBranchStarts", [`names`]) }
     public static func `cardAdvancedClose`() -> String { PhoneWords.format("cardAdvancedClose", []) }
     public static func `cardAdvancedCopy`() -> String { PhoneWords.format("cardAdvancedCopy", []) }
     public static func `cardAdvancedCopyGame`() -> String { PhoneWords.format("cardAdvancedCopyGame", []) }
@@ -2797,7 +2802,8 @@ public enum PhoneMessages {
     public static func `gameAfterWholeSub`() -> String { PhoneWords.format("gameAfterWholeSub", []) }
     public static func `gameAndroidNote`() -> String { PhoneWords.format("gameAndroidNote", []) }
     public static func `gameAnother`() -> String { PhoneWords.format("gameAnother", []) }
-    public static func `gameAnswersMore`(`count`: String) -> String { PhoneWords.format("gameAnswersMore", [`count`]) }
+    public static func `gameAnswersAll`() -> String { PhoneWords.format("gameAnswersAll", []) }
+    public static func `gameAnswersOpen`() -> String { PhoneWords.format("gameAnswersOpen", []) }
     public static func `gameAnswersTitle`() -> String { PhoneWords.format("gameAnswersTitle", []) }
     public static func `gameArtistFree`() -> String { PhoneWords.format("gameArtistFree", []) }
     public static func `gameArtistHave`() -> String { PhoneWords.format("gameArtistHave", []) }
@@ -3005,7 +3011,12 @@ public enum PhoneMessages {
     public static func `gameGenreStrategy3d`() -> String { PhoneWords.format("gameGenreStrategy3d", []) }
     public static func `gameGenreTitle`() -> String { PhoneWords.format("gameGenreTitle", []) }
     public static func `gameGenreWhy`() -> String { PhoneWords.format("gameGenreWhy", []) }
+    public static func `gameGoNext`(`step`: String) -> String { PhoneWords.format("gameGoNext", [`step`]) }
     public static func `gameGoOn`(`step`: String) -> String { PhoneWords.format("gameGoOn", [`step`]) }
+    public static func `gameGoOpen`() -> String { PhoneWords.format("gameGoOpen", []) }
+    public static func `gameGoSee`() -> String { PhoneWords.format("gameGoSee", []) }
+    public static func `gameGoShow`() -> String { PhoneWords.format("gameGoShow", []) }
+    public static func `gameGoTry`() -> String { PhoneWords.format("gameGoTry", []) }
     public static func `gameGuideChecked`(`date`: String) -> String { PhoneWords.format("gameGuideChecked", [`date`]) }
     public static func `gameGuideConsole`() -> String { PhoneWords.format("gameGuideConsole", []) }
     public static func `gameGuideCut`() -> String { PhoneWords.format("gameGuideCut", []) }
@@ -3356,7 +3367,6 @@ public enum PhoneMessages {
     public static func `gameReleasedSay`() -> String { PhoneWords.format("gameReleasedSay", []) }
     public static func `gameReleasedTitle`() -> String { PhoneWords.format("gameReleasedTitle", []) }
     public static func `gameReleasedWhy`() -> String { PhoneWords.format("gameReleasedWhy", []) }
-    public static func `gameResume`(`name`: String) -> String { PhoneWords.format("gameResume", [`name`]) }
     public static func `gameRetryHint`() -> String { PhoneWords.format("gameRetryHint", []) }
     public static func `gameRetryTitle`() -> String { PhoneWords.format("gameRetryTitle", []) }
     public static func `gameRetryWhy`() -> String { PhoneWords.format("gameRetryWhy", []) }
@@ -9103,6 +9113,7 @@ public enum PhoneMessages {
     public static func `settingsModelsSummaryAlwaysUse`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryAlwaysUse", [`count`]) }
     public static func `settingsModelsSummaryNew`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryNew", [`count`]) }
     public static func `settingsModelsSummaryNotInUse`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryNotInUse", [`count`]) }
+    public static func `settingsModelsTookOver`(`model`: String, `provider`: String, `replaced`: String) -> String { PhoneWords.format("settingsModelsTookOver", [`model`, `provider`, `replaced`]) }
     public static func `settingsMoreOptions`() -> String { PhoneWords.format("settingsMoreOptions", []) }
     public static func `settingsOffPanelFromProject`(`project`: String) -> String { PhoneWords.format("settingsOffPanelFromProject", [`project`]) }
     public static func `settingsOpenNamed`(`name`: String) -> String { PhoneWords.format("settingsOpenNamed", [`name`]) }
@@ -12003,6 +12014,8 @@ public enum PhoneMessages {
     public static func `uiCardStackShowNew`() -> String { PhoneWords.format("uiCardStackShowNew", []) }
     public static func `uiCardTaskRecord`() -> String { PhoneWords.format("uiCardTaskRecord", []) }
     public static func `uiCardViews`() -> String { PhoneWords.format("uiCardViews", []) }
+    public static func `uiConfirmBack`() -> String { PhoneWords.format("uiConfirmBack", []) }
+    public static func `uiConfirmTitle`() -> String { PhoneWords.format("uiConfirmTitle", []) }
     public static func `uiConsentNotNow`() -> String { PhoneWords.format("uiConsentNotNow", []) }
     public static func `uiDayMonthAfter`() -> String { PhoneWords.format("uiDayMonthAfter", []) }
     public static func `uiDayMonthBefore`() -> String { PhoneWords.format("uiDayMonthBefore", []) }
@@ -13177,6 +13190,11 @@ extension PhoneWords {
         "cardAdvanced": [],
         "cardAdvancedAi": [],
         "cardAdvancedAsked": [],
+        "cardAdvancedBranchDrawing": [],
+        "cardAdvancedBranchEmpty": [],
+        "cardAdvancedBranchGone": [],
+        "cardAdvancedBranchMore": ["count"],
+        "cardAdvancedBranchStarts": ["names"],
         "cardAdvancedClose": [],
         "cardAdvancedCopy": [],
         "cardAdvancedCopyGame": [],
@@ -15265,7 +15283,8 @@ extension PhoneWords {
         "gameAfterWholeSub": [],
         "gameAndroidNote": [],
         "gameAnother": [],
-        "gameAnswersMore": ["count"],
+        "gameAnswersAll": [],
+        "gameAnswersOpen": [],
         "gameAnswersTitle": [],
         "gameArtistFree": [],
         "gameArtistHave": [],
@@ -15473,7 +15492,12 @@ extension PhoneWords {
         "gameGenreStrategy3d": [],
         "gameGenreTitle": [],
         "gameGenreWhy": [],
+        "gameGoNext": ["step"],
         "gameGoOn": ["step"],
+        "gameGoOpen": [],
+        "gameGoSee": [],
+        "gameGoShow": [],
+        "gameGoTry": [],
         "gameGuideChecked": ["date"],
         "gameGuideConsole": [],
         "gameGuideCut": [],
@@ -15824,7 +15848,6 @@ extension PhoneWords {
         "gameReleasedSay": [],
         "gameReleasedTitle": [],
         "gameReleasedWhy": [],
-        "gameResume": ["name"],
         "gameRetryHint": [],
         "gameRetryTitle": [],
         "gameRetryWhy": [],
@@ -21571,6 +21594,7 @@ extension PhoneWords {
         "settingsModelsSummaryAlwaysUse": ["count"],
         "settingsModelsSummaryNew": ["count"],
         "settingsModelsSummaryNotInUse": ["count"],
+        "settingsModelsTookOver": ["model", "provider", "replaced"],
         "settingsMoreOptions": [],
         "settingsOffPanelFromProject": ["project"],
         "settingsOpenNamed": ["name"],
@@ -24471,6 +24495,8 @@ extension PhoneWords {
         "uiCardStackShowNew": [],
         "uiCardTaskRecord": [],
         "uiCardViews": [],
+        "uiConfirmBack": [],
+        "uiConfirmTitle": [],
         "uiConsentNotNow": [],
         "uiDayMonthAfter": [],
         "uiDayMonthBefore": [],
@@ -24972,6 +24998,7 @@ extension PhoneWords {
         "batchesPanelWaiting": "count",
         "batchesPanelWaitingCount": "count",
         "batchesPanelWhoPassedRunning": "count",
+        "cardAdvancedBranchMore": "count",
         "cardAfterMergeWait": "count",
         "cardAnswersDefaults": "count",
         "cardAnswersToAnswer": "count",

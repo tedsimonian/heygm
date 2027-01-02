@@ -938,6 +938,18 @@
     <string name="cardAdvanced">معلومات متقدمة</string>
     <string name="cardAdvancedAi">الذكاء الاصطناعي والتكلفة</string>
     <string name="cardAdvancedAsked">ما طلبته</string>
+    <string name="cardAdvancedBranchDrawing">فروع لعبتك، الأحدث حفظًا أولًا</string>
+    <string name="cardAdvancedBranchEmpty">لا شيء محفوظ هنا بعد</string>
+    <string name="cardAdvancedBranchGone">هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="zero">لا حفظات أخرى</item>
+        <item quantity="one">حفظة أخرى (%1$s)</item>
+        <item quantity="two">حفظتان أخريان (%1$s)</item>
+        <item quantity="few">%1$s حفظات أخرى</item>
+        <item quantity="many">%1$s حفظة أخرى</item>
+        <item quantity="other">%1$s حفظة أخرى</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">يبدأ هنا: %1$s</string>
     <string name="cardAdvancedClose">إغلاق</string>
     <string name="cardAdvancedCopy">النسخة</string>
     <string name="cardAdvancedCopyGame">لعبتك</string>
@@ -3537,8 +3549,9 @@
     <string name="gameAfterWholeSub">تابع إلى الصقل</string>
     <string name="gameAndroidNote">لاختبار لعبة على Android تحتاج إلى محاكي Android، أي هاتف افتراضي على حاسوبك. يمكنني أن أريك طريقة إعداده لاحقًا.</string>
     <string name="gameAnother">ابدأ لعبة أخرى</string>
-    <string name="gameAnswersMore">أجب عن أسئلة أخرى (%1$s)</string>
-    <string name="gameAnswersTitle">ما أخبرتني به</string>
+    <string name="gameAnswersAll">أجب عن كل الأسئلة</string>
+    <string name="gameAnswersOpen">لا إجابة بعد، لذلك يختار GM. اضغط على سؤال لتجيب عنه بنفسك.</string>
+    <string name="gameAnswersTitle">اختياراتك</string>
     <string name="gameArtistFree">حزم رسوم مجانية</string>
     <string name="gameArtistHave">لديّ بعضها بالفعل</string>
     <string name="gameArtistHaveEmpty">لا توجد ملفات في هذا المجلد. اختر مجلدًا آخر.</string>
@@ -3591,7 +3604,7 @@
     <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
     <string name="gameCostChange">تغيير هذا المبلغ</string>
-    <string name="gameCostFirst">في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو %3$s إلى %2$s. واستهلكت لعبة ثلاثية الأبعاد غنية نحو %1$s، مع الفحص الإضافي الذي بدأه HeyGM. وقد تستهلك لعبتك أكثر.</string>
+    <string name="gameCostFirst">في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو %3$s إلى %2$s. واستهلكت لعبة ثلاثية الأبعاد غنية نحو %1$s، مع فحص إضافي لم تعد النسخ الأولى تخضع له. وقد تستهلك لعبتك أكثر.</string>
     <string name="gameCostLimit">أتوقف وأسألك عند نحو %1$s.</string>
     <string name="gameCostNoLimit">حد التكلفة متوقف، لذلك لن أتوقف لأسألك.</string>
     <string name="gameCostOnlyFirst">استهلكت النسخة الأولى من هذه اللعبة نحو %1$s. ولم يُقَس أي جزء آخر بعد.</string>
@@ -3759,7 +3772,12 @@
     <string name="gameGenreStrategy3d">استراتيجية أو بناء ثلاثي الأبعاد</string>
     <string name="gameGenreTitle">ما نوع اللعبة؟</string>
     <string name="gameGenreWhy">يكفي اختيار الأقرب.</string>
+    <string name="gameGoNext">الخطوة التالية: %1$s</string>
     <string name="gameGoOn">الانتقال إلى: %1$s</string>
+    <string name="gameGoOpen">افتح خارطة الطريق</string>
+    <string name="gameGoSee">شاهد ما يُبنى الآن</string>
+    <string name="gameGoShow">دورك: اعرض العرض التجريبي</string>
+    <string name="gameGoTry">دورك: العب النموذج الأولي</string>
     <string name="gameGuideChecked">قُرئت من صفحات المتاجر نفسها في %1$s. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن تدفع.</string>
     <string name="gameGuideConsole">لا يعرض كل صانع أجهزة ألعاب خطواته إلا بعد أن يقبلك. اسأل GM كيف تقدّم الطلب.</string>
     <string name="gameGuideCut">ما يحتفظ به المتجر</string>
@@ -4117,7 +4135,6 @@
     <string name="gameReleasedSay">لعبتي صدرت</string>
     <string name="gameReleasedTitle">هل صدرت لعبتك؟</string>
     <string name="gameReleasedWhy">أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.</string>
-    <string name="gameResume">استأنف %1$s</string>
     <string name="gameRetryHint">تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.</string>
     <string name="gameRetryTitle">ماذا يحدث عندما يفشل اللاعب؟</string>
     <string name="gameRetryWhy">ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.</string>
@@ -11130,7 +11147,7 @@
     <string name="settingsLook">داكن أو فاتح</string>
     <string name="settingsLookAbout">توجد سمات أخرى في المظهر والصوت.</string>
     <string name="settingsMenuPaused">متوقف مؤقتًا</string>
-    <string name="settingsModelsAutomaticChoice">يختار HeyGM نموذجًا لكل مهمة. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.</string>
+    <string name="settingsModelsAutomaticChoice">يختار HeyGM نموذجًا لكل مهمة وينتقل إلى أحدث إصدار من تلقاء نفسه. أما النموذج الذي تضعه بنفسك فيبقى في مكانه. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.</string>
     <string name="settingsModelsDormantPins">لم تكن هذه النماذج المثبّتة مفعّلة قبل التحديث. لن يجرّبها HeyGM حتى تستعيدها. ليختار HeyGM حاسوب المشروع مجددًا، اختر «تلقائي» في المشاريع ← التشغيل على.</string>
     <string name="settingsModelsHeading">النماذج</string>
     <string name="settingsModelsNone">وصّل حساب ذكاء اصطناعي أولًا، ثم يمكنك اختيار النماذج هنا.</string>
@@ -11145,6 +11162,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s مثبّتة ✱</string>
     <string name="settingsModelsSummaryNew">جديدة: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">غير مستخدمة: %1$s</string>
+    <string name="settingsModelsTookOver">أضاف %2$s النموذج %1$s. يستخدمه HeyGM الآن بدلًا من %3$s.</string>
     <string name="settingsMoreOptions">خيارات أخرى</string>
     <string name="settingsOffPanelFromProject">من %1$s</string>
     <string name="settingsOpenNamed">فتح %1$s</string>
@@ -14598,6 +14616,8 @@
     <string name="uiCardStackShowNew">عرض البطاقة الجديدة التالية</string>
     <string name="uiCardTaskRecord">سجل المهمة</string>
     <string name="uiCardViews">طرق العرض</string>
+    <string name="uiConfirmBack">رجوع</string>
+    <string name="uiConfirmTitle">هل أنت متأكد؟</string>
     <string name="uiConsentNotNow">ليس الآن</string>
     <string name="uiDayMonthAfter">الشهر التالي</string>
     <string name="uiDayMonthBefore">الشهر السابق</string>

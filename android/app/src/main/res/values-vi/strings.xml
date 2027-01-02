@@ -773,6 +773,13 @@
     <string name="cardAdvanced">Thông tin nâng cao</string>
     <string name="cardAdvancedAi">AI và chi phí</string>
     <string name="cardAdvancedAsked">Bạn đã nhờ</string>
+    <string name="cardAdvancedBranchDrawing">Các nhánh của trò chơi, bản lưu mới nhất trước</string>
+    <string name="cardAdvancedBranchEmpty">Chưa lưu gì ở đây</string>
+    <string name="cardAdvancedBranchGone">Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">Thêm %1$s bản lưu</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Bắt đầu từ đây: %1$s</string>
     <string name="cardAdvancedClose">Đóng</string>
     <string name="cardAdvancedCopy">Bản sao</string>
     <string name="cardAdvancedCopyGame">Trò chơi của bạn</string>
@@ -3007,8 +3014,9 @@
     <string name="gameAfterWholeSub">Đi tiếp và trau chuốt</string>
     <string name="gameAndroidNote">Để thử trò chơi Android, bạn cần trình giả lập Android, tức một chiếc điện thoại mô phỏng trên máy tính. Tôi có thể chỉ bạn cách cài đặt sau.</string>
     <string name="gameAnother">Bắt đầu trò chơi khác</string>
-    <string name="gameAnswersMore">Trả lời thêm câu hỏi (%1$s)</string>
-    <string name="gameAnswersTitle">Những gì bạn đã kể</string>
+    <string name="gameAnswersAll">Trả lời tất cả</string>
+    <string name="gameAnswersOpen">Chưa có câu trả lời nên GM của bạn sẽ chọn. Nhấn vào một câu để tự trả lời.</string>
+    <string name="gameAnswersTitle">Lựa chọn của bạn</string>
     <string name="gameArtistFree">Gói đồ họa miễn phí</string>
     <string name="gameArtistHave">Tôi đã có sẵn</string>
     <string name="gameArtistHaveEmpty">Thư mục này không có tệp nào. Hãy chọn thư mục khác.</string>
@@ -3061,7 +3069,7 @@
     <string name="gameConsoleNote">Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.</string>
     <string name="gameContinue">Tiếp tục</string>
     <string name="gameCostChange">Đổi số tiền này</string>
-    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$s đến %2$s. Một trò chơi 3D công phu dùng khoảng %1$s, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.</string>
+    <string name="gameCostFirst">Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$s đến %2$s. Một trò chơi 3D công phu dùng khoảng %1$s, gồm cả một lần kiểm tra thêm mà bản đầu tiên nay không còn nữa. Trò chơi của bạn có thể dùng nhiều hơn.</string>
     <string name="gameCostLimit">Đến khoảng %1$s, tôi dừng lại và hỏi bạn.</string>
     <string name="gameCostNoLimit">Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.</string>
     <string name="gameCostOnlyFirst">Phiên bản đầu tiên của trò chơi này dùng khoảng %1$s. Chưa có phần nào khác được đo.</string>
@@ -3219,7 +3227,12 @@
     <string name="gameGenreStrategy3d">Chiến thuật hoặc xây dựng 3D</string>
     <string name="gameGenreTitle">Đây là loại trò chơi nào?</string>
     <string name="gameGenreWhy">Chọn loại gần nhất là được.</string>
+    <string name="gameGoNext">Bước tiếp theo: %1$s</string>
     <string name="gameGoOn">Sang bước: %1$s</string>
+    <string name="gameGoOpen">Mở lộ trình</string>
+    <string name="gameGoSee">Xem những gì đang được làm</string>
+    <string name="gameGoShow">Đến lượt bạn: cho xem demo</string>
+    <string name="gameGoTry">Đến lượt bạn: chơi bản thử</string>
     <string name="gameGuideChecked">Đọc trên trang của chính các cửa hàng ngày %1$s. Cửa hàng hay đổi quy định, nên hãy xem lại trước khi trả tiền.</string>
     <string name="gameGuideConsole">Mỗi hãng máy chơi game chỉ cho xem các bước sau khi chấp nhận bạn. Hãy hỏi GM cách đăng ký.</string>
     <string name="gameGuideCut">Phần cửa hàng giữ lại</string>
@@ -3572,7 +3585,6 @@
     <string name="gameReleasedSay">Trò chơi của tôi đã ra mắt</string>
     <string name="gameReleasedTitle">Trò chơi của bạn đã ra mắt chưa?</string>
     <string name="gameReleasedWhy">Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.</string>
-    <string name="gameResume">Tiếp tục %1$s</string>
     <string name="gameRetryHint">Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.</string>
     <string name="gameRetryTitle">Chuyện gì xảy ra khi người chơi thất bại?</string>
     <string name="gameRetryWhy">Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.</string>
@@ -9670,7 +9682,7 @@
     <string name="settingsLook">Tối hay sáng</string>
     <string name="settingsLookAbout">Có thêm chủ đề trong Giao diện và âm thanh.</string>
     <string name="settingsMenuPaused">Đang tạm dừng</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM tự chọn mô hình cho từng tác vụ và tự chuyển sang phiên bản mới nhất. Mô hình do bạn tự đặt sẽ giữ nguyên vị trí. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.</string>
     <string name="settingsModelsDormantPins">Các mục ghim này đã tắt trước khi nâng cấp. HeyGM sẽ không thử chúng trừ khi bạn khôi phục. Để HeyGM tự chọn lại nơi chạy dự án, hãy chọn Tự động trong Dự án → Chạy trên.</string>
     <string name="settingsModelsHeading">Mô hình</string>
     <string name="settingsModelsNone">Hãy kết nối tài khoản AI trước. Sau đó bạn chọn mô hình ở đây.</string>
@@ -9685,6 +9697,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s đã ghim ✱</string>
     <string name="settingsModelsSummaryNew">%1$s mới</string>
     <string name="settingsModelsSummaryNotInUse">%1$s không dùng</string>
+    <string name="settingsModelsTookOver">%2$s đã thêm %1$s. HeyGM giờ dùng mô hình này thay cho %3$s.</string>
     <string name="settingsMoreOptions">Tùy chọn khác</string>
     <string name="settingsOffPanelFromProject">Từ %1$s</string>
     <string name="settingsOpenNamed">Mở %1$s</string>
@@ -12743,6 +12756,8 @@
     <string name="uiCardStackShowNew">Hiện thẻ mới tiếp theo</string>
     <string name="uiCardTaskRecord">Hồ sơ tác vụ</string>
     <string name="uiCardViews">Chế độ xem</string>
+    <string name="uiConfirmBack">Quay lại</string>
+    <string name="uiConfirmTitle">Bạn có chắc không?</string>
     <string name="uiConsentNotNow">Để sau</string>
     <string name="uiDayMonthAfter">Tháng sau</string>
     <string name="uiDayMonthBefore">Tháng trước</string>

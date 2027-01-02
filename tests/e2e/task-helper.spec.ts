@@ -31,7 +31,15 @@ import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
 import { heroShot, regionShot } from "./pictures";
-import { expandDock, openGroup, pressRow, recordCard, recordFrame, taskKey } from "./rails";
+import {
+  expandDock,
+  hideRecord,
+  openGroup,
+  pressRow,
+  recordCard,
+  recordFrame,
+  taskKey,
+} from "./rails";
 import { shownCard, stageAtRest } from "./stack";
 import {
   CLAUDE_STEER_MARKER,
@@ -272,9 +280,7 @@ test("a closed task's Helper tab replays its helper's session: calls, folds, a d
       ).toBe(true);
       await expect(recordFrame(page).locator("[data-record-content]")).toBeVisible();
       await untilFocused(taskTabs(page).selected);
-      await expect(
-        recordCard(page).getByRole("button", { name: "Hide", exact: true }),
-      ).toBeInViewport();
+      await expect(hideRecord(page)).toBeInViewport();
       await helperByKeys(page);
       await infoBody.dispose();
       await infoCard.dispose();

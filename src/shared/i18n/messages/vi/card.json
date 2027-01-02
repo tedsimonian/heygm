@@ -9,6 +9,14 @@
   "cardAdvanced": "Thông tin nâng cao",
   "cardAdvancedAi": "AI và chi phí",
   "cardAdvancedAsked": "Bạn đã nhờ",
+  "cardAdvancedBranchDrawing": "Các nhánh của trò chơi, bản lưu mới nhất trước",
+  "cardAdvancedBranchEmpty": "Chưa lưu gì ở đây",
+  "cardAdvancedBranchGone": "Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.",
+  "cardAdvancedBranchMore": {
+    "plural": "count",
+    "other": "Thêm {count} bản lưu"
+  },
+  "cardAdvancedBranchStarts": "Bắt đầu từ đây: {names}",
   "cardAdvancedClose": "Đóng",
   "cardAdvancedCopy": "Bản sao",
   "cardAdvancedCopyGame": "Trò chơi của bạn",

@@ -671,6 +671,10 @@
 "cardAdvanced" = "Advanced information";
 "cardAdvancedAi" = "AI and cost";
 "cardAdvancedAsked" = "What you asked";
+"cardAdvancedBranchDrawing" = "Your game's branches, newest save first";
+"cardAdvancedBranchEmpty" = "Nothing saved here yet";
+"cardAdvancedBranchGone" = "This copy is not on the GM's computer, so its branches cannot be drawn.";
+"cardAdvancedBranchStarts" = "%1$@ starts here";
 "cardAdvancedClose" = "Close";
 "cardAdvancedCopy" = "Copy";
 "cardAdvancedCopyGame" = "Your game";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "Go on and polish it";
 "gameAndroidNote" = "To test an Android game you need an Android emulator, a pretend phone on your computer. I can show you how to set it up later.";
 "gameAnother" = "Start another game";
-"gameAnswersMore" = "Answer more questions (%1$@)";
-"gameAnswersTitle" = "What you told me";
+"gameAnswersAll" = "Answer all of them";
+"gameAnswersOpen" = "No answer yet, so your GM chooses. Press one to answer it yourself.";
+"gameAnswersTitle" = "Your choices";
 "gameArtistFree" = "Free art packs";
 "gameArtistHave" = "I already have some";
 "gameArtistHaveEmpty" = "This folder has no files in it. Pick another one.";
@@ -2740,7 +2745,7 @@
 "gameConsoleNote" = "A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.";
 "gameContinue" = "Continue";
 "gameCostChange" = "Change this amount";
-"gameCostFirst" = "In our tests, a small 2D game used about %3$@ to %2$@. A rich 3D game used about %1$@, with the extra check HeyGM started. Yours can use more.";
+"gameCostFirst" = "In our tests, a small 2D game used about %3$@ to %2$@. A rich 3D game used about %1$@, with an extra check that first versions no longer get. Yours can use more.";
 "gameCostLimit" = "I stop and ask you at about %1$@.";
 "gameCostNoLimit" = "The cost limit is off, so I do not stop to ask.";
 "gameCostOnlyFirst" = "The first version of this game used about %1$@. No other part is measured yet.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "3D strategy or building";
 "gameGenreTitle" = "What kind of game is it?";
 "gameGenreWhy" = "The closest one is fine.";
+"gameGoNext" = "Next step: %1$@";
 "gameGoOn" = "Go on to: %1$@";
+"gameGoOpen" = "Open the Roadmap";
+"gameGoSee" = "See what’s being built";
+"gameGoShow" = "Your turn: show your demo";
+"gameGoTry" = "Your turn: play the prototype";
 "gameGuideChecked" = "Read on the stores' own pages on %1$@. Stores change their rules, so look again before you pay.";
 "gameGuideConsole" = "Each console maker shows its steps only after it accepts you. Ask the GM how to apply.";
 "gameGuideCut" = "What the store keeps";
@@ -3242,7 +3252,6 @@
 "gameReleasedSay" = "My game is out";
 "gameReleasedTitle" = "Is your game out?";
 "gameReleasedWhy" = "Do the last steps in the store yourself. The GM guides you, and never publishes for you.";
-"gameResume" = "Resume %1$@";
 "gameRetryHint" = "The letter blows away, but the garden now has one light fewer.";
 "gameRetryTitle" = "What happens when the player fails?";
 "gameRetryWhy" = "And why would they want to try again? Skip this if nobody can fail in your game.";
@@ -8791,7 +8800,7 @@
 "settingsLook" = "Dark or light";
 "settingsLookAbout" = "More themes are in Look and sound.";
 "settingsMenuPaused" = "Paused";
-"settingsModelsAutomaticChoice" = "HeyGM chooses a model for each task. Name one for a task, or pin models to try first.";
+"settingsModelsAutomaticChoice" = "HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.";
 "settingsModelsDormantPins" = "These pins were off before the upgrade. HeyGM won’t try them unless you restore them. To let HeyGM choose where a project runs again, choose Automatic in Projects → Runs on.";
 "settingsModelsHeading" = "Models";
 "settingsModelsNone" = "Connect an AI account first. Then you can choose models here.";
@@ -8806,6 +8815,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ pinned ✱";
 "settingsModelsSummaryNew" = "%1$@ new";
 "settingsModelsSummaryNotInUse" = "%1$@ not in use";
+"settingsModelsTookOver" = "%2$@ added %1$@. HeyGM now uses it in place of %3$@.";
 "settingsMoreOptions" = "More options";
 "settingsOffPanelFromProject" = "From %1$@";
 "settingsOpenNamed" = "Open %1$@";
@@ -11627,6 +11637,8 @@
 "uiCardStackShowNew" = "Show the next new card";
 "uiCardTaskRecord" = "Task record";
 "uiCardViews" = "Views";
+"uiConfirmBack" = "Go back";
+"uiConfirmTitle" = "Are you sure?";
 "uiConsentNotNow" = "Not now";
 "uiDayMonthAfter" = "The month after";
 "uiDayMonthBefore" = "The month before";

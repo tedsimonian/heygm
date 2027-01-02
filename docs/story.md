@@ -51,6 +51,19 @@ Enough for now keeps what is there, and an answer that names somebody new makes 
 The Story screen (`src/renderer/src/story/StoryScreen.tsx`) has four views: Plan, Write, Read and In your game.
 Write and Read show only for a game where something happens in order, which is one with chapters or quests.
 
+### Colors
+
+Each kind of thing has one color and one small mark, the same on every view (`Kind.tsx`, `story.css`):
+what happens is blue with a bolt,
+people and what they say are violet with a person,
+places are teal with a house,
+lore is pink with a page,
+and items are orange with a gem.
+They are all made from the theme's own tokens, so they follow every theme.
+The words always say the kind too, and the lights keep their own meaning: how far a piece is.
+Yellow stays for the one main button, and mint for what is chosen or done.
+Rules, words and notes are none of the five and stay plain.
+
 ### Plan
 
 With chapters on, one line runs from Chapter 1 to The end (`src/renderer/src/story/StoryLine.tsx`).

@@ -154,7 +154,7 @@ export function StepPage({
         <Elsewhere step={step} state={state} />
       )}
       {isOpenStep(step) && !(here && game.roundDone) && (here || state !== "not-started") && (
-        <Answers step={step} game={game} open={step === "idea"} />
+        <Answers step={step} game={game} />
       )}
       {here && !game.roundDone && isOpenStep(step) && step !== "idea" && (
         <div>
@@ -1580,67 +1580,93 @@ const ON_PAGE: readonly QuestionId[] = [
   "released",
 ];
 
-/** Every other question of the step, with its answer and a way to change it. */
-function Answers({ step, game, open }: { step: OpenStepId; game: GameView; open: boolean }) {
+/** The engine has a row of its own on the Prototype step. */
+const ENGINE: readonly QuestionId[] = ["engine", "engineReady"];
+
+/**
+ * What was chosen on this step, open on its page: each answer with its
+ * Change, and under them what the GM decides until the person does
+ * (docs/game-path.md, "Your choices stand open").
+ */
+function Answers({ step, game }: { step: OpenStepId; game: GameView }) {
   const { answers } = game.journey;
-  const questions = questionsOf(step, answers).filter((id) => !ON_PAGE.includes(id));
-  if (questions.length === 0) return null;
+  const questions = questionsOf(step, answers).filter(
+    (id) => !ON_PAGE.includes(id) && !(step === "prototype" && ENGINE.includes(id)),
+  );
   const said = (id: QuestionId) => saidWords(id, game.journey);
-  const unsaid = questions.filter((id) => said(id) === null);
+  const open = questions.filter((id) => said(id) === null);
+  const rows = [
+    ...(step !== "idea" && answers.pitch
+      ? [
+          {
+            id: "pitch" as const,
+            words: answers.pitch,
+            change: () => askQuestions("idea", ["pitch"]),
+          },
+        ]
+      : []),
+    ...questions.flatMap((id) => {
+      const words = said(id);
+      return words === null ? [] : [{ id, words, change: () => askQuestions(step, [id]) }];
+    }),
+  ];
+  if (rows.length + open.length === 0) return null;
   return (
-    <details className="gm-game-more" open={open} data-game-answers="">
-      <summary>{m.gameAnswersTitle()}</summary>
-      <ul className="gm-game-list">
-        {step !== "idea" && answers.pitch && (
-          <li className="gm-game-answer" data-game-said="pitch">
-            <span>
-              <small>{titleOf("pitch", answers)}</small>
-              <b>{answers.pitch}</b>
-            </span>
-            <Button
-              variant="secondary"
-              size="sm"
-              aria-label={m.gameDecisionChangeLabel({ decision: titleOf("pitch", answers) })}
-              onClick={() => askQuestions("idea", ["pitch"])}
-            >
-              {m.gameDecisionChange()}
-            </Button>
-          </li>
-        )}
-        {questions
-          .filter((id) => said(id) !== null)
-          .map((id) => {
+    <section className="gm-game-answers" aria-label={m.gameAnswersTitle()} data-game-answers="">
+      {rows.length > 0 && (
+        <ul className="gm-game-list">
+          {rows.map(({ id, words, change }) => {
             const title = titleOf(id, answers);
             return (
               <li key={id} className="gm-game-answer" data-game-said={id}>
                 <span>
                   <small>{title}</small>
-                  <b>{said(id)}</b>
+                  <b>{words}</b>
                 </span>
                 <Button
                   variant="secondary"
                   size="sm"
                   aria-label={m.gameDecisionChangeLabel({ decision: title })}
-                  onClick={() => askQuestions(step, [id])}
+                  onClick={change}
                 >
                   {m.gameDecisionChange()}
                 </Button>
               </li>
             );
           })}
-      </ul>
-      {unsaid.length > 0 && (
-        <div>
-          <Button
-            variant="secondary"
-            data-game-more-questions=""
-            onClick={() => askQuestions(step, unsaid)}
-          >
-            {m.gameAnswersMore({ count: formatNumber(unsaid.length) })}
-          </Button>
+        </ul>
+      )}
+      {open.length > 0 && (
+        <div className="gm-game-open" data-game-open-questions="">
+          <p className="gm-game-small">{m.gameAnswersOpen()}</p>
+          <div>
+            {open.map((id) => (
+              <Button
+                key={id}
+                variant="secondary"
+                size="sm"
+                data-game-decide={id}
+                onClick={() => askQuestions(step, [id])}
+              >
+                {titleOf(id, answers)}
+              </Button>
+            ))}
+          </div>
+          {open.length > 1 && (
+            <div>
+              <Button
+                variant="ghost"
+                size="sm"
+                data-game-more-questions=""
+                onClick={() => askQuestions(step, open)}
+              >
+                {m.gameAnswersAll()}
+              </Button>
+            </div>
+          )}
         </div>
       )}
-    </details>
+    </section>
   );
 }
 

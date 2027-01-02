@@ -671,6 +671,10 @@
 "cardAdvanced" = "詳細情報";
 "cardAdvancedAi" = "AIと費用";
 "cardAdvancedAsked" = "あなたのお願い";
+"cardAdvancedBranchDrawing" = "ゲームのブランチ(新しい保存が先)";
+"cardAdvancedBranchEmpty" = "まだ何も保存されていません";
+"cardAdvancedBranchGone" = "このコピーはGMのコンピューターにないため、ブランチを描けません。";
+"cardAdvancedBranchStarts" = "ここから開始: %1$@";
 "cardAdvancedClose" = "閉じる";
 "cardAdvancedCopy" = "コピー";
 "cardAdvancedCopyGame" = "あなたのゲーム";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "次に進んで磨き上げる";
 "gameAndroidNote" = "Android ゲームを試すには、Android エミュレーター（コンピューター上の仮のスマートフォン）が必要です。設定方法はあとでご案内します。";
 "gameAnother" = "別のゲームを始める";
-"gameAnswersMore" = "もっと質問に答える（%1$@）";
-"gameAnswersTitle" = "教えてもらったこと";
+"gameAnswersAll" = "すべてに答える";
+"gameAnswersOpen" = "まだ答えがないため、GMが選びます。自分で答えたい質問を押してください。";
+"gameAnswersTitle" = "選んだこと";
 "gameArtistFree" = "無料のアート素材";
 "gameArtistHave" = "もう持っています";
 "gameArtistHaveEmpty" = "このフォルダにはファイルがありません。別のフォルダを選んでください。";
@@ -2740,7 +2745,7 @@
 "gameConsoleNote" = "任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。";
 "gameContinue" = "続ける";
 "gameCostChange" = "この金額を変える";
-"gameCostFirst" = "私たちのテストでは、小さな2Dゲームで約 %3$@～%2$@ かかりました。作り込んだ3Dゲームでは、HeyGMが始めた追加の確認も含めて約 %1$@ でした。あなたのゲームはもっとかかることがあります。";
+"gameCostFirst" = "私たちのテストでは、小さな2Dゲームで約 %3$@～%2$@ かかりました。作り込んだ3Dゲームでは約 %1$@ でした。これには、最初のバージョンではもう行わない追加の確認も含まれます。あなたのゲームはもっとかかることがあります。";
 "gameCostLimit" = "約 %1$@ になったら止まって、あなたに聞きます。";
 "gameCostNoLimit" = "費用の上限がオフなので、止まって聞くことはありません。";
 "gameCostOnlyFirst" = "このゲームの最初のバージョンは約 %1$@ かかりました。ほかの部分はまだ測っていません。";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "3D 戦略・建設";
 "gameGenreTitle" = "どんな種類のゲームですか？";
 "gameGenreWhy" = "いちばん近いもので大丈夫です。";
+"gameGoNext" = "次のステップ：%1$@";
 "gameGoOn" = "次へ：%1$@";
+"gameGoOpen" = "ロードマップを開く";
+"gameGoSee" = "作っているものを見る";
+"gameGoShow" = "あなたの番：デモを見せる";
+"gameGoTry" = "あなたの番：プロトタイプで遊ぶ";
 "gameGuideChecked" = "%1$@ にストア自身のページで確かめました。ストアの決まりは変わるので、支払う前にもう一度見てください。";
 "gameGuideConsole" = "ゲーム機のメーカーは、あなたを受け入れてから手順を見せます。申し込み方は GM に聞いてください。";
 "gameGuideCut" = "ストアの取り分";
@@ -3242,7 +3252,6 @@
 "gameReleasedSay" = "ゲームを公開した";
 "gameReleasedTitle" = "ゲームは公開されましたか？";
 "gameReleasedWhy" = "ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。";
-"gameResume" = "%1$@ を再開";
 "gameRetryHint" = "手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。";
 "gameRetryTitle" = "失敗すると何が起きますか？";
 "gameRetryWhy" = "そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。";
@@ -8791,7 +8800,7 @@
 "settingsLook" = "ダークかライトか";
 "settingsLookAbout" = "ほかのテーマは「見た目と音」にあります。";
 "settingsMenuPaused" = "一時停止中";
-"settingsModelsAutomaticChoice" = "HeyGM はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。";
+"settingsModelsAutomaticChoice" = "HeyGM はタスクごとにモデルを選び、最新バージョンへ自動で切り替えます。自分で配置したモデルはそのまま残ります。タスクにモデルを指定するか、先に試すモデルを固定できます。";
 "settingsModelsDormantPins" = "これらの固定はアップデート前に無効でした。復元するまで HeyGM はこれらを試しません。プロジェクトの実行先を再び HeyGM に任せるには、「プロジェクト」→「実行先」で「自動」を選択します。";
 "settingsModelsHeading" = "モデル";
 "settingsModelsNone" = "先に AI アカウントを接続してください。その後ここでモデルを選べます。";
@@ -8806,6 +8815,7 @@
 "settingsModelsSummaryAlwaysUse" = "固定 ✱ %1$@件";
 "settingsModelsSummaryNew" = "%1$@個が新規";
 "settingsModelsSummaryNotInUse" = "%1$@個が未使用";
+"settingsModelsTookOver" = "%2$@ に %1$@ が追加されました。HeyGM は今後 %3$@ の代わりにこれを使います。";
 "settingsMoreOptions" = "その他のオプション";
 "settingsOffPanelFromProject" = "%1$@ から";
 "settingsOpenNamed" = "%1$@を開く";
@@ -11627,6 +11637,8 @@
 "uiCardStackShowNew" = "次の新着カードを表示";
 "uiCardTaskRecord" = "タスクの記録";
 "uiCardViews" = "表示";
+"uiConfirmBack" = "戻る";
+"uiConfirmTitle" = "本当によろしいですか？";
 "uiConsentNotNow" = "今はしない";
 "uiDayMonthAfter" = "次の月";
 "uiDayMonthBefore" = "前の月";

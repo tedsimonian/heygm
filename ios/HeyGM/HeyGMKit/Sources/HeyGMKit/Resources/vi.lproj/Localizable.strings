@@ -671,6 +671,10 @@
 "cardAdvanced" = "Thông tin nâng cao";
 "cardAdvancedAi" = "AI và chi phí";
 "cardAdvancedAsked" = "Bạn đã nhờ";
+"cardAdvancedBranchDrawing" = "Các nhánh của trò chơi, bản lưu mới nhất trước";
+"cardAdvancedBranchEmpty" = "Chưa lưu gì ở đây";
+"cardAdvancedBranchGone" = "Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.";
+"cardAdvancedBranchStarts" = "Bắt đầu từ đây: %1$@";
 "cardAdvancedClose" = "Đóng";
 "cardAdvancedCopy" = "Bản sao";
 "cardAdvancedCopyGame" = "Trò chơi của bạn";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "Đi tiếp và trau chuốt";
 "gameAndroidNote" = "Để thử trò chơi Android, bạn cần trình giả lập Android, tức một chiếc điện thoại mô phỏng trên máy tính. Tôi có thể chỉ bạn cách cài đặt sau.";
 "gameAnother" = "Bắt đầu trò chơi khác";
-"gameAnswersMore" = "Trả lời thêm câu hỏi (%1$@)";
-"gameAnswersTitle" = "Những gì bạn đã kể";
+"gameAnswersAll" = "Trả lời tất cả";
+"gameAnswersOpen" = "Chưa có câu trả lời nên GM của bạn sẽ chọn. Nhấn vào một câu để tự trả lời.";
+"gameAnswersTitle" = "Lựa chọn của bạn";
 "gameArtistFree" = "Gói đồ họa miễn phí";
 "gameArtistHave" = "Tôi đã có sẵn";
 "gameArtistHaveEmpty" = "Thư mục này không có tệp nào. Hãy chọn thư mục khác.";
@@ -2740,7 +2745,7 @@
 "gameConsoleNote" = "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.";
 "gameContinue" = "Tiếp tục";
 "gameCostChange" = "Đổi số tiền này";
-"gameCostFirst" = "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$@ đến %2$@. Một trò chơi 3D công phu dùng khoảng %1$@, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.";
+"gameCostFirst" = "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng %3$@ đến %2$@. Một trò chơi 3D công phu dùng khoảng %1$@, gồm cả một lần kiểm tra thêm mà bản đầu tiên nay không còn nữa. Trò chơi của bạn có thể dùng nhiều hơn.";
 "gameCostLimit" = "Đến khoảng %1$@, tôi dừng lại và hỏi bạn.";
 "gameCostNoLimit" = "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.";
 "gameCostOnlyFirst" = "Phiên bản đầu tiên của trò chơi này dùng khoảng %1$@. Chưa có phần nào khác được đo.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "Chiến thuật hoặc xây dựng 3D";
 "gameGenreTitle" = "Đây là loại trò chơi nào?";
 "gameGenreWhy" = "Chọn loại gần nhất là được.";
+"gameGoNext" = "Bước tiếp theo: %1$@";
 "gameGoOn" = "Sang bước: %1$@";
+"gameGoOpen" = "Mở lộ trình";
+"gameGoSee" = "Xem những gì đang được làm";
+"gameGoShow" = "Đến lượt bạn: cho xem demo";
+"gameGoTry" = "Đến lượt bạn: chơi bản thử";
 "gameGuideChecked" = "Đọc trên trang của chính các cửa hàng ngày %1$@. Cửa hàng hay đổi quy định, nên hãy xem lại trước khi trả tiền.";
 "gameGuideConsole" = "Mỗi hãng máy chơi game chỉ cho xem các bước sau khi chấp nhận bạn. Hãy hỏi GM cách đăng ký.";
 "gameGuideCut" = "Phần cửa hàng giữ lại";
@@ -3242,7 +3252,6 @@
 "gameReleasedSay" = "Trò chơi của tôi đã ra mắt";
 "gameReleasedTitle" = "Trò chơi của bạn đã ra mắt chưa?";
 "gameReleasedWhy" = "Bạn tự làm những bước cuối trong cửa hàng. GM hướng dẫn và không bao giờ phát hành thay bạn.";
-"gameResume" = "Tiếp tục %1$@";
 "gameRetryHint" = "Lá thư bay mất, nhưng khu vườn giờ bớt đi một ngọn đèn.";
 "gameRetryTitle" = "Chuyện gì xảy ra khi người chơi thất bại?";
 "gameRetryWhy" = "Và vì sao họ muốn thử lại? Bỏ qua nếu trò chơi của bạn không có thất bại.";
@@ -8791,7 +8800,7 @@
 "settingsLook" = "Tối hay sáng";
 "settingsLookAbout" = "Có thêm chủ đề trong Giao diện và âm thanh.";
 "settingsMenuPaused" = "Đang tạm dừng";
-"settingsModelsAutomaticChoice" = "HeyGM tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.";
+"settingsModelsAutomaticChoice" = "HeyGM tự chọn mô hình cho từng tác vụ và tự chuyển sang phiên bản mới nhất. Mô hình do bạn tự đặt sẽ giữ nguyên vị trí. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.";
 "settingsModelsDormantPins" = "Các mục ghim này đã tắt trước khi nâng cấp. HeyGM sẽ không thử chúng trừ khi bạn khôi phục. Để HeyGM tự chọn lại nơi chạy dự án, hãy chọn Tự động trong Dự án → Chạy trên.";
 "settingsModelsHeading" = "Mô hình";
 "settingsModelsNone" = "Hãy kết nối tài khoản AI trước. Sau đó bạn chọn mô hình ở đây.";
@@ -8806,6 +8815,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ đã ghim ✱";
 "settingsModelsSummaryNew" = "%1$@ mới";
 "settingsModelsSummaryNotInUse" = "%1$@ không dùng";
+"settingsModelsTookOver" = "%2$@ đã thêm %1$@. HeyGM giờ dùng mô hình này thay cho %3$@.";
 "settingsMoreOptions" = "Tùy chọn khác";
 "settingsOffPanelFromProject" = "Từ %1$@";
 "settingsOpenNamed" = "Mở %1$@";
@@ -11627,6 +11637,8 @@
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
 "uiCardTaskRecord" = "Hồ sơ tác vụ";
 "uiCardViews" = "Chế độ xem";
+"uiConfirmBack" = "Quay lại";
+"uiConfirmTitle" = "Bạn có chắc không?";
 "uiConsentNotNow" = "Để sau";
 "uiDayMonthAfter" = "Tháng sau";
 "uiDayMonthBefore" = "Tháng trước";

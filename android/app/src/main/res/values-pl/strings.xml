@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Informacje zaawansowane</string>
     <string name="cardAdvancedAi">AI i koszt</string>
     <string name="cardAdvancedAsked">Twoja prośba</string>
+    <string name="cardAdvancedBranchDrawing">Gałęzie twojej gry, od najnowszego zapisu</string>
+    <string name="cardAdvancedBranchEmpty">Nic tu jeszcze nie zapisano</string>
+    <string name="cardAdvancedBranchGone">Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Jeszcze %1$s zapis</item>
+        <item quantity="few">Jeszcze %1$s zapisy</item>
+        <item quantity="many">Jeszcze %1$s zapisów</item>
+        <item quantity="other">Jeszcze %1$s zapisu</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Zaczyna się tutaj: %1$s</string>
     <string name="cardAdvancedClose">Zamknij</string>
     <string name="cardAdvancedCopy">Kopia</string>
     <string name="cardAdvancedCopyGame">Twoja gra</string>
@@ -3325,8 +3335,9 @@
     <string name="gameAfterWholeSub">Przejdź do szlifowania</string>
     <string name="gameAndroidNote">Aby przetestować grę na Androida, potrzebujesz emulatora Androida, czyli udawanego telefonu na komputerze. Później mogę pokazać, jak go skonfigurować.</string>
     <string name="gameAnother">Zacznij kolejną grę</string>
-    <string name="gameAnswersMore">Odpowiedz na więcej pytań (%1$s)</string>
-    <string name="gameAnswersTitle">Co już wiem od ciebie</string>
+    <string name="gameAnswersAll">Odpowiedz na wszystkie</string>
+    <string name="gameAnswersOpen">Brak odpowiedzi, więc wybiera twój GM. Naciśnij pytanie, aby odpowiedzieć samodzielnie.</string>
+    <string name="gameAnswersTitle">Twoje wybory</string>
     <string name="gameArtistFree">Darmowe paczki grafik</string>
     <string name="gameArtistHave">Już ją mam</string>
     <string name="gameArtistHaveEmpty">W tym folderze nie ma plików. Wybierz inny.</string>
@@ -3379,7 +3390,7 @@
     <string name="gameConsoleNote">Producent konsoli, na przykład Nintendo, Sony lub Microsoft, musi cię najpierw przyjąć. Zrób najpierw wersję na komputer, żeby grać i testować w czasie czekania.</string>
     <string name="gameContinue">Dalej</string>
     <string name="gameCostChange">Zmień tę kwotę</string>
-    <string name="gameCostFirst">W naszych testach mała gra 2D zużyła około %3$s do %2$s. Bogata gra 3D zużyła około %1$s, razem z dodatkowym sprawdzeniem, które uruchomił HeyGM. Twoja może zużyć więcej.</string>
+    <string name="gameCostFirst">W naszych testach mała gra 2D zużyła około %3$s do %2$s. Bogata gra 3D zużyła około %1$s, razem z dodatkowym sprawdzeniem, którego pierwsze wersje już nie przechodzą. Twoja może zużyć więcej.</string>
     <string name="gameCostLimit">Przy około %1$s zatrzymam się i zapytam cię.</string>
     <string name="gameCostNoLimit">Limit kosztów jest wyłączony, więc nie zatrzymam się, żeby zapytać.</string>
     <string name="gameCostOnlyFirst">Pierwsza wersja tej gry zużyła około %1$s. Innych części jeszcze nie zmierzono.</string>
@@ -3543,7 +3554,12 @@
     <string name="gameGenreStrategy3d">Strategia lub budowanie 3D</string>
     <string name="gameGenreTitle">Jaka to gra?</string>
     <string name="gameGenreWhy">Wystarczy najbliższa odpowiedź.</string>
+    <string name="gameGoNext">Następny krok: %1$s</string>
     <string name="gameGoOn">Przejdź do: %1$s</string>
+    <string name="gameGoOpen">Otwórz mapę drogi</string>
+    <string name="gameGoSee">Zobacz, co powstaje</string>
+    <string name="gameGoShow">Twoja kolej: pokaż demo</string>
+    <string name="gameGoTry">Twoja kolej: zagraj w prototyp</string>
     <string name="gameGuideChecked">Przeczytane na stronach sklepów %1$s. Sklepy zmieniają zasady, więc sprawdź jeszcze raz przed zapłatą.</string>
     <string name="gameGuideConsole">Każdy producent konsol pokazuje swoje kroki dopiero po przyjęciu cię. Zapytaj GM, jak się zgłosić.</string>
     <string name="gameGuideCut">Ile zatrzymuje sklep</string>
@@ -3899,7 +3915,6 @@
     <string name="gameReleasedSay">Moja gra już wyszła</string>
     <string name="gameReleasedTitle">Czy twoja gra już wyszła?</string>
     <string name="gameReleasedWhy">Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.</string>
-    <string name="gameResume">Wznów %1$s</string>
     <string name="gameRetryHint">List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.</string>
     <string name="gameRetryTitle">Co się dzieje, gdy graczowi się nie uda?</string>
     <string name="gameRetryWhy">I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.</string>
@@ -10546,7 +10561,7 @@
     <string name="settingsLook">Ciemny lub jasny</string>
     <string name="settingsLookAbout">Więcej motywów jest w sekcji Wygląd i dźwięk.</string>
     <string name="settingsMenuPaused">Pauza</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.</string>
     <string name="settingsModelsDormantPins">Te przypięcia były wyłączone przed aktualizacją. HeyGM nie będzie ich próbować, dopóki ich nie przywrócisz. Aby HeyGM znów wybierało, gdzie działa projekt, wybierz „Automatycznie” w Projekty → Działa na.</string>
     <string name="settingsModelsHeading">Modele</string>
     <string name="settingsModelsNone">Najpierw połącz konto AI. Potem wybierzesz tu modele.</string>
@@ -10561,6 +10576,7 @@
     <string name="settingsModelsSummaryAlwaysUse">przypięte: %1$s ✱</string>
     <string name="settingsModelsSummaryNew">nowe: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">nieużywane: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s ma nowy model %1$s. HeyGM używa go teraz zamiast %3$s.</string>
     <string name="settingsMoreOptions">Więcej opcji</string>
     <string name="settingsOffPanelFromProject">Z %1$s</string>
     <string name="settingsOpenNamed">Otwórz: %1$s</string>
@@ -13856,6 +13872,8 @@
     <string name="uiCardStackShowNew">Pokaż następną nową kartę</string>
     <string name="uiCardTaskRecord">Dziennik zadania</string>
     <string name="uiCardViews">Widoki</string>
+    <string name="uiConfirmBack">Wróć</string>
+    <string name="uiConfirmTitle">Na pewno?</string>
     <string name="uiConsentNotNow">Nie teraz</string>
     <string name="uiDayMonthAfter">Następny miesiąc</string>
     <string name="uiDayMonthBefore">Poprzedni miesiąc</string>

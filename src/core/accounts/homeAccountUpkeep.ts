@@ -78,7 +78,7 @@ export function startHomeAccountUpkeep({
       ),
       slots,
       providerName: (providerId) => flagship.providerNameOf(providerId),
-      note: (text) => broadcastEvent({ type: "gm_note", text }),
+      note: (text, said) => broadcastEvent({ type: "gm_note", text, ...(said ? { said } : {}) }),
     });
   homeDevices.attachSignIns(
     computerReported({

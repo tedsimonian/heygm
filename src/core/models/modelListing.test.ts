@@ -2,10 +2,9 @@ import {
   catalogDigest,
   familyHeads,
   listedIds,
-  staleDefaults,
+  newestStarters,
   vanishedFamilies,
 } from "@shared/modelListing";
-import { HELD_BACK } from "@shared/modelSlots";
 import { describe, expect, it } from "vitest";
 import { checkCatalog } from "./catalogChecks";
 
@@ -89,17 +88,24 @@ describe("the rows a catalog gets", () => {
 });
 
 describe("what a live check fails on", () => {
-  it("finds a default a generation behind - the Grok 4.7 case", () => {
-    expect(staleDefaults("xai", ["grok-4.6", "grok-4.7"])).toEqual([]);
-    expect(staleDefaults("anthropic-claude", CLAUDE_CURRENT)).toEqual([]);
-    expect(staleDefaults("xai", ["grok-4.6", "grok-4.7", "grok-4.8"])).toEqual([
-      { id: "grok-4.7", newer: "grok-4.8" },
-    ]);
+  it("starts a family on its newest generation, and never fails on one - the Grok 4.7 case", () => {
+    const starts = (served: string[]) => Object.fromEntries(newestStarters("xai", served));
+    expect(starts(["grok-4.6", "grok-4.7"])).toEqual({ "grok-4.7": ["medium"] });
+    const newer = ["grok-4.6", "grok-4.7", "grok-4.8"];
+    expect(starts(newer)).toEqual({ "grok-4.8": ["medium"] });
+    expect(checkCatalog({ providerId: "xai", served: newer }).failures).toEqual([]);
+    // The starter itself may leave once a newer generation is served.
+    expect(checkCatalog({ providerId: "xai", served: ["grok-4.8"] }).failures).toEqual([]);
   });
 
-  it("fails a Codex Sol or Terra starter no longer served, held back or not", () => {
+  it("never reads an older generation, a dated id or another variant as the newest", () => {
+    const served = ["grok-4.6", "grok-4.7", "grok-4-0709", "grok-4.8-fast", "grok-20270101"];
+    expect(Object.fromEntries(newestStarters("xai", served))).toEqual({ "grok-4.7": ["medium"] });
+    expect(newestStarters("xai", ["grok-4.6"]).size).toBe(0);
+  });
+
+  it("fails a Codex Sol or Terra starter no longer served", () => {
     const served = ["gpt-6-astra", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.1-terra"];
-    expect(staleDefaults("openai-codex", served)).toEqual([]);
     expect(checkCatalog({ providerId: "openai-codex", served }).failures).toEqual([]);
     for (const starter of ["gpt-6.1-sol", "gpt-6.1-terra"]) {
       const without = served.filter((id) => id !== starter);
@@ -110,11 +116,11 @@ describe("what a live check fails on", () => {
   });
 
   // GPT-6.2 Sol and Astra (OpenAI, 2026-11-17): the person chose to let
-  // pi.dev's overlay bring them and keep the starting levels. The served ids
+  // pi.dev's overlay bring them. The served ids
   // are pi.dev's Codex list read that day plus the two GPT-6.2 ids a Pro
   // account's own Codex list named, which is what the overlay serves once
   // it describes them.
-  it("lists GPT-6.2 Sol and Astra from the overlay and holds their 6.1 and 6 starters back", () => {
+  it("lists GPT-6.2 Sol and Astra from the overlay and starts Sol and Astra on them", () => {
     const served = [
       "gpt-5.6-luna",
       "gpt-5.6-sol",
@@ -127,26 +133,24 @@ describe("what a live check fails on", () => {
       "gpt-6.2-astra",
       "gpt-6.2-sol",
     ];
-    const held = HELD_BACK["openai-codex"] ?? {};
-    expect(staleDefaults("openai-codex", served)).toEqual([
-      { id: "gpt-6-astra", newer: "gpt-6.2-astra", heldBack: held["gpt-6-astra"] },
-      { id: "gpt-6.1-sol", newer: "gpt-6.2-sol", heldBack: held["gpt-6.1-sol"] },
-    ]);
-    expect(Object.values(held).every(Boolean)).toBe(true);
+    expect(Object.fromEntries(newestStarters("openai-codex", served))).toEqual({
+      "gpt-6.2-astra": ["premium"],
+      "gpt-6.2-sol": ["high"],
+      "gpt-6.1-terra": ["medium"],
+      "gpt-6-luna": ["low"],
+    });
     expect(checkCatalog({ providerId: "openai-codex", served }).failures).toEqual([]);
-    // Each newer generation gets its own row beside the starter it has not replaced.
+    // Each newer generation gets its own row beside the one before it.
     const listed = listedIds("openai-codex", served);
     for (const id of ["gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra"]) {
       expect(listed).toContain(id);
     }
-    // The hold names only those two starters: Terra and Luna are already current.
-    expect(Object.keys(held).sort()).toEqual(["gpt-6-astra", "gpt-6.1-sol"]);
   });
 
   // pi.dev's overlay began serving claude-fable-5.2 for Copilot
   // and the live probe failed a merge batch on the 5.1 starter. These are
   // Copilot's ids as that overlay served them.
-  it("holds Copilot's Fable 5.1 starter back from the overlay's Fable 5.2 with its reason", () => {
+  it("starts Copilot's Fable on the overlay's Fable 5.2", () => {
     const served = [
       "claude-fable-5",
       "claude-fable-5.1",
@@ -178,18 +182,18 @@ describe("what a live check fails on", () => {
       "kimi-k3",
       "mai-code-1.1-flash",
     ];
-    const reason = HELD_BACK["github-copilot"]?.["claude-fable-5.1"];
-    expect(reason).toBeTruthy();
-    expect(staleDefaults("github-copilot", served)).toEqual([
-      { id: "claude-fable-5.1", newer: "claude-fable-5.2", heldBack: reason },
-    ]);
+    expect(Object.fromEntries(newestStarters("github-copilot", served))).toEqual({
+      "claude-fable-5.2": ["premium"],
+      "claude-opus-5.5": ["high"],
+      "claude-sonnet-5.5": ["medium"],
+    });
     expect(checkCatalog({ providerId: "github-copilot", served }).failures).toEqual([]);
   });
 
   // Merge batch #2436: pi.dev's overlay began serving claude-opus-5.6 and claude-sonnet-5.6 for Copilot, and the
   // live probe failed the batch on the Opus 5.5 and Sonnet 5.5 starters. These are Copilot's ids as that overlay
   // served them.
-  it("holds Copilot's Opus 5.5 and Sonnet 5.5 starters back from the overlay's 5.6 generation with their reasons", () => {
+  it("starts Copilot's Opus and Sonnet on the overlay's 5.6 generation", () => {
     const served = [
       "claude-fable-5.1",
       "claude-fable-5.2",
@@ -224,16 +228,13 @@ describe("what a live check fails on", () => {
       "mai-code-2",
       "mai-code-2-flash",
     ];
-    const held = HELD_BACK["github-copilot"] ?? {};
-    expect(held["claude-opus-5.5"]).toBeTruthy();
-    expect(held["claude-sonnet-5.5"]).toBeTruthy();
-    expect(staleDefaults("github-copilot", served)).toEqual([
-      { id: "claude-fable-5.1", newer: "claude-fable-5.2", heldBack: held["claude-fable-5.1"] },
-      { id: "claude-opus-5.5", newer: "claude-opus-5.6", heldBack: held["claude-opus-5.5"] },
-      { id: "claude-sonnet-5.5", newer: "claude-sonnet-5.6", heldBack: held["claude-sonnet-5.5"] },
-    ]);
+    expect(Object.fromEntries(newestStarters("github-copilot", served))).toEqual({
+      "claude-fable-5.2": ["premium"],
+      "claude-opus-5.6": ["high"],
+      "claude-sonnet-5.6": ["medium"],
+    });
     expect(checkCatalog({ providerId: "github-copilot", served }).failures).toEqual([]);
-    // Each newer generation gets its own row beside the starter it has not replaced.
+    // Each newer generation gets its own row beside the one before it.
     const listed = listedIds("github-copilot", served);
     for (const id of [
       "claude-opus-5.6",
@@ -243,12 +244,6 @@ describe("what a live check fails on", () => {
     ]) {
       expect(listed).toContain(id);
     }
-    // The hold names only Copilot's three Claude starters, so no other stale default is hidden.
-    expect(Object.keys(held).sort()).toEqual([
-      "claude-fable-5.1",
-      "claude-opus-5.5",
-      "claude-sonnet-5.5",
-    ]);
   });
 
   // The models HeyGM serves from a Google AI plan's Antigravity offer

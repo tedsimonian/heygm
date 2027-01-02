@@ -671,6 +671,10 @@
 "cardAdvanced" = "Informations avancées";
 "cardAdvancedAi" = "IA et coût";
 "cardAdvancedAsked" = "Ta demande";
+"cardAdvancedBranchDrawing" = "Les branches de votre jeu, la dernière sauvegarde en premier";
+"cardAdvancedBranchEmpty" = "Rien n’est encore enregistré ici";
+"cardAdvancedBranchGone" = "Cette copie n’est pas sur l’ordinateur du GM, ses branches ne peuvent donc pas être dessinées.";
+"cardAdvancedBranchStarts" = "Commence ici : %1$@";
 "cardAdvancedClose" = "Fermer";
 "cardAdvancedCopy" = "Copie";
 "cardAdvancedCopyGame" = "Votre jeu";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "Passer aux finitions";
 "gameAndroidNote" = "Pour tester un jeu Android, il vous faut un émulateur Android, un téléphone simulé sur votre ordinateur. Je pourrai vous montrer comment l’installer plus tard.";
 "gameAnother" = "Commencer un autre jeu";
-"gameAnswersMore" = "Répondre à d’autres questions (%1$@)";
-"gameAnswersTitle" = "Ce que vous m’avez dit";
+"gameAnswersAll" = "Répondre à toutes";
+"gameAnswersOpen" = "Pas encore de réponse : votre GM choisit. Appuyez sur une question pour répondre vous-même.";
+"gameAnswersTitle" = "Vos choix";
 "gameArtistFree" = "Packs graphiques gratuits";
 "gameArtistHave" = "J’en ai déjà";
 "gameArtistHaveEmpty" = "Ce dossier ne contient aucun fichier. Choisissez-en un autre.";
@@ -2740,7 +2745,7 @@
 "gameConsoleNote" = "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.";
 "gameContinue" = "Continuer";
 "gameCostChange" = "Changer ce montant";
-"gameCostFirst" = "Dans nos tests, un petit jeu 2D a coûté environ %3$@ à %2$@. Un jeu 3D riche a coûté environ %1$@, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.";
+"gameCostFirst" = "Dans nos tests, un petit jeu 2D a coûté environ %3$@ à %2$@. Un jeu 3D riche a coûté environ %1$@, avec une vérification en plus que les premières versions ne reçoivent plus. Le vôtre peut coûter plus.";
 "gameCostLimit" = "Je m’arrête et je te demande à environ %1$@.";
 "gameCostNoLimit" = "La limite de coût est désactivée : je ne m’arrête pas pour demander.";
 "gameCostOnlyFirst" = "La première version de ce jeu a coûté environ %1$@. Aucune autre partie n’est encore mesurée.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "Stratégie ou construction 3D";
 "gameGenreTitle" = "Quel genre de jeu est-ce ?";
 "gameGenreWhy" = "Le plus proche suffit.";
+"gameGoNext" = "Étape suivante : %1$@";
 "gameGoOn" = "Passer à : %1$@";
+"gameGoOpen" = "Ouvrir la feuille de route";
+"gameGoSee" = "Voir ce qui se construit";
+"gameGoShow" = "À vous : montrez votre démo";
+"gameGoTry" = "À vous : jouez au prototype";
 "gameGuideChecked" = "Lu sur les pages des boutiques le %1$@. Les boutiques changent leurs règles : vérifiez encore avant de payer.";
 "gameGuideConsole" = "Chaque fabricant de consoles ne montre ses étapes qu’après vous avoir accepté. Demandez au GM comment faire la demande.";
 "gameGuideCut" = "Ce que la boutique garde";
@@ -3242,7 +3252,6 @@
 "gameReleasedSay" = "Mon jeu est sorti";
 "gameReleasedTitle" = "Votre jeu est-il sorti ?";
 "gameReleasedWhy" = "Faites vous-même les dernières étapes dans la boutique. Le GM vous guide et ne publie jamais à votre place.";
-"gameResume" = "Reprendre %1$@";
 "gameRetryHint" = "La lettre s’envole, mais le jardin a maintenant une lumière de moins.";
 "gameRetryTitle" = "Que se passe-t-il quand on échoue ?";
 "gameRetryWhy" = "Et pourquoi voudrait-on réessayer ? Passez cette question si on ne peut pas échouer dans votre jeu.";
@@ -8791,7 +8800,7 @@
 "settingsLook" = "Sombre ou clair";
 "settingsLookAbout" = "D’autres thèmes sont dans Apparence et son.";
 "settingsMenuPaused" = "En pause";
-"settingsModelsAutomaticChoice" = "HeyGM choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.";
+"settingsModelsAutomaticChoice" = "HeyGM choisit un modèle pour chaque tâche et passe de lui-même à la version la plus récente. Un modèle que vous placez vous-même reste où vous l’avez mis. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.";
 "settingsModelsDormantPins" = "Ces modèles épinglés étaient inactifs avant la mise à jour. HeyGM ne les essaie que si vous les rétablissez. Pour lui laisser de nouveau le choix de l’ordinateur, choisissez Automatique dans Projets → S’exécute sur.";
 "settingsModelsHeading" = "Modèles";
 "settingsModelsNone" = "Connectez d’abord un compte IA. Vous pourrez ensuite choisir les modèles ici.";
@@ -8806,6 +8815,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ épinglés ✱";
 "settingsModelsSummaryNew" = "nouveaux : %1$@";
 "settingsModelsSummaryNotInUse" = "inutilisés : %1$@";
+"settingsModelsTookOver" = "%2$@ a ajouté %1$@. HeyGM l’utilise maintenant à la place de %3$@.";
 "settingsMoreOptions" = "Plus d’options";
 "settingsOffPanelFromProject" = "De %1$@";
 "settingsOpenNamed" = "Ouvrir %1$@";
@@ -11627,6 +11637,8 @@
 "uiCardStackShowNew" = "Afficher la carte nouvelle suivante";
 "uiCardTaskRecord" = "Fiche de la tâche";
 "uiCardViews" = "Vues";
+"uiConfirmBack" = "Retour";
+"uiConfirmTitle" = "Vous êtes sûr ?";
 "uiConsentNotNow" = "Pas maintenant";
 "uiDayMonthAfter" = "Mois suivant";
 "uiDayMonthBefore" = "Mois précédent";

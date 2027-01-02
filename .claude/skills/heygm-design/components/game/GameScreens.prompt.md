@@ -14,7 +14,8 @@ The last sheet, "Shall I make this into a game?", shows the idea as a quote, its
 **My games.**
 "Keep going with a game" stands under the start: two columns of tiles, each a name over its step in `--text-sm`; a game that cannot be read says why and is off.
 "My games" beside an open game's name leads here, and shows only with more than one game.
-On Home, one row over the message box holds "Resume {name}" with the step as a small badge, a green Play when there is something to play, and New Game apart at the end.
+On Home, one row over the message box holds the game's name with its step as a small `--bg-3` badge, one button that says what is true now, a green Play when there is something to play, and New Game apart at the end.
+The button is primary when it is the person's turn or a step is next ("Your turn: show your demo", "Next step: Polish"), and secondary with a blue lamp while helpers work ("See what's being built"); a long name is cut, never the button.
 
 **A text box.**
 One frame holds the words and its 40px round-cornered icon buttons: a 2px `--control-edge` border, `--accent` while it has focus or a file is over it, `--radius-l` and `--surface-input`.
@@ -35,6 +36,7 @@ Its head has a 40px badge in that color, a title, one small line and a Mark; its
 While helpers work it says "You can leave.
 I call you when it is your turn."
 Under it each other thing is a 48px row of a 36px badge, bold words over a small line, then a Mark and its button.
+Then the step's choices, all in sight and never folded: a framed row for each answer with a secondary small Change, and borderless `--bg-2` buttons for the questions without an answer, under one line that says the GM chooses until then.
 "Go on without this step" is the last button of the step the person is in.
 
 **A question** (`Question.tsx`).

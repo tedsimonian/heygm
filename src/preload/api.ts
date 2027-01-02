@@ -615,6 +615,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): GmApi {
     tasks: {
       board: (read) => (read ? invoke("gm:tasks:board", read) : invoke("gm:tasks:board")),
       detail: (taskId) => invoke("gm:tasks:detail", taskId),
+      branches: (taskId) => invoke("gm:tasks:branches", taskId),
       opened: (taskId) => invoke("gm:tasks:opened", taskId),
       helperResult: (taskId, ref) => invoke("gm:tasks:helper:result", taskId, ref),
       helperPicture: (taskId, ref) => invoke("gm:tasks:helper:picture", taskId, ref),

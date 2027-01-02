@@ -10,6 +10,7 @@ import {
 import { useContext, useEffect, useRef, useState } from "react";
 import { Button, Input, TextArea } from "../design";
 import { chapterOf, useDesk } from "./desk";
+import { KIND_OF_ASK, KindMark } from "./Kind";
 import { whenId } from "./Lines";
 import { Pic } from "./Pieces";
 import { pagesOf } from "./pagesOf";
@@ -391,7 +392,7 @@ export function Ask({
   const about = type === "event" && at === 0 && stop ? stopAsks(stop) : null;
   const question = about ?? step.ask({ name });
   return (
-    <div data-story-ask-form="" key={type}>
+    <div data-story-ask-form="" data-story-kind={KIND_OF_ASK[type]} key={type}>
       <section ref={field} data-story-question="" key={at} aria-label={question}>
         <div
           data-story-dots=""
@@ -406,7 +407,10 @@ export function Ask({
           ))}
         </div>
         <div>
-          <h2>{question}</h2>
+          <h2>
+            <KindMark kind={KIND_OF_ASK[type]} />
+            {question}
+          </h2>
           <p data-story-lead="">{step.hint({ name })}</p>
         </div>
         {isPick ? (
@@ -449,6 +453,7 @@ export function Ask({
                   size="sm"
                   variant="secondary"
                   data-story-example=""
+                  data-story-kind={KIND_OF_ASK[type]}
                   onClick={() => {
                     setAnswers({ ...answers, [step.key]: example });
                     field.current?.querySelector<HTMLElement>("[data-story-answer-field]")?.focus();

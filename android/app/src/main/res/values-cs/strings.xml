@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Pokročilé informace</string>
     <string name="cardAdvancedAi">AI a cena</string>
     <string name="cardAdvancedAsked">Co jsi chtěl/a</string>
+    <string name="cardAdvancedBranchDrawing">Větve vaší hry od nejnovějšího uložení</string>
+    <string name="cardAdvancedBranchEmpty">Zatím tu není nic uloženo</string>
+    <string name="cardAdvancedBranchGone">Tato kopie není na počítači GM, takže její větve nelze nakreslit.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Ještě %1$s uložení</item>
+        <item quantity="few">Ještě %1$s uložení</item>
+        <item quantity="many">Ještě %1$s uložení</item>
+        <item quantity="other">Ještě %1$s uložení</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Začíná zde: %1$s</string>
     <string name="cardAdvancedClose">Zavřít</string>
     <string name="cardAdvancedCopy">Kopie</string>
     <string name="cardAdvancedCopyGame">Vaše hra</string>
@@ -3325,8 +3335,9 @@
     <string name="gameAfterWholeSub">Pokračovat a doladit ji</string>
     <string name="gameAndroidNote">K otestování hry pro Android potřebujete emulátor Androidu, tedy napodobený telefon v počítači. Později vám ukážu, jak ho nastavit.</string>
     <string name="gameAnother">Začít další hru</string>
-    <string name="gameAnswersMore">Odpovědět na další otázky (%1$s)</string>
-    <string name="gameAnswersTitle">Co jste mi řekli</string>
+    <string name="gameAnswersAll">Odpovědět na všechny</string>
+    <string name="gameAnswersOpen">Zatím bez odpovědi, takže vybírá váš GM. Stiskněte otázku a odpovězte sami.</string>
+    <string name="gameAnswersTitle">Vaše volby</string>
     <string name="gameArtistFree">Bezplatné balíčky grafiky</string>
     <string name="gameArtistHave">Už nějakou mám</string>
     <string name="gameArtistHaveEmpty">V této složce nejsou žádné soubory. Vyberte jinou.</string>
@@ -3379,7 +3390,7 @@
     <string name="gameConsoleNote">Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.</string>
     <string name="gameContinue">Pokračovat</string>
     <string name="gameCostChange">Změnit tuto částku</string>
-    <string name="gameCostFirst">V našich testech malá 2D hra spotřebovala asi %3$s až %2$s. Bohatá 3D hra spotřebovala asi %1$s i s kontrolou navíc, kterou spustil HeyGM. Ta vaše může spotřebovat víc.</string>
+    <string name="gameCostFirst">V našich testech malá 2D hra spotřebovala asi %3$s až %2$s. Bohatá 3D hra spotřebovala asi %1$s i s kontrolou navíc, kterou první verze už neprocházejí. Ta vaše může spotřebovat víc.</string>
     <string name="gameCostLimit">Asi při %1$s se zastavím a zeptám se tě.</string>
     <string name="gameCostNoLimit">Limit nákladů je vypnutý, takže se nezastavím, abych se zeptal.</string>
     <string name="gameCostOnlyFirst">První verze této hry spotřebovala asi %1$s. Žádná další část ještě není změřená.</string>
@@ -3543,7 +3554,12 @@
     <string name="gameGenreStrategy3d">3D strategie nebo stavění</string>
     <string name="gameGenreTitle">Jaká hra to je?</string>
     <string name="gameGenreWhy">Stačí ta nejbližší možnost.</string>
+    <string name="gameGoNext">Další krok: %1$s</string>
     <string name="gameGoOn">Přejít na: %1$s</string>
+    <string name="gameGoOpen">Otevřít plán cesty</string>
+    <string name="gameGoSee">Podívejte se, co vzniká</string>
+    <string name="gameGoShow">Jste na řadě: ukažte demo</string>
+    <string name="gameGoTry">Jste na řadě: zahrajte si prototyp</string>
     <string name="gameGuideChecked">Přečteno na stránkách obchodů %1$s. Obchody svá pravidla mění, proto se před placením podívejte znovu.</string>
     <string name="gameGuideConsole">Každý výrobce konzolí ukáže své kroky, až když vás přijme. Zeptejte se GM, jak se přihlásit.</string>
     <string name="gameGuideCut">Co si nechá obchod</string>
@@ -3899,7 +3915,6 @@
     <string name="gameReleasedSay">Moje hra je venku</string>
     <string name="gameReleasedTitle">Je vaše hra venku?</string>
     <string name="gameReleasedWhy">Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.</string>
-    <string name="gameResume">Pokračovat ve hře %1$s</string>
     <string name="gameRetryHint">Dopis odletí, ale v zahradě je teď o jedno světlo méně.</string>
     <string name="gameRetryTitle">Co se stane, když hráč neuspěje?</string>
     <string name="gameRetryWhy">A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.</string>
@@ -10546,7 +10561,7 @@
     <string name="settingsLook">Tmavý nebo světlý</string>
     <string name="settingsLookAbout">Další motivy jsou ve Vzhledu a zvuku.</string>
     <string name="settingsMenuPaused">Pozastaveno</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM vybírá model pro každý úkol. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM vybírá model pro každý úkol a sám přechází na nejnovější verzi. Model, který zařadíte sami, zůstane na svém místě. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.</string>
     <string name="settingsModelsDormantPins">Tato připnutí byla před aktualizací vypnutá. HeyGM je nezkusí, dokud je neobnovíte. Chcete-li, aby aplikace HeyGM znovu sama vybírala, kde projekt běží, zvolte v sekci Projekty → Běží na možnost „Automaticky“.</string>
     <string name="settingsModelsHeading">Modely</string>
     <string name="settingsModelsNone">Nejdřív připojte účet AI. Pak tu můžete vybrat modely.</string>
@@ -10561,6 +10576,7 @@
     <string name="settingsModelsSummaryAlwaysUse">připnuté: %1$s ✱</string>
     <string name="settingsModelsSummaryNew">nové: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">nepoužívané: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s přidal %1$s. HeyGM ho teď používá místo %3$s.</string>
     <string name="settingsMoreOptions">Další možnosti</string>
     <string name="settingsOffPanelFromProject">Z projektu %1$s</string>
     <string name="settingsOpenNamed">Otevřít: %1$s</string>
@@ -13856,6 +13872,8 @@
     <string name="uiCardStackShowNew">Zobrazit další novou kartu</string>
     <string name="uiCardTaskRecord">Záznam úkolu</string>
     <string name="uiCardViews">Zobrazení</string>
+    <string name="uiConfirmBack">Zpět</string>
+    <string name="uiConfirmTitle">Opravdu?</string>
     <string name="uiConsentNotNow">Teď ne</string>
     <string name="uiDayMonthAfter">Další měsíc</string>
     <string name="uiDayMonthBefore">Předchozí měsíc</string>

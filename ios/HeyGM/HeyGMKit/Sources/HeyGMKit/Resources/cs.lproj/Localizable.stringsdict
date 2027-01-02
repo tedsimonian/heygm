@@ -663,6 +663,26 @@
       <string>Neúspěšná kontrola při opakování prošla. Dávka se sloučí sama, jakmile doběhne zbývajících %1$ld kontrol. Od vás nic není potřeba.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ještě %1$ld uložení</string>
+      <key>few</key>
+      <string>Ještě %1$ld uložení</string>
+      <key>many</key>
+      <string>Ještě %1$ld uložení</string>
+      <key>other</key>
+      <string>Ještě %1$ld uložení</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

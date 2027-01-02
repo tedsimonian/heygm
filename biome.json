@@ -838,6 +838,7 @@
         "!src/core/game/gameHistory.integration.test.ts",
         "!src/core/game/gameNotebook.integration.test.ts",
         "!src/core/game/newestChanges.integration.test.ts",
+        "!src/core/tasks/taskBranches.integration.test.ts",
         "!src/core/game/homeGameNotebook.integration.test.ts",
         "!src/core/game/gamePaths.test.ts",
         "!src/core/game/gamePlayers.test.ts",
