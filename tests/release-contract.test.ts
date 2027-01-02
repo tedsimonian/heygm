@@ -28,7 +28,6 @@ import { BUNDLE_ID, HOMEPAGE, renderCask } from "../src/core/update/tapPublicati
 import {
   buildUpdateTarget,
   CASK_TOKENS,
-  GM_TAP,
   TAP,
   targetProblem,
   upgradeCommandFor,
@@ -533,8 +532,6 @@ describe("electron-builder configuration", () => {
       "heygm-forge-axi",
       "heygm-knowledge-axi",
       "heygm-panel-axi",
-      // GM 3000's name for the command stays, for a helper told it before the rename.
-      "gm-browser-axi",
     ]) {
       const path = join(root, "resources/axi-bin", name);
       expect(lstatSync(path).isFile(), name).toBe(true);
@@ -1367,20 +1364,10 @@ describe("the alpha (roadmap 1.2)", () => {
   });
 
   // The person's site address (an earlier task's question 4): every cask,
-  // on HeyGM's tap and GM 3000's, links to HeyGM's website,
+  // on HeyGM's tap, links to HeyGM's website,
   // never a repository.
   it("points the cask's homepage at HeyGM's website, never a repository", () => {
-    const oldCask = renderCask(
-      "stable",
-      {
-        version: "1.2.3",
-        sha256: CASK_SHA256,
-        downloadUrl: `https://github.com/${GM_TAP.repo}/releases/download/${GM_TAP.stableTagPrefix}1.2.3/HeyGM-1.2.3-universal.zip`,
-      },
-      notice,
-      GM_TAP,
-    );
-    for (const cask of [stableCask, alphaCask, oldCask]) {
+    for (const cask of [stableCask, alphaCask]) {
       expect(/^ {2}homepage "([^"]*)"$/m.exec(cask)?.[1]).toBe(HOMEPAGE);
     }
     expect(HOMEPAGE).toMatch(/^https:\/\/heygm\.invalid\/$/);

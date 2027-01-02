@@ -161,17 +161,11 @@ describe("GitLab projects and key sign-in", () => {
     });
   });
   it("uses the host's API and ignores a development override in a packaged build", () => {
-    const env = { FM3000_GITLAB_API_URL: "http://localhost:1234/api/v4/" };
+    const env = { HEYGM_GITLAB_API_URL: "http://localhost:1234/api/v4/" };
     expect(gitlabApiBaseFor(HOST, { packaged: true, env })).toBe(`https://${HOST}/api/v4`);
     expect(gitlabApiBaseFor("gitlab.com", { packaged: false, env })).toBe(
       "http://localhost:1234/api/v4",
     );
-    expect(
-      gitlabApiBaseFor("gitlab.com", {
-        packaged: false,
-        env: { ...env, HEYGM_GITLAB_API_URL: "http://localhost:4321/api/v4/" },
-      }),
-    ).toBe("http://localhost:4321/api/v4");
   });
   it("requires this app's sign-in and refuses oversized or invalid responses", async () => {
     const noFetch = vi.fn<typeof fetch>();

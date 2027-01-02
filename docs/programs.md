@@ -1,22 +1,67 @@
 # Programs
 
 A program is a task whose steps a script decides: a helper writes plain JavaScript, and the host runs it, filing each part as a child task and handing the script each part's checked result.
-It is the agent's reach, not a sequence runner: sequences stay guidance (`docs/sequences.md`), and a program is one more way a helper may carry out the steps a script can decide - a loop, a fan-out, retries.
+It is the agent's reach,
+not a sequence runner:
+sequences stay guidance (`docs/sequences.md`),
+and a program is one more way a helper may carry out the steps a script can decide - a loop,
+a fan-out,
+retries.
 The host learns no workflow's name; it runs what the helper wrote and checks only typed facts.
 
 ## Starting a program
 
 A helper starts a program with `start_program` (`src/core/pi/helperTaskTools.ts`, answered by `HelperPrograms`, `src/core/orchestrator/helperPrograms.ts`), the only way one starts.
-The GM writes no script: a programs ask goes to one helper in the project, or in the default workspace for work with no project, nudged with a constraint such as "use start_program to do this", and that helper reads the code, writes the script and sizes its bound (`resources/runbooks/programs/guide.md`).
-The tool is served to a helper whose task is not a program's part, in a project or in the default workspace, while the Programs runbook is on and the app has a program process; elsewhere it is not served at all.
+The GM writes no script:
+a programs ask goes to one helper in the project,
+or in the default workspace for work with no project,
+nudged with a constraint such as "use start_program to do this",
+and that helper reads the code,
+writes the script and sizes its bound (`resources/runbooks/programs/guide.md`).
+The tool is served to a helper whose task is not a program's part,
+in a project or in the default workspace,
+while the Programs runbook is on and the app has a program process;
+elsewhere it is not served at all.
 A task with no project runs its program's parts in working copies of the default workspace, as any task with no project runs (`src/core/workspace/workspaceService.ts`), and a part's `from` continues another part's branch there.
-Where a person could expect one and none is served - a task in the personal workspace, whose tasks build in one shared folder, or any task while the Programs runbook is off - its brief says so and why (`programsWithheld`, `renderProgramsWithheldLine`), and a brief that asks for a program is carried out by the helper itself; the GM's Programs guide names the personal workspace too.
-Under a Claude Code policy that requires every command to run in the client's sandbox, a Claude helper's brief still lists `heygm-task-axi program` or `start_program`, but every way it holds to start one refuses every use, saying that the script would run outside that sandbox and to do the parts in turn: the command tool it is served there, the command tool of a helper with no task channel and a typed `start_program` alike (`docs/axi-commands.md`, "Under a sandbox policy").
-The standing rule for when a helper starts one on its own is in the tool's own description, the one text every helper it is served to reads before opening any skill: when the goal needs a few parts of work that need nothing from each other, each needing a helper of its own - questions to research, options to prototype or measure, areas to check, items to change - the helper starts one program for them instead of doing them one after another, then carries on with what they bring back; unless its brief asks for a program, one part, or parts that each build on the last, stay in its own task.
+Where a person could expect one and none is served - a task in the personal workspace,
+whose tasks build in one shared folder,
+or any task while the Programs runbook is off - its brief says so and why (`programsWithheld`,
+`renderProgramsWithheldLine`),
+and a brief that asks for a program is carried out by the helper itself;
+the GM's Programs guide names the personal workspace too.
+Under a Claude Code policy that requires every command to run in the client's sandbox,
+a Claude helper's brief still lists `heygm-task-axi program` or `start_program`,
+but every way it holds to start one refuses every use,
+saying that the script would run outside that sandbox and to do the parts in turn:
+the command tool it is served there,
+the command tool of a helper with no task channel and a typed `start_program` alike (`docs/axi-commands.md`,
+"Under a sandbox policy").
+The standing rule for when a helper starts one on its own is in the tool's own description,
+the one text every helper it is served to reads before opening any skill:
+when the goal needs a few parts of work that need nothing from each other,
+each needing a helper of its own - questions to research,
+options to prototype or measure,
+areas to check,
+items to change - the helper starts one program for them instead of doing them one after another,
+then carries on with what they bring back;
+unless its brief asks for a program,
+one part,
+or parts that each build on the last,
+stay in its own task.
 A brief that asks for one, as the GM's Programs guide nudges a workflow, loop or migration, is followed as before.
-The Programs runbook's studio skill (`resources/runbooks/programs/skills/programs/SKILL.md`) says the same when in its description line; its body, opened when needed, keeps its guidance for repeated or parallel work a script decides and holds the dialect, the six shapes and the bound.
+The Programs runbook's studio skill (`resources/runbooks/programs/skills/programs/SKILL.md`) says the same when in its description line;
+its body,
+opened when needed,
+keeps its guidance for repeated or parallel work a script decides and holds the dialect,
+the six shapes and the bound.
 
-A start files the program in the helper's project, or with no project, when-ready with no parent, with the helper's task's person words and premium ask; a `discovered-from` link finds it on the helper's task, and the helper's task always waits on it with a `blocks` link, which holds its start and merge until the program closes (`linkWaits`).
+A start files the program in the helper's project,
+or with no project,
+when-ready with no parent,
+with the helper's task's person words and premium ask;
+a `discovered-from` link finds it on the helper's task,
+and the helper's task always waits on it with a `blocks` link,
+which holds its start and merge until the program closes (`linkWaits`).
 The program, both links and its found-on note commit together (`plan`'s `alongside`, `src/core/orchestrator/intake.ts`), so no reader ever sees the program without its origin or the origin not yet waiting on it.
 Nesting is refused: a program's part starts no program and says the need in its result.
 A work computer asks its home through the `gm:work:start-program` order (`src/shared/work.ts`), included in major 15; the connection refuses work across incompatible majors before starting a session.
@@ -49,11 +94,36 @@ The script's host functions use HeyGM's own names; a Claude workflow script is n
   `intelligence` optionally requests `low`, `medium`, `high` or `premium` for this part; an invalid value refuses the call before filing anything.
   Omitting both it and `model` preserves kind-based routing, and the choice is part of the replay digest; calls from older scripts without it retain their digest.
   Premium needs `premium_ask` on the program, from the person's words; the part carries that consent and keeps the existing premium availability wait.
-  `model` names the model the person named for this part, a bare id or a provider-qualified key; a value that is not a non-empty string, or one beside `intelligence`, refuses the call before filing anything.
+  `model` names the model the person named for this part,
+  a bare id or a provider-qualified key;
+  a value that is not a non-empty string,
+  or one beside `intelligence`,
+  refuses the call before filing anything.
   A name is read as R0 reads one (`findNamedOffering`): a whole provider/model key first, then a model's own id, which may itself hold a slash.
-  A model the slot record places at premium is refused unless the program carries `premium_ask` or it is an offering the model the person named for the task whose helper started the program reaches (that task's `override_model_id`, read live, `programPersonModel`), whose naming is the person's consent for that offering alone; a name reaches what R0 resolves it to (`ModelSlots.namedOfferings`: the whole provider/model key when the record knows it, Off included, otherwise every offering whose own id is the name).
-  Filing and each start before Automatic is asked refuse only when every offering the name reaches is premium without consent, and the same check (`namedPremiumUnasked`) runs once more at the session factory's open, on the offering it is about to receive, which decides (`StudioSessions.openHelper`'s `beforeOpen`), so a part whose model the person moved to premium while it waited or while its working copy and session were set up goes back in line and waits, its tile saying why and nothing reserved for it; that wait is saved as a fact (`said` on `placement_wait`, on its Activity line and on its returned-start status line), so it reads in the person's language, until the model leaves premium or the GM names another.
-  A part already running is held the same way at every open that may make a new conversation - a context or refusal restart, a resume whose transcript cannot be reopened, a move - which waits on its lane (`ModelWaitError`, carrying the wait's fact to the restart note), and a computer reopening it after a restart is told to wait (`StudioSupervisor.reopenModel`); only a reattach to the conversation that computer holds still opens.
+  A model the slot record places at premium is refused unless the program carries `premium_ask` or it is an offering the model the person named for the task whose helper started the program reaches (that task's `override_model_id`,
+  read live,
+  `programPersonModel`),
+  whose naming is the person's consent for that offering alone;
+  a name reaches what R0 resolves it to (`ModelSlots.namedOfferings`:
+  the whole provider/model key when the record knows it,
+  Off included,
+  otherwise every offering whose own id is the name).
+  Filing and each start before Automatic is asked refuse only when every offering the name reaches is premium without consent,
+  and the same check (`namedPremiumUnasked`) runs once more at the session factory's open,
+  on the offering it is about to receive,
+  which decides (`StudioSessions.openHelper`'s `beforeOpen`),
+  so a part whose model the person moved to premium while it waited or while its working copy and session were set up goes back in line and waits,
+  its tile saying why and nothing reserved for it;
+  that wait is saved as a fact (`said` on `placement_wait`,
+  on its Activity line and on its returned-start status line),
+  so it reads in the person's language,
+  until the model leaves premium or the GM names another.
+  A part already running is held the same way at every open that may make a new conversation - a context or refusal restart,
+  a resume whose transcript cannot be reopened,
+  a move - which waits on its lane (`ModelWaitError`,
+  carrying the wait's fact to the restart note),
+  and a computer reopening it after a restart is told to wait (`StudioSupervisor.reopenModel`);
+  only a reattach to the conversation that computer holds still opens.
   The choice is part of the replay digest, and calls without it retain their digest.
   The studio skill says to name a model only when the person's words named one.
   A label no earlier call used is refused, and the script's await throws, as does a call whose part cannot be filed.
@@ -66,20 +136,46 @@ The script returns the program's result, and its `branch`, a part's label, names
 
 ## The shapes a helper is served
 
-The Programs runbook's guide (`resources/runbooks/programs/guide.md`) names the asks that are programs - "use a workflow", a loop, iteration or "keep at it" until a stop condition, an audit, deep research (never a research step) and a migration of each item or one at a time - and tells the GM to spawn one helper for each with the nudge to use `start_program`, never writing the script itself.
-Its studio skill (`skills/programs/SKILL.md`) is the one home of the dialect's rule and of six shapes written in it (Gather), with the script's globals, since a script that reads `bound` or another name `args` does not carry fails when it runs.
+The Programs runbook's guide (`resources/runbooks/programs/guide.md`) names the asks that are programs - "use a workflow",
+a loop,
+iteration or "keep at it" until a stop condition,
+an audit,
+deep research (never a research step) and a migration of each item or one at a time - and tells the GM to spawn one helper for each with the nudge to use `start_program`,
+never writing the script itself.
+Its studio skill (`skills/programs/SKILL.md`) is the one home of the dialect's rule and of six shapes written in it (Gather),
+with the script's globals,
+since a script that reads `bound` or another name `args` does not carry fails when it runs.
 The helper adapts a shape to the ask; the host learns no shape's name and reads nothing of the script beyond what "Filing a program" refuses.
 
 - Workflow: a high planner resolves ambiguity, a medium builder follows the plan, and a high checker challenges the result; each continues the previous branch, and the checker is the returned branch.
 - The loop: one part a round up to `args.rounds`, awaited, each `from` the last round's label so it continues that round's commits, its schema `done` and `stuck` flags and what it `learned`; each round's prompt carries the last round's learned note, and earlier rounds' reports stay on their parts for a round to look up, until a round reports done; the first round requests high to choose an approach, later rounds request medium because earlier work narrowed the task, and the round after one that reports `stuck` requests high to reconsider it; it returns the last round as its `branch`.
-- Audit: high finders in parallel, one per area or angle, to discover subtle defects, then a medium verifier per finding to check one located claim, with one high recheck when that verifier cannot settle it; it is named apart from the studio's own adversarial review of a change.
+- Audit:
+  high finders in parallel,
+  one per area or angle,
+  to discover subtle defects,
+  then a medium verifier per finding to check one located claim,
+  with one high recheck when that verifier cannot settle it;
+  it is named apart from the studio's own adversarial review of a change.
 - Deep research: medium researchers per question in parallel gather and cite sources for one narrow question, then one high writer `after` them all reconciles conflicting evidence.
 - Migrate: a medium part per item applies an established recipe, each `from` the previous item's label, returning the last as its `branch`.
-- Gather: one part for each question, option, area or item in parallel, each with its own goal and result shape; the program returns their results and the helper that started it carries on with them in its own task, returning a `branch` only when one part's code is what ships, or, when several parts' code ships together, ending with one high part `from` all their labels that combines them, returned as the `branch` ("Parts that combine").
+- Gather:
+  one part for each question,
+  option,
+  area or item in parallel,
+  each with its own goal and result shape;
+  the program returns their results and the helper that started it carries on with them in its own task,
+  returning a `branch` only when one part's code is what ships,
+  or,
+  when several parts' code ships together,
+  ending with one high part `from` all their labels that combines them,
+  returned as the `branch` ("Parts that combine").
 
 These levels are recommendations the helper adapts and writes into each `task()` call, never rules the host applies by playbook name.
 
-The guide is served in the GM's fixed context, whose size is bounded (`tests/gm-fixed-context.test.ts`), so it says only where a programs ask goes; the skill is read on demand and is outside the helper's fixed context.
+The guide is served in the GM's fixed context,
+whose size is bounded (`tests/gm-fixed-context.test.ts`),
+so it says only where a programs ask goes;
+the skill is read on demand and is outside the helper's fixed context.
 
 ## The runner
 
@@ -90,7 +186,13 @@ The realm bounds the script; it is not a security boundary, since its author is 
 Each host function the script names is one message to the core's runner (`src/core/program/programRunner.ts`, `programProtocol.ts`), answered with a value or with an error its await throws.
 
 The sweep that starts queued tasks runs a ready program (`dispatchQueuedTask`), and running one that already runs does nothing, so a program a quit stopped runs again at the next start.
-A program counts as started when its runner first runs it, an event on its timeline (`TaskService.starts.markProgramStarted`, read by `programStarted`), never `startedAt`, which says a helper started and draws the Helper tab; it stays open while its script runs, so an on-request program the person's Start ran is run again by the same sweep after a quit.
+A program counts as started when its runner first runs it,
+an event on its timeline (`TaskService.starts.markProgramStarted`,
+read by `programStarted`),
+never `startedAt`,
+which says a helper started and draws the Helper tab;
+it stays open while its script runs,
+so an on-request program the person's Start ran is run again by the same sweep after a quit.
 It stays running until its end is recorded, so a part's close during that end never starts a second runner.
 
 ## Parts
@@ -101,27 +203,60 @@ It carries none of the person's words: its own goal is its ask, and its brief op
 Its record names the call that filed it (`shape.program_part`: the call's number, digest, label and optional intelligence or model).
 `tierFor` reads the selected level before kind-based rules, but after a person-named model, premium ask or escalation.
 The router still owns model selection, saved pins, availability fallback and served-level reasoning; a level requests a slot, not a guaranteed model.
-A named model is filed as the part's `override_model_id`, so it routes as any task the person named a model for: rule R0, its model reason marked named, and a wait, never another model, when no computer serves it (the `named-model-wait` wake to the GM).
+A named model is filed as the part's `override_model_id`,
+so it routes as any task the person named a model for:
+rule R0,
+its model reason marked named,
+and a wait,
+never another model,
+when no computer serves it (the `named-model-wait` wake to the GM).
 A part's named model only this Mac's account-less runtime serves is recorded as the R0 choice once its session opens on that model (`Router.recordNamedAccountless`), so its model reason reads named there too.
 The ledger records a non-premium script choice as R11; the existing closed set of user-facing model-reason lines does not render that new rule, rather than attributing it to the kind.
 
 A part's report that carries the answer its program waits for sorts as row 2b, `program-part` (`docs/report-sort.md`): no wake, and the host closes the part done, answered, its working copy retired with its work saved on its kept ref.
 A part that hands its turn to the person or to the GM sorts as any other report.
-A part's report that names a `check_back` is progress, not its answer, even beside a result: it names the part's own next look at work not done yet, whether a job of its own runs or only time must pass, so the program reads nothing and the part stays open; a part with a result shape may send it without a result.
+A part's report that names a `check_back` is progress,
+not its answer,
+even beside a result:
+it names the part's own next look at work not done yet,
+whether a job of its own runs or only time must pass,
+so the program reads nothing and the part stays open;
+a part with a result shape may send it without a result.
 A part dropped by anyone answers `null`.
 
 ## Parts that combine
 
 A `task()` call whose `from` lists two or more labels files a part that brings those parts' work together, for a Gather whose parts each changed code that ships as one branch.
-Its shape names them in `merge_from`, their keys in the order listed, and no `branch_from` (`WorkShape.merge_from`, `src/shared/routingPolicy.ts`): the program runner writes it, and the GM names the same list on a task of its own (`docs/task-record.md`, "A typed result and where a working copy starts"); it is saved in the shape with no migration of its own, the tasks key read shows it, and a repository move keeps a task that combines others beside each task it combines, whatever parent either has (`refuseRepositoryMove`, `RepositoryMoves`).
+Its shape names them in `merge_from`,
+their keys in the order listed,
+and no `branch_from` (`WorkShape.merge_from`,
+`src/shared/routingPolicy.ts`):
+the program runner writes it,
+and the GM names the same list on a task of its own (`docs/task-record.md`,
+"A typed result and where a working copy starts");
+it is saved in the shape with no migration of its own,
+the tasks key read shows it,
+and a repository move keeps a task that combines others beside each task it combines,
+whatever parent either has (`refuseRepositoryMove`,
+`RepositoryMoves`).
 It is filed when each label names a part of the same repository, and refused in words otherwise (`mergeFromShape`, `src/core/orchestrator/workShape.ts`).
 
 It starts at the branch work goes into, as it stands at the start, on this Mac or on a computer that runs work, Mac, Linux or Windows alike.
 Its `blocks` links hold the start until every listed part has closed, and the start then reads each listed part in order (`mergeFromSources`): one closed done with saved work is brought in, one dropped or closed with nothing saved is left out and named so, and one closed on a computer that runs work whose work is not home yet makes the start wait for it with the same saved wait a `branch_from` source takes (`sourceHomeWait`).
 A listed part still open, which only a removed link allows, refuses the start in words.
-A listed part already dropped when the combining part is filed gets no `blocks` link, since it holds nothing to wait for; one dropped after it was filed keeps its link, and a dropped close never clears a `blocks` link (`docs/task-graph.md`), so it holds the combining part until the GM removes that wait with `link_tasks`, and the start then leaves it out.
+A listed part already dropped when the combining part is filed gets no `blocks` link,
+since it holds nothing to wait for;
+one dropped after it was filed keeps its link,
+and a dropped close never clears a `blocks` link (`docs/task-graph.md`),
+so it holds the combining part until the GM removes that wait with `link_tasks`,
+and the start then leaves it out.
 On this Mac its brief names each part's saved commit; on a computer that runs work the home carries each part's commit there once per part, each into its own `refs/heygm/sources/<task>-<source>` ref through the existing source-ref order (`PlacedCopies.sourceRef`), so no new order or contract change is needed.
-The brief line (`renderMergeFromLine`) names each part's key, title and commit in order, and asks the helper to bring each in as one commit of its own, for example with `git merge --squash`, to skip one already in, to resolve every clash and to make the whole project build and pass.
+The brief line (`renderMergeFromLine`) names each part's key,
+title and commit in order,
+and asks the helper to bring each in as one commit of its own,
+for example with `git merge --squash`,
+to skip one already in,
+to resolve every clash and to make the whole project build and pass.
 Bringing each part in as one squashed commit keeps only that part's change in it, whichever default-branch version the part began at, so the shipping step's rebase replays clean commits; and skipping one already in keeps the line safe to read again after a restart.
 
 ## Activity and the task board
@@ -144,27 +279,94 @@ Log and phase lines fold like any other line, so a long or looping script keeps 
 ## Bounds
 
 Parts open at once follow this Mac's processors (`PROGRAM_PARTS_CAP`, a physical limit); a call past it waits until one of the program's open parts closes.
-The total is the person's consent: before the program starts, the helper proposes `bound`, its upper bound on the script's `task()` calls, and when that number is large it asks the person on its own card first - how large is the helper's judgment, never the host's.
+The total is the person's consent:
+before the program starts,
+the helper proposes `bound`,
+its upper bound on the script's `task()` calls,
+and when that number is large it asks the person on its own card first - how large is the helper's judgment,
+never the host's.
 A call past the bound is held and nothing is filed: the `program-bound` soft hold (`src/shared/holds.ts`, `docs/delivery-rigor.md` "The holds").
-The program's timeline says it is held, and the helper that started it hears it once per bound value (the `program-bound` wake, `to: "helper"`), to ask the person on a card, while its task is active and out of the backlog; otherwise, or for one filed before this rule, the GM hears it instead.
-The helper raises the bound with `start_program` `program` and a larger `bound`, and the held call is filed, only in a turn that holds the person's words: a steer of the person's, or the GM's that names a message of theirs its turn holds (`StudioSteer.carriesPersonWords`); otherwise the raise is refused in words, as `update_task program_bound` is on an action that names none.
+The program's timeline says it is held,
+and the helper that started it hears it once per bound value (the `program-bound` wake,
+`to: "helper"`),
+to ask the person on a card,
+while its task is active and out of the backlog;
+otherwise,
+or for one filed before this rule,
+the GM hears it instead.
+The helper raises the bound with `start_program` `program` and a larger `bound`,
+and the held call is filed,
+only in a turn that holds the person's words:
+a steer of the person's,
+or the GM's that names a message of theirs its turn holds (`StudioSteer.carriesPersonWords`);
+otherwise the raise is refused in words,
+as `update_task program_bound` is on an action that names none.
 It may stop a program it started with `stop`, and the record names the helper as the one who dropped it.
 The GM keeps `update_task program_bound`, taken only on an action that names a source carrying the person's authority, and `update_task drop`.
 
 ## The end
 
-When the script returns, the parts it never waited for are dropped - only its parts: a task the GM filed under the program that is not one of its parts keeps running - and the returned value is the program's typed result - checked against the program's own `result_schema` when it declared one - recorded as its report; the program closes done.
+When the script returns,
+the parts it never waited for are dropped - only its parts:
+a task the GM filed under the program that is not one of its parts keeps running - and the returned value is the program's typed result - checked against the program's own `result_schema` when it declared one - recorded as its report;
+the program closes done.
 Its branch is only the part its script names by label in the returned object's `branch`, such as `return { branch: "cap", ... }`: a shipping task names that part in `branch_from` to start at its saved work.
 A script that returns no `branch`, or an empty one (`null` or `""`), leaves nothing to ship and keeps its result, and the `program-ended` wake says so; the host never picks a part for it.
 A thrown error, a result that does not fit, or a non-empty `branch` naming no part that finished done closes the program dropped as failed, with the reason.
-Either way the helper whose task waits on it hears it once: its end runs the sweep, which ends that wait as the `dependency-closed` steer naming the program and asking it to read the result with `tasks key` (`deliveryWakes.ts`); the GM hears nothing then, and hears the helper's report as usual.
+Either way the helper whose task waits on it hears it once:
+its end runs the sweep,
+which ends that wait as the `dependency-closed` steer naming the program and asking it to read the result with `tasks key` (`deliveryWakes.ts`);
+the GM hears nothing then,
+and hears the helper's report as usual.
 Every report wake of the starter names each finished program it started that returned a branch, with the branch part's key and that a shipping task names it in `branch_from` (`startedProgramBranches`), so shipping it rests on a typed fact, not the report's words.
-A program with no waiting helper, one filed before this rule or one whose starter is no longer active or is back in the backlog, tells the GM once (the `program-ended` wake, naming the result and the branch).
+A program with no waiting helper,
+one filed before this rule or one whose starter is no longer active or is back in the backlog,
+tells the GM once (the `program-ended` wake,
+naming the result and the branch).
 
 Dropping a program with `update_task drop` stops its process, drops its started parts with their work saved, and drops the program; a drop the host refuses leaves the program running.
 
 ## Tests
 
-`src/core/program/programScript.test.ts` (what is refused, the digest, and a seeded property test of the premium check on a part's named model), `programRunner.test.ts` (through the forked process: answers, the realm's missing clock, replay after a quit, the bound and its raise, `from: null`, `from` as a list and its refusals, a level or model in the digest and its refusals), `programAsk.test.ts` (parse and the retry), `src/core/orchestrator/reportSort.test.ts` (row 2b), `studioPrograms.test.ts` (a program files its parts, reads their results, finishes and wakes the GM; the bound wake; a part on a named model routed by R0, refused at premium without the ask, waiting when its model moved to premium before its start or while its session was set up, with Automatic never asked and a reservation it made, or one left from before a quit, ended; a running part's restart, resume and a computer's reopen opening nothing new at premium, recorded as named on the account-less runtime only when the session opened on that model, and waiting when nothing serves it), and `helperPrograms.test.ts` (a helper starts one: the links, the steer at its end, the bound, raise and stop, the refusals, the runbook switch).
-`tests/e2e/program-run.spec.ts` runs a program in the launched app: the GM spawns a helper nudged to use `start_program`, the helper starts the program, its three parts run as child tasks, it closes done with the script's result, and the helper reports once its end steers it.
-The replay fixture `oct22-program` (`tests/fixtures/replay/README.md`) holds the GM answering a loop ask by spawning one helper with that nudge, and `tests/replay-person-session.test.ts` replays it as one helper task and no program of the GM's (`docs/replay-harness.md`).
+`src/core/program/programScript.test.ts` (what is refused,
+the digest,
+and a seeded property test of the premium check on a part's named model),
+`programRunner.test.ts` (through the forked process:
+answers,
+the realm's missing clock,
+replay after a quit,
+the bound and its raise,
+`from: null`,
+`from` as a list and its refusals,
+a level or model in the digest and its refusals),
+`programAsk.test.ts` (parse and the retry),
+`src/core/orchestrator/reportSort.test.ts` (row 2b),
+`studioPrograms.test.ts` (a program files its parts,
+reads their results,
+finishes and wakes the GM;
+the bound wake;
+a part on a named model routed by R0,
+refused at premium without the ask,
+waiting when its model moved to premium before its start or while its session was set up,
+with Automatic never asked and a reservation it made,
+or one left from before a quit,
+ended;
+a running part's restart,
+resume and a computer's reopen opening nothing new at premium,
+recorded as named on the account-less runtime only when the session opened on that model,
+and waiting when nothing serves it),
+and `helperPrograms.test.ts` (a helper starts one:
+the links,
+the steer at its end,
+the bound,
+raise and stop,
+the refusals,
+the runbook switch).
+`tests/e2e/program-run.spec.ts` runs a program in the launched app:
+the GM spawns a helper nudged to use `start_program`,
+the helper starts the program,
+its three parts run as child tasks,
+it closes done with the script's result,
+and the helper reports once its end steers it.
+The replay fixture `oct22-program` (`tests/fixtures/replay/README.md`) holds the GM answering a loop ask by spawning one helper with that nudge,
+and `tests/replay-person-session.test.ts` replays it as one helper task and no program of the GM's (`docs/replay-harness.md`).

@@ -12,7 +12,21 @@ The nets are rules we wrote too, so they stay few and typed, and an explained mo
 `scripts/limits.ts` holds every named limit in the host's code: a `const` declared at the start of a line in `src/core`, `src/shared`, `src/main` or `src/preload`, outside the tests, the phone check's command deadlines in `scripts/phone-deadlines.ts` and the two lines of the size check on `AGENTS.md` in `scripts/agent-memory.ts`, whose name has a limit word (`MAX`, `MIN`, `CAP`, `LIMIT`, `LIMITS`, `BUDGET`, `CEILING`, `FLOOR`) between its underscores.
 Each is in one of two lists, with its way out: what an agent or a person does when work meets it, as the code works today.
 
-- `LIMITS` holds a limit that rests on a fact the app holds (`record`, which includes a product rule the person chose and a document records), a fact outside the app (`outside fact`: a platform, a protocol, a file format, a provider), the person's consent (`consent`), or a physical limit of the process or the machine (`physical limit`: memory, disk, a message's size, the context window, screen room, a wait on something that may never answer).
+- `LIMITS` holds a limit that rests on a fact the app holds (`record`,
+  which includes a product rule the person chose and a document records),
+  a fact outside the app (`outside fact`:
+  a platform,
+  a protocol,
+  a file format,
+  a provider),
+  the person's consent (`consent`),
+  or a physical limit of the process or the machine (`physical limit`:
+  memory,
+  disk,
+  a message's size,
+  the context window,
+  screen room,
+  a wait on something that may never answer).
 - `BASELINE` holds a limit that rests on a number the app made up: a verdict still in code.
 
 The words are the hold registry's (`src/shared/holds.ts`).
@@ -51,7 +65,13 @@ The corpus export's manifest counts them per hold kind in `rigor.overrides_by_ho
 - `at`: when its row was written, in ISO 8601 UTC.
 - `holds`: the soft holds it named.
 - `until` and `head`: `version` with the version it covers, or `task` with no version.
-- `route`: `merge-anyway` for the person's Merge anyway click, recorded in the person's name, `relayed-words` for update_task override, recorded by the GM relaying the person's words, or `direction` for update_task override citing a heard direction of the task's project or everywhere; a row anyone else wrote reads null.
+- `route`:
+  `merge-anyway` for the person's Merge anyway click,
+  recorded in the person's name,
+  `relayed-words` for update_task override,
+  recorded by the GM relaying the person's words,
+  or `direction` for update_task override citing a heard direction of the task's project or everywhere;
+  a row anyone else wrote reads null.
 - `direction`: the `d:` id of the direction a `direction` override cites, null for every other.
 - `merge_click`: the words were the person's click on a merge, an override the app no longer records and that never stands.
 - `replaces`: the time and holds of the override the task's record held when it was written, null when none stood or a take-back came between.
@@ -83,13 +103,27 @@ It runs five steps.
    It reads the main line's changes in the window: entries added to or changed in `HOLDS`, named limits added to either list of `scripts/limits.ts`, served sentences added to the prompts, their contract revisions and the tool descriptions, and bounds no list names - a number in a condition, a retry count, a timer, a list of cases.
 3. **The four questions.**
    It asks each, in order: is it a typed fact the host holds, consent for an effect, a physical limit, or otherwise a verdict the agent should make?
-   For a limit or hold that stays, it checks that the agent can read it, that its refusal names the fact it rests on and carries what passes (`docs/principles.md`, "A refusal carries what passes (person, 2026-12-04)"), and that a way out is typed beside it.
+   For a limit or hold that stays,
+   it checks that the agent can read it,
+   that its refusal names the fact it rests on and carries what passes (`docs/principles.md`,
+   "A refusal carries what passes (person,
+   2026-12-04)"),
+   and that a way out is typed beside it.
 4. **The counts.**
    It runs `node scripts/limits.ts --counts` for the baseline's size and names each baseline entry the window added with its pull request's reason.
    It runs `pnpm export:corpus --out` into its own temporary folder, reads `manifest.json`'s `rigor.overrides_by_hold`, `rigor.overrides`, `rigor.named_yes_sends_by_hold` and `rigor.metrics.hold_overrides`, and deletes the export.
    It compares each count with the last audit's report, and reads the window's entries in `rigor.overrides` for which tasks passed each hold, by which route, and which overrides replaced one that named the same hold.
-   It runs `node scripts/refusal-counts.ts --since <window start>` over the week's helper sessions (in both the Claude and Pi formats) to count refused app-tool calls by refusal, with how many were refused again on the retry or read the task record or a file before it, and ranks the ten costliest refusals.
-   A helper served the app's tools as commands (`docs/axi-commands.md`, "The switch") calls one through its shell or the app's command tool, so the counter reads each bridged command on such a line as a call of the tool its verb calls, and an answer of code `REFUSED` (exit 1) or `VALIDATION_ERROR` (exit 2) as that tool's refusal, in its `error` line's words; the next call of the same verb is its retry, and a help read of the app's commands counts as a read before it, never as the retry.
+   It runs `node scripts/refusal-counts.ts --since <window start>` over the week's helper sessions (in both the Claude and Pi formats) to count refused app-tool calls by refusal,
+   with how many were refused again on the retry or read the task record or a file before it,
+   and ranks the ten costliest refusals.
+   A helper served the app's tools as commands (`docs/axi-commands.md`,
+   "The switch") calls one through its shell or the app's command tool,
+   so the counter reads each bridged command on such a line as a call of the tool its verb calls,
+   and an answer of code `REFUSED` (exit 1) or `VALIDATION_ERROR` (exit 2) as that tool's refusal,
+   in its `error` line's words;
+   the next call of the same verb is its retry,
+   and a help read of the app's commands counts as a read before it,
+   never as the retry.
    A refusal on a line of several commands goes to the command that printed it where the output shows which (the command tool's heads, the line's one call, or a line of commands joined by `;` that exited with the last one's code); otherwise it is counted under the line's tools together, such as `close_card or tasks`.
    The browser's and the other task commands (any other `-axi` program) print refusals in the same shape, so on a line that runs one of them neither the one call nor matching numbers place a refusal.
    A refusal there is left out under that program's head in the command tool, or on a `;` line whose last app command exited with neither refusal code.
@@ -98,13 +132,25 @@ It runs five steps.
    When the next command of a program prints an earlier verb's kept refusal instead of running (`docs/axi-commands.md`, "A shell's limit"), the refusal counts on the call that printed `running:`, in its own words, or under the verb's tool when no line shows that call; the command that printed it counts as a read, never as the retry.
    The report says how many refusals came through the app's commands.
 5. **The answer.**
-   Its card leads with the verdicts it found in code, each with its file, its line and the move it suggests, then the holds the person's words passed most with the level each suggests, then the ten costliest refusals with their retry and read-before-retry counts, then the counts beside last week's, and what it could not read.
-   It files each verdict in code and each of the ten costliest refusals that leaves out what passes as a follow-up, after searching the tasks for one already filed, so the GM decides on it with the report.
+   Its card leads with the verdicts it found in code,
+   each with its file,
+   its line and the move it suggests,
+   then the holds the person's words passed most with the level each suggests,
+   then the ten costliest refusals with their retry and read-before-retry counts,
+   then the counts beside last week's,
+   and what it could not read.
+   It files each verdict in code and each of the ten costliest refusals that leaves out what passes as a follow-up,
+   after searching the tasks for one already filed,
+   so the GM decides on it with the report.
 
 ## The story end to end
 
 `tests/e2e/agents-reach.spec.ts` runs the three nets together through the hermetic launcher, on the GitHub stand-in and the mock models.
-A Careful task whose review still has findings after two re-reviews, with failed checks at the version the reviewer last read, hears the person's words, records one override of the checks hold, and merges at the reviewed version with no re-review.
+A Careful task whose review still has findings after two re-reviews,
+with failed checks at the version the reviewer last read,
+hears the person's words,
+records one override of the checks hold,
+and merges at the reviewed version with no re-review.
 Words that name GitHub's required review pass asking first, and GitHub's rule refuses the merge in the fixed limit's words.
 A helper reserves and reruns a failed job a second time, and the host records both reservations with no allowance to refuse the second: no card goes up and no override is asked.
 The weekly audit rule, set to run once, starts one audit task, and the corpus export counts each override per hold.
@@ -114,8 +160,20 @@ Every refusal an agent was served names its hold: a soft hold with its way out, 
 
 A task that reads words strangers can write, such as its project's issues and pull requests, starts as an unsafe data reader: a read-only answer task whose shape says `unsafe_data_reader` (`src/shared/routingPolicy.ts`).
 Only the GM sets it, on `spawn_helper` or `create_task`; the fence is the host's, so it holds whatever those words say, and the helper cannot set or clear it.
-Both refuse one on the personal workspace, whose files are the person's own, or that is not an answer (`UNSAFE_DATA_READER_PROJECT`, `UNSAFE_DATA_READER_ANSWERS` and, for a task that is filed, `UNSAFE_DATA_READER_ANSWERS_RULE` in `src/core/orchestrator/workShape.ts`); a takeover or a stronger model's retry keeps it.
-One with no project runs in an empty folder of its own, `helpers/<taskId>/reader/` (`helperReaderDir`), never a copy of the default workspace, whose files other tasks' work leaves there; its record names no working copy, so its close removes none, and the folder goes with the task's other leftover files.
+Both refuse one on the personal workspace,
+whose files are the person's own,
+or that is not an answer (`UNSAFE_DATA_READER_PROJECT`,
+`UNSAFE_DATA_READER_ANSWERS` and,
+for a task that is filed,
+`UNSAFE_DATA_READER_ANSWERS_RULE` in `src/core/orchestrator/workShape.ts`);
+a takeover or a stronger model's retry keeps it.
+One with no project runs in an empty folder of its own,
+`helpers/<taskId>/reader/` (`helperReaderDir`),
+never a copy of the default workspace,
+whose files other tasks' work leaves there;
+its record names no working copy,
+so its close removes none,
+and the folder goes with the task's other leftover files.
 
 - Its session is fenced (`SessionSpec.fenced`): no shell, no file change and no browser, on both kinds of model session; its one way onto the web is `web_read` (below).
   Pi serves only its read, grep and ls tools (`fencedPiReadTools`): read and ls check every path they open, and grep checks its search root and leaves the files beneath it to ripgrep, which follows no links out of it.
@@ -124,23 +182,55 @@ One with no project runs in an empty folder of its own, `helpers/<taskId>/reader
   Claude serves only Read, Grep and Glob, and a gate before each call refuses a path outside the working copy (`claudeFenceHook`); no skill is staged, since a plugin can bring hooks and servers of its own.
   A path's links are followed before the check, and a `~` path is refused whole (`outsideWorkingCopy`, `src/core/session/fencedReads.ts`).
 - None of the app's shell commands reach it, so it has no browser, and it gets no task reads, no record queries, no knowledge, no programs and no workflow logs or artifacts: those would bring outside words in unfenced, or reach past its project.
-  It is told so, and asks the GM with `needs_gm` for each of the person's facts it needs before asking the person; the report wake carries the GM's half (`READER_FACTS_WORDS`, `src/core/orchestrator/reportWakes.ts`): search saved knowledge, start a read-only helper on a project that may hold the rest, and steer the reader with each fact found, with its value and where, or not found.
+  It is told so,
+  and asks the GM with `needs_gm` for each of the person's facts it needs before asking the person;
+  the report wake carries the GM's half (`READER_FACTS_WORDS`,
+  `src/core/orchestrator/reportWakes.ts`):
+  search saved knowledge,
+  start a read-only helper on a project that may hold the rest,
+  and steer the reader with each fact found,
+  with its value and where,
+  or not found.
   Only facts not found, and what only the person can confirm, reach its card.
-- It reaches the person's integrations through two tools of its own, `integrations` and `use_integration` (`readerIntegrationsToolFor`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
+- It reaches the person's integrations through two tools of its own,
+  `integrations` and `use_integration` (`readerIntegrationsToolFor`,
+  `READER_USE_INTEGRATION_TOOL`),
+  under the same rules as every task (`IntegrationsService.forReader`),
+  with three of its own ("A reader's integrations" in `docs/integrations.md`).
 - Where its runtime's switch serves commands (`docs/axi-commands.md`, "The switch"), it holds those same tools as the app's commands, its own three as `heygm-app-axi integrations`, `use-integration` and `web-read`, run through one command tool over them (`heldCommandTool`, `docs/axi-commands.md`, "With no task channel"): still no shell and no channel grant, every tool's own fence and refusal, and no file read, so a reader on commands reaches nothing a reader on tools cannot.
   A computer that runs work serves it so only when it lists the `app-command-tool` contract change, and otherwise serves it its tools.
-  Its command tool answers the task record's reads, `heygm-task-axi tasks` and `conversation` among them, `REFUSED` with words saying it asks the GM with `report --needs-gm` for each fact and that its own report, progress and followup still pass (`READER_RECORD_REFUSALS`, `docs/axi-commands.md`, "Reading a review window").
+  Its command tool answers the task record's reads,
+  `heygm-task-axi tasks` and `conversation` among them,
+  `REFUSED` with words saying it asks the GM with `report --needs-gm` for each fact and that its own report,
+  progress and followup still pass (`READER_RECORD_REFUSALS`,
+  `docs/axi-commands.md`,
+  "Reading a review window").
 - `github_read` reaches only its own project, through the project's own sign-in, and a reader with no project is refused every read and write there before any sign-in is chosen, never falling back to the github.com sign-in an ordinary task with no project uses; and every answer comes fenced whole under its host's label, `github-data`, `gitlab-data` or `bitbucket-data` (`readerFenceLabel`), the way Google's words are (`docs/integrations.md`, "Data from outside"), with a fresh fence each read.
   Fencing the whole answer, not only the words of authors who cannot write to the project, keeps the host from judging who is trusted.
   Its answer must reach the model whole, since its fence refuses the temporary folder a long answer is saved to: a listing past that length, measured after the `fields` a read names are kept (`docs/forge.md`, "The gateway"), is read again at the largest page that fits (`smallerPage`), and an answer no page fits is refused with words on asking for less.
   GitHub names a listing's next page by the repository's number, a path the reader may not read, so its `nextPath` names that page on the project's own path, and the reader follows a listing to its last page (`nextPagePath`, `docs/forge.md`, "The gateway").
-- Every `github_write` it makes to its own project is kept, run starts included, whatever yes it names as its allowance (route A, the person's pick on an earlier task), and the host puts it on one approval card with a ticked row each, beside its kept integration calls ("A reader's writes" in `docs/forge.md`); a write anywhere else, a release file and a validation effect are refused and nothing is kept.
+- Every `github_write` it makes to its own project is kept,
+  run starts included,
+  whatever yes it names as its allowance (route A,
+  the person's pick on an earlier task),
+  and the host puts it on one approval card with a ticked row each,
+  beside its kept integration calls ("A reader's writes" in `docs/forge.md`);
+  a write anywhere else,
+  a release file and a validation effect are refused and nothing is kept.
 - `web_read` reads one public web page as text (`ReaderWebService`, `src/core/orchestrator/readerWeb.ts`), under "Web pages" below.
 - It writes no file, so its instructions name no evidence, temporary or card body folder: its card bodies go inline.
   It can never open an email's attachment or any other file an integration saves, and the GM's `unsafe_data_reader` parameter says so, so a request that needs one starts an ordinary task.
 - Another agent's query over the record's views (`heygm-task-axi sql`) reads its words, its cards' words and every title it wrote, as `(reader words: read <KEY> by key)`, so a query serves nothing a by-key read of the same task would not serve marked, and a held card of no task, such as an automation run's card, reads `(reader words: read card <id> by id)`, which the card read serves marked; its rows still count (`docs/ui-plugins.md`, "Agents' queries").
 - Each of its cards carries one line, drawn by the app from its task's shape, saying it reads words anyone can write, so a link or request there may come from a stranger (`Card.unsafeData`).
-- It runs on a computer that runs work only when that computer lists the `fenced-reader` contract change: the home sends its spec `fenced` there, that computer's own session factories build the same fence, its shell grants none of the app's commands, and its `integrations`, `use_integration` and `web_read` are asked of the home, which answers them under the reader's rules and fences (`gm:work:reader-integrations`, `gm:work:reader-use-integration`, `gm:work:web-read`).
+- It runs on a computer that runs work only when that computer lists the `fenced-reader` contract change:
+  the home sends its spec `fenced` there,
+  that computer's own session factories build the same fence,
+  its shell grants none of the app's commands,
+  and its `integrations`,
+  `use_integration` and `web_read` are asked of the home,
+  which answers them under the reader's rules and fences (`gm:work:reader-integrations`,
+  `gm:work:reader-use-integration`,
+  `gm:work:web-read`).
   Placement keeps it on this computer when it has no project, since only this computer gives it the empty folder (`TaskPlacement.runsOnlyHere`), when its Runs on names a computer without that change, and under Automatic, which never compares computers for it (`TaskPlacement.runsOnFor`); an open of a fenced spec on such a computer, once it is in reach, is refused as behind (`PlacedOpens.open`, `askedSpec`).
 
 ### Web pages
@@ -155,12 +245,41 @@ An address can carry what the reader read to whoever runs the site, so which add
 
 - While it holds nothing, any public address opens at once.
 - It holds something once it reads its own project and that project is not public, from its first read, since its working copy is that project's files; the task record keeps the first such mark (`readerHolds`), and a host that cannot say whether the project is public counts as holding.
-  On a public project it holds something once its `github_read` reaches past what anyone may see there (`publicProjectRead`, `src/core/orchestrator/readerPublicReads.ts`): on GitHub, any path outside the repository itself, its issues, pull requests, comments, commits, contents, readme, git objects, branches, tags, comparisons, the latest release and a release by its tag, labels, milestones and Actions runs, jobs and workflows, since the person's sign-in also reads alerts, advisories, Actions variables, hooks and keys.
-  A path with a `protection` or `reviews` segment marks it too: a branch's or tag's protection is read only by admins, a pull request's reviews carry the person's own unsent one, and a release listing or one by number shows drafts to anyone who can push.
+  On a public project it holds something once its `github_read` reaches past what anyone may see there (`publicProjectRead`,
+  `src/core/orchestrator/readerPublicReads.ts`):
+  on GitHub,
+  any path outside the repository itself,
+  its issues,
+  pull requests,
+  comments,
+  commits,
+  contents,
+  readme,
+  git objects,
+  branches,
+  tags,
+  comparisons,
+  the latest release and a release by its tag,
+  labels,
+  milestones and Actions runs,
+  jobs and workflows,
+  since the person's sign-in also reads alerts,
+  advisories,
+  Actions variables,
+  hooks and keys.
+  A path with a `protection` or `reviews` segment marks it too:
+  a branch's or tag's protection is read only by admins,
+  a pull request's reviews carry the person's own unsent one,
+  and a release listing or one by number shows drafts to anyone who can push.
   GitLab and Bitbucket let a public project keep any area to its members, and GitLab's own project answer carries a runner token to its maintainers, so every read there makes the reader hold.
   The mark is set before the read goes out.
 - It also holds something once one of the person's integrations answers it ("A reader's integrations" in `docs/integrations.md`).
-- Once it holds something, an address its brief names exactly, outside any fenced words, still opens at once, and so does one the person already allowed; any other is kept as a `WebReadAsk` and joins the reader's one approval card as a row showing the whole address ("A reader's writes" in `docs/forge.md`).
+- Once it holds something,
+  an address its brief names exactly,
+  outside any fenced words,
+  still opens at once,
+  and so does one the person already allowed;
+  any other is kept as a `WebReadAsk` and joins the reader's one approval card as a row showing the whole address ("A reader's writes" in `docs/forge.md`).
   The person's Only this time opens each ticked page once and wakes the reader with its first part; Not now opens nothing.
 - A page still waiting when the reader reports its work finished, or when the GM's close as done goes through, retires, never opened, and leaves its card (`IntegrationAsks.retirePages`, `DoneClose`).
   The reader's writes, integration calls and offer rows stay on the card, and a card left with none comes down.
@@ -170,8 +289,23 @@ Every other helper's shell and the merge card's rules are unchanged; this is a f
 The brief names the fence to its helper (`UNSAFE_DATA_READER_WORDS`).
 What it says reaches the GM between `reader-data` marks (`src/core/orchestrator/readerData.ts`), since it may carry words anyone can write:
 
-- Its report, its closing words when it makes none, and what it asks with `needs_gm` or `waiting_on_person` are kept marked; its headline in the feed, the task row and the outcome is the host's fixed line saying the reader reported, worded in the app's language as it is saved and carrying none of its words, since a headline is cut short and would split the marks.
-- A follow-up it files keeps its goal and why marked in the record and in the brief a builder would start from, so no builder takes them as instructions; its title stays as written on the person's screens and is marked where an agent reads it as the reader's: the report's wake, the `tasks` query, the GM's context, every answer to starting it now (a refusal included) and a brief built on it (`servedTaskTitle`); its short title, which only a by-key `tasks` read serves an agent, is marked there the same way.
+- Its report,
+  its closing words when it makes none,
+  and what it asks with `needs_gm` or `waiting_on_person` are kept marked;
+  its headline in the feed,
+  the task row and the outcome is the host's fixed line saying the reader reported,
+  worded in the app's language as it is saved and carrying none of its words,
+  since a headline is cut short and would split the marks.
+- A follow-up it files keeps its goal and why marked in the record and in the brief a builder would start from,
+  so no builder takes them as instructions;
+  its title stays as written on the person's screens and is marked where an agent reads it as the reader's:
+  the report's wake,
+  the `tasks` query,
+  the GM's context,
+  every answer to starting it now (a refusal included) and a brief built on it (`servedTaskTitle`);
+  its short title,
+  which only a by-key `tasks` read serves an agent,
+  is marked there the same way.
   A fresh task Start again files from it copies that title and is marked the same way, however many times it is started again (`TaskGraph.titleOrigins`).
   The host's link lines name it by that title, such as "follow-up filed" on the reader's own task and "replaces" on a task started again from it, and so does "now under" on a task moved under it.
   The `tasks` query's `timeline` field marks the title in each, on every task whose timeline shows the line.
@@ -179,19 +313,68 @@ What it says reaches the GM between `reader-data` marks (`src/core/orchestrator/
   Once the follow-up runs, its own helper's start, report, idle and delivery wakes name its title as written.
 - A follow-up it files carries no markers: one that gives them is refused with nothing filed, since a marker is served to agents as written (`docs/task-record.md`, "A task's markers").
 - Its progress notes are kept marked, cut before they are marked; a plan with them is refused, since its labels would go unmarked.
-- Its card replies, and its cards' own titles, bodies and button and option labels, stay as written on the person's screens and are marked where an agent reads them: a card read, the open-work read, the `tasks` query by key with its card, the person's closing choice and the wake that answers or undoes it, its `decisions` and its `timeline` field (`readerTimeline`), a brief built on its answer, the report's wake with any decision it withdrew, and every card line of the GM's context (`CardThreads.servedLine`, `CardThreads.servedCardWords`), which ends with one reminder covering them all.
-  In the person's answers on its cards, the reader's words are marked: each question's name, each option label and the value it labels (an option with no words bound to it is labelled by its value), a value the card proposed and the person left as it was, and a settings snapshot the card carries; what the person wrote in or typed stays as written (`answersWithAuthorWordsMarked`).
+- Its card replies,
+  and its cards' own titles,
+  bodies and button and option labels,
+  stay as written on the person's screens and are marked where an agent reads them:
+  a card read,
+  the open-work read,
+  the `tasks` query by key with its card,
+  the person's closing choice and the wake that answers or undoes it,
+  its `decisions` and its `timeline` field (`readerTimeline`),
+  a brief built on its answer,
+  the report's wake with any decision it withdrew,
+  and every card line of the GM's context (`CardThreads.servedLine`,
+  `CardThreads.servedCardWords`),
+  which ends with one reminder covering them all.
+  In the person's answers on its cards,
+  the reader's words are marked:
+  each question's name,
+  each option label and the value it labels (an option with no words bound to it is labelled by its value),
+  a value the card proposed and the person left as it was,
+  and a settings snapshot the card carries;
+  what the person wrote in or typed stays as written (`answersWithAuthorWordsMarked`).
   That split rests on the frame's own report, so a reader's card carries no script, which could set a field or rewrite the answers the frame sends (`HelperCards.helperCardWrite`).
-- A reply the person types under one of its cards carries the card's words beside theirs: the excerpts their notes picked, the line, question, heading or run card row each sits in, and the labels and proposals in the card's settings.
-  Every agent read of the reply marks those words, as `answersWithAuthorWordsMarked` marks them, and leaves the person's words and comments as written (`servedReply`, `servedTypedReply` in `src/core/orchestrator/readerReplies.ts`, `notesWithAuthorWordsMarked`): the GM's own turn when the reply goes to it, such as one under a card whose task has closed, a card read and the line it waits on, the open-work read of the card and of the message, its own `timeline` field, a brief built on its answer, and the `tasks` query's `timeline` field on every task the GM takes the message to (`servedAskLines`).
+- A reply the person types under one of its cards carries the card's words beside theirs:
+  the excerpts their notes picked,
+  the line,
+  question,
+  heading or run card row each sits in,
+  and the labels and proposals in the card's settings.
+  Every agent read of the reply marks those words,
+  as `answersWithAuthorWordsMarked` marks them,
+  and leaves the person's words and comments as written (`servedReply`,
+  `servedTypedReply` in `src/core/orchestrator/readerReplies.ts`,
+  `notesWithAuthorWordsMarked`):
+  the GM's own turn when the reply goes to it,
+  such as one under a card whose task has closed,
+  a card read and the line it waits on,
+  the open-work read of the card and of the message,
+  its own `timeline` field,
+  a brief built on its answer,
+  and the `tasks` query's `timeline` field on every task the GM takes the message to (`servedAskLines`).
   The record keeps the reply as typed, and the person's screens show it so.
   A reply typed under any automation run's card is marked the same way (`readerWroteReplyCard`), since a reader's row leaves the run card's body once answered while a reply typed under it keeps that row's words.
-  A message that no longer reads as written from its thread line, or whose card or line the record no longer holds, is marked whole, and so is its summary when it names a note rather than the person's first line; a start cut from such a reply, in the GM's thread activity or the open-work list, is marked whole after the cut, so no cut splits a mark.
+  A message that no longer reads as written from its thread line,
+  or whose card or line the record no longer holds,
+  is marked whole,
+  and so is its summary when it names a note rather than the person's first line;
+  a start cut from such a reply,
+  in the GM's thread activity or the open-work list,
+  is marked whole after the cut,
+  so no cut splits a mark.
 - A card's saved words are marked the same way on every read: the fence is a keyed digest under a secret the process draws once (`readerSavedAnswer`), so the context, which sends only what changed, leaves an unchanged reader card out, and the by-key read still shows a body its newest card and closing choice share once.
 - Its report refuses `recovery_ways`, `work_wait`, `result` and `check_back`, and a reader takes no `result_schema`: each is free text the host would pass on unmarked, so what it would say goes in the report's own words.
 
 The marks and their reminders speak to agents, so the person's screens show the reader's words alone.
-Every read the home serves them - the board and its pushes, a key lookup, a search and the record with its Activity and timeline, which the Mac, both phones, other computers and the person's `heygm-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`, `withoutFences` in `src/shared/outsideData.ts`), while the saved record and every agent read keep them.
+Every read the home serves them - the board and its pushes,
+a key lookup,
+a search and the record with its Activity and timeline,
+which the Mac,
+both phones,
+other computers and the person's `heygm-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`,
+`withoutFences` in `src/shared/outsideData.ts`),
+while the saved record and every agent read keep them.
 The timeline takes them out before it cuts a summary to its first line, so a follow-up's filing line names why rather than the first reminder.
 
 ### A reader's offer rows
@@ -204,17 +387,54 @@ The host keeps the proposal as an offer row on the reader's approval card instea
   Offer rows are offered on GitHub only.
 - A row is a `WriteAsk` of kind `build` (`src/shared/writeAsk.ts`) that keeps its offer's choices, words and filled brief (`ReaderOfferRow`): it joins the task's waiting card of writes, counts toward the same cap, and is drawn with its title, the issue as a link, the offer's label, its goal and why whole, and the offer's choices under its legend, arriving on the one the runbook marks picked (`forgeApprovalCard`); the buttons' legend gives each choice's help once.
   A click that carries no reading of the row answers the picked choice, as the card drew it (`buildRowChoiceOf`).
-- On the card's yes (Only this time, or File as picked on a card holding only offer rows), the picked choice runs its one effect: file and ask for its start as the person's Start does, so the GM's directions apply; file on request; or file nothing.
+- On the card's yes (Only this time,
+  or File as picked on a card holding only offer rows),
+  the picked choice runs its one effect:
+  file and ask for its start as the person's Start does,
+  so the GM's directions apply;
+  file on request;
+  or file nothing.
   Not now files none of them (`BuildRows.answer`).
-  A pick never sends or holds back a write: the card's writes go as ticked, and what a reader writes after a pick that files nothing, such as rewording or withdrawing a reply, or welcoming a pull request the project's own way after Welcome a pull request, is its runbook's guidance, waiting for the person's click like any write.
+  A pick never sends or holds back a write:
+  the card's writes go as ticked,
+  and what a reader writes after a pick that files nothing,
+  such as rewording or withdrawing a reply,
+  or welcoming a pull request the project's own way after Welcome a pull request,
+  is its runbook's guidance,
+  waiting for the person's click like any write.
   The reader hears the offer and the choice they picked in its `write-answered` steer, which marks the ask as an offer row so a row not filed is asked again with `file_followup`, never as a write; after a choice that files nothing it is told to follow its runbook's guidance for that choice.
-  The GM hears each filed row once, before a start's own wake: the filed task and the reader by key, the offer and choice by id, and the issue's number and the address the host read open (`build-row-filed`), so a waiting task's words can name that address without taking it from the reader (`docs/task-graph.md`, "A side-effect task").
-- The reader's automation's standing answer for the row's offer, a choice the offer lets stand, files it with no row on the card, up to 8 rows a round across the readers of the rule's run (docs/automation.md, "Standing answers to offers to start work"); the reader hears it was filed on that answer, the offer's brief says so in its `{{#standing}}` words, and the GM's `build-row-filed` says no card asked.
+  The GM hears each filed row once,
+  before a start's own wake:
+  the filed task and the reader by key,
+  the offer and choice by id,
+  and the issue's number and the address the host read open (`build-row-filed`),
+  so a waiting task's words can name that address without taking it from the reader (`docs/task-graph.md`,
+  "A side-effect task").
+- The reader's automation's standing answer for the row's offer,
+  a choice the offer lets stand,
+  files it with no row on the card,
+  up to 8 rows a round across the readers of the rule's run (docs/automation.md,
+  "Standing answers to offers to start work");
+  the reader hears it was filed on that answer,
+  the offer's brief says so in its `{{#standing}}` words,
+  and the GM's `build-row-filed` says no card asked.
 - On a reader a turned-on rule's run started, a row whose offer has a choice that may stand also carries an unticked From now on naming the rule; ticked with such a choice, the filed row's choice becomes the rule's standing answer for its offer (`buildRowAlwaysOf`, `RuleNotes.keepStandingStart`), and the row's `build-row-filed` says so.
 - A card the reader withdraws, or the GM closes as a duplicate, retires its own asks, rows included, never sent or filed, and the next card comes up (`IntegrationAsks.closeUnchosen`).
   A finished report or a close as done retires only the reader's pages, and its rows stay ("Web pages" above).
-- The filed task's brief is the offer's brief template filled with the row's goal and why as the person read them, which says where they come from and how the task works (`fillBrief`, `src/core/runbooks/readerOffers.ts`); it carries no issue number or link, and the record keeps the reader's goal and why marked as every reader follow-up's.
-- The task's kind, whether it is an internal step and its typed result are the offer's: Outside work items files a bug as a read-only internal reproduce step whose report fits a typed result (`offers/reproduce.result.json`): whether it reproduced, the version tried, a question for the reporter when one is needed, and `next` once the person chose on a step that did not reproduce: `ask` the reporter, `close` the issue or `keep` it for later.
+- The filed task's brief is the offer's brief template filled with the row's goal and why as the person read them,
+  which says where they come from and how the task works (`fillBrief`,
+  `src/core/runbooks/readerOffers.ts`);
+  it carries no issue number or link,
+  and the record keeps the reader's goal and why marked as every reader follow-up's.
+- The task's kind,
+  whether it is an internal step and its typed result are the offer's:
+  Outside work items files a bug as a read-only internal reproduce step whose report fits a typed result (`offers/reproduce.result.json`):
+  whether it reproduced,
+  the version tried,
+  a question for the reporter when one is needed,
+  and `next` once the person chose on a step that did not reproduce:
+  `ask` the reporter,
+  `close` the issue or `keep` it for later.
   On no, the step's one card declares `continues`, so the person's choice comes back to the step, which reports the typed result again with `next`.
   An idea files as a read-only plan step that designs for the underlying problem, not the literal ask.
 - The record keeps no link to the issue: the filed task, and every task built on it, holds no issue number or address, and its record's Info tab shows none.

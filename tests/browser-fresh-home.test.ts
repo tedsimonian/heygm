@@ -38,7 +38,6 @@ function installedClaudeCode(): { ran: string } {
   chmodSync(client, 0o755);
   vi.stubEnv("PATH", `${bin}${delimiter}${process.env.PATH ?? ""}`);
   vi.stubEnv("HEYGM_CLAUDE_CLI", undefined);
-  vi.stubEnv("FM3000_CLAUDE_CLI", undefined);
   return { ran };
 }
 

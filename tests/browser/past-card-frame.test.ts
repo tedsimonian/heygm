@@ -11,8 +11,8 @@ import { commands } from "vitest/browser";
  * still draws, and a body that adds controls or tries to act cannot make the
  * host hear an action. The test plays the host the way FrameController does:
  * it answers `ready` with the `form` and `initialize` messages and records
- * every message the frame posts. The body keeps GM 3000's hooks
- * (`data-gm-*`), as a card saved before the HeyGM rename does, and
+ * every message the frame posts. The body keeps HeyGM's hooks
+ * (`data-inf-*`), as a card saved before the HeyGM rename does, and
  * still answers.
  */
 
@@ -26,20 +26,20 @@ const BODY = `
       <legend>1. Which direction?</legend>
       <label><input type="radio" name="direction" value="A"> A. The record remembers</label>
       <label><input type="radio" name="direction" value="B"> B. A card history</label>
-      <label><input type="radio" name="direction" value="other" data-gm-write-in> Something else</label>
+      <label><input type="radio" name="direction" value="other" data-inf-write-in> Something else</label>
     </fieldset>
     <fieldset>
       <legend>2. Which pace?</legend>
       <label><input type="radio" name="pace" value="slow"> Slow</label>
-      <label><input type="radio" name="pace" value="other" data-gm-write-in> Something else</label>
+      <label><input type="radio" name="pace" value="other" data-inf-write-in> Something else</label>
     </fieldset>
     <label>Notes <input type="text" name="notes" value="authored"></label>
-    <button type="button" data-gm-action="approve">Approve and build</button>
+    <button type="button" data-inf-action="approve">Approve and build</button>
   </form>
   <div id="slot"></div>`;
 
 const LATE_CONTROLS =
-  "setTimeout(function(){document.getElementById('slot').innerHTML='<button id=late type=button data-gm-action=late>Late</button><input id=extra name=extra>'},50);";
+  "setTimeout(function(){document.getElementById('slot').innerHTML='<button id=late type=button data-inf-action=late>Late</button><input id=extra name=extra>'},50);";
 
 const ANSWERS = [
   { name: "direction", values: ["B"], labels: ["B. A card history"], changed: true },
@@ -89,7 +89,7 @@ function shown(): Promise<Shown> {
         A: radio("direction", "A"),
         B: radio("direction", "B"),
         paceWriteIn:
-          document.querySelector<HTMLInputElement>('input[name="pace"][data-gm-write-in]')
+          document.querySelector<HTMLInputElement>('input[name="pace"][data-inf-write-in]')
             ?.checked ?? false,
       },
       notes: document.querySelector<HTMLInputElement>('input[name="notes"]')?.value ?? "",

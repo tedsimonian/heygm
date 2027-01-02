@@ -56,7 +56,6 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `i18n.md`: the language fact, the message catalog, the shipped languages and translating every new word in the same change.
 - `releases.md`: how a merge becomes a version, notes and installers for Windows, Mac and Linux, the switch that holds the installers, and feature branches.
 - `contract.md`: the published contract `contract.json`, its version rule and the scripted client.
-- `heygm-rename.md`: the names the rename from GM 3000 writes and still reads, and the old-name ledger.
 - `saved-data-compatibility.md`: where state lives for each build, and how saved data stays readable across versions.
 
 ## The GM, the studio and their guidance

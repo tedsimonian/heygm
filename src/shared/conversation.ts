@@ -24,7 +24,7 @@ export const conversationCardSchema = z.object({
   /** `cardPresentation`'s kind: the chip the card's head carries. */
   presentation: z.enum(["note", "decision", "attention"]),
   taskId: z.string().optional(),
-  /** The task's key, such as an earlier task, when the card belongs to a task. */
+  /** The task's key, such as HGM-12, when the card belongs to a task. */
   taskKey: z.string().optional(),
 });
 export type ConversationCard = z.infer<typeof conversationCardSchema>;

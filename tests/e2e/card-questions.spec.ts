@@ -78,7 +78,7 @@ import {
 
 /**
  * Inline decisions (contract 4.22; the person's Q1 B to Q4 A of
- * 2026-09-28, `fm3000-card-decisions-width-s1`). A card asks several
+ * 2026-09-28, `card-decisions-width-s1`). A card asks several
  * questions in its body with ordinary named form controls; a pick inside the
  * card sends nothing, the footer counts the picks, and the footer button the
  * person clicks is the one send, carrying every named field to the author

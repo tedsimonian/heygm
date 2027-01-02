@@ -1,11 +1,9 @@
 /**
  * A task command's name (docs/axi-commands.md, "The launcher"): every
  * `heygm-<tool>-axi` in `resources/axi-bin` is a copy of the one
- * launcher, and so is the `gm-<tool>-axi` name GM 3000 gave it,
- * kept for a helper whose instructions predate the HeyGM rename. The
- * name it ran as says which command it is.
+ * launcher. The name it ran as says which command it is.
  */
-export const TASK_COMMAND_NAME = /^(heygm|gm)-[a-z][a-z0-9-]*-axi$/;
+export const TASK_COMMAND_NAME = /^heygm-[a-z][a-z0-9-]*-axi$/;
 
 /**
  * The program Claude's client and the Windows `.cmd` task command launchers
@@ -43,10 +41,6 @@ export const AXI_ADDRESS_ENV = "HEYGM_AXI_ADDRESS";
 export const AXI_KEY_ENV = "HEYGM_AXI_KEY";
 export const AXI_VERSION_ENV = "HEYGM_AXI_VERSION";
 export const AXI_BASH_ENV = "HEYGM_AXI_BASH";
-
-export function ownTaskCommand(name: string): string {
-  return name.startsWith("gm-") ? `heygm-${name.slice("gm-".length)}` : name;
-}
 
 /**
  * Whether a shell command line runs one of the app's own task commands:

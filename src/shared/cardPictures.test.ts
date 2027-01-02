@@ -106,14 +106,14 @@ describe("cardPictureFiles", () => {
   });
 
   it("names each demo recording's file beside its poster's, and leaves an unminted one alone", () => {
-    const body = `<figure data-gm-demo="app-frame://media/task1-${hash}.mp4"><img src="app-frame://images/task1-${hash}.png" alt="p"></figure><figure data-gm-demo="app-frame://media/task1-${hash}.png"></figure>`;
+    const body = `<figure data-inf-demo="app-frame://media/task1-${hash}.mp4"><img src="app-frame://images/task1-${hash}.png" alt="p"></figure><figure data-inf-demo="app-frame://media/task1-${hash}.png"></figure>`;
     const out = cardPictureFiles(body, "/data/helpers");
     const recording = `/data/helpers/task1/cards/task1-${hash}.mp4`;
     const poster = `/data/helpers/task1/cards/task1-${hash}.png`;
     expect(out.recordings).toEqual([recording]);
     expect(out.pictures).toEqual([poster]);
     expect(out.body).toBe(
-      `<figure data-gm-demo="${recording}"><img src="${poster}" alt="p"></figure><figure data-gm-demo="app-frame://media/task1-${hash}.png"></figure>`,
+      `<figure data-inf-demo="${recording}"><img src="${poster}" alt="p"></figure><figure data-inf-demo="app-frame://media/task1-${hash}.png"></figure>`,
     );
   });
 });
@@ -149,7 +149,7 @@ describe("demo recording names", () => {
 
   it("reads the recordings a body plays, as the host wrote them, and nothing else", () => {
     const own = cardMediaUrl(id, "mp4");
-    const body = `<figure data-gm-demo="${own}"><img src="a.png"></figure><figure data-gm-demo="https://example.com/a.mp4"></figure><p>data-gm-demo="${cardMediaUrl(`${id}x`, "mp4")}"</p>`;
+    const body = `<figure data-inf-demo="${own}"><img src="a.png"></figure><figure data-inf-demo="https://example.com/a.mp4"></figure><p>data-inf-demo="${cardMediaUrl(`${id}x`, "mp4")}"</p>`;
     expect([...demoSources(body)]).toEqual([own]);
   });
 

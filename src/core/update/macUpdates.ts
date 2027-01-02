@@ -173,8 +173,7 @@ export function createMacUpdateChecker(options: {
   function persist(): void {
     if (saved) return;
     const marker = readUpdateMarker(options.dataRoot);
-    if (!marker || marker.version || marker.cameThroughOldCask)
-      saveMacUpdateChannel(options.dataRoot, channel);
+    if (!marker || marker.version) saveMacUpdateChannel(options.dataRoot, channel);
     saved = true;
   }
 

@@ -142,9 +142,6 @@ describe("the task export (task-system P5)", () => {
     expect(exported.length).toBe(1 + 2 + 6 + 2 + 1 + (header.counts as { events: number }).events);
 
     const bundle = parseTaskExport(exported.join("\n"));
-    // An export GM 3000 wrote before the HeyGM rename reads the same.
-    const older = exported.join("\n").replace(TASK_EXPORT_FORMAT, "fm3000-tasks/1");
-    expect(parseTaskExport(older).tasks).toEqual(bundle.tasks);
     expect(bundle.tasks.find((task) => task.id === "a")).toMatchObject({
       key: "NIA-1",
       status: "done",

@@ -54,18 +54,6 @@ describe("the Linux packages", () => {
     expect(linux.desktop.entry.Exec).toBeUndefined();
   });
 
-  // HeyGM's packages take GM 3000's place, and
-  // the rpm makes its links again once the obsoleted package is gone.
-  it("replaces, conflicts with and provides GM 3000's package", () => {
-    for (const format of ["deb", "rpm"]) {
-      const fpm = (linuxConfig[format] as { fpm: string[] }).fpm;
-      expect(fpm, format).toEqual(
-        expect.arrayContaining(["--replaces=gm-3000", "--conflicts=gm-3000", "--provides=gm-3000"]),
-      );
-    }
-    expect((linuxConfig.rpm as { fpm: string[] }).fpm.join(" ")).toContain("--rpm-posttrans");
-  });
-
   it("keeps Chromium's sandbox on in every package and desktop entry", () => {
     expect(linux.executableArgs).toEqual([]);
     // electron-builder's AppImage default is --no-sandbox; the empty list replaces it.
@@ -140,8 +128,7 @@ describe("the Linux packages", () => {
     const alpha = render("0.4.0-alpha.3");
     expect(alpha.pkgbuild).toMatch(/^pkgname=heygm-beta-bin$/m);
     expect(alpha.pkgbuild).toMatch(/^pkgver=0\.4\.0_alpha\.3$/m);
-    expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'gm-3000' 'heygm-bin'\)$/m);
-    expect(alpha.pkgbuild).toMatch(/^replaces=\('gm-3000' 'gm-3000-alpha-bin'\)$/m);
+    expect(alpha.pkgbuild).toMatch(/^conflicts=\('heygm' 'heygm-bin'\)$/m);
     expect(alpha.pkgbuild).toContain(
       buildDownloadUrl(
         "0.4.0-alpha.3",
@@ -156,8 +143,7 @@ describe("the Linux packages", () => {
     );
     const stable = render("0.4.0");
     expect(stable.pkgbuild).toMatch(/^pkgname=heygm-bin$/m);
-    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'gm-3000' 'heygm-beta-bin'\)$/m);
-    expect(stable.pkgbuild).toMatch(/^replaces=\('gm-3000' 'gm-3000-bin'\)$/m);
+    expect(stable.pkgbuild).toMatch(/^conflicts=\('heygm' 'heygm-beta-bin'\)$/m);
     expect(stable.nix).toContain('pname = "heygm";');
     const arm64 = renderRecipes({
       version: "0.4.0",

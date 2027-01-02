@@ -26,8 +26,8 @@ describe("self-improvement evaluation", () => {
       expect(host.prompt).toContain("Plan Self-improvement: help the user choose the reviews");
       const { rules } = stateOf(host);
       expect(rules.map(({ id, name }) => [id, name]).sort()).toEqual([
-        ["self-improvement/studio-review", "Weekly studio review"],
         ["self-improvement/plan", "Plan Self-improvement"],
+        ["self-improvement/studio-review", "Weekly studio review"],
       ]);
     } finally {
       await host.close();

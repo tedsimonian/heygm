@@ -1,6 +1,8 @@
 # Linux packages
 
-HeyGM is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (person's install answer on an earlier task: "per-system packages plus AppImage"; widened to ARM64 on an earlier task).
+HeyGM is packaged for Linux on x64 and arm64 as one package for each supported system and an AppImage for every other Linux (person's install answer on an earlier task:
+"per-system packages plus AppImage";
+widened to ARM64 on an earlier task).
 This page is how the packages are made and checked.
 Every alpha and stable publishes them at the configured public destination beside the Mac ZIP and disk image, with their checksums, and installed Linux apps update from them (`docs/alpha.md` "Builds by system and chip" and "Updates on Linux").
 
@@ -38,22 +40,12 @@ So a rebuild would only download Electron's headers to build nothing, and that d
 Its client, node-gyp, gives each of the server's IPv4 addresses a quarter of a second (Node's address-family autoselection), the IPv6 addresses fail at once on a machine with no IPv6 route, such as the PC's virtual machines, and it does not try again after a connection times out.
 `tests/linux-native-modules.test.ts` holds every production dependency with a `binding.gyp` to a Node-API build of its own for Linux x64 and arm64, since one built for a single Node's ABI would load in Node and fail in the packaged app, and checks that `electron-builder.linux.yml` keeps only the target chip's Linux glibc native files.
 
-## The old program path
-
-HeyGM's packages take the place of `gm-3000`, the package of GM 3000, the app's earlier name.
-The Ubuntu and Fedora packages each replace, conflict with and provide `gm-3000`, through electron-builder's `fpm` option in `electron-builder.linux.yml`: the Ubuntu package's `Replaces`, `Conflicts` and `Provides`, and the Fedora package's `Obsoletes`, `Conflicts` and `Provides`.
-So apt or dnf, given the HeyGM package where `gm-3000` is installed, takes that package away and installs this one, as an older app does with an update it offers (`src/core/update/linuxInstall.ts`).
-GM 3000's package put its program at `/opt/gm-3000/gm-3000` and its command at `/usr/bin/gm-3000`, and an older app starts again from the program it ran from once it installs an update.
-So the install script leaves both paths as links to `/opt/heygm/heygm`: an older app that installed this package starts HeyGM, and so does what an older app set up to start at login or in the background.
-The install script is electron-builder's own with this step and the ones below added, and its command link and sandbox helper test changed (`packaging/linux/scripts/after-install.tpl`); this step leaves a path alone while it still leads to a program elsewhere.
-On Ubuntu dpkg runs it once the replaced package is gone, but on Fedora rpm runs it before it takes the replaced package away, which deletes both paths, so the Fedora package makes the links again in `%posttrans`, once its whole transaction is done (`packaging/linux/scripts/rpm-posttrans.sh`).
-The removal script (`packaging/linux/scripts/after-remove.tpl`) takes the links away on a removal alone, never on an upgrade, and only while they still lead into `/opt/heygm`.
-`scripts/check-linux-package.sh` checks that both paths lead to the installed program after each Ubuntu and Fedora install.
-No check installs a package over GM 3000's yet: each installs on a clean system ("The checks").
-
 ## Your own command
 
-Each package puts the person's own command on everyone's search path, so a script runs `heygm-axi` by its short name (`docs/axi-commands.md`, "HeyGM from your terminal"), and its old name `heygm-inbox-axi` until the person retires it.
+Each package puts the person's own command on everyone's search path,
+so a script runs `heygm-axi` by its short name (`docs/axi-commands.md`,
+"HeyGM from your terminal"),
+and its old name `heygm-inbox-axi` until the person retires it.
 The Ubuntu and Fedora install script links `/usr/bin/heygm-axi` and `/usr/bin/heygm-inbox-axi` to the same names in `/opt/heygm/resources/axi-bin`, leaving a path alone while it holds something not of this package's, and the removal script takes each link away on a removal alone while it still leads into `/opt/heygm`.
 The Arch package owns the same links, and the Nix package links them in its `bin` to the commands in its `lib/heygm/resources/axi-bin`.
 Settings reads the `/usr/bin/heygm-axi` link as linked; the Nix link is on the person's path but Settings does not look for it, so it offers the full path.
@@ -67,13 +59,14 @@ Before storage is configured, release publication selects `RECIPE_HOST=tap` so t
 An alpha's Arch version swaps its hyphen for an underscore, as Arch versions take none, and the stable and alpha packages conflict, so only one is installed.
 Each recipe takes its channel's package names, the version's own by default, and a release renders alpha's for a stable version too, for when stable is handed to alpha.
 Each writes `resources/update-channel.json` with its channel and version beside the app, so its update notice follows its own channel.
-Each Arch package provides `heygm` and `gm-3000`, conflicts with `heygm`, `gm-3000` and the other channel's package, and replaces `gm-3000` and its own channel's GM 3000 package, `gm-3000-bin` or `gm-3000-alpha-bin`.
-GM 3000's Arch packages provided `gm-3000`, so pacman asks to remove the installed one when the HeyGM package is installed; `replaces` acts only on a repository's upgrade, and these recipes install from a file.
-The Arch package also owns links at the old program path, `/opt/gm-3000/gm-3000` and `/usr/bin/gm-3000`, to its program ("The old program path").
-The Nix package's main program is `heygm`, and its `bin` links `gm-3000` to it.
-NixOS has no `/bin/bash`, so a helper's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `heygm-load-axi run` (`resources/axi-bin/heygm-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path, which the person's login shell gives with the system profile; with none, a command answers that bash is needed without running.
+Each Arch package provides `heygm` and conflicts with `heygm` and the other channel's package.
+The Nix package's main program is `heygm`.
+NixOS has no `/bin/bash`,
+so a helper's commands (`posixBash` in `src/core/jobs/jobManager.ts`) and `heygm-load-axi run` (`resources/axi-bin/heygm-axi` and `scripts/load-supervisor.c`) run in `/bin/bash` where there is one and otherwise in the bash on the search path,
+which the person's login shell gives with the system profile;
+with none,
+a command answers that bash is needed without running.
 A Claude helper's studio shell also looks in NixOS's system profile and on the search path, in its own order (`docs/claude-client.md`, "A helper's shell").
-Nix has no way to say that one package replaces another: `nix-env` refuses to install the HeyGM package beside GM 3000's, whose `gm-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
 Its `lib/heygm/libvulkan.so.1` links to nixpkgs' Vulkan loader in place of Electron's, so the voice helper finds the drivers NixOS keeps under `/run/opengl-driver`: the helper's graphics library opens the loader beside the executable before any search path, and Electron's looks only under `/etc/xdg` and `/usr`.
@@ -90,7 +83,14 @@ An AppImage cannot require anything, so the app asks instead (below).
 
 ## Xvfb
 
-Running work for another computer, the app draws its hidden windows on a display of its own (`docs/work-mode.md`, "No screen needed"), so each package requires Xvfb: `xvfb` for Ubuntu, `xorg-x11-server-Xvfb` for Fedora, `xorg-server-xvfb` for Arch and Omarchy, and the Nix package puts nixpkgs' `xvfb` on its wrapper's search path.
+Running work for another computer,
+the app draws its hidden windows on a display of its own (`docs/work-mode.md`,
+"No screen needed"),
+so each package requires Xvfb:
+`xvfb` for Ubuntu,
+`xorg-x11-server-Xvfb` for Fedora,
+`xorg-server-xvfb` for Arch and Omarchy,
+and the Nix package puts nixpkgs' `xvfb` on its wrapper's search path.
 An AppImage cannot require it: its work draws on an X session's display while there is one, and with neither it says to install Xvfb.
 
 ## Secrets confirmation
@@ -157,9 +157,16 @@ A container with Docker's defaults shows both: its seccomp filter refuses user n
 So the Ubuntu, Fedora and Arch packages' command, `/usr/bin/heygm`, leads to a launcher, `/opt/heygm/resources/launcher/heygm`, rather than to the program itself.
 Its template is `packaging/linux/launcher/heygm`; the build fills in the package's version (`packaging/linux/prepare-policy.mjs`), and the launcher answers `--version` and `-v` with it before Chromium starts, as the app has no version command.
 It keeps the sandbox on where the person can make a user namespace (`unshare -Ur true`), where the system restricts them and the package's AppArmor profile is installed, or where the helper is setuid root, may gain `CAP_SYS_ADMIN` and is not held by `no_new_privs`; anywhere else it adds `--no-sandbox`, and the app says its sandbox is off ("What the app checks at start"), in words of its own for a package, since an AppImage's words point to the package.
-The person's own starts lead to the launcher too: the menu entry, the login entry, the run agent the window starts and `start-at-boot`'s service (`appLauncher` and `packageLauncher`, `src/core/workMode/launcher.ts`).
+The person's own starts lead to the launcher too:
+the menu entry,
+the login entry,
+the run agent the window starts and `start-at-boot`'s service (`appLauncher` and `packageLauncher`,
+`src/core/workMode/launcher.ts`).
 The install script points the menu entry at the launcher, as electron-builder writes the program itself there and refuses another `Exec`, and the Arch recipe does the same; `dpkg --verify` and `rpm -V` therefore name the entry as changed.
-Work for another computer and the devices' commands still start the program itself, since the devices' rule refuses a computer without the sandbox (`docs/devices.md`); so do GM 3000's program path and the Nix package, which wraps the program.
+Work for another computer and the devices' commands still start the program itself,
+since the devices' rule refuses a computer without the sandbox (`docs/devices.md`);
+so does the Nix package,
+which wraps the program.
 `scripts/check-linux-package.sh` checks that the Ubuntu, Fedora and Arch menu entries start the launcher, and runs the Ubuntu package once more in an unprivileged container, with Docker's defaults, where the sandbox cannot start, and requires `--version` to answer with the package's version and a run to say its sandbox is off and start; only what comes before the run's stop line is judged.
 It stops that run as the app's own service does, by a signal to the app's process alone: a signal to the whole process group also ends Chromium's zygote, and Chromium can then abort, as its GPU process cannot start again, before the app writes its stop line.
 A computer added by its address on any other Linux system gets the AppImage, with nobody there to ask, so the home refuses to add one where the sandbox would be off and points to the package and a link instead (`docs/devices.md`, "Adding, step by step").

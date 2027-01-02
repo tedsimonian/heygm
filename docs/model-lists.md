@@ -1,7 +1,7 @@
 # Lean model lists
 
 What each provider's catalog becomes in the app: which models get a row, how the app learns what an account serves, what it says when that moves, and what the live checks fail on.
-Person-approved 2026-09-23 ("ok ship as designed"; the proposal and its measurements are in `gm-homes/mini-default/data/fm3000-lean-model-lists-s1/report.md`).
+Person-approved 2026-09-23 ("ok ship as designed"; the proposal and its measurements are in `gm-homes/mini-default/data/lean-model-lists-s1/report.md`).
 
 Naming every id would flood the Models board, the GM picker and the feed.
 Naming a hand-picked few misses new generations.
@@ -74,14 +74,32 @@ Each computer refreshes it on its own clock.
 | OpenRouter | Pi's catalog | - |
 
 Claude ships Haiku 5.5 (`claude-haiku-5-5`) as its low starter; Sonnet 5.5 remains medium, Opus 5.5 high and Fable 5.2 premium.
-Claude's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK`: Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6, which `CLAUDE_MODELS` names and which list in no level, and moving the high and medium starters to them is a person call; `CLAUDE_MODELS` keeps naming both starters, since seeding runs only over the models served.
+Claude's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK`:
+Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6,
+which `CLAUDE_MODELS` names and which list in no level,
+and moving the high and medium starters to them is a person call;
+`CLAUDE_MODELS` keeps naming both starters,
+since seeding runs only over the models served.
 Copilot's starters are the same Claude rows as Copilot serves them - Fable 5.1 premium, Opus 5.5 high, Sonnet 5.5 medium - with no low row: the person left out Haiku 4.5.
 Copilot's Fable 5.1 is in `HELD_BACK`: Pi 1.10.0 bundles Fable 5.2 there, which lists in no level, and moving the premium starter to it is a person call.
-Copilot's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK` too: pi.dev's overlay serves Opus 5.6 and Sonnet 5.6 there, which list in no level, and moving the high and medium starters to them is a person call.
+Copilot's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK` too:
+pi.dev's overlay serves Opus 5.6 and Sonnet 5.6 there,
+which list in no level,
+and moving the high and medium starters to them is a person call.
 OpenCode Go's starters are Kimi K3 high, Grok 4.7 medium, and GPT-6 Luna and Claude Haiku 5.5 low, with nothing in premium; its other families get a row in no level, by the listing rule above.
 Codex's GPT-6.1 Sol (high) and GPT-6 Astra (premium) are in `HELD_BACK` for the same reason: Pi 1.10.0 bundles GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra for Codex, which list in no level.
 Moving any of these starters is a person call, through the served starter list or a release.
-Antigravity's starters (person, an earlier task: "hydrogen on simple, neon on normal, carbon on hard") are Gemini 4 Hydrogen low, Gemini 4 Neon medium and Gemini 4 Carbon high; the Claude and GPT models a plan offers list in no level (person, #982: "default assignments from antigravity should be just the gemini models"); Orchestrator models are left out everywhere because the app can neither choose nor show their parts, and a plan that offers only Hydrogen seeds only that row.
+Antigravity's starters (person,
+an earlier task:
+"hydrogen on simple,
+neon on normal,
+carbon on hard") are Gemini 4 Hydrogen low,
+Gemini 4 Neon medium and Gemini 4 Carbon high;
+the Claude and GPT models a plan offers list in no level (person,
+#982:
+"default assignments from antigravity should be just the gemini models");
+Orchestrator models are left out everywhere because the app can neither choose nor show their parts,
+and a plan that offers only Hydrogen seeds only that row.
 The shipped Antigravity list names Hydrogen alone, so the other starters are seeded when the program first offers them, as models the install has not seen.
 Reconciliation seeds only unseen models, preserving saved Sonnet or Haiku 4.5 placements and leaving an already-seen, turned-off Haiku 5.5 off.
 A pre-2.1.293 client can run the explicit Haiku 5.5 id while omitting it from a successful picker catalog.
@@ -109,8 +127,13 @@ Saved slot choices, including GPT-6 Sol, are preserved rather than silently reas
 The session adapter discards `AgentSession.steer()`'s queue disposition after awaiting the call.
 
 `ServedModels` (`src/core/models/servedModels.ts`) owns the reads.
-`createAccountStore` (`src/core/models/accountStore.ts`) builds an account store with its readers, the rail and the filter, the same way on this Mac and on every computer that runs work (`docs/work-mode.md`, "Its own sign-ins").
-The rail needs the models the person kept, which only this Mac's record holds, so a computer that runs work reports a Codex or Grok account's own list beside Pi's catalog and this Mac narrows it by the same rail (`narrowServedThere`).
+`createAccountStore` (`src/core/models/accountStore.ts`) builds an account store with its readers,
+the rail and the filter,
+the same way on this Mac and on every computer that runs work (`docs/work-mode.md`,
+"Its own sign-ins").
+The rail needs the models the person kept,
+which only this Mac's record holds,
+so a computer that runs work reports a Codex or Grok account's own list beside Pi's catalog and this Mac narrows it by the same rail (`narrowServedThere`).
 The person's two rules:
 
 - **Nothing waits on a read.**
@@ -123,7 +146,9 @@ The person's two rules:
     An account checked between passes, as at its sign-in, is still inside Pi's window at the next pass, so a model published just after can take up to two periods, about eight hours, to land.
     OpenRouter's catalog has no Pi window: Pi narrows it to the account's key, so every pass asks pi.dev and OpenRouter's own model list again.
   - Three more moments start reads on this Mac, none awaited and none sending a model turn:
-    - Opening Settings → Intelligence (`gm:quota:opened`) reads each enabled account whose last read that ran started `SETTINGS_READ_GAP_TICKS` periods ago or more, ten minutes in a packaged app (`AccountStore.readStale`), so a plan upgrade shows while the person looks.
+    - Opening Settings → Intelligence (`gm:quota:opened`) reads each enabled account whose last read that ran started `SETTINGS_READ_GAP_TICKS` periods ago or more,
+      ten minutes in a packaged app (`AccountStore.readStale`),
+      so a plan upgrade shows while the person looks.
       Opening it twice inside that gap reads once.
       A Pi account's catalog is asked for through Pi, whose own 4-hour window still decides whether pi.dev is asked, except OpenRouter's, which has none, so each such open asks pi.dev and OpenRouter again; Bedrock and custom connections are not asked at all.
     - A read deferred because the account's sign-in was being updated is no try: the one before it stands, and the next allowance reading starts it again (`ServedModels.retryDeferred`), not the next day.
@@ -155,7 +180,15 @@ part 3;
 the person's answer "Both:
 on its own,
 plus that menu item").
-It reads that one account's list now through `gm:models:check` (`AccountStore.checkAccount`), the same read the schedule above starts, except that a Pi account's press asks pi.dev at once even inside Pi's own 4-hour window (Pi's `force`, one catalog request with no key and no tokens) and answers failed when that catalog did not land; then its own list, a Claude account's client list, and for Antigravity the offer check (`AntigravityHome.checkAccount`, `docs/antigravity-client.md`, "The model list").
+It reads that one account's list now through `gm:models:check` (`AccountStore.checkAccount`),
+the same read the schedule above starts,
+except that a Pi account's press asks pi.dev at once even inside Pi's own 4-hour window (Pi's `force`,
+one catalog request with no key and no tokens) and answers failed when that catalog did not land;
+then its own list,
+a Claude account's client list,
+and for Antigravity the offer check (`AntigravityHome.checkAccount`,
+`docs/antigravity-client.md`,
+"The model list").
 No read sends a model turn, and a newly offered model lands as any read's does ("The news").
 The answer is one of a closed set (`ModelCheckOutcome`, `src/shared/modelCheck.ts`), and the row says it for a minute under its name (`modelChecks.ts`): "Checked just now", or why not - busy (the account's sign-in is being updated: a Claude sign-in, sign-out or renewal rewrites its store, or Antigravity's sign-in runs), said as "Not checked: this account's sign-in is being updated.
 It checks again on its own later.", signed out, too slow, the provider's program missing, or any other failure.
@@ -256,7 +289,9 @@ The home drops the same confirmation from a work computer on an older version.
 Lines written before keep their words.
 
 Only the helper preset carries a speed policy, including its compaction and branch summaries.
-The Pi adapter composes the existing payload hook on a per-session runtime facade (`src/core/pi/studioSpeed.ts`, on the shared request facade `studioFacade.ts`), because Pi’s simple Codex stream drops a bare `serviceTier` option.
+The Pi adapter composes the existing payload hook on a per-session runtime facade (`src/core/pi/studioSpeed.ts`,
+on the shared request facade `studioFacade.ts`),
+because Pi’s simple Codex stream drops a bare `serviceTier` option.
 The GM and Decisions explicitly request Standard, and sharing an account runtime never shares the studio policy.
 A tier refusal before any output retries once at Standard: Codex's is a structured stream error code, and Grok's is an HTTP 4xx whose body names `service_tier`.
 A network failure, any other error or a response with output never automatically replays work.
@@ -375,9 +410,20 @@ When nothing placed is available, the line says which fallback automatic routing
 The `models.offered` read (`app_state`, `src/core/pi/appReads.ts`) lists those models over `ModelSlots.view()`: key, name, provider, and computer when not this one, narrowed by an optional text to the rows holding each of its words, a hundred rows at most.
 A provider can offer hundreds of models by name, so the list carries the count and the read carries the rows.
 
-Turning the person's everyday name ("Neon") into a key is the GM's judgment, never the host's: the rule for `override_model_id`, in the GM's task-settings guide, says to pass a key from the list or the read, to read the off models when no placed model fits, and to ask on a card when two names fit equally.
+Turning the person's everyday name ("Neon") into a key is the GM's judgment,
+never the host's:
+the rule for `override_model_id`,
+in the GM's task-settings guide,
+says to pass a key from the list or the read,
+to read the off models when no placed model fits,
+and to ask on a card when two names fit equally.
 The router still matches a named model only by its exact id or key, and a named model never falls back.
-When a task waits for a named model that no computer serves, the `named-model-wait` wake tells the GM to set the key and start the task without asking when the waiting name is an everyday name that fits one placed model in the model list better than any other, or, when no placed model fits, one off model in the read better than any other, so a placed model wins as it does for `override_model_id`.
+When a task waits for a named model that no computer serves,
+the `named-model-wait` wake tells the GM to set the key and start the task without asking when the waiting name is an everyday name that fits one placed model in the model list better than any other,
+or,
+when no placed model fits,
+one off model in the read better than any other,
+so a placed model wins as it does for `override_model_id`.
 Otherwise, as when the waiting name is itself a model's key, two models fit it equally or none does, the wake asks the person, as the rule for `override_model_id` does.
 
 ## Tests
@@ -405,11 +451,24 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The trap it still guards: the bound that cuts a slow refresh short also cuts the availability pass riding the same signal, so the factory runs that pass again offline; until it lands, a provider that narrows its own list keeps the models its last check allowed (`docs/architecture.md` §16.3).
   `modelRuntime.test.ts` fails if the non-blocking create goes away.
   E2E is kept off `pi.dev` by `PI_OFFLINE=1` in `tests/e2e/launch.ts`.
-  The factory also serves getModel through `withHonestReasoning`: a live def claiming `reasoning: true` whose thinkingLevelMap pins no effort token comes out non-reasoning, because Pi's openai-responses driver (no `supportsReasoningEffort` gate, unlike openai-completions) otherwise passes the session's thinking level through and the provider 400s every turn (grok-build-0.1, person dogfood 2026-09-01).
+  The factory also serves getModel through `withHonestReasoning`:
+  a live def claiming `reasoning: true` whose thinkingLevelMap pins no effort token comes out non-reasoning,
+  because Pi's openai-responses driver (no `supportsReasoningEffort` gate,
+  unlike openai-completions) otherwise passes the session's thinking level through and the provider 400s every turn (grok-build-0.1,
+  person dogfood 2026-09-01).
 - Two model lists, two rules.
   The routing pool (`availableModels()`) is sign-in gated, then narrowed by the user's slot record (`ModelSlots.routable()`).
   The quota catalog (`buildModelsCatalog`) is deliberately provider-wide so unmeasurable quota reads as unknown, not zero (`fetchQuota.test.ts`); never add the gate to it.
-  Any "these are my models" surface reads the slot-first view (`ModelSlots.view()`), which is already sign-in gated because it is built from the accounts' own availability snapshots - and LEAN: the pool keeps everything served, but a row, a picker option, a newcomer line or a fallback pick goes only to the listed set (each tracked family's newest generation, starter rows, and whatever is slotted, pinned or the GM model); the rest is reachable by name only (`ModelSlotsView.byName`).
+  Any "these are my models" surface reads the slot-first view (`ModelSlots.view()`),
+  which is already sign-in gated because it is built from the accounts' own availability snapshots - and LEAN:
+  the pool keeps everything served,
+  but a row,
+  a picker option,
+  a newcomer line or a fallback pick goes only to the listed set (each tracked family's newest generation,
+  starter rows,
+  and whatever is slotted,
+  pinned or the GM model);
+  the rest is reachable by name only (`ModelSlotsView.byName`).
   Claude accounts serve their runtime catalog read, never awaited, with `CLAUDE_MODELS` as the silent fallback; Codex and Grok filter Pi's catalog by the account's own list behind a safety rail.
   The live catalog checks fail only on a dead or stale default, a vanished tracked family, or Claude's list missing a family's newest generation - never on an addition.
   `docs/model-lists.md` is the one home; `pnpm check:account-models` (app quit, prints model ids only) is the live check for the Codex/Grok account lists on a machine that has them signed in.
@@ -417,7 +476,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 ## Custom API connections
 
 App-owned Custom API models carry documented context/output limits and revision-bound synthetic proof.
-Their IDs and limits are typed, or taken from the server's bounded `/models` list where it states them; listing fills only blank limits, cannot import capabilities/prices/endpoints or override typed or saved choices, and failed listing preserves them.
+Their IDs and limits are typed,
+or taken from the server's bounded `/models` list where it states them;
+listing fills only blank limits,
+cannot import capabilities/prices/endpoints or override typed or saved choices,
+and failed listing preserves them.
 Connection runtimes do not refresh Pi public-catalog metadata.
 Checked custom models are unselected until explicit GM choice or studio slot/name use; unknown allowance/usage/price is not free.
 See `custom-api.md`.
@@ -432,14 +495,29 @@ Membership changes never copy reasoning to another level, and removing and re-ad
 Provider/model keys follow the existing placements across projects and computers, never individual accounts.
 
 Pi's `getSupportedThinkingLevels` and the Claude coding resolver own capability choices, and the Models view carries those choices rather than a second renderer catalog.
-The app's selectable studio range is Low through Max, each offered only where the model lists it, so a model whose top level is Max offers Max without Extra high; Minimal's catalog alias is not another menu choice, and new None choices are not supported.
+The app's selectable studio range is Low through Max,
+each offered only where the model lists it,
+so a model whose top level is Max offers Max without Extra high;
+Minimal's catalog alias is not another menu choice,
+and new None choices are not supported.
 A fixed model shows None or Model's own, and unknown capabilities offer no menu.
 A saved choice that loses support remains saved beside its effective value; unknown capabilities say choices are unavailable instead of inventing support.
 Failed writes keep the saved view and show an inline explanation, and a keyboard save returns focus after the settings writer re-enables its controls.
 The existing computer sign-in catalog carries optional backend capability metadata for models served elsewhere.
 The home sends a chosen request through the existing placed-session spec, and the executing backend validates it against its own runtime.
-Only new studio conversations read these choices, except Persistent, which a running or resumed studio conversation on a Max choice reads at its next request ("Persistent" below); the GM, Decisions, routing, pins and account selection retain their existing behavior.
-A reasoning effort the person names for one task (`spawn_helper.shape.override_reasoning`, `update_task reasoning`) takes that task's place in this menu: its helper opens at it, under the same cap and exact for Quick care, and the saved choice stays as it was (`docs/task-record.md`, "Requested reasoning").
+Only new studio conversations read these choices,
+except Persistent,
+which a running or resumed studio conversation on a Max choice reads at its next request ("Persistent" below);
+the GM,
+Decisions,
+routing,
+pins and account selection retain their existing behavior.
+A reasoning effort the person names for one task (`spawn_helper.shape.override_reasoning`,
+`update_task reasoning`) takes that task's place in this menu:
+its helper opens at it,
+under the same cap and exact for Quick care,
+and the saved choice stays as it was (`docs/task-record.md`,
+"Requested reasoning").
 
 ## Persistent
 
@@ -456,12 +534,21 @@ There is no Codex studio: the model, the account and Pi stay as they are, and on
   Only the person sets it, in Settings or by naming it for a task; the GM's settings action does not take it.
 - **Send.**
   The studio conversation opens at Max, and Pi records every turn at Max.
-  A per-session runtime facade (`src/core/pi/studioPersistent.ts`, on the request facade `studioFacade.ts` it shares with `studioSpeed.ts`) asks the home before each request whether the task asks for Persistent, and sends each Max effort of the request - `reasoning.effort` and every `configuration_update` item - as `disabled`, the value Codex takes for Persistent; it refuses the value `persistent` itself.
+  A per-session runtime facade (`src/core/pi/studioPersistent.ts`,
+  on the request facade `studioFacade.ts` it shares with `studioSpeed.ts`) asks the home before each request whether the task asks for Persistent,
+  and sends each Max effort of the request - `reasoning.effort` and every `configuration_update` item - as `disabled`,
+  the value Codex takes for Persistent;
+  it refuses the value `persistent` itself.
   Summaries (`cacheRetention` none), the GM and Decisions keep Max, and a request at any other level goes as Pi built it.
   Quick care steps a Settings Persistent down to Max; a Persistent the person named stays.
 - **Time budget.**
   The task runs at Persistent for 24 hours from its first request sent at Persistent (`persistent_since`, `PERSISTENT_BUDGET_MS`); reading the ask writes nothing, so a request that goes at Max starts no budget.
-  Each Persistent turn carries an English block naming the deadline and the time now (`helperTimeBudgetNote`): read the time with `date`, keep improving and verifying, end the turn to wait since the app wakes you, stay in scope, and report before the deadline.
+  Each Persistent turn carries an English block naming the deadline and the time now (`helperTimeBudgetNote`):
+  read the time with `date`,
+  keep improving and verifying,
+  end the turn to wait since the app wakes you,
+  stay in scope,
+  and report before the deadline.
   Codex's own Persistent block is never served.
   Past the deadline, or once the task no longer asks for Persistent, a conversation that ran at Persistent keeps its cached start and returns to Max with one `configuration_update` where it stood; one that never ran at Persistent sends Max.
   A conversation whose task stopped asking for Persistent records its return to Max, so the record never names Persistent while requests go at Max.
@@ -471,7 +558,10 @@ There is no Codex studio: the model, the account and Pi stay as they are, and on
   A list that no longer names Persistent sends Max.
   Each change of what a request went at is a line on the task's Activity with its reason, and the record's reasoning and the studio status name what the conversation runs at.
 - **Other computers.**
-  A computer that lists the `persistent-reasoning` change takes the open order's `persistent`, asks the home before each request (`gm:work:persistent`), checks its own account's list, and sends each outcome home (`gm:work:persistent-note`).
+  A computer that lists the `persistent-reasoning` change takes the open order's `persistent`,
+  asks the home before each request (`gm:work:persistent`),
+  checks its own account's list,
+  and sends each outcome home (`gm:work:persistent-note`).
   A computer without the change, and a model or backend other than a Pi conversation on OpenAI, runs Max with the reason on the record.
 
 `src/core/pi/studioPersistent.test.ts` holds Pi's real Codex client to the effort sent, the summary left at Max, the one retry and the return to Max.

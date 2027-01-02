@@ -23,8 +23,8 @@ const ALPHA_OFFER: UpdateStatus = {
   latestVersion: "0.1.27-alpha.15",
   updateAvailable: true,
   releaseUrl:
-    "https://github.com/kunchenguid/homebrew-tap/releases/tag/gm-3000-alpha-v0.1.27-alpha.15",
-  upgradeCommand: "brew update && brew upgrade --cask gm-3000@alpha",
+    "https://github.com/kunchenguid/homebrew-tap/releases/tag/heygm-alpha-v0.1.27-alpha.15",
+  upgradeCommand: "brew update && brew upgrade --cask heygm@alpha",
 };
 
 /** The panel's visible text per hook, with React's text separators removed. */

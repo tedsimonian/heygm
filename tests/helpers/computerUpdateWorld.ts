@@ -45,7 +45,7 @@ export const BUILDER = { name: "builder", uid: 502 };
  * A stand-in bundle whose marker says whose copy it is, named as the app it
  * stands in for, whose program exits at once, as a copy that does not start does.
  */
-export function bundle(marker: string, name = "GM 3000"): string {
+export function bundle(marker: string, name = "HeyGM"): string {
   const app = join(scratchDir("heygm-update-bundle-"), `${name}.app`);
   mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(app, "Contents", "Resources"), { recursive: true });
@@ -104,7 +104,7 @@ export async function world(
     remoteLogin?: string;
     /** The spelling of channel names the home writes: HeyGM's, standing in a home that moved to it. */
     speaks?: Spelling;
-    /** Its work folder is in GM 3000's data folder, as an installed app keeps it, not one a test named. */
+    /** Its work folder is in HeyGM's data folder, as an installed app keeps it, not one a test named. */
     inDataFolder?: boolean;
     /** It joined from another Mac, as a command run there joins, so this Mac does not run its app. */
     fromAnotherMac?: boolean;
@@ -365,7 +365,7 @@ export async function world(
   );
   await connection.settled();
   const appData = scratchDir("heygm-update-computer-");
-  const dataDir = options.inDataFolder ? join(appData, "gm-3000", "work") : appData;
+  const dataDir = options.inDataFolder ? join(appData, "heygm", "work") : appData;
   const joined = await joinHome({
     text: link,
     dataDir,
@@ -399,18 +399,12 @@ export async function world(
     service:
       options.background === false
         ? null
-        : { label: "com.kunchenguid.gm3000.dev.work", file: join(dataDir, "agent.plist") },
+        : { label: "com.heygm.heygm.dev.work", file: join(dataDir, "agent.plist") },
     app,
   });
 
   const lines: string[] = [];
   let run: WorkModeRun | undefined;
-  /** The one-time move's own: a Mac's copier, and Claude's records in a folder of the test's. */
-  const moveDeps = {
-    platform: process.platform,
-    claudeConfigDir: scratchDir("heygm-update-claude-"),
-    hostname: "builder-mac",
-  };
   /**
    * The computer's run starts, speaking these versions, with its background
    * when one is given, from its work folder or the one named.
@@ -447,7 +441,6 @@ export async function world(
       say: (said) => lines.push(...said),
       retryMs: [20],
       log: () => {},
-      moveDeps,
       // A computer that keeps its own copy unless a case says otherwise,
       // whatever system runs the test.
       ...(readsInstallation ? {} : { systemPackage: false }),

@@ -18,7 +18,7 @@ import { BEDROCK_SIGN_IN } from "./providers";
  * session reports typed fields, so its outcomes go through
  * `classifyClaudeSignal` below and never through these patterns.
  *
- * Never a loose substring of free-form text (fm3000-devmode-auth-message-s1):
+ * Never a loose substring of free-form text (devmode-auth-message-s1):
  * a bare "token" alternative matched xAI's transient "Internal error during
  * token generation", and "auth" matched a tool error quoting the word
  * "authoritative". Callers feed this ONLY provider/session errors - never

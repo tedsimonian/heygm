@@ -283,7 +283,7 @@ export const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
  * The author form's CSP hash, pinned as the bridge's is (`FRAME_BRIDGE_SHA256`): a frame built in the window names it
  * in its policy without hashing at run time. `frameVoteScript.test.ts` fails when an edit moves it; re-pin it then.
  */
-export const FRAME_VOTE_AUTHOR_SHA256 = "sha256-xvVOIAcjxmObk2TiGuz8yL/JNn8aE5oWkYOqPEwNY84=";
+export const FRAME_VOTE_AUTHOR_SHA256 = "sha256-/4DwC6lCW8FX/UCV0ciztdlAj12FU6iwgkx1nvbF3CU=";
 
 /** The words a vote message may carry: an option's label is the words of its row, cut where the script cuts them. */
 const voteWordSchema = z.string().max(VOTE_WORD_MAX);

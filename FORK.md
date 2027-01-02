@@ -7,6 +7,7 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## What changed
 
 - **Name.** Every use of the original name became HeyGM, except in the license files.
+- **Words.** The original's words for its agents and their person became the GM, a helper, the studio and the person, in code, file names, developer pages and the text the AI reads. `scripts/old-names.ts` keeps them out. Saved work with the older names opens and takes the new ones (`docs/saved-data-compatibility.md`).
 - **Web addresses.** The original addresses became addresses that end in `.invalid`, which can never open. So this app cannot call the original developer's servers by mistake.
 - **Import from the GM terminal tool.** Removed.
 - **Community links and translated readmes.** Removed, because they led to the original project's pages.
@@ -39,8 +40,6 @@ The Infinitary name and logo belong to Infinitary Labs. They appear here only to
 ## Not changed yet
 
 - The phone apps' icons are still the original ones. They must be replaced before any public download.
-- The words "GM", "helper" and "person" in code, in the developer pages under `docs/` and in what the models are told. A person reads "GM", "helper" and "you", in every language.
-- Short code names such as `gm:` and `gm:`, and task numbers such as `HGM-1` in comments.
 
 ## Tests that still fail
 

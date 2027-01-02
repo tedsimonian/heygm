@@ -981,7 +981,7 @@ describe("RepoRegistry chosen task key", () => {
 
     const derived = await registry.setup({ kind: "init", name: "heygm" });
     expect(keyOf(derived.repo.id)).toBe("HEYG");
-    const created = await registry.setup({ kind: "init", name: "heygm-app", key: " gm " });
+    const created = await registry.setup({ kind: "init", name: "heygm-app", key: " hgm " });
     const cloned = await registry.setup({ kind: "clone", origin, key: "web" });
     const adopted = await registry.setup({ kind: "adopt", path: folder, key: "N0TE" });
     expect([created, cloned, adopted].map(({ repo }) => keyOf(repo.id))).toEqual([
@@ -1048,11 +1048,11 @@ describe("RepoRegistry chosen task key", () => {
     const folder = scratchDir("heygm-adopt-");
     const inUse = "HGM is already the task key of first. Choose another.";
 
-    await expect(registry.setup({ kind: "init", name: "second", key: "gm" })).rejects.toThrow(
+    await expect(registry.setup({ kind: "init", name: "second", key: "hgm" })).rejects.toThrow(
       inUse,
     );
     await expect(registry.setup({ kind: "clone", origin, key: "HGM" })).rejects.toThrow(inUse);
-    await expect(registry.setup({ kind: "adopt", path: folder, key: "Inf" })).rejects.toThrow(
+    await expect(registry.setup({ kind: "adopt", path: folder, key: "Hgm" })).rejects.toThrow(
       inUse,
     );
     expect(readdirSync(fleetRoot).sort()).toEqual(["first"]);

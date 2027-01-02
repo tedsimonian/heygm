@@ -106,7 +106,7 @@ Its cards carry no plain-language labels, so it adds nothing to the copy rows.
 
 It replays 4/4 person turns and 1/1 op turns. The two helpers carry no recordings (the session is about the GM), and the model reads `mock-1`, the stub API's name.
 
-To re-record it (a client update that changes what the transcript holds, say), run `HEYGM_WRITE_CLAUDE_FIXTURE=1 pnpm exec vitest run --project integration tests/replay-claude-session.test.ts`: the recording goes through the replay's own export and its scrub pass, with the throwaway HOME written as `/Users/person/Library/Application Support/gm-3000`. Its card's plain-language label is keyed by its words, so a re-recording keeps it; then `pnpm replay:gate --write-baseline` and explain every moved number. Nothing in it came from a person: the words are the script's, and no credential, token or machine path survives.
+To re-record it (a client update that changes what the transcript holds, say), run `HEYGM_WRITE_CLAUDE_FIXTURE=1 pnpm exec vitest run --project integration tests/replay-claude-session.test.ts`: the recording goes through the replay's own export and its scrub pass, with the throwaway HOME written as `/Users/person/Library/Application Support/heygm`. Its card's plain-language label is keyed by its words, so a re-recording keeps it; then `pnpm replay:gate --write-baseline` and explain every moved number. Nothing in it came from a person: the words are the script's, and no credential, token or machine path survives.
 
 ## The program reconstruction: `oct22-program`
 
@@ -114,7 +114,7 @@ To re-record it (a client update that changes what the transcript holds, say), r
 
 ## The reconstructions: `sep14` and `sep04`
 
-The raw Sep 4-5 and Sep 14 dogfood sessions were not on the machine when the harness was built, so these two were reconstructed from the evidence in `fm3000-interaction-sys-improve-s1/report.md` (sections 2.2 and 7), the same way the P0 helper replays were. They are kept beside the authored fleet recordings because the F1-F9 mode tests assert on them:
+The raw Sep 4-5 and Sep 14 dogfood sessions were not on the machine when the harness was built, so these two were reconstructed from the evidence in `interaction-sys-improve-s1/report.md` (sections 2.2 and 7), the same way the P0 helper replays were. They are kept beside the authored fleet recordings because the F1-F9 mode tests assert on them:
 
 - `sep14` - the frustrating evening: the six ghost helpers (F1), the ba13eadd wake storm, its garbled report and the cancel (F2, F3, F9), the c9dab1e7 plan-card escalations and lock-refused steers (F2, F9), the "delivered" question thread with its restated helper notes, the table card and the 3,885-character note (F4, F5, F6), the branch-collision start (F8), and the merge-click question (F7). `helpers/ba13eadd` and `helpers/c9dab1e7` are the P0 fixtures, moved here unchanged; `studioSupervisor.test.ts` and `inboxStore.test.ts` still read them.
 - `sep04` - the fake merge buttons: three decision cards with per-PR merge ids the host never dispatched (F7), the consult that hit its bound, the scout's truncated self-brief escalations, and the GM card that restated the scout's finding (F4).

@@ -19,7 +19,7 @@ access: 5 entries
         don't-require-password
         description: Claude Code-credentials
         applications (2):
-            0: /Applications/Gm 3000.app (OK)
+            0: /Applications/HeyGM.app (OK)
             1: /usr/bin/security (OK)
     entry 1:
         authorizations (1): partition_id

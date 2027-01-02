@@ -740,7 +740,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   function ledger() {
     const db = openInMemoryDatabase();
     for (const [id, name, key] of [
-      ["repo-gm", "gm-3000", "FM3K"],
+      ["repo-gm", "heygm", "FM3K"],
       ["repo-web", "Website", "WEB"],
       ["repo-old", "Old project", "OLD"],
     ] as const) {
@@ -813,7 +813,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   it("sums each project's task work by saved kind, the unclear and the unsaved together, under one subtotal", () => {
     const { where } = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     expect(shape(where)).toEqual({
-      "gm-3000": { implement: 2, fix: 1, none: 2 },
+      heygm: { implement: 2, fix: 1, none: 2 },
       Website: { implement: 1, plan: 1 },
       unavailable: { fix: 1 },
     });
@@ -860,7 +860,7 @@ describe("UsageStore, where it went by project and kind of work, and recent task
   it("groups a model's own work the same way, over that model's records alone", () => {
     const summary = ledger().summary(DEFAULT_USAGE_QUERY, { now: NOW, names });
     const grok = summary.models.find((model) => model.id === "xai/grok-5");
-    expect(shape(grok?.where as UsageWhere)).toEqual({ "gm-3000": { implement: 1 } });
+    expect(shape(grok?.where as UsageWhere)).toEqual({ heygm: { implement: 1 } });
     expect(grok?.where.gm.records).toBe(0);
     expect(tokensOf(grok?.where.projects[0]?.amount as UsageAmount)).toBe(55);
   });
@@ -1086,7 +1086,7 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
   function ledger() {
     const db = openInMemoryDatabase();
     for (const [id, name, key] of [
-      ["repo-gm", "gm-3000", "FM3K"],
+      ["repo-gm", "heygm", "FM3K"],
       ["repo-web", "Website", "WEB"],
     ] as const) {
       seedProject(db, { id, name, path: `/repos/${id}`, delivery: "direct-pr", addedAt: NOW, key });
@@ -1173,12 +1173,12 @@ describe("UsageStore.taskCosts, Settings → AI and spending → Cost per task",
       })),
     ).toEqual([
       { at: -33, project: "Website", kind: "fix", tokens: 200, cost: 0.2 },
-      { at: -5, project: "gm-3000", kind: "fix", tokens: 300, cost: 0.3 },
-      { at: -3, project: "gm-3000", kind: null, tokens: null, cost: null },
+      { at: -5, project: "heygm", kind: "fix", tokens: 300, cost: 0.3 },
+      { at: -3, project: "heygm", kind: null, tokens: null, cost: null },
       { at: -3, project: "Website", kind: "implement", tokens: 700, cost: null },
       {
         at: -2,
-        project: "gm-3000",
+        project: "heygm",
         kind: "implement",
         tokens: 1000 + 400 + 50,
         cost: expect.closeTo(1.45, 10),

@@ -6,7 +6,6 @@ import type { BuildIdentity } from "@shared/buildIdentity";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { formatDateTime } from "@shared/i18n/format";
-import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { localYesAsksTo, UNKNOWN_VERSION } from "@shared/localYes";
 import { REMOTE_ACCESS_DISABLED_REASON } from "@shared/managedPolicy";
@@ -23,7 +22,6 @@ import {
 } from "@shared/sshConnection";
 import { browserLookup } from "../browser/connectionGuard";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
-import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { ownComputerName } from "../devices/computerName";
 import { thisDeviceUser } from "../devices/deviceUser";
 import { homeFinder } from "../devices/findHome";
@@ -70,7 +68,6 @@ import {
 import { homeCopyPlaced, homeSelfUpdate, placeHomeCopy } from "./homeCopy";
 import { linkWorkKinds, workKindsOf } from "./homePlace";
 import { fetchedLauncher, joinHome, type WorkModeIO } from "./join";
-import { moveWork } from "./moveWork";
 import type { WorkModePlace } from "./place";
 import { finishRemoval, startWorkMode, workLog, workModeStatus } from "./run";
 import {
@@ -169,11 +166,6 @@ export type CliContext = Pick<
     letGoOfFolder?: () => Promise<void>;
     /** Resolves when the person asks the running process to stop (Ctrl-C, or a service stopping it). */
     stopSignal: () => Promise<void>;
-    /**
-     * Told the folder the run works from once the one-time move brought the
-     * work into this app's own (`moveWork`), so the notes go there.
-     */
-    workingIn?: (dataDir: string) => void;
   };
 
 function terminalIO(context: CliContext, signal?: AbortSignal): WorkModeIO {
@@ -213,22 +205,17 @@ function terminalIO(context: CliContext, signal?: AbortSignal): WorkModeIO {
 
 /**
  * Where this user's background agent lives and how its service manager is
- * asked about it; null when nothing is. Its label follows the folder the
- * work is in (`WorkModePlace.folderSpelling`).
+ * asked about it; null when nothing is.
  */
 function backgroundOf(
   context: CliContext,
   uid: number,
-  at: { dataDir: string; spelling: WorkModePlace["spelling"] } = {
-    dataDir: context.place.dataDir,
-    spelling: context.place.folderSpelling,
-  },
+  dataDir: string = context.place.dataDir,
 ): BackgroundContext | null {
   if (!context.serviceManager) return null;
   return {
     flavor: context.place.flavor,
-    dataDir: at.dataDir,
-    spelling: at.spelling,
+    dataDir,
     homeDir: context.homeDir,
     uid,
     ...context.serviceManager,
@@ -341,19 +328,6 @@ function readLine(stdin: NodeJS.ReadableStream, signal?: AbortSignal): Promise<s
   });
 }
 
-/** The commands that open the work folder. */
-const FOLDER_COMMANDS: ReadonlySet<string> = new Set([
-  "status",
-  "allow",
-  "end",
-  "join",
-  "update",
-  "remove",
-  "restart",
-  "connect",
-  "run",
-]);
-
 /** The code a run its home restarted ends with: "try again" (`EX_TEMPFAIL`), as an updated command run's. */
 const RESTARTED_EXIT = 75;
 
@@ -459,14 +433,6 @@ async function runCommand(
   };
   const [command, ...rest] = args;
   const { place } = context;
-  // This app's own folder moved to another app's: its work is that app's
-  // now, and nothing here opens the copy left behind (docs/work-mode.md,
-  // "Under the other name").
-  if (place.retired && command && FOLDER_COMMANDS.has(command)) {
-    if (rest.includes("--from-home")) return answerHome({ gm: "refused", reason: "not-joined" });
-    io.say(workModeWords.notJoined);
-    return 1;
-  }
   const refused = () => {
     if (rest.includes("--from-home"))
       return answerHome({ gm: "refused", reason: REMOTE_ACCESS_DISABLED_REASON });
@@ -670,31 +636,7 @@ async function runCommand(
     case "run": {
       if (rest.length > 0) break;
       const uid = process.getuid?.() ?? userInfo().uid;
-      // Work still in an older spelling's folder comes into this app's own
-      // first, and the background moves to this app's label with it.
-      let dataDir = place.dataDir;
-      let folderSpelling = place.folderSpelling;
-      if (place.move) {
-        const moved = await moveWork({
-          place,
-          background: (dir, spelling) => backgroundOf(context, uid, { dataDir: dir, spelling }),
-          launcher: context.launcher,
-          env: context.backgroundEnv,
-          deps: {
-            platform: hostPlatform(),
-            claudeConfigDir: defaultClaudeConfigDir(),
-            hostname: hostname(),
-          },
-          log: workLog(place.dataDir),
-        });
-        if (moved.kind === "handed-over") return 0;
-        if (moved.kind === "later") return 1;
-        if (moved.kind === "here") {
-          dataDir = moved.dataDir;
-          folderSpelling = place.spelling;
-          context.workingIn?.(dataDir);
-        }
-      }
+      const dataDir = place.dataDir;
       // The run is where the Claude logins GM made here are signed
       // out: the service manager starts it in this user's login session,
       // where Claude's client keeps them (docs/work-mode.md, "Removed").
@@ -710,7 +652,7 @@ async function runCommand(
             dir: accountDir,
           })
         ).login;
-      const inBackground = backgroundOf(context, uid, { dataDir, spelling: folderSpelling });
+      const inBackground = backgroundOf(context, uid);
       const removing = async () => {
         await context.letGoOfFolder?.();
         return cleanUp({ dataDir, background: inBackground, signOutClaude });

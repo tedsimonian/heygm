@@ -54,10 +54,8 @@ import {
   type DependencyInstall,
   type DispatchBase,
   keptRefFor,
-  keptRefsFor,
-  OLDER_SEEDED_REF,
   SEEDED_REF,
-  sourceRefPatterns,
+  sourceRefPattern,
   type TaskWorkspace,
   type WorkspaceService,
   type WorkspaceServiceOptions,
@@ -547,8 +545,6 @@ export class WorkingCopies {
           await settle();
           return { outcome: "have" as const };
         }
-        // What it holds may be under GM 3000's name, from before an update.
-        const held = seeded ?? (await commitOf(repo, OLDER_SEEDED_REF));
         // Held already, say as a part of an earlier one: only the ref moves.
         if (await commitOf(repo, sha)) {
           await git(repo, ["update-ref", SEEDED_REF, sha]);
@@ -558,7 +554,7 @@ export class WorkingCopies {
         // A project's repository here also holds its tasks' branches, whose
         // commits a task merged there already holds, so it names them too.
         if (project) return { outcome: "need" as const, have: await this.tips(repo) };
-        return { outcome: "need" as const, ...(held ? { have: [held] } : {}) };
+        return { outcome: "need" as const, ...(seeded ? { have: [seeded] } : {}) };
       }
       const file = join(this.bundlesDir, `${checked(task)}-seed.bundle`);
       if (piece.offset === 0) {
@@ -1022,14 +1018,13 @@ export class WorkingCopies {
         const sources = await git(workspace.repoDir, [
           "for-each-ref",
           "--format=%(refname)",
-          ...sourceRefPatterns(task),
+          sourceRefPattern(task),
         ]);
         for (const ref of sources.split("\n").filter(Boolean))
           await git(workspace.repoDir, ["update-ref", "-d", ref]);
         await this.removeCopy(workspace);
         if (here !== null)
-          for (const name of keptRefsFor(task))
-            await git(workspace.repoDir, ["update-ref", "-d", name]).catch(() => {});
+          await git(workspace.repoDir, ["update-ref", "-d", keptRefFor(task)]).catch(() => {});
       }
       await this.forgetBranch(task);
       for (const ref of ["branch", "kept", "move"] as const)
@@ -1047,8 +1042,7 @@ export class WorkingCopies {
       const workspace = await this.copyOf(task);
       if (workspace) {
         await this.removeCopy(workspace);
-        for (const name of keptRefsFor(task))
-          await git(workspace.repoDir, ["update-ref", "-d", name]).catch(() => {});
+        await git(workspace.repoDir, ["update-ref", "-d", keptRefFor(task)]).catch(() => {});
       }
       await this.forgetBranch(task);
       for (const ref of ["branch", "kept", "move"] as const)
@@ -1374,12 +1368,8 @@ function checked(task: string): string {
   return task;
 }
 
-/**
- * The name a task's kept work is under in this repository: HeyGM's, or
- * GM 3000's for work kept before this computer was updated; null
- * when there is none.
- */
+/** The name a task's kept work is under in this repository; null when there is none. */
 async function keptRefHere(repoDir: string, task: string): Promise<string | null> {
-  for (const name of keptRefsFor(task)) if (await commitOf(repoDir, name)) return name;
-  return null;
+  const name = keptRefFor(task);
+  return (await commitOf(repoDir, name)) ? name : null;
 }

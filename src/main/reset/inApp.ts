@@ -8,7 +8,6 @@ import { withinMs } from "@core/reset/prepare";
 import type { FreshAuthentication } from "@core/secrets/approvals";
 import { readStandIns } from "@core/standIns";
 import { readInstalled, type ServiceManager, stopInBackground } from "@core/workMode/background";
-import type { Spelling } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { ResetAnswer } from "@shared/reset";
 import type { BuildFlavor } from "@shared/userDataFolders";
@@ -47,7 +46,6 @@ export type ResetPlace = {
   work: {
     dataDir: string;
     flavor: BuildFlavor;
-    spelling: Spelling;
     serviceManager: ServiceManager | null;
   };
   /**
@@ -261,7 +259,6 @@ async function clearStartEntries(
     ? {
         flavor: input.work.flavor,
         dataDir: input.work.dataDir,
-        spelling: input.work.spelling,
         homeDir: homedir(),
         uid: process.getuid?.() ?? userInfo().uid,
         ...serviceManager,

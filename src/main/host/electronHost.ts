@@ -179,15 +179,6 @@ export function startAtLoginFor(autostartName: string): {
   };
 }
 
-/**
- * Removes another app's Linux autostart entry by its name: after the
- * one-time move, GM 3000's entry would start the program that now is
- * HeyGM a second time at login (src/main/handOver.ts).
- */
-export function forgetAutostart(name: string): void {
-  if (hostDesktop().autostartEntry) writeAutostart(autostartEntry(name), false);
-}
-
 /** Presence (D-17): dock on by default; off keeps the window-only presence. */
 export function applyDockVisibility(showInDock: boolean): void {
   if (hostPlatform() !== "darwin" || !app.dock) return;

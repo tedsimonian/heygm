@@ -780,7 +780,7 @@ describe("compact task record frame", () => {
         assignee: "helper 21",
         model: "openai/gpt-6-sol",
         modelLabel: "GPT-6 Sol",
-        repo: { name: "gm-3000", branch: "heygm/task-ab12" },
+        repo: { name: "heygm", branch: "heygm/task-ab12" },
         rigor: "standard",
         delivery: { mode: "direct-pr" },
         parentId: "task-parent",

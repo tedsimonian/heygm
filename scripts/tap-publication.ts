@@ -7,13 +7,12 @@
  *
  *   node scripts/tap-publication.ts cask
  *     One channel's cask on stdout, from the environment: CHANNEL (stable
- *     when unset), VERSION, SHA256, DOWNLOAD_URL, and NAMES (`heygm`
- *     when unset, or `gm` for the old-cask switch).
+ *     when unset), VERSION, SHA256, and DOWNLOAD_URL.
  *     `scripts/generate-cask.sh` runs this.
  *
  *   node scripts/tap-publication.ts advance --tap <dir> --channel <stable|alpha>
  *       --version <version> --asset <zip name> --sha256 <hex> --source-commit <sha>
- *       [--linux <manifest>] [--names heygm|gm] [--rehearsal]
+ *       [--linux <manifest>] [--rehearsal]
  *     Reads the tap's targets file in <dir> (absent on a tap that has none
  *     yet - then the stable cask's version is the floor), writes the next
  *     targets file and the cask of every channel whose target moved into
@@ -25,21 +24,16 @@
  *     (`alphaActivationProblem`); with --rehearsal it is written anyway and
  *     the summary's notes say what a live alpha would meet.
  *
- *   node scripts/tap-publication.ts activation --tap <dir> [--names ...]
+ *   node scripts/tap-publication.ts activation --tap <dir>
  *     Whether a live alpha may publish onto the tap in <dir> now: prints the
  *     verdict, and exits 1 when it may not.
  *
- *   node scripts/tap-publication.ts republish --tap <dir> [--names ...]
+ *   node scripts/tap-publication.ts republish --tap <dir>
  *     Writes into <dir> each channel's cask as this generator renders it at
  *     the target the tap's targets file already names, and prints a JSON
  *     summary. The targets file is never written. A cask that installs
  *     anything but its target, or a tap with no valid targets file, is
  *     refused: nothing is written and it exits 1 with the reason.
- *
- * `--names` says whose tap <dir> is: HeyGM's own (`heygm`, the
- * default), or GM 3000's (`gm`), where the old-cask switch
- * publishes HeyGM under GM 3000's casks, tags and update files
- * (docs/alpha.md "The old-cask switch").
  *
  * On HeyGM's own tap, the newest stable in the record of past releases
  * (`release-notes/archive.json`, or the file RELEASE_ARCHIVE names) stands
@@ -73,7 +67,6 @@ const USAGE = `tap-publication: the tap's casks and update targets
               --sha256 <hex> --source-commit <sha> [--linux <manifest>] [--rehearsal]
   activation  --tap <dir>
   republish   --tap <dir>
-  --names heygm|gm   whose tap <dir> is (heygm when unset)
 `;
 
 const SWITCHES = new Set(["rehearsal"]);
@@ -96,12 +89,6 @@ function parseFlags(argv: string[]): Record<string, string> {
 
 type TapNames = TapPublicationModule["TAP"];
 
-function namesOf(module: TapPublicationModule, value: string | undefined): TapNames {
-  if (value === undefined || value === "heygm") return module.HEYGM_TAP;
-  if (value === "gm") return module.GM_TAP;
-  throw new Error(`--names ${value} is not heygm or gm`);
-}
-
 function readTargets(names: TapNames, tap: string): unknown | undefined {
   const path = join(tap, names.targetsFile);
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as unknown) : undefined;
@@ -113,12 +100,11 @@ function readBuilds(names: TapNames, tap: string): unknown | undefined {
 }
 
 /**
- * The newest stable the record of past releases names, for HeyGM's own
- * tap, which starts empty after GM 3000's stables
- * (`alphaActivationProblem`); undefined on GM 3000's tap or without a record.
+ * The newest stable the record of past releases names
+ * (`alphaActivationProblem`); undefined without a record.
  */
-function archivedStable(names: TapNames): string | undefined {
-  if (names.throughOldCask || !existsSync(ARCHIVE_FILE)) return undefined;
+function archivedStable(): string | undefined {
+  if (!existsSync(ARCHIVE_FILE)) return undefined;
   const archive = JSON.parse(readFileSync(ARCHIVE_FILE, "utf8")) as { stable?: unknown };
   return typeof archive.stable === "string" ? archive.stable : undefined;
 }
@@ -179,17 +165,17 @@ async function run(module: TapPublicationModule, argv: string[]): Promise<void> 
           downloadUrl: required(env, "DOWNLOAD_URL"),
         },
         notice,
-        namesOf(module, env.NAMES || undefined),
+        module.HEYGM_TAP,
       ),
     );
     return;
   }
   if (command === "activation") {
     const flags = parseFlags(rest);
-    const names = namesOf(module, flags.names);
+    const names = module.HEYGM_TAP;
     const problem = module.alphaActivationProblem(
       readTargets(names, resolve(required(flags, "tap", "--tap"))),
-      { tap: names, archivedStable: archivedStable(names) },
+      { tap: names, archivedStable: archivedStable() },
     );
     if (problem) throw new Error(`a live alpha would be refused: ${problem}`);
     process.stdout.write("the alpha channel is activated: a live alpha may publish\n");
@@ -198,7 +184,7 @@ async function run(module: TapPublicationModule, argv: string[]): Promise<void> 
   if (command === "republish") {
     const flags = parseFlags(rest);
     const tap = resolve(required(flags, "tap", "--tap"));
-    const names = namesOf(module, flags.names);
+    const names = module.HEYGM_TAP;
     const casks: Partial<Record<"stable" | "alpha", string>> = {};
     for (const channel of ["stable", "alpha"] as const) {
       const path = join(tap, module.caskPathFor(channel, names));
@@ -217,7 +203,7 @@ async function run(module: TapPublicationModule, argv: string[]): Promise<void> 
     const flags = parseFlags(rest);
     const tap = resolve(required(flags, "tap", "--tap"));
     const channel = channelOf(required(flags, "channel", "--channel"));
-    const names = namesOf(module, flags.names);
+    const names = module.HEYGM_TAP;
     const current = readTargets(names, tap);
     const stableCask = join(tap, module.caskPathFor("stable", names));
     const legacyStableVersion =
@@ -228,7 +214,7 @@ async function run(module: TapPublicationModule, argv: string[]): Promise<void> 
       channel === "alpha"
         ? module.alphaActivationProblem(current, {
             tap: names,
-            archivedStable: archivedStable(names),
+            archivedStable: archivedStable(),
           })
         : null;
     if (activation && flags.rehearsal !== "true") {

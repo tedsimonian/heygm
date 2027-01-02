@@ -122,7 +122,7 @@ const NAMED_ROLES = new Set(["appmenu", "about", "hide", "quit"]);
 export type AppMenuNames = {
   /** `app.name`, which Electron's own items are worded with. */
   electron: string;
-  /** The bundle's name (`APP_IDENTITIES`): HeyGM, or HeyGM Dev for a development build. */
+  /** The bundle's name (`APP_IDENTITY`): HeyGM, or HeyGM Dev for a development build. */
   app: string;
 };
 

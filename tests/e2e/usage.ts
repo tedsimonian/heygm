@@ -223,7 +223,7 @@ function gitRepo(dir: string): string {
 }
 
 /** The seeded project whose tasks grow dearer in the cost ledger, by its name. */
-export const SEEDED_COST_PROJECT = "gm-3000";
+export const SEEDED_COST_PROJECT = "heygm";
 
 function seedUsageProjects(db: AppDatabase, userDataDir: string, now: number): void {
   seedProject(db, {
@@ -397,7 +397,7 @@ const COST_TITLES: Readonly<Record<"implement" | "fix" | "chore" | "plan", reado
 
 /**
  * What each seeded day finishes, per project: one entry a task, by its
- * kind, its estimate on the first day, and on the last. gm-3000's
+ * kind, its estimate on the first day, and on the last. heygm's
  * implementation work grows dearer over the weeks, as a codebase gathering
  * complexity does; the website's stays level.
  */

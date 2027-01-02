@@ -1,4 +1,4 @@
-import type { PanelFeedLine } from "@gm/contracts";
+import type { PanelFeedLine } from "@heygm/contracts";
 
 /** The slice: reports and failures only, newest last, the tail the rail can hold. */
 export function reportsOf(lines: PanelFeedLine[], tail: number): PanelFeedLine[] {

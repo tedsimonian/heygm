@@ -561,20 +561,20 @@ describe("verifyCardImages: demo recordings", () => {
     );
   });
 
-  it("copies a demo marked in GM 3000's spelling, and leaves no path in the working copy under either name", async () => {
+  it("copies a demo marked in HeyGM's spelling, and leaves no path in the working copy under either name", async () => {
     const at = await demoRoot();
     await writeFile(join(at.worktree, "shots", "demo.mp4"), movingBoxBytes());
     await writeFile(join(at.worktree, "shots", "poster.png"), png(48, 27));
-    const theirs = demo("shots/demo.mp4").replace("data-gm-demo", "data-gm-demo");
+    const theirs = demo("shots/demo.mp4").replace("data-gm-demo", "data-inf-demo");
 
     const { body, pictures } = await verifyCardImages(theirs, at);
 
     const media = pictures[0]?.demo;
     expect(media?.kind).toBe("mp4");
     const src = `app-frame://media/${media?.id}.mp4`;
+    expect(body).toContain(`data-inf-demo="${src}"`);
     expect(body).toContain(`data-gm-demo="${src}"`);
-    expect(body).toContain(`data-gm-demo="${src}"`);
-    expect(body).toContain('data-gm-demo-duration="3000"');
+    expect(body).toContain('data-inf-demo-duration="3000"');
     expect(body).not.toContain("shots/demo.mp4");
     expect(demoSources(body)).toEqual(new Set([src]));
   });

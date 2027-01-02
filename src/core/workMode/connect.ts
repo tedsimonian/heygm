@@ -1,5 +1,5 @@
 import { lstatSync, mkdtempSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { REMOTE_ACCESS_DISABLED_REASON } from "@shared/managedPolicy";
 import {
   type ControllerSays,
@@ -14,7 +14,6 @@ import {
 } from "@shared/sshConnection";
 import { HomeKeyMismatchError, probeHome } from "../devices/dial";
 import { JoinedHome } from "../devices/joinedHome";
-import { isProfileRetired } from "../storage/retiredProfile";
 import { HomeRoute, ROUTE_LEASE_MS, socketPathFits } from "./route";
 
 /**
@@ -74,7 +73,7 @@ export type ConnectOptions = {
  * connection took the route (`superseded`), its folder moved (`moved`), or
  * it was refused, with why.
  */
-export type ConnectEnded = "ended" | "silent" | "superseded" | "moved" | { refused: string };
+export type ConnectEnded = "ended" | "silent" | "superseded" | { refused: string };
 
 const FORWARD_WAIT_MS = 30_000;
 const PROBE_TIMEOUT_MS = 10_000;
@@ -161,10 +160,6 @@ export async function connectFromHome(options: ConnectOptions): Promise<ConnectE
       if (signal?.aborted) return refuse(REMOTE_ACCESS_DISABLED_REASON);
       if (heard === "ended" || heard === "silent") return heard;
       if (heard.gm !== "beat") continue;
-      if (isProfileRetired(dirname(options.dataDir))) {
-        say({ gm: "refused", reason: "moved" });
-        return "moved";
-      }
       if (!route.publish(generation, entry)) return superseded();
       // Asked again until it runs: a user who logs in there starts it.
       if (agent !== "running" && options.agent) {

@@ -188,7 +188,7 @@ afterEach(async () => {
  * The project's address before it moved, and the repository's number,
  * which GitHub's redirect from the old address names.
  */
-const OLD_REPO = "tedsimonian/gm-3000";
+const OLD_REPO = "tedsimonian/meter-games";
 const REPO_NUMBER = 1061840823;
 
 async function setup() {

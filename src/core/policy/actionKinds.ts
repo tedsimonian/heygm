@@ -2,7 +2,7 @@ import { sep } from "node:path";
 import type { GateAction, GatePass, GateRuntime } from "@shared/actionGate";
 import { GATE_CALL_MAX, GATE_INPUT_MAX } from "@shared/actionGate";
 import { APP_AXI_COMMAND, bridgedToolFromShellCommand } from "../axi/appToolRegistry";
-import { APP_COMMAND_TOOL_NAME, ownTaskCommand } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import { INTEGRATIONS_COMMAND } from "../integrations/commandWords";
 import { outsideWorkingCopy, workingCopyPath } from "../session/fencedReads";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
@@ -93,9 +93,9 @@ export function runsAppCommand(line: string, shell = true): boolean {
   const words = singleCommandWords(line.trim());
   const program = words?.[0];
   if (!words || !program || /[\\/]/.test(program)) return false;
-  if (ownTaskCommand(program) === INTEGRATIONS_COMMAND) return true;
+  if (program === INTEGRATIONS_COMMAND) return true;
   // No shell holds the reader's command: there the name could only be a program the helper wrote.
-  if (shell && ownTaskCommand(program) === APP_AXI_COMMAND) return false;
+  if (shell && program === APP_AXI_COMMAND) return false;
   return bridgedToolFromShellCommand(words.join(" ")) !== undefined;
 }
 

@@ -2,7 +2,6 @@ import { connect as plainConnect } from "node:net";
 import { join } from "node:path";
 import { connect, createServer as createTlsServer } from "node:tls";
 import { cardMessageSchema, cardSchema, cardThreadSchema, pastCardSchema } from "@shared/cards";
-import { ownChannel } from "@shared/codeNames";
 import { CONNECTION_CLOSE, REMOVAL_NOTICE, REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { SHARED_CARDS_SINCE } from "@shared/contractFeatures";
 import { parsePairingLink } from "@shared/devices";
@@ -659,12 +658,7 @@ describe("the home's connection", () => {
         [4, "gm:cards"],
       ]);
       expect(back.pushes.at(-1)?.payload).toEqual([findings, plan, review]);
-      // A device on the old spelling hears the empty push in its own.
-      const old = await connectClient(grant, { cursor, spellings: null });
-      expect(old.pushes[0]?.channel).not.toBe(REPLACED_PUSH_CHANNEL);
-      expect(ownChannel(old.pushes[0]?.channel ?? "")).toBe(REPLACED_PUSH_CHANNEL);
       await back.close();
-      await old.close();
     });
 
     it("reads everything again when the replay would weigh more than a reload", async () => {

@@ -336,7 +336,7 @@ test("a computer on another version of GM: the app brings an older one to this M
     // What its join set up: the background that starts its run, from this Mac's own app.
     writeInstalled(dataDir, {
       service: {
-        label: "com.kunchenguid.gm3000.dev.work",
+        label: "com.kunchenguid.heygm.dev.work",
         file: join(dataDir, "agent.plist"),
       },
       app: null,

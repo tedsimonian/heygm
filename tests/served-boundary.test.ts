@@ -20,7 +20,7 @@ import {
   helperCardBodiesNote,
 } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
-import { SETTING_PREFIXES } from "../src/shared/envSettings";
+import { SETTING_PREFIX } from "../src/shared/envSettings";
 import { gmTools } from "./helpers/gmTools";
 
 /**
@@ -133,7 +133,7 @@ function isRepositoryFile(candidate: string): boolean {
 }
 const WORKFLOW_LIKE = /\b[\w-]+\.ya?ml\b/g;
 /** The app's setting prefixes, as its one reader names them. */
-const PREFIX = `(?:${SETTING_PREFIXES.map((prefix) => prefix.replace(/_$/, "")).join("|")})`;
+const PREFIX = SETTING_PREFIX.replace(/_$/, "");
 const SETTING_LIKE = new RegExp(`\\b${PREFIX}_([A-Z0-9_]+)\\b`, "g");
 
 function appSources(dir = join(ROOT, "src")): string[] {

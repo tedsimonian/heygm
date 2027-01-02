@@ -18,16 +18,28 @@ A fork's pull request never starts it, even when its branch looks like an intern
 ## The project's own Linux jobs
 
 The project's own Linux jobs run on GitHub's hosted Ubuntu, which costs nothing a minute in a public project and leaves the project's own machines to the Mac, Windows and signing work.
-The branch check each push of a task branch starts runs there too (a plan): on hosted four-processor Ubuntu its steps take about as long as on the project's own Linux places, so those places no longer hold it.
+The branch check each push of a task branch starts runs there too (a plan):
+on hosted four-processor Ubuntu its steps take about as long as on the project's own Linux places,
+so those places no longer hold it.
 Leave the repository variables `LINUX_RUNNER` and `RELEASE_LINUX_PACKAGES_RUNNER` unset on the destination, and set `LINUX_QUEUES` to `{"watch":"shell-pc-linux"}`: every Linux job but one then falls back to `ubuntu-24.04` (`docs/testing.md`, "Each Linux job's kind").
 The one exception is the swept batch's watch, which reads the run while a failure can still cancel batch work: it takes one of the PC's Linux places, so it holds none of GitHub's Linux machines the batch's own checks queue for ("The swept batch" in `docs/testing.md`).
 Only the project's own batch branches reach it, never an outside fork's.
 An outside contributor's pull request takes hosted Ubuntu before any variable, so no variable can send it to the project's own machines ("Outside contributors").
 The existing private project keeps its variables until it is archived, since GitHub bills its hosted minutes.
 The Windows installer's unsigned build runs on hosted `windows-2025` whenever `WINDOWS_RUNNER` is unset (`docs/windows.md`, "The checks"); leave it unset.
-The batch and the alpha run the Mac lanes (the Mac's unit tests, replay and package, seven parallel journeys groups and nine of ten desktop journeys groups) on GitHub's `macos-15` Macs; the tenth desktop group, the journeys GitHub's Mac runs too close to a fixed line, runs on the project's own Mac (`docs/testing.md`, "Each Mac job's kind and size"), and studio requests keep the `native` kind there.
+The batch and the alpha run the Mac lanes (the Mac's unit tests,
+replay and package,
+seven parallel journeys groups and nine of ten desktop journeys groups) on GitHub's `macos-15` Macs;
+the tenth desktop group,
+the journeys GitHub's Mac runs too close to a fixed line,
+runs on the project's own Mac (`docs/testing.md`,
+"Each Mac job's kind and size"),
+and studio requests keep the `native` kind there.
 A journey request's Mac part (`journeys.yml`) runs on GitHub's `macos-15` too, unless it holds one of those journeys (`docs/testing.md`, "Journeys on the pull request").
-GitHub runs up to 50 of the organization's Mac jobs at once, so a batch's 18 hosted Mac jobs, studio requests and outside contributor Mac lanes run side by side, and the project's own Macs are left to phone checks and that one group.
+GitHub runs up to 50 of the organization's Mac jobs at once,
+so a batch's 18 hosted Mac jobs,
+studio requests and outside contributor Mac lanes run side by side,
+and the project's own Macs are left to phone checks and that one group.
 The other Mac jobs, the fresh Windows 11 check, signing and TestFlight keep their runner variables and stay on the project's own machines.
 Use neutral runner registration names that identify platform and queue, not people or machines.
 Keep routing labels intact, and verify an ordinary internal batch and release rehearsal select their existing lanes.

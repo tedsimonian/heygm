@@ -846,7 +846,9 @@ it.each(RIGORS)(
         n,
         rigor,
         behind
-          ? { built_on: { task: behind, branch: `inf/${behind}`, head: at(`${behind}-approved`) } }
+          ? {
+              built_on: { task: behind, branch: `inf/${behind}`, head: at(`${behind}-approved`) },
+            }
           : undefined,
       );
       const { covers, answer } = await declared(service, n, rigor, at(`task-${n}-0-approved`));

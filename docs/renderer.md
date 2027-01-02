@@ -120,7 +120,9 @@ A static body's frame keeps its first document until that document has loaded, t
 A settle card's fact strip never takes a later document: it keeps its first and takes each refresh in place (`inPlace`, `docs/ui-plugins.md` "Bridge v2").
 A sandboxed frame runs isolated in a process of its own, and Chromium leaves a srcdoc swapped in before the frame's first navigation finishes without layout: the document is born, its body measures 0 high, the frame never reports a drawing, and no later srcdoc revives it.
 A standalone Electron probe broke 12 of 35 such swaps made 0-50 ms after insertion, none on a frame without `sandbox` and none on a frame already loaded; waiting for the first `load` broke none.
-It is reached when a card's body changes just after its frame mounts, as when opening the thread beside a lone card remounts the body and an instant revision follows (`tests/e2e/card-threads.spec.ts`, the gm-card reply).
+It is reached when a card's body changes just after its frame mounts,
+as when opening the thread beside a lone card remounts the body and an instant revision follows (`tests/e2e/card-threads.spec.ts`,
+the gm-card reply).
 
 ## Task record and content-panel sizing
 
@@ -201,13 +203,20 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   the GM may mark any of the five in its words (`src/core/orchestrator/emoteMarks.ts`),
   and the machine holds a reply requested while busy and plays it as the turn ends - one per turn,
   dropped if attention or another emote holds the character then.
-  Nothing is written above the character: an emote's words reach the window only as the reply line beside the person's message, when the turn that read it chooses them (`docs/composer.md` "The last turn").
+  Nothing is written above the character:
+  an emote's words reach the window only as the reply line beside the person's message,
+  when the turn that read it chooses them (`docs/composer.md` "The last turn").
   `folding` rides beside `busy`:
   `gm_state` carries it while the GM shortens its conversation,
   the store keeps it beside `gmBusy`,
   and the working face becomes the thinking one;
   the machine never transitions on it.
-  Pi relays the shortening as its `compact_context` progress (`piEvents.ts`); Claude's client says it in `system/status` messages (`compacting`, then a status with a `compact_result`), which `claudeRollingSession.ts` turns into the same progress, and a `compact_boundary` with neither becomes a start and an end at once; the GM agent broadcasts each edge as a `gm_state`.
+  Pi relays the shortening as its `compact_context` progress (`piEvents.ts`);
+  Claude's client says it in `system/status` messages (`compacting`,
+  then a status with a `compact_result`),
+  which `claudeRollingSession.ts` turns into the same progress,
+  and a `compact_boundary` with neither becomes a start and an end at once;
+  the GM agent broadcasts each edge as a `gm_state`.
   Under reduced motion the console shows one steady face - resting, listening or working - and its label says the same (`tests/e2e/still-character.spec.ts`, `tests/e2e/last-turn.spec.ts`).
   A new pixel ratio - the size control's zoom,
   or another display - redraws it sharp (`onPixelRatioChange` in `src/renderer/src/character/pixelRatio.ts`,
@@ -215,18 +224,37 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   which the studio stage shares).
   `machine.test.ts` pins the person-verified behaviors; don't regress them without a new person call.
 - The last-card fidget (the person's ask, a plan): when the person's own press in this window takes the last card off the stage, the GM winks as it fades back in.
-  This window's presses on cards - a choice, Done or Got it, Put aside by click or key, and Put every card aside - are noted in `src/renderer/src/app/stageCleared.ts` (`noteCardPress`, from `cardActions.ts` and `stackActions.ts`), and `HomeGm.tsx` watches the store's stack: `clearedByPress` says whether every card that left a now-empty stage was pressed here within 15 s, so Keep on a secret card, which the app withdraws once kept, still counts.
+  This window's presses on cards - a choice,
+  Done or Got it,
+  Put aside by click or key,
+  and Put every card aside - are noted in `src/renderer/src/app/stageCleared.ts` (`noteCardPress`,
+  from `cardActions.ts` and `stackActions.ts`),
+  and `HomeGm.tsx` watches the store's stack:
+  `clearedByPress` says whether every card that left a now-empty stage was pressed here within 15 s,
+  so Keep on a secret card,
+  which the app withdraws once kept,
+  still counts.
   A card its author or the app withdraws, one closed on another computer, a project focus switch and a view hidden last (a task's record, a past card, a panel's card) leave the stage still.
-  The request reaches the character through `requestStageClearedFidget` (`emoteSignal.ts`) and `GmMachine.stageCleared`: it plays at once from idle or working, waits for another emote to end rather than cut it, and is dropped by attention or a card coming up first; nothing plays while listening or under reduced motion.
-  Behind cards (`MachineInputs.hidden`, from `HomeGm.tsx`'s cards-up reading) idle fidgets wait, and the next one counts 9-16 s from when the cards leave, so an unseen idle fidget never takes the place of this one.
+  The request reaches the character through `requestStageClearedFidget` (`emoteSignal.ts`) and `GmMachine.stageCleared`:
+  it plays at once from idle or working,
+  waits for another emote to end rather than cut it,
+  and is dropped by attention or a card coming up first;
+  nothing plays while listening or under reduced motion.
+  Behind cards (`MachineInputs.hidden`,
+  from `HomeGm.tsx`'s cards-up reading) idle fidgets wait,
+  and the next one counts 9-16 s from when the cards leave,
+  so an unseen idle fidget never takes the place of this one.
   The phone does the same (`docs/ios.md`, beside `PhoneCharacter`).
-- The stage clock (`src/renderer/src/character/stageClock.ts`) is the one time source for the home character and its studio: both animation loops call `stageClock.advance(frameTime)` and paint from the stage time it returns, and anything the stage will animate is stamped with `stageNow()` - never `performance.now()` or the raw frame time, or it would run ahead of a slowed stage.
+- The stage clock (`src/renderer/src/character/stageClock.ts`) is the one time source for the home character and its studio:
+  both animation loops call `stageClock.advance(frameTime)` and paint from the stage time it returns,
+  and anything the stage will animate is stamped with `stageNow()` - never `performance.now()` or the raw frame time,
+  or it would run ahead of a slowed stage.
   `StudioStage.tsx` is the one writer of `stageClock.target` (1, a tenth near a helper, 0 on a helper; `docs/studio-stage.md` "Slowing near the pointer and the helper summary").
   Theme re-reads stay on real time on purpose.
   At rate 1 stage time equals the frame time bit for bit, so a stage nobody has slowed paints exactly as before.
   Same picture, 4-13x cheaper, plus a dpr fix - Canvas2D measures `shadowBlur` in device pixels and ignores the CTM, so glow width must carry an explicit `* dpr`.
   Do not "re-port the mock verbatim" over it.
-  Derivation and fidelity measurements: `gm/data/fm3000-neon-halo-proto-s1/report.md`.
+  Derivation and fidelity measurements: `gm/data/neon-halo-proto-s1/report.md`.
   The pipeline's first two executions cost 5-10x a warm run (offscreen allocation + Skia blur warmup), so `drawFrame` warms it once on the character's first idle frame (`warmNeonHalo`, erased by the same frame's clear) instead of paying that mid-morph on the first idle->working transition; `glow.test.ts` pins that every warmup stage runs for real.
 
 ### Stage entrances
@@ -272,7 +300,8 @@ The selected card is ready when its current document drew at its width (`FrameCo
 Its document is the one its body frame draws: a settle card's body less the host's fact strip, which draws in a frame of its own above the buttons (`drawnBody`, `stage/entryView.ts`).
 The host rewrites that strip as its facts come in, such as the lines a change adds and the checks' ages, so a new fact leaves the drawn body current and never holds the card's seen report (`useSeenReport`) waiting for a drawing that does not come.
 A height a frame's page reads before the frame's width reaches it, at width 0, is not taken (`FrameController`): a page in a process of its own can lay out there first, every word on a line of its own, as a card's fact strip does on Linux.
-Taking that height would grow the strip to thousands of pixels and flash a scrollbar that narrows the card under every frame's drawing, so the strip's drawing would wait for its page to follow the card's width there and back.
+Taking that height would grow the strip to thousands of pixels and flash a scrollbar that narrows the card under every frame's drawing,
+so the strip's drawing would wait for its page to follow the card's width there and back.
 A drawing reported while the frame is briefly at another width, as when a scrollbar comes and goes on Linux, waits and counts once the frame is back at that width; a newer report or a new document replaces it (`cards/drawnAtWidth.ts`).
 A wait that never becomes ready ends after the frame watchdog's budget, counted from the selection, and the entry appears as it is, never counted as ready: a paging or replacement hold, and a successor whose departed drawing has already dropped away.
 The stylesheet narrows a lone card at once when a panel docks or the window shrinks (`STAGE_CEILING`), before the stage's own layout catches up, so a body can draw at its new width under a key that still names the old one.
@@ -286,7 +315,11 @@ Chromium gives that frame no drawing frames until it is scrolled into view, beyo
 A record whose frame never reports, and is not out of sight, appears as it is when the hold ends.
 A prepared page with a script that drew held is ready only once the card is shown, its scripts ran and it reported its drawing again.
 Readiness and the shell's natural height read laid-out sizes, so a card still scaling into place (the arrival, a card coming forward) counts at its own width and height.
-While the shell holds a body that scrolls, its natural height starts from the shown entry's scroll height where that is taller than the shell: a maximized card's floor holds its surface taller than the shell, and a shell measured from its own height would stay short, so the stage would centre it and push the surface past the window's foot.
+While the shell holds a body that scrolls,
+its natural height starts from the shown entry's scroll height where that is taller than the shell:
+a maximized card's floor holds its surface taller than the shell,
+and a shell measured from its own height would stay short,
+so the stage would centre it and push the surface past the window's foot.
 A ready entry appears by one move, and the next successor is prepared once the leaving drawing has retired and the incoming reveal and the height easing have both finished.
 The stage lends the ready entry's id to card window commands at incoming completion, including the CSS entrance on an empty stage or fade of an unprepared replacement.
 The selection alone never authorizes a card command, and a cancelled move cannot make a later selection ready.
@@ -309,13 +342,22 @@ A live control keeps focus, including the read-only reply field through a lone-c
 Settings and the first-launch gate do not recover to an absent or disabled prompt; returning home or enabling the prompt makes the fallback available again.
 
 `useCardPresentation` owns the shell height.
-It measures again when one of the shown entry's own inputs changes size: a card's chrome and body contents, its thread's messages and reply, and any surface the held shell does not stretch, such as a task's Helper tab, whose streamed words grow it with no element added.
+It measures again when one of the shown entry's own inputs changes size:
+a card's chrome and body contents,
+its thread's messages and reply,
+and any surface the held shell does not stretch,
+such as a task's Helper tab,
+whose streamed words grow it with no element added.
 So the shell follows the tab as it grows, and the tab never reaches past its place under the stack's pager (`tests/browser/helper-tab-clear-of-pager.test.tsx`).
 Initial thread history resolves before a body is born, so a card/pair is not born at a provisional width.
 Stage widths and folded rails resolve without easing; widths never tween.
 The shell stays at the previous height, bounded by current chrome and the stage envelope, until the shown entry is ready, then eases height only over the shared 360ms with the glide (`--ease-out`) and a fixed centre.
 An entry revealed by expiry follows the held shell again while its body is pending, rather than keeping its unseen natural layout, so later body growth cannot move a control during a pointer press.
-The easing ends when its animation finishes, even before the deadline the shell read from the page's clock: the animation's clock can start a frame earlier, and the shown card settles then, so the next successor is prepared.
+The easing ends when its animation finishes,
+even before the deadline the shell read from the page's clock:
+the animation's clock can start a frame earlier,
+and the shown card settles then,
+so the next successor is prepared.
 A press on the card holds it still until the release, so the control under the pointer stays under it, then settles at once.
 The hold starts in the window's capture phase, before any document listener: a document listener's state change can make React commit the card's pending growth, and the shell's watchers move it in a microtask before the next listener runs.
 That holds while the height eases and when it would jump with no easing, as a task record's does when its live facts change after it appears.
@@ -401,18 +443,66 @@ The Linux restart card (`docs/secrets.md`, "From a window on another computer") 
 Hide or Esc puts it away in just that window for this start; a repeat reading updates the same card in place without changing the shown entry or reopening a hidden card.
 The password field belongs to the window, not a card document, and sends only through Unlock.
 
-Past cards are the same kind of shell-held entry: `records` also holds `{ pastCardId }`, one per saved card, projected into `visibleStack` (`past:<id>`) beside task records and closed by the same Hide/Esc (`closeRecord`, `closePastCard`).
+Past cards are the same kind of shell-held entry:
+`records` also holds `{ pastCardId }`,
+one per saved card,
+projected into `visibleStack` (`past:<id>`) beside task records and closed by the same Hide/Esc (`closeRecord`,
+`closePastCard`).
 `openPastCard` is the one opener.
-The shared show-card door reaches it: `gm:cards:show` (catalog action `show-card`) returns an open card to the stack, or for a closed card broadcasts `past_card_shown` (`window.heygm.cards.showPast`, `gm:cards:show-past`, takes the closed-card half alone), and `applyEvent` calls `openPastCard`, so the GM and the shell's own gestures (the record's Cards row, `RecordCard`'s `open-card` frame action, takes the same door; the filter's caller arrives with a later piece) open the same entry and live-card focus is untouched.
-`PastCard.tsx` reads the closed card once (`gm:cards:past`, a pure read of `CardStore.past`: the version the stage last showed, how it ended, the submitted answers, the thread, and its task's key for the PAST strip) and draws it through `HtmlCardBody` with `declaredActionIds` empty and the form `readOnly`, so the frame fills the saved answers and disables every control, present and added later, except a demo's Play button, which only opens the viewer, a draft starter (`data-gm-draft`), whose press `EntrySurface` puts at the head of the main message box as a live card's does (#482), and a marked block's Copy (`data-gm-copy`), which copies as on a live card; a disabled body button dims as the footer's do (the frame stylesheet's `button:disabled`); the footer shows the offered actions disabled with the chosen one marked and, under them, what the card's field sent with the choice (its words, each note drawn as a sent reply draws it, and the pictures and text files as `SentRows` draws them, from `PastCard.carried`; pictures by name when it kept no link to them), and the thread column has no reply row.
+The shared show-card door reaches it:
+`gm:cards:show` (catalog action `show-card`) returns an open card to the stack,
+or for a closed card broadcasts `past_card_shown` (`window.heygm.cards.showPast`,
+`gm:cards:show-past`,
+takes the closed-card half alone),
+and `applyEvent` calls `openPastCard`,
+so the GM and the shell's own gestures (the record's Cards row,
+`RecordCard`'s `open-card` frame action,
+takes the same door;
+the filter's caller arrives with a later piece) open the same entry and live-card focus is untouched.
+`PastCard.tsx` reads the closed card once (`gm:cards:past`,
+a pure read of `CardStore.past`:
+the version the stage last showed,
+how it ended,
+the submitted answers,
+the thread,
+and its task's key for the PAST strip) and draws it through `HtmlCardBody` with `declaredActionIds` empty and the form `readOnly`,
+so the frame fills the saved answers and disables every control,
+present and added later,
+except a demo's Play button,
+which only opens the viewer,
+a draft starter (`data-gm-draft`),
+whose press `EntrySurface` puts at the head of the main message box as a live card's does (#482),
+and a marked block's Copy (`data-gm-copy`),
+which copies as on a live card;
+a disabled body button dims as the footer's do (the frame stylesheet's `button:disabled`);
+the footer shows the offered actions disabled with the chosen one marked and,
+under them,
+what the card's field sent with the choice (its words,
+each note drawn as a sent reply draws it,
+and the pictures and text files as `SentRows` draws them,
+from `PastCard.carried`;
+pictures by name when it kept no link to them),
+and the thread column has no reply row.
 Only the shown entry supplies the turn hint, as `pastCardId`; the core adds one `about` line saying the card is history.
 The key rides the card so a window joined to another computer reads nothing else to draw it: a task's whole detail runs to megabytes, and the connection answers in order, so the card's pictures would wait behind it.
 Each verified picture in a past card's body declares the size the host read from its file (`withPictureSizes`), so its box stands from the first drawing and the body does not grow when its bytes arrive.
 Nothing is stored, no effect is reachable, and a past card never becomes a card.
 
-The conversation (`docs/composer.md` "The conversation") is the center's third view ("The center views"), never an entry of the stack: the store's `conversation` holds it in window memory only, the round it opens at, the view it shows, the card a tile opened (`opened`) and the list as it stood then (`listOpen`), and `shownEntry` puts it on the stage while it is shown (`conversationShown`).
+The conversation (`docs/composer.md` "The conversation") is the center's third view ("The center views"),
+never an entry of the stack:
+the store's `conversation` holds it in window memory only,
+the round it opens at,
+the view it shows,
+the card a tile opened (`opened`) and the list as it stood then (`listOpen`),
+and `shownEntry` puts it on the stage while it is shown (`conversationShown`).
 `ConversationCard.tsx` draws it through `ResponseCard` with no kind chip, actions or reply row, 720 px wide until dragged (`CONVERSATION_WIDTH`).
-`openConversation` is its one opener, from a press on a round above the message box, its segment of the switch and the `gm.reply` command; Hide or Esc closes it through `closeConversation`, and showing the list or another card leaves it; it supplies no turn hint, and nothing about it is stored or sent.
+`openConversation` is its one opener,
+from a press on a round above the message box,
+its segment of the switch and the `gm.reply` command;
+Hide or Esc closes it through `closeConversation`,
+and showing the list or another card leaves it;
+it supplies no turn hint,
+and nothing about it is stored or sent.
 `opened` names the entry covering the conversation: a card opened from a tile, or a shell-held view brought to the front.
 Esc or Hide (`returnToConversation`, `closeHeld`), or a live card leaving the stage by an answer (`reconcileStack`), brings the conversation back at the view it kept, over the list as it stood.
 Coming back, it shows the rounds read and the reading place of its visit (`conversationVisit.ts`), until it closes or opens afresh.
@@ -427,7 +517,9 @@ After the fade the figures' animation loops stop until the character is shown ag
 
 ## When the figures can be seen
 
-The GM and the studio draw 60 frames a second while they can be seen, and run no frames while they cannot (the person's answer on a plan: "keep 60fps but when window is not visible then we should pause the work").
+The GM and the studio draw 60 frames a second while they can be seen,
+and run no frames while they cannot (the person's answer on a plan:
+"keep 60fps but when window is not visible then we should pause the work").
 Both loops run through `useAnimationLoop` (`character/motion.ts`), which stops a loop while any of three facts holds:
 
 - **The page is hidden.**
@@ -438,21 +530,53 @@ Both loops run through `useAnimationLoop` (`character/motion.ts`), which stops a
 - **The character is behind the card stack.**
   `HomeGm` sets it once the fade over `--dur-slow` has ended (`character/behindCards.ts`); only the home character's loops follow it.
 
-A stopped loop draws nothing; while the page is hidden or the figures are behind the stack, each figure also gives back its canvas's pixels (`figuresGiveBack` and `releaseCanvas`, `character/motion.ts`): the studio's near and far layers and the GM's canvas keep their CSS size but hold a 0 x 0 backing, since the studio's two layers are each about the size of the window and the GM's is 300 x 300, with four times as many pixels on a Retina screen, all held in the page and the GPU process while nobody sees them.
-The first frame seen sizes each canvas again and draws it whole; it is an animation frame, which runs before the page paints, and `HomeGm` clears the behind-the-stack fact in a layout effect, before the frame the fade back in starts on, so a figure is never blank when shown.
+A stopped loop draws nothing;
+while the page is hidden or the figures are behind the stack,
+each figure also gives back its canvas's pixels (`figuresGiveBack` and `releaseCanvas`,
+`character/motion.ts`):
+the studio's near and far layers and the GM's canvas keep their CSS size but hold a 0 x 0 backing,
+since the studio's two layers are each about the size of the window and the GM's is 300 x 300,
+with four times as many pixels on a Retina screen,
+all held in the page and the GPU process while nobody sees them.
+The first frame seen sizes each canvas again and draws it whole;
+it is an animation frame,
+which runs before the page paints,
+and `HomeGm` clears the behind-the-stack fact in a layout effect,
+before the frame the fade back in starts on,
+so a figure is never blank when shown.
 While nobody is present alone the page is still drawn on screen, and the presence reading can reach it up to 2 s after someone is back (`src/main/presenceWatch.ts`), so the pictures stay; a canvas that holds none then, one that mounted, was resized or was given back meanwhile, draws once, so it is never blank when shown.
 A journey's GM idle wait (`waitForGmIdle`, `tests/e2e/studio.ts`) reads a 0-wide canvas as one that has stepped, so it still reads the label behind a card.
 The state name on the GM's canvas and the studio's working and idle count stay current, because they are the signal, not the paint.
-Each changes only on an event, so the loop's `step` runs one frame that draws nothing when one comes: a prop of the GM, a request on its channel (`character/emoteSignal.ts`, `character/flicker.ts`), or a change to the studio model.
+Each changes only on an event,
+so the loop's `step` runs one frame that draws nothing when one comes:
+a prop of the GM,
+a request on its channel (`character/emoteSignal.ts`,
+`character/flicker.ts`),
+or a change to the studio model.
 A state that ends on its own time, an emote or a submit's grace, steps again when it ends (`GmMachine.nextChangeAt`).
-Shown again, a loop draws at once; the stage clock has run on meanwhile, and on that first frame the studio model first runs the last 2.5 s it missed in 50 ms steps (`studio/catchUp.ts`), so its springs stand where a loop that never stopped would have them and the first frame shown does not jump.
+Shown again,
+a loop draws at once;
+the stage clock has run on meanwhile,
+and on that first frame the studio model first runs the last 2.5 s it missed in 50 ms steps (`studio/catchUp.ts`),
+so its springs stand where a loop that never stopped would have them and the first frame shown does not jump.
 A reduced-motion still draws once more when shown, so it shows the state reached meanwhile.
-`figuresSeen` and `onFiguresSeenChange` read and follow the same three facts for anything else that runs only while the studio can be seen: the studio's state-word clock (`docs/first-launch.md`, "The helper's state words") stops with the loop, after one read that cuts a word being shown.
-`tests/browser/figures-pause.test.tsx` holds the three facts, the label behind the stack and the given-back pixels drawn again in the first frame seen, and `tests/browser/studio-state-word-unseen.test.ts` the state-word clock.
+`figuresSeen` and `onFiguresSeenChange` read and follow the same three facts for anything else that runs only while the studio can be seen:
+the studio's state-word clock (`docs/first-launch.md`,
+"The helper's state words") stops with the loop,
+after one read that cuts a word being shown.
+`tests/browser/figures-pause.test.tsx` holds the three facts,
+the label behind the stack and the given-back pixels drawn again in the first frame seen,
+and `tests/browser/studio-state-word-unseen.test.ts` the state-word clock.
 
 ## The text cursor
 
-A text cursor blinks for 10 s after the last key, press, typed or dictated word, or move of focus on its page, then holds steady until the next one (the person's pick on an earlier task: "Blink for 10 seconds after typing or a click, then hold steady").
+A text cursor blinks for 10 s after the last key,
+press,
+typed or dictated word,
+or move of focus on its page,
+then holds steady until the next one (the person's pick on an earlier task:
+"Blink for 10 seconds after typing or a click,
+then hold steady").
 Each blink repaints the window, and Chromium's graphics process keeps drawing at the display's rate for half a second after each repaint, so a cursor left blinking in a window nobody types in, behind a card or on a sleeping display, costs about as much as a running figure.
 `app/caretBlink.ts` marks the page with `data-caret-steady` once the stretch ends, and `design/styles.css` sets `caret-animation: manual` there, which every field inherits; it runs on the window's page and the card overlay's page alike.
 Focus coming back to the window counts as a move of focus, so switching back to the app blinks again.
@@ -461,11 +585,21 @@ A field inside a card's or a panel's frame keeps Chromium's own blink.
 
 ## The center views
 
-The stage has three views in one row, list, stack and conversation (`CENTER_VIEWS`, an approved plan): the list and the stack show the waiting cards, and the conversation ([`docs/composer.md`](composer.md), "The conversation") is a view of its own, never an entry of the stack.
+The stage has three views in one row,
+list,
+stack and conversation (`CENTER_VIEWS`,
+an approved plan):
+the list and the stack show the waiting cards,
+and the conversation ([`docs/composer.md`](composer.md),
+"The conversation") is a view of its own,
+never an entry of the stack.
 `centerView` names the one on the stage: the conversation while it is open with nothing a tile opened in front of it (`conversationShown`), else the list while it rests, else the stack, which an entry open in front of the list is too.
 The switch hung left of the pager (design skill `CardStack.prompt.md`, "The view switch") is a segment per view `offeredViews` gives, the one on the stage lit, and shows whenever the stage is up in the window, never in the card overlay, which always shows the stack (`docs/card-overlay.md`); the list's segment leaves with fewer than `LIST_LEAST` entries.
 A segment runs `showView`: List shows the resting list (`showList` while the saved look is the list, from the conversation too, else `setCardView`), and either way leaves the conversation and forgets the card a tile opened; Stack shows the stack (`setCardView`, or closing the conversation over it), and Conversation opens it, or brings it back over the card a tile opened (`returnToConversation`).
-`views.left` and `views.right` show the view beside the lit one in the row, and stop at either end; ⇧⌘U (`cards.view`) still switches the saved look between list and stack, and `gm.reply` shows the conversation.
+`views.left` and `views.right` show the view beside the lit one in the row,
+and stop at either end;
+⇧⌘U (`cards.view`) still switches the saved look between list and stack,
+and `gm.reply` shows the conversation.
 While the conversation is shown, `CardLayer` draws it as an entry of the stage (`conversationStageEntry`), so Find, the window's parts, maximize and the reading place work as on a card; the pager shows the count of cards in place of its arrows, the stage prepares no successor and draws no peeks, an arrow steps to the stack at the entry it held, and the stack's shown entry stays new.
 The New badge and its command use the stack's unread order but exclude no card as already shown, since the conversation covers them all.
 Each change of view is stamped by the action that made it (`ViewMove`, `stackActions.ts`), and `useViewTurn` (`stage/viewTurn.ts`) plays only the change its own action made: the switch, its keys, the strip, an arrow and Esc out of the conversation slide by the row's order, `--move-page` over `--dur-page`, the way paging does; an entry a conversation tile opened and its return move by Depth (`viewStageMove`, `stageMoves.ts`); a change no action stamped, such as a card leaving, keeps the stack's own move.
@@ -474,7 +608,13 @@ Reduced motion makes every move a cut.
 
 ## Side-by-side views
 
-A wide window shows the stage's views as columns, in the row's order, list, card and conversation (an approved plan, part 3), wherever the stage would otherwise sit empty beside a card; the app adds no scale of its own.
+A wide window shows the stage's views as columns,
+in the row's order,
+list,
+card and conversation (an approved plan,
+part 3),
+wherever the stage would otherwise sit empty beside a card;
+the app adds no scale of its own.
 The stage is the window less the docked side panels' symmetric room (`ShellLayout.railsWidth`), and `columnBand` (`stage/viewColumns.ts`) counts from a full-size card and its margin, never the shown card, so paging between widths never changes the columns: one view while the room beside them is under 576 px, the card and one neighbour from 576, and all three from 1,032.
 In two columns the list rests beside the card, and opening the conversation swaps it in for the list; in three the conversation always stands, its latest rounds while none is open.
 The list's column is 440 px, the conversation's 560 and the card's its own width up to 1,040, 16 px apart; `columnPlaces` centres the group and the room left over stays as even margins.
@@ -502,8 +642,17 @@ The list (`stage/CardList.tsx`) draws a fixed 48 px head ("Open cards" and a top
 then `listLines`: the entries `stackOf` returns, in its order (scrolling under the head), then the cards put aside (`cardsPutAside`) folded at its foot, newest first,
 scrolling past four rows when open.
 The whole surface keeps within `min(60vh, 528px)` and the stage's card cap (`CARD_MAX_HEIGHT`), so on a short window it never reaches the pager under it.
-Every row takes the surface's columns as a subgrid, so the key column is as wide as the widest key drawn, at least 72 px: a GM row's projects stay whole, every title starts in line, and a card put aside widens nothing while its fold is closed.
-Each row's left 6 px cell shows an orange working dot (`StatusDot` tone `busy`, labelled "Helper working" on rest and in the row's description) while `entryHelperWorking` (`stage/entryWorking.ts`) holds for that entry (a helper-answered card or a task's held view whose helper activity is starting or running, put-aside rows included), taking precedence over the blue unread dot while keeping an unread title bright and bold; `CardLayer` passes `workingIds` beside `unreadIds`.
+Every row takes the surface's columns as a subgrid,
+so the key column is as wide as the widest key drawn,
+at least 72 px:
+a GM row's projects stay whole,
+every title starts in line,
+and a card put aside widens nothing while its fold is closed.
+Each row's left 6 px cell shows an orange working dot (`StatusDot` tone `busy`,
+labelled "Helper working" on rest and in the row's description) while `entryHelperWorking` (`stage/entryWorking.ts`) holds for that entry (a helper-answered card or a task's held view whose helper activity is starting or running,
+put-aside rows included),
+taking precedence over the blue unread dot while keeping an unread title bright and bold;
+`CardLayer` passes `workingIds` beside `unreadIds`.
 Its lit row is the stack's shown entry (`cardIndex`), so the window's card commands act on it: `cards.minimize` puts it aside, `cards.done` presses its note's check, and the pager's commands light the next or previous row; they and the list's own ↓ and ↑ go round past either end (`pagedIndex`).
 `listOpen` (window memory in the stack slice) says whether an entry is open in front of the list; the list rests on the stage while `listRests` holds, that is in the list view with nothing open.
 A row's press, Enter or Space opens it (`openListRow`); Esc, the switch's List segment or `showList` shows the list again with that row lit.
@@ -529,11 +678,22 @@ The conversation keeps its heights with its visit (`conversationVisit.ts`), so c
 While Find in this card is open, both lists draw every row they hold (`all`), so it finds in all of them; opening it finds a frame later, once they have drawn every row, and closing it reads the scroller before the next paint, so the rows drawn are the ones around the match it brought into sight.
 A list that opens at its end, as both do, reads its box as the list's end while the reader stands there (`follow`), so its first draw lays out only the newest screenful, and stays at the end as rows are measured and arrive, unless the scroller moved up since it was last read, whose scroll event comes a frame later; a list with no rows, such as the conversation's Cards view, follows nothing.
 Each scroll event it reads tells its owner (`onScroll`) whether the scroller moved up from where the list last read or moved it and stands short of its end, so an owner that reads its end with some slack still lets the reader's own move up, however short, leave it.
-The conversation and the Helper tab read their end that way, through one rule (`standsAtEnd`): a move up leaves the end, only standing at the end again rejoins it, and a scroll that did not move up keeps a reader who stood at the end there within the owner's slack, since the list can grow between the follow's scroll and its scroll event: 80 px for the conversation's foot, 24 px for the Helper tab's end.
+The conversation and the Helper tab read their end that way,
+through one rule (`standsAtEnd`):
+a move up leaves the end,
+only standing at the end again rejoins it,
+and a scroll that did not move up keeps a reader who stood at the end there within the owner's slack,
+since the list can grow between the follow's scroll and its scroll event:
+80 px for the conversation's foot,
+24 px for the Helper tab's end.
 A row taken from the list's place (the conversation's pressed round) is brought into the drawn rows by `reveal`, then centred once it draws; code that moves the scroller calls `sync` so the drawn rows follow before the frame paints.
 Chromium's scroll anchoring keeps a reader's place when rows above them are measured taller or shorter than their estimate.
 
-A list's message box is drawn apart from what streams into the list: the Helper tab's `Composer` is a memoized component that reads its draft and its waiting pictures and files from the shell store, so a streamed word redraws the transcript's lines and never the box, as the main message box is kept from the stage (above, "Notes").
+A list's message box is drawn apart from what streams into the list:
+the Helper tab's `Composer` is a memoized component that reads its draft and its waiting pictures and files from the shell store,
+so a streamed word redraws the transcript's lines and never the box,
+as the main message box is kept from the stage (above,
+"Notes").
 What a closed tab read for its folds and pictures is let go with it (`forgetStudioReads`), so an idle task holds none of its transcript in the window.
 
 ## Maximized cards
@@ -575,7 +735,10 @@ The entry, its frame, its answers and its reply stay mounted: only the layer's s
 
 A maximized card uses a wide window without scaling anything (an approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
-`entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-gm-maximized` while its card is maximized and never otherwise.
+`entryView` marks a maximized entry's view `maximized`,
+the stage passes it to the card's body,
+and the frame bridge's `width` message carries it,
+so the body's document carries `data-gm-maximized` while its card is maximized and never otherwise.
 The host sets the mark's value from the body as written: `preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet, or a canvas or a script outside every figure), otherwise `reading`; the change bars' own style block never makes a body a preview.
 Under that mark `CARD_MAXIMIZED_STYLE` (`src/renderer/src/cards/prototypeSrcdoc.ts`) centers a reading body as a column of the 66-character measure.
 A table, code, a picture group, a lone picture or a drawing whose parent is the body, or a section or article directly in the body with no class or style of its own, breaks out of the column, centered: tables, code and pictures to their own width up to 2,400px, a table never narrower than a Full card, and a drawing at the width `capFigures` gives it (its viewBox width).
@@ -594,8 +757,22 @@ Settings → Appearance offers Size at 80, 90, 100, 110, 125 and 150%.
 It zooms the whole window, including frames, drawings and spacing, rather than multiplying type tokens.
 The core's appearance row owns it, and a size below 100% lives in a row of its own while that row keeps 100% (`docs/saved-data-compatibility.md`, "Sizes below 100%"); missing on older records means 100%.
 Cmd+/Cmd− (Ctrl on other platforms) and the View menu move through the same choices, bounded at either end; Cmd0 / Actual Size returns to 100%.
-Every way of choosing it - the picker, those keys, the View menu, command search and the GM - is the `window-size` catalog action (`src/shared/actions.ts`) on `gm:settings:appearance:set`, so it leaves an operation and a feed line naming who made it: one for each change the GM makes, and one for a run of the person's steps, from the size it started at to the size it settled at (`docs/orchestrator-contract.md`, "Settled runs").
-The keys, the menu and command search share one queue of steps (`Shell.size`, `sizeCommands` in `main/windowSize.ts`) and send each through the window's one door, `Shell.dispatch`, as the picker's choice goes: this Mac's core as the person, or this Mac's own look while it controls another (`docs/view.md`).
+Every way of choosing it - the picker,
+those keys,
+the View menu,
+command search and the GM - is the `window-size` catalog action (`src/shared/actions.ts`) on `gm:settings:appearance:set`,
+so it leaves an operation and a feed line naming who made it:
+one for each change the GM makes,
+and one for a run of the person's steps,
+from the size it started at to the size it settled at (`docs/orchestrator-contract.md`,
+"Settled runs").
+The keys,
+the menu and command search share one queue of steps (`Shell.size`,
+`sizeCommands` in `main/windowSize.ts`) and send each through the window's one door,
+`Shell.dispatch`,
+as the picker's choice goes:
+this Mac's core as the person,
+or this Mac's own look while it controls another (`docs/view.md`).
 Each step starts from the size the one before it saved, so a held key still climbs.
 `main/windowSize.ts` applies the saved choice before paint and after navigation.
 The picker shows a choice at once, as every appearance control does, and the window zooms once the core has saved it; a refused choice shows the saved size again, with the reason beside Size (`src/renderer/src/app/appearance.ts`).
@@ -605,7 +782,17 @@ The main message folds them the same way, with no card up too, where they would 
 The header of a panel the person collapsed, or of one too tall to be drawn even down to the window's bottom, takes no card room, so it never causes a fold; a held panel still does ("Docked rails and the input's room", "The header-only fallback").
 Window minimums and the thread's separate placement ladder are unchanged.
 
-`window-size.spec.ts` exercises all six choices, regular-card room at the normal and minimum window, the collapsed panel headers kept clear of the main message, the main message usable between two expanded panels, a lone expanded panel kept clear of it, live canvas backing, other appearance writes, menu and shortcut synchronization, each change's feed line, the GM's change when asked, and restart persistence using throwaway data.
+`window-size.spec.ts` exercises all six choices,
+regular-card room at the normal and minimum window,
+the collapsed panel headers kept clear of the main message,
+the main message usable between two expanded panels,
+a lone expanded panel kept clear of it,
+live canvas backing,
+other appearance writes,
+menu and shortcut synchronization,
+each change's feed line,
+the GM's change when asked,
+and restart persistence using throwaway data.
 
 ### Short windows
 
@@ -646,7 +833,9 @@ With no card up, `--prompt-floor` is the larger of that and `--prompt-floor-base
 While a card is up (`data-card-stack-open`) the floor stays at `--prompt-floor-base`, so the card keeps the room the short-window rule gives it.
 The headers the input would stand on then step aside: while `--prompt-panels` is above that base the hook marks the document (`data-prompt-on-panels`), and the collapsed panels at the rails' feet are hidden in place, keeping their boxes and running pages, skipped by F6, and back when the last card goes.
 The mark reads only the headers' boxes and the base, never the floor it decided, so a header stepping aside cannot undo it.
-A foot the headers lift takes the composer's growth down with it (`promptShellMax` less the lift), so the input's top still stops at the GM's frame; the two floors are registered lengths (`@property`) so the hook reads them back in px.
+A foot the headers lift takes the composer's growth down with it (`promptShellMax` less the lift),
+so the input's top still stops at the GM's frame;
+the two floors are registered lengths (`@property`) so the hook reads them back in px.
 `window-size.spec.ts` ("keeps the collapsed panel headers clear of the main message") checks at every Size from 100% up (a smaller Size only gives the page more room), in a 1200 × 800 and the smallest window, that each drawn collapsed header shares no area with the input's box, with no card up and with a regular card up, and that the card stays clear of the input.
 
 ### Docked rails and the input's room

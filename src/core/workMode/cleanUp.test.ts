@@ -153,10 +153,10 @@ async function computer() {
       return { ok: true, output: "" };
     },
   };
-  const app = join(dataDir, "app", "GM 3000.app");
+  const app = join(dataDir, "app", "HeyGM.app");
   mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
   await startInBackground(background, {
-    launcher: { executable: join(app, "Contents", "MacOS", "GM 3000"), args: [] },
+    launcher: { executable: join(app, "Contents", "MacOS", "HeyGM"), args: [] },
     env: {},
     app,
   });

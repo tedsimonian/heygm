@@ -9,7 +9,6 @@ import type { CopyOrderChannel } from "@shared/standbyPeers";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import type { WebSocket } from "ws";
 import type { HomeLinkOptions, HomeLinkState } from "../devices/homeLink";
-import type { MoveDeps } from "../folderMove/move";
 import type { HomeAtLogin } from "../homeMove/arriving";
 import type { ReachDial } from "../homeMove/reach";
 import type { FreeBytes } from "../homeMove/space";
@@ -314,12 +313,6 @@ export type StartWorkModeOptions = {
    * unless a test says.
    */
   packageProgram?: string;
-  /**
-   * How the one-time move runs here when the home sends an app that keeps
-   * its work in another folder (`updateHere`); this computer's own unless a
-   * test stands in its own.
-   */
-  moveDeps?: MoveDeps;
   /**
    * This user's background, which the update moves to another spelling's
    * app the home sends, and whose agent left beside it by a move that

@@ -59,7 +59,7 @@ export const SETTLE_FACTS_OPEN = '<div class="gm-facts" data-facts>';
 export function splitSettleFacts(
   body: string,
 ): { body: string; facts: string; at: number } | undefined {
-  // A home on the other side of the HeyGM rename writes its own spelling.
+  // A home in the other spelling writes its own.
   const at = Math.max(
     ...SPELLINGS.map((spelling) => body.lastIndexOf(`<div class="${spelling}-facts" data-facts>`)),
   );

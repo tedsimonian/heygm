@@ -744,8 +744,8 @@ describe("the task graph (task-system P2)", () => {
       expect(work("next").key).toBe("SCR-3");
     });
 
-    // An earlier task moved from gm-3000's project into HeyGM's
-    // kept gm-3000, so its pull request would have opened there. A
+    // An earlier task moved from heygm's project into HeyGM's
+    // kept heygm, so its pull request would have opened there. A
     // part bound to a repository of its own keeps it (the person's answer
     // to an earlier task's F1).
     it("a moved task and the parts that followed its project take the new repository; a part bound to its own keeps it", () => {

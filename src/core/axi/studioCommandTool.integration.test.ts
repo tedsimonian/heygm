@@ -96,7 +96,7 @@ describe("a Claude helper's command tool under a sandbox policy", () => {
       "heygm-task-axi report --text 'All done' --summary Shipped",
       "heygm-task-axi progress --text 'Step one'",
       "heygm-browser-axi open http://127.0.0.1:5555/",
-      "gm-browser-axi fill @g1:e1 'Sam Lee'",
+      "heygm-browser-axi fill @g1:e1 'Sam Lee'",
       "heygm-task-axi --help",
       "heygm-card-axi emit --title Hi --nope x",
     ];
@@ -222,21 +222,21 @@ describe("a Claude helper's command tool under a sandbox policy", () => {
         exit: 0,
       },
       {
-        line: "gm-card-axi reply --text fails",
-        words: ["gm-card-axi", "reply", "--text", "fails"],
+        line: "heygm-card-axi reply --text fails",
+        words: ["heygm-card-axi", "reply", "--text", "fails"],
         exit: 1,
       },
       { line: "heygm-stops-axi add --label 'Dev server' 'pkill -f vite'" },
-      { line: "gm-stops-axi drop 1" },
+      { line: "heygm-stops-axi drop 1" },
       { line: "heygm-load-axi run --processors 1 --memory-mib 64 -- make" },
-      { line: "gm-load-axi run -- make" },
+      { line: "heygm-load-axi run -- make" },
       { line: "heygm-load-axi claim --pid 4242 --processors 1 --memory-mib 64" },
       { line: "heygm-secrets-axi inject --secret API_KEY -- ./deploy.sh" },
       {
         line: `heygm-secrets-axi bring --from '{"tool":"vault","source":{"run":["vault","kv","get","app"],"folder":"/work"},"reads":"json","secrets":[{"name":"token","as":"APP_TOKEN"}]}' --reason 'Deploy key' --id b1`,
       },
       {
-        line: `gm-secrets-axi bring --from='{"source":{"run":["op","read","op://dev/app"]}}' --id b2`,
+        line: `heygm-secrets-axi bring --from='{"source":{"run":["op","read","op://dev/app"]}}' --id b2`,
       },
       {
         line: `heygm-secrets-axi bring --from '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}' --reason 'Local keys' --id b3`,
@@ -279,7 +279,7 @@ describe("a Claude helper's command tool under a sandbox policy", () => {
       {
         line: `heygm-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`,
       },
-      { line: "gm-task-axi program --program HGM-7 --stop true" },
+      { line: "heygm-task-axi program --program HGM-7 --stop true" },
       { line: "git status" },
       { line: "heygm-task-axi tasks > tasks.txt" },
     ];
