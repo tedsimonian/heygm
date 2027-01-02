@@ -484,5 +484,9 @@ describe("GitLab pipeline evidence through helper tools and the key made there",
     ]) {
       expect(isArtifactStorage(new URL(address))).toBe(false);
     }
+    const before = performance.now();
+    const long = new URL(`https://logs.s3${"-".repeat(43)}x.example.com/x`);
+    expect(isArtifactStorage(long)).toBe(false);
+    expect(performance.now() - before).toBeLessThan(1_000);
   });
 });
