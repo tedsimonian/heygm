@@ -298,6 +298,8 @@ test("a first game goes from one box to a release, with a second round", async (
       await expect(row.locator("[data-game-play]")).toBeVisible();
       await picture(again, "18-home-go-on");
       const resume = row.getByRole("button", { name: m.gameGoNext({ step: "New Game+" }) });
+      // The pen beside the name takes nothing from what the button says.
+      await expect(resume.locator("[title]")).toHaveCount(0);
       await resume.click();
       await expect(again.locator('[data-game-ask="listen"]')).toBeVisible();
       await again.keyboard.press("Escape");
