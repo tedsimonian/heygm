@@ -106,11 +106,31 @@ $null = Wait-Window $installed
 Assert-Taskbar 'the installed program' (Save-Screen 'icons-installed')
 Stop-Program $installed
 
+# A PC where Electron already wrote its own Start menu entry for a run from source.
+$plain = Join-Path ([IO.Path]::GetTempPath()) 'heygm-plain-electron'
+New-Item -ItemType Directory -Force $plain | Out-Null
+Set-Content (Join-Path $plain 'package.json') '{ "name": "plain", "main": "main.js" }'
+Set-Content (Join-Path $plain 'main.js') @'
+const { app, Notification } = require("electron");
+app.setAppUserModelId("com.heygm.heygm.dev");
+app.whenReady().then(() => {
+  new Notification({ title: "plain", silent: true }).show();
+  setTimeout(() => app.quit(), 4000);
+});
+'@
+Start-Process $electron -ArgumentList "`"$plain`"" -Wait
+$entries = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
+if (-not (Test-Path "$entries\Electron.lnk")) { throw 'Electron wrote no Start menu entry of its own' }
+
 # A run from source: its program is Electron's, so the window carries the icon.
 $data = Join-Path ([IO.Path]::GetTempPath()) 'heygm-icon-data'
 Start-Process $electron -ArgumentList "`"$root`"", "--user-data-dir=$data" -WorkingDirectory $root
 $source = Wait-Window $electron
 Assert-Taskbar 'a run from source' (Save-Screen 'icons-from-source')
+Get-ChildItem $entries -Filter *.lnk | ForEach-Object {
+  $about = (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName)
+  '{0}: {1} {2}, icon {3}' -f $_.Name, $about.TargetPath, $about.Arguments, $about.IconLocation
+}
 foreach ($kind in 1, 0) {
   $handle = [Native]::SendMessageW($source.MainWindowHandle, 0x7F, [IntPtr]$kind, [IntPtr]::Zero)
   if ($handle -eq [IntPtr]::Zero) { $wrong += 'The window of a run from source, which has no icon'; continue }

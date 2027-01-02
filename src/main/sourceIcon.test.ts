@@ -10,14 +10,12 @@ function started(
 ) {
   const dock = { setIcon: vi.fn() };
   const window = { setIcon: vi.fn() };
-  const setName = vi.fn();
   const writeShortcut = vi.fn(() => true);
   wearOwnIcon(
     {
       isPackaged,
       getAppPath: () => resolve("."),
       getPath: () => "roaming",
-      setName,
       toastActivatorCLSID: "{clsid}",
       commandLine: { getSwitchValue: () => data } as never,
       dock: dock as never,
@@ -29,7 +27,6 @@ function started(
   return {
     dock: given(dock.setIcon),
     window: given(window.setIcon),
-    names: setName.mock.calls.flat(),
     entries: writeShortcut.mock.calls as unknown as [string, Record<string, unknown>][],
   };
 }
@@ -46,12 +43,11 @@ describe("a run from source", () => {
     expect(icons[place === "dock" ? "window" : "dock"]).toEqual([]);
   });
 
-  it("gives Windows a Start menu entry of its own, which Electron keeps", () => {
-    const { names, entries } = started("win32", { data: "C:\\my data" });
-    expect(names).toEqual(["HeyGM Dev"]);
+  it("writes the Start menu entry Electron would, with HeyGM's icon", () => {
+    const { entries } = started("win32", { data: "C:\\my data" });
     expect(entries).toHaveLength(1);
     const [path, entry] = entries[0] as [string, Record<string, unknown>];
-    expect(basename(path)).toBe("HeyGM Dev.lnk");
+    expect(basename(path)).toBe("Electron.lnk");
     // Electron writes its own over an entry where one of these four differs.
     expect(entry).toMatchObject({
       target: process.execPath,
@@ -73,7 +69,6 @@ describe("a run from source", () => {
     expect(started("win32", { isPackaged: true })).toEqual({
       dock: [],
       window: [],
-      names: [],
       entries: [],
     });
   });

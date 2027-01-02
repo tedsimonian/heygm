@@ -22,7 +22,7 @@ the logo drawn at each size (`scripts/render-app-icon.mjs`);
 electron-builder ships it unchanged,
 so the build runs no icon tool of its own.
 A run from source is Electron's own program, so it puts HeyGM's icon on each window, and on the Dock on a Mac (`src/main/sourceIcon.ts`).
-Windows draws the taskbar button from the Start menu entry with the app's identity, so on Windows it also keeps an entry of its own there, HeyGM Dev, with that icon.
+Windows draws the taskbar button from the Start menu entry with the app's identity, and Electron writes one for a run from source, named Electron; that run writes it first, with HeyGM's icon.
 The task commands (`resources/axi-bin/`) are POSIX shell scripts that talk to the app over loopback with curl,
 so they run in Git Bash unchanged;
 each studio task command also ships an identical `.cmd` launcher beside it (found by name through `PATHEXT` from PowerShell and Command Prompt) that runs the script in the app's Git Bash through `heygm-studio-shell`,
