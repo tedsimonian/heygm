@@ -71,7 +71,7 @@ export const RISK_WORDS: Readonly<
     },
   },
   sensitivity: {
-    ask: "which sensitive areas it touches",
+    ask: "which sensitive areas it touches, not what making it cost",
     label: "Sensitivity",
     levels: {
       low: "none",

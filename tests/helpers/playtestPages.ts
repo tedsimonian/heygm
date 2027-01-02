@@ -33,7 +33,12 @@ export function chromePages(chrome: string): HostPlaytestPages {
           `--user-data-dir=${profile}`,
           "about:blank",
         ],
-        { env: chromiumTempEnv(), stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] },
+        {
+          env: chromiumTempEnv(),
+          stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"],
+          // A group of its own, so that closing ends Chrome's own processes too.
+          detached: process.platform !== "win32",
+        },
       );
       const pipe = new CdpPipe(child.stdio[3] as Writable, child.stdio[4] as Readable);
       const { targetInfos } = await pipe.send<{
@@ -69,7 +74,9 @@ export function chromePages(chrome: string): HostPlaytestPages {
         onGone: (listener) => pipe.onClose(listener),
         close: async () => {
           const ended = new Promise((resolve) => child.once("exit", resolve));
-          child.kill("SIGKILL");
+          // One left running writes its profile again after the folder is removed.
+          if (process.platform === "win32" || !child.pid) child.kill("SIGKILL");
+          else process.kill(-child.pid, "SIGKILL");
           await ended;
           rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
         },

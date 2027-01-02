@@ -7,7 +7,7 @@
  * The cases drive real git.
  */
 import { execFileSync } from "node:child_process";
-import { readFileSync, rmSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
@@ -16,6 +16,7 @@ import {
   fakeHelper,
   fakeStudioTimersEachTest,
   intentOf,
+  type SetupExtras,
   setup,
   tick,
 } from "../../../tests/helpers/studioHarness";
@@ -73,6 +74,40 @@ describe("StudioSupervisor direction context", () => {
       expect(minted.split("Standing directions.")).toHaveLength(2);
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("tells a game's builder what changed last and where, and a plain project's nothing", async () => {
+    for (const game of [true, false]) {
+      const { dir } = gitRepo();
+      try {
+        writeFileSync(join(dir, "dust.js"), "function emitDust() {\n  return 1;\n}\n");
+        const git = (...args: string[]) =>
+          execFileSync("git", ["-C", dir, "-c", "user.name=T", "-c", "user.email=t@l", ...args]);
+        git("add", "-A");
+        git("commit", "-q", "-m", "Add dust behind the car");
+        const helper = fakeHelper();
+        const { supervisor, repos } = setup(helper, {
+          gameNotebook: {
+            isGame: () => game,
+            look: async () => {},
+            areas: async () => [],
+            answer: async () => "Page",
+          } as unknown as NonNullable<SetupExtras["gameNotebook"]>,
+        });
+        const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "rally" });
+        await supervisor.intake.commission({
+          title: "Thinner dust",
+          intent: intentOf("Make the dust thinner."),
+          repoId: repo.id,
+        });
+        await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+        const line = "- Add dust behind the car: dust.js";
+        if (game) expect(helper.promptCalls[0]).toContain(line);
+        else expect(helper.promptCalls[0]).not.toContain(line);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
     }
   });
 

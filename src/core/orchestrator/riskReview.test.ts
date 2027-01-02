@@ -29,6 +29,8 @@ import {
 import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { removeOnceGitEnds } from "../../../tests/helpers/trackedGit";
 import { presentationCardBody, presentationContentHash } from "../forge";
+import { firstVersionTask } from "../game/firstVersion";
+import type { SpawnIntent } from "./intentBrief";
 import type { MergeCardWalk } from "./mergeCardSteps";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -53,7 +55,12 @@ const HIGH: RiskDeclaration = {
 };
 
 /** A Default local-only task that committed its change and saved its story at `risk`. */
-async function finished(risk: RiskDeclaration, autonomy = false, filed?: Rigor) {
+async function finished(
+  risk: RiskDeclaration,
+  autonomy = false,
+  filed?: Rigor,
+  intent: SpawnIntent = intentOf("keep the meter's readings"),
+) {
   let story: ChangePresentation | undefined;
   let next: MergeCardWalk | undefined;
   const helper = fakeHelper();
@@ -80,7 +87,7 @@ async function finished(risk: RiskDeclaration, autonomy = false, filed?: Rigor) 
   h.repos.configure(repo.id, { delivery: "local-only", rigor: "standard", autonomy });
   const { taskId, started } = await h.supervisor.intake.commission({
     title: "Keep the meter's readings",
-    intent: intentOf("keep the meter's readings"),
+    intent,
     repoId: repo.id,
     ...(filed ? { shape: { rigor_ask: filed } } : {}),
   });
@@ -175,12 +182,25 @@ it("reviews a high-risk change by itself, once, before the person is asked", asy
   await at.done();
 });
 
-it("asks for live proof again once a change sent to one review is rated high", async () => {
+it("makes a high-risk change's review the only check", async () => {
   const at = await finished(HIGH);
-  at.h.tasks.delivery.recordChangeEvidence(at.taskId, { reviewOnly: true });
-  await at.show();
+  expect(await at.show()).toContain("run no live validation");
   expect(at.reviews()).toHaveLength(1);
-  expect(at.h.tasks.get(at.taskId)?.delivery?.reviewOnly).toBe(false);
+  expect(at.h.tasks.get(at.taskId)?.delivery?.reviewOnly).toBe(true);
+  await at.done();
+});
+
+it("shows a game's first version to the person with no review, however it is rated", async () => {
+  const at = await finished(
+    HIGH,
+    false,
+    undefined,
+    firstVersionTask({ name: "Meter", folder: "/games/meter" }).intent,
+  );
+  await at.show();
+  expect(at.reviews()).toHaveLength(0);
+  expect(at.card()).toBeDefined();
+  expect(at.care()).toBe("standard");
   await at.done();
 });
 

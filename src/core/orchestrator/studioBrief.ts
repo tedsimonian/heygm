@@ -22,6 +22,7 @@ import {
 } from "../axi/appToolWords";
 import { CONTRIBUTION_DELIVERY_WORDS } from "../forge";
 import { GAME_NOTEBOOK_TOOL_NAME, renderBriefGameNotebook } from "../game/gameNotebookTool";
+import { gameNeighbours, newestGameChanges, renderGameChanges } from "../game/newestChanges";
 import { renderBriefKnowledge, renderReferenceImport, savedKnowledge } from "../knowledge/context";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
 import type { MessageFile } from "../overflow";
@@ -727,7 +728,23 @@ export class StudioBrief {
     if (storyPages > 0 && holds(STORY_TOOL_NAME)) sections.push([renderBriefStory(storyPages)]);
     const areas = await this.host.gameNotebookAreas?.(taskId);
     if (areas && holds(GAME_NOTEBOOK_TOOL_NAME)) sections.push([renderBriefGameNotebook(areas)]);
+    // A plain job is told no more than the person said, and a review is handed its own difference.
+    if (areas && repoId && !plain && deliverable === "change" && record?.shape?.kind !== "review") {
+      const changes = await this.gameChanges(taskId, repoId);
+      if (changes) sections.push([changes]);
+    }
     return joinParts([[base], ...sections], "\n\n");
+  }
+
+  /** What changed in the game last and who else is at work in it; a folder git cannot read says nothing. */
+  private async gameChanges(taskId: string, repoId: string): Promise<string | undefined> {
+    const dir = this.options.repos.get(repoId)?.path;
+    if (!dir) return undefined;
+    const [changes, neighbours] = await Promise.all([
+      newestGameChanges(dir).catch(() => []),
+      gameNeighbours(dir, taskId, this.options.tasks.listActive()).catch(() => []),
+    ]);
+    return renderGameChanges(changes, neighbours);
   }
 
   /**
