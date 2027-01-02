@@ -1,4 +1,6 @@
 import { mkdirSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type { PlacedSpec } from "@shared/work";
@@ -447,6 +449,64 @@ describe("a picture on a computer that runs work", () => {
     expect(made?.text).toBe(
       "generate_image made nothing: Grok is off under Image generation in Settings > Intelligence.",
     );
+  });
+
+  it("asks the home whether a picture from an OpenRouter balance fits the person's limit, and sends nothing past it", async () => {
+    for (const allowed of [true, false]) {
+      const { host, input, asked } = there({ choice: { openrouter: true } as { codex?: boolean } });
+      const server = createServer((request, response) => {
+        request.resume();
+        request.on("end", () => {
+          asked.push("a request to OpenRouter");
+          response.end(
+            JSON.stringify({
+              data: [{ b64_json: SPRITE.toString("base64") }],
+              usage: { cost: 0.04 },
+            }),
+          );
+        });
+      });
+      await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+      const cwd = scratchDir("beside-openrouter-");
+      const generate = conversationImages(
+        {
+          ...host,
+          images: {
+            accounts: async () => [
+              { id: "acct-or", providerId: "openrouter", enabled: true, kind: "api_key" as const },
+            ],
+            allowance: async () => null,
+            refusals: new PlanRefusals(),
+            openRouterUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+          },
+          bind: async () =>
+            ({
+              backend: "pi",
+              accountId: "acct-or",
+              runtime: { getAuth: async () => ({ auth: { apiKey: "invented" } }) },
+            }) as unknown as SessionBinding,
+        },
+        spec(["generate_image"]),
+        {
+          ...input,
+          cwd,
+          taskFolder: cwd,
+          ask: async (channel, args) => {
+            if (channel !== "gm:work:image-paid") return input.ask(channel, args);
+            asked.push(channel);
+            return { allowed };
+          },
+        },
+      );
+      const made = await generate?.({ prompt: "A fox", path: "fox.png" });
+      server.close();
+      expect(asked).toEqual([
+        "gm:work:image-choice",
+        "gm:work:image-paid",
+        ...(allowed ? ["a request to OpenRouter", "gm:work:image-usage acct-or"] : []),
+      ]);
+      expect(made?.isError === true).toBe(!allowed);
+    }
   });
 
   it("makes the picture there, asks the home first, and books what it spent at the home", async () => {

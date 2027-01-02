@@ -166,6 +166,7 @@ describe("a helper's picture on an OpenRouter account", () => {
       availableModels: () => [],
       catalog: () => [],
       openRouterUrl: url,
+      spendPaid: () => true,
       recordUsage: (input) => booked.push(input),
     });
     const answer = await images.generate(
@@ -180,6 +181,7 @@ describe("a helper's picture on an OpenRouter account", () => {
     expect(answer.text).toContain(
       'generate_image made "fox.png" with OpenRouter: 64 x 64 PNG, with transparent pixels.',
     );
+    expect(answer.text).toContain("It cost about $0.04 of the person's OpenRouter balance");
     expect(readFileSync(file).equals(SPRITE)).toBe(true);
     expect(booked).toEqual([
       {

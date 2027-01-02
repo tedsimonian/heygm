@@ -628,6 +628,16 @@ export const workRequests = {
     response: z.object({ choice: imageGenerationChoiceSchema, model: modelRefSchema.optional() }),
   },
   /**
+   * Whether a picture the computer is about to pay for from an OpenRouter
+   * balance fits the person's limit for paid jobs, which counts it
+   * (`openrouter-pictures.md`).
+   */
+  "gm:work:image-paid": {
+    effect: "change",
+    request: asked({}),
+    response: z.object({ allowed: z.boolean() }),
+  },
+  /**
    * What a picture the computer made beside the helper spent, booked at
    * the home under the task on the account and model it ran on there.
    */

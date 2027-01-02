@@ -717,6 +717,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "gm:work:secret-take": WORK_REQUEST,
   "gm:work:secret-ask": WORK_REQUEST,
   "gm:work:web-search-usage": WORK_REQUEST,
+  "gm:work:image-paid": WORK_REQUEST,
   "gm:work:image-usage": WORK_REQUEST,
   "gm:work:secret-bring": WORK_REQUEST,
   "gm:work:sign-in": [

@@ -44,7 +44,7 @@ export type BesideImagesHere = {
 };
 
 type AskHome = (
-  channel: "gm:work:image-choice" | "gm:work:image-usage",
+  channel: "gm:work:image-choice" | "gm:work:image-paid" | "gm:work:image-usage",
   args: Record<string, unknown>,
 ) => Promise<unknown>;
 
@@ -119,6 +119,8 @@ export function conversationImages(
         ...(here.grokUrl ? { grokUrl: here.grokUrl } : {}),
         ...(here.openRouterUrl ? { openRouterUrl: here.openRouterUrl } : {}),
         model: () => model,
+        spendPaid: async () =>
+          ((await input.ask("gm:work:image-paid", {})) as { allowed?: boolean }).allowed === true,
         onPlanRefused: (account) => refusals.mark(account),
         recordUsage: ({ taskId: _task, ...spent }: { taskId: string } & SpentPicture) => {
           void input.ask("gm:work:image-usage", { ...spent }).catch((error: unknown) =>

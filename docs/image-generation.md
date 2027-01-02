@@ -176,6 +176,13 @@ OpenRouter answers 402 while $1 or less is left,
 whatever the picture costs ([its page on image errors](https://openrouter.ai/blog/tutorials/image-generation-models/)),
 and the helper's fixed words say so.
 
+Just before each request the home counts the picture's listed price (`PAID_JOB_PRICES`) toward the person's limit for paid jobs,
+in the same sum a connection's paid calls count in (`PaidLimit.spendJob`,
+`src/core/integrations/paidLimit.ts`).
+A picture that would pass the limit is not sent: the helper is told to stop, to report how many more it needs and what they cost, and that the person allows them by raising the amount in Settings.
+A computer that runs work asks its home this with `gm:work:image-paid`, and an unanswered ask sends nothing.
+The answer for a picture made names what it cost, so the helper's report can say it.
+
 Only the prompt and the reference pictures leave the computer, to OpenRouter and through it to OpenAI.
 
 ## Usage and Activity

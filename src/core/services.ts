@@ -51,6 +51,7 @@ import { openHomeHooks } from "./hooks/openHomeHooks";
 import type { HostCapabilities } from "./host";
 import { captureLoginPath } from "./hostEnv";
 import { HomeImages } from "./image/homeImages";
+import { OPENROUTER_PICTURE } from "./image/imageService";
 import { directionYeses } from "./integrations/directionYeses";
 import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
@@ -932,7 +933,7 @@ async function buildServices(
     },
     recordUsage,
   });
-  // The studio's pictures from a Codex plan or Grok subscription, from the Image generation
+  // The studio's pictures from a Codex plan, Grok subscription or OpenRouter balance, from the Image generation
   // list (docs/image-generation.md), reading each computer's accounts through the port once it
   // is built below.
   let imageSignIns: (machineId: string) => SignInsNow | null = () => null;
@@ -944,6 +945,7 @@ async function buildServices(
     bindAccount: (accountId, providerId) => studioBinder.bindAccount(accountId, providerId),
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
+    spendPaid: (taskId) => integrations.paid.spendJob(taskId, OPENROUTER_PICTURE) !== undefined,
     recordUsage,
   });
   // The studio's restore draws each open merge card's project-files line, which

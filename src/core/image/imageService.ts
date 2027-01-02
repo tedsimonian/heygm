@@ -10,6 +10,7 @@ import {
   imageAccountsToTry,
   imageRefusals,
 } from "@shared/imageGeneration";
+import { type PaidJobPart, paidJobEstimate } from "@shared/paidJobs";
 import { CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
 import { answersOnCredits, type QuotaProviderView, type QuotaSnapshotView } from "@shared/quota";
 import {
@@ -87,6 +88,13 @@ export type ImageServiceOptions = {
     model: { provider: string; id: string };
     usage: GmUsage;
   }): void;
+  /**
+   * Counts one picture paid from a balance toward the person's limit for
+   * paid jobs, just before its request (docs/game-assets.md, "Paid jobs");
+   * false when it would pass that limit, and then nothing is sent. Absent,
+   * no such picture is made.
+   */
+  spendPaid?(taskId: string): boolean | Promise<boolean>;
   /** Marks an account whose request met the provider's refusal for its plan (`PlanRefusals`). */
   onPlanRefused?(account: ImageAccount): void;
   run?: typeof runCodexImage;
@@ -191,6 +199,21 @@ function refusalWords(
     .filter(({ reason }) => reason !== "none")
     .map(({ row, reason }) => REFUSAL_WORDS[row][reason])
     .join("; ");
+}
+
+/** One OpenRouter picture, as the person's limit for paid jobs prices it. */
+export const OPENROUTER_PICTURE: PaidJobPart = { service: "openrouter", kind: "image", amount: 1 };
+const OPENROUTER_PICTURE_USD = paidJobEstimate([OPENROUTER_PICTURE]) ?? 0;
+
+/** The fixed words for an OpenRouter picture that would pass the person's limit for paid jobs. */
+// i18n-exempt: served to a helper model
+const OVER_LIMIT_WORDS = `an OpenRouter picture costs about $${OPENROUTER_PICTURE_USD.toFixed(2)}, and this task has reached the amount the person lets paid pictures cost before they are asked. Stop here: report how many more pictures the work needs and about what they cost, and that the person allows them by raising that amount under Paid art and sound in Settings`;
+
+/** What a picture paid from a balance adds to its answer, so the person hears the cost. */
+function costWords(usage: GmUsage | undefined): string {
+  const usd = Math.max(usage?.cost ?? OPENROUTER_PICTURE_USD, 0.01).toFixed(2);
+  // i18n-exempt: served to a helper model
+  return ` It cost about $${usd} of the person's OpenRouter balance: say so in your report.`;
 }
 
 /** The fixed words for accounts that may draw but none of which could be signed in here. */
@@ -341,6 +364,7 @@ export async function generateImage(
   // account, as one with no session factory does; these words stand only when
   // nothing else drew.
   let noCodexModel = false;
+  let overLimit = false;
   for (const [index, candidate] of order.entries()) {
     // The switches and the accounts are read again before each later
     // request, so a switch turned off or an allowance spent meanwhile stops it.
@@ -363,6 +387,10 @@ export async function generateImage(
         signal,
       );
     } else if (now.row === "openrouter") {
+      if (!(await Promise.resolve(options.spendPaid?.(caller.taskId)).catch(() => false))) {
+        overLimit = true;
+        break;
+      }
       model = { provider: OPENROUTER_PROVIDER_ID, id: OPENROUTER_IMAGE_MODEL };
       outcome = await (options.runOpenRouter ?? runOpenRouterImage)(
         {
@@ -426,7 +454,10 @@ export async function generateImage(
         return failed(wrongFormatWords(now.row, target.format));
       if (!(await writeNewFile(target.path, bytes)))
         return failed(`${named(input.path)} ${PATH_WORDS.exists}`);
-      return madeAnswer(input.path, now.row, target.format, bytes, outcome.picture);
+      const made = madeAnswer(input.path, now.row, target.format, bytes, outcome.picture);
+      return now.row === "openrouter"
+        ? { ...made, text: made.text + costWords(outcome.usage) }
+        : made;
     }
     const failure = outcome.failure ?? "no-picture";
     last = { row: now.row, failure };
@@ -435,6 +466,7 @@ export async function generateImage(
     const passesOn = failure === "limited" || failure === "balance" || failure === "key";
     if (!passesOn || signal?.aborted) break;
   }
+  if (overLimit) return failed(OVER_LIMIT_WORDS);
   if (last) return failed(failureWords(last.row, last.failure));
   // i18n-exempt: served to a helper model
   if (noCodexModel) return failed("no Codex model is in use");

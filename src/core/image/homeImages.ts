@@ -56,6 +56,8 @@ export type HomeImagesOptions = {
   grokUrl?: string;
   /** OpenRouter's API, or a stand-in's. */
   openRouterUrl?: string;
+  /** Counts a picture paid from a balance toward the person's limit for paid jobs; false when it would pass it. */
+  spendPaid?(taskId: string): boolean;
   recordUsage(input: {
     taskId: string;
     accountId?: string;
@@ -140,6 +142,7 @@ export class HomeImages {
         open: this.options.sessions.pi?.open,
         model: () => this.model(),
         recordUsage: (spent) => this.options.recordUsage(spent),
+        spendPaid: (taskId) => this.spendPaid(taskId),
         onPlanRefused: (account) => this.refusals.mark(account),
         ...(this.options.grokUrl ? { grokUrl: this.options.grokUrl } : {}),
         ...(this.options.openRouterUrl ? { openRouterUrl: this.options.openRouterUrl } : {}),
@@ -164,6 +167,11 @@ export class HomeImages {
       ) as ImageGenerationChoice,
       ...(model ? { model } : {}),
     };
+  }
+
+  /** Whether one more picture paid from a balance fits the person's limit for paid jobs, counting it when it does. */
+  spendPaid(taskId: string): boolean {
+    return this.options.spendPaid?.(taskId) ?? false;
   }
 
   /** A picture a computer that runs work made, booked here on the account it ran on there. */

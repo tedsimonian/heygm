@@ -9,7 +9,8 @@ The GM's own tools and prompt are unchanged.
 
 1. tool generate_image: "Make one picture through the person's Codex plan (OpenAI) or Grok subscription (xAI) and save it as a new PNG or JPEG; Grok makes only opaque JPEGs." Kept: it also names the OpenRouter balance (OpenAI's model).
 2. helper instructions, helpers served the tool: "You can make pictures with your `generate_image` tool, through the person's Codex plan or Grok subscription and counted on its allowance: ..." Kept: it now reads "through the person's Codex plan, Grok subscription or OpenRouter balance, which it spends".
+3. `heygm-assets-axi price`: its list of services gains `openrouter`, whose price it gives for a batch. Kept.
 
-- Added (tool answers): `with OpenRouter` names the service that made a picture, and `generate_image made nothing: <reason>.` gains fixed reasons for the OpenRouter switch, budget, balance, key and refusals.
+- Added (tool answers): `with OpenRouter` names the service that made a picture, and `generate_image made nothing: <reason>.` gains fixed reasons for the OpenRouter switch, budget, balance, key and refusals, and for the person's limit for paid jobs; a picture made with it says what it cost, for the report.
 
 This adds about 8 tokens to a served helper's tool list and about 4 to its instructions, and changes no GM fixed context.

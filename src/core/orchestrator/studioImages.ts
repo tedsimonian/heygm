@@ -27,7 +27,7 @@ export function studioImages(
   taskId: string,
   helper: HelperSpec,
   binding: SessionBinding,
-): Pick<HelperSpec, "images" | "onGenerateImage" | "imageChoice" | "onImageUsage"> {
+): Pick<HelperSpec, "images" | "onGenerateImage" | "imageChoice" | "imagePaid" | "onImageUsage"> {
   const images = options.images;
   if (!images || helper.fenced) return {};
   const here = helper.machineId === LOCAL_MACHINE_ID;
@@ -68,6 +68,7 @@ export function studioImages(
     ...(!here
       ? {
           imageChoice: () => images.answer(),
+          imagePaid: () => images.spendPaid(taskId),
           onImageUsage: (input) => images.book({ taskId, ...input }),
         }
       : {}),

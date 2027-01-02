@@ -154,6 +154,7 @@ function world(
     },
     model: () => CODEX,
     recordUsage: () => {},
+    spendPaid: () => true,
     run: async (session, request) => {
       reached.push(String(session.accountId));
       formats.push(request.format);
@@ -299,6 +300,40 @@ describe("generate_image's accounts", () => {
     expect(key.reached).toEqual(["first", "second"]);
     expect(key.text).toContain("OpenRouter did not accept the key");
     expect((await call("refused")).reached).toEqual(["first"]);
+  });
+
+  it("sends no OpenRouter picture past the person's limit for paid jobs, and counts no plan's picture toward it", async () => {
+    const cwd = folder();
+    const both = [
+      { id: "acct-a", ...plus },
+      { id: "acct-o", ...openrouter },
+    ];
+    const { reached, options } = world(
+      () => ({ openrouter: true }),
+      () => both,
+    );
+    let asked = 0;
+    options.spendPaid = () => {
+      asked += 1;
+      return asked === 1;
+    };
+    const call = (path: string) =>
+      generateImage(options, { taskId: "task-1", cwd, roots: [cwd] }, { prompt: "A fox", path });
+    await call("one.png");
+    const over = await call("two.png");
+    expect(reached).toEqual(["acct-a", "acct-o", "acct-a"]);
+    expect(asked).toBe(2);
+    expect(over.isError).toBe(true);
+    expect(over.text).toContain("an OpenRouter picture costs about $0.05");
+    expect(over.text).toContain("Stop here");
+    // A home that cannot be asked, or a host with no limit to count toward, sends nothing either.
+    options.spendPaid = async () => {
+      throw new Error("the home is out of reach");
+    };
+    await call("three.png");
+    delete options.spendPaid;
+    await call("four.png");
+    expect(reached.filter((id) => id === "acct-o")).toHaveLength(1);
   });
 
   // Review finding: a Codex account with no Codex model in use passes the call to Grok.
