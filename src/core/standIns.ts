@@ -26,6 +26,8 @@ export type StandIns = {
   diskFreeBytes?: number;
   /** The window a launch has to survive before safe mode counts it (`LaunchWatch`). */
   earlyLaunchMs?: number;
+  /** How long the app reads as open already as it starts, so idle work is due without the wait. */
+  openForMs?: number;
   /** The grace between the durable inbox's delivery attempts. */
   inboxGraceMs?: number;
   /** How long a moved GM's destination stays out of reach before Start here is offered (docs/devices.md). */
@@ -158,6 +160,7 @@ export function readStandIns(
   const isolatedResources = Boolean(text(env, "MEMORY_PRESSURE"));
   const fseventsdFixture = isolatedResources ? text(env, "FSEVENTSD_FIXTURE") : undefined;
   const earlyLaunchMs = count(env, "EARLY_LAUNCH_MS");
+  const openForMs = count(env, "OPEN_FOR_MS");
   const inboxGraceMs = count(env, "INBOX_GRACE_MS");
   const homeMoveOfferMs = count(env, "HOME_MOVE_OFFER_MS");
   const diskFreeGib = count(env, "DISK_FREE_GIB");
@@ -170,6 +173,7 @@ export function readStandIns(
     .filter((entry) => entry.length > 0);
   return {
     ...(Number.isFinite(earlyLaunchMs) && earlyLaunchMs > 0 ? { earlyLaunchMs } : {}),
+    ...(Number.isFinite(openForMs) && openForMs > 0 ? { openForMs } : {}),
     ...(Number.isFinite(inboxGraceMs) && inboxGraceMs > 0 ? { inboxGraceMs } : {}),
     ...(Number.isFinite(homeMoveOfferMs) && homeMoveOfferMs > 0 ? { homeMoveOfferMs } : {}),
     quotaFixtureDir: text(env, "QUOTA_FIXTURE_DIR"),

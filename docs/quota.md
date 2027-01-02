@@ -548,9 +548,14 @@ ChatGPT refuses some Codex models on some plans: "The '<model>' model is not sup
 `codexRefusedModel` (`src/shared/authFailure.ts`) reads that sentence, from the `openai-codex` provider only, and the turn carries `refused` with the model's id (`CutOff.model`).
 
 - The account keeps the model in `refusedModels` of its saved record (`RefusedModelBook`, `src/core/pi/refusedModels.ts`), so it survives a restart.
-- The account stops offering that model, so routing never picks it there again. Its other models go on, and nothing holds the account itself.
-- The account's own list is read again at once, and a list that leaves the refused model out is trusted ([model lists](model-lists.md), the safety rail), so the plan's other missing models leave before any of them is tried.
-- The fact ends when the account's list names the model after it had left it out, such as after a plan upgrade, and when the person signs in again. A list that names the model all along does not end it.
+- The account stops offering that model, so routing never picks it there again.
+  Its other models go on, and nothing holds the account itself.
+- The account's own list is read again at once,
+  and a list that leaves the refused model out is trusted ([model lists](model-lists.md),
+  the safety rail),
+  so the plan's other missing models leave before any of them is tried.
+- The fact ends when the account's list names the model after it had left it out, such as after a plan upgrade, and when the person signs in again.
+  A list that names the model all along does not end it.
 
 ## Which account serves
 

@@ -138,6 +138,8 @@ export async function recoverAtBoot(options: {
   /** Settles once the rows the idle sweep reads are in memory (`startReadsAhead`). */
   sweepRead: Promise<void>;
   now: () => number;
+  /** A journey's launch that reads as open for this long already (`StandIns.openForMs`). */
+  openForMs?: number;
   broadcastEvent: (event: GmEvent) => void;
 }): Promise<void> {
   const { supervisor, inbox, now, broadcastEvent } = options;
@@ -191,6 +193,6 @@ export async function recoverAtBoot(options: {
   // came due while the app was closed goes up now, from its saved clock and
   // rung. A nudge or a wake is paid work, so each waits its whole time again
   // from here: opening the app never spends the person's money by itself.
-  supervisor.watch.reopened(now());
+  supervisor.watch.reopened(now() - (options.openForMs ?? 0));
   await supervisor.watch.reconcileIdleInTurns(now, afterDueTimers);
 }
