@@ -443,28 +443,30 @@ it("keeps the latest model the person named by a move, whatever the levels hold"
 });
 
 it("routes again when the defaults standing in for levels leave the model out", async () => {
-  const routing = realRouting([sol, terra, luna]);
-  const helper = fakeHelper({ model: luna });
+  // A family no starter row names, so the defaults never stand it in.
+  const unstarted = { provider: "openai-codex", id: "gpt-6.1-vega" };
+  const routing = realRouting([sol, terra, unstarted]);
+  const helper = fakeHelper({ model: unstarted });
   const h = setup(helper, { realRouter: routing.make });
   routing.takeOffEveryLevel(sol);
-  routing.placeHigh(luna);
+  routing.placeHigh(unstarted);
   const { taskId } = await h.supervisor.intake.commission({
     title: "Read the project",
     intent: intentOf("read the project and report"),
   });
   await tick();
-  expect(h.specs[0]?.model).toEqual(luna);
+  expect(h.specs[0]?.model).toEqual(unstarted);
   helper.finishPrompt();
   await tick();
   await h.supervisor.disposeAll();
 
-  // Every level emptied: the starter map's Sol and Terra stand in, without Luna.
-  routing.takeOffEveryLevel(luna);
+  // Every level emptied: the starter map's Sol and Terra stand in, without it.
+  routing.takeOffEveryLevel(unstarted);
   routing.takeOffEveryLevel(terra);
 
   const reopened = await relaunchAndSteer(h, taskId, sol);
   expect(reopened?.model).toEqual(sol);
-  expect(routedModels(h, taskId)).toEqual([luna.id, sol.id]);
+  expect(routedModels(h, taskId)).toEqual([unstarted.id, sol.id]);
   expect(reroutedNotes(h, taskId)).toHaveLength(1);
 });
 

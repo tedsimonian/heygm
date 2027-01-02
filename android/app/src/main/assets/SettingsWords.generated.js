@@ -25767,7 +25767,14 @@ ${events}` : prompt;
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings whose levels the person set themselves, which the newest
+     * generation never replaces (docs/model-lists.md, "The newest generation
+     * takes over"). Absent: not yet worked out from a record saved before this
+     * field (`ModelSlots.chosenIn`).
+     */
+    chosen: array(string()).optional()
   });
   record(string(), array(string()));
   const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;

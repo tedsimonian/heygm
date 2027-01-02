@@ -1,7 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 import type { Options, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk";
-import { staleDefaults } from "@shared/modelListing";
-import { HELD_BACK } from "@shared/modelSlots";
+import { newestStarters } from "@shared/modelListing";
 import { describe, expect, it, vi } from "vitest";
 import { checkCatalog } from "../models/catalogChecks";
 import { IdleClaudeQueryStopped } from "./claudeIdleQuery";
@@ -143,25 +142,23 @@ describe("Haiku catalog metadata compatibility", () => {
 
 describe("the Claude catalog check (docs/model-lists.md)", () => {
   it("passes when the client re-lists earlier generations - they are digest, not drift", () => {
-    // Fourteen served models: four family heads, the two held-back starters,
+    // Fourteen served models: four family heads, the two older starters,
     // and eight earlier generations reachable by name.
     const result = check(canonicalClaudeModelIds(RELISTED_ROWS));
     expect(result.failures).toEqual([]);
     expect(result.digest).toContain("8 more by name only");
   });
 
-  // Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6; moving the
-  // high and medium starters to them is a person call (docs/model-lists.md).
-  it("holds back only the Opus 5.5 and Sonnet 5.5 starters behind the client's 5.6 rows", () => {
-    const held = HELD_BACK["anthropic-claude"] ?? {};
-    expect(held["claude-opus-5-5"]).toBeTruthy();
-    expect(held["claude-sonnet-5-5"]).toBeTruthy();
-    expect(staleDefaults("anthropic-claude", canonicalClaudeModelIds(RELISTED_ROWS))).toEqual([
-      { id: "claude-opus-5-5", newer: "claude-opus-5-6", heldBack: held["claude-opus-5-5"] },
-      { id: "claude-sonnet-5-5", newer: "claude-sonnet-5-6", heldBack: held["claude-sonnet-5-5"] },
-    ]);
-    // The hold names nothing else, so it hides no other stale Claude starter.
-    expect(Object.keys(held).sort()).toEqual(["claude-opus-5-5", "claude-sonnet-5-5"]);
+  // Ted, 2027-01-02: the newest model is the default "without a patch or an
+  // update from us", so a starter row behind its family is no failure.
+  it("starts Opus and Sonnet on the client's 5.6 rows", () => {
+    const starting = newestStarters("anthropic-claude", canonicalClaudeModelIds(RELISTED_ROWS));
+    expect(Object.fromEntries(starting)).toEqual({
+      "claude-fable-5-2": ["premium"],
+      "claude-opus-5-6": ["high"],
+      "claude-sonnet-5-6": ["medium"],
+      "claude-haiku-5-5": ["low"],
+    });
   });
 
   it("fails when a family's newest generation is missing from CLAUDE_MODELS", () => {

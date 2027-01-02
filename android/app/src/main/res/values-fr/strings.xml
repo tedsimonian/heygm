@@ -10238,7 +10238,7 @@
     <string name="settingsLook">Sombre ou clair</string>
     <string name="settingsLookAbout">D’autres thèmes sont dans Apparence et son.</string>
     <string name="settingsMenuPaused">En pause</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM choisit un modèle pour chaque tâche et passe de lui-même à la version la plus récente. Un modèle que vous placez vous-même reste où vous l’avez mis. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
     <string name="settingsModelsDormantPins">Ces modèles épinglés étaient inactifs avant la mise à jour. HeyGM ne les essaie que si vous les rétablissez. Pour lui laisser de nouveau le choix de l’ordinateur, choisissez Automatique dans Projets → S’exécute sur.</string>
     <string name="settingsModelsHeading">Modèles</string>
     <string name="settingsModelsNone">Connectez d’abord un compte IA. Vous pourrez ensuite choisir les modèles ici.</string>
@@ -10253,6 +10253,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s épinglés ✱</string>
     <string name="settingsModelsSummaryNew">nouveaux : %1$s</string>
     <string name="settingsModelsSummaryNotInUse">inutilisés : %1$s</string>
+    <string name="settingsModelsTookOver">%2$s a ajouté %1$s. HeyGM l’utilise maintenant à la place de %3$s.</string>
     <string name="settingsMoreOptions">Plus d’options</string>
     <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOpenNamed">Ouvrir %1$s</string>
