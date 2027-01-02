@@ -1,0 +1,51 @@
+---
+title: Vyzkoušejte, než se to postaví
+description: Prohlédněte si možnosti, nebo si s nimi hrajte, než se pro jednu rozhodnete.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Chcete čisté štěstí, pity timer, nebo promíchaný pytel?“ je příšerná otázka. Tahle je lepší:
+
+<Try
+	scene="luck"
+	title="Jaký druh štěstí vám sedí?"
+	alt="Čtyřicet truhel ve dvou řadách. Ty s lampou se rozsvítí. Způsob losování mění, jak jsou rozložené."
+	pick={{ key: 'way', options: ['Čisté štěstí', 'Pity timer', 'Promíchaný pytel'] }}
+	slide={{ key: 'seed', label: 'Táhněte a zkuste to jako někdo jiný', from: 1, to: 24, at: 1 }}
+/>
+
+Některé volby dávají smysl, až když je vidíte nebo cítíte. Pro ty HeyGM udělá něco malého na hraní, než začne skutečná práce.
+
+## Maličká dema pro volby, které musíte cítit
+
+Štěstí, skoky, načasování soubojů i cena smrti vypadají na papíře dobře. HeyGM místo toho postaví hračku: dvě nebo tři možnosti, pár posuvníků a jedno velké tlačítko. Budete vědět, kterou chcete, dávno předtím, než někdo postaví celý systém.
+
+## Obrázky pro volby, které můžete vidět
+
+Mají být úrovně ručně dělané, složené z místností v novém pořadí, nebo vyhloubené jako jeskyně? HeyGM každou načrtne. Totéž platí pro styl: než se nový vzhled objeví na čtyřiceti spritech, dostanete obrázek jednoho.
+
+## Techniky, které za tím jsou
+
+Vy vyberete, co dostane hráč, a HeyGM vybere spolehlivý způsob, jak to postavit. Má s sebou průvodce pro systémy, které potřebuje většina her.
+
+<Pick
+	title="Co stavíte?"
+	answers={[
+		{ pick: 'Úrovně', name: 'Úrovně a světy', text: 'Ručně dělané, generované, nebo kombinace obojího.' },
+		{ pick: 'Ukládání', name: 'Ukládání', text: 'Checkpointy, automatické ukládání, ukládání do cloudu a staré uložené hry, které se po aktualizaci pořád otevřou.' },
+		{ pick: 'Štěstí', name: 'Štěstí', text: 'Férové dropy, seedy a míchání.' },
+		{ pick: 'Nepřátelé', name: 'Nepřátelé', text: 'Jak přemýšlejí a jak najdou cestu k hráči.' },
+		{ pick: 'Data', name: 'Data', text: 'Kde bydlí předměty, rekordy a účty hráčů.' },
+	]}
+/>
+
+:::tip[Prostě se zeptejte]
+Řekněte „ukaž mi to“ o čemkoli, co si neumíte představit. GM to buď nakreslí, nebo z toho udělá něco hratelného, podle toho, co vám řekne víc.
+:::
+
+## Další kroky
+
+- [Opravte hru, která nebaví](../../guides/not-fun/)
+- [Bude tahle hra fungovat?](../../learn/will-it-work/)
+- [Dolaďte výsledek](../editors/) v editoru

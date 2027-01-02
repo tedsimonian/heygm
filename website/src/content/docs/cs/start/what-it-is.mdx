@@ -1,0 +1,74 @@
+---
+title: Co je HeyGM?
+description: Softwarová továrna na návrh a stavbu her, která běží na vašem počítači.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+Vy přinesete nápad. HeyGM přinese studio: agenty AI, kteří vaši hru navrhnou, nakreslí, naprogramují a otestují, a v čele jednoho, se kterým se dá mluvit, tedy GM (zkratka pro „game master“).
+
+Je to bezplatná aplikace pro počítač s otevřeným kódem, udělaná pro návrh a vývoj her a pro nic jiného.
+
+<Film
+	alt="Animovaný příběh v šesti scénách. Malý nápad jde ke GM, GM rozdá práci, agenti zaplní celou desku, úroveň se z šedých tvarů promění v noční údolí, zkušební běh spadne do mezery, kterou někdo opraví, a hotová hra běží na kapesní konzoli."
+	scenes={[
+		{ name: 'Řekněte to', text: '„Malý hrdina se musí dostat domů, než zapadne měsíc.“ Jeden řádek stačí.' },
+		{ name: 'Rozdělte to', text: 'Váš GM promění nápad v úkoly a každý předá správnému borci.' },
+		{ name: 'Zvětšete to', text: 'Dva borci na malou opravu, celé patro na nový svět. Tým nemá žádnou pevnou velikost.' },
+		{ name: 'Postavte to', text: 'Úrovně, grafika, animace i kód vznikají zároveň, ze stejného příběhu a stejných pravidel.' },
+		{ name: 'Zahrajte si to', text: 'Novou verzi hraje nejdřív HeyGM. Když hrdina nedoskočí, vrací se na opravu.' },
+		{ name: 'Nechte si to', text: 'Dostanete hru, kterou vezmete do ruky a hrajete. Pak řeknete, co změnit.' },
+	]}
+/>
+
+## Továrna postavená pro hry
+
+Programovací agent vám dá jednoho pracovníka a okno chatu. **Softwarová továrna vám dá celou výrobní linku**, kde spousta agentů plánuje, staví a kontroluje najednou.
+
+HeyGM je harness, který tu linku pohání. Jeho agenti rozumějí základním smyčkám, tempu úrovní i soubojům s bossy a svou práci kontrolují tak, že si ji zahrají.
+
+<Look
+	alt="Studio v HeyGM: červená herní konzole uprostřed desky plošných spojů a kolem ní cartridge při práci."
+	stops={[
+		{ screen: 'studio', name: 'Studio', text: 'Takhle vypadá HeyGM při práci. Každá cartridge je agent, který má na starosti jednu část vaší hry.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Váš GM', text: 'S ním mluvíte. Plánuje práci, rozdává ji a zavolá vás, když potřebuje rozhodnutí.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'Borci', text: 'Nahoře je herní design, příběh, úrovně, rozhraní a zvuk. Dole grafika, animace, kód, testy a vydání. <a href="../../features/studio/">Seznamte se se všemi</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'Vy', text: 'Stiskněte <b>Promluvit si s GM</b> a řekněte, co má přijít dál. To je celá vaše práce.' },
+	]}
+/>
+
+## Co s ním můžete dělat
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Začít jedním řádkem', text: 'Dostanete první verzi, kterou si zahrajete v prohlížeči.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Ukázat, jak to myslíte', text: 'HeyGM nakreslí odpovědi a vy vyberete tu, která sedí.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Rozkreslit příběh', text: 'Scény, postavy a volby na jednom místě.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Vyladit každý systém', text: 'Editory udělané pro vaši kořist, schopnosti, úrovně a další.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Držet všechno v souladu', text: 'Změňte jedno rozhodnutí a ví o něm celé studio.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Používat vlastní nástroje', text: 'Unity, Unreal, Godot, Blender, ElevenLabs a další.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Dojít až k vydání', text: 'Osm kroků a seznam pro váš obchod.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: 'Kontrolovat každou verzi', text: 'Než se k vám dostane, musí se otevřít, běžet a odpovídat vaší vizi.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: 'Nechat ho stavět dál', text: 'Schvalte plán a vraťte se k větší hře.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: 'Slyšet své hráče', text: 'Discord, recenze na Steamu a hlášení o pádech, roztříděné do krátkého seznamu.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: 'Opravit, co nebaví', text: 'Řekněte „v půlce mě to přestalo bavit“ a dostaňte se k příčině.' },
+	]}
+/>
+
+## Studio vedete vy
+
+HeyGM se zeptá, než přidá změnu do hry, pokud jste mu neřekli, ať [staví dál](../../features/keep-building/). Zeptá se také, než placený úkol překročí váš limit. Hra leží ve složce na vašem vlastním počítači a tlačítko vydání mačkáte vy.
+
+| | |
+| --- | --- |
+| **Hry** | 2D i 3D, pro web, mobil, počítač a konzoli |
+| **Enginy** | Jakýkoli, nebo žádný |
+| **AI** | Předplatné, které už máte, nebo váš vlastní server |
+| **Běží na** | Windows, Mac a Linux |
+| **Cena** | Zdarma a s otevřeným kódem. Platíte jen za AI a nástroje, které připojíte |
+
+## Další kroky
+
+- [Nainstalujte HeyGM](../install/) a připojte svou AI
+- [Udělejte svou první hru](../first-game/), od jednoho řádku k něčemu, co se dá hrát

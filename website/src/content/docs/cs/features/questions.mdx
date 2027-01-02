@@ -1,0 +1,39 @@
+---
+title: Otázky s obrázky
+description: Proměňte hru, kterou máte v hlavě, v rozhodnutí, podle kterých může studio stavět.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Víte přesně, jaký má být skok. Těžké je to vysvětlit. HeyGM se proto ptá vždy na jednu věc a odpovědi kreslí.
+
+<Try
+	scene="jump"
+	title="Jak má hrdina skákat?"
+	alt="Malý hrdina v kápi skáče v noci přes mezeru. Dráha se mění podle tlačítka, které stisknete."
+	pick={{ key: 'kind', options: ['Jeden dlouhý skok', 'Dva skoky ve vzduchu', 'Pomalé snášení dolů'] }}
+/>
+
+Právě jste udělali designové rozhodnutí bez jediného technického slova. V HeyGM to vypadá takhle:
+
+<Look
+	alt="HeyGM se ptá, jak má hrdina skákat, a nabízí tři kresby na výběr."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Vaše vlastní hra', text: 'Na kresbách je váš hrdina, vaše místa a vaše pravidla. U plošinovky padne otázka na skákání. U hororu na to, co hráč nevidí.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Návrh', text: 'U každé otázky je odpověď, kterou by HeyGM pro vaši hru vybral. Vezměte si ji, nebo ne.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Vaše slova', text: 'Napište vlastní odpověď, nebo ji řekněte nahlas. Studio ji dostane přesně tak, jak jste ji řekli.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'Nové', text: 'Stiskněte <b>Žádný z těchto</b> a dostanete novou sadu, nebo <b>Pomoct mi vybrat</b> a proberte to s GM.' },
+	]}
+/>
+
+## Vaše odpovědi drží
+
+Každá odpověď se stane součástí vize vaší hry, vašimi slovy, a každý borec si ji přečte, než začne pracovat. Když jí pozdější přání odporuje, HeyGM to řekne a vy rozhodnete, co vyhraje.
+
+Přenáší se i váš vkus. Začněte druhou hru a HeyGM může nabídnout volby z té minulé. Vy vybíráte, co si pamatuje.
+
+## Další kroky
+
+- [Vyzkoušejte volbu, než se postaví](../try-first/), když ji musíte cítit
+- [Podívejte se, kde jsou vaše odpovědi](../one-record/)
+- [Miřte na pocit](../../learn/kinds-of-fun/), a odpovědi přijdou snáz

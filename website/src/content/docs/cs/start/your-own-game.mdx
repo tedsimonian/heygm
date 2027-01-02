@@ -1,0 +1,43 @@
+---
+title: Přineste rozdělanou hru
+description: Otevřete složku, řekněte, jak jste daleko, a předejte práci, do které se vám nechce.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Ten projekt se třemi úrovněmi a bez menu? Hra z jamu, na kterou se lidé pořád ptají? HeyGM naváže tam, kde jste skončili.
+
+<Look
+	alt="Dvě okna HeyGM: úvodní obrazovka s tlačítkem pro existující hru a plán cesty hry, která už je u kroku Stavba."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Otevřete ji', text: 'Stiskněte <b>Začít od existující hry</b> a vyberte její složku, nebo vložte její adresu z GitHubu či jiného webu s kódem.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Zařaďte ji', text: 'HeyGM projekt přečte a řekne vám, co našel, dřív než cokoli přidá. Řekněte, jak jste daleko, a hra se otevře u toho kroku.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Pokračujte', text: 'Řekněte si o první věc na svém seznamu. Dál už to vezme studio.' },
+	]}
+/>
+
+## Předejte správné úkoly
+
+Nechte si, co vás baví. Dejte pryč to, co vám na seznamu leží už dlouho.
+
+<Pick
+	title="Co vás trápí?"
+	answers={[
+		{ pick: 'Chybějící kousek', name: '„Přidej menu pauzy, které ladí se zbytkem rozhraní.“', text: 'Borec přes rozhraní si prohlédne menu, která máte, a udělá takové, že vypadá, jako by tam bylo odjakživa.' },
+		{ pick: 'Ošklivá chyba', name: '„Uložená hra se rozbije, když přejmenuju úroveň. Zjisti proč.“', text: 'Borec přes kód najde příčinu, opraví ji a nová verze projde kontrolou, než se k vám vrátí.' },
+		{ pick: 'Vyvážení', name: '„Řekni mi, kterou zbraň by si nikdo nevybral.“', text: 'Předejte svou tabulku s vyvážením a borec přes herní design ji přečte celou. <a href="../../learn/balance/">Více o vyvážení</a>' },
+		{ pick: 'Nástroj', name: '„Postav mi editor na vlny nepřátel.“', text: 'Dostanete editor udělaný pro vaše vlastní soubory a každou vlnu můžete tvarovat ručně. <a href="../../features/editors/">Podívejte se na editory</a>' },
+	]}
+/>
+
+## Váš projekt zůstává váš
+
+- **Váš engine, vaše složky, vaše pravidla.** HeyGM pracuje s tím, co najde. Řekněte GM jednou, jak věci pojmenováváte nebo co se nikdy nesmí změnit.
+- **Vaše soubory jsou v bezpečí.** Každý borec pracuje na samostatné kopii, dokud není práce připravená ke spojení.
+- **Správu verzí jste nikdy nepoužili?** HeyGM za vás historii založí a vynechá všechno, co vypadá jako heslo nebo klíč.
+
+## Další kroky
+
+- [Připojte svůj engine](../../features/game-tools/), aby studio mohlo pracovat přímo ve vašem projektu
+- [Nechte HeyGM hru otestovat](../../features/playtesting/)
+- [Podívejte se, kdo ve studiu co dělá](../../features/studio/)

@@ -1,0 +1,39 @@
+---
+title: Použijte několik počítačů
+description: Jedno studio na všech strojích, které máte.
+---
+import Try from '../../../../components/Try.astro';
+
+Navrhujete na notebooku. Velké PC s dobrou grafickou kartou je ve vedlejším pokoji. Ve skříni je starý stroj, který nikdy nespí. HeyGM umí zapřáhnout všechny tři do jedné hry.
+
+<Try
+	scene="computers"
+	title="Kolik máte počítačů?"
+	alt="Tři počítače vedle sebe. Každý, který přidáte, se rozsvítí a zaplní cartridge při práci."
+	pick={{ key: 'many', options: ['Jeden', 'Dva', 'Tři'], values: [1, 2, 3] }}
+/>
+
+## Vyberte, kde bydlí váš GM
+
+Váš GM bydlí na jednom počítači a ostatní se k němu připojují. Vyberte takový, který zůstává zapnutý, a studio bude pracovat dál, i když zavřete notebook. Později můžete GM přestěhovat i se vším, co ví.
+
+## Dejte práci i ostatním
+
+- **Řídit studio.** Otevřete tam HeyGM a uvidíte stejnou hru, stejnou desku a stejného GM.
+- **Brát práci.** Úkoly běží na tom stroji, takže váš hlavní zůstává rychlý.
+
+Hra může zůstat na jednom počítači, nebo může HeyGM vybírat ten nejlepší pro každý úkol. Testy hry běží tam, kde bydlí GM, takže když děláte hru pro Windows, je pro něj dobrým domovem PC s Windows.
+
+## Přidejte počítač
+
+1. Na počítači, kde bydlí GM, otevřete **Nastavení > Zařízení > Přidat**.
+2. Pošlete odkaz na druhý počítač, nebo zadejte jeho adresu a nechte HeyGM všechno nastavit přes SSH.
+3. Vyberte, co smí dělat.
+
+Každé spojení je mezi vašimi vlastními stroji a kdykoli ho můžete odebrat.
+
+## Další kroky
+
+- [Připojte svou AI](../ai/)
+- [Podívejte se, co umí HeyGM testovat](../../features/playtesting/) na každém systému
+- [Nainstalujte HeyGM](../../start/install/) na další stroj

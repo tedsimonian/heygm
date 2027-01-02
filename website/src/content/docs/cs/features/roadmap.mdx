@@ -1,0 +1,71 @@
+---
+title: Plán cesty
+description: Osm kroků od prvního nápadu ke hře, kterou lidé hrají, a všechno potom.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Každá hra dojde do bodu, kdy máte čtyřicet věcí na práci a nevíte, na které záleží. Plán cesty ukazuje, kde vaše hra je, co přijde dál a které jediné rozhodnutí na vás čeká.
+
+<Try
+	scene="road"
+	title="Osm kroků"
+	alt="Osm cartridge podél drátu. Ta, kterou stisknete, se vysune ze slotu a drát se k ní rozsvítí."
+	pick={{ key: 'step', options: ['Nápad', 'Prototyp', 'Plán', 'Stavba', 'Demo', 'Ladění', 'Vydání', 'New Game+'] }}
+/>
+
+<Look
+	alt="Plán cesty v HeyGM: osm kroků nakreslených jako cartridge podél rozsvíceného drátu, s tečkovanou čarou od Dema zpátky ke Stavbě."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Vaše cesta', text: 'Hotové kroky svítí. GM stojí u toho, na kterém jste.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'Smyčka', text: 'Stavba a Demo se opakují tak často, jak hra potřebuje. Tady běží kolo 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Právě teď', text: 'Kdo na čem pracuje. Můžete odejít a GM vás zavolá, až budete na řadě.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'Co čeká', text: 'Další části vaší hry v pořadí, které dává smysl. Začnou, když řeknete, nebo samy, když zapnete <a href="../keep-building/">Stavět dál</a>.' },
+	]}
+/>
+
+## 1. Nápad
+
+Tvarujte hru s GM, dokud ji nemáte v jedné větě, s pocitem, o který vám jde, a ve velikosti, kterou zvládnete dokončit.
+
+## 2. Prototyp
+
+Postavte základní smyčku z jednoduchých tvarů a zahrajte si ji, než někdo stráví hodinu nad grafikou. Tady si také [vyberete engine](../../guides/engines/), pokud ho vaše hra chce.
+
+## 3. Plán
+
+Určete velikost, vzhled a části. HeyGM z nich udělá plán. U online hry přijde nejdřív spojení dvou hráčů. Když plán schválíte, vyberete si, jestli si každou část zahrajete hned, nebo necháte studio [stavět dál](../keep-building/).
+
+## 4. Stavba
+
+Dělejte jednu část po druhé, tak hotovou, abyste na ni mohli být pyšní, a každou si zahrajte, jakmile je připravená.
+
+## 5. Demo
+
+Dejte lidem do ruky celý kus hry. Z každé poznámky udělejte opravu, něco na příští kolo, nebo zdvořilé ne. Pak se vraťte ke Stavbě pro další část. Na konci kola vám HeyGM ukáže, [jak šla práce](../keep-building/#a-card-after-every-round).
+
+## 6. Ladění
+
+Chyby, vyvážení, obtížnost, čitelnost a stovka drobností, díky kterým hra působí hotově.
+
+## 7. Vydání
+
+Vyberte obchody a jděte podle seznamu pro každý z nich. HeyGM myslí i na to, co se později přidává těžko, třeba na hlášení o pádech a čísla verzí. [Připravte se na vydání](../launch/)
+
+## 8. New Game+
+
+Hrajete znovu, ale silnější. HeyGM sbírá, co říkají hráči, vy opravujete, co bolí, a každá aktualizace překoná tu předchozí. [Po vydání](../after-launch/)
+
+## Průvodce, nikdy brána
+
+Vynechte krok, skočte dopředu, nebo se vraťte. HeyGM si nechá každou odpověď a označí pozdější kroky, kterých se změna týká. Plán cesty můžete taky ignorovat a prostě mluvit s GM.
+
+## Tolik pomoci, kolik chcete
+
+Řekněte HeyGM, co víte o herním designu, kódu, grafice a vydávání. Výtvarník, který nikdy nepsal kód, dostane krátké otázky na grafiku a spoustu vysvětlování ke kódu. Změňte to, kdykoli chcete.
+
+## Další kroky
+
+- [Udělejte svou první hru](../../start/first-game/)
+- [Opravte hru, která nebaví](../../guides/not-fun/), než jí postavíte víc
+- [Rozhodněte, co vynechat](../../learn/what-to-leave-out/)
