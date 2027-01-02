@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.4.0 (2027-01-02)
+
+### New
+
+- **See how to send an update to each store**: Once your game is out, New Game+ on the Roadmap shows the steps for each of your stores: try the update yourself, send it to players, post the patch notes, and go back if it breaks something. A button opens the store's own page for most steps. You send every update yourself.
+
 ## 0.3.4 (2027-01-02)
 
 ### Better
