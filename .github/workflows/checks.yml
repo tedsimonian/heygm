@@ -78,6 +78,8 @@ jobs:
       - run: pnpm test --project integration src/core/axi/windowsLauncher.integration.test.ts
       # Each system renames files in its own way (docs/saved-data-compatibility.md, "Older names").
       - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
+      # Each system pictures one window in its own way (docs/game-path.md, "The game's own window").
+      - run: pnpm test --project integration src/main/host/gameWindow.integration.test.ts
 
   saved-work-on-mac:
     name: Older saved work opens on a Mac
@@ -89,6 +91,7 @@ jobs:
       - *node
       - *install
       - run: pnpm test --project unit src/core/folderMove/olderNames.test.ts
+      - run: pnpm test --project integration src/main/host/gameWindow.integration.test.ts
 
   tests:
     name: Tests, part ${{ matrix.part }} of 8

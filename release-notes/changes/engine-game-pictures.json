@@ -5,11 +5,17 @@
       "id": "engine-game-pictures",
       "kind": "feature",
       "area": "other",
-      "title": "Watch your Godot or Unity game grow",
-      "body": "While helpers build your game, HeyGM now takes pictures of it in Godot and Unity too, not only of games that open in a browser. A script inside the engine takes them, so they use no AI and no tokens, and your files and saved games stay untouched.",
-      "noPicture": "It is the page people know from browser games, with another game in it.",
+      "title": "Watch your game grow, in any engine",
+      "body": "HeyGM now asks: “Would you like to get picture updates?” Say yes, and the newest picture of your game stays in the corner of the studio while helpers build it, whatever engine you use. HeyGM opens your game for a few seconds and takes a screenshot of that window only, with no AI and no tokens. Hide the corner, or turn pictures off there or in Settings, at any time.",
+      "picture": {
+        "dark": "engine-game-pictures-dark.webp",
+        "light": "engine-game-pictures-light.webp",
+        "alt": "A card in the studio's corner with the newest picture of a small game, a Hide button and the Picture updates switch, turned on."
+      },
       "noDocsSite": "The website does not say which games get pictures while they are built.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

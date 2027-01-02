@@ -6,9 +6,9 @@ import { changedPart, encodePng, type Picture } from "../playtest/picture";
 import { type Repeat, restClock } from "../restClock";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
-import { type EnginePictures, PICTURE_EVERY_MS } from "./enginePictures/enginePictures";
 import { pictureOf } from "./gamePicture";
 import { pageIn } from "./gamePlay";
+import type { GameWindows } from "./gameWindow/gameWindow";
 
 const LOOK_EVERY_MS = 5_000;
 /** The least time between two tries, so a helper that saves all the time costs little. */
@@ -23,12 +23,11 @@ const SAME = 0.005;
 const GAME_FILE =
   /\.(html?|css|m?js|json|wasm|png|jpe?g|webp|gif|svg|wav|mp3|ogg|m4a|woff2?|ttf|pck|data)$/i;
 
-/** What an engine's game is made of, its code included, since the engine reads it as it stands. */
-const ENGINE_FILE =
-  /\.(gd|cs|tscn|scn|tres|res|godot|gdshader|unity|prefab|asset|mat|shader|hlsl|inputactions|asmdef|json|txt|csv|png|jpe?g|webp|svg|tga|psd|wav|mp3|ogg|ttf|otf|glb|gltf|fbx|obj|blend)$/i;
-/** What an engine makes for itself. */
+/** Any engine may read any other file; these say nothing of how the game looks. */
+const NO_GAME_FILE = /\.(md|log|tmp)$|^LICEN[CS]E/i;
+/** What engines and tools make for themselves. */
 // i18n-exempt: folder names
-const ENGINE_MADE = new Set(["Library", "Temp", "Obj", "obj", "Logs", "UserSettings", "Build"]);
+const MADE = new Set(["Library", "Temp", "Obj", "obj", "Logs", "UserSettings", "Build", "target"]);
 
 type Shot = { id: number; at: number; picture: Picture; png: Buffer };
 type Watched = {
@@ -36,21 +35,28 @@ type Watched = {
   since: number;
   /** The first version of a game, which shows that a picture will come. */
   expected: boolean;
+  /** Whether it opens in a window of its own, for which a Mac must let HeyGM in. */
+  window: boolean;
   running: boolean;
   /** The files at the last look, and those of the last try: null before there is a page. */
   seen: string | null;
   tried: string | null;
   triedAt: number;
+  /** Whether the window was told that the Mac still has to say yes. */
+  asked: boolean;
+  taking: boolean;
   shots: Shot[];
 };
 
 type Pictured = {
   folder: string;
-  madeOf: RegExp;
+  isPart: (file: string) => boolean;
+  /** Changes with what the files do not say. */
+  stamp: string;
   /** The least time between two tries. */
   every: number;
-  /** Not waited for, and only one at a time. */
-  slow: boolean;
+  /** It opens in a window: not waited for, and only one at a time. */
+  window: boolean;
   picture: (taskId: string) => Promise<Picture | null>;
 };
 
@@ -58,7 +64,12 @@ type DiaryOptions = {
   tasks: Pick<TaskService, "listActive" | "onChange">;
   repoPath: (repoId: string) => string | undefined;
   pages: HostPlaytestPages | undefined;
-  engines?: Pick<EnginePictures, "gameIn" | "take" | "forget" | "dispose" | "opens">;
+  windows?: Pick<
+    GameWindows,
+    "gameIn" | "take" | "forget" | "dispose" | "canTake" | "allowed" | "ask" | "quiet" | "everyMs"
+  >;
+  /** Whether the person wants pictures; undefined until they were asked. */
+  wanted: () => boolean | undefined;
   changed: (diaries: GameDiary[]) => void;
   now?: () => number;
   every?: Repeat;
@@ -69,15 +80,15 @@ type DiaryOptions = {
 /**
  * The picture diary (docs/game-path.md, "The picture diary"): while a job on
  * this computer builds a game, a picture each time its files changed and the
- * game runs: in a hidden page, or through the engine it is made with. It
- * spends no tokens and tells no helper anything. The pictures live as long as
- * the job is open and the app runs.
+ * game runs: in a hidden page, or in its own window. None is taken before the
+ * person said yes. It spends no tokens and tells no helper anything. The
+ * pictures live as long as the job is open and the app runs.
  */
 export class GameDiaries {
   private readonly watched = new Map<string, Watched>();
   private jobs: TaskRecord[] | null = null;
   private looking = false;
-  /** The one engine at work on a picture; a second would slow the helpers down. */
+  /** The one game that is open for a picture; a second would slow the helpers down. */
   private taking: Promise<void> | null = null;
   private lastId = 0;
   private readonly stops: (() => void)[];
@@ -92,10 +103,20 @@ export class GameDiaries {
   }
 
   view(): GameDiary[] {
-    return [...this.watched].flatMap(([taskId, { repoId, since, shots, expected }]) =>
-      expected || shots.length > 0
-        ? [{ taskId, repoId, since, shots: shots.map(({ id, at }) => ({ id, at })) }]
-        : [],
+    return [...this.watched].flatMap(
+      ([taskId, { repoId, since, shots, expected, window, taking }]) =>
+        expected || shots.length > 0
+          ? [
+              {
+                taskId,
+                repoId,
+                since,
+                shots: shots.map(({ id, at }) => ({ id, at })),
+                ...(this.systemAsks(window) ? { systemAsks: true as const } : {}),
+                ...(taking ? { taking: true as const } : {}),
+              },
+            ]
+          : [],
     );
   }
 
@@ -106,14 +127,35 @@ export class GameDiaries {
 
   /** The job makes a first version that can be pictured here, so the person may look forward to it. */
   async expect(taskId: string, repoId: string, engine?: string): Promise<void> {
-    if (engine ? !(await this.options.engines?.opens(engine)) : !this.options.pages) return;
-    this.watch(taskId, repoId).expected = true;
+    const { windows, pages } = this.options;
+    if (engine ? !(await windows?.canTake()) : !pages) return;
+    const watched = this.watch(taskId, repoId);
+    watched.expected = true;
+    watched.window = engine !== undefined;
     this.tell();
+  }
+
+  /** The person wants their Mac to ask for its own permission. */
+  async allow(): Promise<null> {
+    await this.options.windows?.ask();
+    return null;
+  }
+
+  /** The person turned the pictures on or off: a game that is open for one closes at once. */
+  wantedChanged(): void {
+    if (!this.options.wanted())
+      for (const id of this.watched.keys()) void this.options.windows?.forget(id);
+    this.tell();
+  }
+
+  /** The person said yes, and only their Mac still has to. */
+  private systemAsks(window: boolean): boolean {
+    return window && this.options.wanted() === true && this.options.windows?.allowed() === false;
   }
 
   dispose(): void {
     for (const stop of this.stops) stop();
-    this.options.engines?.dispose();
+    this.options.windows?.dispose();
   }
 
   /** One look at every open job; a look that still runs is never joined by another. */
@@ -127,7 +169,7 @@ export class GameDiaries {
       const gone = [...this.watched.keys()].filter((id) => !open.has(id));
       for (const id of gone) {
         this.watched.delete(id);
-        void this.options.engines?.forget(id);
+        void this.options.windows?.forget(id);
       }
       if (gone.length > 0) this.tell();
       for (const job of jobs) if (job.worktreeDir) await this.lookAt(job).catch(() => {});
@@ -151,8 +193,14 @@ export class GameDiaries {
     watched.running = running;
     if (stopped && watched.seen === watched.tried) return;
 
+    const wanted = this.options.wanted();
+    if (wanted === false) return;
     const game = await this.gameIn(job.worktreeDir);
     if (!game) return;
+    if (watched.window !== game.window) {
+      watched.window = game.window;
+      this.tell();
+    }
     const files = await filesOf(game);
     if (watched.seen === null) {
       const home = job.repoId ? this.options.repoPath(job.repoId) : undefined;
@@ -163,44 +211,71 @@ export class GameDiaries {
     watched.seen = files;
     if (!settled || files === watched.tried) return;
     if (watched.triedAt > 0 && this.now() - watched.triedAt < game.every) return;
-    if (game.slow && this.taking) return;
+    if (!wanted) {
+      // A picture would be taken now, so this is when the question makes sense.
+      if (!watched.expected) {
+        watched.expected = true;
+        this.tell();
+      }
+      return;
+    }
+    if (game.window && this.taking) return;
+    if (this.systemAsks(game.window)) {
+      if (!watched.asked) this.tell();
+      watched.asked = true;
+      return;
+    }
+    if (watched.asked) this.tell();
+    watched.asked = false;
+    if (game.window && !this.options.windows?.quiet()) return;
     watched.tried = files;
     watched.triedAt = this.now();
-    const taken = game.picture(job.id).then((picture) => {
-      if (picture && this.watched.get(job.id) === watched) this.keep(watched, picture);
-    });
-    if (!game.slow) return taken;
-    // An engine may need minutes, and other jobs are looked at meanwhile.
-    this.taking = taken
+    // Before the game opens, so the person knows why its window comes.
+    watched.taking = true;
+    this.tell();
+    const taken = game
+      .picture(job.id)
+      .then((picture) => {
+        if (picture && this.options.wanted() && this.watched.get(job.id) === watched)
+          this.keep(watched, picture);
+      })
       .catch(() => {})
-      .then(() => {
-        watched.triedAt = this.now();
-        this.taking = null;
+      .finally(() => {
+        watched.taking = false;
+        this.tell();
       });
+    if (!game.window) return taken;
+    // Opening a game may need minutes, and other jobs are looked at meanwhile.
+    this.taking = taken.then(() => {
+      watched.triedAt = this.now();
+      this.taking = null;
+    });
   }
 
-  /** What a picture can be taken of: a page a browser opens, or else a game an engine here opens. */
+  /** What a picture can be taken of: a page a browser opens, or else a game that opens in a window. */
   private async gameIn(workingCopy: string): Promise<Pictured | null> {
-    const { pages, engines } = this.options;
+    const { pages, windows } = this.options;
     const page = pages && (await pageIn(workingCopy));
     if (page) {
       const folder = dirname(page.path);
       return {
         folder,
-        madeOf: GAME_FILE,
+        isPart: (file) => GAME_FILE.test(file),
+        stamp: "",
         every: TRY_EVERY_MS,
-        slow: false,
+        window: false,
         picture: () => (this.options.picture ?? pictureOf)(pages, folder),
       };
     }
-    const game = await engines?.gameIn(workingCopy);
-    if (!engines || !game) return null;
+    const opener = (await windows?.canTake()) && (await windows?.gameIn(workingCopy));
+    if (!windows || !opener) return null;
     return {
-      folder: game.folder,
-      madeOf: ENGINE_FILE,
-      every: PICTURE_EVERY_MS[game.engine],
-      slow: true,
-      picture: (taskId) => engines.take(taskId, game),
+      folder: workingCopy,
+      isPart: (file) => !NO_GAME_FILE.test(file),
+      stamp: opener.stamp,
+      every: windows.everyMs,
+      window: true,
+      picture: (taskId) => windows.take(taskId, workingCopy, opener),
     };
   }
 
@@ -223,6 +298,9 @@ export class GameDiaries {
         repoId,
         since: startedAt ?? this.now(),
         expected: false,
+        window: false,
+        asked: false,
+        taking: false,
         running: false,
         seen: null,
         tried: null,
@@ -244,16 +322,16 @@ export class GameDiaries {
 }
 
 /** Every game file's place, size and time in one text, without reading the files. */
-async function filesOf({ folder, madeOf }: Pick<Pictured, "folder" | "madeOf">): Promise<string> {
-  const found: string[] = [];
+async function filesOf({ folder, isPart, window, stamp }: Pictured): Promise<string> {
+  const found: string[] = [stamp];
   const walk = async (inside: string): Promise<void> => {
     for (const entry of await readdir(join(folder, inside), { withFileTypes: true })) {
       if (found.length >= FILES_READ) return;
       if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
-      if (madeOf === ENGINE_FILE && ENGINE_MADE.has(entry.name)) continue;
+      if (window && MADE.has(entry.name)) continue;
       const path = join(inside, entry.name);
       if (entry.isDirectory()) await walk(path);
-      else if (entry.isFile() && madeOf.test(entry.name)) {
+      else if (entry.isFile() && isPart(entry.name)) {
         const { size, mtimeMs } = await stat(join(folder, path));
         found.push(`${path} ${size} ${mtimeMs}`);
       }

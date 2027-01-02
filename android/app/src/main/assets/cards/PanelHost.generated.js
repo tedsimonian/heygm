@@ -128836,6 +128836,881 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Send`;
   }
+  function gameShotsAnytime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكنك إيقافه في أي وقت.`;
+      case "cs":
+        return `Kdykoli to můžete vypnout.`;
+      case "de":
+        return `Du kannst es jederzeit ausschalten.`;
+      case "es":
+        return `Puedes desactivarlo cuando quieras.`;
+      case "fr":
+        return `Vous pouvez le désactiver à tout moment.`;
+      case "ja":
+        return `いつでもオフにできます。`;
+      case "ko":
+        return `언제든지 끌 수 있어요.`;
+      case "pl":
+        return `Możesz to wyłączyć w każdej chwili.`;
+      case "pt-BR":
+        return `Desative quando quiser.`;
+      case "ru":
+        return `Это можно выключить в любой момент.`;
+      case "vi":
+        return `Bạn có thể tắt bất cứ lúc nào.`;
+      case "zh-Hans":
+        return `你可以随时关闭。`;
+      case "zh-Hant":
+        return `你可以隨時關閉。`;
+      case "en-XA":
+        return `[Ţûŕñ îţ öƒƒ áţ áñý ţîɱé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn it off at any time.‬`;
+    }
+    return `Turn it off at any time.`;
+  }
+  function gameShotsAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل تريد أن تصلك صور جديدة للعبتك؟`;
+      case "cs":
+        return `Chcete dostávat obrázky své hry?`;
+      case "de":
+        return `Möchtest du Bilder von deinem Spiel bekommen?`;
+      case "es":
+        return `¿Quieres recibir imágenes de tu juego?`;
+      case "fr":
+        return `Voulez-vous recevoir des images de votre jeu ?`;
+      case "ja":
+        return `ゲームの画像を受け取りますか？`;
+      case "ko":
+        return `게임 그림을 받아 볼까요?`;
+      case "pl":
+        return `Chcesz dostawać obrazy swojej gry?`;
+      case "pt-BR":
+        return `Quer receber imagens do seu jogo?`;
+      case "ru":
+        return `Хотите получать картинки вашей игры?`;
+      case "vi":
+        return `Bạn có muốn nhận ảnh mới của trò chơi không?`;
+      case "zh-Hans":
+        return `想收到游戏的新图片吗？`;
+      case "zh-Hant":
+        return `想收到遊戲的新圖片嗎？`;
+      case "en-XA":
+        return `[Ŵöûļð ýöû ļîķé ţö ĝéţ þîçţûŕé ûþðáţéš? ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Would you like to get picture updates?‬`;
+    }
+    return `Would you like to get picture updates?`;
+  }
+  function gameShotsBig() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرض هذه الصورة كبيرة`;
+      case "cs":
+        return `Zobrazit tento obrázek velký`;
+      case "de":
+        return `Dieses Bild groß ansehen`;
+      case "es":
+        return `Ver esta imagen en grande`;
+      case "fr":
+        return `Voir cette image en grand`;
+      case "ja":
+        return `この画像を大きく見る`;
+      case "ko":
+        return `이 그림 크게 보기`;
+      case "pl":
+        return `Zobacz ten obraz w dużym rozmiarze`;
+      case "pt-BR":
+        return `Ver esta imagem grande`;
+      case "ru":
+        return `Показать эту картинку крупно`;
+      case "vi":
+        return `Xem ảnh này cỡ lớn`;
+      case "zh-Hans":
+        return `放大查看这张图片`;
+      case "zh-Hant":
+        return `放大檢視這張圖片`;
+      case "en-XA":
+        return `[Šéé ţĥîš þîçţûŕé ƀîĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮See this picture big‬`;
+    }
+    return `See this picture big`;
+  }
+  function gameShotsFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستظهر صورتك الأولى هنا.`;
+      case "cs":
+        return `Tady bude váš první obrázek.`;
+      case "de":
+        return `Hier erscheint dein erstes Bild.`;
+      case "es":
+        return `Tu primera imagen estará aquí.`;
+      case "fr":
+        return `Votre première image sera ici.`;
+      case "ja":
+        return `最初の画像がここに表示されます。`;
+      case "ko":
+        return `첫 그림이 여기에 나와요.`;
+      case "pl":
+        return `Tu pojawi się pierwszy obraz.`;
+      case "pt-BR":
+        return `Sua primeira imagem vai aparecer aqui.`;
+      case "ru":
+        return `Здесь будет первая картинка.`;
+      case "vi":
+        return `Ảnh đầu tiên sẽ ở đây.`;
+      case "zh-Hans":
+        return `第一张图片会出现在这里。`;
+      case "zh-Hant":
+        return `第一張圖片會出現在這裡。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ þîçţûŕé ŵîļļ ƀé ĥéŕé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first picture will be here.‬`;
+    }
+    return `Your first picture will be here.`;
+  }
+  function gameShotsFree() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستخدم الذكاء الاصطناعي ولا الرموز.`;
+      case "cs":
+        return `Nepoužívá AI ani tokeny.`;
+      case "de":
+        return `Es braucht keine KI und keine Tokens.`;
+      case "es":
+        return `No usa IA ni tokens.`;
+      case "fr":
+        return `Cela n’utilise ni IA ni jetons.`;
+      case "ja":
+        return `AI もトークンも使いません。`;
+      case "ko":
+        return `AI도 토큰도 쓰지 않아요.`;
+      case "pl":
+        return `Nie używa AI ani tokenów.`;
+      case "pt-BR":
+        return `Não usa IA nem tokens.`;
+      case "ru":
+        return `Это не использует ИИ и токены.`;
+      case "vi":
+        return `Không dùng AI và không tốn token.`;
+      case "zh-Hans":
+        return `不使用 AI，也不使用 token。`;
+      case "zh-Hant":
+        return `不使用 AI，也不使用 token。`;
+      case "en-XA":
+        return `[Îţ ûšéš ñö ÅÎ áñð ñö ţöķéñš. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It uses no AI and no tokens.‬`;
+    }
+    return `It uses no AI and no tokens.`;
+  }
+  function gameShotsHide() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إخفاء`;
+      case "cs":
+        return `Skrýt`;
+      case "de":
+        return `Ausblenden`;
+      case "es":
+        return `Ocultar`;
+      case "fr":
+        return `Masquer`;
+      case "ja":
+        return `隠す`;
+      case "ko":
+        return `숨기기`;
+      case "pl":
+        return `Ukryj`;
+      case "pt-BR":
+        return `Ocultar`;
+      case "ru":
+        return `Скрыть`;
+      case "vi":
+        return `Ẩn`;
+      case "zh-Hans":
+        return `隐藏`;
+      case "zh-Hant":
+        return `隱藏`;
+      case "en-XA":
+        return `[Ĥîðé ~~]`;
+      case "ar-XB":
+        return `‮Hide‬`;
+    }
+    return `Hide`;
+  }
+  function gameShotsLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس الآن`;
+      case "cs":
+        return `Teď ne`;
+      case "de":
+        return `Nicht jetzt`;
+      case "es":
+        return `Ahora no`;
+      case "fr":
+        return `Pas maintenant`;
+      case "ja":
+        return `今はしない`;
+      case "ko":
+        return `나중에`;
+      case "pl":
+        return `Nie teraz`;
+      case "pt-BR":
+        return `Agora não`;
+      case "ru":
+        return `Не сейчас`;
+      case "vi":
+        return `Để sau`;
+      case "zh-Hans":
+        return `暂时不要`;
+      case "zh-Hant":
+        return `暫時不要`;
+      case "en-XA":
+        return `[Ñöţ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Not now‬`;
+    }
+    return `Not now`;
+  }
+  function gameShotsMac() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جهاز Mac يسأل أيضًا`;
+      case "cs":
+        return `Váš Mac se ptá také`;
+      case "de":
+        return `Dein Mac fragt auch`;
+      case "es":
+        return `Tu Mac también pregunta`;
+      case "fr":
+        return `Votre Mac demande aussi`;
+      case "ja":
+        return `Mac も確認します`;
+      case "ko":
+        return `Mac도 물어봐요`;
+      case "pl":
+        return `Twój Mac też pyta`;
+      case "pt-BR":
+        return `Seu Mac também pergunta`;
+      case "ru":
+        return `Ваш Mac тоже спрашивает`;
+      case "vi":
+        return `Máy Mac của bạn cũng hỏi`;
+      case "zh-Hans":
+        return `你的 Mac 也会询问`;
+      case "zh-Hant":
+        return `你的 Mac 也會詢問`;
+      case "en-XA":
+        return `[Ýöûŕ Ṁáç ášķš ţöö ~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Mac asks too‬`;
+    }
+    return `Your Mac asks too`;
+  }
+  function gameShotsMacOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح إعدادات Mac`;
+      case "cs":
+        return `Otevřít nastavení Macu`;
+      case "de":
+        return `Mac-Einstellungen öffnen`;
+      case "es":
+        return `Abrir ajustes del Mac`;
+      case "fr":
+        return `Ouvrir les réglages du Mac`;
+      case "ja":
+        return `Mac の設定を開く`;
+      case "ko":
+        return `Mac 설정 열기`;
+      case "pl":
+        return `Otwórz ustawienia Maca`;
+      case "pt-BR":
+        return `Abrir ajustes do Mac`;
+      case "ru":
+        return `Открыть настройки Mac`;
+      case "vi":
+        return `Mở cài đặt Mac`;
+      case "zh-Hans":
+        return `打开 Mac 设置`;
+      case "zh-Hant":
+        return `打開 Mac 設定`;
+      case "en-XA":
+        return `[Öþéñ Ṁáç šéţţîñĝš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Mac settings‬`;
+    }
+    return `Open Mac settings`;
+  }
+  function gameShotsMacWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يطلب Mac موافقتك قبل أن يلتقط أي تطبيق لقطات شاشة. شغّل HeyGM في القائمة التي تُفتح.`;
+      case "cs":
+        return `Mac chce váš vlastní souhlas, než aplikace smí pořizovat snímky obrazovky. V seznamu, který se otevře, zapněte HeyGM.`;
+      case "de":
+        return `Ein Mac will dein eigenes Ja, bevor eine App Screenshots machen darf. Schalte HeyGM in der Liste ein, die sich öffnet.`;
+      case "es":
+        return `Un Mac pide tu propio sí antes de que una app pueda hacer capturas. Activa HeyGM en la lista que se abre.`;
+      case "fr":
+        return `Un Mac veut votre propre accord avant qu’une app puisse prendre des captures d’écran. Activez HeyGM dans la liste qui s’ouvre.`;
+      case "ja":
+        return `Mac では、アプリがスクリーンショットを撮る前に本人の許可が必要です。開いたリストで HeyGM をオンにしてください。`;
+      case "ko":
+        return `Mac은 앱이 스크린샷을 찍기 전에 직접 허락해 달라고 해요. 열리는 목록에서 HeyGM을 켜 주세요.`;
+      case "pl":
+        return `Mac wymaga Twojej zgody, zanim aplikacja może robić zrzuty ekranu. Włącz HeyGM na liście, która się otworzy.`;
+      case "pt-BR":
+        return `Um Mac pede o seu próprio sim antes que um app possa tirar capturas de tela. Ative o HeyGM na lista que abrir.`;
+      case "ru":
+        return `Mac ждёт вашего согласия, прежде чем приложение сможет делать снимки экрана. Включите HeyGM в списке, который откроется.`;
+      case "vi":
+        return `Mac cần chính bạn đồng ý trước khi một ứng dụng được chụp màn hình. Hãy bật HeyGM trong danh sách mở ra.`;
+      case "zh-Hans":
+        return `在 Mac 上，应用截图前需要你亲自同意。请在打开的列表里开启 HeyGM。`;
+      case "zh-Hant":
+        return `在 Mac 上，App 截圖前需要你親自同意。請在打開的清單裡開啟 HeyGM。`;
+      case "en-XA":
+        return `[Å Ṁáç ŵáñţš ýöûŕ öŵñ ýéš ƀéƒöŕé áñ áþþ ɱáý ţáķé šçŕééñšĥöţš. Ţûŕñ öñ ĤéýĜṀ îñ ţĥé ļîšţ ţĥáţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A Mac wants your own yes before an app may take screenshots. Turn on HeyGM in the list that opens.‬`;
+    }
+    return `A Mac wants your own yes before an app may take screenshots. Turn on HeyGM in the list that opens.`;
+  }
+  function gameShotsNo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا، شكرًا`;
+      case "cs":
+        return `Ne, děkuji`;
+      case "de":
+        return `Nein danke`;
+      case "es":
+        return `No, gracias`;
+      case "fr":
+        return `Non merci`;
+      case "ja":
+        return `いいえ`;
+      case "ko":
+        return `아니요`;
+      case "pl":
+        return `Nie, dziękuję`;
+      case "pt-BR":
+        return `Não, obrigado`;
+      case "ru":
+        return `Нет, спасибо`;
+      case "vi":
+        return `Không, cảm ơn`;
+      case "zh-Hans":
+        return `不用了`;
+      case "zh-Hant":
+        return `不用了`;
+      case "en-XA":
+        return `[Ñö ţĥáñķš ~~~]`;
+      case "ar-XB":
+        return `‮No thanks‬`;
+    }
+    return `No thanks`;
+  }
+  function gameShotsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصور الجديدة متوقفة`;
+      case "cs":
+        return `Nové obrázky jsou vypnuté`;
+      case "de":
+        return `Neue Bilder sind aus`;
+      case "es":
+        return `Las imágenes nuevas están desactivadas`;
+      case "fr":
+        return `Les nouvelles images sont désactivées`;
+      case "ja":
+        return `新しい画像はオフです`;
+      case "ko":
+        return `새 그림이 꺼져 있어요`;
+      case "pl":
+        return `Nowe obrazy są wyłączone`;
+      case "pt-BR":
+        return `As novas imagens estão desativadas`;
+      case "ru":
+        return `Новые картинки выключены`;
+      case "vi":
+        return `Ảnh mới đang tắt`;
+      case "zh-Hans":
+        return `新图片已关闭`;
+      case "zh-Hant":
+        return `新圖片已關閉`;
+      case "en-XA":
+        return `[Þîçţûŕé ûþðáţéš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Picture updates are off‬`;
+    }
+    return `Picture updates are off`;
+  }
+  function gameShotsOffChip() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصور متوقفة`;
+      case "cs":
+        return `Obrázky vypnuté`;
+      case "de":
+        return `Bilder aus`;
+      case "es":
+        return `Imágenes desactivadas`;
+      case "fr":
+        return `Images désactivées`;
+      case "ja":
+        return `画像オフ`;
+      case "ko":
+        return `그림 꺼짐`;
+      case "pl":
+        return `Obrazy wyłączone`;
+      case "pt-BR":
+        return `Imagens desativadas`;
+      case "ru":
+        return `Картинки выключены`;
+      case "vi":
+        return `Đã tắt ảnh`;
+      case "zh-Hans":
+        return `图片已关闭`;
+      case "zh-Hant":
+        return `圖片已關閉`;
+      case "en-XA":
+        return `[Þîçţûŕéš öƒƒ ~~~~]`;
+      case "ar-XB":
+        return `‮Pictures off‬`;
+    }
+    return `Pictures off`;
+  }
+  function gameShotsOffNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تصل صور جديدة.`;
+      case "cs":
+        return `Nové obrázky nepřicházejí.`;
+      case "de":
+        return `Es kommen keine neuen Bilder.`;
+      case "es":
+        return `No llegan imágenes nuevas.`;
+      case "fr":
+        return `Aucune nouvelle image n’arrive.`;
+      case "ja":
+        return `新しい画像は届きません。`;
+      case "ko":
+        return `새 그림이 오지 않아요.`;
+      case "pl":
+        return `Nowe obrazy nie przychodzą.`;
+      case "pt-BR":
+        return `Não chegam novas imagens.`;
+      case "ru":
+        return `Новые картинки не приходят.`;
+      case "vi":
+        return `Không có ảnh mới.`;
+      case "zh-Hans":
+        return `不会再有新图片。`;
+      case "zh-Hant":
+        return `不會再有新圖片。`;
+      case "en-XA":
+        return `[Ñö ñéŵ þîçţûŕéš çöɱé. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No new pictures come.‬`;
+    }
+    return `No new pictures come.`;
+  }
+  function gameShotsOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح HeyGM لعبتك بضع ثوانٍ ويلتقط صورة لتلك النافذة فقط.`;
+      case "cs":
+        return `HeyGM hru na pár sekund otevře a pořídí obrázek jen toho okna.`;
+      case "de":
+        return `HeyGM öffnet dein Spiel für ein paar Sekunden und macht nur von diesem Fenster ein Bild.`;
+      case "es":
+        return `HeyGM abre tu juego unos segundos y hace una imagen solo de esa ventana.`;
+      case "fr":
+        return `HeyGM ouvre votre jeu quelques secondes et prend une image de cette fenêtre seulement.`;
+      case "ja":
+        return `HeyGM は数秒だけゲームを開き、そのウィンドウだけを撮ります。`;
+      case "ko":
+        return `HeyGM은 게임을 몇 초 동안 열고 그 창만 찍어요.`;
+      case "pl":
+        return `HeyGM otwiera grę na kilka sekund i robi obraz tylko tego okna.`;
+      case "pt-BR":
+        return `O HeyGM abre seu jogo por alguns segundos e tira uma imagem só dessa janela.`;
+      case "ru":
+        return `HeyGM открывает игру на несколько секунд и снимает только это окно.`;
+      case "vi":
+        return `HeyGM mở trò chơi vài giây và chỉ chụp cửa sổ đó.`;
+      case "zh-Hans":
+        return `HeyGM 会打开你的游戏几秒钟，只截取那个窗口。`;
+      case "zh-Hant":
+        return `HeyGM 會打開你的遊戲幾秒鐘，只擷取那個視窗。`;
+      case "en-XA":
+        return `[ĤéýĜṀ öþéñš ýöûŕ ĝáɱé ƒöŕ á ƒéŵ šéçöñðš áñð ţáķéš á þîçţûŕé öƒ ţĥáţ ŵîñðöŵ öñļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM opens your game for a few seconds and takes a picture of that window only.‬`;
+    }
+    return `HeyGM opens your game for a few seconds and takes a picture of that window only.`;
+  }
+  function gameShotsSetting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صور جديدة أثناء بناء لعبتك`;
+      case "cs":
+        return `Nové obrázky, když se hra staví`;
+      case "de":
+        return `Neue Bilder, während dein Spiel entsteht`;
+      case "es":
+        return `Imágenes nuevas mientras se crea tu juego`;
+      case "fr":
+        return `Nouvelles images pendant la construction du jeu`;
+      case "ja":
+        return `ゲームを作っている間の新しい画像`;
+      case "ko":
+        return `게임을 만드는 동안 새 그림 받기`;
+      case "pl":
+        return `Nowe obrazy podczas budowania gry`;
+      case "pt-BR":
+        return `Novas imagens enquanto seu jogo é criado`;
+      case "ru":
+        return `Новые картинки, пока создаётся игра`;
+      case "vi":
+        return `Ảnh mới trong lúc làm trò chơi`;
+      case "zh-Hans":
+        return `制作游戏时的新图片`;
+      case "zh-Hant":
+        return `製作遊戲時的新圖片`;
+      case "en-XA":
+        return `[Þîçţûŕé ûþðáţéš ŵĥîļé ýöûŕ ĝáɱé îš ƀûîļţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Picture updates while your game is built‬`;
+    }
+    return `Picture updates while your game is built`;
+  }
+  function gameShotsSettingNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يلتقط HeyGM صور نافذة لعبتك فقط. يفتح لعبتك بضع ثوانٍ ثم يغلقها. ينطبق هذا على كل ألعابك ولا يستخدم الذكاء الاصطناعي ولا الرموز.`;
+      case "cs":
+        return `HeyGM pořizuje snímky jen okna vaší hry. Hru na pár sekund otevře a pak zavře. Platí to pro všechny vaše hry a nepoužívá to AI ani tokeny.`;
+      case "de":
+        return `HeyGM macht nur vom Fenster deines Spiels Screenshots. Es öffnet dein Spiel für ein paar Sekunden und schließt es wieder. Das gilt für alle deine Spiele und braucht keine KI und keine Tokens.`;
+      case "es":
+        return `HeyGM solo hace capturas de la ventana de tu juego. Abre tu juego unos segundos y luego lo cierra. Vale para todos tus juegos y no usa IA ni tokens.`;
+      case "fr":
+        return `HeyGM prend des captures de la fenêtre de votre jeu seulement. Il ouvre votre jeu quelques secondes, puis le ferme. Cela vaut pour tous vos jeux et n’utilise ni IA ni jetons.`;
+      case "ja":
+        return `HeyGM はゲームのウィンドウだけを撮ります。数秒だけゲームを開いて、閉じます。すべてのゲームに適用され、AI もトークンも使いません。`;
+      case "ko":
+        return `HeyGM은 게임 창만 찍어요. 게임을 몇 초 동안 열었다가 닫아요. 모든 게임에 적용되고 AI도 토큰도 쓰지 않아요.`;
+      case "pl":
+        return `HeyGM robi zrzuty tylko okna Twojej gry. Otwiera grę na kilka sekund, a potem ją zamyka. Dotyczy to wszystkich Twoich gier i nie używa AI ani tokenów.`;
+      case "pt-BR":
+        return `O HeyGM tira capturas só da janela do seu jogo. Ele abre seu jogo por alguns segundos e depois fecha. Vale para todos os seus jogos e não usa IA nem tokens.`;
+      case "ru":
+        return `HeyGM снимает только окно вашей игры. Он открывает игру на несколько секунд, а затем закрывает. Это действует для всех ваших игр и не использует ИИ и токены.`;
+      case "vi":
+        return `HeyGM chỉ chụp cửa sổ trò chơi của bạn. Nó mở trò chơi vài giây rồi đóng lại. Áp dụng cho mọi trò chơi của bạn, không dùng AI và không tốn token.`;
+      case "zh-Hans":
+        return `HeyGM 只截取你的游戏窗口。它会打开游戏几秒钟，然后关闭。这对你的所有游戏都有效，不使用 AI，也不使用 token。`;
+      case "zh-Hant":
+        return `HeyGM 只擷取你的遊戲視窗。它會打開遊戲幾秒鐘，然後關閉。這對你的所有遊戲都有效，不使用 AI，也不使用 token。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ţáķéš šçŕééñšĥöţš öƒ ýöûŕ ĝáɱé’š ŵîñðöŵ öñļý. Îţ öþéñš ýöûŕ ĝáɱé ƒöŕ á ƒéŵ šéçöñðš, ţĥéñ çļöšéš îţ. Ţĥîš çöûñţš ƒöŕ áļļ ýöûŕ ĝáɱéš áñð ûšéš ñö ÅÎ áñð ñö ţöķéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM takes screenshots of your game’s window only. It opens your game for a few seconds, then closes it. This counts for all your games and uses no AI and no tokens.‬`;
+    }
+    return `HeyGM takes screenshots of your game’s window only. It opens your game for a few seconds, then closes it. This counts for all your games and uses no AI and no tokens.`;
+  }
+  function gameShotsShots() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيلتقط HeyGM لقطات شاشة لنافذة لعبتك.`;
+      case "cs":
+        return `HeyGM bude pořizovat snímky okna vaší hry.`;
+      case "de":
+        return `HeyGM macht Screenshots vom Fenster deines Spiels.`;
+      case "es":
+        return `HeyGM hará capturas de pantalla de la ventana de tu juego.`;
+      case "fr":
+        return `HeyGM prendra des captures d’écran de la fenêtre de votre jeu.`;
+      case "ja":
+        return `HeyGM がゲームのウィンドウのスクリーンショットを撮ります。`;
+      case "ko":
+        return `HeyGM이 게임 창의 스크린샷을 찍어요.`;
+      case "pl":
+        return `HeyGM będzie robić zrzuty ekranu okna Twojej gry.`;
+      case "pt-BR":
+        return `O HeyGM vai tirar capturas de tela da janela do seu jogo.`;
+      case "ru":
+        return `HeyGM будет делать снимки окна вашей игры.`;
+      case "vi":
+        return `HeyGM sẽ chụp màn hình cửa sổ trò chơi của bạn.`;
+      case "zh-Hans":
+        return `HeyGM 会截取你的游戏窗口。`;
+      case "zh-Hant":
+        return `HeyGM 會擷取你的遊戲視窗。`;
+      case "en-XA":
+        return `[ĤéýĜṀ ŵîļļ ţáķé šçŕééñšĥöţš öƒ ýöûŕ ĝáɱé’š ŵîñðöŵ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮HeyGM will take screenshots of your game’s window.‬`;
+    }
+    return `HeyGM will take screenshots of your game’s window.`;
+  }
+  function gameShotsSmall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصغير`;
+      case "cs":
+        return `Zmenšit`;
+      case "de":
+        return `Verkleinern`;
+      case "es":
+        return `Hacerla pequeña`;
+      case "fr":
+        return `Réduire`;
+      case "ja":
+        return `小さくする`;
+      case "ko":
+        return `작게 보기`;
+      case "pl":
+        return `Zmniejsz`;
+      case "pt-BR":
+        return `Diminuir`;
+      case "ru":
+        return `Уменьшить`;
+      case "vi":
+        return `Thu nhỏ`;
+      case "zh-Hans":
+        return `缩小`;
+      case "zh-Hant":
+        return `縮小`;
+      case "en-XA":
+        return `[Ṁáķé îţ šɱáļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Make it small‬`;
+    }
+    return `Make it small`;
+  }
+  function gameShotsSwitch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صور جديدة`;
+      case "cs":
+        return `Nové obrázky`;
+      case "de":
+        return `Neue Bilder`;
+      case "es":
+        return `Imágenes nuevas`;
+      case "fr":
+        return `Nouvelles images`;
+      case "ja":
+        return `新しい画像`;
+      case "ko":
+        return `새 그림`;
+      case "pl":
+        return `Nowe obrazy`;
+      case "pt-BR":
+        return `Novas imagens`;
+      case "ru":
+        return `Новые картинки`;
+      case "vi":
+        return `Ảnh mới`;
+      case "zh-Hans":
+        return `新图片`;
+      case "zh-Hant":
+        return `新圖片`;
+      case "en-XA":
+        return `[Þîçţûŕé ûþðáţéš ~~~~~]`;
+      case "ar-XB":
+        return `‮Picture updates‬`;
+    }
+    return `Picture updates`;
+  }
+  function gameShotsTaking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري التقاط صورة الآن`;
+      case "cs":
+        return `Právě se pořizuje snímek`;
+      case "de":
+        return `Screenshot wird gerade gemacht`;
+      case "es":
+        return `Haciendo una captura ahora`;
+      case "fr":
+        return `Capture d’écran en cours`;
+      case "ja":
+        return `スクリーンショットを撮っています`;
+      case "ko":
+        return `지금 스크린샷을 찍고 있어요`;
+      case "pl":
+        return `Trwa robienie zrzutu ekranu`;
+      case "pt-BR":
+        return `Tirando uma captura agora`;
+      case "ru":
+        return `Сейчас делается снимок`;
+      case "vi":
+        return `Đang chụp màn hình`;
+      case "zh-Hans":
+        return `正在截图`;
+      case "zh-Hant":
+        return `正在截圖`;
+      case "en-XA":
+        return `[Ţáķîñĝ á šçŕééñšĥöţ ñöŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Taking a screenshot now‬`;
+    }
+    return `Taking a screenshot now`;
+  }
+  function gameShotsTakingNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُفتح لعبتك للحظة.`;
+      case "cs":
+        return `Hra se na chvíli otevře.`;
+      case "de":
+        return `Dein Spiel öffnet sich kurz.`;
+      case "es":
+        return `Tu juego se abre un momento.`;
+      case "fr":
+        return `Votre jeu s’ouvre un instant.`;
+      case "ja":
+        return `ゲームが少しの間開きます。`;
+      case "ko":
+        return `게임이 잠깐 열려요.`;
+      case "pl":
+        return `Gra otwiera się na chwilę.`;
+      case "pt-BR":
+        return `Seu jogo abre por um momento.`;
+      case "ru":
+        return `Игра открывается на мгновение.`;
+      case "vi":
+        return `Trò chơi mở ra trong chốc lát.`;
+      case "zh-Hans":
+        return `你的游戏会打开一会儿。`;
+      case "zh-Hant":
+        return `你的遊戲會打開一會兒。`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé öþéñš ƒöŕ á ɱöɱéñţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game opens for a moment.‬`;
+    }
+    return `Your game opens for a moment.`;
+  }
+  function gameShotsTurnOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّل الصور الجديدة لترى لعبتك هنا.`;
+      case "cs":
+        return `Zapněte nové obrázky a uvidíte tu svou hru.`;
+      case "de":
+        return `Schalte neue Bilder ein, um dein Spiel hier zu sehen.`;
+      case "es":
+        return `Activa las imágenes nuevas para ver tu juego aquí.`;
+      case "fr":
+        return `Activez les nouvelles images pour voir votre jeu ici.`;
+      case "ja":
+        return `新しい画像をオンにすると、ここにゲームが表示されます。`;
+      case "ko":
+        return `새 그림을 켜면 여기에서 게임을 볼 수 있어요.`;
+      case "pl":
+        return `Włącz nowe obrazy, aby zobaczyć tu swoją grę.`;
+      case "pt-BR":
+        return `Ative as novas imagens para ver seu jogo aqui.`;
+      case "ru":
+        return `Включите новые картинки, чтобы видеть здесь свою игру.`;
+      case "vi":
+        return `Bật ảnh mới để thấy trò chơi ở đây.`;
+      case "zh-Hans":
+        return `开启新图片，就能在这里看到你的游戏。`;
+      case "zh-Hant":
+        return `開啟新圖片，就能在這裡看到你的遊戲。`;
+      case "en-XA":
+        return `[Ţûŕñ öñ þîçţûŕé ûþðáţéš ţö šéé ýöûŕ ĝáɱé ĥéŕé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on picture updates to see your game here.‬`;
+    }
+    return `Turn on picture updates to see your game here.`;
+  }
+  function gameShotsWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاهد لعبتك تكتمل صورة بعد صورة بينما يبنيها مساعدوك.`;
+      case "cs":
+        return `Sledujte obrázek po obrázku, jak vaše hra vzniká, zatímco ji pomocníci staví.`;
+      case "de":
+        return `Sieh Bild für Bild, wie dein Spiel entsteht, während deine Helfer es bauen.`;
+      case "es":
+        return `Mira cómo tu juego toma forma, imagen a imagen, mientras tus ayudantes lo crean.`;
+      case "fr":
+        return `Voyez votre jeu prendre forme, image par image, pendant que vos assistants le construisent.`;
+      case "ja":
+        return `ヘルパーが作っている間、ゲームができていく様子を画像で見られます。`;
+      case "ko":
+        return `도우미가 만드는 동안 게임이 완성되어 가는 모습을 그림으로 볼 수 있어요.`;
+      case "pl":
+        return `Zobacz, obraz po obrazie, jak powstaje Twoja gra, gdy budują ją pomocnicy.`;
+      case "pt-BR":
+        return `Veja seu jogo tomar forma, imagem por imagem, enquanto seus ajudantes o criam.`;
+      case "ru":
+        return `Смотрите, картинка за картинкой, как помощники создают вашу игру.`;
+      case "vi":
+        return `Xem trò chơi hình thành qua từng ảnh, trong lúc các trợ thủ làm nó.`;
+      case "zh-Hans":
+        return `在助手制作时，一张一张地看着你的游戏成形。`;
+      case "zh-Hant":
+        return `在助手製作時，一張一張地看著你的遊戲成形。`;
+      case "en-XA":
+        return `[Šéé ýöûŕ ĝáɱé çöɱé ţöĝéţĥéŕ, þîçţûŕé ƀý þîçţûŕé, ŵĥîļé ýöûŕ ĥéļþéŕš ƀûîļð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See your game come together, picture by picture, while your helpers build it.‬`;
+    }
+    return `See your game come together, picture by picture, while your helpers build it.`;
+  }
+  function gameShotsYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نعم، التقط الصور`;
+      case "cs":
+        return `Ano, pořizovat snímky`;
+      case "de":
+        return `Ja, Screenshots machen`;
+      case "es":
+        return `Sí, hacer capturas`;
+      case "fr":
+        return `Oui, prendre des captures`;
+      case "ja":
+        return `はい、撮影する`;
+      case "ko":
+        return `네, 스크린샷 찍기`;
+      case "pl":
+        return `Tak, rób zrzuty ekranu`;
+      case "pt-BR":
+        return `Sim, tirar capturas`;
+      case "ru":
+        return `Да, делать снимки`;
+      case "vi":
+        return `Có, hãy chụp`;
+      case "zh-Hans":
+        return `好，开始截图`;
+      case "zh-Hant":
+        return `好，開始截圖`;
+      case "en-XA":
+        return `[Ýéš, ţáķé šçŕééñšĥöţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Yes, take screenshots‬`;
+    }
+    return `Yes, take screenshots`;
+  }
   function gameSizeLarge() {
     switch (currentLanguage()) {
       case "ar":
@@ -429884,6 +430759,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameSaidWhy,
     gameSaveFailed,
     gameSend,
+    gameShotsAnytime,
+    gameShotsAsk,
+    gameShotsBig,
+    gameShotsFirst,
+    gameShotsFree,
+    gameShotsHide,
+    gameShotsLater,
+    gameShotsMac,
+    gameShotsMacOpen,
+    gameShotsMacWhy,
+    gameShotsNo,
+    gameShotsOff,
+    gameShotsOffChip,
+    gameShotsOffNote,
+    gameShotsOnly,
+    gameShotsSetting,
+    gameShotsSettingNote,
+    gameShotsShots,
+    gameShotsSmall,
+    gameShotsSwitch,
+    gameShotsTaking,
+    gameShotsTakingNote,
+    gameShotsTurnOn,
+    gameShotsWhy,
+    gameShotsYes,
     gameSizeLarge,
     gameSizeMedium,
     gameSizeSmall,
@@ -440911,6 +441811,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameSaidWhy": [],
     "gameSaveFailed": [],
     "gameSend": [],
+    "gameShotsAnytime": [],
+    "gameShotsAsk": [],
+    "gameShotsBig": [],
+    "gameShotsFirst": [],
+    "gameShotsFree": [],
+    "gameShotsHide": [],
+    "gameShotsLater": [],
+    "gameShotsMac": [],
+    "gameShotsMacOpen": [],
+    "gameShotsMacWhy": [],
+    "gameShotsNo": [],
+    "gameShotsOff": [],
+    "gameShotsOffChip": [],
+    "gameShotsOffNote": [],
+    "gameShotsOnly": [],
+    "gameShotsSetting": [],
+    "gameShotsSettingNote": [],
+    "gameShotsShots": [],
+    "gameShotsSmall": [],
+    "gameShotsSwitch": [],
+    "gameShotsTaking": [],
+    "gameShotsTakingNote": [],
+    "gameShotsTurnOn": [],
+    "gameShotsWhy": [],
+    "gameShotsYes": [],
     "gameSizeLarge": [],
     "gameSizeMedium": [],
     "gameSizeSmall": [],

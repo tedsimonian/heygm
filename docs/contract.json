@@ -182970,6 +182970,9 @@
           },
           "keepBuilding": {
             "type": "boolean"
+          },
+          "pictures": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -183186,6 +183189,9 @@
               },
               "keepBuilding": {
                 "type": "boolean"
+              },
+              "pictures": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -183377,6 +183383,9 @@
             }
           },
           "keepBuilding": {
+            "type": "boolean"
+          },
+          "pictures": {
             "type": "boolean"
           }
         },
@@ -187961,6 +187970,14 @@
                   "at"
                 ]
               }
+            },
+            "systemAsks": {
+              "type": "boolean",
+              "const": true
+            },
+            "taking": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [
@@ -188005,6 +188022,18 @@
             "type": "null"
           }
         ]
+      }
+    },
+    "gm:game:allow-pictures": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "null"
       }
     },
     "gm:game:add-picture": {
@@ -217468,6 +217497,202 @@
         ]
       }
     },
+    "gm:game:memory-changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "suggest": {
+            "type": "boolean"
+          },
+          "remembered": {
+            "type": "object",
+            "properties": {
+              "levels": {
+                "type": "object",
+                "properties": {
+                  "design": {
+                    "type": "string",
+                    "enum": [
+                      "never",
+                      "little",
+                      "comfortable",
+                      "professional"
+                    ]
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "never",
+                      "little",
+                      "comfortable",
+                      "professional"
+                    ]
+                  },
+                  "art": {
+                    "type": "string",
+                    "enum": [
+                      "never",
+                      "little",
+                      "comfortable",
+                      "professional"
+                    ]
+                  },
+                  "release": {
+                    "type": "string",
+                    "enum": [
+                      "never",
+                      "little",
+                      "comfortable",
+                      "professional"
+                    ]
+                  }
+                },
+                "required": [
+                  "design",
+                  "code",
+                  "art",
+                  "release"
+                ]
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "fun",
+                  "learn",
+                  "show",
+                  "sell"
+                ]
+              },
+              "hours": {
+                "type": "string",
+                "enum": [
+                  "few",
+                  "some",
+                  "many"
+                ]
+              },
+              "platforms": {
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "windows",
+                    "linux",
+                    "android",
+                    "console"
+                  ]
+                }
+              },
+              "gameLanguages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 35
+                }
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "pixel",
+                  "drawn",
+                  "shapes",
+                  "paper",
+                  "lowpoly",
+                  "toon",
+                  "clay",
+                  "realistic"
+                ]
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "dusk",
+                  "forest",
+                  "candy",
+                  "ink"
+                ]
+              },
+              "artist": {
+                "type": "string",
+                "enum": [
+                  "helpers",
+                  "me",
+                  "free",
+                  "have"
+                ]
+              },
+              "work": {
+                "type": "string",
+                "enum": [
+                  "agent",
+                  "visual",
+                  "code"
+                ]
+              },
+              "language": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "javascript",
+                  "csharp",
+                  "cpp",
+                  "python",
+                  "lua",
+                  "rust",
+                  "gdscript"
+                ]
+              },
+              "comfort": {
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "captions",
+                    "buttons",
+                    "text",
+                    "colors"
+                  ]
+                }
+              },
+              "stores": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "itch",
+                    "steam",
+                    "epic",
+                    "googlePlay",
+                    "console",
+                    "website"
+                  ]
+                }
+              }
+            }
+          },
+          "keepBuilding": {
+            "type": "boolean"
+          },
+          "pictures": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "suggest",
+          "remembered"
+        ]
+      }
+    },
     "gm:game:diaries-changed": {
       "payload": {
         "type": "array",
@@ -217509,6 +217734,14 @@
                   "at"
                 ]
               }
+            },
+            "systemAsks": {
+              "type": "boolean",
+              "const": true
+            },
+            "taking": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [

@@ -330,6 +330,7 @@
         "!src/core/factory/gameChecks.integration.test.ts",
         "!src/core/factory/gameJudge.integration.test.ts",
         "!src/core/playtest/playtest.integration.test.ts",
+        "!src/main/host/gameWindow.integration.test.ts",
         "!src/core/windowsSavedPath.integration.test.ts",
         "!src/core/policy/policyAddress.integration.test.ts",
         "!src/core/policy/localYesDoor.integration.test.ts",

@@ -85,6 +85,7 @@ The line under the board (`app/work/StudioFacts.tsx`) counts them: how many need
 One question or one problem opens its card; several open a tray that lists them, so each is one press away.
 The others open a tray too, always over the studio, which closes on Escape, its ✕ or a press beside it and gives the keyboard's place back.
 A game being built stands last, with its newest picture (`app/work/GameDiary.tsx`; `docs/game-path.md`, "The picture diary").
+Pressing it hides or brings back the card in the studio's lower corner (`app/work/GameCorner.tsx`), which asks first whether to take pictures, then shows the newest one with its off switch.
 `newsAsCards` in the layout brings news forward as cards instead.
 
 ### All work

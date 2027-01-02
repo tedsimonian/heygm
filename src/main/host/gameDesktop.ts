@@ -77,6 +77,7 @@ function load() {
     copy: gdi32.func(
       "int __stdcall BitBlt(uintptr_t to, int x, int y, int width, int height, uintptr_t from, int fromX, int fromY, uint32_t how)",
     ),
+    print: user32.func("int __stdcall PrintWindow(uintptr_t window, uintptr_t dc, uint32_t flags)"),
     bits: gdi32.func(
       "int __stdcall GetDIBits(uintptr_t dc, uintptr_t bitmap, uint32_t first, uint32_t lines, void *bits, void *info, uint32_t usage)",
     ),
@@ -96,6 +97,8 @@ const textOf = (bytes: Buffer): string => bytes.toString("utf16le").split("\0")[
 const GW_HWNDNEXT = 2;
 const WM_CLOSE = 0x0010;
 const SRCCOPY = 0x00cc0020;
+/** The content without the frame, drawn by the graphics card or not. */
+const PW_CONTENT = 0x1 | 0x2;
 /** A console the game may bring is not its picture. */
 const CONSOLE_WINDOW = "ConsoleWindowClass";
 const SMALLEST_WINDOW = 100;
@@ -198,8 +201,8 @@ function hold(pid: number): ReturnType<HostGameDesktop["hold"]> {
   };
 }
 
-/** Pictures of one part of the screen, one at a time, off the main thread. */
-function camera(width: number, height: number): ReturnType<HostGameDesktop["camera"]> {
+/** A bitmap in memory that Windows draws into and the app reads back. */
+function canvas(width: number, height: number) {
   const screen = api().createDC(wide("DISPLAY"), null, null, null);
   const memory = api().compatibleDC(screen);
   const bitmap = api().compatibleBitmap(screen, width, height);
@@ -211,28 +214,56 @@ function camera(width: number, height: number): ReturnType<HostGameDesktop["came
   info.writeInt32LE(-height, 8); // The top line first.
   info.writeUInt16LE(1, 12);
   info.writeUInt16LE(32, 14);
-  let turn: Promise<unknown> = Promise.resolve();
-  const take = async (x: number, y: number, into: Buffer): Promise<void> => {
-    api().select(memory, bitmap);
-    const copied = await called(api().copy, memory, 0, 0, width, height, screen, x, y, SRCCOPY);
-    api().select(memory, before);
-    const read = copied ? await called(api().bits, screen, bitmap, 0, height, into, info, 0) : 0;
-    if (read !== height) throw new Error("Windows gave no picture of the screen.");
-  };
   return {
-    take: (x, y, into) => {
-      if (into.length !== width * height * 4) throw new Error("The picture has another size.");
-      const mine = turn.then(() => take(x, y, into));
-      turn = mine.catch(() => {});
-      return mine;
+    draw: async (
+      into: Buffer,
+      how: (memory: HostWindowId, screen: HostWindowId) => Promise<number>,
+    ) => {
+      api().select(memory, bitmap);
+      const drawn = await how(memory, screen);
+      api().select(memory, before);
+      const read = drawn ? await called(api().bits, screen, bitmap, 0, height, into, info, 0) : 0;
+      if (read !== height) throw new Error("Windows gave no picture of the screen.");
     },
-    close: async () => {
-      await turn;
+    close: () => {
       api().deleteObject(bitmap);
       api().deleteDC(memory);
       api().deleteDC(screen);
     },
   };
+}
+
+/** Pictures of one part of the screen, one at a time, off the main thread. */
+function camera(width: number, height: number): ReturnType<HostGameDesktop["camera"]> {
+  const sheet = canvas(width, height);
+  let turn: Promise<unknown> = Promise.resolve();
+  return {
+    take: (x, y, into) => {
+      if (into.length !== width * height * 4) throw new Error("The picture has another size.");
+      const mine = turn.then(() =>
+        sheet.draw(into, (memory, screen) =>
+          called(api().copy, memory, 0, 0, width, height, screen, x, y, SRCCOPY),
+        ),
+      );
+      turn = mine.catch(() => {});
+      return mine;
+    },
+    close: async () => {
+      await turn;
+      sheet.close();
+    },
+  };
+}
+
+async function pictureOf({ id, width, height }: HostGameWindow): Promise<Buffer> {
+  const sheet = canvas(width, height);
+  try {
+    const bgra = Buffer.alloc(width * height * 4);
+    await sheet.draw(bgra, (memory) => called(api().print, id, memory, PW_CONTENT));
+    return bgra;
+  } finally {
+    sheet.close();
+  }
 }
 
 export function createGameDesktop(): HostGameDesktop {
@@ -304,6 +335,7 @@ export function createGameDesktop(): HostGameDesktop {
       if (back) api().setPointer(back.x, back.y);
     },
     camera,
+    picture: pictureOf,
     graphics: () => {
       const info = Buffer.alloc(840);
       for (let index = 0; index < 16; index++) {

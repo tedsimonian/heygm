@@ -52,3 +52,9 @@ It leaves out what it cannot read and never guesses.
 **The smaller change** (`SmallChange.tsx`).
 "What small thing should change?", a one-line text box, a secondary "Make this change" at size lg, and a small line that sends anything big to the GM.
 The button is off until there are words, Enter makes the change, and the work then stands as a row on the same page.
+
+**The corner card** (`app/work/GameCorner.tsx`).
+While a game is built it stands in the studio's lower right corner, 356 wide on a card's surface, above the floor's buttons and clear of the line under the board.
+It starts as the question "Would you like to get picture updates?", with "HeyGM will take screenshots of your game's window" in bold and two buttons that share one row; a Mac then adds its own permission as a second step.
+After a yes it holds the newest picture, a status line that says "Taking a screenshot now" while one is taken, and the "Picture updates" switch.
+"Hide" at the top makes it small, and the same place in the line under the board brings it back.

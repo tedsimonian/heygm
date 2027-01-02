@@ -30,24 +30,29 @@ const painted = (shade: number): Picture => ({
   rgb: Buffer.alloc(12, shade),
 });
 
-/** An engine that holds its picture back until the test lets it go. */
-function engineStandIn() {
+/** A desk that holds its picture back until the test lets it go. */
+function windowStandIn() {
   const waits: ((picture: Picture | null) => void)[] = [];
   const forgotten: string[] = [];
-  const engines: NonNullable<ConstructorParameters<typeof GameDiaries>[0]["engines"]> = {
-    opens: async (engine) => engine === "godot",
+  const at = { can: true, allowed: true, quiet: true };
+  const windows: NonNullable<ConstructorParameters<typeof GameDiaries>[0]["windows"]> = {
+    everyMs: 30_000,
+    canTake: async () => at.can,
+    allowed: () => at.allowed,
+    quiet: () => at.quiet,
+    ask: async () => {},
     gameIn: async (folder) =>
-      folder.endsWith("copy") ? { engine: "godot", program: "godot", folder } : null,
+      folder.endsWith("copy") ? { folder: ".", run: { command: "play" }, stamp: "play" } : null,
     take: () => new Promise((done) => waits.push(done)),
     forget: async (id) => void forgotten.push(id),
     dispose: () => {},
   };
-  return { engines, waits, forgotten };
+  return { windows, waits, forgotten, at };
 }
 
 function diary(
   over: Partial<TaskRecord> = {},
-  engines?: ReturnType<typeof engineStandIn>["engines"],
+  windows?: ReturnType<typeof windowStandIn>["windows"],
 ) {
   const job = {
     id: "job",
@@ -61,6 +66,7 @@ function diary(
   const heard: GameDiary[][] = [];
   const photographed: string[] = [];
   let changed = () => {};
+  const answer = { pictures: true as boolean | undefined };
   const shows = { next: painted(50) as Picture | null };
   const diaries = new GameDiaries({
     tasks: {
@@ -72,7 +78,8 @@ function diary(
     },
     repoPath: () => join(root, "project"),
     pages: {} as HostPlaytestPages,
-    ...(engines ? { engines } : {}),
+    ...(windows ? { windows } : {}),
+    wanted: () => answer.pictures,
     changed: (view) => heard.push(view),
     now: () => clock,
     every: () => () => {},
@@ -93,7 +100,7 @@ function diary(
     else jobs[0] = { ...jobs[0]!, ...change };
     changed();
   };
-  return { diaries, pass, set, shows, photographed, heard };
+  return { diaries, pass, set, shows, photographed, heard, answer };
 }
 
 describe("the picture diary", () => {
@@ -212,20 +219,21 @@ describe("the picture diary", () => {
     expect(photographed).toEqual([]);
   });
 
-  it("asks the engine for the picture of a game with no page, one at a time", async () => {
-    const { engines, waits, forgotten } = engineStandIn();
-    const { diaries, pass, set } = diary({}, engines);
-    await put("copy/project.godot");
-    await put("copy/main.gd", "one");
+  it("opens the window of a game with no page, one at a time", async () => {
+    const { windows, waits, forgotten } = windowStandIn();
+    const { diaries, pass, set } = diary({}, windows);
+    await put("copy/level.any", "one");
     await pass(60);
-    await put("copy/main.gd", "two");
+    expect(diaries.view()).toEqual([]);
+    await put("copy/level.any", "two");
     await pass(60);
     expect(waits).toHaveLength(1);
     waits[0]?.(painted(70));
     await pass(60);
     expect(diaries.view()[0]?.shots).toHaveLength(1);
-    // The change that came meanwhile gets its own.
+    // The change that came meanwhile gets its own, and the person is told it is being taken.
     expect(waits).toHaveLength(2);
+    expect(diaries.view()[0]?.taking).toBe(true);
     set("closed");
     await pass(5);
     expect(forgotten).toEqual(["job"]);
@@ -234,11 +242,65 @@ describe("the picture diary", () => {
     expect(diaries.view()).toEqual([]);
   });
 
-  it("says a picture will come only when this computer can take one", async () => {
-    const { diaries } = diary({}, engineStandIn().engines);
-    await diaries.expect("job", "ferry", "gamemaker");
+  it("opens no window while the person types, or before their Mac said yes", async () => {
+    const { windows, waits, at } = windowStandIn();
+    const { diaries, pass, heard } = diary({}, windows);
+    await diaries.expect("job", "ferry", "any engine");
+    Object.assign(at, { quiet: false, allowed: false });
+    await put("copy/level.any");
+    await pass(30);
+    expect(heard.at(-1)?.[0]?.systemAsks).toBe(true);
+    at.allowed = true;
+    await pass(30);
+    expect(heard.at(-1)?.[0]?.systemAsks).toBeUndefined();
+    expect(waits).toHaveLength(0);
+    at.quiet = true;
+    await pass(5);
+    expect(waits).toHaveLength(1);
+  });
+
+  it("takes nothing before the person was asked, and asks when a picture would come", async () => {
+    const { diaries, pass, answer, photographed } = diary();
+    answer.pictures = undefined;
+    await pass(30);
     expect(diaries.view()).toEqual([]);
-    await diaries.expect("job", "ferry", "godot");
+    await put("copy/index.html");
+    await pass(60);
+    expect(photographed).toEqual([]);
+    expect(diaries.view()).toHaveLength(1);
+    answer.pictures = true;
+    await pass(5);
+    expect(diaries.view()[0]?.shots).toHaveLength(1);
+  });
+
+  it("stops at once when the person turns pictures off, and keeps those it has", async () => {
+    const { windows, waits, forgotten } = windowStandIn();
+    const { diaries, pass, answer } = diary({}, windows);
+    await put("copy/level.any", "one");
+    await pass(10);
+    waits[0]?.(painted(70));
+    await pass(5);
+    await put("copy/level.any", "two");
+    await pass(40);
+    expect(waits).toHaveLength(2);
+    answer.pictures = false;
+    diaries.wantedChanged();
+    expect(forgotten).toEqual(["job"]);
+    waits[1]?.(painted(90));
+    await put("copy/level.any", "three");
+    await pass(90);
+    expect(waits).toHaveLength(2);
+    expect(diaries.view()[0]?.shots).toHaveLength(1);
+  });
+
+  it("says a picture will come only when this computer can take one", async () => {
+    const { windows, at } = windowStandIn();
+    const { diaries } = diary({}, windows);
+    at.can = false;
+    await diaries.expect("job", "ferry", "my own engine");
+    expect(diaries.view()).toEqual([]);
+    at.can = true;
+    await diaries.expect("job", "ferry", "my own engine");
     expect(diaries.view()).toHaveLength(1);
   });
 });

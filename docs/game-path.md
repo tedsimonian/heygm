@@ -374,32 +374,42 @@ It leaves the title screen the way a player tries first, and takes one picture.
 A version that breaks, opens nothing or shows one color gives no picture, so every picture is of a game that runs.
 No helper is told, and the page that starts the first version says nothing about it.
 
-- The line over the message box says **Building your game** from the start of a first version, and shows the newest picture after that.
-  A press opens the pictures over the studio, and nothing opens by itself.
+- No picture is taken before the person's yes.
+  A card in the corner of the studio (`GameCorner.tsx`) asks as a first version starts, and for any other job once a picture would come.
+  It names the screenshots in so many words on every system, and the answer counts for all games (`pictures` in `game-memory.json`).
+- After a yes the newest picture stands in that corner, and a press opens it large with the earlier ones.
+  The corner says each time that a screenshot is being taken, before the game opens.
+- **Hide** puts the corner away, and the line over the message box brings it back; pictures keep coming meanwhile.
+- The switch stands on the corner, on the large view and in Settings.
+  Turned off, a game open for a picture closes at once and the pictures so far stay.
+- The line over the message box says **Building your game** from the start of a first version, shows the newest picture after that, and says **Pictures off** after a no.
 - **Play it now** stands there from the first picture on and opens the job's own copy in the browser, before the job ends and before anything is merged.
   A game someone is playing never changes under them, because the browser read it whole when it opened.
 - Tries are at least 30 seconds apart, a picture less than a minute after the last takes its place, the same picture is not kept twice, and a job keeps its first picture and its 11 newest.
 - A game that was there before the job is no news until the job changes it.
 - The pictures live in memory until the job closes or the app does; after a restart the next picture comes at once for a first version, and with the next change for any other job.
 
-#### Pictures of an engine's game
+#### The game's own window
 
-A Godot or Unity game with no page to open gets its pictures from its engine, also without a model and without a token (`src/core/game/enginePictures/`).
-The engine must be one the person let HeyGM look for (`docs/playtest.md`, "The engine check").
+A game with no page to open gets its picture from its own window, whatever engine it is made in, also without a model and without a token (`src/core/game/gameWindow/`).
+No engine has a tool of its own here: HeyGM opens the game, takes a picture of that one window and closes it.
 
-- HeyGM copies the game's changed files to `game-pictures` in its own data and opens that copy, so a picture never holds up a helper, changes the game or touches the person's saved games.
+- What opens it (`opener.ts`) is the start command of its game map (`docs/game-map.md`), else Godot, LÖVE or Ren'Py when the app found it here, else the newest program in the game's build folders.
+  A command that opens the person's browser is never run.
+- HeyGM copies the game's changed files to `game-pictures` in its own data and opens that copy, so a picture never holds up a helper or changes the game.
   The copy goes when the job closes, and at the next start of the app.
-- A script in the copy (`scripts.ts`) saves a picture of the title, presses start the way a player tries first, saves another and closes the game.
-- Godot plays the game in a window that lies outside the screen and never takes the keyboard; on Linux it gets a hidden screen of its own.
-  Tries are at least 30 seconds apart.
-- Unity plays the game in batch mode, which opens no window, and presses the highest button, since a script cannot press keys there.
-  Each picture opens the whole editor, so tries are at least two minutes apart, and the first one reads in every file of the game.
-- One engine is at work on a picture at a time.
-- A game whose code breaks gives no picture.
+  Saved games stay in the copy on Windows and Linux, where the system lets a program be told so.
+- Only windows of programs the game started count, and the biggest of them is pictured.
+- On Linux the game gets a hidden screen of its own (Xvfb), so nothing shows, and the start keys are pressed there.
+- On Windows and a Mac the window shows for a few seconds.
+  It opens only when the keyboard and mouse were still for 3 seconds, at least two minutes apart, and no key is pressed, so the picture shows what the game opens with.
+- Windows draws the window again into the picture (`PrintWindow`), so another window over it does not show; Windows itself asks nothing.
+- A Mac asks for its own permission, Screen Recording.
+  The corner card says so, opens that list in the Mac's settings and waits; then `screencapture` takes the window by its number.
+- One game is open for a picture at a time, and a game that ends with an error gives none.
 
-Limits: some games get pictures only once a build that a browser opens stands in `dist` or `game`.
-They are Godot games in C# or for a version before 4.3, Unity games whose version is not installed, games over 2 GB and games of every other engine.
-A menu made with Unity's UI Toolkit is missing from its pictures.
+Limits: a game that no command, engine or built program opens gets no picture, and neither does one over 2 GB.
+A Linux computer without Xvfb is not asked, since no picture could come.
 A web game that loads parts from the internet gets none, because the hidden page reaches only the game's own files.
 A job on another computer gets none.
 

@@ -74,6 +74,9 @@ export type GameApi = {
   diaries: () => Promise<GameDiary[]>;
   /** One picture of a diary as a base64 PNG; null when it is gone. */
   diaryPicture: (taskId: string, id: number) => Promise<string | null>;
+  /** Has a Mac ask whether HeyGM may picture a window, and opens its list. */
+  allowPictures: () => Promise<null>;
+  onMemory: (listener: (memory: GameMemory) => void) => () => void;
   onDiaries: (listener: (diaries: GameDiary[]) => void) => () => void;
   /** The editors of every game's own systems (docs/game-editors.md). */
   editors: () => Promise<EditorListing[]>;

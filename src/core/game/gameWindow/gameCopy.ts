@@ -1,5 +1,5 @@
-import { copyFile, mkdir, readdir, rm, stat, utimes } from "node:fs/promises";
-import { join } from "node:path";
+import { copyFile, mkdir, readdir, readlink, rm, stat, symlink, utimes } from "node:fs/promises";
+import { dirname, join, resolve, sep } from "node:path";
 
 /** A game this big is not copied: its picture would cost the computer more than it tells. */
 export const COPIED_AT_MOST = 2 * 1024 ** 3;
@@ -7,13 +7,13 @@ export const COPIED_AT_MOST = 2 * 1024 ** 3;
 /** What an engine writes beside a file it read, which spares it the reading next time. */
 const ENGINES_NOTE = /\.(import|uid|meta)$/;
 
-type Found = { size: number; mtimeMs: number };
+type Found = { size: number; mtimeMs: number; link?: string };
 
 /**
  * Makes `to` hold the game in `from`, copying only what changed since the
  * last time. What stands in `own` is left alone in `to`, and nothing of that
  * name is taken from `from`. Answers false for a game that is too big. A
- * link is passed over, since it may lead out of the game.
+ * link that leads out of the game is passed over.
  */
 export async function copyGame(
   from: string,
@@ -28,11 +28,17 @@ export async function copyGame(
   for (const path of here.keys())
     if (!wanted.has(path) && !wanted.has(path.replace(ENGINES_NOTE, "")))
       await rm(join(to, path), { force: true });
-  for (const [path, { size, mtimeMs }] of wanted) {
+  for (const [path, { size, mtimeMs, link }] of wanted) {
     const copied = here.get(path);
-    if (copied?.size === size && Math.abs(copied.mtimeMs - mtimeMs) < 1_000) continue;
+    const same = copied?.size === size && Math.abs(copied.mtimeMs - mtimeMs) < 1_000;
+    if (link === undefined ? same && copied.link === undefined : copied?.link === link) continue;
     const file = join(to, path);
-    await mkdir(join(file, ".."), { recursive: true });
+    await mkdir(dirname(file), { recursive: true });
+    if (copied) await rm(file, { force: true });
+    if (link !== undefined) {
+      await symlink(link, file);
+      continue;
+    }
     await copyFile(join(from, path), file);
     await utimes(file, mtimeMs / 1_000, mtimeMs / 1_000);
   }
@@ -50,7 +56,12 @@ async function filesIn(
       const path = inside ? `${inside}/${entry.name}` : entry.name;
       if (own(path)) continue;
       if (entry.isDirectory()) await walk(path);
-      else if (entry.isFile()) {
+      else if (entry.isSymbolicLink()) {
+        // A Mac program holds links to its own parts.
+        const link = await readlink(join(folder, path));
+        const leads = resolve(folder, dirname(path), link);
+        if (leads.startsWith(resolve(folder) + sep)) found.set(path, { size: 0, mtimeMs: 0, link });
+      } else if (entry.isFile()) {
         const { size, mtimeMs } = await stat(join(folder, path));
         found.set(path, { size, mtimeMs });
       }

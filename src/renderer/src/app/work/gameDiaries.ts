@@ -1,4 +1,5 @@
 import type { GameDiary, GameShot } from "@shared/game/diary";
+import type { GameMemory } from "@shared/game/pastChoices";
 import { countsAsWorking } from "@shared/nowPanel";
 import type { TaskView } from "@shared/tasks";
 import { useEffect, useMemo } from "react";
@@ -8,8 +9,20 @@ import { create } from "zustand";
  * The pictures of games being built (docs/game-path.md, "The picture diary"):
  * what the core took, and the bytes of each picture once it was shown.
  */
-type Diaries = { all: readonly GameDiary[]; pictures: Readonly<Record<string, string>> };
-const useDiaries = create<Diaries>()(() => ({ all: [], pictures: {} }));
+type Diaries = {
+  all: readonly GameDiary[];
+  pictures: Readonly<Record<string, string>>;
+  /** What the person said to new pictures: null before they were asked, undefined until it is read. */
+  wanted: boolean | null | undefined;
+  /** The person hid the corner card; its fact above the message box brings it back. */
+  hidden: boolean;
+};
+const useDiaries = create<Diaries>()(() => ({
+  all: [],
+  pictures: {},
+  wanted: undefined,
+  hidden: false,
+}));
 
 const keyOf = (taskId: string, id: number) => `${taskId}/${id}`;
 
@@ -29,6 +42,16 @@ function listen(): void {
   if (listening) return;
   listening = true;
   let pushed = false;
+  let heard = false;
+  const answer = ({ pictures }: GameMemory) => useDiaries.setState({ wanted: pictures ?? null });
+  window.heygm.game.onMemory((memory) => {
+    heard = true;
+    answer(memory);
+  });
+  window.heygm.game.memory().then(
+    (memory) => heard || answer(memory),
+    () => {},
+  );
   window.heygm.game.onDiaries((all) => {
     pushed = true;
     take(all);
@@ -39,6 +62,21 @@ function listen(): void {
     () => {},
   );
 }
+
+/** What the person said to new pictures; undefined until it is read. */
+export function usePicturesWanted(): boolean | null | undefined {
+  useEffect(listen, []);
+  return useDiaries((s) => s.wanted);
+}
+
+/** The one writer of that answer, for the question, each switch and Settings. */
+export async function wantPictures(wanted: boolean): Promise<void> {
+  const { pictures = null } = await window.heygm.game.remember({ pictures: wanted });
+  useDiaries.setState({ wanted: pictures, hidden: false });
+}
+
+export const useCornerHidden = (): boolean => useDiaries((s) => s.hidden);
+export const hideCorner = (hidden: boolean): void => useDiaries.setState({ hidden });
 
 export type ShownDiary = GameDiary & { task: TaskView; newest: GameShot | null };
 

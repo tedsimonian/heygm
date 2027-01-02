@@ -43,6 +43,7 @@ import { captureDockedPanel } from "./panelCapture";
 import { createPanelProcessSpawner } from "./panelProcess";
 import { createPlaytestPages } from "./playtestPage";
 import { createProgramProcessSpawner } from "./programProcess";
+import { createScreenPictures } from "./screenPictures";
 import { createSecretRecoveryDialogs } from "./secretRecoveryDialogs";
 import { createSetAsideProcessSpawner } from "./setAsideProcess";
 import { createSqlProcessSpawner } from "./sqlProcess";
@@ -383,6 +384,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     // window (docs/task-browser.md, "A page that asks for a file").
     playtestPages: createPlaytestPages(),
     ...(hostPlatform() === "win32" ? { gameDesktop: createGameDesktop() } : {}),
+    ...(hostPlatform() === "darwin" ? { screenPictures: createScreenPictures() } : {}),
     browser: createTaskBrowserHost(async ({ multiple }) => {
       const owner = frontWindows().find((win) => win.isFocused()) ?? frontWindows()[0];
       if (!owner) return [];

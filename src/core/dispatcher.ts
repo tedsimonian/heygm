@@ -610,6 +610,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "gm:game:picture": (repoId, file) => services.gamePaths.picture(repoId, file),
     "gm:game:diaries": () => services.gameDiaries.view(),
     "gm:game:diary-picture": (taskId, id) => services.gameDiaries.picture(taskId, id),
+    "gm:game:allow-pictures": () => services.gameDiaries.allow(),
     "gm:game:add-picture": (repoId, from, mine) =>
       services.gamePaths.addPicture(repoId, from, mine),
     // The editors of a game's own systems (docs/game-editors.md).

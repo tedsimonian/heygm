@@ -81,6 +81,7 @@ function setUp(script = "exec sleep 20") {
       },
       close: async () => {},
     }),
+    picture: async () => Buffer.alloc(0),
     graphics: () => "Stand-in graphics card",
   };
   const run = async (how: { spareMs?: number; signal?: AbortSignal } = {}) => {

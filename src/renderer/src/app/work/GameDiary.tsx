@@ -8,7 +8,8 @@ import { openGameToPlay, readGames, useGamePath } from "../../game/gamePathStore
 import { useCanPlay } from "../../game/useCanPlay";
 import { useProjectFocus } from "../projectFocus";
 import { useShellStore } from "../store";
-import { minuteOf, type ShownDiary, useShot } from "./gameDiaries";
+import { PicturesSwitch } from "./GameCorner";
+import { hideCorner, minuteOf, type ShownDiary, usePicturesWanted, useShot } from "./gameDiaries";
 import { Tray } from "./StudioTray";
 import { openTray } from "./studio";
 import "./gameDiary.css";
@@ -19,14 +20,15 @@ const minuteWords = (diary: ShownDiary, shot: ShownDiary["shots"][number]) =>
 /** What the facts line says of the game being built: its newest picture and one line. */
 export function DiaryFact({ diary }: { diary: ShownDiary }) {
   const picture = useShot(diary.taskId, diary.newest?.id);
+  const off = usePicturesWanted() === false;
   return (
     <>
       {picture ? (
         <img src={picture} alt="" className="gm-diary-chip" />
       ) : (
-        <i className="gm-lamp" data-tone="work" aria-hidden="true" />
+        <i className="gm-lamp" data-tone={off ? "rest" : "work"} aria-hidden="true" />
       )}
-      {diary.newest ? m.gameDiaryRuns() : m.gameDiaryBuilding()}
+      {off ? m.gameShotsOffChip() : diary.newest ? m.gameDiaryRuns() : m.gameDiaryBuilding()}
     </>
   );
 }
@@ -54,14 +56,31 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
   const game = { projectId: task.projectId, taskId };
   const canPlay = useCanPlay(game, newest?.id) && newest !== null;
   const working = countsAsWorking(task);
+  const on = usePicturesWanted() === true;
+  const now = !on
+    ? m.gameShotsOff()
+    : diary.taking
+      ? m.gameShotsTaking()
+      : newest
+        ? m.gameDiaryRuns()
+        : m.gameDiaryBuilding();
   return (
     <Tray
       name="game"
       title={name ?? projectNames.get(task.projectId) ?? task.title}
       close={
-        <Button variant="secondary" onClick={() => openTray(null)}>
-          {m.gameDiaryBack()}
-        </Button>
+        <div className="gm-diary-ways">
+          <PicturesSwitch />
+          <Button
+            variant="secondary"
+            onClick={() => {
+              hideCorner(false);
+              openTray(null);
+            }}
+          >
+            {on ? m.gameShotsSmall() : m.gameDiaryBack()}
+          </Button>
+        </div>
       }
     >
       <div className="gm-tray-rows gm-diary">
@@ -70,7 +89,7 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
             {picture && shown ? (
               <img src={picture} alt={minuteWords(diary, shown)} />
             ) : (
-              <p>{!shown && m.gameDiaryWait()}</p>
+              <p>{!shown && (on ? m.gameDiaryWait() : m.gameShotsTurnOn())}</p>
             )}
           </div>
           {shots.length > 1 && (
@@ -91,9 +110,19 @@ export function GameDiaryTray({ diary }: { diary: ShownDiary }) {
           )}
         </div>
         <p className="gm-diary-now" role="status">
-          <i className="gm-lamp" data-tone={newest ? "done" : "work"} aria-hidden="true" />
-          <b>{newest ? m.gameDiaryRuns() : m.gameDiaryBuilding()}</b>
-          {older ? m.gameDiaryOlder() : newest && working && m.gameDiaryMore()}
+          <i
+            className="gm-lamp"
+            data-tone={!on ? "rest" : diary.taking || !newest ? "work" : "done"}
+            aria-hidden="true"
+          />
+          <b>{now}</b>
+          {older
+            ? m.gameDiaryOlder()
+            : !on
+              ? newest && m.gameShotsOffNote()
+              : diary.taking
+                ? m.gameShotsTakingNote()
+                : newest && working && m.gameDiaryMore()}
         </p>
       </div>
       <div className="gm-work-acts gm-diary-acts">

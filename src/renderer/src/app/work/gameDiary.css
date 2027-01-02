@@ -25,6 +25,7 @@
   gap: var(--space-3);
 }
 .gm-diary-screen {
+  position: relative;
   display: grid;
   place-items: center;
   flex: 0 1 calc(var(--shot-height) * 16 / 9);
@@ -36,6 +37,8 @@
   background: var(--bg-0);
 }
 .gm-diary-screen img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -104,4 +107,110 @@
 .gm-diary-acts p {
   margin: 0;
   color: var(--fg-2);
+}
+
+.gm-diary-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-4);
+}
+/* The newest picture in the corner of the studio, beside the board and above the facts. */
+.gm-corner {
+  position: absolute;
+  right: calc(
+    var(--space-4) -
+    var(--stage-shift, 0px) *
+    2
+  ); /* physical: the side place is on the right */
+  bottom: calc(var(--prompt-floor) + 112px);
+  display: grid;
+  gap: var(--space-3);
+  width: 356px;
+  max-height: calc(100% - var(--prompt-floor) - 170px);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-l);
+  background: var(--bg-2);
+  box-shadow: var(--shadow-card);
+  color: var(--fg-1);
+  font: 400 var(--text-sm) / 1.45 var(--font-ui);
+  pointer-events: auto;
+  animation: gm-tray-rise var(--dur-arrive) var(--ease-out);
+}
+.gm-corner-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.gm-corner h2 {
+  margin: 0;
+  font: 400 var(--text-md) / 1.25 var(--font-title);
+  font-variant-ligatures: none;
+}
+.gm-corner p {
+  margin: 0;
+}
+.gm-corner .gm-corner-main {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--hot);
+  border-radius: var(--radius-m);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+.gm-corner-main svg {
+  flex: none;
+  fill: var(--hot);
+  fill-rule: evenodd;
+}
+.gm-corner ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  color: var(--fg-2);
+}
+.gm-corner-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.gm-corner-acts > * {
+  flex: 1 0 auto;
+}
+.gm-corner .gm-diary-now {
+  flex-wrap: nowrap;
+}
+.gm-corner-shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--line-1);
+  border-radius: var(--radius-m);
+  background: var(--bg-0);
+  color: var(--fg-2);
+}
+button.gm-corner-shot {
+  cursor: zoom-in;
+}
+button.gm-corner-shot:hover {
+  border-color: var(--line-2);
+}
+.gm-corner-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
