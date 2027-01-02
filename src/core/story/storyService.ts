@@ -10,17 +10,18 @@ import {
 import {
   emptyContent,
   type StoryBook,
+  type StoryBuild,
   type StoryChange,
   type StoryChecked,
   type StoryOnPurpose,
   type StoryOutline,
   type StoryPageSave,
+  type StoryPartId,
   type StorySaved,
   type StoryShelf,
   type StorySorted,
   type StoryTasteAsk,
   type StoryTasted,
-  type StoryToolId,
   type StoryWriteAsk,
   type StoryWritten,
   SUGGESTED_PAGE_KINDS,
@@ -28,6 +29,7 @@ import {
   storyWaiting,
   withChange,
 } from "@shared/story/types";
+import type { TaskStatus } from "@shared/tasks";
 import { StoryMoved, type StoryStore } from "./storyStore";
 import type { StoryToolInput } from "./storyTool";
 import type { StoryWriter } from "./storyWriter";
@@ -50,7 +52,9 @@ export class StoryService {
       store: StoryStore;
       writer: StoryWriter;
       projects: () => Project[];
-      taskTitle: (taskId: string) => string | undefined;
+      task: (taskId: string) => { title: string; status: TaskStatus } | undefined;
+      /** The ids of a project's tasks made at this moment or later. */
+      madeSince: (projectId: string, at: number) => string[];
       changed: () => void;
       now: () => number;
     },
@@ -75,14 +79,38 @@ export class StoryService {
   }
 
   book(projectId: string): StoryBook {
-    const { store, taskTitle } = this.options;
+    const { store, task } = this.options;
+    const held = store.book(projectId);
     return {
-      ...store.book(projectId),
+      ...held,
+      asked: held.asked.filter((ask) => !this.cameToNothing(projectId, ask)),
       uses: store.uses(projectId).flatMap((use) => {
-        const title = taskTitle(use.taskId);
+        const title = task(use.taskId)?.title;
         return title === undefined ? [] : [{ ...use, taskTitle: title }];
       }),
+      // Work that was dropped never reached the game.
+      placed: store.placed(projectId).flatMap((one) => {
+        const status = task(one.taskId)?.status;
+        return status === undefined || status === "dropped"
+          ? []
+          : [{ ...one, landed: status === "done" }];
+      }),
     };
+  }
+
+  /**
+   * Whether the work on what the person asked for was dropped and nobody is at
+   * it any more, so they can ask again. The work is every task that was made,
+   * or read or placed the page, since they asked.
+   */
+  private cameToNothing(projectId: string, { pageId, at }: StoryBook["asked"][number]): boolean {
+    const { store, task, madeSince } = this.options;
+    const touched = [...store.uses(projectId), ...store.placed(projectId)].filter(
+      (one) => one.pageId === pageId && one.at >= at,
+    );
+    const ids = new Set([...madeSince(projectId, at), ...touched.map(({ taskId }) => taskId)]);
+    const stands = [...ids].map((id) => task(id)?.status ?? "dropped");
+    return stands.includes("dropped") && stands.every((s) => s === "dropped" || s === "done");
   }
 
   saveOutline(projectId: string, outline: StoryOutline, revision: number): StorySaved {
@@ -110,6 +138,24 @@ export class StoryService {
       this.options.store.approve(pageId, revision, this.options.now());
       return { id: pageId, revision };
     });
+  }
+
+  /** The person wants these pages in the game: all of them are approved as they were shown, or none is. */
+  build({ projectId, pages, ask }: StoryBuild): { saved: boolean } {
+    this.projectOf(projectId);
+    const { store, now } = this.options;
+    const { saved } = this.save(() => {
+      store.together(() => {
+        for (const { id, revision } of pages) {
+          if (store.page(id)?.projectId !== projectId) throw new StoryMoved();
+          store.approve(id, revision, now());
+        }
+        for (const { id } of pages.filter(({ id }) => ask.includes(id)))
+          store.noteAsked(projectId, id, now());
+      });
+      return { id: projectId, revision: 0 };
+    });
+    return { saved };
   }
 
   setRemoved(pageId: string, removed: boolean): void {
@@ -276,6 +322,7 @@ export class StoryService {
     if (story.pages.length === 0)
       // i18n-exempt: a tool answer served to a model
       return "The person has approved no story pages for this project yet. Do not make up story facts as if they were settled: suggest a page, and say in your report what you assumed.";
+    if (input.action === "placed") return this.notePlaced(reader, story, input);
     if (input.action === "search") {
       const found = searchStory(story, input.query ?? "").slice(0, 20);
       if (found.length === 0)
@@ -308,22 +355,59 @@ export class StoryService {
       : text;
   }
 
-  /** Shows the tools a helper says this game needs, as long as nobody has picked any. */
-  private showTools(projectId: string, tools: StoryToolId[]): string {
+  /** Keeps where a task puts pages into the game, for the Story screen to show. */
+  private notePlaced({ projectId, taskId }: Reader, story: ApprovedStory, input: StoryToolInput) {
+    if (taskId === undefined)
+      // i18n-exempt: a tool answer served to a model
+      return "Only a helper at work on a task can say where the story is in the game.";
+    const place = input.place?.trim() ?? "";
+    const names = input.pages ?? [];
+    if (place === "" || names.length === 0)
+      // i18n-exempt: a tool answer served to a model
+      return "Name the pages, and place: where players meet them, in a few plain words.";
+    const found = names.map((name) => ({ name, id: pageNamed(story.pages, name) }));
+    const missing = found.filter(({ id }) => id === undefined).map(({ name }) => name);
+    const at = this.options.now();
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    this.options.store.together(() => {
+      for (const { id, version, content } of story.pages) {
+        if (!found.some((one) => one.id === id)) continue;
+        this.options.store.notePlaced(projectId, {
+          pageId: id,
+          taskId,
+          place: place.slice(0, 200),
+          ...(input.picture?.trim() ? { picture: input.picture.trim().slice(0, 300) } : {}),
+          lines: content.lines
+            .map(({ text }) => text)
+            .filter((text) => input.lines?.some((line) => same(line, text))),
+          version,
+          at,
+        });
+      }
+    });
+    this.options.changed();
+    // i18n-exempt: a tool answer served to a model
+    return missing.length
+      ? `Kept, but no approved page is called: ${missing.join(", ")}.`
+      : "Kept. The Story screen shows it as part of the game once your work lands.";
+  }
+
+  /** Shows the parts a helper says this game needs, as long as nobody has picked any. */
+  private showParts(projectId: string, parts: StoryPartId[]): string {
     const { store, now, changed } = this.options;
     const { outline, revision } = store.book(projectId);
-    if (outline.tools)
+    if (outline.parts)
       // i18n-exempt: a tool answer served to a model
-      return `The Story screen already shows: ${outline.tools.join(", ") || "no tool"}. The person changes this there, under Change tools.`;
-    store.saveOutline(projectId, { ...outline, tools }, revision, now());
+      return `The Story screen already shows: ${outline.parts.join(", ") || "no part, since the person said this game needs no story"}. The person changes this there, under Change parts.`;
+    store.saveOutline(projectId, { ...outline, parts }, revision, now());
     changed();
     // i18n-exempt: a tool answer served to a model
-    return `The Story screen now shows: ${tools.join(", ")}. The person can change this under Change tools.`;
+    return `The Story screen now shows: ${parts.join(", ")}. The person can change this under Change parts.`;
   }
 
   private suggest(reader: Reader, story: ApprovedStory, input: StoryToolInput): string {
     const { store, now, changed } = this.options;
-    if (input.tells?.length) return this.showTools(reader.projectId, input.tells);
+    if (input.tells?.length) return this.showParts(reader.projectId, input.tells);
     const pageId = input.page === undefined ? undefined : pageNamed(story.pages, input.page);
     if (input.page !== undefined && pageId === undefined)
       // i18n-exempt: a tool answer served to a model

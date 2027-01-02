@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { StoryProblem } from "@shared/story/checks";
 import { initialState, parseCondition, variablesRead } from "@shared/story/expr";
 import { linesNow } from "@shared/story/lines";
+import { storyStage } from "@shared/story/parts";
 import type {
   StoryBook,
   StoryLine,
@@ -17,6 +18,7 @@ import { GlyphButton, PickSelect } from "./fields";
 import { landInNew } from "./landInNew";
 import { PageProblems } from "./PageHelp";
 import { changePicked, PagePick, type PickedPage, picked } from "./PagePick";
+import { PutInGame } from "./PutInGame";
 import { NamedTextArea, PageButton } from "./StoryNames";
 import {
   ApprovePage,
@@ -43,7 +45,7 @@ const whensOf = (variables: readonly StoryVariable[]): string[] =>
   );
 
 /** A name a condition can read, made from the person's own words, that no other has. */
-function whenId(words: string, variables: readonly StoryVariable[]): string {
+export function whenId(words: string, variables: readonly StoryVariable[]): string {
   const base =
     words
       .normalize("NFKD")
@@ -165,6 +167,7 @@ function Speaker({
   const { value, set, trouble, keepMine, adopt, flush } = usePageDraft(book.projectId, page);
   const { lines } = value;
   const now = { ...page, draft: value };
+  const waits = lines.find(({ text }) => storyStage(book, now, text) === "ready");
   const change = (at: number, part: Partial<StoryLine>) =>
     set({ lines: lines.map((held, i) => (i === at ? { ...held, ...part } : held)) });
   const won = (line: StoryLine) =>
@@ -208,6 +211,7 @@ function Speaker({
           {m.storyLineAdd()}
         </Button>
       </div>
+      {waits ? <PutInGame page={now} line={waits.text} quiet /> : null}
       <PageProblems book={book} page={page} problems={problems} />
     </article>
   );

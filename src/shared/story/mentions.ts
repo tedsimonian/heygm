@@ -288,11 +288,15 @@ function commonWords(pages: readonly NamedPage[], onlySmall = false): Set<string
   return new Set([...COMMON, ...frequent]);
 }
 
+/** A name this long is a sentence, such as a scene's "Mara asks Tobias for oil", with names of its own. */
+const SENTENCE_WORDS = 4;
+
 /** Every place `text` names a page, `self` left out. */
 export function findMentions(text: string, index: NameIndex, self?: string): Mention[] {
   const tokens = tokenize(text);
   const byFirst = new Map<string, Entry[]>();
   for (const entry of index.entries) {
+    if (entry.pageId === self && entry.words.length >= SENTENCE_WORDS) continue;
     const first = norm(at(entry.words, 0));
     byFirst.set(first, [...(byFirst.get(first) ?? []), entry]);
   }
@@ -417,6 +421,28 @@ export function unknownNames(text: string, index: NameIndex): UnknownName[] {
       add(first.start, last.end - (/['’]s$/.exec(last.text)?.[0].length ?? 0));
   }
   return found;
+}
+
+/**
+ * Names that only ever begin a sentence, which `unknownNames` leaves out: a
+ * word written with a capital at least twice and never small. Empty for a
+ * language that writes every noun with a capital.
+ */
+export function namesThatBegin(text: string): string[] {
+  const tokens = tokenize(text);
+  if (isGerman(tokens)) return [];
+  const { common } = nameIndex([]);
+  const counts = new Map<string, number>();
+  const small = new Set<string>();
+  for (const { text: word } of tokens)
+    if (isUpper(word.charAt(0))) counts.set(word, (counts.get(word) ?? 0) + 1);
+    else small.add(word);
+  return [...counts]
+    .filter(
+      ([word, count]) =>
+        count > 1 && word.length > 2 && !common.has(norm(word)) && !small.has(word.toLowerCase()),
+    )
+    .map(([word]) => word);
 }
 
 const isName = ({ text }: Token) =>

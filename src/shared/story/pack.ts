@@ -214,6 +214,12 @@ function fullPage(
     `## ${content.kind}: ${content.title} (id ${page.id}, ${page.draft ? "draft, not final" : `version ${page.version}`})`,
     // i18n-exempt: served to a model
     content.aliases.length ? `Also called: ${content.aliases.join(", ")}` : "",
+    // i18n-exempt: served to a model
+    content.want ? `Wants most: ${content.want}` : "",
+    // i18n-exempt: served to a model
+    content.block ? `In the way: ${content.block}` : "",
+    // i18n-exempt: served to a model
+    content.rule ? `Different here from our world: ${content.rule}` : "",
     secrecy(story, page, sceneId),
     // i18n-exempt: served to a model
     ...(facts(content).length ? ["Facts:", ...facts(content)] : []),
@@ -258,6 +264,8 @@ function fullPage(
         // i18n-exempt: served to a model
         return `Choice "${choice.label}" leads to ${title(choice.to) ?? "a scene nobody has approved"}${gate}${change}.${seen}`;
       }),
+      // i18n-exempt: served to a model
+      scene.leadsTo ? `This leads to: ${scene.leadsTo}` : "",
     );
   }
   if (body.trim()) {
@@ -366,7 +374,9 @@ function contents(story: ApprovedStory): string {
       [byId.get(id)].flatMap((page) => (page ? [titled(page)] : [])),
     );
     // i18n-exempt: served to a model
-    if (scenes.length) lines.push(`chapter ${index + 1}, ${chapter.title}: ${scenes.join(" > ")}`);
+    const which = chapter.end ? "the end" : `chapter ${index + 1}`;
+    const name = chapter.title ? `${which}, ${chapter.title}` : which;
+    if (scenes.length) lines.push(`${name}: ${scenes.join(" > ")}`);
   });
   const placed = new Set(sceneOrder(story.outline));
   const loose = story.pages.filter((p) => p.content.scene && !placed.has(p.id));

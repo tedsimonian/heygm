@@ -8,26 +8,23 @@ import {
   type StoryWriterView,
   storyPageState,
 } from "@shared/story/types";
-import { type ReactNode, type Ref, useImperativeHandle, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Button, Input } from "../design";
 import { Field } from "./fields";
 import { landInNew } from "./landInNew";
 import { PageSide } from "./PageSide";
 import { PageWords } from "./PageWords";
+import { SHORT } from "./pageShort";
 import { SceneFields } from "./SceneFields";
 import { NamedTextArea, NamesKey } from "./StoryNames";
 import { ApprovePage, SaveTrouble, usePageDraft } from "./saves";
 import { PageState } from "./storyParts";
-
-/** What the parts beside the editor ask of it: what is typed, saved first. */
-export type PageEditorHandle = { flush: () => Promise<number | null> };
 
 /** One page: its words to read, its fields to write, and the click that approves it. */
 export function PageEditor({
   book,
   page,
   asked,
-  handle,
   onOpen,
   suggestions,
   problems,
@@ -41,7 +38,6 @@ export function PageEditor({
   page: StoryPage;
   /** A suggestion waits for an answer. */
   asked: boolean;
-  handle: Ref<PageEditorHandle>;
   onOpen: (pageId: string) => void;
   suggestions: ReactNode;
   problems: ReactNode;
@@ -54,7 +50,6 @@ export function PageEditor({
   writer: StoryWriterView | null;
 }) {
   const { value, epoch, trouble, set, flush, adopt, keepMine } = usePageDraft(book.projectId, page);
-  useImperativeHandle(handle, () => ({ flush }), [flush]);
   const main = book.outline.main === page.id;
   const bare = pageText(value) === "";
   // A page with nothing to read opens ready to be written.
@@ -154,6 +149,18 @@ export function PageEditor({
                 </>
               )}
             </Field>
+            {SHORT[value.kind]?.map(({ key, label }) => (
+              <Field key={key} title={label()}>
+                {(ids) => (
+                  <NamedTextArea
+                    {...ids}
+                    rows={2}
+                    value={value[key]}
+                    onWords={(words) => set({ [key]: words })}
+                  />
+                )}
+              </Field>
+            ))}
           </div>
         ) : (
           <PageWords book={book} page={now} onOpen={onOpen} />
