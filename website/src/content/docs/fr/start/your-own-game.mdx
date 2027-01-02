@@ -1,0 +1,43 @@
+---
+title: Apportez un jeu déjà commencé
+description: Ouvrez le dossier, dites où vous en êtes, et confiez les tâches dont vous ne voulez pas.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Ce projet avec trois niveaux et pas de menu ? Le jeu de jam dont on vous parle encore ? HeyGM peut le reprendre là où vous l’avez laissé.
+
+<Look
+	alt="Deux fenêtres de HeyGM : l’écran de départ avec un bouton pour un jeu existant, et la feuille de route d’un jeu déjà à l’étape Construction."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Ouvrez-le', text: 'Appuyez sur <b>Partir d’un jeu existant</b> et choisissez son dossier, ou collez son adresse GitHub ou celle d’un autre site de code.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Situez-le', text: 'HeyGM lit le projet et vous dit ce qu’il a trouvé, avant d’ajouter quoi que ce soit. Dites où vous en êtes, et votre jeu s’ouvre à cette étape.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Avancez', text: 'Demandez la première chose de votre liste. Le studio prend la suite.' },
+	]}
+/>
+
+## Confiez les bonnes tâches
+
+Gardez ce que vous aimez faire. Donnez ce qui traîne sur votre liste.
+
+<Pick
+	title="Qu’est-ce qui vous embête ?"
+	answers={[
+		{ pick: 'Un morceau manquant', name: '« Ajoute un menu pause qui va avec le reste de l’interface. »', text: 'Le gars de l’interface étudie vos menus et en fait un qui a l’air d’avoir toujours été là.' },
+		{ pick: 'Un vilain bug', name: '« La sauvegarde casse quand je renomme un niveau. Trouve pourquoi. »', text: 'Le gars du code cherche la cause et la corrige, puis la nouvelle version est vérifiée avant de revenir vers vous.' },
+		{ pick: 'L’équilibrage', name: '« Dis-moi quelle arme personne ne choisirait. »', text: 'Confiez votre tableau d’équilibrage, et le gars du game design le lit en entier. <a href="../../learn/balance/">Plus sur l’équilibrage</a>' },
+		{ pick: 'Un outil', name: '« Construis-moi un éditeur pour les vagues d’ennemis. »', text: 'Vous en recevez un fait pour vos propres fichiers, et vous façonnez chaque vague à la main. <a href="../../features/editors/">Voir les éditeurs</a>' },
+	]}
+/>
+
+## Votre projet reste votre projet
+
+- **Votre moteur, vos dossiers, vos règles.** HeyGM fait avec ce qui est là. Dites une seule fois au GM comment vous nommez les choses ou ce qui ne doit jamais changer.
+- **Vos fichiers sont à l’abri.** Chaque gars travaille dans une copie à part jusqu’à ce que le travail soit prêt à être fusionné.
+- **Jamais utilisé la gestion de versions ?** HeyGM démarre un historique pour vous, et laisse de côté tout ce qui ressemble à un mot de passe ou à une clé.
+
+## Et ensuite
+
+- [Connectez votre moteur](../../features/game-tools/) pour que le studio puisse travailler dans votre projet
+- [Laissez HeyGM le tester](../../features/playtesting/)
+- [Voyez qui fait quoi](../../features/studio/) dans le studio

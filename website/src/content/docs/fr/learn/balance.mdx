@@ -1,0 +1,40 @@
+---
+title: L’équilibrage
+description: Équilibré ne veut pas dire égal. Ça veut dire que chaque choix vaut la peine d’être fait.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Si la laitue rapporte toujours le plus, votre jeu de ferme ne parle plus de ferme. Il parle de laitue.
+
+Les joueurs ne font pas ça pour vous embêter. Comme l’a dit le designer Soren Johnson, [« si on leur en donne l’occasion, les joueurs optimiseront un jeu jusqu’à en retirer le plaisir. »](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) Il a travaillé sur Civilization III, où raser des forêts puis les replanter était ennuyeux, et payait bien, alors les gens le faisaient pendant des heures.
+
+## Tout ce qui est fort a besoin d’une réponse
+
+<Drawing name="balance" labels={['Attaque', 'Garde', 'Projection']} alt="Trois cercles en anneau. L’attaque bat la projection, la projection bat la garde, et la garde bat l’attaque." />
+
+<Pick
+	title="Vous affrontez quelqu’un qui reste beaucoup en garde. Que faites-vous ?"
+	answers={[
+		{ pick: 'Attaquer', name: 'Bloqué', text: 'C’était prévisible. Et maintenant on sait que vous aimez attaquer.' },
+		{ pick: 'Se mettre en garde', name: 'Vous restez plantés là tous les deux', text: 'Il ne se passe rien, et quelqu’un tousse dans le public.' },
+		{ pick: 'Projeter', name: 'Touché', text: 'La projection bat la garde. La prochaine fois, l’autre s’y attendra, alors que ferez-vous ?' },
+	]}
+/>
+
+Aucun choix n’est toujours le bon, donc il faut deviner ce que l’autre joueur va faire, et c’est là que vit le jeu. Le designer David Sirlin appelle cette réponse un [contre](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), et un coup qui n’en a pas est le pire problème d’équilibrage que vous puissiez avoir.
+
+## Vérifiez votre propre jeu
+
+1. **Jouez exprès de la façon ennuyeuse.** Faites une seule chose, du début à la fin. Si ça gagne, quelqu’un l’aura trouvé d’ici mardi.
+2. **Regardez ce que personne ne prend.** Les créateurs de Slay the Spire suivent la fréquence à laquelle chaque carte est prise. Quand ce nombre est trop bas, ce n’est [« en gros, pas une carte »](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Donnez un rôle aux choses faibles** avant de leur donner de plus gros nombres.
+4. **Méfiez-vous d’une série de chance.** Sept victoires sur dix, ça peut très bien être le hasard.
+
+## Changez-le bien
+
+Changez une seule chose à la fois, et assez pour que ça se remarque. Puis rejouez.
+
+:::tip[À vous d’essayer]
+Pour chaque arme, carte ou culture de votre jeu, finissez cette phrase : *« Prenez celle-ci quand ___. »* Si vous n’y arrivez pas, il lui faut un rôle. Vos [éditeurs](../../features/editors/) peuvent vous montrer ce que fait un changement avant que vous l’enregistriez.
+:::

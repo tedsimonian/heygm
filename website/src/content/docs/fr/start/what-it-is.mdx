@@ -1,0 +1,74 @@
+---
+title: Qu’est-ce que HeyGM ?
+description: Une usine logicielle pour concevoir et construire des jeux, sur votre bureau.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+Vous apportez l’idée. HeyGM apporte le studio : des agents IA qui conçoivent, dessinent, codent et testent votre jeu, menés par un seul à qui vous pouvez parler, le GM (pour « game master »).
+
+C’est une application de bureau gratuite et open source, faite pour concevoir et développer des jeux, et rien d’autre.
+
+<Film
+	alt="Une histoire animée en six scènes. Une petite idée arrive chez le GM, le GM distribue le travail, des agents remplissent tout le circuit, un niveau passe de formes grises à une vallée de nuit, une partie de test tombe dans un trou qui est ensuite corrigé, et le jeu terminé tourne sur une console portable."
+	scenes={[
+		{ name: 'Dites-le', text: '« Un petit héros doit rentrer chez lui avant que la lune se couche. » Une ligne suffit.' },
+		{ name: 'Découpez-le', text: 'Votre GM transforme l’idée en tâches et confie chacune au bon gars.' },
+		{ name: 'Agrandissez-le', text: 'Deux gars pour une petite correction, tout un étage pour un nouveau monde. L’équipe n’a pas de taille fixe.' },
+		{ name: 'Construisez-le', text: 'Niveaux, graphismes, animation et code avancent en même temps, à partir de la même histoire et des mêmes règles.' },
+		{ name: 'Jouez-y', text: 'HeyGM joue d’abord à la nouvelle version. Si le héros rate le saut, elle repart en correction.' },
+		{ name: 'Gardez-le', text: 'Vous recevez un jeu prêt à jouer. Ensuite, vous dites quoi changer.' },
+	]}
+/>
+
+## Une usine construite pour les jeux
+
+Un agent de code vous donne un ouvrier et une fenêtre de discussion. **Une usine logicielle vous donne toute la chaîne de production**, avec de nombreux agents qui planifient, construisent et vérifient en même temps.
+
+HeyGM est le harness qui fait tourner cette chaîne. Ses agents connaissent les boucles de jeu, le rythme des niveaux et les combats de boss, et ils vérifient leur travail en y jouant.
+
+<Look
+	alt="Le studio dans HeyGM : une console portable rouge au milieu d’un circuit imprimé, avec des cartouches au travail tout autour."
+	stops={[
+		{ screen: 'studio', name: 'Le studio', text: 'Voici HeyGM au travail. Chaque cartouche est un agent occupé à une partie de votre jeu.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Votre GM', text: 'C’est à lui que vous parlez. Il planifie le travail, le distribue et vous appelle quand il lui faut une décision.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'Les gars', text: 'En haut, le game design, l’histoire, les niveaux, l’interface et le son. En bas, les graphismes, l’animation, le code, les tests et la sortie. <a href="../../features/studio/">Faites leur connaissance</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'Vous', text: 'Appuyez sur <b>Parler à votre GM</b> et dites ce que vous voulez ensuite. C’est tout ce que vous avez à faire.' },
+	]}
+/>
+
+## Ce que vous pouvez en faire
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Partir d’une ligne', text: 'Obtenez une première version jouable dans votre navigateur.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Montrer ce que vous voulez dire', text: 'HeyGM dessine les réponses, et vous choisissez celle qui vous semble juste.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Faire le storyboard', text: 'Scènes, personnages et choix, au même endroit.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Régler chaque système', text: 'Des éditeurs faits pour votre butin, vos compétences, vos niveaux et plus encore.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Tout garder à jour', text: 'Changez une décision, et tout le studio l’apprend.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Utiliser vos outils', text: 'Unity, Unreal, Godot, Blender, ElevenLabs et d’autres.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Aller jusqu’à la sortie', text: 'Huit étapes, avec une liste pour votre boutique.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: 'Vérifier chaque version', text: 'Elle doit s’ouvrir, tourner et coller à votre vision avant d’arriver chez vous.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: 'Le laisser continuer', text: 'Approuvez le plan, et retrouvez un jeu plus grand.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: 'Entendre vos joueurs', text: 'Discord, avis Steam et rapports de plantage, triés en une courte liste.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: 'Corriger ce qui n’est pas amusant', text: 'Dites « je me suis ennuyé à mi-chemin » et remontez à la cause.' },
+	]}
+/>
+
+## C’est vous qui dirigez le studio
+
+HeyGM demande avant d’ajouter un changement à votre jeu, sauf si vous lui avez dit de [continuer à construire](../../features/keep-building/). Il demande aussi avant qu’une tâche payante dépasse votre limite. Votre jeu est dans un dossier sur votre propre ordinateur, et c’est vous qui appuyez sur le bouton de sortie.
+
+| | |
+| --- | --- |
+| **Jeux** | 2D et 3D, pour le web, le mobile, l’ordinateur et la console |
+| **Moteurs** | N’importe lequel, ou aucun |
+| **IA** | L’abonnement que vous avez déjà, ou votre propre serveur |
+| **Fonctionne sur** | Windows, Mac et Linux |
+| **Prix** | Gratuit et open source. Vous ne payez que l’IA et les outils que vous connectez |
+
+## Et ensuite
+
+- [Installez HeyGM](../install/) et connectez votre IA
+- [Faites votre premier jeu](../first-game/), d’une ligne à quelque chose de jouable

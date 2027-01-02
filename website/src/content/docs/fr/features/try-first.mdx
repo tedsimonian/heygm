@@ -1,0 +1,51 @@
+---
+title: Essayez avant que ce soit construit
+description: Voyez les options, ou jouez avec, avant de vous engager.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+« Voulez-vous de la pure chance, une garantie ou un sac mélangé ? » est une question affreuse. En voici une meilleure :
+
+<Try
+	scene="luck"
+	title="Quel genre de chance vous semble juste ?"
+	alt="Quarante coffres sur deux rangées. Ceux qui contiennent une lampe s’allument. La façon de créer la chance change leur répartition."
+	pick={{ key: 'way', options: ['Pure chance', 'Garantie', 'Sac mélangé'] }}
+	slide={{ key: 'seed', label: 'Glissez pour essayer à la place de quelqu’un d’autre', from: 1, to: 24, at: 1 }}
+/>
+
+Certains choix n’ont de sens qu’une fois qu’on les voit ou qu’on les ressent. Pour ceux-là, HeyGM fabrique un petit quelque chose à tester avant que le vrai travail commence.
+
+## De minuscules démos, pour ce qu’il faut ressentir
+
+La chance, les sauts, le timing des combats et le prix de la mort ont tous l’air bien sur le papier. HeyGM construit plutôt un jouet : deux ou trois options, quelques curseurs et un gros bouton. Vous saurez laquelle vous voulez bien avant que quiconque construise tout le système.
+
+## Des images, pour ce qui se voit
+
+Les niveaux doivent-ils être faits main, assemblés avec des salles dans un nouvel ordre ou creusés comme des grottes ? HeyGM fait un croquis de chacun. Pareil pour le style : avant qu’un nouveau look arrive sur quarante sprites, vous recevez une image d’un seul.
+
+## Les techniques derrière
+
+Vous choisissez ce que reçoit le joueur, et HeyGM choisit une façon solide de le construire. Il vient avec des guides pour les systèmes dont la plupart des jeux ont besoin.
+
+<Pick
+	title="Que construisez-vous ?"
+	answers={[
+		{ pick: 'Niveaux', name: 'Niveaux et mondes', text: 'Faits main, générés ou un mélange des deux.' },
+		{ pick: 'Sauvegarde', name: 'Sauvegarde', text: 'Points de contrôle, sauvegardes automatiques, sauvegardes en ligne et anciennes sauvegardes qui s’ouvrent encore après une mise à jour.' },
+		{ pick: 'Chance', name: 'Chance', text: 'Des drops justes, des graines et des mélanges.' },
+		{ pick: 'Ennemis', name: 'Ennemis', text: 'Comment ils pensent, et comment ils trouvent leur chemin jusqu’au joueur.' },
+		{ pick: 'Données', name: 'Données', text: 'Où vivent les objets, les records et les comptes des joueurs.' },
+	]}
+/>
+
+:::tip[Demandez, tout simplement]
+Dites « montre-moi » pour tout ce que vous n’arrivez pas à imaginer. Le GM le dessine ou le rend jouable, selon ce qui vous en dira le plus.
+:::
+
+## Et ensuite
+
+- [Corrigez un jeu qui n’est pas amusant](../../guides/not-fun/)
+- [Ce jeu va-t-il marcher ?](../../learn/will-it-work/)
+- [Réglez le résultat](../editors/) dans un éditeur

@@ -1,0 +1,71 @@
+---
+title: La feuille de route
+description: Huit étapes, d’une première idée à un jeu auquel on joue, et tout ce qui suit.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Tout jeu arrive à un moment où vous avez quarante choses à faire et aucune idée de celle qui compte. La feuille de route montre où en est votre jeu, ce qui vient ensuite et la seule décision qui vous attend.
+
+<Try
+	scene="road"
+	title="Huit étapes"
+	alt="Huit cartouches le long d’un fil. Celle que vous pressez sort de son emplacement, et le fil s’allume jusqu’à elle."
+	pick={{ key: 'step', options: ['Idée', 'Prototype', 'Plan', 'Construction', 'Démo', 'Finitions', 'Sortie', 'New Game+'] }}
+/>
+
+<Look
+	alt="La feuille de route dans HeyGM : huit étapes dessinées comme des cartouches le long d’un fil allumé, avec une ligne en pointillés de Démo vers Construction."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Votre chemin', text: 'Les étapes finies sont allumées. Le GM se tient sur celle où vous en êtes.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'La boucle', text: 'Construction et Démo se répètent aussi souvent que votre jeu en a besoin. Celui-ci en est au tour 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'En ce moment', text: 'Qui travaille sur quoi. Vous pouvez partir, le GM vous appelle quand c’est à vous.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'Ce qui attend', text: 'Les prochaines parties de votre jeu, dans un ordre logique. Elles commencent quand vous le dites, ou toutes seules avec <a href="../keep-building/">Continuer à construire</a>.' },
+	]}
+/>
+
+## 1. Idée
+
+Façonnez votre jeu avec le GM jusqu’à ce qu’il tienne en une phrase, avec la sensation que vous cherchez et une taille que vous pouvez finir.
+
+## 2. Prototype
+
+Construisez la boucle de jeu avec des formes simples, et jouez-y avant que quelqu’un passe une heure sur les graphismes. C’est aussi là que vous [choisissez un moteur](../../guides/engines/), si votre jeu en veut un.
+
+## 3. Plan
+
+Fixez la taille, le style et les parties. HeyGM en fait un plan. Pour un jeu en ligne, relier deux joueurs vient en premier. En approuvant le plan, vous choisissez de jouer à chaque partie quand elle est finie ou de laisser le studio [continuer à construire](../keep-building/).
+
+## 4. Construction
+
+Faites une partie à la fois, assez finie pour en être fier, et jouez à chacune dès qu’elle est prête.
+
+## 5. Démo
+
+Mettez une tranche complète du jeu devant des gens. Transformez chaque note en correction, en idée pour le prochain tour ou en non poli. Puis revenez à Construction pour la partie suivante. À la fin d’un tour, HeyGM vous montre [comment le travail s’est passé](../keep-building/#a-card-after-every-round).
+
+## 6. Finitions
+
+Les bugs, l’équilibrage, la difficulté, la lisibilité et les cent petites touches qui font qu’un jeu a l’air fini.
+
+## 7. Sortie
+
+Choisissez vos boutiques et suivez une liste pour chacune. HeyGM couvre aussi ce qui est dur à ajouter après coup, comme les rapports de plantage et les numéros de version. [Se préparer au lancement](../launch/)
+
+## 8. New Game+
+
+Vous rejouez, mais en plus fort. HeyGM recueille ce que disent vos joueurs, vous corrigez ce qui fait mal, et chaque mise à jour bat la précédente. [Après le lancement](../after-launch/)
+
+## Un guide, jamais une barrière
+
+Sautez une étape, prenez de l’avance ou revenez en arrière. HeyGM garde chaque réponse, et signale les étapes suivantes qu’un changement touche. Vous pouvez aussi ignorer la feuille de route et simplement parler au GM.
+
+## Autant d’aide que vous voulez
+
+Dites à HeyGM ce que vous connaissez du game design, du code, des graphismes et de la sortie d’un jeu. Un artiste qui n’a jamais codé reçoit des questions courtes sur les graphismes et beaucoup d’explications sur le code. Changez-le quand vous voulez.
+
+## Et ensuite
+
+- [Faites votre premier jeu](../../start/first-game/)
+- [Corrigez un jeu qui n’est pas amusant](../../guides/not-fun/), avant d’en construire davantage
+- [Décidez ce que vous laissez de côté](../../learn/what-to-leave-out/)
