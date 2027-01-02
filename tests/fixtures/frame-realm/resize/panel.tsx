@@ -1,4 +1,4 @@
-import type { PanelProps } from "@gm/contracts";
+import type { PanelProps } from "@heygm/contracts";
 
 /** Fluid content in an actual installed, content-sized frame, not a mocked height report. */
 export default function Panel(_props: PanelProps) {

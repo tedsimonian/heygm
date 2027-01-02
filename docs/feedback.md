@@ -10,7 +10,14 @@ It is not one of the Sharing switches (`docs/sharing.md`): the person writes it,
 A message that starts with `/feedback`, in any letter case, reaches the GM as a feedback request from every message box, unless the GM cannot answer ("When the GM cannot answer" below):
 
 - the main message box (`gm:converse`), on the desktop and the phone alike;
-- a card's reply (`gm:cards:reply`): the reply stays in the card's thread, and the GM, not the card's author, answers it, and the card's author owes it no answer (`replyToCard`, `src/core/orchestrator/cardReplies.ts`; `owesNoAnswer`);
+- a card's reply (`gm:cards:reply`):
+  the reply stays in the card's thread,
+  and the GM,
+  not the card's author,
+  answers it,
+  and the card's author owes it no answer (`replyToCard`,
+  `src/core/orchestrator/cardReplies.ts`;
+  `owesNoAnswer`);
 - a task's helper tab (`gm:task:steer`): the line goes to the GM with the task's id, never to the helper (`src/core/dispatcher.ts`).
 
 The phone's connection runs the same handlers, so a phone's `/feedback` takes the same path.
@@ -29,7 +36,13 @@ The GM also suggests `/feedback` when someone describes a problem with HeyGM its
 
 The built-in Feedback runbook (`resources/runbooks/feedback/`) holds every judgment:
 
-- its gm guide starts one feedback task at once, with no card, on this computer and in no project, passing the words verbatim, where they were typed, and the context in the GM's own words, never a personal detail;
+- its gm guide starts one feedback task at once,
+  with no card,
+  on this computer and in no project,
+  passing the words verbatim,
+  where they were typed,
+  and the context in the GM's own words,
+  never a personal detail;
 - its `feedback-report` skill is the helper's procedure: gather the diagnostics and similar issues, write a title and body a stranger can follow, keep the draft, and ask on one card.
 
 Turning the runbook off stops the GM from starting feedback tasks; the command stays.
@@ -37,10 +50,18 @@ Turning the runbook off stops the GM from starting feedback tasks; the command s
 ## When the GM cannot answer
 
 `/feedback` is how someone reports that the GM is stuck, so a stuck GM never holds it (a plan, the person's approval).
-While the built-in Feedback runbook is on, a `/feedback` message from any message box, the phone's included, skips the GM when either typed fact holds (`gmStuck`, `src/core/orchestrator/feedbackFromApp.ts`):
+While the built-in Feedback runbook is on,
+a `/feedback` message from any message box,
+the phone's included,
+skips the GM when either typed fact holds (`gmStuck`,
+`src/core/orchestrator/feedbackFromApp.ts`):
 
 - its latest turn failed: the failure card ("Your GM hit a problem") is up, and a successful turn takes it down;
-- the newest message it was handed ended with no answer after its one retry (`unresolved`, `docs/task-capture.md`, "Answer delivery"), the message whose "Your GM may have missed your message" notice the app raised, unless the person took that message back.
+- the newest message it was handed ended with no answer after its one retry (`unresolved`,
+  `docs/task-capture.md`,
+  "Answer delivery"),
+  the message whose "Your GM may have missed your message" notice the app raised,
+  unless the person took that message back.
 
 The app then starts the feedback task itself, the way the guide would: on this computer, in no project, with the words verbatim, where they were typed and which fact held, under the title "Feedback for HeyGM's maker".
 The message's ask is covered by that task, its reply line reads "Started: …", and the GM is never served it.
@@ -56,7 +77,9 @@ The helper drafts and asks on its card as from any other start, so nothing is pu
 - `similar <words>` searches the project's issues, open and closed, through the sign-in or GitHub's public search.
 - `draft --kind bug|idea --title <title> --body-file <file> [--comment-on <number>] [--task <key>]` runs the guard, adds the diagnostics block and the hidden mark `<!-- heygm-feedback v1 kind=… version=… -->`, and keeps the draft.
 
-With a GitHub sign-in the draft is a kept write (`GithubGatewayService.keepFeedback`) to `POST /repos/<project>/issues`, or to an issue's comments with `--comment-on`, sent only by the person's click on the helper's card.
+With a GitHub sign-in the draft is a kept write (`GithubGatewayService.keepFeedback`) to `POST /repos/<project>/issues`,
+or to an issue's comments with `--comment-on`,
+sent only by the person's click on the helper's card.
 It is always kept, even for a task in HeyGM's own project (`docs/forge.md`, "A write that asks").
 Without a sign-in the draft answers a link to the project's "Feedback from the app" issue form (`FEEDBACK_FORM`, `.github/ISSUE_TEMPLATE/from-app.yml`) with the title and its one field filled in, since the project turns blank issues off and GitHub's plain new-issue page would drop the body.
 The link is at most 8,000 characters: the task's steps are shortened first, then the words are cut with a line saying so (`newIssueLink`).
@@ -66,10 +89,25 @@ The destination is the build's own release project (`releaseSource.repository`),
 
 The helper's words, then a folded block of typed facts (`FeedbackDiagnostics`, `src/core/feedback/diagnostics.ts`):
 
-- this computer's app version, update channel, kind of installation and language, and its system, the system's version as the system names it (the kernel's, marked as such, where that is all that is known) and chip, on lines labeled "(this computer)", since the report is drafted on the computer that holds the GM, which need not be the one the problem is about;
+- this computer's app version,
+  update channel,
+  kind of installation and language,
+  and its system,
+  the system's version as the system names it (the kernel's,
+  marked as such,
+  where that is all that is known) and chip,
+  on lines labeled "(this computer)",
+  since the report is drafted on the computer that holds the GM,
+  which need not be the one the problem is about;
 - the other computers by system and the app version their work or open app runs now, read from the live computers list (`Computers.list`), which alone holds versions, whether or not a computer runs this computer's version; the phones by app version;
 - model connections by provider kind, and project hosts by kind; a Custom API connection is "custom API", since its provider identifier (`gm-custom-…`) is that one connection's own;
-- on a Mac, how this computer's background GM last started, a normal start included: whether it ran in the end, its run count and whether a direct start was asked (`MacStartFacts`, `docs/run.md`, "The window starts it");
+- on a Mac,
+  how this computer's background GM last started,
+  a normal start included:
+  whether it ran in the end,
+  its run count and whether a direct start was asked (`MacStartFacts`,
+  `docs/run.md`,
+  "The window starts it");
 - with `--task`, that task's kind, state, how it closed, care and delivery, its pull request's check summary and each check's state (never a check's name, which can name the project), and its steps as minute and kind; the earliest go first when the issue would pass GitHub's 65,536 characters, or the link its 8,000.
 
 Each fact is a short code word or version; anything else prints as "unknown", so no name, path or words can ride the block.
@@ -86,7 +124,16 @@ It finds only what it holds and what the patterns name; anything else rests on t
 
 ## The review card
 
-The helper's card shows the kept write as its strip (`feedbackAskStrip`, `src/core/orchestrator/requestStrips.ts`): "Your click publishes this on GitHub, publicly, once", whether it is a new problem report, a new idea or a comment on an issue, the title and the body as readable text, the call, and the GitHub account it goes under.
+The helper's card shows the kept write as its strip (`feedbackAskStrip`,
+`src/core/orchestrator/requestStrips.ts`):
+"Your click publishes this on GitHub,
+publicly,
+once",
+whether it is a new problem report,
+a new idea or a comment on an issue,
+the title and the body as readable text,
+the call,
+and the GitHub account it goes under.
 The host names its button "Submit feedback", in the person's language, in place of "Send it to GitHub" (`submitFeedbackWords`, `src/shared/vocabulary.ts`).
 A close open match makes the draft a comment on it, and the card offers "Send as a new issue instead".
 Without a sign-in the card shows the link with "I published it" and "Not now".
@@ -99,6 +146,29 @@ Anyone can type the mark, so it sorts issues and grants nothing.
 
 ## Tests
 
-- Unit: `src/shared/feedback.test.ts` (the request reader), `src/core/orchestrator/feedbackFromApp.test.ts` (the messages that say the GM is not stuck), `src/core/feedback/*.test.ts` (the guard per identifier kind, the search guarded, the link's limit, the draft kept or linked, the facts the home reads), `src/core/orchestrator/requestStrips.test.ts` (the strip), `src/core/orchestrator/feedbackReply.test.ts` (a reply under a helper's card).
-- Integration: `src/core/core.feedback.test.ts` (the main message box and a phone's helper tab reach a healthy GM over the real connection; with its answer missing or its turn failed, the main message box, a card's reply and a phone's helper tab start the task from the app, and a GM turn already running keeps its own message; with the runbook off, nothing starts).
-- Journey: `tests/e2e/feedback.spec.ts` (nothing reaches the GitHub stand-in before the click; exactly the shown text after; with the GM's turns failing, `/feedback` starts the task from the app, whose helper asks on its card with nothing published; on a Mac, Send Feedback in the Help menu starts the message with /feedback).
+- Unit:
+  `src/shared/feedback.test.ts` (the request reader),
+  `src/core/orchestrator/feedbackFromApp.test.ts` (the messages that say the GM is not stuck),
+  `src/core/feedback/*.test.ts` (the guard per identifier kind,
+  the search guarded,
+  the link's limit,
+  the draft kept or linked,
+  the facts the home reads),
+  `src/core/orchestrator/requestStrips.test.ts` (the strip),
+  `src/core/orchestrator/feedbackReply.test.ts` (a reply under a helper's card).
+- Integration:
+  `src/core/core.feedback.test.ts` (the main message box and a phone's helper tab reach a healthy GM over the real connection;
+  with its answer missing or its turn failed,
+  the main message box,
+  a card's reply and a phone's helper tab start the task from the app,
+  and a GM turn already running keeps its own message;
+  with the runbook off,
+  nothing starts).
+- Journey:
+  `tests/e2e/feedback.spec.ts` (nothing reaches the GitHub stand-in before the click;
+  exactly the shown text after;
+  with the GM's turns failing,
+  `/feedback` starts the task from the app,
+  whose helper asks on its card with nothing published;
+  on a Mac,
+  Send Feedback in the Help menu starts the message with /feedback).

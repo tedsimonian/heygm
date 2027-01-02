@@ -19,11 +19,8 @@ optdepends=('gnome-keyring: a secret store for Secrets'
             'kwallet: a secret store for Secrets'
             'keepassxc: a secret store for Secrets, with its Secret Service integration turned on'
             'tpm2-tss: open Secrets with the computer’s TPM after restart')
-# It takes the place of GM 3000's packages, which provided
-# gm-3000 (docs/linux-packages.md, "Arch, Omarchy and NixOS").
-provides=('heygm' 'gm-3000')
+provides=('heygm')
 conflicts=(@CONFLICTS@)
-replaces=(@REPLACES@)
 options=('!strip' '!debug')
 source=("@DEBNAME@::@URL@")
 noextract=("@DEBNAME@")
@@ -49,12 +46,6 @@ package() {
   # (docs/linux-packages.md, "Your own command").
   ln -s /opt/heygm/resources/axi-bin/heygm-axi "$pkgdir/usr/bin/heygm-axi"
   ln -s /opt/heygm/resources/axi-bin/heygm-inbox-axi "$pkgdir/usr/bin/heygm-inbox-axi"
-  # GM 3000's program path, as the Ubuntu package leaves it
-  # (docs/linux-packages.md, "The old program path"): what an older app set
-  # up to start at login or in the background still starts this one.
-  install -d "$pkgdir/opt/gm-3000"
-  ln -s /opt/heygm/heygm "$pkgdir/opt/gm-3000/gm-3000"
-  ln -s /opt/heygm/heygm "$pkgdir/usr/bin/gm-3000"
   install -Dm644 "$pkgdir/opt/heygm/LICENSE.electron.txt" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.electron.txt"
   install -Dm644 "$pkgdir/opt/heygm/resources/licenses/HeyGM-LICENSE.txt" \

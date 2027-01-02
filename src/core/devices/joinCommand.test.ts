@@ -91,11 +91,11 @@ function recordWords(record: string, background: string): string {
 
 /** A stand-in GM bundle: its program writes down its words and its bundle's marker, then answers `exit`. */
 function standInBundle(record: string, exit = 0): string {
-  const bundle = join(scratchDir("heygm-command-app-"), "GM 3000.app");
+  const bundle = join(scratchDir("heygm-command-app-"), "HeyGM.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
   writeFileSync(join(bundle, "Contents", "Resources", "marker"), "the home's own copy\n");
-  const program = join(bundle, "Contents", "MacOS", "GM 3000");
+  const program = join(bundle, "Contents", "MacOS", "HeyGM");
   writeFileSync(
     program,
     [
@@ -160,7 +160,7 @@ async function home(
 }
 
 const LAUNCHER = {
-  executable: "/Applications/Gm 3000.app/Contents/MacOS/Gm 3000",
+  executable: "/Applications/HeyGM.app/Contents/MacOS/HeyGM",
   args: [],
 };
 
@@ -430,7 +430,7 @@ describe("the command that adds another Mac", () => {
       invite.link,
       "the home's own copy",
     ]);
-    expect(bundle?.endsWith("/Gm 3000.app")).toBe(true);
+    expect(bundle?.endsWith("/HeyGM.app")).toBe(true);
     // What it unpacked is gone, and the link is still open for the join to use.
     expect(existsSync(bundle ?? "")).toBe(false);
     expect(at.fetched()).toBe(1);
@@ -1336,11 +1336,11 @@ describe("the command that runs work as another user on this Mac", () => {
       for: "another-user",
       link: invite.link,
       homeName: "MacBook Pro",
-      launcher: { executable: join(bundle, "Contents", "MacOS", "GM 3000"), args: [] },
+      launcher: { executable: join(bundle, "Contents", "MacOS", "HeyGM"), args: [] },
       version: VERSION,
     });
     expect(command).toBe(
-      [join(bundle, "Contents", "MacOS", "GM 3000"), "work", "join", invite.link]
+      [join(bundle, "Contents", "MacOS", "HeyGM"), "work", "join", invite.link]
         .map(shellWord)
         .join(" "),
     );

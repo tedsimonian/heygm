@@ -16,10 +16,10 @@ import { type WorkModePlace, workModePlace } from "@core/workMode/place";
 import { type Launchctl, type Launcher, userConfigHome } from "@core/workMode/serviceLifecycle";
 import { isWindowsCopy, windowsCopiesOf } from "@core/workMode/windowsCopy";
 import { windowsAccount } from "@core/workMode/windowsTask";
-import { SETTING_PREFIXES, settingFrom } from "@shared/envSettings";
+import { SETTING_PREFIX, settingFrom } from "@shared/envSettings";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { app } from "electron";
-import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } from "./userDataDir";
+import { readPackageJsonAt, runFlavor, sourceRunIsolated } from "./userDataDir";
 
 /**
  * Where this user's work lives and how its background starts
@@ -37,7 +37,6 @@ import { folderSpellingFor, readPackageJsonAt, runFlavor, sourceRunIsolated } fr
  */
 const DEVELOPMENT_STAND_INS = [
   "WORK_MODE_DATA_DIR",
-  "FOLDER_SPELLING",
   "DEVICE_NAME",
   "LAUNCHCTL",
   "SYSTEMCTL",
@@ -49,7 +48,7 @@ const DEVELOPMENT_STAND_INS = [
   "SILENCE_GUARD",
 ] as const;
 const CARRIED_STAND_INS: readonly string[] = [
-  ...DEVELOPMENT_STAND_INS.flatMap((name) => SETTING_PREFIXES.map((prefix) => `${prefix}${name}`)),
+  ...DEVELOPMENT_STAND_INS.map((name) => `${SETTING_PREFIX}${name}`),
   "PI_OFFLINE",
 ];
 
@@ -103,15 +102,11 @@ export function workContext(isolatedUserData?: string): WorkContext {
   const named = !app.isPackaged && Boolean(settingFrom(env, "WORK_MODE_DATA_DIR")?.trim());
   const flavor = ownRunFlavor(isolatedUserData);
   const platform = hostPlatform();
-  // Whose folders it reads: this build's own, or a development run's
-  // stand-in for HeyGM's, which rehearses the one-time move of its work
-  // (docs/work-mode.md, "Under the other name"), as the window's does.
   const place = workModePlace({
     packaged: app.isPackaged,
     flavor,
     appData: app.getPath("appData"),
     env,
-    spelling: folderSpellingFor({ packaged: app.isPackaged, env }),
   });
   const isolated = !app.isPackaged && (named || Boolean(isolatedUserData));
   // A development run may stand in its own launchctl or systemctl, so a test

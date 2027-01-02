@@ -11,7 +11,6 @@ import { join } from "node:path";
 import { settingFrom } from "../../src/shared/envSettings.ts";
 import {
   RELEASE_USER_DATA_FOLDER,
-  userDataFoldersNewestFirst,
 } from "../../src/shared/userDataFolders.ts";
 
 export function defaultUserDataDir(): string {
@@ -23,10 +22,7 @@ export function defaultUserDataDir(): string {
       : process.platform === "win32"
         ? (process.env.APPDATA ?? join(homedir(), "AppData", "Roaming"))
         : (process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"));
-  // The installed app's folder under its newest name that is there: GM
-  // 3000's until the one-time move brings it to HeyGM's.
-  const folders = userDataFoldersNewestFirst("release").map((folder) => join(appData, folder));
-  return folders.find((folder) => existsSync(folder)) ?? join(appData, RELEASE_USER_DATA_FOLDER);
+  return join(appData, RELEASE_USER_DATA_FOLDER);
 }
 
 /**

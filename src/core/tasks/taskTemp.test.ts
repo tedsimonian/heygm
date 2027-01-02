@@ -24,7 +24,6 @@ import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 import {
-  OLDER_TEMP_MARKER_NAME,
   provisionTaskTemp,
   removeOwnedTempFolder,
   TaskTempFiles,
@@ -33,32 +32,19 @@ import {
 } from "./taskTemp";
 
 /**
- * The HeyGM rename (step 8 of a plan): a task's temporary
- * folder is marked with HeyGM's marker now, and one GM 3000
- * provisioned before the update is still the app's to remove at the close.
+ * A task's temporary folder is marked with the app's marker, and only a
+ * folder with that marker is the app's to remove at the close.
  */
-describe("a task's temporary folder across the rename", () => {
-  it("removes a folder GM 3000 provisioned under its own marker, and marks new ones HeyGM's", async () => {
+describe("a task's temporary folder and its marker", () => {
+  it("leaves a folder with someone else's marker alone, and marks new ones", async () => {
     const root = scratchDir("heygm-task-temp-");
-    const older = join(root, "older");
-    mkdirSync(join(older, TEMP_DIR_NAME), { recursive: true });
-    writeFileSync(join(older, OLDER_TEMP_MARKER_NAME), "fm3000-temp-v1\n");
-    writeFileSync(join(older, TEMP_DIR_NAME, "download.zip"), "bytes");
-    provisionTaskTemp(older);
-    expect(existsSync(join(older, TEMP_MARKER_NAME))).toBe(false);
     const trash = join(root, "trash");
-    const removed: string[] = [];
-    const result = await removeOwnedTempFolder(older, trash, "older", (dir) => removed.push(dir));
-    expect(result).toEqual({ status: "removed", bytes: 5 });
-    expect(readdirSync(older)).toEqual([]);
-    expect(removed).toHaveLength(1);
-
-    // A marker that is not the app's, under the older name, is never ownership.
+    // A marker that is not the app's is never ownership.
     const foreign = join(root, "foreign");
     mkdirSync(join(foreign, TEMP_DIR_NAME), { recursive: true });
-    writeFileSync(join(foreign, OLDER_TEMP_MARKER_NAME), "someone else's\n");
+    writeFileSync(join(foreign, TEMP_MARKER_NAME), "someone else's\n");
     provisionTaskTemp(foreign);
-    expect(existsSync(join(foreign, TEMP_MARKER_NAME))).toBe(false);
+    expect(readFileSync(join(foreign, TEMP_MARKER_NAME), "utf8")).toBe("someone else's\n");
     expect(await removeOwnedTempFolder(foreign, trash, "foreign", () => {})).toEqual({
       status: "absent",
       bytes: 0,

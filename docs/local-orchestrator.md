@@ -1,6 +1,9 @@
 # The dev-only local-model orchestrator (roadmap 1.7)
 
-A private, unpackaged-only way to put a local model in the GM's seat, so the person can get a felt read on how a local model handles real supervision before any collected label is evaluated (person decisions 2026-09-21; plan section 1.7).
+A private,
+unpackaged-only way to put a local model in the GM's seat,
+so the person can get a felt read on how a local model handles real supervision before any collected label is evaluated (person decisions 2026-09-21;
+plan section 1.7).
 It is a precursor to PoC-2, not a substitute for it, and it is not a feature: no shipped setting, no surface in a packaged build, no terms, nothing collected.
 
 ## What it is
@@ -28,15 +31,30 @@ The one home is `src/core/orchestrator/localOrchestrator.ts`:
 - `resolveLocalOrchestrator({ isPackaged, env, setting })` is the gate.
   A packaged build answers nothing whatever the environment or the row says - there is deliberately no `=1` override, unlike Observe - so a notarized release carries no way to re-point its orchestrator.
   Unpackaged, a seat needs both the URL and the model, and the URL must be http(s).
-- `LocalOrchestratorService` owns the seat at runtime: it boots from the row and the environment, is what `gm:settings:local-orchestrator:get|set` read and write (`src/shared/localOrchestrator.ts` is the wire shape; `PROTOCOL_VERSION` 1.17.0), rebuilds the seat when what the row resolves to changes, hands it to the GM, and on a packaged build holds nothing, reads no row, and refuses every write outright - the section is absent because `view().available` is false, not because the window chose to hide it.
+- `LocalOrchestratorService` owns the seat at runtime:
+  it boots from the row and the environment,
+  is what `gm:settings:local-orchestrator:get|set` read and write (`src/shared/localOrchestrator.ts` is the wire shape;
+  `PROTOCOL_VERSION` 1.17.0),
+  rebuilds the seat when what the row resolves to changes,
+  hands it to the GM,
+  and on a packaged build holds nothing,
+  reads no row,
+  and refuses every write outright - the section is absent because `view().available` is false,
+  not because the window chose to hide it.
 - `createLocalOrchestratorSeat` writes a models.json for one custom provider (`local`, `api: openai-completions`, the same shape the e2e mock provider uses) under `userData/dev/local-orchestrator/` and creates a `ModelRuntime` of its own over it through the one factory (`createModelRuntime`).
   The person's app-scoped `models.json` is never touched.
-- The seat reaches the GM as `GmAgentOptions.localOrchestrator` at boot and through `GmAgent.setLocalOrchestrator` after a write: `resolveModel` returns its model outright and the session binds to its runtime, and the pre-turn admission ladder and the explicit account pin are skipped while it is set.
+- The seat reaches the GM as `GmAgentOptions.localOrchestrator` at boot and through `GmAgent.setLocalOrchestrator` after a write:
+  `resolveModel` returns its model outright and the session binds to its runtime,
+  and the pre-turn admission ladder and the explicit account pin are skipped while it is set.
   A change binds at an idle boundary the way an explicit pin applies - idle now, the rolling session is detached and the next turn re-opens the same file over the new runtime; mid-turn, the pre-turn admission check does it - never mid-turn.
   The persisted model pin (`gm-model`) is left exactly as it was: turn the row off or unset the variables and the previous seat is back.
 - Helpers never see the model.
   It is outside the routing pool (`availableModels`), the slot record and the quota catalog; a helper routes as it always did, which is what makes the read a read of the orchestrator alone.
-- The first-run gate treats the seat as a model that can answer (`gateOpen` is false while it is set, and follows a Settings write), and every seat change is one feed line: `Your GM is running on <model> at <host> for this dev checkout; helpers route as usual.`, or `Your GM is back on its usual model; the local seat is off.`
+- The first-run gate treats the seat as a model that can answer (`gateOpen` is false while it is set,
+  and follows a Settings write),
+  and every seat change is one feed line:
+  `Your GM is running on <model> at <host> for this dev checkout; helpers route as usual.`,
+  or `Your GM is back on its usual model; the local seat is off.`
 
 ## Ollama context and failure safety
 
@@ -61,8 +79,14 @@ Other OpenAI-compatible endpoints retain the existing transport.
   There is no alias control or additional user setting.
 - Pi remains the session and compaction owner.
   Local sessions use a 12,288-token reserve and retain 4,096 recent tokens, rather than Pi's default 20,000-token retained tail, which is too large beside the GM's fixed prompt in a 64k window.
-  Before a person prompt, Pi's session-compaction `estimateTokens` estimates the normalized **incoming** message, live history, system instructions and tool schemas once; when needed it runs Pi's compactor and rechecks before inference.
-  The instructions and tool schemas are the fixed part of every request, held under the existing ceiling in `tests/gm-fixed-context.test.ts`, which also checks the conversation space left in a 64K window (`docs/orchestrator-contract.md` "The fixed-context budget").
+  Before a person prompt,
+  Pi's session-compaction `estimateTokens` estimates the normalized **incoming** message,
+  live history,
+  system instructions and tool schemas once;
+  when needed it runs Pi's compactor and rechecks before inference.
+  The instructions and tool schemas are the fixed part of every request,
+  held under the existing ceiling in `tests/gm-fixed-context.test.ts`,
+  which also checks the conversation space left in a 64K window (`docs/orchestrator-contract.md` "The fixed-context budget").
   The adapter checks every subsequent request too, including tool follow-ups and the summarizer.
   A bounded overflow can engage Pi's own compaction retry; recovery is allowed to finish before a failure card is raised.
 - Estimation alone is not a no-truncation guarantee.
@@ -87,15 +111,33 @@ The qualitative read the plan asks for - how the local model classifies, dispatc
 ## Evidence
 
 - `src/core/orchestrator/localOrchestrator.test.ts`: the packaged refusal, the parse rules, the row's precedence over the environment and its stated problems, the service's boot/on/off round trip, and the real consumer - Pi resolves the named model with the named endpoint off the written file.
-- `src/core/core.boot.test.ts` ("the dev-only local orchestrator"): the whole core booted unpackaged with the environment set seats the GM (the gate closes, the feed line lands, the files sit under `userData/dev`); booted unpackaged with nothing set, the Settings write seats it and unseats it with the gate following; booted packaged with the SAME environment it seats nothing, the view says no control, and the write is refused.
+- `src/core/core.boot.test.ts` ("the dev-only local orchestrator"):
+  the whole core booted unpackaged with the environment set seats the GM (the gate closes,
+  the feed line lands,
+  the files sit under `userData/dev`);
+  booted unpackaged with nothing set,
+  the Settings write seats it and unseats it with the gate following;
+  booted packaged with the SAME environment it seats nothing,
+  the view says no control,
+  and the write is refused.
 - `src/renderer/src/settings/LocalSeatSection.test.tsx`: the section renders nothing while the control is unavailable, and the switch plus the two fields when it is.
 - `tests/e2e/local-orchestrator.spec.ts`: the built app, no account and no custom provider of its own, with the mock provider standing in for Ollama.
-  Named by the environment, the gate never opens, the feed names the seat, and a person turn reaches the endpoint as a GM request for the named model while the persisted pin stays null; named from Settings, the switch closes the open gate, the person's turn goes to the endpoint, and turning it off puts the gate back.
+  Named by the environment,
+  the gate never opens,
+  the feed names the seat,
+  and a person turn reaches the endpoint as a GM request for the named model while the persisted pin stays null;
+  named from Settings,
+  the switch closes the open gate,
+  the person's turn goes to the endpoint,
+  and turning it off puts the gate back.
 
 - `src/core/pi/ollamaProfile.test.ts`: alias reuse/update identity, trained and hardware bounds, refusal/cleanup, and generic endpoint fallback.
 - `src/core/pi/ollamaSession.test.ts`: real Pi and native HTTP, tool/result/image transport, persisted pre-send compaction, timeout cancellation without late inference, and terminal failures.
 - `src/core/orchestrator/gmAgent.turns.test.ts`: a Settings change during slow preparation serves the latest choice.
-- `tests/gm-fixed-context.test.ts`: the fixed part stays under its hard line, and the same pre-send check admits the conversation that line leaves on the 64K minimum and refuses one token past the room (`docs/testing.md`, "The prompt budget's two lines").
+- `tests/gm-fixed-context.test.ts`:
+  the fixed part stays under its hard line,
+  and the same pre-send check admits the conversation that line leaves on the 64K minimum and refuses one token past the room (`docs/testing.md`,
+  "The prompt budget's two lines").
 - `tests/e2e/ollama-context.spec.ts`: the built app renders the answer without exposing the alias; preparation, no-answer, thinking-only, malformed/refused actions, output-limit and overflow failures show Retry; Retry recovers, and a successful operation ends on its answer card.
 
 ## What it is not
@@ -107,10 +149,28 @@ The section's words are the dev checkout's, outside the plain-language vocabular
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- The dev-only local-model orchestrator (roadmap 1.7, person decisions 2026-09-21; `docs/local-orchestrator.md` is the one home): an UNPACKAGED checkout runs the GM - only the GM - on a named OpenAI-compatible endpoint (Ollama or its equivalent), so a local model can be felt in the orchestrator's chair before any collected label is evaluated.
+- The dev-only local-model orchestrator (roadmap 1.7,
+  person decisions 2026-09-21;
+  `docs/local-orchestrator.md` is the one home):
+  an UNPACKAGED checkout runs the GM - only the GM - on a named OpenAI-compatible endpoint (Ollama or its equivalent),
+  so a local model can be felt in the orchestrator's chair before any collected label is evaluated.
   Two ways make the same choice: Settings → General → "Local model (dev checkout)" (a switch, the endpoint, the model - the row persists across launches of the checkout and speaks when it is on) and the `HEYGM_LOCAL_ORCHESTRATOR_URL` / `_MODEL` variables for a headless run.
-  `resolveLocalOrchestrator` (`src/core/orchestrator/localOrchestrator.ts`) is the gate and the BUILD is the switch: a packaged app answers nothing whatever the environment or the row says, with deliberately no `=1` override, `LocalOrchestratorService` (the seat's one runtime owner, behind `gm:settings:local-orchestrator:get|set`, `PROTOCOL_VERSION` 1.17.0) reads no row and refuses every write on it, and the section renders only while `view().available` is true - `core.boot.test.ts` boots the core packaged with the environment set and the write asked to prove all three.
-  The seat is its own `ModelRuntime` over a models.json the core writes under `userData/dev/local-orchestrator/` (the e2e mock provider's custom-provider shape, through the one runtime factory), never the person's models.json; it reaches the agent as `GmAgentOptions.localOrchestrator` at boot and `GmAgent.setLocalOrchestrator` after a write - `resolveModel` returns it outright, the session binds to its runtime, the admission ladder and the account pin stand down, and a change binds at an idle boundary the way an explicit pin applies, never mid-turn - while the persisted `gm-model` pin is untouched, so turning it off restores what was there.
+  `resolveLocalOrchestrator` (`src/core/orchestrator/localOrchestrator.ts`) is the gate and the BUILD is the switch:
+  a packaged app answers nothing whatever the environment or the row says,
+  with deliberately no `=1` override,
+  `LocalOrchestratorService` (the seat's one runtime owner,
+  behind `gm:settings:local-orchestrator:get|set`,
+  `PROTOCOL_VERSION` 1.17.0) reads no row and refuses every write on it,
+  and the section renders only while `view().available` is true - `core.boot.test.ts` boots the core packaged with the environment set and the write asked to prove all three.
+  The seat is its own `ModelRuntime` over a models.json the core writes under `userData/dev/local-orchestrator/` (the e2e mock provider's custom-provider shape,
+  through the one runtime factory),
+  never the person's models.json;
+  it reaches the agent as `GmAgentOptions.localOrchestrator` at boot and `GmAgent.setLocalOrchestrator` after a write - `resolveModel` returns it outright,
+  the session binds to its runtime,
+  the admission ladder and the account pin stand down,
+  and a change binds at an idle boundary the way an explicit pin applies,
+  never mid-turn - while the persisted `gm-model` pin is untouched,
+  so turning it off restores what was there.
   Helpers never see the model (outside `availableModels`, the slots and the quota catalog); the first-run gate closes on it and follows a write; every seat change is one feed line.
   Not a feature: no shipped setting, nothing collected, and the section's words are the dev checkout's, outside the 1.5 vocabulary by design.
   `tests/e2e/local-orchestrator.spec.ts` runs a real person turn through it against the mock provider both ways.

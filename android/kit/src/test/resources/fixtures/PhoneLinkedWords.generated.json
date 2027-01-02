@@ -142,7 +142,7 @@
     ]
   },
   {
-    "text": "Tracked at https://acme.atlassian.net/browse/INF-12 as INF-12.",
+    "text": "Tracked at https://acme.atlassian.net/browse/HGM-12 as HGM-12.",
     "parts": [
       {
         "type": "text",
@@ -150,11 +150,11 @@
       },
       {
         "type": "url",
-        "value": "https://acme.atlassian.net/browse/INF-12"
+        "value": "https://acme.atlassian.net/browse/HGM-12"
       },
       {
         "type": "text",
-        "value": " as INF-12."
+        "value": " as HGM-12."
       }
     ]
   },

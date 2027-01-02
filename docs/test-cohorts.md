@@ -15,9 +15,20 @@ When adding a case that needs macOS, add its file to that list; the scratch Keyc
 `tests/release-workflows-verification.test.ts` uses real Vitest file discovery to check the Mac selection, its cohort assignments and its inclusion in the complete Linux suite.
 
 Requested runs (`ci.yml`) run the same projects on separate machines, and so does a push to `main`, once, in the full check's Linux test groups (`verify.yml`); PRs omit the full unit, integration and probe sweeps: `unit-tests` and `integration-tests` run `pure`, `unit`, `unit-isolated`, `browser` and `integration` in the full check's own groups below, one machine each, and `probe-tests` runs every file of `probe` on one ("Probes" below, `docs/testing.md`).
-One hosted machine took more than an hour over the in-memory and browser files, so those groups are the requested sweep's too, and its test steps end at the full check's 60 minutes; `tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
-The full check's `linux-tests` job splits them across nine machines with vitest's own `--shard`: `pure`, `unit` and `unit-isolated` in three groups, `integration` in three, `probe` in two and `browser` in one, each a machine of its own.
-The three unit groups are balanced by measured time, not by file name: `tests/helpers/timeBalancedSequencer.ts` replaces vitest's path-hash split with a longest-first packing of `tests/helpers/shardTimings.json`, the seconds each unit file took (`scripts/shard-balance.ts`).
+One hosted machine took more than an hour over the in-memory and browser files,
+so those groups are the requested sweep's too,
+and its test steps end at the full check's 60 minutes;
+`tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
+The full check's `linux-tests` job splits them across nine machines with vitest's own `--shard`:
+`pure`,
+`unit` and `unit-isolated` in three groups,
+`integration` in three,
+`probe` in two and `browser` in one,
+each a machine of its own.
+The three unit groups are balanced by measured time,
+not by file name:
+`tests/helpers/timeBalancedSequencer.ts` replaces vitest's path-hash split with a longest-first packing of `tests/helpers/shardTimings.json`,
+the seconds each unit file took (`scripts/shard-balance.ts`).
 A file missing from the record weighs a typical file; a run with no measured file (integration, probe, browser) keeps vitest's own split.
 Each Linux test group uploads `vitest-timing-*` with its files' times (`HEYGM_TEST_TIMING_FILE`); `node scripts/shard-timings.ts <report>...` rebuilds the record from the unit groups' reports, and a pull request that moves or adds many unit files refreshes it.
 `node scripts/shard-timings.ts --reach <report>...` rebuilds `tests/helpers/reachTimings.json` from the integration,
@@ -48,17 +59,40 @@ starts one task that commits them unless one is already open.
 
 `pure`, `unit` and `unit-isolated` each use `Math.max(2, cores - 1)` workers, where cores are the job's size when the placement service names one and the machine's otherwise (`scripts/job-cores.ts`): the two-CPU hosted runner uses both CPUs, and a larger machine still reserves one CPU.
 They also start no more workers than the computer's memory holds at 2 GiB each, with one more share for Vitest's own process (`inMemoryWorkers`), and never fewer than one.
-An in-memory worker keeps what each file it ran leaves behind, so cores alone are no bound: with ten workers on an 11-core, 9 GB Linux guest with no swap, one died in the middle of a file, and the same files with ten workers peaked at 11.2 GiB on a Mac.
+An in-memory worker keeps what each file it ran leaves behind,
+so cores alone are no bound:
+with ten workers on an 11-core,
+9 GB Linux guest with no swap,
+one died in the middle of a file,
+and the same files with ten workers peaked at 11.2 GiB on a Mac.
 So a worker shared across files (`isolate: false`) is replaced before its next file once its resident memory passes that 2 GiB share (`vmMemoryLimit` in `vitest.config.ts`): published Vitest replaces only a vm pool's worker, and `patches/vitest@4.1.12.patch` holds the forks pool to the same limit (`tests/shared-worker-memory.test.ts`).
-Unheld, the unit groups' workers on GitHub's hosted 4-core, 16 GB Ubuntu runner grew to 3.4 to 6.7 GB each, two of the three groups filled the runner and swapped, and a merge batch's check lost the runner to a shutdown signal; held, the three groups peaked at 10 to 11.5 GB with no swap, each fresh worker costing its setup and imports once more.
+Unheld,
+the unit groups' workers on GitHub's hosted 4-core,
+16 GB Ubuntu runner grew to 3.4 to 6.7 GB each,
+two of the three groups filled the runner and swapped,
+and a merge batch's check lost the runner to a shutdown signal;
+held,
+the three groups peaked at 10 to 11.5 GB with no swap,
+each fresh worker costing its setup and imports once more.
 A worker still ends a file past its share by what that file holds, up to 2.9 GB for `src/core/storage/settingsStore.test.ts` there, and a run of one worker gets all its files as one task, which Vitest never replaces.
 Vitest's mock registry holds each mock weakly, as Vitest 5 does (`patches/@vitest__spy@4.1.12.patch`), so a worker frees a file's mocks, and everything they reach, once no test reaches them (`tests/shared-worker-mocks.test.ts`).
-A spy (`vi.spyOn`) still keeps the object it replaced a method on until it is restored, so a file whose cases spy on objects that reach large data restores its spies after each case with `vi.restoreAllMocks()`, as `src/core/orchestrator/studioSteer.frameRefusal.test.ts` does for its frame-sized orders.
-`integration` and non-Linux `probe` runs hold to the same 2 GiB shares, each worker's share holding the programs its file starts as well as the worker: four integration workers on a 2-core, 8 GB Linux place with no swap ran the quick check's programs and the phone's generated-file checks beside Vitest's own 1.4 GiB process with as little as 278 MiB free, and a SIGKILL ended that process, most likely from the kernel's out-of-memory killer, so two run there.
+A spy (`vi.spyOn`) still keeps the object it replaced a method on until it is restored,
+so a file whose cases spy on objects that reach large data restores its spies after each case with `vi.restoreAllMocks()`,
+as `src/core/orchestrator/studioSteer.frameRefusal.test.ts` does for its frame-sized orders.
+`integration` and non-Linux `probe` runs hold to the same 2 GiB shares,
+each worker's share holding the programs its file starts as well as the worker:
+four integration workers on a 2-core,
+8 GB Linux place with no swap ran the quick check's programs and the phone's generated-file checks beside Vitest's own 1.4 GiB process with as little as 278 MiB free,
+and a SIGKILL ended that process,
+most likely from the kernel's out-of-memory killer,
+so two run there.
 The guard checks environment names, clock/timer identities and the stack formatter (`Error.prepareStackTrace`, through which Vitest maps a stack to source lines) after each test and after file teardown; it fails rather than silently repairing a leak.
 After file teardown it also fails a file that leaves Vitest spies on `node:fs`'s own objects, as `vi.mock("node:fs", { spy: true })` does: that autospy spies the methods of Node's real `fs`, `fs.promises` and stream prototypes in place, and a spied `ReadStream.prototype.open` leaves every later `createReadStream` in the worker unopened (`tests/run-temp-root.test.ts`).
 Module mocks, `node:fs` autospies, stubbed globals/environment, the Claude SDK's import-time `NoDefaultCurrentDirectoryInExePath` write, and electron-builder code whose `builder-util` installs source-map-support on load belong in `unit-isolated`, never on an environment allowlist.
-The guard clears `NoDefaultCurrentDirectoryInExePath` before its snapshot, so that write fails on a computer whose shell already sets it to `1`, as studio shells do, and not only on CI (`tests/run-temp-root.test.ts`).
+The guard clears `NoDefaultCurrentDirectoryInExePath` before its snapshot,
+so that write fails on a computer whose shell already sets it to `1`,
+as studio shells do,
+and not only on CI (`tests/run-temp-root.test.ts`).
 New unit files default to guarded sharing; add state-mutating files to the isolated list.
 
 
@@ -111,7 +145,11 @@ It is a Grit plugin rather than a `noRestrictedImports` override because Biome r
 
 The fence sees a test file's own imports and the helpers it names.
 A unit test that reached a spawn through product code (`WorkspaceService` on a real repository, say) would pass it, and so would a `setTimeout` written inside a test (a few unit tests still yield a macrotask or hold a lock open for a few milliseconds that way, and none of them asserts on elapsed time); the 5 s default is what bounds those, and the answer for a new one is the same: fake the dependency or inject a clock, or list the file as integration.
-The studio and GM harnesses' `tick()` (`tests/helpers/studioHarness.ts`, `tests/helpers/gmHarness.ts`) only moves the fake clock and throws on real timers, so a file that ticks fakes its timers (`fakeStudioTimersEachTest`, `fakeClockEachTest`), and a case on real timers waits on the fact it needs with `vi.waitFor`.
+The studio and GM harnesses' `tick()` (`tests/helpers/studioHarness.ts`,
+`tests/helpers/gmHarness.ts`) only moves the fake clock and throws on real timers,
+so a file that ticks fakes its timers (`fakeStudioTimersEachTest`,
+`fakeClockEachTest`),
+and a case on real timers waits on the fact it needs with `vi.waitFor`.
 
 ## The list
 
@@ -138,8 +176,16 @@ A file whose cases chain the product's git, or other programs the product starts
 `src/core/utilityQos.test.ts` holds the clamp itself, and `src/core/workspace/git.test.ts` keeps running the app's own git under it.
 
 A budget lives in the file, as `vi.setConfig({ testTimeout })` for the whole file, or on the describe or test that carries the work when only part of the file spawns.
-A budget holds only on a run that grades budgets, `HEYGM_PERF_BUDGETS=1` on a quiet host (`verify.yml` with `perf`), as journeys' durations do (person's B1, and his an earlier task choice to grade durations only on a quiet run).
-On every other run a busy Mac can freeze a test's processes for seconds at a time, so a test's and a hook's limit and an `expect.poll` or `vi.waitFor` window run on the load clock, as a journey's waits do (the person's choice for unit tests: "Yes, as a third piece after these two: today a stuck unit test waits with no clock until GitHub's six-hour limit").
+A budget holds only on a run that grades budgets,
+`HEYGM_PERF_BUDGETS=1` on a quiet host (`verify.yml` with `perf`),
+as journeys' durations do (person's B1,
+and his an earlier task choice to grade durations only on a quiet run).
+On every other run a busy Mac can freeze a test's processes for seconds at a time,
+so a test's and a hook's limit and an `expect.poll` or `vi.waitFor` window run on the load clock,
+as a journey's waits do (the person's choice for unit tests:
+"Yes,
+as a third piece after these two:
+today a stuck unit test waits with no clock until GitHub's six-hour limit").
 `tests/helpers/waitWindow.ts`, a setup file of every project whose tests run in Node, starts the clock in each worker with `startUnitLoadClock` (`tests/helpers/budgets.ts`, its core in `tests/helpers/loadClock.ts`), before any test can fake the timers, and our patches to `@vitest/runner` and `vitest` read it at each limit and window.
 The runner reads it as each limit starts, not when its test or hook registers, so a hook that a setup file listed before `waitWindow.ts` registers, such as `statementCheck.ts`'s and `scratchDirCleanup.ts`'s, runs on the clock too.
 A frozen worker's limits stop with it, and each ends by its wall cap, 20 times its budget and at most 10 minutes or its own budget where that is longer, so a stuck test fails by its own message; each test step in `ci.yml` ends at 30 minutes, and each `pnpm test` step in `verify.yml` at 60, which each Linux test group finishes well inside on GitHub's hosted two-processor machine.
@@ -152,7 +198,11 @@ A file sets no default window for its polls.
 The browser project's page keeps the same clock under the same name, started by its first setup file, `tests/browser/loadClock.ts`.
 A browser test runs in two processes, the page and the Node process that answers its commands, such as a seeded home's boot, so the page's clock ticks on a beat both answer: the page's own timer, then a reading from the command process.
 A stall of either holds the beat and stops the clock, so a shared runner whose starved disk blocks the command process for longer than a test's limit does not fail the test.
-One core boots at a time, so a seeded home waits in line behind the boots other pages asked first; while it waits, the command process answers that page's beat with no share of a processor, and the page's clock counts none of the wait.
+One core boots at a time,
+so a seeded home waits in line behind the boots other pages asked first;
+while it waits,
+the command process answers that page's beat with no share of a processor,
+and the page's clock counts none of the wait.
 Its waits that name no window keep vitest's one second, on that clock.
 A user event, such as a click, has a limit of its own, the load time its test has left, which our patch to `@vitest/runner` gives it.
 Playwright counts that limit in the command process, which keeps a load clock of its own for it, started by the project's global setup `tests/helpers/browserCommandClock.ts` and read by our patch to `playwright-core`.
@@ -267,8 +317,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/computers/copies.bounded.test.ts` | real git on the home's and a computer's working copies: every case of the rule that removing a copy at a close or in a leftover pass loses no unmerged work, in seven groups of eight by where the checkout stands and whether it holds edits, one test a side for each group, a group's two sides at once in four lanes each, at the run's own priority | 90 s per group's test (Linux check slowest test 8.5 s, whole file 54 s; Mac slowest test 2.7 to 3.8 s) |
 | `src/core/orchestrator/reviewCopy.bounded.test.ts` | real git on the home's and a computer's working copies: every case of the rule that a review's close and discard hold only on the work it made past the builder's version, in groups of at most twelve by kind, move forward and edit, one test a side for each group, a group's two sides at once in four lanes each, at the run's own priority | 90 s per group's test (the old whole-side sweeps took 22 s and 36 s on a busy Mac and the file 123 s on Linux) |
 | `src/core/folderMove/copy.test.ts` | the system's copier on a scratch data folder, on a Mac whose disks are numbered as on another startup | 5 s default (Mac slowest per-case minimum 0.007 s) |
-| `src/core/folderMove/move.test.ts` | real git, the system's copier, SQLite, a vite build and the Electron binary: the one-time move of a scratch data folder | 10 s (Mac slowest per-case minimum 0.588 s) |
-| `src/core/folderMove/takeOver.integration.test.ts` | real Node processes holding a scratch older folder by its locks, `ps` on a Mac or `/proc` on Linux, and the ordinary stop and a forced one: taking over from an older copy before the one-time move | 10 s |
 | `src/core/tasks/taskTemp.integration.test.ts` | a vite build and the Electron binary: a closed task's temporary folder and leftover files on a scratch work folder | 5 s default (Mac fastest per case 0.12 s, the bundle 0.55 s) |
 | `src/core/standby/sealedSecrets.integration.test.ts` | a vite build and the Electron binary: the hybrid standby seal made, sealed and opened inside Electron's own runtime | 40 s (Linux fastest 7.7 s for its slowest case, the bundle included) |
 | `src/core/antigravity/antigravityAccount.integration.test.ts` | a scripted stand-in for the Antigravity program's sign-in, its protocol for the sign-in check and its usage report, run as a real child process | 5 s default; 10 s on the two sign-in cases and the usage read (Linux fastest 1.6 s for the slowest) and on the silent check case (Mac fastest 1.06 s); 255 s on the check's property test (Linux fastest 50.2 s) |
@@ -646,7 +694,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/main/host/chrome/installedBrowserPolicy.integration.test.ts` | the installed Google Chrome under a real managed policy file that `sudo` writes in `/etc/opt/chrome/policies/managed`, a packed extension served from a local site, and the real connection guard; acts only on a throwaway GitHub-hosted Linux runner with `HEYGM_INSTALLED_BROWSER_POLICY=1` (`installed-browser-policy.yml`), skipped everywhere else (a probe) | 90 s (the forced extension's install and the 30 s extension wait) |
 | `src/main/host/keychainProcess.integration.test.ts` | bundled native-reader orchestration in real child processes, with blocked-call stand-ins | 5 s default |
 | `src/main/faultSignals.integration.test.ts` | two Node children that load proper-lockfile and stop on a real trap instruction; one that freezes instead is ended at 5 s (not on Windows) | 10 s per case (Mac case about 0.1 s) |
-| `src/main/runHandOver.integration.test.ts` | real Node processes holding a scratch older folder by its locks, `ps` on a Mac or `/proc` on Linux, the ordinary stop and a forced one, and the one-time move with the system's copier: a run's hand-over in its terminal | 10 s |
 | `src/main/host/macMemoryNative.integration.test.ts` | the kernel's own memory answers through Koffi beside `vm_stat` and `sysctl` read just before and after, each round's page read more than a second after the last, since macOS answers a program outside the system from a copy within that second (macOS only) | 20 s on the paced rounds, which wait 7.7 s; 5 s default for the rest |
 | `src/main/host/claudeKeychainAccess.integration.test.ts` | isolated `security` on a throwaway keychain, and an ad-hoc `codesign` of the large app it builds (darwin only) | 5 s default; 15 s on building the app (Mac fastest 2.4 s) |
 | `src/core/devices/remoteLogin.test.ts`, `remoteLoginFound.test.ts`, `remoteLoginUpdate.test.ts`, `remoteLoginPassword.test.ts`, `remoteLoginLink.test.ts`, `remoteLoginUbuntu.test.ts`, `remoteLoginForward.test.ts` | the Mac's own `sshd` on loopback (`tests/helpers/sshServer.ts`, macOS only, skipped without it), ssh, ssh-keygen, tar, curl, openssl, through the home in `tests/helpers/remoteLoginHome.ts` | 15 s (Mac slowest per-case fastest 2.1 s); 30 s on the check-line, proxy and password tests; 25 s on each Starting sweep in `remoteLoginUpdate.test.ts` (fastest 4.1 s) |
@@ -675,7 +722,20 @@ pnpm exec vitest run --project integration --testTimeout=180000 --reporter=json 
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Test cohorts (person's A1, 2026-09-24; `docs/test-cohorts.md` is the one home): vitest runs three cohorts in five projects - `pure` (`src/shared`, one shared module cache), `unit`/`unit-isolated` (in memory, vitest's 5 s default) and `integration` (real git, pnpm and child processes: eight workers on Mac, four elsewhere, no more than memory holds, after the other two, each file stating a budget sized to its measured work), whose probes run as `probe` after it.
+- Test cohorts (person's A1,
+  2026-09-24;
+  `docs/test-cohorts.md` is the one home):
+  vitest runs three cohorts in five projects - `pure` (`src/shared`,
+  one shared module cache),
+  `unit`/`unit-isolated` (in memory,
+  vitest's 5 s default) and `integration` (real git,
+  pnpm and child processes:
+  eight workers on Mac,
+  four elsewhere,
+  no more than memory holds,
+  after the other two,
+  each file stating a budget sized to its measured work),
+  whose probes run as `probe` after it.
   The integration list is ONE list, the exclusions of biome.json's unit-cohort override: that override runs `tests/lint/unit-cohort.grit` (no `child_process` or `timers/promises` import in a unit test, and none of the product's spawn-only modules, `workspace/git`, `sql/forkChildProcess`, `devices/ssh`, `devices/relay` and `devices/dnsSd`; type-only imports pass) and `vitest.config.ts` reads the same list.
   A new test that spawns fails `pnpm check` until it is listed there with a measured budget; never raise a unit test's timeout instead.
   `pnpm test --project <name> <files>` runs one cohort's files.

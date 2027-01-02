@@ -1340,16 +1340,13 @@ describe("a computer that runs work, on its side of the connection", () => {
 });
 
 /**
- * Two spellings of channel names (the HeyGM rename, an earlier task;
- * docs/connection.md "Two spellings"): each side writes its own spelling to
- * a side that says it reads it, and GM 3000's otherwise, and reads
- * either as its own. The update order keeps its one name. A home and a
- * device stand in HeyGM's side with `speaks`.
+ * Two spellings of channel names (docs/connection.md "Two spellings"): each
+ * side writes its own spelling to a side that says it reads it, and the
+ * first otherwise, and reads either as its own. A home and a device stand in for the other side with `speaks`.
  */
-describe("a home and a device on two sides of the HeyGM rename", () => {
-  it("reads a GM 3000 home's pushes and orders as its own, and the update order keeps its one name", async () => {
-    // A home that writes GM 3000's names and reads both, as the bridge does.
-    const at = await home({ speaks: "gm" });
+describe("a home and a device that write two spellings", () => {
+  it("reads the other spelling's pushes and orders as its own", async () => {
+    const at = await home({ speaks: "inf" });
     const grant = await at.joinWork();
     const asked: string[] = [];
     const mini = follow(grant, {
@@ -1360,12 +1357,12 @@ describe("a home and a device on two sides of the HeyGM rename", () => {
     });
     mini.link.start();
     await mini.until(() => mini.link.state().contact === "in-reach");
-    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["gm", "gm"] });
-    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["gm", "gm"] });
+    expect(mini.wire.sent[0]).toMatchObject({ t: "hello", spellings: ["gm", "inf"] });
+    expect(mini.wire.heard[0]).toMatchObject({ t: "welcome", spellings: ["gm", "inf"] });
 
     await at.connection().ask(grant.deviceId, "gm:session:open", []);
     await at.connection().ask(grant.deviceId, "gm:gm:update", [], { anyVersion: true });
-    expect(channelsOf(mini.wire.heard, "invoke")).toEqual(["gm:session:open", "gm:gm:update"]);
+    expect(channelsOf(mini.wire.heard, "invoke")).toEqual(["inf:session:open", "inf:gm:update"]);
     expect(asked).toEqual(["gm:session:open", "gm:gm:update"]);
     // What it asks goes in its own spelling, which the home said it reads.
     at.answerWork();
@@ -1375,14 +1372,13 @@ describe("a home and a device on two sides of the HeyGM rename", () => {
     expect(channelsOf(mini.wire.sent, "invoke")).toEqual(["gm:work:progress"]);
   });
 
-  it("writes its pushes in HeyGM's names, and GM 3000's to a device from before the rename", async () => {
+  it("writes its pushes in its own spelling, and in the first to a device that says nothing of spellings", async () => {
     const at = await home();
     const air = follow(await at.join());
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    // A device whose hello says nothing of spellings, as one from before the rename.
     const old = await connectClient(await at.join("Old Mac"), { spellings: null });
-    expect(old.welcome).toMatchObject({ spellings: ["gm", "gm"] });
+    expect(old.welcome).toMatchObject({ spellings: ["gm", "inf"] });
 
     at.events.emit("gm:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
@@ -1393,19 +1389,19 @@ describe("a home and a device on two sides of the HeyGM rename", () => {
     await old.close();
   });
 
-  it("answers a device that writes GM 3000's names, as the bridge does", async () => {
+  it("answers a device that writes the other spelling", async () => {
     const at = await home();
-    const air = follow(await at.join(), { speaks: "gm" });
+    const air = follow(await at.join(), { speaks: "inf" });
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
     await expect(air.link.invoke("gm:app:healthcheck", [])).resolves.toMatchObject({ ok: true });
     await expect(air.link.invoke("gm:cards:close", ["card-1"])).resolves.toEqual({ ok: true });
-    expect(channelsOf(air.wire.sent, "invoke")).toEqual(["gm:app:healthcheck", "gm:cards:close"]);
+    expect(channelsOf(air.wire.sent, "invoke")).toEqual(["inf:app:healthcheck", "inf:cards:close"]);
     expect(at.asked.map(({ channel }) => channel)).toEqual([
       "gm:app:healthcheck",
       "gm:cards:close",
     ]);
-    // It said it reads both, so it is written HeyGM's.
+    // It said it reads both, so it is written this side's own.
     at.events.emit("gm:models:changed", { ok: true });
     await air.until(() => air.pushes.length === 1);
     expect(channelsOf(air.wire.heard, "push")).toEqual(["gm:models:changed"]);

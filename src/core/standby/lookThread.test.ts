@@ -92,9 +92,9 @@ describe("the record's thread", () => {
       const found: string[] = [];
       await looks.look(PAGES, (paths) => found.push(...paths));
       expect(found.sort()).toEqual([
+        "devices/devices.json",
         "helpers/t1/card-bodies/next.html",
         "helpers/t1/transcript.jsonl",
-        "devices/devices.json",
       ]);
     } finally {
       looks.close();

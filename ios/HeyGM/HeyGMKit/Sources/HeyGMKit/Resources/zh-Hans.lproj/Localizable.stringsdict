@@ -1207,90 +1207,6 @@
       <string>改动 %2$@ 会影响另外 %1$ld 个。</string>
     </dict>
   </dict>
-  <key>studioAreaHelpers</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%2$@，%1$ld 个帮手</string>
-    </dict>
-  </dict>
-  <key>studioShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>显示全部 %1$ld 个</string>
-    </dict>
-  </dict>
-  <key>helperCut</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>另有 %1$ld 个字符未显示。</string>
-    </dict>
-  </dict>
-  <key>helperEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>更早的 %1$ld 行未显示。</string>
-    </dict>
-  </dict>
-  <key>helperMoreLines</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>+%1$ld 行</string>
-    </dict>
-  </dict>
-  <key>helperPicturesMissing</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>发给 %2$@ 的消息已保存，但前四张之后有 %1$ld 张图片没有到达它的文件夹。如有需要，请重新发送。</string>
-    </dict>
-  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1597,6 +1513,62 @@
       <string>ld</string>
       <key>other</key>
       <string>评审发现有 %1$ld 个部分违背了你愿景中的这一行。我可以添加一项检查，下次自动发现它。</string>
+    </dict>
+  </dict>
+  <key>helperCut</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>另有 %1$ld 个字符未显示。</string>
+    </dict>
+  </dict>
+  <key>helperEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>更早的 %1$ld 行未显示。</string>
+    </dict>
+  </dict>
+  <key>helperMoreLines</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>+%1$ld 行</string>
+    </dict>
+  </dict>
+  <key>helperPicturesMissing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>发给 %2$@ 的消息已保存，但前四张之后有 %1$ld 张图片没有到达它的文件夹。如有需要，请重新发送。</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -2215,20 +2187,6 @@
       <string>第 %2$@ 张，共 %1$ld 张</string>
     </dict>
   </dict>
-  <key>phoneRecordStudioEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>还有 %1$ld 条更早的记录未显示。</string>
-    </dict>
-  </dict>
   <key>phoneRecordDropPartsPlanned</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2381,6 +2339,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 行 · %2$@</string>
+    </dict>
+  </dict>
+  <key>phoneRecordStudioEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>还有 %1$ld 条更早的记录未显示。</string>
     </dict>
   </dict>
   <key>phoneRowMoveMustFinishFirst</key>
@@ -3027,48 +2999,6 @@
       <string>%1$ld 分钟前</string>
     </dict>
   </dict>
-  <key>recordNoteStudioAnsweringAgain</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>在其服务商处失败 %1$ld 次后，正在重新作答</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioLintAtCommit</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>提交时的 lint 检查：%1$ld 条发现——%2$@</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioQuietSteersUnread</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>other</key>
-      <string>%1$ld 条引导未读</string>
-    </dict>
-  </dict>
   <key>recordNoteHostKeptCommits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3123,6 +3053,48 @@
       <string>ld</string>
       <key>other</key>
       <string>已从暂缓的这批改动中退回 %1$ld 个改动，并声明此任务的改动是它的修正：%2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>在其服务商处失败 %1$ld 次后，正在重新作答</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>提交时的 lint 检查：%1$ld 条发现——%2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 条引导未读</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoverKeepsHanded</key>
@@ -4831,6 +4803,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld 项等待你批准</string>
+    </dict>
+  </dict>
+  <key>studioAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@，%1$ld 个帮手</string>
+    </dict>
+  </dict>
+  <key>studioShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>显示全部 %1$ld 个</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

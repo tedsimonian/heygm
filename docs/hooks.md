@@ -12,13 +12,31 @@ Turned on, it lists every hook found, each with:
 
 - when it runs, before or after a call, and which calls it covers on every model, read from its matcher;
 - its exact command;
-- each file the command names, with the first 16 hex characters of the SHA-256 of its bytes and a Read button that shows its text, as the source holds it at that fingerprint or as its kept copy (`gm:settings:hooks:file`);
+- each file the command names,
+  with the first 16 hex characters of the SHA-256 of its bytes and a Read button that shows its text,
+  as the source holds it at that fingerprint or as its kept copy (`gm:settings:hooks:file`);
 - its time limit, its own or 60 seconds, at most 10 minutes;
 - where it was found.
 
 Above the list, a line says hooks run on the computer that runs the helper, in its working copy, and that what the programs a command starts do is not kept.
 No hook runs until the person presses its Turn on.
-A hook HeyGM does not run is listed as Not run, with the reason: another event than `PreToolUse` or `PostToolUse` (`Stop`, `SessionStart` and the rest), a hook type other than `command`, a command longer than 8,192 characters, a command naming a file over 1 MiB under the home or project folder, a command naming a file from the project's folder that has no kept copy, which would run what the helper's working copy holds (a user hook's `$CLAUDE_PROJECT_DIR/...`, `./...` or `../...` anywhere in the line, or a relative path where the line names its program or the script a shell or interpreter runs, such as `.claude/hooks/guard.sh` or `bash scripts/check.sh`; for a project hook, such a file missing from the project's folder), a matcher that is not a regular expression, a time limit that is not between 1 second and 10 minutes, or more than 64 hooks.
+A hook HeyGM does not run is listed as Not run,
+with the reason:
+another event than `PreToolUse` or `PostToolUse` (`Stop`,
+`SessionStart` and the rest),
+a hook type other than `command`,
+a command longer than 8,192 characters,
+a command naming a file over 1 MiB under the home or project folder,
+a command naming a file from the project's folder that has no kept copy,
+which would run what the helper's working copy holds (a user hook's `$CLAUDE_PROJECT_DIR/...`,
+`./...` or `../...` anywhere in the line,
+or a relative path where the line names its program or the script a shell or interpreter runs,
+such as `.claude/hooks/guard.sh` or `bash scripts/check.sh`;
+for a project hook,
+such a file missing from the project's folder),
+a matcher that is not a regular expression,
+a time limit that is not between 1 second and 10 minutes,
+or more than 64 hooks.
 Turning the row off stops every hook at once and keeps what was turned on, so turning it on again restores them.
 An organization's hooks list above the person's under Set by your organization, whether the row is on or off, read-only, each with its sources ("An organization's hooks").
 
@@ -50,7 +68,9 @@ An administrator sets hooks in the policy key `hooks`, in Claude Code's own `hoo
 Every source's hooks join, each hook once, and an unreadable source adds none; a task runs the hooks of its effective policy, the strictest of its home's and its computer's (`taskPolicy`).
 HeyGM reads them from its own policy, never from Claude Code's settings files.
 
-Each `command` hook at `PreToolUse` or `PostToolUse` runs ahead of the person's hooks at every helper call it covers, whether or not Hooks is on (`organizationRuns`, `src/core/hooks/organizationHooks.ts`).
+Each `command` hook at `PreToolUse` or `PostToolUse` runs ahead of the person's hooks at every helper call it covers,
+whether or not Hooks is on (`organizationRuns`,
+`src/core/hooks/organizationHooks.ts`).
 It runs as written, with no kept copy, since the administrator installed what it runs: each program the line runs, and each script a shell or interpreter it names runs, is an absolute path, and no word names a file from the project's folder (`organizationCommandProblem`, `src/core/hooks/hookCommand.ts`).
 A hook written another way stops every call it covers, and fails every result after one, rather than being left out, so a policy written wrong fails closed: a command that is missing, not absolute or from the project's folder, a matcher that is not a regular expression (it then covers every call), a time limit not between 1 second and 10 minutes, or `args`.
 Another event or hook type is listed as Not run and does nothing.
@@ -59,18 +79,37 @@ Its answers are read as the person's are ("Answers"), except on Claude for a hoo
 
 `allowManagedHooksOnly: true` keeps only the organization's hooks: the person's and projects' hooks run nowhere, the Hooks switch shows Off with the policy's sources, and every change to the list is refused with `PolicyLocked` (`HomeHooks`).
 The person's approved copies stay kept, and run again once the key goes.
-On a computer that runs work, that computer's own policy's hooks join those the home sent, and its own `allowManagedHooksOnly` leaves only the organization's (`homeStudioHooks`, `src/core/workMode/homeActionGate.ts`).
+On a computer that runs work,
+that computer's own policy's hooks join those the home sent,
+and its own `allowManagedHooksOnly` leaves only the organization's (`homeStudioHooks`,
+`src/core/workMode/homeActionGate.ts`).
 
 On Claude, a hook the client's own managed tier already runs in every session is left to the client, so the same command never gates one call twice (`clientRunsOnce`, `src/core/claude/claudeOrganizationHooks.ts`): the managed tier's command hooks with the same event, matcher and command that stop every call they cover, unless that tier sets `disableAllHooks`; a tier hook marked `async`, `asyncRewake` or `once`, or limited by `if`, stops no call or only some, so the organization's hook still runs at the gate ([harness policies](harness-policies.md), "Claude Code's hooks").
-Such a hook is run by Claude's client under Claude Code's own rules instead of the ones above: a time limit, or a program that cannot start (exit 126 or 127), lets the call run; its ask is not held for the person's yes under Full access; it runs beside the person's hooks rather than before them, so its stop does not keep theirs from running; and its stop writes no action-gate line on the task's timeline.
+Such a hook is run by Claude's client under Claude Code's own rules instead of the ones above:
+a time limit,
+or a program that cannot start (exit 126 or 127),
+lets the call run;
+its ask is not held for the person's yes under Full access;
+it runs beside the person's hooks rather than before them,
+so its stop does not keep theirs from running;
+and its stop writes no action-gate line on the task's timeline.
 The Settings list and the organization's policy row say so in one line each.
 
 ## The wire
 
 A hook reads Claude Code's hook input on standard input and answers as Claude Code reads an answer, so a script written for Claude Code works unchanged on every model (`src/core/hooks/hookWire.ts`).
 Each runtime's calls are named as Claude Code names them: Pi's `bash`, `read`, `write`, `edit`, `grep`, `find` and `ls` become `Bash`, `Read`, `Write`, `Edit` or `MultiEdit`, `Grep`, `Glob` and `LS` with Claude Code's field names, Antigravity's calls by their protocol kind, and the app's own tools `mcp__heygm__<name>`.
-A helper served the app's tools as commands (`docs/axi-commands.md`, "The switch"), such as any helper in any build, calls them in its shell, so a hook sees each such call as `Bash` with the command line, never as `mcp__heygm__<name>`.
-The exceptions are a Claude helper under a Claude Code policy whose sandbox lets no command out, an unsafe data reader and a helper whose computer has no task channel: each runs the app's commands through the app's own tool, so a hook sees each such line as `mcp__heygm__app_command` with the line in its `command` (`docs/axi-commands.md`, "Under a sandbox policy" and "With no task channel").
+A helper served the app's tools as commands (`docs/axi-commands.md`,
+"The switch"),
+such as any helper in any build,
+calls them in its shell,
+so a hook sees each such call as `Bash` with the command line,
+never as `mcp__heygm__<name>`.
+The exceptions are a Claude helper under a Claude Code policy whose sandbox lets no command out,
+an unsafe data reader and a helper whose computer has no task channel:
+each runs the app's commands through the app's own tool,
+so a hook sees each such line as `mcp__heygm__app_command` with the line in its `command` (`docs/axi-commands.md`,
+"Under a sandbox policy" and "With no task channel").
 A path is absolute, from the working copy when the call named it relative.
 `cwd` and `CLAUDE_PROJECT_DIR` are the task's working copy, and `session_id` is the helper's conversation.
 
@@ -83,7 +122,12 @@ Before a call:
 - Exit 2, `deny`, `block` or `continue: false` stops the call, and no yes lifts it.
 - `ask` stops the call until the person's yes on a consent card covers that exact call, once, as any gate stop's yes does.
 - `allow` never skips a later step of the gate.
-- Any other non-zero exit lets the call go on to the gate, as Claude Code does, and the helper reads the hook's words: with the call's result on Claude and Pi, or with the gate's stop, and leading the next prompt on Antigravity.
+- Any other non-zero exit lets the call go on to the gate,
+  as Claude Code does,
+  and the helper reads the hook's words:
+  with the call's result on Claude and Pi,
+  or with the gate's stop,
+  and leading the next prompt on Antigravity.
 - A hook that cannot start, whose kept copy is missing, or that runs past its time limit stops the call.
 
 When hooks disagree, a stop wins over an ask.

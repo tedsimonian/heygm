@@ -22,7 +22,6 @@ import type { RootUpdater } from "./rootUpdater";
 import {
   buildDownloadUrl,
   buildUpdateTarget,
-  GM_TAP,
   HEYGM_TAP,
   targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
@@ -511,52 +510,6 @@ describe("the installed app's checker", () => {
     });
   });
 
-  // The old-cask switch (an earlier task's rename, step 10; an earlier task: "HeyGM
-  // must record that it came in through the old cask, so its own update
-  // notice keeps showing the same command"): an installation whose marker
-  // says so reads GM 3000's tap and names that cask's command, so it
-  // is offered only what the command it uses installs.
-  it("keeps an installation that came through the old cask on GM 3000's tap and command", async () => {
-    const root = scratchDir("heygm-update-root-");
-    writeFileSync(
-      join(root, UPDATE_CHANNEL_MARKER),
-      JSON.stringify({ schemaVersion: 1, channel: "alpha", cameThroughOldCask: true }),
-    );
-    const switched = buildUpdateTarget(
-      {
-        version: "0.4.2-alpha.3",
-        assetName: "HeyGM-0.4.2-alpha.3-universal.zip",
-        sha256: "a".repeat(64),
-        sourceCommit: "c".repeat(40),
-      },
-      GM_TAP,
-    );
-    const requests: string[] = [];
-    const fetchImpl = (async (url: string | URL | Request) => {
-      requests.push(String(url));
-      return new Response(JSON.stringify(targets({ alpha: switched }).body));
-    }) as typeof fetch;
-    const updates = createInstalledUpdateChecker({
-      app: { version: "0.4.2-alpha.1", packaged: true, userDataDir: root },
-      openExternal: () => {},
-      env: {},
-      fetchImpl,
-    });
-    expect(await updates.getStatus()).toEqual({
-      checkedAt: expect.any(Number),
-      currentVersion: "0.4.2-alpha.1",
-      channel: "alpha",
-      latestVersion: "0.4.2-alpha.3",
-      updateAvailable: true,
-      releaseUrl:
-        "https://github.com/kunchenguid/homebrew-tap/releases/tag/gm-3000-alpha-v0.4.2-alpha.3",
-      upgradeCommand: upgradeCommandFor("alpha", GM_TAP),
-    });
-    expect(requests).toEqual([targetsUrlOf(GM_TAP)]);
-    // The same file names nothing HeyGM's own tap would offer.
-    expect(requests).not.toContain(TARGETS_URL);
-  });
-
   it("simulates the next version in a development run only when asked to", async () => {
     const { updates, requests } = installed(false, { HEYGM_SIMULATE_UPDATE: "1" });
     expect(await updates.getStatus()).toMatchObject({
@@ -982,10 +935,10 @@ describe("the update check's active mark", () => {
     const dev = macCopy(false, { kind: "direct" });
     await dev.updates.checkNow();
     expect(dev.marks).toEqual([null]);
-    const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: GM_TAP });
+    const homebrew = macCopy(true, { kind: "homebrew", channel: "stable", tap: HEYGM_TAP });
     await homebrew.updates.checkNow();
     expect(homebrew.marks).toEqual([]);
-    expect(homebrew.sent).toEqual([`${targetsUrlOf(GM_TAP)} null`]);
+    expect(homebrew.sent).toEqual([`${targetsUrlOf(HEYGM_TAP)} null`]);
   });
 });
 

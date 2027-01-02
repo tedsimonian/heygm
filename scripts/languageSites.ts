@@ -25,7 +25,13 @@ export function growthProblems() {
   const base = process.env.CHANGE_BASE || baseRef();
   const git = (args: string[]) => execFileSync("git", args, { encoding: "utf8" });
   if (!git(["ls-tree", base, "--", path]).trim()) return [];
-  const before: typeof sites = JSON.parse(git(["show", `${base}:${path}`]));
+  const listed = git(["show", `${base}:${path}`]);
+  const before: typeof sites = JSON.parse(listed);
+  // A base whose classes still carry their older prefix names no site as this version does: count them.
+  if (/\bfm-[a-z]/.test(listed)) {
+    const sitesIn = (text: string) => text.split("\n").length;
+    return sitesIn(readFileSync(path, "utf8")) > sitesIn(listed) ? [`${path}: lists more than it did`] : [];
+  }
   const seeds = seedsDrawn(base);
   const settings = settingsDrawn(base);
   return [

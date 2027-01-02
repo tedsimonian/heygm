@@ -78,18 +78,18 @@ function builtAppBundle(): string {
     );
     return app;
   }
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "HeyGM.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   writeFileSync(
-    join(bundle, "Contents", "MacOS", "GM 3000"),
+    join(bundle, "Contents", "MacOS", "HeyGM"),
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
   );
-  chmodSync(join(bundle, "Contents", "MacOS", "GM 3000"), 0o755);
+  chmodSync(join(bundle, "Contents", "MacOS", "HeyGM"), 0o755);
   return bundle;
 }
 
 function programOf(kept: string): string {
-  return kept.endsWith(".AppImage") ? kept : join(kept, "Contents", "MacOS", "GM 3000");
+  return kept.endsWith(".AppImage") ? kept : join(kept, "Contents", "MacOS", "HeyGM");
 }
 
 /**

@@ -137,7 +137,7 @@ describe("plainProblem", () => {
       ],
       ["GitHub answered 404 to GET /repos/o/r", missing],
       [
-        "GitHub answered 405 to PUT /repos/kunchenguid/gm-3000/pulls/335/merge: Pull Request has merge conflicts",
+        "GitHub answered 405 to PUT /repos/kunchenguid/heygm/pulls/335/merge: Pull Request has merge conflicts",
         conflicts,
       ],
       [

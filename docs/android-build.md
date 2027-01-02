@@ -131,7 +131,11 @@ It also starts with the app uninstalled (`adb uninstall com.heygm.app`): an app 
 ```
 
 - `idleStudioScene` seeds 24 helpers through the test home's `scene-drift-card` control, answers the card and measures the scene at rest.
-  The scene draws on its own render thread, outside Compose's frames, which `FrameTimingMetric` never sees, so the renderer marks each frame with a `StudioScene#frame` trace section and the journey reads their average, longest and count with `TraceSectionMetric`.
+  The scene draws on its own render thread,
+  outside Compose's frames,
+  which `FrameTimingMetric` never sees,
+  so the renderer marks each frame with a `StudioScene#frame` trace section and the journey reads their average,
+  longest and count with `TraceSectionMetric`.
   It starts the app cold each pass: an app process already running when the trace starts records those sections only some of the time.
 - `cardSwipe` raises three cards through `revised-scroll-card` and flings the card row, tagged `card-row`, with `FrameTimingMetric`.
 - `tasksScroll` seeds 24 helpers through `scene-drift-card`, answers its card, opens Tasks and flings its list, tagged `tasks-list`, with `FrameTimingMetric`.

@@ -30,19 +30,13 @@ import { BUNDLE_ID, renderCask } from "../src/core/update/tapPublication";
 import {
   buildUpdateTarget,
   CASK_TOKENS,
-  GM_TAP,
   HEYGM_TAP,
   resolveUpdateChannel,
-  resolveUpdateTap,
-  targetsUrlOf,
   UPDATE_CHANNEL_MARKER,
   UPDATE_TARGETS_FILE,
   upgradeCommandFor,
 } from "../src/core/update/updateChannels";
-import {
-  createInstalledUpdateChecker,
-  createUpdateChecker,
-} from "../src/core/update/updateChecker";
+import { createInstalledUpdateChecker } from "../src/core/update/updateChecker";
 import { readMacInstallation } from "../src/main/host/macInstallation";
 import { compareSemver } from "../src/shared/semver";
 import { declaredStepOnly } from "./helpers/olderCask";
@@ -64,7 +58,7 @@ import { scratchDir } from "./helpers/scratchDirs";
  * placed where Homebrew caches the cask's URL, which Homebrew still checks
  * against the cask's sha256. The stand-in has its own bundle id, and the
  * one test-only edit to the tap files points `uninstall quit` at it - the
- * real id would make Homebrew quit a GM 3000 running on this Mac.
+ * real id would make Homebrew quit a HeyGM running on this Mac.
  *
  * macOS with Homebrew only; elsewhere the generator's own tests and
  * `brew style` in the release contract carry the casks.
@@ -471,7 +465,7 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
   it.each(versions)(
     "Homebrew %s executes the offered upgrade for an installation without tap trust",
     (version) => {
-      for (const tap of [HEYGM_TAP, GM_TAP]) {
+      for (const tap of [HEYGM_TAP]) {
         for (const channel of ["stable", "alpha"] as const) {
           const installedBrew = process.env.HEYGM_CASK_PRETRUST_VERSION ?? version;
           const world = scratchWorld(homebrew as string, installedBrew);
@@ -570,7 +564,6 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
           expect(world.marker()).toEqual({
             schemaVersion: 1,
             channel,
-            ...(tap.throughOldCask ? { cameThroughOldCask: true } : {}),
           });
           expect(world.savedWork()).toEqual(saved);
           if (hasTrust()) {
@@ -617,7 +610,7 @@ describe.skipIf(!homebrew)("the casks under a real Homebrew, in scratch state", 
       const notice = readFileSync(join(root, "packaging/alpha-notice.txt"), "utf8");
       const artifactVersion = "0.1.25";
       const artifact = world.standIn(artifactVersion);
-      for (const tap of [HEYGM_TAP, GM_TAP]) {
+      for (const tap of [HEYGM_TAP]) {
         const target = buildUpdateTarget(
           {
             version: artifactVersion,
@@ -954,121 +947,6 @@ hooks.sort_by { |artifact| phases.index(artifact.class.dsl_key) }.each(&:install
       expect(world.marker()).toEqual({ schemaVersion: 1, channel: "alpha" });
       brewOk("uninstall", "--cask", CASK_TOKENS.alpha);
       expect(world.savedWork()).toEqual(seeded);
-    },
-    340_000,
-  );
-
-  // The old-cask switch (an earlier task builds its publisher; an earlier task: "A
-  // Homebrew upgrade loads the installed cask's own file, quits and removes
-  // GM 3000.app, then installs whatever app the new version names"):
-  // someone on GM 3000's alpha cask runs the command they always ran
-  // and lands on HeyGM, its marker in HeyGM's folder saying so, and
-  // HeyGM's own reader keeps naming that command.
-  it.each(versions)(
-    "Homebrew %s moves a GM 3000 alpha installation to HeyGM through its usual command",
-    async (version) => {
-      const world = scratchWorld(homebrew as string, version);
-      const { brewOk } = world;
-      const OLD = GM_TAP.tap;
-      const token = GM_TAP.caskTokens.alpha;
-      const older = { name: "GM 3000", bundleId: `${STAND_IN_BUNDLE_ID}.older` };
-      const oldRoot = join(world.appSupport, "gm-3000");
-
-      const oldTap = join(world.dir, "old-tap");
-      mkdirSync(join(oldTap, "Casks"), { recursive: true });
-      world.git(oldTap, "init", "--quiet", "--initial-branch=main");
-      const installed = "0.4.1-alpha.78";
-      const installedTarget = buildUpdateTarget(
-        {
-          version: installed,
-          assetName: `Gm-3000-${installed}-universal.zip`,
-          sha256: world.standIn(installed, older.name, older.bundleId).sha256,
-          sourceCommit: COMMIT,
-        },
-        GM_TAP,
-      );
-      // Today's alpha cask, written by GM 3000's own generator: its app,
-      // its folder's marker with no switch field, its bundle to quit.
-      const today = renderCask("alpha", installedTarget, "GM 3000 is in private alpha.", GM_TAP)
-        .replaceAll("HeyGM.app", "GM 3000.app")
-        .replaceAll("Application Support/heygm/", "Application Support/gm-3000/")
-        .replaceAll(',\\"cameThroughOldCask\\":true', "")
-        .replaceAll(',"cameThroughOldCask":true', "")
-        .replace(`uninstall quit: "${BUNDLE_ID}"`, `uninstall quit: "${older.bundleId}"`);
-      expect(today).not.toContain("cameThroughOldCask");
-      writeFileSync(join(oldTap, "Casks", `${token}.rb`), today);
-      // Its stable, the bridge stable, is the protected stable alpha returns to.
-      const bridgeStable = buildUpdateTarget(
-        {
-          version: "0.4.1",
-          assetName: "Gm-3000-0.4.1-universal.zip",
-          sha256: world.standIn("0.4.1", older.name, older.bundleId).sha256,
-          sourceCommit: COMMIT,
-        },
-        GM_TAP,
-      );
-      writeFileSync(
-        join(oldTap, GM_TAP.targetsFile),
-        `${JSON.stringify({ schemaVersion: 1, targets: { stable: bridgeStable, alpha: installedTarget } }, null, 2)}\n`,
-      );
-      world.git(oldTap, "add", "--all");
-      world.git(oldTap, "commit", "--quiet", "-m", "GM 3000 today");
-      brewOk("tap", OLD, oldTap);
-      if (!version.startsWith("5.")) brewOk("trust", OLD);
-      world.cacheDownload(token, OLD, older);
-      brewOk("install", "--cask", `${OLD}/${token}`);
-      expect(world.installedVersion(older.name)).toBe(installed);
-      expect(world.marker(oldRoot)).toEqual({ schemaVersion: 1, channel: "alpha" });
-      writeFileSync(join(oldRoot, "gm.db"), "seeded database bytes");
-      const seeded = world.savedWork(oldRoot);
-
-      const next = "0.4.2-alpha.1";
-      const switched = world.commitWritten(
-        world.run(process.execPath, [
-          join(root, "scripts", "tap-publication.ts"),
-          "advance",
-          ...["--tap", oldTap, "--names", "gm", "--channel", "alpha", "--version", next],
-          ...["--asset", `HeyGM-${next}-universal.zip`],
-          ...["--sha256", world.standIn(next).sha256, "--source-commit", COMMIT],
-        ]),
-        `switch to heygm ${next}`,
-        oldTap,
-      );
-      expect(switched.status, switched.stderr).toBe(0);
-      expect(JSON.parse(switched.stdout).changed).toEqual(["alpha"]);
-      world.updateTap(OLD);
-
-      world.cacheDownload(token, OLD);
-      brewOk("upgrade", "--cask", token);
-      expect(existsSync(join(world.applications, "GM 3000.app"))).toBe(false);
-      expect(world.installedVersion()).toBe(next);
-      expect(world.marker()).toEqual({
-        schemaVersion: 1,
-        channel: "alpha",
-        cameThroughOldCask: true,
-      });
-      // GM 3000's saved work waits, untouched, for HeyGM's first launch to move it.
-      expect(world.savedWork(oldRoot)).toEqual(seeded);
-
-      const tapped = brewOk("--repository", OLD).trim();
-      const requests: string[] = [];
-      const checker = createUpdateChecker({
-        currentVersion: next,
-        channel: () => resolveUpdateChannel(world.dataRoot, next),
-        tap: () => resolveUpdateTap(world.dataRoot, next),
-        fetchImpl: async (url) => {
-          requests.push(String(url));
-          return new Response(readFileSync(join(tapped, GM_TAP.targetsFile), "utf8"));
-        },
-      });
-      expect(await checker.getStatus()).toMatchObject({
-        channel: "alpha",
-        latestVersion: next,
-        updateAvailable: false,
-        upgradeCommand: upgradeCommandFor("alpha", GM_TAP),
-      });
-      expect(requests).toEqual([targetsUrlOf(GM_TAP)]);
-      brewOk("uninstall", "--cask", token);
     },
     340_000,
   );

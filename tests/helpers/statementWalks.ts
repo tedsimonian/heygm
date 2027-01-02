@@ -40,9 +40,7 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
   "src/core/storage/knowledgeStore.ts migrate":
     "each knowledge migration runs once, when the collection reaches its version",
   "src/core/folderMove/rewrite.ts rewriteDatabases":
-    "the one-time folder move rewrites and counts every table of its staged copy",
-  "src/core/folderMove/taskFolders.ts repairMovedTaskFolders":
-    "runs once per folder move, at the first open after it, and marks that move repaired",
+    "a move to another computer rewrites and counts every table of its staged copy",
   "src/core/folderMove/taskFolders.ts repairForeignHomePaths":
     "reads the one personal workspace row at an open, and rewrites only a home moved from another kind of computer, once",
   "src/core/tasks/taskArchive.ts TaskArchive.purge": "the D-13 purge deletes every task at once",

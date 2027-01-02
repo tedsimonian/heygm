@@ -29,7 +29,10 @@ A home with no files serves no personal file or skills.
 The reader also serves the skills of the Claude Code plugins the person turned on (`src/core/claude/claudePlugins.ts`).
 Which plugins are on is Claude Code's `enabledPlugins` setting, read through the client library's own settings reader with only the person's settings file asked for, the organization's tier over it; a plugin set false is off, and an installed plugin with no entry follows its manifest's `defaultEnabled`, on unless it says false.
 Only that key and the organization's marketplace rules are kept; hooks, MCP, environment and every other key stay unread.
-The setting is read again before every version of the set is taken, so each helper conversation and each send uses it; when a read fails the last read stands, and before any read answers no plugin is on.
+The setting is read again before every version of the set is taken,
+so each helper conversation and each send uses it;
+when a read fails the last read stands,
+and before any read answers no plugin is on.
 Where each plugin is comes from Claude Code's `~/.claude/plugins/installed_plugins.json` (version 2), its user-scope `installPath`, so an update Claude Code installs in a new folder is read from there at once; plugins a project enables stay out.
 A plugin folder the person saved under `~/.claude/skills` (one holding `.claude-plugin/plugin.json` and no SKILL.md of its own) counts as the plugin `<name>@skills-dir`, unless the organization's `strictKnownMarketplaces` (or `allowedMarketplaces`) leaves out a `skills-dir` entry or its `blockedMarketplaces` names one.
 A plugin's skills are the folders in its `skills/`, the manifest's own `skills` paths inside the plugin, or a SKILL.md at its top.
@@ -67,7 +70,12 @@ A conversation opened with the switch on reads the folder of the version kept as
 The reader reads that folder in place of the home folder, its plugins from the set's plugin folder alone and never that computer's own Claude settings, so a computer out of reach keeps the version it last received, and one that has received none serves no personal file or skills.
 A conversation already open keeps what it opened with; the next one reads the newest kept version.
 
-When a helper's conversation opens with the switch on, the supervisor writes which version it read, and on which computer, to the task's timeline (`personal` in the note's data): another computer by its name, or `home` for the computer where the GM lives.
+When a helper's conversation opens with the switch on,
+the supervisor writes which version it read,
+and on which computer,
+to the task's timeline (`personal` in the note's data):
+another computer by its name,
+or `home` for the computer where the GM lives.
 The Info tab names the newest of those as Global instructions and skills: the version's first twelve characters, since when the home has had it, and the computer, `home` worded as this computer in the window's language, or by the home's name in a view of it.
 A timeline's fold keeps the newest such version on its `compacted` row, so a long task still names it.
 
@@ -115,9 +123,14 @@ replacing,
 filling again and refusing a set on a computer,
 and a plugin's files kept under its id with its other parts left out and one fingerprint on both sides.
 `personalSync.test.ts` checks a computer without `personal-plugins` is sent the set without plugin files, once.
-`sessionHostPersonal.test.ts` sends the home's set through the real connection and helper, edits it on the home, and checks one fingerprint on both computers and a helper's served prompt with the computer's own files unread.
+`sessionHostPersonal.test.ts` sends the home's set through the real connection and helper,
+edits it on the home,
+and checks one fingerprint on both computers and a helper's served prompt with the computer's own files unread.
 It also keeps a new version while a helper's conversation is open and checks the skill folder named in its prompt still holds the version it opened with, until that conversation closes.
 `placedPersonal.test.ts` also carries a plugin's skill to the computer's helper from the kept set and a plugin update in one send.
-`placedPersonal.test.ts` drives the home's own triggers - its contact with the computer, conversations opening there and an edit on the home - and checks one send per version, never one per task, and the helper's served prompt.
+`placedPersonal.test.ts` drives the home's own triggers - its contact with the computer,
+conversations opening there and an edit on the home - and checks one send per version,
+never one per task,
+and the helper's served prompt.
 `studioSessions.test.ts`, `taskProtocol.detail.test.ts` and `record.frame.test.ts` cover the version a task read, from the note to the Info tab.
 `cleanUp.test.ts` checks a removal takes the kept set with the rest.

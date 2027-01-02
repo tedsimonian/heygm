@@ -941,7 +941,7 @@ export function cardPresentation(card: Pick<Card, "author" | "actions">): CardPr
 
 /**
  * Cards as threads (phase 1, person-approved 2026-09-20; the design is R4
- * of `fm3000-card-close-decision-model-s1`). Every card is the head of a
+ * of `card-close-decision-model-s1`). Every card is the head of a
  * thread between the person and the card's AUTHOR: what the person types
  * under a card goes to that author, and the author answers either by
  * revising the card (preferred - the head re-renders and the thread shows

@@ -48,7 +48,7 @@ function aliasFor(base: string, digest: string, context: number): string {
   const hash = createHash("sha256")
     .update(`v1\n${canonical(base)}\n${digest}\n${context}`)
     .digest("hex");
-  return `fm3000-context-${hash.slice(0, 32)}:latest`;
+  return `heygm-context-${hash.slice(0, 32)}:latest`;
 }
 
 /**

@@ -138,7 +138,7 @@ describe("a plain job", () => {
     const { helper, h } = await started(undefined, commands);
     expect(helper.promptCalls[0]?.trim()).toBe(WORDS);
     const [spec] = h.sessionSpecs;
-    expect(spec?.instructions?.base).not.toContain("person");
+    expect(spec?.instructions?.base).not.toContain("GM");
     expect([
       ...(spec?.tools ?? []),
       ...(spec?.appCommands ?? []),

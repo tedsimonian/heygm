@@ -3,9 +3,7 @@
 # (docs/axi-commands.md, "The launcher").
 #
 # Every heygm-<tool>-axi name in this directory is an identical copy of
-# this one file, and so is the gm-<tool>-axi name GM 3000 gave it, kept
-# for a helper whose instructions predate the HeyGM rename: copies,
-# because a Windows checkout cannot make links. The name it ran
+# this one file: copies, because a Windows checkout cannot make links. The name it ran
 # as says which command it is; heygm-axi is the person's own, run from
 # any shell of theirs, and heygm-inbox-axi its old name, kept until
 # the person retires it (below). The
@@ -25,15 +23,14 @@ nl='
 # Git Bash keeps the backslashes of a Windows path it was given.
 tool=${0##*[/\\]}
 case $tool in
-  heygm-axi | heygm-*-axi | gm-*-axi) ;;
+  heygm-axi | heygm-*-axi) ;;
   *)
     printf 'error: run this as one of its heygm-<tool>-axi names, such as heygm-browser-axi\ncode: VALIDATION_ERROR\n'
     exit 2
     ;;
 esac
 
-# Each variable under its HeyGM name, or the older FM3000_ one.
-version=${HEYGM_AXI_VERSION:-${FM3000_AXI_VERSION:-}}
+version=${HEYGM_AXI_VERSION:-}
 
 # A bare version flag answers at once, without the app.
 if [ "$#" -eq 1 ] && [ -n "$version" ]; then
@@ -68,9 +65,9 @@ if [ "$tool" = heygm-load-axi ] && [ "$#" -eq 0 ] && [ -z "${HEYGM_LOAD_LISTING:
   [ -z "$bash" ] || exec "$bash" "${0%/*}/heygm-load-run" _list
 fi
 
-address=${HEYGM_AXI_ADDRESS:-${FM3000_AXI_ADDRESS:-}}
-key=${HEYGM_AXI_KEY:-${FM3000_AXI_KEY:-}}
-cap=${HEYGM_SHELL_CAP_MS:-${FM3000_SHELL_CAP_MS:-}}
+address=${HEYGM_AXI_ADDRESS:-}
+key=${HEYGM_AXI_KEY:-}
+cap=${HEYGM_SHELL_CAP_MS:-}
 started=${HEYGM_SHELL_STARTED_MS:-}
 shell=${HEYGM_SHELL_ID:-}
 # The system's curl, which every command below sends its request with.

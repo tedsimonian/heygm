@@ -121,9 +121,7 @@ describe("files command: closed app and work roots", () => {
       const home = realpathSync(scratchDir("heygm-closed-"));
       const support = join(home, "Application Support");
       const apps = [
-        ...Object.values(USER_DATA_FOLDERS)
-          .flatMap((f) => Object.values(f))
-          .map((name) => join(support, name)),
+        ...USER_DATA_FOLDERS.map((name) => join(support, name)),
         join(support, "custom"),
       ];
       const workDir = join(home, "separate-work");

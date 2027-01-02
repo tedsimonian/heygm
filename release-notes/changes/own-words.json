@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "own-words",
+      "reason": "Code, tests, developer pages and the AI's instructions use HeyGM's own words, support for the folders, settings and packages of the app HeyGM started from is removed, and a check keeps the old names out. Saved work takes its new names the first time HeyGM opens it and holds everything it held."
+    }
+  ]
+}

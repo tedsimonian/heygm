@@ -101,9 +101,9 @@ test("the command for another Mac gets GM from the home, and the copy it got joi
   test.skip(process.platform !== "darwin", "the command for another Mac gets a Mac's app");
   // The home sends a bundle whose program starts the built app, as an
   // installed GM's own program is the app itself.
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "HeyGM.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
-  const program = join(bundle, "Contents", "MacOS", "GM 3000");
+  const program = join(bundle, "Contents", "MacOS", "HeyGM");
   writeFileSync(
     program,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -129,13 +129,13 @@ test("the command for another Mac gets GM from the home, and the copy it got joi
   expect(at.pairing.list()).toEqual([
     expect.objectContaining({ kind: "work", name: "Studio Mac", user: ME.name }),
   ]);
-  const kept = join(me.dataDir, "app", "GM 3000.app");
+  const kept = join(me.dataDir, "app", "HeyGM.app");
   const installed = readInstalled(me.dataDir);
   expect(installed.app).toBe(kept);
   expect(readFileSync(installed.service?.file ?? "", "utf8")).toContain(
-    `<string>${join(kept, "Contents", "MacOS", "GM 3000")}</string>`,
+    `<string>${join(kept, "Contents", "MacOS", "HeyGM")}</string>`,
   );
-  expect(readFileSync(join(kept, "Contents", "MacOS", "GM 3000"), "utf8")).toBe(
+  expect(readFileSync(join(kept, "Contents", "MacOS", "HeyGM"), "utf8")).toBe(
     readFileSync(program, "utf8"),
   );
 });
@@ -230,9 +230,9 @@ test("the command for another Mac downloads the published version, and the copy 
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(process.platform !== "darwin", "the command downloads a Mac's app");
-  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "GM 3000");
+  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "HeyGM");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "HeyGM.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -273,7 +273,7 @@ test("the command for another Mac downloads the published version, and the copy 
     expect(at.pairing.list()).toEqual([
       expect.objectContaining({ kind: "work", name: "Studio Mac", user: ME.name }),
     ]);
-    const kept = join(me.dataDir, "app", "GM 3000.app");
+    const kept = join(me.dataDir, "app", "HeyGM.app");
     expect(readInstalled(me.dataDir).app).toBe(kept);
     expect(readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8")).toBe(
       "the published copy\n",

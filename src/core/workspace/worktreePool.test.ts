@@ -449,7 +449,7 @@ describe("dispatch base: fetch the default branch at dispatch (person's board an
  * resolves locally, so no network is involved. The numbers are printed,
  * never asserted: CI hosts vary too much for a timing gate. Point
  * HEYGM_POOL_MEASURE_REPO at a real checkout (this repository, say) to
- * measure what a real project saves; the scout's numbers for gm-3000
+ * measure what a real project saves; the scout's numbers for heygm
  * were 4.7 s cold vs 0.7 s warm.
  */
 // Real pnpm installs: 4.992 s at its fastest of three eight-worker Mac runs.

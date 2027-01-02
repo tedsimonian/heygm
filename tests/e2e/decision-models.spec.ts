@@ -46,7 +46,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * Decision models (S7b, person-approved design
- * `fm3000-decision-models-s7-design-s1/report.md`). The three things this
+ * `decision-models-s7-design-s1/report.md`). The three things this
  * spec is here to hold:
  *
  * - **Off by default means zero requests.** A fresh install spawns a

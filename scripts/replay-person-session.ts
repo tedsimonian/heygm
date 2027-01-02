@@ -1,6 +1,6 @@
 /**
  * WI-19 - the person-session replay harness (interaction-system program P3;
- * plan `fm3000-interaction-sys-improve-s1/implementation-plan.md` section 3,
+ * plan `interaction-sys-improve-s1/implementation-plan.md` section 3,
  * `docs/replay-harness.md`).
  *
  * Replays recorded person sessions - the GM's rolling transcript,

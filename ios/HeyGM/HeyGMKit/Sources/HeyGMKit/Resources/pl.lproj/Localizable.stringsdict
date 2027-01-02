@@ -1723,126 +1723,6 @@
       <string>Zmiana %2$@ wpływa na %1$ld innej rzeczy.</string>
     </dict>
   </dict>
-  <key>studioAreaHelpers</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%2$@, %1$ld pomocnik</string>
-      <key>few</key>
-      <string>%2$@, %1$ld pomocników</string>
-      <key>many</key>
-      <string>%2$@, %1$ld pomocników</string>
-      <key>other</key>
-      <string>%2$@, %1$ld pomocnika</string>
-    </dict>
-  </dict>
-  <key>studioShowAll</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Pokaż %1$ld</string>
-      <key>few</key>
-      <string>Pokaż wszystkie (%1$ld)</string>
-      <key>many</key>
-      <string>Pokaż wszystkie (%1$ld)</string>
-      <key>other</key>
-      <string>Pokaż wszystkie (%1$ld)</string>
-    </dict>
-  </dict>
-  <key>helperCut</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld kolejny znak nie jest pokazany.</string>
-      <key>few</key>
-      <string>%1$ld kolejne znaki nie są pokazane.</string>
-      <key>many</key>
-      <string>%1$ld kolejnych znaków nie jest pokazanych.</string>
-      <key>other</key>
-      <string>%1$ld kolejnego znaku nie jest pokazane.</string>
-    </dict>
-  </dict>
-  <key>helperEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld wcześniejszy wiersz nie jest pokazany.</string>
-      <key>few</key>
-      <string>%1$ld wcześniejsze wiersze nie są pokazane.</string>
-      <key>many</key>
-      <string>%1$ld wcześniejszych wierszy nie jest pokazanych.</string>
-      <key>other</key>
-      <string>%1$ld wcześniejszego wiersza nie jest pokazane.</string>
-    </dict>
-  </dict>
-  <key>helperMoreLines</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>+%1$ld wiersz</string>
-      <key>few</key>
-      <string>+%1$ld wiersze</string>
-      <key>many</key>
-      <string>+%1$ld wierszy</string>
-      <key>other</key>
-      <string>+%1$ld wiersza</string>
-    </dict>
-  </dict>
-  <key>helperPicturesMissing</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obraz poza pierwszymi czterema nie dotarł do jego folderu. Wyślij go ponownie, jeśli jest potrzebny.</string>
-      <key>few</key>
-      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazy poza pierwszymi czterema nie dotarły do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
-      <key>many</key>
-      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazów poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
-      <key>other</key>
-      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazu poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
-    </dict>
-  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2281,6 +2161,86 @@
       <string>Sędzia znalazł %1$ld części sprzecznych z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
       <key>other</key>
       <string>Sędzia znalazł %1$ld części sprzecznej z tą linią twojej wizji. Mogę dodać kontrolę, która następnym razem sama to znajdzie.</string>
+    </dict>
+  </dict>
+  <key>helperCut</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld kolejny znak nie jest pokazany.</string>
+      <key>few</key>
+      <string>%1$ld kolejne znaki nie są pokazane.</string>
+      <key>many</key>
+      <string>%1$ld kolejnych znaków nie jest pokazanych.</string>
+      <key>other</key>
+      <string>%1$ld kolejnego znaku nie jest pokazane.</string>
+    </dict>
+  </dict>
+  <key>helperEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld wcześniejszy wiersz nie jest pokazany.</string>
+      <key>few</key>
+      <string>%1$ld wcześniejsze wiersze nie są pokazane.</string>
+      <key>many</key>
+      <string>%1$ld wcześniejszych wierszy nie jest pokazanych.</string>
+      <key>other</key>
+      <string>%1$ld wcześniejszego wiersza nie jest pokazane.</string>
+    </dict>
+  </dict>
+  <key>helperMoreLines</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>+%1$ld wiersz</string>
+      <key>few</key>
+      <string>+%1$ld wiersze</string>
+      <key>many</key>
+      <string>+%1$ld wierszy</string>
+      <key>other</key>
+      <string>+%1$ld wiersza</string>
+    </dict>
+  </dict>
+  <key>helperPicturesMissing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obraz poza pierwszymi czterema nie dotarł do jego folderu. Wyślij go ponownie, jeśli jest potrzebny.</string>
+      <key>few</key>
+      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazy poza pierwszymi czterema nie dotarły do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
+      <key>many</key>
+      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazów poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
+      <key>other</key>
+      <string>Wiadomość dla %2$@ jest zachowana, ale %1$ld obrazu poza pierwszymi czterema nie dotarło do jego folderu. Wyślij je ponownie, jeśli są potrzebne.</string>
     </dict>
   </dict>
   <key>integrationsGoogleNotOnYet</key>
@@ -3163,26 +3123,6 @@
       <string>%2$@ z %1$ld</string>
     </dict>
   </dict>
-  <key>phoneRecordStudioEarlier</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld wcześniejszy wpis nie jest pokazany.</string>
-      <key>few</key>
-      <string>%1$ld wcześniejsze wpisy nie są pokazane.</string>
-      <key>many</key>
-      <string>%1$ld wcześniejszych wpisów nie jest pokazanych.</string>
-      <key>other</key>
-      <string>%1$ld wcześniejszego wpisu nie jest pokazane.</string>
-    </dict>
-  </dict>
   <key>phoneRecordDropPartsPlanned</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3401,6 +3341,26 @@
       <string>%1$ld wierszy · %2$@</string>
       <key>other</key>
       <string>%1$ld wiersza · %2$@</string>
+    </dict>
+  </dict>
+  <key>phoneRecordStudioEarlier</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld wcześniejszy wpis nie jest pokazany.</string>
+      <key>few</key>
+      <string>%1$ld wcześniejsze wpisy nie są pokazane.</string>
+      <key>many</key>
+      <string>%1$ld wcześniejszych wpisów nie jest pokazanych.</string>
+      <key>other</key>
+      <string>%1$ld wcześniejszego wpisu nie jest pokazane.</string>
     </dict>
   </dict>
   <key>phoneRowMoveMustFinishFirst</key>
@@ -4323,66 +4283,6 @@
       <string>%1$ld minuty temu</string>
     </dict>
   </dict>
-  <key>recordNoteStudioAnsweringAgain</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>Odpowiada ponownie po %1$ld nieudanej próbie u dostawcy</string>
-      <key>few</key>
-      <string>Odpowiada ponownie po %1$ld nieudanych próbach u dostawcy</string>
-      <key>many</key>
-      <string>Odpowiada ponownie po %1$ld nieudanych próbach u dostawcy</string>
-      <key>other</key>
-      <string>Odpowiada ponownie po %1$ld nieudanej próby u dostawcy</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioLintAtCommit</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>lint przy commicie: %1$ld problem – %2$@</string>
-      <key>few</key>
-      <string>lint przy commicie: %1$ld problemy – %2$@</string>
-      <key>many</key>
-      <string>lint przy commicie: %1$ld problemów – %2$@</string>
-      <key>other</key>
-      <string>lint przy commicie: %1$ld problemu – %2$@</string>
-    </dict>
-  </dict>
-  <key>recordNoteStudioQuietSteersUnread</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld nieprzeczytana wskazówka</string>
-      <key>few</key>
-      <string>%1$ld nieprzeczytane wskazówki</string>
-      <key>many</key>
-      <string>%1$ld nieprzeczytanych wskazówek</string>
-      <key>other</key>
-      <string>%1$ld nieprzeczytanej wskazówki</string>
-    </dict>
-  </dict>
   <key>recordNoteHostKeptCommits</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4461,6 +4361,66 @@
       <string>Odesłano %1$ld zmian ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: %2$@</string>
       <key>other</key>
       <string>Odesłano %1$ld zmiany ze wstrzymanego pakietu i zgłoszono zmianę tego zadania jako jego poprawkę: %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioAnsweringAgain</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Odpowiada ponownie po %1$ld nieudanej próbie u dostawcy</string>
+      <key>few</key>
+      <string>Odpowiada ponownie po %1$ld nieudanych próbach u dostawcy</string>
+      <key>many</key>
+      <string>Odpowiada ponownie po %1$ld nieudanych próbach u dostawcy</string>
+      <key>other</key>
+      <string>Odpowiada ponownie po %1$ld nieudanej próby u dostawcy</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioLintAtCommit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>lint przy commicie: %1$ld problem – %2$@</string>
+      <key>few</key>
+      <string>lint przy commicie: %1$ld problemy – %2$@</string>
+      <key>many</key>
+      <string>lint przy commicie: %1$ld problemów – %2$@</string>
+      <key>other</key>
+      <string>lint przy commicie: %1$ld problemu – %2$@</string>
+    </dict>
+  </dict>
+  <key>recordNoteStudioQuietSteersUnread</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld nieprzeczytana wskazówka</string>
+      <key>few</key>
+      <string>%1$ld nieprzeczytane wskazówki</string>
+      <key>many</key>
+      <string>%1$ld nieprzeczytanych wskazówek</string>
+      <key>other</key>
+      <string>%1$ld nieprzeczytanej wskazówki</string>
     </dict>
   </dict>
   <key>recordNoteTaskLeftoverKeepsHanded</key>
@@ -6901,6 +6861,46 @@
       <string>%1$ld rzeczy czeka na twoją zgodę</string>
       <key>other</key>
       <string>%1$ld rzeczy czeka na twoją zgodę</string>
+    </dict>
+  </dict>
+  <key>studioAreaHelpers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@, %1$ld pomocnik</string>
+      <key>few</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>many</key>
+      <string>%2$@, %1$ld pomocników</string>
+      <key>other</key>
+      <string>%2$@, %1$ld pomocnika</string>
+    </dict>
+  </dict>
+  <key>studioShowAll</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Pokaż %1$ld</string>
+      <key>few</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>many</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
+      <key>other</key>
+      <string>Pokaż wszystkie (%1$ld)</string>
     </dict>
   </dict>
   <key>taskChecksAllowedToFailCount</key>

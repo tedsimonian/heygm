@@ -401,8 +401,8 @@ describe("the order the outbox writes frames in", () => {
     for (const live of lives) out.send(live, undefined, "live");
     socket.answerAll();
     expect(Buffer.byteLength(read.text)).toBe(342);
-    expect(Buffer.byteLength(lives[0] as string)).toBe(87);
-    // 342 B lets three 87 B frames by, and not a fourth.
+    expect(Buffer.byteLength(lives[0] as string)).toBe(86);
+    // 342 B lets three 86 B frames by, and not a fourth.
     const passing = 3;
     expect(framesRead(socket, true)).toEqual([
       begun.text,
@@ -441,16 +441,16 @@ describe("the order the outbox writes frames in", () => {
     const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
     const busy = result(1, 400);
     out.send(busy.text, undefined, busy.about);
-    // A device from before the HeyGM rename reads the old spelling (docs/connection.md, "Two spellings").
-    const older = { seq: 1, channel: "gm:cards", spelling: "gm" } as const;
+    // A device that reads the other spelling (docs/connection.md, "Two spellings").
+    const older = { seq: 1, channel: "gm:cards", spelling: "inf" } as const;
     const newer = { ...older, seq: 2 };
-    const cards = channelIn("gm:cards", "gm");
+    const cards = channelIn("gm:cards", "inf");
     const pushed = (seq: number) => JSON.stringify({ t: "push", seq, channel: cards, payload: [] });
     out.send(pushed(1), undefined, older);
     out.send(pushed(2), undefined, newer);
     socket.answerAll();
     expect(framesRead(socket, false).slice(1)).toEqual([
-      replacedFrame(1, channelIn("gm:replaced", "gm")),
+      replacedFrame(1, channelIn("gm:replaced", "inf")),
       pushed(2),
     ]);
   });

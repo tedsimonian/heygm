@@ -10,7 +10,10 @@ The helper prompt and `spawn_helper` guidance prefer reproductions under a scrat
 Secrets remain off command lines and out of printed output.
 
 No install signs.
-An install often runs with nobody there: pnpm installs on its own before a `pnpm run` or `pnpm exec` whose packages are out of date (its `verifyDepsBeforeRun` default), so bringing a branch up to date with a new version is enough to start one, and the app installs every working copy it makes for a helper.
+An install often runs with nobody there:
+pnpm installs on its own before a `pnpm run` or `pnpm exec` whose packages are out of date (its `verifyDepsBeforeRun` default),
+so bringing a branch up to date with a new version is enough to start one,
+and the app installs every working copy it makes for a helper.
 Signing can unlock the signing keychain, rebuild it, or regenerate the certificate, and none of that may happen without the person’s consent.
 So run from any install stage (`preinstall`, `install`, `postinstall`, `prepare`, as `npm_lifecycle_event` names it), `scripts/prepare-local-codesign.mjs` only checks the dev Electron: it reads `designated-requirement.txt`, runs `codesign --verify`, and never calls `security`, signs, or writes the material.
 Signing waits for a command the person runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, or `pnpm package:mac`.
@@ -151,12 +154,11 @@ pnpm codesign:verify                  # report identity + designated requirement
 rm -rf ~/.heygm/local-codesign   # full reset (costs one fresh grant)
 ```
 
-## After the HeyGM rename
+## The certificate's name
 
 The certificate is "HeyGM Local Dev", in `~/.heygm/local-codesign`, and the signing identifier is `com.heygm.heygm.dev`.
 The person runs `pnpm codesign:local` once before the person's next `pnpm dev`, which makes HeyGM Local Dev in `~/.heygm/local-codesign` and signs the dev Electron with it.
 A new certificate is a new designated requirement, so macOS asks for the Claude credential once more.
-`~/.gm-3000/local-codesign` stays as it was, for a rollback: the signer never reads, moves or deletes it.
 
 ## Verifying it: the reproducible check
 
@@ -222,7 +224,10 @@ If a prompt does return, run `pnpm codesign:verify` first: a changed certificate
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Local packaging: `pnpm package:mac` (dev overlay; the fuse-flipped binary MUST be re-signed or Apple Silicon SIGKILLs it at exec).
-  That re-signature is no longer ad-hoc: ad-hoc code's designated requirement is just its cdhash, and macOS pins Keychain "Always Allow" grants to the designated requirement, so every rebuild and every `pnpm install` re-asked the person for the Claude credential.
+  That re-signature is no longer ad-hoc:
+  ad-hoc code's designated requirement is just its cdhash,
+  and macOS pins Keychain "Always Allow" grants to the designated requirement,
+  so every rebuild and every `pnpm install` re-asked the person for the Claude credential.
   `pnpm dev` and `pnpm package:mac` now both sign with one machine-local self-signed certificate under the dev appId as the signing identifier (`scripts/local-codesign.mjs`, wired through `predev`, `pnpm codesign:local` and electron-builder's `mac.sign` hook; material lives in `~/.heygm/local-codesign/` and is never committed).
   An install only checks and never calls `security`; routine dev does not call `security` against that keychain when `designated-requirement.txt` already matches the dev Electron (`codesign --verify` does not use the private key); signing unlocks with `unlock-keychain -p` (never `-u`), calls `set-keychain-settings` only on a keychain just created, and signs with `codesign --keychain` that file inside `withLocalKeychainOnSearchList` - codesign finds no identity in a keychain off the user search list, so the unlocked file joins the list for the signing step only (kernel flocks across worktrees: an exclusive lock around each list edit, a shared lease per signer, the last one out takes it off - `docs/local-code-signing.md`) and leaves it again so git's osxkeychain helper never meets it locked.
   `verify.yml`'s mac lane runs `pnpm test` because those suites are darwin-only.

@@ -362,13 +362,13 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await fresh.disposeAll();
   });
 
-  // A link may spell the channel in either spelling, and the older one is a byte shorter. A relay
-  // whose steer is a byte past the frame in this app's spelling fits exactly in the older one, so
+  // A link may spell the channel in either spelling, and this app's is a byte shorter. A relay
+  // whose steer is a byte past the frame in the older spelling fits exactly in this app's, so
   // it is no row longer than any frame: its wake and hold name the order that would carry it, and
-  // while the task's link speaks this app's spelling a steer into a running turn leaves it set
-  // aside. A relay past the frame even in the older spelling at a one-digit id, the shortest
+  // while the task's link speaks the older spelling a steer into a running turn leaves it set
+  // aside. A relay past the frame even in this app's spelling at a one-digit id, the shortest
   // envelope any link gives, is longer than any frame. Once
-  // the computer reconnects speaking the older spelling, a steer into a running turn puts the first
+  // the computer reconnects speaking this app's spelling, a steer into a running turn puts the first
   // back, the computer takes it at exactly the frame, and the second stays set aside. The home's
   // count runs at two digits throughout and the reconnect keeps it, so only the spelling changes.
   it("weighs a relay no frame carries by the shortest spelling a link may speak", async () => {
@@ -388,7 +388,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await tick();
     const frames: Frame[] = [];
     const home = homeCount(10);
-    through(h.helper, framedPlaced(h.taskId, frames, { home }));
+    through(h.helper, framedPlaced(h.taskId, frames, { home, spelling: "inf" }));
     // A steer the turn takes leaves the lane at once, so each row is kept as it was written.
     const written: InboxRow[] = [];
     h.inbox.onEnqueue((row) => written.push(row));
@@ -446,7 +446,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
       },
       Date.now(),
     );
-    // Each relay's steer past the frame by `over` bytes in this app's spelling, at the probe's id.
+    // Each relay's steer past the frame by `over` bytes in the older spelling, at the probe's id.
     const sized = (opening: string, over: number) =>
       `${opening}${"a".repeat(CONNECTION_MAX_FRAME_BYTES + over - steerProbe.bytes + "Probe 2.".length - opening.length)}`;
     const setAside = async (words: string) => {
@@ -464,8 +464,8 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     expect(wakes()[0]).not.toContain("alone, are longer than one order");
     expect(held()).toContain("too long for the order that would carry them now");
     expect(held()).not.toContain("longer than one order to a computer that runs work can carry");
-    // Two bytes past here is a byte past this app's spelling at a one-digit id but fits the older
-    // spelling there, so it too is no row longer than any frame.
+    // Two bytes past here is a byte past the older spelling at a one-digit id but fits this
+    // app's there, so it too is no row longer than any frame.
     await relay(sized("Edge message. ", 2));
     await setAside("Edge message.");
     expect(wakes()).toHaveLength(2);
@@ -487,7 +487,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
       ),
     ).toBe(true);
 
-    // Idle, the next message rides a prompt; into the turn it opens, a steer in this app's
+    // Idle, the next message rides a prompt; into the turn it opens, a steer in the older
     // spelling is still a byte past the frame, so both stay set aside.
     await h.supervisor.steer.steerHelper(h.taskId, "Any news?", "gm");
     await vi.waitFor(() => expect(tries("Any news?")).toBe(1));
@@ -496,7 +496,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     expect(tries("Spelled message.")).toBe(INBOX_ATTEMPT_MAX);
     expect(h.inbox.get(spelled.id)?.escalatedAt).not.toBeNull();
 
-    // The computer reconnects under the same home speaking the older spelling: the count goes on
+    // The computer reconnects under the same home speaking this app's spelling: the count goes on
     // at the same width, and the next steer into that turn puts the first relay back, at exactly
     // the frame, and leaves the second set aside.
     expect(home.next).toBeGreaterThan(10);

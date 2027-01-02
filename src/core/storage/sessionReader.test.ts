@@ -213,9 +213,7 @@ describe("the one session reader (W1 S11)", () => {
     ]);
   });
 
-  // The HeyGM rename (step 8 of a plan): a conversation
-  // recorded before it names the app's tools under its old server.
-  it("reads the app's tools by their own names under the server's name before the rename too", () => {
+  it("reads the app's tools by their own names without the server's prefix", () => {
     const call = (name: string) =>
       claudeSession(
         [
@@ -237,7 +235,6 @@ describe("the one session reader (W1 S11)", () => {
       );
     const named = (path: string) =>
       JSON.stringify(readSession(path).entries).match(/"name":"([^"]+)"/)?.[1];
-    expect(named(call("mcp__gm__studio_status"))).toBe("studio_status");
     expect(named(call("mcp__heygm__studio_status"))).toBe("studio_status");
     expect(named(call("Bash"))).toBe("Bash");
   });

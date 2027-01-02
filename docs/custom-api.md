@@ -4,12 +4,23 @@
 
 An earlier task consolidates the person's earlier tasks choices.
 The feature supports public, private/VPN and local HTTP/HTTPS, with connection-scoped organization CA approval for private HTTPS.
-An earlier task (person's direction A) removed the questions an address already answers: the network class is read from the address on Save, Save is the approval to send to the address it shows, and Save checks everything.
+An earlier task (person's direction A) removed the questions an address already answers:
+the network class is read from the address on Save,
+Save is the approval to send to the address it shows,
+and Save checks everything.
 A server that needs no key gets none, wherever it is: an empty key field means no key.
-An earlier task adds the person's own extra request headers (person's choices: one row per header, a Secret switch on each, stored beside the key, and headers may stand in for the key); "Extra request headers" below.
+An earlier task adds the person's own extra request headers (person's choices:
+one row per header,
+a Secret switch on each,
+stored beside the key,
+and headers may stand in for the key);
+"Extra request headers" below.
 An earlier task extends HTTP to public addresses (person chose direction B), behind independent unencrypted approval and a stronger public-internet warning.
 Chat Completions, Responses and Anthropic Messages are explicit protocol choices.
-Anthropic Messages runs Pi's own Anthropic adapter through the same guarded transport: `POST {base}/messages` with `x-api-key` and `anthropic-version: 2023-06-01` (fixed keys send no `Authorization`), and `GET {base}/models` the same way; token commands send both credential headers as described below.
+Anthropic Messages runs Pi's own Anthropic adapter through the same guarded transport:
+`POST {base}/messages` with `x-api-key` and `anthropic-version: 2023-06-01` (fixed keys send no `Authorization`),
+and `GET {base}/models` the same way;
+token commands send both credential headers as described below.
 The base address ends in `/v1` like the others, and Pi's adapter is given a base without it because it appends `/v1/messages` itself.
 Responses defaults to `store:false`; only connection-specific retention consent can permit omission, never `store:true` or server-saved continuation.
 
@@ -45,9 +56,23 @@ This is a transport lifetime, not the account Pause policy.
   The class read is stored with the connection and held on every request as an explicit choice was.
   A same-address edit keeps the class the connection was saved with, including one chosen explicitly before an earlier task, and a changed address reads its own.
   A name that later resolves into another class fails closed, as before.
-- A refused name says what DNS answered (`answers` on `gm:accounts:custom:address`, each with its kind: this Mac, the organization's network, the public internet or reserved), and the form names them in its sentence.
+- A refused name says what DNS answered (`answers` on `gm:accounts:custom:address`,
+  each with its kind:
+  this Mac,
+  the organization's network,
+  the public internet or reserved),
+  and the form names them in its sentence.
   A proxy app's stand-in answers (198.18.0.0/15 in fake-IP mode) or a DNS filter are the usual cause of a reserved answer for a public name.
-- The person may make an exception for that one address (an earlier task's follow-up, person's choice): a checkbox under the address, off by default, offered only for a name whose every answer stays clear of this computer, the unspecified address, link-local, multicast and the known metadata services, directly, IPv4-mapped or through NAT64.
+- The person may make an exception for that one address (an earlier task's follow-up,
+  person's choice):
+  a checkbox under the address,
+  off by default,
+  offered only for a name whose every answer stays clear of this computer,
+  the unspecified address,
+  link-local,
+  multicast and the known metadata services,
+  directly,
+  IPv4-mapped or through NAT64.
   Save then sends `addressException`, the canonical address shown, and the owner refuses an exception for any other address or for a literal address.
   An excepted connection is held as the public class, and every request checks its answers against that same never-excepted list instead of a class.
   The connection's block shows **Address exception**, the line under the address reads "Exception made for this address", and Edit keeps the checkbox ticked for that address; unticking it on a same-address edit holds the connection to its class again.
@@ -94,8 +119,18 @@ This is a transport lifetime, not the account Pause policy.
   An overflow becomes the context refusal a rolling session already compacts and retries on, and any other wording stays a server failure.
   A 4xx among them is a refusal, and it also keeps the server's own reason, read from a JSON error's message or a plain-text body: one line, without control or direction marks, cut to `CUSTOM_API_REASON_MAX` characters, and dropped whole when it or the reason it was cut from carries the key, a token or a secret header value, raw or JSON-escaped (the transport's echo guard).
   A checked model carries the answer's HTTP `status` and that `reason` beside its `category`, never in the error's message (`custom-check-refusal-reason.md`).
-  A turn such a refusal fails records "The server refused the request (<status>).", with the status and never the reason, so the studio reads it as a refusal and three alike hold the task as stuck at its provider ([the inbox](inbox.md), "Stuck at its provider"); every other failed turn records its category's words (`customApiStream`).
-  The turn carries that reason beside its words (`customRefusalReason`, `turn_failed`'s `serverReason`): the task's timeline keeps it, the failure's feed line closes with it in the reader's language around it (`feedServerReason`), the GM's wake quotes it, and the stuck count compares it with the words, so refusals that share a status but not a cause count apart.
+  A turn such a refusal fails records "The server refused the request (<status>).",
+  with the status and never the reason,
+  so the studio reads it as a refusal and three alike hold the task as stuck at its provider ([the inbox](inbox.md),
+  "Stuck at its provider");
+  every other failed turn records its category's words (`customApiStream`).
+  The turn carries that reason beside its words (`customRefusalReason`,
+  `turn_failed`'s `serverReason`):
+  the task's timeline keeps it,
+  the failure's feed line closes with it in the reader's language around it (`feedServerReason`),
+  the GM's wake quotes it,
+  and the stuck count compares it with the words,
+  so refusals that share a status but not a cause count apart.
   A model-list error is not read.
   Raw network/TLS errors and abort reasons are also discarded, without a raw `cause`.
   Successful replies expose only a validated JSON/SSE content type, not arbitrary headers, links or request IDs.
@@ -137,7 +172,16 @@ This is a transport lifetime, not the account Pause policy.
    An approval holds for the address it was given for: a changed address asks again, and the form's one-press /v1 correction keeps it.
    Key input stays in the form until the dialog closes.
 3. Save runs four stages and stops at the first problem (`gm:accounts:custom:connect`, then `check` per model, then `save`).
-   It checks the form, sending nothing; it reaches the server, reading the network, preparing a draft and reading the model list; it tests the models several at once ("Checking several models at once" below), with progress on each line and a count of finished models beside Save, such as "Checking 14 of 40"; and it saves checked and returns to the list, where first setup then asks which model the GM answers with.
+   It checks the form,
+   sending nothing;
+   it reaches the server,
+   reading the network,
+   preparing a draft and reading the model list;
+   it tests the models several at once ("Checking several models at once" below),
+   with progress on each line and a count of finished models beside Save,
+   such as "Checking 14 of 40";
+   and it saves checked and returns to the list,
+   where first setup then asks which model the GM answers with.
    Save tests only the models whose check no longer counts (a plan, part 1).
    On an edit at the same address, or a retry after a failed Save, the owner keeps the credential revision while the key, the no-key choice, the token command and every secret header value stay as they were, keeps the storage revision while the storage choice does, and carries each saved check from the saved connection or the failed Save's draft whose model line still sends what it checked.
    `customModelProofMatches` then decides each model: an added model is the only one tested, a removed one costs nothing, a changed size, reasoning, cache or pictures setting tests that line alone, and names, prices and compaction test nothing.
@@ -171,7 +215,12 @@ This is a transport lifetime, not the account Pause policy.
    One press of **Use these sizes** fills both fields as typed numbers the person can change, and moves focus to the context field; nothing fills without the press, and a line with either size typed, or whose ID the list sizes, gets no offer, even typed by hand after Fetch from server or with its listed sizes cleared.
    The catalog states the model's own limits, and a gateway in front of it may cap requests lower, so the offer says the server's own limits may be lower, and Save's check is still what proves the line.
    The profile list carries those sizes as `sizes` (`customCapabilityProfiles`); an entry stating only one, or an output that is not below the context, carries none.
-   An entry typed `decision` or `embedding`, or whose `capabilities.tools.supported` is `false`, is listed as not a chat model: it shows **Not a chat model** and cannot be picked, by itself or by **Add N shown**, since every GM and studio turn calls tools and its check could never pass.
+   An entry typed `decision` or `embedding`,
+   or whose `capabilities.tools.supported` is `false`,
+   is listed as not a chat model:
+   it shows **Not a chat model** and cannot be picked,
+   by itself or by **Add N shown**,
+   since every GM and studio turn calls tools and its check could never pass.
    Typing its ID by hand still adds it, and Save's check decides.
    An entry's reasoning levels are read from five fields only: `reasoning.supported_efforts` (OpenRouter), `capabilities.reasoning.effort` (OpenCode and models.dev), each `capabilities.effort.<level>` whose `supported` is `true` (the Anthropic Models API), `capabilities.supports.reasoning_effort` (GitHub Copilot) and a flat `reasoning_levels`.
    Only minimal, low, medium, high, xhigh and max count, kept in that order once each; none, off and any other name mean no level, and so does a list naming only them.
@@ -182,7 +231,9 @@ This is a transport lifetime, not the account Pause policy.
 5. Discovery, when selected, compares the first reply with up to four short probes before the offered-level check.
    A reply cut short without visible reasoning cannot establish the baseline.
    Each probe has 8 seconds and probing as a whole 32 seconds, so a stalled probe cannot consume the levels' time.
-   A model's check uses fixed synthetic instructions and the in-memory `gm_echo` tool only: two text requests per offered reasoning level (once with no level when none is offered) followed by an optional tool-picture request, each request first sent with at most 128 output tokens (or the smaller documented output cap).
+   A model's check uses fixed synthetic instructions and the in-memory `gm_echo` tool only:
+   two text requests per offered reasoning level (once with no level when none is offered) followed by an optional tool-picture request,
+   each request first sent with at most 128 output tokens (or the smaller documented output cap).
    Each level's two requests get their own 60 seconds (`CUSTOM_CHECK_STEP_MS`), and so does the picture request, so a gateway that takes 6 seconds a request saves a five-level profile's 11 requests.
    The whole check never runs past one step per level it may test, at least one, plus one for the picture (`customCheckBoundMs`): two minutes with no level, six with five.
    For **Find when checking** the levels counted are the listed ones or Low, Medium and High, whichever are more; its first reply and probes come out of that total, a found way's or listed levels' checks run inside it less one step, and that step is kept for the fallback's second request.
@@ -199,7 +250,19 @@ This is a transport lifetime, not the account Pause policy.
    No project files, real tools or GM prompts are sent.
    Cancellation aborts and prevents late proof/activation.
 6. Checked save is **unselected**.
-   The Settings list shows one block per connection: name, address, an **Unencrypted** tag for HTTP, a **Token command** tag when selected, status and any token-renewal failure instructions, then Edit, Pause and Disconnect, and one line per model with its status, a **Reads pictures** tag when proved, a **Reasons on its own** tag when its check saw it reason with nothing sent, and a GM choice; a locked control says why.
+   The Settings list shows one block per connection:
+   name,
+   address,
+   an **Unencrypted** tag for HTTP,
+   a **Token command** tag when selected,
+   status and any token-renewal failure instructions,
+   then Edit,
+   Pause and Disconnect,
+   and one line per model with its status,
+   a **Reads pictures** tag when proved,
+   a **Reasons on its own** tag when its check saw it reason with nothing sent,
+   and a GM choice;
+   a locked control says why.
    Studio use is set only on the Models board, which shows whenever any model can be placed, a custom API's alone included.
    Paused/unchecked/unplaced custom models never enter fallback/background pools.
    Studio-only placement does not open first setup.
@@ -229,7 +292,11 @@ Allowance remains unknown unless the connection has an allowance reader ("An all
 
 ## Checking several models at once
 
-Save's checks, the first-launch gate's fresh check and the background checks after a connection file or home change check up to four models at once (`runCustomChecks` and `CUSTOM_CHECKS_AT_ONCE`, `src/shared/customCheckPool.ts`; a plan, part 2).
+Save's checks,
+the first-launch gate's fresh check and the background checks after a connection file or home change check up to four models at once (`runCustomChecks` and `CUSTOM_CHECKS_AT_ONCE`,
+`src/shared/customCheckPool.ts`;
+a plan,
+part 2).
 An address on this computer gets one check at a time (`customChecksAtOnce`): a server there often serves one request at a time, so a second check would only wait behind the first and spend its own time limit there.
 The owner keeps the models whose check is in flight per draft, so a draft takes several checks at once, refuses a second check of a model already checking, and refuses Save while any check runs.
 Each check keeps its own time: 60 seconds for each reasoning level it tests and 60 for the picture request, within its own whole bound ("Setup, models and selection").
@@ -277,7 +344,11 @@ A home receiving a command from a view, and a work computer, must be on major 16
 
 ## An allowance reader
 
-A connection on **Connect with → Token command** may also have an **Allowance reader**: a command that asks the hub how much allowance is left and prints one reading in the JSON Claude Code access's reader prints (`docs/quota.md`, "An allowance reader"; a plan, part 2).
+A connection on **Connect with → Token command** may also have an **Allowance reader**:
+a command that asks the hub how much allowance is left and prints one reading in the JSON Claude Code access's reader prints (`docs/quota.md`,
+"An allowance reader";
+a plan,
+part 2).
 The field sits under the token command, with the same See the JSON format link, and Save shows the whole reader beside the token command and approves both; the owner refuses a reader on a connection with no token command (`CustomApiAccountOwner.prepare`), and the form offers none there.
 The reader is kept with the connection's input (`CustomApiInput.allowanceReader`, additive) and returned in its view for Edit; it is no part of a check (`credentialOf`), so changing or removing it asks again and checks no model, while a Save that changes it is not an unchanged Save (`namedLinesOf`).
 A Save that changes it reads that connection's allowance at once (`AccountVault.onAllowanceReaderChange`, `HomeQuota.readerChanged`), on the home and on a computer that runs work alike.
@@ -285,17 +356,33 @@ It runs, and its reading becomes the connection's row, exactly as an access acco
 Without a reader, the block says what the connection spent this calendar month, names a model with no price and offers **Add prices** (`docs/usage.md`, "A pay-per-use account's month").
 The connection's block in Settings, Intelligence then shows a Reader tag, the reader's windows and their age, and the reader's failure words while a run gives no reading (`CustomApiAccountsSection`, through `rowView`).
 
-With a reading, a connection on the GM's computer has its models join the home's quota catalog (`readerCustomModels` in `src/core/quota/homeQuota.ts`, `allowanceRowProviderOf` in `src/core/quota/catalog.ts`), so routing ranks them as measured, as any subscription's; without a reader, a connection with a spending budget is measured by its budget instead ("A spending budget" below), and one with neither, or before its first reading lands, stays models no allowance is read for (`docs/routing.md`).
+With a reading,
+a connection on the GM's computer has its models join the home's quota catalog (`readerCustomModels` in `src/core/quota/homeQuota.ts`,
+`allowanceRowProviderOf` in `src/core/quota/catalog.ts`),
+so routing ranks them as measured,
+as any subscription's;
+without a reader,
+a connection with a spending budget is measured by its budget instead ("A spending budget" below),
+and one with neither,
+or before its first reading lands,
+stays models no allowance is read for (`docs/routing.md`).
 A computer that runs work reads its own connection's reader and tells the home the row, which Settings draws under that computer with the same Reader tag and reading (`CustomAllowance`); routing ranks that connection's models on that computer by the row, as its own catalog (`computerPool`) reads that computer's allowance rows.
 A turn the connection's server refuses with a 429, which the transport translates to a rate-limit failure (`customApiStream`, `CustomApiAccountOwner.onLimitRefused`), asks the reader at once and holds the account exactly as a refused access turn does (`OwnAllowance.limitRefused`): only a reading taken after the refusal counts, and only an account-wide window at 0% holds it.
-An enabled connection on the home with a token command and no reader appears on the GM's allowance line (`customTokenConnectionsWithoutReader` in `src/core/quota/homeQuota.ts`), so the GM offers once to have a helper write its reader, and the helper's card button (`reader:<account id>` with `readerCommand`) opens Edit with its Allowance reader field filled in (`docs/quota.md`, "Offering a reader").
+An enabled connection on the home with a token command and no reader appears on the GM's allowance line (`customTokenConnectionsWithoutReader` in `src/core/quota/homeQuota.ts`),
+so the GM offers once to have a helper write its reader,
+and the helper's card button (`reader:<account id>` with `readerCommand`) opens Edit with its Allowance reader field filled in (`docs/quota.md`,
+"Offering a reader").
 A home receiving a reader from a view, and a work computer, must list `custom-allowance-reader` before a connection with a reader is forwarded to it (`src/shared/contract-changes/custom-allowance-reader.md`); an older one is refused with words that ask to update it there.
 `customAllowanceReader.integration.test.ts` runs a real reader, token command and transport against a stand-in gateway; `customApiKeptChecks.test.ts` checks, over seeded edits, that a reader-only change keeps every check.
 
 ## A spending budget
 
 A connection with no allowance reader can take a spending budget instead (`docs/quota.md`, "A spending budget"): US dollars per day, week or month, counted from each model's price on every computer, which routing paces the connection to as it paces a measured subscription.
-On the GM's computer the block's **Budget** button opens the sheet under its head, and Edit holds the same field under the models, saved once the connection saves (`CustomApiForm`'s `budget`); neither shows on a computer that runs work, whose copy counts against the home connection's one budget.
+On the GM's computer the block's **Budget** button opens the sheet under its head,
+and Edit holds the same field under the models,
+saved once the connection saves (`CustomApiForm`'s `budget`);
+neither shows on a computer that runs work,
+whose copy counts against the home connection's one budget.
 A budget needs a price or Free on every model: the sheet names each model with neither and keeps Save off, and Edit asks before anything saves, after the connection's draft names its unpriced models.
 A connection whose models are all Free has nothing to count and takes none.
 A reader, when set, wins: the block offers no Budget, Edit hides the field while the reader field holds a command, and a saved budget waits unused.
@@ -328,7 +415,15 @@ Nothing reads a model's name to guess that it is Claude, since a gateway can nam
 Pi puts `cache_control` on the system prompt, the last tool and the last message, and reads `cache_read_input_tokens` and `cache_creation_input_tokens`; the presence observer counts those names, so neither count is reported as unknown.
 A selected compatible Pi catalog profile supplies its reasoning capability, level mapping and protocol compatibility, never its address, key, protocol or model ID; its limits are only offered to a line the server left unsized, and fill it only on the person's press ("Setup, models and selection").
 On Anthropic Messages the captured compatibility drops Pi's per-message effort, per-message system and mid-conversation tool flags (`supportsMidConvoEffort`, `supportsMidConvoSystemMessages`, `supportsMidConvoToolChanges`): Pi sends those fields only behind its `anthropic-beta` header, which the connection never forwards, so Anthropic and a gateway in front of it refuse them (`messages.1.output_config: Extra inputs are not permitted`); each level then goes as the top-level `output_config.effort`.
-A profile's strict-tool flag (`supportsStrictMode`) never reaches a custom address on Chat or Responses: Pi marks only the tools that prefer strict sampling (read, edit, write) strict and every other tool non-strict, so each studio request would mix both, which some routers refuse (`Cannot use strict tool with non-strict tool in the same request`) while Save's one-tool check passes; `customPiModel` turns it off at request time, so a connection saved before needs no new Save, and Save's check and every turn send tools with no `strict` field.
+A profile's strict-tool flag (`supportsStrictMode`) never reaches a custom address on Chat or Responses:
+Pi marks only the tools that prefer strict sampling (read,
+edit,
+write) strict and every other tool non-strict,
+so each studio request would mix both,
+which some routers refuse (`Cannot use strict tool with non-strict tool in the same request`) while Save's one-tool check passes;
+`customPiModel` turns it off at request time,
+so a connection saved before needs no new Save,
+and Save's check and every turn send tools with no `strict` field.
 On Chat, a profile whose format is OpenRouter's (`thinkingFormat: "openrouter"`, the only Claude profiles Chat lists) keeps it only for an `openrouter.ai` address; any other address captures the OpenAI format with `reasoning_effort`, which LiteLLM-style gateways map to Claude's adaptive thinking, instead of OpenRouter's own top-level `reasoning` object that strict gateways refuse.
 A connection saved before keeps its saved snapshot until it is saved again, when Save captures every line's snapshot anew.
 The profile list reads the same catalog as the name and price lookup, so a model pi.dev lists appears once a runtime fetched it, with no new release; reading it waits on no network.
@@ -379,7 +474,10 @@ Each level the server accepts is kept as on a found way, refused ones are droppe
 A level counted this way is one the list named and the server accepted with a passing check; nothing showed the server reason more or less at it.
 When the level way's own probe already saw a change and its level checks then failed for any reason, a timeout included, Save does not ask again; when no listed level is accepted, the model stays at Model's own.
 The proof is bound to the kept map, so each level it offers is one the check accepted.
-A model the list does not name, a line from the connection file or the GM's computer, a chosen profile and Model's own never use listed levels; a line Find saved before keeps its levels until **Find when checking** is picked again.
+A model the list does not name,
+a line from the connection file or the GM's computer,
+a chosen profile and Model's own never use listed levels;
+a line Find saved before keeps its levels until **Find when checking** is picked again.
 A refusal, or no visible change with no listed level accepted, leaves the baseline check intact; the connection's approved address and output limit still apply.
 Save binds the discovered way to the proof as stated reasoning.
 Startup and launch rechecks use that checked way, never discover a new one.
@@ -474,15 +572,26 @@ A reply that stopped at its output limit and reported no count stays unknown, so
 Chat's checked profile is `pi-capabilities-v4` and Responses' is `pi-capabilities-v3`, so saved models need one fresh check before use; a server rejecting the usage field fails that check without a fallback.
 A saved check never counts for another profile.
 When the GM was chosen on a connection whose saved checks no longer count, the first-launch gate names that connection and runs its fresh check in place (`docs/first-launch.md`).
-That check, `CustomApiAccountOwner.recheck` over `gm:accounts:custom:recheck`, sends Check model's text and optional picture requests for each unchecked model to the saved address, key and settings, which the person already approved, and changes only the proofs.
+That check,
+`CustomApiAccountOwner.recheck` over `gm:accounts:custom:recheck`,
+sends Check model's text and optional picture requests for each unchecked model to the saved address,
+key and settings,
+which the person already approved,
+and changes only the proofs.
 It checks the models several at once, as Save does ("Checking several models at once" above), saves each passing model at once, starts no further check after the first failure and returns that model's reason, and gives the connection its runtime once every model passes, as a checked replacement does.
 The background checks after a connection file or home change (`applyDefinition`, then `customRecheck` with the changed models) run the same way.
 Disconnect or an applied replacement meanwhile ends it.
-A helper or the GM that cannot reach its custom connection raises the usual sign-in card, which names the connection and says to press Edit and then Save in Settings → Intelligence to check it again (`StudioServing.signInCardBody`, `GmSeat.signInCardBody`).
+A helper or the GM that cannot reach its custom connection raises the usual sign-in card,
+which names the connection and says to press Edit and then Save in Settings → Intelligence to check it again (`StudioServing.signInCardBody`,
+`GmSeat.signInCardBody`).
 Like every sign-in card, it never quotes the failure: Pi's own text names its terminal sign-in and paths into the app's files, so the raw text stays on the task's timeline or the GM turn's records.
 Every consumer (turns, compaction and decision/background sessions) uses this same guarded stream; custom sessions disable automatic provider retries.
 HeyGM does not estimate each request's tokens or refuse it for the documented window before it is sent.
-A GM's or helper's prompt is the exception: it is measured with Pi's character estimate before it is sent, shortened first, and never sent past the window less the smaller of Pi's 16,384 and the session's compaction reserve (`docs/inbox.md`, "The honest retry").
+A GM's or helper's prompt is the exception:
+it is measured with Pi's character estimate before it is sent,
+shortened first,
+and never sent past the window less the smaller of Pi's 16,384 and the session's compaction reserve (`docs/inbox.md`,
+"The honest retry").
 When the model's instructions,
 tool schemas and output limit already fill its window,
 no history room is left:
@@ -500,7 +609,13 @@ Custom rolling sessions budget compaction at each prompt boundary in that same c
 Kept turns are a quarter of the remaining history room, and never more than Pi's default of 20,000.
 The reserve is sized so the summary is that quarter, and never more than Pi's default of 16,384.
 The rolling session tries each summary with an output budget of four fifths of that reserve, rounded down to at least one token, when that budget is smaller than the output limit the summary request asks, which `guardSummaries` raises to the connection's own limit.
-If the capped attempt fails or stops at its output limit, the session discards that result and tries once at the model's normal output limit, unless the request was cancelled, ran out of time or was refused as too large: a larger limit fits no prompt the window refused and wakes no silent server, so those two end the summary (`docs/gm-runaway-hardening.md`, "Conversation length").
+If the capped attempt fails or stops at its output limit,
+the session discards that result and tries once at the model's normal output limit,
+unless the request was cancelled,
+ran out of time or was refused as too large:
+a larger limit fits no prompt the window refused and wakes no silent server,
+so those two end the summary (`docs/gm-runaway-hardening.md`,
+"Conversation length").
 An earlier compaction trigger for price or conversation length does not increase the first attempt's output budget; ordinary requests keep their own limits.
 On Anthropic Messages the assistant turns kept from before the summary are sent without their thinking blocks, signed and redacted alike, and keep every other block (`withoutCompactedThinking`, `src/core/pi/customCompactedThinking.ts`).
 Claude binds a thinking block to everything before it, and the summary replaced that conversation, so it would refuse each kept block as "bound to a different conversation" on every retry; Pi's own guard, `thinking.block_binding`, needs an `anthropic-beta` header the connection never forwards.
@@ -513,7 +628,9 @@ by default the app's own limit (300,000 tokens,
 or the GM's own point) or below the first price step of the catalog entry whose prices it takes;
 price steps written in the file are not read (`docs/gm-runaway-hardening.md`,
 "Conversation length").
-The refusal is worded as a context overflow Pi recognizes, so a rolling session compacts and retries the refused turn once instead of failing it, and the refused attempt never reaches the person as a failed turn.
+The refusal is worded as a context overflow Pi recognizes,
+so a rolling session compacts and retries the refused turn once instead of failing it,
+and the refused attempt never reaches the person as a failed turn.
 Only a request the server still refuses after that compaction, or a trimmed reply whose retry fails the same way, is shown.
 Pictures stay in every request until Pi's normal compaction removes their messages; a new read does not change earlier picture or text content.
 Pi sends them through its own Chat, Responses and Messages builders, and writes its capability omission note only for a text-only model.
@@ -616,10 +733,24 @@ Stated compaction values replace Pi's own (20,000 tokens kept, 16,384 reserved),
 
 A connection on the GM's computer, typed or from the connection file, can be used on each computer that runs work and lists the `custom-connection-from-home` change (`docs/contract.md`).
 Its row offers **Use** for each such computer in reach that does not already follow it; an older computer is not offered, and one that is asked anyway is refused with words that ask to update it there.
-Use opens the connection form for that computer with the name, address, protocol, headers and models fixed, as Approve does for the connection file; the person types that computer's key, secret header values and any size left out, and that computer keeps the key, sent once in `gm:sign-ins:custom-connect` with the home connection's account id as `home`.
+Use opens the connection form for that computer with the name,
+address,
+protocol,
+headers and models fixed,
+as Approve does for the connection file;
+the person types that computer's key,
+secret header values and any size left out,
+and that computer keeps the key,
+sent once in `gm:sign-ins:custom-connect` with the home connection's account id as `home`.
 The GM's computer keeps no copy.
 
-Each definition the home sends, in that order's `homeChecks` and in `gm:sign-ins:custom-definitions` below, says for each model line whether the home's own check counts for it, and whether that check found it reads pictures and reasons on its own (`homeCheck`, built by `customHomeDefinition`); never a key, a secret value or a fingerprint (`src/shared/contract-changes/custom-home-checks.md`).
+Each definition the home sends,
+in that order's `homeChecks` and in `gm:sign-ins:custom-definitions` below,
+says for each model line whether the home's own check counts for it,
+and whether that check found it reads pictures and reasons on its own (`homeCheck`,
+built by `customHomeDefinition`);
+never a key,
+a secret value or a fingerprint (`src/shared/contract-changes/custom-home-checks.md`).
 On Save there, from Use or from **Approve again**, that computer reads its model list with its own key, then checks the first model whose home check counts first, in full (`CustomApiAccountOwner.connect` and `check`).
 Once that check passes, each other model takes a proof bound to that computer's own fingerprint and marked as checked on the home (`customHomeProof`), when the home's check counts for it, its line there is the home's (no size typed differently there; the reasoning choice aside, since a connection from the home never looks for reasoning there) and that computer's list names it.
 A model the list does not name, a server with no model list, a differing line or a failed first check leaves that model to its own check there, as before.
@@ -631,7 +762,13 @@ A later change from the home checks a model there with that computer's own key, 
 An older computer drops `homeChecks` and checks each model itself.
 
 The connection saved there follows the home's by that account id.
-`DeviceSignIns.sendCustomDefinitions` (`src/core/devices/deviceSignIns.ts`) sends each computer in reach that takes the change the definitions of the home connections it follows, with secret headers by name only and never a key, in `gm:sign-ins:custom-definitions`: after any change to the home's models, whenever that computer's sign-ins change, and again after each contact, since it may have restarted.
+`DeviceSignIns.sendCustomDefinitions` (`src/core/devices/deviceSignIns.ts`) sends each computer in reach that takes the change the definitions of the home connections it follows,
+with secret headers by name only and never a key,
+in `gm:sign-ins:custom-definitions`:
+after any change to the home's models,
+whenever that computer's sign-ins change,
+and again after each contact,
+since it may have restarted.
 A definition is built from the home connection as saved; for one from the connection file that the file has since changed, the file's new definition, so that computer pauses with it, and a file connection the file no longer defines is left out.
 That computer applies them as it applies a connection file (`AccountVault.applyCustomHome`, `CustomApiAccountOwner.applyDefinition`, above): a new name, price or compaction at once, a changed limit or setting checks that model again with its own key, and a new address, protocol or headers pause it there until it is approved again there with **Approve again**.
 A home connection that is gone pauses it, never deleted, until it is disconnected there.
@@ -658,7 +795,15 @@ Its row there says **From this computer** (the GM's computer, by name on a windo
 ## Verification and transport trust
 
 `customApiPolicy`, `customApiTransport`, protocol/check, account, routing and session fixtures use disposable HOME/state and synthetic keys.
-Desktop journeys (`tests/e2e/custom-api.spec.ts`, through the one fill-and-save helper `tests/e2e/customApi.ts`) cover stage and Intelligence entry, the network read from the address, the one-press `/v1`, failures beside their field, paused restart, Edit in the dialog, explicit GM placement and studio placement on the Models board, a real GM card and studio report.
+Desktop journeys (`tests/e2e/custom-api.spec.ts`,
+through the one fill-and-save helper `tests/e2e/customApi.ts`) cover stage and Intelligence entry,
+the network read from the address,
+the one-press `/v1`,
+failures beside their field,
+paused restart,
+Edit in the dialog,
+explicit GM placement and studio placement on the Models board,
+a real GM card and studio report.
 `older-profile.spec.ts` opens a custom-only profile whose checks an older release saved, for each protocol, and checks that the gate asks for that connection's fresh check right after the upgrade and that the check brings it back without a restart (`docs/saved-data-compatibility.md`, "Profiles saved by an older release").
 A change to a check profile adds the new one to `CUSTOM_CHECK_PROFILES` in `tests/e2e/olderProfile.ts`, so that journey keeps opening checks the previous release saved.
 The probes write fresh request transcripts, persisted views and screenshots under `test-results/`, outside committed docs.

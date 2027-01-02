@@ -20,9 +20,9 @@ describe("resolveSelfSourceDir", () => {
       resolveSelfSourceDir({
         isPackaged: false,
         resourcesPath: "/Electron.app/Contents/Resources",
-        appPath: "/src/gm-3000",
+        appPath: "/src/heygm",
       }),
-    ).toBe("/src/gm-3000");
+    ).toBe("/src/heygm");
   });
 });
 

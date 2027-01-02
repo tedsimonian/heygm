@@ -44,7 +44,6 @@ import { COMMAND_OUTPUT_DIR_NAME, KeptFilesStore } from "../tasks/keptFilesStore
 import { APP_KEPT_PARTS, leftoverNames, removeTaskLeftovers } from "../tasks/taskLeftovers";
 import { provisionTaskTemp, removeOwnedTempFolder } from "../tasks/taskTemp";
 import { sha256Of } from "../workspace/bundles";
-import { migrateConversations } from "./migrateConversations";
 import { type OutboxTransportFactory, OutboxWriter, outboxThread } from "./outboxWriter";
 
 /**
@@ -220,7 +219,6 @@ export class PlacedTasks {
     this.kept = new KeptFilesStore(join(dataDir, "kept-files"), this.trashDir, (dir) => {
       void rm(dir, { recursive: true, force: true }).catch(() => undefined);
     });
-    migrateConversations(dataDir);
   }
 
   /** The task's folders, by the layout the home writes instructions with. */

@@ -27,7 +27,6 @@ import {
   APP_COMMAND_TOOL_NAME,
   AXI_ADDRESS_ENV,
   AXI_KEY_ENV,
-  ownTaskCommand,
   TASK_COMMAND_NAME,
   taskCommandShown,
 } from "./names";
@@ -119,13 +118,10 @@ function bringRunsNothing(argv: readonly string[]): boolean {
 /**
  * Why a command would have the app start a program outside the client's
  * sandbox, which this tool never does (docs/harness-policies.md: never run a
- * refused action another way); undefined for every other command. A command
- * is read by the name the channel runs it under, so GM 3000's `gm-`
- * names are refused alike.
+ * refused action another way); undefined for every other command.
  */
 function outsideSandbox(words: readonly string[]): string | undefined {
-  const [typed = "", verb] = words;
-  const command = ownTaskCommand(typed);
+  const [command = "", verb] = words;
   // The command parser reads flags only before `--`, and `--help` there answers help alone.
   const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
   // i18n-exempt: served to a helper's model in English
@@ -198,7 +194,7 @@ function ofTheLine(refused: string, commands: readonly PlainCommand[]): string {
 
 /** Whether a command is `heygm-task-axi program`, read by the name the channel runs it under. */
 function startsProgram(words: readonly string[]): boolean {
-  return ownTaskCommand(words[0] ?? "") === TASK_AXI_COMMAND && words[1] === "program";
+  return words[0] === TASK_AXI_COMMAND && words[1] === "program";
 }
 
 /**

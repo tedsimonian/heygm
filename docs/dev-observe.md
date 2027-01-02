@@ -66,7 +66,9 @@ The retired supervision session is not listed or selectable in Observe, even wit
 Its files, setting, usage history, deterministic outcome ledger and offline export paths are preserved; removing its presentation deletes no evidence.
 
 `task_execution.session_file` is the backend's opaque resume token, not always a path: a Pi JSONL path for Pi helpers, the minted session id for Claude.
-`src/core/observe/transcriptSource.ts` resolves a local row to a readable file by the backend of the account it ran on; treating the column as a path rendered every non-Pi helper as a blank pane (person report, 2026-09-05).
+`src/core/observe/transcriptSource.ts` resolves a local row to a readable file by the backend of the account it ran on;
+treating the column as a path rendered every non-Pi helper as a blank pane (person report,
+2026-09-05).
 For a task on another computer, it locates this Mac's copied record and reads its dialect with `sessionDialectAt`, the same first-line reader the task's Activity uses.
 That computer's account is not registered on this Mac, so a missing account id never decides which parser reads the copy.
 
@@ -171,13 +173,35 @@ Sticky header:
   The detail re-reads when a summary's usage arrives, and the header scrolls on its own past 40% of the window.
 - Open card threads on this session (`threads` on the detail, one line per card: title, message count, who wrote last).
   Empty threads are omitted.
-- For a helper, how the work was routed (intelligence-bucket routing S5): the policy rule that chose the slot (`rule R5`), the tier it asked for (`tier high`), the tier the ladder actually served when that differs (`served medium`), and the kind with the stamp that established it (`fix (classifier:xai/grok-4.6)`).
+- For a helper,
+  how the work was routed (intelligence-bucket routing S5):
+  the policy rule that chose the slot (`rule R5`),
+  the tier it asked for (`tier high`),
+  the tier the ladder actually served when that differs (`served medium`),
+  and the kind with the stamp that established it (`fix (classifier:xai/grok-4.6)`).
   The tier is COMPUTED from the work's shape, so the model alone never says why a session is running where it is.
   Absent facts are simply not rendered - Observe invents no tier - and the main session carries none, because it is not routed by the policy.
-  Beside them what the task DELIVERS (`delivers answer`, Task B of the studio-posture rationalization - an answer task ships nothing and its card is the deliverable) and the delivery rigor (delivery rigor phase 3): the tier the host derived (`rigor reviewed`), a builder's latest review verdict with its risk (`review pass · risk low`), and on a review task the builder it reads (`reviews Fix the meter test`; its rule is `R9`, the reviewer placement, or `R0` when it started on a named model).
-  This is the only surface in the app that renders a rule, a classifier, a deliverable, or a rigor as recorded; the one user-facing echo is the helper summary's readout, which shows the served level and says the routing decision in the person's words (`docs/routing.md` "Why this model").
+  Beside them what the task DELIVERS (`delivers answer`,
+  Task B of the studio-posture rationalization - an answer task ships nothing and its card is the deliverable) and the delivery rigor (delivery rigor phase 3):
+  the tier the host derived (`rigor reviewed`),
+  a builder's latest review verdict with its risk (`review pass · risk low`),
+  and on a review task the builder it reads (`reviews Fix the meter test`;
+  its rule is `R9`,
+  the reviewer placement,
+  or `R0` when it started on a named model).
+  This is the only surface in the app that renders a rule,
+  a classifier,
+  a deliverable,
+  or a rigor as recorded;
+  the one user-facing echo is the helper summary's readout,
+  which shows the served level and says the routing decision in the person's words (`docs/routing.md` "Why this model").
 
-The list's **Review** group (delivery rigor phase 4): a review task is a helper session, but it reads a change instead of making one and its row answers a different question, so the reviewers sit together with each row carrying its verdict and the change it read (`findings · risk medium · reviews Ship the meter fix`), or `awaiting verdict` while none is back - never a blank, which would read as a row that failed to load.
+The list's **Review** group (delivery rigor phase 4):
+a review task is a helper session,
+but it reads a change instead of making one and its row answers a different question,
+so the reviewers sit together with each row carrying its verdict and the change it read (`findings · risk medium · reviews Ship the meter fix`),
+or `awaiting verdict` while none is back - never a blank,
+which would read as a row that failed to load.
 The verdict lives on the BUILDER's delivery facts, and a review task reads it only while that builder still names it, so a superseded review never claims a later verdict.
 The fleet-wide counts over the same records are `docs/delivery-rigor.md` "Numbers", not a surface.
 
@@ -235,12 +259,19 @@ Changed rows are keyed, live rows update separately from recorded rows, and the 
 Streaming follows the bottom only while the reader is there; changing sessions resets to the new session's bottom.
 Arrow keys, Home and End reach offscreen sessions; Enter selects.
 Browser find and cross-window text selection only cover mounted rows, not the full history.
-`tests/e2e/observe-windowing.spec.ts` exercises 6,581 turns and 280 studio records through the built app; `tests/browser/observe-frame.test.ts` exercises live updates, resize, compaction, focus and selection through the real frame program in the browser layer.
+`tests/e2e/observe-windowing.spec.ts` exercises 6,581 turns and 280 studio records through the built app;
+`tests/browser/observe-frame.test.ts` exercises live updates,
+resize,
+compaction,
+focus and selection through the real frame program in the browser layer.
 
 ## Live vs historical
 
 - Opening a session reads JSONL + `usage_events` (historical, authoritative).
-- While the tab is open, the core's live buffer (fed by `assistant_delta`, `tool_start` / `tool_end`) is re-read for the selected session on each of those events and pushed into the frame, and the list refreshes on task lifecycle / GM busy / turn end.
+- While the tab is open,
+  the core's live buffer (fed by `assistant_delta`,
+  `tool_start` / `tool_end`) is re-read for the selected session on each of those events and pushed into the frame,
+  and the list refreshes on task lifecycle / GM busy / turn end.
 - On `turn_end` (or `turn_failed`), the buffer clears and detail reloads from JSONL, so the live rows cannot drift from the file.
 
 The GM's Pi session events were previously consumed only for burn tracking.
@@ -305,5 +336,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   It groups Main, Studio, Review and personal panel MOUNTS (not sessions).
   The retired supervision session is neither listed nor selectable; its historical files and deterministic outcome ledger are untouched.
   Transcript and session rows are windowed in the existing Tier-2 frame with persistent scrollers, measured heights and reading anchors; unchanged pushes leave DOM alone.
-  `ObserveService.read` caches unchanged main and studio files, uses metadata-only list reads, and yields during parsing; see `tests/e2e/observe-windowing.spec.ts` and `tests/browser/observe-frame.test.ts`.
+  `ObserveService.read` caches unchanged main and studio files,
+  uses metadata-only list reads,
+  and yields during parsing;
+  see `tests/e2e/observe-windowing.spec.ts` and `tests/browser/observe-frame.test.ts`.
   `task_execution.session_file` is the backend's resume token, not always a path: `src/core/observe/transcriptSource.ts` resolves it per backend (Claude's is the app's copy under the task's `sessions/`, else the client's own JSONL in `~/.claude`, `src/core/claude/claudeTranscript.ts`), and a selected session is never a blank pane - `transcriptNote` says why when nothing can be read.

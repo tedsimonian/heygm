@@ -12,7 +12,7 @@ import type { FreshAuthentication } from "./secrets/approvals";
 import type { SecretCustody } from "./secrets/custody";
 import type { MacUpdateDriver } from "./update/macUpdates";
 /**
- * The host seam (daemon study D0, data/fm3000-daemon-process-study-s1
+ * The host seam (daemon study D0, data/daemon-process-study-s1
  * sections 1.6 and 4.5).
  *
  * Everything the application core needs FROM the desktop shell is named

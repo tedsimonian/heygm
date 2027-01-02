@@ -307,7 +307,7 @@ describe("what each arm serves", () => {
   });
 
   it("puts the attempt driver's arm on the environment the switch reads", () => {
-    const env: NodeJS.ProcessEnv = { FM3000_APP_TOOL_COMMANDS: "all" };
+    const env: NodeJS.ProcessEnv = {};
     applyToolArm("tools", env);
     expect(env).toEqual({ HEYGM_APP_TOOL_COMMANDS: "none" });
     applyToolArm("commands", env);

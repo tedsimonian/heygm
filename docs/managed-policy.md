@@ -59,7 +59,12 @@ A Mac profile's own `Payload…` keys belong to the profile and are not listed.
 The one key `_manualProfile`, which macOS adds to the managed preferences of a profile installed by hand, is not listed for a Mac profile either, while any other key that starts with an underscore is.
 
 This page covers reading, reporting and showing the policy; a part that a key turns off says on its own page how it reads the effective policy below.
-Diagnostics, the usage report and shared cards leave only from the computer that keeps the GM, so `disableDiagnostics`, `disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone, as does `disableSecretsWithoutAsking`, since Secrets decides every use there.
+Diagnostics,
+the usage report and shared cards leave only from the computer that keeps the GM,
+so `disableDiagnostics`,
+`disableUsageConnection` and `disableCardSharing` follow that computer's own policy alone,
+as does `disableSecretsWithoutAsking`,
+since Secrets decides every use there.
 
 ## Sources
 
@@ -240,11 +245,26 @@ How much the studio does without a person's yes is one of three modes, least str
 | `ask` | Ask first | Runs only on the person's yes on a consent card naming that exact call, once |
 
 The action gate applies the mode to every helper call on every model (`docs/action-gate.md`); reads and edits inside the working copy run in every mode.
-The one consent check applies it to each outside write a helper asks through an integration or `github_write`: its reads run, and under Ask first each change or send asks once, on Only this time, whatever yes is kept, except a shipping task's write to its own project, which goes in every mode with no card and no review (`docs/integrations.md`, "The studio's mode").
+The one consent check applies it to each outside write a helper asks through an integration or `github_write`:
+its reads run,
+and under Ask first each change or send asks once,
+on Only this time,
+whatever yes is kept,
+except a shipping task's write to its own project,
+which goes in every mode with no card and no review (`docs/integrations.md`,
+"The studio's mode").
 
 Everyone gets the Studio actions setting in Settings > General, Full access by default, saved on the GM's computer (`studio-approval-mode`).
-The studio runs in the person's pick when the policy allows it, and otherwise in the nearest allowed mode stricter than it, or, when none is stricter, the nearest less strict one (`studioApprovalMode`).
-A task's mode reads its effective policy, the strictest of its home's and its computer's (`taskPolicy`; `studioApprovals`, `src/core/policy/studioApprovals.ts`), so a computer that allows only `ask` keeps its tasks there whatever the home allows.
+The studio runs in the person's pick when the policy allows it,
+and otherwise in the nearest allowed mode stricter than it,
+or,
+when none is stricter,
+the nearest less strict one (`studioApprovalMode`).
+A task's mode reads its effective policy,
+the strictest of its home's and its computer's (`taskPolicy`;
+`studioApprovals`,
+`src/core/policy/studioApprovals.ts`),
+so a computer that allows only `ask` keeps its tasks there whatever the home allows.
 
 The policy allows every mode while no source names `allowedApprovalModes`, and otherwise only those every source lists.
 When nothing is left - sources that share no mode, or an unreadable source, which empties the list - only `ask` is allowed, so a broken policy fails closed.
@@ -254,8 +274,22 @@ Every model takes studio work in every mode: routing leaves none out for it.
 A conversation keeps the mode and rules it opened under in its instructions, and a Claude conversation in its client too, so when they change, either way, it is let go at its next turn and opens again under them (`approvalLeftOut`, `src/core/orchestrator/useOnHold.ts`).
 A helper's instructions name the mode when it is not Full access (`studioApprovalNote`, `src/core/pi/piResources.ts`).
 
-The home works out each helper's mode and rules and sends them to the computer that runs it, at the open and with each prompt (`studio-approval.md`); that computer holds them to its own policy ("A session's own computer", below), and its Claude client asks for the mode that gives.
-A computer that does not list the change would run its helper with full access, so outside Full access, or under review rules, the home sends a helper there no message, and the task waits, started, for that computer to update or for the studio to return to Full access with no review rules (`approvalRefusal`, `src/core/placed/placedSpecs.ts`); its conversation still opens there, with no approval, and runs nothing until a message is sent.
+The home works out each helper's mode and rules and sends them to the computer that runs it,
+at the open and with each prompt (`studio-approval.md`);
+that computer holds them to its own policy ("A session's own computer",
+below),
+and its Claude client asks for the mode that gives.
+A computer that does not list the change would run its helper with full access,
+so outside Full access,
+or under review rules,
+the home sends a helper there no message,
+and the task waits,
+started,
+for that computer to update or for the studio to return to Full access with no review rules (`approvalRefusal`,
+`src/core/placed/placedSpecs.ts`);
+its conversation still opens there,
+with no approval,
+and runs nothing until a message is sent.
 
 ## Remote access by kind
 
@@ -277,9 +311,15 @@ The phone door and `heygm link` stay while any network kind is allowed, since a 
 While no network kind is allowed, `heygm link` refuses before asking and prints the kinds the organization still allows, as Settings names them (`remotePolicyLine`).
 The home announces itself on the local network for the paired devices the list still lets in over the network, and looks for computers nearby only while `work-computers` is allowed.
 A device's Can control and Can take work switches of a closed kind read off, fixed with the reason `policy`, and Settings → Devices names the allowed kinds and offers only their ways to pair.
-The first launch offers only the choices of where the GM lives that the allowed kinds leave open, with the organization's line in place of the rest (`docs/first-launch.md`, "What a fresh install shows").
+The first launch offers only the choices of where the GM lives that the allowed kinds leave open,
+with the organization's line in place of the rest (`docs/first-launch.md`,
+"What a fresh install shows").
 When the policy changes while the app runs, each connection of a kind no longer allowed closes at once, the work held for that kind is cancelled (`remoteAccessSignal`), and listening follows.
-A computer that runs work reads its own kind from its grant (`workKindsOf`, `src/core/workMode/homePlace.ts`), so its run waits while that kind is closed, and before it joins reads the kind from the link's own address (`linkWorkKinds`), refusing a link whose kind is closed before it dials.
+A computer that runs work reads its own kind from its grant (`workKindsOf`,
+`src/core/workMode/homePlace.ts`),
+so its run waits while that kind is closed,
+and before it joins reads the kind from the link's own address (`linkWorkKinds`),
+refusing a link whose kind is closed before it dials.
 Refusals on the command line name the kinds the organization allows, as Settings → Devices does (`remotePolicyLine`, `src/shared/remoteAccessWords.ts`).
 `src/shared/remoteAccess.bounded.test.ts` checks, on the real merge and admission, every list of up to two sources, each in any of nineteen states, and every list of three whose third is unreadable, off, an empty list or every kind, against every kind of connection.
 
@@ -287,7 +327,15 @@ Refusals on the command line name the kinds the organization allows, as Settings
 
 Five keys limit what the studio's browser does, on whichever engine it runs (`docs/task-browser.md`, "An organization's rules").
 A computer that runs work holds its browsers to the strictest of its own effective policy and its home's for these keys, as a task's policy is for every other key (`rules`, `src/core/browser/taskBrowserOptions.ts`; `strictestBrowserRules`, `src/shared/managedPolicy.ts`), and an unreadable source there turns `disableBrowser` on before any of them is read.
-It reads the home's five keys in the home's answer to `gm:work:browser-policy`, asked as each browser opens, before each address the helper or the person opens by name, and again when the home's policy order comes, which the home sends each time its `disableBrowser` or any of the five keys changes (`watchHomeBrowserPolicy`, `src/core/browser/homeBrowsers.ts`), and saves that answer, which stands while the home is out of reach and across a restart (`homeRules`, `src/core/workMode/browsers.ts`).
+It reads the home's five keys in the home's answer to `gm:work:browser-policy`,
+asked as each browser opens,
+before each address the helper or the person opens by name,
+and again when the home's policy order comes,
+which the home sends each time its `disableBrowser` or any of the five keys changes (`watchHomeBrowserPolicy`,
+`src/core/browser/homeBrowsers.ts`),
+and saves that answer,
+which stands while the home is out of reach and across a restart (`homeRules`,
+`src/core/workMode/browsers.ts`).
 While a home that has the keys never answered for this grant, every address is refused, downloads are off and Open over http is removed; a home without the `home-browser-rules` change has no such keys, so the computer's own policy alone holds (`home-browser-rules.md`).
 
 An address filter in `browserBlockedUrls`, `browserAllowedUrls` and a record's `urls` is written as Chrome's `URLBlocklist` writes one, so a list kept for Chrome is pasted as it is (`src/shared/urlFilters.ts`): `[scheme://][.]host[:port][/path]`.
@@ -304,13 +352,17 @@ A host matches itself and every name under it, a leading `.` only itself, an IP 
   Records from every source add up; where two give one header different values for the same address, the browser opens nothing there and Settings names the header and its sites.
   A Mac profile writes a record as a dictionary, a JSON file as an object, and a Windows policy value as the record's JSON text, as Chrome's own list-of-objects policies are written.
 - `disableBrowserDownloads` refuses each file a page offers before it is saved, and the helper's next answer says the organization turned downloads off.
-- `disableBrowserHttpOverride` removes Open over http from the view and refuses the person's typed http address for a public website; a page on this computer and a private site the person allowed still open over http, as they do without the key.
+- `disableBrowserHttpOverride` removes Open over http from the view and refuses the person's typed http address for a public website;
+  a page on this computer and a private site the person allowed still open over http,
+  as they do without the key.
 
 Certificate errors are refused whatever the policy says: no key opens a website whose certificate does not verify.
 
 ## Read before anything starts, then kept current
 
-`createManagedPolicy` (`src/core/policy/managedPolicy.ts`) reads every source before it answers, and the home's `createServices` awaits it before it builds the services that start a browser or a listener; a computer that runs work's `startWorkMode` awaits it before it opens its connection to the home.
+`createManagedPolicy` (`src/core/policy/managedPolicy.ts`) reads every source before it answers,
+and the home's `createServices` awaits it before it builds the services that start a browser or a listener;
+a computer that runs work's `startWorkMode` awaits it before it opens its connection to the home.
 Its owner then watches each source's folder and reads them again every 30 seconds, since the registry has no watch and a folder made later is only watched once a read finds it.
 A change is applied at once, whichever way it goes: turning a key off and turning it back on both take effect without a restart.
 
@@ -318,25 +370,45 @@ A change is applied at once, whichever way it goes: turning a key off and turnin
 
 The owner is built once for every computer (`docs/work-mode.md`, "A new feature").
 The home's own adapter answers `Computer.policy()` with its owner's current policy.
-While remote access is allowed, a computer that runs work says its policy over `gm:work:policy` when it reaches the home and on every change, once both sides support the `managed-policy` contract change; the device adapter answers with what it last said, or null before it said anything.
+While remote access is allowed,
+a computer that runs work says its policy over `gm:work:policy` when it reaches the home and on every change,
+once both sides support the `managed-policy` contract change;
+the device adapter answers with what it last said,
+or null before it said anything.
 When remote access is disabled, the computer closes the connection without sending a final policy report.
 A report carries its policy addresses in `addresses`, beside `sources`, so a side that reads only the six kinds of `sources` still reads it, and `effective` counts them either way (`policy-address.md`); a report carries at most 16 addresses, with what they come to worked out from every one.
 To a home that does not list the `managed-policy-lists` change it says only its switches, in the shape that home reads (`policyForHome`, `src/core/policy/reportPolicy.ts`), so a list key there is applied by that computer alone; a home reads an older computer's report as no allow limit, nothing blocked and no unknown list items.
 A task's effective policy is the strictest of its home's and its computer's, key by key by the same rules (`taskPolicy`, `src/core/policy/computerPolicies.ts`), so a home's policy reaches work it sends to other computers, and a computer's own policy holds for work sent to it.
 MCP servers run only on the home, so `restrictLoopbackMcp` reads the home's own policy, followed as it changes (`startHomeIntegrations`).
-`allowedMcpServers` and `deniedMcpTools` read the home's policy too for what starts, what Settings shows and the GM's calls, and a task's policy for that task's calls, so a computer's own policy holds for work sent to it ("MCP servers", below).
+`allowedMcpServers` and `deniedMcpTools` read the home's policy too for what starts,
+what Settings shows and the GM's calls,
+and a task's policy for that task's calls,
+so a computer's own policy holds for work sent to it ("MCP servers",
+below).
 A side built before that key sends no value for it, which reads as off (`restrict-loopback-mcp.md`).
 A studio session's approval mode and runbooks are worked out once more where it runs ("A session's own computer", below), so a computer's own policy holds even before its home has read it.
 Diagnostics and the reporting connection leave from the computer that keeps them, so each key reads that computer's own policy (`startHomeSharing`, `usageReportRoutes`); a side built before them sends no value, which reads as off (`policy-locked-switches.md`).
 
 ## A session's own computer
 
-One function gives every studio session its approval mode and runbooks: what the home sent, held to the policy of the computer that runs the session, the strictest winning (`sessionPolicy`, `src/core/policy/sessionPolicy.ts`).
-The home calls it with the task's policy as it opens a session (`studioSessions.ts`), and a computer that runs work calls it with its own policy at each open, and for the mode at each prompt (`sessionHostOpen.ts`).
+One function gives every studio session its approval mode and runbooks:
+what the home sent,
+held to the policy of the computer that runs the session,
+the strictest winning (`sessionPolicy`,
+`src/core/policy/sessionPolicy.ts`).
+The home calls it with the task's policy as it opens a session (`studioSessions.ts`),
+and a computer that runs work calls it with its own policy at each open,
+and for the mode at each prompt (`sessionHostOpen.ts`).
 
 - The mode is the least strict one at least as strict as the home's that the computer's own policy allows, or `ask` when none is; the review rules are both sides' together, and Automatic review leaves when they are past their caps.
   A home that sends no approval, as an older home does, or as any home sends Full access, gets the computer's own policy that way, never Full access the policy does not allow.
-- While its own policy keeps the studio outside Full access, a session whose model is not Claude's opens there only when its home lists the `action-gate` contract change, since that home decides each of its calls ([action gate](action-gate.md)); with an older home it is refused, at its open and at each prompt, since only Claude's client enforces a mode itself, and the home's next open routes it again (`approvalModelRefusal`).
+- While its own policy keeps the studio outside Full access,
+  a session whose model is not Claude's opens there only when its home lists the `action-gate` contract change,
+  since that home decides each of its calls ([action gate](action-gate.md));
+  with an older home it is refused,
+  at its open and at each prompt,
+  since only Claude's client enforces a mode itself,
+  and the home's next open routes it again (`approvalModelRefusal`).
   Each call that computer asks the home's gate about carries the approval it holds the call under, and the home decides and records it under the stricter of that and its own, so the computer's mode holds before the home has read its policy; the computer runs a call only by a step its own mode allows (`gateCall`).
 - The home names each runbook it serves a session, by id and source, in the open's `runbooks` (`session-policy.md`).
   The runbooks' text is already in the instructions the home wrote, so a runbook the computer's own policy keeps off, by a lock or by `disablePersonalResources` on a person's own runbook, cannot be taken out there: the open is refused with words naming the runbooks (`SessionPolicyRefusal`), and it opens once the home serves it without them, which it does as soon as it has read that policy.
@@ -346,11 +418,22 @@ The home calls it with the task's policy as it opens a session (`studioSessions.
 
 Where a computer's own policy sets `requireLocalApproval`, another device drives nothing there until the person at that computer says yes.
 Only that computer's own policy asks: a home's policy does not ask its computers that run work, and the yes is never the task's strictest-of-both.
-One owner keeps it on every computer, `LocalYes` (`src/core/policy/localYes.ts`), built by `createLocalYes` in the home's services and in `startWorkMode`, and only that computer's running process writes its file, `local-yes.json` in its data folder.
+One owner keeps it on every computer,
+`LocalYes` (`src/core/policy/localYes.ts`),
+built by `createLocalYes` in the home's services and in `startWorkMode`,
+and only that computer's running process writes its file,
+`local-yes.json` in its data folder.
 
 What waits for it:
 
-- a home's order to a computer that runs work, read in `startWorkMode`'s `onInvoke` before it reaches its owner (`gateHomeOrder`, `src/core/policy/localYesOrders.ts`): opening a studio conversation and giving it words (`gm:session:open`, `prompt`, `steer`), every file order but letting a copy go, and each of the four update orders;
+- a home's order to a computer that runs work,
+  read in `startWorkMode`'s `onInvoke` before it reaches its owner (`gateHomeOrder`,
+  `src/core/policy/localYesOrders.ts`):
+  opening a studio conversation and giving it words (`gm:session:open`,
+  `prompt`,
+  `steer`),
+  every file order but letting a copy go,
+  and each of the four update orders;
 - a home's update over Remote Login (`update --from-home`,
   `docs/work-mode.md`,
   "Started by the home"),
@@ -364,7 +447,11 @@ What waits for it:
   the `--ask` a home of this version runs on Ubuntu - so a home from before this rule updates such a computer,
   or puts an older version on it,
   without asking;
-- a paired window or phone controlling this computer's GM, read where Can control your GM is read (`waitsForLocalYes` and `mayNoLongerControl`, `src/core/connection/controlOff.ts`): one that connects without a yes raises the ask and is cut as control-off, as is one whose yes ended or ran out.
+- a paired window or phone controlling this computer's GM,
+  read where Can control your GM is read (`waitsForLocalYes` and `mayNoLongerControl`,
+  `src/core/connection/controlOff.ts`):
+  one that connects without a yes raises the ask and is cut as control-off,
+  as is one whose yes ended or ran out.
 
 Every other order runs as it did.
 The local door, the home's own window and its own command are the person's own and never ask.
@@ -379,23 +466,79 @@ A refused order carries `refusal` in its `result` frame beside its words (`local
 The home reads it as `LocalYesRefusal`:
 
 - a task's start on that computer goes back in line with the refusal's words, so its row reads Waiting for a yes on that computer, and starts again on a later sweep (`starts.ts`);
-- after Not now, Automatic placement leaves that computer out for that task while this run lasts (`AutomaticPlacement.refusedThere`), and its choice of that computer is cleared with the computer its record names (`clearPlacement`), so the next start compares the other computers and may start on one (`docs/work-mode.md`, "Automatic starts"); a task named for that computer instead goes back to the backlog, on request, and its row reads Not now with This task waits in the backlog until you start it (`localYesHeldOn`), so nothing asks that person again until the person's Start (`StartReturn` `retry` with `backlog`); a Start while that Not now still stands meets it unasked, so the task stays in line, reading Waiting for a yes, and starts again at each sweep until the Not now ends and the person is asked (`Starts.heldAfterNotNow`);
+- after Not now,
+  Automatic placement leaves that computer out for that task while this run lasts (`AutomaticPlacement.refusedThere`),
+  and its choice of that computer is cleared with the computer its record names (`clearPlacement`),
+  so the next start compares the other computers and may start on one (`docs/work-mode.md`,
+  "Automatic starts");
+  a task named for that computer instead goes back to the backlog,
+  on request,
+  and its row reads Not now with This task waits in the backlog until you start it (`localYesHeldOn`),
+  so nothing asks that person again until the person's Start (`StartReturn` `retry` with `backlog`);
+  a Start while that Not now still stands meets it unasked,
+  so the task stays in line,
+  reading Waiting for a yes,
+  and starts again at each sweep until the Not now ends and the person is asked (`Starts.heldAfterNotNow`);
 - a conversation that waits to open holds its lane with the words, as an open that was not accepted does, and opens on a later pass.
-- a running task whose turn that computer refuses - its yes ran out or was ended, or its policy began asking mid-task - stays open: its words go back to its lane unspent, its lane holds them (`LaneHold` `local-yes`), its timeline says Waiting for a yes on that computer once per change, and the lane's next sweep gives them again (`studioTurns.ts`, `StudioFacts.waitForYes`); after Not now, the host moves the task to the backlog with that line instead, its words wait there whatever sweeps, wakes or steers it, since only a Start releases that hold (`StudioFacts.startedAfterYesWait`), and the person's Start gives them again, which asks the person there again (`TaskStarts.setQueued`, `HostOps.startFromBacklog`); a Start while that Not now still stands meets it unasked, so the words stay out of the backlog and go again at each sweep until it ends and the person is asked, and a Not now said to that ask holds them in the backlog again.
+- a running task whose turn that computer refuses - its yes ran out or was ended,
+  or its policy began asking mid-task - stays open:
+  its words go back to its lane unspent,
+  its lane holds them (`LaneHold` `local-yes`),
+  its timeline says Waiting for a yes on that computer once per change,
+  and the lane's next sweep gives them again (`studioTurns.ts`,
+  `StudioFacts.waitForYes`);
+  after Not now,
+  the host moves the task to the backlog with that line instead,
+  its words wait there whatever sweeps,
+  wakes or steers it,
+  since only a Start releases that hold (`StudioFacts.startedAfterYesWait`),
+  and the person's Start gives them again,
+  which asks the person there again (`TaskStarts.setQueued`,
+  `HostOps.startFromBacklog`);
+  a Start while that Not now still stands meets it unasked,
+  so the words stay out of the backlog and go again at each sweep until it ends and the person is asked,
+  and a Not now said to that ask holds them in the backlog again.
 
 Only the person at that computer answers:
 
-- a sheet in HeyGM's window there, over everything, naming the device, what it asks and for how long, with Not now focused first and Allow a Tab away (`LocalYesSheet`); the home's own asks come over `gm:local-yes` and `gm:local-yes:get`, answered with `gm:local-yes:answer` and ended with `gm:local-yes:end`, which only this computer's own window asks (`reach: "home"`), a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the studio started (`studioAtDoor`); a computer that runs work for another GM shows that run's asks too, read from its file and answered through its door (`WorkLocalYes`, `src/main/localYesWork.ts`);
+- a sheet in HeyGM's window there,
+  over everything,
+  naming the device,
+  what it asks and for how long,
+  with Not now focused first and Allow a Tab away (`LocalYesSheet`);
+  the home's own asks come over `gm:local-yes` and `gm:local-yes:get`,
+  answered with `gm:local-yes:answer` and ended with `gm:local-yes:end`,
+  which only this computer's own window asks (`reach: "home"`),
+  a command never reaches (`PERSON_HERE_CHANNELS`) and the local door refuses to a program the studio started (`studioAtDoor`);
+  a computer that runs work for another GM shows that run's asks too,
+  read from its file and answered through its door (`WorkLocalYes`,
+  `src/main/localYesWork.ts`);
 - a system notification with Allow and Not now, posted by the process that keeps the yes and answered there (`localYesNotices`): Electron's on macOS and Windows, `notify-send --action` on a Linux desktop;
-- at the GM’s computer, `heygm allow [name]` in a terminal as the account running HeyGM, even when no window is open: the local door answers only while policy requires approval, and the command names the controlling device when more than one is waiting;
+- at the GM’s computer,
+  `heygm allow [name]` in a terminal as the account running HeyGM,
+  even when no window is open:
+  the local door answers only while policy requires approval,
+  and the command names the controlling device when more than one is waiting;
 - on a computer that runs work, `work allow [name]`, `work allow --update [name]` for an update, and `work end [name]`, which answer through the running work's loopback door (`LocalYesDoorServer`, `src/core/policy/localYesDoor.ts`), and `work status`, which names each ask waiting and each yes standing.
 
-The door listens on a loopback port of its own and writes its port and a random key to `local-yes-door.json`, readable by this account alone, and like `heygm-axi`'s (`docs/axi-commands.md`, "Never the studio's") it refuses a program the run started, directly or through programs it started, one in a helper shell's process group while its task is open, even once the run no longer counts it as its own (`ShellGroups`), and one whose caller it could not read.
+The door listens on a loopback port of its own and writes its port and a random key to `local-yes-door.json`,
+readable by this account alone,
+and like `heygm-axi`'s (`docs/axi-commands.md`,
+"Never the studio's") it refuses a program the run started,
+directly or through programs it started,
+one in a helper shell's process group while its task is open,
+even once the run no longer counts it as its own (`ShellGroups`),
+and one whose caller it could not read.
 
 ## A refused change
 
 Every writer of a part a key turns off refuses with `PolicyLocked` (`src/shared/managedPolicy.ts`), which carries the key and a reason naming the organization and the setting, in the person's language.
-The sharing service refuses turning Diagnostics on, while turning it off is the person's own choice and is taken, and the reporting connection refuses a save; a window, the GM's settings actions and any other caller reach these through the same channels, so they read the same refusal.
+The sharing service refuses turning Diagnostics on,
+while turning it off is the person's own choice and is taken,
+and the reporting connection refuses a save;
+a window,
+the GM's settings actions and any other caller reach these through the same channels,
+so they read the same refusal.
 Removing a saved reporting connection is never refused, since it only stops sending and forgets.
 
 ## The skill and personal-resource keys
@@ -403,20 +546,36 @@ Removing a saved reporting connection is never refused, since it only stops send
 These three keys hold studio sessions, read at each session's open from the task's policy, so a key turned on or off applies at that task's next open.
 A conversation already open keeps what it read until it opens again.
 
-- `disablePersonalResources`: `studioSessions.ts` opens every studio session without personal resources, and a computer that runs work reads neither the home's kept copy nor its own home folder when its own policy sets the key (`sessionHostOpen.ts`).
+- `disablePersonalResources`:
+  `studioSessions.ts` opens every studio session without personal resources,
+  and a computer that runs work reads neither the home's kept copy nor its own home folder when its own policy sets the key (`sessionHostOpen.ts`).
   `PersonalSync` sends a computer nothing while the key holds for it.
   Global instructions and skills in Settings > Intelligence is a locked row (see "In Settings"); turning it on, from Settings or the GM's `personal-resources` action, is refused with `PolicyLocked`.
   The person's own runbooks stop serving: each one's row in Settings > Runbooks is a locked row that also says a built-in its copy replaced is used, and a built-in that a turned-on copy replaced serves in its place, unless a runbook the policy locks on replaces it too (`Runbooks`).
   Copying a built-in is refused.
 - `disableClaudePluginSkills`: `personalPluginSource` serves no plugin, so `personalSet` sends no plugin files and no session reads a kept plugin.
   A computer too old to leave plugin skills out is asked for no personal resources at all (`askedSpec`).
-- `disableRepositorySkills`: the studio session's spec carries `noRepositorySkills`, and `projectResources.ts` lists no skill from the working copy for Claude's staged project skills, Pi's loader, Antigravity's instructions and the name precedence beside personal skills.
-  No runbook from a project's own folder serves (`studioServing`), the computer that runs the session holds one the home sent off (`sessionPolicy`), Settings → Runbooks shows each such row Off with why, and its switch refuses to turn one on.
+- `disableRepositorySkills`:
+  the studio session's spec carries `noRepositorySkills`,
+  and `projectResources.ts` lists no skill from the working copy for Claude's staged project skills,
+  Pi's loader,
+  Antigravity's instructions and the name precedence beside personal skills.
+  No runbook from a project's own folder serves (`studioServing`),
+  the computer that runs the session holds one the home sent off (`sessionPolicy`),
+  Settings → Runbooks shows each such row Off with why,
+  and its switch refuses to turn one on.
   No panel from a project's own folder, nor one a project runbook lists, draws (`ProjectPanels.serving`, `ProjectRunbooks.panelEntries`), and Settings → Panels says why under From your projects and shows no switch.
   The working copy's instruction file still loads, the runbook skills the app serves still do, and the helper's prompt says that the policy keeps project skills out instead of naming them.
   The personal workspace's seeded skills are the app's, so a task there keeps them.
-  A computer whose version cannot leave project skills out takes no turn: the task waits, open, for its update and carries on by itself once it lists `policy-skill-switches` (`docs/work-mode.md`, "Waiting for its update").
-  Antigravity loads a working copy's own Antigravity skills itself, and a helper agent with `inheritCustomizations: false` still hands them to its model, so no Antigravity helper starts under this key; the refusal names the policy and says Claude models and the other providers' models still run (`docs/antigravity-client.md`).
+  A computer whose version cannot leave project skills out takes no turn:
+  the task waits,
+  open,
+  for its update and carries on by itself once it lists `policy-skill-switches` (`docs/work-mode.md`,
+  "Waiting for its update").
+  Antigravity loads a working copy's own Antigravity skills itself,
+  and a helper agent with `inheritCustomizations: false` still hands them to its model,
+  so no Antigravity helper starts under this key;
+  the refusal names the policy and says Claude models and the other providers' models still run (`docs/antigravity-client.md`).
 
 A computer that says its policy from an earlier version names none of these keys, which read as `false` for it; its home's own policy still holds for work it sends there.
 
@@ -425,7 +584,13 @@ A computer that says its policy from an earlier version names none of these keys
 `updateChannel` locks the channel of the computer whose copy updates, read from that computer's own policy (`lockedChannel`, `src/core/update/channelLock.ts`); the person's saved choice stays saved for when no policy locks it.
 
 - A direct Mac copy, a Windows PC and a Linux copy read only the locked channel's releases, and the Update channel row in Settings > General shows its value and sources in place of Stable and Alpha.
-  On a window that controls a GM's computer whose update it leads (`home-update-check`), that row is about the GM's computer instead: it shows that computer's channel, and where a policy locks it there, says it is set at that computer (`HomeChannelRow`, `docs/view.md`, "Updating the GM's computer").
+  On a window that controls a GM's computer whose update it leads (`home-update-check`),
+  that row is about the GM's computer instead:
+  it shows that computer's channel,
+  and where a policy locks it there,
+  says it is set at that computer (`HomeChannelRow`,
+  `docs/view.md`,
+  "Updating the GM's computer").
   Changing the channel, from Settings or the GM's settings actions, is refused with `PolicyLocked`.
   A copy on an alpha locked to Stable is offered nothing older: it waits for the next stable newer than itself.
   A lock that changes lets go of what the last channel found, as a person's change would, unless an update is already being installed.
@@ -441,13 +606,23 @@ A policy that cannot be read locks the channel at Stable everywhere this section
 ## The runbooks key
 
 `runbooks` locks runbooks by id on the home, where they serve from (`Runbooks`, `src/core/runbooks/runbooks.ts`).
-A task's runbooks serve under the strictest of its home's locks and those its computer said (`studioServing`), so a runbook a computer that runs work locks off serves to no helper there, and one it locks on serves to its helpers when the home has it; the computer refuses a session the home served a runbook its own policy keeps off ("A session's own computer").
+A task's runbooks serve under the strictest of its home's locks and those its computer said (`studioServing`),
+so a runbook a computer that runs work locks off serves to no helper there,
+and one it locks on serves to its helpers when the home has it;
+the computer refuses a session the home served a runbook its own policy keeps off ("A session's own computer").
 A runbook locked on serves whatever its switch says; one locked off serves nowhere.
-A locked runbook's switch is refused with `PolicyLocked` naming that runbook, from Settings, the GM's `runbook` action and every other caller of `Runbooks.set`; installing a runbook from a plugin leaves a locked one's switch as it is.
+A locked runbook's switch is refused with `PolicyLocked` naming that runbook,
+from Settings,
+the GM's `runbook` action and every other caller of `Runbooks.set`;
+installing a runbook from a plugin leaves a locked one's switch as it is.
 A runbook locked on turns off a built-in it replaces that no lock names; that built-in's row names the runbook kept on in its place, with no switch, and `Runbooks.set` refuses it with the same words.
 A project's own runbook that replaces a built-in changes neither of these two (`Runbooks.projectMayReplace`).
 `disablePersonalResources` wins over a lock that keeps a person's own runbook on: the runbook serves nowhere, and its row says the organization turned the person's own runbooks off.
-A built-in locked off can still be copied into the person's own runbooks, through the GM's runbook copy action (`Runbooks.copy`), and the copy is the person's own runbook with the same guidance; only `disablePersonalResources` keeps such a copy from serving, so a policy that keeps a built-in off sets both keys.
+A built-in locked off can still be copied into the person's own runbooks,
+through the GM's runbook copy action (`Runbooks.copy`),
+and the copy is the person's own runbook with the same guidance;
+only `disablePersonalResources` keeps such a copy from serving,
+so a policy that keeps a built-in off sets both keys.
 The Set by your organization row lists such a personal runbook as kept off while `disablePersonalResources` holds, as its own row reads.
 
 ## MCP servers
@@ -462,9 +637,17 @@ Only these keys apply: Claude Code's own managed `allowedMcpServers` and `denied
 - A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.
 - While any list holds, a program line that sets `PATH` or a variable that changes what the program loads (`NODE_OPTIONS`, `NODE_PATH`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP`, `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `CLASSPATH`, any `LD_`, `DYLD_`, `NPM_CONFIG_`, `PIP_` or `UV_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
 - Adding a server, or changing its command, is refused before anything connects, in words naming the policy and the entries it allows (`McpConnectError`); no key is kept.
-- A saved server the lists do not allow keeps its keys and sign-in, never starts, and reads `blocked: true`: Settings → Integrations shows it as Blocked by your organization with Remove, and the studio's list says why (`HELD_ROSTER_WORDS`).
+- A saved server the lists do not allow keeps its keys and sign-in,
+  never starts,
+  and reads `blocked: true`:
+  Settings → Integrations shows it as Blocked by your organization with Remove,
+  and the studio's list says why (`HELD_ROSTER_WORDS`).
   Every start, call, look and sign-in again checks the lists as it happens, and a policy change stops each running server they no longer allow (`policyChanged`).
-- A tool an entry denies stays among its server's actions, marked `blocked` in the action's view and `denied` in the studio's list and `show`, and a call to it is refused at the integrations service, when a kept ask is sent and again at the binding, so nothing reaches the server.
+- A tool an entry denies stays among its server's actions,
+  marked `blocked` in the action's view and `denied` in the studio's list and `show`,
+  and a call to it is refused at the integrations service,
+  when a kept ask is sent and again at the binding,
+  so nothing reaches the server.
 - Google's row reads `blocked: true` while the home's lists allow none of the services its sign-in reaches - all five, or Gmail and Calendar for a sign-in without Drive - and a new Google sign-in is refused before the browser opens; the sign-in already made is kept, and a list allowing any of them leaves the row as it is.
 - Google's binding checks each request its actions make, the tool list it reads first included (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
 
@@ -494,13 +677,21 @@ An item added earlier is judged again by its saved source, spec and registry whe
 A blocked added runbook serves nowhere, and a built-in it replaced serves again, as under `disablePersonalResources`; its row in Settings > Runbooks says Blocked by your organization with Remove, which leaves a built-in serving in its place on, and its switch is refused with `PolicyLocked`.
 A blocked added panel is not mounted, and Settings > General lists it under Your panels with Blocked by your organization and Remove, whether or not panels are on.
 Built-in runbooks and the person's own runbooks and panels are never judged by this key.
-A task's studio is judged by its home's policy and, on a computer that runs work, by that computer's own sources too, one by one (`studioServing`): a runbook either leaves out serves to no helper there, while the home and its other tasks keep it.
+A task's studio is judged by its home's policy and,
+on a computer that runs work,
+by that computer's own sources too,
+one by one (`studioServing`):
+a runbook either leaves out serves to no helper there,
+while the home and its other tasks keep it.
 Panels serve only at the home, so only the home's policy blocks them.
 
 ## In Settings
 
 Settings > General shows a Set by your organization section only on a computer some source manages, with one read-only row per key a source names: what a switch turns off or limits, what a list allows only or blocks, how many review rules each named list holds, or each header the records add and the sites it goes to, with any header two records give different values on one site, and the sources behind it.
-While `disableBrowser` is on too, the Built-in browser engine row says the studio opens no browser at all, since that key wins, so it never offers an installed Chrome or Edge beside a Task browsers row that reads Off.
+While `disableBrowser` is on too,
+the Built-in browser engine row says the studio opens no browser at all,
+since that key wins,
+so it never offers an installed Chrome or Edge beside a Task browsers row that reads Off.
 The A yes on this computer row says a yes is required, and while a yes stands, a Yeses given on this computer row lists each with when it ends, beside End every yes.
 An unreadable source, a source with unknown keys, a source with unknown list items and a source with unknown choices each get a row naming the source.
 The Policy that could not be read row also says why - no answer within 10 seconds, a refusal, or not a policy the app can read, naming the key at fault - and since when, for a source whose computer says so.
@@ -532,7 +723,12 @@ A setting a key locks also changes where it lives: its row shows its value, such
 The pieces are `useManagedPolicy`, `PolicyLockedValue` and `PolicyLockedLine` (`src/renderer/src/settings/policyLock.tsx`), so every locked row reads alike.
 Settings > General's Diagnostics and Update channel rows, Settings > Intelligence's Usage reporting and Global instructions and skills rows, and each personal or locked runbook's row in Settings > Runbooks use them, the Update channel row with the sources its update status carries (`PolicySourcesLine`); the reporting row keeps Remove beside its value while a connection is saved, the one button Tab reaches there, and offers no Add or Edit.
 No phone page shows Diagnostics, Usage reporting or the update channel, and the phones' Settings shows no Global instructions and skills row; the phone's Runbooks page carries the personal runbook's policy words on that row's line, and a blocked added runbook's the same way, and keeps a locked runbook's switch with the organization's words under it while the home refuses its change (`phonePages.ts`).
-Settings > General's Studio actions row offers the three modes in a select, with a mode the policy does not allow shown but not pickable, a line naming the mode the studio runs in when the pick is not allowed, and the sources behind the limit; setting a mode the policy does not allow is refused with `PolicyLocked`, from the window and the GM's `studio-actions` action alike.
+Settings > General's Studio actions row offers the three modes in a select,
+with a mode the policy does not allow shown but not pickable,
+a line naming the mode the studio runs in when the pick is not allowed,
+and the sources behind the limit;
+setting a mode the policy does not allow is refused with `PolicyLocked`,
+from the window and the GM's `studio-actions` action alike.
 
 ## Samples
 

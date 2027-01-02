@@ -22,6 +22,7 @@ import {
   TURN_IMAGES_MAX,
 } from "@shared/cards";
 import { COMPUTER, HERE } from "@shared/deviceNames";
+import { inTodaysWords } from "@shared/olderWords";
 import type { ProjectSetupOutcome, ProjectSetupRowOutcome } from "@shared/projectSetup";
 import { SAVED_SIGN_IN_FAILED_WORDS, UNKNOWN_OUTCOME_WORDS } from "@shared/taskBrowser";
 import type { MarkedThrough } from "@shared/through";
@@ -456,9 +457,7 @@ export const NOTE_GOT_IT_STEER_PREFIX = `The user pressed ${NOTE_GOT_IT_LABEL} o
 
 /** Whether a helper's served guidance is that steer: the replay finds it no recorded answer. */
 export function isCardClosedSteer(text: string): boolean {
-  // Sessions saved before the words changed open these with "The person".
-  // i18n-exempt: read back from a session, never shown to a person
-  const words = text.replace(/^The person /, "The user ");
+  const words = inTodaysWords(text);
   return words.startsWith(CARD_CLOSED_STEER_PREFIX) || words.startsWith(NOTE_GOT_IT_STEER_PREFIX);
 }
 

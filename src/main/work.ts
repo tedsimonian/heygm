@@ -192,15 +192,13 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
   chooseChromiumPasswordStore(app.commandLine);
   const { place, launcher, serviceManager, backgroundEnv } = workContext();
   // Chromium's own files, which Electron makes even with no window, go in
-  // the work folder, never in the app's own userData: the folder the work is
-  // in now, whose `chromium/` the one-time move leaves behind.
+  // the work folder, never in the app's own userData.
   app.setPath("userData", join(place.dataDir, "chromium"));
   watchThroughShippedProgram();
   const letGoOfCrashFiles = args[0] === "run" ? keepCrashFile() : undefined;
   // Terminal shows only what the work mode says to its person; the notes
-  // its parts leave go to the folder's own log, in the folder the work is
-  // in now: an older spelling's until the one-time move brings it over.
-  let workingIn = place.dataDir;
+  // its parts leave go to the folder's own log.
+  const workingIn = place.dataDir;
   noteToLog(() => workingIn);
 
   // Ctrl-C, or a service stopping it, quits the app; the command ends
@@ -349,9 +347,6 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     stdin: hostPlatform() === "win32" ? windowsStdin() : process.stdin,
     stdout: process.stdout,
     stopSignal: () => stopped,
-    workingIn: (dataDir) => {
-      workingIn = dataDir;
-    },
   })
     .catch((error: unknown) => {
       process.stderr.write(`${errorText(error)}\n`);

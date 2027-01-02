@@ -1,19 +1,9 @@
-/**
- * A setting an environment variable names. HeyGM's name for a setting is
- * `HEYGM_<NAME>`; the GM 3000 name `FM3000_<NAME>` keeps reading,
- * so a development run, a test or a script written for either still works.
- * When both are set the HeyGM name wins, even when it is empty: it is the
- * newer word, and a deliberately empty value keeps its meaning.
- */
-export const SETTING_PREFIXES = ["HEYGM_", "FM3000_"] as const;
+/** What every setting an environment variable names starts with: `HEYGM_<NAME>`. */
+export const SETTING_PREFIX = "HEYGM_";
 
 export function settingFrom(
   env: Readonly<Record<string, string | undefined>>,
   name: string,
 ): string | undefined {
-  for (const prefix of SETTING_PREFIXES) {
-    const value = env[`${prefix}${name}`];
-    if (value !== undefined) return value;
-  }
-  return undefined;
+  return env[`${SETTING_PREFIX}${name}`];
 }
