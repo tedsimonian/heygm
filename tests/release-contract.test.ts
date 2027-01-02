@@ -460,6 +460,44 @@ describe("electron-builder configuration", () => {
     expect(readFileSync(join(root, from), "utf8")).toMatch(/Anthropic/);
   });
 
+  /**
+   * The build writes the npm packages' texts (tests/package-licenses.test.ts);
+   * without these entries no download would carry them.
+   */
+  it("packs the texts on every system, and git's, Electron's and Chromium's on a Mac", () => {
+    type Resources = { extraResources?: Array<{ from: string; to: string }> };
+    const config = loadYamlFile("electron-builder.yml") as Resources & { mac: Resources };
+    const shared = [
+      {
+        from: "packaging/generated/npm-packages-LICENSES.txt",
+        to: "licenses/npm-packages-LICENSES.txt",
+      },
+      {
+        from: "src/shared/story/LICENSE-story-boarder.txt",
+        to: "licenses/story-boarder-LICENSE.txt",
+      },
+      {
+        from: "resources/runbooks/game-craft/LICENSE.txt",
+        to: "licenses/gamedev-craft-LICENSE.txt",
+      },
+    ];
+    for (const entry of shared) expect(config.extraResources).toContainEqual(entry);
+    expect(config.mac.extraResources).toEqual([
+      { from: "packaging/license-texts/git-GPL-2.0.txt", to: "licenses/git-LICENSE.txt" },
+      { from: "node_modules/electron/dist/LICENSE", to: "licenses/electron-LICENSE.txt" },
+      {
+        from: "node_modules/electron/dist/LICENSES.chromium.html",
+        to: "licenses/chromium-LICENSES.html",
+      },
+    ]);
+    for (const { from } of [...shared.slice(1), ...(config.mac.extraResources ?? []).slice(0, 1)]) {
+      expect(existsSync(join(root, from)), from).toBe(true);
+    }
+    expect(readFileSync(join(root, "packaging/license-texts/git-GPL-2.0.txt"), "utf8")).toContain(
+      "GNU GENERAL PUBLIC LICENSE",
+    );
+  });
+
   it("ships the offline release-notes catalog and its hero pictures beside the self-source tree", () => {
     const entries = (parsed.extraResources as Array<{ from?: unknown; to?: unknown }>).map(
       (entry) => ({ from: entry.from, to: entry.to }),

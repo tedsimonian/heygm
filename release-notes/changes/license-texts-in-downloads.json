@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "license-texts-in-downloads",
+      "reason": "Only the license files inside the app's folder change; nothing on screen or in how HeyGM works does."
+    }
+  ]
+}

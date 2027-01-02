@@ -12,6 +12,7 @@ import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packa
 import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
 import { minifyMainPlugin } from "./scripts/minify-main";
+import { packageLicensesPlugin } from "./scripts/package-licenses";
 import { pageBundleFencePlugin } from "./scripts/page-bundle-fence";
 import { contractChangeFiles } from "./src/core/connection/contractChanges";
 import { contractRevisionFiles } from "./src/core/prompts/contractVersion";
@@ -130,10 +131,11 @@ export default defineConfig({
       frameLibPlugin(__dirname, resolve(__dirname, "out/frame-lib")),
       asciiSourcePlugin(),
       minifyMainPlugin(),
+      packageLicensesPlugin(__dirname),
     ],
   },
   preload: {
-    plugins: [asciiSourcePlugin()],
+    plugins: [asciiSourcePlugin(), packageLicensesPlugin(__dirname)],
     build: {
       outDir: "out/preload",
       // The preload runs sandboxed, where require() only resolves electron
@@ -196,6 +198,9 @@ export default defineConfig({
         resolve(__dirname, "src/shared/ipc.ts"),
         `${resolve(__dirname, "src/shared/channels")}/`,
       ]),
+      packageLicensesPlugin(__dirname),
     ],
+    // A worker is a build of its own inside the window's.
+    worker: { plugins: () => [packageLicensesPlugin(__dirname, { write: false })] },
   },
 });
