@@ -2,6 +2,15 @@
 
 Every version of HeyGM, newest first.
 
+## 0.8.0 (2027-01-02)
+
+### Better
+
+- **A new game's first version comes straight to you**: HeyGM no longer pays a second AI to check the very first version of a game. You play it first.
+- **One check for risky work, not three**: Risky work still gets a second AI's check, but HeyGM no longer tests the same version again after it.
+- **Helpers know what changed and where**: Each new job on a game starts with the newest changes and their places, and with who else is working. A helper also hears when another job changes a file it is working in.
+- **The GM reads less**: Questions about your settings no longer fill the GM's memory with hundreds of AI models, so each chat costs less.
+
 ## 0.7.0 (2027-01-02)
 
 ### New
