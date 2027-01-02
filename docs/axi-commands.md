@@ -208,7 +208,7 @@ A ref is written as the outline shows it, with or without `@`: `@g1:e5`, `g1:e5`
 | Command | What it does |
 | --- | --- |
 | `heygm-browser-axi` | Home: the page now, with how to use it, or that no browser is open and how to open one; reads a kept answer. |
-| `open <url>` | Open a public website over https, a private site the person allowed, or a page this Mac serves. |
+| `open <url or file.html>` | Open a public website over https, a private site the person allowed, a page this Mac serves, or an HTML file of the shell's folder, which the browser serves itself (`docs/task-browser.md`, "A page from the project"). |
 | `open <url> --start <command> --within <seconds>` | The same open of a page this Mac serves, saving the command that starts it and how long it may take to answer, which the host runs when nothing answers there (`docs/task-browser.md`, "Starting a page again"). |
 | `back`, `forward`, `reload` | Move the page; a form's answer is never reloaded. |
 | `snapshot [@ref] [--from <line>] [--find <words>] [--full]` | Read the page as an outline window, from a line or around words; `--full` shows every line; a ref reads a cut passage in full. |

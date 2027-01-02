@@ -279,6 +279,10 @@ export function cutBody(body: string): CutBody | null {
       kept[before] = true;
     }
   });
+  // "The picture tool refused:" says nothing without the part it points at.
+  parts.forEach((part, at) => {
+    if (kept[at] && at + 1 < parts.length && /[:：]\s*$/u.test(textOf(part))) kept[at + 1] = true;
+  });
   const moved = parts.filter((_, at) => !kept[at]);
   if (moved.reduce((sum, part) => sum + wordsIn(part), 0) < REST_FROM_WORDS) return null;
   let first = "";

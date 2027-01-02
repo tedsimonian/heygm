@@ -235,7 +235,7 @@ function command(
 
 const NO_RULES: readonly string[] = [];
 // i18n-exempt: a command's usage, read in the helper's shell
-const OPEN_SPEC = "open <url> [--start <command> --within <seconds>]";
+const OPEN_SPEC = "open <url or file.html> [--start <command> --within <seconds>]";
 const SCROLL_DIRECTIONS = ["up", "down", "top", "bottom"] as const;
 type ScrollDirection = (typeof SCROLL_DIRECTIONS)[number];
 
@@ -258,7 +258,7 @@ export function browserCommands(
   return {
     open: command(
       OPEN_SPEC,
-      `Open a public website over https, a private site the user allowed (over https or http, by its name), or a page a project serves on ${HERE.this} (localhost, 127.0.0.1, a name ending in .localhost), and show its outline. A fresh browser is signed in only where the user let this task use a kept sign-in. A private-network address, an unlisted private site, other plain http, a certificate error and a site's sign-in box are refused. For a page a project serves on ${HERE.this}, --start saves the command that starts its server and --within how many seconds it may take to answer: when the user opens the page and nothing answers there, HeyGM runs it in this folder, with the person's login environment rather than this shell's, and asks you only if it fails, and if nothing answers now it runs it at once. A program it starts stops with this browser, after your turn if you are working, and needs no registered stop.`,
+      `Open an HTML file of this folder by its path, such as index.html: the browser serves the folder itself, at an address no other program uses, so start no server for a page made of plain files. Or open a public website over https, a private site the user allowed (over https or http, by its name), or a page a project serves on ${HERE.this} (localhost, 127.0.0.1, a name ending in .localhost), and show its outline. A fresh browser is signed in only where the user let this task use a kept sign-in. A private-network address, an unlisted private site, other plain http, a certificate error and a site's sign-in box are refused. For a page a project serves on ${HERE.this}, --start saves the command that starts its server and --within how many seconds it may take to answer: when the user opens the page and nothing answers there, HeyGM runs it in this folder, with the person's login environment rather than this shell's, and asks you only if it fails, and if nothing answers now it runs it at once. A program it starts stops with this browser, after your turn if you are working, and needs no registered stop.`,
       async (args, browser) => {
         const url = args.positional[0];
         if (!url || args.positional.length > 1)

@@ -171,6 +171,16 @@ describe("cutBody", () => {
     expect(cut?.rest).toContain("古いセーブ");
   });
 
+  it("keeps what a line ending in a colon points at", () => {
+    const why = `<blockquote>${words(40)}</blockquote>`;
+    const cut = cutBody(
+      `<p>${words(12)}</p><p>The picture tool refused:</p>${why}<p>${words(30)}</p>`,
+    );
+    expect(cut?.first).toContain(why);
+    expect(cut?.rest).not.toContain("blockquote");
+    expect(cut?.rest).toContain("<p>");
+  });
+
   it("keeps text to copy on the card, with the words that say what it is", () => {
     const copy = `<div data-gm-copy=""><p>${words(40)}</p></div>`;
     const cut = cutBody(`<p>${words(28)}</p><p>Found it.</p><p>Send this:</p>${copy}${long(40)}`);
