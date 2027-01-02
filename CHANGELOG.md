@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.1 (2027-01-02)
+
+### Fixed
+
+- **Stricter checks on what comes from outside**: HeyGM now checks scripts in cards and panels, and the web addresses your code host sends, more strictly and more quickly.
+
 ## 0.5.0 (2027-01-02)
 
 ### New
