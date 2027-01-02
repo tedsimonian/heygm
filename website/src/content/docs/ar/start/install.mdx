@@ -1,0 +1,45 @@
+---
+title: تثبيت HeyGM
+description: لأنظمة Windows وMac وLinux.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+## التنزيل
+
+**قريبًا.** ستكون برامج التثبيت لأنظمة Windows وMac وLinux في هذه الصفحة. ولتعرف بها أولًا، اضغط **Watch** في [صفحة HeyGM على GitHub](https://github.com/tedsimonian/heygm).
+
+## التثبيت من سطر الأوامر
+
+يمكنك اليوم بناء HeyGM من كوده المصدري. ستحتاج إلى [Git](https://git-scm.com/) و[Node.js](https://nodejs.org/) بالإصدار 24 أو أحدث و[pnpm](https://pnpm.io/) بالإصدار 11.
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm dev
+```
+
+## صِل ذكاءك الاصطناعي
+
+عند فتح HeyGM أول مرة، يسألك أي ذكاء اصطناعي سيشغّل الاستوديو.
+
+<Pick
+	title="أي ذكاء اصطناعي لديك؟"
+	answers={[
+		{ pick: 'Claude', name: 'Claude', text: 'ليس لديك Claude Code على حاسوبك بعد؟ زر واحد يجهزه لك.' },
+		{ pick: 'Codex أو Grok أو Copilot أو Kimi Code', name: 'سجّل الدخول', text: 'استخدم الحساب والاشتراك اللذين لديك.' },
+		{ pick: 'OpenRouter', name: 'الصق مفتاحك', text: 'تدفع إلى OpenRouter مقابل ما تستخدمه.' },
+		{ pick: 'خادمي الخاص', name: 'أعطِ HeyGM عنوانه', text: 'والنماذج التي تعمل على حاسوبك تصلح أيضًا. <a href="../../setup/ai/">المزيد عن الذكاء الاصطناعي والنماذج</a>' },
+	]}
+/>
+
+ثم يطرح عليك GM سؤالًا واحدًا، وتنطلق.
+
+<Shot screen="start" alt="شاشة البداية في HeyGM تسأل: أي لعبة سنصنع؟ وفي الخانة فكرة عن بطل صغير يجب أن يصل إلى بيته قبل أن يغيب القمر." />
+
+## الخطوات التالية
+
+- [اصنع لعبتك الأولى](../first-game/)
+- [أحضر لعبة بدأتها من قبل](../your-own-game/)
+- [اختر أي النماذج يتولى أي المهام](../../setup/ai/)
