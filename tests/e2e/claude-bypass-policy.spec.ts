@@ -2,6 +2,7 @@ import { chmodSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { windowsProgram } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeSeat, say } from "./claudeSeat";
 import type { LaunchedApp } from "./launch";
@@ -36,12 +37,13 @@ const BYPASS_AND_AUTO_OFF = {
 /** The SDK's own client started under `policy`, and the app handed the same policy. */
 function underPolicy(policy: object): { client: string; env: Record<string, string> } {
   const dir = scratchDir("heygm-claude-policy-client-");
-  const client = join(dir, "claude");
-  writeFileSync(
-    client,
-    `#!/bin/sh\nexec '${sdkBundledClaudeClient()}' --managed-settings '${JSON.stringify(policy)}' "$@"\n`,
-  );
-  chmodSync(client, 0o755);
+  const boxed = [sdkBundledClaudeClient(), "--managed-settings", JSON.stringify(policy)];
+  let client = join(dir, "claude");
+  if (process.platform === "win32") client = windowsProgram(client, boxed);
+  else {
+    writeFileSync(client, `#!/bin/sh\nexec ${boxed.map((word) => `'${word}'`).join(" ")} "$@"\n`);
+    chmodSync(client, 0o755);
+  }
   const fixture = join(dir, "server-managed.json");
   writeFileSync(fixture, JSON.stringify(policy));
   return { client, env: { HEYGM_CLAUDE_POLICY_FIXTURE: fixture } };

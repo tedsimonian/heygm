@@ -120,8 +120,9 @@ const passStep = (line: FreezeLine) => {
 test("the main thread never spends 250 ms of its own processor time at once on a record the person's size", async () => {
   // Seeding 909,810 events and 21,205 tasks through the one writer takes
   // about three minutes on a Mac and longer on a shared runner; the places
-  // at rest, passes, turns, starts and the merge take about two more.
-  test.setTimeout(600_000);
+  // at rest, passes, turns, starts and the merge take about two more. GitHub's
+  // Windows machine seeds for about nine minutes, so it has longer for both.
+  test.setTimeout(process.platform === "win32" ? 1_200_000 : 600_000);
   const userDataDir = scratchDir("heygm-freeze-journey-");
   // The seed hands this worker's event loop a turn between its transactions,
   // which is when the statements it prepared are freed (WRITES_PER_TURN).

@@ -104,7 +104,10 @@ test("a helper fills a form in a frame from another site, and a passkey request 
         const require = createRequire(`${app.getAppPath()}/package.json`);
         const { TaskBrowsers, createTaskBrowserHost } = require(input.bundle);
         (globalThis as typeof globalThis & { __framesProbe: TaskBrowsers }).__framesProbe =
-          new TaskBrowsers({ host: createTaskBrowserHost(), evidenceDir: () => input.dir });
+          new TaskBrowsers({
+            host: createTaskBrowserHost(),
+            evidenceDir: () => `${input.dir}/evidence`,
+          });
       },
       { bundle, dir },
     );

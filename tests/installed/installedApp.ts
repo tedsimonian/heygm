@@ -7,6 +7,7 @@ import { type MockProviderServer, type Scenario, startMockProvider } from "../e2
 import { markActiveToday } from "../helpers/activeMark";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
+import { throwawayHome } from "../helpers/throwawayHome";
 
 /**
  * An installed Linux package, opened the way its desktop entry opens it
@@ -90,16 +91,7 @@ async function appWindow(browser: Browser): Promise<Page> {
 }
 
 function homeEnv(homeDir: string): Record<string, string> {
-  if (process.platform === "win32") {
-    // %APPDATA% and %LOCALAPPDATA% stay the person's: the per-user Git for
-    // Windows the app found or installed lives under the latter. Windows
-    // still expands its own folders (Electron's appData among them) from
-    // %USERPROFILE%, and answers none that is missing, so the throwaway
-    // profile carries them.
-    for (const folder of [["Roaming"], ["Local"], ["Local", "Temp"]])
-      mkdirSync(join(homeDir, "AppData", ...folder), { recursive: true });
-    return { HOME: homeDir, USERPROFILE: homeDir };
-  }
+  if (process.platform === "win32") return throwawayHome(homeDir);
   return {
     HOME: homeDir,
     TMPDIR: scratchDir("heygm-installed-tmp-"),

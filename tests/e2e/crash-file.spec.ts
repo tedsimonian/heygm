@@ -1,5 +1,4 @@
 import { copyFileSync, existsSync, readdirSync, readFileSync, utimesSync } from "node:fs";
-import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
@@ -7,6 +6,7 @@ import { CRASH_FILES_KEPT, crashNotes, FINISHED_FOLDERS } from "../../src/main/c
 import { connectClient } from "../helpers/connectionClient";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MAC_ONLY_TAG } from "./tags";
+import { thisUser } from "./thisUser";
 
 /**
  * The crash file (an earlier task's ask: "when HeyGM's background process
@@ -56,7 +56,7 @@ test("the main thread running out of memory while it answers leaves a file namin
       await claimLink(link, {
         kind: "mac",
         window: true,
-        user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+        user: thisUser(),
         name: "MacBook Air",
       }),
     );

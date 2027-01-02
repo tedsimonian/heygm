@@ -18,6 +18,7 @@ import { JobStore } from "../storage/jobStore";
 import { asTaskProgram } from "../taskPrograms";
 import { isExecutable } from "../userBin";
 import { atUtilityQos } from "../utilityQos";
+import { longCommandWord } from "./longCommand";
 
 /**
  * Background jobs for the event-driven bash tool (R2): a command that
@@ -321,7 +322,8 @@ export class JobManager {
     const bash = gitBash ? "/usr/bin/bash" : (this.options.posixBash ?? posixBash)(env.PATH);
     if (!bash) return Promise.resolve({ kind: "done", exitCode: 127, output: NO_BASH });
     const sh = gitBash ?? "/bin/sh";
-    const shell = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", input.command];
+    const overInput = windows ? longCommandWord(input.command) : undefined;
+    const shell = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", overInput ?? input.command];
     const qos =
       this.options.belowUi === false ? { file: sh, args: shell } : atUtilityQos(sh, shell);
     // On Linux the system's out-of-memory killer picks it before the app, and it
@@ -342,8 +344,11 @@ export class JobManager {
       // there (`killGroup`).
       detached: true,
       windowsHide: true,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: [overInput ? "pipe" : "ignore", "pipe", "pipe"],
     });
+    // A shell stopped before it read its whole command closes its input; its end says so.
+    child.stdin?.on("error", () => {});
+    child.stdin?.end(input.command);
     let led: string | undefined;
     if (child.pid) {
       const releaseRoot = processRoots.add(child.pid, input.ownerId);

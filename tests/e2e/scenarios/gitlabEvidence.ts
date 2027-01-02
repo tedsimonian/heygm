@@ -55,7 +55,9 @@ export const gitlabEvidence: Scenario =
       }
       if (results.length === 5) {
         const receipt = JSON.parse(results[4] ?? "{}");
-        return call("bash", { command: `unzip -p '${receipt.path}' measurement.json` });
+        return call("bash", {
+          command: `unzip -p '${receipt.path.replaceAll("\\", "/")}' measurement.json`,
+        });
       }
       if (results.length === 6) {
         return call("github_write", {

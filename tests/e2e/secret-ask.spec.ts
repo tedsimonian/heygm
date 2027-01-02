@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
-import { userInfo } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { promisify } from "node:util";
 import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
@@ -15,6 +14,8 @@ import { heroShot, regionShot } from "./pictures";
 import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { shownCard } from "./stack";
+import { taskCommand } from "./taskCommand";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 const TASK = { id: "secret-ask-proof-task", title: "Wire up the checkout" };
@@ -61,10 +62,23 @@ test("a helper's ask is kept from HeyGM's own card by keys alone", async () => {
     const secrets = JSON.stringify([{ name: KEY.name, place: KEY.place }, { name: HOOK.name }]);
     const ask = (how: string, id: string) =>
       promisify(execFile)(
-        join(bin, SECRETS_COMMAND),
-        ["ask", "--secrets", secrets, "--how", how, "--reason", REASON, "--id", id],
+        ...taskCommand(join(bin, SECRETS_COMMAND), [
+          "ask",
+          "--secrets",
+          secrets,
+          "--how",
+          how,
+          "--reason",
+          REASON,
+          "--id",
+          id,
+        ]),
         {
-          env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") },
+          env: {
+            ...hostEnv(),
+            ...shell.env,
+            PATH: [...shell.path, hostEnv().PATH].join(delimiter),
+          },
           encoding: "utf8",
         },
       );
@@ -194,7 +208,7 @@ test("another Mac's window keeps the GM's ask over the connection", async () => 
       const grant = await claimLink(link, {
         kind: "mac",
         window: true,
-        user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+        user: thisUser(),
         name: `Studio Mac ${views.length + 1}`,
       });
       const view = await connectClient(grant, { changes });

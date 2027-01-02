@@ -1,5 +1,6 @@
 import { SECRETS_USE_ENDED_LEAD } from "../../../src/core/orchestrator/wakes";
 import { SECRETS_COMMAND } from "../../../src/core/secrets/commandWords";
+import { SH_PATH } from "../../helpers/programName";
 import type { Scenario, ScenarioAnswer } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
@@ -34,7 +35,7 @@ export function taskYesElsewhere(cwd: string, reference: string): Scenario {
     };
     return ({ body, isGm, wantsStream, latestUserTail }) => {
       if (isGm || !wantsStream || !body.includes(TASK_YES_GOAL)) return undefined;
-      if (asked === 0) return inject("upload-run", "/bin/sh", "upload.sh");
+      if (asked === 0) return inject("upload-run", quote(SH_PATH), "upload.sh");
       const { user } = sinceLastUser(body);
       const ended = user.includes(SECRETS_USE_ENDED_LEAD) && user.includes(": completed.");
       // Each completed run's wake stays in the conversation, so their count says which ended.

@@ -53,6 +53,8 @@ function filler(turn: number, bytes: number): string {
 }
 
 test("GM compacts and keeps answering on a 48k custom model", async () => {
+  // Sixteen messages in a row take about a minute on Linux, and longer on Windows.
+  test.setTimeout(150_000);
   const out = test.info().outputPath("wire");
   mkdirSync(out, { recursive: true });
   const log: Logged[] = [];

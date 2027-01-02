@@ -342,9 +342,12 @@ export const PROJECT_ROW_WORDS = {
   },
 } as const;
 
+/** On Windows a folder is written with `\` or `/`; on a Mac or Linux `\` may be part of a name. */
 export function inProjectsFolder(path: string, folder: string): boolean {
-  const root = folder.replace(/\/+$/, "");
-  return path === root || path.startsWith(`${root}/`);
+  const windows = /^(?:[A-Za-z]:[\\/]|\\\\)/.test(folder);
+  const written = (at: string) => (windows ? at.replaceAll("\\", "/") : at);
+  const root = written(folder).replace(/\/+$/, "");
+  return written(path) === root || written(path).startsWith(`${root}/`);
 }
 
 /**

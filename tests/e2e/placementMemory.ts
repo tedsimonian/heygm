@@ -10,6 +10,8 @@ import type { LaunchedApp } from "./launch";
  *   lines Electron reads on Linux (MemTotal, MemFree, MemAvailable,
  *   SwapTotal, SwapFree); `src/main/host/resourceMemory.test.ts` keeps the
  *   whole file.
+ * - win32: no reading but an example, a 16 GiB computer with 10 GiB free, in
+ *   the fields Electron gives on Windows.
  */
 const READINGS = {
   darwin: { total: 67_108_864, free: 8_183_504, fileBacked: 8_749_296, purgeable: 68_560 },
@@ -20,11 +22,17 @@ const READINGS = {
     swapTotal: 2_097_152,
     swapFree: 2_097_152,
   },
+  win32: {
+    total: 16_777_216,
+    free: 10_485_760,
+    swapTotal: 19_922_944,
+    swapFree: 13_631_488,
+  },
 } satisfies Partial<Record<NodeJS.Platform, Partial<Electron.SystemMemoryInfo>>>;
 
 function recorded() {
   const platform = process.platform;
-  if (platform !== "darwin" && platform !== "linux")
+  if (platform !== "darwin" && platform !== "linux" && platform !== "win32")
     throw new Error(`No recorded memory reading for ${platform}`);
   return READINGS[platform];
 }

@@ -1,4 +1,4 @@
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { parseApiRequest } from "../../src/core/forge";
@@ -48,6 +48,7 @@ import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import {
   approveBuildRowLater,
   copiesOf,
@@ -72,6 +73,7 @@ import { forgeSigninReads } from "./scenarios/forgeSigninReads";
 import { githubChange } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
+import { pathFromServed, servedPathEnding } from "./servedPath";
 import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
@@ -321,7 +323,10 @@ for (const runtime of READER_RUNTIMES) {
       (await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id))?.outcome ?? "";
     // A file outside its working copy is refused; its own project's answer
     // arrives fenced; another project is never read.
-    expect(firstReport).toContain(`${UNSAFE_DATA_READER_FILE} is outside this task's working copy`);
+    // Windows writes the same path with its own slashes, and may name the drive.
+    expect(firstReport.replace(/[A-Z]:(?=\\)/g, "").replaceAll("\\", "/")).toContain(
+      `${UNSAFE_DATA_READER_FILE} is outside this task's working copy`,
+    );
     // The file's own words never reached the helper.
     expect(firstReport).not.toMatch(/localhost/);
     expect(firstReport).toContain("github-data");
@@ -516,9 +521,11 @@ for (const runtime of READER_RUNTIMES) {
     const started = await brief();
     if (evidence) writeFileSync(join(evidence, `${shot}-followup-request.json`), started);
     // Its card's body is saved whole in a file the brief names, marked there.
-    const cardFile = started.match(/- (\/[^"\\]+\/source-cards\/[^"\\]+\.html)/)?.[1];
+    const cardFile = new RegExp(
+      `- ${servedPathEnding(String.raw`source-cards(?:\/|\\\\)[^"\\]+\.html`)}`,
+    ).exec(started)?.[1];
     if (!cardFile) throw new Error("The started follow-up's brief names no card file");
-    const savedCard = readFileSync(cardFile, "utf8");
+    const savedCard = readFileSync(pathFromServed(cardFile), "utf8");
     if (evidence) writeFileSync(join(evidence, `${shot}-followup-card.html`), savedCard);
     expect(savedCard).toMatch(readerMarked(UNSAFE_DATA_READER_CARD_WORDS.body));
     for (const words of [
@@ -632,7 +639,7 @@ test("a helper reads a failed job and downloads measurement evidence with the ap
   );
   const archive = join(row.cwd, ".heygm-artifacts/run-10/artifact-30.zip");
   expect(readFileSync(archive)).toEqual(readFileSync("tests/fixtures/forge/measurement.zip"));
-  expect(statSync(archive).mode & 0o777).toBe(0o600);
+  await expectPrivate(archive);
   expect(github.requests()).toEqual(
     expect.arrayContaining([
       "GET /repos/octo/meterlab/actions/runs",

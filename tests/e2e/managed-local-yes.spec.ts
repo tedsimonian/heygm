@@ -1,5 +1,4 @@
 import { writeFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { type ElectronApplication, expect, test } from "@playwright/test";
 import { changeLists } from "../../src/core/connection/contractChanges";
@@ -17,6 +16,7 @@ import { atRest, resizeWindow } from "./layout";
 import { heroShot, regionShot, windowShot } from "./pictures";
 import { settingRow, settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
 
 /** What the app posted to its stood-in notifications that ask a question. */
@@ -60,7 +60,7 @@ test("a window from another computer waits for a yes at this one, given from the
       kind: "mac",
       name: "Studio Mac",
       window: true,
-      user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+      user: thisUser(),
     });
     const hello = JSON.stringify({
       t: "hello",

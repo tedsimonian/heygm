@@ -34,6 +34,11 @@ const WAYS = {
     app.evaluate(({ app }) => void setImmediate(() => app.quit())),
 };
 type Way = keyof typeof WAYS;
+/** A Mac keeps an app open when its window closes, so there only Quit ends it. */
+const ways = (Object.keys(WAYS) as Way[]).filter(
+  (way) => process.platform !== "darwin" || way === "a menu's Quit",
+);
+const USUAL_WAY: Way = process.platform === "darwin" ? "a menu's Quit" : "Ctrl+W";
 
 let provider: MockProviderServer;
 test.beforeAll(async () => {
@@ -45,7 +50,7 @@ const open = (from: { userDataDir?: string; homeDir?: string } = {}) =>
   launchApp({ ...from, reuseMockProvider: provider });
 
 /** Closes the app one way, waits until it has ended, and opens it again on the same folder. */
-async function closeAndOpen(launched: LaunchedApp, way: Way = "Ctrl+W"): Promise<LaunchedApp> {
+async function closeAndOpen(launched: LaunchedApp, way: Way = USUAL_WAY): Promise<LaunchedApp> {
   const { app, page, userDataDir, homeDir } = launched;
   const ended = new Promise<void>((resolve) => app.process().once("exit", () => resolve()));
   // The app may be gone before the press's own answer comes back.
@@ -70,7 +75,7 @@ test("the message box keeps its words through every way of closing", async () =>
   test.setTimeout(180_000);
   let launched = await open();
   try {
-    for (const way of Object.keys(WAYS) as Way[]) {
+    for (const way of ways) {
       const words = `Make the moth slower.\nTyped before ${way}`;
       await promptInput(launched.page).fill(words);
       launched = await closeAndOpen(launched, way);

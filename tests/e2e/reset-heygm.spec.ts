@@ -74,7 +74,10 @@ function heygmSettings(repo: string, userDataDir: string) {
     marks,
     copies: git("worktree", "list", "--porcelain")
       .split("\n")
-      .filter((line) => line.startsWith("worktree ") && line.includes(userDataDir)),
+      // Git writes a path with forward slashes on every system.
+      .filter(
+        (line) => line.startsWith("worktree ") && line.includes(userDataDir.replaceAll("\\", "/")),
+      ),
   };
 }
 
@@ -134,7 +137,7 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       });
       // On a Mac the data folder also holds the clean checkout copies are cloned from.
       const copy = heygmSettings(repo, userDataDir).copies.find((line) =>
-        line.includes(join(userDataDir, "worktrees")),
+        line.includes(join(userDataDir, "worktrees").replaceAll("\\", "/")),
       );
       expect(copy).toBeDefined();
       taskCopy = copy as string;
@@ -231,7 +234,13 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       await expect(relaunched.page.locator('[data-first-run-gate="open"]')).toBeVisible({
         timeout: 20_000,
       });
-      expect(existsSync(mark)).toBe(false);
+      const kept = () =>
+        listing(dirname(userDataDir))
+          .filter((name) => name.startsWith(`${basename(userDataDir)}${RESETTING_SUFFIX}`))
+          .flatMap((name) =>
+            readdirSync(join(dirname(userDataDir), name), { recursive: true, encoding: "utf8" }),
+          );
+      expect(existsSync(mark), `the reset left: ${kept().slice(0, 20).join(", ")}`).toBe(false);
       expect(existsSync(join(userDataDir, SENTINEL))).toBe(false);
       // A fresh install makes only its own personal workspace; the adopted project is gone.
       const projects = await relaunched.page.evaluate(() => window.heygm.repos.list());

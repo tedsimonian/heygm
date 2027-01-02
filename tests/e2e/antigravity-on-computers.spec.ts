@@ -26,7 +26,16 @@ import { startWorkMode } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { endRunWork, homes, ME, pairings, RUN_START_TIMEOUT_MS, user, work } from "./runWork";
+import {
+  ANOTHER_USER,
+  endRunWork,
+  homes,
+  ME,
+  pairings,
+  RUN_START_TIMEOUT_MS,
+  user,
+  work,
+} from "./runWork";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
@@ -220,7 +229,7 @@ test("a Gemini helper resumes on the work computer and its signed-out account st
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({

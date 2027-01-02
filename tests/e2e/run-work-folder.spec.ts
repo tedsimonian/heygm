@@ -20,9 +20,9 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
 import { openAddProject } from "./projects";
 import {
+  ANOTHER_USER,
   endRunWork,
   homes,
-  ME,
   pairings,
   RUN_START_TIMEOUT_MS,
   THIS_MAC,
@@ -59,6 +59,8 @@ async function bakeryAt(bakery: string): Promise<void> {
   mkdirSync(bakery, { recursive: true });
   await git(bakery, ["init", "--quiet", "-b", "main"]);
   writeFileSync(join(bakery, ".gitignore"), ".env\n");
+  // Git for Windows may change line ends on checkout, which another Git there then reads as an edit.
+  writeFileSync(join(bakery, ".gitattributes"), "* -text\n");
   writeFileSync(join(bakery, "menu.md"), "# Menu\n");
   await git(bakery, ["add", "-A"]);
   await git(bakery, [...IDENTITY, "commit", "-q", "-m", "chore: start the menu"]);
@@ -94,7 +96,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
   const pairing = new DevicePairing({
     dir: join(userData, "devices"),
     onProblem: () => {},
-    ownUid: ME.uid + 1,
+    ...ANOTHER_USER,
   });
   pairings.push(pairing);
   const home = startPlacedHome({

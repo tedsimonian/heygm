@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -127,6 +127,20 @@ describe("Windows task command launchers", () => {
     }
     expect(existsSync(join(AXI_BIN, "heygm-axi.cmd"))).toBe(false);
     expect(existsSync(join(AXI_BIN, "heygm-inbox-axi.cmd"))).toBe(false);
+  });
+
+  it("knows its own name from a Windows path, as Settings writes the person's command", () => {
+    // Anywhere else a backslash is part of a file's name, so a copy can stand under one.
+    const named = windows
+      ? join(AXI_BIN, "heygm-axi")
+      : join(scratchDir("launcher-name-"), "C:\\axi-bin\\heygm-axi");
+    if (!windows) copyFileSync(join(AXI_BIN, "heygm-axi"), named);
+    const res = spawnSync(SH, [named, "card", "list"], {
+      encoding: "utf8",
+      env: { PATH: process.env.PATH ?? "/usr/bin:/bin" },
+    });
+    expect(res.stdout).not.toContain("VALIDATION_ERROR");
+    expect(res.stdout).toContain("code: NO_CHANNEL");
   });
 
   /**

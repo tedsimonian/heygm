@@ -1,0 +1,165 @@
+name: Nightly window tests on Windows and Mac
+
+# Plays the tests of nightly-window.yml on GitHub's own Windows and Mac
+# machines (docs/testing/nightly-window.md). It needs no key. It runs a
+# stranger's code when a pull request changes this file, so the rules at the
+# top of checks.yml hold here too: no secret, and a read-only token.
+on:
+  schedule:
+    - cron: "43 20 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/nightly-window-systems.yml
+      - tests/e2e/nightly-known-windows.json
+      - tests/e2e/nightly-known-mac.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-window-systems-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The machines are slower than Linux and few, so each system has its own
+  # number of parts, and leaves machines free for the pull requests of the hour.
+  windows:
+    name: Windows, ${{ matrix.lane == 'desktop' && 'one at a time' || 'side by side' }}, part ${{ matrix.part }} of ${{ matrix.parts }}
+    runs-on: windows-2025
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - { lane: desktop, part: 1, parts: 10 }
+          - { lane: desktop, part: 2, parts: 10 }
+          - { lane: desktop, part: 3, parts: 10 }
+          - { lane: desktop, part: 4, parts: 10 }
+          - { lane: desktop, part: 5, parts: 10 }
+          - { lane: desktop, part: 6, parts: 10 }
+          - { lane: desktop, part: 7, parts: 10 }
+          - { lane: desktop, part: 8, parts: 10 }
+          - { lane: desktop, part: 9, parts: 10 }
+          - { lane: desktop, part: 10, parts: 10 }
+          - { lane: parallel, part: 1, parts: 6 }
+          - { lane: parallel, part: 2, parts: 6 }
+          - { lane: parallel, part: 3, parts: 6 }
+          - { lane: parallel, part: 4, parts: 6 }
+          - { lane: parallel, part: 5, parts: 6 }
+          - { lane: parallel, part: 6, parts: 6 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      SYSTEM: windows
+    steps: &steps
+      # Files keep the line ends the repository holds, as on the other systems.
+      - run: git config --global core.autocrlf false
+      # A Windows machine starts with a 1024 x 768 screen, where the window folds
+      # its side panels away, and names its temporary folder in the short form
+      # (RUNNER~1) that git answers in full.
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          "TEMP=$env:RUNNER_TEMP", "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/demo-encoder
+      # Fetched here, because the tests themselves reach no server.
+      - run: node node_modules/@playwright/test/cli.js install ffmpeg
+      - run: pnpm build
+      # A test that fails is played once more. The result job says whether what still failed is new.
+      - name: Play the tests
+        id: play
+        continue-on-error: true
+        run: >-
+          node scripts/journey-groups.ts
+          --platform linux --lane "$LANE" --group "$PART/$PARTS"
+          -- --no-deps --retries=1 $PROJECTS
+        env:
+          LANE: ${{ matrix.lane }}
+          PART: ${{ matrix.part }}
+          PARTS: ${{ matrix.parts }}
+          PROJECTS: ${{ matrix.lane == 'desktop' && '--project=desktop' || '--project=styles --project=renderer --project=application' }}
+          # Ends in time to write what was played.
+          HEYGM_E2E_RUN_MINUTES: 310
+          PLAYWRIGHT_JSON_OUTPUT_FILE: nightly/result.json
+      - name: Say what each failed test said
+        if: steps.play.outcome == 'failure'
+        run: node scripts/nightly-words.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ env.SYSTEM }}-${{ matrix.lane }}-${{ matrix.part }}
+          path: nightly/result.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.play.outcome == 'failure'
+        with:
+          name: failed-${{ env.SYSTEM }}-${{ matrix.lane }}-${{ matrix.part }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  mac:
+    name: Mac, ${{ matrix.lane == 'desktop' && 'one at a time' || 'side by side' }}, part ${{ matrix.part }} of ${{ matrix.parts }}
+    runs-on: macos-15
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - { lane: desktop, part: 1, parts: 5 }
+          - { lane: desktop, part: 2, parts: 5 }
+          - { lane: desktop, part: 3, parts: 5 }
+          - { lane: desktop, part: 4, parts: 5 }
+          - { lane: desktop, part: 5, parts: 5 }
+          - { lane: parallel, part: 1, parts: 3 }
+          - { lane: parallel, part: 2, parts: 3 }
+          - { lane: parallel, part: 3, parts: 3 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      SYSTEM: mac
+    steps: *steps
+
+  result:
+    name: Nothing new is broken on ${{ matrix.system }}
+    needs: [windows, mac]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, parts: 16 }
+          - { system: mac, parts: 8 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ${{ matrix.system }}-*
+          path: results
+      - run: >-
+          node scripts/nightly-window.ts --results results --parts ${{ matrix.parts }}
+          --known tests/e2e/nightly-known-${{ matrix.system }}.json

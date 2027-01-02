@@ -125,7 +125,8 @@ export async function failureOf(
   }
   if (ended.exitCode === 0) return undefined;
   if (noChannel(tails.errors) || noChannel(tails.output)) return { reason: "task-command" };
-  const tail = tails.errors;
+  // A shell on Windows writes either slash in one path, which is the same to Windows.
+  const tail = sep === "\\" ? tails.errors.replaceAll("/", sep) : tails.errors;
   const beside = namedInside(
     tail,
     [...copies.slotFolders, ...copies.inputs.map(dirname)],

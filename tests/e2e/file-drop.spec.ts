@@ -6,7 +6,6 @@ import {
   openSync,
   readdirSync,
   readFileSync,
-  statSync,
   writeFileSync,
   writeSync,
 } from "node:fs";
@@ -19,6 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
+import { expectPrivate } from "./privateFile";
 import { dropFiles, promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
 import { GM_THREAD_PROMPT_MARKER, gmThread } from "./scenarios/gmThread";
@@ -149,7 +149,7 @@ test("dropping files on the main input: pictures, text and other files become ch
   );
   expect(copies.length).toBeGreaterThanOrEqual(3);
   for (const copy of copies) {
-    expect(statSync(copy).mode & 0o777).toBe(0o600);
+    await expectPrivate(copy);
   }
   expect(existsSync(pdfPath) && existsSync(notesPath) && existsSync(picturePath)).toBe(true);
 });
@@ -280,7 +280,7 @@ test("dropping a PDF and starting a helper delivers the copy into its hand-over 
     providerMessages(briefBody).find((message) => message.role === "user")?.text ?? "";
 
   const match =
-    /Attached file brief-report\.pdf \([^)]+\): (\/[^\n]+) \(copy in your hand-over folder\)\./.exec(
+    /Attached file brief-report\.pdf \([^)]+\): ((?:\/|[A-Z]:\\)[^\n]+) \(copy in your hand-over folder\)\./.exec(
       briefText,
     );
   expect(match?.[1]).toBeTruthy();

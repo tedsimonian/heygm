@@ -206,11 +206,12 @@ async function servedBrief(needle: string): Promise<string> {
 /**
  * The card a served brief hands over as a file, read the way the
  * helper opens it. The brief is the served request's JSON text, so its
- * line breaks are escaped.
+ * line breaks and a Windows path's backslashes are escaped.
  */
 function handedCard(brief: string): { file: string; body: string } {
-  const file = /open it to read the card:\\n- ([^"\\]+)/.exec(brief)?.[1];
-  if (!file) throw new Error("the served brief names no card file");
+  const escaped = /open it to read the card:\\n- ((?:[^"\\]|\\\\)+)/.exec(brief)?.[1];
+  if (!escaped) throw new Error("the served brief names no card file");
+  const file = JSON.parse(`"${escaped}"`) as string;
   return { file, body: readFileSync(file, "utf8") };
 }
 

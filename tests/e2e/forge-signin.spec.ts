@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { presentationCommitMessage, presentationMarkdown } from "../../src/core/forge";
@@ -8,6 +8,7 @@ import { TaskStore } from "../../src/core/storage/taskRecords";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
+import { shellProgram } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { API_WRITE_GUARD_MARKER, mergeWriteCases } from "./apiWriteCases";
 import {
@@ -27,6 +28,7 @@ import type { LaunchedApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { regionShot } from "./pictures";
+import { expectPrivate } from "./privateFile";
 import { openAdvancedTab, openCardRest, putInLine } from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
@@ -172,8 +174,8 @@ test("Settings -> Games and tools offers the GitHub sign-in as optional, and eac
   // The sign-in lives in its own 0700 folder and 0600 file, and no surface
   // the window reads ever carries it.
   const dir = join(userDataDir, "forges", "github.com");
-  expect(statSync(dir).mode & 0o777).toBe(0o700);
-  expect(statSync(join(dir, "sign-in.json")).mode & 0o777).toBe(0o600);
+  await expectPrivate(dir, 0o700);
+  await expectPrivate(join(dir, "sign-in.json"));
   expect(readFileSync(join(dir, "sign-in.json"), "utf8")).toContain("gho_e2e_sign_in");
   const view = await page.evaluate(() => window.heygm.forges.list());
   expect(JSON.stringify(view)).not.toContain("gho_");
@@ -458,7 +460,7 @@ test("a helper opens its change on GitHub with its own tools, and the person's c
  */
 function standInGitHubCli(): { path: string; calls: () => string[] } {
   const dir = scratchDir("heygm-github-cli-");
-  const log = join(dir, "gh-calls.log");
+  const log = join(dir, "gh-calls.log").replaceAll("\\", "/");
   const path = join(dir, "gh");
   writeFileSync(
     path,
@@ -466,7 +468,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
     { mode: 0o755 },
   );
   return {
-    path,
+    path: shellProgram(path),
     calls: () => (existsSync(log) ? readFileSync(log, "utf8").trimEnd().split("\n") : []),
   };
 }

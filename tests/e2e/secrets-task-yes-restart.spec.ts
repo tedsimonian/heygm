@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRETS_WORDS } from "../../src/shared/secrets";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { LaunchedApp } from "./launch";
 import { programTitle, SH, TOKEN } from "./secretsFixtures";
@@ -45,18 +46,18 @@ test("Allow for this task covers the task's next run after a restart, until End 
   /** One run of the script from the task, as its helper's tool asks it; answers its receipt's state. */
   const run = (n: number) =>
     launched.app.evaluate(
-      (_electron, { ref, task, n, cwd }) =>
+      (_electron, { ref, task, n, cwd, sh }) =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
           const receipt = await services.secrets.commandFor({ task }).inject({
             id: `${task}-${n}`,
             reason: "Upload one release build",
             cwd,
-            argv: ["/bin/sh", "upload.sh", `--build-${n}`],
+            argv: [sh, "upload.sh", `--build-${n}`],
             env: { KEY: ref },
           });
           return receipt.state;
         }),
-      { ref: ENTRY.ref, task: TASK.id, n, cwd },
+      { ref: ENTRY.ref, task: TASK.id, n, cwd, sh: SH_PATH },
     );
   const confirmations = () =>
     launched.app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations);

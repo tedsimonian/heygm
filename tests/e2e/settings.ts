@@ -62,7 +62,8 @@ export function settingsSection(page: Page, id: string) {
 
 /** Settings feedback has stable hooks independent of its generated words. */
 export function settingRow(page: Page, id: string) {
-  return page.locator(`[data-setting="${id}"]`);
+  // A Windows path in an id holds backslashes, which a selector reads as escapes.
+  return page.locator(`[data-setting="${id.replaceAll("\\", "\\\\")}"]`);
 }
 
 export function settingsFeedback(

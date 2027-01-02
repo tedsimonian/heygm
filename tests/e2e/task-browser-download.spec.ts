@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { expectPrivate } from "./privateFile";
 import { closeSite } from "./taskBrowser";
 
 // A tax site like the one in an earlier task: a letter offered as a file to save,
@@ -133,7 +134,7 @@ test("a file the task's browser downloads lands in the task's evidence folder, a
     const told = await toldOf(letter, from);
     expect(told).toContain("The browser downloaded files into the task's evidence folder");
     expect(readFileSync(letter, "utf8")).toBe(LETTER);
-    expect(statSync(letter).mode & 0o777).toBe(0o600);
+    await expectPrivate(letter);
 
     // A table the page builds itself downloads the same way, by its own name.
     from = transcript.length;

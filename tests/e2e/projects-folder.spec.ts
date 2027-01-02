@@ -27,6 +27,7 @@ import {
 } from "./projects";
 import { promptInput } from "./prompt";
 import {
+  askedPath,
   CLONE_REPO_PROMPT_MARKER,
   INIT_REPO_PROMPT_MARKER,
   projectSetup,
@@ -136,14 +137,14 @@ test("new projects go in the folder chosen in Settings, and the choice survives 
     await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(1);
     await waitForGmIdle(page);
     const origin = initGitRepo();
-    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${origin}`);
+    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
     await addFromSetupCard(page, basename(origin));
     await expect.poll(() => addedProjects(page), { timeout: 30_000 }).toHaveLength(2);
     const repos = await addedProjects(page);
     const nebula = repos.find((repo) => repo.setupKind === "init");
     const cloned = repos.find((repo) => repo.setupKind === "clone");
     expect(nebula?.path).toBe(join(chosen, "nebula"));
-    expect(cloned).toMatchObject({ origin, delivery: "direct-pr" });
+    expect(cloned).toMatchObject({ origin: askedPath(origin), delivery: "direct-pr" });
     expect(cloned?.path).toBe(join(chosen, cloned?.name as string));
     for (const repo of [nebula, cloned]) {
       const path = repo?.path as string;
@@ -266,7 +267,7 @@ test("a refused clone offers GM's sign-in way and opens Projects with a code", a
     ).toBe(false);
     await page.screenshot({ path: test.info().outputPath("clone-settings-refusal.png") });
     await page.keyboard.press("Escape");
-    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${origin}`);
+    await ask(page, `${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
     await addFromSetupCard(page, "private");
     const signIn = page.getByRole("button", { name: "Sign in to GitHub", exact: true });
     await expect(signIn).toBeVisible();

@@ -207,9 +207,14 @@ function main(): void {
 function runFiles(files: string[], playwright: string[]): void {
   for (const file of files) console.log(`  ${file}`);
   if (files.length === 0) return;
+  // Windows starts pnpm only through a shell, so Playwright's own program runs there.
+  const [program, ...before] =
+    process.platform === "win32"
+      ? [process.execPath, `${root}node_modules/@playwright/test/cli.js`]
+      : ["pnpm", "exec", "playwright"];
   const result = spawnSync(
-    "pnpm",
-    ["exec", "playwright", "test", ...playwright, ...files.map(fileArgument)],
+    program as string,
+    [...before, "test", ...playwright, ...files.map(fileArgument)],
     { stdio: "inherit" },
   );
   process.exit(result.status ?? 1);

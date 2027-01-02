@@ -22,6 +22,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket, type SocketForward } from "../helpers/socketForward";
 import type { SshServer } from "../helpers/sshServer";
 import { trackChildTree } from "../helpers/stopChildTree";
+import { throwawayHome } from "../helpers/throwawayHome";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { builtAppDir, packagedEntry } from "./launch";
 import { appThreads } from "./launchDiagnostics";
@@ -39,6 +40,15 @@ import { writeWorkServiceManager } from "./workFixtures";
  */
 
 export const ME = { name: userInfo().username, uid: process.getuid?.() ?? 0 };
+
+/**
+ * A home that runs as another user of this computer: that user's number on
+ * Mac and Linux and its security identifier on Windows, which has no numbers.
+ */
+export const ANOTHER_USER = {
+  ownUid: ME.uid + 1,
+  ownSid: () => "S-1-5-21-1000000001-1000000002-1000000003-1001",
+};
 export const THIS_MAC = { thisMac: true, host: "127.0.0.1" };
 
 /**
@@ -90,7 +100,7 @@ function startedCommand(label: string, child: ChildProcess, env: NodeJS.ProcessE
     dataDir: env.HEYGM_WORK_MODE_DATA_DIR,
   };
   const heard = (stream: "stdout" | "stderr") => (chunk: unknown) => {
-    for (const line of String(chunk).split("\n").filter(Boolean))
+    for (const line of String(chunk).split(/\r?\n/).filter(Boolean))
       command.said.push(`+${Date.now() - command.startedAt} ms ${stream}: ${line}`);
   };
   child.stdout?.on("data", heard("stdout"));
@@ -169,6 +179,8 @@ export async function home(
     interfaces: network,
     port,
     ownUid,
+    // Unread for this user's own home, which Windows then refuses as its own.
+    ownSid: () => (ownUid === ME.uid ? null : ANOTHER_USER.ownSid()),
   });
   pairings.push(pairing);
   const listen = () => {
@@ -337,7 +349,7 @@ export function user(model?: MockProviderServer) {
     background: backgroundOf(homeDir),
     managerAsked: () => (existsSync(asked) ? readFileSync(asked, "utf8").trim().split("\n") : []),
     env: hostEnv({
-      HOME: homeDir,
+      ...throwawayHome(homeDir),
       CFFIXED_USER_HOME: homeDir,
       HEYGM_WORK_MODE_DATA_DIR: dataDir,
       // Where this user's own systemd reads their services, inside its home.
@@ -384,7 +396,7 @@ export function work(
   });
   child.stdin.end(input);
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));
-  return { child, lines: () => out.split("\n").filter(Boolean), error: () => error, exited };
+  return { child, lines: () => out.split(/\r?\n/).filter(Boolean), error: () => error, exited };
 }
 
 /**
@@ -411,7 +423,7 @@ export function terminal(command: string, env: NodeJS.ProcessEnv, input: string)
   });
   child.stdin.end(input);
   const exited = new Promise<number | null>((resolve) => child.once("exit", resolve));
-  return { lines: () => out.split("\n").filter(Boolean), error: () => error, exited };
+  return { lines: () => out.split(/\r?\n/).filter(Boolean), error: () => error, exited };
 }
 
 /**

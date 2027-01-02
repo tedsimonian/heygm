@@ -58,4 +58,8 @@ describe.runIf(process.platform === "win32")("deleting past links in the app's E
   it("a delete takes every link and nothing it leads to, wherever it sits", () => {
     expect(run("every-link")).toEqual({ cases: 40, wrong: [] });
   }, 60_000);
+
+  it("a delete takes a read-only file, as git's own objects are", () => {
+    expect(run("read-only")).toEqual({ removed: true, left: [] });
+  }, 60_000);
 });

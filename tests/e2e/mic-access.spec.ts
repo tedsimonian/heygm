@@ -82,7 +82,7 @@ async function tabTo(page: Page, target: Locator): Promise<void> {
         await page.keyboard.press("Tab");
         return false;
       },
-      { timeout: 10_000 },
+      { timeout: 10_000, intervals: [50] },
     )
     .toBe(true);
 }

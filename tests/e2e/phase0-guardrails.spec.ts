@@ -72,16 +72,13 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
   const { page } = launched;
   const probe = await page.evaluate(() => {
     const win = window as unknown as Record<string, unknown>;
-    // The bridge under HeyGM's name, and under HeyGM's beside
-    // it: the same keys, and neither can be swapped out.
+    // The bridge cannot be swapped out.
     let reassigned = false;
-    for (const name of ["heygm", "gm"]) {
-      try {
-        win[name] = null;
-        reassigned ||= win[name] === null;
-      } catch {
-        // Refused, as it should be.
-      }
+    try {
+      win.heygm = null;
+      reassigned = win.heygm === null;
+    } catch {
+      // Refused, as it should be.
     }
     return {
       processAbsent: typeof win.process === "undefined",
@@ -117,9 +114,9 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "changeAddress",
     "controlFromHere",
     "directions",
-    "gms",
     "fixWork",
     "followAdded",
+    "gms",
     "homeAt",
     "homeMove",
     "invite",
@@ -205,7 +202,6 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "cards",
     "claudePolicy",
     "conversation",
-    "studio",
     "devices",
     "events",
     "feed",
@@ -232,6 +228,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "settings",
     "star",
     "story",
+    "studio",
     "task",
     "tasks",
     "update",

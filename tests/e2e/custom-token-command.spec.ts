@@ -46,8 +46,10 @@ test("a shell token command checks, serves both roles after refusal, and reports
 let n=0; try{n=Number(fs.readFileSync(${JSON.stringify(calls)},'utf8'));}catch{}
 fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('journey-private-token-'+n);`,
   );
-  const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
-  const command = `${quote(process.execPath)} ${quote(script)} | cat`;
+  // The command runs in the computer's own shell: cmd.exe on Windows.
+  const windows = process.platform === "win32";
+  const quote = (value: string) => (windows ? `"${value}"` : `'${value.replaceAll("'", "'\\''")}'`);
+  const command = `${quote(process.execPath)} ${quote(script)} | ${windows ? "findstr ." : "cat"}`;
   // pipefail is intentionally not assumed: the real command must report its own failure.
   const failingCommand = `${quote(process.execPath)} ${quote(script)}`;
   const model = await startMockProvider();

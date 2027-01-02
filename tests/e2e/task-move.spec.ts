@@ -384,7 +384,10 @@ test("a started task moves to another computer and back from its record, by keys
       execFileSync("git", ["symbolic-ref", "--short", "HEAD"], { cwd: here }).toString().trim(),
     ).toBe(branch);
     expect(readFileSync(join(here, "notes.md"), "utf8")).toBe("the footer's colours\n");
-    expect(readFileSync(join(here, "README.md"), "utf8")).toBe("# website\n\nFooter.\n");
+    // Git on Windows may write its own line ends.
+    expect(readFileSync(join(here, "README.md"), "utf8").replaceAll("\r\n", "\n")).toBe(
+      "# website\n\nFooter.\n",
+    );
     await expect.poll(() => existsSync(there), { timeout: 30_000 }).toBe(false);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(
@@ -734,7 +737,10 @@ test("a task on a computer out of reach moves here from the commit this Mac hold
       execFileSync("git", ["symbolic-ref", "--short", "HEAD"], { cwd: here }).toString().trim(),
     ).toBe(branch);
     expect(execFileSync("git", ["rev-parse", "HEAD"], { cwd: here }).toString().trim()).toBe(held);
-    expect(readFileSync(join(here, "menu.html"), "utf8")).toBe("<nav></nav>\n");
+    // Git on Windows may write its own line ends.
+    expect(readFileSync(join(here, "menu.html"), "utf8").replaceAll("\r\n", "\n")).toBe(
+      "<nav></nav>\n",
+    );
     expect(existsSync(join(here, "notes.md"))).toBe(false);
     const detail = await page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     expect(detail.events.map((event) => event.text)).toContain(

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { startableScript } from "../helpers/programStandIn";
 
 /**
  * @journey-area src/core/codex/
@@ -141,7 +142,7 @@ lines.on("close", () => {
     { mode: 0o755 },
   );
   return {
-    path,
+    path: startableScript(path),
     requests: () =>
       existsSync(log)
         ? readFileSync(log, "utf8")

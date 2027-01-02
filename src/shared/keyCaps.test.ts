@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { inLanguage } from "./i18n/current";
 import * as m from "./i18n/messages.generated";
 import { COMMAND_IDS, DEFAULT_BINDINGS, keyHint } from "./keyboard";
-import { keyCapFaces, keyWords, markKey, withoutKeyMarks } from "./keyCaps";
+import { keyCapFaces, keyName, keyWords, markKey, withoutKeyMarks } from "./keyCaps";
 import { presetKeymap, resolveBindings } from "./keymap";
 import { PRESET_IDS } from "./keyPresets";
 
@@ -51,7 +51,10 @@ describe("a sentence's keys", () => {
       { key: "i" },
       { words: " to write a message" },
     ]);
-    expect(withoutKeyMarks(words)).toBe("press i to write a message");
+    expect(withoutKeyMarks(words, false)).toBe("press i to write a message");
+    const talk = `hold right ${markKey("Super")} to talk`;
+    expect(withoutKeyMarks(talk, true)).toBe("hold right Win to talk");
+    expect(withoutKeyMarks(talk, false)).toBe("hold right Super to talk");
   });
 
   it("finds Enter and Esc in the recorder's hint in every language", () => {
@@ -81,4 +84,12 @@ describe("a sentence's keys", () => {
       ).toEqual([{ key: "Enter" }]);
     }
   });
+});
+
+it("one key's name in words follows the computer's own keyboard", () => {
+  expect(keyName("Super", true)).toBe("Win");
+  expect(keyName("Super", false)).toBe("Super");
+  expect(keyName("⌥", false)).toBe("⌥");
+  // A key drawn as a picture alone keeps its sign, never an empty name.
+  expect(keyName("⇧", false)).toBe("⇧");
 });

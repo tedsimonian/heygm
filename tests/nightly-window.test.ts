@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   failed,
@@ -70,26 +70,52 @@ describe("the night's verdict", () => {
   });
 });
 
-it("counts as many parts as the workflow plays", () => {
-  const { jobs } = loadYamlFile(".github/workflows/nightly-window.yml") as {
-    jobs: {
-      play: { strategy: { matrix: { include: { lane: string; part: number; parts: number }[] } } };
-      result: { steps: { run?: string }[] };
-    };
-  };
-  const { include } = jobs.play.strategy.matrix;
+type Parts = { strategy: { matrix: { include: { lane: string; part: number; parts: number }[] } } };
+const wholeLanes = ({ strategy }: Parts) => {
+  const { include } = strategy.matrix;
   for (const lane of ["desktop", "parallel"]) {
     const parts = include.filter((each) => each.lane === lane);
     expect(parts.map(({ part }) => part)).toEqual(parts.map((_, at) => at + 1));
     for (const { parts: count } of parts) expect(count).toBe(parts.length);
   }
-  expect(jobs.result.steps.at(-1)?.run).toContain(`--parts ${include.length}`);
+  return include.length;
+};
+
+it("counts as many parts as the workflow plays", () => {
+  const { jobs } = loadYamlFile(".github/workflows/nightly-window.yml") as {
+    jobs: { play: Parts; result: { steps: { run?: string }[] } };
+  };
+  expect(jobs.result.steps.at(-1)?.run).toContain(`--parts ${wholeLanes(jobs.play)}`);
 });
 
-it("lists only files that exist, each with its titles", () => {
-  const listed = JSON.parse(readFileSync(KNOWN_FILE, "utf8")) as Known;
-  const wrong = Object.entries(listed).filter(
-    ([file, titles]) => titles.length === 0 || !existsSync(join(root, file)),
-  );
-  expect(wrong).toEqual([]);
+it("counts as many parts on Windows and Mac as that workflow plays", () => {
+  const { jobs } = loadYamlFile(".github/workflows/nightly-window-systems.yml") as {
+    jobs: {
+      windows: Parts;
+      mac: Parts;
+      result: { strategy: { matrix: { include: { system: string; parts: number }[] } } };
+    };
+  };
+  expect(jobs.result.strategy.matrix.include).toEqual([
+    { system: "windows", parts: wholeLanes(jobs.windows) },
+    { system: "mac", parts: wholeLanes(jobs.mac) },
+  ]);
 });
+
+it("names the list a mended test comes off", () => {
+  const night = judge(new Map([["result-1", report({ "old break": "expected" })]]), 1, known);
+  expect(words(night, "tests/e2e/nightly-known-mac.json")).toContain(
+    "### Mended: take these off tests/e2e/nightly-known-mac.json",
+  );
+});
+
+it.each([KNOWN_FILE, "tests/e2e/nightly-known-windows.json", "tests/e2e/nightly-known-mac.json"])(
+  "lists only files that exist, each with its titles: %s",
+  (list) => {
+    const listed = JSON.parse(readFileSync(resolve(root, list), "utf8")) as Known;
+    const wrong = Object.entries(listed).filter(
+      ([file, titles]) => titles.length === 0 || !existsSync(join(root, file)),
+    );
+    expect(wrong).toEqual([]);
+  },
+);

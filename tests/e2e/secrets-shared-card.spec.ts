@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_ROWS_WORDS, SECRETS_WORDS, secretRowField } from "../../src/shared/secrets";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { resizeWindow } from "./layout";
@@ -45,7 +46,7 @@ test("studio uses that wait together share one Secrets card, answered by keys an
   try {
     await resizeWindow(app, page, { width: 1280, height: 900 });
     const asked = await app.evaluate(
-      async (_electron, { label, tasks, cwd }) => {
+      async (_electron, { label, tasks, cwd, sh }) => {
         const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
         const view = await services.secrets.put({
           label,
@@ -62,14 +63,14 @@ test("studio uses that wait together share one Secrets card, answered by keys an
             id: `upload-${i}`,
             reason: task.title,
             cwd,
-            argv: ["/bin/sh", "upload.sh", `--run-${i}`],
+            argv: [sh, "upload.sh", `--run-${i}`],
             env: { KEY: ref },
           });
           requests.push(receipt.request);
         }
         return requests;
       },
-      { label: LABEL, tasks: TASKS, cwd },
+      { label: LABEL, tasks: TASKS, cwd, sh: SH_PATH },
     );
     const [a, , c] = asked as [string, string, string];
     const three = SECRET_ROWS_WORDS.title(3);

@@ -511,9 +511,10 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     // A lock already on this computer's own screen, read at start, would keep the run away.
     await lockScreen(app, false);
     await settings(page).click();
-    await musicSettings(page);
+    await openSettingsPlace(page, "look");
     await settingRow(page, "ambient-music").getByRole("switch").click();
     await expect.poll(() => player(page)).toBe("playing");
+    await musicSettings(page);
     const away = settingRow(page, "ambient-away").getByRole("switch", {
       name: m.settingsSoundPauseWhenAway(),
     });
@@ -556,7 +557,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
     // A lock already on this computer's own screen, read at start, would keep the run away.
     await lockScreen(app, false);
     await settings(page).click();
-    await musicSettings(page);
+    await openSettingsPlace(page, "look");
     await settingRow(page, "ambient-music").getByRole("switch").click();
     await expect.poll(() => player(page)).toBe("playing");
 

@@ -21,7 +21,11 @@ export function redirectGitClones(
 ): void {
   writeFileSync(
     join(homeDir, ".gitconfig"),
-    routes.map(({ origin, local }) => `[url "${local}"]\n\tinsteadOf = ${origin}\n`).join(""),
+    routes
+      .map(
+        ({ origin, local }) => `[url "${local.replaceAll("\\", "/")}"]\n\tinsteadOf = ${origin}\n`,
+      )
+      .join(""),
   );
 }
 
@@ -37,7 +41,12 @@ export function contributionGitHome(
   writeFileSync(
     join(homeDir, ".gitconfig"),
     `[user]\n\tname = Example contributor\n\temail = contributor@example.invalid\n[commit]\n\tgpgsign = false\n[core]\n\thooksPath = /dev/null\n` +
-      routes.map(({ origin, local }) => `[url "${local}"]\n\tinsteadOf = ${origin}\n`).join(""),
+      routes
+        .map(
+          ({ origin, local }) =>
+            `[url "${local.replaceAll("\\", "/")}"]\n\tinsteadOf = ${origin}\n`,
+        )
+        .join(""),
   );
 }
 

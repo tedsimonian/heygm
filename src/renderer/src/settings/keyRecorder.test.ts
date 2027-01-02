@@ -100,11 +100,11 @@ describe("Keyboard settings' recorder", () => {
       kind: "free",
     });
     const moves = recorderVerdict("cards.next", { key: "k", meta: true }, DEFAULT_BINDINGS);
-    expect(moves.kind === "moves" && withoutKeyMarks(moves.words)).toBe(
+    expect(moves.kind === "moves" && withoutKeyMarks(moves.words, false)).toBe(
       "⌘K already runs “Search commands” anywhere in the window. Saving moves it here, and “Search commands” will have no key.",
     );
     const keeps = recorderVerdict("cards.next", { key: "=", meta: true }, DEFAULT_BINDINGS);
-    expect(keeps.kind === "moves" && withoutKeyMarks(keeps.words)).toMatch(
+    expect(keeps.kind === "moves" && withoutKeyMarks(keeps.words, false)).toMatch(
       /“Make everything larger” keeps its other keys\.$/,
     );
     expect(

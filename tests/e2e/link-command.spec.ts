@@ -1,6 +1,5 @@
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
@@ -13,6 +12,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
+import { thisUser } from "./thisUser";
 
 /**
  * An approved plan, piece 3: "`heygm link` prints a link for
@@ -38,7 +38,7 @@ test.afterEach(async () => {
 const AT_FIRST_LAUNCH = {
   kind: "mac",
   window: true,
-  user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+  user: thisUser(),
 } as const;
 
 async function environment(data: string) {

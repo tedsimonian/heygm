@@ -1,6 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   type ElectronApplication,
@@ -19,6 +19,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { CHROMIUM_HOST_RULES, closedRunEnv, liveLane, NETWORK_FENCE } from "../helpers/closedRun";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
+import { throwawayHome } from "../helpers/throwawayHome";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
 import { launchDiagnostics } from "./launchDiagnostics";
@@ -569,7 +570,11 @@ export function hermeticEnv(input: {
     // Never inherit a leftover Vite dev server: e2e must load the bundle.
     ELECTRON_RENDERER_URL: "",
     HEYGM_USER_DATA_DIR: userDataDir,
-    HOME: homeDir,
+    ...throwawayHome(homeDir),
+    // An installer on Windows names its folder on the search path instead.
+    ...(process.platform === "win32"
+      ? { PATH: [join(homeDir, ".local", "bin"), process.env.PATH].join(delimiter) }
+      : {}),
     // Chromium's own Linux temporary files belong to this app, not the
     // run root, including when a process aborts during startup.
     TMPDIR: scratchDir("heygm-app-tmp-"),
@@ -710,7 +715,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
       // in software; without this its drawing process first starts Mesa's
       // software GL (llvmpipe, its compiler and a shader cache in the fresh
       // home) only to find GL unusable (docs/testing.md, "Drawing in software").
-      ...(process.platform === "linux" ? ["--disable-gpu"] : []),
+      // A hosted Windows runner has none either.
+      ...(process.platform === "linux" || (process.platform === "win32" && process.env.CI)
+        ? ["--disable-gpu"]
+        : []),
+      // Windows tells Chromium when another window covers this one, and a
+      // covered window stops drawing: tests side by side cover each other.
+      ...(process.platform === "win32" ? ["--disable-features=CalculateNativeWinOcclusion"] : []),
       // In a virtual Mac the app draws in software (tests/e2e/virtualMac.ts).
       ...virtualMacSwitches(),
       ...(options.args ?? []),

@@ -59,6 +59,11 @@ export type Core = {
    * once the helpers it cut mid-turn have settled, within a bound.
    */
   dispose: () => Promise<void>;
+  /**
+   * Lets go of the record's databases, once `dispose` is done and only where
+   * the record then moves on this disk: Windows moves no file that is open.
+   */
+  closeRecord: () => void;
 };
 
 export type CoreOptions = {
@@ -474,6 +479,10 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       ])
         .then(() => services.placed.answersWritten())
         .then(() => services.stopGitRoute());
+    },
+    closeRecord: () => {
+      services.knowledge?.close();
+      services.recordDatabase.close();
     },
   };
 }

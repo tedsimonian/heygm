@@ -1,5 +1,4 @@
 import { generateKeyPairSync } from "node:crypto";
-import { userInfo } from "node:os";
 import { claimLink } from "@core/devices/dial";
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -11,6 +10,7 @@ import { feedLine } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard, shownCardFrame } from "./stack";
+import { thisUser } from "./thisUser";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -77,7 +77,7 @@ test("a window on a computer that controls a GM that cannot confirm sets up a ph
     const grant = await claimLink(link, {
       kind: "mac",
       window: true,
-      user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+      user: thisUser(),
       name: PHONE.label,
     });
     const phone = await connectClient(grant, { system: { system: "ios", chip: "arm64" } });

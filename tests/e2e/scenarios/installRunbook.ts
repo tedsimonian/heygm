@@ -1,4 +1,5 @@
 import type { Scenario } from "../mockProvider";
+import { pathAtStart } from "../servedPath";
 
 export const ADD_RUNBOOK_PROMPT_MARKER = "add the runbook from ";
 export const REMOVE_RUNBOOK_PROMPT_MARKER = "remove the runbook ";
@@ -11,11 +12,7 @@ export const installRunbook: Scenario =
     const remove = latestUserTail.includes(REMOVE_RUNBOOK_PROMPT_MARKER);
     const marker = remove ? REMOVE_RUNBOOK_PROMPT_MARKER : ADD_RUNBOOK_PROMPT_MARKER;
     if (!latestUserTail.includes(marker)) return undefined;
-    const spec =
-      latestUserTail
-        .split(marker)[1]
-        ?.split(/["\\\n]/)[0]
-        ?.trim() ?? "";
+    const spec = pathAtStart(latestUserTail.split(marker)[1] ?? "");
     return {
       calls: [
         {

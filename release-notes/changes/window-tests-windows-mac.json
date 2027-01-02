@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "window-tests-windows-mac",
+      "reason": "Internal tests: GitHub plays the window tests on Windows and Mac machines each night. A project folder that Windows names in its short form is now read as the same folder, which few people meet."
+    }
+  ]
+}

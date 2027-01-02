@@ -63,7 +63,9 @@ function briefWords(body: string): string {
 
 /** The app's own copies the brief names, by path. */
 function namedCopies(words: string): string[] {
-  return [...words.matchAll(/^- [^\n]+?: (\/[^\n]+\.png)$/gm)].map((match) => match[1] ?? "");
+  return [...words.matchAll(/^- [^\n]+?: ((?:\/|[A-Z]:\\)[^\n]+\.png)$/gm)].map(
+    (match) => match[1] ?? "",
+  );
 }
 
 /** The receiving task's folder, independently of the paths its brief names. */

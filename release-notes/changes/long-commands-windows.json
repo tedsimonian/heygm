@@ -1,0 +1,54 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "long-commands-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Long files get written on Windows too",
+      "body": "When a helper wrote a long file in one go on Windows, nothing was written. Now the whole file is there. Your own HeyGM command also runs in Git Bash, and the message box calls the talk key by the name on your keyboard.",
+      "noPicture": "Nothing looks different: a file that used to be missing is there, and one key has its right name.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "home-move-sets-record-aside-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Moving HeyGM from a Windows PC puts the old data aside",
+      "body": "After a move to another computer, Windows could hold a file of the old data for a moment, and it stayed in place. HeyGM now waits until the file is free.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "The docs already say the old data goes aside.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "projects-folder-not-linked-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Games in your projects folder are no longer called linked",
+      "body": "On Windows, Settings called every game \"linked\", even one inside your own projects folder. Now only a game that lives somewhere else is.",
+      "noPicture": "Only one wrong word is gone from a project's row.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "reset-clears-read-only-windows",
+      "kind": "fix",
+      "area": "other",
+      "title": "Reset HeyGM clears old files on Windows too",
+      "body": "Windows does not delete a read-only file, or one that a closing program still holds. Reset HeyGM now handles both, so the old data is gone at the next start.",
+      "noPicture": "No screen changes.",
+      "noDocsSite": "A repair of something that should have worked all along.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

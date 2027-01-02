@@ -255,8 +255,8 @@ function hintWidthIn(style: CSSStyleDeclaration): ((hint: string) => number) | u
       "key" in part ? keyCapFaces(part.key).flat() : [],
     );
     const room = caps.reduce((sum, cap) => sum + KEY_ROOM + (cap.picture ? PICTURE_ROOM : 0), 0);
-    const drawn = withoutKeyMarks(hint) !== hint;
-    return widthOf(withoutKeyMarks(hint)) + (drawn ? room : 0);
+    const words = withoutKeyMarks(hint, thisDesktop().windows);
+    return widthOf(words) + (words !== hint ? room : 0);
   };
 }
 
@@ -641,7 +641,7 @@ export function ComposerField({
     }
   };
 
-  const words = hint === undefined ? undefined : withoutKeyMarks(hint);
+  const words = hint === undefined ? undefined : withoutKeyMarks(hint, thisDesktop().windows);
   // A native placeholder holds only words, so a hint that names a key is
   // drawn over the empty field and the placeholder keeps its place unseen.
   const drawn = value === "" && hint !== undefined && words !== hint;

@@ -12,6 +12,7 @@ import {
   secretRefSchema,
 } from "../../src/shared/secrets";
 import { ASK_EACH_TIME_LABEL, USE_WITHOUT_ASKING_LABEL } from "../../src/shared/taskBrowser";
+import { TRUE_PATH } from "../helpers/programName";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow } from "./layout";
@@ -391,28 +392,31 @@ for (const theme of ["dark", "light"] as const) {
     try {
       await resizeWindow(app, page, { width: 960, height: 900 });
       await setThemeViaSettings(page, theme);
-      const receipt = await app.evaluate(async (_electron, entries) => {
-        const s = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
-        for (const entry of entries)
-          await s.put({
-            ...entry,
-            value: "invented-layout-proof-token",
-            expectedVersion: 0,
-            expectedRevision: null,
+      const receipt = await app.evaluate(
+        async (_electron, { entries, program }) => {
+          const s = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets;
+          for (const entry of entries)
+            await s.put({
+              ...entry,
+              value: "invented-layout-proof-token",
+              expectedVersion: 0,
+              expectedRevision: null,
+            });
+          return s.commandFor({ task: "" }).inject({
+            id: "named-layout-proof",
+            reason: "Compare the website deployment credentials and billing access",
+            env: {
+              PRODUCTION_TOKEN: "website-production",
+              MIRROR_TOKEN: "website-production-mirror",
+              STAGING_TOKEN: "website-staging",
+              BILLING_TOKEN: "billing-read",
+            },
+            argv: [program],
+            cwd: "/",
           });
-        return s.commandFor({ task: "" }).inject({
-          id: "named-layout-proof",
-          reason: "Compare the website deployment credentials and billing access",
-          env: {
-            PRODUCTION_TOKEN: "website-production",
-            MIRROR_TOKEN: "website-production-mirror",
-            STAGING_TOKEN: "website-staging",
-            BILLING_TOKEN: "billing-read",
-          },
-          argv: ["/usr/bin/true"],
-          cwd: "/",
-        });
-      }, entries);
+        },
+        { entries, program: TRUE_PATH },
+      );
       expect(receipt.state).toBe("waiting");
       await runFromSearch(app, page, "settings.secrets");
       const section = settingsSection(page, "secrets");

@@ -1,5 +1,6 @@
 import { SECRETS_USE_ENDED_LEAD } from "../../../src/core/orchestrator/wakes";
 import { SECRETS_COMMAND } from "../../../src/core/secrets/commandWords";
+import { SH_PATH } from "../../helpers/programName";
 import type { Scenario } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
@@ -31,7 +32,7 @@ export function alwaysFollowsElsewhere(reference: string): Scenario {
               name: "bash",
               args: {
                 // The shell starts in the task's working copy there.
-                command: `${SECRETS_COMMAND} inject --env ${quote(JSON.stringify({ DEPLOY_KEY: reference }))} --reason ${quote(goal)} --id deploy -- /bin/sh "$PWD/deploy.sh" --staging`,
+                command: `${SECRETS_COMMAND} inject --env ${quote(JSON.stringify({ DEPLOY_KEY: reference }))} --reason ${quote(goal)} --id deploy -- ${quote(SH_PATH)} "$PWD/deploy.sh" --staging`,
                 description: "Run deploy.sh through Secrets",
               },
             },

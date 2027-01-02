@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { promisify } from "node:util";
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { decode } from "@toon-format/toon";
@@ -16,6 +16,7 @@ import { savedText } from "./savedText";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { shownCard } from "./stack";
 import { closeSite, onPage, stopTaskBrowsers } from "./taskBrowser";
+import { taskCommand } from "./taskCommand";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -90,10 +91,13 @@ async function signedInConsole(launched: LaunchedApp, id: string, html = CONSOLE
   );
   const said: string[] = [];
   const run = async (command: string, ...args: string[]) => {
-    const { stdout } = await promisify(execFile)(join(shell.path[0] as string, command), args, {
-      env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(":") },
-      encoding: "utf8",
-    });
+    const { stdout } = await promisify(execFile)(
+      ...taskCommand(join(shell.path[0] as string, command), args),
+      {
+        env: { ...hostEnv(), ...shell.env, PATH: [...shell.path, hostEnv().PATH].join(delimiter) },
+        encoding: "utf8",
+      },
+    );
     said.push(stdout);
     return stdout;
   };

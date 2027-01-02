@@ -125,9 +125,10 @@ async function remoteOf(dir: string): Promise<string | undefined> {
   }
 }
 
+/** The one spelling of a folder: git answers a Windows short name (`RUNNER~1`) in full, as `native` does. */
 function realPath(path: string): string {
   try {
-    return realpathSync(path);
+    return realpathSync.native(path);
   } catch {
     return resolve(path);
   }
@@ -1063,7 +1064,7 @@ export class RepoRegistry {
     if (changes.path !== undefined) {
       if (
         !(await isGitRepo(path)) ||
-        realpathSync(await git(path, ["rev-parse", "--show-toplevel"])) !== realpathSync(path)
+        realPath(await git(path, ["rev-parse", "--show-toplevel"])) !== realPath(path)
       )
         throw insideCheckoutRefusal();
     }

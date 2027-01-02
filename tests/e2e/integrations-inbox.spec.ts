@@ -13,9 +13,11 @@ import {
 } from "../../src/core/integrations";
 import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import type { Card } from "../../src/shared/cards";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
+import { askedPath } from "./scenarios/projectSetup";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -66,7 +68,7 @@ test.afterEach(async () => {
 function sh(line: string, path: string): Promise<{ stdout: string; exitCode: number }> {
   return new Promise((done) => {
     execFile(
-      "/bin/sh",
+      SH_PATH,
       ["-c", line],
       { env: { PATH: path, HOME: process.env.HOME } },
       (error, stdout) =>
@@ -187,7 +189,7 @@ test("a program's drop wakes the GM through the inbox turned on by keys", async 
   expect(old.stdout.split("\n")[0]).toBe(`notice: ${RENAMED_WORDS}`);
   const oldNameLine = door.locator("[data-inbox-old-name]");
   await expect(oldNameLine).toContainText(INBOX_COMMAND);
-  await expect(oldNameLine).toContainText(scriptDir);
+  await expect(oldNameLine).toContainText(askedPath(scriptDir));
   // A run that worked raises the warning card once for its folder (the person's direction A:
   // warn the people the removal would disrupt one version before it); the same folder again raises none.
   const warnings = async () =>
@@ -197,12 +199,12 @@ test("a program's drop wakes the GM through the inbox turned on by keys", async 
   await expect.poll(async () => (await warnings()).length).toBe(1);
   const [warning] = await warnings();
   expect(warning?.author).toBe("host");
-  expect(warning?.body).toContain(scriptDir);
+  expect(warning?.body).toContain(askedPath(scriptDir));
   expect(warning?.body).toContain(HEYGM_COMMAND);
   expect(
     (await sh(`cd '${scriptDir}' && ${oldLine} receipts`, process.env.PATH ?? "")).exitCode,
   ).toBe(0);
-  await expect(oldNameLine).toContainText(scriptDir);
+  await expect(oldNameLine).toContainText(askedPath(scriptDir));
   expect(await warnings()).toHaveLength(1);
 
   const rules = () => page.evaluate(async () => (await window.heygm.automation.list()).rules);

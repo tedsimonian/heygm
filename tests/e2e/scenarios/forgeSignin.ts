@@ -180,7 +180,9 @@ export const forgeSignin: Scenario =
       }
       const receipt = JSON.parse(results[5] ?? "{}");
       if (results.length === 6) {
-        return call("bash", { command: `unzip -p '${receipt.path}' measurement.json` });
+        return call("bash", {
+          command: `unzip -p '${receipt.path.replaceAll("\\", "/")}' measurement.json`,
+        });
       }
       if (results.length === 7) {
         return call("report", {

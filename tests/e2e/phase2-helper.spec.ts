@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { cardMetaWords, GM_CARD_META } from "../../src/shared/cards";
@@ -11,6 +11,7 @@ import {
   MOCK_ANSWER_TITLE,
   MOCK_GM_CHAT_TEXT,
 } from "./mockProvider";
+import { expectPrivate } from "./privateFile";
 import { promptInput } from "./prompt";
 import { activityFrame, feedLineOf } from "./rails";
 import { cardMeta, noteDone, shownCard } from "./stack";
@@ -83,8 +84,7 @@ test("a question yields one answer card from GM", async () => {
 });
 
 test("the app-scoped auth file is clamped to 0600", async () => {
-  const mode = statSync(join(launched.userDataDir, "auth", "auth.json")).mode & 0o777;
-  expect(mode).toBe(0o600);
+  await expectPrivate(join(launched.userDataDir, "auth", "auth.json"));
 });
 
 test("the pi user config under HOME stays untouched", async () => {

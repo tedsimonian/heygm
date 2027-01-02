@@ -64,6 +64,11 @@ function face(raw: string, windows: boolean): KeyCapFace {
   return { raw, ...(FACES[raw] ?? { text: raw }) };
 }
 
+/** One key's name in words, where nothing is drawn: a field's own hint, or a spoken name. The Windows key is "Win" there. */
+export function keyName(label: string, windows: boolean): string {
+  return face(label, windows).text || label;
+}
+
 function isKey(word: string): boolean {
   return [...word].length === 1 || word in FACES || /^F\d{1,2}$/.test(word);
 }
@@ -97,9 +102,15 @@ export function markKey(label: string): string {
   return `${OPEN}${label}${CLOSE}`;
 }
 
-/** The sentence without its marks, for a screen reader and a native placeholder. */
-export function withoutKeyMarks(words: string): string {
-  return words.replaceAll(OPEN, "").replaceAll(CLOSE, "");
+/** The sentence without its marks, each key by its name (`keyName`), for a screen reader and a native placeholder. */
+export function withoutKeyMarks(words: string, windows: boolean): string {
+  return words
+    .split(OPEN)
+    .map((part, at) => {
+      const end = at === 0 ? -1 : part.indexOf(CLOSE);
+      return end < 0 ? part : keyName(part.slice(0, end), windows) + part.slice(end + CLOSE.length);
+    })
+    .join("");
 }
 
 /** The key names a fixed hint writes out, in each language's own spelling, and the key each is. */

@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
 import { existsSync, rmSync, writeFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
@@ -16,6 +15,7 @@ import { openDevices, openDevicesPage } from "./deviceFixtures";
 import { builtAppDir, hermeticEnv, launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { windowShot } from "./pictures";
+import { thisUser } from "./thisUser";
 
 const OFF = '{"disableRemoteAccess":true}';
 
@@ -83,7 +83,7 @@ test("the organization suspends a paired computer and its controls until the pol
       kind: "mac",
       name: "Studio Mac",
       window: true,
-      user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+      user: thisUser(),
     });
     const peer = await connectClient(device);
     peers.push(peer);

@@ -2,7 +2,8 @@ import type { Gms } from "@core/devices/gms";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { takeStopsLeftHere } from "@core/homeMove/leavingStops";
 import type { HomeHandOver } from "@core/homeMove/outgoing";
-import { HOME_MOVING, setAsideRecord, WAY_BACK_KEY } from "@core/homeMove/record";
+import { HOME_MOVING, setAsideRecordOnceFree, WAY_BACK_KEY } from "@core/homeMove/record";
+import { hostPlatformProfile } from "@core/platform";
 import { workFromWindow } from "@core/workMode/fromWindow";
 import { HERE } from "@shared/deviceNames";
 import { replayedPointing } from "@shared/events";
@@ -189,14 +190,17 @@ export class ShellHome {
       end("restart");
       return;
     }
-    const userData = this.host.mode?.kind === "home" ? this.host.mode.core.paths.userData : null;
+    const core = this.host.mode?.kind === "home" ? this.host.mode.core : null;
+    const userData = core?.paths.userData ?? null;
     await this.stopHome().catch((error: unknown) =>
       console.warn(`[shell] the GM did not stop cleanly: ${String(error)}`),
     );
     const work = this.options.work;
     let aside: string | null = null;
     try {
-      if (userData) aside = setAsideRecord(userData, handOver.move, [HOME_MOVING, WAY_BACK_KEY]);
+      if (hostPlatformProfile().windows) core?.closeRecord();
+      if (userData)
+        aside = await setAsideRecordOnceFree(userData, handOver.move, [HOME_MOVING, WAY_BACK_KEY]);
     } catch (error) {
       console.warn(`[shell] could not set the moved record aside: ${String(error)}`);
     }

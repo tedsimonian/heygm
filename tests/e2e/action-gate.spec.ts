@@ -124,7 +124,8 @@ test("under Ask first a stopped command runs once on the person's yes, on a card
     expect(stopped).toContain(stoppedWords(record));
     const body = await cardBody(page, GATE_CARD_TITLE);
     expect(body).toContain('data-gm-call="gate"');
-    expect(body).toContain(proof);
+    // The card shows the call as JSON, which writes a Windows path's backslashes twice.
+    expect(body).toContain(JSON.stringify(proof).slice(1, -1));
     expect(body).toContain("I would like to delete the build folder.");
     await card.screenshot({ path: test.info().outputPath("gate-card.png") });
     keep("gate-card-body.html", body);

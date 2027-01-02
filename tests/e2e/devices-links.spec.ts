@@ -1,5 +1,4 @@
 import { existsSync, readFileSync } from "node:fs";
-import { userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { ANNOUNCE_SERVICE } from "@core/devices/announce";
 import { claimLink } from "@core/devices/dial";
@@ -30,6 +29,7 @@ import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
 import { settingsTab } from "./settingsPlaces";
 import { waitForGmIdle } from "./studio";
+import { thisUser } from "./thisUser";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -48,7 +48,7 @@ import { pressKey } from "./windowKeys";
 const AT_FIRST_LAUNCH = {
   kind: "mac",
   window: true,
-  user: { name: userInfo().username, uid: process.getuid?.() ?? userInfo().uid },
+  user: thisUser(),
 } as const;
 
 async function addMacByLink(page: Page) {

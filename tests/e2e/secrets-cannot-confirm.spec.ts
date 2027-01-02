@@ -16,12 +16,14 @@ import {
   type SecretsView,
 } from "../../src/shared/secrets";
 import { disposableCustody } from "../helpers/disposableCustody";
+import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
+import { taskCommand } from "./taskCommand";
 import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 const TASK = {
@@ -120,7 +122,7 @@ test("a computer that cannot confirm the person turns off the studio's part of S
     const [bin] = shell.path;
     if (!bin) throw new Error("The task channel supplied no command folder.");
     const axi = async (args: string[]) => {
-      const result = await promisify(execFile)(join(bin, SECRETS_COMMAND), args, {
+      const result = await promisify(execFile)(...taskCommand(join(bin, SECRETS_COMMAND), args), {
         cwd,
         env: {
           ...hostEnv(),
@@ -133,7 +135,7 @@ test("a computer that cannot confirm the person turns off the studio's part of S
       return decode(result.stdout);
     };
     const mapping = JSON.stringify({ SERVICE_TOKEN: SECRET.ref });
-    expect(await axi(["check", "--env", mapping, "--", "/bin/sh", "check.sh"])).toEqual({
+    expect(await axi(["check", "--env", mapping, "--", SH_PATH, "check.sh"])).toEqual({
       check: { problem: "confirmation" },
       help: SECRETS_CHECK_WORDS.problem.confirmation,
     });
@@ -147,7 +149,7 @@ test("a computer that cannot confirm the person turns off the studio's part of S
         "--id",
         "staging-proof",
         "--",
-        "/bin/sh",
+        SH_PATH,
         "check.sh",
       ]),
     ).toMatchObject({

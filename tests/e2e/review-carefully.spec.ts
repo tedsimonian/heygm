@@ -31,6 +31,7 @@ import {
   reviewCarefully,
 } from "./scenarios/reviewCarefully";
 import { MOCK_REVIEWED_CHANGE, REVIEW_BRIEF_MARKER, reviewedTier } from "./scenarios/reviewedTier";
+import { pathFromServed, servedPathEnding } from "./servedPath";
 import { expectNoCard, factsStrip, shownCard } from "./stack";
 import { setThemeViaSettings } from "./theme";
 import { pressWindowKey, untilWindowCommands } from "./windowKeys";
@@ -206,9 +207,13 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   await expect.poll(() => briefed() ?? null, { timeout: 30_000 }).not.toBeNull();
   const brief = briefed();
   expect(brief).toContain("pull/57");
-  const saved = brief?.match(/(\/[^\s"\\]*merge-card-[^\s"\\]+\.html)/)?.[1];
+  const saved = new RegExp(servedPathEnding(String.raw`merge-card-[^\s"\\]+\.html`)).exec(
+    brief ?? "",
+  )?.[1];
   expect(saved).toBeDefined();
-  expect(readFileSync(saved as string, "utf8")).toContain("Ten consecutive runs passed");
+  expect(readFileSync(pathFromServed(saved as string), "utf8")).toContain(
+    "Ten consecutive runs passed",
+  );
 
   // 5. The pass on the version already pushed brings a new merge card:
   //    Careful, the review beside the checks, and no Review first.

@@ -62,6 +62,13 @@ describe("projectRowWords", () => {
     expect(projectRowWords({ ...cloned, path: `${FOLDER}-old/heygm` }, FOLDER, null)).toEqual([
       PROJECT_ROW_WORDS.linked,
     ]);
+    // Windows writes the same folder with either slash.
+    const windows = "C:\\Users\\kunchen\\games";
+    for (const path of [`${windows}\\heygm`, "C:/Users/kunchen/games/heygm"])
+      expect(projectRowWords({ ...cloned, path }, windows, null)).toEqual([]);
+    expect(projectRowWords({ ...cloned, path: `${windows}-old\\heygm` }, windows, null)).toEqual([
+      PROJECT_ROW_WORDS.linked,
+    ]);
     // Until the folder is read, nothing is called linked.
     expect(projectRowWords({ ...cloned, path: "/Users/kunchen/code/notes" }, null, null)).toEqual(
       [],

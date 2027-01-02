@@ -12,6 +12,15 @@ export const ADOPT_REPO_PROMPT_MARKER = "manage my folder at ";
 export const CLONE_REPO_PROMPT_MARKER = "manage the remote repository at ";
 export const INIT_REPO_PROMPT_MARKER = "start a new project ";
 
+/**
+ * A path as the two asks above name it: with forward slashes, which Windows
+ * takes too, since the stand-in model reads the path out of JSON text, where a
+ * backslash ends it.
+ */
+export function askedPath(path: string): string {
+  return path.replaceAll("\\", "/");
+}
+
 export const projectSetup: Scenario =
   () =>
   ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {

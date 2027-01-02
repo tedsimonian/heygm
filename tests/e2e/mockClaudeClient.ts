@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { CLAUDE_FOLDER_FILE, ownFolderFor } from "../../src/core/claude/claudeAuth";
 import { OWN_FOLDER_PREFIX } from "../../src/core/claude/claudeTranscript";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
+import { shellProgram, startableScript } from "../helpers/programStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
@@ -194,9 +195,11 @@ export function writeMockClaudeClient(dir: string, options: MockClaudeClientOpti
     readsLog: options.listModelsLog ?? null,
   };
   if (!options.turns) {
-    return writeClientScript(
-      dir,
-      `const { email, plan, version, listing, hangMs, readsLog, turns } = ${JSON.stringify({ ...settings, turns: null })};`,
+    return startableScript(
+      writeClientScript(
+        dir,
+        `const { email, plan, version, listing, hangMs, readsLog, turns } = ${JSON.stringify({ ...settings, turns: null })};`,
+      ),
     );
   }
   const prepared = boxedExecutables();
@@ -300,6 +303,8 @@ if (turns !== null && runsTurns) {
   mkdirSync(configDir, { recursive: true, mode: 0o700 });
   mkdirSync(tmp, { recursive: true });
   const env = { ...process.env };
+  // Windows names the search path "Path", and a copy of the environment tells it from "PATH".
+  for (const name of Object.keys(env)) if (name.toUpperCase() === "PATH") delete env[name];
   for (const name of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_OAUTH_REFRESH_TOKEN"]) {
     delete env[name];
   }
@@ -311,7 +316,7 @@ if (turns !== null && runsTurns) {
     HEYGM_MOCK_CLAUDE_KEYCHAIN_LOG: join(home, ${JSON.stringify(STATE_DIR)}, "keychain-lookups.log"),
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
     DISABLE_AUTOUPDATER: "1",
-    PATH: turns.shimDir + delimiter + (env.PATH ?? ""),
+    PATH: turns.shimDir + delimiter + (process.env.PATH ?? ""),
   });
   const client = spawn(turns.client, args, { stdio: "inherit", env });
   for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"]) {
@@ -449,7 +454,7 @@ catch { process.stderr.write("unconfigured HOME\\n"); process.exit(2); }
 const { email, plan, version, listing, hangMs, readsLog, turns } = settings;
 `,
   );
-  const launcher = process.platform === "win32" ? path : join(dir, "claude-stub");
+  const launcher = process.platform === "win32" ? startableScript(path) : join(dir, "claude-stub");
   if (process.platform !== "win32") {
     // Exec retains the actual client's stdin, stdout and signal/exit boundary,
     // without paying for a second Node runtime on every real turn.
@@ -914,7 +919,7 @@ exec ${shellLiteral(client)} "$@"
     { mode: 0o755 },
   );
   chmodSync(path, 0o755);
-  return path;
+  return shellProgram(path);
 }
 
 /** The initialize handshake reads rows or the client's literal error response from this file. */
