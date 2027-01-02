@@ -99,6 +99,7 @@ import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
+import { readTaskBranches } from "./tasks/taskBranches";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
@@ -1141,6 +1142,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "gm:tasks:board": (read) => services.taskProtocol.boardRead(read),
 
     "gm:tasks:detail": (taskId, read) => namedFor(read, services.taskProtocol.detail(taskId)),
+
+    "gm:tasks:branches": async (taskId) => {
+      const task = services.tasks.get(taskId);
+      const repo = task?.repoId ? services.repos.get(task.repoId) : undefined;
+      return task && repo ? readTaskBranches(repo, task, services.tasks.listActive()) : null;
+    },
 
     // The task card's Helper tab (docs/task-card-tabs.md, "The Helper tab").
     // The window on this computer applies a tail itself; a paired view or phone only once its hello lists it.

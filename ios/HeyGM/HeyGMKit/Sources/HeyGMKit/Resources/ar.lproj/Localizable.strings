@@ -671,6 +671,10 @@
 "cardAdvanced" = "معلومات متقدمة";
 "cardAdvancedAi" = "الذكاء الاصطناعي والتكلفة";
 "cardAdvancedAsked" = "ما طلبته";
+"cardAdvancedBranchDrawing" = "فروع لعبتك، الأحدث حفظًا أولًا";
+"cardAdvancedBranchEmpty" = "لا شيء محفوظ هنا بعد";
+"cardAdvancedBranchGone" = "هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.";
+"cardAdvancedBranchStarts" = "يبدأ هنا: %1$@";
 "cardAdvancedClose" = "إغلاق";
 "cardAdvancedCopy" = "النسخة";
 "cardAdvancedCopyGame" = "لعبتك";

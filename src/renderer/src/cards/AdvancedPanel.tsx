@@ -8,11 +8,12 @@ import { type ComponentProps, type CSSProperties, useEffect, useMemo, useState }
 import { chooseAdvancedTab, setAdvancedOpen, useAdvancedTab } from "../app/advancedOpen";
 import { factStripOf, movedStripOf } from "../app/stage/entryView";
 import { useShellStore } from "../app/store";
-import { helperOf, helperTitle } from "../character/cartridge/helperOf";
+import { helperOf } from "../character/cartridge/helperOf";
 import { Button } from "../design";
 import { TabStrip } from "../design/core/TabStrip";
 import { Age, useMinute } from "../design/core/TaskFacts";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { BranchDrawing } from "./BranchDrawing";
 import { cutsCard } from "./bodyFold";
 import { lineWords } from "./JobQuest";
 import { CardFactsFrame, HtmlCardBody } from "./PrototypeBody";
@@ -41,36 +42,6 @@ function RiskRows({ risk }: { risk: RiskAssessment }) {
         );
       })}
     </ul>
-  );
-}
-
-/** Your game stays on its line while the helper saves on a copy beside it. */
-function CopyPicture({ detail }: { detail: TaskDetail }) {
-  const helper = helperTitle(detail);
-  return (
-    <>
-      <svg className="copy" viewBox="0 0 320 84" role="img" aria-label={m.cardAdvancedCopySafe()}>
-        <path className="game" d="M8 20H312" />
-        <path className="work" d="M84 20V62H232" />
-        <path className="later" d="M232 62H280V24" />
-        <g className="game">
-          <path d="M16 12H32V28H16zM76 12H92V28H76z" />
-        </g>
-        <g className="work">
-          <path d="M136 54H152V70H136zM216 54H232V70H216z" />
-        </g>
-      </svg>
-      <ul className="key">
-        <li className="game">{m.cardAdvancedCopyGame()}</li>
-        <li className="work">{m.cardAdvancedCopyOf({ helper })}</li>
-      </ul>
-      <p>{m.cardAdvancedCopySafe()}</p>
-      {detail.repo?.branch && (
-        <p className="quiet">
-          {m.cardAdvancedCopyName()} <code>{detail.repo.branch}</code>
-        </p>
-      )}
-    </>
   );
 }
 
@@ -217,7 +188,7 @@ export function AdvancedPanel({
               <RecordAsked detail={detail} onOpenChange={openLink} />
             )}
             {chosen === "risk" && card?.risk && <RiskRows risk={card.risk} />}
-            {chosen === "copy" && detail && <CopyPicture detail={detail} />}
+            {chosen === "copy" && detail && <BranchDrawing detail={detail} />}
             {chosen === "files" && detail && (
               <TaskFilesView detail={detail} onOpenCard={openCard} onPicture={onPicture} />
             )}

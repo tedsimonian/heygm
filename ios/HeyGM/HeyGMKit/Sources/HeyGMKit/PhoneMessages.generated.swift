@@ -709,6 +709,11 @@ public enum PhoneMessages {
     public static func `cardAdvanced`() -> String { PhoneWords.format("cardAdvanced", []) }
     public static func `cardAdvancedAi`() -> String { PhoneWords.format("cardAdvancedAi", []) }
     public static func `cardAdvancedAsked`() -> String { PhoneWords.format("cardAdvancedAsked", []) }
+    public static func `cardAdvancedBranchDrawing`() -> String { PhoneWords.format("cardAdvancedBranchDrawing", []) }
+    public static func `cardAdvancedBranchEmpty`() -> String { PhoneWords.format("cardAdvancedBranchEmpty", []) }
+    public static func `cardAdvancedBranchGone`() -> String { PhoneWords.format("cardAdvancedBranchGone", []) }
+    public static func `cardAdvancedBranchMore`(`count`: Int) -> String { PhoneWords.format("cardAdvancedBranchMore", [`count`]) }
+    public static func `cardAdvancedBranchStarts`(`names`: String) -> String { PhoneWords.format("cardAdvancedBranchStarts", [`names`]) }
     public static func `cardAdvancedClose`() -> String { PhoneWords.format("cardAdvancedClose", []) }
     public static func `cardAdvancedCopy`() -> String { PhoneWords.format("cardAdvancedCopy", []) }
     public static func `cardAdvancedCopyGame`() -> String { PhoneWords.format("cardAdvancedCopyGame", []) }
@@ -13152,6 +13157,11 @@ extension PhoneWords {
         "cardAdvanced": [],
         "cardAdvancedAi": [],
         "cardAdvancedAsked": [],
+        "cardAdvancedBranchDrawing": [],
+        "cardAdvancedBranchEmpty": [],
+        "cardAdvancedBranchGone": [],
+        "cardAdvancedBranchMore": ["count"],
+        "cardAdvancedBranchStarts": ["names"],
         "cardAdvancedClose": [],
         "cardAdvancedCopy": [],
         "cardAdvancedCopyGame": [],
@@ -24922,6 +24932,7 @@ extension PhoneWords {
         "batchesPanelWaiting": "count",
         "batchesPanelWaitingCount": "count",
         "batchesPanelWhoPassedRunning": "count",
+        "cardAdvancedBranchMore": "count",
         "cardAfterMergeWait": "count",
         "cardAnswersDefaults": "count",
         "cardAnswersToAnswer": "count",

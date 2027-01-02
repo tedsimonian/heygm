@@ -773,6 +773,13 @@
     <string name="cardAdvanced">詳細情報</string>
     <string name="cardAdvancedAi">AIと費用</string>
     <string name="cardAdvancedAsked">あなたのお願い</string>
+    <string name="cardAdvancedBranchDrawing">ゲームのブランチ(新しい保存が先)</string>
+    <string name="cardAdvancedBranchEmpty">まだ何も保存されていません</string>
+    <string name="cardAdvancedBranchGone">このコピーはGMのコンピューターにないため、ブランチを描けません。</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">ほか%1$s件の保存</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">ここから開始: %1$s</string>
     <string name="cardAdvancedClose">閉じる</string>
     <string name="cardAdvancedCopy">コピー</string>
     <string name="cardAdvancedCopyGame">あなたのゲーム</string>

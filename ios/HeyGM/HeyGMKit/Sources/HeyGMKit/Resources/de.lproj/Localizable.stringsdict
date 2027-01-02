@@ -531,6 +531,22 @@
       <string>Die fehlgeschlagene Überprüfung hat beim erneuten Lauf bestanden. Es wird von selbst zusammengeführt, sobald die anderen %1$ld Überprüfungen fertig sind. Du musst nichts tun.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld weiterer Stand</string>
+      <key>other</key>
+      <string>%1$ld weitere Stände</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

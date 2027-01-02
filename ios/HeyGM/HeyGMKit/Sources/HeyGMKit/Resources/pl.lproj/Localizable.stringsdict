@@ -663,6 +663,26 @@
       <string>Niezaliczona kontrola została zaliczona przy ponownym uruchomieniu. Pakiet scali się samodzielnie, gdy zakończy się pozostałe %1$ld kontroli. Nie musisz nic robić.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jeszcze %1$ld zapis</string>
+      <key>few</key>
+      <string>Jeszcze %1$ld zapisy</string>
+      <key>many</key>
+      <string>Jeszcze %1$ld zapisów</string>
+      <key>other</key>
+      <string>Jeszcze %1$ld zapisu</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
