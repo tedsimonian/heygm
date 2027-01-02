@@ -62,9 +62,20 @@
   "gameConsoleNote": "A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait.",
   "gameContinue": "Continue",
   "gameCostChange": "Change this amount",
-  "gameCostFirst": "In our tests, a small first version used about {low} to {high}. A bigger game uses more.",
+  "gameCostFirst": "In our tests, a small 2D game used about {low} to {high}. A rich 3D game used about {deep}, with the extra check HeyGM started. Yours can use more.",
   "gameCostLimit": "I stop and ask you at about {limit}.",
   "gameCostNoLimit": "The cost limit is off, so I do not stop to ask.",
+  "gameCostOnlyFirst": "The first version of this game used about {usd}. No other part is measured yet.",
+  "gameCostOwnFirst": {
+    "plural": "count",
+    "one": "Your last first version used about {high}.",
+    "other": "Your last {count} first versions used about {low} to {high}."
+  },
+  "gameCostParts": {
+    "plural": "count",
+    "one": "The last finished part of this game used about {high}.",
+    "other": "The last {count} finished parts of this game used about {low} to {high} each."
+  },
   "gameCostUses": "This uses the AI account you connected.",
   "gameCutEpic": "Nothing of the first $1 million each year, then 12%.",
   "gameCutGooglePlay": "In many countries 10% of the first $1 million each year, more after that, and 5% more when players pay through Google. Look up your players' countries.",

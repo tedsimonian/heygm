@@ -283,7 +283,7 @@ function BuildFirst({ game, played }: { game: GameView; played: PathAnswers["rou
   if (played === "yes" || played === "change") return null;
   return (
     <>
-      <CostNote repoId={game.repoId} first />
+      <CostNote repoId={game.repoId} work="first" />
       <div>
         <Button
           type="button"

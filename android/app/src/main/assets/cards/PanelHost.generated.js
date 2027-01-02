@@ -109507,41 +109507,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Change this amount`;
   }
   function gameCostFirst(input2) {
+    const deep = input2.deep;
     const high = input2.high;
     const low = input2.low;
     switch (currentLanguage()) {
       case "ar":
-        return `في اختباراتنا، استهلكت نسخة أولى صغيرة نحو ${low} إلى ${high}. واللعبة الأكبر تستهلك أكثر.`;
+        return `في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو ${low} إلى ${high}. واستهلكت لعبة ثلاثية الأبعاد غنية نحو ${deep}، مع الفحص الإضافي الذي بدأه HeyGM. وقد تستهلك لعبتك أكثر.`;
       case "cs":
-        return `V našich testech malá první verze spotřebovala asi ${low} až ${high}. Větší hra spotřebuje víc.`;
+        return `V našich testech malá 2D hra spotřebovala asi ${low} až ${high}. Bohatá 3D hra spotřebovala asi ${deep} i s kontrolou navíc, kterou spustil HeyGM. Ta vaše může spotřebovat víc.`;
       case "de":
-        return `In unseren Tests hat eine kleine erste Version etwa ${low} bis ${high} verbraucht. Ein größeres Spiel braucht mehr.`;
+        return `In unseren Tests hat ein kleines 2D-Spiel etwa ${low} bis ${high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa ${deep} verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.`;
       case "es":
-        return `En nuestras pruebas, una primera versión pequeña usó entre ${low} y ${high}, más o menos. Un juego más grande usa más.`;
+        return `En nuestras pruebas, un juego 2D pequeño usó entre ${low} y ${high}, más o menos. Un juego 3D elaborado usó unos ${deep}, con la revisión extra que HeyGM inició. El tuyo puede usar más.`;
       case "fr":
-        return `Dans nos tests, une petite première version a coûté environ ${low} à ${high}. Un jeu plus grand coûte plus.`;
+        return `Dans nos tests, un petit jeu 2D a coûté environ ${low} à ${high}. Un jeu 3D riche a coûté environ ${deep}, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.`;
       case "ja":
-        return `私たちのテストでは、小さな最初のバージョンで約 ${low}～${high} かかりました。大きなゲームはもっとかかります。`;
+        return `私たちのテストでは、小さな2Dゲームで約 ${low}～${high} かかりました。作り込んだ3Dゲームでは、HeyGMが始めた追加の確認も含めて約 ${deep} でした。あなたのゲームはもっとかかることがあります。`;
       case "ko":
-        return `우리 테스트에서 작은 첫 버전에는 약 ${low}~${high}가 들었어요. 큰 게임은 더 들어요.`;
+        return `우리 테스트에서 작은 2D 게임에는 약 ${low}~${high}가 들었어요. 공들인 3D 게임에는 HeyGM이 시작한 추가 확인까지 약 ${deep}가 들었어요. 내 게임은 더 들 수 있어요.`;
       case "pl":
-        return `W naszych testach mała pierwsza wersja zużyła około ${low} do ${high}. Większa gra zużywa więcej.`;
+        return `W naszych testach mała gra 2D zużyła około ${low} do ${high}. Bogata gra 3D zużyła około ${deep}, razem z dodatkowym sprawdzeniem, które uruchomił HeyGM. Twoja może zużyć więcej.`;
       case "pt-BR":
-        return `Nos nossos testes, uma primeira versão pequena usou cerca de ${low} a ${high}. Um jogo maior usa mais.`;
+        return `Nos nossos testes, um jogo 2D pequeno usou cerca de ${low} a ${high}. Um jogo 3D caprichado usou cerca de ${deep}, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.`;
       case "ru":
-        return `В наших проверках маленькая первая версия потратила примерно от ${low} до ${high}. Большая игра тратит больше.`;
+        return `В наших проверках маленькая 2D-игра потратила примерно от ${low} до ${high}. Богатая 3D-игра потратила примерно ${deep} вместе с дополнительной проверкой, которую запустил HeyGM. Ваша может потратить больше.`;
       case "vi":
-        return `Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng ${low} đến ${high}. Trò chơi lớn hơn dùng nhiều hơn.`;
+        return `Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng ${low} đến ${high}. Một trò chơi 3D công phu dùng khoảng ${deep}, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.`;
       case "zh-Hans":
-        return `在我们的测试中，一个小的初版大约用了 ${low} 到 ${high}。更大的游戏会用得更多。`;
+        return `在我们的测试中，一个小的 2D 游戏大约用了 ${low} 到 ${high}。一个精致的 3D 游戏大约用了 ${deep}，包括 HeyGM 启动的额外检查。你的游戏可能会用得更多。`;
       case "zh-Hant":
-        return `在我們的測試中，一個小的初版大約用了 ${low} 到 ${high}。更大的遊戲會用得更多。`;
+        return `在我們的測試中，一個小的 2D 遊戲大約用了 ${low} 到 ${high}。一個精緻的 3D 遊戲大約用了 ${deep}，包括 HeyGM 啟動的額外檢查。你的遊戲可能會用得更多。`;
       case "en-XA":
-        return `[Îñ öûŕ ţéšţš, á šɱáļļ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${low} ţö ${high}. Å ƀîĝĝéŕ ĝáɱé ûšéš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ öûŕ ţéšţš, á šɱáļļ 2Ð ĝáɱé ûšéð áƀöûţ ${low} ţö ${high}. Å ŕîçĥ 3Ð ĝáɱé ûšéð áƀöûţ ${deep}, ŵîţĥ ţĥé éẋţŕá çĥéçķ ĤéýĜṀ šţáŕţéð. Ýöûŕš çáñ ûšé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In our tests, a small first version used about ‬${low}‮ to ‬${high}‮. A bigger game uses more.‬`;
+        return `‮In our tests, a small 2D game used about ‬${low}‮ to ‬${high}‮. A rich 3D game used about ‬${deep}‮, with the extra check HeyGM started. Yours can use more.‬`;
     }
-    return `In our tests, a small first version used about ${low} to ${high}. A bigger game uses more.`;
+    return `In our tests, a small 2D game used about ${low} to ${high}. A rich 3D game used about ${deep}, with the extra check HeyGM started. Yours can use more.`;
   }
   function gameCostLimit(input2) {
     const limit = input2.limit;
@@ -109613,6 +109614,310 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The cost limit is off, so I do not stop to ask.‬`;
     }
     return `The cost limit is off, so I do not stop to ask.`;
+  }
+  function gameCostOnlyFirst(input2) {
+    const usd = input2.usd;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استهلكت النسخة الأولى من هذه اللعبة نحو ${usd}. ولم يُقَس أي جزء آخر بعد.`;
+      case "cs":
+        return `První verze této hry spotřebovala asi ${usd}. Žádná další část ještě není změřená.`;
+      case "de":
+        return `Die erste Version dieses Spiels hat etwa ${usd} verbraucht. Andere Teile sind noch nicht gemessen.`;
+      case "es":
+        return `La primera versión de este juego usó unos ${usd}. Aún no se ha medido ninguna otra parte.`;
+      case "fr":
+        return `La première version de ce jeu a coûté environ ${usd}. Aucune autre partie n’est encore mesurée.`;
+      case "ja":
+        return `このゲームの最初のバージョンは約 ${usd} かかりました。ほかの部分はまだ測っていません。`;
+      case "ko":
+        return `이 게임의 첫 버전에는 약 ${usd}가 들었어요. 다른 부분은 아직 잰 적이 없어요.`;
+      case "pl":
+        return `Pierwsza wersja tej gry zużyła około ${usd}. Innych części jeszcze nie zmierzono.`;
+      case "pt-BR":
+        return `A primeira versão deste jogo usou cerca de ${usd}. Nenhuma outra parte foi medida ainda.`;
+      case "ru":
+        return `Первая версия этой игры потратила примерно ${usd}. Другие части ещё не измерены.`;
+      case "vi":
+        return `Phiên bản đầu tiên của trò chơi này dùng khoảng ${usd}. Chưa có phần nào khác được đo.`;
+      case "zh-Hans":
+        return `这个游戏的初版大约用了 ${usd}。其他部分还没有测量过。`;
+      case "zh-Hant":
+        return `這個遊戲的初版大約用了 ${usd}。其他部分還沒有測量過。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ṽéŕšîöñ öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${usd}. Ñö öţĥéŕ þáŕţ îš ɱéášûŕéð ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first version of this game used about ‬${usd}‮. No other part is measured yet.‬`;
+    }
+    return `The first version of this game used about ${usd}. No other part is measured yet.`;
+  }
+  function gameCostOwnFirst(input2) {
+    const count = formatNumber(input2.count);
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+          case "one":
+            return `استهلكت آخر نسخة أولى لك نحو ${high}.`;
+          case "two":
+            return `استهلكت آخر نسختين أوليين لك نحو ${low} إلى ${high}.`;
+          case "few":
+            return `استهلكت آخر ${count} نسخ أولى لك نحو ${low} إلى ${high}.`;
+          case "many":
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+          default:
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Vaše poslední první verze spotřebovala asi ${high}.`;
+          case "few":
+            return `Vaše poslední ${count} první verze spotřebovaly asi ${low} až ${high}.`;
+          case "many":
+            return `Vašich posledních ${count} první verze spotřebovalo asi ${low} až ${high}.`;
+          default:
+            return `Vašich posledních ${count} prvních verzí spotřebovalo asi ${low} až ${high}.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Deine letzte erste Version hat etwa ${high} verbraucht.`;
+          default:
+            return `Deine letzten ${count} ersten Versionen haben etwa ${low} bis ${high} verbraucht.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Tu última primera versión usó unos ${high}.`;
+          case "many":
+            return `Tus últimas ${count} primeras versiones usaron entre ${low} y ${high}, más o menos.`;
+          default:
+            return `Tus últimas ${count} primeras versiones usaron entre ${low} y ${high}, más o menos.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Votre dernière première version a coûté environ ${high}.`;
+          case "many":
+            return `Vos ${count} dernières premières versions ont coûté environ ${low} à ${high}.`;
+          default:
+            return `Vos ${count} dernières premières versions ont coûté environ ${low} à ${high}.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `あなたの直近${count}件の最初のバージョンは、約 ${low}～${high} かかりました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `최근 첫 버전 ${count}개에는 약 ${low}~${high}가 들었어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Twoja ostatnia pierwsza wersja zużyła około ${high}.`;
+          case "few":
+            return `Twoje ostatnie ${count} pierwsze wersje zużyły około ${low} do ${high}.`;
+          case "many":
+            return `Twoje ostatnie ${count} pierwszych wersji zużyło około ${low} do ${high}.`;
+          default:
+            return `Twoje ostatnie ${count} pierwszej wersji zużyło około ${low} do ${high}.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Sua última primeira versão usou cerca de ${high}.`;
+          case "many":
+            return `Suas últimas ${count} primeiras versões usaram cerca de ${low} a ${high}.`;
+          default:
+            return `Suas últimas ${count} primeiras versões usaram cerca de ${low} a ${high}.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ваша последняя первая версия потратила примерно ${high}.`;
+          case "few":
+            return `Ваши последние ${count} первые версии потратили примерно от ${low} до ${high}.`;
+          case "many":
+            return `Ваши последние ${count} первых версий потратили примерно от ${low} до ${high}.`;
+          default:
+            return `Ваши последние ${count} первой версии потратили примерно от ${low} до ${high}.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phiên bản đầu tiên gần nhất của bạn dùng khoảng ${low} đến ${high}.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你最近 ${count} 个初版大约用了 ${low} 到 ${high}。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你最近 ${count} 個初版大約用了 ${low} 到 ${high}。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ýöûŕ ļášţ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${high}. ~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ ļášţ ${count} ƒîŕšţ ṽéŕšîöñš ûšéð áƀöûţ ${low} ţö ${high}. ~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Your last first version used about ‬${high}‮.‬`;
+          default:
+            return `‮Your last ‬${count}‮ first versions used about ‬${low}‮ to ‬${high}‮.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Your last first version used about ${high}.`;
+      default:
+        return `Your last ${count} first versions used about ${low} to ${high}.`;
+    }
+  }
+  function gameCostParts(input2) {
+    const count = formatNumber(input2.count);
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `استهلك آخر ${count} جزء مكتمل من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "one":
+            return `استهلك آخر جزء مكتمل من هذه اللعبة نحو ${high}.`;
+          case "two":
+            return `استهلك آخر جزأين مكتملين من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "few":
+            return `استهلكت آخر ${count} أجزاء مكتملة من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "many":
+            return `استهلك آخر ${count} جزءًا مكتملًا من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          default:
+            return `استهلك آخر ${count} جزء مكتمل من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Poslední hotová část této hry spotřebovala asi ${high}.`;
+          case "few":
+            return `Poslední ${count} hotové části této hry spotřebovaly asi ${low} až ${high} každá.`;
+          case "many":
+            return `Posledních ${count} hotové části této hry spotřebovalo asi ${low} až ${high} každá.`;
+          default:
+            return `Posledních ${count} hotových částí této hry spotřebovalo asi ${low} až ${high} každá.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Der letzte fertige Teil dieses Spiels hat etwa ${high} verbraucht.`;
+          default:
+            return `Die letzten ${count} fertigen Teile dieses Spiels haben je etwa ${low} bis ${high} verbraucht.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La última parte terminada de este juego usó unos ${high}.`;
+          case "many":
+            return `Las últimas ${count} partes terminadas de este juego usaron entre ${low} y ${high} cada una, más o menos.`;
+          default:
+            return `Las últimas ${count} partes terminadas de este juego usaron entre ${low} y ${high} cada una, más o menos.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La dernière partie finie de ce jeu a coûté environ ${high}.`;
+          case "many":
+            return `Les ${count} dernières parties finies de ce jeu ont coûté environ ${low} à ${high} chacune.`;
+          default:
+            return `Les ${count} dernières parties finies de ce jeu ont coûté environ ${low} à ${high} chacune.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `このゲームの直近${count}件の完成した部分は、それぞれ約 ${low}～${high} かかりました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이 게임에서 최근 완성한 부분 ${count}개에는 각각 약 ${low}~${high}가 들었어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ostatnia gotowa część tej gry zużyła około ${high}.`;
+          case "few":
+            return `Ostatnie ${count} gotowe części tej gry zużyły około ${low} do ${high} każda.`;
+          case "many":
+            return `Ostatnie ${count} gotowych części tej gry zużyło około ${low} do ${high} każda.`;
+          default:
+            return `Ostatnie ${count} gotowej części tej gry zużyło około ${low} do ${high} każda.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A última parte pronta deste jogo usou cerca de ${high}.`;
+          case "many":
+            return `As últimas ${count} partes prontas deste jogo usaram cerca de ${low} a ${high} cada uma.`;
+          default:
+            return `As últimas ${count} partes prontas deste jogo usaram cerca de ${low} a ${high} cada uma.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Последняя готовая часть этой игры потратила примерно ${high}.`;
+          case "few":
+            return `Последние ${count} готовые части этой игры потратили примерно от ${low} до ${high} каждая.`;
+          case "many":
+            return `Последние ${count} готовых частей этой игры потратили примерно от ${low} до ${high} каждая.`;
+          default:
+            return `Последние ${count} готовой части этой игры потратили примерно от ${low} до ${high} каждая.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phần đã xong gần nhất của trò chơi này dùng khoảng ${low} đến ${high} mỗi phần.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `这个游戏最近完成的 ${count} 个部分，每个大约用了 ${low} 到 ${high}。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `這個遊戲最近完成的 ${count} 個部分，每個大約用了 ${low} 到 ${high}。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ţĥé ļášţ ƒîñîšĥéð þáŕţ öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${high}. ~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ţĥé ļášţ ${count} ƒîñîšĥéð þáŕţš öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${low} ţö ${high} éáçĥ. ~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮The last finished part of this game used about ‬${high}‮.‬`;
+          default:
+            return `‮The last ‬${count}‮ finished parts of this game used about ‬${low}‮ to ‬${high}‮ each.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `The last finished part of this game used about ${high}.`;
+      default:
+        return `The last ${count} finished parts of this game used about ${low} to ${high} each.`;
+    }
   }
   function gameCostUses() {
     switch (currentLanguage()) {
@@ -421342,6 +421647,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameCostFirst,
     gameCostLimit,
     gameCostNoLimit,
+    gameCostOnlyFirst,
+    gameCostOwnFirst,
+    gameCostParts,
     gameCostUses,
     gameCutEpic,
     gameCutGooglePlay,
@@ -432155,9 +432463,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameConsoleNote": [],
     "gameContinue": [],
     "gameCostChange": [],
-    "gameCostFirst": ["high", "low"],
+    "gameCostFirst": ["deep", "high", "low"],
     "gameCostLimit": ["limit"],
     "gameCostNoLimit": [],
+    "gameCostOnlyFirst": ["usd"],
+    "gameCostOwnFirst": ["count", "high", "low"],
+    "gameCostParts": ["count", "high", "low"],
     "gameCostUses": [],
     "gameCutEpic": [],
     "gameCutGooglePlay": [],
