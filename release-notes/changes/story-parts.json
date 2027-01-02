@@ -1,0 +1,22 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "story-parts",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A Story page that fits your game",
+      "body": "Switch on only the parts your game needs: chapters, quests, lore to find, lines, item words, people and places. A game with chapters shows one line from the beginning to the end. Start with a person, a place or the end, and answer one short question at a time. One button puts a scene in your game, and the page shows where players meet it. Stories you already have stay whole.",
+      "picture": {
+        "dark": "story-parts-dark.webp",
+        "light": "story-parts-light.webp",
+        "alt": "A story as one line: chapter 1, chapter 2 and the end, with what happens in each"
+      },
+      "noDocsSite": "The docs site gets its new pages and pictures together once every screen has the new look.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

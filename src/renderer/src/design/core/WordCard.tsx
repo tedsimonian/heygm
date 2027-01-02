@@ -9,6 +9,8 @@ const CLOSE_AFTER = 300;
 /** The least room a card keeps from the window's edge, and from the word it is about. */
 const EDGE = 8;
 const GAP = 6;
+/** How far a page slides as it arrives (8px) and a little more: a word that moved no further still stands by its card. */
+const SLIDE = 12;
 
 /** Where the word stands in the window. */
 export type WordBox = Pick<DOMRect, "left" | "top" | "bottom">;
@@ -99,11 +101,12 @@ export function WordCard({
       if (!root.current?.contains(event.target as Node)) onClose();
     };
     // The word moves away from under its card when the page scrolls; the card's own scroll does not count.
-    // Nor does one that ended as the card opened: the browser tells of it a frame later, the word still in place.
+    // Nor does one that ended as the card opened: the browser tells of it a frame later, with the word
+    // still in place, or a few pixels on while its page slides in.
     const onScroll = (event: Event) => {
       if (root.current?.contains(event.target as Node)) return;
       const word = opener?.getBoundingClientRect();
-      if (word?.left !== box.left || word.top !== box.top) onClose();
+      if (!word || Math.hypot(word.left - box.left, word.top - box.top) > SLIDE) onClose();
     };
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("pointerdown", onDown, true);

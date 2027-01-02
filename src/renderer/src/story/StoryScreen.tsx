@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { storyCards } from "@shared/story/card";
-import { storyProblems } from "@shared/story/checks";
+import { type StoryProblem, storyProblems } from "@shared/story/checks";
+import { storyLine, storyParts, storyQuests, storyTies } from "@shared/story/parts";
 import {
   emptyContent,
   STORY_PAGE_KINDS,
@@ -8,93 +9,117 @@ import {
   type StoryOutline,
   type StoryPage,
   type StoryPageKind,
+  type StoryPartId,
   type StoryShelf,
-  type StoryToolId,
   type StoryWriterView,
-  storyTools,
   storyWaiting,
 } from "@shared/story/types";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { typingTarget } from "../app/notTypingKeys";
 import { Button, GroupedPills } from "../design";
 import { focusWithRing } from "../design/focus";
 import { openGamePath } from "../game/gamePathStore";
+import { Ask, type AskStart } from "./Ask";
+import {
+  type Desk,
+  DeskProvider,
+  type StoryToolId,
+  type StoryView,
+  withFirstChapters,
+} from "./desk";
 import { Finds } from "./Finds";
 import { PickSelect } from "./fields";
+import { InGame } from "./InGame";
 import { Lines } from "./Lines";
 import { landInNew } from "./landInNew";
 import { OutlineEditor } from "./OutlineEditor";
 import { lastStory, openWriterSettings, rememberStory, useStoryAsk } from "./openStory";
-import { PageEditor, type PageEditorHandle } from "./PageEditor";
+import { PageEditor } from "./PageEditor";
 import { PageMore, PageProblems, PageSuggestions, WriteHelp } from "./PageHelp";
+import { PagePanel } from "./PagePanel";
 import { Cast, People } from "./People";
-import { StoryBoard } from "./StoryBoard";
+import { GameCount } from "./Pieces";
+import { MoreTools, Plan } from "./Plan";
+import { happens } from "./pagesOf";
+import { ReadBook } from "./ReadBook";
+import { Begin, Choose, Deal, NoStory, Parts, Paste, WAYS } from "./Start";
 import { StoryNames } from "./StoryNames";
 import { StoryWorld } from "./StoryWorld";
 import { SuggestionCard } from "./SuggestionCard";
 import { changeOutline, type Saves, SavesContext, saveAll } from "./saves";
-import { startStory } from "./startStory";
 import { kindWord } from "./storyWords";
 import { Taste } from "./Taste";
 import { wishToMoment } from "./typed";
-import { toolWord, Ways } from "./Ways";
+import { WriteDesk } from "./WriteDesk";
 import "../app/work/work.css";
 import "./story.css";
+import "./storyDesk.css";
 
-/** What is open over the storyboard and the world. */
+/** What is open over the story's views, each with its way back to what it was opened from. */
 type StoryPlace =
   | { at: "page"; id: string }
   | { at: "suggestion"; id: string }
-  | { at: "outline" }
+  | { at: "tool"; tool: StoryToolId }
+  | { at: "ask"; start: AskStart }
+  | { at: "paste" | "deal" | "parts" | "choose" }
   /** The blind test, with where it was opened: Help me write on a page, or Settings. */
-  | { at: "taste"; pageId?: string; from: StoryPlace | null | "settings" };
-/** The page the whole story is written on, the list of pages, and the tools this game uses. */
-type View = "write" | "world" | StoryToolId;
-const viewOf = (kind: StoryPageKind): View => (kind === "scene" ? "scenes" : "world");
+  | { at: "taste"; pageId?: string };
 
-/** Where the story opens: its first tool, or else its words. */
-function firstView(book: StoryBook): View {
-  const [tool] = storyTools(book);
-  return tool ?? (book.outline.main || book.pages.length === 0 ? "write" : "world");
-}
+/** What in the view a place was opened from, which gets focus back. */
+const opener = (place: StoryPlace): string | null =>
+  place.at === "page" || place.at === "suggestion"
+    ? `[data-story-item="${place.id}"]`
+    : place.at === "tool"
+      ? `[data-story-tool="${place.tool}"]`
+      : place.at === "parts"
+        ? "[data-story-change-parts]"
+        : null;
+/** These bring their own way out; every other place has Back above it. */
+const OWN_WAY_OUT: readonly StoryPlace["at"][] = ["ask", "paste", "deal", "parts"];
 
 /**
- * The story of a game (docs/story.md, "The screen"): the storyboard of its
- * scenes, the world they happen in, and one page at a time. The person
- * writes and approves; AI only suggests.
+ * The story of a game (docs/story.md, "The screen"): its plan from the
+ * beginning to the end, a page to write on, the whole of it to read, and
+ * what of it is in the game. The person writes and approves; AI only suggests.
  */
 export function StoryScreen() {
   const [shelf, setShelf] = useState<StoryShelf | null>(null);
+  /** What each game calls itself, by its project. */
+  const [titles, setTitles] = useState<ReadonlyMap<string, string>>(new Map());
   const [writer, setWriter] = useState<StoryWriterView | null>(null);
   const [projectId, setProjectId] = useState<string | null>(lastStory);
   const [book, setBook] = useState<StoryBook | null>(null);
-  const [place, setPlace] = useState<StoryPlace | null>(null);
-  const asked = useStoryAsk((s) => s.asked);
-  useEffect(() => {
-    if (!asked) return;
-    if (asked === "taste") setPlace({ at: "taste", from: "settings" });
-    else {
-      setProjectId(asked.projectId);
-      setPlace({ at: "page", id: asked.pageId });
-    }
-    useStoryAsk.setState({ asked: null });
-  }, [asked]);
-  const [picked, setView] = useState<View | null>(null);
-  const [choosing, setChoosing] = useState(false);
+  const [places, setPlaces] = useState<readonly StoryPlace[]>([]);
+  const [card, setCard] = useState<string | null>(null);
+  const [view, setView] = useState<StoryView>("plan");
+  const [sceneId, setSceneId] = useState<string | null>(null);
+  /** The page made last, whose card lands on the plan. */
+  const [fresh, setFresh] = useState<string | null>(null);
   const [saves] = useState<Saves>(() => new Set());
-  const [ordering, setOrdering] = useState(false);
   const [removed, setRemoved] = useState<{ id: string; title: string } | null>(null);
-  const editor = useRef<PageEditorHandle>(null);
-  const main = useRef<HTMLDivElement>(null);
-  /** The page left last, whose card gets focus back. */
-  const left = useRef<string | null>(null);
   /** The page whose Help me write the blind test was opened from, to come back to. */
   const [helped, setHelped] = useState<string | null>(null);
   const [landing, setLanding] = useState<string | null>(null);
+  const main = useRef<HTMLDivElement>(null);
   const adding = useRef(false);
   const goBack = useRef<(() => void) | null>(null);
+  /** What gets focus once the place or the card that had it is gone. */
+  const returnTo = useRef<string | null>(null);
+  const place = places.at(-1);
 
-  // Escape goes back one place, to the storyboard or the world, before it leaves the story.
+  const asked = useStoryAsk((s) => s.asked);
+  useEffect(() => {
+    if (!asked) return;
+    if (asked === "taste") setPlaces([{ at: "taste" }]);
+    else {
+      setProjectId(asked.projectId);
+      setPlaces([{ at: "page", id: asked.pageId }]);
+    }
+    setCard(null);
+    useStoryAsk.setState({ asked: null });
+  }, [asked]);
+
+  // Escape goes back one place before it leaves the story.
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
@@ -123,6 +148,14 @@ export function StoryScreen() {
     return window.heygm.story.onChange(() => void read().catch(() => {}));
   }, [read]);
 
+  useEffect(() => {
+    window.heygm.game.list().then(
+      (games) => setTitles(new Map(games.map(({ repoId, name }) => [repoId, name]))),
+      // Without the titles, a game goes by its project's name.
+      () => {},
+    );
+  }, []);
+
   const shown = book?.projectId === chosen ? book : null;
   const problems = useMemo(
     () =>
@@ -136,20 +169,74 @@ export function StoryScreen() {
         : [],
     [shown],
   );
-  const cards = useMemo(() => (shown ? storyCards(shown) : null), [shown]);
-  const tools = shown ? storyTools(shown) : [];
-  // A tool put away while it is open gives way to the first one left.
-  const view: View =
-    picked && (picked === "write" || picked === "world" || tools.includes(picked))
-      ? picked
-      : shown
-        ? firstView(shown)
-        : "write";
-  const page = place?.at === "page" ? shown?.pages.find(({ id }) => id === place.id) : undefined;
-  const written =
-    !place && view === "write" && !choosing
-      ? shown?.pages.find(({ id }) => id === shown.outline.main)
-      : undefined;
+  const project = shelf?.books.find((held) => held.projectId === chosen)?.projectName ?? "";
+  const title = titles.get(chosen ?? "") || project;
+  const game = title === project ? title : `${title} (${project})`;
+
+  const go = async (next: readonly StoryPlace[], then?: () => void) => {
+    if (!(await saveAll(saves))) return;
+    setPlaces(next);
+    setCard(null);
+    setHelped(null);
+    then?.();
+    main.current?.scrollTo({ top: 0 });
+  };
+  const open = (next: StoryPlace) => {
+    returnTo.current = null;
+    return go([...places, next]);
+  };
+  const changeBook = async (next: (outline: StoryOutline) => StoryOutline) => {
+    if (!chosen) return;
+    await changeOutline(chosen, next);
+    await read();
+  };
+  const openTool = async (tool: StoryToolId) => {
+    if (tool !== "main") return open({ at: "tool", tool });
+    if (!chosen || !shown || adding.current) return;
+    const { main: held } = shown.outline;
+    if (held && shown.pages.some(({ id }) => id === held)) return open({ at: "page", id: held });
+    adding.current = true;
+    try {
+      const draft = emptyContent("lore", m.storyMainTitle());
+      const answer = await window.heygm.story.savePage({ projectId: chosen, draft });
+      if (!answer.saved) return;
+      await changeBook((outline) => ({ ...outline, main: answer.id }));
+      landInNew(() => void open({ at: "page", id: answer.id }), "[data-story-body]");
+    } finally {
+      adding.current = false;
+    }
+  };
+  const acts = useRef({ open, openTool, go, changeBook });
+  acts.current = { open, openTool, go, changeBook };
+  const desk = useMemo<Desk | null>(() => {
+    if (!shown) return null;
+    const cards = storyCards(shown);
+    return {
+      book: shown,
+      game,
+      cards,
+      parts: storyParts(shown) ?? [],
+      line: storyLine(shown),
+      quests: storyQuests(shown),
+      ties: storyTies(shown, cards.names),
+      fresh,
+      show: (next) => void acts.current.go([], () => setView(next)),
+      card: (id) => void saveAll(saves).then((saved) => saved && setCard(id)),
+      page: (id) => void acts.current.open({ at: "page", id }),
+      write: (id) =>
+        void acts.current.go([], () => {
+          setSceneId(id);
+          setView("write");
+        }),
+      ask: (start) => void acts.current.open({ at: "ask", start }),
+      tool: (tool) => void acts.current.openTool(tool),
+      changeBook: (next) => acts.current.changeBook(next),
+    };
+  }, [shown, game, fresh, saves]);
+
+  const held = (id: string | null | undefined) => shown?.pages.find((page) => page.id === id);
+  const page = place?.at === "page" ? held(place.id) : undefined;
+  const aside = place ? undefined : held(card);
   const suggestion =
     place?.at === "suggestion" ? shown?.suggestions.find(({ id }) => id === place.id) : undefined;
 
@@ -162,21 +249,26 @@ export function StoryScreen() {
     setLanding(null);
   }, [landing, page?.id]);
 
-  // Opening a page, or going back, takes away the button that was pressed.
-  const at = place ? ("id" in place ? place.id : place.at) : null;
-  const drawn = place?.at !== "page" || page !== undefined;
+  // Opening a place, or going back, takes away the button that was pressed.
+  const at = `${places.length} ${place?.at ?? view} ${card ?? ""}`;
+  const drawn = desk !== null && (place?.at !== "page" || page !== undefined);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each place opened or left moves focus once
   useEffect(() => {
-    if (!drawn) return;
-    const last = left.current;
-    left.current = at;
-    if (at === last || document.activeElement !== document.body) return;
-    const find = (selector: string) => main.current?.querySelector<HTMLElement>(selector);
-    const to =
-      at === null
-        ? find(removed?.id === last ? "[data-story-undo]" : `[data-story-item="${last}"]`)
-        : find("[data-story-back]");
-    if (to) focusWithRing(to);
-  }, [at, drawn, removed]);
+    if (!drawn || card) return;
+    const frame = requestAnimationFrame(() => {
+      const find = (selector: string | null) =>
+        selector ? main.current?.querySelector<HTMLElement>(selector) : null;
+      const back = find(returnTo.current);
+      returnTo.current = null;
+      if (document.activeElement !== document.body) return;
+      const to =
+        (removed ? find("[data-story-undo]") : null) ??
+        back ??
+        (place ? (find("[data-story-back]") ?? find("[data-story-places] button")) : null);
+      if (to) focusWithRing(to);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [at, drawn]);
 
   if (!shelf) return <div data-story-screen="" />;
   if (!chosen) {
@@ -193,29 +285,20 @@ export function StoryScreen() {
     );
   }
 
-  const open = (next: StoryPlace | null) => {
-    setPlace(next);
-    setHelped(null);
-    setOrdering(false);
-    setChoosing(false);
-    main.current?.scrollTo({ top: 0 });
+  const saveFirst = async () => ((await saveAll(saves)) ? 0 : null);
+  const closeCard = async () => {
+    if (!(await saveAll(saves))) return;
+    returnTo.current = `[data-story-item="${card}"]`;
+    setCard(null);
   };
-  const openPage = (id: string) => open({ at: "page", id });
-  // From the storyboard and the list, back is where the page itself is kept; a tool keeps its own place.
-  const back = page && (view === "scenes" || view === "world") ? viewOf(page.draft.kind) : view;
-  const changeBook = async (next: (outline: StoryOutline) => StoryOutline) => {
-    await changeOutline(chosen, next);
-    await read();
+  const leave = () => {
+    if (!place) return;
+    if (place.at === "taste" && places.length === 1 && !place.pageId) return openWriterSettings();
+    returnTo.current = opener(place);
+    const { pageId = null } = place.at === "taste" ? place : {};
+    void go(places.slice(0, -1), () => setHelped(pageId));
   };
-  const startWriting = async () => {
-    const answer = await window.heygm.story.savePage({
-      projectId: chosen,
-      draft: emptyContent("lore", m.storyMainTitle()),
-    });
-    if (!answer.saved) return;
-    await changeBook((outline) => ({ ...outline, main: answer.id }));
-    setView("write");
-  };
+  goBack.current = card && aside ? () => void closeCard() : place ? leave : null;
   const make = async (title: string, kind: StoryPageKind) => {
     await window.heygm.story.savePage({ projectId: chosen, draft: emptyContent(kind, title) });
     await read();
@@ -225,144 +308,205 @@ export function StoryScreen() {
       ...outline,
       notNames: [...new Set([...(outline.notNames ?? []), word.toLowerCase()])],
     }));
-  const saveOutline = async (book: StoryBook, outline: StoryOutline) => {
-    await window.heygm.story.saveOutline({ projectId: chosen, outline, revision: book.revision });
-    await read();
-  };
-  const add = async (kind: StoryPageKind) => {
+  const addPage = async (kind: StoryPageKind) => {
     // A double press makes one page.
     if (adding.current) return;
     adding.current = true;
     try {
-      await addPage(kind);
+      const draft = emptyContent(kind, m.storyUntitled({ kind: kindWord(kind) }));
+      const answer = await window.heygm.story.savePage({ projectId: chosen, draft });
+      if (!answer.saved) return;
+      await read();
+      await open({ at: "page", id: answer.id });
+      setLanding(answer.id);
     } finally {
       adding.current = false;
     }
   };
-  const addPage = async (kind: StoryPageKind) => {
-    const title = m.storyUntitled({ kind: kindWord(kind) });
-    const answer = await window.heygm.story.savePage({
-      projectId: chosen,
-      draft: emptyContent(kind, title),
-    });
-    if (!answer.saved) return;
-    // A new scene comes last in the story, where the storyboard shows it.
-    const last = shown?.outline.chapters.at(-1);
-    if (kind === "scene" && shown && last)
-      await saveOutline(shown, {
-        ...shown.outline,
-        chapters: shown.outline.chapters.map((chapter) =>
-          chapter === last ? { ...last, scenes: [...last.scenes, answer.id] } : chapter,
-        ),
-      });
-    else await read();
-    openPage(answer.id);
-    setLanding(answer.id);
-  };
-  const remove = (gone: StoryPage) => {
-    const { id, draft } = gone;
-    void window.heygm.story.remove({ pageId: id, removed: true });
+  const remove = async ({ id, draft }: StoryPage) => {
+    if (!(await saveAll(saves))) return;
+    await window.heygm.story.remove({ pageId: id, removed: true });
     setRemoved({ id, title: draft.title });
-    if (view === "scenes" || view === "world") setView(viewOf(draft.kind));
-    open(null);
+    await go(places.filter((one) => one.at !== "page" || one.id !== id));
   };
-  const leaveTaste = ({ from, pageId }: Extract<StoryPlace, { at: "taste" }>) => {
-    if (from === "settings") return openWriterSettings();
-    open(from);
-    setHelped(pageId ?? null);
-  };
-  goBack.current = place
-    ? () => {
-        if (place.at === "taste") return leaveTaste(place);
-        setView(back);
-        void saveFirst().then(() => open(null));
-      }
-    : choosing
-      ? () => setChoosing(false)
-      : null;
-  const saveFirst = async () => (await editor.current?.flush()) ?? null;
-  const drawPage = (shown: StoryBook, page: StoryPage) => (
-    <PageEditor
-      key={page.id}
-      handle={editor}
-      book={shown}
-      page={page}
-      asked={shown.suggestions.some(({ pageId }) => pageId === page.id)}
-      onOpen={openPage}
-      card={cards?.card(page.id)}
-      writer={writer}
-      suggestions={<PageSuggestions book={shown} page={page} saveFirst={saveFirst} />}
-      problems={
-        <PageProblems
-          book={shown}
-          page={page}
-          problems={problems.filter(({ pageId }) => pageId === page.id)}
-        />
-      }
-      help={
-        <WriteHelp
-          book={shown}
-          page={page}
-          writer={writer}
-          saveFirst={saveFirst}
-          onTaste={() => {
-            wishToMoment(page.id);
-            open({ at: "taste", pageId: page.id, from: place });
-          }}
-        />
-      }
-      helpOpen={helped === page.id}
-      more={
-        <PageMore
-          book={shown}
-          page={page}
-          writer={writer}
-          saveFirst={saveFirst}
-          namedIn={[...(cards?.names.get(page.id) ?? [])]}
-          onRemove={() => void saveFirst().then(() => remove(page))}
-        />
-      }
-    />
-  );
-  const drawView = (shown: StoryBook) => {
-    if (choosing)
-      return (
-        <Ways
-          tools={tools}
-          onTools={(next) => void changeBook((outline) => ({ ...outline, tools: next }))}
-          onDone={([first]) => {
-            setChoosing(false);
-            setView(first ?? "write");
-          }}
-        />
-      );
-    if (view === "finds") return <Finds book={shown} />;
-    if (view === "lines")
-      return (
-        <Lines
-          book={shown}
-          problems={problems}
-          onRemembers={() => void saveAll(saves).then((saved) => saved && open({ at: "outline" }))}
-        />
-      );
-    if (view === "people") return <People book={shown} />;
-    if (view === "write")
-      return written ? (
-        drawPage(shown, written)
-      ) : (
-        <StartWriting
-          book={shown}
-          onWrite={startWriting}
-          onStart={async () => {
-            await startStory(chosen, shown);
-            await read();
-          }}
-          onChoose={() => setChoosing(true)}
-        />
-      );
-    return null;
+  const pickParts = async (parts: readonly StoryPartId[]) => {
+    await changeBook((outline) => {
+      const named = { ...outline, parts: [...parts] };
+      return parts.includes("chapters") ? withFirstChapters(named) : named;
+    });
   };
 
+  const about = (page: StoryPage) => ({
+    suggestions: desk && <PageSuggestions book={desk.book} page={page} saveFirst={saveFirst} />,
+    problems: desk && (
+      <PageProblems
+        book={desk.book}
+        page={page}
+        problems={problems.filter(({ pageId }) => pageId === page.id)}
+      />
+    ),
+    help: desk && (
+      <WriteHelp
+        book={desk.book}
+        page={page}
+        writer={writer}
+        saveFirst={saveFirst}
+        onTaste={() => {
+          wishToMoment(page.id);
+          void open({ at: "taste", pageId: page.id });
+        }}
+      />
+    ),
+    more: desk && (
+      <PageMore
+        book={desk.book}
+        page={page}
+        writer={writer}
+        saveFirst={saveFirst}
+        namedIn={[...(desk.cards.names.get(page.id) ?? [])]}
+        onRemove={() => void remove(page)}
+      />
+    ),
+  });
+  const drawPlace = (desk: Desk, place: StoryPlace): ReactNode => {
+    const { book } = desk;
+    switch (place.at) {
+      case "page":
+        if (!page) return null;
+        return page.draft.kind === "cast" ? (
+          <Cast key={page.id} book={book} page={page} onRemove={() => void remove(page)} />
+        ) : (
+          <PageEditor
+            key={page.id}
+            book={book}
+            page={page}
+            asked={book.suggestions.some(({ pageId }) => pageId === page.id)}
+            onOpen={desk.page}
+            card={desk.cards.card(page.id)}
+            writer={writer}
+            helpOpen={helped === page.id}
+            {...about(page)}
+          />
+        );
+      case "suggestion":
+        return suggestion ? (
+          <SuggestionCard
+            key={suggestion.id}
+            suggestion={suggestion}
+            onAnswer={async (use) => {
+              const { pageId } = await window.heygm.story.answerSuggestion({
+                suggestionId: suggestion.id,
+                use,
+              });
+              await read();
+              const rest = places.slice(0, -1);
+              await go(use && pageId ? [...rest, { at: "page", id: pageId }] : rest);
+            }}
+          />
+        ) : null;
+      case "tool":
+        return (
+          <Tool
+            tool={place.tool}
+            desk={desk}
+            problems={problems}
+            onAdd={(kind) => void addPage(kind)}
+          />
+        );
+      case "taste":
+        return (
+          <Taste
+            projectId={chosen}
+            pageId={place.pageId}
+            writer={writer}
+            onPicked={setWriter}
+            onDone={leave}
+          />
+        );
+      case "ask":
+        return (
+          <Ask
+            start={place.start}
+            onDone={(made) => {
+              if (!made) return leave();
+              returnTo.current =
+                made.type === "line"
+                  ? '[data-story-shelf="lines"] > [data-story-piece-card]:last-of-type'
+                  : `[data-story-item="${made.id}"]`;
+              void read().then(() =>
+                go([], () => {
+                  setFresh(made.id);
+                  setView("plan");
+                }),
+              );
+            }}
+          />
+        );
+      case "paste":
+      case "deal": {
+        const Way = place.at === "paste" ? Paste : Deal;
+        return <Way onBack={leave} onUse={() => void read().then(() => go([]))} />;
+      }
+      case "parts":
+        return <Parts onDone={() => void go([], () => setView("plan"))} />;
+      case "choose":
+        return chooseWay;
+    }
+  };
+  const chooseWay = (
+    <Choose
+      onWay={(way) =>
+        void pickParts(WAYS[way]).then(() => {
+          setView("plan");
+          return go(way === "mix" ? [{ at: "parts" }] : []);
+        })
+      }
+      onNone={() => void pickParts([]).then(() => go([]))}
+    />
+  );
+  const drawView = (desk: Desk): ReactNode => {
+    const { book, parts } = desk;
+    if (storyParts(book) === null)
+      return (
+        <>
+          {chooseWay}
+          {book.pages.length > 0 ? <MoreTools /> : null}
+        </>
+      );
+    if (parts.length === 0) return <NoStory onChoose={() => void open({ at: "choose" })} />;
+    if (view === "write" && happens(parts))
+      return (
+        <WriteDesk
+          sceneId={sceneId}
+          onScene={(id) => void saveAll(saves).then((saved) => saved && setSceneId(id))}
+          helped={helped}
+          about={about}
+        />
+      );
+    if (view === "read") return <ReadBook />;
+    if (view === "game") return <InGame />;
+    // Words on things begin with their own shelves; the rest begins with a question.
+    const begins = happens(parts) || parts.includes("lore");
+    if (begins && book.pages.length + book.suggestions.length === 0)
+      return (
+        <>
+          <Begin
+            onPaste={() => void open({ at: "paste" })}
+            onDeal={() => void open({ at: "deal" })}
+            onChoose={() => void open({ at: "choose" })}
+          />
+          <MoreTools />
+        </>
+      );
+    return (
+      <Plan
+        suggestions={<NewPages book={book} onOpen={(id) => void open({ at: "suggestion", id })} />}
+      />
+    );
+  };
+
+  const tabs = desk !== null && desk.parts.length > 0;
+  const written = view === "write" && !place ? (sceneId ?? undefined) : undefined;
   return (
     <SavesContext.Provider value={saves}>
       <div data-story-screen="">
@@ -375,8 +519,11 @@ export function StoryScreen() {
                   variant="ghost"
                   data-story-undo=""
                   onClick={() => {
-                    void window.heygm.story.remove({ pageId: removed.id, removed: false });
-                    openPage(removed.id);
+                    const { id } = removed;
+                    void window.heygm.story
+                      .remove({ pageId: id, removed: false })
+                      .then(read)
+                      .then(() => open({ at: "page", id }));
                     setRemoved(null);
                   }}
                 >
@@ -384,154 +531,89 @@ export function StoryScreen() {
                 </Button>
               </p>
             ) : null}
-            {place && shown ? (
+            <header data-story-bar="" hidden={place !== undefined} inert={aside !== undefined}>
+              <h1>{m.storyTitle()}</h1>
+              {shelf.books.length > 1 ? (
+                <select
+                  data-story-select=""
+                  aria-label={m.storyProject()}
+                  value={chosen}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    void go([], () => {
+                      rememberStory(next);
+                      setProjectId(next);
+                      setView("plan");
+                      setSceneId(null);
+                    });
+                  }}
+                >
+                  {shelf.books.map((one) => (
+                    <option key={one.projectId} value={one.projectId}>
+                      {titles.get(one.projectId) || one.projectName}
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              {tabs ? (
+                <>
+                  <GroupedPills
+                    name={m.storyTitle()}
+                    htmlName="story-view"
+                    value={view === "write" && !happens(desk.parts) ? "plan" : view}
+                    options={[
+                      { value: "plan", label: m.storyPlan() },
+                      ...(happens(desk.parts)
+                        ? [{ value: "write" as const, label: m.storyToolWrite() }]
+                        : []),
+                      { value: "read", label: m.storyRead() },
+                      { value: "game", label: m.storyInGame() },
+                    ]}
+                    onChange={(next: StoryView) => desk.show(next)}
+                  />
+                  <Button
+                    variant="ghost"
+                    data-story-change-parts=""
+                    onClick={() => void open({ at: "parts" })}
+                  >
+                    {m.storyChangeParts()}
+                  </Button>
+                  <span data-story-spacer="" />
+                  <GameCount desk={desk} />
+                </>
+              ) : null}
+            </header>
+            {place && !OWN_WAY_OUT.includes(place.at) ? (
               <div>
-                <Button variant="ghost" data-story-back="" onClick={() => goBack.current?.()}>
-                  {place.at === "taste"
-                    ? m.storyBackPlain()
-                    : back === "scenes"
-                      ? m.storyBack()
-                      : back === "world"
-                        ? m.storyBackWorld()
-                        : m.storyBackPlain()}
+                <Button variant="ghost" data-story-back="" onClick={leave}>
+                  {m.storyBackPlain()}
                 </Button>
               </div>
-            ) : (
-              <header data-story-bar="">
-                <h1>{m.storyTitle()}</h1>
-                {shelf.books.length > 1 ? (
-                  <select
-                    data-story-select=""
-                    aria-label={m.storyProject()}
-                    value={chosen}
-                    onChange={(event) => {
-                      rememberStory(event.target.value);
-                      setProjectId(event.target.value);
-                      setView(null);
-                      open(null);
-                    }}
-                  >
-                    {shelf.books.map((held) => (
-                      <option key={held.projectId} value={held.projectId}>
-                        {held.projectName}
-                      </option>
-                    ))}
-                  </select>
-                ) : null}
-                <GroupedPills
-                  name={m.storyTitle()}
-                  htmlName="story-view"
-                  value={view}
-                  options={[
-                    { value: "write", label: m.storyToolWrite() },
-                    ...tools.map((tool) => ({ value: tool, label: toolWord(tool) })),
-                    { value: "world", label: m.storyWorld() },
-                  ]}
-                  onChange={(next: View) => {
-                    setView(next);
-                    setOrdering(false);
-                    setChoosing(false);
-                  }}
-                />
-                <Button
-                  variant="ghost"
-                  data-story-tools=""
-                  aria-pressed={choosing}
-                  onClick={() => setChoosing(!choosing)}
+            ) : null}
+            {desk ? (
+              <DeskProvider value={desk}>
+                <StoryNames
+                  cards={desk.cards}
+                  pageId={page?.id ?? aside?.id ?? written}
+                  onOpen={desk.page}
+                  onMake={(name, kind) => void make(name, kind)}
+                  onNotName={(word) => void notName(word)}
                 >
-                  {m.storyChangeTools()}
-                </Button>
-                <span data-story-spacer="" />
-                {choosing ? null : view === "scenes" ? (
-                  <>
-                    {shown?.outline.chapters.length ? (
-                      <Button
-                        variant="ghost"
-                        data-story-order=""
-                        aria-pressed={ordering}
-                        onClick={() => setOrdering(!ordering)}
-                      >
-                        {ordering ? m.storyOrderDone() : m.storyOrder()}
-                      </Button>
-                    ) : null}
-                    <Button variant="secondary" data-story-add="" onClick={() => void add("scene")}>
-                      {m.storyAddSceneLast()}
-                    </Button>
-                  </>
-                ) : view === "world" ? (
-                  <PickSelect
-                    label={m.storyAddPage()}
-                    choices={STORY_PAGE_KINDS.filter(
-                      (kind) => kind !== "scene" && kind !== "cast",
-                    ).map((kind) => ({
-                      value: kind,
-                      label: kindWord(kind),
-                    }))}
-                    onPick={(kind) => void add(kind as StoryPageKind)}
-                  />
-                ) : null}
-              </header>
-            )}
-            {!shown || !cards ? null : (
-              <StoryNames
-                cards={cards}
-                pageId={(page ?? written)?.id}
-                onOpen={(id) => void saveAll(saves).then((saved) => saved && openPage(id))}
-                onMake={(name, kind) => void make(name, kind)}
-                onNotName={(word) => void notName(word)}
-              >
-                {page ? (
-                  page.draft.kind === "cast" ? (
-                    <Cast
-                      key={page.id}
-                      book={shown}
-                      page={page}
-                      onRemove={() => void saveAll(saves).then(() => remove(page))}
+                  <div key={place?.at ?? view} data-story-places="" inert={aside !== undefined}>
+                    {place ? drawPlace(desk, place) : drawView(desk)}
+                  </div>
+                  {aside ? (
+                    <PagePanel
+                      key={aside.id}
+                      page={aside}
+                      onClose={() => void closeCard()}
+                      onRemove={() => void remove(aside)}
+                      suggestions={about(aside).suggestions}
                     />
-                  ) : (
-                    drawPage(shown, page)
-                  )
-                ) : suggestion ? (
-                  <SuggestionCard
-                    key={suggestion.id}
-                    suggestion={suggestion}
-                    onAnswer={async (use) => {
-                      const { pageId } = await window.heygm.story.answerSuggestion({
-                        suggestionId: suggestion.id,
-                        use,
-                      });
-                      await read();
-                      open(use && pageId ? { at: "page", id: pageId } : null);
-                    }}
-                  />
-                ) : place?.at === "outline" ? (
-                  <OutlineEditor
-                    key={chosen}
-                    book={shown}
-                    problems={problems.filter(({ pageId }) => pageId === undefined)}
-                  />
-                ) : place?.at === "taste" ? (
-                  <Taste
-                    projectId={chosen}
-                    pageId={place.pageId}
-                    writer={writer}
-                    onPicked={setWriter}
-                    onDone={() => leaveTaste(place)}
-                  />
-                ) : place ? null : choosing || (view !== "scenes" && view !== "world") ? (
-                  drawView(shown)
-                ) : (
-                  <Overview
-                    book={shown}
-                    view={view}
-                    cards={cards}
-                    ordering={ordering}
-                    onOpen={open}
-                    onOrder={(outline) => saveOutline(shown, outline)}
-                  />
-                )}
-              </StoryNames>
-            )}
+                  ) : null}
+                </StoryNames>
+              </DeskProvider>
+            ) : null}
           </div>
         </div>
       </div>
@@ -539,128 +621,83 @@ export function StoryScreen() {
   );
 }
 
-/** The Write tab before there is a page to write on. */
-function StartWriting({
-  book,
-  onWrite,
-  onStart,
-  onChoose,
+/** One of the story's tools, whole on the screen. */
+function Tool({
+  tool,
+  desk: { book, cards, page, tool: open },
+  problems,
+  onAdd,
 }: {
-  book: StoryBook;
-  onWrite: () => Promise<void>;
-  onStart: () => Promise<void>;
-  onChoose: () => void;
+  tool: StoryToolId;
+  desk: Desk;
+  problems: readonly StoryProblem[];
+  onAdd: (kind: StoryPageKind) => void;
 }) {
-  const [busy, setBusy] = useState(false);
-  const run = (what: () => Promise<void>) => {
-    setBusy(true);
-    void what().finally(() => setBusy(false));
-  };
-  const empty = book.pages.length + book.suggestions.length === 0;
-  return (
-    <div data-story-empty="">
-      <h2>{empty ? m.storyEmptyTitle() : m.storyWriteTitle()}</h2>
-      <p>{m.storyWriteBody()}</p>
-      <div data-story-row="wrap">
-        <Button
-          variant="primary"
-          data-story-write=""
-          disabled={busy}
-          onClick={() => landInNew(() => run(onWrite), "[data-story-body]")}
-        >
-          {m.storyWriteStart()}
-        </Button>
-        {empty ? (
-          <Button
-            variant="secondary"
-            data-story-start=""
-            disabled={busy}
-            onClick={() => run(onStart)}
-          >
-            {m.storyStart()}
-          </Button>
-        ) : null}
-      </div>
-      {empty ? (
-        <Button variant="ghost" data-story-choose="" onClick={onChoose}>
-          {m.storyWays()}
-        </Button>
-      ) : null}
-    </div>
-  );
+  switch (tool) {
+    case "finds":
+      return <Finds book={book} />;
+    case "lines":
+      return <Lines book={book} problems={problems} onRemembers={() => open("outline")} />;
+    case "people":
+      return <People book={book} />;
+    case "outline":
+      return (
+        <OutlineEditor
+          book={book}
+          problems={problems.filter(({ pageId }) => pageId === undefined)}
+        />
+      );
+    case "main":
+      return null;
+    case "pages": {
+      const waiting = storyWaiting(book);
+      return (
+        <>
+          <div data-story-row="wrap">
+            <h2>{m.storyMorePagesTitle()}</h2>
+            <span data-story-spacer="" />
+            <PickSelect
+              label={m.storyAddPage()}
+              choices={STORY_PAGE_KINDS.filter((kind) => kind !== "scene" && kind !== "cast").map(
+                (kind) => ({ value: kind, label: kindWord(kind) }),
+              )}
+              onPick={(kind) => onAdd(kind as StoryPageKind)}
+            />
+          </div>
+          {book.pages.length > 0 ? (
+            <p role="status" data-story-waiting="">
+              {waiting
+                ? `${m.storyWaiting({ count: waiting })} · ${m.storyOnlyApproved()}`
+                : m.storyAllApproved()}
+            </p>
+          ) : null}
+          <StoryWorld book={book} cards={cards} onOpen={page} />
+        </>
+      );
+    }
+  }
 }
 
-/** The storyboard or the world, with what waits for the person said first. */
-function Overview({
-  book,
-  view,
-  cards,
-  ordering,
-  onOpen,
-  onOrder,
-}: {
-  book: StoryBook;
-  view: "scenes" | "world";
-  cards: ReturnType<typeof storyCards>;
-  ordering: boolean;
-  onOpen: (place: StoryPlace) => void;
-  onOrder: (outline: StoryOutline) => Promise<void>;
-}) {
-  const pages = book.pages.filter(({ draft }) => viewOf(draft.kind) === view);
-  const held = new Set(pages.map(({ id }) => id));
-  // A page nobody has made yet is news on both.
+/** Pages AI suggests that nobody has made yet. */
+function NewPages({ book, onOpen }: { book: StoryBook; onOpen: (id: string) => void }) {
   const fresh = book.suggestions.filter(({ pageId }) => pageId === undefined);
-  const waiting = storyWaiting({
-    pages,
-    suggestions: book.suggestions.filter(({ pageId }) => pageId && held.has(pageId)),
-  });
-  const openPage = (id: string) => onOpen({ at: "page", id });
+  if (fresh.length === 0) return null;
   return (
-    <>
-      {pages.length ? (
-        <p role="status" data-story-waiting="">
-          {waiting
-            ? `${m.storyWaiting({ count: waiting })} · ${m.storyOnlyApproved()}`
-            : m.storyAllApproved()}
-        </p>
-      ) : null}
-      {fresh.length ? (
-        <section aria-label={m.storySuggestions()}>
-          <h3>{m.storySuggestions()}</h3>
-          {fresh.map(({ id, change }) => (
-            <button
-              key={id}
-              type="button"
-              className="gm-work-row"
-              data-story-item={id}
-              onClick={() => onOpen({ at: "suggestion", id })}
-            >
-              <i className="gm-lamp" data-tone="need" />
-              <b>{m.storyNewTitle({ title: change.title ?? "" })}</b>
-              <time>{m.storyRowOpen()}</time>
-            </button>
-          ))}
-        </section>
-      ) : null}
-      {view === "world" ? (
-        <StoryWorld book={book} cards={cards} onOpen={openPage} />
-      ) : (
-        <>
-          {pages.length === 0 && book.outline.chapters.length === 0 ? (
-            <p data-story-hint="">{m.storyNoScenes()}</p>
-          ) : null}
-          <StoryBoard book={book} ordering={ordering} onOpen={openPage} onOrder={onOrder} />
-          <div>
-            <Button
-              variant="ghost"
-              data-story-item="outline"
-              onClick={() => onOpen({ at: "outline" })}
-            >
-              {m.storyEditChapters()}
-            </Button>
-          </div>
-        </>
-      )}
-    </>
+    <section aria-label={m.storySuggestions()}>
+      <h3>{m.storySuggestions()}</h3>
+      {fresh.map(({ id, change }) => (
+        <button
+          key={id}
+          type="button"
+          className="gm-work-row"
+          data-story-item={id}
+          onClick={() => onOpen(id)}
+        >
+          <i className="gm-lamp" data-tone="need" />
+          <b>{m.storyNewTitle({ title: change.title ?? "" })}</b>
+          <time>{m.storyRowOpen()}</time>
+        </button>
+      ))}
+    </section>
   );
 }

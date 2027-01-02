@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   STORY_LIMITS,
   storyBookSchema,
+  storyBuildSchema,
   storyCheckedSchema,
   storyModelRefSchema,
   storyOnPurposeSchema,
@@ -58,6 +59,14 @@ export const storyChannels = {
     reach: "views",
     request: z.tuple([z.object({ pageId: id, revision })]),
     response: storySavedSchema,
+  },
+  /** The person wants these pages in the game: each draft is approved as they were shown it. */
+  "gm:story:pages:build": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([storyBuildSchema]),
+    response: z.object({ saved: z.boolean() }),
   },
   "gm:story:page:remove": {
     effect: "change",

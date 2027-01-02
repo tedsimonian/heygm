@@ -1,5 +1,7 @@
+import { storyStage } from "@shared/story/parts";
 import type { StoryContent, StoryModelRef } from "@shared/story/types";
 import { emptyContent } from "@shared/story/types";
+import type { TaskStatus } from "@shared/tasks";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { QuestionTurn } from "../session/questionTurns";
@@ -21,11 +23,15 @@ let answer: (text: string, instruction: string) => QuestionTurn;
 let turnFor: ((named: StoryModelRef) => QuestionTurn) | undefined;
 let picked: StoryModelRef | null;
 let ready: string[];
+let status: TaskStatus;
+let made: string[];
 let asked: { named?: StoryModelRef; text: string }[];
 
 beforeEach(() => {
   db = openDatabase(scratchDir("heygm-story-"));
   changes = 0;
+  status = "active";
+  made = [];
   picked = null;
   ready = ["strong", "small"];
   asked = [];
@@ -55,7 +61,8 @@ beforeEach(() => {
       { id: PROJECT, name: "Lantern Keeper" },
       { id: OTHER, name: "Other game" },
     ],
-    taskTitle: (id) => (id === "t1" ? "Build the bridge" : undefined),
+    task: (id) => (id === "t1" ? { title: "Build the bridge", status } : undefined),
+    madeSince: () => made,
     changed: () => {
       changes += 1;
     },
@@ -438,11 +445,112 @@ describe("the blind test", () => {
   });
 });
 
-describe("the tools a game shows", () => {
+describe("the parts a game shows", () => {
   it("lets the GM pick them only until the person has", () => {
-    expect(read({ action: "suggest", tells: ["finds", "people"] })).toContain("finds, people");
-    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
-    expect(read({ action: "suggest", tells: ["scenes"] })).toContain("Change tools");
-    expect(story.book(PROJECT).outline.tools).toEqual(["finds", "people"]);
+    expect(read({ action: "suggest", tells: ["lore", "people"] })).toContain("lore, people");
+    expect(story.book(PROJECT).outline.parts).toEqual(["lore", "people"]);
+    expect(read({ action: "suggest", tells: ["chapters"] })).toContain("Change parts");
+    expect(story.book(PROJECT).outline.parts).toEqual(["lore", "people"]);
+  });
+});
+
+describe("where the story is in the game", () => {
+  const build = (ids: string[], ask = ids) =>
+    story.build({
+      projectId: PROJECT,
+      pages: ids.map((id) => ({ id, revision: pageOf(id).revision })),
+      ask,
+    });
+  const stageOf = (id: string, line?: string) => {
+    const book = story.book(PROJECT);
+    const page = book.pages.find((held) => held.id === id);
+    if (!page) throw new Error("no such page");
+    return storyStage(book, page, line);
+  };
+
+  it("approves what the person wants in the game, all of it or nothing", () => {
+    const duel = add({ ...emptyContent("scene", "The duel"), body: "Mara draws." }, false);
+    const who = add(mara(), false);
+    const old = { id: who, revision: 7 };
+    const pages = [{ id: duel, revision: 1 }, old];
+    expect(story.build({ projectId: PROJECT, pages, ask: [duel] })).toEqual({ saved: false });
+    expect(pageOf(duel).approved).toBeUndefined();
+    expect(story.book(PROJECT).asked).toEqual([]);
+
+    expect(build([duel, who], [duel])).toEqual({ saved: true });
+    expect(pageOf(who).approved?.version).toBe(1);
+    expect(stageOf(duel)).toBe("asked");
+    expect(stageOf(who)).toBe("idea");
+  });
+  it("is being built while the task works, in the game once it is done, and not when it is dropped", () => {
+    const duel = add({ ...emptyContent("scene", "The duel"), body: "Mara draws." });
+    const said = read(
+      {
+        action: "placed",
+        pages: ["the duel", "Nowhere"],
+        place: "The bridge",
+        picture: "art/b.png",
+      },
+      "t1",
+    );
+    expect(said).toContain("no approved page is called: Nowhere");
+    expect(stageOf(duel)).toBe("building");
+    status = "done";
+    expect(stageOf(duel)).toBe("in");
+    expect(story.book(PROJECT).placed).toMatchObject([
+      { pageId: duel, place: "The bridge", picture: "art/b.png", version: 1, landed: true },
+    ]);
+    status = "dropped";
+    expect(story.book(PROJECT).placed).toEqual([]);
+    expect(stageOf(duel)).toBe("ready");
+  });
+  it("can be asked for again once the work on it was dropped, before or after the helper read it", () => {
+    const lines = [{ text: "Mind your light.", when: [] }];
+    const who = add({ ...mara(), body: "She keeps the lamps.", lines }, false);
+    build([who]);
+    const stages = () => [stageOf(who), stageOf(who, "Mind your light.")];
+    expect(stages()).toEqual(["asked", "asked"]);
+    made = ["t1"];
+    expect(stages()).toEqual(["asked", "asked"]);
+    status = "dropped";
+    expect(stages()).toEqual(["ready", "ready"]);
+
+    made = [];
+    status = "active";
+    read({ action: "read", pages: ["Mara"] }, "t1");
+    expect(stages()).toEqual(["asked", "asked"]);
+    status = "dropped";
+    expect(stages()).toEqual(["ready", "ready"]);
+  });
+  it("counts only the lines the helper named", () => {
+    const lines = ["Mind your light.", "I row."].map((text) => ({ text, when: [] }));
+    const who = add({ ...mara(), lines });
+    status = "done";
+    read(
+      { action: "placed", pages: ["Mara"], place: "The pier", lines: ["mind your light."] },
+      "t1",
+    );
+    expect(stageOf(who, "Mind your light.")).toBe("in");
+    expect(stageOf(who, "I row.")).toBe("ready");
+  });
+  it("is a helper's to say, with a place", () => {
+    add(mara());
+    expect(read({ action: "placed", pages: ["Mara"], place: "The pier" })).toContain(
+      "Only a helper",
+    );
+    expect(read({ action: "placed", pages: ["Mara"] }, "t1")).toContain("where players meet");
+    expect(story.book(PROJECT).placed).toEqual([]);
+  });
+  it("tells a helper what a person wants, what is different in a place and what a scene leads to", () => {
+    add({ ...mara(), want: "To light every lamp", block: "The sea" });
+    add({ ...emptyContent("place", "The pier"), rule: "Every night the sea takes one street" });
+    const scene = emptyContent("scene", "The dark");
+    add({
+      ...scene,
+      scene: scene.scene && { ...scene.scene, leadsTo: "Mara holds the last light" },
+    });
+    const text = read({ action: "read", pages: ["Mara", "The pier", "The dark"] });
+    for (const words of ["light every lamp", "The sea", "takes one street", "the last light"])
+      expect(text).toContain(words);
   });
 });

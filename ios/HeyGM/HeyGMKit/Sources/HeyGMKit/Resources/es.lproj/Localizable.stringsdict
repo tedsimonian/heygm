@@ -6159,6 +6159,78 @@
       <string>No se encontró ninguna contradicción. Leyó %1$ld páginas aprobadas.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld página que ya escribiste está a salvo.</string>
+      <key>many</key>
+      <string>%1$ld de páginas que ya escribiste están a salvo.</string>
+      <key>other</key>
+      <string>%1$ld páginas que ya escribiste están a salvo.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dentro</string>
+      <key>many</key>
+      <string>%1$ld dentro</string>
+      <key>other</key>
+      <string>%1$ld dentro</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld a salvo</string>
+      <key>many</key>
+      <string>%1$ld a salvo</string>
+      <key>other</key>
+      <string>%1$ld a salvo</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Crear también %1$ld suceso con él</string>
+      <key>many</key>
+      <string>Crear también %1$ld de sucesos, uno por párrafo</string>
+      <key>other</key>
+      <string>Crear también %1$ld sucesos, uno por párrafo</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -62,3 +62,24 @@ test("a card opened right after the page scrolled to its word stays, and closes 
     host.remove();
   }
 });
+
+test("a card opened while its page still slides in stays", async () => {
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  try {
+    flushSync(() => root.render(<Page />));
+    const word = host.querySelector<HTMLElement>("[data-word]");
+    if (!word) throw new Error("The page was not drawn.");
+    await frames(2);
+    // A page arrives from 8px below; here the slide ends just after the press, as on a slow computer.
+    host.style.transform = "translateY(8px)";
+    word.scrollIntoView({ block: "center" });
+    flushSync(() => word.click());
+    host.style.transform = "";
+    await frames(4);
+    expect(document.querySelector("[data-word-card]")).not.toBeNull();
+  } finally {
+    root.unmount();
+    host.remove();
+  }
+});

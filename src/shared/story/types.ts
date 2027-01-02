@@ -32,9 +32,20 @@ export const SUGGESTED_PAGE_KINDS = STORY_PAGE_KINDS.filter(
   (kind) => kind !== "note" && kind !== "cast",
 );
 
-/** The ways a game can tell its story, each a tool of the Story screen (docs/story.md, "Tools"). */
-export const STORY_TOOLS = ["scenes", "finds", "lines", "people"] as const;
-export type StoryToolId = (typeof STORY_TOOLS)[number];
+/** The parts a game's story can have, each switched on only where the game needs it (docs/story.md, "Parts"). */
+export const STORY_PARTS = [
+  "chapters",
+  "quests",
+  "lore",
+  "lines",
+  "items",
+  "people",
+  "places",
+] as const;
+export type StoryPartId = (typeof STORY_PARTS)[number];
+
+/** What a story saved before the parts holds in their place (`storyParts` reads it). */
+const OLD_TOOLS = ["scenes", "finds", "lines", "people"] as const;
 
 export const STORY_LIMITS = {
   title: 200,
@@ -93,6 +104,8 @@ const sceneSchema = z.object({
   /** What playing it changes, such as `trust += 1`. */
   effects: z.array(expression).max(STORY_LIMITS.effects),
   choices: z.array(choiceSchema).max(STORY_LIMITS.choices),
+  /** What is so once it has happened: the bridge to what comes next. */
+  leadsTo: z.string().max(STORY_LIMITS.fact).default(""),
 });
 export type StoryScene = z.infer<typeof sceneSchema>;
 
@@ -177,6 +190,11 @@ export const storyContentSchema = z.object({
   clues: z.array(storyFindSchema).max(STORY_LIMITS.facts),
   /** What this person or group says in the game, outside the scenes. */
   lines: z.array(lineSchema).max(STORY_LIMITS.lines).default([]),
+  /** A character's: what they want most, and what stands in the way. */
+  want: z.string().max(STORY_LIMITS.fact).default(""),
+  block: z.string().max(STORY_LIMITS.fact).default(""),
+  /** A place's: what is different there from our world. */
+  rule: z.string().max(STORY_LIMITS.fact).default(""),
   /** A secret's: the scene the player learns it in. Empty: not decided. */
   revealedIn: z.string().max(80),
   scene: sceneSchema.nullable(),
@@ -236,6 +254,8 @@ export const storyChapterSchema = z.object({
   id,
   title: z.string().max(STORY_LIMITS.title),
   scenes: z.array(id).max(STORY_LIMITS.scenes),
+  /** The last chapter, which every new one comes before. */
+  end: z.boolean().optional(),
 });
 export type StoryChapter = z.infer<typeof storyChapterSchema>;
 
@@ -244,8 +264,10 @@ export const storyOutlineSchema = z.object({
   title: z.string().max(STORY_LIMITS.title),
   chapters: z.array(storyChapterSchema).max(STORY_LIMITS.chapters),
   variables: z.array(storyVariableSchema).max(STORY_LIMITS.variables),
-  /** The tools the person picked for this game; absent until they pick, when what the story holds decides. */
-  tools: z.array(z.enum(STORY_TOOLS)).optional(),
+  /** The parts this game's story has: none for a game without one, absent until somebody picks. */
+  parts: z.array(z.enum(STORY_PARTS)).optional(),
+  /** Read only: what the person picked before there were parts. */
+  tools: z.array(z.enum(OLD_TOOLS)).optional(),
   /** The page the person writes the whole story on. */
   main: id.optional(),
   /** Words the person said are no name, in lower case. */
@@ -291,6 +313,24 @@ export const storyUseSchema = z.object({
 });
 export type StoryUse = z.infer<typeof storyUseSchema>;
 
+/** Where in the game a task put a page, as its helper said. */
+export const storyPlacedSchema = z.object({
+  pageId: id,
+  taskId: z.string(),
+  /** Where players meet it, in the helper's words. */
+  place: z.string(),
+  /** A picture of it among the game's own files. */
+  picture: z.string().optional(),
+  /** Which of a person's lines are in the game. */
+  lines: z.array(z.string()),
+  /** The approved version that was put in. */
+  version: z.number().int(),
+  at: z.number(),
+  /** The task's work is part of the game now; before that it is being built. */
+  landed: z.boolean(),
+});
+export type StoryPlaced = z.infer<typeof storyPlacedSchema>;
+
 /** Two quotes the person said do not fight each other, so no check raises them again. */
 export const storyOnPurposeSchema = z.object({
   pageId: id,
@@ -305,6 +345,9 @@ export const storyBookSchema = z.object({
   pages: z.array(storyPageSchema),
   suggestions: z.array(storySuggestionSchema),
   uses: z.array(storyUseSchema),
+  placed: z.array(storyPlacedSchema).default([]),
+  /** The pages the person asked the GM to put in the game, and when they last did. */
+  asked: z.array(z.object({ pageId: id, at: z.number() })).default([]),
   onPurpose: z.array(storyOnPurposeSchema),
 });
 export type StoryBook = z.infer<typeof storyBookSchema>;
@@ -403,6 +446,18 @@ export const storyWriteAskSchema = z.object({
 });
 export type StoryWriteAsk = z.infer<typeof storyWriteAskSchema>;
 
+/** The pages the person wants in the game, each as the draft they were shown. */
+export const storyBuildSchema = z.object({
+  projectId: id,
+  pages: z
+    .array(z.object({ id, revision: z.number().int() }))
+    .min(1)
+    .max(STORY_LIMITS.links),
+  /** The ones of them to ask the GM for; the others are only approved with them. */
+  ask: z.array(id),
+});
+export type StoryBuild = z.infer<typeof storyBuildSchema>;
+
 export type StoryPageState = "draft" | "changed" | "approved";
 
 /** Whether helpers see this page as it stands, an older version of it, or none. */
@@ -431,6 +486,7 @@ export const EMPTY_SCENE: StoryScene = {
   condition: "",
   effects: [],
   choices: [],
+  leadsTo: "",
 };
 
 export const EMPTY_CAST: StoryCast = { say: "", names: [], parts: [], rules: [], kept: [] };
@@ -445,6 +501,9 @@ export function emptyContent(kind: StoryPageKind, title: string): StoryContent {
     links: [],
     clues: [],
     lines: [],
+    want: "",
+    block: "",
+    rule: "",
     revealedIn: "",
     scene: kind === "scene" ? { ...EMPTY_SCENE } : null,
     cast: kind === "cast" ? { ...EMPTY_CAST } : null,
@@ -513,19 +572,6 @@ export function smallSuggestion({
   return change.addClues?.length === 1 ? "find" : null;
 }
 
-/** The tools a game's story shows: the ones picked, or else the ones it already uses. */
-export function storyTools(book: Pick<StoryBook, "pages" | "outline">): StoryToolId[] {
-  const { tools, chapters } = book.outline;
-  if (tools) return STORY_TOOLS.filter((tool) => tools.includes(tool));
-  const uses: Record<StoryToolId, boolean> = {
-    scenes: chapters.length > 0 || book.pages.some(({ draft }) => draft.kind === "scene"),
-    finds: book.pages.some(({ draft }) => draft.kind === "secret" || draft.clues.length > 0),
-    lines: book.pages.some(({ draft }) => draft.lines.length > 0),
-    people: book.pages.some(({ draft }) => draft.kind === "cast"),
-  };
-  return STORY_TOOLS.filter((tool) => uses[tool]);
-}
-
 /** Every scene id in the order the chapters give. */
 export function sceneOrder(outline: Pick<StoryOutline, "chapters">): string[] {
   return outline.chapters.flatMap((chapter) => chapter.scenes);
@@ -537,11 +583,16 @@ export function pageText(content: StoryContent): string {
   return [
     ...(scene ? [scene.synopsis, ...scene.beats] : []),
     content.body,
+    content.want,
+    content.block,
+    content.rule,
     ...content.facts.map((fact) => fact.text),
     ...content.clues.map((clue) => clue.text),
     ...content.lines.map((line) => line.text),
     ...(content.cast?.parts.flatMap((part) => part.choices.map((choice) => choice.text)) ?? []),
-    ...(scene ? scene.choices.flatMap((choice) => [choice.label, choice.noticed]) : []),
+    ...(scene
+      ? [...scene.choices.flatMap((choice) => [choice.label, choice.noticed]), scene.leadsTo]
+      : []),
   ]
     .filter((part) => part.trim() !== "")
     .join("\n\n");

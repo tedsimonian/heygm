@@ -40,17 +40,29 @@ A list shows eight names and a dashed "{count} more", and the whole picture is o
 ## Story
 
 **The bar** (`StoryScreen.tsx`).
-At most 1,080 wide: "Story", the game when there are several, grouped pills for the views, and a ghost "Change tools".
-Write is first and World last; Scenes, Things to find, Lines and Made-up people show only when the game uses them.
+At most 1,080 wide: "Story", the game when there are several, grouped pills for Plan, Write, Read and In your game, and a ghost "Change parts".
+Write and Read show only for a game with chapters or quests, and no bar shows before the first choice.
 Escape and the ghost back button go back one place, and focus returns to what was opened.
 
-**Scenes.**
-A strip of cards for each chapter, at least 210 wide, on `--bg-1` with a 2px `--line-1` border at `--radius-l`: four lines of its opening words, "After “{choice}”", its name, and its lamp.
-Hover lifts a card 2px, and Change order puts Earlier and Later on each one instead of opening it.
+**The first choice** (`Start.tsx`).
+Large cards on `--bg-1` with a neutral line drawing, a title in `--font-title` and one sentence; then a switch for each part, with an example game beside it.
+Nothing is ever switched on for good: a part put away says how many pages it keeps.
 
-**World.**
-One list for each kind of page, as many columns of 300 as fit, six rows and then a button for the rest.
-A row is 44 high with an 8px square lamp, the name and "Open", and opens in place before its page does.
+**One question at a time** (`Ask.tsx`).
+The question stands large on the left with examples to press and "Skip this", and the sheet on the right fills as the person answers.
+
+**The line** (`StoryLine.tsx`).
+Chapters stand in order from "Chapter 1" to "The end", each a knob on one line; the line is `--ok` as far as the story holds together and `--bg-3` after that.
+It grows over `--dur-page` when a new stretch holds, and stands still with reduced motion.
+The words between two chapters say what the first leads to.
+
+**Cards and shelves** (`Pieces.tsx`).
+A piece is a card with its name, one line of its words, who and where it is about, and its stage.
+A person, place or item shows a picture only when the game has one; until then a tile with its first letter, never a drawn character.
+A card opens its short form at the side of the plan.
+
+**In your game** (`InGame.tsx`).
+A piece in the game shows the game's own picture and the place in the helper's words; a piece that is not there yet shows its one next step.
 
 **A page.**
 Reading comes first: words at `--text-md`, at most 64 characters wide, then Approve (primary) and "Edit the words", which stick to the lower edge of a long form, and ghost "Help me write" and "More", which open a panel below.

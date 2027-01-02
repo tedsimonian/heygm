@@ -953,6 +953,7 @@ describe("ipc contract", () => {
       "gm:story:page:approve",
       "gm:story:page:remove",
       "gm:story:page:save",
+      "gm:story:pages:build",
       "gm:story:shelf",
       "gm:story:sort",
       "gm:story:suggestion:answer",

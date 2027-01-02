@@ -3,6 +3,7 @@ import type { CoreEventSink } from "../events";
 import { type HomeQuestionOptions, homeQuestionTurns } from "../session/homeQuestionTurns";
 import type { AppDatabase } from "../storage/db";
 import type { SettingsStore } from "../storage/settingsStore";
+import { closedIn } from "../tasks/taskCloses";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { StoryService } from "./storyService";
@@ -15,7 +16,7 @@ export function startHomeStory(
     db: AppDatabase;
     settings: Pick<SettingsStore, "getGmAccount" | "getStoryWriter">;
     repos: Pick<RepoRegistry, "list">;
-    tasks: Pick<TaskService, "get">;
+    tasks: Pick<TaskService, "get" | "list" | "onChange">;
     models: HomeQuestionOptions["models"] & { namedModels: () => StoryModelRef[] };
     nameOf: (model: StoryModelRef) => string;
     recordUsage: ConstructorParameters<typeof StoryWriter>[0]["recordUsage"];
@@ -32,6 +33,11 @@ export function startHomeStory(
     nameOf: options.nameOf,
     recordUsage: options.recordUsage,
   });
+  const changed = () => options.emit("gm:story:changed", {});
+  // Work that lands or is dropped moves its pages, so an open Story screen reads them again.
+  tasks.onChange((change) => {
+    if (closedIn(change).length > 0) changed();
+  });
   return new StoryService({
     store: new StoryStore(options.db),
     writer,
@@ -40,8 +46,12 @@ export function startHomeStory(
         .list()
         .filter((repo) => repo.kind !== "personal")
         .map(({ id, name }) => ({ id, name })),
-    taskTitle: (taskId) => tasks.get(taskId)?.title,
-    changed: () => options.emit("gm:story:changed", {}),
+    task: (taskId) => tasks.get(taskId),
+    madeSince: (projectId, at) =>
+      tasks
+        .list()
+        .flatMap((one) => (one.repoId === projectId && one.createdAt >= at ? one.id : [])),
+    changed,
     now: options.now,
   });
 }
