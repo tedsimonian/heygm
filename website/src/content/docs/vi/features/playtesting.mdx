@@ -1,0 +1,83 @@
+---
+title: Chơi thử
+description: HeyGM mở, chơi và chấm mọi phiên bản trước khi nó đến tay bạn.
+---
+import Look from '../../../../components/Look.astro';
+import Shot from '../../../../components/Shot.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Một AI nói “xong rồi” thì chưa cho bạn biết được mấy. Trò chơi có mở được không? Cú nhảy còn hoạt động không? HeyGM tìm ra bằng cách chơi nó.
+
+<Try
+	scene="playtest"
+	title="Bạn có dám gửi bản dựng này đi không?"
+	alt="Một lượt chạy thử được ghi lại của trò chơi mẫu. Không có bậc trong khoảng trống thì nhân vật rơi xuống. Có bậc thì nhân vật đến được lá cờ."
+	pick={{ key: 'step', options: ['Bản dựng đầu tiên', 'Sau khi sửa'] }}
+/>
+
+## Phiên bản nào cũng được kiểm tra
+
+Không phải thiết lập gì. Từ phiên bản đầu tiên trở đi, trước khi bạn nghe tin, những việc này diễn ra:
+
+1. **HeyGM mở trò chơi của bạn** và canh xem có sập, đứng hình, màn hình trống hay lỗi không. Bước kiểm tra này không tốn chút AI nào.
+2. **Nó chơi theo luật của chính trò chơi.** Việc lớn mang theo bài kiểm tra riêng, như “nhân vật qua được sông”. HeyGM nhấn phím để biết, và để mắt đến những khung hình chậm cùng bộ nhớ cứ phình ra.
+3. **Phiên bản không đạt quay về** với anh đã làm ra nó, kèm hình.
+4. **Giám khảo đọc mọi phiên bản đạt** và so với tầm nhìn của bạn.
+
+## Giám khảo
+
+Bạn nhờ làm cú rơi đáng sợ hơn. Bạn có được nó, và giờ cú rơi nào cũng đưa người chơi về vạch xuất phát. Không có gì sập, nhưng ngay ngày đầu bạn đã viết “Rơi xuống không bao giờ bị lùi lại xa”.
+
+**Giám khảo** nhớ dòng đó. Đó là một AI thứ hai, không làm ra phiên bản này, và nó đọc từng phiên bản cạnh [tầm nhìn của bạn](../one-record/). Khi một dòng bị vi phạm, anh kia có một cơ hội để sửa. Những gì còn lại hiện trên thẻ của bạn, với chính lời bạn bên cạnh.
+
+<Look
+	alt="Thẻ của một phiên bản đã xong của trò chơi mẫu. Nó ghi cái gì đã đổi, rằng trò chơi mở và chạy được, và giám khảo có một dòng cần xem."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'Chiếc thẻ', text: 'Phiên bản nào xong cũng đến với bạn như thế này: vì sao làm, cái gì đã đổi, và các bài kiểm tra thấy gì.' },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'Giám khảo', text: 'Nó chỉ ra dòng nào trong tầm nhìn của bạn và điều gì đi ngược lại: “Giờ rơi xuống là phải chơi lại cả màn.”' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'Một bài kiểm tra trượt', text: 'Nếu vẫn còn gì chưa đạt, thẻ cho bạn biết đó là gì. Không có gì bị giấu sau đèn xanh.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'Bạn quyết định', text: 'Nhấn <b>Chơi</b> và tự mình xem. Rồi đưa vào trò chơi, nhờ xem xét lại, hoặc bỏ đi.' },
+	]}
+/>
+
+Giám khảo chỉ góp ý. Có khi cú rơi mới hay hơn và dòng cũ phải đi, và đó là điều bạn nói. Bạn muốn tự chấm một mình? Có một công tắc.
+
+<Shot screen="judge-switch" alt="Trang cài đặt GM và trợ thủ, với công tắc tên là Chấm mỗi phiên bản theo tầm nhìn của tôi." caption="Cài đặt > GM và trợ thủ" />
+
+## Những trò chơi nó chơi được
+
+Game web được kiểm tra từ phiên bản đầu tiên. Với các loại khác, hãy nhờ GM thiết lập kiểm tra ngay khi trò chơi mở được.
+
+<Pick
+	title="Bạn đang làm gì?"
+	answers={[
+		{ pick: 'Web', name: 'Một game web', text: 'Chơi trong một trang ẩn trong lúc bạn cứ làm việc, trên máy tính nào cũng được. Đồng ý một lần cho cả dự án.' },
+		{ pick: 'Windows', name: 'Một game Windows', text: 'Chơi trong cửa sổ riêng trên máy Windows. Nó mượn màn hình, bàn phím và chuột của bạn một lát, nên HeyGM hỏi mỗi lần.' },
+		{ pick: 'Linux', name: 'Một game Linux', text: 'Chơi trên một màn hình ẩn riêng, trên máy Linux. Đồng ý một lần cho cả dự án.' },
+		{ pick: 'Android', name: 'Một game Android', text: 'Chơi trên một bản sao dùng một lần của trình giả lập Android, trên Windows hoặc Linux. Đồng ý một lần cho cả dự án.' },
+	]}
+/>
+
+Thứ gì nó không mở hay không thử được, nó ghi trên thẻ, kèm lý do.
+
+## Thêm một đôi mắt
+
+Khó mà thấy lỗi của chính mình, và AI cũng vậy. Một thay đổi rủi ro được giao cho anh không làm ra nó, trên mô hình của một công ty khác nếu bạn có kết nối.
+
+## Vui hay không, vẫn là bạn biết
+
+Máy tìm ra lỗi sập. Con người tìm ra sự nhàm chán. Khi một bản dựng đạt, hãy tự chơi, rồi đưa cho [ba đến năm người](https://unity.com/blog/how-to-playtest-your-first-video-game) chưa từng thấy nó.
+
+- **Trước khi chơi:** nói cho họ mục tiêu, và không gì khác.
+- **Trong lúc chơi:** lặng lẽ quan sát, kể cả khi xót ruột. Valve [không gợi ý, cũng không trả lời](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf) những người chơi thử Half-Life 2. Ghi lại chỗ họ dừng, thở dài hay cười.
+- **Sau khi chơi:** hỏi họ đã định làm gì.
+
+Dán những gì họ nói vào HeyGM, và mỗi ghi chú thành một chỗ sửa, một kế hoạch cho vòng sau, hoặc điều bạn quyết định để yên.
+
+## Bước tiếp theo
+
+- [Để studio làm tiếp liên tục](../keep-building/), giờ đây phiên bản nào cũng được kiểm tra
+- [Lắng nghe người chơi](../../learn/feedback/) và hiểu điều họ muốn nói
+- [Sửa một trò chơi chưa vui](../../guides/not-fun/)
+- [Làm mượt một trò chơi bị giật](../../learn/stutter/)

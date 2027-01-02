@@ -1,0 +1,74 @@
+---
+title: HeyGM là gì?
+description: Một nhà máy phần mềm để thiết kế và làm game, chạy ngay trên máy tính của bạn.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+Bạn mang ý tưởng đến. HeyGM mang đến cả studio: những tác nhân AI thiết kế, vẽ, viết mã và kiểm thử trò chơi của bạn, do một người bạn có thể trò chuyện dẫn dắt, đó là GM (viết tắt của game master).
+
+Đây là ứng dụng máy tính miễn phí, mã nguồn mở, làm ra chỉ để thiết kế và phát triển game.
+
+<Film
+	alt="Một câu chuyện bằng hình động gồm sáu cảnh. Một ý tưởng nhỏ đến tay GM, GM chia việc, các tác nhân lấp đầy cả bo mạch, một màn chơi từ những khối xám biến thành thung lũng ban đêm, lượt chơi thử rơi xuống một khoảng trống rồi chỗ đó được sửa, và trò chơi hoàn chỉnh chạy trên máy cầm tay."
+	scenes={[
+		{ name: 'Nói ra', text: '“Một nhân vật nhỏ phải về nhà trước khi trăng lặn.” Một câu là đủ.' },
+		{ name: 'Chia nhỏ', text: 'GM biến ý tưởng thành các công việc và giao mỗi việc cho đúng anh.' },
+		{ name: 'Mở rộng', text: 'Hai anh cho một chỗ sửa nhỏ, cả một tầng lầu cho một thế giới mới. Đội không có quy mô cố định.' },
+		{ name: 'Dựng lên', text: 'Màn chơi, hình ảnh, hoạt ảnh và mã được làm cùng lúc, từ cùng một câu chuyện và cùng những luật chơi.' },
+		{ name: 'Chơi thử', text: 'HeyGM chơi phiên bản mới trước. Nếu nhân vật không nhảy qua được, nó quay về để sửa.' },
+		{ name: 'Giữ lấy', text: 'Bạn nhận được một trò chơi cầm lên là chơi. Rồi bạn nói muốn đổi gì.' },
+	]}
+/>
+
+## Nhà máy xây riêng cho game
+
+Một tác nhân lập trình cho bạn một người thợ và một khung chat. **Nhà máy phần mềm cho bạn cả dây chuyền sản xuất**, với nhiều tác nhân cùng lên kế hoạch, xây dựng và kiểm tra một lúc.
+
+HeyGM là harness vận hành dây chuyền đó. Các tác nhân của nó hiểu vòng chơi cốt lõi, nhịp độ màn chơi và các trận đánh trùm, và chúng kiểm tra công việc bằng cách chơi thử.
+
+<Look
+	alt="Studio trong HeyGM: một máy chơi game cầm tay màu đỏ ở giữa bo mạch, với các băng game đang làm việc xung quanh."
+	stops={[
+		{ screen: 'studio', name: 'Studio', text: 'Đây là HeyGM đang làm việc. Mỗi băng game là một tác nhân đang bận với một phần trò chơi của bạn.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'GM của bạn', text: 'Người bạn trò chuyện cùng. GM lên kế hoạch, giao việc và gọi bạn khi cần bạn quyết định.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'Các anh', text: 'Thiết kế game, câu chuyện, màn chơi, giao diện và âm thanh ở hàng trên. Hình ảnh, hoạt ảnh, mã, kiểm thử và phát hành ở hàng dưới. <a href="../../features/studio/">Gặp tất cả</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'Bạn', text: 'Nhấn <b>Nói chuyện với GM</b> và nói bạn muốn gì tiếp theo. Việc của bạn chỉ có vậy.' },
+	]}
+/>
+
+## Bạn làm được gì với nó
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Bắt đầu từ một câu', text: 'Có ngay phiên bản đầu để chơi trong trình duyệt.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Chỉ vào điều bạn muốn nói', text: 'HeyGM vẽ các câu trả lời, bạn chọn cái trông đúng ý.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Dựng bảng phân cảnh', text: 'Cảnh, nhân vật và lựa chọn, ở cùng một nơi.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Tinh chỉnh mọi hệ thống', text: 'Trình chỉnh sửa làm riêng cho đồ rơi, kỹ năng, màn chơi và nhiều thứ khác của bạn.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Giữ mọi thứ khớp nhau', text: 'Đổi một quyết định, cả studio đều biết.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Dùng công cụ của bạn', text: 'Unity, Unreal, Godot, Blender, ElevenLabs và nhiều công cụ khác.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Theo đến ngày phát hành', text: 'Tám bước, kèm danh sách kiểm tra cho cửa hàng của bạn.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: 'Kiểm tra mọi phiên bản', text: 'Nó phải mở được, chạy được và đúng tầm nhìn của bạn rồi mới đến tay bạn.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: 'Để nó làm tiếp liên tục', text: 'Duyệt kế hoạch, rồi quay lại với một trò chơi lớn hơn.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: 'Nghe người chơi của bạn', text: 'Discord, đánh giá trên Steam và báo cáo lỗi sập, xếp thành một danh sách ngắn.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: 'Sửa chỗ chưa vui', text: 'Nói “chơi nửa chừng thì tôi thấy chán” và lần ra nguyên nhân.' },
+	]}
+/>
+
+## Bạn điều hành studio
+
+HeyGM hỏi trước khi đưa một thay đổi vào trò chơi, trừ khi bạn đã bảo nó [làm tiếp liên tục](../../features/keep-building/). Nó cũng hỏi trước khi một việc trả phí vượt giới hạn của bạn. Trò chơi nằm trong một thư mục trên máy tính của chính bạn, và bạn là người nhấn nút phát hành.
+
+| | |
+| --- | --- |
+| **Trò chơi** | 2D và 3D, cho web, di động, máy tính và máy chơi game |
+| **Engine** | Engine nào cũng được, hoặc không cần engine |
+| **AI** | Gói bạn đang có, hoặc máy chủ của riêng bạn |
+| **Chạy trên** | Windows, Mac và Linux |
+| **Giá** | Miễn phí và mã nguồn mở. Bạn chỉ trả tiền cho AI và công cụ bạn kết nối |
+
+## Bước tiếp theo
+
+- [Cài HeyGM](../install/) và kết nối AI của bạn
+- [Làm trò chơi đầu tiên](../first-game/), từ một câu đến thứ chơi được

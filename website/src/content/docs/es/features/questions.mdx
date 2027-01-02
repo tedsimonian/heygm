@@ -1,0 +1,39 @@
+---
+title: Preguntas con imágenes
+description: Convierte el juego que tienes en la cabeza en decisiones que un estudio puede construir.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Sabes exactamente cómo debe sentirse el salto. Explicarlo es lo difícil. Por eso HeyGM pregunta una cosa a la vez, y dibuja las respuestas.
+
+<Try
+	scene="jump"
+	title="¿Cómo debe saltar el héroe?"
+	alt="Un pequeño héroe con capucha salta un hueco de noche. El camino cambia según el botón que pulses."
+	pick={{ key: 'kind', options: ['Un salto largo', 'Dos saltos en el aire', 'Una caída lenta flotando'] }}
+/>
+
+Acabas de tomar una decisión de diseño sin una sola palabra técnica. En HeyGM se ve así:
+
+<Look
+	alt="HeyGM pregunta cómo debe saltar el héroe, con tres dibujos para elegir."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Tu propio juego', text: 'Los dibujos usan tu héroe, tus lugares y tus reglas. En un juego de plataformas se pregunta por el salto. En uno de terror, por lo que el jugador no puede ver.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Una sugerencia', text: 'Cada pregunta trae la respuesta que HeyGM elegiría para tu juego. Acéptala, o no.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Tus palabras', text: 'Escribe tu propia respuesta, o dila en voz alta. El estudio la recibe tal como la dijiste.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'Otras nuevas', text: 'Pulsa <b>Ninguna de estas</b> para ver opciones nuevas, o <b>Ayúdame a elegir</b> para hablarlo con el GM.' },
+	]}
+/>
+
+## Tus respuestas se quedan
+
+Cada respuesta pasa a formar parte de la visión de tu juego, con tus palabras, y cada crack la lee antes de empezar. Si más tarde pides algo que va en contra, HeyGM lo dice, y tú decides cuál gana.
+
+Tu gusto también te acompaña. Empieza un segundo juego, y HeyGM puede ofrecerte lo que elegiste la última vez. Tú decides qué recuerda.
+
+## Siguientes pasos
+
+- [Prueba una opción antes de que esté construida](../try-first/), para lo que hay que sentir
+- [Mira dónde se guardan tus respuestas](../one-record/)
+- [Apunta a una sensación](../../learn/kinds-of-fun/), y las respuestas saldrán más fácil

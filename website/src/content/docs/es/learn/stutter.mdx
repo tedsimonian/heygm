@@ -1,0 +1,51 @@
+---
+title: Fluido o a tirones
+description: Cuándo se congela te dice por qué se congela.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Un juego fluido dibuja una imagen nueva 60 veces por segundo, lo que deja unas 17 milésimas de segundo para cada una. Cuando una imagen tarda más que eso, el jugador nota un tirón, casi siempre en el peor momento posible.
+
+<Try
+	scene="stutter"
+	alt="Un pequeño héroe corre entre árboles. Debajo, una fila de barras muestra cuánto tardó cada imagen. Aparecen barras rojas y altas cuando el juego da tirones."
+	pick={{ key: 'bad', options: ['Fluido', 'Con tirones'] }}
+/>
+
+La solución tentadora es simplificarlo todo. Antes, pregunta *cuándo* pasa.
+
+## Une el momento con su causa
+
+<Pick
+	title="¿Cuándo se congela tu juego?"
+	answers={[
+		{ pick: 'Primera explosión o hechizo', name: 'El efecto todavía se está preparando', text: 'Prepáralo en la pantalla de carga.' },
+		{ pick: 'Al entrar en una zona nueva', name: 'Toda la zona se carga de golpe', text: 'Empieza a cargar antes de llegar.' },
+		{ pick: 'Llega una oleada grande', name: 'Se crea demasiado en un momento', text: 'Crea unos pocos cada vez.' },
+		{ pick: 'Pausas cortas, una y otra vez', name: 'El juego se detiene para limpiar la memoria', text: 'Desecha menos, reutiliza más.' },
+		{ pick: 'Más lento cuanto más juego', name: 'Algo se acumula y nunca se va', text: 'Encuentra lo que no para de crecer.' },
+		{ pick: 'El teléfono lo cierra', name: 'Usa demasiada memoria', text: 'Suelta lo que está lejos.' },
+	]}
+/>
+
+Un mismo tirón puede tener dos causas, así que toma esto como pistas.
+
+- **Preparar efectos:** Epic dice que un solo efecto en Unreal puede tardar [«decenas de milisegundos o más»](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) la primera vez. Es más de lo que puede tardar una imagen entera.
+- **Unos pocos cada vez:** el propio ejemplo de Epic crea [5 enemigos por imagen en lugar de 30 a la vez](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Limpiar:** Unity explica cómo esto puede [pausar todo el juego](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), y cómo repartirlo.
+- **Teléfonos:** Android [cierra los juegos que ocupan demasiada memoria](https://developer.android.com/games/optimize/memory-overview), muchas veces mientras estás en otra aplicación.
+
+## Puede que lo que culpas sea inocente
+
+Imagina un shooter pequeño que va más lento en cada ronda. Está lleno de chispas, así que las chispas parecen culpables. La causa real es que cada ronda nueva vuelve a empezar a dibujar el juego sin parar la anterior. Después de quince rondas, todo se dibuja dieciséis veces. Arregla eso, y puedes conservar todas las chispas.
+
+## Mide, cambia una cosa, vuelve a medir
+
+En Riot, alguien que programa en League of Legends describe el trabajo en [tres pasos](https://www.riotgames.com/en/news/random-acts-optimization): encuentra la parte más lenta, entiende por qué es lenta, luego cámbiala y vuelve a medir. Para probar, llenaron una partida con nueve jugadores de la máquina y empezaron una pelea enorme.
+
+Así que prueba tu peor momento, no uno tranquilo, en la computadora o el teléfono más flojo en el que quieras que funcione tu juego.
+
+:::tip[Pruébalo]
+Juega la misma parte de tu juego diez veces sin cerrarlo. Si la décima vez va más lenta que la primera, algo se está acumulando. Dile a tu GM qué hiciste y cuándo se congeló. HeyGM [vigila la velocidad y la memoria](../../features/playtesting/) en cada playtest.
+:::

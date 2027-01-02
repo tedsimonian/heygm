@@ -1,0 +1,37 @@
+---
+title: Engine einrichten
+description: Installier deine Engine und bring sie zum Laufen, Schritt für Schritt.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Eine Engine zum ersten Mal zu installieren kann länger dauern, als etwas darin zu bewegen. Welche Version? Welches von diesen elf Kästchen? Warum will sie ein SDK? HeyGM führt dich durch.
+
+<Pick
+	title="Hast du deine Engine schon?"
+	answers={[
+		{ pick: 'Ich glaube ja', name: 'Drück auf „Danach suchen“', text: 'HeyGM schaut auf deinem Computer nach. Ist sie da, bist du fertig.' },
+		{ pick: 'Sie liegt irgendwo Seltsames', name: 'Drück auf „Ordner wählen“', text: 'Zeig HeyGM, wo du sie aufbewahrst.' },
+		{ pick: 'Noch nicht', name: 'Folge den Schritten auf deinem Bildschirm', text: 'Unter Windows und Linux bekommst du die Downloadseite des Herstellers, die richtige Datei, die Optionen, auf die es ankommt, und die, von denen du die Finger lassen kannst. Drück auf einem Mac auf <b>Zeig mir, wie ich sie installiere</b>, und dein GM begleitet dich.' },
+		{ pick: 'Ich komme nicht weiter', name: 'Drück auf „Ich komme nicht weiter, hilf mir“', text: 'Sag dem GM, was auf deinem Bildschirm steht, und findet es gemeinsam heraus.' },
+	]}
+/>
+
+Du installierst selbst, also landet nichts ohne dich auf deinem Computer. Wenn du fertig bist, drück auf **Noch einmal suchen**, um zu sehen, ob es geklappt hat.
+
+## Engines, die HeyGM kennt
+
+| | |
+| --- | --- |
+| **2D und 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Für 2D gemacht** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Fürs Web gemacht** | Phaser, Babylon.js, PlayCanvas |
+| **Für Geschichten gemacht** | Ren'Py, Twine |
+| **Für Leute, die im Code zu Hause sind** | MonoGame, Bevy |
+
+Deine Engine steht nicht dabei? Tipp ihren Namen ein. HeyGM arbeitet mit jeder Engine, auch mit einer, die du selbst geschrieben hast, und auch ganz ohne.
+
+## Nächste Schritte
+
+- [Eine Engine wählen](../../guides/engines/), die zu deinem Spiel passt
+- [Sie mit deinem Studio verbinden](../game-tools/)
+- [Dein erstes Spiel machen](../../start/first-game/), ganz ohne Engine

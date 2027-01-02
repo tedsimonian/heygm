@@ -1,0 +1,57 @@
+---
+title: Thêm chơi mạng
+description: Hai chiếc hộp, một căn phòng, một kết nối tệ hại. Bắt đầu từ đó.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Trò chơi của bạn trông hoàn hảo trên máy của chính bạn. Rồi một người bạn vào chơi từ trên tàu hỏa.
+
+<Try
+	scene="net"
+	title="Kết nối của bạn ấy tốt đến đâu?"
+	alt="Hai màn hình hiện cùng một nhân vật. Bên trái là thứ bạn thấy. Bên phải là thứ bạn của bạn thấy, càng lúc càng trễ khi kết nối tệ đi."
+	pick={{ key: 'net', options: ['Mạng ở nhà', 'Điện thoại trên tàu hỏa', 'Wi-Fi khách sạn'] }}
+	under={['Bạn thấy', 'Bạn của bạn thấy']}
+/>
+
+Chơi mạng thay đổi cách dựng cả trò chơi, nên thêm nó vào phút cuối mới khổ đến vậy. Nếu trò chơi của bạn cần người khác, hãy nói sớm với HeyGM, và việc nối hai người chơi sẽ đến trước mọi thứ khác.
+
+## 1. Chọn kiểu nhỏ nhất mà dùng được
+
+<Pick
+	title="Người chơi làm gì với nhau?"
+	answers={[
+		{ pick: 'Chung một ghế sofa', name: 'Chung màn hình', text: 'Game tiệc tùng và co-op trên ghế sofa. Bạn không cần máy chủ nào.' },
+		{ pick: 'Theo lượt', name: 'Theo lượt', text: 'Thẻ bài, giải đố, hoặc đua với bóng ma của bạn bè. Bạn cần một chỗ đơn giản để lưu nước đi.' },
+		{ pick: 'Chơi với bạn bè', name: 'Bạn bè qua mạng', text: 'Co-op, sinh tồn và game tiệc tùng. Một người chơi làm chủ phòng, nên không phải thuê máy chủ game.' },
+		{ pick: 'Đấu với người lạ', name: 'Người lạ qua mạng', text: 'Game bắn súng, đối kháng và thể thao. Bạn cần máy chủ, ghép trận, chống gian lận, và đông người chơi.' },
+	]}
+/>
+
+HeyGM gợi ý một kiểu cho trò chơi của bạn và nói vì sao. Với trò chơi giữa người lạ, nó còn tính sẵn một thứ để làm khi không có ai trên mạng.
+
+## 2. Nối hai chiếc hộp
+
+Trước khi có bất cứ hình vẽ nào, HeyGM dựng trò chơi mạng nhỏ nhất có thể: hai người chơi, một căn phòng, mỗi người một chiếc hộp, và một thứ cả hai đều muốn chộp lấy. Hai màn hình phải thống nhất ai lấy được. Nếu thấy ổn, mọi thứ bạn thêm lên trên đều có cơ hội.
+
+## 3. Làm cho kết nối tệ đi
+
+HeyGM cho trò chơi chạy qua kiểu mạng mà người ta thật sự có. Ở **Home** nó phải vui, ở **Phone** nó phải công bằng. Ở **Bad**, không ai được mất vật phẩm. HeyGM cũng có thể cắt kết nối vài giây, để xem trò chơi có quay lại được không.
+
+## 4. Dựng nó như thể sẽ có người gian lận
+
+- **Một máy tính quyết định** chuyện gì đã xảy ra.
+- **Người chơi gửi nút họ đã nhấn,** không bao giờ gửi thứ họ đã bắn trúng.
+- **Thứ gì giấu thì vẫn giấu.**
+- **Hai phiên bản khác nhau** của trò chơi không bao giờ lặng lẽ vào chung một trận.
+
+:::tip[Nói với GM]
+“Bốn người bạn, co-op, một người làm chủ phòng, và chủ phòng rời đi thì trò chơi kết thúc cũng được.” Một câu như vậy tiết kiệm cho bạn nhiều tuần.
+:::
+
+## Bước tiếp theo
+
+- [Đảm bảo hệ thống mới ăn khớp](../../learn/parts-together/) với những cái cũ
+- [Cân bằng trò chơi](../../learn/balance/) trước khi để mọi người đấu với nhau
+- [Chơi thử](../../features/playtesting/)

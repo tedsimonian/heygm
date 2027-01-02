@@ -1,0 +1,40 @@
+---
+title: Equilibrio
+description: Equilibrado no significa igual. Significa que vale la pena tomar cada decisión.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Si la lechuga siempre es lo que más da, tu juego de granja ya no va de cultivar. Va de lechugas.
+
+Los jugadores no lo hacen por fastidiar. Como dijo el diseñador Soren Johnson, [«si les das la oportunidad, los jugadores optimizarán un juego hasta quitarle la diversión»](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/). Trabajó en Civilization III, donde talar bosques y volver a plantarlos era aburrido, y daba mucho, así que la gente lo hacía durante horas.
+
+## Todo lo fuerte necesita una respuesta
+
+<Drawing name="balance" labels={['Ataque', 'Bloqueo', 'Agarre']} alt="Tres círculos en un anillo. El ataque gana al agarre, el agarre gana al bloqueo, y el bloqueo gana al ataque." />
+
+<Pick
+	title="Peleas contra alguien que bloquea mucho. ¿Qué haces?"
+	answers={[
+		{ pick: 'Atacar', name: 'Bloqueado', text: 'Lo vio venir. Pero ahora sabe que te gusta atacar.' },
+		{ pick: 'Bloquear', name: 'Los dos se quedan ahí', text: 'No pasa nada, y alguien del público tose.' },
+		{ pick: 'Agarrar', name: 'Ya es tuyo', text: 'El agarre gana al bloqueo. La próxima vez estará listo, así que ¿qué harás entonces?' },
+	]}
+/>
+
+Ninguna opción es siempre la correcta, así que tienes que adivinar qué hará el otro jugador, y en adivinar es donde vive el juego. El diseñador David Sirlin llama a esa respuesta un [counter](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), y un movimiento sin ella es el peor problema de equilibrio que puedes tener.
+
+## Revisa tu propio juego
+
+1. **Juega de la forma aburrida a propósito.** Haz una sola cosa durante todo el juego. Si gana, alguien lo descubrirá antes del martes.
+2. **Mira lo que nadie elige.** Los creadores de Slay the Spire miden cada cuánto se elige cada carta. Cuando ese número es demasiado bajo, [«básicamente no es una carta»](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Dales un trabajo a las cosas débiles** antes de darles números más grandes.
+4. **No te fíes de una racha de suerte.** Siete victorias de diez pueden ser pura casualidad.
+
+## Cámbialo bien
+
+Cambia una sola cosa cada vez, y cámbiala lo suficiente como para notarlo. Luego juega otra vez.
+
+:::tip[Pruébalo]
+Para cada arma, carta o cultivo de tu juego, termina esta frase: *«Elige este cuando ___».* Si no puedes, necesita un trabajo. Tus [editores](../../features/editors/) pueden mostrarte qué hace un cambio antes de que lo guardes.
+:::

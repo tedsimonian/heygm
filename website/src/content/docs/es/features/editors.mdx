@@ -1,0 +1,75 @@
+---
+title: Editores de sistemas
+description: Editores hechos para tu juego, para que moldees cada sistema a mano.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Los grandes estudios construyen sus propias herramientas: un editor de árboles de habilidades, uno de botín, uno de misiones, todos hechos para un solo juego. HeyGM hace eso para el tuyo.
+
+Di «quiero ajustar los drops yo», y construye un editor en torno a tu tabla de botín de verdad. Por esto vale la pena tenerlo:
+
+<Try
+	scene="loot"
+	title="¿Cada cuánto debe haber una lámpara en un cofre?"
+	alt="Filas de cofres del tesoro que se abren uno tras otro. Los que tienen una lámpara se iluminan."
+	slide={{ key: 'chance', label: 'Probabilidad de una lámpara', from: 2, to: 60, at: 20, low: 'Rara', high: 'Común' }}
+/>
+
+Un solo número, y un juego completamente distinto. Lo sientes en cuanto lo arrastras, y eso es mejor que discutirlo en una hoja de cálculo.
+
+## Cámbialo, pruébalo, guárdalo
+
+<Look
+	alt="Un editor para los saltos del juego de ejemplo. Un hueco se hace más estrecho, y una prueba muestra que 59 de cada 100 jugadores lo superarían, cuando antes eran 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Elige', text: 'Todo lo que hay en el sistema, en tarjetas o en una tabla. Este editor es para los huecos de Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Cambia', text: 'Haz clic, arrastra o escribe. Deshacer recuerda tus últimos 200 pasos.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Prueba', text: 'Prueba el cambio con las reglas de tu propio juego. Con un hueco más estrecho, este salto pasa de 16 jugadores de cada 100 a 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Guarda', text: 'Los archivos de tu juego se actualizan para coincidir.' },
+	]}
+/>
+
+## Si tu juego lo tiene, puedes editarlo
+
+No hay una lista fija, porque los editores salen de tu juego.
+
+<Pick
+	title="¿A qué quieres darle forma?"
+	answers={[
+		{ pick: 'Botín', name: 'Botín y drops', text: 'Qué cae, cada cuánto, y la probabilidad real de cada objeto.' },
+		{ pick: 'Habilidades', name: 'Habilidades y poderes', text: 'Daño, coste, tiempos de reutilización y efectos.' },
+		{ pick: 'Árboles pasivos', name: 'Árboles pasivos', text: 'Puntos, conexiones y builds, dibujados como un árbol que puedes arrastrar.' },
+		{ pick: 'Niveles', name: 'Niveles y mapas', text: 'Una cuadrícula que pintas, casilla a casilla.' },
+		{ pick: 'Enemigos', name: 'Enemigos y oleadas', text: 'Quién aparece, cuándo, y qué tan duro es.' },
+		{ pick: 'Tiendas', name: 'Fabricación y tiendas', text: 'Recetas, precios y recompensas.' },
+		{ pick: 'Dificultad', name: 'Curvas de dificultad', text: 'Cómo crece cualquier número desde el nivel 1 hasta el final.' },
+		{ pick: 'Otra cosa', name: 'Aquello de lo que esté hecho tu juego', text: 'Cartas, mazos, misiones, neumáticos, peces, hechizos. Si vive en tu juego, pide un editor.' },
+	]}
+/>
+
+Los editores trabajan con los archivos JSON de los que tu juego lee sus números. Si los tuyos están enterrados en el código, un crack puede sacarlos primero.
+
+## Mira cómo se conecta todo
+
+Una espada la suelta un jefe, la pide una misión y la mejora una habilidad. Abre **Cómo se conecta** y HeyGM dibuja esa red a partir de tus propios datos. Pulsa la espada para ver todo lo que tocaría un cambio, además de los cabos sueltos, como un arma que nadie suelta nunca.
+
+## Choques, detectados a tiempo
+
+Dos buenos sistemas pueden arruinarse el uno al otro. Pruébalo:
+
+<Try
+	scene="clash"
+	title="¿Por cuánto se vende un pez?"
+	alt="Un campo entre un estanque y dos monstruos. Una multitud de pequeños héroes va hacia lo que pague mejor."
+	slide={{ key: 'fish', label: 'Monedas por un pez, cuando una pelea paga 10', from: 2, to: 20, at: 10, low: 'Calderilla', high: 'Una fortuna' }}
+/>
+
+Antes de construir un sistema nuevo, HeyGM mira qué comparte con los que ya tienes, te dice dónde podrían tirar en direcciones opuestas y sugiere una salida. Tu decisión queda registrada, así que la pregunta no vuelve el mes que viene.
+
+## Siguientes pasos
+
+- [Aprende cómo encajan los sistemas](../../learn/parts-together/)
+- [Equilibra tu juego](../../learn/balance/) para que valga la pena elegir cada opción
+- [Guarda tus decisiones en un solo lugar](../one-record/)

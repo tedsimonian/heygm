@@ -1,0 +1,40 @@
+---
+title: Osiem rodzajów zabawy
+description: „Niech będzie fajnie” trudno zbudować. „Niech trzyma w napięciu” to już plan.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Zapytaj dziesięciu graczy, za co kochają jakąś grę, a usłyszysz dziesięć różnych odpowiedzi. Jeden kocha wyzwanie, drugi świat, trzeci po prostu lubi spędzać czas ze znajomymi. Projektanci gier Robin Hunicke, Marc LeBlanc i Robert Zubek ułożyli te odpowiedzi w [osiem rodzajów zabawy](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) i przez lata uczyli o nich na Game Developers Conference. Riot Games [uczy o nich dzisiaj](https://www.riotgames.com/en/urf-academy/the-curriculum). Gdy wiesz, o które chodzi twojej grze, każda inna decyzja staje się łatwiejsza.
+
+<Pick
+	title="Co kochają twoi gracze?"
+	answers={[
+		{ pick: 'Doznania', name: 'Jak to wygląda, brzmi i się rusza', text: 'Gdy tego brakuje, słyszysz: <b>„Jakieś to płaskie”</b>' },
+		{ pick: 'Fantazja', name: 'Bycie kimś innym', text: 'Gdy tego brakuje, słyszysz: <b>„Nie czuję się jak pirat”</b>' },
+		{ pick: 'Opowieść', name: 'Dowiadywanie się, co będzie dalej', text: 'Gdy tego brakuje, słyszysz: <b>„Pomijam dialogi”</b>' },
+		{ pick: 'Wyzwanie', name: 'Stawanie się lepszym w czymś trudnym', text: 'Gdy tego brakuje, słyszysz: <b>„Za łatwe”</b>' },
+		{ pick: 'Wspólnota', name: 'Granie razem', text: 'Gdy tego brakuje, słyszysz: <b>„Równie dobrze mogę grać w pojedynkę”</b>' },
+		{ pick: 'Odkrywanie', name: 'Znajdowanie rzeczy', text: 'Gdy tego brakuje, słyszysz: <b>„Nic tam nie ma”</b>' },
+		{ pick: 'Ekspresja', name: 'Robienie po swojemu', text: 'Gdy tego brakuje, słyszysz: <b>„Wszyscy mają taki sam build”</b>' },
+		{ pick: 'Odprężenie', name: 'Wyłączenie się i odpoczynek', text: 'Gdy tego brakuje, słyszysz: <b>„To jak praca”</b>' },
+	]}
+/>
+
+## Zacznij od uczucia
+
+<Drawing name="fun" labels={['Zasady', 'Gra', 'Uczucie', 'Ty', 'Gracz']} alt="Zasady prowadzą do gry, a gra do uczucia. Ty zaczynasz od zasad. Gracz zaczyna od uczucia." />
+
+Ty budujesz zasady, z zasad powstaje gra, a z gry uczucie. Gracze spotykają to wszystko od drugiej strony: najpierw jest uczucie, a większość nigdy nie myśli o zasadach. Zdecyduj więc, co ma się czuć w grze, a potem szukaj zasad, które do tego prowadzą.
+
+## Zaprzęgnij to do pracy
+
+1. **Wybierz dwa.** Gra, która goni za wszystkimi ośmioma, nie ma w końcu żadnego. O których dwóch twoi gracze opowiedzieliby znajomym?
+2. **Napisz jedną linijkę.** „Gracz ma czuć ___, gdy ___”. Dla bohatera, który ściga się z księżycem do domu: *napięcie, gdy światło zaczyna gasnąć.*
+3. **Szukaj tego, co z tym walczy.** Odliczanie psuje spokojną grę, nawet jeśli to świetne odliczanie.
+
+:::tip[Powiedz GM]
+Na początku gry HeyGM pyta, co ma czuć gracz, i ta odpowiedź rozstrzyga, gdy dwie opcje wyglądają równie dobrze. Zmiana zdania później? Powiedz GM.
+:::
+
+**Źródło:** *MDA: A Formal Approach to Game Design and Game Research*, Hunicke, LeBlanc i Zubek. Zdania o tym, co słyszysz, są autorstwa HeyGM.

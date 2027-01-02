@@ -1,0 +1,37 @@
+---
+title: 设置引擎
+description: 一步一步，把你的引擎装好、跑起来。
+---
+import Pick from '../../../../components/Pick.astro';
+
+第一次安装游戏引擎，可能比让东西动起来还花时间。选哪个版本？这十一个方框勾哪几个？为什么要 SDK？HeyGM 会带你走完。
+
+<Pick
+	title="你已经有引擎了吗？"
+	answers={[
+		{ pick: '应该有', name: '点“找一下”', text: 'HeyGM 会检查你的电脑。找到了就大功告成。' },
+		{ pick: '它在一个奇怪的地方', name: '点“选择文件夹”', text: '把你存放它的位置指给 HeyGM。' },
+		{ pick: '还没有', name: '按屏幕上的步骤来', text: '在 Windows 和 Linux 上，你会看到官方的下载页面、该选哪个文件、哪些选项要紧、哪些不用动。在 Mac 上，点<b>教我怎么安装</b>，GM 会带你一步步来。' },
+		{ pick: '我卡住了', name: '点“我卡住了，帮帮我”', text: '把屏幕上的内容告诉 GM，一起想办法。' },
+	]}
+/>
+
+安装由你来做，所以没有东西会背着你装进电脑。装完后，点**再找一次**，看看成功没有。
+
+## HeyGM 认识的引擎
+
+| | |
+| --- | --- |
+| **2D 和 3D** | Godot, Unity, Unreal Engine, Defold |
+| **专做 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **专做网页** | Phaser, Babylon.js, PlayCanvas |
+| **专做故事** | Ren'Py, Twine |
+| **适合爱写代码的人** | MonoGame, Bevy |
+
+没看到你的引擎？把名字打进去。HeyGM 支持任何引擎，包括你自己写的，也支持完全不用引擎。
+
+## 接下来
+
+- [选一个引擎](../../guides/engines/)，找适合你游戏的
+- [把它连接到工作室](../game-tools/)
+- [做你的第一款游戏](../../start/first-game/)，完全不用引擎

@@ -1,0 +1,47 @@
+---
+title: 選擇引擎
+description: 讓遊戲來決定。HeyGM 支援所有引擎。
+---
+import Pick from '../../../../components/Pick.astro';
+
+上網問該用哪個引擎，你能讀上一個星期。答案取決於你的遊戲，所以就從它開始。
+
+<Pick
+	title="你在做什麼？"
+	answers={[
+		{ pick: '有選擇的故事', name: "Ren'Py 或 Twine", text: '它們就是為分支故事而生的。' },
+		{ pick: '2D 遊戲', name: 'Godot 或 GameMaker', text: '2D 工具強，測試起來快。很適合平台跳躍、Roguelike 和生存遊戲。' },
+		{ pick: '瀏覽器遊戲', name: 'Phaser 或 Godot', text: 'Phaser 專為網頁而做，Godot 可以匯出到網頁。' },
+		{ pick: '不寫程式碼的 2D', name: 'GDevelop 或 Construct 3', text: '用事件和積木塊來搭。' },
+		{ pick: '經典 RPG', name: 'RPG Maker MZ', text: '地圖、戰鬥和對話都是內建的。' },
+		{ pick: '小型 3D 遊戲', name: 'Godot 或 Unity', text: '比一整套大型 3D 環境更容易上手。' },
+		{ pick: '成群的單位', name: 'Unity 或 Unreal Engine', text: '兩個都扛得住大量會動的東西。' },
+		{ pick: '看起來像真的 3D 世界', name: 'Unreal Engine 或 Unity', text: '畫面工具最強。' },
+	]}
+/>
+
+HeyGM 沒有偏愛的引擎。到了「原型」這一步，它會看你的類型、外觀、功能和裝置，推薦兩個引擎並說明理由。價格和授權從不影響推薦。用其中一個、另選一個，或者說出一個它從沒聽過的引擎，都可以。
+
+## 你真的需要引擎嗎？
+
+往往不需要。瀏覽器裡的小型 2D 遊戲沒有引擎也跑得很好，你的第一個原型就是這麼做的。由文字和選擇組成的故事，可以放在 [Twine](https://twinery.org/) 裡。等遊戲需要時，隨時可以換到引擎上。
+
+## 引擎要花多少錢
+
+大多數遊戲一輩子都不欠引擎一毛錢。但萬一你的遊戲爆紅了會怎樣，還是值得知道。
+
+| 引擎 | 你要付的 |
+| --- | --- |
+| **Godot** | 永遠免費。把[它的授權文字](https://godotengine.org/license/)和遊戲放在一起 |
+| **Unity** | Personal 版免費。年收入或融資超過 $200,000 後，需要[付費方案](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | 一款遊戲的前 $1,000,000 免費。之後付[收入的 5%](https://www.unrealengine.com/license)，Epic Games Store 上的銷售不算在內；參加 [Epic 的 Launch Everywhere 計畫的遊戲為 3.5%](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+假設你的 Unreal 遊戲在 Steam 上賺了 $1,200,000。前 $1,000,000 歸你。剩下的 $200,000 要付 5%，也就是 $10,000。
+
+價格核對於 2026 年 12 月 26 日。開賣之前，請看看引擎自己的頁面。
+
+## 接下來
+
+- [設定你的引擎](../../features/engine-setup/)
+- [把它連結到工作室](../../features/game-tools/)
+- [選一家商店](../stores/)，商店也有自己的費用

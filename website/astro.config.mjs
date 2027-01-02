@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
+import { englishIds } from './scripts/english-ids.mjs';
 import { base, languages, name, repoUrl, site, tagline } from './site.config.mjs';
 import counting from './src/counting/index.mjs';
 
@@ -22,6 +24,7 @@ export default defineConfig({
 	site,
 	base: base || '/',
 	trailingSlash: 'always',
+	markdown: { processor: satteri({ hastPlugins: [englishIds] }) },
 	// Old addresses of pages that moved
 	redirects: {
 		'/start/what-works-today/': '/start/what-it-is/',

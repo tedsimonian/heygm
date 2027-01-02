@@ -1,0 +1,51 @@
+---
+title: Conserte um jogo que não é divertido
+description: Diga o que você sentiu. O HeyGM ajuda a descobrir por quê.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+“É chato” é uma das coisas mais úteis que se pode dizer de um jogo, e uma das mais difíceis de transformar em ação. O HeyGM pega o que você sentiu, procura a causa provável e dá mudanças concretas para você escolher.
+
+Digamos que você escreveu: **“Esperei um tempão e não aconteceu nada.”**
+
+<Try
+	scene="walk"
+	title="O mesmo momento, três consertos"
+	alt="Um pequeno herói anda por um caminho longo e vazio à noite. Cada conserto muda a caminhada: ela encurta, aparecem estrelas ou a lua desce."
+	pick={{ key: 'fix', options: ['Como está', 'Encurtar a caminhada', 'Colocar algo para achar', 'Virar uma corrida'] }}
+/>
+
+## 1. Diga o que aconteceu
+
+Quando você volta de jogar, o HeyGM pergunta **Foi divertido?** Escolha **Não, me entediou** e descreva o momento com as suas próprias palavras. Se não conseguir apontar o que foi, aperte **Não sei dizer por quê**, e o GM começa pelo próprio jogo.
+
+## 2. Escolha um conserto
+
+O GM diz a causa mais provável e mostra dois ou três jeitos de consertar, e como cada um ficaria. Pegue um, descreva o seu ou recuse todos. Nada no seu jogo muda até você escolher.
+
+## 3. Jogue a diferença
+
+O cara certo faz a mudança, o HeyGM verifica a versão nova, e você joga. Fique com ela, peça outra passada ou jogue fora.
+
+## O que você sentiu?
+
+<Pick
+	title="Ache por onde começar"
+	answers={[
+		{ pick: 'Tédio', name: 'Nada para decidir', text: 'Procure trechos longos sem uma escolha, uma surpresa ou um risco. <a href="../../learn/kinds-of-fun/">Que tipo de diversão está faltando?</a>' },
+		{ pick: 'Frustração', name: 'Morri, e não sei por quê', text: 'Muitas vezes o jogador não conseguia ver o perigo. <a href="../../learn/art-direction/">Deixe mais fácil de ler</a>' },
+		{ pick: 'Sempre igual', name: 'Uma escolha é simplesmente melhor', text: 'Então as outras poderiam nem existir. <a href="../../learn/balance/">Dê um motivo a cada escolha</a>' },
+		{ pick: 'Alguém me disse', name: 'Foi outra pessoa que falou', text: 'Acredite na sensação, questione o conserto. <a href="../../learn/feedback/">Ouvir os jogadores</a>' },
+	]}
+/>
+
+:::tip[Descreva o momento, não a solução]
+“Parei de me importar na segunda caverna” ajuda mais o HeyGM do que “deixe a caverna menor”.
+:::
+
+## Próximos passos
+
+- [Oito tipos de diversão](../../learn/kinds-of-fun/), para dar nome à sensação que você busca
+- [Experimente antes de construir](../../features/try-first/), para escolhas que é preciso sentir
+- [Editores de sistemas](../../features/editors/), para ajustar os números com as suas mãos

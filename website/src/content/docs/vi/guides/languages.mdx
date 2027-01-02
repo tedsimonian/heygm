@@ -1,0 +1,45 @@
+---
+title: Nói nhiều thứ tiếng hơn
+description: Chuẩn bị từ ngày đầu, dịch ở cuối.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Đây là một nút được vẽ cho tiếng Anh, và một nút được làm để có thể dài ra.
+
+<Pick
+	title="Ngôn ngữ nào?"
+	answers={[
+		{ pick: 'Tiếng Anh', name: 'Vừa cả hai', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'Tiếng Đức', name: 'Hết chỗ', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'Tiếng Pháp', name: 'Hơi dài một chút', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: 'Tiếng Nhật', name: 'Ngắn, nếu phông chữ của bạn có các chữ đó', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'Tiếng Ả Rập', name: 'Đọc từ phải sang trái', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: 'Một ngôn ngữ bịa ra', name: 'Tìm ra vấn đề trước khi bạn dịch', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+Một từ ngắn trong tiếng Anh có thể cần [gấp hai hay ba lần chỗ](https://www.w3.org/International/articles/article-text-size) trong một ngôn ngữ khác. HeyGM chuẩn bị trò chơi cho điều đó ngay từ đầu, kể cả khi bạn chỉ định phát hành bằng một thứ tiếng.
+
+## Sẵn sàng từ ngày đầu
+
+- **Mọi chữ nằm trong tệp ngôn ngữ,** không bao giờ lẫn trong mã hay vẽ luôn vào hình.
+- **Khung chữ có chỗ để giãn ra.**
+- **Số nhiều, ngày tháng và tên** theo quy tắc riêng của từng ngôn ngữ.
+- **Phông chữ và engine được kiểm tra** cho những ngôn ngữ bạn chọn. Tiếng Nhật, tiếng Ả Rập và tiếng Thái đều có những nhu cầu bạn nên biết sớm.
+
+## Thử với một ngôn ngữ bịa ra
+
+Trước khi bạn dịch dòng nào, HeyGM có thể chạy trò chơi bằng một ngôn ngữ không tồn tại, như nút cuối cùng ở trên. Chữ nào vẫn hiện bằng tiếng Anh bình thường là chữ bị bỏ sót. Dấu ngoặc nào bị cắt mất nghĩa là cái khung quá nhỏ.
+
+## Dịch khi câu chữ đã xong
+
+Khi một phần của trò chơi đã chốt, HeyGM viết một danh sách từ để tên gọi ở đâu cũng giống nhau, rồi dịch kèm ghi chú về ai đang nói và câu đó xuất hiện ở đâu. Hãy nhờ một người bản ngữ chơi thử trước khi phát hành. Họ sẽ nhận ra câu đùa nào không sống sót.
+
+## Kiểm tra mọi ngôn ngữ, mọi lần
+
+Mỗi khi câu chữ thay đổi, HeyGM rà hết các ngôn ngữ của bạn để tìm dòng bị thiếu, chỗ trống bị hỏng, dạng số nhiều bị thiếu và những dòng trông quá dài. Rồi nó mở trò chơi bằng từng ngôn ngữ và chụp những màn hình hay bị vỡ.
+
+## Bước tiếp theo
+
+- [Duyệt câu chuyện](../../features/story/) trước đã
+- [Chuẩn bị trang cửa hàng](../../features/launch/) bằng chính những ngôn ngữ đó

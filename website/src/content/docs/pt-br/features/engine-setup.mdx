@@ -1,0 +1,37 @@
+---
+title: Preparar o motor
+description: Instale seu motor e ponha para funcionar, passo a passo.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Instalar um motor de jogo pela primeira vez pode demorar mais do que fazer alguma coisa se mexer. Qual versão? Qual destas onze caixinhas? Por que ele pede um SDK? O HeyGM acompanha você do começo ao fim.
+
+<Pick
+	title="Você já tem o seu motor?"
+	answers={[
+		{ pick: 'Acho que sim', name: 'Aperte Procurar', text: 'O HeyGM olha no seu computador. Se estiver lá, acabou.' },
+		{ pick: 'Está em um lugar esquisito', name: 'Aperte Escolher pasta', text: 'Mostre ao HeyGM onde você o guarda.' },
+		{ pick: 'Ainda não', name: 'Siga os passos na sua tela', text: 'No Windows e no Linux você recebe a página de download do fabricante, o arquivo a escolher, as opções que importam e as que é melhor não mexer. No Mac, aperte <b>Mostrar como instalar</b>, e o seu GM guia você.' },
+		{ pick: 'Travei', name: 'Aperte Travei, me ajude', text: 'Conte ao GM o que está na sua tela, e resolvam juntos.' },
+	]}
+/>
+
+Quem instala é você, então nada chega ao seu computador sem você. Quando terminar, aperte **Procurar de novo** para ver se deu certo.
+
+## Motores que o HeyGM conhece
+
+| | |
+| --- | --- |
+| **2D e 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Feitos para 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Feitos para a web** | Phaser, Babylon.js, PlayCanvas |
+| **Feitos para histórias** | Ren'Py, Twine |
+| **Para quem vive no código** | MonoGame, Bevy |
+
+Seu motor não está na lista? Digite o nome dele. O HeyGM trabalha com qualquer motor, até um que você mesmo escreveu, e também sem nenhum.
+
+## Próximos passos
+
+- [Escolha um motor](../../guides/engines/) que combine com o seu jogo
+- [Conecte-o ao seu estúdio](../game-tools/)
+- [Faça seu primeiro jogo](../../start/first-game/), sem motor nenhum

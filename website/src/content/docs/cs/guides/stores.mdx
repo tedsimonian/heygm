@@ -1,0 +1,56 @@
+---
+title: Vyberte obchod
+description: Co který obchod stojí, co si nechá a jak dlouho vás nechá čekat.
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Hru můžete prodávat na víc než jednom místě a hodně lidí to tak dělá. Záleží na tom, kam půjdete nejdřív.
+
+<Pick
+	title="Který se k vám hodí?"
+	answers={[
+		{ pick: 'Je to moje první hra', name: 'Začněte na itch.io', text: 'Nic to nestojí, hraje se to v prohlížeči a stránku můžete mít ještě dnes.' },
+		{ pick: 'Chci prodávat na PC', name: 'Steam, a začněte brzy', text: 'Dejte stránku ven, jakmile máte co ukázat. Čeká se dlouho a wishlisty se počítají od prvního dne.' },
+		{ pick: 'Chci větší podíl', name: 'Přidejte Epic Games Store', text: 'Z prvního milionu dolarů za rok si nenechá nic.' },
+		{ pick: 'Je to na telefony', name: 'Google Play', text: 'Sežeňte si testery včas. Nový osobní účet jich potřebuje 12 po dobu 14 dní.' },
+		{ pick: 'Už mám publikum', name: 'Váš vlastní web', text: 'Necháte si všechno kromě poplatku za platbu.' },
+	]}
+/>
+
+Dobrá cesta pro první hru na PC je demo zdarma na itch.io, zatímco stránka na Steamu sbírá wishlisty.
+
+## Co zůstane vám
+
+<Try
+	scene="share"
+	alt="Tři sloupce mincí, jeden pro každý obchod. Červená část je to, co si nechá obchod."
+	slide={{ key: 'copies', label: 'Prodané kopie po 10 $', from: 100, to: 5000, at: 1000, low: '100', high: '5000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+Podíl si berou i některé [enginy](../engines/#what-engines-cost), jakmile hra hodně vydělá.
+
+## Vedle sebe
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **Nejlepší pro** | Dema, jamy, malé a webové hry | Hry pro PC | Hry pro PC | Hry pro Android |
+| **Poplatek na začátku** | [Žádný](https://itch.io/docs/creators/faq) | [100 $ za hru](https://partner.steamgames.com/doc/gettingstarted/appfee), vrátí se po tržbách 1000 $ | [100 $ za hru](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [25 $, jednou](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **Co si nechá** | [Vybíráte vy, 10 %, pokud to nezměníte](https://itch.io/docs/creators/payments) | [30 %, méně nad 10 milionů $](https://techcrunch.com/?p=1753729) | [Nic z prvního 1 milionu $ za rok, pak 12 %](https://store.epicgames.com/distribution) | [Záleží na zemi a na způsobu platby](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **Počítejte s** | Jedním odpolednem | [30 dny](https://partner.steamgames.com/doc/gettingstarted/onboarding) od zaplacení poplatku | Asi třemi týdny | [14 dny s 12 testery](https://support.google.com/googleplay/android-developer/answer/14151465) na novém osobním účtu |
+| **Hraje se v prohlížeči** | [Ano](https://itch.io/docs/creators/html5) | Ne | Ne | Ne |
+
+Navrch můžou přijít poplatky za kartu. Ceny a pravidla byly ověřeny v prosinci 2026 a u každého je odkaz na zdroj.
+
+## HeyGM má seznam
+
+V kroku Vydání vyberte obchody a HeyGM ukáže, co od vás který chce, v pořadí: účet, poplatek, formuláře, stránku, věkové hodnocení, nahrání a poslední kontrolu. Kroky vedou rovnou na stránky obchodu a tlačítko zveřejnění mačkáte vy.
+
+[Připravte se na vydání](../../features/launch/)
+
+## Další kroky
+
+- [Mluvte více jazyky](../languages/), aby si hru mohlo koupit víc lidí
+- [Naplánujte si dobu po vydání](../../features/after-launch/)

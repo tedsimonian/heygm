@@ -1,0 +1,47 @@
+---
+title: Hlas, zkratky a rozvrhy
+description: Mluvte se studiem, prolétněte ho, nebo ho nechte pracovat, když jste pryč.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Některé poznámky se líp dávají s ovladačem v rukou.
+
+<Try scene="voice" alt="Hlas se mění v řádky textu a text v úkol pro jednoho z borců." />
+
+## Řekněte to nahlas
+
+Stiskněte klávesu diktování na pravé straně klávesnice a mluvte. HeyGM mění vaše slova v text na vašem vlastním počítači, takže nic z toho, co řeknete, ho nemusí opustit. Funguje to v poli pro zprávy, v odpovědích i na celém plánu cesty, na počítači s grafickou kartou, která má asi 2,5 GB volné paměti.
+
+## Zavolejte svému GM
+
+Zavolejte svému GM, jako byste volali kolegovi. Proberte návrh, projděte výsledky, které na vás čekají, a odpovězte na ně nahlas. Hlas vyberete v **Nastavení > AI a útrata > Živý hlas**. Hovory běží na hlasovém modelu z vašeho vlastního účtu.
+
+## Na všechno dosáhnete z klávesnice
+
+Stiskněte `Ctrl+K`, na Macu `⌘K`, a prohledáte každý příkaz, kartu i nastavení. Napište, co chcete, a stiskněte Enter. Každý příkaz může mít vlastní klávesu v **Nastavení > Klávesnice a hlas > Klávesové zkratky**.
+
+## Nechte ho běžet, zatímco spíte
+
+Chcete, aby hra přes noc rostla? Zapněte [Stavět dál](../../features/keep-building/). O všechno ostatní, co se má dít samo, požádejte svého GM.
+
+<Pick
+	title="K čemu se chcete probudit?"
+	answers={[
+		{ pick: 'Hlášení chyb', name: '„Každou noc projdi nejnovější verzi a řekni mi, co se rozbilo.“', text: 'Dozvíte se to dřív než vaši hráči.' },
+		{ pick: 'Devlog', name: '„V pátek napiš krátký devlog o tom, co se tento týden změnilo.“', text: 'Připravený k úpravám a zveřejnění, dokud jste na to ještě pyšní.' },
+		{ pick: 'Roztříděná schránka', name: '„Když někdo založí hlášení na GitHubu, zkontroluj, jestli už ho známe.“', text: 'Úkoly můžou začít v určitý čas, nebo když se něco stane.' },
+	]}
+/>
+
+Říká se jim automatické úkoly. Nechte HeyGM otevřené a počítač vzhůru, a zmeškaný úkol proběhne jednou, až se vrátíte. Každý si přečtete, změníte, pozastavíte nebo smažete v **Nastavení > GM a pomocníci > Automatické úkoly**.
+
+## Zařiďte si ho po svém
+
+Vyberte motiv nebo navrhněte vlastní, zvolte hudbu, kterou studio při práci hraje, a přepněte HeyGM do svého jazyka.
+
+## Další kroky
+
+- [Postavte si vlastní panel](../plugins/#build-your-own-panel)
+- [Seznamte se se studiem](../../features/studio/)
+- [Nastavte si limity](../costs/), než ho necháte běžet přes noc

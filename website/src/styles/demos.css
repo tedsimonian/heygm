@@ -209,6 +209,8 @@
 	outline-offset: 3px;
 }
 .try-under {
+		/* The picture never mirrors, so its names do not either. */
+		direction: ltr;
 	display: grid;
 	grid-template-columns: repeat(var(--n), 1fr);
 	margin: 0;

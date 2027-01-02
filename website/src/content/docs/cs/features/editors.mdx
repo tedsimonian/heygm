@@ -1,0 +1,75 @@
+---
+title: Editory systémů
+description: Editory udělané pro vaši hru, abyste mohli každý systém tvarovat ručně.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Velká studia si staví vlastní nástroje: editor stromů dovedností, editor kořisti, editor úkolů, všechno pro jednu hru. HeyGM to dělá pro tu vaši.
+
+Řekněte „chci si dropy doladit ručně“ a postaví editor kolem vaší skutečné tabulky kořisti. Proč se to vyplatí:
+
+<Try
+	scene="loot"
+	title="Jak často má být v truhle lampa?"
+	alt="Řady truhel s pokladem se otevírají jedna po druhé. Ty s lampou se rozsvítí."
+	slide={{ key: 'chance', label: 'Šance na lampu', from: 2, to: 60, at: 20, low: 'Vzácně', high: 'Často' }}
+/>
+
+Jedno číslo a úplně jiná hra. Cítíte to, jakmile posuvníkem pohnete, a to je lepší než se o tom hádat nad tabulkou.
+
+## Změňte, zkuste, uložte
+
+<Look
+	alt="Editor skoků ukázkové hry. Jedna mezera je teď užší a test ukazuje, že by ji přeskočilo 59 ze 100 hráčů, dřív to bylo 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Vyberte', text: 'Všechno v systému, jako karty nebo jako tabulka. Tenhle editor je na mezery v Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Změňte', text: 'Klikejte, táhněte, nebo pište. Krok zpět si pamatuje posledních 200 kroků.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Zkuste', text: 'Otestujte změnu pravidly své vlastní hry. Užší mezera zvedne tenhle skok ze 16 hráčů ze 100 na 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Uložte', text: 'Soubory hry se podle toho upraví.' },
+	]}
+/>
+
+## Když to hra má, můžete to upravit
+
+Žádný pevný seznam neexistuje, protože editory vycházejí z vaší hry.
+
+<Pick
+	title="Co chcete tvarovat?"
+	answers={[
+		{ pick: 'Kořist', name: 'Kořist a dropy', text: 'Co padá, jak často a jaká je skutečná šance na každý předmět.' },
+		{ pick: 'Schopnosti', name: 'Schopnosti a síly', text: 'Poškození, cena, cooldowny a efekty.' },
+		{ pick: 'Pasivní stromy', name: 'Pasivní stromy', text: 'Body, spojení a buildy, nakreslené jako strom, který můžete přetahovat.' },
+		{ pick: 'Úrovně', name: 'Úrovně a mapy', text: 'Mřížka, kterou malujete políčko po políčku.' },
+		{ pick: 'Nepřátelé', name: 'Nepřátelé a vlny', text: 'Kdo se objeví, kdy a jak je tuhý.' },
+		{ pick: 'Obchody', name: 'Výroba a obchody', text: 'Recepty, ceny a odměny.' },
+		{ pick: 'Obtížnost', name: 'Křivky obtížnosti', text: 'Jak jakékoli číslo roste od úrovně 1 do konce.' },
+		{ pick: 'Něco jiného', name: 'Cokoli, z čeho je vaše hra', text: 'Karty, balíčky, úkoly, pneumatiky, ryby, kouzla. Když to ve vaší hře žije, řekněte si o editor.' },
+	]}
+/>
+
+Editory pracují se soubory JSON, ze kterých vaše hra čte čísla. Když jsou ta vaše zahrabaná v kódu, může je borec nejdřív vytáhnout ven.
+
+## Podívejte se, jak všechno souvisí
+
+Meč padá z bosse, potřebuje ho úkol a vylepšuje ho dovednost. Otevřete **Jak to souvisí** a HeyGM tu síť nakreslí z vašich vlastních dat. Stiskněte meč a uvidíte všechno, čeho by se změna dotkla, i volné konce, třeba zbraň, která odnikud nepadá.
+
+## Střety zachycené včas
+
+Dva dobré systémy se dokážou navzájem zničit. Zkuste to:
+
+<Try
+	scene="clash"
+	title="Za kolik se prodá ryba?"
+	alt="Pole mezi rybníkem a dvěma příšerami. Dav malých hrdinů jde tam, kde se líp platí."
+	slide={{ key: 'fish', label: 'Mincí za rybu, když souboj vynese 10', from: 2, to: 20, at: 10, low: 'Drobné', high: 'Jmění' }}
+/>
+
+Než se postaví nový systém, HeyGM se podívá, co sdílí s těmi, které máte, řekne vám, kde by se mohly přetahovat, a navrhne řešení. Vaše rozhodnutí jde do záznamu, takže se otázka za měsíc nevrátí.
+
+## Další kroky
+
+- [Zjistěte, jak k sobě systémy pasují](../../learn/parts-together/)
+- [Vyvažte hru](../../learn/balance/), aby se vyplatila každá volba
+- [Mějte rozhodnutí na jednom místě](../one-record/)

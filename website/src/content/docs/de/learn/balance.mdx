@@ -1,0 +1,40 @@
+---
+title: Balance
+description: Ausgewogen heißt nicht gleich. Es heißt, dass sich jede Wahl lohnt.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Wenn Salat immer am meisten einbringt, geht es in deinem Farmspiel nicht mehr ums Farmen. Es geht um Salat.
+
+Spieler machen das nicht, um dich zu ärgern. Der Designer Soren Johnson sagte es so: [„Gibt man Spielern die Gelegenheit, optimieren sie den Spaß aus einem Spiel heraus.“](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) Er arbeitete an Civilization III. Dort war es öde, Wälder abzuholzen und neu zu pflanzen, aber es zahlte sich aus, also taten die Leute es stundenlang.
+
+## Alles Starke braucht eine Antwort
+
+<Drawing name="balance" labels={['Angriff', 'Block', 'Wurf']} alt="Drei Kreise in einem Ring. Angriff schlägt Wurf, Wurf schlägt Block, und Block schlägt Angriff." />
+
+<Pick
+	title="Du kämpfst gegen jemanden, der viel blockt. Was tust du?"
+	answers={[
+		{ pick: 'Angreifen', name: 'Geblockt', text: 'Das war vorherzusehen. Aber jetzt ist klar, dass du gern angreifst.' },
+		{ pick: 'Blocken', name: 'Ihr steht beide da', text: 'Nichts passiert, und im Publikum hustet jemand.' },
+		{ pick: 'Werfen', name: 'Erwischt', text: 'Wurf schlägt Block. Nächstes Mal klappt das nicht mehr, und was machst du dann?' },
+	]}
+/>
+
+Keine Wahl ist immer richtig, also musst du raten, was der andere Spieler tun wird, und im Raten lebt das Spiel. Der Designer David Sirlin nennt diese Antwort einen [Konter](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), und ein Zug ohne Konter ist das schlimmste Balance-Problem, das du haben kannst.
+
+## Prüf dein eigenes Spiel
+
+1. **Spiel mit Absicht auf die langweilige Art.** Mach das ganze Spiel lang nur eine Sache. Gewinnt sie, findet es bis Dienstag jemand heraus.
+2. **Schau, was niemand nimmt.** Die Macher von Slay the Spire verfolgen, wie oft jede Karte genommen wird. Ist die Zahl zu niedrig, ist sie [„im Grunde keine Karte“](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Gib schwachen Dingen eine Aufgabe,** bevor du ihnen größere Zahlen gibst.
+4. **Trau keiner Glückssträhne.** Sieben Siege aus zehn können leicht Zufall sein.
+
+## Ändere es richtig
+
+Ändere eine Sache auf einmal, und genug, dass man es merkt. Dann spiel noch mal.
+
+:::tip[Probier es aus]
+Beende für jede Waffe, Karte oder Feldfrucht in deinem Spiel diesen Satz: *„Nimm die hier, wenn ___.“* Kannst du es nicht, braucht sie eine Aufgabe. Deine [Editoren](../../features/editors/) zeigen dir, was eine Änderung bewirkt, bevor du sie speicherst.
+:::

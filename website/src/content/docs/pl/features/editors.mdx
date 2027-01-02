@@ -1,0 +1,75 @@
+---
+title: Edytory systemów
+description: Edytory zrobione dla twojej gry, żeby każdy system dało się kształtować ręcznie.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Duże studia budują własne narzędzia: edytor drzewek umiejętności, edytor łupów, edytor zadań, każdy dla jednej gry. HeyGM robi to dla twojej.
+
+Powiedz „chcę ręcznie dostroić dropy”, a zbuduje edytor wokół twojej prawdziwej tabeli łupów. Oto dlaczego warto:
+
+<Try
+	scene="loot"
+	title="Jak często w skrzyni ma być lampa?"
+	alt="Rzędy skrzyń ze skarbami otwierają się jedna po drugiej. Te z lampą się zapalają."
+	slide={{ key: 'chance', label: 'Szansa na lampę', from: 2, to: 60, at: 20, low: 'Rzadko', high: 'Często' }}
+/>
+
+Jedna liczba i zupełnie inna gra. Czuć to od razu po przesunięciu, a to lepsze niż kłótnia nad arkuszem.
+
+## Zmień, sprawdź, zapisz
+
+<Look
+	alt="Edytor skoków przykładowej gry. Jedna przerwa jest teraz węższa, a test pokazuje, że przeskoczyłoby ją 59 na 100 graczy, wcześniej 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Wybierz', text: 'Wszystko, co jest w systemie, jako karty albo tabela. Ten edytor jest od przerw w Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Zmień', text: 'Klikaj, przeciągaj albo pisz. Cofanie pamięta ostatnie 200 kroków.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Sprawdź', text: 'Przetestuj zmianę na zasadach własnej gry. Węższa przerwa podnosi wynik tego skoku z 16 graczy na 100 do 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Zapisz', text: 'Pliki gry aktualizują się tak, żeby pasowały.' },
+	]}
+/>
+
+## Jeśli gra to ma, możesz to edytować
+
+Nie ma stałej listy, bo edytory biorą się z twojej gry.
+
+<Pick
+	title="Co chcesz kształtować?"
+	answers={[
+		{ pick: 'Łupy', name: 'Łupy i dropy', text: 'Co wypada, jak często i jaka jest prawdziwa szansa na każdy przedmiot.' },
+		{ pick: 'Umiejętności', name: 'Umiejętności i moce', text: 'Obrażenia, koszt, czas odnowienia i efekty.' },
+		{ pick: 'Drzewka pasywne', name: 'Drzewka pasywne', text: 'Punkty, połączenia i buildy, narysowane jako drzewko, które można przeciągać.' },
+		{ pick: 'Poziomy', name: 'Poziomy i mapy', text: 'Siatka, którą malujesz pole po polu.' },
+		{ pick: 'Wrogowie', name: 'Wrogowie i fale', text: 'Kto się pojawia, kiedy i jak jest twardy.' },
+		{ pick: 'Sklepy', name: 'Wytwarzanie i sklepy', text: 'Przepisy, ceny i nagrody.' },
+		{ pick: 'Trudność', name: 'Krzywe trudności', text: 'Jak dowolna liczba rośnie od poziomu 1 do końca.' },
+		{ pick: 'Coś innego', name: 'To, z czego składa się twoja gra', text: 'Karty, talie, zadania, opony, ryby, zaklęcia. Jeśli żyje w twojej grze, poproś o edytor.' },
+	]}
+/>
+
+Edytory pracują na plikach JSON, z których gra czyta liczby. Jeśli twoje są zakopane w kodzie, spec może je najpierw stamtąd wyjąć.
+
+## Zobacz, jak wszystko się łączy
+
+Miecz wypada z bossa, potrzebuje go zadanie, a ulepsza umiejętność. Otwórz **Jak to się łączy**, a HeyGM narysuje tę sieć z twoich własnych danych. Naciśnij miecz, żeby zobaczyć wszystko, czego dotknęłaby zmiana, razem z luźnymi końcami, na przykład bronią, która z niczego nie wypada.
+
+## Konflikty wyłapane wcześnie
+
+Dwa dobre systemy mogą się nawzajem zepsuć. Sprawdź:
+
+<Try
+	scene="clash"
+	title="Za ile sprzedaje się rybę?"
+	alt="Pole między stawem a dwoma potworami. Tłum małych bohaterów idzie tam, gdzie lepiej płacą."
+	slide={{ key: 'fish', label: 'Monety za rybę, gdy walka daje 10', from: 2, to: 20, at: 10, low: 'Drobne', high: 'Majątek' }}
+/>
+
+Zanim powstanie nowy system, HeyGM sprawdza, co dzieli z tymi, które już masz, mówi, gdzie mogą się szarpać, i proponuje wyjście. Twoja decyzja trafia do zapisu, więc za miesiąc pytanie nie wraca.
+
+## Następne kroki
+
+- [Dowiedz się, jak systemy do siebie pasują](../../learn/parts-together/)
+- [Wyważ grę](../../learn/balance/), żeby każdy wybór był coś wart
+- [Trzymaj decyzje w jednym miejscu](../one-record/)

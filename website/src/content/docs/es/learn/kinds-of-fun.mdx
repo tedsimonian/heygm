@@ -1,0 +1,40 @@
+---
+title: Ocho tipos de diversión
+description: «Hazlo divertido» es difícil de construir. «Hazlo tenso» es un plan.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Pregunta a diez jugadores por qué les encanta un juego y oirás diez respuestas distintas. Una persona adora el reto, otra adora el mundo, y a otra simplemente le gusta pasar el rato con amigos. Los diseñadores de juegos Robin Hunicke, Marc LeBlanc y Robert Zubek ordenaron esas respuestas en [ocho tipos de diversión](https://users.cs.northwestern.edu/~hunicke/MDA.pdf), y las enseñaron durante años en la Game Developers Conference. Riot Games [las enseña hoy](https://www.riotgames.com/en/urf-academy/the-curriculum). Cuando sabes cuáles busca tu juego, todas las demás decisiones se vuelven más fáciles.
+
+<Pick
+	title="¿Qué les encanta a tus jugadores?"
+	answers={[
+		{ pick: 'Sensación', name: 'Cómo se ve, suena y se mueve', text: 'Cuando falta, oyes: <b>«Se siente plano»</b>' },
+		{ pick: 'Fantasía', name: 'Ser otra persona', text: 'Cuando falta, oyes: <b>«No me siento un pirata»</b>' },
+		{ pick: 'Narrativa', name: 'Descubrir qué pasa después', text: 'Cuando falta, oyes: <b>«Me salto los diálogos»</b>' },
+		{ pick: 'Desafío', name: 'Mejorar en algo difícil', text: 'Cuando falta, oyes: <b>«Demasiado fácil»</b>' },
+		{ pick: 'Compañerismo', name: 'Jugar juntos', text: 'Cuando falta, oyes: <b>«Para esto juego solo»</b>' },
+		{ pick: 'Descubrimiento', name: 'Encontrar cosas', text: 'Cuando falta, oyes: <b>«Ahí fuera no hay nada»</b>' },
+		{ pick: 'Expresión', name: 'Hacerlo suyo', text: 'Cuando falta, oyes: <b>«Las builds de todos se ven iguales»</b>' },
+		{ pick: 'Abandono', name: 'Desconectar y relajarse', text: 'Cuando falta, oyes: <b>«Parece trabajo»</b>' },
+	]}
+/>
+
+## Empieza por la sensación
+
+<Drawing name="fun" labels={['Reglas', 'Juego', 'Sensación', 'Tú', 'Jugador']} alt="Las reglas llevan al juego, y el juego lleva a una sensación. Tú empiezas por las reglas. El jugador empieza por la sensación." />
+
+Tú construyes reglas, las reglas crean el juego, y el juego crea una sensación. Tus jugadores se encuentran todo eso desde el otro extremo: la sensación llega primero, y la mayoría nunca piensa en las reglas. Así que decide cómo debe sentirse el juego, y luego busca reglas que te lleven hasta ahí.
+
+## Ponlo en práctica
+
+1. **Elige dos.** Un juego que persigue las ocho acaba sin ninguna. ¿Qué dos le mencionarían tus jugadores a un amigo?
+2. **Escribe una línea.** «El jugador debe sentir ___ cuando ___». Para un héroe que corre a casa contra la luna: *tensión, cuando la luz empieza a apagarse.*
+3. **Busca lo que va en contra.** Una cuenta atrás arruina un juego relajante, aunque sea una gran cuenta atrás.
+
+:::tip[Díselo a tu GM]
+HeyGM pregunta cómo debe sentirse el jugador cuando empiezas un juego, y esa respuesta resuelve la duda cuando dos opciones parecen igual de buenas. ¿Cambias de idea más tarde? Díselo al GM.
+:::
+
+**Fuente:** *MDA: A Formal Approach to Game Design and Game Research*, de Hunicke, LeBlanc y Zubek. Las frases sobre lo que oyes son de HeyGM.

@@ -1,0 +1,77 @@
+---
+title: Po vydání
+description: Poslouchejte, opravujte, aktualizujte. Vaše hra se pokaždé vrátí silnější.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+První den je zvláštní den. Vaši hru hrají lidé, které jste nikdy nepotkali, polovina uvízla na stejném místě a někdo našel cestu skrz zeď. HeyGM s vámi zůstává i na to, co přijde.
+
+## Vystopujte pády
+
+<Try
+	scene="crash"
+	title="Čtyřicet dva hlášení o pádech před snídaní"
+	alt="Hlášení o pádech leží rozházená po stole. Po seskupení se složí do tří hromádek a ta největší je označená."
+	pick={{ key: 'group', options: ['Jak přicházejí', 'Seskupit'] }}
+/>
+
+Připojte Sentry, BugSplat nebo Firebase Crashlytics a hlášení budou chodit sama. Z těch, která mají společnou příčinu, je jedna poznámka s počtem hráčů, kterým se to stalo, takže můžete začít pádem, který bolí nejvíc. Kdyby se opravený pád někdy vrátil, dostanete novou poznámku.
+
+Poslal vám někdo hlášení ručně? Stiskněte **Opravit pád hry** a dejte ho GM.
+
+## Slyšte, co hráči řekli
+
+Někteří píšou na Discord. Jiní nechají recenzi na Steamu nebo vám ve 2 ráno pošlou dlouhý mail. HeyGM všechna ta místa čte za vás a udělá z nich krátký seznam.
+
+<Look
+	alt="Krok New Game+ na plánu cesty v HeyGM s rámečkem jménem Co řekli hráči."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Vyberte místa', text: 'Na plánu cesty u kroku <b>New Game+</b> vyberte, kde si hráči povídají a kam chodí hlášení o pádech. Každá hra má vlastní seznam.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Sebrané', text: 'HeyGM se dívá jednou nebo dvakrát denně, nebo každé pondělí. Spěcháte? Stiskněte <b>Sebrat teď</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Roztříděné', text: 'Pády, chyby, otázky, přání a chvála. Tři hráči se stejnou potíží jsou jedna poznámka, ne tři.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'Na vašem stole', text: 'Když přijde něco nového, GM vám přinese <b>Co dnes řekli hráči</b>, s nejdůležitější poznámkou nahoře.' },
+	]}
+/>
+
+HeyGM tam jen čte. Hráči nikdy neodpovídá a jména, adresy a jiné soukromé údaje se do poznámek nedostanou. [Podívejte se na všechna místa, která jde připojit](../game-tools/#hear-from-your-players)
+
+Vy rozhodujete, co se s každou poznámkou stane, i s těmi, které sami vložíte.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Opravit', name: 'Borec začne hned', text: 'Z poznámky se stane úkol a nová verze se vám vrátí k zahrání.' },
+		{ pick: 'Příští kolo', name: 'Počká na další aktualizaci', text: 'Leží s ostatními, takže se mezitím nic neztratí.' },
+		{ pick: 'Nechat být', name: 'Některá přání patří do jiné hry', text: 'Zdvořilé ne je dobrá odpověď. <a href="../../learn/feedback/">Jak je od sebe poznat</a>' },
+	]}
+/>
+
+Pád může jít odsud rovnou k borci. U přání je místo toho **Vytvořit** a chvála je tu prostě pro radost.
+
+## Vydávejte aktualizace, na které se lidé těší
+
+Stiskněte **Udělat aktualizaci** a GM ji naplánuje s vámi:
+
+- **Staré uložené hry** se pořád otevřou.
+- **Stará verze** zůstane po ruce, kdybyste se potřebovali vrátit.
+- **Poznámky k úpravám** se píšou pro lidi a v délce, kterou váš obchod dovoluje.
+
+Níž na stejné stránce má každý z vašich obchodů vlastní krátký seznam: jak aktualizaci nejdřív vyzkoušet, poslat ji ven, zveřejnit poznámky k úpravám a vrátit se, když se něco rozbije. Na Google Play začínáte s pár hráči a na Steamu můžete znovu zapnout starou verzi.
+
+Vy ji zkontrolujete a vy ji zveřejníte.
+
+## Postavte další část
+
+Až budete chtít víc než opravy, vyberte **Postavit novou část**. Vaše hra projde [smyčkou Stavby a Dema](../roadmap/#5-demo) znovu a všechno, co vás naučili skuteční hráči, budete mít na očích.
+
+## Poznejte, kdy je hotovo
+
+Ne každá hra musí žít věčně. Poslední oprava, poděkování a čistý závěr jsou dobrý způsob, jak skončit. Pak se HeyGM zeptá, co chcete udělat příště.
+
+## Další kroky
+
+- [Poslouchejte hráče](../../learn/feedback/)
+- [Vyvažte hru](../../learn/balance/) podle toho, co už víte
+- [Rozhodněte, co vynechat](../../learn/what-to-leave-out/), znovu

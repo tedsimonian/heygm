@@ -1,0 +1,75 @@
+---
+title: System-Editoren
+description: Editoren, gemacht für dein Spiel, damit du jedes System von Hand formen kannst.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Große Studios bauen ihre eigenen Tools: einen Editor für Talentbäume, einen für Loot, einen für Quests, alles für ein einziges Spiel. HeyGM macht das für deins.
+
+Sag „Ich will die Drops selbst einstellen“, und es baut einen Editor rund um deine echte Loot-Tabelle. Darum lohnt sich das:
+
+<Try
+	scene="loot"
+	title="Wie oft soll in einer Truhe eine Lampe sein?"
+	alt="Reihen von Schatztruhen öffnen sich nacheinander. Die mit einer Lampe leuchten auf."
+	slide={{ key: 'chance', label: 'Chance auf eine Lampe', from: 2, to: 60, at: 20, low: 'Selten', high: 'Häufig' }}
+/>
+
+Eine Zahl, und ein völlig anderes Spiel. Du spürst es, sobald du ziehst, und das schlägt jede Diskussion über einer Tabelle.
+
+## Ändern, ausprobieren, speichern
+
+<Look
+	alt="Ein Editor für die Sprünge des Beispielspiels. Eine Lücke wird schmaler gemacht, und ein Test zeigt, dass 59 von 100 Spielern sie schaffen würden, vorher waren es 16."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Auswählen', text: 'Alles im System, als Karten oder als Tabelle. Dieser Editor ist für die Lücken in Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Ändern', text: 'Klick, zieh oder tipp. Rückgängig merkt sich deine letzten 200 Schritte.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Ausprobieren', text: 'Teste die Änderung mit den Regeln deines Spiels. Mit einer schmaleren Lücke schaffen diesen Sprung 59 statt 16 von 100 Spielern.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Speichern', text: 'Die Dateien deines Spiels ziehen nach.' },
+	]}
+/>
+
+## Hat dein Spiel es, kannst du es bearbeiten
+
+Eine feste Liste gibt es nicht, denn die Editoren kommen aus deinem Spiel.
+
+<Pick
+	title="Was willst du formen?"
+	answers={[
+		{ pick: 'Loot', name: 'Loot und Drops', text: 'Was fällt, wie oft, und die echte Chance für jeden Gegenstand.' },
+		{ pick: 'Skills', name: 'Skills und Kräfte', text: 'Schaden, Kosten, Cooldowns und Effekte.' },
+		{ pick: 'Passive Bäume', name: 'Passive Talentbäume', text: 'Punkte, Verbindungen und Builds, gezeichnet als Baum, den du herumziehen kannst.' },
+		{ pick: 'Levels', name: 'Levels und Karten', text: 'Ein Raster, das du Kachel für Kachel bemalst.' },
+		{ pick: 'Gegner', name: 'Gegner und Wellen', text: 'Wer auftaucht, wann, und wie zäh sie sind.' },
+		{ pick: 'Läden', name: 'Crafting und Läden', text: 'Rezepte, Preise und Belohnungen.' },
+		{ pick: 'Schwierigkeit', name: 'Schwierigkeitskurven', text: 'Wie eine Zahl von Level 1 bis zum Ende wächst.' },
+		{ pick: 'Etwas anderes', name: 'Woraus dein Spiel auch besteht', text: 'Karten, Decks, Quests, Reifen, Fische, Zaubersprüche. Wenn es in deinem Spiel lebt, bitte um einen Editor.' },
+	]}
+/>
+
+Die Editoren arbeiten mit den JSON-Dateien, aus denen dein Spiel seine Zahlen liest. Stecken deine tief im Code, kann ein Typ sie erst herausziehen.
+
+## Sieh, wie alles zusammenhängt
+
+Ein Boss lässt ein Schwert fallen, eine Quest braucht es, und ein Skill macht es besser. Öffne **Wie alles zusammenhängt**, und HeyGM zeichnet dieses Netz aus deinen eigenen Daten. Drück auf das Schwert, um alles zu sehen, was eine Änderung berühren würde, samt losen Enden, etwa einer Waffe, die nie jemand fallen lässt.
+
+## Konflikte, früh erkannt
+
+Zwei gute Systeme können sich gegenseitig ruinieren. Probier es aus:
+
+<Try
+	scene="clash"
+	title="Wie viel bringt ein Fisch?"
+	alt="Ein Feld zwischen einem Teich und zwei Monstern. Eine Schar kleiner Helden läuft dorthin, wo es mehr zu verdienen gibt."
+	slide={{ key: 'fish', label: 'Münzen für einen Fisch, wenn ein Kampf 10 bringt', from: 2, to: 20, at: 10, low: 'Kleingeld', high: 'Ein Vermögen' }}
+/>
+
+Bevor ein neues System gebaut wird, schaut HeyGM, was es mit deinen bisherigen teilt, sagt dir, wo sie gegeneinander ziehen könnten, und schlägt einen Ausweg vor. Deine Entscheidung wird festgehalten, damit die Frage nächsten Monat nicht wiederkommt.
+
+## Nächste Schritte
+
+- [Lernen, wie Systeme zusammenpassen](../../learn/parts-together/)
+- [Dein Spiel ausbalancieren](../../learn/balance/), damit sich jede Wahl lohnt
+- [Deine Entscheidungen an einem Ort halten](../one-record/)

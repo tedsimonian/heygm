@@ -1,0 +1,49 @@
+---
+title: Deine KI und Modelle
+description: Treib das Studio mit der KI an, für die du schon bezahlst.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM verkauft dir kein weiteres Abo. Schließ das an, das du hast, und dein ganzes Studio läuft damit.
+
+<Pick
+	title="Was hast du?"
+	answers={[
+		{ pick: 'Ein Abo', name: 'Anmelden und los', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code oder OpenCode Go. Antigravity funktioniert für die Typen, während dein GM auf einem der anderen läuft.' },
+		{ pick: 'Ein API-Konto', name: 'Zahl, was du nutzt', text: 'Verbinde OpenRouter oder Amazon Bedrock und zahl dem Anbieter, was du nutzt.' },
+		{ pick: 'Mein eigener Server', name: 'Bring dein eigenes Modell mit', text: 'Jeder Server, der eine gängige KI-API spricht, funktioniert, auch Modelle auf deinem eigenen Computer.' },
+		{ pick: 'Mehrere davon', name: 'Nutz sie zusammen', text: 'Ist das Kontingent des einen aufgebraucht, gibt HeyGM die wartende Arbeit an einen anderen weiter oder fragt dich vorher.' },
+	]}
+/>
+
+Öffne **Einstellungen > KI und Kosten > KI-Konten**, um ein Konto hinzuzufügen, zu pausieren oder zu entfernen.
+
+## Das richtige Modell für jeden Job
+
+Einen Knopf umzubenennen braucht nicht dasselbe Hirn wie Netcode zu schreiben. HeyGM sortiert Modelle in Stufen. So bleiben leichte Jobs schnell und günstig, während deine stärksten Modelle ihre Energie sparen.
+
+<Pick
+	title="Welches Modell bekommt den Job?"
+	answers={[
+		{ pick: 'Einen Knopf umbenennen', name: 'Ein einfaches Modell', text: 'Kleine Änderungen an Text und Zahlen, im Nu erledigt.' },
+		{ pick: 'Einen Kartenbildschirm hinzufügen', name: 'Ein normales Modell', text: 'Die meisten Features und Korrekturen landen hier.' },
+		{ pick: 'Den Netcode schreiben', name: 'Ein Modell für Schweres', text: 'Große Systeme, knifflige Bugs und gründliche Reviews.' },
+		{ pick: 'Das Unmögliche', name: 'Auf Abruf', text: 'Dein stärkstes Modell. Die Typen nutzen es nur, wenn du darum bittest.' },
+	]}
+/>
+
+Zieh ein Modell unter **Modelle für Aufgaben** in eine andere Stufe, oder sag einfach, welches du willst: „Lass Opus diese Szene schreiben.“
+
+## Eine zweite Meinung von einem anderen Modell
+
+Braucht eine Arbeit ein Review, nimmt HeyGM am liebsten ein Modell von einer anderen Firma als der, die sie gemacht hat. Zwei Modelle mit verschiedenen Gewohnheiten finden mehr als eins, das sich selbst prüft. Auch die [Jury](../../features/playtesting/#the-judge), die jede Version mit deiner Vision vergleicht, ist eins deiner Modelle, und nie das, das die Version gebaut hat, wenn du noch ein anderes hast, das stark genug ist.
+
+## Ein Autor, mit geschlossenen Augen gewählt
+
+Bei Geschichten zählt der Geschmack, also haben sie eine eigene Einstellung. Beim [Blindtest](../../features/story/) schreiben ein paar Modelle denselben Moment, und du wählst deinen Favoriten, bevor du seinen Namen siehst.
+
+## Nächste Schritte
+
+- [Eine Grenze setzen](../costs/), was ein Job ausgeben darf
+- [Mehr als einen Computer nutzen](../computers/)
+- [Das Studio kennenlernen](../../features/studio/)

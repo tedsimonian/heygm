@@ -1,0 +1,65 @@
+---
+title: Kết nối công cụ làm game
+description: Mang theo engine, công cụ vẽ và tài khoản của bạn. HeyGM làm việc với chúng.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+Studio của bạn không bắt đầu từ con số không. HeyGM kết nối với những công cụ người làm game vẫn dùng, để đúng anh có thể mở cảnh Godot của bạn, dọn một mô hình trong Blender, hay thu một câu thoại qua tài khoản ElevenLabs của bạn.
+
+<Pick
+	title="Bạn dùng công cụ nào?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: 'Các anh làm việc trong dự án của bạn qua công cụ riêng của Unity. Cần Unity 6 trở lên.' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: 'Họ làm trên dự án bạn đang mở trong trình biên tập. Cần Unreal Engine 5.8 trở lên.' },
+		{ pick: 'Godot', name: 'Godot', text: 'Họ dựng và sửa cảnh, node và script. Cần Godot 4.7 trở lên.' },
+		{ pick: 'Blender', name: 'Blender', text: 'Họ dựng và chỉnh sửa cảnh và mô hình 3D. Cần Blender 5.1 trở lên.' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'Pixel art và sprite. Dán khóa từ tài khoản của bạn.' },
+		{ pick: 'Tripo', name: 'Tripo', text: 'Biến chữ hoặc hình thành mô hình 3D. Đăng nhập qua trình duyệt.' },
+		{ pick: 'Meshy', name: 'Meshy', text: 'Mô hình 3D và texture. Đăng nhập qua trình duyệt.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: 'Giọng nói, hiệu ứng âm thanh và nhạc. Dán khóa từ tài khoản của bạn.' },
+		{ pick: 'Thứ khác', name: 'Bất cứ thứ gì nói được MCP', text: 'Dán địa chỉ hoặc lệnh của nó. Bạn cũng có thể thêm <a href="../../setup/plugins/">kỹ năng và plugin</a> làm cho các công cụ AI khác.' },
+	]}
+/>
+
+## Kết nối một công cụ
+
+1. Mở **Cài đặt > Trò chơi và công cụ**.
+2. Tìm trong **Công cụ hình ảnh và âm thanh** nếu là Blender và các tài khoản hình ảnh, âm thanh, hoặc **Kết nối khác** nếu là engine.
+3. Nhấn công cụ bạn muốn. Với công cụ trên máy tính của bạn, HeyGM điền sẵn chi tiết và cho biết cần chuẩn bị gì.
+
+## Nghe từ người chơi
+
+Người chơi của bạn đang nói về trò chơi ở đâu đó rồi. Kết nối nơi đó một lần, HeyGM có thể [gom những gì họ nói](../after-launch/#hear-what-players-said) và sắp xếp giúp bạn.
+
+<Pick
+	title="Người chơi của bạn trò chuyện ở đâu?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'Chọn một kênh, hoặc một diễn đàn như #bugs.' },
+		{ pick: 'Slack', name: 'Slack', text: 'Kênh của nhóm chơi thử hoặc của studio bạn.' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'Thư người chơi gửi cho bạn. Bạn chọn thư nào được tính.' },
+		{ pick: 'Đánh giá trên Steam', name: 'Đánh giá trên Steam', text: 'Dán địa chỉ trang cửa hàng của bạn là xong. Không cần đăng nhập.' },
+		{ pick: 'Sentry', name: 'Sentry', text: 'Lỗi sập và lỗi khác của game trên máy tính, điện thoại và web.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Lỗi sập của game làm bằng các engine như Unity và Unreal.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'Lỗi sập của game điện thoại đang dùng Firebase.' },
+		{ pick: 'Nơi khác', name: 'Công cụ khác', text: 'Bất cứ công cụ nào có máy chủ MCP, như trình theo dõi bug của riêng bạn.' },
+	]}
+/>
+
+<Shot screen="connections" alt="Phần kết nối trong cài đặt của HeyGM. Một hàng tên là Tin nhắn của người chơi và báo cáo lỗi sập có các nút cho Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics và Công cụ khác." caption="Cài đặt > Trò chơi và công cụ > Kết nối khác" />
+
+Rồi chọn nơi cho từng trò chơi trên lộ trình, ở bước **New Game+**.
+
+## Nơi mã của bạn sống
+
+HeyGM làm việc với GitHub, GitHub Enterprise, GitLab và Bitbucket, nên lịch sử, các lượt xem xét và bản phát hành của trò chơi cứ ở nguyên chỗ cũ. Bạn cũng có thể kết nối Google, Notion, Linear và nhiều nơi khác, và để studio phản ứng khi có chuyện xảy ra ở đó.
+
+## Bạn kiểm soát việc chi tiêu
+
+Đây là tài khoản của chính bạn, nên HeyGM rất cẩn thận. Một việc nhỏ có thể chạy luôn nếu nằm dưới giới hạn, khởi đầu là 1 USD. Việc gì vượt mức đó, hoặc có giá mà HeyGM không biết được, đều chờ bạn đồng ý. Một số thao tác ban đầu tắt sẵn, như nhân bản giọng nói, cho đến khi bạn quyết định khác.
+
+## Bước tiếp theo
+
+- [Cài engine của bạn](../engine-setup/), nếu bạn chưa có
+- [Giữ mọi tài nguyên cùng giấy phép](../art-and-sound/) trong một thư viện
+- [Đặt giới hạn](../../setup/costs/)

@@ -1,0 +1,57 @@
+---
+title: Přidejte hraní online
+description: Dvě krabice, jedna místnost, příšerné připojení. Začněte tam.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Na vašem počítači vypadá hra dokonale. Pak se připojí kamarád z vlaku.
+
+<Try
+	scene="net"
+	title="Jak dobré je to připojení?"
+	alt="Dvě obrazovky ukazují stejného hrdinu. Vlevo to, co vidíte vy. Vpravo to, co vidí kamarád, tím později, čím horší je připojení."
+	pick={{ key: 'net', options: ['Domácí internet', 'Telefon ve vlaku', 'Hotelová Wi-Fi'] }}
+	under={['Co vidíte vy', 'Co vidí kamarád']}
+/>
+
+Hraní online mění to, jak je postavená celá hra, a proto přidávání na konci tolik bolí. Když vaše hra potřebuje další lidi, řekněte to HeyGM brzy a spojení dvou hráčů přijde před vším ostatním.
+
+## 1. Vyberte nejmenší druh, který funguje
+
+<Pick
+	title="Co spolu vaši hráči dělají?"
+	answers={[
+		{ pick: 'Sedí na gauči', name: 'Stejná obrazovka', text: 'Party hry a kooperace na gauči. Žádné servery nepotřebujete.' },
+		{ pick: 'Střídají se', name: 'Na střídačku', text: 'Karty, hlavolamy, nebo závod s duchem kamaráda. Potřebujete jednoduché místo, kam ukládat tahy.' },
+		{ pick: 'Hrají s přáteli', name: 'Přátelé online', text: 'Kooperace, přežití a party hry. Jeden hráč je hostitel, takže si nemusíte pronajímat herní servery.' },
+		{ pick: 'Bojují s cizími', name: 'Cizí lidé online', text: 'Střílečky, bojovky a sporty. Potřebujete servery, matchmaking, ochranu před podvodníky a dav.' },
+	]}
+/>
+
+HeyGM pro vaši hru jeden navrhne a řekne proč. U hry mezi cizími lidmi naplánuje i to, co dělat, když nikdo jiný není online.
+
+## 2. Spojte dvě krabice
+
+Před jakoukoli grafikou postaví HeyGM nejmenší online hru, jaká existuje: dva hráči, jedna místnost, každý má krabici a je tu jedna věc, kterou chtějí oba sebrat. Obě obrazovky se musí shodnout, kdo ji má. Když je to příjemné, má šanci i všechno, co k tomu přidáte.
+
+## 3. Zhoršete připojení
+
+HeyGM prožene vaši hru takovým internetem, jaký lidé doopravdy mají. Na **Home** to má být zábava a na **Phone** férové. Na **Bad** by nikdo neměl přijít o předměty. HeyGM umí také připojení na pár vteřin přerušit, aby viděl, jestli se hra vrátí.
+
+## 4. Stavte, jako by měl někdo podvádět
+
+- **Jeden počítač rozhoduje,** co se stalo.
+- **Hráči posílají, co zmáčkli,** nikdy co trefili.
+- **Skryté věci zůstávají skryté.**
+- **Dvě různé verze** hry nikdy potichu neskončí ve stejném zápase.
+
+:::tip[Řekněte to GM]
+„Čtyři kamarádi, kooperace, jeden je hostitel a nevadí, když hra skončí, až hostitel odejde.“ Jedna taková věta vám ušetří týdny.
+:::
+
+## Další kroky
+
+- [Ujistěte se, že nový systém sedí](../../learn/parts-together/) k těm starým
+- [Vyvažte hru](../../learn/balance/), než necháte lidi soutěžit
+- [Otestujte ji](../../features/playtesting/)

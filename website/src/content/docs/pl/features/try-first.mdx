@@ -1,0 +1,51 @@
+---
+title: Wypróbuj, zanim powstanie
+description: Zobacz opcje albo się nimi pobaw, zanim się na jedną zdecydujesz.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Chcesz czyste szczęście, licznik gwarancji czy wymieszany worek?” to okropne pytanie. To jest lepsze:
+
+<Try
+	scene="luck"
+	title="Który rodzaj szczęścia czuje się dobrze?"
+	alt="Czterdzieści skrzyń w dwóch rzędach. Te z lampą się zapalają. Sposób losowania zmienia to, jak są rozrzucone."
+	pick={{ key: 'way', options: ['Czyste szczęście', 'Licznik gwarancji', 'Wymieszany worek'] }}
+	slide={{ key: 'seed', label: 'Przeciągnij, żeby wypróbować jako ktoś inny', from: 1, to: 24, at: 1 }}
+/>
+
+Niektóre wybory mają sens dopiero wtedy, gdy można je zobaczyć albo poczuć. Dla nich HeyGM robi coś małego do zabawy, zanim ruszy prawdziwa praca.
+
+## Malutkie dema do tego, co trzeba poczuć
+
+Szczęście, skoki, tempo walki i cena śmierci na papierze zawsze wyglądają dobrze. Zamiast tego HeyGM buduje zabawkę: dwie lub trzy opcje, kilka suwaków i jeden duży przycisk. Będziesz wiedzieć, której chcesz, na długo przed tym, zanim ktoś zbuduje cały system.
+
+## Obrazki do tego, co można zobaczyć
+
+Czy poziomy mają być robione ręcznie, składane z pokoi w nowej kolejności, czy drążone jak jaskinie? HeyGM rysuje szkic każdej wersji. Tak samo jest ze stylem: zanim nowy wygląd trafi na czterdzieści sprite’ów, dostajesz obrazek jednego.
+
+## Techniki, które za tym stoją
+
+Ty wybierasz, co dostaje gracz, a HeyGM wybiera solidny sposób, żeby to zbudować. Ma w zestawie poradniki do systemów, których potrzebuje większość gier.
+
+<Pick
+	title="Co budujesz?"
+	answers={[
+		{ pick: 'Poziomy', name: 'Poziomy i światy', text: 'Robione ręcznie, generowane albo mieszanka obu.' },
+		{ pick: 'Zapisywanie', name: 'Zapisywanie', text: 'Punkty kontrolne, autozapis, zapisy w chmurze i stare zapisy, które po aktualizacji nadal się otwierają.' },
+		{ pick: 'Szczęście', name: 'Szczęście', text: 'Uczciwe dropy, ziarna i tasowanie.' },
+		{ pick: 'Wrogowie', name: 'Wrogowie', text: 'Jak myślą i jak znajdują drogę do gracza.' },
+		{ pick: 'Dane', name: 'Dane', text: 'Gdzie mieszkają przedmioty, rekordy i konta graczy.' },
+	]}
+/>
+
+:::tip[Po prostu zapytaj]
+Powiedz „pokaż mi” o wszystkim, czego nie potrafisz sobie wyobrazić. GM to narysuje albo zrobi z tego coś do grania, zależnie od tego, co powie ci więcej.
+:::
+
+## Następne kroki
+
+- [Napraw grę, która nie bawi](../../guides/not-fun/)
+- [Czy ta gra zadziała?](../../learn/will-it-work/)
+- [Dostrój wynik](../editors/) w edytorze

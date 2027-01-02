@@ -1,0 +1,56 @@
+---
+title: 选择商店
+description: 每家商店要多少钱、留下多少，又让你等多久。
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+你可以在不止一个地方卖游戏，很多人就是这么做的。要紧的是先去哪儿。
+
+<Pick
+	title="哪家适合你？"
+	answers={[
+		{ pick: '这是我的第一款游戏', name: '从 itch.io 开始', text: '不花钱，在浏览器里就能玩，今天就能把页面建好。' },
+		{ pick: '我想在 PC 上卖', name: 'Steam，而且要趁早', text: '一有值得展示的东西，就把页面放上去。等待时间很长，而愿望单从第一天就开始累积。' },
+		{ pick: '我想多分一点', name: '再加上 Epic Games Store', text: '每年的前 $1,000,000，它一分不留。' },
+		{ pick: '是手机游戏', name: 'Google Play', text: '早点找好测试者。新的个人账号需要 12 名测试者，为期 14 天。' },
+		{ pick: '我有自己的粉丝', name: '你自己的网站', text: '除了支付手续费，全都归你。' },
+	]}
+/>
+
+第一款 PC 游戏有条好路子：在 itch.io 上放免费试玩版，同时让 Steam 页面积累愿望单。
+
+## 你能留下多少
+
+<Try
+	scene="share"
+	alt="三摞硬币，每家商店一摞。红色部分是商店留下的。"
+	slide={{ key: 'copies', label: '以 $10 售出的份数', from: 100, to: 5000, at: 1000, low: '100', high: '5,000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+游戏赚得多了以后，有些[引擎也会要分成](../engines/#what-engines-cost)。
+
+## 并排比较
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **最适合** | 试玩版、Game Jam、小型游戏和网页游戏 | PC 游戏 | PC 游戏 | Android 游戏 |
+| **起步费用** | [没有](https://itch.io/docs/creators/faq) | [每款游戏 $100](https://partner.steamgames.com/doc/gettingstarted/appfee)，销售额达到 $1,000 后退还 | [每款游戏 $100](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [$25，只付一次](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **商店留下多少** | [你来定，不改就是 10%](https://itch.io/docs/creators/payments) | [30%，超过 $10,000,000 后更少](https://techcrunch.com/?p=1753729) | [每年前 $1,000,000 不留，之后 12%](https://store.epicgames.com/distribution) | [取决于国家和付款方式](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **预留时间** | 一个下午 | 付费后 [30 天](https://partner.steamgames.com/doc/gettingstarted/onboarding) | 大约三周 | 新的个人账号要 [14 天加 12 名测试者](https://support.google.com/googleplay/android-developer/answer/14151465) |
+| **能在浏览器里玩** | [能](https://itch.io/docs/creators/html5) | 不能 | 不能 | 不能 |
+
+可能还要另加刷卡手续费。价格和规则核对于 2026 年 12 月，每一条都链接到来源。
+
+## 清单在 HeyGM 里
+
+在“发布”这一步选好你的商店，HeyGM 就会按顺序告诉你每家要什么：账号、费用、表格、页面、年龄分级、上传和最后检查。每一步都直接链接到商店自己的页面，发布按钮由你亲手来按。
+
+[准备发售](../../features/launch/)
+
+## 接下来
+
+- [支持更多语言](../languages/)，让更多人能买
+- [规划发售之后](../../features/after-launch/)

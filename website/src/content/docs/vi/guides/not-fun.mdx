@@ -1,0 +1,51 @@
+---
+title: Sửa một trò chơi chưa vui
+description: Nói bạn đã cảm thấy gì. HeyGM giúp bạn tìm ra vì sao.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+“Chán quá” là một trong những điều có ích nhất ai đó có thể nói về một trò chơi, và cũng là một trong những điều khó xử lý nhất. HeyGM lấy điều bạn cảm thấy, tìm nguyên nhân có khả năng nhất, và đưa ra những thay đổi cụ thể để bạn chọn.
+
+Giả sử bạn viết: **“Tôi chờ rất lâu mà chẳng có gì xảy ra.”**
+
+<Try
+	scene="walk"
+	title="Cùng một khoảnh khắc, ba cách sửa"
+	alt="Một nhân vật nhỏ đi dọc con đường dài vắng lặng trong đêm. Mỗi cách sửa làm quãng đường khác đi: nó ngắn lại, các ngôi sao xuất hiện, hoặc trăng lặn dần."
+	pick={{ key: 'fix', options: ['Như hiện tại', 'Rút ngắn quãng đường', 'Thêm thứ để tìm', 'Biến nó thành cuộc đua'] }}
+/>
+
+## 1. Nói chuyện gì đã xảy ra
+
+Khi bạn chơi xong quay lại, HeyGM hỏi **Có vui không?** Chọn **Không, tôi thấy chán** và tả khoảnh khắc đó theo lời của bạn. Nếu bạn không chỉ ra được là gì, nhấn **Tôi không nói được vì sao**, và GM bắt đầu từ chính trò chơi.
+
+## 2. Chọn cách sửa
+
+GM nêu nguyên nhân có khả năng nhất và cho bạn xem hai ba cách sửa, kèm hình dung của từng cách. Chọn một, tự tả cách của bạn, hoặc từ chối hết. Không có gì trong trò chơi thay đổi cho đến khi bạn chọn.
+
+## 3. Chơi để thấy khác biệt
+
+Đúng anh phụ trách sẽ sửa, HeyGM kiểm tra phiên bản mới, và bạn chơi nó. Giữ lại, nhờ làm thêm lượt nữa, hoặc bỏ đi.
+
+## Bạn đã cảm thấy gì?
+
+<Pick
+	title="Tìm chỗ để bắt đầu"
+	answers={[
+		{ pick: 'Chán', name: 'Không có gì để quyết định', text: 'Tìm những quãng dài không có lựa chọn, bất ngờ hay rủi ro nào. <a href="../../learn/kinds-of-fun/">Kiểu vui nào đang thiếu?</a>' },
+		{ pick: 'Bực mình', name: 'Tôi chết mà không biết vì sao', text: 'Thường là vì người chơi không thấy được mối nguy. <a href="../../learn/art-direction/">Làm cho dễ nhìn hơn</a>' },
+		{ pick: 'Lúc nào cũng giống nhau', name: 'Một lựa chọn đơn giản là tốt hơn', text: 'Thế thì những cái còn lại coi như không có. <a href="../../learn/balance/">Cho mỗi lựa chọn một lý do</a>' },
+		{ pick: 'Có người bảo tôi', name: 'Người khác đã nói vậy', text: 'Tin vào cảm giác, nghi ngờ cách sửa. <a href="../../learn/feedback/">Lắng nghe người chơi</a>' },
+	]}
+/>
+
+:::tip[Tả khoảnh khắc, đừng tả giải pháp]
+“Đến hang thứ hai thì tôi hết quan tâm” cho HeyGM nhiều thứ để làm việc hơn “làm cái hang nhỏ lại”.
+:::
+
+## Bước tiếp theo
+
+- [Tám kiểu vui](../../learn/kinds-of-fun/), để gọi tên cảm giác bạn nhắm đến
+- [Thử trước khi làm](../../features/try-first/), cho những lựa chọn phải tự cảm nhận
+- [Trình chỉnh sửa hệ thống](../../features/editors/), để tự chỉnh các con số

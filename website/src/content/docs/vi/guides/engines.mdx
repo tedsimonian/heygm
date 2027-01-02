@@ -1,0 +1,47 @@
+---
+title: Chọn engine
+description: Để trò chơi quyết định. HeyGM làm việc với tất cả.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Hỏi trên mạng nên dùng engine nào thì bạn sẽ đọc cả tuần. Câu trả lời tùy vào trò chơi của bạn, nên hãy bắt đầu từ đó.
+
+<Pick
+	title="Bạn đang làm gì?"
+	answers={[
+		{ pick: 'Một câu chuyện có lựa chọn', name: "Ren'Py hoặc Twine", text: 'Chúng được làm cho những câu chuyện rẽ nhánh.' },
+		{ pick: 'Một game 2D', name: 'Godot hoặc GameMaker', text: 'Công cụ 2D mạnh và thử rất nhanh. Chỗ tốt cho game đi cảnh, roguelike và game sinh tồn.' },
+		{ pick: 'Một game trình duyệt', name: 'Phaser hoặc Godot', text: 'Phaser được làm cho web, còn Godot xuất bản được sang web.' },
+		{ pick: '2D không cần viết mã', name: 'GDevelop hoặc Construct 3', text: 'Bạn dựng trò chơi bằng sự kiện và khối lệnh.' },
+		{ pick: 'Một game RPG cổ điển', name: 'RPG Maker MZ', text: 'Bản đồ, trận đánh và lời thoại có sẵn.' },
+		{ pick: 'Một game 3D nhỏ', name: 'Godot hoặc Unity', text: 'Khởi đầu nhẹ nhàng hơn một bộ 3D lớn.' },
+		{ pick: 'Cả đám đông đơn vị', name: 'Unity hoặc Unreal Engine', text: 'Cả hai đều kham được rất nhiều thứ chuyển động.' },
+		{ pick: 'Một thế giới 3D trông như thật', name: 'Unreal Engine hoặc Unity', text: 'Công cụ đồ họa mạnh nhất.' },
+	]}
+/>
+
+HeyGM không thiên vị engine nào. Ở bước Bản thử, nó xem thể loại, phong cách, tính năng và thiết bị của bạn, rồi gợi ý hai engine kèm lý do. Giá và giấy phép không bao giờ ảnh hưởng đến gợi ý đó. Lấy một cái, chọn cái khác, hoặc nêu tên một engine nó chưa từng nghe.
+
+## Bạn có cần engine không?
+
+Thường là không. Một game 2D nhỏ cho trình duyệt chạy ngon lành mà không cần engine, và bản thử đầu tiên của bạn được làm như vậy. Một câu chuyện toàn chữ và lựa chọn có thể sống trong [Twine](https://twinery.org/). Bạn luôn có thể chuyển sang engine khi trò chơi đòi hỏi.
+
+## Engine tốn bao nhiêu
+
+Hầu hết trò chơi không bao giờ nợ engine đồng nào. Nhưng cũng nên biết chuyện gì xảy ra nếu trò chơi của bạn nổi lên.
+
+| Engine | Bạn trả gì |
+| --- | --- |
+| **Godot** | Không bao giờ phải trả gì. Kèm [văn bản giấy phép của nó](https://godotengine.org/license/) theo trò chơi |
+| **Unity** | Bản Personal miễn phí. Khi doanh thu hoặc vốn gọi được trên 200.000 USD một năm, bạn cần [một gói trả phí](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | Không trả gì cho 1 triệu USD đầu tiên của một trò chơi. Sau đó là [5% số tiền trò chơi kiếm được](https://www.unrealengine.com/license), không tính doanh số trên Epic Games Store, hoặc [3,5% với trò chơi trong chương trình Launch Everywhere của Epic](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Giả sử trò chơi Unreal của bạn kiếm được 1.200.000 USD trên Steam. Một triệu đầu là của bạn. Bạn nợ 5% của 200.000 USD còn lại, tức là 10.000 USD.
+
+Giá được kiểm tra ngày 26 tháng 12 năm 2026. Hãy đọc trang của chính engine trước khi bắt đầu bán.
+
+## Bước tiếp theo
+
+- [Cài đặt engine](../../features/engine-setup/)
+- [Kết nối nó với studio](../../features/game-tools/)
+- [Chọn cửa hàng](../stores/), nơi cũng có chi phí riêng

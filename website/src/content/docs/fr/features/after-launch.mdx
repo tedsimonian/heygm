@@ -1,0 +1,77 @@
+---
+title: Après le lancement
+description: Écoutez, corrigez, mettez à jour. Votre jeu revient plus fort à chaque fois.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Le premier jour est un drôle de jour. Des gens que vous n’avez jamais rencontrés jouent à votre jeu, la moitié est bloquée au même endroit, et quelqu’un a trouvé comment passer à travers le mur. HeyGM reste avec vous pour la suite.
+
+## Traquez les plantages
+
+<Try
+	scene="crash"
+	title="Quarante-deux rapports de plantage avant le petit-déjeuner"
+	alt="Des rapports de plantage éparpillés sur une table. Une fois regroupés, ils forment trois piles, et la plus grosse est marquée."
+	pick={{ key: 'group', options: ['Comme ils arrivent', 'Les regrouper'] }}
+/>
+
+Connectez Sentry, BugSplat ou Firebase Crashlytics, et les rapports arrivent tout seuls. Ceux qui ont la même cause deviennent une seule note, avec le nombre de joueurs touchés. Vous pouvez ainsi commencer par le plantage qui fait le plus mal. Si un plantage corrigé revient un jour, vous recevez une nouvelle note.
+
+Quelqu’un vous a envoyé un rapport à la main ? Appuyez sur **Corriger un plantage** et donnez-le à votre GM.
+
+## Entendez ce que les joueurs ont dit
+
+Certains écrivent sur Discord. D’autres laissent un avis sur Steam, ou vous envoient un long e-mail à 2 h du matin. HeyGM lit tous ces endroits pour vous et en fait une courte liste.
+
+<Look
+	alt="L’étape New Game+ de la feuille de route dans HeyGM, avec un cadre nommé Ce que les joueurs ont dit."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Choisissez les endroits', text: 'Sur la feuille de route, à <b>New Game+</b>, choisissez où parlent vos joueurs et où vont vos rapports de plantage. Chaque jeu a sa propre liste.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Recueilli', text: 'HeyGM regarde une ou deux fois par jour, ou chaque lundi. Pressé ? Appuyez sur <b>Recueillir maintenant</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Trié', text: 'Plantages, bugs, questions, souhaits et compliments. Trois joueurs avec le même souci font une note, pas trois.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'Sur votre bureau', text: 'Quand il y a du nouveau, votre GM vous apporte <b>Ce que les joueurs ont dit aujourd’hui</b>, avec la note la plus importante tout en haut.' },
+	]}
+/>
+
+HeyGM ne fait que lire là-bas. Il ne répond jamais à un joueur, et les noms, adresses et autres détails privés restent hors de vos notes. [Voir tous les endroits à connecter](../game-tools/#hear-from-your-players)
+
+Vous décidez de ce que devient chaque note, y compris celles que vous collez vous-même.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Corriger', name: 'Un gars s’y met tout de suite', text: 'La note devient une tâche, et la nouvelle version revient pour que vous y jouiez.' },
+		{ pick: 'Prochain tour', name: 'Elle attend votre prochaine mise à jour', text: 'Gardée avec les autres, pour que rien ne se perde d’ici là.' },
+		{ pick: 'Laisser ainsi', name: 'Certains souhaits vont à un autre jeu', text: 'Un non poli est une bonne réponse. <a href="../../learn/feedback/">Comment faire la différence</a>' },
+	]}
+/>
+
+Un plantage peut aller d’ici directement chez un gars. Un souhait a plutôt **Le créer**, et les compliments sont juste là pour faire plaisir.
+
+## Des mises à jour que l’on attend avec impatience
+
+Appuyez sur **Faire une mise à jour** et votre GM la prépare avec vous :
+
+- **Les anciennes sauvegardes** s’ouvrent toujours.
+- **L’ancienne version** reste là, au cas où vous devriez revenir en arrière.
+- **Les notes de patch** sont écrites pour des humains, dans la longueur que permet votre boutique.
+
+Plus bas sur la même page, chacune de vos boutiques a sa propre courte liste : comment essayer d’abord la mise à jour, l’envoyer, publier les notes de patch et revenir en arrière si quelque chose casse. Sur Google Play, vous commencez avec quelques joueurs, et sur Steam vous pouvez remettre l’ancienne version en ligne.
+
+Vous la vérifiez, et vous la publiez.
+
+## Construisez la partie suivante
+
+Quand vous voulez plus que des corrections, choisissez **Construire une nouvelle partie**. Votre jeu refait un tour de la [boucle Construction et Démo](../roadmap/#5-demo), avec tout ce que vous ont appris de vrais joueurs sous les yeux.
+
+## Savoir quand c’est fini
+
+Tous les jeux n’ont pas besoin de vivre éternellement. Un dernier patch, un mot de remerciement et une fin propre sont une belle façon de conclure. Ensuite, HeyGM vous demande ce que vous aimeriez créer maintenant.
+
+## Et ensuite
+
+- [Écoutez vos joueurs](../../learn/feedback/)
+- [Équilibrez votre jeu](../../learn/balance/) avec ce que vous avez appris
+- [Décidez ce que vous laissez de côté](../../learn/what-to-leave-out/), encore une fois

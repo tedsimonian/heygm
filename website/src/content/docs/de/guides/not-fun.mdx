@@ -1,0 +1,51 @@
+---
+title: Ein Spiel reparieren, das keinen Spaß macht
+description: Sag, was du gefühlt hast. HeyGM hilft dir herauszufinden, warum.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Es ist langweilig“ gehört zum Nützlichsten, was man über ein Spiel sagen kann, und zum Schwersten, woraus man etwas machen soll. HeyGM nimmt dein Gefühl, sucht die wahrscheinliche Ursache und gibt dir konkrete Änderungen zur Auswahl.
+
+Sagen wir, du hast geschrieben: **„Ich habe lange gewartet, und nichts ist passiert.“**
+
+<Try
+	scene="walk"
+	title="Derselbe Moment, drei Lösungen"
+	alt="Ein kleiner Held geht nachts einen langen, leeren Weg entlang. Jede Lösung verändert den Weg: Er wird kürzer, Sterne tauchen auf, oder der Mond sinkt."
+	pick={{ key: 'fix', options: ['So, wie es ist', 'Den Weg kürzen', 'Etwas zum Finden hinzufügen', 'Ein Rennen daraus machen'] }}
+/>
+
+## 1. Sag, was passiert ist
+
+Wenn du vom Spielen zurückkommst, fragt HeyGM: **Hat es Spaß gemacht?** Wähl **Nein, es hat mich gelangweilt** und beschreib den Moment in deinen eigenen Worten. Kannst du es nicht genau benennen, drück auf **Ich kann nicht sagen, warum**, und der GM fängt beim Spiel selbst an.
+
+## 2. Wähl eine Lösung
+
+Der GM nennt die wahrscheinlichste Ursache und zeigt dir zwei oder drei Lösungen, und wie jede aussehen würde. Nimm eine, beschreib deine eigene oder lehn alle ab. In deinem Spiel ändert sich nichts, bis du gewählt hast.
+
+## 3. Spiel den Unterschied
+
+Der richtige Typ macht die Änderung, HeyGM prüft die neue Version, und du spielst sie. Behalt sie, lass sie noch mal überarbeiten oder wirf sie weg.
+
+## Was hast du gefühlt?
+
+<Pick
+	title="Finde einen Ausgangspunkt"
+	answers={[
+		{ pick: 'Langeweile', name: 'Nichts zu entscheiden', text: 'Such nach langen Strecken ohne Entscheidung, Überraschung oder Risiko. <a href="../../learn/kinds-of-fun/">Welche Art von Spaß fehlt?</a>' },
+		{ pick: 'Frust', name: 'Ich bin gestorben und weiß nicht, warum', text: 'Oft konnte der Spieler die Gefahr nicht sehen. <a href="../../learn/art-direction/">Mach es leichter zu erkennen</a>' },
+		{ pick: 'Immer dasselbe', name: 'Eine Wahl ist einfach besser', text: 'Dann könnte es die anderen genauso gut nicht geben. <a href="../../learn/balance/">Gib jeder Wahl einen Grund</a>' },
+		{ pick: 'Jemand hat es mir gesagt', name: 'Jemand anderes hat es gesagt', text: 'Glaub dem Gefühl, hinterfrag die Lösung. <a href="../../learn/feedback/">Spielern zuhören</a>' },
+	]}
+/>
+
+:::tip[Beschreib den Moment, nicht die Lösung]
+Mit „Ab der zweiten Höhle war es mir egal“ kann HeyGM mehr anfangen als mit „Mach die Höhle kleiner“.
+:::
+
+## Nächste Schritte
+
+- [Acht Arten von Spaß](../../learn/kinds-of-fun/), um das Gefühl zu benennen, das du suchst
+- [Ausprobieren, bevor es gebaut ist](../../features/try-first/), für Entscheidungen, die du fühlen musst
+- [System-Editoren](../../features/editors/), um die Zahlen selbst einzustellen

@@ -1,0 +1,46 @@
+---
+title: Mach dein erstes Spiel
+description: Von einer Zeile zu etwas, das du spielen kannst.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Du brauchst einen Satz. Kein Design-Dokument, keine Engine, kein Zeichentablett. Hier ist die ganze Reise mit einem Beispielspiel namens Moon Hop.
+
+<Look
+	alt="Fünf Fenster von HeyGM, von der ersten Frage bis zu einem Spiel, das läuft."
+	stops={[
+		{ screen: 'start', area: '20 46 60 34', name: 'Sag es', text: 'Schreib, was du hast, von einer Zeile bis zu einer halben Seite. Skizzen und Screenshots kannst du auch dazulegen.' },
+		{ screen: 'cost', area: '16 22 68 60', name: 'Starte es', text: 'Ein Blatt zeigt deine Idee, was eine erste Version mit deinem KI-Konto normalerweise kostet und wo das Ausgeben aufhört.' },
+		{ screen: 'question', area: '18 30 63 30', name: 'Wähl aus', text: 'HeyGM stellt ein paar kurze Fragen zu genau diesem Spiel und zeichnet die Antworten. Zeig auf die, die du gemeint hast.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Schau zu', text: 'Typen machen sich an deine erste Version. Bleib und schau zu, oder geh weg. Der GM ruft dich, wenn er dich braucht.' },
+		{ screen: 'runs', area: '19 8 63 62', name: 'Spiel', text: 'Sobald es etwas zu sehen gibt, drück auf <b>Jetzt spielen</b> und probier es aus.' },
+	]}
+/>
+
+:::tip[Noch keine Idee?]
+Drück auf **Hilf mir, eine Idee zu finden**. HeyGM zeigt dir drei kleine Spiele mit Bildern und macht weiter, bis dich eins packt.
+:::
+
+## Hat es Spaß gemacht?
+
+Deine erste Version ist das Herz des Spiels und sonst nichts: einfache Formen und ein Loop. Nachdem du gespielt hast, stellt HeyGM die einzige Frage, die jetzt zählt.
+
+<Pick
+	title="Hat es Spaß gemacht?"
+	answers={[
+		{ pick: 'Ja, noch mal!', name: 'Dann mach es größer', text: 'Zeit, den Rest des Spiels zu planen. <a href="../../features/roadmap/#3-plan">Zum Schritt Plan</a>' },
+		{ pick: 'Fast', name: 'Sag, was du ändern würdest', text: '„Der Sprung schwebt zu sehr“ reicht völlig. Eine neue Version kommt zurück, und du spielst noch mal.' },
+		{ pick: 'Es war langweilig', name: 'Gut, dass du es früh gemerkt hast', text: 'Sag, was passiert ist, und der GM sucht den Grund, bevor irgendwer auch nur einen Baum zeichnet. <a href="../../guides/not-fun/">Ein Spiel reparieren, das keinen Spaß macht</a>' },
+	]}
+/>
+
+:::tip[Fang mit Absicht klein an]
+Spielbar in einer Minute, erklärbar in einem Satz. Fünf Minuten mit einem hässlichen Prototyp bringen dir mehr bei als ein Monat Planung.
+:::
+
+## Nächste Schritte
+
+- [Der Roadmap folgen](../../features/roadmap/), vom Prototyp bis zur Veröffentlichung
+- [Eine Engine wählen](../../guides/engines/), falls dein Spiel eine braucht
+- [Die Säulen deines Spiels finden](../../learn/pillars/), bevor es anfängt zu wachsen

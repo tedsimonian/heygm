@@ -1,0 +1,43 @@
+---
+title: Traga um jogo que você já começou
+description: Abra a pasta, diga em que ponto está e passe adiante os trabalhos que não quer.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Aquele projeto com três fases e sem menu? O jogo da jam sobre o qual todo mundo ainda pergunta? O HeyGM continua de onde você parou.
+
+<Look
+	alt="Duas janelas do HeyGM: a tela inicial com um botão para um jogo que já existe, e o roteiro de um jogo que já está no passo Construção."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Abra', text: 'Aperte <b>Começar com um jogo que já existe</b> e escolha a pasta, ou cole o endereço do GitHub ou de outro site de código.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Localize', text: 'O HeyGM lê o projeto e conta o que achou, antes de acrescentar qualquer coisa. Diga em que ponto você está, e seu jogo abre naquele passo.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Siga', text: 'Peça a primeira coisa da sua lista. O estúdio cuida do resto.' },
+	]}
+/>
+
+## Passe os trabalhos certos
+
+Fique com as partes de que gosta. Passe as que estão paradas na sua lista.
+
+<Pick
+	title="O que anda incomodando você?"
+	answers={[
+		{ pick: 'Uma peça faltando', name: '“Adicione um menu de pausa que combine com o resto da interface.”', text: 'O cara da interface estuda os menus que você tem e faz um que parece ter estado sempre ali.' },
+		{ pick: 'Um bug feio', name: '“O save quebra quando eu mudo o nome de uma fase. Descubra por quê.”', text: 'O cara do código procura a causa e conserta, e a versão nova é verificada antes de voltar para você.' },
+		{ pick: 'Equilíbrio', name: '“Me diga qual arma ninguém escolheria.”', text: 'Entregue sua planilha de equilíbrio, e o cara do design lê tudo. <a href="../../learn/balance/">Mais sobre equilíbrio</a>' },
+		{ pick: 'Uma ferramenta', name: '“Construa um editor para as ondas de inimigos.”', text: 'Você recebe um feito para os seus próprios arquivos e molda cada onda à mão. <a href="../../features/editors/">Veja os editores</a>' },
+	]}
+/>
+
+## Seu projeto continua sendo seu
+
+- **Seu motor, suas pastas, suas regras.** O HeyGM trabalha com o que já existe. Diga ao GM uma vez só como você dá nome às coisas ou o que nunca deve mudar.
+- **Seus arquivos estão seguros.** Cada cara trabalha em uma cópia separada até o trabalho estar pronto para ser juntado.
+- **Nunca usou controle de versão?** O HeyGM começa um histórico para você e deixa de fora tudo o que parece senha ou chave.
+
+## Próximos passos
+
+- [Conecte seu motor](../../features/game-tools/) para o estúdio trabalhar dentro do seu projeto
+- [Deixe o HeyGM testar](../../features/playtesting/)
+- [Veja quem faz o quê](../../features/studio/) no estúdio

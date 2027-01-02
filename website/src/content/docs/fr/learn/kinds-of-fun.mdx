@@ -1,0 +1,40 @@
+---
+title: Huit types de plaisir
+description: « Rends-le amusant », c’est dur à construire. « Rends-le tendu », c’est un plan.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Demandez à dix joueurs pourquoi ils adorent un jeu et vous entendrez dix réponses différentes. L’un aime le défi, un autre aime le monde, un troisième aime juste passer du temps entre amis. Les game designers Robin Hunicke, Marc LeBlanc et Robert Zubek ont trié ces réponses en [huit types de plaisir](https://users.cs.northwestern.edu/~hunicke/MDA.pdf), et les ont enseignés pendant des années à la Game Developers Conference. Riot Games [les enseigne aujourd’hui](https://www.riotgames.com/en/urf-academy/the-curriculum). Une fois que vous savez lesquels vise votre jeu, toutes les autres décisions deviennent plus faciles.
+
+<Pick
+	title="Qu’adorent vos joueurs ?"
+	answers={[
+		{ pick: 'Sensation', name: 'L’image, le son et le mouvement', text: 'Quand ça manque, vous entendez : <b>« Ça fait plat »</b>' },
+		{ pick: 'Fantaisie', name: 'Être quelqu’un d’autre', text: 'Quand ça manque, vous entendez : <b>« Je n’ai pas l’impression d’être un pirate »</b>' },
+		{ pick: 'Récit', name: 'Découvrir la suite', text: 'Quand ça manque, vous entendez : <b>« Je passe les dialogues »</b>' },
+		{ pick: 'Défi', name: 'Progresser dans quelque chose de dur', text: 'Quand ça manque, vous entendez : <b>« Trop facile »</b>' },
+		{ pick: 'Camaraderie', name: 'Jouer ensemble', text: 'Quand ça manque, vous entendez : <b>« Autant jouer seul »</b>' },
+		{ pick: 'Découverte', name: 'Trouver des choses', text: 'Quand ça manque, vous entendez : <b>« Il n’y a rien là-dehors »</b>' },
+		{ pick: 'Expression', name: 'En faire quelque chose à soi', text: 'Quand ça manque, vous entendez : <b>« Tous les builds se ressemblent »</b>' },
+		{ pick: 'Abandon', name: 'Décrocher et se détendre', text: 'Quand ça manque, vous entendez : <b>« On dirait du travail »</b>' },
+	]}
+/>
+
+## Partez du ressenti
+
+<Drawing name="fun" labels={['Règles', 'Jeu', 'Ressenti', 'Vous', 'Joueur']} alt="Les règles mènent au jeu, et le jeu mène à un ressenti. Vous partez des règles. Le joueur part du ressenti." />
+
+Vous construisez des règles, les règles créent le jeu, et le jeu crée un ressenti. Vos joueurs abordent tout ça par l’autre bout : le ressenti vient en premier, et la plupart ne pensent jamais aux règles. Décidez donc de ce que le jeu doit faire ressentir, puis cherchez des règles qui y mènent.
+
+## Mettez-le en pratique
+
+1. **Choisissez-en deux.** Un jeu qui court après les huit finit sans aucun. Quels sont les deux dont vos joueurs parleraient à un ami ?
+2. **Écrivez une ligne.** « Le joueur doit ressentir ___ quand ___. » Pour un héros qui fait la course avec la lune pour rentrer : *de la tension, quand la lumière commence à baisser.*
+3. **Cherchez ce qui va contre.** Un compte à rebours gâche un jeu relaxant, même si c’est un super compte à rebours.
+
+:::tip[Dites-le à votre GM]
+HeyGM demande ce que le joueur doit ressentir quand vous commencez un jeu, et cette réponse tranche quand deux options semblent aussi bonnes. Vous changez d’avis plus tard ? Dites-le au GM.
+:::
+
+**Source :** *MDA: A Formal Approach to Game Design and Game Research*, de Hunicke, LeBlanc et Zubek. Les phrases sur ce que vous entendez sont de HeyGM.

@@ -1,0 +1,40 @@
+---
+title: Acht Arten von Spaß
+description: „Mach es spaßig“ ist schwer zu bauen. „Mach es spannend“ ist ein Plan.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Frag zehn Spieler, warum sie ein Spiel lieben, und du hörst zehn verschiedene Antworten. Jemand liebt die Herausforderung, jemand anderes die Welt, und die nächste Person hängt einfach gern mit Freunden ab. Die Game Designer Robin Hunicke, Marc LeBlanc und Robert Zubek haben diese Antworten in [acht Arten von Spaß](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) sortiert und sie jahrelang auf der Game Developers Conference unterrichtet. Riot Games [lehrt sie heute](https://www.riotgames.com/en/urf-academy/the-curriculum). Sobald du weißt, auf welche dein Spiel zielt, wird jede andere Entscheidung leichter.
+
+<Pick
+	title="Was lieben deine Spieler?"
+	answers={[
+		{ pick: 'Sinnesreiz', name: 'Wie es aussieht, klingt und sich bewegt', text: 'Fehlt das, hörst du: <b>„Es fühlt sich flach an“</b>' },
+		{ pick: 'Fantasie', name: 'Jemand anderes sein', text: 'Fehlt das, hörst du: <b>„Ich fühle mich nicht wie ein Pirat“</b>' },
+		{ pick: 'Erzählung', name: 'Herausfinden, wie es weitergeht', text: 'Fehlt das, hörst du: <b>„Ich überspringe die Dialoge“</b>' },
+		{ pick: 'Herausforderung', name: 'In etwas Schwerem besser werden', text: 'Fehlt das, hörst du: <b>„Zu leicht“</b>' },
+		{ pick: 'Gemeinschaft', name: 'Zusammen spielen', text: 'Fehlt das, hörst du: <b>„Da kann ich auch allein spielen“</b>' },
+		{ pick: 'Entdeckung', name: 'Dinge finden', text: 'Fehlt das, hörst du: <b>„Da draußen ist nichts“</b>' },
+		{ pick: 'Ausdruck', name: 'Es zu etwas Eigenem machen', text: 'Fehlt das, hörst du: <b>„Alle Builds sehen gleich aus“</b>' },
+		{ pick: 'Abschalten', name: 'Loslassen und entspannen', text: 'Fehlt das, hörst du: <b>„Es fühlt sich wie Arbeit an“</b>' },
+	]}
+/>
+
+## Fang beim Gefühl an
+
+<Drawing name="fun" labels={['Regeln', 'Spielen', 'Gefühl', 'Du', 'Spieler']} alt="Regeln führen zum Spielen, und das Spielen führt zu einem Gefühl. Du fängst bei den Regeln an. Der Spieler fängt beim Gefühl an." />
+
+Du baust Regeln, aus den Regeln entsteht das Spielen, und aus dem Spielen entsteht ein Gefühl. Deine Spieler begegnen all dem vom anderen Ende her: Das Gefühl kommt zuerst, und die meisten denken nie über die Regeln nach. Entscheide also, wie sich das Spiel anfühlen soll, und such dann Regeln, die dorthin führen.
+
+## Setz es ein
+
+1. **Nimm zwei.** Ein Spiel, das allen acht nachjagt, erwischt am Ende keine. Welche zwei würden deine Spieler Freunden erzählen?
+2. **Schreib eine Zeile.** „Der Spieler soll ___ fühlen, wenn ___.“ Für einen Helden, der mit dem Mond um die Wette nach Hause läuft: *Anspannung, wenn das Licht zu schwinden beginnt.*
+3. **Such, was dagegen arbeitet.** Ein Countdown ruiniert ein entspannendes Spiel, selbst wenn es ein toller Countdown ist.
+
+:::tip[Sag es deinem GM]
+HeyGM fragt zu Beginn eines Spiels, was der Spieler fühlen soll, und diese Antwort entscheidet, wenn zwei Möglichkeiten gleich gut aussehen. Du überlegst es dir später anders? Sag es dem GM.
+:::
+
+**Quelle:** *MDA: A Formal Approach to Game Design and Game Research*, von Hunicke, LeBlanc und Zubek. Die Sätze dazu, was du hörst, stammen von HeyGM.

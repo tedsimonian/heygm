@@ -1,0 +1,58 @@
+---
+title: Knihovna grafiky a zvuku
+description: Jak vaše hra vypadá a zní, všechno na jednom místě i s licencí.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Nikdy nemusíte čekat, protože něco ještě není nakreslené. Hra začne jednoduchými tvary a ta pravá grafika je nahradí, až bude hotová.
+
+<Try
+	scene="swap"
+	title="Táhněte od jednoduchých tvarů k hotové grafice"
+	alt="Stejná úroveň dvakrát: vpravo šedé bloky, vlevo noční údolí se stromy a vlajkou. Čára mezi nimi se hýbe."
+	slide={{ key: 'wipe', label: 'Kolik je nakreslené', from: 0, to: 100, at: 55, low: 'Jednoduché tvary', high: 'Hotová grafika' }}
+/>
+
+Na obou stranách čáry se hraje úplně stejně. O to jde: nejdřív zjistíte, jestli je to zábava, a krásné to uděláte potom.
+
+## Grafika a zvuk po vašem
+
+<Pick
+	title="Odkud máte grafiku?"
+	answers={[
+		{ pick: 'Dělám ji vlastníma rukama', name: 'Přineste vlastní', text: 'Ukažte GM svou složku s grafikou. HeyGM ji roztřídí, pojmenuje a vybere, co vaše hra potřebuje.' },
+		{ pick: 'Koupený balíček', name: 'Importujte celý balíček', text: 'HeyGM si u něj nechá licenci a použije jen kousky, které sedí.' },
+		{ pick: 'Balíčky zdarma', name: 'Nechte hledat HeyGM', text: 'Hledá takové, které se hodí k vašemu stylu, a zkontroluje, co každá licence dovoluje.' },
+		{ pick: 'Obrázky od AI', name: 'Použijte tarif, který máte', text: 'Obrázky umí vytvořit tarif Codex nebo Grok.' },
+		{ pick: 'Speciální nástroje', name: 'Zavolejte specialistu', text: 'PixelLab na pixel art, Tripo nebo Meshy na 3D modely, Blender na vaše scény, ElevenLabs na hlasy, hudbu a efekty. <a href="../game-tools/">Připojte některý</a>' },
+	]}
+/>
+
+## Jeden styl, všude
+
+Klíčový obrázek, paleta a krátká sada pravidel určují, jak vaše hra vypadá. Všechno nové vzniká tak, aby k nim ladilo, včetně menu. Hudba a efekty dostanou stejnou péči.
+
+HeyGM umí také postavit vaše postavy do řady jako prosté siluety, takže si všimnete, když dva nepřátelé vypadají z druhého konce místnosti stejně.
+
+## Zkontrolované, než to jde do hry
+
+- **Obrázky:** správná velikost, správná paleta a sprite sheet, který se dá rovnoměrně rozdělit.
+- **Modely:** ne moc těžké pro vaši hru.
+- **Zvuk:** bez přebuzení.
+
+Pak každý soubor putuje tam, kde ho váš engine čeká. Pro Unreal Engine, GameMaker, Construct 3 a GDevelop HeyGM soubory připraví a řekne vám, co udělat v editoru.
+
+## Licence v pořádku
+
+Po půl roce má každá hra zvukový efekt, u kterého nikdo neví, odkud je. Vaše ne. U každého assetu je záznam, kdo ho udělal, odkud přišel a co chce jeho licence. Z těch záznamů HeyGM napíše titulky, vypíše, co vzniklo s AI, pro obchody, které se na to ptají, a zadrží všechno, co ve hře na prodej být nesmí.
+
+## Placené úkoly na vás počkají
+
+HeyGM se zeptá, než úkol překročí částku, kterou jste nastavili, a před každým novým 3D modelem, dokud mu neřeknete, ať se neptá. [Nastavte si limity](../../setup/costs/)
+
+## Další kroky
+
+- [Připojte nástroje na grafiku a zvuk](../game-tools/)
+- [Dejte hře jednotný vzhled](../../learn/art-direction/)
+- [Připravte obrázky do obchodu](../launch/)

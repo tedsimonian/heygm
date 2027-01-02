@@ -1,0 +1,65 @@
+---
+title: 连接你的游戏工具
+description: 带上你的引擎、美术工具和账号。HeyGM 会和它们一起干活。
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+你的工作室不是从零开始。HeyGM 能连接游戏开发者已经在用的工具，合适的哥们可以打开你的 Godot 场景，在 Blender 里清理模型，或者通过你的 ElevenLabs 账号录一句台词。
+
+<Pick
+	title="你用哪个工具？"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: '哥们通过 Unity 自带的工具在你的项目里干活。需要 Unity 6 或更新版本。' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: '他们处理你在编辑器里打开的项目。需要 Unreal Engine 5.8 或更新版本。' },
+		{ pick: 'Godot', name: 'Godot', text: '他们制作和修改场景、节点和脚本。需要 Godot 4.7 或更新版本。' },
+		{ pick: 'Blender', name: 'Blender', text: '他们制作和编辑 3D 场景和模型。需要 Blender 5.1 或更新版本。' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: '像素画和精灵图。粘贴你账号里的密钥。' },
+		{ pick: 'Tripo', name: 'Tripo', text: '把文字或图片变成 3D 模型。在浏览器里登录。' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D 模型和贴图。在浏览器里登录。' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: '配音、音效和音乐。粘贴你账号里的密钥。' },
+		{ pick: '别的工具', name: '任何支持 MCP 的东西', text: '粘贴它的地址或命令。你也可以添加为其他 AI 工具做的<a href="../../setup/plugins/">技能和插件</a>。' },
+	]}
+/>
+
+## 连接一个
+
+1. 打开**设置 > 游戏和工具**。
+2. Blender 以及你的美术和声音账号在**美术和声音工具**里，引擎在**其他连接**里。
+3. 点你想要的工具。对于你自己电脑上的工具，HeyGM 会填好细节，并告诉你要准备什么。
+
+## 听听你的玩家
+
+你的玩家已经在某个地方聊你的游戏了。把那个地方连接一次，HeyGM 就能[收集他们说的话](../after-launch/#hear-what-players-said)，替你整理好。
+
+<Pick
+	title="你的玩家在哪儿聊？"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: '选一个频道，或者像 #bugs 这样的论坛。' },
+		{ pick: 'Slack', name: 'Slack', text: '你的测试群或工作室的频道。' },
+		{ pick: 'Gmail', name: 'Gmail', text: '玩家发给你的邮件。哪些邮件算数，由你来选。' },
+		{ pick: 'Steam 评测', name: 'Steam 评测', text: '粘贴你商店页面的地址就行，不用登录。' },
+		{ pick: 'Sentry', name: 'Sentry', text: '电脑、手机和网页游戏的崩溃和错误。' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: '用 Unity 和 Unreal 等引擎做的游戏的崩溃。' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: '已经在用 Firebase 的手机游戏的崩溃。' },
+		{ pick: '别的地方', name: '其他工具', text: '任何带 MCP 服务器的工具，比如你自己的 bug 跟踪工具。' },
+	]}
+/>
+
+<Shot screen="connections" alt="HeyGM 设置里的连接页面。名为“玩家消息和崩溃报告”的一行有 Discord、Slack、Gmail、Sentry、BugSplat、Firebase Crashlytics 和“其他工具”的按钮。" caption="设置 > 游戏和工具 > 其他连接" />
+
+然后在路线图的 **New Game+** 那一步，为每款游戏选好这些地方。
+
+## 你的代码住在哪儿
+
+HeyGM 支持 GitHub、GitHub Enterprise、GitLab 和 Bitbucket，所以你游戏的历史、审查和发布都可以留在原处。你还可以连接 Google、Notion、Linear 等等，那边有动静时让工作室做出反应。
+
+## 花钱由你掌控
+
+这些是你自己的账号，所以 HeyGM 很小心。小任务在上限之内可以直接进行，上限从 $1 开始。超出上限的，或者 HeyGM 没法知道价格的，都会等你点头。有些操作一开始是关着的，比如克隆声音，直到你另作决定。
+
+## 接下来
+
+- [安装你的引擎](../engine-setup/)，如果还没有的话
+- [保管好每份素材和许可证](../art-and-sound/)，都在一个素材库里
+- [设好你的上限](../../setup/costs/)

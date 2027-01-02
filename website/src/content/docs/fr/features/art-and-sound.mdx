@@ -1,0 +1,58 @@
+---
+title: Bibliothèque de graphismes et de sons
+description: Tout ce que votre jeu donne à voir et à entendre, au même endroit, avec sa licence.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Vous n’avez jamais à vous arrêter parce que quelque chose n’est pas encore dessiné. Le jeu commence avec des formes simples, et le vrai visuel prend leur place quand il est prêt.
+
+<Try
+	scene="swap"
+	title="Glissez des formes simples aux graphismes finis"
+	alt="Deux fois le même niveau : des blocs gris à droite, une vallée de nuit avec des arbres et un drapeau à gauche. La ligne entre les deux bouge."
+	slide={{ key: 'wipe', label: 'Ce qui est déjà dessiné', from: 0, to: 100, at: 55, low: 'Formes simples', high: 'Graphismes finis' }}
+/>
+
+On y joue exactement pareil des deux côtés de la ligne. C’est tout l’intérêt : vous découvrez d’abord si c’est amusant, et vous le rendez beau ensuite.
+
+## Graphismes et sons, à votre façon
+
+<Pick
+	title="D’où viennent vos graphismes ?"
+	answers={[
+		{ pick: 'Je les fais', name: 'Apportez les vôtres', text: 'Montrez au GM votre dossier de graphismes. HeyGM le trie, nomme tout et repère ce dont votre jeu a besoin.' },
+		{ pick: 'J’ai acheté un pack', name: 'Importez le pack entier', text: 'HeyGM garde la licence avec, et n’utilise que les morceaux qui conviennent.' },
+		{ pick: 'Packs gratuits', name: 'Laissez HeyGM chercher', text: 'Il en cherche qui vont avec votre style, et vérifie ce que chaque licence permet.' },
+		{ pick: 'Images par IA', name: 'Utilisez la formule que vous avez', text: 'Une formule Codex ou Grok peut créer des images.' },
+		{ pick: 'Outils spéciaux', name: 'Faites venir un spécialiste', text: 'PixelLab pour le pixel art, Tripo ou Meshy pour les modèles 3D, Blender pour vos scènes, ElevenLabs pour les voix, la musique et les effets. <a href="../game-tools/">Connectez-en un</a>' },
+	]}
+/>
+
+## Un seul style, partout
+
+Une image clé, une palette et quelques règles définissent l’allure de votre jeu. Tout ce qui arrive ensuite s’y accorde, menus compris. Votre musique et vos effets ont droit au même soin.
+
+HeyGM peut aussi aligner vos personnages en simples silhouettes : vous remarquerez quand deux ennemis se ressemblent vus de l’autre bout de la pièce.
+
+## Vérifié avant d’entrer
+
+- **Images :** la bonne taille, la bonne palette, et une feuille de sprites qui se divise proprement.
+- **Modèles :** pas trop lourds pour votre jeu.
+- **Son :** pas de saturation.
+
+Ensuite, chaque fichier va là où votre moteur s’attend à le trouver. Pour Unreal Engine, GameMaker, Construct 3 et GDevelop, HeyGM prépare les fichiers et vous dit quoi faire dans l’éditeur.
+
+## Les licences, bien rangées
+
+Au bout de six mois, chaque jeu a un effet sonore dont personne ne connaît l’origine. Pas le vôtre. Chaque élément porte une fiche qui dit qui l’a fait, d’où il vient et ce que demande sa licence. À partir de ces fiches, HeyGM écrit vos crédits, liste ce qui a été fait avec l’IA pour les boutiques qui le demandent, et retient tout ce qui n’est pas permis dans un jeu que vous vendez.
+
+## Les tâches payantes vous attendent
+
+HeyGM demande avant qu’une tâche dépasse le montant que vous avez fixé, et avant chaque nouveau modèle 3D tant que vous ne lui dites pas d’arrêter. [Fixez vos limites](../../setup/costs/)
+
+## Et ensuite
+
+- [Connectez vos outils d’image et de son](../game-tools/)
+- [Donnez une seule allure à votre jeu](../../learn/art-direction/)
+- [Préparez vos images de boutique](../launch/)

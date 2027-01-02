@@ -1,0 +1,59 @@
+---
+title: Weiterbauen
+description: Gib den Plan frei, mach die Tür zu und komm zu einem größeren Spiel zurück.
+---
+import Pick from '../../../../components/Pick.astro';
+import PlanChoice from '../../../../components/PlanChoice.astro';
+import RoundCard from '../../../../components/RoundCard.astro';
+import Try from '../../../../components/Try.astro';
+
+Am Freitagabend gibst du einen Plan mit sechs Teilen frei. Am Samstagmorgen hast du einen. Das Studio war um 23 Uhr damit fertig und wartet seitdem auf dich.
+
+Mit **Weiterbauen** folgen die Teile, die du freigegeben hast, aufeinander.
+
+<Try
+	scene="keep"
+	title="Wie weit kommt es ohne dich?"
+	alt="Sechs Plätze auf einer Platine. Mit dir rastet ein Modul ein, und der GM bittet dich, es zu spielen. Mit Weiterbauen rasten alle sechs nacheinander ein."
+	pick={{ key: 'on', options: ['Jeden Teil mit mir spielen', 'Weiterbauen'] }}
+/>
+
+## Du entscheidest, wenn du den Plan freigibst
+
+Es ist aus, bis du es willst, und HeyGM fragt im richtigen Moment: wenn der Plan fertig ist und du siehst, was darin steht.
+
+<PlanChoice />
+
+Auf halbem Weg anders überlegt? Schalte es auf der Seite Bauen ein oder aus. Die Vorgabe für neue Spiele steht in den Einstellungen.
+
+Du bekommst Bilder, sobald Teile fertig sind, und kannst jederzeit spielen, was da ist. Jeder Teil durchläuft wie immer [dieselben Prüfungen und dieselbe Jury](../playtesting/).
+
+## Es weiß, wann es anhalten muss
+
+Loslassen klappt nur, wenn du weißt, was dich zurückholt.
+
+<Pick
+	title="Was hält es an?"
+	answers={[
+		{ pick: 'Eine Prüfung', name: 'Eine Prüfung fällt zweimal hintereinander durch', text: 'Nach dem ersten Mal geht der Teil zurück zum Reparieren. Nach dem zweiten zeigt dir HeyGM, was los ist.' },
+		{ pick: 'Deine Vision', name: 'Die Jury findet eine gebrochene Zeile', text: 'Widerspricht ein Teil etwas, das du geschrieben hast, erfährst du es, bevor der nächste darauf gebaut wird.' },
+		{ pick: 'Das Geld', name: 'Du erreichst deine Kostengrenze', text: 'Dieselbe Grenze wie immer. <a href="../../setup/costs/">Leg deine Grenzen fest</a>' },
+		{ pick: 'Eine Entscheidung', name: 'Du musst entscheiden', text: 'Story und Stil warten auf dich. Niemand gibt dem Schurken einen Namen, während du schläfst.' },
+		{ pick: 'Ein bezahlter Job', name: 'Etwas kostet extra', text: 'Ein 3D-Modell, eine Stimme, alles, was eins deiner Konten belastet.' },
+		{ pick: 'Das Ende', name: 'Der Plan ist gebaut', text: 'Alle Teile sind drin. Zeit zu spielen.' },
+	]}
+/>
+
+## Eine Karte nach jeder Runde
+
+Schnell bauen ist schön. Jedes Mal besser bauen, so holt ein kleines Studio ein großes ein. Wenn eine Runde fertig ist, blickt HeyGM deshalb zurück und bringt dir eine Sache, die besser gehen kann.
+
+<RoundCard />
+
+Sag Ja, und daraus wird eine Prüfung, damit derselbe Fehler nächstes Mal von selbst auffällt. Alle Zahlen stehen neben deinen Kosten, unter **Was du verbraucht hast**.
+
+## Nächste Schritte
+
+- [Sehen, wie jede Version geprüft wird](../playtesting/)
+- [Deine Grenzen festlegen](../../setup/costs/), bevor du es über Nacht laufen lässt
+- [Der Roadmap folgen](../roadmap/), vom Plan bis zur Veröffentlichung

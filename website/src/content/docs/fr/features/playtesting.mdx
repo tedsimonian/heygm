@@ -1,0 +1,83 @@
+---
+title: Playtests
+description: HeyGM ouvre chaque version, y joue et la juge avant qu’elle arrive chez vous.
+---
+import Look from '../../../../components/Look.astro';
+import Shot from '../../../../components/Shot.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Une IA qui dit « c’est fait » ne vous a pas appris grand-chose. Le jeu s’ouvre-t-il ? Le saut marche-t-il encore ? HeyGM le découvre en jouant.
+
+<Try
+	scene="playtest"
+	title="Enverriez-vous cette version ?"
+	alt="Une partie de test enregistrée du jeu d’exemple. Sans marche dans le vide, le héros tombe. Avec la marche, le héros atteint le drapeau."
+	pick={{ key: 'step', options: ['La première version', 'Après la correction'] }}
+/>
+
+## Chaque version est vérifiée
+
+Il n’y a rien à configurer. Dès la première version, voici ce qui se passe avant que vous en entendiez parler :
+
+1. **HeyGM ouvre votre jeu** et guette un plantage, un blocage, un écran vide ou une erreur. Cette vérification ne vous coûte aucune IA.
+2. **Il joue selon les règles de votre jeu.** Les grosses tâches apportent leurs propres vérifications, comme « le héros peut traverser la rivière ». HeyGM appuie sur les touches pour le savoir, et surveille les images lentes et la mémoire qui n’arrête pas de grossir.
+3. **Une version qui échoue repart** chez le gars qui l’a faite, avec les images.
+4. **Le juge lit chaque version qui réussit** et la compare à votre vision.
+
+## Le juge
+
+Vous demandez des chutes plus effrayantes. Vous les obtenez, et maintenant chaque chute renvoie le joueur au début. Rien n’a planté, mais le premier jour vous aviez écrit « Tomber ne vous renvoie jamais loin en arrière ».
+
+**Le juge** se souvient de cette ligne. C’est une deuxième IA qui n’a pas construit la version, et elle lit chacune à côté de [votre vision](../one-record/). Quand une ligne ne tient plus, le gars a une chance de réparer. Ce qui reste apparaît sur votre carte, avec vos propres mots à côté.
+
+<Look
+	alt="La carte d’une version terminée du jeu d’exemple. Elle dit ce qui a changé, que le jeu s’ouvre et tourne, et que le juge a une ligne à regarder."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'La carte', text: 'Chaque version terminée vous arrive ainsi : pourquoi elle a été faite, ce qui a changé et ce que les vérifications ont trouvé.' },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'Le juge', text: 'Il nomme la ligne de votre vision et ce qui la contredit : « Une chute fait maintenant recommencer tout le niveau. »' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'Une vérification ratée', text: 'Si quelque chose échoue encore, la carte vous dit quoi. Rien ne se cache derrière un feu vert.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'À vous de décider', text: 'Appuyez sur <b>Jouer</b> et voyez par vous-même. Puis ajoutez-la au jeu, demandez une relecture ou jetez-la.' },
+	]}
+/>
+
+Le juge ne fait que conseiller. La nouvelle chute est peut-être meilleure et l’ancienne ligne doit partir, et ça, c’est à vous de le dire. Vous préférez juger sans lui ? Il y a un interrupteur.
+
+<Shot screen="judge-switch" alt="La page de réglages GM et assistants, avec un interrupteur nommé Juger chaque version selon ma vision." caption="Réglages > GM et assistants" />
+
+## Les jeux auxquels il sait jouer
+
+Les jeux web sont vérifiés dès la toute première version. Pour les autres, demandez à votre GM de préparer les vérifications dès que le jeu s’ouvre.
+
+<Pick
+	title="Que créez-vous ?"
+	answers={[
+		{ pick: 'Web', name: 'Un jeu web', text: 'Joué dans une page cachée pendant que vous travaillez, sur n’importe quel ordinateur. Dites oui une fois pour tout le projet.' },
+		{ pick: 'Windows', name: 'Un jeu Windows', text: 'Joué dans sa propre fenêtre sur un PC Windows. Il emprunte votre écran, votre clavier et votre souris un instant, donc HeyGM demande à chaque fois.' },
+		{ pick: 'Linux', name: 'Un jeu Linux', text: 'Joué sur un écran caché à part, sur un ordinateur Linux. Dites oui une fois pour tout le projet.' },
+		{ pick: 'Android', name: 'Un jeu Android', text: 'Joué sur une copie jetable de votre émulateur Android, sous Windows ou Linux. Dites oui une fois pour tout le projet.' },
+	]}
+/>
+
+Ce qu’il n’a pas pu ouvrir ou tester, il vous le dit sur la carte, avec la raison.
+
+## Un deuxième regard
+
+On voit mal ses propres erreurs, et l’IA n’y échappe pas. Un changement risqué va à un gars qui ne l’a pas fait, sur un modèle d’une autre entreprise si vous en avez un connecté.
+
+## Vous seul savez si c’est amusant
+
+Les machines trouvent les plantages. Les gens trouvent l’ennui. Quand une version réussit, jouez-y vous-même, puis mettez-la devant [trois à cinq personnes](https://unity.com/blog/how-to-playtest-your-first-video-game) qui ne l’ont jamais vue.
+
+- **Avant :** dites-leur le but et rien d’autre.
+- **Pendant :** regardez en silence, même quand ça fait mal. Valve n’a donné à ses testeurs de Half-Life 2 [ni indices ni réponses](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf). Notez où ils s’arrêtent, soupirent ou rient.
+- **Après :** demandez ce qu’ils essayaient de faire.
+
+Collez ce qu’ils ont dit dans HeyGM, et chaque note devient une correction, un projet pour le prochain tour ou quelque chose que vous avez décidé de laisser tel quel.
+
+## Et ensuite
+
+- [Laissez le studio continuer à construire](../keep-building/), maintenant que chaque version est vérifiée
+- [Écoutez vos joueurs](../../learn/feedback/) et comprenez ce qu’ils veulent dire
+- [Corrigez un jeu qui n’est pas amusant](../../guides/not-fun/)
+- [Fluidifiez un jeu qui saccade](../../learn/stutter/)

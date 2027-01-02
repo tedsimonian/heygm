@@ -1,7 +1,9 @@
 ---
 // A small picture to play with: buttons or a slider change it, and a line says what happened.
-import { SCENE, type SceneName, type Values } from '../demos/scenes';
+import english from '../content/i18n/en.json';
+import { SCENE, write, type SceneName, type Values } from '../demos/scenes';
 import Moves from './Moves.astro';
+import PlayButton from './PlayButton.astro';
 
 interface Props {
 	scene: SceneName;
@@ -20,14 +22,17 @@ const id = `${scene}-${Math.random().toString(36).slice(2, 7)}`;
 const first: Values = {};
 if (pick) first[pick.key] = pick.values?.[0] ?? 0;
 if (slide) first[slide.key] = slide.at;
+// The lines this picture can say, in the reader's language
+const { t, starlightRoute: { lang } } = Astro.locals;
+const lines = Object.keys(english).filter((key) => key.startsWith(`demo.${scene}.`)).map((key) => t(key as keyof typeof english));
 ---
 
 <Moves />
-<pixel-scene class="play try not-content" data-scene={scene}>
+<pixel-scene class="play try not-content" data-scene={scene} data-lines={say && JSON.stringify(lines)}>
 	{title && <p class="try-title">{title}</p>}
 	<div class="play-stage">
 		<canvas width={w * 2} height={h * 2} role="img" aria-label={alt}></canvas>
-		<button type="button" class="play-button" data-play hidden></button>
+		<PlayButton />
 	</div>
 	{under && <p class="try-under" style={`--n:${under.length}`}>{under.map((name) => <span>{name}</span>)}</p>}
 	{pick && (
@@ -44,5 +49,5 @@ if (slide) first[slide.key] = slide.at;
 			{slide.low && <span class="ends"><small>{slide.low}</small><small>{slide.high}</small></span>}
 		</label>
 	)}
-	{say && <p class="try-say" data-say aria-live="polite">{say(first)}</p>}
+	{say && <p class="try-say" data-say aria-live="polite">{write(lines, say(first), lang)}</p>}
 </pixel-scene>

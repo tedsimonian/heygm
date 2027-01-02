@@ -1,0 +1,51 @@
+---
+title: 流暢還是卡頓
+description: 什麼時候卡，就說明了為什麼卡。
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+流暢的遊戲每秒畫 60 張新畫面，每張大約只有千分之十七秒。一張畫面花得更久時，玩家就會感覺到一頓，而且往往是在最糟的時刻。
+
+<Try
+	scene="stutter"
+	alt="一個小主角跑過一棵棵樹。下方的一排柱子顯示每張畫面花了多久。遊戲一卡，就會出現高高的紅柱。"
+	pick={{ key: 'bad', options: ['流暢', '有卡頓'] }}
+/>
+
+最誘人的辦法是把一切都做得更簡單。先問問它*什麼時候*發生。
+
+## 把時刻和原因對上
+
+<Pick
+	title="你的遊戲什麼時候會卡住？"
+	answers={[
+		{ pick: '第一次爆炸或施法', name: '特效還在準備', text: '在載入畫面裡就準備好。' },
+		{ pick: '進入新區域', name: '整個區域一次全載入', text: '在到達之前就開始載入。' },
+		{ pick: '一大波敵人來襲', name: '一瞬間建立了太多東西', text: '一次只建立幾個。' },
+		{ pick: '一次又一次的短暫停頓', name: '遊戲停下來清理記憶體', text: '少扔一點，多重複利用。' },
+		{ pick: '玩得越久越慢', name: '有什麼東西越堆越多，從不離開', text: '找出一直在增長的那個。' },
+		{ pick: '手機把它關掉了', name: '它用了太多記憶體', text: '放掉遠處的東西。' },
+	]}
+/>
+
+一次卡頓可能有兩個原因，所以把這些當作線索。
+
+- **準備特效：** Epic 說，Unreal 裡單單一個特效，第一次就可能花上[「幾十毫秒甚至更久」](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem)。這比整張畫面允許的時間還長。
+- **一次幾個：** Epic 自己的例子是[每張畫面建立 5 個敵人，而不是一次建立 30 個](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine)。
+- **清理記憶體：** Unity 解釋了它怎樣[讓整個遊戲停住](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection)，以及怎樣把它分散開。
+- **手機：** Android [會關掉佔用太多記憶體的遊戲](https://developer.android.com/games/optimize/memory-overview)，常常是在你切到別的 App 時。
+
+## 你怪罪的那個，也許是無辜的
+
+想像一款小小的射擊遊戲，每過一輪就慢一點。滿畫面都是火花，所以火花看起來最可疑。真正的原因是，每個新回合都重新開始畫一遍遊戲，卻沒有停掉上一個。十五輪之後，每樣東西都要畫十六遍。修好這一點，火花一個都不用少。
+
+## 測量，改一樣，再測量
+
+Riot 的一位 League of Legends 工程師把這份工作說成[三個步驟](https://www.riotgames.com/en/news/random-acts-optimization)：找到最慢的部分，弄懂它為什麼慢，然後改掉再測一次。測試時，他們用九個電腦玩家塞滿一局比賽，然後打了一場超大的團戰。
+
+所以要測最糟的那一刻，而不是安靜的時候，而且要用你希望遊戲能跑的最弱的電腦或手機來測。
+
+:::tip[試一試]
+把遊戲的同一段連玩十遍，中間不要關掉。如果第十遍比第一遍慢，就說明有東西在堆積。告訴 GM 你做了什麼，又是什麼時候卡住的。每次試玩測試，HeyGM 都會[盯著速度和記憶體](../../features/playtesting/)。
+:::

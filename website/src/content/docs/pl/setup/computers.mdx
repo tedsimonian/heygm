@@ -1,0 +1,39 @@
+---
+title: Używaj kilku komputerów
+description: Jedno studio na wszystkich twoich maszynach.
+---
+import Try from '../../../../components/Try.astro';
+
+Projektujesz na laptopie. Duży PC z dobrą kartą graficzną stoi w drugim pokoju. W szafie jest stara maszyna, która nigdy nie śpi. HeyGM może zaprząc wszystkie trzy do jednej gry.
+
+<Try
+	scene="computers"
+	title="Ile masz komputerów?"
+	alt="Trzy komputery obok siebie. Każdy dodany zapala się i zapełnia kartridżami przy pracy."
+	pick={{ key: 'many', options: ['Jeden', 'Dwa', 'Trzy'], values: [1, 2, 3] }}
+/>
+
+## Wybierz, gdzie mieszka twój GM
+
+GM mieszka na jednym komputerze, a pozostałe się z nim łączą. Wybierz taki, który jest stale włączony, a studio będzie pracować dalej, gdy zamkniesz laptopa. Później możesz przenieść GM razem ze wszystkim, co wie.
+
+## Daj zajęcie pozostałym
+
+- **Sterowanie studiem.** Otwórz tam HeyGM, a zobaczysz tę samą grę, tę samą płytkę i tego samego GM.
+- **Przejmowanie pracy.** Zadania działają na tamtej maszynie, więc główna pozostaje szybka.
+
+Gra może zostać na jednym komputerze albo HeyGM może wybierać najlepszy do każdego zadania. Testy gry działają tam, gdzie mieszka GM, więc jeśli robisz grę na Windows, dobrym domem dla niego jest PC z Windows.
+
+## Dodaj komputer
+
+1. Na komputerze, na którym mieszka GM, otwórz **Ustawienia > Urządzenia > Dodaj**.
+2. Wyślij link na drugi komputer albo wpisz jego adres i pozwól HeyGM wszystko ustawić przez SSH.
+3. Wybierz, co mu wolno.
+
+Każde połączenie jest między twoimi własnymi maszynami i w każdej chwili możesz je usunąć.
+
+## Następne kroki
+
+- [Podłącz swoją AI](../ai/)
+- [Zobacz, co HeyGM potrafi testować](../../features/playtesting/) na każdym systemie
+- [Zainstaluj HeyGM](../../start/install/) na kolejnej maszynie

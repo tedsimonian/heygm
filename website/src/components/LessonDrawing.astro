@@ -8,18 +8,21 @@ interface Props {
 }
 const { name, labels = [], alt } = Astro.props;
 const picked = [2, 11, 19];
+// Some languages need longer words in the same small place, so that drawing's words get smaller together.
+const room = { pillars: 12, balance: 7 } as Record<string, number>;
+const long = labels.some((label) => label.length > (room[name] ?? 99)) || (name === 'iceberg' && labels[0]!.length > 15);
 ---
 
 <Moves />
 <div class="drawing not-content">
-	<svg viewBox="0 0 640 280" role="img" aria-label={alt}>
+	<svg viewBox="0 0 640 280" role="img" aria-label={alt} class:list={[long && 'long']}>
 		{name === 'pillars' && (
 			<>
 				<path class="line" d="M60 92 320 24l260 68z" />
 				{labels.map((label, i) => (
 					<>
-						<rect class="fill" x={90 + i * 170} y="104" width="120" height="116" rx="10" />
-						<text x={150 + i * 170} y="258">{label}</text>
+						<rect class="fill" x={65 + i * 195} y="104" width="120" height="116" rx="10" />
+						<text x={125 + i * 195} y="258">{label}</text>
 					</>
 				))}
 			</>
@@ -127,8 +130,15 @@ const picked = [2, 11, 19];
 		font: 600 25px var(--sl-font), system-ui, sans-serif;
 		text-anchor: middle;
 	}
+	.long text {
+		font-size: 21px;
+	}
 	text.start {
 		text-anchor: start;
+	}
+	/* The words of a right-to-left language begin at their right end, and the drawing stays as it is. */
+	:global([dir='rtl']) .start {
+		text-anchor: end;
 	}
 	.fill {
 		fill: var(--box);

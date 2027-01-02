@@ -1,0 +1,45 @@
+---
+title: Sprich mehr Sprachen
+description: Am ersten Tag vorbereiten, am Ende übersetzen.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Hier ist ein Knopf, der für Englisch gezeichnet wurde, und einer, der mitwachsen kann.
+
+<Pick
+	title="Welche Sprache?"
+	answers={[
+		{ pick: 'Englisch', name: 'Passt in beide', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'Deutsch', name: 'Kein Platz mehr', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'Französisch', name: 'Ein bisschen zu lang', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: 'Japanisch', name: 'Kurz, wenn deine Schrift die Zeichen hat', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'Arabisch', name: 'Wird von rechts nach links gelesen', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: 'Eine erfundene', name: 'Findet das Problem, bevor du übersetzt', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+Ein kurzes englisches Wort kann in einer anderen Sprache [zwei- oder dreimal so viel Platz](https://www.w3.org/International/articles/article-text-size) brauchen. HeyGM bereitet dein Spiel von Anfang an darauf vor, selbst wenn du nur eine Sprache planst.
+
+## Bereit ab dem ersten Tag
+
+- **Jedes Wort steht in Sprachdateien,** nie tief im Code und nie in Bilder gemalt.
+- **Textfelder bekommen Platz zum Wachsen.**
+- **Mehrzahl, Daten und Namen** folgen den Regeln der jeweiligen Sprache.
+- **Schriften und Engine werden geprüft,** für die Sprachen, die du wählst. Japanisch, Arabisch und Thai haben alle ihre Eigenheiten, von denen du früh hören willst.
+
+## Teste mit einer erfundenen Sprache
+
+Bevor du eine einzige Zeile übersetzt, kann HeyGM dein Spiel in einer Sprache laufen lassen, die es nicht gibt, wie der letzte Knopf oben. Jedes Wort, das noch in normalem Englisch dasteht, wurde vergessen. Jede abgeschnittene Klammer heißt, dass das Feld zu klein ist.
+
+## Übersetz, wenn die Worte fertig sind
+
+Sobald ein Teil deines Spiels feststeht, schreibt HeyGM eine Wortliste, damit Namen überall gleich bleiben. Dann übersetzt es, mit Notizen dazu, wer spricht und wo die Zeile erscheint. Lass es vor der Veröffentlichung jemanden spielen, dessen Muttersprache es ist. So fällt der Witz auf, der es nicht hinübergeschafft hat.
+
+## Jede Sprache prüfen, jedes Mal
+
+Immer wenn sich der Text ändert, sucht HeyGM in allen deinen Sprachen nach fehlenden Zeilen, kaputten Platzhaltern, fehlenden Mehrzahlformen und Zeilen, die zu lang wirken. Dann öffnet es das Spiel in jeder Sprache und macht Bilder von den Bildschirmen, die meistens kaputtgehen.
+
+## Nächste Schritte
+
+- [Deine Geschichte freigeben lassen](../../features/story/), das kommt zuerst
+- [Deine Shopseite vorbereiten](../../features/launch/), in denselben Sprachen

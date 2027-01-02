@@ -1,0 +1,51 @@
+---
+title: Mượt hay giật
+description: Nó đứng hình lúc nào sẽ cho bạn biết vì sao.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Một trò chơi mượt vẽ hình mới 60 lần mỗi giây, tức là mỗi hình có khoảng 17 phần nghìn giây. Khi một hình mất nhiều thời gian hơn, người chơi cảm thấy bị khựng, thường vào đúng lúc tệ nhất.
+
+<Try
+	scene="stutter"
+	alt="Một nhân vật nhỏ chạy qua hàng cây. Bên dưới, một hàng cột cho thấy mỗi hình mất bao lâu. Cột cao màu đỏ hiện ra khi trò chơi bị khựng."
+	pick={{ key: 'bad', options: ['Mượt', 'Bị khựng'] }}
+/>
+
+Cách sửa dễ nghĩ đến nhất là làm mọi thứ đơn giản đi. Trước hết hãy hỏi nó xảy ra *khi nào*.
+
+## Ghép thời điểm với nguyên nhân
+
+<Pick
+	title="Trò chơi của bạn đứng hình khi nào?"
+	answers={[
+		{ pick: 'Vụ nổ hay phép thuật đầu tiên', name: 'Hiệu ứng vẫn đang được chuẩn bị', text: 'Chuẩn bị nó ở màn hình tải.' },
+		{ pick: 'Bước vào khu vực mới', name: 'Cả khu vực được tải cùng một lúc', text: 'Bắt đầu tải trước khi bạn đến nơi.' },
+		{ pick: 'Một đợt địch lớn ập đến', name: 'Quá nhiều thứ được tạo ra trong một khoảnh khắc', text: 'Mỗi lần tạo vài cái thôi.' },
+		{ pick: 'Khựng ngắn, lặp đi lặp lại', name: 'Trò chơi dừng lại để dọn bộ nhớ', text: 'Vứt đi ít hơn, dùng lại nhiều hơn.' },
+		{ pick: 'Càng chơi lâu càng chậm', name: 'Có thứ gì đó dồn lại và không bao giờ rời đi', text: 'Tìm xem cái gì cứ phình ra.' },
+		{ pick: 'Điện thoại đóng nó lại', name: 'Nó dùng quá nhiều bộ nhớ', text: 'Buông những gì ở xa.' },
+	]}
+/>
+
+Một lần khựng có thể có hai nguyên nhân, nên hãy coi đây là manh mối.
+
+- **Chuẩn bị hiệu ứng:** Epic nói chỉ một hiệu ứng trong Unreal có thể mất [“hàng chục mili giây hoặc hơn”](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) ở lần đầu. Thế là lâu hơn thời gian cho cả một hình.
+- **Mỗi lần vài cái:** ví dụ của chính Epic tạo [5 kẻ địch mỗi hình thay vì 30 cùng lúc](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Dọn dẹp:** Unity giải thích vì sao việc này có thể [làm cả trò chơi dừng lại](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), và cách chia nhỏ nó ra.
+- **Điện thoại:** Android [đóng những trò chơi giữ quá nhiều bộ nhớ](https://developer.android.com/games/optimize/memory-overview), thường là khi bạn đang ở ứng dụng khác.
+
+## Thứ bạn đổ lỗi có khi vô tội
+
+Hình dung một game bắn súng nhỏ cứ chậm dần sau mỗi vòng. Nó đầy tia lửa, nên tia lửa trông có vẻ là thủ phạm. Nguyên nhân thật là mỗi vòng mới lại bắt đầu vẽ trò chơi mà không dừng lượt vẽ trước. Sau mười lăm vòng, mọi thứ được vẽ mười sáu lần. Sửa chỗ đó, và bạn giữ lại được mọi tia lửa.
+
+## Đo, đổi một thứ, đo lại
+
+Một kỹ sư làm League of Legends ở Riot mô tả công việc này bằng [ba bước](https://www.riotgames.com/en/news/random-acts-optimization): tìm phần chậm nhất, hiểu vì sao nó chậm, rồi thay đổi và đo lại. Để thử, họ cho chín người chơi máy vào một trận và bắt đầu một cuộc giao tranh khổng lồ.
+
+Vì vậy hãy thử ở khoảnh khắc tệ nhất, đừng thử lúc yên ả, trên chiếc máy tính hay điện thoại yếu nhất mà bạn muốn trò chơi chạy được.
+
+:::tip[Thử xem]
+Chơi cùng một đoạn mười lần mà không đóng trò chơi. Nếu lần thứ mười chậm hơn lần đầu, có thứ gì đó đang dồn lại. Nói với GM bạn đã làm gì và nó đứng hình lúc nào. HeyGM [để mắt đến tốc độ và bộ nhớ](../../features/playtesting/) trong mọi lần chơi thử.
+:::

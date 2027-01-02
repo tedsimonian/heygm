@@ -1,0 +1,33 @@
+---
+title: Plugins et skills
+description: Apprenez de nouveaux tours à votre studio, et construisez les panneaux dont vous rêvez.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM arrive en sachant beaucoup de choses sur la création de jeux. Vous pouvez quand même lui en apprendre plus.
+
+<Pick
+	title="Que voulez-vous ajouter ?"
+	answers={[
+		{ pick: 'Une nouvelle skill', name: 'Ajoutez une skill ou un plugin', text: 'Ceux faits pour d’autres outils d’IA marchent aussi ici. Collez une adresse web, un dépôt GitHub ou un dossier, et HeyGM vous montre ce qu’il contient. Rien ne rejoint le studio avant votre oui.' },
+		{ pick: 'Un autre outil', name: 'Connectez-le avec MCP', text: 'Ouvrez <b>Réglages > Jeux et outils > Autres connexions</b>, collez son adresse ou sa commande, et choisissez ce que les gars peuvent faire seuls. <a href="../../features/game-tools/">Connectez vos outils de jeu</a>' },
+		{ pick: 'Ma propre façon de travailler', name: 'Changez un guide', text: 'Demandez à votre GM une copie de n’importe quel guide, et modifiez-la jusqu’à ce qu’elle colle à votre façon de travailler.' },
+		{ pick: 'Un panneau', name: 'Décrivez-le à votre GM', text: 'Les statistiques de tous les ennemis sur un mur. Un compte à rebours jusqu’à votre démo. Les dix niveaux qui attendent encore leur musique. Il se place à côté de votre studio et a l’air d’avoir toujours été là.' },
+	]}
+/>
+
+## Des guides déjà inclus
+
+Le studio suit un ensemble de guides, et chacun couvre un métier : équilibrage, jeu en ligne, sauvegarde, construction de niveaux, chance, ennemis, code propre, langues, consoles, graphismes et son. Chacun renvoie aux sources dont il est tiré. [Voir d’où viennent nos conseils](../../about/sources/)
+
+Ils forment deux ensembles, **Création de jeux** et **Graphismes et sons du jeu**. Activez ou désactivez chacun dans **Réglages > GM et assistants > Guides**.
+
+## Construisez votre propre panneau
+
+Dites ce que vous voulez voir, et le GM le construit. Vous pouvez partager un panneau avec d’autres sous forme de plugin, et un seul interrupteur les retire tous.
+
+## Et ensuite
+
+- [Faites des éditeurs pour votre jeu](../../features/editors/)
+- [Programmez des tâches](../voice-and-shortcuts/#let-it-run-while-you-sleep)
+- [Contribuez à HeyGM](../../about/help-out/)

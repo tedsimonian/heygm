@@ -1,0 +1,40 @@
+---
+title: Osm druhů zábavy
+description: „Ať je to zábava“ se staví těžko. „Ať je to napínavé“ je plán.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Zeptejte se deseti hráčů, proč milují nějakou hru, a uslyšíte deset různých odpovědí. Jeden miluje výzvu, druhý svět a třetí je prostě rád s přáteli. Herní designéři Robin Hunicke, Marc LeBlanc a Robert Zubek ty odpovědi roztřídili do [osmi druhů zábavy](https://users.cs.northwestern.edu/~hunicke/MDA.pdf) a léta je učili na Game Developers Conference. Riot Games [je učí dnes](https://www.riotgames.com/en/urf-academy/the-curriculum). Jakmile víte, o které vaší hře jde, je každé další rozhodnutí snazší.
+
+<Pick
+	title="Co vaši hráči milují?"
+	answers={[
+		{ pick: 'Vjemy', name: 'Jak to vypadá, zní a hýbe se', text: 'Když to chybí, slyšíte: <b>„Je to takové ploché“</b>' },
+		{ pick: 'Fantazie', name: 'Být někým jiným', text: 'Když to chybí, slyšíte: <b>„Nepřipadám si jako pirát“</b>' },
+		{ pick: 'Vyprávění', name: 'Zjišťovat, co bude dál', text: 'Když to chybí, slyšíte: <b>„Dialogy přeskakuju“</b>' },
+		{ pick: 'Výzva', name: 'Zlepšovat se v něčem těžkém', text: 'Když to chybí, slyšíte: <b>„Moc lehké“</b>' },
+		{ pick: 'Společenství', name: 'Hrát spolu', text: 'Když to chybí, slyšíte: <b>„To můžu hrát rovnou sám“</b>' },
+		{ pick: 'Objevování', name: 'Nacházet věci', text: 'Když to chybí, slyšíte: <b>„Nic tam venku není“</b>' },
+		{ pick: 'Vyjádření', name: 'Udělat si to po svém', text: 'Když to chybí, slyšíte: <b>„Všichni mají stejný build“</b>' },
+		{ pick: 'Odpočinek', name: 'Vypnout a uvolnit se', text: 'Když to chybí, slyšíte: <b>„Je to jako práce“</b>' },
+	]}
+/>
+
+## Začněte od pocitu
+
+<Drawing name="fun" labels={['Pravidla', 'Hraní', 'Pocit', 'Vy', 'Hráč']} alt="Pravidla vedou ke hraní a hraní vede k pocitu. Vy začínáte u pravidel. Hráč začíná u pocitu." />
+
+Vy stavíte pravidla, pravidla tvoří hraní a hraní tvoří pocit. Hráči to všechno potkávají z druhého konce: nejdřív přijde pocit a většina z nich na pravidla nikdy nepomyslí. Rozhodněte tedy, jaký má hra dávat pocit, a pak hledejte pravidla, která k němu vedou.
+
+## Dejte to do práce
+
+1. **Vyberte dva.** Hra, která honí všech osm, skončí bez jediného. O kterých dvou by vaši hráči vyprávěli kamarádovi?
+2. **Napište jeden řádek.** „Hráč má cítit ___, když ___.“ Pro hrdinu, který závodí s měsícem domů: *napětí, když začíná ubývat světla.*
+3. **Hledejte, co tomu odporuje.** Odpočet zkazí klidnou hru, i když je to skvělý odpočet.
+
+:::tip[Řekněte to GM]
+Když začínáte hru, ptá se HeyGM, co má hráč cítit, a ta odpověď rozhodne, když dvě možnosti vypadají stejně dobře. Rozmysleli jste si to později? Řekněte to GM.
+:::
+
+**Zdroj:** *MDA: A Formal Approach to Game Design and Game Research*, Hunicke, LeBlanc a Zubek. Věty o tom, co slyšíte, jsou od HeyGM.

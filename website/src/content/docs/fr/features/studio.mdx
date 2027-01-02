@@ -1,0 +1,73 @@
+---
+title: Le studio
+description: Un seul GM à qui parler, et autant d’agents IA que votre jeu en demande.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM est une usine logicielle pour les jeux, et une usine fait tourner beaucoup d’agents IA à la fois. Vous pourriez tous les gérer vous-même. Ou vous pourriez parler à un seul.
+
+Celui-là, c’est votre **GM**. Dans un jeu de rôle sur table, le game master écoute les joueurs et mène toute l’aventure. Le vôtre vous écoute et mène le studio.
+
+<Look
+	alt="Le studio : une console portable rouge au milieu d’un circuit imprimé, avec des cartouches au travail à des emplacements nommés game design, histoire, niveaux, interface, son, graphismes, animation, code, tests et sortie."
+	stops={[
+		{ screen: 'studio', name: 'Le circuit', text: 'Votre studio au travail. Vous sentez à quel point ça bouge sans avoir à tout lire.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Le GM', text: 'Il transforme ce que vous dites en tâches, les distribue et vous rapporte les résultats.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Les gars', text: 'Une cartouche allumée travaille. Une cartouche qui ressort a besoin de vous. Appuyez dessus pour voir ce qu’on lui a demandé, quel modèle elle utilise et ce qu’elle a dépensé.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Les tâches', text: 'Chaque tâche a un nom clair, et vous pouvez l’ouvrir quand vous voulez.' },
+	]}
+/>
+
+## Autant de gars que la tâche en demande
+
+Trois codeurs, quatre artistes et un testeur au même moment ? Votre GM les lance tous. Les seules limites sont votre ordinateur et votre formule d’IA, et vous pouvez [ajouter un autre ordinateur](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Quelle taille fait la tâche ?"
+	alt="Le GM au milieu d’un grand circuit. Plus la tâche grandit, plus des cartouches viennent s’enclencher autour de lui."
+	slide={{ key: 'much', label: 'Taille de la tâche', from: 0, to: 100, at: 35, low: 'Une petite correction', high: 'Toute la démo' }}
+/>
+
+## Faites connaissance avec les gars
+
+Chaque partie de la création d’un jeu a son propre genre de gars.
+
+<Pick
+	title="Qui fait quoi ?"
+	answers={[
+		{ pick: 'Game design', name: 'Le gars du game design', text: 'Les règles, les systèmes, et la façon dont le jeu s’explique tout seul sans un mur de texte de tutoriel.' },
+		{ pick: 'Histoire', name: 'Le gars de l’histoire', text: 'Personnages, scènes, choix et dialogues. <a href="../story/">Voir le storyboard</a>' },
+		{ pick: 'Niveaux', name: 'Le gars des niveaux', text: 'Les cartes, le rythme, et l’endroit où placer la première frayeur.' },
+		{ pick: 'Interface', name: 'Le gars de l’interface', text: 'Les menus, le HUD et tout ce que lisent les joueurs.' },
+		{ pick: 'Son', name: 'Le gars du son', text: 'Effets, musique et voix.' },
+		{ pick: 'Graphismes', name: 'Le gars des graphismes', text: 'Images, sprites, modèles et un style qui tient le tout. <a href="../art-and-sound/">Graphismes et son</a>' },
+		{ pick: 'Animation', name: 'Le gars de l’animation', text: 'Mouvement, timing et sensations. C’est grâce à lui qu’un saut est agréable.' },
+		{ pick: 'Code', name: 'Le gars du code', text: 'Le code qui fait tout tourner.' },
+		{ pick: 'Tests', name: 'Le gars des tests', text: 'Il joue aux versions et vérifie le travail des autres. <a href="../playtesting/">Comment se passent les playtests</a>' },
+		{ pick: 'Sortie', name: 'Le gars de la sortie', text: 'Versions, boutiques et mises à jour.' },
+	]}
+/>
+
+Vous n’avez jamais à choisir. Dites « rends le boss plus effrayant », et le GM détermine si c’est le son, l’animation ou les deux.
+
+## Ce qui se passe quand vous demandez
+
+1. **Vous dites ce que vous voulez,** en écrivant ou [en parlant](../../setup/voice-and-shortcuts/).
+2. **Le GM découpe.** Les tâches qui ne dépendent pas les unes des autres avancent en même temps.
+3. **Chaque gars travaille dans sa propre copie** de votre jeu, et personne ne marche sur les pieds de personne.
+4. **HeyGM [vérifie le résultat](../playtesting/).** Il ouvre le jeu, y joue et laisse un juge le comparer à votre vision. Une version qui échoue repart.
+5. **Vous y jouez.** Gardez-la, demandez une autre passe ou laissez tomber.
+
+:::tip[Parlez comme sur un tournage]
+Dites ce que le joueur doit ressentir. « Dans la grotte, on doit avoir l’impression de retenir son souffle » vous mène plus loin que « réduis la lumière ambiante de 20 % ». Si vous voulez exactement 20 %, dites-le, et vous aurez exactement 20 %.
+:::
+
+## Et ensuite
+
+- [Laissez le studio continuer à construire](../keep-building/) pendant que vous faites autre chose
+- [Répondez avec des images](../questions/) quand les mots ne suffisent pas
+- [Voyez comment le studio partage un seul registre](../one-record/) de votre jeu
+- [Choisissez quels modèles font quelles tâches](../../setup/ai/)

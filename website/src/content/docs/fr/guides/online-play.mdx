@@ -1,0 +1,57 @@
+---
+title: Ajouter le jeu en ligne
+description: Deux boîtes, une salle, une connexion affreuse. Commencez par là.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Votre jeu a l’air parfait sur votre propre ordinateur. Puis votre amie vous rejoint depuis un train.
+
+<Try
+	scene="net"
+	title="Comment est sa connexion ?"
+	alt="Deux écrans montrent le même héros. À gauche, ce que vous voyez. À droite, ce que voit votre amie, de plus en plus tard à mesure que la connexion se dégrade."
+	pick={{ key: 'net', options: ['Internet à la maison', 'Un téléphone dans un train', 'Le Wi-Fi d’un hôtel'] }}
+	under={['Ce que vous voyez', 'Ce que voit votre amie']}
+/>
+
+Le jeu en ligne change la façon dont un jeu entier est construit, et c’est pour ça que l’ajouter à la fin fait si mal. Si votre jeu a besoin d’autres personnes, dites-le tôt à HeyGM, et relier deux joueurs passera avant tout le reste.
+
+## 1. Prenez le plus petit type qui marche
+
+<Pick
+	title="Que font vos joueurs ensemble ?"
+	answers={[
+		{ pick: 'Partager un canapé', name: 'Le même écran', text: 'Jeux de soirée et coop sur canapé. Vous n’avez besoin d’aucun serveur.' },
+		{ pick: 'Jouer chacun son tour', name: 'Chacun son tour', text: 'Cartes, casse-têtes ou course contre le fantôme d’un ami. Il vous faut un endroit simple pour stocker les coups.' },
+		{ pick: 'Jouer avec des amis', name: 'Des amis en ligne', text: 'Coop, survie et jeux de soirée. Un joueur est l’hôte, donc pas de serveurs de jeu à louer.' },
+		{ pick: 'Affronter des inconnus', name: 'Des inconnus en ligne', text: 'Jeux de tir, de combat et de sport. Il vous faut des serveurs, du matchmaking, une protection contre les tricheurs et du monde.' },
+	]}
+/>
+
+HeyGM en propose un pour votre jeu et dit pourquoi. Pour un jeu entre inconnus, il prévoit aussi quelque chose à faire quand personne d’autre n’est en ligne.
+
+## 2. Reliez deux boîtes
+
+Avant tout graphisme, HeyGM construit le plus petit jeu en ligne qui soit : deux joueurs, une salle, une boîte chacun et un objet que les deux veulent attraper. Les deux écrans doivent être d’accord sur qui l’a eu. Si c’est agréable, tout ce que vous ajoutez par-dessus a ses chances.
+
+## 3. Dégradez la connexion
+
+HeyGM fait passer votre jeu par le genre d’internet que les gens ont vraiment. Il doit être amusant sur **Home** et juste sur **Phone**. Sur **Bad**, personne ne doit perdre ses objets. HeyGM peut aussi couper la connexion quelques secondes, pour voir si votre jeu s’en remet.
+
+## 4. Construisez-le comme si on allait tricher
+
+- **Un seul ordinateur décide** de ce qui s’est passé.
+- **Les joueurs envoient ce qu’ils ont pressé,** jamais ce qu’ils ont touché.
+- **Ce qui est caché reste caché.**
+- **Deux versions différentes** de votre jeu ne se retrouvent jamais en silence dans la même partie.
+
+:::tip[Dites-le à votre GM]
+« Quatre amis, en coop, l’un d’eux est l’hôte, et ce n’est pas grave si la partie se termine quand il s’en va. » Une phrase comme celle-là vous fait gagner des semaines.
+:::
+
+## Et ensuite
+
+- [Vérifiez que votre nouveau système va](../../learn/parts-together/) avec les anciens
+- [Équilibrez votre jeu](../../learn/balance/) avant de laisser les gens s’affronter
+- [Testez-le](../../features/playtesting/)

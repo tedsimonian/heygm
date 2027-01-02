@@ -1,0 +1,54 @@
+---
+title: Một nguồn sự thật duy nhất
+description: Mọi quyết định về trò chơi của bạn ở một nơi, ai làm nó cũng đọc.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Nhờ AI làm một trò chơi trong vài tuần, sớm muộn gì nó cũng quên điều gì đó. Cú nhảy đôi bạn đã bỏ lại quay về. Con trùm thứ ba chưa từng nghe nói đến hai con đầu.
+
+HeyGM giữ một bản ghi về trò chơi của bạn, bền hơn mọi cuộc trò chuyện. Đổi một dòng trong đó, và xem nó đi đến đâu:
+
+<Try
+	scene="ripple"
+	title="Cú nhảy nên dài bao nhiêu?"
+	alt="Một cuốn sổ ở giữa gửi thay đổi theo dây đến bốn băng game: màn chơi, câu chuyện, mã và kiểm thử. Mỗi băng nhận một dấu tích."
+	slide={{ key: 'long', label: 'Độ dài cú nhảy, tính bằng ô', from: 3, to: 12, at: 6, low: 'Nhảy lò cò', high: 'Phóng thật xa' }}
+/>
+
+## Mọi quyết định, kèm lý do
+
+<Look
+	alt="Danh sách các quyết định về trò chơi mẫu. Mỗi dòng ghi ai đã quyết định, vì sao, và có nút Thay đổi."
+	stops={[
+		{ screen: 'decisions', area: '1 44 62 30', name: 'Điều gì', text: 'Mọi quyết định bằng lời dễ hiểu. “Ngã thì mất ba giây, không bao giờ mất mạng.”' },
+		{ screen: 'decisions', area: '1 44 40 10', name: 'Ai và vì sao', text: 'Bạn thấy đó là quyết định của bạn hay của một anh, và lý do. Sáu tháng nữa, lý do đó tiết kiệm cho bạn cả một buổi chiều.' },
+		{ screen: 'decisions', area: '60 44 39 30', name: 'Thay đổi', text: 'Nhấn <b>Thay đổi</b> và nói theo cách của bạn. Ai làm phần đó cũng biết trước đây là gì, giờ là gì và vì sao. Anh vừa xong việc một giờ trước cũng biết.' },
+	]}
+/>
+
+Bạn đã quyết thì giữ nguyên như vậy. Các anh ghi lại những gì họ học được khi làm, còn muốn đổi một dòng của bạn thì phải có lời bạn.
+
+## Nó nhớ những gì
+
+<Pick
+	title="Trong bản ghi có gì?"
+	answers={[
+		{ pick: 'Tầm nhìn', name: 'Tầm nhìn', text: 'Trò chơi của bạn là gì và phải có cảm giác thế nào, bằng chính lời bạn. <a href="../playtesting/#the-judge">Giám khảo</a> đọc mọi phiên bản mới cạnh nó.' },
+		{ pick: 'Quyết định', name: 'Quyết định', text: '“Thanh kiếm gây 14 sát thương, vì các trận đánh thấy chậm.”' },
+		{ pick: 'Câu chuyện', name: 'Câu chuyện', text: 'Mọi cảnh, nhân vật, địa điểm và bí mật đã duyệt. <a href="../story/">Xem bảng phân cảnh</a>' },
+		{ pick: 'Hệ thống của bạn', name: 'Hệ thống của bạn', text: 'Đồ rơi, kỹ năng, màn chơi và phần còn lại, lấy thẳng từ tệp của trò chơi. <a href="../editors/">Xem các trình chỉnh sửa</a>' },
+		{ pick: 'Hình ảnh và âm thanh', name: 'Hình ảnh và âm thanh', text: 'Quy tắc phong cách của bạn, và mỗi tệp đến từ đâu. <a href="../art-and-sound/">Xem thư viện</a>' },
+	]}
+/>
+
+## Nó sống cùng trò chơi của bạn
+
+Quyết định, câu trả lời và hồ sơ hình ảnh nằm trong thư mục của chính trò chơi, dưới dạng tệp bình thường. Commit chúng cùng dự án, và trò chơi đi đâu, lý do đằng sau nó theo đến đó. Câu chuyện của bạn được giữ an toàn ngay trong HeyGM.
+
+## Bước tiếp theo
+
+- [Duyệt câu chuyện](../story/), từng trang một
+- [Nặn các con số](../editors/) trong trình chỉnh sửa của riêng bạn
+- [Viết các trụ cột](../../learn/pillars/), những quyết định định đoạt mọi quyết định khác

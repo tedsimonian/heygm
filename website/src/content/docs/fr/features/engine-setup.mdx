@@ -1,0 +1,37 @@
+---
+title: Installer le moteur
+description: Installez votre moteur et faites-le marcher, étape par étape.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Installer un moteur de jeu pour la première fois peut prendre plus de temps que de faire bouger quelque chose. Quelle version ? Laquelle de ces onze cases ? Pourquoi veut-il un SDK ? HeyGM vous accompagne.
+
+<Pick
+	title="Avez-vous déjà votre moteur ?"
+	answers={[
+		{ pick: 'Je crois bien', name: 'Appuyez sur Le chercher', text: 'HeyGM regarde sur votre ordinateur. S’il y est, c’est fini.' },
+		{ pick: 'Il est dans un drôle d’endroit', name: 'Appuyez sur Choisir un dossier', text: 'Montrez à HeyGM où vous le rangez.' },
+		{ pick: 'Pas encore', name: 'Suivez les étapes à l’écran', text: 'Sous Windows et Linux, vous obtenez la page de téléchargement de l’éditeur, le fichier à choisir, les options qui comptent et celles à laisser tranquilles. Sur un Mac, appuyez sur <b>Me montrer comment l’installer</b>, et votre GM vous guide.' },
+		{ pick: 'Je n’y arrive pas', name: 'Appuyez sur Je suis bloqué, aide-moi', text: 'Dites au GM ce qu’il y a sur votre écran, et trouvez la solution ensemble.' },
+	]}
+/>
+
+C’est vous qui installez, donc rien n’arrive sur votre ordinateur sans vous. Quand vous avez fini, appuyez sur **Chercher à nouveau** pour voir si ça a marché.
+
+## Les moteurs que HeyGM connaît
+
+| | |
+| --- | --- |
+| **2D et 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Faits pour la 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Faits pour le web** | Phaser, Babylon.js, PlayCanvas |
+| **Faits pour les histoires** | Ren'Py, Twine |
+| **Pour ceux qui vivent dans le code** | MonoGame, Bevy |
+
+Votre moteur n’est pas dans la liste ? Écrivez son nom. HeyGM travaille avec n’importe quel moteur, y compris celui que vous avez écrit, et sans moteur du tout.
+
+## Et ensuite
+
+- [Choisissez un moteur](../../guides/engines/) qui va à votre jeu
+- [Connectez-le à votre studio](../game-tools/)
+- [Faites votre premier jeu](../../start/first-game/), sans aucun moteur
