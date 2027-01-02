@@ -142,6 +142,7 @@ import { installCsp } from "./security/baseline";
 import { configurePermissions } from "./security/permissions";
 import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
+import { wearOwnIcon } from "./sourceIcon";
 import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
@@ -198,6 +199,7 @@ const isRelease = !isDev && packagedFlavor(readPackageJsonAt(app.getAppPath())) 
 // Windows files the app's windows and notifications under the identity its
 // Start menu entry carries (./windowsStartup.ts).
 if (hostPlatform() === "win32") app.setAppUserModelId(windowsAppUserModelId(isRelease));
+wearOwnIcon(app, hostPlatform());
 
 // This desktop's conventions (design skill readme, "Linux desktop
 // conventions"): a Mac keeps its inset window buttons, menu and Dock.

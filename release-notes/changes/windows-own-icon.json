@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "windows-own-icon",
+      "reason": "App change, for copies started from the source code only: their window and taskbar button show HeyGM's icon instead of Electron's on Windows, Mac and Linux. The installed app already carries its own icon, and a check on GitHub's Windows now compares every place that shows one."
+    }
+  ]
+}
