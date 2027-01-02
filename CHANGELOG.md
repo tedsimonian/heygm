@@ -2,6 +2,13 @@
 
 Every version of HeyGM, newest first.
 
+## 0.5.4 (2027-01-02)
+
+### Fixed
+
+- **Merge directions read the branch they name**: HeyGM reads which branch your merge directions name. A direction that lets changes merge only into a branch it names, such as staging, approves no merge into any other branch, and none into that branch either unless it is main, master, trunk or develop.
+- **Only a direction about merging can approve a merge**: HeyGM now reads what each of your standing directions itself says about merging. A direction about how work is done, such as the order of your screenshots, no longer approves a merge. One that forbids a merge, such as “never merge billing changes yourself”, leaves that merge to you, also in a project that merges on its own. Some changes that used to merge by themselves will wait for your click, and the merge card says why.
+
 ## 0.5.3 (2027-01-02)
 
 ### Better
