@@ -90,13 +90,20 @@ export function GamePath() {
   );
 }
 
+/** The idea a name ending in three dots was cut from (`nameFromIdea`), for the pointer's rest (design/core/cutWords.ts). */
+function wholeName({ name, answers }: GameView["journey"]): string | undefined {
+  const start = name.endsWith("…") ? name.slice(0, -1).trim() : "";
+  const idea = answers.pitch?.replace(/\s+/g, " ").trim();
+  return start && idea?.startsWith(start) ? idea : undefined;
+}
+
 /** The game that is open by its name, with the ways to rename it and to go to another. */
 function WhichGame({ game }: { game: GameView }) {
   const games = useGamePath((s) => s.games) ?? [];
   const onIdea = useGamePath((s) => s.place.step === "idea" && s.place.question === null);
   return (
     <div className="gm-game-row" data-game-which="">
-      <b>{game.journey.name}</b>
+      <b data-whole-words={wholeName(game.journey)}>{game.journey.name}</b>
       {!onIdea && (
         <Button
           variant="secondary"

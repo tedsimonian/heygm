@@ -452130,6 +452130,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-gm-copy"] });
 `;
+  const FRAME_CUT_WORDS_SCRIPT = `
+  var cutRest = { on: null, timer: 0, aside: null };
+  var CUT_FIELDS = "input, textarea, select, [contenteditable]";
+  function cutPlain(words) { return words.replace(/\\s+/g, " ").trim(); }
+  function cutWordsOf(node) {
+    if (!node.matches || node.matches(CUT_FIELDS) || typeof node.innerText !== "string") return "";
+    var style = getComputedStyle(node);
+    var across = style.textOverflow.indexOf("ellipsis") >= 0 && style.overflowX !== "visible" && node.scrollWidth - node.clientWidth > 1;
+    var clamp = style.webkitLineClamp;
+    var down = clamp && clamp !== "none" && style.overflowY !== "visible" && node.scrollHeight - node.clientHeight > 1;
+    return across || down ? node.innerText.trim() : "";
+  }
+  function cutLeave() {
+    clearTimeout(cutRest.timer);
+    if (cutRest.on && !privacy.pointing) privateUnlabel();
+    cutRest.on = null;
+    if (cutRest.aside && !cutRest.aside.node.hasAttribute("title")) cutRest.aside.node.setAttribute("title", cutRest.aside.title);
+    cutRest.aside = null;
+  }
+  function cutEnter(node, words) {
+    var titled = node.closest("[title]");
+    if (titled && cutPlain(titled.getAttribute("title")).indexOf(cutPlain(words)) >= 0) {
+      words = titled.getAttribute("title");
+      cutRest.aside = { node: titled, title: words };
+      titled.removeAttribute("title");
+    }
+    if (words.length > 700) words = words.slice(0, 700).trim() + "…";
+    cutRest.on = node;
+    var wait = getComputedStyle(document.documentElement).getPropertyValue("--delay-label").trim();
+    var ms = parseFloat(wait) || 0;
+    cutRest.timer = setTimeout(function () {
+      if (cutRest.on === node && node.isConnected && !privacy.pointing) privateLabel(words, node.getBoundingClientRect());
+    }, /ms$/.test(wait) ? ms : ms * 1000);
+  }
+  document.addEventListener("pointerover", function (event) {
+    if (event.pointerType !== "mouse") return;
+    var node = event.target, words = "";
+    if (node && node.closest && !node.closest("[data-record-age]")) {
+      while (node && node.nodeType === 1 && !(words = cutWordsOf(node))) node = node.parentElement;
+    }
+    if (words && node === cutRest.on) return;
+    cutLeave();
+    if (words) cutEnter(node, words);
+  });
+  document.addEventListener("pointerout", function (event) { if (!event.relatedTarget) cutLeave(); });
+  document.addEventListener("focusin", function (event) {
+    var control = event.target;
+    cutLeave();
+    if (!control || control.nodeType !== 1 || !control.matches(":focus-visible") || control.matches(CUT_FIELDS)) return;
+    if (control.querySelector("[data-record-age]") || (privacy.label && !privacy.label.hidden)) return;
+    var inside = [control].concat(Array.prototype.slice.call(control.querySelectorAll("*")));
+    if (inside.length > 61) return;
+    var lines = [];
+    inside.forEach(function (node) {
+      var words = cutWordsOf(node);
+      if (words && !lines.some(function (line) { return line.indexOf(words) >= 0; })) lines.push(words);
+    });
+    if (lines.length) cutEnter(control, lines.join("\\n"));
+  });
+  document.addEventListener("focusout", cutLeave);
+  document.addEventListener("pointerdown", cutLeave, true);
+  document.addEventListener("keydown", cutLeave, true);
+  document.addEventListener("scroll", cutLeave, true);
+`;
   const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-gm-expand]")); };
   // gm.expand: false when the host opens none or the state is too large.
   var expandPart = function (element, value) {
@@ -454707,7 +454771,7 @@ ${FRAME_PRIVATE_FINDER}
       var label = document.createElement("div");
       label.setAttribute("data-gm-private-label", "");
       label.setAttribute("aria-hidden", "true");
-      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;max-width:360px;white-space:normal";
+      label.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;padding:2px 8px;border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--bg-3);color:var(--fg-1);font-family:var(--font-ui);font-size:var(--text-sm);line-height:1.4;box-sizing:border-box;width:max-content;max-width:min(560px,calc(100vw - 16px));overflow-wrap:anywhere;white-space:pre-line";
       (document.body || document.documentElement).appendChild(label);
       privacy.label = label;
     }
@@ -454716,6 +454780,8 @@ ${FRAME_PRIVATE_FINDER}
     var height = privacy.label.offsetHeight, width = privacy.label.offsetWidth;
     var top = box.top - height - 6;
     if (top < 8) top = box.bottom + 6;
+    // A page can be no taller than its words, with room neither over nor under them: the label then lies on them, whole.
+    top = Math.max(0, Math.min(top, innerHeight - height));
     var left = Math.max(8, Math.min(box.left + box.width / 2 - width / 2, innerWidth - width - 8));
     privacy.label.style.top = top + "px";
     privacy.label.style.left = left + "px";
@@ -455798,6 +455864,7 @@ ${FRAME_PRIVATE_FINDER}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
+  ${FRAME_CUT_WORDS_SCRIPT}
   ${FRAME_WORDS_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -456649,7 +456716,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-G/BeQQmwgSwPhbBDL6V+bV5bMVwmTHLi4YFPPE2yOWU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-aretsG+SO9eyQdl3KYeZmBba4XbA4Kga4jO9kwwtuwA=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

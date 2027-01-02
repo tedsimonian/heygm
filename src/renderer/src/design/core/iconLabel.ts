@@ -28,6 +28,8 @@ type LabelState = {
   /** The button waiting for its first label, and the words it will show. */
   pending: HTMLElement | null;
   pendingWords: { text: string; keys?: string | undefined };
+  /** The words the label last drew. */
+  shown: { text: string; keys?: string | undefined };
   timer: number;
   hide: number;
   /** When the last label went, for the moment the next one may show at once. */
@@ -54,6 +56,7 @@ function stateOf(doc: Document): LabelState {
     on: null,
     pending: null,
     pendingWords: { text: "" },
+    shown: { text: "" },
     timer: 0,
     hide: 0,
     goneAt: -Infinity,
@@ -103,6 +106,8 @@ function labelElement(doc: Document, state: LabelState): HTMLDivElement {
     width: "max-content",
     maxWidth: `min(${LABEL_MAX_WIDTH}px, calc(100vw - ${2 * EDGE}px))`,
     overflowWrap: "anywhere",
+    // Words of more than one line, such as a name over its detail, keep their lines.
+    whiteSpace: "pre-line",
     pointerEvents: "none",
     boxShadow: "var(--shadow-1)",
   } satisfies Partial<CSSStyleDeclaration>);
@@ -140,6 +145,7 @@ function show(
     state.on && !el.hidden
       ? { x: Number.parseFloat(el.style.left) || 0, y: Number.parseFloat(el.style.top) || 0 }
       : null;
+  state.shown = { text, keys };
   el.replaceChildren(text);
   if (keys) {
     const key = keysElement(doc, keys);
@@ -286,6 +292,22 @@ export function labelLeave(button: HTMLElement): void {
 export function labelTakenBy(element: HTMLElement, event: Event): boolean {
   const took = states.get(element.ownerDocument)?.keyTook;
   return took?.event === event && took.from === element;
+}
+
+/** The element whose own label shows or waits to, and that label's words; a label that is leaving counts until it went. */
+export function labelHeld(
+  doc: Document,
+): { element: HTMLElement; text: string; keys: string | undefined } | null {
+  const state = states.get(doc);
+  if (!state) return null;
+  if (state.pending)
+    return {
+      element: state.pending,
+      text: state.pendingWords.text,
+      keys: state.pendingWords.keys,
+    };
+  if (!state.on || !state.el || state.el.hidden) return null;
+  return { element: state.on, text: state.shown.text, keys: state.shown.keys };
 }
 
 /** Takes the label away at once: a press, a key, the window losing focus, or the button going. */

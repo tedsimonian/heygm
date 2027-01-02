@@ -830,6 +830,12 @@ The element that holds it is a Tab stop of its own, and the keyboard's focus on 
 Leaving the element or any key lets the label go; Esc while it shows lets it go and nothing else, as a summary's Esc does (`fact`), and with nothing showing Esc means what it always meant, such as closing Settings or the record.
 The label is decoration hidden from assistive technology, so the element's accessible name or description carries the same words.
 Words cut short are a stop only while they are cut (`useCutWords`, `overflowTitle.ts`); assistive technology reads them whole from the page.
+Any words an ellipsis or a line clamp cuts show whole in that label on the pointer's rest,
+with nothing for the part that draws them to add:
+one listener covers the window (`showCutWords`,
+`src/renderer/src/design/core/cutWords.ts`) and one each card's page (`FRAME_CUT_WORDS_SCRIPT`).
+The keyboard's focus on a control shows the lines cut inside it, above the control's own label if it has one.
+Words cut in code name the whole in `data-whole-words`.
 A control that cannot be pressed for a reason is marked off rather than disabled:
 it stays a Tab stop,
 `aria-disabled` and dimmed as a disabled one is,
