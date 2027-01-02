@@ -62,7 +62,7 @@
   "gameConsoleNote": "任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。",
   "gameContinue": "继续",
   "gameCostChange": "更改这个金额",
-  "gameCostFirst": "在我们的测试中，一个小的 2D 游戏大约用了 {low} 到 {high}。一个精致的 3D 游戏大约用了 {deep}。你的游戏可能会用得更多。",
+  "gameCostFirst": "在我们的测试中，一个小的 2D 游戏大约用了 {low} 到 {high}。一个精致的 3D 游戏大约用了 {deep}，其中包括一次额外检查，现在第一个版本不再做这项检查。你的游戏可能会用得更多。",
   "gameCostLimit": "花到大约 {limit} 时，我会停下来问你。",
   "gameCostNoLimit": "花费上限已关闭，所以我不会停下来问你。",
   "gameCostOnlyFirst": "这个游戏的初版大约用了 {usd}。其他部分还没有测量过。",

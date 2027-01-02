@@ -62,7 +62,7 @@
   "gameConsoleNote": "Hãng làm máy chơi game như Nintendo, Sony hay Microsoft phải chấp nhận bạn trước. Hãy làm bản máy tính trước để chơi và thử trong lúc chờ.",
   "gameContinue": "Tiếp tục",
   "gameCostChange": "Đổi số tiền này",
-  "gameCostFirst": "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng {low} đến {high}. Một trò chơi 3D công phu dùng khoảng {deep}. Trò chơi của bạn có thể dùng nhiều hơn.",
+  "gameCostFirst": "Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng {low} đến {high}. Một trò chơi 3D công phu dùng khoảng {deep}, gồm cả một lần kiểm tra thêm mà bản đầu tiên nay không còn nữa. Trò chơi của bạn có thể dùng nhiều hơn.",
   "gameCostLimit": "Đến khoảng {limit}, tôi dừng lại và hỏi bạn.",
   "gameCostNoLimit": "Giới hạn chi phí đang tắt, nên tôi không dừng lại để hỏi.",
   "gameCostOnlyFirst": "Phiên bản đầu tiên của trò chơi này dùng khoảng {usd}. Chưa có phần nào khác được đo.",

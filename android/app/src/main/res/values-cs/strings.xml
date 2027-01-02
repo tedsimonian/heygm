@@ -3379,7 +3379,7 @@
     <string name="gameConsoleNote">Výrobce konzole, například Nintendo, Sony nebo Microsoft, vás musí nejdřív přijmout. Udělejte nejdřív verzi pro počítač, ať můžete hrát a testovat, zatímco čekáte.</string>
     <string name="gameContinue">Pokračovat</string>
     <string name="gameCostChange">Změnit tuto částku</string>
-    <string name="gameCostFirst">V našich testech malá 2D hra spotřebovala asi %3$s až %2$s. Bohatá 3D hra spotřebovala asi %1$s. Ta vaše může spotřebovat víc.</string>
+    <string name="gameCostFirst">V našich testech malá 2D hra spotřebovala asi %3$s až %2$s. Bohatá 3D hra spotřebovala asi %1$s i s kontrolou navíc, kterou první verze už neprocházejí. Ta vaše může spotřebovat víc.</string>
     <string name="gameCostLimit">Asi při %1$s se zastavím a zeptám se tě.</string>
     <string name="gameCostNoLimit">Limit nákladů je vypnutý, takže se nezastavím, abych se zeptal.</string>
     <string name="gameCostOnlyFirst">První verze této hry spotřebovala asi %1$s. Žádná další část ještě není změřená.</string>

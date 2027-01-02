@@ -3273,7 +3273,7 @@
     <string name="gameConsoleNote">Um fabricante de consoles, como Nintendo, Sony ou Microsoft, precisa aceitar você primeiro. Faça antes a versão de computador, para jogar e testar enquanto espera.</string>
     <string name="gameContinue">Continuar</string>
     <string name="gameCostChange">Mudar este valor</string>
-    <string name="gameCostFirst">Nos nossos testes, um jogo 2D pequeno usou cerca de %3$s a %2$s. Um jogo 3D caprichado usou cerca de %1$s. O seu pode usar mais.</string>
+    <string name="gameCostFirst">Nos nossos testes, um jogo 2D pequeno usou cerca de %3$s a %2$s. Um jogo 3D caprichado usou cerca de %1$s, com uma revisão extra que as primeiras versões não recebem mais. O seu pode usar mais.</string>
     <string name="gameCostLimit">Eu paro e pergunto a você em cerca de %1$s.</string>
     <string name="gameCostNoLimit">O limite de custo está desligado, então eu não paro para perguntar.</string>
     <string name="gameCostOnlyFirst">A primeira versão deste jogo usou cerca de %1$s. Nenhuma outra parte foi medida ainda.</string>

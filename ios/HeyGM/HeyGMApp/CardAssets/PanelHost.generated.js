@@ -109512,37 +109512,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const low = input2.low;
     switch (currentLanguage()) {
       case "ar":
-        return `في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو ${low} إلى ${high}. واستهلكت لعبة ثلاثية الأبعاد غنية نحو ${deep}. وقد تستهلك لعبتك أكثر.`;
+        return `في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو ${low} إلى ${high}. واستهلكت لعبة ثلاثية الأبعاد غنية نحو ${deep}، مع فحص إضافي لم تعد النسخ الأولى تخضع له. وقد تستهلك لعبتك أكثر.`;
       case "cs":
-        return `V našich testech malá 2D hra spotřebovala asi ${low} až ${high}. Bohatá 3D hra spotřebovala asi ${deep}. Ta vaše může spotřebovat víc.`;
+        return `V našich testech malá 2D hra spotřebovala asi ${low} až ${high}. Bohatá 3D hra spotřebovala asi ${deep} i s kontrolou navíc, kterou první verze už neprocházejí. Ta vaše může spotřebovat víc.`;
       case "de":
-        return `In unseren Tests hat ein kleines 2D-Spiel etwa ${low} bis ${high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa ${deep} verbraucht. Deins kann mehr brauchen.`;
+        return `In unseren Tests hat ein kleines 2D-Spiel etwa ${low} bis ${high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa ${deep} verbraucht, mit einer zusätzlichen Prüfung, die erste Versionen nicht mehr bekommen. Deins kann mehr brauchen.`;
       case "es":
-        return `En nuestras pruebas, un juego 2D pequeño usó entre ${low} y ${high}, más o menos. Un juego 3D elaborado usó unos ${deep}. El tuyo puede usar más.`;
+        return `En nuestras pruebas, un juego 2D pequeño usó entre ${low} y ${high}, más o menos. Un juego 3D elaborado usó unos ${deep}, con una revisión extra que las primeras versiones ya no reciben. El tuyo puede usar más.`;
       case "fr":
-        return `Dans nos tests, un petit jeu 2D a coûté environ ${low} à ${high}. Un jeu 3D riche a coûté environ ${deep}. Le vôtre peut coûter plus.`;
+        return `Dans nos tests, un petit jeu 2D a coûté environ ${low} à ${high}. Un jeu 3D riche a coûté environ ${deep}, avec une vérification en plus que les premières versions ne reçoivent plus. Le vôtre peut coûter plus.`;
       case "ja":
-        return `私たちのテストでは、小さな2Dゲームで約 ${low}～${high} かかりました。作り込んだ3Dゲームでは約 ${deep} でした。あなたのゲームはもっとかかることがあります。`;
+        return `私たちのテストでは、小さな2Dゲームで約 ${low}～${high} かかりました。作り込んだ3Dゲームでは約 ${deep} でした。これには、最初のバージョンではもう行わない追加の確認も含まれます。あなたのゲームはもっとかかることがあります。`;
       case "ko":
-        return `우리 테스트에서 작은 2D 게임에는 약 ${low}~${high}가 들었어요. 공들인 3D 게임에는 약 ${deep}가 들었어요. 내 게임은 더 들 수 있어요.`;
+        return `우리 테스트에서 작은 2D 게임에는 약 ${low}~${high}가 들었어요. 공들인 3D 게임에는 약 ${deep}가 들었는데, 이제 첫 버전에서는 하지 않는 추가 확인까지 포함한 금액이에요. 내 게임은 더 들 수 있어요.`;
       case "pl":
-        return `W naszych testach mała gra 2D zużyła około ${low} do ${high}. Bogata gra 3D zużyła około ${deep}. Twoja może zużyć więcej.`;
+        return `W naszych testach mała gra 2D zużyła około ${low} do ${high}. Bogata gra 3D zużyła około ${deep}, razem z dodatkowym sprawdzeniem, którego pierwsze wersje już nie przechodzą. Twoja może zużyć więcej.`;
       case "pt-BR":
-        return `Nos nossos testes, um jogo 2D pequeno usou cerca de ${low} a ${high}. Um jogo 3D caprichado usou cerca de ${deep}. O seu pode usar mais.`;
+        return `Nos nossos testes, um jogo 2D pequeno usou cerca de ${low} a ${high}. Um jogo 3D caprichado usou cerca de ${deep}, com uma revisão extra que as primeiras versões não recebem mais. O seu pode usar mais.`;
       case "ru":
-        return `В наших проверках маленькая 2D-игра потратила примерно от ${low} до ${high}. Богатая 3D-игра потратила примерно ${deep}. Ваша может потратить больше.`;
+        return `В наших проверках маленькая 2D-игра потратила примерно от ${low} до ${high}. Богатая 3D-игра потратила примерно ${deep} вместе с дополнительной проверкой, которую первые версии больше не проходят. Ваша может потратить больше.`;
       case "vi":
-        return `Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng ${low} đến ${high}. Một trò chơi 3D công phu dùng khoảng ${deep}. Trò chơi của bạn có thể dùng nhiều hơn.`;
+        return `Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng ${low} đến ${high}. Một trò chơi 3D công phu dùng khoảng ${deep}, gồm cả một lần kiểm tra thêm mà bản đầu tiên nay không còn nữa. Trò chơi của bạn có thể dùng nhiều hơn.`;
       case "zh-Hans":
-        return `在我们的测试中，一个小的 2D 游戏大约用了 ${low} 到 ${high}。一个精致的 3D 游戏大约用了 ${deep}。你的游戏可能会用得更多。`;
+        return `在我们的测试中，一个小的 2D 游戏大约用了 ${low} 到 ${high}。一个精致的 3D 游戏大约用了 ${deep}，其中包括一次额外检查，现在第一个版本不再做这项检查。你的游戏可能会用得更多。`;
       case "zh-Hant":
-        return `在我們的測試中，一個小的 2D 遊戲大約用了 ${low} 到 ${high}。一個精緻的 3D 遊戲大約用了 ${deep}。你的遊戲可能會用得更多。`;
+        return `在我們的測試中，一個小的 2D 遊戲大約用了 ${low} 到 ${high}。一個精緻的 3D 遊戲大約用了 ${deep}，其中包括一次額外檢查，現在第一個版本不再做這項檢查。你的遊戲可能會用得更多。`;
       case "en-XA":
-        return `[Îñ öûŕ ţéšţš, á šɱáļļ 2Ð ĝáɱé ûšéð áƀöûţ ${low} ţö ${high}. Å ŕîçĥ 3Ð ĝáɱé ûšéð áƀöûţ ${deep}. Ýöûŕš çáñ ûšé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ öûŕ ţéšţš, á šɱáļļ 2Ð ĝáɱé ûšéð áƀöûţ ${low} ţö ${high}. Å ŕîçĥ 3Ð ĝáɱé ûšéð áƀöûţ ${deep}, ŵîţĥ áñ éẋţŕá çĥéçķ ţĥáţ ƒîŕšţ ṽéŕšîöñš ñö ļöñĝéŕ ĝéţ. Ýöûŕš çáñ ûšé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In our tests, a small 2D game used about ‬${low}‮ to ‬${high}‮. A rich 3D game used about ‬${deep}‮. Yours can use more.‬`;
+        return `‮In our tests, a small 2D game used about ‬${low}‮ to ‬${high}‮. A rich 3D game used about ‬${deep}‮, with an extra check that first versions no longer get. Yours can use more.‬`;
     }
-    return `In our tests, a small 2D game used about ${low} to ${high}. A rich 3D game used about ${deep}. Yours can use more.`;
+    return `In our tests, a small 2D game used about ${low} to ${high}. A rich 3D game used about ${deep}, with an extra check that first versions no longer get. Yours can use more.`;
   }
   function gameCostLimit(input2) {
     const limit = input2.limit;

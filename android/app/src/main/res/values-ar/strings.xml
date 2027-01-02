@@ -3591,7 +3591,7 @@
     <string name="gameConsoleNote">يجب أن توافق عليك أولًا الشركة المصنّعة للجهاز، مثل Nintendo أو Sony أو Microsoft. اصنع نسخة الحاسوب أولًا لتلعب وتختبر أثناء الانتظار.</string>
     <string name="gameContinue">متابعة</string>
     <string name="gameCostChange">تغيير هذا المبلغ</string>
-    <string name="gameCostFirst">في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو %3$s إلى %2$s. واستهلكت لعبة ثلاثية الأبعاد غنية نحو %1$s. وقد تستهلك لعبتك أكثر.</string>
+    <string name="gameCostFirst">في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو %3$s إلى %2$s. واستهلكت لعبة ثلاثية الأبعاد غنية نحو %1$s، مع فحص إضافي لم تعد النسخ الأولى تخضع له. وقد تستهلك لعبتك أكثر.</string>
     <string name="gameCostLimit">أتوقف وأسألك عند نحو %1$s.</string>
     <string name="gameCostNoLimit">حد التكلفة متوقف، لذلك لن أتوقف لأسألك.</string>
     <string name="gameCostOnlyFirst">استهلكت النسخة الأولى من هذه اللعبة نحو %1$s. ولم يُقَس أي جزء آخر بعد.</string>

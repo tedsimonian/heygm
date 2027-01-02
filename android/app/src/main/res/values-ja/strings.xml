@@ -3061,7 +3061,7 @@
     <string name="gameConsoleNote">任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。</string>
     <string name="gameContinue">続ける</string>
     <string name="gameCostChange">この金額を変える</string>
-    <string name="gameCostFirst">私たちのテストでは、小さな2Dゲームで約 %3$s～%2$s かかりました。作り込んだ3Dゲームでは約 %1$s でした。あなたのゲームはもっとかかることがあります。</string>
+    <string name="gameCostFirst">私たちのテストでは、小さな2Dゲームで約 %3$s～%2$s かかりました。作り込んだ3Dゲームでは約 %1$s でした。これには、最初のバージョンではもう行わない追加の確認も含まれます。あなたのゲームはもっとかかることがあります。</string>
     <string name="gameCostLimit">約 %1$s になったら止まって、あなたに聞きます。</string>
     <string name="gameCostNoLimit">費用の上限がオフなので、止まって聞くことはありません。</string>
     <string name="gameCostOnlyFirst">このゲームの最初のバージョンは約 %1$s かかりました。ほかの部分はまだ測っていません。</string>

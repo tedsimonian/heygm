@@ -62,7 +62,7 @@
   "gameConsoleNote": "Un fabricant de consoles, comme Nintendo, Sony ou Microsoft, doit d’abord vous accepter. Faites d’abord la version ordinateur, pour jouer et tester en attendant.",
   "gameContinue": "Continuer",
   "gameCostChange": "Changer ce montant",
-  "gameCostFirst": "Dans nos tests, un petit jeu 2D a coûté environ {low} à {high}. Un jeu 3D riche a coûté environ {deep}. Le vôtre peut coûter plus.",
+  "gameCostFirst": "Dans nos tests, un petit jeu 2D a coûté environ {low} à {high}. Un jeu 3D riche a coûté environ {deep}, avec une vérification en plus que les premières versions ne reçoivent plus. Le vôtre peut coûter plus.",
   "gameCostLimit": "Je m’arrête et je te demande à environ {limit}.",
   "gameCostNoLimit": "La limite de coût est désactivée : je ne m’arrête pas pour demander.",
   "gameCostOnlyFirst": "La première version de ce jeu a coûté environ {usd}. Aucune autre partie n’est encore mesurée.",

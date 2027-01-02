@@ -2917,7 +2917,7 @@
   {"said":{"m":"gameConsoleNote"},"words":"A console maker, such as Nintendo, Sony or Microsoft, must accept you first. Make the computer version first, so you can play and test while you wait."},
   {"said":{"m":"gameContinue"},"words":"Continue"},
   {"said":{"m":"gameCostChange"},"words":"Change this amount"},
-  {"said":{"m":"gameCostFirst","a":{"deep":"‹deep›","high":"‹high›","low":"‹low›"}},"words":"In our tests, a small 2D game used about ‹low› to ‹high›. A rich 3D game used about ‹deep›. Yours can use more."},
+  {"said":{"m":"gameCostFirst","a":{"deep":"‹deep›","high":"‹high›","low":"‹low›"}},"words":"In our tests, a small 2D game used about ‹low› to ‹high›. A rich 3D game used about ‹deep›, with an extra check that first versions no longer get. Yours can use more."},
   {"said":{"m":"gameCostLimit","a":{"limit":"‹limit›"}},"words":"I stop and ask you at about ‹limit›."},
   {"said":{"m":"gameCostNoLimit"},"words":"The cost limit is off, so I do not stop to ask."},
   {"said":{"m":"gameCostOnlyFirst","a":{"usd":"‹usd›"}},"words":"The first version of this game used about ‹usd›. No other part is measured yet."},

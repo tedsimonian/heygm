@@ -9,11 +9,11 @@ import { Button } from "../design";
  * What a first version cost in HeyGM's own runs with a real model, in the
  * dollars Settings → Usage shows, on Claude Opus 5.5. Small 2D games: $3.10,
  * $4.17 and $5.92, 2026-12-27 and 2026-12-28, with no second check.
- * A rich 3D game: $7.51, 2027-01-02, which is its bill of $15.91 without the
- * $8.40 its second check took, since a first version no longer starts one.
+ * A rich 3D game: $15.91, 2027-01-02, of which about $8.40 went to a second
+ * check that first versions no longer get. No bill without it exists yet.
  * Measure again before changing it, and count everything the job starts.
  */
-const FIRST_VERSION_USD = { low: 3, high: 6, deep: 8 };
+const FIRST_VERSION_USD = { low: 3, high: 6, deep: 16 };
 
 type Limit = { limit: CostLimit; own: boolean };
 
