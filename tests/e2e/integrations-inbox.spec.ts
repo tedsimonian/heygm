@@ -17,6 +17,7 @@ import { SH_PATH } from "../helpers/programName";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type AutomationEventsSeen, automationEvents } from "./scenarios/automationEvents";
+import { askedPath } from "./scenarios/projectSetup";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";

@@ -237,7 +237,9 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
       const kept = () =>
         listing(dirname(userDataDir))
           .filter((name) => name.startsWith(`${basename(userDataDir)}${RESETTING_SUFFIX}`))
-          .flatMap((name) => readdirSync(join(dirname(userDataDir), name), { recursive: true }));
+          .flatMap((name) =>
+            readdirSync(join(dirname(userDataDir), name), { recursive: true, encoding: "utf8" }),
+          );
       expect(existsSync(mark), `the reset left: ${kept().slice(0, 20).join(", ")}`).toBe(false);
       expect(existsSync(join(userDataDir, SENTINEL))).toBe(false);
       // A fresh install makes only its own personal workspace; the adopted project is gone.
