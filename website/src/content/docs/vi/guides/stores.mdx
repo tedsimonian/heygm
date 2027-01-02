@@ -1,0 +1,56 @@
+---
+title: Chọn cửa hàng
+description: Mỗi cửa hàng tốn bao nhiêu, giữ lại bao nhiêu, và bắt bạn chờ bao lâu.
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Bạn có thể bán trò chơi ở nhiều nơi, và nhiều người làm vậy. Quan trọng là bạn đến đâu trước.
+
+<Pick
+	title="Nơi nào hợp với bạn?"
+	answers={[
+		{ pick: 'Đây là trò chơi đầu tay của tôi', name: 'Bắt đầu với itch.io', text: 'Không tốn gì, chơi được trong trình duyệt, và bạn có thể có trang ngay hôm nay.' },
+		{ pick: 'Tôi muốn bán trên PC', name: 'Steam, và bắt đầu sớm', text: 'Đăng trang ngay khi bạn có gì đó đáng khoe. Thời gian chờ thì dài, và danh sách mong muốn được tính từ ngày đầu.' },
+		{ pick: 'Tôi muốn phần lớn hơn', name: 'Thêm Epic Games Store', text: 'Nó không giữ gì trong một triệu USD đầu tiên mỗi năm.' },
+		{ pick: 'Dành cho điện thoại', name: 'Google Play', text: 'Tìm người thử sớm. Tài khoản cá nhân mới cần 12 người trong 14 ngày.' },
+		{ pick: 'Tôi có sẵn người theo dõi', name: 'Trang web của riêng bạn', text: 'Giữ lại tất cả trừ phí thanh toán.' },
+	]}
+/>
+
+Một lộ trình hay cho game PC đầu tay là bản demo miễn phí trên itch.io trong lúc trang Steam gom danh sách mong muốn.
+
+## Bạn giữ lại bao nhiêu
+
+<Try
+	scene="share"
+	alt="Ba chồng xu, mỗi cửa hàng một chồng. Phần màu đỏ là phần cửa hàng giữ."
+	slide={{ key: 'copies', label: 'Số bản bán với giá 10 USD', from: 100, to: 5000, at: 1000, low: '100', high: '5.000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+Vài [engine cũng đòi một phần](../engines/#what-engines-cost), khi trò chơi kiếm được nhiều.
+
+## Đặt cạnh nhau
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **Hợp nhất cho** | Demo, game jam, game nhỏ và game web | Game PC | Game PC | Game Android |
+| **Phí để bắt đầu** | [Không có](https://itch.io/docs/creators/faq) | [100 USD mỗi trò chơi](https://partner.steamgames.com/doc/gettingstarted/appfee), hoàn lại sau khi bán được 1.000 USD | [100 USD mỗi trò chơi](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [25 USD, một lần](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **Cửa hàng giữ** | [Bạn chọn, 10% nếu bạn không đổi](https://itch.io/docs/creators/payments) | [30%, ít hơn khi vượt 10 triệu USD](https://techcrunch.com/?p=1753729) | [Không gì trong 1 triệu USD đầu mỗi năm, sau đó 12%](https://store.epicgames.com/distribution) | [Tùy quốc gia và cách người ta trả tiền](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **Cần tính trước** | Một buổi chiều | [30 ngày](https://partner.steamgames.com/doc/gettingstarted/onboarding) sau khi bạn trả phí | Khoảng ba tuần | [14 ngày với 12 người thử](https://support.google.com/googleplay/android-developer/answer/14151465) trên tài khoản cá nhân mới |
+| **Chơi trong trình duyệt** | [Có](https://itch.io/docs/creators/html5) | Không | Không | Không |
+
+Có thể cộng thêm phí thẻ. Giá và quy định được kiểm tra vào tháng 12 năm 2026, và mỗi mục đều có liên kết đến nguồn.
+
+## HeyGM có danh sách kiểm tra
+
+Chọn cửa hàng ở bước Phát hành, và HeyGM cho thấy từng nơi cần gì ở bạn, theo thứ tự: tài khoản, phí, biểu mẫu, trang, phân loại độ tuổi, tải lên và lần kiểm tra cuối. Các bước dẫn thẳng đến trang của chính cửa hàng, và bạn tự tay nhấn nút đăng.
+
+[Chuẩn bị ra mắt](../../features/launch/)
+
+## Bước tiếp theo
+
+- [Nói nhiều thứ tiếng hơn](../languages/), để nhiều người mua được hơn
+- [Lên kế hoạch cho sau ngày ra mắt](../../features/after-launch/)

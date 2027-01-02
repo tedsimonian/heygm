@@ -1,0 +1,57 @@
+---
+title: Chuẩn bị ra mắt
+description: Trang cửa hàng, bản dựng, kiểm tra và lời lẽ đi kèm.
+---
+import Pick from '../../../../components/Pick.astro';
+import Ticks from '../../../../components/Ticks.astro';
+
+Làm xong một trò chơi và phát hành một trò chơi là hai việc khác nhau. Việc thứ hai có biểu mẫu, thời gian chờ và mười một kích thước của cùng một tấm hình. HeyGM biến nó thành danh sách để bạn làm từng mục.
+
+<Ticks
+	title="Hôm nay bạn phát hành được trò chơi chưa?"
+	items={[
+		'Một bản dựng khởi động được trên máy không phải của bạn',
+		'Một trang cửa hàng nói rõ trò chơi là gì ngay dòng đầu',
+		'Ảnh chụp màn hình và một trailer',
+		'<b>Báo cáo lỗi sập</b> hỏi người chơi trước khi gửi bất cứ gì',
+		'<b>Một nơi nhận góp ý</b>, để chúng không rải rác trên năm ứng dụng',
+		'<b>Số phiên bản</b>, kèm bản sao của từng bản dựng bạn đã phát hành',
+		'<b>Quyền dùng mọi thứ</b> trong trò chơi, đến tận phông chữ cuối cùng',
+	]}
+	end="Vậy còn chờ gì nữa? Nhấn nút đi."
+/>
+
+Bốn mục cuối dễ thêm trước khi phát hành và rất khổ nếu thêm sau. Anh phát hành thiết lập chúng cùng bạn, và sau khi ra mắt HeyGM có thể [đọc góp ý và báo cáo lỗi sập](../after-launch/) giúp bạn.
+
+## Danh sách kiểm tra cho cửa hàng của bạn
+
+Chọn nơi mọi người sẽ lấy trò chơi, và HeyGM đưa ra các bước của chính cửa hàng đó theo thứ tự, kèm liên kết đến đúng trang. Nó lo được itch.io, Steam, Epic Games Store, Google Play và trang web của riêng bạn. Hãy bắt đầu sớm: có cửa hàng bắt bạn chờ một tháng. [So sánh các cửa hàng](../../guides/stores/)
+
+## Loan tin
+
+GM hiểu trò chơi của bạn hơn bất cứ người viết quảng cáo nào bạn thuê được, vì nó có trọn bản ghi.
+
+<Pick
+	title="Bạn cần gì?"
+	answers={[
+		{ pick: 'Lời giới thiệu ở cửa hàng', name: 'Một đoạn mô tả cho cửa hàng', text: 'Nói rõ trò chơi là gì trước khi người ta lướt qua.' },
+		{ pick: 'Hình cho cửa hàng', name: 'Hình cho cửa hàng', text: 'Làm cho hợp với trò chơi, theo kích thước ghi trên trang của chính cửa hàng.' },
+		{ pick: 'Ảnh chụp màn hình', name: 'Ảnh chụp màn hình', text: 'Những khoảnh khắc trò chơi của bạn đẹp nhất.' },
+		{ pick: 'Một trailer', name: 'Danh sách cảnh quay cho trailer', text: 'Nên cho xem gì, theo thứ tự nào, và để dành gì cho người chơi tự tìm.' },
+		{ pick: 'Báo chí và bài đăng', name: 'Một bài cho báo chí và các bài đăng ra mắt', text: 'Sẵn sàng gửi đi dưới tên của chính bạn.' },
+	]}
+/>
+
+Mọi thứ đến với bạn dưới dạng bản nháp. Bạn chọn điều gì được công khai, và bạn là người đăng.
+
+## Nhìn lại lần cuối
+
+Trước ngày trọng đại, HeyGM [chơi bản dựng cuối cùng](../playtesting/), rà giấy phép các tài nguyên, viết phần ghi công và liệt kê thứ gì làm bằng AI cho những cửa hàng có hỏi. Sau đó, hãy tải trò chơi của chính bạn về như một người chơi, và chơi nó.
+
+Rồi tự tay nhấn nút đăng của cửa hàng. Khoảnh khắc đó là của bạn.
+
+## Bước tiếp theo
+
+- [Chọn cửa hàng](../../guides/stores/)
+- [Nói nhiều thứ tiếng hơn](../../guides/languages/) trước khi ra mắt
+- [Lên kế hoạch cho sau ngày ra mắt](../after-launch/)

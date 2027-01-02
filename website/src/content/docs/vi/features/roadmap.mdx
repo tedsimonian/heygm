@@ -1,0 +1,71 @@
+---
+title: Lộ trình
+description: Tám bước từ ý tưởng đầu tiên đến một trò chơi có người chơi, và mọi thứ sau đó.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Trò chơi nào rồi cũng đến lúc bạn có bốn mươi việc phải làm mà không biết việc nào quan trọng. Lộ trình cho thấy trò chơi đang ở đâu, tiếp theo là gì, và quyết định duy nhất đang chờ bạn.
+
+<Try
+	scene="road"
+	title="Tám bước"
+	alt="Tám băng game dọc theo một sợi dây. Băng bạn nhấn nhô lên khỏi khe, và sợi dây sáng lên đến chỗ nó."
+	pick={{ key: 'step', options: ['Ý tưởng', 'Bản thử', 'Kế hoạch', 'Xây dựng', 'Demo', 'Hoàn thiện', 'Phát hành', 'New Game+'] }}
+/>
+
+<Look
+	alt="Lộ trình trong HeyGM: tám bước vẽ thành băng game dọc theo sợi dây sáng đèn, với một đường chấm từ Demo quay về Xây dựng."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Con đường của bạn', text: 'Những bước đã xong thì sáng đèn. GM đứng ở bước bạn đang làm.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'Vòng lặp', text: 'Xây dựng và Demo lặp lại bao nhiêu lần tùy trò chơi của bạn cần. Trò chơi này đang ở vòng 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Ngay lúc này', text: 'Ai đang làm gì. Bạn cứ rời đi, GM sẽ gọi khi đến lượt bạn.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'Đang chờ', text: 'Những phần tiếp theo của trò chơi, theo một thứ tự hợp lý. Chúng bắt đầu khi bạn bảo, hoặc tự bắt đầu nếu bật <a href="../keep-building/">Làm tiếp liên tục</a>.' },
+	]}
+/>
+
+## 1. Ý tưởng
+
+Cùng GM nặn trò chơi cho đến khi gói được trong một câu, với cảm xúc bạn nhắm đến và quy mô bạn làm xong được.
+
+## 2. Bản thử
+
+Dựng vòng chơi cốt lõi bằng hình khối đơn giản, và chơi thử trước khi có ai bỏ ra một giờ để vẽ. Đây cũng là lúc bạn [chọn engine](../../guides/engines/), nếu trò chơi cần.
+
+## 3. Kế hoạch
+
+Chốt quy mô, phong cách và các phần. HeyGM biến chúng thành kế hoạch. Với game chơi mạng, việc nối hai người chơi đến trước. Khi duyệt kế hoạch, bạn chọn chơi từng phần khi nó xong, hay để studio [làm tiếp liên tục](../keep-building/).
+
+## 4. Xây dựng
+
+Làm từng phần một, đủ chỉn chu để tự hào, và chơi mỗi phần ngay khi nó sẵn sàng.
+
+## 5. Demo
+
+Đưa trọn một lát của trò chơi cho mọi người chơi. Biến mỗi góp ý thành một chỗ sửa, một việc cho vòng sau, hoặc một lời từ chối lịch sự. Rồi quay lại Xây dựng để làm phần tiếp theo. Cuối mỗi vòng, HeyGM cho bạn thấy [công việc diễn ra thế nào](../keep-building/#a-card-after-every-round).
+
+## 6. Hoàn thiện
+
+Bug, cân bằng, độ khó, độ dễ nhìn, và cả trăm chi tiết nhỏ khiến trò chơi có cảm giác trọn vẹn.
+
+## 7. Phát hành
+
+Chọn cửa hàng và làm theo danh sách kiểm tra của từng nơi. HeyGM cũng lo những thứ khó thêm về sau, như báo cáo lỗi sập và số phiên bản. [Chuẩn bị ra mắt](../launch/)
+
+## 8. New Game+
+
+Bạn chơi lại, nhưng mạnh hơn. HeyGM gom những gì người chơi nói, bạn sửa chỗ làm họ khó chịu, và bản cập nhật sau luôn hơn bản trước. [Sau khi ra mắt](../after-launch/)
+
+## Người dẫn đường, không phải cánh cổng
+
+Bỏ qua một bước, nhảy lên trước hay quay lại đều được. HeyGM giữ mọi câu trả lời, và đánh dấu những bước sau bị một thay đổi ảnh hưởng. Bạn cũng có thể mặc kệ lộ trình và chỉ nói chuyện với GM.
+
+## Giúp nhiều hay ít tùy bạn
+
+Cho HeyGM biết bạn rành đến đâu về thiết kế game, mã, hình ảnh và phát hành. Một họa sĩ chưa từng viết mã sẽ nhận câu hỏi ngắn về hình ảnh và nhiều lời giải thích về mã. Đổi lúc nào cũng được.
+
+## Bước tiếp theo
+
+- [Làm trò chơi đầu tiên](../../start/first-game/)
+- [Sửa một trò chơi chưa vui](../../guides/not-fun/), trước khi làm thêm
+- [Quyết định bỏ bớt gì](../../learn/what-to-leave-out/)
