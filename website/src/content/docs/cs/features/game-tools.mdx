@@ -1,0 +1,65 @@
+---
+title: Připojte své herní nástroje
+description: Přineste svůj engine, nástroje na grafiku a účty. HeyGM s nimi pracuje.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+Vaše studio nezačíná od nuly. HeyGM se připojí k nástrojům, které vývojáři her už používají, takže správný borec může otevřít vaši scénu v Godotu, uklidit model v Blenderu, nebo přes váš účet ElevenLabs nahrát repliku.
+
+<Pick
+	title="Jaký nástroj používáte?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: 'Borci pracují přímo ve vašem projektu nástroji samotného Unity. Potřebujete Unity 6 nebo novější.' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: 'Pracují s projektem, který máte otevřený v editoru. Potřebujete Unreal Engine 5.8 nebo novější.' },
+		{ pick: 'Godot', name: 'Godot', text: 'Staví a mění scény, uzly a skripty. Potřebujete Godot 4.7 nebo novější.' },
+		{ pick: 'Blender', name: 'Blender', text: 'Staví a upravují 3D scény a modely. Potřebujete Blender 5.1 nebo novější.' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'Pixel art a sprity. Vložte klíč ze svého účtu.' },
+		{ pick: 'Tripo', name: 'Tripo', text: 'Mění slova nebo obrázky na 3D modely. Přihlaste se přes prohlížeč.' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D modely a textury. Přihlaste se přes prohlížeč.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: 'Hlasy, zvukové efekty a hudba. Vložte klíč ze svého účtu.' },
+		{ pick: 'Něco jiného', name: 'Cokoli, co mluví přes MCP', text: 'Vložte jeho adresu nebo příkaz. Můžete přidat i <a href="../../setup/plugins/">dovednosti a pluginy</a> udělané pro jiné nástroje AI.' },
+	]}
+/>
+
+## Připojte nástroj
+
+1. Otevřete **Nastavení > Hry a nástroje**.
+2. V části **Nástroje pro grafiku a zvuk** najdete Blender a své účty na grafiku a zvuk, v části **Další připojení** enginy.
+3. Stiskněte nástroj, který chcete. U nástrojů na vašem vlastním počítači HeyGM vyplní podrobnosti a ukáže vám, co si připravit.
+
+## Slyšte své hráče
+
+Vaši hráči už se někde o vaší hře baví. Připojte to místo jednou a HeyGM může [sbírat, co říkají](../after-launch/#hear-what-players-said), a roztřídit to za vás.
+
+<Pick
+	title="Kde si vaši hráči povídají?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'Vyberte kanál nebo fórum, třeba #bugs.' },
+		{ pick: 'Slack', name: 'Slack', text: 'Kanál vaší testovací skupiny nebo vašeho studia.' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'Maily, které vám hráči posílají. Vy vyberete, které se počítají.' },
+		{ pick: 'Recenze na Steamu', name: 'Recenze na Steamu', text: 'Vložte adresu své stránky v obchodě a je hotovo. Bez přihlášení.' },
+		{ pick: 'Sentry', name: 'Sentry', text: 'Pády a chyby her na počítačích, telefonech a webu.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Pády her udělaných v enginech, jako je Unity nebo Unreal.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'Pády mobilních her, které už používají Firebase.' },
+		{ pick: 'Jinde', name: 'Jiný nástroj', text: 'Jakýkoli nástroj se serverem MCP, třeba váš vlastní systém na hlášení chyb.' },
+	]}
+/>
+
+<Shot screen="connections" alt="Připojení v nastavení HeyGM. Řádek Zprávy hráčů a hlášení o pádech má tlačítka pro Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics a Jiný nástroj." caption="Nastavení > Hry a nástroje > Další připojení" />
+
+Pak vyberte místa pro každou hru na plánu cesty, u kroku **New Game+**.
+
+## Kde bydlí váš kód
+
+HeyGM pracuje s GitHub, GitHub Enterprise, GitLab a Bitbucket, takže historie, kontroly a vydání vaší hry můžou zůstat tam, kde jsou. Připojit můžete i Google, Notion, Linear a další a nechat studio reagovat, když se tam něco stane.
+
+## Útratu řídíte vy
+
+Jsou to vaše vlastní účty, takže s nimi HeyGM zachází opatrně. Malý úkol může proběhnout pod vaším limitem, který začíná na 1 $. Cokoli nad ním, nebo s cenou, kterou HeyGM nemůže znát, čeká na vaše ano. Některé akce jsou na začátku vypnuté, třeba klonování hlasu, dokud nerozhodnete jinak.
+
+## Další kroky
+
+- [Nainstalujte si engine](../engine-setup/), pokud ho ještě nemáte
+- [Uchovávejte každý asset i s licencí](../art-and-sound/) v jedné knihovně
+- [Nastavte si limity](../../setup/costs/)

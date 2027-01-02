@@ -662,6 +662,11 @@ export type HelperToolDelegate = {
     choice: ImageGenerationChoice;
     model?: { provider: string; id: string };
   };
+  /**
+   * Whether a picture that computer is about to pay for from a balance fits
+   * the person's limit for paid jobs, which counts it (`gm:work:image-paid`).
+   */
+  imagePaid?: () => boolean;
   /** A picture a computer that runs work made, booked at the home on the account it ran on there. */
   onImageUsage?: (input: {
     accountId: string;

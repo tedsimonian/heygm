@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   classifyClaudeSignal,
+  codexRefusedModel,
   isAuthFailureMessage,
   isLapsedRefresh,
   isOutOfCreditsRefusal,
@@ -370,6 +371,21 @@ describe("classifyClaudeSignal", () => {
     expect(classifyClaudeSignal({ ...failedResult, apiErrorStatus: 500 })).toEqual({
       kind: "turn-failed",
     });
+  });
+});
+
+describe("codexRefusedModel", () => {
+  const words = "The 'gpt-6.1-sol' model is not supported when using Codex with a ChatGPT account.";
+
+  it("names the one model OpenAI refuses on a ChatGPT account", () => {
+    expect(codexRefusedModel("openai-codex", words)).toBe("gpt-6.1-sol");
+    expect(codexRefusedModel("openai-codex", `Error: ${words}`)).toBe("gpt-6.1-sol");
+  });
+
+  it("reads no other provider's words and no other failure", () => {
+    expect(codexRefusedModel("xai", words)).toBeUndefined();
+    expect(codexRefusedModel(undefined, words)).toBeUndefined();
+    expect(codexRefusedModel("openai-codex", "429: rate limited")).toBeUndefined();
   });
 });
 

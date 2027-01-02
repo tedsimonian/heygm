@@ -1,0 +1,51 @@
+---
+title: Ausprobieren, bevor es gebaut ist
+description: Sieh dir die Möglichkeiten an oder spiel damit, bevor du dich festlegst.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Willst du pures Glück, einen Pity-Timer oder einen gemischten Beutel?“ ist eine furchtbare Frage. Das hier ist eine bessere:
+
+<Try
+	scene="luck"
+	title="Welche Art von Glück fühlt sich richtig an?"
+	alt="Vierzig Truhen in zwei Reihen. Die mit einer Lampe leuchten auf. Je nach Art des Glücks sind sie anders verteilt."
+	pick={{ key: 'way', options: ['Pures Glück', 'Pity-Timer', 'Gemischter Beutel'] }}
+	slide={{ key: 'seed', label: 'Zieh, um es als jemand anderes zu probieren', from: 1, to: 24, at: 1 }}
+/>
+
+Manche Entscheidungen ergeben erst Sinn, wenn du sie sehen oder fühlen kannst. Für die macht HeyGM etwas Kleines zum Spielen, bevor die eigentliche Arbeit beginnt.
+
+## Winzige Demos, für alles, was du fühlen musst
+
+Glück, Sprünge, das Timing im Kampf und der Preis des Sterbens sehen auf dem Papier alle gut aus. HeyGM baut stattdessen ein Spielzeug: zwei oder drei Möglichkeiten, ein paar Regler und ein großer Knopf. So weißt du, was du willst, lange bevor jemand das ganze System baut.
+
+## Bilder, für alles, was du sehen kannst
+
+Sollen Levels von Hand gemacht sein, aus Räumen in neuer Reihenfolge entstehen oder wie Höhlen ausgehöhlt werden? HeyGM zeichnet von jedem eine Skizze. Mit dem Stil ist es genauso: Bevor ein neuer Look auf vierzig Sprites landet, bekommst du ein Bild von einem.
+
+## Die Technik dahinter
+
+Du wählst, was der Spieler bekommt, und HeyGM wählt einen soliden Weg, es zu bauen. Für die Systeme, die die meisten Spiele brauchen, bringt es Leitfäden mit.
+
+<Pick
+	title="Was baust du?"
+	answers={[
+		{ pick: 'Levels', name: 'Levels und Welten', text: 'Von Hand gemacht, generiert oder eine Mischung aus beidem.' },
+		{ pick: 'Speichern', name: 'Speichern', text: 'Checkpoints, Autosaves, Cloud-Spielstände und alte Spielstände, die sich nach einem Update noch öffnen.' },
+		{ pick: 'Glück', name: 'Glück', text: 'Faire Drops, Seeds und Mischen.' },
+		{ pick: 'Gegner', name: 'Gegner', text: 'Wie sie denken und wie sie den Weg zum Spieler finden.' },
+		{ pick: 'Daten', name: 'Daten', text: 'Wo Gegenstände, Rekorde und Spielerkonten liegen.' },
+	]}
+/>
+
+:::tip[Frag einfach]
+Sag „zeig mir das“ zu allem, was du dir nicht vorstellen kannst. Der GM zeichnet es oder macht es spielbar, je nachdem, was dir mehr verrät.
+:::
+
+## Nächste Schritte
+
+- [Ein Spiel reparieren, das keinen Spaß macht](../../guides/not-fun/)
+- [Wird dieses Spiel funktionieren?](../../learn/will-it-work/)
+- [Das Ergebnis einstellen](../editors/), in einem Editor

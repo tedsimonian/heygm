@@ -78,6 +78,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a matching line shows its first 200 characters; the GM reads the file for the whole line",
     ),
   },
+  "src/core/game/newestChanges.ts": {
+    SUBJECT_MAX: physical(
+      "a longer commit subject or task title in a brief is cut with an ellipsis; the helper reads the whole one from git or the board",
+    ),
+    PART_MAX: physical(
+      "a longer function name in a brief is cut with an ellipsis; the file beside it still says where to look",
+    ),
+  },
+  "src/core/pi/appTools.ts": {
+    AREA_FIELD_MAX: physical(
+      "an area read leaves a longer schema or value out and names the one-action read, which answers it whole",
+    ),
+  },
   "src/core/hooks/hookRunner.ts": {
     OUTPUT_MAX: physical(
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
@@ -237,6 +250,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "an answer past 16 MB is read as a failed request, which the helper reads in fixed words and may ask again",
     },
+  },
+  // OpenRouter's answer carries one picture as base64, a few megabytes; the bound keeps a broken answer out of memory.
+  "src/core/image/openRouterImage.ts": {
+    MAX_REPLY_BYTES: physical(
+      "an answer past 32 MB is read as a failed request, which the helper reads in fixed words and may ask again",
+    ),
   },
   // A call turn's push crosses the connection to the phone in one message; its schema bounds each text field.
   "src/shared/liveVoice.ts": {

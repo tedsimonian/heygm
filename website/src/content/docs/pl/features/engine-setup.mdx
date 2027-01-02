@@ -1,0 +1,37 @@
+---
+title: Instalacja silnika
+description: Zainstaluj silnik i uruchom go, krok po kroku.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Pierwsza instalacja silnika gry potrafi trwać dłużej niż wprawienie czegoś w ruch. Która wersja? Które z tych jedenastu pól? Po co mu SDK? HeyGM przeprowadzi cię przez wszystko.
+
+<Pick
+	title="Masz już swój silnik?"
+	answers={[
+		{ pick: 'Chyba tak', name: 'Naciśnij Poszukaj', text: 'HeyGM sprawdzi twój komputer. Jeśli silnik tam jest, to koniec.' },
+		{ pick: 'Jest w dziwnym miejscu', name: 'Naciśnij Wybierz folder', text: 'Wskaż HeyGM miejsce, w którym go trzymasz.' },
+		{ pick: 'Jeszcze nie', name: 'Idź za krokami na ekranie', text: 'Na Windows i Linux dostajesz stronę pobierania od twórcy, plik do wybrania, opcje, które się liczą, i te, których lepiej nie ruszać. Na Macu naciśnij <b>Pokaż, jak go zainstalować</b>, a GM cię poprowadzi.' },
+		{ pick: 'Nie idzie mi', name: 'Naciśnij Nie idzie mi, pomóż', text: 'Powiedz GM, co masz na ekranie, i rozwiążcie to razem.' },
+	]}
+/>
+
+Instalujesz ty, więc nic nie trafia na twój komputer bez ciebie. Gdy skończysz, naciśnij **Szukaj ponownie**, żeby zobaczyć, czy się udało.
+
+## Silniki, które zna HeyGM
+
+| | |
+| --- | --- |
+| **2D i 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Zrobione do 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Zrobione do przeglądarki** | Phaser, Babylon.js, PlayCanvas |
+| **Zrobione do opowieści** | Ren'Py, Twine |
+| **Dla tych, którzy żyją w kodzie** | MonoGame, Bevy |
+
+Nie ma twojego silnika na liście? Wpisz jego nazwę. HeyGM pracuje z każdym silnikiem, także z twoim własnym, i zupełnie bez silnika.
+
+## Następne kroki
+
+- [Wybierz silnik](../../guides/engines/), który pasuje do twojej gry
+- [Podłącz go do studia](../game-tools/)
+- [Zrób pierwszą grę](../../start/first-game/), zupełnie bez silnika

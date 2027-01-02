@@ -1,0 +1,58 @@
+---
+title: Dein Spiel als Storyboard
+description: Schreib die Geschichte, leg die Szenen aus und lass das ganze Studio danach bauen.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Geschichten in Spielen verrutschen. Ein Name wird plötzlich anders geschrieben, eine Figur kennt ein Geheimnis zwei Kapitel zu früh, und eine Cutscene erwähnt immer noch das Schwert, das du im Frühling gestrichen hast. HeyGM bewahrt deine Geschichte an einem Ort auf, und alle, die am Spiel bauen, lesen sie von dort.
+
+<Try
+	scene="branch"
+	title="Die Eule macht Pip ein Angebot"
+	alt="Eine kleine Karte der Geschichte. Der Weg leuchtet von der Eule zu Pip, dann zu einer Lampe und nach Hause oder in den Wald und zu einer Truhe."
+	pick={{ key: 'pick', options: ['Die Lampe nehmen', 'Dem Wald vertrauen'] }}
+/>
+
+## Die ganze Geschichte auf einen Blick
+
+<Look
+	alt="Der Story-Bildschirm: vier Szenenkarten in zwei Kapiteln namens Lost und The way back. Zwei sind freigegeben, zwei warten auf dich."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Szenen', text: 'Dein Spiel, Szene für Szene, Kapitel für Kapitel. Verschieb eine Karte, oder öffne sie, um das Skript und die Verzweigungen zu schreiben.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Freigegeben', text: 'Das Studio baut nur nach Seiten, die du freigegeben hast. So schleicht sich keine Idee ins Spiel, über die du noch nachdenkst.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Wartet', text: 'Entwürfe sind dein Spielplatz. Änderst du eine freigegebene Seite, zeigt dir HeyGM, welche fertige Arbeit auf der alten beruhte.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Schreiben und Welt', text: '„Schreiben“ ist für die Worte. „Welt“ enthält deine Figuren, Orte, Gegenstände und Geheimnisse, mit je einer Seite.' },
+	]}
+/>
+
+## Eine Welt, die sich an sich selbst erinnert
+
+Erwähne irgendwo eine Figur, und HeyGM unterstreicht den Namen. Ein Blick verrät dir, wer das ist, wo sie zum ersten Mal auftaucht und womit sie verbunden ist. Schreib den Namen falsch, und auch das fällt auf.
+
+Es sucht auch nach Widersprüchen, etwa einer Figur, die in Kapitel zwei stirbt und in Kapitel vier einen Laden eröffnet, und zeigt dir beide Zeilen nebeneinander.
+
+## Hilfe, ohne deine Stimme zu verlieren
+
+Lass dir auf jeder Seite etwas vorschlagen, und nutz es, ändere es oder ignorier es. Du weißt nicht, welche KI schreiben soll? **Mach den Blindtest:** Gib ein paar Modellen denselben Moment, lies die Texte ohne Namen und nimm den, der nach deinem Spiel klingt.
+
+## Für jede Art von Spiel
+
+<Pick
+	title="Was braucht deine Geschichte?"
+	answers={[
+		{ pick: 'Szenen', name: 'Szenen', text: 'Kapitel, Cutscenes, Entscheidungen und Verzweigungen.' },
+		{ pick: 'Dinge zum Finden', name: 'Dinge zum Finden', text: 'Notizen, Hinweise und Geheimnisse, die Spieler zusammensetzen.' },
+		{ pick: 'Dialogzeilen', name: 'Dialogzeilen', text: 'Dialoge, die sich danach richten, was der Spieler getan hat.' },
+		{ pick: 'Erfundene Leute', name: 'Erfundene Leute', text: 'Menschenmengen, Kundschaft und Dorfbewohner, erschaffen nach deinen Regeln.' },
+	]}
+/>
+
+Ein Story-Spiel kann alles davon nutzen. Ein Platformer braucht vielleicht vier Szenen und einen Helden.
+
+## Nächste Schritte
+
+- [Die anderen Systeme deines Spiels formen](../editors/), in den Editoren
+- [Deinen Figuren eine Stimme geben](../game-tools/), mit ElevenLabs
+- [Deine Geschichte übersetzen](../../guides/languages/), sobald die Worte stehen

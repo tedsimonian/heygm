@@ -1,0 +1,50 @@
+---
+title: Koszty i limity
+description: HeyGM jest za darmo. Ty decydujesz, ile może kosztować reszta.
+---
+import Try from '../../../../components/Try.astro';
+import Look from '../../../../components/Look.astro';
+
+HeyGM jest darmowy i ma otwarty kod. Nie ma subskrypcji HeyGM, kredytów do kupienia ani procentu od twojej gry. Płacisz tylko za AI i narzędzia, które podłączysz.
+
+<Try
+	scene="budget"
+	title="Gdzie ma się zatrzymać?"
+	alt="Monety zapełniają linię, aż dojdą do flagi. Wtedy GM staje i pyta."
+	slide={{ key: 'limit', label: 'Twój limit kosztów na zadanie', from: 5, to: 50, at: 20, low: '5 $', high: '50 $' }}
+/>
+
+## Dwa limity, oba twoje
+
+- **Limit kosztów** to miejsce, w którym zadanie bezpiecznie staje i pyta, zanim wyda więcej. Zaczyna się od 50 $. Podnieś go, obniż, wyłącz albo ustaw inny dla każdej gry.
+- **Limit na płatną grafikę i dźwięk** dotyczy narzędzi, które obciążają twoje konto, na przykład za głos albo model 3D. Zaczyna się od 1 $, a małe zadania sumują się do niego. Nowe modele 3D zawsze najpierw czekają na zgodę, dopóki tego nie zmienisz.
+
+Oba są w **Ustawienia > AI i wydatki**.
+
+## Wiesz z góry
+
+<Look
+	alt="Karta startowa nowej gry. Pokazuje pomysł, ile zwykle kosztuje mała pierwsza wersja i gdzie wydawanie się kończy."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Przed', text: 'Każda nowa gra pokazuje, ile zwykle kosztuje pierwsza wersja na twoim koncie AI i gdzie się zatrzyma.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'W trakcie', text: 'Otwórz dowolne zadanie, żeby zobaczyć, ile już wydało.' },
+	]}
+/>
+
+Potem **Ile zużyto** pokazuje tokeny i prawdopodobny koszt według dnia, modelu, gry i zadania. Na tych samych liczbach HeyGM opiera pomysły na oszczędności, na przykład przeniesienie prostych zadań do mniejszego modelu. Liczy też, jak często praca przechodzi za pierwszym razem i [ile kosztuje gotowa część](../../features/keep-building/#a-card-after-every-round).
+
+## Co ile kosztuje
+
+| Czego używasz | Ile to kosztuje |
+| --- | --- |
+| **HeyGM** | Nic |
+| **Subskrypcja AI, którą już masz** | Nic ekstra. Praca liczy się do limitów twojego planu |
+| **AI płatna za użycie** | Tyle, ile dostawca bierze za każde użycie |
+| **Model na twoim własnym komputerze** | Prąd |
+| **Płatne narzędzia do grafiki i dźwięku** | Tyle, ile to narzędzie pobierze z twojego konta |
+| **Darmowe paczki grafiki i dźwięku** | Nic, o ile trzymasz się licencji |
+
+Sklepy i niektóre silniki mają własne koszty. Warto poznać jedne i drugie, zanim wybierzesz.
+
+- [Porównaj sklepy](../../guides/stores/)
+- [Porównaj opłaty silników](../../guides/engines/#what-engines-cost)

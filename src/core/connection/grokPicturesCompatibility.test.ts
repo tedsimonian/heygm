@@ -5,6 +5,9 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
 
+// Pictures on an OpenRouter balance (`openrouter-pictures.md`) add a row the
+// same way: a view that lists only `grok-pictures` gets the two rows it knows.
+//
 // Pictures on a Grok subscription (`grok-pictures.md`): a view from before
 // the change reads the Image generation list's row ids as a closed set, so
 // it gets the list without its Grok row and still sees the Codex row.
@@ -26,6 +29,7 @@ it("lists an older view the Image generation list without its Grok row, and a cu
   const grant = await at.join();
   const older = await connectClient(grant, { changes: [] });
   const current = await connectClient(grant, { changes: ["grok-pictures"] });
+  const newest = await connectClient(grant, { changes: ["grok-pictures", "openrouter-pictures"] });
   const asks = [
     ["gm:settings:image-generation:get", []],
     ["gm:settings:image-generation:set", [{ codex: true }]],
@@ -42,7 +46,11 @@ it("lists an older view the Image generation list without its Grok row, and a cu
         { id: "grok", allowed: false },
       ],
     });
+    expect(
+      imageGenerationViewSchema.parse(await newest.invoke(channel, [...args] as never)).rows.at(-1),
+    ).toEqual({ id: "openrouter", allowed: false });
   }
+  await newest.close();
   await older.close();
   await current.close();
 });

@@ -82,6 +82,8 @@ export type CarryOnPlan = {
   moveTo?: string;
   /** It keeps its own model and conversation, on another account with room. */
   otherAccount?: true;
+  /** That model costs more than the one the task runs on, so the move needs the user's words. */
+  costsMore?: true;
 };
 
 export type TaskMovesHost = {
@@ -475,7 +477,20 @@ export class TaskMoves {
     if (routed && this.carryOnTarget(taskId))
       return { ...level, moveTo: this.host.modelName(routed.model), otherAccount: true };
     const plan = await this.planMove(taskId, undefined, undefined, "carry-on");
-    return "refused" in plan ? level : { ...level, moveTo: this.host.modelName(plan.choice) };
+    if ("refused" in plan) return level;
+    return {
+      ...level,
+      moveTo: this.host.modelName(plan.choice),
+      ...(this.costsMore(plan) ? { costsMore: true as const } : {}),
+    };
+  }
+
+  /** Whether a planned move's model costs more than the one the task runs on. */
+  costsMore(plan: { record: TaskRecord; choice: { provider: string; id: string } }): boolean {
+    const running = plan.record.model;
+    return Boolean(
+      running && this.options.costsMore?.(parseOfferingKey(running), plan.choice) === true,
+    );
   }
 
   private planAsked(taskId: string, ask: MoveAsk) {
@@ -647,8 +662,15 @@ export class TaskMoves {
     taskId: string,
     handle: string,
     level: Slot,
-  ): { refused: string; said: Said } {
-    const reset = this.host.spentHold(taskId)?.resetsAt;
+  ): { refused: string; said?: Said } {
+    const held = this.host.spentHold(taskId);
+    // No allowance ran out, as for a model the plan leaves out: there is no reset to name.
+    if (!held)
+      return {
+        // i18n-exempt: the GM's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+        refused: `No model for ${level} work can take ${handle} now, so it stays where it runs.`,
+      };
+    const reset = held.resetsAt;
     // i18n-exempt: the GM's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
     const when =
       reset !== undefined
@@ -699,6 +721,13 @@ export class TaskMoves {
     if (gone) return { ok: false, text: gone };
     if (this.alreadyMoving(taskId)) return { ok: false, text: `${handle} is already moving.` };
     const to = `${this.host.modelName(choice)} on ${this.providerName(choice.provider)}`;
+    // The app's pick, asked by the GM: a model the person named is their word already.
+    if (ask.by === "gm" && !ask.model && !ask.agreed && this.costsMore(plan))
+      return {
+        ok: false,
+        // i18n-exempt: a tool answer served to the agent, not shown to a person
+        text: `${to} costs more than the model ${handle} runs on, so nothing moved. Ask the user on a card whether to go on with it, saying it costs more; on their yes, give the same call again with from naming that card.`,
+      };
     const runtime = this.host.runtime(taskId);
     if (runtime && runtime.turn.busy) {
       this.waitForTurn(taskId, ask, offeringKey(choice));

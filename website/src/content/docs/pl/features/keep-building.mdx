@@ -1,0 +1,59 @@
+---
+title: Buduj dalej
+description: Zatwierdź plan, zamknij drzwi i wróć do większej gry.
+---
+import Pick from '../../../../components/Pick.astro';
+import PlanChoice from '../../../../components/PlanChoice.astro';
+import RoundCard from '../../../../components/RoundCard.astro';
+import Try from '../../../../components/Try.astro';
+
+W piątek wieczorem zatwierdzasz plan z sześcioma częściami. W sobotę rano masz jedną. Studio skończyło ją o 23 i od tamtej pory na ciebie czeka.
+
+Z opcją **Buduj dalej** zatwierdzone części idą jedna po drugiej.
+
+<Try
+	scene="keep"
+	title="Jak daleko zajdzie bez ciebie?"
+	alt="Sześć miejsc na płytce. Z tobą wskakuje jeden kartridż, a GM prosi, żeby w niego zagrać. Z opcją Buduj dalej wszystkie sześć wskakuje jeden po drugim."
+	pick={{ key: 'on', options: ['Graj ze mną w każdą część', 'Buduj dalej'] }}
+/>
+
+## Wybierasz przy zatwierdzaniu planu
+
+Opcja jest wyłączona, dopóki jej nie chcesz, a HeyGM pyta w najważniejszej chwili: gdy plan jest gotowy i widać, co w nim jest.
+
+<PlanChoice />
+
+Zmiana zdania w połowie drogi? Włącz ją lub wyłącz na stronie Budowa. Ustawienie domyślne dla nowych gier jest w Ustawieniach.
+
+Dostajesz obrazki, gdy części trafiają na miejsce, i w każdej chwili możesz zagrać w to, co już jest. Każda część przechodzi te same [sprawdzenia i tego samego sędziego](../playtesting/) co zawsze.
+
+## Wie, kiedy przestać
+
+Można odpuścić tylko wtedy, gdy wiadomo, co cię zawoła z powrotem.
+
+<Pick
+	title="Co go zatrzymuje?"
+	answers={[
+		{ pick: 'Sprawdzenie', name: 'Sprawdzenie nie przechodzi dwa razy z rzędu', text: 'Za pierwszym razem wraca do naprawy. Po drugim HeyGM pokazuje, co się dzieje.' },
+		{ pick: 'Twoja wizja', name: 'Sędzia znajduje złamaną linijkę', text: 'Jeśli część kłóci się z czymś, co jest w twojej wizji, wiesz o tym, zanim na niej powstanie następna.' },
+		{ pick: 'Pieniądze', name: 'Dochodzisz do limitu kosztów', text: 'Ten sam limit co zawsze. <a href="../../setup/costs/">Ustaw swoje limity</a>' },
+		{ pick: 'Wybór', name: 'Wybór należy do ciebie', text: 'Historia i styl czekają na ciebie. Nikt nie nazwie złoczyńcy, gdy śpisz.' },
+		{ pick: 'Płatne zadanie', name: 'Coś kosztuje ekstra', text: 'Model 3D, głos, wszystko, co obciąża jedno z twoich kont.' },
+		{ pick: 'Koniec', name: 'Plan jest zbudowany', text: 'Wszystkie części są na miejscu. Czas zagrać.' },
+	]}
+/>
+
+## Karta po każdej rundzie
+
+Szybkie budowanie jest miłe. Budowanie za każdym razem lepiej to sposób, w jaki małe studio dogania duże. Dlatego po każdej rundzie HeyGM patrzy wstecz i przynosi jedną rzecz do poprawy.
+
+<RoundCard />
+
+Powiedz „tak”, a stanie się sprawdzeniem, więc następnym razem ten sam błąd wyłapie się sam. Wszystkie liczby są obok kosztów, w sekcji **Ile zużyto**.
+
+## Następne kroki
+
+- [Zobacz, jak sprawdzana jest każda wersja](../playtesting/)
+- [Ustaw swoje limity](../../setup/costs/), zanim zostawisz go na noc
+- [Idź za mapą drogi](../roadmap/) od planu do wydania

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { type StoryBook, type StoryPage, sceneOrder } from "@shared/story/types";
 import { Button } from "../design";
+import { SHORT } from "./pageShort";
 import { NamedText } from "./StoryNames";
 
 /** A page as a reader meets it: its words, and for a scene, where the story goes next. */
@@ -17,7 +18,7 @@ export function PageWords({
   const { scene } = draft;
   const lines = (title: string, held: readonly string[]) =>
     held.length ? (
-      <div>
+      <div key={title}>
         <h3>{title}</h3>
         <ul>
           {held.map((line) => (
@@ -44,10 +45,12 @@ export function PageWords({
           <NamedText text={draft.body} />
         </p>
       ) : null}
+      {SHORT[draft.kind]?.map(({ key, label }) => lines(label(), draft[key] ? [draft[key]] : []))}
       {lines(
         m.storyLinesSaid(),
         draft.lines.map(({ text }) => text).filter((text) => text !== ""),
       )}
+      {scene?.leadsTo ? lines(m.storyLeadsTo(), [scene.leadsTo]) : null}
       {scene ? <WaysOn book={book} page={page} onOpen={onOpen} /> : null}
     </div>
   );

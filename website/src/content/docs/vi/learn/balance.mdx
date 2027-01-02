@@ -1,0 +1,40 @@
+---
+title: Cân bằng
+description: Cân bằng không có nghĩa là bằng nhau. Nó nghĩa là lựa chọn nào cũng đáng chọn.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Nếu rau xà lách lúc nào cũng kiếm được nhiều nhất, trò chơi nông trại của bạn không còn nói về nông trại nữa. Nó nói về rau xà lách.
+
+Người chơi không làm vậy để gây khó cho bạn. Như nhà thiết kế Soren Johnson đã nói, [“nếu có cơ hội, người chơi sẽ tối ưu đến mức trò chơi hết vui.”](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) Ông từng làm Civilization III, nơi chặt rừng rồi trồng lại thì chán, mà lại lời to, nên người ta làm việc đó hàng giờ.
+
+## Thứ gì mạnh cũng cần có cách đáp trả
+
+<Drawing name="balance" labels={['Tấn công', 'Đỡ', 'Quật']} alt="Ba vòng tròn xếp thành vòng. Tấn công thắng quật, quật thắng đỡ, và đỡ thắng tấn công." />
+
+<Pick
+	title="Bạn đang đấu với một người hay đỡ. Bạn làm gì?"
+	answers={[
+		{ pick: 'Tấn công', name: 'Bị đỡ rồi', text: 'Họ đã đoán trước. Nhưng giờ họ biết bạn thích tấn công.' },
+		{ pick: 'Đỡ', name: 'Cả hai đứng yên đó', text: 'Chẳng có gì xảy ra, và ai đó trong khán giả khẽ ho.' },
+		{ pick: 'Quật', name: 'Trúng rồi', text: 'Quật thắng đỡ. Lần sau họ sẽ đề phòng, vậy lúc đó bạn làm gì?' },
+	]}
+/>
+
+Không lựa chọn nào luôn đúng, nên bạn phải đoán người kia sẽ làm gì, và trò chơi sống chính ở chỗ đoán đó. Nhà thiết kế David Sirlin gọi cách đáp trả ấy là [counter](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options), và một đòn không có cách đáp trả là lỗi cân bằng tệ nhất bạn có thể gặp.
+
+## Kiểm tra trò chơi của chính bạn
+
+1. **Cố ý chơi theo cách nhàm chán.** Làm đúng một việc, suốt cả trò chơi. Nếu thắng được, chưa đến thứ Ba sẽ có người phát hiện ra.
+2. **Nhìn vào thứ không ai chọn.** Những người làm Slay the Spire theo dõi mỗi lá bài được lấy bao nhiêu lần. Khi con số đó quá thấp, nó [“về cơ bản không phải là một lá bài”](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder).
+3. **Cho thứ yếu một công dụng** trước khi cho nó con số lớn hơn.
+4. **Đừng tin một chuỗi may mắn.** Thắng bảy trên mười trận rất có thể chỉ là tình cờ.
+
+## Thay đổi cho đúng
+
+Mỗi lần đổi một thứ, và đổi đủ nhiều để nhận ra. Rồi chơi lại.
+
+:::tip[Thử xem]
+Với từng vũ khí, lá bài hay loại cây trồng trong trò chơi, hãy điền nốt câu này: *“Chọn cái này khi ___.”* Nếu không điền được, nó cần một công dụng. [Trình chỉnh sửa](../../features/editors/) có thể cho bạn thấy một thay đổi làm được gì trước khi bạn lưu.
+:::

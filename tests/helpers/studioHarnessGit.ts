@@ -326,6 +326,8 @@ export async function approved(
     /** The decision model's merge question and the files it reads. */
     mergeDecision?: import("./studioHarness").SetupExtras["mergeDecision"];
     copiesOf?: import("./studioHarness").SetupExtras["copiesOf"];
+    /** The directions store whose changes the app follows. */
+    knowledge?: import("./studioHarness").SetupExtras["knowledge"];
   } = {},
 ) {
   const forge = new KeptForge(where.kind);
@@ -421,6 +423,7 @@ export async function approved(
     ...(where.hasRunningJobs ? { hasRunningJobs: where.hasRunningJobs } : {}),
     ...(where.mergeDecision ? { mergeDecision: where.mergeDecision } : {}),
     ...(where.copiesOf ? { copiesOf: where.copiesOf } : {}),
+    ...(where.knowledge ? { knowledge: where.knowledge } : {}),
   });
   delivery = createChangeDelivery({
     tasks: harness.tasks,

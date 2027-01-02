@@ -633,6 +633,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The person's own approval of a story page, which every helper then follows; an agent only suggests through the story tool",
   ],
+  "gm:story:pages:build": [
+    "consent",
+    "The person's own approval of story pages with their wish to have them in the game; an agent builds them from a task and says where with the story tool",
+  ],
   "gm:story:suggestion:answer": [
     "consent",
     "The person's own answer to what AI suggested for their story; no agent accepts a suggestion",
@@ -717,6 +721,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "gm:work:secret-take": WORK_REQUEST,
   "gm:work:secret-ask": WORK_REQUEST,
   "gm:work:web-search-usage": WORK_REQUEST,
+  "gm:work:image-paid": WORK_REQUEST,
   "gm:work:image-usage": WORK_REQUEST,
   "gm:work:secret-bring": WORK_REQUEST,
   "gm:work:sign-in": [

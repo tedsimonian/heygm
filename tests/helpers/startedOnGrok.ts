@@ -1,5 +1,8 @@
 import type { AccountServeability } from "@core/orchestrator/idleAccountHolds";
-import type { AccountAttachment } from "@core/orchestrator/studioSupervisorOptions";
+import type {
+  AccountAttachment,
+  StudioSupervisorOptions,
+} from "@core/orchestrator/studioSupervisorOptions";
 import type { ModelSession, SessionSpec } from "@core/session/session";
 import { offeringKey } from "@shared/modelSlots";
 import { expect, vi } from "vitest";
@@ -37,7 +40,7 @@ export async function startedOnGrok(
     allowsTask?: (accountId: string, taskId: string) => boolean;
     /** The account surface itself, in place of the stand-in the two above shape. */
     accounts?: AccountAttachment;
-  } = {},
+  } & Pick<StudioSupervisorOptions, "costsMore" | "noteCutOff"> = {},
 ) {
   const left = new Map([
     [offeringKey(grok), 90],
@@ -72,6 +75,8 @@ export async function startedOnGrok(
       ...(extras.allowsTask ? { allowsTask: extras.allowsTask } : {}),
     },
     ...(extras.serveability ? { serveability: extras.serveability } : {}),
+    ...(extras.costsMore ? { costsMore: extras.costsMore } : {}),
+    ...(extras.noteCutOff ? { noteCutOff: extras.noteCutOff } : {}),
   });
   const { taskId } = await h.supervisor.intake.commission({
     title: "Build the meter",

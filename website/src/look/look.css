@@ -62,6 +62,10 @@
 :root:lang(vi) {
 	--display: 'Handjet', 'Onest Variable', system-ui, sans-serif;
 }
+/* The name HeyGM needs no Vietnamese letters, so it looks the same in every language. */
+:root:lang(vi) .site-title {
+	font-family: 'Pixelify Sans', sans-serif;
+}
 /* Korean keeps its words whole at the end of a line. */
 :root:lang(ko) {
 	word-break: keep-all;
@@ -69,4 +73,5 @@
 /* Japanese titles break between phrases, where the browser knows how. */
 :lang(ja):is(h1, h2, h3, h1 span) {
 	word-break: auto-phrase;
+	overflow-wrap: anywhere;
 }

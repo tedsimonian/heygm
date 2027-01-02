@@ -1,0 +1,54 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "first-version-straight-to-you",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "A new game's first version comes straight to you",
+      "body": "HeyGM no longer pays a second AI to check the very first version of a game. You play it first.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "The playtesting page speaks of risky changes to a game, and a first version changes none.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "one-check-for-risky-work",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "One check for risky work, not three",
+      "body": "Risky work still gets a second AI's check, but HeyGM no longer tests the same version again after it.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "The playtesting page says a risky change goes to a second AI, which stays true.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "helpers-know-what-changed",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Helpers know what changed and where",
+      "body": "Each new job on a game starts with the newest changes and their places, and with who else is working. A helper also hears when another job changes a file it is working in.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "shorter-answers-for-the-gm",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "The GM reads less",
+      "body": "Questions about your settings no longer fill the GM's memory with hundreds of AI models, so each chat costs less.",
+      "noPicture": "Nothing on a screen changes.",
+      "noDocsSite": "No page describes this step in the background.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

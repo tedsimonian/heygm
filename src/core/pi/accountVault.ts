@@ -12,7 +12,7 @@ import { join } from "node:path";
 import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import type { AccountView } from "@shared/accounts";
 import { savedUseOn } from "@shared/accountUseOn";
-import { type CutOff, isLapsedRefresh } from "@shared/authFailure";
+import { type CutOff, isLapsedRefresh, refusedModelOf } from "@shared/authFailure";
 import { type AccountBudget, accountBudgetSchema, budgetPeriod } from "@shared/budget";
 import { takesBudget } from "@shared/budgetProviders";
 import { CLAUDE_ACCESS_ACCOUNT_LABEL, type ClaudeAccessSource } from "@shared/claudeAccess";
@@ -75,6 +75,7 @@ import type { OpenAiVoice } from "./openAiVoiceSocket";
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
+import { RefusedModelBook } from "./refusedModels";
 
 /**
  * The AccountVault: the one owner of the multi-account store matrix
@@ -151,6 +152,13 @@ export class AccountVault {
   private readonly now: () => number;
   /** Spent allowances held on one model of an account (`./modelHolds`). */
   readonly modelHolds = new ModelHoldBook({
+    row: (id) => this.registry.accounts.find((entry) => entry.id === id),
+    save: () => this.saveRegistry(),
+    changed: (id) => this.cutOffChanged(id),
+    now: () => this.now(),
+  });
+  /** Models the provider says an account may not use (`./refusedModels`). */
+  readonly refusedModels = new RefusedModelBook({
     row: (id) => this.registry.accounts.find((entry) => entry.id === id),
     save: () => this.saveRegistry(),
     changed: (id) => this.cutOffChanged(id),
@@ -543,6 +551,8 @@ export class AccountVault {
       // app cannot read now has none to compare. The person's Sign in is
       // itself the way back. A refusal is not.
       if (this.cutOff(accountId)?.class === "signed_out") this.clearCutOff(accountId);
+      // The sign-in may be another plan, which may use what the last one could not.
+      this.refusedModels.end(accountId);
       // The next read must see the fresh credential, not the cached rejection.
       await this.status(accountId, { refresh: true });
     } finally {
@@ -647,6 +657,11 @@ export class AccountVault {
   noteCutOff(accountId: string, cutOff: CutOff, seen?: HoldSeen): void {
     const account = this.registry.accounts.find((entry) => entry.id === accountId);
     if (!account || !this.get(accountId)) return;
+    const refusedModel = refusedModelOf(cutOff);
+    if (refusedModel !== undefined) {
+      this.refusedModels.note(accountId, refusedModel);
+      return;
+    }
     const now = this.now();
     // The provider refused the allowance again, with or without a reset:
     // what the person tried is answered.
@@ -1152,6 +1167,8 @@ export class AccountVault {
           // The account's own list narrows only its own provider's models;
           // a models.json provider every runtime reads is the user's list.
           if (filter && model.provider === account.providerId && !filter.has(model.id)) continue;
+          if (model.provider === account.providerId && this.refusedModels.has(account.id, model.id))
+            continue;
           models.push({
             provider: model.provider,
             id: model.id,
@@ -1546,6 +1563,7 @@ export class AccountVault {
     if (!changed) return false;
     this.clearCutOff(accountId);
     this.modelHolds.end(accountId);
+    this.refusedModels.end(accountId);
     for (const listener of this.loginListeners) queueMicrotask(() => listener(accountId));
     return true;
   }

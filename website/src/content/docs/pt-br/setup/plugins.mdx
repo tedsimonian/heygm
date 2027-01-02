@@ -1,0 +1,33 @@
+---
+title: Plugins e skills
+description: Ensine truques novos ao seu estúdio, e construa os painéis que você queria que ele tivesse.
+---
+import Pick from '../../../../components/Pick.astro';
+
+O HeyGM já chega sabendo muito sobre fazer jogos. Mesmo assim, dá para ensinar mais.
+
+<Pick
+	title="O que você quer adicionar?"
+	answers={[
+		{ pick: 'Uma skill nova', name: 'Adicione uma skill ou um plugin', text: 'Os feitos para outras ferramentas de IA também servem aqui. Cole um endereço da web, um repositório do GitHub ou uma pasta, e o HeyGM mostra o que ele traz. Nada entra no estúdio antes de você dizer sim.' },
+		{ pick: 'Outra ferramenta', name: 'Conecte com MCP', text: 'Abra <b>Ajustes > Jogos e ferramentas > Outras conexões</b>, cole o endereço ou o comando, e escolha o que os caras podem fazer por conta própria. <a href="../../features/game-tools/">Conecte suas ferramentas de jogo</a>' },
+		{ pick: 'Meu próprio jeito de trabalhar', name: 'Mude um guia', text: 'Peça ao seu GM uma cópia de qualquer guia, e edite até ela combinar com o seu jeito de trabalhar.' },
+		{ pick: 'Um painel', name: 'Descreva para o seu GM', text: 'Os atributos de todos os inimigos em uma parede. Uma contagem regressiva para a sua demo. As dez fases que ainda precisam de música. Ele fica ao lado do seu estúdio e parece ter estado sempre ali.' },
+	]}
+/>
+
+## Guias que já vêm dentro
+
+O estúdio segue um conjunto de guias, e cada um cobre um ofício: equilíbrio, jogo online, saves, construção de fases, sorte, inimigos, código limpo, idiomas, consoles, arte e som. Cada um tem links para as fontes de onde saiu. [Veja de onde vêm nossos conselhos](../../about/sources/)
+
+Eles vêm em dois conjuntos, **Criação de jogos** e **Arte e som do jogo**. Ligue ou desligue qualquer um em **Ajustes > GM e ajudantes > Guias**.
+
+## Construa seu próprio painel
+
+Diga o que quer ver, e o GM constrói. Você pode dividir um painel com outras pessoas como plugin, e um único interruptor tira todos de uma vez.
+
+## Próximos passos
+
+- [Faça editores para o seu jogo](../../features/editors/)
+- [Agende trabalhos](../voice-and-shortcuts/#let-it-run-while-you-sleep)
+- [Ajude a construir o HeyGM](../../about/help-out/)

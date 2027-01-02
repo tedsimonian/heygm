@@ -29,11 +29,13 @@ import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
 import { type JobManager, withJobStop } from "../jobs/jobManager";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import { costsMore } from "../models/modelPrice";
 import { takeOwnTurn } from "../ownTurns";
 import type { AppPaths } from "../paths";
 import type { HomePersonal } from "../personal/homePersonal";
 import type { cardNotifiers } from "../phonePush";
 import type { AccountVault } from "../pi/accountVault";
+import { modelLookup } from "../pi/modelRuntime";
 import type { PiAuthService } from "../pi/piAuth";
 import { accountLimits } from "../placed/accountLimits";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
@@ -221,7 +223,7 @@ export function startHomeStudio({
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
-  auth: Pick<PiAuthService, "accountless">;
+  auth: Pick<PiAuthService, "accountless" | "modelRuntime">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
   recordReader: Pick<RecordReader, "tasks" | "windowUsage" | "cards" | "mergeQuestion">;
@@ -352,6 +354,12 @@ export function startHomeStudio({
       ...(host.recordProcess ? { rowsAhead: (input) => recordReader.mergeQuestion(input) } : {}),
       wordsAhead: (record) => studioRecords.studioTranscripts.readAhead(record.id),
       directions: (repo) => knowledge.directions.applying(repo),
+      mergingLogin: (project) => {
+        const key =
+          project.host?.name &&
+          forgeSignIns.keyServing({ host: project.host.name, account: project.forgeAccount });
+        return key ? (forgeSignIns.signInOn(key)?.login ?? undefined) : undefined;
+      },
       onUnreadable: (direction) =>
         broadcastEvent({
           type: "gm_note",
@@ -364,6 +372,7 @@ export function startHomeStudio({
         knowledge.held()
           ? knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false })
           : [],
+      onUsesChanged: (listener) => settings.onDecisionsChanged(listener),
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),
@@ -380,6 +389,7 @@ export function startHomeStudio({
     studioSpeed: (model) => slots.speed(model),
     persistentOffered: (accountId, model) => slots.offersPersistent(accountId, model),
     modelName: (model) => slots.nameOf(model),
+    costsMore: (from, to) => costsMore(from, to, modelLookup(auth.modelRuntime)),
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
     policyOf: (taskId) => taskPolicy(later.port(), tasks.get(taskId)?.deviceId ?? null),
     computerPolicyOf: (taskId) =>
@@ -494,6 +504,7 @@ export function startHomeStudio({
     serveability: {
       cutOff: (accountId) => vault.cutOff(accountId),
       modelHeld: (accountId, model) => vault.modelHolds.held(accountId, model),
+      refusesModel: (accountId, model) => vault.refusedModels.has(accountId, model),
       providerName: (accountId) => {
         const providerId = vault.get(accountId)?.providerId;
         return (providerId && catalogEntry(providerId)?.name) || providerId || "the provider";

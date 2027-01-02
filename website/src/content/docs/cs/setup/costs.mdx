@@ -1,0 +1,50 @@
+---
+title: Náklady a limity
+description: HeyGM je zdarma. Vy rozhodujete, kolik smí stát zbytek.
+---
+import Try from '../../../../components/Try.astro';
+import Look from '../../../../components/Look.astro';
+
+HeyGM je zdarma a má otevřený kód. Neexistuje předplatné HeyGM, nekupujete kredity a z vaší hry si nebere podíl. Platíte jen za AI a nástroje, které si připojíte.
+
+<Try
+	scene="budget"
+	title="Kde se má zastavit?"
+	alt="Mince plní řádek, dokud nedojdou k vlajce. Pak se GM zastaví a zeptá."
+	slide={{ key: 'limit', label: 'Váš limit nákladů na úkol', from: 5, to: 50, at: 20, low: '5 $', high: '50 $' }}
+/>
+
+## Dva limity, oba vaše
+
+- **Limit nákladů** je místo, kde se úkol bezpečně zastaví a zeptá se, než utratí víc. Začíná na 50 $. Zvyšte ho, snižte, vypněte, nebo nastavte jiný pro každou hru.
+- **Limit na placenou grafiku a zvuk** platí pro nástroje, které si účtují z vašeho účtu, třeba hlas nebo 3D model. Začíná na 1 $ a malé úkoly se do něj sčítají. U nových 3D modelů se HeyGM vždycky nejdřív zeptá, dokud to nezměníte.
+
+Oba najdete v **Nastavení > AI a útrata**.
+
+## Víte to předem
+
+<Look
+	alt="Úvodní list nové hry. Ukazuje nápad, kolik obvykle stojí malá první verze a kde se útrata zastaví."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Předtím', text: 'Každá nová hra ukáže, kolik první verze obvykle stojí na vašem účtu AI a kde se zastaví.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Během', text: 'Otevřete kterýkoli úkol a uvidíte, kolik už utratil.' },
+	]}
+/>
+
+Potom **Co jste využili** ukáže tokeny a pravděpodobné náklady podle dne, modelu, hry a úkolu. Ze stejných čísel HeyGM navrhuje, jak utratit méně, třeba přesunout jednoduché úkoly k menšímu modelu. Počítá také, jak často práce projde napoprvé a [kolik stojí hotová část](../../features/keep-building/#a-card-after-every-round).
+
+## Co kolik stojí
+
+| Co používáte | Kolik to stojí |
+| --- | --- |
+| **HeyGM** | Nic |
+| **Předplatné AI, které už máte** | Nic navíc. Práce se počítá do limitů vašeho tarifu |
+| **AI placená podle využití** | Co si poskytovatel účtuje za každé použití |
+| **Model na vašem vlastním počítači** | Elektřinu |
+| **Placené nástroje na grafiku a zvuk** | Co si ten nástroj naúčtuje na váš účet |
+| **Bezplatné balíčky grafiky a zvuku** | Nic, pokud dodržíte licenci |
+
+Obchody a některé enginy mají vlastní náklady. Vyplatí se znát obojí, než si vyberete.
+
+- [Porovnejte obchody](../../guides/stores/)
+- [Porovnejte poplatky enginů](../../guides/engines/#what-engines-cost)

@@ -171,6 +171,13 @@ export function shippedChromiumEntry(appDir = builtAppDir()): string {
  */
 export const SHORT_TICK = { HEYGM_TICK_PERIOD_MS: "2000" };
 
+/**
+ * A launch that reads as open for an hour already, for a journey of the idle
+ * ladder's nudge and wakes: time the app was closed never counts for them
+ * (docs/report-sort.md, "Restarts and sleeps"). A packaged launch ignores it.
+ */
+export const OPEN_AN_HOUR = { HEYGM_OPEN_FOR_MS: String(60 * 60_000) };
+
 export type LaunchOptions = {
   /** A test-only main entry injecting host capabilities; the real built renderer and isolation stay unchanged. */
   entry?: string;

@@ -305,11 +305,16 @@ the app sets the task's care to Careful as the host,
 and it starts the review of the committed version (`MergeCardActions.reviewFirst`,
 `reviewFirstRisks` in `src/core/orchestrator/riskReview.ts`).
 The helper reads which dimensions it rated high, the review's key, and to report without pushing; the task's timeline says why the card waits.
-From there it is ordinary Careful work, so the card goes up after the pass.
+The review reads the test the helper ran on that version and is the only check:
+the app marks the change as one review and nothing more (`TaskDelivery.reviewOnly`),
+so a pass brings the card up with no second live proof, and after a fix the helper tests only what the fix reaches.
+On a real first game, the same rule with a second proof and its rounds cost half of the whole bill.
+A planned scenario, a run or an asked permission still asks for its proof.
 Two calls at once start one review, and a call while a review is open names that review.
 A review that cannot start leaves the care Careful and shows no card: the helper reports with `needs_gm`, and the GM starts it.
 
-Two things let a high-risk card up without a review:
+Three things let a high-risk card up without a review:
+the first version of a game (`isFirstVersion`), which has no older game to break and which the person plays next,
 a pass already recorded on the change,
 whose later versions follow Careful,
 and a care below Careful set on the task while it runs, which is the person's answer to that review.
@@ -546,20 +551,18 @@ At the merge offer the app still asks the merge question,
 and the card waits for the person's click,
 its reason on it,
 when the cited direction changed or was retired between the task's start and the merge card,
-its kept reading is missing or unsure,
+its own words were not read as permitting merges or permit them only into a branch other than the project's main line,
+another direction forbids the merge (`banHolding`),
+its kept risk reading is missing or unsure,
 its risk rule is not met by the declared ratings as `mergeChoice` compares them,
+its words permit merges only into a branch beside the main line,
 or the answer is anything but that this direction covers the change (`startHold`,
 `src/core/decisions/mergeQuestion.ts`).
 So unsure, none, another direction's ask, an abstention or a failed call asks: the app always asks when nothing the person said before clearly permits the merge.
 When it merges, the app's approval is the task's own, never a direction approval asked again.
-The hold is read once,
-when the merge card goes up:
-a revision or retirement of the cited direction after that,
-or a receipt that failed to record,
-does not end the approval,
-and the task's setting merges it (the person's answer to the careful review:
-"Keep merging;
-correct the words that promise a wait").
+The cited direction is read once, when the merge card goes up: a revision or retirement of it after that does not end the approval, and the task's setting merges it.
+A receipt that failed to record does not end it either, as long as the cited direction's words were read as permitting merges.
+A direction that forbids the merge, recorded or first read after that, does end it, and the card waits for the person's click (`MergeDirections.settingHeld`).
 The merging and merged lines name the direction and item; the person's own words for one task stand over it, and a batch repair of the app's own code still runs at Careful.
 “Asks first” cancels unsent merges and kept approvals even when the displayed value already says Asks first, while a later explicit self-merging request remains possible.
 A delivery edit also invalidates approval for the previous destination, but changing delivery or care alone grants no merge permission.
@@ -584,7 +587,10 @@ so a direction naming a reading is judged on the declared levels rather than the
 Beside it, the app asks the decision model which reading each direction's words name, such as low on every dimension to merge or high on Undo to ask, once for each direction's words, and keeps the answer (`MergeReadings`); code compares that reading with the declared levels and serves the result to the merge question beside the direction (`radarMet`, `mergeChoice`, `docs/decision-models.md`, "merge").
 A direction that lets some changes merge at a level, such as a sweep fix that merges unless any dimension is high, reads as that merge level even when it asks otherwise.
 A direction whose ask reading the declared levels meet makes the offer ask, also for a change outside any other condition its words set, since asking is the safe side of a misread.
-A merge under a direction stands only when its reading is none or met, and otherwise the answer is unsure; a reading that got no answer makes the answer unsure and the offer asks again, so the comparison can only make the answer safer.
+A merge under a direction stands only when that direction's own words were read as permitting merges and its risk reading is none or met,
+and otherwise the answer is unsure;
+a reading that got no answer makes the answer unsure and the offer asks again,
+so the comparison can only make the answer safer.
 A direction cannot pass asks-first, pending checks, review, proof or other holds.
 When a direction is added, revised or retired, or another fact the merge question read changes, while an approval the app took under a direction waits, the app asks the merge question again at the same version with the card's words it answered, rather than ending the approval (`MergeDirections.recheck`, `KeptMerge.runFront`).
 The approval stands on an answer naming a current direction heard from the person,
@@ -627,8 +633,8 @@ The care notice carries the Careful section, which has the helper commit, report
 The press asks for one review and no more, so the notice and the careful-change skill have the helper plan and run no live proof after it, unless the person or a finding asks for one:
 with no scenarios recorded, a pass hands the change straight back to its merge card ("The review").
 The press marks the change (`TaskDelivery.reviewOnly`), so the record every review writes does not read as proof still owed there (`reviewOnlyAsked`, `src/core/orchestrator/reviewCarry.ts`);
-a planned scenario, a run or an asked permission does, and a review the app starts for a high risk clears the mark.
-A high-risk change the app holds by itself still proves itself live after its pass.
+a planned scenario, a run or an asked permission does.
+A review the app starts for a high risk carries the same mark.
 The reviewer's brief adds the merge card the person read, saved whole beside the builder's source cards (quoted in the brief when the work runs on another computer), with its risk chart as lines.
 A pass on the version already pushed brings a new merge card once its checks read passed, with no push; after fixes the helper pushes once to the same pull request after the pass.
 The new card reads Care Careful and the review's verdict, with no Review first button.

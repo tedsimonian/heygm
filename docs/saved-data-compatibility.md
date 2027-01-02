@@ -301,7 +301,11 @@ A recovery archive this build makes while such a key exists, the sealed copy for
 
 ## The Image generation switch
 
-The Image generation list keeps its switches under the settings key `image-generation`, as an object with one boolean per row, today `codex` and `grok`, saved only once the person turns a row on or off (`docs/image-generation.md`).
+The Image generation list keeps its switches under the settings key `image-generation`,
+as an object with one boolean per row,
+today `codex`,
+`grok` and `openrouter`,
+saved only once the person turns a row on or off (`docs/image-generation.md`).
 An absent or unreadable value reads as every row on, and a save keeps any row a newer build wrote beside it.
 A build without the list never reads the key and leaves it as it is.
 
@@ -1508,9 +1512,22 @@ so a question asked again at the same version reads the same reading;
 an older build strips it,
 and a reading in a shape this build cannot read drops alone,
 leaving the rest of the row readable.
-An answer recorded before the question read the radar names the earlier question version, `merge1`, so it is never reused; the current version names the merge question's and the reading question's versions, such as `merge14+reading11`, the merge question's served-bytes hash beside the first, so a change to either asks again; raising the reading version from `reading5` leaves earlier kept readings unread, so each direction is read again.
+An answer recorded before the question read the radar names the earlier question version,
+`merge1`,
+so it is never reused;
+the current version names each question's version,
+such as `merge17+reading11+words5`,
+the merge question's served-bytes hash beside the first,
+so a change to either asks again;
+raising the reading version from `reading5` leaves earlier kept readings unread,
+so each direction is read again.
 The row may also carry an optional `answer`, the model's own option, outcome, source, failure word and detail before the readings were applied, and `stoppedBy`, the direction whose unclear or missing reading stopped a merge answer; an older build strips both on read, and a shape this build cannot read drops alone.
-A direction's kept risk radar reading is a `decisions` row of the new kind `merge-reading`: `wake` holds the direction's id, `rule` a hash of its words and the reading question's version, and `verdict` the reading (`MergeReadings`, `docs/decision-models.md`, "merge").
+A direction's kept reading is a `decisions` row of the new kind `merge-reading`:
+`wake` holds the direction's id,
+`rule` a hash of its words and the reading question's version,
+and `verdict` the reading (`MergeReadings`,
+`docs/decision-models.md`,
+"merge").
 It uses columns the table already has, so no migration adds it; an older build never reads that kind, and its own merge offers ask the reading question as before.
 That the person was told a direction could not be read is a `decisions` row of kind `merge-reading-told`, keyed the same way in `wake` and `rule`; an older build never reads it.
 A question's optional `reasoned` field, which lets the model reason before its option, is served only by this build and never saved.

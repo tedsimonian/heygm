@@ -1,0 +1,39 @@
+---
+title: Câu hỏi bằng hình
+description: Biến trò chơi trong đầu bạn thành những quyết định mà studio làm theo được.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Bạn biết chính xác cú nhảy phải có cảm giác thế nào. Giải thích mới là phần khó. Vì vậy HeyGM hỏi từng điều một, và vẽ ra các câu trả lời.
+
+<Try
+	scene="jump"
+	title="Nhân vật nên nhảy thế nào?"
+	alt="Một nhân vật nhỏ đội mũ trùm nhảy qua khoảng trống trong đêm. Đường bay thay đổi theo nút bạn nhấn."
+	pick={{ key: 'kind', options: ['Một cú nhảy dài', 'Nhảy hai lần trên không', 'Lơ lửng rơi chậm'] }}
+/>
+
+Bạn vừa đưa ra một quyết định thiết kế mà không cần một từ chuyên môn nào. Trong HeyGM, nó trông thế này:
+
+<Look
+	alt="HeyGM hỏi nhân vật nên nhảy thế nào, với ba bức vẽ để chọn."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Trò chơi của chính bạn', text: 'Các bức vẽ dùng nhân vật, địa điểm và luật chơi của bạn. Game đi cảnh được hỏi về cú nhảy. Game kinh dị được hỏi người chơi không nhìn thấy gì.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Một gợi ý', text: 'Câu hỏi nào cũng kèm câu trả lời HeyGM sẽ chọn cho trò chơi của bạn. Bạn lấy hay không tùy ý.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Lời của bạn', text: 'Gõ câu trả lời của riêng bạn, hoặc nói thành lời. Studio nhận đúng từng chữ bạn nói.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'Cái mới', text: 'Nhấn <b>Không cái nào</b> để xem loạt mới, hoặc <b>Giúp tôi chọn</b> để bàn với GM.' },
+	]}
+/>
+
+## Câu trả lời của bạn được giữ lại
+
+Mỗi câu trả lời trở thành một phần tầm nhìn của trò chơi, bằng chính lời bạn, và anh nào cũng đọc trước khi bắt tay vào việc. Nếu sau này một yêu cầu đi ngược lại, HeyGM sẽ nói, và bạn quyết định bên nào thắng.
+
+Gu của bạn cũng đi theo. Khi bắt đầu trò chơi thứ hai, HeyGM có thể đưa ra những lựa chọn lần trước của bạn. Bạn chọn nó được nhớ gì.
+
+## Bước tiếp theo
+
+- [Thử một lựa chọn trước khi làm](../try-first/), với những thứ phải tự cảm nhận
+- [Xem câu trả lời của bạn được giữ ở đâu](../one-record/)
+- [Nhắm đến một cảm xúc](../../learn/kinds-of-fun/), để trả lời dễ hơn

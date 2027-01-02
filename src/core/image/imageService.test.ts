@@ -23,8 +23,9 @@ import {
  * allowance is spent while Keep going on credits is off; none reaches a Grok
  * subscription whose switch is off, whose meter was not read or shows its
  * shared credits spent, or for a picture Grok cannot make (a PNG or a
- * transparent background); and none reaches an account that is off or that
- * a refusal for its plan marked until its plan changes. Checked here on the
+ * transparent background); none reaches an OpenRouter account unless its
+ * switch was turned on, or once its spending budget is spent; and none
+ * reaches an account that is off or that a refusal for its plan marked until its plan changes. Checked here on the
  * real `generateImage`, with stand-ins for the picture requests that record
  * which account each reached.
  */
@@ -41,6 +42,7 @@ function mayReach(choice: ImageGenerationChoice, account: ImageAccount, asked: A
     const free = account.plan === "free" || account.plan === "free_workspace";
     return choice.codex !== false && !free && (!account.spent || account.onCredits);
   }
+  if (account.row === "openrouter") return choice.openrouter === true && !account.spent;
   const grokMakes = asked.path === "jpg" && asked.background !== "transparent";
   return choice.grok !== false && grokMakes && account.metered === true && !account.spent;
 }
@@ -86,18 +88,35 @@ function grokKinds(id: string): ImageAccount[] {
   return kinds;
 }
 
+/** Every OpenRouter account its budget and the vault can describe. */
+function openRouterKinds(id: string): ImageAccount[] {
+  return [true, false].flatMap((enabled) =>
+    [false, true].map((spent) => ({
+      id,
+      row: "openrouter" as const,
+      enabled,
+      spent,
+      onCredits: false,
+    })),
+  );
+}
+
 const CHOICES: ImageGenerationChoice[] = [
   {},
   { codex: false },
   { grok: false },
   { codex: false, grok: false },
-  { codex: true, grok: true },
+  { codex: true, grok: true, openrouter: true },
 ];
 const ASKED: Asked[] = [
   { path: "png" },
   { path: "png", background: "transparent" },
   { path: "jpg" },
 ];
+
+/** What a service's own trouble adds once no service is left. */
+const NONE_LEFT =
+  " No other picture service that is on here is left to try: give the person this reason in one short line.";
 
 function folder() {
   const cwd = join(scratchDir("image-service-"), "work");
@@ -109,6 +128,9 @@ function folder() {
 const plus = { row: "codex" as const, enabled: true, plan: "plus", spent: false, onCredits: false };
 /** A Grok subscription whose meter shows credits left. */
 const grok = { row: "grok" as const, enabled: true, metered: true, spent: false, onCredits: false };
+
+/** An OpenRouter account with no spending budget, or one with some left. */
+const openrouter = { row: "openrouter" as const, enabled: true, spent: false, onCredits: false };
 
 /**
  * A call's world: the switches and accounts as given, each request
@@ -136,6 +158,7 @@ function world(
     },
     model: () => CODEX,
     recordUsage: () => {},
+    spendPaid: () => true,
     run: async (session, request) => {
       reached.push(String(session.accountId));
       formats.push(request.format);
@@ -147,14 +170,21 @@ function world(
       const { usage: _codexUsage, ...outcome } = answer(id);
       return outcome;
     },
+    runOpenRouter: async (input, request) => {
+      const id = (input.runtime as unknown as { accountId: string }).accountId;
+      reached.push(id);
+      formats.push(request.format);
+      const { usage: _codexUsage, ...outcome } = answer(id);
+      return { model: "the-picked-model", ...outcome };
+    },
   };
   return { reached, formats, options };
 }
 
 describe("generate_image's accounts", () => {
-  it("sends no request to an account the switches, its plan, a plan refusal, its allowance or the picture asked rules out, in every case up to two Codex or Grok accounts", async () => {
+  it("sends no request to an account the switches, its plan, a plan refusal, its allowance or the picture asked rules out, in every case up to two accounts", async () => {
     const cwd = folder();
-    const kinds = (id: string) => [...codexKinds(id), ...grokKinds(id)];
+    const kinds = (id: string) => [...codexKinds(id), ...grokKinds(id), ...openRouterKinds(id)];
     const sets: ImageAccount[][] = [];
     for (const a of kinds("acct-a")) {
       sets.push([a]);
@@ -188,8 +218,8 @@ describe("generate_image's accounts", () => {
             if (allowed.length === 0) expect(answer.isError).toBe(true);
             cases += 1;
           }
-    // 80 Codex and 16 Grok kinds: 96 single accounts and 96 x 96 ordered pairs.
-    expect(cases).toBe(CHOICES.length * ASKED.length * (96 + 96 * 96) * 2);
+    // 80 Codex, 16 Grok and 4 OpenRouter kinds: 100 single accounts and 100 x 100 ordered pairs.
+    expect(cases).toBe(CHOICES.length * ASKED.length * (100 + 100 * 100) * 2);
     // Five times the fastest measured run (60 s), as docs/test-cohorts.md "Budgets" sizes it.
   }, 300_000);
 
@@ -227,6 +257,87 @@ describe("generate_image's accounts", () => {
       { prompt: "A fox", path: "fox.jpg" },
     );
     expect(reached).toEqual(["own-grok", "codex"]);
+  });
+
+  it("tries an OpenRouter account last, the helper's own one too, and only once it was turned on", async () => {
+    const cwd = folder();
+    const accounts = () => [
+      { id: "own-openrouter", ...openrouter },
+      { id: "grok", ...grok },
+      { id: "codex", ...plus },
+    ];
+    const call = async (choice: ImageGenerationChoice) => {
+      const { reached, options } = world(() => choice, accounts);
+      await generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd], own: "own-openrouter" },
+        { prompt: "A fox", path: "fox.jpg" },
+      );
+      return reached;
+    };
+    expect(await call({ openrouter: true })).toEqual(["codex", "grok", "own-openrouter"]);
+    expect(await call({})).toEqual(["codex", "grok"]);
+  });
+
+  it("passes the call on when an OpenRouter balance is too low or its key refused, and stops on a declined prompt", async () => {
+    const cwd = folder();
+    const call = async (failure: ImageFailure) => {
+      const { reached, options } = world(
+        () => ({ openrouter: true }),
+        () => [
+          { id: "first", ...openrouter },
+          { id: "second", ...openrouter },
+        ],
+        () => ({ failure }),
+      );
+      const answer = await generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd] },
+        { prompt: "A fox", path: "fox.png" },
+      );
+      return { reached, text: answer.text };
+    };
+    const balance = await call("balance");
+    expect(balance.reached).toEqual(["first", "second"]);
+    expect(balance.text).toContain("OpenRouter answered that the balance is too low");
+    const key = await call("key");
+    expect(key.reached).toEqual(["first", "second"]);
+    expect(key.text).toContain("OpenRouter did not accept the key");
+    expect((await call("refused")).reached).toEqual(["first"]);
+  });
+
+  it("sends no OpenRouter picture past the person's limit for paid jobs, and counts no plan's picture toward it", async () => {
+    const cwd = folder();
+    const both = [
+      { id: "acct-a", ...plus },
+      { id: "acct-o", ...openrouter },
+    ];
+    const { reached, options } = world(
+      () => ({ openrouter: true }),
+      () => both,
+    );
+    let asked = 0;
+    options.spendPaid = () => {
+      asked += 1;
+      return asked === 1;
+    };
+    const call = (path: string) =>
+      generateImage(options, { taskId: "task-1", cwd, roots: [cwd] }, { prompt: "A fox", path });
+    await call("one.png");
+    const over = await call("two.png");
+    expect(reached).toEqual(["acct-a", "acct-o", "acct-a"]);
+    expect(asked).toBe(2);
+    expect(over.isError).toBe(true);
+    expect(over.text).toContain("an OpenRouter picture costs about $0.05");
+    expect(over.text).toContain("Stop here");
+    // A home that cannot be asked, or a host with no limit to count toward, sends nothing either.
+    options.spendPaid = async () => {
+      throw new Error("the home is out of reach");
+    };
+    await call("three.png");
+    delete options.spendPaid;
+    await call("four.png");
+    expect(reached.filter((id) => id === "acct-o")).toHaveLength(1);
   });
 
   // Review finding: a Codex account with no Codex model in use passes the call to Grok.
@@ -413,6 +524,21 @@ describe("generate_image's accounts", () => {
         "xAI refused pictures for the Grok subscription here",
       ],
       [
+        {},
+        [
+          { ...codex, plan: "free" },
+          { id: "acct-o", ...openrouter },
+        ],
+        "fox.png",
+        "the Codex plan here is a Free plan, which makes no pictures; OpenRouter is off under Image generation in Settings > Intelligence",
+      ],
+      [
+        { openrouter: true },
+        [{ id: "acct-o", ...openrouter, spent: true }],
+        "fox.png",
+        "the spending budget set for the OpenRouter account is spent",
+      ],
+      [
         { grok: false },
         [{ ...codex, spent: true }, xai],
         "fox.jpg",
@@ -457,7 +583,10 @@ describe("generate_image's accounts", () => {
           { prompt: "A fox", path: "fox.png" },
         )
       ).text,
-    ).toBe("generate_image made nothing: the Codex plan is limited for now; try again later.");
+    ).toBe(
+      "generate_image made nothing: the Codex plan is limited for now; try again later." +
+        NONE_LEFT,
+    );
     let reads = 0;
     const away = world(() => {
       reads += 1;
@@ -505,7 +634,7 @@ describe("generate_image's accounts", () => {
     const call = (path: string) =>
       generateImage(options, { taskId: "task-1", cwd, roots: [cwd] }, { prompt: "A fox", path });
     expect((await call("a.png")).text).toBe(
-      "generate_image made nothing: the Codex plan does not include image generation.",
+      `generate_image made nothing: the Codex plan does not include image generation.${NONE_LEFT}`,
     );
     expect((await call("b.png")).text).toBe(
       "generate_image made nothing: the Codex plan here does not include image generation.",
@@ -595,22 +724,30 @@ describe("generate_image's accounts", () => {
     expect(existsSync(join(cwd, "fox.jpg"))).toBe(false);
   });
 
-  it("passes only a limit on to the next account", async () => {
+  it("passes a service's own trouble on to the next, and never a declined prompt", async () => {
     const cwd = folder();
-    const failures: ImageFailure[] = [
-      "refused",
-      "unsupported",
-      "plan",
-      "no-picture",
-      "timeout",
-      "failed",
-    ];
-    for (const failure of failures) {
+    const reachedWith: Record<ImageFailure, string[]> = {
+      limited: ["acct-a", "acct-g", "acct-o"],
+      plan: ["acct-a", "acct-g", "acct-o"],
+      balance: ["acct-a", "acct-g", "acct-o"],
+      "key-limit": ["acct-a", "acct-g", "acct-o"],
+      key: ["acct-a", "acct-g", "acct-o"],
+      unavailable: ["acct-a", "acct-g", "acct-o"],
+      failed: ["acct-a", "acct-g", "acct-o"],
+      // Codex names its tool or model with it; xAI answers a declined prompt with it too.
+      unsupported: ["acct-a", "acct-g"],
+      refused: ["acct-a"],
+      "no-picture": ["acct-a"],
+      timeout: ["acct-a"],
+      stopped: ["acct-a"],
+    };
+    for (const [failure, expected] of Object.entries(reachedWith) as [ImageFailure, string[]][]) {
       const { reached, options } = world(
-        () => ({}),
+        () => ({ openrouter: true }),
         () => [
           { id: "acct-a", ...plus },
           { id: "acct-g", ...grok },
+          { id: "acct-o", ...openrouter },
         ],
         () => ({ failure }),
       );
@@ -619,8 +756,33 @@ describe("generate_image's accounts", () => {
         { taskId: "task-1", cwd, roots: [cwd] },
         { prompt: "A fox", path: "fox.jpg" },
       );
-      expect(reached).toEqual(["acct-a"]);
+      expect(reached, failure).toEqual(expected);
     }
+  });
+
+  it("keeps a paid OpenRouter picture under the ending it came back with", async () => {
+    const cwd = folder();
+    const png = readFileSync(
+      join(__dirname, "../../../tests/fixtures/before-after-pictures/d376baa0bcd6124d.png"),
+    );
+    const { options } = world(
+      () => ({ openrouter: true }),
+      () => [{ id: "acct-o", ...openrouter }],
+      () => ({ picture: png.toString("base64") }),
+    );
+    const ask = () =>
+      generateImage(
+        options,
+        { taskId: "task-1", cwd, roots: [cwd] },
+        { prompt: "A fox", path: "fox.jpg" },
+      );
+    const answer = await ask();
+    expect(answer.text).toContain('generate_image made "fox.png" with OpenRouter');
+    expect(answer.text).toContain('it is not at "fox.jpg"');
+    expect(existsSync(join(cwd, "fox.jpg"))).toBe(false);
+    expect(readFileSync(join(cwd, "fox.png")).equals(png)).toBe(true);
+    // It never replaces a file.
+    expect((await ask()).isError).toBe(true);
   });
 });
 

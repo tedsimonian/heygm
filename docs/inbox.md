@@ -256,6 +256,9 @@ The same provider refusal in a row is no outage that waiting ends: the retry wou
   [the Claude client](claude-client.md),
   "A policy that turns bypass off") is compared as one fixed fact (`turnRefusalWords`) and sticks the lane at its first refusal,
   since no retry can pass it.
+- A model its account may not use (`codexRefusedModel`, [quota](quota.md), "A model the plan leaves out") sticks the lane at its first refusal too, since no retry, steer or restart can pass it.
+  The notice names that model and the one way on, `unstick move`, which may pick another model of the same account.
+  It is told for each task, since each needs its own move.
 - At `STUCK_REFUSAL_LIMIT` (three,
   the person's "after the third identical failure") the lane is stuck (`InboxStore.holdStuck`):
   its rows are kept and never attempted (`stuck_at`),
@@ -270,7 +273,7 @@ The same provider refusal in a row is no outage that waiting ends: the retry wou
     it also replaces a conversation the context limit filled twice (`changed: "context"`);
   - `update_task unstick move`, named only when the app has another model to move it to, which moves it in place to the app's pick with the refusing provider left out (`TaskMoves.requestMove`, "Moving a started task to another provider" in `docs/task-record.md`).
     While a spent allowance holds the lane too, it carries the task on at its own level instead ("A lane on a withheld account" below).
-    A model the GM names itself still takes the person's words.
+    A model the GM names itself still takes the person's words, and so does a pick that costs more ("A dearer model asks first" in `docs/task-record.md`).
 - An answer keeps the same-words count, so an answer that meets the same refusal again makes the lane stuck at once and tells the GM again.
 - While nobody answers, the lane holds nothing deliverable, so the task counts as idle and the idle ladder's reminders and then the stall card follow.
 - A task on a computer that runs work moves among that computer's own sign-ins, so its notice names another model only when one of those serves it.

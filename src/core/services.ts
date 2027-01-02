@@ -932,9 +932,8 @@ async function buildServices(
     },
     recordUsage,
   });
-  // The studio's pictures from a Codex plan or Grok subscription, from the Image generation
-  // list (docs/image-generation.md), reading each computer's accounts through the port once it
-  // is built below.
+  // The studio's pictures, from the Image generation list (docs/image-generation.md),
+  // reading each computer's accounts through the port once it is built below.
   let imageSignIns: (machineId: string) => SignInsNow | null = () => null;
   const images = new HomeImages({
     choice: () => settings.getImageGeneration(),
@@ -944,6 +943,7 @@ async function buildServices(
     bindAccount: (accountId, providerId) => studioBinder.bindAccount(accountId, providerId),
     availableModels: () => routableModels(),
     catalog: () => quota.latestModels()?.models ?? [],
+    paidJobs: integrations.paid,
     recordUsage,
   });
   // The studio's restore draws each open merge card's project-files line, which
@@ -1477,8 +1477,7 @@ async function buildServices(
   });
   if (!options.paused) ticker.start();
   homeJobs.attachOwners({ gm, supervisor, broadcastEvent });
-  // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
-  // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the GM.
+  // Boot recovery (bootRecovery.ts); supervision-lane wakes go to the GM.
   const recovered = options.paused
     ? undefined
     : recoverAtBoot({
@@ -1488,6 +1487,7 @@ async function buildServices(
         inbox,
         sweepRead: startReads.sweep,
         now: ticker.now,
+        openForMs: standIns.openForMs,
         broadcastEvent,
       });
   const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({

@@ -1,0 +1,65 @@
+---
+title: ゲームのツールをつなぐ
+description: エンジンも、アートのツールも、アカウントも持ち込みで。HeyGM がそれを使って働きます。
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+スタジオはゼロから始まるわけではありません。HeyGM はゲーム開発者がすでに使っているツールにつながります。ぴったりの担当が、Godot のシーンを開いたり、Blender でモデルを整えたり、あなたの ElevenLabs アカウントでセリフを録ったりします。
+
+<Pick
+	title="どのツールを使っていますか？"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: '担当たちが Unity 自身のツールを通じて、プロジェクトの中で働きます。Unity 6 以降が必要です。' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: 'エディターで開いているプロジェクトで働きます。Unreal Engine 5.8 以降が必要です。' },
+		{ pick: 'Godot', name: 'Godot', text: 'シーン、ノード、スクリプトを作ったり変えたりします。Godot 4.7 以降が必要です。' },
+		{ pick: 'Blender', name: 'Blender', text: '3D のシーンとモデルを作り、編集します。Blender 5.1 以降が必要です。' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'ドット絵とスプライト。アカウントのキーを貼りつけてください。' },
+		{ pick: 'Tripo', name: 'Tripo', text: '言葉や画像を 3D モデルに変えます。ブラウザーでサインインしてください。' },
+		{ pick: 'Meshy', name: 'Meshy', text: '3D モデルとテクスチャー。ブラウザーでサインインしてください。' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: '声、効果音、音楽。アカウントのキーを貼りつけてください。' },
+		{ pick: 'そのほか', name: 'MCP に対応したものなら何でも', text: 'アドレスかコマンドを貼りつけてください。ほかの AI ツール用の <a href="../../setup/plugins/">スキルとプラグイン</a> も追加できます。' },
+	]}
+/>
+
+## つなぎ方
+
+1. **設定 > ゲームとツール** を開きます。
+2. Blender やアートとサウンドのアカウントは **アートと音のツール** に、エンジンは **そのほかの接続** にあります。
+3. 使いたいツールを押します。自分のコンピューターにあるツールなら、HeyGM が詳細を入力し、用意するものを示します。
+
+## プレイヤーの声を聞く
+
+プレイヤーはもう、どこかであなたのゲームの話をしています。その場所を一度つなげば、HeyGM が [声を集めて](../after-launch/#hear-what-players-said) 整理します。
+
+<Pick
+	title="プレイヤーはどこで話していますか？"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'チャンネルか、#bugs のようなフォーラムを選びます。' },
+		{ pick: 'Slack', name: 'Slack', text: 'テストグループやスタジオのチャンネル。' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'プレイヤーから届くメール。どのメールを対象にするかは、あなたが選びます。' },
+		{ pick: 'Steam のレビュー', name: 'Steam のレビュー', text: 'ストアページのアドレスを貼りつけるだけ。サインインはいりません。' },
+		{ pick: 'Sentry', name: 'Sentry', text: 'パソコン、スマートフォン、ウェブのゲームのクラッシュとエラー。' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Unity や Unreal などのエンジンで作ったゲームのクラッシュ。' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'すでに Firebase を使っているスマートフォンゲームのクラッシュ。' },
+		{ pick: 'ほかの場所', name: 'ほかのツール', text: '自前のバグ管理ツールなど、MCP サーバーのあるツールなら何でも。' },
+	]}
+/>
+
+<Shot screen="connections" alt="HeyGM の設定にある接続の画面。「プレイヤーの声とクラッシュ報告」の行に、Discord、Slack、Gmail、Sentry、BugSplat、Firebase Crashlytics、「ほかのツール」のボタンがあります。" caption="設定 > ゲームとツール > そのほかの接続" />
+
+そのあと、ロードマップの **New Game+** で、ゲームごとに場所を選びます。
+
+## コードの置き場所
+
+HeyGM は GitHub、GitHub Enterprise、GitLab、Bitbucket で使えるので、ゲームの履歴、レビュー、リリースは今の場所のままで大丈夫です。Google、Notion、Linear などもつなげます。そこで何かが起きたら、スタジオに反応してもらえます。
+
+## お金の使い道はあなたが握る
+
+どれもあなた自身のアカウントなので、HeyGM は慎重に扱います。小さな仕事は、上限の範囲内ならそのまま進みます。上限は $1 から始まります。それを超えるものや、HeyGM に値段がわからないものは、あなたの許可を待ちます。声のクローンなど、あなたが決めるまで最初はオフになっている操作もあります。
+
+## 次のステップ
+
+- [エンジンをインストールする](../engine-setup/)。まだなら
+- [素材とライセンスをまとめて保管する](../art-and-sound/)。ひとつのライブラリに
+- [上限を決める](../../setup/costs/)

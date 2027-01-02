@@ -542,6 +542,21 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
   `AccountVault.renew` answers `withheld` without asking the backend while a refusal stands; the health tick already skips a degraded account, and the sensor's 401 path reads `withheld` as `renewal_withheld` (not knowing), never a sign-out.
   A lost sign-in may still renew: only a 401 renews, and that is the path to proof.
 
+### A model the plan leaves out
+
+ChatGPT refuses some Codex models on some plans: "The '<model>' model is not supported when using Codex with a ChatGPT account."
+`codexRefusedModel` (`src/shared/authFailure.ts`) reads that sentence, from the `openai-codex` provider only, and the turn carries `refused` with the model's id (`CutOff.model`).
+
+- The account keeps the model in `refusedModels` of its saved record (`RefusedModelBook`, `src/core/pi/refusedModels.ts`), so it survives a restart.
+- The account stops offering that model, so routing never picks it there again.
+  Its other models go on, and nothing holds the account itself.
+- The account's own list is read again at once,
+  and a list that leaves the refused model out is trusted ([model lists](model-lists.md),
+  the safety rail),
+  so the plan's other missing models leave before any of them is tried.
+- The fact ends when the account's list names the model after it had left it out, such as after a plan upgrade, and when the person signs in again.
+  A list that names the model all along does not end it.
+
 ## Which account serves
 
 One rule chooses the account for a task on every computer: this Mac's own accounts and each computer that runs work's own are read by the same selector (`AccountSelector`, `selectAccount` in `src/core/routing/accountRouter.ts`) through the same pool (`reportedAccountPool` in `src/core/computers/accountChoice.ts`; `AccountSelectors.at`, where null is this Mac), over one shape of facts (`AccountFacts` in `src/core/computers/accountFacts.ts`): each account's row, the allowance reading with what sessions said laid over it, and each account's model list.

@@ -6843,6 +6843,86 @@
       <string>Žádný rozpor nenalezen. Přečteno %1$ld schválených stránek.</string>
     </dict>
   </dict>
+  <key>storyKeptSafe</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dřívější stránka je bezpečně uložená.</string>
+      <key>few</key>
+      <string>%1$ld dřívější stránky jsou bezpečně uložené.</string>
+      <key>many</key>
+      <string>%1$ld dřívější stránky je bezpečně uloženo.</string>
+      <key>other</key>
+      <string>%1$ld dřívějších stránek je bezpečně uloženo.</string>
+    </dict>
+  </dict>
+  <key>storyPartHolds</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld uvnitř</string>
+      <key>few</key>
+      <string>%1$ld uvnitř</string>
+      <key>many</key>
+      <string>%1$ld uvnitř</string>
+      <key>other</key>
+      <string>%1$ld uvnitř</string>
+    </dict>
+  </dict>
+  <key>storyPartKeeps</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld bezpečně uloženo</string>
+      <key>few</key>
+      <string>%1$ld bezpečně uloženy</string>
+      <key>many</key>
+      <string>%1$ld bezpečně uloženo</string>
+      <key>other</key>
+      <string>%1$ld bezpečně uloženo</string>
+    </dict>
+  </dict>
+  <key>storyPasteSplit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vytvořit z něj také %1$ld událost</string>
+      <key>few</key>
+      <string>Vytvořit také %1$ld události, jednu z každého odstavce</string>
+      <key>many</key>
+      <string>Vytvořit také %1$ld události, jednu z každého odstavce</string>
+      <key>other</key>
+      <string>Vytvořit také %1$ld událostí, jednu z každého odstavce</string>
+    </dict>
+  </dict>
   <key>storySaidWhy</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -1,0 +1,75 @@
+---
+title: Les éditeurs de systèmes
+description: Des éditeurs faits pour votre jeu, pour façonner chaque système à la main.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Les grands studios construisent leurs propres outils : un éditeur d’arbres de compétences, un éditeur de butin, un éditeur de quêtes, tous faits pour un seul jeu. HeyGM fait ça pour le vôtre.
+
+Dites « je veux régler les drops moi-même », et il construit un éditeur autour de votre vraie table de butin. Voici pourquoi ça vaut le coup :
+
+<Try
+	scene="loot"
+	title="À quelle fréquence un coffre doit-il contenir une lampe ?"
+	alt="Des rangées de coffres au trésor s’ouvrent l’un après l’autre. Ceux qui contiennent une lampe s’allument."
+	slide={{ key: 'chance', label: 'Chance d’obtenir une lampe', from: 2, to: 60, at: 20, low: 'Rare', high: 'Courant' }}
+/>
+
+Un seul nombre, et un jeu complètement différent. Vous le sentez dès que vous le déplacez, et ça vaut mieux que d’en débattre dans un tableur.
+
+## Changez, essayez, enregistrez
+
+<Look
+	alt="Un éditeur pour les sauts du jeu d’exemple. Un vide est rétréci, et un test montre que 59 joueurs sur 100 réussiraient le saut, contre 16 avant."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Choisir', text: 'Tout ce que contient le système, en cartes ou en tableau. Cet éditeur est pour les vides de Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Changer', text: 'Cliquez, glissez ou écrivez. Annuler se souvient de vos 200 dernières étapes.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Essayer', text: 'Testez le changement avec les propres règles de votre jeu. Un vide plus étroit fait passer ce saut de 16 joueurs sur 100 à 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Enregistrer', text: 'Les fichiers de votre jeu se mettent à jour en conséquence.' },
+	]}
+/>
+
+## Si votre jeu l’a, vous pouvez le modifier
+
+Il n’y a pas de liste fixe, car les éditeurs viennent de votre jeu.
+
+<Pick
+	title="Que voulez-vous façonner ?"
+	answers={[
+		{ pick: 'Butin', name: 'Butin et drops', text: 'Ce qui tombe, à quelle fréquence, et la vraie chance de chaque objet.' },
+		{ pick: 'Compétences', name: 'Compétences et pouvoirs', text: 'Dégâts, coût, temps de recharge et effets.' },
+		{ pick: 'Arbres passifs', name: 'Arbres passifs', text: 'Des points, des liens et des builds, dessinés comme un arbre que vous pouvez déplacer.' },
+		{ pick: 'Niveaux', name: 'Niveaux et cartes', text: 'Une grille que vous peignez, case par case.' },
+		{ pick: 'Ennemis', name: 'Ennemis et vagues', text: 'Qui arrive, quand, et à quel point il est coriace.' },
+		{ pick: 'Boutiques', name: 'Artisanat et boutiques', text: 'Recettes, prix et récompenses.' },
+		{ pick: 'Difficulté', name: 'Courbes de difficulté', text: 'Comment n’importe quel nombre grandit du niveau 1 à la fin.' },
+		{ pick: 'Autre chose', name: 'Tout ce dont votre jeu est fait', text: 'Cartes, decks, quêtes, pneus, poissons, sorts. Si ça vit dans votre jeu, demandez un éditeur.' },
+	]}
+/>
+
+Les éditeurs travaillent sur les fichiers JSON où votre jeu lit ses nombres. Si les vôtres sont enfouis dans le code, un gars peut d’abord les en sortir.
+
+## Voyez comment tout se relie
+
+Une épée est lâchée par un boss, demandée par une quête et améliorée par une compétence. Ouvrez **Comment tout se relie** et HeyGM dessine cette toile à partir de vos propres données. Appuyez sur l’épée pour voir tout ce qu’un changement toucherait, ainsi que les fils qui pendent, comme une arme que rien ne lâche jamais.
+
+## Les conflits, repérés tôt
+
+Deux bons systèmes peuvent se gâcher l’un l’autre. Essayez :
+
+<Try
+	scene="clash"
+	title="Combien se vend un poisson ?"
+	alt="Un champ entre un étang et deux monstres. Une foule de petits héros va vers ce qui paie le mieux."
+	slide={{ key: 'fish', label: 'Pièces pour un poisson, quand un combat en rapporte 10', from: 2, to: 20, at: 10, low: 'De la petite monnaie', high: 'Une fortune' }}
+/>
+
+Avant de construire un nouveau système, HeyGM regarde ce qu’il partage avec ceux que vous avez, vous dit où ils pourraient se contrarier et propose une solution. Votre décision est notée, et la question ne revient pas le mois suivant.
+
+## Et ensuite
+
+- [Apprenez comment les systèmes vont ensemble](../../learn/parts-together/)
+- [Équilibrez votre jeu](../../learn/balance/) pour que chaque choix en vaille la peine
+- [Gardez vos décisions au même endroit](../one-record/)

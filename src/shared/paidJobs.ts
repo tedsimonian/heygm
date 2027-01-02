@@ -58,6 +58,8 @@ export type PaidJobAnswer =
   | { ask: false }
   | { ask: true; because: "unknown-price" | "new-model" | "over-limit" };
 
+/** Whole hundredths of a cent, so sums such as 0.1 + 0.2 compare as written. */
+const dollars = (usd: number) => Math.round(usd * 10_000) / 10_000;
 const usable = (usd: number) => Number.isFinite(usd) && usd >= 0;
 
 /** Whether the person is asked before this job. A price nobody knows always asks. */
@@ -65,7 +67,7 @@ export function paidJobAsks(limit: PaidJobLimit, job: PaidJob): PaidJobAnswer {
   if (job.usd === null || !usable(job.usd) || !usable(job.unaskedUsd))
     return { ask: true, because: "unknown-price" };
   if (limit.everyModel && job.kinds.includes("model")) return { ask: true, because: "new-model" };
-  if (limit.usd !== null && job.usd + job.unaskedUsd > limit.usd)
+  if (limit.usd !== null && dollars(job.usd + job.unaskedUsd) > limit.usd)
     return { ask: true, because: "over-limit" };
   return { ask: false };
 }
@@ -74,12 +76,17 @@ export function paidJobAsks(limit: PaidJobLimit, job: PaidJob): PaidJobAnswer {
  * Listed prices for one of each thing, in dollars, as each service published
  * them on `PAID_JOB_PRICES_CHECKED`. The higher end of a range, so an estimate
  * errs toward asking. A service or kind not here has no known price, which asks.
+ * OpenRouter's is `generate_image`'s own model and quality (docs/image-generation.md).
  */
 export const PAID_JOB_PRICES_CHECKED = "2026-12-26";
 export const PAID_JOB_PRICES: Readonly<
   Record<string, Partial<Record<PaidJobKind, { usd: number; per: PaidJobUnit }>>>
 > = {
   "nano-banana": { image: { usd: 0.034, per: "each" } },
+  openrouter: {
+    image: { usd: 0.05, per: "each" },
+    sprite: { usd: 0.05, per: "each" },
+  },
   pixellab: {
     image: { usd: 0.017, per: "each" },
     sprite: { usd: 0.017, per: "each" },
@@ -115,6 +122,5 @@ export function paidJobEstimate(parts: readonly PaidJobPart[]): number | null {
     if (!price || !Number.isFinite(part.amount) || part.amount <= 0) return null;
     total += price.usd * part.amount;
   }
-  // Whole hundredths of a cent, so sums such as 0.1 + 0.2 compare as written.
-  return Math.round(total * 10_000) / 10_000;
+  return dollars(total);
 }

@@ -24,6 +24,7 @@ it("leaves the game's own notebook as it was when a job in its own copy is disca
       end: (taskId) => void kept.delete(taskId),
     },
     inGame: () => false,
+    landed: () => undefined,
     atWork: () => [job],
     tell: () => {},
     now: () => Date.UTC(2026, 11, 28),

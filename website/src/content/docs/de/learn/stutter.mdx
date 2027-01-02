@@ -1,0 +1,51 @@
+---
+title: Flüssig oder ruckelig
+description: Wann es hängt, verrät dir, warum es hängt.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Ein flüssiges Spiel zeichnet 60 Mal pro Sekunde ein neues Bild, für jedes bleiben also etwa 17 Tausendstelsekunden. Dauert ein Bild länger, spürt der Spieler einen Ruck, meistens im denkbar schlechtesten Moment.
+
+<Try
+	scene="stutter"
+	alt="Ein kleiner Held rennt an Bäumen vorbei. Darunter zeigt eine Reihe Balken, wie lange jedes Bild gedauert hat. Hohe rote Balken erscheinen, wenn das Spiel ruckelt."
+	pick={{ key: 'bad', options: ['Flüssig', 'Mit Rucklern'] }}
+/>
+
+Die verlockende Lösung ist, alles einfacher zu machen. Frag erst, *wann* es passiert.
+
+## Ordne dem Moment eine Ursache zu
+
+<Pick
+	title="Wann hängt dein Spiel?"
+	answers={[
+		{ pick: 'Erste Explosion oder erster Zauber', name: 'Der Effekt wird noch vorbereitet', text: 'Bereite ihn auf dem Ladebildschirm vor.' },
+		{ pick: 'Beim Betreten eines neuen Gebiets', name: 'Das ganze Gebiet lädt auf einmal', text: 'Fang an zu laden, bevor du ankommst.' },
+		{ pick: 'Eine große Welle kommt', name: 'In einem Moment entsteht zu viel', text: 'Erschaff ein paar auf einmal.' },
+		{ pick: 'Kurze Hänger, immer wieder', name: 'Das Spiel hält an, um Speicher aufzuräumen', text: 'Wirf weniger weg, verwende mehr wieder.' },
+		{ pick: 'Immer langsamer, je länger ich spiele', name: 'Etwas sammelt sich an und geht nie weg', text: 'Finde, was immer weiter wächst.' },
+		{ pick: 'Das Handy schließt es', name: 'Es braucht zu viel Speicher', text: 'Lass los, was weit weg ist.' },
+	]}
+/>
+
+Ein Hänger kann zwei Ursachen haben, also nimm das hier als Spuren.
+
+- **Effekte vorbereiten:** Epic sagt, ein einziger Effekt in Unreal kann beim ersten Mal [„zig Millisekunden oder mehr“](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) dauern. Das ist länger, als ein ganzes Bild dauern darf.
+- **Ein paar auf einmal:** In Epics eigenem Beispiel entstehen [5 Gegner pro Bild statt 30 auf einmal](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Aufräumen:** Unity erklärt, wie das [das ganze Spiel anhalten](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection) kann und wie man es verteilt.
+- **Handys:** Android [schließt Spiele, die zu viel Speicher belegen](https://developer.android.com/games/optimize/memory-overview), oft, während du in einer anderen App bist.
+
+## Vielleicht ist das, was du verdächtigst, unschuldig
+
+Stell dir einen kleinen Shooter vor, der mit jeder Runde langsamer wird. Er ist voller Funken, also sehen die Funken schuldig aus. Die wahre Ursache: Jede neue Runde fängt noch einmal an, das Spiel zu zeichnen, ohne die letzte zu stoppen. Nach fünfzehn Runden wird alles sechzehn Mal gezeichnet. Beheb das, und du kannst jeden Funken behalten.
+
+## Messen, eine Sache ändern, wieder messen
+
+Ein Entwickler von League of Legends bei Riot beschreibt die Arbeit in [drei Schritten](https://www.riotgames.com/en/news/random-acts-optimization): Finde den langsamsten Teil, versteh, warum er langsam ist, ändere ihn dann und miss noch einmal. Zum Testen füllten sie ein Match mit neun Computerspielern und fingen einen riesigen Kampf an.
+
+Teste also deinen schlimmsten Moment, keinen ruhigen, und zwar auf dem schwächsten Computer oder Handy, auf dem dein Spiel laufen soll.
+
+:::tip[Probier es aus]
+Spiel denselben Teil deines Spiels zehnmal, ohne es zu schließen. Ist es beim zehnten Mal langsamer als beim ersten, sammelt sich etwas an. Sag deinem GM, was du gemacht hast und wann es gehangen hat. HeyGM [achtet bei jedem Playtest auf Tempo und Speicher](../../features/playtesting/).
+:::

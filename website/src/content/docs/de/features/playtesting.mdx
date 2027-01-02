@@ -1,0 +1,83 @@
+---
+title: Playtesting
+description: HeyGM öffnet, spielt und bewertet jede Version, bevor sie bei dir ankommt.
+---
+import Look from '../../../../components/Look.astro';
+import Shot from '../../../../components/Shot.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Eine KI, die „fertig“ sagt, hat dir noch nicht viel gesagt. Öffnet sich das Spiel? Klappt der Sprung noch? HeyGM findet es heraus, indem es spielt.
+
+<Try
+	scene="playtest"
+	title="Würdest du diesen Build rausschicken?"
+	alt="Ein aufgezeichneter Testlauf des Beispielspiels. Ohne Stufe in der Lücke fällt der Held hinunter. Mit der Stufe erreicht er die Fahne."
+	pick={{ key: 'step', options: ['Der erste Build', 'Nach der Korrektur'] }}
+/>
+
+## Jede Version wird geprüft
+
+Du musst nichts einrichten. Ab der ersten Version passiert das hier, bevor du davon hörst:
+
+1. **HeyGM öffnet dein Spiel** und achtet auf einen Absturz, ein Einfrieren, einen leeren Bildschirm oder einen Fehler. Diese Prüfung kostet dich gar keine KI.
+2. **Es spielt nach den Regeln deines Spiels.** Größere Jobs bringen eigene Prüfungen mit, etwa „der Held kommt über den Fluss“. HeyGM drückt die Tasten, um es herauszufinden, und behält langsame Bilder und ständig wachsenden Speicher im Auge.
+3. **Eine Version, die durchfällt, geht zurück** an den Typ, der sie gemacht hat, mit den Bildern.
+4. **Die Jury liest jede Version, die besteht,** und vergleicht sie mit deiner Vision.
+
+## Die Jury
+
+Du willst gruseligere Stürze. Du bekommst sie, und jetzt wirft jeder Sturz den Spieler an den Anfang zurück. Nichts ist abgestürzt, aber am ersten Tag hast du geschrieben: „Fallen wirft dich nie weit zurück.“
+
+**Die Jury** erinnert sich an diese Zeile. Sie ist eine zweite KI, die die Version nicht gebaut hat, und sie liest jede neben [deiner Vision](../one-record/). Wird eine Zeile gebrochen, bekommt der Typ eine Chance, es zu richten. Was übrig bleibt, steht auf deiner Karte, mit deinen eigenen Worten daneben.
+
+<Look
+	alt="Die Karte für eine fertige Version des Beispielspiels. Darauf steht, was sich geändert hat, dass sich das Spiel öffnet und läuft und dass die Jury dir eine Zeile zeigen will."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'Die Karte', text: 'Jede fertige Version kommt so zu dir: warum sie gemacht wurde, was sich geändert hat und was die Prüfungen gefunden haben.' },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'Die Jury', text: 'Sie nennt die Zeile aus deiner Vision und was ihr widerspricht: „Ein Sturz startet jetzt das ganze Level neu.“' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'Eine Prüfung ist durchgefallen', text: 'Klappt etwas immer noch nicht, sagt dir die Karte, was. Nichts versteckt sich hinter einer grünen Ampel.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'Du bist dran', text: 'Drück auf <b>Spielen</b> und sieh selbst. Dann füg es dem Spiel hinzu, bitte um ein Review oder wirf es weg.' },
+	]}
+/>
+
+Die Jury berät nur. Vielleicht ist der neue Sturz besser und die alte Zeile muss weg, und das sagst du. Willst du lieber allein urteilen? Dafür gibt es einen Schalter.
+
+<Shot screen="judge-switch" alt="Die Einstellungsseite „GM und Helfer“ mit einem Schalter namens „Jede Version an meiner Vision messen“." caption="Einstellungen > GM und Helfer" />
+
+## Die Spiele, die es spielen kann
+
+Web-Spiele werden ab der allerersten Version geprüft. Bei den anderen bitte deinen GM, Prüfungen einzurichten, sobald sich das Spiel öffnen lässt.
+
+<Pick
+	title="Was machst du?"
+	answers={[
+		{ pick: 'Web', name: 'Ein Web-Spiel', text: 'Wird auf einer versteckten Seite gespielt, während du weiterarbeitest, auf jedem Computer. Sag einmal Ja für das ganze Projekt.' },
+		{ pick: 'Windows', name: 'Ein Windows-Spiel', text: 'Wird in einem eigenen Fenster auf einem Windows-PC gespielt. Es leiht sich kurz Bildschirm, Tastatur und Maus, also fragt HeyGM jedes Mal.' },
+		{ pick: 'Linux', name: 'Ein Linux-Spiel', text: 'Wird auf einem eigenen versteckten Bildschirm gespielt, auf einem Linux-Computer. Sag einmal Ja für das ganze Projekt.' },
+		{ pick: 'Android', name: 'Ein Android-Spiel', text: 'Wird auf einer Wegwerfkopie deines Android-Emulators gespielt, unter Windows oder Linux. Sag einmal Ja für das ganze Projekt.' },
+	]}
+/>
+
+Was es nicht öffnen oder testen konnte, steht auf der Karte, samt Grund.
+
+## Ein zweites Paar Augen
+
+Die eigenen Fehler sieht man schlecht, und bei KI ist das nicht anders. Eine riskante Änderung geht an einen Typ, der sie nicht gemacht hat, auf dem Modell einer anderen Firma, falls du eins verbunden hast.
+
+## Ob es Spaß macht, weißt immer noch du
+
+Maschinen finden Abstürze. Menschen finden Langeweile. Wenn ein Build besteht, spiel ihn selbst, und zeig ihn dann [drei bis fünf Leuten](https://unity.com/blog/how-to-playtest-your-first-video-game), die ihn noch nie gesehen haben.
+
+- **Vorher:** Nenn ihnen das Ziel und sonst nichts.
+- **Währenddessen:** Schau still zu, auch wenn es wehtut. Valve gab den Testern von Half-Life 2 [keine Tipps und keine Antworten](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf). Notier, wo sie anhalten, seufzen oder lachen.
+- **Danach:** Frag, was sie gerade versucht haben.
+
+Füg in HeyGM ein, was sie gesagt haben, und aus jeder Notiz wird eine Korrektur, ein Plan für die nächste Runde oder etwas, das du bewusst so lässt.
+
+## Nächste Schritte
+
+- [Das Studio weiterbauen lassen](../keep-building/), jetzt, wo jede Version geprüft wird
+- [Deinen Spielern zuhören](../../learn/feedback/) und verstehen, was sie meinen
+- [Ein Spiel reparieren, das keinen Spaß macht](../../guides/not-fun/)
+- [Ein ruckelndes Spiel glätten](../../learn/stutter/)

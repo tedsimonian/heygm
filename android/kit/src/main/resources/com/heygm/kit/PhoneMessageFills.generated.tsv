@@ -4370,6 +4370,8 @@ mergeButtonWhenChecksPass
 mergeContinues		
 mergeDirectionAsk		
 mergeDirectionAtVersion	answer,head	
+mergeDirectionBanUnclear	id	
+mergeDirectionHolds	id	
 mergeDirectionInvalidated		
 mergeDirectionNone		
 mergeDirectionPermit	id	
@@ -4394,6 +4396,7 @@ mergeReadingAskNotAllLow
 mergeReadingNoHigh		
 mergeReadingNone		
 mergeReadingUnclear	id,words	
+mergeRecheckAccount		
 mergeRecheckAsk	changes,id	
 mergeRecheckDirectionAdded	id	
 mergeRecheckDirectionChanged	id	
@@ -4434,12 +4437,21 @@ mergeSentForReviewUnnamed	change,place
 mergeSetByGm		
 mergeSetInProject		
 mergeStartHoldChanged	id	
+mergeStartHoldElsewhere	id	
 mergeStartHoldRisk	id	
+mergeStartHoldUnpermitted	id	
 mergeStartHoldUnread	id	
 mergeStartSet	id	
 mergeStartSetItem	id,item	
 mergeUnsureAsks		
 mergeWaitsForReview		
+mergeWordsAsks		
+mergeWordsBansAll		
+mergeWordsBansSome		
+mergeWordsNothing		
+mergeWordsPermits		
+mergeWordsPermitsBansSome		
+mergeWordsPermitsElsewhere		
 mergedAt	at	
 mergedChangeNewerOn	change,place	
 mergedChangeOn	change,place	
@@ -8559,6 +8571,8 @@ settingsImageGenerationGrokUses
 settingsImageGenerationGrokWhere		
 settingsImageGenerationHeading		
 settingsImageGenerationIntro		
+settingsImageGenerationOpenrouterUses		
+settingsImageGenerationOpenrouterWhere		
 settingsImageGenerationSaveFailed		
 settingsInnerAccounts		
 settingsInnerAccountsAbout		
@@ -11063,33 +11077,112 @@ starAskButton
 starAskLabel		
 starAskWords		
 storyAdd		
+storyAddBeforeEnd		
 storyAddChapter		
 storyAddChoice		
+storyAddEnding		
+storyAddHappens		
 storyAddIt		
+storyAddItem		
+storyAddLore		
 storyAddPage		
+storyAddPerson		
+storyAddPlace		
+storyAddQuest		
 storyAddScene		
-storyAddSceneLast		
 storyAddVariable		
+storyAfter		
 storyAliases		
 storyAliasesHint		
 storyAllApproved		
+storyAnyTimeQuest		
 storyAppearsIn		
 storyApprove		
 storyApproveNamed	name	
 storyApprovePage		
 storyApproveScene		
 storyApproved		
+storyAskBlock		
+storyAskBlockExamples		
+storyAskBlockHint	name	
+storyAskEvent		
+storyAskEventExamples		
+storyAskEventHint		
+storyAskFound		
+storyAskIs	name	
+storyAskIsExamples		
+storyAskIsHint		
+storyAskItem		
+storyAskItemExamples		
+storyAskItemHint		
+storyAskItemWords		
+storyAskItemWordsExamples		
+storyAskItemWordsHint		
+storyAskLeads		
+storyAskLeadsExamples		
+storyAskLeadsHint		
+storyAskLike	name	
+storyAskLikeExamples		
+storyAskLikeHint		
+storyAskLineExamples		
+storyAskLineHint		
+storyAskLore		
+storyAskLoreExamples		
+storyAskLoreHint		
+storyAskOwner		
+storyAskOwnerHint		
+storyAskPlace		
+storyAskPlaceExamples		
+storyAskPlaceHint		
 storyAskPlaceholder		
-storyBack		
+storyAskRule		
+storyAskRuleExamples		
+storyAskRuleHint		
+storyAskSaidWhen		
+storyAskSaidWhenExamples		
+storyAskSaidWhenHint		
+storyAskSays		
+storyAskSaysExamples		
+storyAskSaysHint		
+storyAskSpeakerHint		
+storyAskThere		
+storyAskThereHint		
+storyAskWant	name	
+storyAskWantExamples		
+storyAskWantHint		
+storyAskWhen		
+storyAskWhenHint		
+storyAskWhere		
+storyAskWhereHint		
+storyAskWho		
+storyAskWhoExamples		
+storyAskWhoHint		
+storyAskedGm		
 storyBackPlain		
-storyBackWorld		
 storyBeats		
 storyBeatsHint		
+storyBefore		
+storyBegin		
+storyBeginAnywhere		
+storyBeginEnd		
+storyBeginFirst		
+storyBeginLine		
+storyBeginLore		
+storyBeginLoreAbout		
+storyBeginMiddle		
+storyBeginNothing		
+storyBeginOther		
+storyBeginPerson		
+storyBeginPersonAbout		
+storyBeginPlace		
+storyBeginPlaceAbout		
+storyBeginText		
+storyBeginsHere		
 storyBelieved		
 storyBelongs		
 storyBelongsHint		
-storyBoard		
 storyBody		
+storyBuildsNow		
 storyCanFind		
 storyCanFindHint		
 storyCancel		
@@ -11120,9 +11213,8 @@ storyCastTell
 storyCastTellHint	example	
 storyCastTown		
 storyCastUntitled		
-storyChangeTools		
+storyChangeParts		
 storyChanged		
-storyChapterEmpty		
 storyChapterNumber	number	
 storyChapterTitle		
 storyChapters		
@@ -11145,11 +11237,20 @@ storyConnectHow
 storyConnectedHint		
 storyConnectedNone		
 storyConnectedWhy	words	
+storyDealAgain		
+storyDealBody		
+storyDealHappens		
+storyDealKept		
+storyDealTitle		
+storyDealTrouble		
+storyDealUse		
+storyDealWhere		
+storyDealWho		
 storyDone		
 storyDraft		
+storyDraftPut	game,title,words	
 storyEarlier		
 storyEdit		
-storyEditChapters		
 storyEditDone		
 storyEditNamed	name	
 storyEditWords		
@@ -11157,11 +11258,13 @@ storyEffects
 storyEffectsHint		
 storyEmptyTitle		
 storyEndsHere		
+storyEnough		
 storyFailedModelGone		
 storyFailedNoModel		
 storyFailedProvider		
 storyFailedTimeout		
 storyFailedUnreadable		
+storyFillStop	stop	
 storyFindAdd		
 storyFindAlone		
 storyFindExample		
@@ -11177,10 +11280,15 @@ storyFindsHint
 storyFindsOf	secret	
 storyFindsOn		
 storyFindsTitle		
-storyFromChoice	choice	
+storyFollow		
+storyForExample		
 storyFromHelper		
 storyFromWriter	model	
+storyGameCount	all,count	
+storyGameNothing		
+storyGameNothingAbout		
 storyHere		
+storyInGame		
 storyInNoScene		
 storyKeep		
 storyKeepCost	model	
@@ -11194,6 +11302,7 @@ storyKeepWhy
 storyKeepWhyExample		
 storyKeepWhyThen		
 storyKeepWords		
+storyKeptSafe	count	count
 storyKeyHasPage		
 storyKeyNoPage		
 storyKeyTypo		
@@ -11209,11 +11318,13 @@ storyKindScene
 storyKindSecret		
 storyKindTerm		
 storyLater		
+storyLeadsTo		
 storyLineAdd		
 storyLineAddFor	name	
 storyLineAnyTime		
 storyLineExample		
 storyLineNew		
+storyLineTitle		
 storyLineWhen		
 storyLineWords	name	
 storyLinesEmpty		
@@ -11222,40 +11333,94 @@ storyLinesSaid
 storyLinesTitle		
 storyMadeWith		
 storyMainTitle		
+storyMeetsAt	place	
 storyMore		
+storyMoreFinds		
+storyMoreMain		
+storyMorePages		
+storyMorePagesTitle		
+storyMorePeople		
+storyMoreRemembers		
+storyMoreTools		
 storyMoveDown	name	
-storyMoveEarlier	name	
-storyMoveLater	name	
 storyMoveUp	name	
 storyMoved		
 storyMovedKeep		
 storyMovedTake		
+storyNameIt		
 storyNameNew	name	
 storyNameNewAsk		
+storyNameOf	stop	
 storyNamedIn		
+storyNeedsWords		
 storyNewTitle	title	
+storyNext		
+storyNextBlank	name	
+storyNextBlankAbout		
+storyNextBridge	stop	
+storyNextDry	name	
+storyNextDryAbout		
+storyNextFind	name	
+storyNextFinish		
+storyNextLeads	name	
+storyNextReady	name	
+storyNextReadyAbout		
+storyNextSays	name	
+storyNextTitle		
+storyNextWhere	name	
+storyNextWho	name	
 storyNo		
 storyNoPageShort		
 storyNoProject		
-storyNoScenes		
+storyNoneBody		
+storyNoneChoose		
+storyNoneNeeded		
+storyNoneTitle		
+storyNotConnected		
 storyNotName		
 storyNotThis		
 storyNote		
+storyNothingYet		
 storyOften	count	
 storyOftenOf	name	
+storyOlderWords		
 storyOnlyApproved		
 storyOpenPage		
-storyOrder		
-storyOrderDone		
-storyOutline		
+storyOrEnds		
 storyPageTitle		
+storyPaperEmpty		
 storyPartAdd		
+storyPartChaptersAbout		
 storyPartChoice	part	
+storyPartHolds	count	count
+storyPartItems		
+storyPartItemsAbout		
+storyPartKeeps	count	count
+storyPartLinesAbout		
+storyPartLore		
+storyPartLoreAbout		
 storyPartName		
 storyPartOwn	part	
 storyPartOwnShort		
+storyPartPeople		
+storyPartPeopleAbout		
+storyPartPlaces		
+storyPartPlacesAbout		
+storyPartQuest		
+storyPartQuests		
+storyPartQuestsAbout		
 storyParts		
+storyPartsBody		
+storyPartsDone		
 storyPartsHint		
+storyPartsTitle		
+storyPasteBody		
+storyPasteFind		
+storyPasteFound		
+storyPasteNothing		
+storyPasteSplit	count	count
+storyPasteTitle		
+storyPasteUse		
 storyPeopleBlank		
 storyPeopleBody		
 storyPeopleFree		
@@ -11273,7 +11438,10 @@ storyPeopleTown
 storyPickName		
 storyPickNew		
 storyPickNewKind	kind	
+storyPlaceNew		
+storyPlan		
 storyPlayerChooses		
+storyPlayersSee		
 storyProblemChoiceOpen	choice	
 storyProblemLinkGone		
 storyProblemMismatch	expression	
@@ -11286,10 +11454,24 @@ storyProblemUnknownName	expression,name
 storyProblemUnreachable		
 storyProblemUnreadable	expression	
 storyProblems		
+storyProgressNone		
+storyProgressOpen		
+storyProgressSome	all,count	
+storyProgressWhole	all,game,written	
 storyProject		
+storyPutAbout		
+storyPutAlso	names	
+storyPutInGame		
+storyPutNewer		
+storyQuestionOf	count,number	
+storyQuoted	words	
+storyRead		
+storyReadNothing		
+storyReadNothingAbout		
 storyRemembersAfter		
 storyRemembersEdit		
 storyRemove		
+storyRemoveChapter		
 storyRemoveNamed	name	
 storyRemoved	name	
 storyRevealedIn		
@@ -11313,27 +11495,44 @@ storySaidEveryday
 storySaidWhy	count	count
 storySaveFailed		
 storySay		
+storySays	name	
 storyScenesLoose		
+storyScenesLooseHint		
 storyScript		
 storyScriptHint		
+storySeeWhat		
+storySheet		
+storySheetBlock		
+storySheetLike		
+storySheetOwner		
+storySheetRule		
+storySheetSays		
+storySheetThere		
+storySheetWants		
+storySheetWhere		
+storySheetWho		
 storyShowAll		
 storySilence		
 storySilenceWhy		
+storySkip		
+storySlotBegin		
+storySlotEnd		
+storySlotMiddle		
+storySomebodyNew		
 storySpeakerAdd		
-storyStart		
-storyStartChapterBegin		
-storyStartChapterEnd		
-storyStartChapterMiddle		
-storyStartHero		
-storyStartPlace		
-storyStartRules		
-storyStartSceneBegin		
-storyStartSceneEnd		
-storyStartSceneMiddle		
+storySpotEmpty		
+storySpotItems		
+storySpotLines		
+storySpotNowhere		
+storyStageAsked		
+storyStageBuilding		
+storyStageIdea		
+storyStageReady		
 storyStateApproved		
 storyStateApprovedAsked		
 storyStateChanged		
 storyStateDraft		
+storyStopFirst	stop	
 storySuggestedNow		
 storySuggestion		
 storySuggestionDecline		
@@ -11360,11 +11559,15 @@ storyTasteTick	least,most
 storyTasteTitle		
 storyTasteWho		
 storyTasteYours		
+storyTellMore		
+storyTheEnd		
+storyTheMiddle		
 storyThen		
+storyThisIsEnd		
+storyThisPerson		
 storyTitle		
 storyToolFinds		
 storyToolLines		
-storyToolPeople		
 storyToolWrite		
 storyTruthAdd		
 storyTruthExample		
@@ -11394,17 +11597,19 @@ storyVariables
 storyVariablesHint		
 storyWaiting	count	count
 storyWaitsForYou		
-storyWayFinds		
-storyWayFindsAbout		
-storyWayLines		
-storyWayLinesAbout		
-storyWayPeople		
-storyWayPeopleAbout		
-storyWayScenes		
-storyWayScenesAbout		
+storyWants	what	
+storyWayChapters		
+storyWayChaptersAbout		
+storyWayItems		
+storyWayItemsAbout		
+storyWayMix		
+storyWayMixAbout		
+storyWayOpen		
+storyWayOpenAbout		
 storyWays		
 storyWaysHint		
 storyWhatChange		
+storyWhatHappens		
 storyWhen		
 storyWhenAdd		
 storyWhenHint		
@@ -11412,12 +11617,15 @@ storyWhenNew
 storyWhenNewExample		
 storyWhenNewWords		
 storyWhoTalks		
-storyWorld		
 storyWorldEmpty		
 storyWrite		
-storyWriteBody		
+storyWriteBeginning		
+storyWriteChapter		
+storyWriteEnd		
 storyWriteHelp		
-storyWriteStart		
+storyWriteIt		
+storyWriteNothing		
+storyWriteNothingAbout		
 storyWriteTitle		
 storyWriterAuto		
 storyWriterAutoNow	model	

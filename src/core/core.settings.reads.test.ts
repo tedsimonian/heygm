@@ -133,7 +133,7 @@ describe("what the GM and panels read of Settings, driven through the core with 
   // Which the person chose to build: a bare read answers
   // a short index of each area's action names, and an area or a named action
   // answers in full. The full list once ran past what a conversation holds.
-  it("answers a bare app_state read with each area's action names, and an area or action in full", async () => {
+  it("answers a bare app_state read with each area's action names, an area's lines and an action in full", async () => {
     const state = createAppTools({
       dispatch: core.dispatch,
       actor: () => ({ kind: "gm", wake: "person" }),
@@ -148,7 +148,7 @@ describe("what the GM and panels read of Settings, driven through the core with 
       expect(actions).toEqual(ACTION_NAMES.filter((name) => ACTIONS[name].area === area));
     expect(index.areas.flatMap(({ actions }) => actions).sort()).toEqual([...ACTION_NAMES].sort());
     expect(index.next).toBe(
-      "area <area> answers an area's actions in full, action <name> one action; area reads lists the reads.",
+      "area <area> answers an area's actions, action <name> one in full; area reads lists the reads.",
     );
     expect(bare).not.toContain("valueSchema");
     const general = (await state.run({ area: "general" })).text;
@@ -186,6 +186,39 @@ describe("what the GM and panels read of Settings, driven through the core with 
     const refusedArea = validateToolArgs(state, { area: "settings" });
     expect(refusedArea.ok).toBe(false);
     expect(!refusedArea.ok && refusedArea.message.endsWith(` ${pointer}`)).toBe(true);
+  });
+
+  // One area read once put 711,730 characters in a conversation, and each later
+  // request carried the page of it that was read.
+  it("leaves a long value out of an area read, and names the read that answers it whole", async () => {
+    const list = Array.from({ length: 400 }, (_, at) => ({
+      provider: "openrouter",
+      id: `model-${at}`,
+      label: `Model ${at}`,
+      slots: at === 7 ? ["high"] : [],
+      reasoningCapabilities: { levels: ["low", "medium", "high", "xhigh"] },
+    }));
+    const state = createAppTools({
+      dispatch: (async (channel: string, args: never) =>
+        channel === "gm:models:slots"
+          ? { models: list.slice(0, 20), byName: list, usingDefaults: false }
+          : core.dispatch(channel as never, args)) as typeof core.dispatch,
+      actor: () => ({ kind: "gm", wake: "person" }),
+    }).find((tool) => tool.name === "app_state");
+    if (!state) throw new Error("Missing app_state");
+
+    const area = (await state.run({ area: "intelligence" })).text;
+    const lines = JSON.parse(area) as { action: string; current: unknown; line: string }[];
+    const slots = lines.find(({ action }) => action === "studio-slots");
+    expect(slots?.current).toMatch(/^\d+ characters, left out: action studio-slots answers it$/);
+    expect(slots?.line).toBeTruthy();
+    expect(lines.find(({ action }) => action === "account-pause")?.current).toBeTypeOf("object");
+    expect(area.length).toBeLessThan(60_000);
+
+    const one = JSON.parse((await state.run({ action: "studio-slots" })).text);
+    expect(one.current.slots.models).toHaveLength(20);
+    expect(one.current.slots.byName.map((row: { id: string }) => row.id)).toEqual(["model-7"]);
+    expect(one.current.slots.othersByName).toContain("399 more in no level");
   });
 
   // The GM reads what Settings shows beyond the

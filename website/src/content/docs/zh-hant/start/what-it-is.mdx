@@ -1,0 +1,74 @@
+---
+title: HeyGM 是什麼？
+description: 一座設計和製作遊戲的軟體工廠，就在你的桌面上執行。
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+你帶來點子，HeyGM 帶來工作室：一群 AI 代理為你的遊戲做設計、畫圖、寫程式碼、測試，由一位你可以直接對話的 GM（Game Master，遊戲主持人）帶隊。
+
+這是一款免費、開源的桌面應用程式，只為遊戲設計和開發而做，別的都不管。
+
+<Film
+	alt="一個分六幕的動畫故事。一個小點子交到 GM 手裡，GM 把工作分出去，代理坐滿整塊電路板，關卡從灰色方塊變成夜色山谷，試玩時掉進的缺口被修好，最後做完的遊戲在掌機上跑起來。"
+	scenes={[
+		{ name: '說出來', text: '「小主角得在月亮落下之前趕回家。」一句話就夠了。' },
+		{ name: '拆開', text: 'GM 把點子拆成一件件任務，交給最合適的夥伴。' },
+		{ name: '擴大規模', text: '小修小補來兩位，一個新世界就來滿滿一層樓。團隊大小沒有定數。' },
+		{ name: '做出來', text: '關卡、美術、動畫和程式碼同時動工，依據的是同一個故事、同一套規則。' },
+		{ name: '玩一遍', text: '新版本由 HeyGM 先玩。主角要是跳不過去，就退回去修。' },
+		{ name: '留下來', text: '你拿到一款隨手就能玩的遊戲。然後告訴它要改什麼。' },
+	]}
+/>
+
+## 專為遊戲打造的工廠
+
+寫程式的代理給你一個工人和一個聊天視窗。**軟體工廠給你整條生產線**，許多代理同時規劃、製作和檢查。
+
+HeyGM 就是讓這條生產線運轉的 harness。它的代理懂核心循環、關卡節奏和 Boss 戰，還會親自玩一遍來檢查自己的工作。
+
+<Look
+	alt="HeyGM 裡的工作室：電路板中央是一台紅色掌機，周圍的卡帶都在工作。"
+	stops={[
+		{ screen: 'studio', name: '工作室', text: '這是工作中的 HeyGM。每張卡帶都是一個代理，正忙著做你遊戲的某一部分。' },
+		{ screen: 'studio', area: '40 27 21 20', name: '你的 GM', text: '跟你對話的那一位。它規劃任務、分派任務，需要你拿主意時就來叫你。' },
+		{ screen: 'studio', area: '10 6 82 20', name: '夥伴們', text: '上面一排是玩法設計、故事、關卡、介面和聲音，下面一排是美術、動畫、程式碼、測試和發行。<a href="../../features/studio/">認識所有人</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: '你', text: '按下<b>和你的 GM 聊聊</b>，說說接下來想要什麼。你的工作就這些。' },
+	]}
+/>
+
+## 你能用它做什麼
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: '從一句話開始', text: '拿到第一個能在瀏覽器裡玩的版本。' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: '指給它看', text: 'HeyGM 把答案畫出來，你挑看著對的那個。' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: '畫故事板', text: '場景、角色和選擇，都在一處。' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: '調每個系統', text: '為你的戰利品、技能、關卡等等量身打造的編輯器。' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: '保持同步', text: '改一個決定，整個工作室都會知道。' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: '用你自己的工具', text: 'Unity、Unreal、Godot、Blender、ElevenLabs 等等。' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: '一路跟到發行', text: '八個步驟，外加一份適合你商店的清單。' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: '檢查每個版本', text: '它得能打開、能執行，還符合你的願景，才會到你手上。' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: '讓它一直做下去', text: '核准計畫，回來時遊戲已經更大了。' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: '聽見你的玩家', text: 'Discord、Steam 評論和當機報告，整理成一張短清單。' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: '修好不好玩的地方', text: '說一句「玩到一半就無聊了」，一起找到原因。' },
+	]}
+/>
+
+## 工作室由你說了算
+
+HeyGM 把更動加進遊戲之前會先問你，除非你讓它[繼續製作](../../features/keep-building/)。付費任務要超出你的上限時，它也會先問。你的遊戲就放在你自己電腦的資料夾裡，發行按鈕也由你來按。
+
+| | |
+| --- | --- |
+| **遊戲** | 2D 和 3D，網頁、手機、電腦和主機都可以 |
+| **引擎** | 任何引擎，或者完全不用 |
+| **AI** | 你已有的訂閱，或者你自己的伺服器 |
+| **執行平台** | Windows、Mac 和 Linux |
+| **價格** | 免費、開源。你只為自己連結的 AI 和工具付費 |
+
+## 接下來
+
+- [安裝 HeyGM](../install/)，連結你的 AI
+- [做你的第一款遊戲](../first-game/)，從一句話到能玩的東西

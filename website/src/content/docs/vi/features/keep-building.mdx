@@ -1,0 +1,59 @@
+---
+title: Làm tiếp liên tục
+description: Duyệt kế hoạch, đóng cửa lại, và quay về với một trò chơi lớn hơn.
+---
+import Pick from '../../../../components/Pick.astro';
+import PlanChoice from '../../../../components/PlanChoice.astro';
+import RoundCard from '../../../../components/RoundCard.astro';
+import Try from '../../../../components/Try.astro';
+
+Tối thứ Sáu, bạn duyệt một kế hoạch gồm sáu phần. Sáng thứ Bảy, bạn có một phần. Studio làm xong lúc 11 giờ đêm, và ngồi chờ bạn từ lúc đó.
+
+Với **Làm tiếp liên tục**, các phần bạn đã duyệt nối tiếp nhau.
+
+<Try
+	scene="keep"
+	title="Không có bạn, nó đi được bao xa?"
+	alt="Sáu chỗ trên bo mạch. Khi có bạn, một băng game cắm vào và GM mời bạn chơi. Với Làm tiếp liên tục, cả sáu băng lần lượt cắm vào."
+	pick={{ key: 'on', options: ['Chơi từng phần cùng tôi', 'Làm tiếp liên tục'] }}
+/>
+
+## Bạn chọn khi duyệt kế hoạch
+
+Nó tắt cho đến khi bạn muốn, và HeyGM hỏi đúng lúc quan trọng: khi kế hoạch đã sẵn sàng và bạn thấy được trong đó có gì.
+
+<PlanChoice />
+
+Đổi ý giữa chừng? Bật hoặc tắt ở trang Xây dựng. Mặc định cho trò chơi mới nằm trong Cài đặt.
+
+Bạn nhận được hình mỗi khi một phần xong, và chơi được những gì đã có bất cứ lúc nào. Phần nào cũng qua cùng [các bài kiểm tra và cùng một giám khảo](../playtesting/) như mọi khi.
+
+## Nó biết lúc nào nên dừng
+
+Bạn chỉ buông tay được khi biết điều gì sẽ gọi bạn quay lại.
+
+<Pick
+	title="Điều gì làm nó dừng?"
+	answers={[
+		{ pick: 'Kiểm tra', name: 'Một bài kiểm tra trượt hai lần liền', text: 'Trượt một lần thì quay về để sửa. Sau lần thứ hai, HeyGM cho bạn thấy chuyện gì đang xảy ra.' },
+		{ pick: 'Tầm nhìn của bạn', name: 'Giám khảo thấy một dòng bị vi phạm', text: 'Nếu một phần đi ngược lại điều bạn đã viết, bạn sẽ biết trước khi phần sau chồng lên nó.' },
+		{ pick: 'Tiền', name: 'Bạn chạm giới hạn chi phí', text: 'Vẫn là giới hạn như mọi khi. <a href="../../setup/costs/">Đặt giới hạn</a>' },
+		{ pick: 'Lựa chọn', name: 'Quyền chọn là của bạn', text: 'Câu chuyện và phong cách chờ bạn. Không ai đặt tên cho kẻ phản diện trong lúc bạn ngủ.' },
+		{ pick: 'Việc trả phí', name: 'Có thứ tốn thêm tiền', text: 'Một mô hình 3D, một giọng nói, bất cứ thứ gì trừ tiền vào tài khoản của bạn.' },
+		{ pick: 'Kết thúc', name: 'Kế hoạch đã làm xong', text: 'Mọi phần đều đã vào chỗ. Đến giờ chơi.' },
+	]}
+/>
+
+## Một thẻ sau mỗi vòng
+
+Làm nhanh thì tốt. Làm tốt hơn sau mỗi lần mới là cách một studio nhỏ đuổi kịp studio lớn. Vì vậy khi một vòng xong, HeyGM nhìn lại và mang đến cho bạn một điều để cải thiện.
+
+<RoundCard />
+
+Bạn đồng ý, và nó trở thành một bài kiểm tra, để lần sau lỗi đó tự bị bắt. Mọi con số nằm cạnh chi phí của bạn, trong **Bạn đã dùng bao nhiêu**.
+
+## Bước tiếp theo
+
+- [Xem mọi phiên bản được kiểm tra thế nào](../playtesting/)
+- [Đặt giới hạn](../../setup/costs/), trước khi để nó chạy qua đêm
+- [Đi theo lộ trình](../roadmap/) từ kế hoạch đến phát hành

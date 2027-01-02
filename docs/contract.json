@@ -102036,6 +102036,9 @@
                         "minLength": 1,
                         "maxLength": 80
                       }
+                    },
+                    "end": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -102139,6 +102142,21 @@
                         "initial"
                       ]
                     }
+                  ]
+                }
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "chapters",
+                    "quests",
+                    "lore",
+                    "lines",
+                    "items",
+                    "people",
+                    "places"
                   ]
                 }
               },
@@ -102322,6 +102340,21 @@
                         ]
                       }
                     },
+                    "want": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    "block": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    "rule": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 1000
+                    },
                     "revealedIn": {
                       "type": "string",
                       "maxLength": 80
@@ -102394,6 +102427,11 @@
                                   "noticed"
                                 ]
                               }
+                            },
+                            "leadsTo": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 1000
                             }
                           },
                           "required": [
@@ -102401,7 +102439,8 @@
                             "beats",
                             "condition",
                             "effects",
-                            "choices"
+                            "choices",
+                            "leadsTo"
                           ]
                         },
                         {
@@ -102574,6 +102613,9 @@
                     "links",
                     "clues",
                     "lines",
+                    "want",
+                    "block",
+                    "rule",
                     "revealedIn",
                     "scene",
                     "cast"
@@ -102731,6 +102773,21 @@
                             ]
                           }
                         },
+                        "want": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "block": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "rule": {
+                          "default": "",
+                          "type": "string",
+                          "maxLength": 1000
+                        },
                         "revealedIn": {
                           "type": "string",
                           "maxLength": 80
@@ -102803,6 +102860,11 @@
                                       "noticed"
                                     ]
                                   }
+                                },
+                                "leadsTo": {
+                                  "default": "",
+                                  "type": "string",
+                                  "maxLength": 1000
                                 }
                               },
                               "required": [
@@ -102810,7 +102872,8 @@
                                 "beats",
                                 "condition",
                                 "effects",
-                                "choices"
+                                "choices",
+                                "leadsTo"
                               ]
                             },
                             {
@@ -102983,6 +103046,9 @@
                         "links",
                         "clues",
                         "lines",
+                        "want",
+                        "block",
+                        "rule",
                         "revealedIn",
                         "scene",
                         "cast"
@@ -103228,6 +103294,76 @@
               ]
             }
           },
+          "placed": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "taskId": {
+                  "type": "string"
+                },
+                "place": {
+                  "type": "string"
+                },
+                "picture": {
+                  "type": "string"
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "at": {
+                  "type": "number"
+                },
+                "landed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "pageId",
+                "taskId",
+                "place",
+                "lines",
+                "version",
+                "at",
+                "landed"
+              ]
+            }
+          },
+          "asked": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "at": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "pageId",
+                "at"
+              ]
+            }
+          },
           "onPurpose": {
             "type": "array",
             "items": {
@@ -103258,6 +103394,8 @@
           "pages",
           "suggestions",
           "uses",
+          "placed",
+          "asked",
           "onPurpose"
         ]
       }
@@ -103306,6 +103444,9 @@
                             "minLength": 1,
                             "maxLength": 80
                           }
+                        },
+                        "end": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -103409,6 +103550,21 @@
                             "initial"
                           ]
                         }
+                      ]
+                    }
+                  },
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "chapters",
+                        "quests",
+                        "lore",
+                        "lines",
+                        "items",
+                        "people",
+                        "places"
                       ]
                     }
                   },
@@ -103668,6 +103824,21 @@
                       ]
                     }
                   },
+                  "want": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "block": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "rule": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 1000
+                  },
                   "revealedIn": {
                     "type": "string",
                     "maxLength": 80
@@ -103740,6 +103911,11 @@
                                 "noticed"
                               ]
                             }
+                          },
+                          "leadsTo": {
+                            "default": "",
+                            "type": "string",
+                            "maxLength": 1000
                           }
                         },
                         "required": [
@@ -104042,6 +104218,76 @@
               "saved"
             ]
           }
+        ]
+      }
+    },
+    "gm:story:pages:build": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "pages": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision"
+                  ]
+                }
+              },
+              "ask": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              }
+            },
+            "required": [
+              "projectId",
+              "pages",
+              "ask"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
         ]
       }
     },
@@ -157071,7 +157317,8 @@
                   "type": "string",
                   "enum": [
                     "codex",
-                    "grok"
+                    "grok",
+                    "openrouter"
                   ]
                 },
                 "allowed": {
@@ -157100,7 +157347,8 @@
             "type": "string",
             "enum": [
               "codex",
-              "grok"
+              "grok",
+              "openrouter"
             ]
           },
           {
@@ -157123,7 +157371,8 @@
                   "type": "string",
                   "enum": [
                     "codex",
-                    "grok"
+                    "grok",
+                    "openrouter"
                   ]
                 },
                 "allowed": {
@@ -198191,6 +198440,9 @@
               },
               "grok": {
                 "type": "boolean"
+              },
+              "openrouter": {
+                "type": "boolean"
               }
             }
           },
@@ -198214,6 +198466,52 @@
         },
         "required": [
           "choice"
+        ]
+      }
+    },
+    "gm:work:image-paid": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "stay": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "task",
+              "callId"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allowed"
         ]
       }
     },

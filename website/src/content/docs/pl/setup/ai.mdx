@@ -1,0 +1,49 @@
+---
+title: Twoja AI i modele
+description: Napędzaj studio tą AI, za którą już płacisz.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM nie sprzedaje ci kolejnej subskrypcji. Podłącz tę, którą masz, a całe studio będzie na niej działać.
+
+<Pick
+	title="Co masz?"
+	answers={[
+		{ pick: 'Subskrypcję', name: 'Zaloguj się i ruszaj', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code lub OpenCode Go. Antigravity działa dla speców, a GM używa wtedy jednej z pozostałych.' },
+		{ pick: 'Konto API', name: 'Płać za to, co zużyjesz', text: 'Podłącz OpenRouter lub Amazon Bedrock i płać dostawcy za to, z czego korzystasz.' },
+		{ pick: 'Własny serwer', name: 'Przynieś własny model', text: 'Działa każdy serwer, który mówi popularnym API dla AI, także modele na twoim własnym komputerze.' },
+		{ pick: 'Kilka z nich', name: 'Używaj ich razem', text: 'Gdy jednej kończy się limit, HeyGM przenosi czekającą pracę do innej albo najpierw pyta ciebie.' },
+	]}
+/>
+
+Otwórz **Ustawienia > AI i wydatki > Konta AI**, żeby dodać, wstrzymać lub usunąć konto.
+
+## Właściwy model do każdego zadania
+
+Zmiana nazwy przycisku nie potrzebuje tego samego mózgu co pisanie kodu sieciowego. HeyGM dzieli modele na poziomy, więc łatwe zadania są szybkie i tanie, a najmocniejsze modele oszczędzają siły.
+
+<Pick
+	title="Który model dostanie zadanie?"
+	answers={[
+		{ pick: 'Zmień nazwę przycisku', name: 'Model prosty', text: 'Małe zmiany w tekstach i liczbach, zrobione w chwilę.' },
+		{ pick: 'Dodaj ekran mapy', name: 'Model zwykły', text: 'Tu trafia większość nowych rzeczy i poprawek.' },
+		{ pick: 'Napisz kod sieciowy', name: 'Model trudny', text: 'Duże systemy, podstępne błędy i uważne przeglądy.' },
+		{ pick: 'To niemożliwe zadanie', name: 'Na żądanie', text: 'Twój najmocniejszy model. Specy sięgają po niego tylko na twoją prośbę.' },
+	]}
+/>
+
+Przeciągnij model na inny poziom w sekcji **Modele do zadań** albo po prostu powiedz, którego chcesz: „Niech tę scenę napisze Opus”.
+
+## Druga opinia od innego modelu
+
+Gdy praca wymaga przeglądu, HeyGM woli model innej firmy niż ta, której model ją wykonał. Dwa modele o różnych nawykach wyłapią więcej niż jeden, który sprawdza sam siebie. [Sędzia](../../features/playtesting/#the-judge), który porównuje każdą wersję z twoją wizją, też jest jednym z twoich modeli i nigdy nie jest tym, który ją zbudował, o ile masz inny, wystarczająco mocny.
+
+## Autor wybrany z zamkniętymi oczami
+
+Historia to kwestia gustu, więc ma własne ustawienie. W [ślepym teście](../../features/story/) kilka modeli pisze ten sam moment, a ty wybierasz ten, który ci się podoba, zanim zobaczysz jego nazwę.
+
+## Następne kroki
+
+- [Ustaw limit](../costs/) tego, ile może wydać zadanie
+- [Używaj więcej niż jednego komputera](../computers/)
+- [Poznaj studio](../../features/studio/)

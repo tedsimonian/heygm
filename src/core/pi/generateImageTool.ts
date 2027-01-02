@@ -5,8 +5,8 @@ import { IMAGE_BACKGROUNDS, IMAGE_SIZES } from "./codexImage";
 
 /**
  * A helper's picture tool (an earlier task's and an approved plans;
- * docs/image-generation.md): one picture through the person's Codex plan
- * or Grok subscription, written as a new PNG or JPEG in the working copy or
+ * docs/image-generation.md): one picture through the person's Codex plan,
+ * Grok subscription or OpenRouter balance, written as a new PNG or JPEG in the working copy or
  * task folder. Served only while an account here may make pictures and its
  * switch is on when the session opens; each call reads the switches and
  * the allowance again.
@@ -17,7 +17,7 @@ export const GENERATE_IMAGE_TOOL_NAME = "generate_image";
 export const GENERATE_IMAGE_TOOL = helperTool({
   name: GENERATE_IMAGE_TOOL_NAME,
   label: "Make a picture",
-  description: `Make one picture through the person's Codex plan (OpenAI) or Grok subscription (xAI) and save it as a new PNG or JPEG; Grok makes only opaque JPEGs. Only the prompt and the references you name leave your conversation, to that service. For a change, call again with the picture as a reference and a new path.`,
+  description: `Make one picture through the person's Codex plan (OpenAI), Grok subscription (xAI) or OpenRouter balance (OpenAI's model) and save it as a new PNG or JPEG; Grok makes only opaque JPEGs. Only the prompt and the references you name leave your conversation, to that service. For a change, call again with the picture as a reference and a new path.`,
   parameters: Type.Object({
     prompt: Type.String({
       description: "What the picture shows: subject, style, colors, framing and any text.",

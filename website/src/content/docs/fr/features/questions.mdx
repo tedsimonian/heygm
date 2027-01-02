@@ -1,0 +1,39 @@
+---
+title: Des questions en images
+description: Transformez le jeu que vous avez en tête en décisions qu’un studio peut construire.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Vous savez exactement ce que le saut doit donner. L’expliquer, voilà le plus dur. Alors HeyGM pose une question à la fois, et dessine les réponses.
+
+<Try
+	scene="jump"
+	title="Comment le héros doit-il sauter ?"
+	alt="Un petit héros à capuche saute par-dessus un trou, la nuit. Sa trajectoire change selon le bouton que vous pressez."
+	pick={{ key: 'kind', options: ['Un long saut', 'Deux sauts en l’air', 'Une lente descente en flottant'] }}
+/>
+
+Vous venez de prendre une décision de design sans un seul mot technique. Dans HeyGM, ça ressemble à ça :
+
+<Look
+	alt="HeyGM demande comment le héros doit sauter, avec trois dessins au choix."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Votre propre jeu', text: 'Les dessins reprennent votre héros, vos lieux et vos règles. Pour un jeu de plateforme, on parle du saut. Pour un jeu d’horreur, de ce que le joueur ne peut pas voir.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Une suggestion', text: 'Chaque question vient avec la réponse que HeyGM choisirait pour votre jeu. Prenez-la, ou pas.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Vos mots', text: 'Écrivez votre propre réponse, ou dites-la à voix haute. Le studio la reçoit exactement comme vous l’avez formulée.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'De nouvelles', text: 'Appuyez sur <b>Aucun de ceux-là</b> pour une nouvelle série, ou sur <b>M’aider à choisir</b> pour en discuter avec le GM.' },
+	]}
+/>
+
+## Vos réponses restent
+
+Chaque réponse rejoint la vision de votre jeu, dans vos mots, et chaque gars la lit avant de commencer. Si une demande va plus tard à son encontre, HeyGM le dit, et vous décidez laquelle l’emporte.
+
+Vos goûts vous suivent aussi. Commencez un deuxième jeu, et HeyGM peut vous proposer vos choix de la dernière fois. C’est vous qui choisissez ce qu’il retient.
+
+## Et ensuite
+
+- [Essayez un choix avant qu’il soit construit](../try-first/), pour ceux qui doivent se ressentir
+- [Voyez où vos réponses sont gardées](../one-record/)
+- [Visez une sensation](../../learn/kinds-of-fun/), et les réponses viendront plus facilement

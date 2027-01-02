@@ -333,6 +333,7 @@ export type SetupExtras = {
   noteCutOff?: (accountId: string, cutOff: import("@shared/authFailure").CutOff) => void;
   /** A model's Settings name (`ModelSlots.nameOf`). */
   modelName?: (model: { provider: string; id: string }) => string;
+  costsMore?: StudioSupervisorOptions["costsMore"];
   serveability?: AccountServeability;
   /** Where the GM's reading of a refusal holds an account (`StudioSupervisorOptions.refusals`). */
   refusals?: StudioSupervisorOptions["refusals"];
@@ -728,6 +729,8 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
           modelLabel: (ref: { provider: string; id: string }) => ref.id,
         }
       : undefined);
+  // No folder is read for the branch its project merges into.
+  const projectBranch = async () => "main";
   const supervisor: StudioSupervisor = new StudioSupervisor({
     ...clock,
     jobEnds: studioJobEnds(db, extras.now, () => supervisor),
@@ -780,6 +783,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
     ...(extras.costLimits ? { costLimits: extras.costLimits(db) } : {}),
     ...(extras.noteCutOff ? { noteCutOff: extras.noteCutOff } : {}),
     ...(extras.modelName ? { modelName: extras.modelName } : {}),
+    ...(extras.costsMore ? { costsMore: extras.costsMore } : {}),
     ...(extras.serveability ? { serveability: extras.serveability } : {}),
     ...(extras.refusals ? { refusals: extras.refusals } : {}),
     ...(extras.quotaGateCleared ? { quotaGateCleared: extras.quotaGateCleared } : {}),
@@ -798,6 +802,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
     ...(extras.mergeReview ? { mergeReview: extras.mergeReview } : {}),
     ...(extras.mergeDecision ? { mergeDecision: extras.mergeDecision(db) } : {}),
     ...(extras.copiesOf ? { copiesOf: extras.copiesOf } : {}),
+    projectBranch,
     ...(extras.reviewGate ? { reviewGate: extras.reviewGate } : {}),
     ...(extras.gameChecks ? { gameChecks: extras.gameChecks } : {}),
     ...(extras.closePullRequest ? { closePullRequest: extras.closePullRequest } : {}),
@@ -876,6 +881,7 @@ export function setup(helper: FakeHelper, extras: SetupExtras = {}) {
   supervisor.setGmHooks(hooks);
   return {
     supervisor,
+    projectBranch,
     events,
     ops,
     opWakes,

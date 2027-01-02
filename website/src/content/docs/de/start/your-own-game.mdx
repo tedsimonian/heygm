@@ -1,0 +1,43 @@
+---
+title: Bring ein angefangenes Spiel mit
+description: Öffne den Ordner, sag, wie weit du bist, und gib die Jobs ab, die du nicht machen willst.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Das Projekt mit drei Levels und ohne Menü? Das Jam-Spiel, nach dem die Leute immer noch fragen? HeyGM kann dort weitermachen, wo du aufgehört hast.
+
+<Look
+	alt="Zwei Fenster von HeyGM: der Startbildschirm mit einem Knopf für ein vorhandenes Spiel und die Roadmap eines Spiels, das schon beim Schritt Bauen ist."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Öffne es', text: 'Drück auf <b>Mit einem vorhandenen Spiel beginnen</b> und wähl den Ordner, oder füg die Adresse von GitHub oder einer anderen Code-Seite ein.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Ordne es ein', text: 'HeyGM liest das Projekt und sagt dir, was es gefunden hat, bevor es etwas hinzufügt. Sag, wie weit du bist, und dein Spiel öffnet sich bei diesem Schritt.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Mach weiter', text: 'Bitte um das Erste auf deiner Liste. Ab da übernimmt das Studio.' },
+	]}
+/>
+
+## Gib die richtigen Jobs ab
+
+Behalt die Teile, die dir Spaß machen. Gib die weg, die schon ewig auf deiner Liste stehen.
+
+<Pick
+	title="Was nervt dich schon lange?"
+	answers={[
+		{ pick: 'Ein fehlendes Stück', name: '„Füg ein Pausenmenü hinzu, das zum Rest der UI passt.“', text: 'Der UI-Typ sieht sich deine Menüs an und macht eins, das aussieht, als wäre es schon immer da gewesen.' },
+		{ pick: 'Ein fieser Bug', name: '„Der Spielstand geht kaputt, wenn ich ein Level umbenenne. Finde heraus, warum.“', text: 'Der Code-Typ sucht die Ursache, behebt sie, und die neue Version wird geprüft, bevor sie zu dir zurückkommt.' },
+		{ pick: 'Balance', name: '„Sag mir, welche Waffe niemand nehmen würde.“', text: 'Gib deine Balance-Tabelle ab, und der Game-Design-Typ liest sie komplett. <a href="../../learn/balance/">Mehr zur Balance</a>' },
+		{ pick: 'Ein Tool', name: '„Bau mir einen Editor für die Gegnerwellen.“', text: 'Du bekommst einen, der für deine eigenen Dateien gemacht ist, und kannst jede Welle von Hand formen. <a href="../../features/editors/">Sieh dir die Editoren an</a>' },
+	]}
+/>
+
+## Dein Projekt bleibt dein Projekt
+
+- **Deine Engine, deine Ordner, deine Regeln.** HeyGM arbeitet mit dem, was da ist. Sag dem GM einmal, wie du Dinge benennst oder was sich nie ändern darf.
+- **Deine Dateien sind sicher.** Jeder Typ arbeitet in einer eigenen Kopie, bis die Arbeit bereit zum Zusammenführen ist.
+- **Noch nie mit Versionsverwaltung gearbeitet?** HeyGM legt dir einen Verlauf an und lässt alles weg, was nach einem Passwort oder einem Schlüssel aussieht.
+
+## Nächste Schritte
+
+- [Deine Engine verbinden](../../features/game-tools/), damit das Studio in deinem Projekt arbeiten kann
+- [HeyGM dein Spiel testen lassen](../../features/playtesting/)
+- [Sehen, wer was macht](../../features/studio/) im Studio

@@ -1,0 +1,51 @@
+---
+title: Liso ou engasgando
+description: Quando ele congela diz por que ele congela.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Um jogo liso desenha uma imagem nova 60 vezes por segundo, o que deixa uns 17 milésimos de segundo para cada uma. Quando uma imagem demora mais do que isso, o jogador sente um tranco, quase sempre no pior momento possível.
+
+<Try
+	scene="stutter"
+	alt="Um pequeno herói corre entre árvores. Embaixo, uma fileira de barras mostra quanto demorou cada imagem. Barras vermelhas e altas aparecem quando o jogo engasga."
+	pick={{ key: 'bad', options: ['Liso', 'Com engasgos'] }}
+/>
+
+O conserto tentador é simplificar tudo. Antes, pergunte *quando* acontece.
+
+## Ligue o momento a uma causa
+
+<Pick
+	title="Quando o seu jogo congela?"
+	answers={[
+		{ pick: 'Primeira explosão ou primeiro feitiço', name: 'O efeito ainda está sendo preparado', text: 'Prepare na tela de carregamento.' },
+		{ pick: 'Ao entrar em uma área nova', name: 'A área inteira carrega de uma vez', text: 'Comece a carregar antes de chegar.' },
+		{ pick: 'Chega uma onda grande', name: 'Coisa demais é criada em um momento só', text: 'Crie alguns de cada vez.' },
+		{ pick: 'Congelamentos curtos, toda hora', name: 'O jogo para para limpar a memória', text: 'Jogue menos fora, reaproveite mais.' },
+		{ pick: 'Mais lento quanto mais eu jogo', name: 'Algo se acumula e nunca vai embora', text: 'Ache o que não para de crescer.' },
+		{ pick: 'O celular fecha o jogo', name: 'Ele usa memória demais', text: 'Solte o que está longe.' },
+	]}
+/>
+
+Um congelamento pode ter duas causas, então trate isto como pistas.
+
+- **Preparar efeitos:** a Epic diz que um único efeito na Unreal pode levar [“dezenas de milissegundos ou mais”](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) na primeira vez. É mais do que uma imagem inteira pode demorar.
+- **Alguns de cada vez:** o exemplo da própria Epic cria [5 inimigos por imagem em vez de 30 de uma vez](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Limpar:** a Unity explica como isso pode [pausar o jogo inteiro](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), e como espalhar ao longo do tempo.
+- **Celulares:** o Android [fecha jogos que seguram memória demais](https://developer.android.com/games/optimize/memory-overview), muitas vezes enquanto você está em outro aplicativo.
+
+## O que você culpa pode ser inocente
+
+Imagine um shooter pequeno que fica mais lento a cada rodada. Ele é cheio de faíscas, então as faíscas parecem culpadas. A causa de verdade é que cada rodada nova começa a desenhar o jogo de novo sem parar a anterior. Depois de quinze rodadas, tudo está sendo desenhado dezesseis vezes. Conserte isso, e você pode ficar com todas as faíscas.
+
+## Meça, mude uma coisa, meça de novo
+
+Na Riot, alguém que programa League of Legends descreve o trabalho em [três passos](https://www.riotgames.com/en/news/random-acts-optimization): ache a parte mais lenta, entenda por que ela é lenta, depois mude e meça de novo. Para testar, encheram uma partida com nove jogadores controlados pelo computador e começaram uma luta enorme.
+
+Então teste o seu pior momento, não um calmo, no computador ou celular mais fraco em que você quer que o jogo rode.
+
+:::tip[Experimente]
+Jogue a mesma parte do seu jogo dez vezes sem fechar. Se a décima for mais lenta do que a primeira, algo está se acumulando. Conte ao seu GM o que fez e quando congelou. O HeyGM [fica de olho na velocidade e na memória](../../features/playtesting/) em todo playtest.
+:::

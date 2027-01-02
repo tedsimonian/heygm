@@ -4,27 +4,28 @@ import { z } from "zod";
  * The Image generation list in Settings → Intelligence (an earlier task's approved
  * plan; docs/image-generation.md): the places a helper's `generate_image`
  * may make a picture. Codex is the person's own Codex plan, Grok their own
- * Grok subscription (an approved plan), each shown while an
- * account of it that can make pictures is connected here or on a computer
- * that runs work.
+ * Grok subscription (an approved plan) and OpenRouter their own prepaid
+ * balance there, each shown while an account of it that can make pictures
+ * is connected here or on a computer that runs work.
  */
-export const IMAGE_GENERATION_ROWS = ["codex", "grok"] as const;
+export const IMAGE_GENERATION_ROWS = ["codex", "grok", "openrouter"] as const;
 export type ImageGenerationRow = (typeof IMAGE_GENERATION_ROWS)[number];
 export const imageGenerationRowSchema = z.enum(IMAGE_GENERATION_ROWS);
 
 /**
  * The choice: each row's switch, a row never switched absent. An absent
- * switch is on: the person's `image_default` answer on the plan, "On, like
- * the Web search rows", which the Grok row keeps.
+ * switch is on for a plan's row: the person's `image_default` answer on the
+ * plan, "On, like the Web search rows", which the Grok row keeps. It is off
+ * for OpenRouter, where each picture costs money: the person turns it on.
  */
 export const imageGenerationChoiceSchema = z
-  .object({ codex: z.boolean(), grok: z.boolean() })
+  .object({ codex: z.boolean(), grok: z.boolean(), openrouter: z.boolean() })
   .partial();
 export type ImageGenerationChoice = z.infer<typeof imageGenerationChoiceSchema>;
 
 /** Whether a row's switch is on under a choice. */
 export function imageRowAllowed(choice: ImageGenerationChoice, row: ImageGenerationRow): boolean {
-  return choice[row] !== false;
+  return row === "openrouter" ? choice.openrouter === true : choice[row] !== false;
 }
 
 /** The list as Settings draws it: the rows shown, in order, each with its switch. */
@@ -52,7 +53,8 @@ export function imageGenerationView(
  * on, its plan as the reading names it (absent before a reading), whether
  * its allowance is spent, and whether it keeps going on credits
  * (`answersOnCredits`). Only a Grok subscription sign-in is ever a Grok
- * account here: an API-key sign-in bills each picture in dollars.
+ * account here: an API-key sign-in bills each picture in dollars. An
+ * OpenRouter account is spent once the spending budget the person gave it is.
  */
 export type ImageAccount = {
   id: string;
@@ -72,15 +74,15 @@ export type ImageAccount = {
 };
 
 /**
- * What one call's picture needs from the service: a PNG, which only Codex
- * makes (xAI answered JPEG at both its low and medium quality), and
+ * What one call's picture needs from the service: a PNG, which Grok does
+ * not make (xAI answered JPEG at both its low and medium quality), and
  * a transparent background, which xAI has no setting for.
  */
 export type ImageNeeds = { png: boolean; transparent: boolean };
 
 /** Whether a row's service can make a picture with these needs. */
 export function imageRowMakes(row: ImageGenerationRow, needs: ImageNeeds): boolean {
-  return row === "codex" || (!needs.png && !needs.transparent);
+  return row !== "grok" || (!needs.png && !needs.transparent);
 }
 
 /**
@@ -93,19 +95,23 @@ export function isFreePlan(plan: string | undefined): boolean {
 }
 
 /**
- * Whether an account is served the tool as a session opens: its row's
- * switch is on, it is on, no request on it met a refusal for its plan since
- * its plan was last read, and a Codex account's plan is not a Free plan. A
- * plan not yet read is not called Free; the provider's refusal is what
- * stops it then, and marks it.
+ * Whether an account can make pictures at all, whatever its row's switch
+ * says: it is on, no request on it met a refusal for its plan since its plan
+ * was last read, and a Codex account's plan is not a Free plan. A plan not
+ * yet read is not called Free; the provider's refusal is what stops it
+ * then, and marks it.
  */
-export function imageAccountServes(choice: ImageGenerationChoice, account: ImageAccount): boolean {
+export function imageAccountAble(account: ImageAccount): boolean {
   return (
-    imageRowAllowed(choice, account.row) &&
     account.enabled &&
     account.planRefused !== true &&
     (account.row !== "codex" || !isFreePlan(account.plan))
   );
+}
+
+/** Whether an account is served the tool as a session opens: it can make pictures and its row's switch is on. */
+export function imageAccountServes(choice: ImageGenerationChoice, account: ImageAccount): boolean {
+  return imageRowAllowed(choice, account.row) && imageAccountAble(account);
 }
 
 /**
@@ -113,7 +119,8 @@ export function imageAccountServes(choice: ImageGenerationChoice, account: Image
  * call: it is served, its service can make the picture asked, and its
  * allowance allows it. A Codex account draws while its allowance is left or
  * it keeps going on credits; a Grok account only while its meter was read
- * with shared credits left. This is the rule that no picture request
+ * with shared credits left; an OpenRouter account while the spending budget
+ * it has, if any, is not spent. This is the rule that no picture request
  * reaches an account whose switch is off, that is off, whose plan is Free
  * or was refused, or whose allowance rules it out
  * (`src/core/image/imageService.test.ts` checks it in every case up to its
@@ -133,7 +140,8 @@ export function imageAccountDraws(
  * The accounts one call may try, in order: only those that may draw, the
  * helper's own account first, then Codex accounts with allowance left,
  * then Codex accounts on credits, then Grok accounts, each group in the
- * order given.
+ * order given. OpenRouter accounts come last, the helper's own one too: a
+ * plan already paid for is used before a picture costs money.
  */
 export function imageAccountsToTry(
   choice: ImageGenerationChoice,
@@ -142,8 +150,12 @@ export function imageAccountsToTry(
   own?: string,
 ): ImageAccount[] {
   const drawing = accounts.filter((account) => imageAccountDraws(choice, account, needs));
-  const rank = (account: ImageAccount) =>
-    account.id === own ? 0 : account.row === "grok" ? 3 : account.spent ? 2 : 1;
+  const rank = (account: ImageAccount) => {
+    if (account.row === "openrouter") return 4;
+    if (account.id === own) return 0;
+    if (account.row === "grok") return 3;
+    return account.spent ? 2 : 1;
+  };
   return drawing
     .map((account, index) => ({ account, index }))
     .sort((a, b) => rank(a.account) - rank(b.account) || a.index - b.index)
@@ -153,13 +165,20 @@ export function imageAccountsToTry(
 /** Why a row found no account to draw on, in the order a person would fix it. */
 export type ImageRefusal = "off" | "none" | "format" | "free" | "plan" | "unread" | "spent";
 
-/** Why each row found no account to draw on, read off the accounts as they stand, in the rows' order. */
+/**
+ * Why each row found no account to draw on, read off the accounts as they
+ * stand, in the rows' order. OpenRouter, off until the person turns it on,
+ * is named only while an account of it is on.
+ */
 export function imageRefusals(
   choice: ImageGenerationChoice,
   accounts: readonly ImageAccount[],
   needs: ImageNeeds,
 ): { row: ImageGenerationRow; reason: ImageRefusal }[] {
-  return IMAGE_GENERATION_ROWS.map((row) => ({
+  return IMAGE_GENERATION_ROWS.filter(
+    (row) =>
+      row !== "openrouter" || accounts.some((account) => account.row === row && account.enabled),
+  ).map((row) => ({
     row,
     reason: rowRefusal(
       row,

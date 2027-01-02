@@ -1,0 +1,37 @@
+---
+title: Nastavení enginu
+description: Nainstalujte a zprovozněte engine, krok za krokem.
+---
+import Pick from '../../../../components/Pick.astro';
+
+První instalace herního enginu může trvat déle než něco rozhýbat. Kterou verzi? Které z těch jedenácti políček? Proč chce nějaké SDK? HeyGM vás tím provede.
+
+<Pick
+	title="Máte už svůj engine?"
+	answers={[
+		{ pick: 'Myslím, že ano', name: 'Stiskněte Vyhledat', text: 'HeyGM prohledá váš počítač. Když tam je, máte hotovo.' },
+		{ pick: 'Je někde stranou', name: 'Stiskněte Vybrat složku', text: 'Ukažte HeyGM místo, kde ho máte.' },
+		{ pick: 'Ještě ne', name: 'Jděte podle kroků na obrazovce', text: 'Ve Windows a Linuxu dostanete stránku ke stažení od výrobce, soubor, který vybrat, volby, na kterých záleží, a ty, které nechat být. Na Macu stiskněte <b>Ukázat, jak ho nainstalovat</b> a GM vás tím provede.' },
+		{ pick: 'Nejde mi to', name: 'Stiskněte Nejde mi to, pomoz mi', text: 'Řekněte GM, co máte na obrazovce, a přijděte na to společně.' },
+	]}
+/>
+
+Instalujete vy, takže se na váš počítač nic nedostane bez vás. Až skončíte, stiskněte **Hledat znovu** a uvidíte, že to funguje.
+
+## Enginy, které HeyGM zná
+
+| | |
+| --- | --- |
+| **2D i 3D** | Godot, Unity, Unreal Engine, Defold |
+| **Udělané pro 2D** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **Udělané pro web** | Phaser, Babylon.js, PlayCanvas |
+| **Udělané pro příběhy** | Ren'Py, Twine |
+| **Pro lidi, kteří žijí v kódu** | MonoGame, Bevy |
+
+Váš engine v seznamu není? Napište jeho jméno. HeyGM pracuje s jakýmkoli enginem, i s takovým, který jste si napsali sami, a také úplně bez enginu.
+
+## Další kroky
+
+- [Vyberte engine](../../guides/engines/), který se k vaší hře hodí
+- [Připojte ho ke studiu](../game-tools/)
+- [Udělejte svou první hru](../../start/first-game/), úplně bez enginu

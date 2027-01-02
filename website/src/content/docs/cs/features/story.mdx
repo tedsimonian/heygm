@@ -1,0 +1,58 @@
+---
+title: Storyboard vaší hry
+description: Napište příběh, rozložte scény a nechte celé studio stavět podle nich.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Příběhy se ve hrách rozjíždějí. Jméno změní pravopis, postava zná tajemství o dvě kapitoly dřív a v předělu se pořád mluví o meči, který jste na jaře vyhodili. HeyGM drží příběh na jednom místě a všichni, kdo hru staví, ho čtou odtud.
+
+<Try
+	scene="branch"
+	title="Sova dá Pipovi nabídku"
+	alt="Malá mapa příběhu. Cesta se rozsvítí od sovy k Pipovi a pak k lampě a domů, nebo k lesu a truhle."
+	pick={{ key: 'pick', options: ['Vzít lampu', 'Věřit lesu'] }}
+/>
+
+## Celý příběh na jeden pohled
+
+<Look
+	alt="Obrazovka Příběh: čtyři karty scén ve dvou kapitolách jménem Lost a The way back. Dvě jsou označené jako schválené a dvě čekají na vás."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Scény', text: 'Vaše hra scénu po scéně, kapitolu po kapitole. Přesuňte kartu, nebo ji otevřete a pište scénář a větve.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Schváleno', text: 'Studio staví jen ze stránek, které jste schválili, takže nápad, nad kterým ještě přemýšlíte, se do hry nikdy nevkrade.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Čeká', text: 'S koncepty si můžete hrát. Když změníte schválenou stránku, HeyGM ukáže, která hotová práce vycházela z té staré.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Psát a Svět', text: 'Psát je na slova. Svět drží postavy, místa, předměty a tajemství, každé na vlastní stránce.' },
+	]}
+/>
+
+## Svět, který si sám sebe pamatuje
+
+Zmiňte kdekoli postavu a HeyGM její jméno podtrhne. Jeden pohled vám řekne, kdo to je, kde se poprvé objeví a s čím souvisí. Když jméno napíšete špatně, zachytí i to.
+
+Hledá také rozpory, třeba postavu, která ve druhé kapitole zemře a ve čtvrté si otevře krám, a ukáže vám oba řádky vedle sebe.
+
+## Pomoc, aniž byste ztratili svůj hlas
+
+Na kterékoli stránce si řekněte o návrh a pak ho použijte, změňte, nebo ignorujte. Nevíte, která AI má psát? **Zkuste slepý test:** dejte několika modelům stejnou chvíli, přečtěte si je se skrytými jmény a vyberte ten, který zní jako vaše hra.
+
+## Pro každý druh hry
+
+<Pick
+	title="Co váš příběh potřebuje?"
+	answers={[
+		{ pick: 'Scény', name: 'Scény', text: 'Kapitoly, předěly, volby a větve.' },
+		{ pick: 'Věci k nalezení', name: 'Věci k nalezení', text: 'Poznámky, stopy a tajemství, které si hráči skládají dohromady.' },
+		{ pick: 'Repliky', name: 'Repliky', text: 'Dialogy, které se mění podle toho, co hráč udělal.' },
+		{ pick: 'Vymyšlení lidé', name: 'Vymyšlení lidé', text: 'Davy, zákazníci a vesničané, vytvoření podle vašich pravidel.' },
+	]}
+/>
+
+Příběhová hra může využít všechno. Plošinovce možná stačí čtyři scény a hrdina.
+
+## Další kroky
+
+- [Vytvarujte ostatní systémy hry](../editors/) v editorech
+- [Dejte postavám hlas](../game-tools/) s ElevenLabs
+- [Přeložte příběh](../../guides/languages/), až budou slova hotová

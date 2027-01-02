@@ -1,0 +1,39 @@
+---
+title: Pytania z obrazkami
+description: Zamień grę, którą masz w głowie, w decyzje, które studio może zbudować.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Wiesz dokładnie, jaki ma być skok. Trudniej to wyjaśnić. Dlatego HeyGM pyta o jedną rzecz naraz i rysuje odpowiedzi.
+
+<Try
+	scene="jump"
+	title="Jak ma skakać bohater?"
+	alt="Mały bohater w kapturze skacze nocą nad przerwą. Tor lotu zmienia się zależnie od przycisku."
+	pick={{ key: 'kind', options: ['Jeden długi skok', 'Dwa skoki w powietrzu', 'Powolne opadanie'] }}
+/>
+
+Właśnie zapadła decyzja projektowa bez ani jednego technicznego słowa. W HeyGM wygląda to tak:
+
+<Look
+	alt="HeyGM pyta, jak ma skakać bohater, i daje do wyboru trzy rysunki."
+	stops={[
+		{ screen: 'question', area: '18 30 63 30', name: 'Twoja własna gra', text: 'Na rysunkach jest twój bohater, twoje miejsca i twoje zasady. Przy platformówce padnie pytanie o skakanie. Przy horrorze o to, czego gracz nie widzi.' },
+		{ screen: 'picked', area: '18 30 63 38', name: 'Podpowiedź', text: 'Każde pytanie ma odpowiedź, którą HeyGM wybrałby dla twojej gry. Weź ją albo nie.' },
+		{ screen: 'question', area: '18 60 63 8', name: 'Twoje słowa', text: 'Wpisz własną odpowiedź albo powiedz ją na głos. Studio dostanie ją słowo w słowo.' },
+		{ screen: 'question', area: '18 66 63 14', name: 'Nowe', text: 'Naciśnij <b>Żadna z nich</b>, żeby dostać nowy zestaw, albo <b>Pomóż mi wybrać</b>, żeby omówić to z GM.' },
+	]}
+/>
+
+## Twoje odpowiedzi zostają
+
+Każda odpowiedź staje się częścią wizji twojej gry, twoimi słowami, i każdy spec czyta ją przed rozpoczęciem pracy. Jeśli późniejsza prośba się z nią kłóci, HeyGM o tym powie, a ty zdecydujesz, co wygrywa.
+
+Twój gust też idzie dalej. Zacznij drugą grę, a HeyGM może zaproponować wybory z poprzedniej. Ty decydujesz, co zapamięta.
+
+## Następne kroki
+
+- [Wypróbuj wybór, zanim powstanie](../try-first/), gdy trzeba go poczuć
+- [Zobacz, gdzie są twoje odpowiedzi](../one-record/)
+- [Celuj w uczucie](../../learn/kinds-of-fun/), a odpowiedzi przyjdą łatwiej

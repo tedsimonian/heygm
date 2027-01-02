@@ -10,12 +10,16 @@ import { GameNotebook } from "./gameNotebook";
 import { GameNotebookReads } from "./gameNotebookReads";
 import type { GameNotebookInput } from "./gameNotebookTool";
 import { GameNotebookWaiting } from "./gameNotebookWaiting";
+import { type GameNotebookChangedFacts, renderGameNotebookChanged } from "./gameNotebookWakes";
 
 const GAME = "game";
 let db: AppDatabase;
 let game: string;
-let working: { id: string; key: string; worktreeDir?: string }[];
+let working: { id: string; key: string; worktreeDir?: string; activity?: "running" | "idle" }[];
 let told: { taskId: string; lines: string[] }[];
+/** Each whole notice, and the versions around the work of each job that landed. */
+let notices: { taskId: string; facts: GameNotebookChangedFacts }[];
+let ranges: Map<string, { from: string; to: string }>;
 let memory: GameNotebook;
 /** The jobs that closed with their work in the game. */
 let landed: Set<string>;
@@ -49,6 +53,8 @@ const facts = async () =>
   (await memory.open(GAME)).flatMap(({ page }) => page?.facts.map(({ says }) => says) ?? []);
 
 beforeEach(() => {
+  notices = [];
+  ranges = new Map();
   db = openDatabase(scratchDir("heygm-game-notebook-db-"));
   game = scratchDir("heygm-game-notebook-");
   git(game, "init", "-q");
@@ -67,7 +73,11 @@ beforeEach(() => {
       waiting: new GameNotebookWaiting(db),
       inGame: (taskId) => landed.has(taskId),
       atWork: () => working,
-      tell: (taskId, { lines }) => told.push({ taskId, lines }),
+      landed: (taskId) => ({ repoId: GAME, key: `MOTH-${taskId}`, ...ranges.get(taskId) }),
+      tell: (taskId, facts) => {
+        told.push({ taskId, lines: facts.lines });
+        notices.push({ taskId, facts });
+      },
       now: () => (clock += 1),
     });
   memory = open();
@@ -307,5 +317,73 @@ describe("who hears of a change", () => {
     const heard: string[] = [];
     await memory.tellThoseWorkingOn({ repoId: GAME, files, tell: (id) => heard.push(id) });
     expect(heard.sort()).toEqual(["combat", "writer"]);
+  });
+});
+
+describe("where a landed job changed the game", () => {
+  /** A job's copy of the game on its own branch, with one file changed there. */
+  const copyWith = (id: string, file: string, text: string) => {
+    const copy = join(scratchDir("heygm-game-notebook-landed-"), id);
+    git(game, "worktree", "add", "-q", "-b", `heygm/${id}`, copy);
+    writeFileSync(join(copy, file), text);
+    const task = working.find((each) => each.id === id);
+    if (task) Object.assign(task, { worktreeDir: copy, activity: "running" });
+    return copy;
+  };
+  const swing = (damage: number) =>
+    `function swing() {\n  // one\n  // two\n  // three\n  return ${damage};\n}\n`;
+  /** The writer's work on the sword goes into the game by a local merge. */
+  const writerLands = async () => {
+    const copy = copyWith("writer", "sword.js", swing(14));
+    git(copy, "commit", "-qam", "A stronger sword");
+    const from = git(game, "rev-parse", "HEAD").trim();
+    git(game, "merge", "-q", "--no-ff", "-m", "merge", "heygm/writer");
+    ranges.set("writer", { from, to: git(game, "rev-parse", "HEAD").trim() });
+    landed.add("writer");
+    working = working.filter(({ id }) => id !== "writer");
+    await memory.cameIn(GAME, "writer");
+  };
+  beforeEach(async () => {
+    writeFileSync(join(game, "sword.js"), swing(10));
+    git(game, "add", ".");
+    git(game, "commit", "-qm", "A sword");
+    mkdirSync(join(game, ".heygm/notebook"), { recursive: true });
+    await memory.look([GAME]);
+  });
+
+  it("tells a running helper that changed the same file, and no other", async () => {
+    copyWith("combat", "sword.js", swing(11));
+    copyWith("menu", "data/weapons.json", "{ }\n");
+    await writerLands();
+    expect(notices.map(({ taskId }) => taskId)).toEqual(["combat"]);
+    const words = notices[0] && renderGameNotebookChanged(notices[0].facts);
+    expect(words).toContain("MOTH-writer's work is in the game now: sword.js (swing).");
+    expect(words).toContain("You changed a file it changed too");
+  });
+
+  it("leaves a helper that waits for the person alone", async () => {
+    copyWith("combat", "sword.js", swing(11));
+    for (const task of working) task.activity = "idle";
+    await writerLands();
+    expect(notices).toEqual([]);
+  });
+
+  it("says the place in the one notice of a changed page, under the landed job's name", async () => {
+    copyWith("combat", "sword.js", swing(11));
+    const writer = working.find(({ id }) => id === "writer");
+    if (writer) writer.worktreeDir = scratchDir("heygm-game-notebook-writer-");
+    await as("writer", {
+      action: "write",
+      area: "combat",
+      revision: 0,
+      facts: sword("14."),
+      files: ["sword.js"],
+    });
+    await writerLands();
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toMatchObject({
+      taskId: "combat",
+      facts: { area: "combat", by: "MOTH-writer", where: "sword.js (swing)" },
+    });
   });
 });

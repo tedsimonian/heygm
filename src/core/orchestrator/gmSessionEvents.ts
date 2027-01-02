@@ -1,3 +1,4 @@
+import { refusedModelOf } from "@shared/authFailure";
 import type { AgentEmote } from "@shared/emotes";
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import { SEAT_COMMAND_TOOL_NAME } from "../axi/seatCommands";
@@ -179,6 +180,9 @@ export class GmSessionEvents {
       if (event.cutOff && this.host.seat.boundAccountId) {
         this.host.options.noteCutOff?.(this.host.seat.boundAccountId, event.cutOff);
       }
+      // A model the plan leaves out pauses nothing: the account stops offering
+      // it, and the turn is an ordinary failure with its card.
+      const cutOff = refusedModelOf(event.cutOff) === undefined ? event.cutOff : undefined;
       // A cut-off is a designed path: when it pauses the seat, the card the
       // ladder raises for its class speaks for it, in product words, never
       // the client's. One the account does not hold (a spent allowance with
@@ -186,7 +190,7 @@ export class GmSessionEvents {
       // card, its feed line, and the honest retry - never invisible and
       // retried.
       const pausing = Boolean(
-        event.cutOff && this.host.seat.pausesOnCutOff() && this.host.seat.pausesNow(),
+        cutOff && this.host.seat.pausesOnCutOff() && this.host.seat.pausesNow(),
       );
       const labeled = {
         ...event,
@@ -197,8 +201,8 @@ export class GmSessionEvents {
       this.host.turn.error = labeled.error;
       this.host.turn.failureKind ??= turnFailureReason(event.error, true);
       this.host.seat.noteRunaway(event.error);
-      if (event.cutOff) this.host.turn.cutOff = event.cutOff;
-      if (event.cutOff && this.host.seat.pausesOnCutOff()) {
+      if (cutOff) this.host.turn.cutOff = cutOff;
+      if (cutOff && this.host.seat.pausesOnCutOff()) {
         this.host.turn.pausing = pausing;
         if (this.host.turn.pausing) return;
       }

@@ -1,0 +1,56 @@
+---
+title: Einen Shop wählen
+description: Was jeder Shop kostet, was er behält und wie lange er dich warten lässt.
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Du kannst dein Spiel an mehr als einem Ort verkaufen, und viele tun das. Wichtig ist, wo du zuerst hingehst.
+
+<Pick
+	title="Welcher passt zu dir?"
+	answers={[
+		{ pick: 'Es ist mein erstes Spiel', name: 'Fang mit itch.io an', text: 'Es kostet nichts, es läuft im Browser, und deine Seite kann heute noch stehen.' },
+		{ pick: 'Ich will auf dem PC verkaufen', name: 'Steam, und fang früh an', text: 'Stell deine Seite online, sobald du etwas Vorzeigbares hast. Die Wartezeit ist lang, und Wunschlisten zählen ab dem ersten Tag.' },
+		{ pick: 'Ich will einen größeren Anteil', name: 'Nimm den Epic Games Store dazu', text: 'Er behält nichts von der ersten Million Dollar im Jahr.' },
+		{ pick: 'Es ist fürs Handy', name: 'Google Play', text: 'Such dir früh Tester. Ein neues persönliches Konto braucht 12 davon, 14 Tage lang.' },
+		{ pick: 'Ich habe schon ein Publikum', name: 'Deine eigene Website', text: 'Behalt alles außer der Zahlungsgebühr.' },
+	]}
+/>
+
+Ein guter Weg für ein erstes PC-Spiel: eine kostenlose Demo auf itch.io, während deine Steam-Seite Wunschlisten sammelt.
+
+## Was du behältst
+
+<Try
+	scene="share"
+	alt="Drei Münzstapel, einer pro Shop. Der rote Teil ist das, was der Shop behält."
+	slide={{ key: 'copies', label: 'Verkaufte Exemplare zu 10 $', from: 100, to: 5000, at: 1000, low: '100', high: '5.000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+Manche [Engines wollen auch einen Anteil](../engines/#what-engines-cost), sobald ein Spiel viel verdient.
+
+## Im Vergleich
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **Am besten für** | Demos, Jams, kleine Spiele und Web-Spiele | PC-Spiele | PC-Spiele | Android-Spiele |
+| **Startgebühr** | [Keine](https://itch.io/docs/creators/faq) | [100 $ pro Spiel](https://partner.steamgames.com/doc/gettingstarted/appfee), zurück nach 1.000 $ Umsatz | [100 $ pro Spiel](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [25 $, einmalig](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **Was er behält** | [Du bestimmst, 10 %, wenn du nichts änderst](https://itch.io/docs/creators/payments) | [30 %, weniger ab 10 Millionen $](https://techcrunch.com/?p=1753729) | [Nichts von der ersten 1 Million $ im Jahr, dann 12 %](https://store.epicgames.com/distribution) | [Hängt vom Land und der Zahlungsart ab](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **Plan ein** | Einen Nachmittag | [30 Tage](https://partner.steamgames.com/doc/gettingstarted/onboarding), nachdem du die Gebühr bezahlt hast | Etwa drei Wochen | [14 Tage mit 12 Testern](https://support.google.com/googleplay/android-developer/answer/14151465) bei einem neuen persönlichen Konto |
+| **Läuft im Browser** | [Ja](https://itch.io/docs/creators/html5) | Nein | Nein | Nein |
+
+Dazu können Kartengebühren kommen. Preise und Regeln wurden im Dezember 2026 geprüft, und bei jedem ist die Quelle verlinkt.
+
+## HeyGM hat die Checkliste
+
+Wähl beim Schritt Veröffentlichung deine Shops, und HeyGM zeigt dir der Reihe nach, was jeder von dir will: das Konto, die Gebühr, die Formulare, die Seite, die Altersfreigabe, den Upload und die letzte Prüfung. Die Schritte verlinken direkt auf die Seiten des Shops, und auf Veröffentlichen drückst du selbst.
+
+[Bereit machen für den Launch](../../features/launch/)
+
+## Nächste Schritte
+
+- [Mehr Sprachen sprechen](../languages/), damit mehr Leute es kaufen können
+- [Für die Zeit nach dem Launch planen](../../features/after-launch/)

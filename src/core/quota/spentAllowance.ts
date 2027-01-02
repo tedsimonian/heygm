@@ -1,5 +1,5 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { CutOff } from "@shared/authFailure";
+import { type CutOff, refusedModelOf } from "@shared/authFailure";
 import type { QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
 import { boundsNothing, classifyProviderWindows } from "@shared/quotaSignals";
 import type { HoldSeen } from "../pi/accountVault";
@@ -179,6 +179,10 @@ export function recordCutOff(
   cutOff: CutOff,
   now: number,
 ): void {
+  if (refusedModelOf(cutOff) !== undefined) {
+    seams.hold(accountId, cutOff);
+    return;
+  }
   if (cutOff.class === "no_headroom" && cutOff.model && cutOff.limit !== undefined) {
     // A spent model-group limit (Antigravity's usage report, read when the
     // turn failed) holds that model alone, whatever room the account's other

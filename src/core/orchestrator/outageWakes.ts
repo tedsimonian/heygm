@@ -89,6 +89,8 @@ export type OutageFacts =
       moveTo?: string;
       /** The provider that refused it, as the person names it. */
       provider?: string;
+      /** The one model its account may not use (`codexRefusedModel`), which no steer or restart passes. */
+      refusedModel?: string;
     }
   | {
       /**
@@ -329,6 +331,7 @@ export function stuckWake(
     refusals: number;
     moveTo?: string;
     provider?: string;
+    refusedModel?: string;
   },
 ): TypedWake {
   return {
@@ -343,6 +346,7 @@ export function stuckWake(
       refusals: stuck.refusals,
       ...(stuck.moveTo ? { moveTo: stuck.moveTo } : {}),
       ...(stuck.provider ? { provider: stuck.provider } : {}),
+      ...(stuck.refusedModel ? { refusedModel: stuck.refusedModel } : {}),
     },
   };
 }
@@ -596,6 +600,24 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
   }
 }
 
+type StuckFacts = Extract<WakeFacts, { kind: "provider-stuck" }>;
+
+function stuckWords(facts: StuckFacts): string {
+  // i18n-exempt: served to the GM, never shown to a person
+  return `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" is stuck at its provider: the provider refused its request the same way ${facts.refusals} times in a row since ${new Date(facts.since).toISOString()}: ${facts.error}.${serverReasonWords(facts.serverReason)} The host stopped retrying and keeps its guidance; nothing is lost. Answer it one way: ${seatTool("steer_helper")} with new words; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If the answer meets the same refusal, you hear at once. Until you answer it counts as idle.`;
+}
+
+/** A task on a model its account may not use: a steer or a restart meets the same refusal. */
+function refusedModelWords(facts: StuckFacts, model: string): string {
+  const way = facts.moveTo
+    ? // i18n-exempt: served to the GM, never shown to a person
+      `${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}`
+    : // i18n-exempt: served to the GM, never shown to a person
+      "no other model can take it now, so ask the user on a card which account or model it goes on with";
+  // i18n-exempt: served to the GM, never shown to a person
+  return `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" stopped: its account may not use ${model}: ${facts.error.replace(/\.$/, "")}. The account no longer offers that model, so nothing picks it there again, and the host keeps the task's guidance. A steer or a restart meets the same refusal. Its way on: ${way}. Until you answer it counts as idle.`;
+}
+
 export const OUTAGE_WORDS: KindWords<OutageFacts> = {
   // i18n-exempt: served to the GM, never shown to a person
   "claude-disconnected": ({ label, moving, remaining }) =>
@@ -611,8 +633,9 @@ export const OUTAGE_WORDS: KindWords<OutageFacts> = {
     `[gm-op] ${facts.helper}'s turn on task ${facts.task.id} "${facts.task.title}" failed at the provider: ${facts.error}.${serverReasonWords(facts.serverReason)}${keptReportWords(facts.keptReport)}${sameAccountWords(facts.sameAccount)}${sameComputerWords(facts.sameComputer)} Nothing was set aside: the host keeps its guidance and retries it on its own, backing off to every 15 minutes, so do not resend it. ${facts.spentAllowance ? "Its plan's allowance ran out and comes back when it resets, so you will hear when it answers again, not while it waits." : "You will hear when it answers again, and if it is still failing in 15 minutes."} You can still steer or interrupt it.`,
   "outage-still-down": (facts) =>
     `[gm-op] ${facts.helper ?? `the helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is still failing at the provider after ${Math.round(facts.downMs / 60_000)} minutes and ${facts.failures} tries. Its guidance is kept and retried every 15 minutes until the provider answers; nothing is lost. You can steer or interrupt it, or wait.`,
+  // i18n-exempt: served to the GM, never shown to a person
   "provider-stuck": (facts) =>
-    `[gm-op] ${facts.helper} on task ${facts.task.id} "${facts.task.title}" is stuck at its provider: the provider refused its request the same way ${facts.refusals} times in a row since ${new Date(facts.since).toISOString()}: ${facts.error}.${serverReasonWords(facts.serverReason)} The host stopped retrying and keeps its guidance; nothing is lost. Answer it one way: ${seatTool("steer_helper")} with new words; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If the answer meets the same refusal, you hear at once. Until you answer it counts as idle.`,
+    facts.refusedModel ? refusedModelWords(facts, facts.refusedModel) : stuckWords(facts),
   // i18n-exempt: served to the GM, never shown to a person
   "crash-held": (facts) =>
     `[gm-op] ${facts.helper ?? `The helper on ${facts.key}`} on task ${facts.task.id} "${facts.task.title}" is held: ${facts.computer ?? "the app"} ${CRASH_HELD_WORDS}, so its turn may be what takes it down, such as a build or test that uses up the computer's memory. The host stopped running that turn and keeps its guidance; nothing is lost, and the other helpers carry on. Answer it one way: ${seatTool("steer_helper")} with new words that avoid what brought it down; ${seatTool("update_task")} task ${facts.key} unstick restart, to continue in a fresh conversation from its brief and record${facts.moveTo ? `; or ${seatTool("update_task")} task ${facts.key} unstick move, to move it to ${facts.moveTo}${facts.provider ? ` off ${facts.provider}` : ""}` : ""}. If ${facts.computer ?? "the app"} stops under its turn again before a turn ends, you hear again. Until you answer it counts as idle.`,

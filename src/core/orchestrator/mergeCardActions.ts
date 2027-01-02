@@ -572,8 +572,8 @@ export class MergeCardActions {
     const { tasks } = this.core.options;
     const builder = tasks.get(taskId);
     if (!builder) throw new Error("The task no longer exists.");
-    if (builder.delivery?.reviewOnly)
-      tasks.delivery.recordChangeEvidence(taskId, { reviewOnly: false });
+    // The helper tested the version it offered, so the review reads that proof and asks for no second run.
+    tasks.delivery.recordChangeEvidence(taskId, { reviewOnly: true });
     const before = tasks.policiesOf(builder);
     if (before?.rigor.value !== "reviewed") {
       tasks.updateFields(

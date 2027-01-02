@@ -107,6 +107,24 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.members()).toEqual([PARSER.id, EXPORT.id]);
   });
 
+  // Only an approval kept to the version its question was asked at waited here, so one the
+  // project's setting gave could ride a batch past a ban still being read.
+  it("waits for a direction still being read before it merges what the project's setting approved", async () => {
+    let reading: "checking" | undefined = "checking";
+    const at = home(undefined, { mergeDecision: () => reading });
+    at.approve(PARSER, approvalOf(PARSER, { issuer: "autonomy" }));
+    await at.pass();
+    at.forge.report([{ name: "build", state: "success" }], "clean");
+    await at.pass();
+    const sent = () => at.forge.calls.filter((call) => call.startsWith("putIn")).length;
+    expect(sent()).toBe(0);
+    expect(at.members()).toEqual([PARSER.id]);
+    reading = undefined;
+    await at.pass();
+    expect(sent()).toBe(1);
+    expect(at.record().open).toBeUndefined();
+  });
+
   // An outside pull request a review task approved on its saved-story card, put in line.
   function outsideApproved(at: ReturnType<typeof home>) {
     const head = "5d4c3b2a1908f7e6d5c4b3a291807f6e5d4c3b2a";

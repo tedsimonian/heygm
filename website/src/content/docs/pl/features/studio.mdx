@@ -1,0 +1,73 @@
+---
+title: Studio
+description: Jeden GM do rozmowy i tylu agentów AI, ilu potrzebuje twoja gra.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM to fabryka oprogramowania dla gier, a w fabryce pracuje wielu agentów AI naraz. Można zarządzać nimi wszystkimi w pojedynkę. Można też rozmawiać z jednym.
+
+Ten jeden to twój **GM**. W grze fabularnej mistrz gry słucha graczy i prowadzi całą przygodę. Twój słucha ciebie i prowadzi studio.
+
+<Look
+	alt="Studio: czerwona konsolka na środku płytki drukowanej, a wokół niej kartridże przy pracy w miejscach o nazwach projekt gry, historia, poziomy, interfejs, dźwięk, grafika, animacja, kod, testy i wydanie."
+	stops={[
+		{ screen: 'studio', name: 'Płytka', text: 'Twoje studio przy pracy. Widać, ile się dzieje, bez czytania wszystkiego.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'GM', text: 'Zamienia to, co mówisz, w zadania, rozdziela je i przynosi ci wyniki.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Specy', text: 'Świecący kartridż pracuje. Ten, który wyskakuje, potrzebuje ciebie. Naciśnij go, żeby zobaczyć, o co go poproszono, jakiego modelu używa i ile wydał.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Zadania', text: 'Każde zadanie ma prostą nazwę i możesz je otworzyć, kiedy chcesz.' },
+	]}
+/>
+
+## Tylu speców, ilu trzeba
+
+Trzech programistów, czterech grafików i tester w tej samej chwili? GM uruchomi ich wszystkich. Jedyne granice to twój komputer i twój plan AI, a zawsze możesz [dodać kolejny komputer](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Jak duże jest zadanie?"
+	alt="GM na środku dużej płytki. Im większe zadanie, tym więcej kartridży wskakuje na miejsca wokół niego."
+	slide={{ key: 'much', label: 'Rozmiar zadania', from: 0, to: 100, at: 35, low: 'Drobna poprawka', high: 'Całe demo' }}
+/>
+
+## Poznaj speców
+
+Każda część tworzenia gry ma swojego speca.
+
+<Pick
+	title="Kto co robi?"
+	answers={[
+		{ pick: 'Projekt gry', name: 'Spec od projektu gry', text: 'Zasady, systemy i to, jak gra uczy sama z siebie, bez ściany tekstu w samouczku.' },
+		{ pick: 'Historia', name: 'Spec od historii', text: 'Postacie, sceny, wybory i dialogi. <a href="../story/">Zobacz storyboard</a>' },
+		{ pick: 'Poziomy', name: 'Spec od poziomów', text: 'Mapy, tempo i miejsce na pierwszy straszny moment.' },
+		{ pick: 'Interfejs', name: 'Spec od interfejsu', text: 'Menu, HUD i wszystko, co czytają gracze.' },
+		{ pick: 'Dźwięk', name: 'Spec od dźwięku', text: 'Efekty, muzyka i głosy.' },
+		{ pick: 'Grafika', name: 'Spec od grafiki', text: 'Obrazy, sprite’y, modele i jeden styl, który trzyma to razem. <a href="../art-and-sound/">Grafika i dźwięk</a>' },
+		{ pick: 'Animacja', name: 'Spec od animacji', text: 'Ruch, wyczucie czasu i odczucie. To dzięki niemu skok jest przyjemny.' },
+		{ pick: 'Kod', name: 'Spec od kodu', text: 'Kod, dzięki któremu wszystko działa.' },
+		{ pick: 'Testy', name: 'Spec od testów', text: 'Gra w kolejne wersje i sprawdza pracę innych. <a href="../playtesting/">Jak działają playtesty</a>' },
+		{ pick: 'Wydanie', name: 'Spec od wydania', text: 'Wersje, sklepy i aktualizacje.' },
+	]}
+/>
+
+Nigdy nie musisz wybierać. Powiedz „niech boss będzie straszniejszy”, a GM ustali, czy to sprawa dźwięku, animacji czy obu naraz.
+
+## Co się dzieje, gdy o coś prosisz
+
+1. **Mówisz, czego chcesz,** pisząc albo [na głos](../../setup/voice-and-shortcuts/).
+2. **GM to dzieli.** Zadania, które od siebie nie zależą, idą w tym samym czasie.
+3. **Każdy spec pracuje na własnej kopii** gry, więc nikt nikomu nie wchodzi w drogę.
+4. **HeyGM [sprawdza wynik](../playtesting/).** Otwiera grę, gra w nią i daje ją sędziemu do porównania z twoją wizją. Wersja, która nie przejdzie, wraca.
+5. **Ty w nią grasz.** Zatrzymaj ją, poproś o kolejne podejście albo odrzuć.
+
+:::tip[Mów jak na planie filmowym]
+Powiedz, co ma czuć gracz. „W jaskini ma się chcieć wstrzymać oddech” zaprowadzi cię dalej niż „zmniejsz światło otoczenia o 20%”. Jeśli chcesz dokładnie 20%, powiedz to, a dostaniesz dokładnie 20%.
+:::
+
+## Następne kroki
+
+- [Niech studio buduje dalej](../keep-building/), gdy robisz coś innego
+- [Odpowiadaj obrazkami](../questions/), gdy brakuje słów
+- [Zobacz, jak studio dzieli jeden zapis](../one-record/) twojej gry
+- [Wybierz, które modele robią które zadania](../../setup/ai/)

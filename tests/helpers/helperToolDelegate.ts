@@ -43,6 +43,7 @@ export function helperToolDelegate(): Required<
       return { text: "made" };
     },
     imageChoice: () => ({ choice: {} }),
+    imagePaid: () => false,
     onImageUsage: (input) => {
       calls.push({ callback: "onImageUsage", input });
     },

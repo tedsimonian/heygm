@@ -16,7 +16,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { formatDurationShort } from "../../src/shared/quotaSignals";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
-import { launchApp, SHORT_TICK } from "./launch";
+import { launchApp, OPEN_AN_HOUR, SHORT_TICK } from "./launch";
 import { closeAdvanced, openCardRest, taskKey } from "./rails";
 import {
   STUCK_ALERT_ANSWER,
@@ -285,7 +285,11 @@ test("a helper stopped behind its outcome note is nudged about that note, and GM
     idleSince: now - 25 * 60_000,
   });
 
-  const launched = await launchApp({ withMockProvider: true, userDataDir });
+  const launched = await launchApp({
+    withMockProvider: true,
+    userDataDir,
+    env: OPEN_AN_HOUR,
+  });
   const sorts = () => new DecisionStore(db).recent(100);
   const factsOf = (taskId: string, kind: string) =>
     sorts().find((row) => row.taskId === taskId && row.facts?.kind === kind) ?? null;
@@ -335,6 +339,56 @@ test("a helper stopped behind its outcome note is nudged about that note, and GM
         2,
       ),
     );
+    await launched.close();
+    db.close();
+  }
+});
+
+/**
+ * The person's ask: "Time while closed should not count." One
+ * helper was due its nudge, another its GM's wake, and a third was past
+ * both, when the app closed for three hours.
+ *
+ * Promised result: the launch puts the third on the app's own card, which
+ * costs nothing, and starts no paid turn for the other two.
+ * Completion: the card on screen, two more passes of the tick, and a stand-in
+ * provider that heard of neither task. Platform: Electron, the hermetic
+ * launcher and the stand-in provider; no account or outside service.
+ */
+test("opening the app starts no paid work for helpers that were idle while it was closed", async () => {
+  const userDataDir = scratchDir("heygm-idle-ladder-closed-");
+  const db = openDatabase(userDataDir);
+  const tasks = new TaskService({ db });
+  const now = Date.now();
+  const closedAt = now - 3 * 60 * 60_000;
+  const seed = (id: string, title: string, rung: 0 | 1 | 2, count: number) => {
+    const worktreeDir = join(userDataDir, "worktrees", id);
+    mkdirSync(worktreeDir, { recursive: true });
+    seedTask(tasks, { id, title, status: "completed", worktreeDir, outcome: `${title}: started.` });
+    tasks.turns.recordRecovery(id, {
+      rung,
+      count,
+      at: rung === 0 ? null : closedAt - 5 * 60_000,
+      idleSince: closedAt - 25 * 60_000,
+    });
+  };
+  seed("due-a-nudge", "Draw the map", 0, 0);
+  seed("due-a-wake", "Tune the jump", 1, 0);
+  seed("past-both", TASK_TITLE, 2, 2);
+
+  const launched = await launchApp({ withMockProvider: true, userDataDir, env: SHORT_TICK });
+  try {
+    const { page } = launched;
+    const title = await stallTitle(page, "past-both", TASK_TITLE, closedAt - 25 * 60_000);
+    await expect(shownCard(page, title)).toBeVisible();
+    // Two passes of the shortened tick after the sweep that raised the card.
+    await page.waitForTimeout(4_500);
+    const rows = new DecisionStore(db).recent(100);
+    expect(
+      rows.filter((row) => row.taskId === "due-a-nudge" || row.taskId === "due-a-wake"),
+    ).toEqual([]);
+    expect(launched.mockProvider?.requestBodies() ?? []).toEqual([]);
+  } finally {
     await launched.close();
     db.close();
   }
@@ -431,7 +485,11 @@ test("a standing task's card comes only after the GM let two wakes go, and a wai
   // The next-move check runs at the boot sweep and then on each pass of the
   // app's tick, once a minute unless shortened; every two seconds, any pass
   // the card or the second wake needs lands within each expectation's wait.
-  const launched = await launchApp({ userDataDir, withMockProvider: true, env: SHORT_TICK });
+  const launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: { ...SHORT_TICK, ...OPEN_AN_HOUR },
+  });
   try {
     const { page } = launched;
     const title = nextMoveCardTitle("Tidy the export");

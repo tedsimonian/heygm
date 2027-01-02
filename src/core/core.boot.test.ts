@@ -451,7 +451,11 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // task and its call, so they read whole and are refused for the task
       // that is not on that computer.
       const device = { kind: "device" as const, deviceId: "mini" };
-      const nothingToRead = new Set<string>(["gm:work:web-search-choice", "gm:work:image-choice"]);
+      const nothingToRead = new Set<string>([
+        "gm:work:web-search-choice",
+        "gm:work:image-choice",
+        "gm:work:image-paid",
+      ]);
       for (const channel of WORK_INVOKE_CHANNELS)
         await expect(
           booted.dispatch(channel, [{ task: "t1", callId: "c1" }], device),

@@ -6,6 +6,7 @@ import {
   type StoryOnPurpose,
   type StoryOutline,
   type StoryPage,
+  type StoryPlaced,
   type StorySuggestion,
   type StoryUse,
   sameContent,
@@ -278,6 +279,72 @@ export class StoryStore {
     }));
   }
 
+  /** Where a task put a page; said again, it takes the place of what the task said before. */
+  notePlaced(projectId: string, placed: Omit<StoryPlaced, "landed">): void {
+    this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown to a person
+        `INSERT INTO story_placed
+           (page_id, task_id, project_id, place, picture, lines_json, version, placed_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (page_id, task_id) DO UPDATE SET
+           place = excluded.place, picture = excluded.picture, lines_json = excluded.lines_json,
+           version = excluded.version, placed_at = excluded.placed_at`,
+      )
+      .run(
+        placed.pageId,
+        placed.taskId,
+        projectId,
+        placed.place,
+        placed.picture ?? null,
+        JSON.stringify(placed.lines),
+        placed.version,
+        placed.at,
+      );
+  }
+
+  placed(projectId: string): Omit<StoryPlaced, "landed">[] {
+    const rows = this.db
+      // i18n-exempt: SQL, never shown to a person
+      .prepare("SELECT * FROM story_placed WHERE project_id = ? ORDER BY placed_at, page_id")
+      .all(projectId) as {
+      page_id: string;
+      task_id: string;
+      place: string;
+      picture: string | null;
+      lines_json: string;
+      version: number;
+      placed_at: number;
+    }[];
+    return rows.map((row) => ({
+      pageId: row.page_id,
+      taskId: row.task_id,
+      place: row.place,
+      ...(row.picture ? { picture: row.picture } : {}),
+      lines: JSON.parse(row.lines_json) as string[],
+      version: row.version,
+      at: row.placed_at,
+    }));
+  }
+
+  noteAsked(projectId: string, pageId: string, now: number): void {
+    this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown to a person
+        `INSERT INTO story_asked (page_id, project_id, asked_at) VALUES (?, ?, ?)
+         ON CONFLICT (page_id) DO UPDATE SET asked_at = excluded.asked_at`,
+      )
+      .run(pageId, projectId, now);
+  }
+
+  asked(projectId: string): StoryBook["asked"] {
+    const rows = this.db
+      // i18n-exempt: SQL, never shown to a person
+      .prepare("SELECT page_id, asked_at FROM story_asked WHERE project_id = ?")
+      .all(projectId) as { page_id: string; asked_at: number }[];
+    return rows.map((row) => ({ pageId: row.page_id, at: row.asked_at }));
+  }
+
   sayOnPurpose(projectId: string, { pageId, key }: StoryOnPurpose, now: number): void {
     this.db
       .prepare(
@@ -297,7 +364,7 @@ export class StoryStore {
   }
 
   /** The whole story but its tasks' titles, which the record's own owner knows. */
-  book(projectId: string): Omit<StoryBook, "uses"> {
+  book(projectId: string): Omit<StoryBook, "uses" | "placed"> {
     const { outline, revision } = this.outline(projectId);
     const pages = this.pages(projectId);
     const here = new Set(pages.map(({ id }) => id));
@@ -311,6 +378,7 @@ export class StoryStore {
         .filter(({ pageId }) => pageId === undefined || here.has(pageId))
         .map(({ projectId: _project, ...rest }) => rest),
       onPurpose: this.onPurpose(projectId),
+      asked: this.asked(projectId),
     };
   }
 }

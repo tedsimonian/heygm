@@ -21,7 +21,8 @@ import { focusOn, pressKey, pressWindowKey } from "./windowKeys";
  * keyboard and stays off after a restart; with no Codex account the list is
  * not there. An approved plan adds a Grok row after Codex while a
  * Grok subscription sign-in is connected, on until switched off; a Grok API
- * key shows no row.
+ * key shows no row. An OpenRouter account adds a row that starts off, since
+ * each picture costs money, and stays on once turned on.
  */
 
 let launched: LaunchedApp | undefined;
@@ -196,4 +197,46 @@ test("a Grok API key alone shows no Image generation list", async () => {
   await expect(list).toBeAttached();
   await expect(list).toBeHidden();
   await expect(list.locator("[data-setting-row]")).toHaveCount(0);
+});
+
+test("a connected OpenRouter account shows its row, off, and its switch turned on by keyboard stays on", async () => {
+  const userDataDir = scratchDir("heygm-image-generation-openrouter-");
+  seedAccountRoot(userDataDir);
+  seedAccountStore(userDataDir, "openrouter", "acct-openrouter");
+  seedAccountAuth(userDataDir, "openrouter", "acct-openrouter", {
+    openrouter: { type: "api_key", key: ["openrouter", "invented-key-for-tests"].join("-") },
+  });
+  seedAccountRegistry(userDataDir, [
+    {
+      id: "acct-openrouter",
+      providerId: "openrouter",
+      kind: "api_key",
+      label: "Personal",
+      enabled: true,
+      createdAt: Date.parse("2026-08-01T00:00:00Z"),
+    },
+  ]);
+  launched = await launchApp({ userDataDir, withMockProvider: true });
+  const { homeDir } = launched;
+  await openIntelligence(launched);
+  const openRouterSwitch = (app: LaunchedApp) =>
+    imageList(app).getByRole("switch", {
+      name: m.settingsImageGenerationAllow({ source: "OpenRouter" }),
+    });
+  const rows = imageList(launched).locator("[data-setting-row]");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.nth(0)).toContainText(m.settingsImageGenerationOpenrouterUses());
+  await expect(rows.nth(0)).toContainText(m.settingsImageGenerationOpenrouterWhere());
+  const row = openRouterSwitch(launched);
+  await expect(row).toHaveAttribute("aria-checked", "false");
+
+  await focusOn(row);
+  await pressKey(row, "Space");
+  await expect(row).toHaveAttribute("aria-checked", "true");
+  await expect.poll(() => savedChoice(userDataDir)).toEqual({ openrouter: true });
+
+  await launched.close();
+  launched = await launchApp({ userDataDir, homeDir, withMockProvider: true });
+  await openIntelligence(launched);
+  await expect(openRouterSwitch(launched)).toHaveAttribute("aria-checked", "true");
 });

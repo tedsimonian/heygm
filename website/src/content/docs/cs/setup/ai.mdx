@@ -1,0 +1,49 @@
+---
+title: Vaše AI a modely
+description: Pohánějte studio tou AI, kterou už platíte.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM vám neprodává další předplatné. Připojte to, které máte, a poběží na něm celé studio.
+
+<Pick
+	title="Co máte?"
+	answers={[
+		{ pick: 'Předplatné', name: 'Přihlaste se a jeďte', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code nebo OpenCode Go. Antigravity funguje pro borce, zatímco váš GM běží na některém z ostatních.' },
+		{ pick: 'Účet API', name: 'Plaťte podle využití', text: 'Připojte OpenRouter nebo Amazon Bedrock a plaťte poskytovateli za to, co využijete.' },
+		{ pick: 'Vlastní server', name: 'Přineste vlastní model', text: 'Funguje každý server, který mluví běžným API pro AI, i modely na vašem vlastním počítači.' },
+		{ pick: 'Několik z nich', name: 'Používejte je společně', text: 'Když jednomu dojde příděl, HeyGM přesune čekající práci k jinému, nebo se vás nejdřív zeptá.' },
+	]}
+/>
+
+Účet přidáte, pozastavíte nebo odeberete v **Nastavení > AI a útrata > Účty AI**.
+
+## Správný model pro každý úkol
+
+Přejmenovat tlačítko nepotřebuje stejný mozek jako psát netcode. HeyGM dělí modely do úrovní, takže snadné úkoly jsou rychlé a levné a nejsilnější modely si šetří síly.
+
+<Pick
+	title="Který model úkol dostane?"
+	answers={[
+		{ pick: 'Přejmenovat tlačítko', name: 'Jednoduchý model', text: 'Malé změny textu a čísel, hotové za chvilku.' },
+		{ pick: 'Přidat obrazovku s mapou', name: 'Běžný model', text: 'Sem spadne většina novinek a oprav.' },
+		{ pick: 'Napsat netcode', name: 'Těžký model', text: 'Velké systémy, záludné chyby a pečlivé kontroly.' },
+		{ pick: 'Ten nemožný', name: 'Na vyžádání', text: 'Váš nejsilnější model. Borci po něm sáhnou, jen když si o to řeknete.' },
+	]}
+/>
+
+Přetáhněte model do jiné úrovně v části **Modely pro úkoly**, nebo prostě řekněte, který chcete: „Tuhle scénu ať napíše Opus.“
+
+## Druhý názor od jiného modelu
+
+Když práce potřebuje kontrolu, dá HeyGM přednost modelu od jiné firmy, než je ten, který ji udělal. Dva modely s různými zvyky zachytí víc než jeden, který kontroluje sám sebe. [Porota](../../features/playtesting/#the-judge), která porovnává každou verzi s vaší vizí, je také jeden z vašich modelů a nikdy to není ten, který verzi postavil, pokud máte jiný dost silný.
+
+## Autor vybraný se zavřenýma očima
+
+Příběh je věc vkusu, a tak má vlastní nastavení. Ve [slepém testu](../../features/story/) napíše několik modelů stejnou chvíli a vy vyberete ten, který se vám líbí, dřív než uvidíte jeho jméno.
+
+## Další kroky
+
+- [Nastavte limit](../costs/), kolik smí úkol utratit
+- [Používejte víc než jeden počítač](../computers/)
+- [Seznamte se se studiem](../../features/studio/)

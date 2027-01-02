@@ -1,0 +1,71 @@
+---
+title: Die Roadmap
+description: Acht Schritte von der ersten Idee zu einem Spiel, das Leute spielen, und alles danach.
+---
+import Look from '../../../../components/Look.astro';
+import Try from '../../../../components/Try.astro';
+
+Jedes Spiel kommt an einen Punkt, an dem du vierzig Dinge zu tun hast und nicht weißt, welches zählt. Die Roadmap zeigt, wo dein Spiel steht, was als Nächstes kommt und welche eine Entscheidung auf dich wartet.
+
+<Try
+	scene="road"
+	title="Acht Schritte"
+	alt="Acht Module an einem Draht. Das, auf das du drückst, hebt sich aus seinem Steckplatz, und der Draht leuchtet bis dorthin."
+	pick={{ key: 'step', options: ['Idee', 'Prototyp', 'Plan', 'Bauen', 'Demo', 'Feinschliff', 'Veröffentlichung', 'New Game+'] }}
+/>
+
+<Look
+	alt="Die Roadmap in HeyGM: acht Schritte als Module an einem leuchtenden Draht, mit einer gepunkteten Linie von Demo zurück zu Bauen."
+	stops={[
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Dein Weg', text: 'Fertige Schritte leuchten. Der GM steht auf dem, bei dem du gerade bist.' },
+		{ screen: 'roadmap', area: '7 34 30 27', name: 'Die Schleife', text: 'Bauen und Demo drehen so viele Runden, wie dein Spiel braucht. Das hier ist in Runde 2.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Gerade jetzt', text: 'Wer woran arbeitet. Du kannst weggehen, und der GM ruft dich, wenn du dran bist.' },
+		{ screen: 'roadmap', area: '45 61 54 38', name: 'Was wartet', text: 'Die nächsten Teile deines Spiels, in einer sinnvollen Reihenfolge. Sie starten, wenn du es sagst, oder mit <a href="../keep-building/">Weiterbauen</a> von selbst.' },
+	]}
+/>
+
+## 1. Idee
+
+Forme dein Spiel mit dem GM, bis es in einen Satz passt, mit dem Gefühl, das du suchst, und einer Größe, die du schaffst.
+
+## 2. Prototyp
+
+Bau den Core Loop mit einfachen Formen und spiel ihn, bevor jemand eine Stunde in Grafik steckt. Hier [wählst du auch eine Engine](../../guides/engines/), falls dein Spiel eine will.
+
+## 3. Plan
+
+Leg die Größe, den Look und die Teile fest. HeyGM macht daraus einen Plan. Bei einem Online-Spiel kommt es zuerst, zwei Spieler zu verbinden. Wenn du den Plan freigibst, entscheidest du, ob du jeden fertigen Teil spielst oder das Studio [weiterbauen](../keep-building/) lässt.
+
+## 4. Bauen
+
+Mach einen Teil nach dem anderen, fertig genug, um stolz darauf zu sein, und spiel jeden, sobald er bereit ist.
+
+## 5. Demo
+
+Zeig Leuten ein komplettes Stück des Spiels. Mach aus jeder Notiz eine Korrektur, etwas für die nächste Runde oder ein freundliches Nein. Dann geh zurück zu Bauen für den nächsten Teil. Am Ende einer Runde zeigt dir HeyGM, [wie die Arbeit lief](../keep-building/#a-card-after-every-round).
+
+## 6. Feinschliff
+
+Bugs, Balance, Schwierigkeit, Lesbarkeit und die hundert Kleinigkeiten, durch die sich ein Spiel fertig anfühlt.
+
+## 7. Veröffentlichung
+
+Wähl deine Shops und folge der Checkliste für jeden. HeyGM kümmert sich auch um das, was sich später schwer nachrüsten lässt, etwa Absturzberichte und Versionsnummern. [Bereit machen für den Launch](../launch/)
+
+## 8. New Game+
+
+Du spielst noch einmal, aber stärker. HeyGM sammelt, was deine Spieler sagen, du behebst, was wehtut, und jedes Update ist besser als das letzte. [Nach dem Launch](../after-launch/)
+
+## Ein Wegweiser, nie eine Schranke
+
+Überspring einen Schritt, spring vor oder geh zurück. HeyGM behält jede Antwort und markiert die späteren Schritte, die eine Änderung betrifft. Du kannst die Roadmap auch ignorieren und einfach mit dem GM reden.
+
+## So viel Hilfe, wie du willst
+
+Sag HeyGM, wie gut du dich mit Game Design, Code, Grafik und Veröffentlichen auskennst. Wer zeichnet und noch nie programmiert hat, bekommt kurze Fragen zur Grafik und viele Erklärungen zum Code. Das kannst du jederzeit ändern.
+
+## Nächste Schritte
+
+- [Dein erstes Spiel machen](../../start/first-game/)
+- [Ein Spiel reparieren, das keinen Spaß macht](../../guides/not-fun/), bevor du mehr davon baust
+- [Entscheiden, was draußen bleibt](../../learn/what-to-leave-out/)
