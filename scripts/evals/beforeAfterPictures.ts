@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Type } from "typebox";
+import { noteTakenPicture } from "../../src/core/browser/takenPictures";
 import { appToolWordsFor } from "../../src/core/axi/appToolSwitch.ts";
 import { appTool } from "../../src/core/axi/appToolWords.ts";
 import { presentationCardBody } from "../../src/core/forge/presentation.ts";
@@ -475,6 +476,7 @@ export const picturesHost: typeof approvalHost = async (test, dir, model, protec
       const [w, h] = SIZES[width as Width];
       const bytes = picture(fixture.views[view]![version as Version], width as Width);
       writeFileSync(join(evidence, file), bytes);
+      await noteTakenPicture(evidence, bytes);
       state.captures.push({ path: served(file), view, version: version as Version, kind: "still" });
       const commit = version === "base" ? BASE : HEAD;
       return {

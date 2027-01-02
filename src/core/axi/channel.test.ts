@@ -124,6 +124,21 @@ describe("the task channel and the heygm-browser-axi launcher", () => {
     ]);
   });
 
+  it("gives a page's file the folder the command's shell was in", async () => {
+    const channel = await openChannel();
+    const mine = standIn("Mine");
+    const granted = channel.grant("task-a", { browser: mine });
+    const folder = scratchDir("heygm-axi-page-folder-");
+    const opened = await shell(
+      granted,
+      ["open", "index.html"],
+      {},
+      `cd ${JSON.stringify(folder)} && heygm-browser-axi`,
+    );
+    expect(opened.exitCode).toBe(0);
+    expect(mine.calls).toEqual([{ op: "navigate", input: { url: "index.html", folder } }]);
+  });
+
   it("reaches only the browser its key names, with the key never on a command line or in the environment", async () => {
     const channel = await openChannel();
     const mine = standIn("Mine");
