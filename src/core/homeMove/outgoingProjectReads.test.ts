@@ -46,7 +46,7 @@ describe("the remotes a move carries", () => {
         repo,
         "remote",
         "add",
-        taskRemoteName(`inf/fix-sign-in-${n}`),
+        taskRemoteName(`heygm/fix-sign-in-${n}`),
         "git@github.com:o/infra.git",
       );
 
@@ -81,7 +81,7 @@ describe("which remotes a move carries", () => {
             { length: owned },
             (_, n) => [`fork-${n}`, `mirror-${n}`, `upstream-${n}`][n % 3] as string,
           );
-          const task = Array.from({ length: tasks }, (_, n) => taskRemoteName(`inf/task-${n}`));
+          const task = Array.from({ length: tasks }, (_, n) => taskRemoteName(`heygm/task-${n}`));
           const sorted = [...(origin ? ["origin"] : []), ...own, ...task].sort();
           for (const listed of [sorted, [...sorted].reverse()]) {
             cases++;
@@ -117,7 +117,7 @@ const SEED = 0x16265;
 const CASES = 40;
 /** Cases under way at once: each waits on git, one process at a time. */
 const AT_ONCE = 4;
-const REMOTE_NAMES = ["origin", "upstream", "fork", "heygm-inf/fix-footer-a1b2"] as const;
+const REMOTE_NAMES = ["origin", "upstream", "fork", "heygm-heygm/fix-footer-a1b2"] as const;
 /** Push addresses as people save them, and the characters git's config quoting must keep. */
 const ADDRESSES = [
   (repo: string) => `https://example.com/sam/${repo}.git`,

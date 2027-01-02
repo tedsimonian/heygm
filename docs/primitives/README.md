@@ -2,7 +2,7 @@
 
 This folder names the reusable building blocks HeyGM is made of, so a new feature arranges them instead of inventing a parallel system.
 
-The captain's principle is "Reuse the primitives you already have" ([`docs/principles.md`](../docs/principles.md)).
+The captain's principle is "Reuse the primitives you already have" ([`docs/principles.md`](../principles.md)).
 Build a new feature by arranging existing primitives.
 Its special knowledge belongs in instructions or in data an existing reader already consumes.
 When a primitive is genuinely missing, add one generic enough that later features can use it without knowing this feature's name.
@@ -47,11 +47,22 @@ Lessons, a mail integration, a guided way of working and a particular panel are 
 Four lower-level contracts carry every primitive above.
 They have no page here; the manuals linked beside each own them.
 
-- Model sessions: every agent role runs through one backend-neutral session contract ([`docs/architecture.md`](../docs/architecture.md) §2, [`docs/orchestrator-contract.md`](../docs/orchestrator-contract.md)).
-- Accounts and allowance: model access and honest availability without exposing credentials ([`docs/quota.md`](../docs/quota.md), [`docs/architecture.md`](../docs/architecture.md) §16).
-- Durable messages: steers and wakes reach agents across turns and restarts ([`docs/inbox.md`](../docs/inbox.md), [`docs/report-sort.md`](../docs/report-sort.md)).
-- Work devices: work runs on another computer without a second fleet ([`docs/devices.md`](../docs/devices.md), [`docs/helper.md`](../docs/helper.md), [`docs/view.md`](../docs/view.md), [`docs/connection.md`](../docs/connection.md)).
-  A rule about what every computer keeps is written once: the home reads each computer, itself included as null, through the computer port (`ComputerPort.at` in `src/core/computers/`), as `ComputerResources`, `SessionFactories` with `PlacedSessions.factories` and the work mode's ask-the-home `AxiChannel` grants already do, and a second path stands only for a listed reason ([`docs/helper.md`](../docs/helper.md), "A new feature").
+- Model sessions: every agent role runs through one backend-neutral session contract ([`docs/architecture.md`](../architecture.md) §2, [`docs/orchestrator-contract.md`](../orchestrator-contract.md)).
+- Accounts and allowance: model access and honest availability without exposing credentials ([`docs/quota.md`](../quota.md), [`docs/architecture.md`](../architecture.md) §16).
+- Durable messages: steers and wakes reach agents across turns and restarts ([`docs/inbox.md`](../inbox.md), [`docs/report-sort.md`](../report-sort.md)).
+- Work devices:
+  work runs on another computer without a second fleet ([`docs/devices.md`](../devices.md),
+  [`docs/helper.md`](../helper.md),
+  [`docs/view.md`](../view.md),
+  [`docs/connection.md`](../connection.md)).
+  A rule about what every computer keeps is written once:
+  the home reads each computer,
+  itself included as null,
+  through the computer port (`ComputerPort.at` in `src/core/computers/`),
+  as `ComputerResources`,
+  `SessionFactories` with `PlacedSessions.factories` and the work mode's ask-the-home `AxiChannel` grants already do,
+  and a second path stands only for a listed reason ([`docs/helper.md`](../helper.md),
+  "A new feature").
   A task's stay has one holder every door asks before work is done in it (`TaskService.stays`,
   `atDoor`):
   an actor that opens a conversation,
@@ -60,16 +71,26 @@ They have no page here; the manuals linked beside each own them.
   orders a working copy,
   claims a line place or closes a task names its row in `STAY_ACTORS` and passes,
   waits or is refused,
-  never with a guard of its own ([`docs/helper/stay-holder.md`](../docs/helper/stay-holder.md)).
+  never with a guard of its own ([`docs/helper/stay-holder.md`](../helper/stay-holder.md)).
 
 ## How these pages relate to the manuals
 
 A page here owns its primitive's intended use, composition rules and invariants.
 The manual under `docs/` it links keeps implementation detail, procedures and test instructions.
 Code schemas and the prompts the app serves stay the specification of their own shapes; a page links them and never restates them as a second specification.
-The judgment and authority principles stay in [`docs/principles.md`](../docs/principles.md), and a page links them rather than redefining them.
+The judgment and authority principles stay in [`docs/principles.md`](../principles.md), and a page links them rather than redefining them.
 
-Every page has the same sections: intended use, when to use it and when not, owner and entry points, operations and lifecycle, authority, compositions, failure and recovery, uses, checks, and where the detail lives.
+Every page has the same sections:
+intended use,
+when to use it and when not,
+owner and entry points,
+operations and lifecycle,
+authority,
+compositions,
+failure and recovery,
+uses,
+checks,
+and where the detail lives.
 A page describes behavior that exists now; a possible future composition is marked "Possible:".
 This folder is guidance for people and agents building HeyGM, not a runtime registry, and no prompt loads it automatically.
 Its Markdown is one sentence per line, held by `tests/reflow-docs.test.ts`; `docs/README.md` says when a long line breaks.

@@ -67,7 +67,7 @@ export type PanelSettingValuesRead = {
 
 /**
  * Every action catalog line, with what a panel may read of it
- * (primitives/live-reads.md, "settings.current"). A line added to the
+ * (docs/primitives/live-reads.md, "settings.current"). A line added to the
  * catalog does not compile until it is named here: a panel value, or a
  * ground from `PANEL_UNREADABLE`.
  */

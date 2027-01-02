@@ -45,7 +45,7 @@ it.each([false, true])(
         id: "parent",
         title: "Started parent",
         status: "running",
-        branch: "inf/parent",
+        branch: "heygm/parent",
         deviceId: "mini",
         shape: { kind: "unclear", runs_on_ask: AUTOMATIC_COMPUTER },
       });

@@ -262,7 +262,7 @@ describe("the task hold owner across readers", () => {
       for (const state of ["live", "approved", "done", "dropped"] as const) {
         const id = `export-${state}-${open}`;
         const base = `reading-${state}-${open}`;
-        const branch = `inf/${base}`;
+        const branch = `heygm/${base}`;
         seedTask(tasks, {
           id: base,
           title: "Fix the negative reading",

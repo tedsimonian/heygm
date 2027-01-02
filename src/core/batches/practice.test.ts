@@ -1294,7 +1294,7 @@ describe("a practice combine of the changes waiting in line", () => {
     const repo = { id: "repo-meter", path: "/tmp/repo", origin: null } as unknown as RepoView;
     const parent: BatchChange = {
       taskId: "t-parent",
-      branch: "inf/parent",
+      branch: "heygm/parent",
       head: "1".repeat(40),
       title: "feat: parent",
       body: "",
@@ -1302,7 +1302,7 @@ describe("a practice combine of the changes waiting in line", () => {
     };
     const child: BatchChange = {
       taskId: "t-child",
-      branch: "inf/child",
+      branch: "heygm/child",
       head: "2".repeat(40),
       title: "feat: child",
       body: "",

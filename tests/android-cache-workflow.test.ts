@@ -184,7 +184,7 @@ describe("the Android check's caches", () => {
     // Run 50686190274's release bundle build restored main's cache and still asked Maven Central for the Compose group
     // mapping that :app:produceReleaseComposeMapping resolves, and failed on its 429.
     const [build] = runJobs("android.yml", {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+      github: { event_name: "workflow_dispatch", ref: "refs/heads/heygm/a-change" },
       inputs: { affected: true },
     }).filter((job) => job.name.endsWith("· Build the release bundle (Linux)"));
     if (!build) throw new Error("No Android request builds the release bundle.");
@@ -258,7 +258,7 @@ describe("the Android check's caches", () => {
         true,
       ),
       ...runJobs("android.yml", {
-        github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+        github: { event_name: "workflow_dispatch", ref: "refs/heads/heygm/a-change" },
         inputs: { affected: true },
         needs: { request: dealt, build: { result: "success" } },
       }),
@@ -545,7 +545,7 @@ describe("the Android check's caches", () => {
       // A branch's entry at the same commit, which a fill on main never lists.
       {
         id: 11821099999,
-        ref: "refs/heads/inf/a-change",
+        ref: "refs/heads/heygm/a-change",
         key: home("fbc233a0", SHA),
         created_at: "2026-12-09T05:52:30Z",
       },
@@ -615,7 +615,7 @@ describe("the Android check's caches", () => {
     );
     // A request whose chooser dealt one emulator job, which sets up Gradle as the build job does.
     const request = runJobs("android.yml", {
-      github: { event_name: "workflow_dispatch", ref: "refs/heads/inf/a-change" },
+      github: { event_name: "workflow_dispatch", ref: "refs/heads/heygm/a-change" },
       inputs: { affected: true },
       needs: {
         request: {

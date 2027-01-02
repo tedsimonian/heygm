@@ -1,6 +1,6 @@
 # Secrets
 
-The [Secrets primitive](../primitives/secrets.md) defines shared credential custody and exact-operation authority.
+The [Secrets primitive](primitives/secrets.md) defines shared credential custody and exact-operation authority.
 The code provides the protected owner, `ProtectedSecrets` in [`../src/core/secrets/protected.ts`](../src/core/secrets/protected.ts), behind the request coordinator and the optional AXI command seam.
 It also provides native custody and fresh system authentication for macOS, Linux and Windows in `src/main/host/`.
 The app supplies that custody and confirmation as its Secrets host capability on the person's own data folder on macOS, Linux and Windows ("In the app"), so the core builds the protected owner, Settings → Secrets and the task command.

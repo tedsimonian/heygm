@@ -717,7 +717,7 @@ describe("the standing list", () => {
     /** A change in line, joined when it was approved, as INF-10838's was. */
     const inLine = (taskId: string, at: number, extra: Partial<BatchChange> = {}): BatchChange => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `heygm/${taskId}`,
       head: VERSION,
       title: "feat(phone): show where a task's time went",
       body: "Shows where a task's time went.",
@@ -859,7 +859,7 @@ describe("the standing list", () => {
         name: "heygm",
         batch: {
           line: [
-            inLine("stacked-pr", APPROVED_AT, { base: "inf/base-work" }),
+            inLine("stacked-pr", APPROVED_AT, { base: "heygm/base-work" }),
             inLine("base-work", BATCH_1172 + 60_000),
             inLine("phone-time", BATCH_1172 + 60_000),
           ],
@@ -913,7 +913,7 @@ describe("the standing list", () => {
     const TITLE = "App change: the live voice check line survives reopened Settings";
     const entry = (joined: number | undefined): BatchChange => ({
       taskId: ID,
-      branch: "inf/reopened-check-line-bba7",
+      branch: "heygm/reopened-check-line-bba7",
       head: REBASED,
       title: "fix(settings): keep the live voice check line after Settings opens again",
       body: "Settings opened again still names the model a failed live voice test call tried.",
@@ -923,7 +923,7 @@ describe("the standing list", () => {
     });
     const other = (taskId: string, commit: string) => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `heygm/${taskId}`,
       head: taskId.padEnd(40, "0"),
       title: `fix(batches): ${taskId}`,
       body: "Another approved change.",
@@ -1049,7 +1049,7 @@ describe("the standing list", () => {
       });
     const change = (taskId: string, at: number, after?: string): BatchChange => ({
       taskId,
-      branch: `inf/${taskId}`,
+      branch: `heygm/${taskId}`,
       head: taskId.padEnd(40, "0"),
       title: `feat(android): ${taskId}`,
       body: "Android work.",
@@ -1066,7 +1066,7 @@ describe("the standing list", () => {
       kept: MergeAuthorization,
       delivery: Partial<TaskDelivery> = {},
     ) => {
-      const branch = `inf/${id}`;
+      const branch = `heygm/${id}`;
       const task = seedTask(f.tasks, {
         id,
         title: id,
@@ -1249,7 +1249,10 @@ describe("the standing list", () => {
         head: "8".repeat(40),
         at: STOPPED,
       });
-      approved(f, "alone", { ...elsewhere, target: { ...elsewhere.target, branch: "inf/other" } });
+      approved(f, "alone", {
+        ...elsewhere,
+        target: { ...elsewhere.target, branch: "heygm/other" },
+      });
       let ids = f.read().rows.map((row) => row.taskId);
       expect(ids).not.toContain("repaired");
       expect(ids).not.toContain("alone");
@@ -1380,7 +1383,7 @@ describe("the standing list", () => {
         headSha: V2,
         mergeAuthorization: {
           ...approval(APPROVED_V2, V2, { on: "checks", head: V2, at: APPROVED_V2 }),
-          target: { ...approval(APPROVED_V2, V2, undefined).target, branch: "inf/inf-14677" },
+          target: { ...approval(APPROVED_V2, V2, undefined).target, branch: "heygm/inf-14677" },
         },
       });
       const { open: _ended, ...between } = f.projects[0]?.batch ?? afterMerge;
@@ -1517,7 +1520,7 @@ describe("the standing list", () => {
                       headSha: newest,
                       mergeAuthorization: {
                         ...kept,
-                        target: { ...kept.target, branch: `inf/${ID}` },
+                        target: { ...kept.target, branch: `heygm/${ID}` },
                         lineage: repaired ? [repair] : [],
                       },
                       checks: {

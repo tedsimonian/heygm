@@ -42,9 +42,9 @@ describe("an Android release request", () => {
   });
 
   it("refuses a branch, a rerun, a version with a prefix and a build number on an upload", () => {
-    expect(() => resolveRequest({ ...dispatch, GITHUB_REF: "refs/heads/inf/some-branch" })).toThrow(
-      "from main",
-    );
+    expect(() =>
+      resolveRequest({ ...dispatch, GITHUB_REF: "refs/heads/heygm/some-branch" }),
+    ).toThrow("from main");
     expect(() => resolveRequest({ ...dispatch, GITHUB_EVENT_NAME: "push" })).toThrow("from main");
     expect(() => resolveRequest({ ...dispatch, GITHUB_RUN_ATTEMPT: "2" })).toThrow(
       "cannot be rerun",
@@ -81,7 +81,7 @@ describe("which Android release requests resolve", () => {
   const events = ["workflow_dispatch", "push", "pull_request", "workflow_run"];
   const refs = [
     "refs/heads/main",
-    "refs/heads/inf/a-branch",
+    "refs/heads/heygm/a-branch",
     "refs/heads/main-copy",
     "refs/tags/v1.0.0",
     "refs/pull/1/merge",

@@ -179,7 +179,7 @@ it("asks only the merge question at an offer once every reading was read ahead",
     title: "Fix the meter export's date format",
     status: "running",
     repoId: project.id,
-    branch: "inf/export-format",
+    branch: "heygm/export-format",
   });
   h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
   const record = h.tasks.get(task.id);
@@ -202,7 +202,7 @@ it("serves an automation run's rule name and schedule in English to the merge qu
     title: "Fix the meter export's date format",
     status: "running",
     repoId: project.id,
-    branch: "inf/sweep-fix",
+    branch: "heygm/sweep-fix",
   });
   h.tasks.capture.saveOrigin(task.id, {
     kind: "automation",
@@ -242,7 +242,7 @@ it("serves the run that started a backlog task, not only the one that filed it",
     title: "Fix the meter export's date format",
     status: "running",
     repoId: project.id,
-    branch: "inf/backlog-fix",
+    branch: "heygm/backlog-fix",
   });
   h.tasks.capture.saveOrigin(task.id, { kind: "report", taskId: reporter.id });
   h.tasks.capture.saveStartedRun(task.id, {

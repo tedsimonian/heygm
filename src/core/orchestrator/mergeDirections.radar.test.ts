@@ -119,7 +119,7 @@ it("serves the declared risk radar to the merge question, says none declared wit
       title: "Send the meter's readings to the utility",
       status: "running",
       repoId: project.id,
-      branch: `inf/${id}`,
+      branch: `heygm/${id}`,
     });
     h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
     const record = h.tasks.get(task.id);
@@ -242,7 +242,7 @@ it("asks again at the same version when the direction's reading failed", async (
     title: "Fix the meter export's date format",
     status: "running",
     repoId: project.id,
-    branch: "inf/export-format",
+    branch: "heygm/export-format",
   });
   h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
   const record = h.tasks.get(task.id);

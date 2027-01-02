@@ -224,7 +224,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         facts: {
           kind: "checks-settled",
           outcome: "timed-out",
-          change: "the pushed branch inf/meter",
+          change: "the pushed branch heygm/meter",
           head: "4be7c1d90a2f",
           checks: [{ name: "critical-path", state: "pending" }],
           waitedMs: 7_200_000,
@@ -233,7 +233,7 @@ const CASES: WordsCases<CrewmateChecksWakeKind> = {
         },
       },
       words:
-        "The checks on the pushed branch inf/meter at 4be7c1d are still running after 2h: critical-path (pending). The app still reads them every few minutes and wakes you when they finish. While they only run on it sends nothing. A new check or a changed result starts its two-hour watch again, which wakes you when a check fails, when they finish or when it ends. If they will never finish, say so with report needs_firstmate: a plain report wakes nobody while they run.",
+        "The checks on the pushed branch heygm/meter at 4be7c1d are still running after 2h: critical-path (pending). The app still reads them every few minutes and wakes you when they finish. While they only run on it sends nothing. A new check or a changed result starts its two-hour watch again, which wakes you when a check fails, when they finish or when it ends. If they will never finish, say so with report needs_firstmate: a plain report wakes nobody while they run.",
     },
     {
       // The two-hour wake on a change waiting in this person's batch says

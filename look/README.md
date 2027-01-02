@@ -6,13 +6,13 @@ It is the one place to change them, so the computer, the cards, iPhone and Andro
 | File | What it is |
 | --- | --- |
 | `cartridge.json` | What the app wears now: The Cartridge, HeyGM's own look. |
-| `original.json` | The space look the app was forked with. |
 
 ## Try a look
 
 ```sh
-node rebrand/apply-look.mjs rebrand/looks/original.json
-node rebrand/check-look.mjs
+node look/apply-look.mjs --read > look/<name>.json   # copy today's look, then change it
+node look/apply-look.mjs look/<name>.json
+node look/check-look.mjs
 pnpm build
 ```
 

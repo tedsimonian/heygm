@@ -170,7 +170,7 @@ async function seededMerge(
   const taskId = "notestask";
   const repoDir = join(userDataDir, "repo");
   const worktreeDir = join(userDataDir, "worktree");
-  const branch = `inf/sync-notes-${taskId}`;
+  const branch = `heygm/sync-notes-${taskId}`;
   git("init", "--initial-branch=main", repoDir);
   git("-C", repoDir, "config", "user.name", "Test");
   git("-C", repoDir, "config", "user.email", "test@localhost");

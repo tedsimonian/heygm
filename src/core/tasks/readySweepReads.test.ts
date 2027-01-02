@@ -46,7 +46,7 @@ function approve(tasks: TaskService, id: string) {
         host: "github.com",
         owner: "example",
         name: "nimbus-api",
-        branch: "inf/first-part-a1b2",
+        branch: "heygm/first-part-a1b2",
         delivery: "direct-pr",
         method: "squash",
       },

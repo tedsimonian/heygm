@@ -43,7 +43,7 @@ function seedPart(tasks: TaskService, id: string, state: State): TaskRecord {
     title: `Part ${state}`,
     status: state === "queued" ? "queued" : "idle",
     repoId: "repo-1",
-    ...(state === "queued" ? {} : { worktreeDir: `/work/${id}`, branch: `inf/${id}` }),
+    ...(state === "queued" ? {} : { worktreeDir: `/work/${id}`, branch: `heygm/${id}` }),
     ...(elsewhere ? { deviceId: "mini-1" } : {}),
   });
   if (state.endsWith("-saved") && !state.endsWith("nothing-saved"))
@@ -116,7 +116,7 @@ describe("a program part that combines others", () => {
             entry.part.id,
             entry.state === "done-saved"
               ? `refs/heygm/kept/${entry.part.id}`
-              : `inf/${entry.part.id}`,
+              : `heygm/${entry.part.id}`,
           ]),
       );
       expect(
@@ -187,7 +187,7 @@ function approve(tasks: TaskService, id: string) {
         host: "github.com",
         owner: "example",
         name: "meterlab",
-        branch: `inf/${id}`,
+        branch: `heygm/${id}`,
         delivery: "direct-pr",
         method: "squash",
       },

@@ -22,7 +22,7 @@ import { type WorkHours, workHoursText } from "./workHours";
 
 /**
  * Settings' one-off acts and undos the first mate runs too
- * (primitives/app-actions.md, "Acts"): each is the button's own request, and
+ * (docs/primitives/app-actions.md, "Acts"): each is the button's own request, and
  * its trail is the act it did (`trailOf`), never a value compared before and
  * after, since an act like Check for updates leaves none.
  */

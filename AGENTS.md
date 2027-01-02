@@ -29,7 +29,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Phone changes edit both apps together**, or the story names which needs no edit and why (`docs/principles.md`).
 - **Change the center animation of the GM and its helpers together on desktop, iOS and Android** (`docs/principles.md`).
 - **Every feature works from the keyboard** (`docs/keyboard.md`, "A new feature").
-- **Reuse the primitives you already have**: read `primitives/README.md` before adding behavior.
+- **Reuse the primitives you already have**: read `docs/primitives/README.md` before adding behavior.
 - **Put ambiguous judgments in agent instructions.** Code is for closed, typed facts and never parses what a person meant.
 - **Build the agent's reach, never its verdicts.** Hard-code only held typed facts, effect consent and physical limits; refusals say what passes (`docs/delivery-rigor.md`, `docs/agents-reach.md`).
 - **A test runs on the Mac only when it needs a Mac.**
@@ -51,7 +51,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
 - **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
-- **One owner.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
+- **One owner.** Find the store’s sole writer before writing (`docs/primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
 - **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).
 
 ## Every change
@@ -69,7 +69,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 
 ## Where the ground truth lives
 
-Find subsystem owners in `docs/README.md` and reusable contracts in `primitives/README.md`.
+Find subsystem owners in `docs/README.md` and reusable contracts in `docs/primitives/README.md`.
 
 | Topic | Read first |
 | --- | --- |

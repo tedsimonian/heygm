@@ -84,7 +84,7 @@ function branch(first: Kind) {
     "tests/installed/installed-package.spec.ts": "// the check\n",
     "packaging/linux/nix/package.nix.in": "{ }\n",
   });
-  project.git("checkout", "-q", "-b", "inf/meter");
+  project.git("checkout", "-q", "-b", "heygm/meter");
   const version = apply(project, first);
   return { ...project, version };
 }
@@ -152,7 +152,7 @@ describe("the Linux package status (scripts/linux-package-status.ts)", () => {
       const passed = project.version;
       project.git("checkout", "-q", "main");
       project.write({ ...mains });
-      project.git("checkout", "-q", "inf/meter");
+      project.git("checkout", "-q", "heygm/meter");
       project.git("rebase", "-q", "main");
       const { outputs, posted } = await held(project, passed);
       expect(outputs !== "").toBe(asks);

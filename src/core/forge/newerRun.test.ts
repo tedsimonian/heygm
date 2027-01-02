@@ -11,7 +11,7 @@ import { GitLabForge } from "./providers/gitlab/gitlabForge";
 const STARTED = "2026-12-25T22:51:36Z";
 const ENDED = "2026-12-25T23:01:28Z";
 const NEXT = "2026-12-25T23:00:58Z";
-const BRANCH = "inf/state-four-limits";
+const BRANCH = "heygm/state-four-limits";
 
 type Listed = {
   id: number;
@@ -102,7 +102,7 @@ const HOSTS: Host[] = [
         commit: { hash: "a".repeat(40) },
         selector: run.other
           ? { type: "custom", pattern: "nightly" }
-          : { type: "branches", pattern: "inf/*" },
+          : { type: "branches", pattern: "heygm/*" },
       },
       created_on: run.created,
       completed_on: cancelled ? ENDED : null,

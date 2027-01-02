@@ -18,7 +18,7 @@ import { builtOnVersions } from "./line";
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "inf/parser-dates",
+  branch: "heygm/parser-dates",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -26,7 +26,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "inf/export-csv",
+  branch: "heygm/export-csv",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -41,7 +41,7 @@ const LEGEND = "t-legend";
 /** The next change approved after the batch ended, whose approval saves the record again. */
 const AXIS: BatchChange = {
   taskId: "t-axis",
-  branch: "inf/chart-axis",
+  branch: "heygm/chart-axis",
   head: "0f9e8d7c6b5a49382716f5e4d3c2b1a009182736",
   title: "fix(chart): label the axis",
   body: "- The axis names its unit.",
@@ -50,7 +50,7 @@ const AXIS: BatchChange = {
 /** The held batch's declared fix, which its early run carries before it is approved. */
 const FIX: BatchChange = {
   taskId: "t-fix",
-  branch: "inf/export-dates",
+  branch: "heygm/export-dates",
   head: "3c2b1a0918f7e6d5c4b3a2918070f6e5d4c3b2a1",
   title: "fix(export): read dates through the parser's new form",
   body: "- The export reads dates as the parser now writes them.",

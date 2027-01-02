@@ -215,7 +215,7 @@ GitHub's own security updates stay off and the repository has no `dependabot.yml
 
 Fix tasks go through the swept batch like any change, never as a pull request merged alone:
 
-1. The first mate starts one fix task, branch `inf/fix-security-alerts`, for alerts no open task names.
+1. The first mate starts one fix task, branch `heygm/fix-security-alerts`, for alerts no open task names.
    If an open fix task has not pushed yet, it steers that task instead.
    Only one fix task is open at a time.
 2. Every severity runs on the same daily cadence.
@@ -240,7 +240,7 @@ Dependabot raises no alert when Electron ships a patch release carrying Chromium
 2. It lists Electron's release tags of that major through the GitHub sign-in (`GET /repos/electron/electron/git/matching-refs/tags/v43.`).
    Every stable Electron release is tagged there and published to npm under the same version; the first mate reaches GitHub, not npm.
 3. It keeps the stable tags, skipping `-alpha`, `-beta` and `-nightly`, and takes the highest by numeric minor and patch.
-4. When `package.json` is behind that version and no open task already updates Electron, it files one task, branch `inf/update-electron`, to move Electron to it.
+4. When `package.json` is behind that version and no open task already updates Electron, it files one task, branch `heygm/update-electron`, to move Electron to it.
    When an open Electron update task has not pushed yet, it steers that task to the newer version instead.
 
 The Electron update is its own task, never folded into the security alert fix, because a new `electron` version changes the shipped app and runs the signed installer check (`docs/alpha.md`, `signedInstallerChanges`).

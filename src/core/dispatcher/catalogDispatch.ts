@@ -110,7 +110,7 @@ export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): Ac
 }
 
 /**
- * One catalog change, run (primitives/app-actions.md, "Operations and
+ * One catalog change, run (docs/primitives/app-actions.md, "Operations and
  * lifecycle"): it checks the actor, parses the request, reads the value
  * before, runs the handler and, for an applied change, writes its trail line.
  * `createCoreDispatcher` answers every other request and orders these calls.
