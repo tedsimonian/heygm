@@ -870,6 +870,7 @@ Closed facts alone decide it (`isSmallJob`): the plan was skipped with a reason,
 `StudioSession` also asks for a helper on this computer that runs the app's tools as commands and needs no approval for each, and for no runbook but the app's own.
 The whole instructions still hold: the session writes them to `whole-instructions.md` beside the evidence folder, and the short text says which moments send the helper there.
 A rule every small job meets goes in both texts.
+It lists only the skills its brief names, and the `careful-change` skill, since a job rated high or sent to Review first turns Careful while it runs.
 
 ## A small job goes to a plain model
 
