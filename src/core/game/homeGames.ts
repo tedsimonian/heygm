@@ -10,6 +10,7 @@ import { CostLimitStore } from "../storage/costLimitStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { FreshChoices } from "./freshChoices";
+import { gameBills } from "./gameBills";
 import { GameDiaries } from "./gameDiary";
 import { GameMemories } from "./gameMemories";
 import { GamePaths } from "./gamePaths";
@@ -96,6 +97,7 @@ export function startHomeGames({
       spend: (taskId) => costs.familySpend(taskId),
       now: notebook.now,
     }),
+    bills: () => gameBills(tasks.list(), (taskId) => costs.familySpend(taskId)),
     repos,
     playable: async (repo) => (await gamePlay.find(repo)) !== null,
     written: (id) => gameNotebook.look([id]),

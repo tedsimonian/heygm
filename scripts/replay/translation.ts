@@ -151,7 +151,7 @@ function somethingElseRow(gap: { name: string; control: "radio" | "checkbox" | "
   return `<label><input type="${gap.control}" name="${name}" value="other" data-gm-write-in> Something else</label>`;
 }
 /** One start tag at the head of a string: its name, then each attribute, quoted values whole. */
-const START_TAG = /^<[a-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>/i;
+const START_TAG = /^<[a-z][^\s/>]*(?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>][^\s>]*))?)*\s*\/?>/i;
 const TAG_ATTRIBUTE = /\s+([^\s=/>]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/g;
 
 function markRecommended(

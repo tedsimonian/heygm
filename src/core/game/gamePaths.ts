@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { constants, promises as fs } from "node:fs";
 import { basename, extname, join } from "node:path";
 import { picksOf } from "@shared/game/answers";
+import type { GameBills } from "@shared/game/bills";
 import {
   applyChange,
   GAME_FILE_MAX_BYTES,
@@ -80,6 +81,8 @@ export class GamePaths {
       keepBuilding?: Pick<KeepBuilding, "view" | "choose" | "saved">;
       /** How each round of building went, which stays with this computer. */
       rounds?: Pick<RoundsKept, "ready" | "ended" | "card" | "answer" | "rounds">;
+      /** What each game's finished work cost, from this computer's usage record. */
+      bills?: () => GameBills[];
     },
   ) {}
 
@@ -193,6 +196,11 @@ export class GamePaths {
       await this.deps.rounds?.answer(repoId, round, start);
       return this.view(repo, journey);
     });
+  }
+
+  /** What the next work is likely to cost, as real bills of the work before it. */
+  bills(): GameBills[] {
+    return this.deps.bills?.() ?? [];
   }
 
   /** How every round of every game went, for Usage. A game with no round yet is left out. */

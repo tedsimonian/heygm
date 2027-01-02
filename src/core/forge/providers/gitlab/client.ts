@@ -7,6 +7,7 @@ import {
   type ForgeApiResponse,
   fetchWithin,
   gatewayAnswerBytes,
+  isAmazonStorage,
   type ReleaseUpload,
 } from "../../api";
 import { ForgeError, type ForgeFailure, ForgeWriteError, isSignInForgeFailure } from "../../forge";
@@ -67,7 +68,7 @@ export function isArtifactStorage(url: URL): boolean {
     host === "storage.googleapis.com" ||
     host.endsWith(".storage.googleapis.com") ||
     host.endsWith(".blob.core.windows.net") ||
-    /(?:^|\.)s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com$/.test(host)
+    isAmazonStorage(host)
   );
 }
 
