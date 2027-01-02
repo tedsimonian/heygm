@@ -115,10 +115,10 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
     ],
   };
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:quota:snapshot", snapshot);
+  bridge.answer("gm:quota:snapshot", snapshot);
   // Opening Subscriptions asks the home for any allowance read only on a press; it has none new.
-  bridge.answer("inf:quota:opened", snapshot);
-  const refreshRequest = hold(bridge, "inf:quota:refresh", snapshot);
+  bridge.answer("gm:quota:opened", snapshot);
+  const refreshRequest = hold(bridge, "gm:quota:refresh", snapshot);
   await openSize();
   await openWindow(bridge);
 
@@ -151,8 +151,8 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
 
   // Refresh also reloads the model list. A failure in that follow-on read
   // must not reintroduce the transport wrapper after quota itself succeeds.
-  bridge.answer("inf:models:slots", () => {
-    throw transported("inf:models:slots", "TypeError", REQUEST_REASON);
+  bridge.answer("gm:models:slots", () => {
+    throw transported("gm:models:slots", "TypeError", REQUEST_REASON);
   });
   await userEvent.click(button("Refresh"));
   await expect.poll(() => refreshRequest.calls).toBe(3);
@@ -162,7 +162,7 @@ test("quota refresh and purge commit in place, refuse duplicate clicks, and show
 
   // Section: purge arms first, commits in place, refuses a duplicate click and shows its failure.
   const purgedTasks = 2;
-  const purgeRequest = hold(bridge, "inf:retention:purge", { purgedTasks });
+  const purgeRequest = hold(bridge, "gm:retention:purge", { purgedTasks });
   await openSettingsPlace("privacy");
   await userEvent.click(purgeButton());
   expect(purgeRequest.calls).toBe(0); // Arming is not destructive.

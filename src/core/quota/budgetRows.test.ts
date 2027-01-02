@@ -7,14 +7,14 @@ import { describe, expect, it } from "vitest";
 import { type BudgetAccount, budgetRow, withBudgetRows } from "./budgetRows";
 
 /**
- * A spending budget's row (docs/quota.md, "A spending budget"; INF-9941's
+ * A spending budget's row (docs/quota.md, "A spending budget"; an earlier task's
  * plan, part 2): one budget per connection, counting its turns on every
  * computer, read in an allowance reader's shape.
  */
 
 const HOME_ID = "acct_home_gateway";
 const COPY_ID = "acct_copy_on_mini";
-const PROVIDER = "fm-custom-team-gateway";
+const PROVIDER = "gm-custom-team-gateway";
 // Wednesday 18 November 2026, 3pm local.
 const NOW = new Date(2026, 10, 18, 15).getTime();
 
@@ -96,7 +96,7 @@ describe("a home budget laid on a computer's copies", () => {
   ) as QuotaProviderView;
   const copyAccount: AccountView = {
     id: COPY_ID,
-    providerId: "fm-custom-team-gateway-mini",
+    providerId: "gm-custom-team-gateway-mini",
     kind: "api_key",
     label: "Team gateway",
     enabled: true,
@@ -125,7 +125,7 @@ describe("a home budget laid on a computer's copies", () => {
     );
     expect(laid?.quota?.providers).toMatchObject([
       {
-        provider: "fm-custom-team-gateway-mini",
+        provider: "gm-custom-team-gateway-mini",
         accountId: COPY_ID,
         windows: [{ id: "budget", percentRemaining: 10 }],
         budget: { usd: 10, spent: 9 },
@@ -154,7 +154,7 @@ describe("a home budget laid on a computer's copies", () => {
         () => homeHold,
         at,
       )?.accounts.find((entry) => entry.id === COPY_ID)?.cutOff;
-    // Two quota refreshes five minutes apart lay one hold: the first mate hears of it once.
+    // Two quota refreshes five minutes apart lay one hold: the GM hears of it once.
     expect(copyHold(NOW)).toEqual(homeHold);
     expect(copyHold(NOW + 5 * 60_000)).toEqual(homeHold);
     // Budget left, or a home hold that is not the budget's: the copy stays unheld.
@@ -178,7 +178,7 @@ describe("a home budget laid on a computer's copies", () => {
 
   it("keeps a reading the computer took itself for the copy", () => {
     const own: QuotaProviderView = {
-      provider: "fm-custom-team-gateway-mini",
+      provider: "gm-custom-team-gateway-mini",
       label: "Team gateway",
       accountId: COPY_ID,
       status: "ok",

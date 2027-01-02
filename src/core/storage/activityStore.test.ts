@@ -5,7 +5,7 @@ import { openInMemoryDatabase } from "./db";
 
 /**
  * A line's English as Activity saved it, without the fact it keeps beside
- * it (docs/i18n.md, "Saved facts"; INF-3674's piece 3): the fact is
+ * it (docs/i18n.md, "Saved facts"): the fact is
  * `src/shared/i18n/said.test.ts`'s, the words are this test's.
  */
 const english = (line: ReturnType<typeof feedLineFrom>) => {
@@ -27,7 +27,7 @@ describe("ActivityStore (P10: the feed survives)", () => {
     expect(store.recent(500)[0]?.text).toBe("line 60");
   });
 
-  // INF-3674's piece 3: a line's fact survives a restart beside its English,
+  // A line's fact survives a restart beside its English,
   // so a line written before a language change follows it.
   it("keeps a line's fact beside its words, and leaves out a fact it cannot read", () => {
     const db = openInMemoryDatabase();
@@ -67,12 +67,10 @@ describe("ActivityStore (P10: the feed survives)", () => {
 
 describe("feedLineFrom (the one shared mapping)", () => {
   it("maps the task-less events to the same lines the renderer shows", () => {
-    expect(english(feedLineFrom({ type: "firstmate_note", text: "queued - starts at 9" }))).toEqual(
-      {
-        kind: "info",
-        text: "queued - starts at 9",
-      },
-    );
+    expect(english(feedLineFrom({ type: "gm_note", text: "queued - starts at 9" }))).toEqual({
+      kind: "info",
+      text: "queued - starts at 9",
+    });
     expect(
       english(
         feedLineFrom({ type: "memory_noted", text: "Always squash-merge when landing work." }),
@@ -89,12 +87,10 @@ describe("feedLineFrom (the one shared mapping)", () => {
       kind: "you",
       text: "You: image",
     });
-    // The Firstmate's own failed turn has no task record, so it is still
+    // The GM's own failed turn has no task record, so it is still
     // authored here and never silent.
     expect(
-      english(
-        feedLineFrom({ type: "turn_failed", taskId: "firstmate", error: "Connection error." }),
-      ),
+      english(feedLineFrom({ type: "turn_failed", taskId: "gm", error: "Connection error." })),
     ).toEqual({
       kind: "danger",
       text: "GM · problem: could not reach the provider - try again",
@@ -104,7 +100,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       english(
         feedLineFrom({
           type: "turn_failed",
-          taskId: "firstmate",
+          taskId: "gm",
           error: "Not logged in",
           cutOff: { class: "signed_out" },
           paused: true,
@@ -117,7 +113,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
       english(
         feedLineFrom({
           type: "turn_failed",
-          taskId: "firstmate",
+          taskId: "gm",
           error: "rate limited",
           cutOff: { class: "no_headroom" },
         }),
@@ -181,7 +177,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
           taskId: "t1",
           title: "Fix it",
           machineId: "local",
-          crewmate: "helper 1",
+          helper: "helper 1",
         }),
       ),
     ).toBeNull();
@@ -191,7 +187,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
           type: "task_report",
           taskId: "t1",
           title: "Fix it",
-          crewmate: "helper 1",
+          helper: "helper 1",
         }),
       ),
     ).toBeNull();
@@ -205,7 +201,7 @@ describe("feedLineFrom (the one shared mapping)", () => {
     ).toBeNull();
     expect(
       english(
-        feedLineFrom({ type: "turn_failed", taskId: "t1", error: "boom", crewmate: "helper 2" }),
+        feedLineFrom({ type: "turn_failed", taskId: "t1", error: "boom", helper: "helper 2" }),
       ),
     ).toBeNull();
   });
@@ -214,6 +210,6 @@ describe("feedLineFrom (the one shared mapping)", () => {
     expect(
       english(feedLineFrom({ type: "assistant_delta", taskId: "t1", text: "..." })),
     ).toBeNull();
-    expect(english(feedLineFrom({ type: "firstmate_state", busy: true }))).toBeNull();
+    expect(english(feedLineFrom({ type: "gm_state", busy: true }))).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ import type { DataFolderPrivacy } from "./ownerOnly";
 import { isProfileRetired, RETIRED_PROFILE_MESSAGE, RETIRED_PROFILE_TITLE } from "./retiredProfile";
 
 /**
- * What a refusal window says: a title, the reason, and what the captain can do
+ * What a refusal window says: a title, the reason, and what the person can do
  * next. `offersReset` marks a refusal whose window also offers Reset
  * HeyGM (docs/reset.md, "Where a reset can start"); a folder a move
  * retired or holds never does, since its work lives on elsewhere.

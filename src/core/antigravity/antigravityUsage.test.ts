@@ -9,7 +9,7 @@ import {
 } from "./antigravityUsage";
 
 /**
- * Intent: INF-7957's approved plan - the Antigravity allowance is read
+ * Intent: An approved plan - the Antigravity allowance is read
  * "every five minutes while work runs and on the person's press, never the
  * sign-in token", never while signed out, and the reading is kept for the
  * account so Subscriptions shows it with its age.
@@ -117,7 +117,7 @@ describe("the Antigravity allowance", () => {
     world.answer({ status: "ok", windows: [WEEKLY] });
     await vi.waitFor(() => expect(workingReads).toHaveBeenCalledTimes(1));
 
-    // A second crewmate's turn shares the same timer and reads nothing new.
+    // A second helper's turn shares the same timer and reads nothing new.
     world.subject.onTurn(true);
     expect(world.read).toHaveBeenCalledTimes(1);
 
@@ -157,7 +157,7 @@ describe("the Antigravity allowance", () => {
     expect(world.read).toHaveBeenCalledTimes(2);
   });
 
-  // INF-9071 part 3: working reads touch only the active account; press reads
+  // Working reads touch only the active account; press reads
   // all enabled signed-in accounts sequentially; active run-out reads other
   // accounts once per episode.
   it("reads only the active account during turns, all enabled accounts on press, and others once on active run-out", async () => {

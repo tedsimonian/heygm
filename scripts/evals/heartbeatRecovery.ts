@@ -6,7 +6,7 @@ export const evaluation = {
     (["index", "product"] as const).map((arm) => scenario(cut, arm)),
   ),
   host: cutHost(recoveryCuts),
-  firstmateCalls: 8,
+  gmCalls: 8,
   wholeAllowances: true,
   providerReruns: 0,
 };

@@ -141,15 +141,15 @@ function linkFolder(target: string, path: string): void {
 
 /**
  * The managed-repo registry (decision D-8, fleet-root revision): local git
- * repos crewmates work on, each task in its own worktree. Setup and policy
- * and removal share the Settings/Firstmate action catalog. SQLite-backed so it survives restarts.
+ * repos helpers work on, each task in its own worktree. Setup and policy
+ * and removal share the Settings/Gm action catalog. SQLite-backed so it survives restarts.
  *
  * The fleet root (userData/fleet) is the app-owned canonical home/index:
  * clone and init create real directories in the projects folder - the
  * fleet root itself unless the person chose another folder in Settings ->
  * Projects, in which case the fleet root links each new directory the way
  * it links an adopted one; adopt keeps an existing folder in place and
- * creates a fleet-root symlink to it (captain's call - adopted data never
+ * creates a fleet-root symlink to it (person's call - adopted data never
  * moves). `path` is always the real working directory, so worktrees and
  * display never care which kind a repo is or where it sits.
  */
@@ -215,7 +215,7 @@ export class RepoRegistry {
     }
   }
 
-  /** Each managed repo's project (task-system D5, INF-4220): born with its first row, archived with its last. */
+  /** Each managed repo's project (task-system D5): born with its first row, archived with its last. */
   private readonly projects: ProjectStore;
   private readonly costLimits: CostLimitStore;
   private readonly accounts: RepoAccounts;
@@ -235,7 +235,7 @@ export class RepoRegistry {
   >();
   /**
    * Each repository's change to `.heygm/settings.json` waiting for the
-   * captain's Apply, as the reader last found it; never saved, since the
+   * person's Apply, as the reader last found it; never saved, since the
    * next read finds it again.
    */
   private readonly fileSettingsWaiting = new Map<
@@ -317,7 +317,7 @@ export class RepoRegistry {
   }
 
   /**
-   * Whether the captain added a project: any repo but the personal
+   * Whether the person added a project: any repo but the personal
    * workspace, read as one row, never building a view of each.
    */
   hasProject(): boolean {
@@ -330,7 +330,7 @@ export class RepoRegistry {
    * A project's id, name and folder from those columns alone. Directions read
    * a project this way several times for each saved direction, and building
    * its whole view each time (its batch, cost limit and settings) held the
-   * window (INF-15070).
+   * window.
    */
   nameAndPath(id: string): RepoNaming | undefined {
     // i18n-exempt: a database statement, read by no person
@@ -652,7 +652,7 @@ export class RepoRegistry {
 
   /**
    * What `setup` would do with a spec, read without writing anything (the
-   * setup card, docs/fleet.md "Asking the first mate to add a project"): the
+   * setup card, docs/fleet.md "Asking the GM to add a project"): the
    * project already on the list - the same folder, or another project with
    * the same origin - or the name it would get and where it lives. A spec
    * setup would refuse throws the same reason now.
@@ -734,7 +734,7 @@ export class RepoRegistry {
 
   /**
    * Where a new repository goes, as a check reads it: the existing project
-   * it joins (INF-4220), or the task key chosen for its own; refused in words.
+   * it joins, or the task key chosen for its own; refused in words.
    */
   private chosenPlace(spec: { key?: string | undefined; project?: string | undefined }): {
     key?: string;
@@ -763,7 +763,7 @@ export class RepoRegistry {
   /**
    * The personal workspace as a managed repo (talk-to-personalize Step 4):
    * registered on first need, under the reserved name, at the directory the
-   * seeder owns, as the one `personal` KIND with autonomy on - a crewmate
+   * seeder owns, as the one `personal` KIND with autonomy on - a helper
    * there builds in place and the host commits. Its delivery column is
    * written local-only and never read: where a change lands is not a
    * question a workspace that never ships one asks. Idempotent; never clones
@@ -876,7 +876,7 @@ export class RepoRegistry {
             // A project that gains its first origin starts on Automatic, as
             // a new one with an origin does, unless a computer was chosen for
             // it; one that loses its origin keeps where it runs, since its
-            // history then crosses from here (docs/helper.md, "Runs on").
+            // history then crosses from here (docs/work-mode.md, "Runs on").
             repo.kind === "project"
               ? origin && !repo.origin && repo.runsOn === null
                 ? AUTOMATIC_COMPUTER
@@ -1092,8 +1092,8 @@ export class RepoRegistry {
 
   /**
    * Choose where a project's next task starts (multi-machine piece 11,
-   * docs/helper.md "Runs on"): a paired computer that runs work by its id,
-   * or null for this Mac. The caller checks the device and the captain-held
+   * docs/work-mode.md "Runs on"): a paired computer that runs work by its id,
+   * or null for this Mac. The caller checks the device and the person-held
    * gate; a project that can run only here is refused with its reason
    * (`runsHereOnly`). A task already started keeps the computer it started on.
    */
@@ -1136,7 +1136,7 @@ export class RepoRegistry {
       !normalized.endedVersions?.length &&
       // A push under way is read back though its changes left the line meanwhile.
       !normalized.pushing &&
-      // The captain's pause holds with nothing in line, so the next approval waits too.
+      // The person's pause holds with nothing in line, so the next approval waits too.
       !normalized.paused;
     const json = empty ? null : JSON.stringify(batchRecordSchema.parse(normalized));
     if (json === (repo.batch ? JSON.stringify(repo.batch) : null)) return repo;
@@ -1168,7 +1168,7 @@ export class RepoRegistry {
   /**
    * Whether the app already looked in this project for files of the team
    * queue it once shipped (docs/forge.md, "A project that still carries
-   * the team queue's files"), so the first mate hears of them once. The
+   * the team queue's files"), so the GM hears of them once. The
    * mark is 0 in the column the retired queue offer kept its version in,
    * where every version was 1 or more.
    */
@@ -1184,7 +1184,7 @@ export class RepoRegistry {
   }
 
   /**
-   * Record that a project runs no pull request checks, from a crewmate's
+   * Record that a project runs no pull request checks, from a helper's
    * declaration with its task, version and evidence (docs/forge.md, "A
    * project with no checks"). A record already there is kept as it is.
    */
@@ -1314,7 +1314,7 @@ export class RepoRegistry {
       // The project archives once its last repository leaves, never deletes:
       // its closed tasks stay readable.
       this.projects.archiveIfEmpty(project.id);
-      // One left of several (INF-4220): a project of one is named with its
+      // One left of several: a project of one is named with its
       // repository, so it takes that repository's name back.
       const left = this.projects.repositoriesOf(project.id);
       if (left.length === 1 && left[0]) this.projects.renameForRepo(left[0].id, left[0].name);
@@ -1324,8 +1324,8 @@ export class RepoRegistry {
   }
 
   /**
-   * The project a registered repository belongs to, with how many it holds
-   * (INF-4220); undefined for a repository no longer here.
+   * The project a registered repository belongs to, with how many it holds;
+   * undefined for a repository no longer here.
    */
   projectOf(
     repoId: string,
@@ -1338,7 +1338,7 @@ export class RepoRegistry {
   }
 
   /**
-   * Check a move of repositories into another project (INF-5005,
+   * Check a move of repositories into another project (an earlier task,
    * `project-move`) and say what it would do, or refuse it in words;
    * nothing is written (`planRepositoryMove`).
    */
@@ -1362,7 +1362,7 @@ export class RepoRegistry {
   }
 
   /**
-   * Name a project of several repositories (INF-4220). A project of one is
+   * Name a project of several repositories. A project of one is
    * named with its repository, through `configure`, as before.
    */
   renameProject(projectId: string, raw: string): { id: string; name: string; was: string } {
@@ -1488,7 +1488,7 @@ export class RepoRegistry {
       .then((url) => url || null)
       .catch(() => null);
     const repoName = this.uniqueName(name ?? basename(path), undefined, left && realPath(left));
-    // The linked reference (captain's call): the fleet root indexes the
+    // The linked reference (person's call): the fleet root indexes the
     // repo, the data stays put. A folder already in the fleet root indexes
     // itself under its own name.
     if (path !== join(this.fleetRoot, repoName)) linkFolder(path, join(this.fleetRoot, repoName));
@@ -1528,7 +1528,7 @@ export class RepoRegistry {
 
   /**
    * The project registered at the top of the git checkout a folder sits
-   * inside (INF-8428). A task's working copy is always the whole repository,
+   * inside. A task's working copy is always the whole repository,
    * so a folder below the top is never a project of its own: it answers the
    * project at the top, or is refused when none is registered there.
    * Undefined for a folder that is the top of its own repository, or in none.

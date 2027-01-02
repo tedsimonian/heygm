@@ -76,7 +76,7 @@ test("a whole-region picture waits for reveal and keeps every capture edge", asy
   }
 });
 
-// INF-4154: a picture of a section taken just after it opened was clipped by
+// A picture of a section taken just after it opened was clipped by
 // 1.9px. The opened section's reveal slides its content down into place with a
 // transition Chromium lists among no animations, so the wait returned at once
 // and the region was scrolled into view on a box the reveal still moved.

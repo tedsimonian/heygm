@@ -29,17 +29,17 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { Scheduler } from "../orchestrator/scheduler";
 import { renderWake } from "../orchestrator/wakes";
-import { appPathsFor, crewmateSessionsDir, crewmateTempDir } from "../paths";
+import { appPathsFor, helperSessionsDir, helperTempDir } from "../paths";
 import { createScheduleTools } from "../pi/scheduleTools";
 import { openInMemoryDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { HANDOVER_IN_DIR_NAME, handoverFileName } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import {
-  FIRSTMATE_READER,
+  GM_READER,
   googleIntegration,
   googleSetup,
   IntegrationSettingsStore,
@@ -59,16 +59,16 @@ vi.mock("node:fs/promises", { spy: true });
 const CALL_REASON = "Find the invoice the user asked about.";
 
 /**
- * INF-952: "A person can delete the Gmail and Calendar content HeyGM
+ * "A person can delete the Gmail and Calendar content HeyGM
  * saved without purging every task ... and Google-derived content is not
- * kept indefinitely." The captain's answers: a due passage is replaced
+ * kept indefinitely." The person's answers: a due passage is replaced
  * with a note and the conversation stays ("Yes, replace the passage and
  * keep the conversation"), 30 days after it was read ("30 days, the same
  * as Claude's own sweep").
  *
  * Gmail is the stand-in (`tests/helpers/googleStandIn.ts`), answering in
  * the shapes Google documents, through the real integrations service and
- * INF-951's fence; each answer is saved where Pi, the Claude client and
+ * an earlier task's fence; each answer is saved where Pi, the Claude client and
  * the app's copy of it save one.
  */
 
@@ -89,7 +89,7 @@ afterEach(async () => {
 async function world(options: { logins?: number } = {}) {
   const google: GoogleStandIn = await startGoogleStandIn();
   cleanup.push(() => google.close());
-  const root = scratchDir("fm-outside-");
+  const root = scratchDir("gm-outside-");
   const paths = appPathsFor(join(root, "userData"));
   const claudeConfigDir = join(root, "claude");
   // Each Claude account the app signed in keeps a login folder of its own (docs/claude-client.md).
@@ -99,9 +99,9 @@ async function world(options: { logins?: number } = {}) {
       join(root, `.claude-heygm-${n + 1}`),
     ),
   ];
-  const firstmateClaudeSessions: string[] = [];
-  /** The Pi session file the first mate's seat resumes from, once a test names one. */
-  const firstmate: { sessionFile?: string } = {};
+  const gmClaudeSessions: string[] = [];
+  /** The Pi session file the GM's seat resumes from, once a test names one. */
+  const gm: { sessionFile?: string } = {};
   const logged: string[] = [];
   /** How many times a pass asked where the Claude client's files are, to list them. */
   const listings = { count: 0 };
@@ -135,7 +135,7 @@ async function world(options: { logins?: number } = {}) {
   if (!setup) throw new Error("a run that names a client has a Google setup");
   const integrationSecrets = integrationKeys();
   let integrations: IntegrationsService | undefined;
-  // The captain's delete a removed row starts, wired once it exists as the app wires it.
+  // The person's delete a removed row starts, wired once it exists as the app wires it.
   let deleteNow: ((label: string) => Promise<unknown>) | undefined;
   let deleting: Promise<unknown> | undefined;
   integrations = new IntegrationsService({
@@ -153,12 +153,12 @@ async function world(options: { logins?: number } = {}) {
     ],
     store: new IntegrationSettingsStore(paths.integrationsDir),
     reads,
-    // A saved attachment lands in the task's hand-over folder, where the crew delivers it on this Mac.
+    // A saved attachment lands in the task's hand-over folder, where the studio delivers it on this Mac.
     files: {
       refusal: () => undefined,
       save: async (taskId, name, bytes) => {
         const file = handoverFileName(name, createHash("sha256").update(bytes).digest("hex"));
-        const folder = join(crewmateTempDir(paths, taskId), HANDOVER_IN_DIR_NAME);
+        const folder = join(helperTempDir(paths, taskId), HANDOVER_IN_DIR_NAME);
         mkdirSync(folder, { recursive: true, mode: 0o700 });
         writeFileSync(join(folder, file), bytes, { mode: 0o600 });
         return { file, path: join(folder, file) };
@@ -173,7 +173,7 @@ async function world(options: { logins?: number } = {}) {
   const service = integrations;
   cleanup.push(() => service.dispose());
   await service.signIn("google", NOTICE_ACCEPTED);
-  // Content retention starts after the captain has allowed these reads.
+  // Content retention starts after the person has allowed these reads.
   allowIntegrationReads(service);
 
   const store = new ScheduleStore(db);
@@ -181,7 +181,7 @@ async function world(options: { logins?: number } = {}) {
   const scheduler = new Scheduler({
     store,
     inbox,
-    notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+    notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
     broadcastEvent: () => {},
     now: () => clock.now,
     events: {
@@ -204,7 +204,7 @@ async function world(options: { logins?: number } = {}) {
       return placed.answers.shift() ?? "gone";
     },
   };
-  // The live conversations' owners, as the supervisor and the first mate answer.
+  // The live conversations' owners, as the supervisor and the GM answer.
   const busy = new Set<string>();
   /** Conversations a turn holds open now. */
   const holding = new Set<string>();
@@ -226,8 +226,8 @@ async function world(options: { logins?: number } = {}) {
       listings.count += 1;
       return claudeConfigDirs;
     },
-    firstmateClaudeSessions: () => firstmateClaudeSessions,
-    firstmateSessionFile: () => firstmate.sessionFile,
+    gmClaudeSessions: () => gmClaudeSessions,
+    gmSessionFile: () => gm.sessionFile,
     conversations: {
       busy: (reader) => busy.has(reader),
       release: async (reader) => {
@@ -247,7 +247,7 @@ async function world(options: { logins?: number } = {}) {
   });
   deleteNow = (label) => saved.deleteNow(label);
 
-  const crewSaves = async (taskId: string, bytes: Buffer) => {
+  const studioSaves = async (taskId: string, bytes: Buffer) => {
     const id = google.deliver({
       ...LENA,
       attachment: { name: "invoice-2214.pdf", type: "application/pdf", size: bytes.length, bytes },
@@ -261,7 +261,7 @@ async function world(options: { logins?: number } = {}) {
     return path;
   };
 
-  const crewReads = async (taskId: string) => {
+  const studioReads = async (taskId: string) => {
     const id = google.deliver(LENA);
     return (
       await service.forTask(taskId).call("Google", "read_message", { id }, undefined, CALL_REASON)
@@ -308,7 +308,7 @@ async function world(options: { logins?: number } = {}) {
     ].join("\n");
 
   const piFile = join(
-    crewmateSessionsDir(paths, "task-1"),
+    helperSessionsDir(paths, "task-1"),
     "2026-09-20T16-05-00-000Z_01a09ddd.jsonl",
   );
   tasks.turns.setSessionFile("task-1", piFile);
@@ -325,8 +325,8 @@ async function world(options: { logins?: number } = {}) {
     paths,
     claudeConfigDir,
     claudeConfigDirs,
-    firstmateClaudeSessions,
-    firstmate,
+    gmClaudeSessions,
+    gm,
     logged,
     listings,
     root,
@@ -346,8 +346,8 @@ async function world(options: { logins?: number } = {}) {
     /** The delete a removed row started, if one did. */
     deleting: () => deleting,
     placed,
-    crewSaves,
-    crewReads,
+    studioSaves,
+    studioReads,
     piTurn,
     piFile,
     append,
@@ -355,12 +355,12 @@ async function world(options: { logins?: number } = {}) {
 }
 
 describe("words from outside in saved conversations", () => {
-  it("replace a crewmate's Gmail answer 30 days after it was read, and keep one read since", async () => {
+  it("replace a helper's Gmail answer 30 days after it was read, and keep one read since", async () => {
     const w = await world();
-    const first = await w.crewReads("task-1");
+    const first = await w.studioReads("task-1");
     w.append(w.piFile, w.piTurn("call-1", first));
     w.clock.now += 20 * DAY;
-    const second = await w.crewReads("task-1");
+    const second = await w.studioReads("task-1");
     w.append(w.piFile, w.piTurn("call-2", second));
     const unchanged = readFileSync(w.piFile, "utf8");
 
@@ -389,15 +389,15 @@ describe("words from outside in saved conversations", () => {
     expect(w.reads.due(w.clock.now + 30 * DAY)).toEqual(["task-1"]);
   });
 
-  // INF-2466, the captain's answer: a saved attachment stays "until day 30 or
+  // The person's answer: a saved attachment stays "until day 30 or
   // the task closes, whichever is first; Delete Gmail and Calendar content
   // removes it at once".
-  it("remove a saved attachment from the task's hand-over folder after 30 days, and the rest at once on the captain's delete", async () => {
+  it("remove a saved attachment from the task's hand-over folder after 30 days, and the rest at once on the person's delete", async () => {
     const w = await world();
-    const first = await w.crewSaves("task-1", randomBytes(4_096));
+    const first = await w.studioSaves("task-1", randomBytes(4_096));
     w.clock.now += 20 * DAY;
-    const second = await w.crewSaves("task-1", randomBytes(2_048));
-    expect(first).toContain(join(crewmateTempDir(w.paths, "task-1"), HANDOVER_IN_DIR_NAME));
+    const second = await w.studioSaves("task-1", randomBytes(2_048));
+    expect(first).toContain(join(helperTempDir(w.paths, "task-1"), HANDOVER_IN_DIR_NAME));
 
     w.clock.now += 9 * DAY;
     await w.saved.sweep();
@@ -415,7 +415,7 @@ describe("words from outside in saved conversations", () => {
     expect(w.reads.filesOf("task-1")).toEqual([]);
   });
 
-  // INF-17555: "When a saved attachment in a task's own hand-over folder cannot be removed, that
+  // "When a saved attachment in a task's own hand-over folder cannot be removed, that
   // conversation's due Google words still go, the file is tried again later".
   // Stands in on every system for a file another program holds open: a folder with something in it is not removed.
   const holdOpen = (file: string) => {
@@ -430,8 +430,8 @@ describe("words from outside in saved conversations", () => {
 
   it("go while a saved attachment cannot be removed, which is tried again without reading the conversation again", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
-    const attachment = await w.crewSaves("task-1", randomBytes(4_096));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
+    const attachment = await w.studioSaves("task-1", randomBytes(4_096));
     holdOpen(attachment);
     w.clock.now += 31 * DAY;
     await w.saved.sweep();
@@ -454,8 +454,8 @@ describe("words from outside in saved conversations", () => {
 
   it("go on Google's own delete while a saved attachment cannot be removed, which goes at the first sweep that can", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
-    const attachment = await w.crewSaves("task-1", randomBytes(4_096));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
+    const attachment = await w.studioSaves("task-1", randomBytes(4_096));
     holdOpen(attachment);
     // Counted as one that follows, since its attachment is still there.
     expect(await w.saved.deleteNow(GOOGLE_DATA_FENCE)).toEqual({ conversations: 0, waiting: 1 });
@@ -468,7 +468,7 @@ describe("words from outside in saved conversations", () => {
     expect(w.reads.filesOf("task-1")).toEqual([]);
   });
 
-  // INF-17555: "a task whose computer is no longer listed is not read again every minute for a
+  // "a task whose computer is no longer listed is not read again every minute for a
   // saved file nobody can remove".
   it("go once from the copy of a computer no longer on the list, whose saved attachment brings no later sweep back", async () => {
     const w = await world();
@@ -478,9 +478,9 @@ describe("words from outside in saved conversations", () => {
       status: "cancelled",
       deviceId: "875ece86-3e09-4c54-a108-15fafad9b31b",
     });
-    const copy = join(crewmateSessionsDir(w.paths, "task-3"), "s1.jsonl");
-    w.append(copy, w.piTurn("call-1", await w.crewReads("task-3")));
-    await w.crewSaves("task-3", randomBytes(1_024));
+    const copy = join(helperSessionsDir(w.paths, "task-3"), "s1.jsonl");
+    w.append(copy, w.piTurn("call-1", await w.studioReads("task-3")));
+    await w.studioSaves("task-3", randomBytes(1_024));
     w.clock.now += 31 * DAY;
     await w.saved.sweep();
     expect(readFileSync(copy, "utf8")).not.toContain("Payment is due by Nov 4");
@@ -500,7 +500,7 @@ describe("words from outside in saved conversations", () => {
       status: "running",
       deviceId: "875ece86-3e09-4c54-a108-15fafad9b31b",
     });
-    const there = (await w.crewSaves("task-3", randomBytes(1_024))).split("/").at(-1);
+    const there = (await w.studioSaves("task-3", randomBytes(1_024))).split("/").at(-1);
     w.clock.now += 31 * DAY;
     // Not updated yet: it follows on a later pass.
     w.placed.answers.push({ computer: "Kun's Mac mini", until: "update" }, "unchanged");
@@ -514,9 +514,9 @@ describe("words from outside in saved conversations", () => {
     expect(w.reads.filesOf("task-3")).toEqual([]);
   });
 
-  it("wait for a crewmate still working, and clean its conversation once it pauses", async () => {
+  it("wait for a helper still working, and clean its conversation once it pauses", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     w.clock.now += 31 * DAY;
     w.busy.add("task-1");
     await w.saved.sweep();
@@ -536,8 +536,8 @@ describe("words from outside in saved conversations", () => {
     async () => {
       const w = await world();
       const locked = join(dirname(w.piFile), "2026-09-20T15-00-00-000Z_00a09ddd.jsonl");
-      w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
-      w.append(locked, w.piTurn("call-2", await w.crewReads("task-1")));
+      w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
+      w.append(locked, w.piTurn("call-2", await w.studioReads("task-1")));
       chmodSync(locked, 0o000);
       w.clock.now += 31 * DAY;
       expect(await w.saved.deleteNow()).toEqual({ conversations: 0, waiting: 1 });
@@ -553,7 +553,7 @@ describe("words from outside in saved conversations", () => {
 
   it("go from a line cut short with more of the conversation written after it", async () => {
     const w = await world();
-    const turn = w.piTurn("call-1", await w.crewReads("task-1"));
+    const turn = w.piTurn("call-1", await w.studioReads("task-1"));
     // Pi ends a cut last line with a newline when it opens the conversation again, and writes on after it.
     w.append(w.piFile, turn.slice(0, turn.indexOf("by Nov 4")));
     w.append(w.piFile, w.piTurn("call-2", "nothing new", "git status"));
@@ -576,12 +576,12 @@ describe("words from outside in saved conversations", () => {
       status: "cancelled",
       deviceId: "875ece86-3e09-4c54-a108-15fafad9b31b",
     });
-    const copy = join(crewmateSessionsDir(w.paths, "task-3"), "s1.jsonl");
+    const copy = join(helperSessionsDir(w.paths, "task-3"), "s1.jsonl");
     for (const [task, file] of [
       ["task-3", copy],
       ["task-1", w.piFile],
     ] as const) {
-      const turn = w.piTurn("call-1", await w.crewReads(task));
+      const turn = w.piTurn("call-1", await w.studioReads(task));
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, turn.slice(0, turn.indexOf("by Nov 4")));
     }
@@ -592,9 +592,9 @@ describe("words from outside in saved conversations", () => {
     expect(readFileSync(w.piFile, "utf8")).toContain("Payment is due");
   });
 
-  it("keep what a crewmate wrote after the pass read its conversation, and still replace what is due", async () => {
+  it("keep what a helper wrote after the pass read its conversation, and still replace what is due", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     w.clock.now += 31 * DAY;
     const later = w.piTurn("call-2", "exit 0\nInvoice 2214 is filed under October.");
     w.lettingGo.push(() => w.append(w.piFile, later));
@@ -605,15 +605,15 @@ describe("words from outside in saved conversations", () => {
     expect(w.released).toEqual(["task-1"]);
   });
 
-  it("go now on the captain's delete, from every conversation and rule run, Claude's own files and the app's copy alike", async () => {
+  it("go now on the person's delete, from every conversation and rule run, Claude's own files and the app's copy alike", async () => {
     const w = await world();
-    // A crewmate on Pi read Lena's message today, and one read before the fence existed.
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    // A helper on Pi read Lena's message today, and one read before the fence existed.
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     const id = w.google.deliver(LENA);
     w.append(w.piFile, w.piTurn("call-0", JSON.stringify({ id, subject: LENA.subject })));
 
-    // A crewmate on Claude read it; the client spilled the long output beside its transcript.
-    const answer = await w.crewReads("task-2");
+    // A helper on Claude read it; the client spilled the long output beside its transcript.
+    const answer = await w.studioReads("task-2");
     const transcript = join(
       w.claudeConfigDir,
       "projects",
@@ -642,7 +642,7 @@ describe("words from outside in saved conversations", () => {
         sessionId: SESSION,
       }),
     );
-    const copies = new SessionRecordStore(crewmateSessionsDir(w.paths, "task-2"));
+    const copies = new SessionRecordStore(helperSessionsDir(w.paths, "task-2"));
     expect(await copies.mirror(SESSION, transcript)).toMatchObject({ kind: "copied" });
 
     const rule = createScheduleTools({
@@ -670,7 +670,7 @@ describe("words from outside in saved conversations", () => {
     // The rule hears which conversation got mail, in words fenced as Google's.
     const told = `New mail in Gmail conversation ${w.google.mail.get(lena)?.threadId}`;
     expect(run?.events?.[0]?.summary).toContain(told);
-    // A run the first mate handled keeps its closing words, which may quote the event.
+    // A run the GM handled keeps its closing words, which may quote the event.
     const [earlier] = w.store.waiting(saved.id);
     if (!earlier) throw new Error("No waiting run");
     w.store.settle(earlier.id, {
@@ -680,18 +680,18 @@ describe("words from outside in saved conversations", () => {
       cards: [],
       found: `New mail: ${run?.events?.[0]?.summary}`,
     });
-    const [delivered] = w.inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [delivered] = w.inbox.allFor(GM_RECIPIENT);
     expect(delivered && renderWake(delivered)).toContain(told);
 
     const seat = (
-      await w.service.call({ kind: "firstmate" }, "Google", "read_message", { id }, CALL_REASON)
+      await w.service.call({ kind: "gm" }, "Google", "read_message", { id }, CALL_REASON)
     ).text;
-    const firstmateFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
-    w.append(firstmateFile, w.piTurn("call-7", seat));
+    const gmFile = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    w.append(gmFile, w.piTurn("call-7", seat));
 
     expect(await w.saved.deleteNow()).toEqual({ conversations: 3, waiting: 0 });
 
-    for (const file of [w.piFile, transcript, spilled, firstmateFile]) {
+    for (const file of [w.piFile, transcript, spilled, gmFile]) {
       const text = readFileSync(file, "utf8");
       expect(text).toContain(NOTE);
       expect(text).not.toContain(LENA.subject);
@@ -706,20 +706,20 @@ describe("words from outside in saved conversations", () => {
     expect(after?.prompt).not.toContain(told);
     expect(after?.found).toBe(`New mail: ${NOTE}`);
     expect(w.store.carried(saved.id)).toEqual(new Set([run?.events?.[0]?.id]));
-    // Its message, still waiting for the first mate's next turn, carries the note too.
-    const [waiting] = w.inbox.allFor(FIRSTMATE_RECIPIENT);
+    // Its message, still waiting for the GM's next turn, carries the note too.
+    const [waiting] = w.inbox.allFor(GM_RECIPIENT);
     if (!waiting) throw new Error("The rule's delivery is not waiting");
     expect(renderWake(waiting)).toContain(NOTE);
     expect(renderWake(waiting)).not.toContain(told);
     expect(w.reads.due(w.clock.now)).toEqual([]);
   });
 
-  // INF-7012's approved plan, piece 1: "Removing the row deletes the kept
+  // An approved plan, piece 1: "Removing the row deletes the kept
   // Google content (clause 2(d))".
-  // INF-17560: "a conversation already cleaned is neither let go of, written again nor counted".
-  it("leave a conversation the last delete cleaned open, unwritten and uncounted when the captain deletes again", async () => {
+  // "a conversation already cleaned is neither let go of, written again nor counted".
+  it("leave a conversation the last delete cleaned open, unwritten and uncounted when the person deletes again", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     expect((await w.saved.deleteNow()).conversations).toBe(1);
     const cleaned = readFileSync(w.piFile, "utf8");
     const { ino } = statSync(w.piFile);
@@ -731,15 +731,15 @@ describe("words from outside in saved conversations", () => {
     expect(statSync(w.piFile).ino).toBe(ino);
 
     // Words read since still go.
-    w.append(w.piFile, w.piTurn("call-2", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-2", await w.studioReads("task-1")));
     expect((await w.saved.deleteNow()).conversations).toBe(1);
     expect(readFileSync(w.piFile, "utf8")).not.toContain("Lena");
   });
 
-  it("go when the captain removes Google, as the captain's delete does", async () => {
+  it("go when the person removes Google, as the person's delete does", async () => {
     const w = await world();
-    const path = await w.crewSaves("task-1", randomBytes(1_024));
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    const path = await w.studioSaves("task-1", randomBytes(1_024));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     expect(w.deleting()).toBeUndefined();
 
     await w.service.remove("google");
@@ -750,11 +750,11 @@ describe("words from outside in saved conversations", () => {
     expect(existsSync(path)).toBe(false);
   });
 
-  // The captain's answer on the X review (INF-14497): "Removing a service
+  // The person's answer on the X review: "Removing a service
   // deletes only that service's words".
-  it("keep another service's words when the captain removes Google, and go once that service's own row is removed", async () => {
+  it("keep another service's words when the person removes Google, and go once that service's own row is removed", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     const post = "Shipping the invoice tool on Friday, thanks @lena_ortiz";
     w.append(
       w.piFile,
@@ -780,11 +780,11 @@ describe("words from outside in saved conversations", () => {
     expect(after).toContain(outsideDataDeletedNote(X_CONTENT));
   });
 
-  // The captain on the X change (INF-14497): "i thought we made a decision to
+  // The person on the X change: "i thought we made a decision to
   // separate google and X there" - each kind's delete row deletes its own words.
   it("delete only X's words on X's own delete, leaving Google's, and only Google's on Google's", async () => {
     const w = await world();
-    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    w.append(w.piFile, w.piTurn("call-1", await w.studioReads("task-1")));
     const post = "Shipping the invoice tool on Friday, thanks @lena_ortiz";
     w.append(
       w.piFile,
@@ -809,10 +809,10 @@ describe("words from outside in saved conversations", () => {
     expect(afterGoogle).toContain(NOTE);
   });
 
-  it("follow a delete into a conversation that was working when the captain asked", async () => {
+  it("follow a delete into a conversation that was working when the person asked", async () => {
     const w = await world();
     const seat = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       {
@@ -820,39 +820,39 @@ describe("words from outside in saved conversations", () => {
       },
       CALL_REASON,
     );
-    const firstmateFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
-    w.append(firstmateFile, w.piTurn("call-7", seat.text));
-    w.busy.add(FIRSTMATE_READER);
+    const gmFile = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    w.append(gmFile, w.piTurn("call-7", seat.text));
+    w.busy.add(GM_READER);
     w.clock.now += 60_000;
 
     expect(await w.saved.deleteNow()).toEqual({ conversations: 0, waiting: 1 });
-    expect(readFileSync(firstmateFile, "utf8")).toContain(LENA.subject);
+    expect(readFileSync(gmFile, "utf8")).toContain(LENA.subject);
 
     // The turn ends; the next minute's sweep cleans it, though the words are a day old.
-    w.busy.delete(FIRSTMATE_READER);
+    w.busy.delete(GM_READER);
     w.clock.now += 60_000;
     await w.saved.sweep();
-    expect(readFileSync(firstmateFile, "utf8")).not.toContain(LENA.subject);
-    expect(readFileSync(firstmateFile, "utf8")).toContain(NOTE);
+    expect(readFileSync(gmFile, "utf8")).not.toContain(LENA.subject);
+    expect(readFileSync(gmFile, "utf8")).toContain(NOTE);
   });
 
-  // INF-17642: "a retry for a busy conversation reads only what is due". A
-  // first mate's record runs to gigabytes, and each minute's retry read all of it.
+  // "a retry for a busy conversation reads only what is due". A
+  // GM's record runs to gigabytes, and each minute's retry read all of it.
   it("read only what is due once the turn that held a conversation off the last sweep ended", async () => {
     const w = await world();
     const read = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    const due = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
-    const clear = join(w.paths.firstmateSessionsDir, "2026-09-21T10-30-00-000Z_4b7e.jsonl");
+    const due = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const clear = join(w.paths.gmSessionsDir, "2026-09-21T10-30-00-000Z_4b7e.jsonl");
     w.append(due, w.piTurn("call-1", read.text));
     w.append(clear, w.piTurn("call-2", "Invoices/October/2214.pdf", "ls Invoices/October"));
     // Only words due in the live conversation's own file make a sweep wait for its turn.
-    w.firstmate.sessionFile = due;
+    w.gm.sessionFile = due;
     /** Which of the two a sweep read. */
     const readBySweep = async () => {
       const calls = [open, readFile].map((call) => vi.mocked(call));
@@ -863,33 +863,33 @@ describe("words from outside in saved conversations", () => {
     };
 
     w.clock.now += 31 * DAY;
-    w.holding.add(FIRSTMATE_READER);
+    w.holding.add(GM_READER);
     expect(await readBySweep()).toEqual([due, clear]);
     expect(readFileSync(due, "utf8")).toContain(LENA.subject);
 
-    w.holding.delete(FIRSTMATE_READER);
+    w.holding.delete(GM_READER);
     w.clock.now += 60_000;
     expect(await readBySweep()).toEqual([due]);
     expect(readFileSync(due, "utf8")).not.toContain(LENA.subject);
     expect(readFileSync(due, "utf8")).toContain(NOTE);
   });
 
-  it("scrubs a first mate transcript in another login’s project folder", async () => {
+  it("scrubs a GM transcript in another login’s project folder", async () => {
     const w = await world({ logins: 2 });
     const read = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    const firstmateSession = "0000003c-1ae0-4fc3-b4e1-3c8a17807411";
-    w.firstmateClaudeSessions.push(firstmateSession);
+    const gmSession = "0000003c-1ae0-4fc3-b4e1-3c8a17807411";
+    w.gmClaudeSessions.push(gmSession);
     const transcript = join(
       w.claudeConfigDirs[1] ?? "",
       "projects",
       encodeClaudeProjectDir(join(w.root, "worktrees", "000004d2")),
-      `${firstmateSession}.jsonl`,
+      `${gmSession}.jsonl`,
     );
     w.append(
       transcript,
@@ -903,7 +903,7 @@ describe("words from outside in saved conversations", () => {
         },
         uuid: "20a0d61d-9631-49d0-aff2-69f6f2579bd7",
         timestamp: new Date(w.clock.now).toISOString(),
-        sessionId: firstmateSession,
+        sessionId: gmSession,
       }),
     );
 
@@ -913,17 +913,17 @@ describe("words from outside in saved conversations", () => {
     expect(readFileSync(transcript, "utf8")).toContain(NOTE);
   });
 
-  // INF-16246: on alpha 0.8.20-alpha.235 the pass held the main thread 7
+  // On alpha 0.8.20-alpha.235 the pass held the main thread 7
   // times, up to 835 ms, writing whole due files with synchronous calls in
   // the stretch that never yields. What such a write costs grows with the
   // file and the disk, so this counts the pass's synchronous writes instead
   // of timing them. The conversation's last lines are written as the pass
   // lets it go, so the pass reads it again after letting go.
-  it("write a long first mate conversation again with no synchronous write of its words", async () => {
+  it("write a long GM conversation again with no synchronous write of its words", async () => {
     const w = await world();
-    const firstmateFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const gmFile = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
     const old = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
@@ -932,7 +932,7 @@ describe("words from outside in saved conversations", () => {
     w.clock.now += 25 * DAY;
     const thread = `${LENA.text}\n\n${"> On Oct 2, Ada wrote: the shoot list and call sheet follow.\n".repeat(500)}`;
     const recent = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver({ ...LENA, text: thread }) },
@@ -942,27 +942,25 @@ describe("words from outside in saved conversations", () => {
     const answers = 200;
     for (let call = 1; call <= answers; call += 1)
       lines.push(w.piTurn(`call-${call}`, recent.text));
-    mkdirSync(dirname(firstmateFile), { recursive: true });
-    writeFileSync(firstmateFile, `${lines.join("\n")}\n`);
+    mkdirSync(dirname(gmFile), { recursive: true });
+    writeFileSync(gmFile, `${lines.join("\n")}\n`);
     const closing = w.piTurn(
       "call-9999",
       "exit 0\nInvoices/October/2214.pdf",
       "ls Invoices/October",
     );
-    w.lettingGo.push(() => appendFile(firstmateFile, `${closing}\n`));
-    w.firstmate.sessionFile = firstmateFile;
+    w.lettingGo.push(() => appendFile(gmFile, `${closing}\n`));
+    w.gm.sessionFile = gmFile;
 
     w.clock.now += 6 * DAY;
     const writes = [writeFileSync, appendFileSync, copyFileSync].map((call) => vi.mocked(call));
     for (const write of writes) write.mockClear();
     await w.saved.sweep();
     const written = writes.flatMap((write) =>
-      write.mock.calls
-        .map(([path]) => String(path))
-        .filter((path) => path.startsWith(firstmateFile)),
+      write.mock.calls.map(([path]) => String(path)).filter((path) => path.startsWith(gmFile)),
     );
 
-    const text = readFileSync(firstmateFile, "utf8");
+    const text = readFileSync(gmFile, "utf8");
     expect(text.split(NOTE)).toHaveLength(2);
     // Each recent answer keeps its own, as many times as Gmail's answer holds it.
     const perAnswer = recent.text.split("Payment is due by Nov 4").length - 1;
@@ -971,7 +969,7 @@ describe("words from outside in saved conversations", () => {
     expect(written).toEqual([]);
   }, 60_000);
 
-  // INF-16246: the pass writes each replacement beside its file, letting the
+  // The pass writes each replacement beside its file, letting the
   // app's other work run, before the stretch that checks and renames. Its
   // rules, from that ask and docs/task-retention.md ("A conversation in a
   // turn is never rewritten under its writer"; "keeping every other line"):
@@ -982,9 +980,9 @@ describe("words from outside in saved conversations", () => {
   // the conversation's two files, at each main-thread turn the pass takes.
   it("never write over a turn or a line that comes at any moment of the pass, and still replace what is due", async () => {
     const w = await world();
-    const answer = await w.crewReads("task-1");
+    const answer = await w.studioReads("task-1");
     const earlier = join(
-      crewmateSessionsDir(w.paths, "task-1"),
+      helperSessionsDir(w.paths, "task-1"),
       "2026-09-18T09-12-00-000Z_7d2e41aa.jsonl",
     );
     const files = [w.piFile, earlier];
@@ -1044,36 +1042,36 @@ describe("words from outside in saved conversations", () => {
     expect(cases).toBeGreaterThan(comings.length * files.length * 4);
   }, 60_000);
 
-  // INF-16813's approved plan, part 2: the sweep let go of the first mate's
+  // An approved plan, part 2: the sweep let go of the GM's
   // conversation whenever any of its saved conversations held words past
   // their days, so each hour a month-old read came due its next turn opened
   // the conversation again and read the whole context again. "Release only
   // when the live conversation's own file needs the rewrite."
-  it("rewrite an earlier first mate conversation without letting go of the live one", async () => {
+  it("rewrite an earlier GM conversation without letting go of the live one", async () => {
     const w = await world();
     const old = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    const earlierFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const earlierFile = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
     w.append(earlierFile, w.piTurn("call-1", old.text));
     w.clock.now += 20 * DAY;
     const recent = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    const liveFile = join(w.paths.firstmateSessionsDir, "2026-10-10T08-30-00-000Z_4e7a.jsonl");
+    const liveFile = join(w.paths.gmSessionsDir, "2026-10-10T08-30-00-000Z_4e7a.jsonl");
     w.append(liveFile, w.piTurn("call-2", recent.text));
-    w.firstmate.sessionFile = liveFile;
-    // A live Claude session of the first mate's, whose own transcript holds nothing due.
+    w.gm.sessionFile = liveFile;
+    // A live Claude session of the GM's, whose own transcript holds nothing due.
     const liveSession = "7a1f03c2-1ae0-4fc3-b4e1-3c8a17807411";
-    w.firstmateClaudeSessions.push(liveSession);
+    w.gmClaudeSessions.push(liveSession);
     const liveTranscript = join(
       w.claudeConfigDir,
       "projects",
@@ -1082,8 +1080,8 @@ describe("words from outside in saved conversations", () => {
     );
     w.append(liveTranscript, JSON.stringify({ type: "user", sessionId: liveSession }));
     const live = [liveFile, liveTranscript].map((file) => readFileSync(file, "utf8"));
-    // The seat holds its session open between turns, as the live first mate does.
-    w.holding.add(FIRSTMATE_READER);
+    // The seat holds its session open between turns, as the live GM does.
+    w.holding.add(GM_READER);
 
     w.clock.now += 11 * DAY;
     await w.saved.sweep();
@@ -1093,21 +1091,21 @@ describe("words from outside in saved conversations", () => {
     expect([liveFile, liveTranscript].map((file) => readFileSync(file, "utf8"))).toEqual(live);
     expect(w.released).toEqual([]);
     expect(w.logged).toEqual([
-      `[outside-data] ${FIRSTMATE_READER}: rewrote 1 earlier conversation files and kept its conversation open`,
+      `[outside-data] ${GM_READER}: rewrote 1 earlier conversation files and kept its conversation open`,
     ]);
   });
 
-  it("let go of the first mate's live conversation when its own transcript holds words past their days, and log it", async () => {
+  it("let go of the GM's live conversation when its own transcript holds words past their days, and log it", async () => {
     const w = await world();
     const read = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
     const liveSession = "7a1f03c2-1ae0-4fc3-b4e1-3c8a17807411";
-    w.firstmateClaudeSessions.push(liveSession);
+    w.gmClaudeSessions.push(liveSession);
     const liveTranscript = join(
       w.claudeConfigDir,
       "projects",
@@ -1135,56 +1133,56 @@ describe("words from outside in saved conversations", () => {
 
     expect(readFileSync(liveTranscript, "utf8")).toContain(NOTE);
     expect(readFileSync(liveTranscript, "utf8")).not.toContain(LENA.subject);
-    expect(w.released).toEqual([FIRSTMATE_READER]);
+    expect(w.released).toEqual([GM_READER]);
     expect(w.logged).toEqual([
-      `[outside-data] ${FIRSTMATE_READER}: let go of its conversation to rewrite 1 of its files (1 due)`,
+      `[outside-data] ${GM_READER}: let go of its conversation to rewrite 1 of its files (1 due)`,
     ]);
   });
 
-  it("leave every first mate file as it was when a turn opens the live conversation before the pass renames", async () => {
+  it("leave every GM file as it was when a turn opens the live conversation before the pass renames", async () => {
     const w = await world();
     const read = await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    const earlierFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
-    const liveFile = join(w.paths.firstmateSessionsDir, "2026-09-20T16-30-00-000Z_4e7a.jsonl");
+    const earlierFile = join(w.paths.gmSessionsDir, "2026-09-20T16-09-00-000Z_9c1d.jsonl");
+    const liveFile = join(w.paths.gmSessionsDir, "2026-09-20T16-30-00-000Z_4e7a.jsonl");
     w.append(earlierFile, w.piTurn("call-1", read.text));
     w.append(liveFile, w.piTurn("call-2", read.text));
-    w.firstmate.sessionFile = liveFile;
+    w.gm.sessionFile = liveFile;
     const before = [earlierFile, liveFile].map((file) => readFileSync(file, "utf8"));
     // A turn opens the conversation as the pass lets go of it, before any file is renamed.
     w.lettingGo.push(() => {
-      w.holding.add(FIRSTMATE_READER);
+      w.holding.add(GM_READER);
     });
 
     w.clock.now += 31 * DAY;
     await w.saved.sweep();
 
-    expect(w.released).toEqual([FIRSTMATE_READER]);
+    expect(w.released).toEqual([GM_READER]);
     expect([earlierFile, liveFile].map((file) => readFileSync(file, "utf8"))).toEqual(before);
-    expect(w.reads.due(w.clock.now)).toContain(FIRSTMATE_READER);
+    expect(w.reads.due(w.clock.now)).toContain(GM_READER);
   });
 
-  // INF-14728: a busy first mate is visited again each minute, so the pass
+  // A busy GM is visited again each minute, so the pass
   // asks whether its conversation is working before it lists anything.
   it("list no Claude login folder for a conversation still working", async () => {
     const w = await world();
     await w.service.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "read_message",
       { id: w.google.deliver(LENA) },
       CALL_REASON,
     );
-    w.busy.add(FIRSTMATE_READER);
+    w.busy.add(GM_READER);
     w.clock.now += 31 * DAY;
     await w.saved.sweep();
 
     expect(w.listings.count).toBe(0);
-    expect(w.reads.due(w.clock.now)).toContain(FIRSTMATE_READER);
+    expect(w.reads.due(w.clock.now)).toContain(GM_READER);
   });
 });

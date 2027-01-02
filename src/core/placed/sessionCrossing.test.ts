@@ -4,13 +4,13 @@ import type { SessionSpec } from "../session/session";
 import { askedSpec, type HeldSpec, type OpenTakes } from "./placedSpecs";
 import { PLACED_SPEC_FIELDS } from "./sessionCrossing";
 
-// INF-11366's approved plan, part 3: every SessionSpec field the coverage
+// An approved plan, part 3: every SessionSpec field the coverage
 // map names carried reaches the open order a computer that runs work reads,
 // so the map cannot claim a field crosses that `askedSpec` drops.
 
 const STARTER = { provider: "openai-codex", id: "gpt-6.1-starter" };
 
-/** A crewmate's held spec with only what every open carries. */
+/** A helper's held spec with only what every open carries. */
 const BASE = {
   machine: "mac-mini",
   owner: "task-footer",
@@ -20,10 +20,10 @@ const BASE = {
   instructions: { base: "Fix the footer." },
   builtins: "coding",
   tools: [{ name: "report" }],
-  shape: { turns: "rolling", record: { dir: "/home/crewmates/task-footer/sessions" } },
+  shape: { turns: "rolling", record: { dir: "/home/helpers/task-footer/sessions" } },
 } as unknown as HeldSpec;
 
-/** One realistic value for each field the map names carried, as the home's crewmate specs set it. */
+/** One realistic value for each field the map names carried, as the home's helper specs set it. */
 const SET: { [K in keyof SessionSpec]?: Partial<HeldSpec> } = {
   homeSource: {
     homeSource: {

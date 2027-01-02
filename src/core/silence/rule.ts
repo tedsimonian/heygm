@@ -4,7 +4,7 @@
  * system pauses it"). Pure, so every order of checks can be tried against it.
  *
  * A wake is harmless to a server that runs. An end is not, so it takes every
- * condition at every check of one unbroken stretch: the captain's words are
+ * condition at every check of one unbroken stretch: the person's words are
  * that a restart "should only happen when we're 100% sure the app is indeed
  * bricked".
  */

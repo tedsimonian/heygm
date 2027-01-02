@@ -3,7 +3,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { hostPlatform } from "../../src/core/platform";
-import { secretsAllowWords } from "../../src/shared/captainAllowances";
+import { secretsAllowWords } from "../../src/shared/personAllowances";
 import {
   SECRET_DEVICE_WORDS,
   SECRET_ROWS_WORDS,
@@ -22,9 +22,9 @@ import { MAC_ONLY_TAG } from "./tags";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-10968's approved plan, part 2, for the outside request #901 (approving
+ * An approved plan, part 2, for the outside request #901 (approving
  * a series of secret uses asked for the system password once per use): an
- * approving Mac's window answers a shared Secrets card of seven crew uses
+ * approving Mac's window answers a shared Secrets card of seven studio uses
  * with one press, one confirmation there and one signed list
  * (`heygm-secrets-decision/2`), and the home runs every ticked row and
  * refuses the unticked one without asking anything itself (docs/secrets.md,

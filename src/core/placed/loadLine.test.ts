@@ -19,7 +19,7 @@ import {
 import { type Held, tableLaunch } from "./loadRunCalls";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-1685 accepted direction A: the plan's worked 14-core case and its busy
+// The plan's worked 14-core case and its busy
 // lone-run rule. Identities are recorded Mac metadata from processResources.test.ts.
 // The line owns admission; exercise its public claims and observed process windows,
 // including two runs belonging to one task, rather than substituting task totals.
@@ -108,7 +108,7 @@ function setup() {
   return { line, rows, claim, clock, receipt, sample };
 }
 
-// INF-2186: a posture witness needs live command ids, never a capacity sample.
+// A posture witness needs live command ids, never a capacity sample.
 it("reads declared task ids without checking capacity or sampling resources", async () => {
   const f = setup();
   await f.claim(0);
@@ -123,7 +123,7 @@ it("reads declared task ids without checking capacity or sampling resources", as
   }
 });
 
-// INF-1978: an unavailable OS reading is not evidence that a waiting group ended.
+// An unavailable OS reading is not evidence that a waiting group ended.
 // Recorded identities above drive the same public claim boundary as native wrappers.
 describe("queued identity checks", () => {
   it("retains the same hold and queue position, but never grants on an unreadable table", async () => {
@@ -156,7 +156,7 @@ describe("queued identity checks", () => {
     expect(await task.claim(input)).toEqual({ ...first, state: "running", reason: undefined });
   });
 
-  // Re-typed for INF-3192 (INF-3188's reproduction): while simulators booted, the
+  // Re-typed for an earlier task (an earlier task's reproduction): while simulators booted, the
   // process table read ran out its time limit and first claims were refused, so
   // their runs ended. An unreadable table proves nothing about a caller, so a
   // claim it cannot check waits and asks again, granting nothing; only a readable
@@ -206,7 +206,7 @@ describe("queued identity checks", () => {
 });
 
 describe("accepted counted-once admission", () => {
-  // Re-typed for INF-2165 direction A (captain approved): a lone run is judged
+  // Re-typed for an earlier task (person approved): a lone run is judged
   // against installed memory less the margin, not today's free reading, but
   // still needs a fresh reading and normal pressure.
   it("starts a lone run at zero idle and no free memory, but still requires a fresh reading and normal pressure", async () => {
@@ -227,8 +227,8 @@ describe("accepted counted-once admission", () => {
     console.info("Lone-run proof", JSON.stringify(line.snapshot()));
   });
 
-  // INF-2165's worked case: the MacBook's 24 GB with 5.4 GB free admits a lone 4 GB run.
-  // Re-typed for INF-6381 (captain approved): an ask above installed memory less the
+  // An earlier task's worked case: the MacBook's 24 GB with 5.4 GB free admits a lone 4 GB run.
+  // Re-typed for an earlier task (person approved): an ask above installed memory less the
   // 10 percent margin could never start and held the line behind it, so it is refused.
   it("judges a lone run's memory ask against installed memory less the margin", async () => {
     const { line, claim } = setup();
@@ -246,7 +246,7 @@ describe("accepted counted-once admission", () => {
     expect((await other.claim(0, 1, most)).state).toBe("running");
   });
 
-  // INF-2165's worked case: a 4 GB run using its 4 GB with 4.0 GB free admits a 1 GB run,
+  // An earlier task's worked case: a 4 GB run using its 4 GB with 4.0 GB free admits a 1 GB run,
   // because the reading already lacks the running group's resident memory.
   it("counts a running run's memory once, and reserves an unmeasured run's declaration", async () => {
     const { line, rows, claim } = setup();
@@ -267,7 +267,7 @@ describe("accepted counted-once admission", () => {
     console.info("Memory counted-once proof", JSON.stringify(line.snapshot()));
   });
 
-  // INF-7518: a local model's memory can sit outside the run's process group (a model
+  // A local model's memory can sit outside the run's process group (a model
   // server such as Ollama's) or in GPU-only buffers, so the reading counts it as used
   // while the group's resident memory stays near zero. It is the run's declared memory
   // in use and is counted once, against that declaration and never beyond it.
@@ -292,7 +292,7 @@ describe("accepted counted-once admission", () => {
     expect(line.snapshot().runs[1]?.state).toBe("running");
   });
 
-  // INF-2228 approval explicitly replaces this obsolete persistent-CPU policy expectation.
+  // An earlier task approval explicitly replaces this obsolete persistent-CPU policy expectation.
   it("admits a second busy run after launch coverage, and debits that start on unchanged readings", async () => {
     const { line, rows, claim, clock, receipt, sample } = setup();
     line.observe(reading, null);
@@ -318,7 +318,7 @@ describe("accepted counted-once admission", () => {
     );
   });
 
-  // INF-2228 approved retyping: group CPU counters no longer create capacity or
+  // An earlier task approved retyping: group CPU counters no longer create capacity or
   // a persistent maximum charge. A trustworthy aggregate interval is sufficient.
   it("uses observed idle without a busy-group add-back or per-group CPU requirement", async () => {
     const { line, claim, clock, receipt, sample, rows } = setup();
@@ -334,7 +334,7 @@ describe("accepted counted-once admission", () => {
   });
 });
 
-// Captain's approved INF-2228 plan: startup evidence, interval identity and
+// Person's approved in an earlier task plan: startup evidence, interval identity and
 // restart boundaries own CPU coverage; memory and the living-group count do not change.
 describe("verified processor startup coverage", () => {
   it("keeps a delayed or unconfirmed launch charged through duplicate claims and quiet readings", async () => {
@@ -613,14 +613,14 @@ describe("verified processor startup coverage", () => {
     bornMs: Number(ticks / 10_000n - 11_644_473_600_000n),
     residentBytes: 6_000_000,
   });
-  // #1979, reproduced by INF-15191 on hosted Windows: no receipt comes there, so a
+  // #1979, reproduced by an earlier task on hosted Windows: no receipt comes there, so a
   // run's whole declaration stayed charged for its life and blocked runs beside it.
   // The reporter's computer: 24 processors with 15 idle, 80 percent of which is the
   // 12 the second run declares beside a 4-processor one. The first run's caller,
   // leader and admission time are that reproduction's saved hold.
   it("on Windows, saves a run's launch from the table, and a later reading covers its start", async () => {
     const rows = [
-      win(7312, 5904, 0, 134421042086151208n), // the crewmate's shell
+      win(7312, 5904, 0, 134421042086151208n), // the helper's shell
       win(1316, 7312, 0, 134421042126068012n), // the first run's wrapper
       win(4160, 0, 0, 134421042127881572n), // its leader, which Windows reads no parent for
       // The leader's claim request, still ending when the line answers it.
@@ -798,10 +798,10 @@ describe("verified processor startup coverage", () => {
   });
 });
 
-// INF-2570 direction 1, approved by the captain: "Free what nothing uses ... make
+// Approved by the person: "Free what nothing uses ... make
 // reservations end with their programs and add the line's journal". The rows are
 // Mac ps metadata in the recorded format above; pid 19260 is the 7.8 MB helper that
-// kept INF-2413's 8-processor, 7.8 GiB reservation booked for six hours.
+// kept an earlier task's 8-processor, 7.8 GiB reservation booked for six hours.
 describe("reservations that nothing uses", () => {
   const wall = Date.parse("2026-11-03T22:41:00-08:00");
   const table = (text: string) => processesFromPs(text) ?? [];
@@ -835,11 +835,11 @@ describe("reservations that nothing uses", () => {
     const f = line(() => rows);
     f.line.observe(busy, rows);
     const first = await f.line
-      .forTask("INF-2413")
+      .forTask("HGM-2413")
       .claim({ pid: 4302, demand: { cpu: 8, memoryBytes: 8 * gib } });
     expect(first.state).toBe("running");
     const second = { pid: 4403, demand: { cpu: 6, memoryBytes: 10 * gib } };
-    expect((await f.line.forTask("INF-2225").claim(second)).state).toBe("waiting");
+    expect((await f.line.forTask("HGM-2225").claim(second)).state).toBe("waiting");
 
     // The program and its supervisor exit; only the test's helper is left in the group.
     rows = [
@@ -849,11 +849,11 @@ describe("reservations that nothing uses", () => {
     f.line.observe(busy, rows);
     const runs = f.line.snapshot().runs;
     expect(runs.find((run) => run.id === first.id)?.state).toBe("running");
-    expect(runs.find((run) => run.taskId === "INF-2225")?.state).toBe("running");
+    expect(runs.find((run) => run.taskId === "HGM-2225")?.state).toBe("running");
     const journal = await f.journal();
     expect(journal.find((entry) => entry.event === "exited")).toMatchObject({
       hold: first.id,
-      taskId: "INF-2413",
+      taskId: "HGM-2413",
       residentBytes: 7980 * 1024,
     });
     expect(journal.filter((entry) => entry.event === "release")).toEqual([]);
@@ -861,7 +861,7 @@ describe("reservations that nothing uses", () => {
     // The helper ends too: the hold is released, once.
     rows = rows.filter((row) => row.pid !== 19260);
     f.line.observe(busy, rows);
-    expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["INF-2225"]);
+    expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["HGM-2225"]);
     expect((await f.journal()).filter((entry) => entry.event === "release")).toMatchObject([
       { hold: first.id, why: "its process group ended" },
     ]);
@@ -882,10 +882,10 @@ describe("reservations that nothing uses", () => {
       .claim({ pid: 4302, demand: { cpu: 8, memoryBytes: 8 * gib } });
     const orphan = { pid: 4403, demand: { cpu: 6, memoryBytes: 10 * gib } };
     const behind = { pid: 4503, demand: { cpu: 2, memoryBytes: 10 * gib } };
-    expect((await f.line.forTask("INF-2225").claim(orphan)).state).toBe("waiting");
+    expect((await f.line.forTask("HGM-2225").claim(orphan)).state).toBe("waiting");
     expect((await f.line.forTask("behind").claim(behind)).ahead).toBe(1);
 
-    // The crewmate's shell ends: both outer wrappers are gone and the system adopts the leaders.
+    // The helper's shell ends: both outer wrappers are gone and the system adopts the leaders.
     const adopted = (pid: number) => (row: ProcessReading) =>
       row.pid === pid ? { ...row, parent: 1 } : row;
     rows = rows
@@ -898,10 +898,10 @@ describe("reservations that nothing uses", () => {
       { id: front.id, state: "running" },
       { taskId: "behind", state: "waiting", ahead: 0 },
     ]);
-    await expect(f.line.forTask("INF-2225").claim(orphan)).rejects.toThrow("caller has ended");
+    await expect(f.line.forTask("HGM-2225").claim(orphan)).rejects.toThrow("caller has ended");
     expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["running", "behind"]);
     const journal = await f.journal();
-    expect(journal.filter((entry) => entry.taskId === "INF-2225")).toMatchObject([
+    expect(journal.filter((entry) => entry.taskId === "HGM-2225")).toMatchObject([
       { event: "wait", ahead: 0 },
       { event: "blocked", running: 1 },
       { event: "release", why: "it left the line: its caller ended" },
@@ -910,9 +910,9 @@ describe("reservations that nothing uses", () => {
   });
 
   it("on Windows, removes a waiter whose wrapper's named caller ended", async () => {
-    // INF-4253: Git Bash starts a heavy run's leader with no parent Windows can
+    // Git Bash starts a heavy run's leader with no parent Windows can
     // name, so the wrapper names the shell that ran it. Rows are shaped like
-    // the Windows live proof's: crewmate shell 15884 ran two wrappers, 16340
+    // the Windows live proof's: helper shell 15884 ran two wrappers, 16340
     // and 16388, whose leaders 16020 and 16412 read no parent.
     const birth = (n: number) => `win:1340774113061${n}`;
     const win = (pid: number, parent: number): ProcessReading => ({
@@ -944,25 +944,25 @@ describe("reservations that nothing uses", () => {
       .claim({ pid: 16020, caller: 16340, demand: { cpu: 8, memoryBytes: 8 * gib } });
     expect(front.state).toBe("running");
     const waiter = { pid: 16412, caller: 16388, demand: { cpu: 6, memoryBytes: 10 * gib } };
-    expect((await f.line.forTask("INF-4253").claim(waiter)).state).toBe("waiting");
+    expect((await f.line.forTask("HGM-4253").claim(waiter)).state).toBe("waiting");
     expect(led).toEqual([16020, 16412]);
 
     // While the named caller runs, a leader with no parent keeps its place.
     f.line.observe(busy, rows);
-    expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["running", "INF-4253"]);
+    expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["running", "HGM-4253"]);
 
     // The command is stopped: its wrapper 16388 ends, and the waiter leaves.
     rows = rows.filter((row) => row.pid !== 16388);
     f.line.observe(busy, rows);
     expect(f.line.snapshot().runs.map((run) => run.taskId)).toEqual(["running"]);
-    expect((await f.journal()).filter((entry) => entry.taskId === "INF-4253")).toMatchObject([
+    expect((await f.journal()).filter((entry) => entry.taskId === "HGM-4253")).toMatchObject([
       { event: "wait" },
       { event: "blocked" },
       { event: "release", why: "it left the line: its caller ended" },
     ]);
   });
 
-  // INF-12524: the sampler reads its process table, then working folders and memory, and only
+  // The sampler reads its process table, then working folders and memory, and only
   // then hands the line that reading, so a wrapper that started and was admitted in between is
   // missing from it. The line dropped the hold, the program ran with nothing reserved, and the
   // local Mac journey launcher's nested setup was refused after its build.
@@ -988,7 +988,7 @@ describe("reservations that nothing uses", () => {
     const began = 1_000;
     clock.now = 1_500;
     const outer = await f.line
-      .forTask("INF-12270")
+      .forTask("HGM-12270")
       .claim({ pid: 4302, demand: { cpu: 2, memoryBytes: 7 * gib } });
     expect(outer.state).toBe("running");
     clock.now = 1_800;
@@ -1003,7 +1003,7 @@ describe("reservations that nothing uses", () => {
     clock.now = 37_000;
     f.line.observe(busy, rows, 35_000);
     expect(
-      await f.line.forTask("INF-12270").claim({
+      await f.line.forTask("HGM-12270").claim({
         pid: 4420,
         demand: { cpu: 2, memoryBytes: 3.5 * gib },
         parent: outer.id,
@@ -1076,13 +1076,13 @@ describe("reservations that nothing uses", () => {
     expect((await f.journal())[0]).toMatchObject({ taskId: "old" });
   });
 
-  // INF-6381 and INF-9271, the captain's answers: a run too big for its computer is
+  // The person's answers: a run too big for its computer is
   // refused, a run that fits may pass the first in line during its first 5 minutes of
-  // waiting (INF-9271, the captain's 5 minutes), the pressure stop stays, and
+  // waiting (the person's 5 minutes), the pressure stop stays, and
   // "ahead" counts only runs waiting before it.
 });
 
-// INF-7916 part 1 (INF-7904's step 4a): a waiting run says how long it has waited,
+// A waiting run says how long it has waited,
 // counted on the computer that owns the line from the join time it saved.
 describe("how long a run has waited", () => {
   const minute = 60_000;
@@ -1104,7 +1104,7 @@ describe("how long a run has waited", () => {
     const wall = { now: joinedAt };
     const line = waiting(join(scratchDir("waited-"), "holds.json"), wall);
     // No reading has come, so the run waits.
-    const run = await held(line.forTask("INF-7904").claim(input));
+    const run = await held(line.forTask("HGM-7904").claim(input));
     expect(run).toMatchObject({ state: "waiting", ageMs: 0 });
     wall.now = joinedAt + 76 * minute + 30_000;
     const later = line.snapshot().runs[0];
@@ -1121,7 +1121,7 @@ describe("how long a run has waited", () => {
   it("reaches the home with the owner's age, whatever the home's own clock reads", async () => {
     const wall = { now: joinedAt };
     const owner = waiting(join(scratchDir("waited-owner-"), "holds.json"), wall);
-    await owner.forTask("INF-7904").claim(input);
+    await owner.forTask("HGM-7904").claim(input);
     wall.now = joinedAt + 76 * minute;
     // The home's clock reads only 3 minutes after the join: a home-clock count would say 3.
     vi.useFakeTimers({ now: joinedAt + 3 * minute });
@@ -1138,9 +1138,9 @@ describe("how long a run has waited", () => {
     });
     try {
       await home.refresh("mini");
-      const run = home.waitingRun("INF-7904", "mini");
+      const run = home.waitingRun("HGM-7904", "mini");
       expect(run?.ageMs).toBe(76 * minute);
-      expect(home.waitingRun("INF-7904", null)).toBeUndefined();
+      expect(home.waitingRun("HGM-7904", null)).toBeUndefined();
     } finally {
       home.dispose();
       vi.useRealTimers();
@@ -1151,14 +1151,14 @@ describe("how long a run has waited", () => {
     const stateFile = join(scratchDir("waited-restart-"), "holds.json");
     const wall = { now: joinedAt };
     const first = waiting(stateFile, wall);
-    await first.forTask("INF-7904").claim(input);
+    await first.forTask("HGM-7904").claim(input);
     expect(JSON.parse(readFileSync(stateFile, "utf8"))[0].joined).toBe(joinedAt);
     first.dispose();
     wall.now = joinedAt + 76 * minute;
     const restarted = waiting(stateFile, wall);
     expect(restarted.snapshot().runs[0]?.ageMs).toBe(76 * minute);
     // Its next claim keeps the run's place and its wait.
-    expect(await restarted.forTask("INF-7904").claim(input)).toMatchObject({
+    expect(await restarted.forTask("HGM-7904").claim(input)).toMatchObject({
       state: "waiting",
       ageMs: 76 * minute,
     });
@@ -1168,7 +1168,7 @@ describe("how long a run has waited", () => {
     const stateFile = join(scratchDir("waited-legacy-"), "holds.json");
     const wall = { now: joinedAt };
     const first = waiting(stateFile, wall);
-    await first.forTask("INF-7904").claim(input);
+    await first.forTask("HGM-7904").claim(input);
     first.dispose();
     // The shape older code saved: no join time.
     const legacy = JSON.parse(readFileSync(stateFile, "utf8"));
@@ -1190,7 +1190,7 @@ describe("how long a run has waited", () => {
     const stateFile = join(scratchDir("waited-unwritable-"), "holds.json");
     const wall = { now: joinedAt };
     const first = waiting(stateFile, wall);
-    await first.forTask("INF-7904").claim(input);
+    await first.forTask("HGM-7904").claim(input);
     first.dispose();
     const legacy = JSON.parse(readFileSync(stateFile, "utf8"));
     delete legacy[0].joined;
@@ -1202,20 +1202,20 @@ describe("how long a run has waited", () => {
     try {
       restored = waiting(stateFile, wall);
       expect(restored.snapshot().runs.map((run) => [run.taskId, run.state, run.ageMs])).toEqual([
-        ["INF-7904", "waiting", 0],
+        ["HGM-7904", "waiting", 0],
       ]);
       expect(JSON.parse(readFileSync(stateFile, "utf8"))[0].joined).toBeUndefined();
     } finally {
       chmodSync(dirname(stateFile), 0o700);
     }
     wall.now = readAt + 5 * minute;
-    await restored.forTask("INF-7905").claim({ ...input, pid: rowAt(identities, 1).pid });
+    await restored.forTask("HGM-7905").claim({ ...input, pid: rowAt(identities, 1).pid });
     expect(JSON.parse(readFileSync(stateFile, "utf8"))[0].joined).toBe(readAt);
     expect(restored.snapshot().runs[0]?.ageMs).toBe(5 * minute);
   });
 });
 
-// The captain's approved plan for long heavy-run line waits, part 3: while a task's
+// The person's approved plan for long heavy-run line waits, part 3: while a task's
 // move waits for its safe pause, the line it leaves takes out its waiting runs and
 // refuses their claims; a running run keeps its place, and a cancel lets claims in.
 // Recorded Mac ps rows: three wrappers, each its own group under one shell.
@@ -1233,7 +1233,7 @@ describe("a task that moves", () => {
   const run = { pid: 4302, demand: { cpu: 8, memoryBytes: 8 * gib } };
   const waits = { pid: 4403, demand: { cpu: 6, memoryBytes: 10 * gib } };
   const behind = { pid: 4503, demand: { cpu: 2, memoryBytes: 10 * gib } };
-  // INF-15034: the run keeps its place and its crewmate is woken when the move ends.
+  // The run keeps its place and its helper is woken when the move ends.
   const words =
     "This task is moving to another computer, so this run left the line before it started; nothing ran. It keeps its place in line until the move ends, and you will be woken then. End this turn; once woken, run the same command with the same processors and memory, and it rejoins at its place on the computer where the task continues.";
 
@@ -1339,7 +1339,7 @@ describe("a task that moves", () => {
     await held(f.line.forTask("front").claim(run));
     expect((await f.line.forTask("moving").claim(waits)).state).toBe("waiting");
     f.table.rows = null;
-    // The sampler's reading lists no table either, so the claim reads one (INF-8835).
+    // The sampler's reading lists no table either, so the claim reads one.
     f.line.observe(busy, null);
     f.table.reading = () => f.moving.add("moving");
     // The waiting run's own claim, and a new run's first claim.
@@ -1362,7 +1362,7 @@ describe("a task that moves", () => {
   });
 });
 
-// INF-15034, the captain: "moving a task should not break continuity of anything".
+// The person: "moving a task should not break continuity of anything".
 // A waiting run that left its line for its task's move keeps its place: the line
 // where the task continues takes it from the home, and the task's next claim with
 // the same processors and memory joins ahead of every run that joined after it.
@@ -1498,7 +1498,7 @@ describe("a moved run's place", () => {
   });
 });
 
-// INF-8835: 34 waiting runs asking every two seconds, each ask a command process
+// 34 Waiting runs asking every two seconds, each ask a command process
 // and a full process listing, spent about four processors the line then lacked.
 // A waiting run's repeated claim is kept until its run changes, and a caller the
 // sampler's newest table lists is verified from that table without another listing.
@@ -1595,7 +1595,7 @@ describe("held claims", () => {
     ).rejects.toThrow("This task no longer has a load command.");
   });
 
-  // INF-15592: a task-load journey round on hosted Linux failed with its run admitted
+  // A task-load journey round on hosted Linux failed with its run admitted
   // but its wrapper still asleep between claims, since the line answered a checked
   // run waiting on unavailable readings at once and the wrapper slept the cadence.
   it("keeps a checked run's repeated claim while readings are unavailable, until the reading that starts it", async () => {
@@ -1611,7 +1611,7 @@ describe("held claims", () => {
     expect(await repeated).toMatchObject({ state: "running", taskId: "waiting" });
   });
 
-  // INF-3192: a claim no readable table checked grants nothing and asks again on the
+  // A claim no readable table checked grants nothing and asks again on the
   // cadence, so it is never kept, even from a run already waiting in line.
   it("answers a waiting run's claim at once when no readable table checks its caller", async () => {
     const f = heldLine();
@@ -1682,7 +1682,7 @@ describe("a group left holding only exited processes (#1139)", () => {
         ? reading
         : { ...reading, memory: { ...reading.memory, memoryPressure: "warning" } };
     line.observe(now, table);
-    const run = await held(line.forTask("INF-1139").claim({ pid: 8291, demand }));
+    const run = await held(line.forTask("HGM-1139").claim({ pid: 8291, demand }));
     expect(run.state).toBe(state);
     table = [...caller, ...leaders[leader], ...living.slice(0, kept), ...exited.slice(0, zombies)];
     line.observe(now, table);

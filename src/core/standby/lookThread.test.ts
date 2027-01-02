@@ -9,7 +9,7 @@ import { LookThread, recordLooksHere, recordPlaces, type SeenFile } from "./look
 /**
  * A record shaped as a home's: its databases with their sidecars, a task's
  * conversation, cards and evidence beside its temporary and move folders,
- * the device files, a folder outside the record, and a first mate's Claude
+ * the device files, a folder outside the record, and a GM's Claude
  * conversation.
  */
 function record(): { userData: string; claudeDir: string } {
@@ -19,34 +19,34 @@ function record(): { userData: string; claudeDir: string } {
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, content);
   };
-  put(join(userData, "firstmate.db"), "SQLite format 3\0");
-  put(join(userData, "firstmate.db-wal"), "wal");
-  put(join(userData, "firstmate.db-shm"), "shm");
+  put(join(userData, "gm.db"), "SQLite format 3\0");
+  put(join(userData, "gm.db-wal"), "wal");
+  put(join(userData, "gm.db-shm"), "shm");
   put(join(userData, "knowledge", "knowledge.db"), "SQLite format 3\0");
   // A log whose database is gone is a file of the record of its own.
   put(join(userData, "knowledge", "old.db-wal"), "orphan");
-  put(join(userData, "crewmates", "t1", "transcript.jsonl"), '{"line":1}\n');
-  put(join(userData, "crewmates", "t1", "card-bodies", "outcome.html"), "<p>done</p>");
-  put(join(userData, "crewmates", "t1", "evidence", "run.log"), "ok\n");
-  put(join(userData, "crewmates", "t1", "temp", "scratch.txt"), "this computer's only");
-  put(join(userData, "crewmates", "t1", "move", "pack.bin"), "this computer's only");
-  put(join(userData, "crewmates", "t1", "evidence", "temp", "kept.txt"), "deeper: in the record");
+  put(join(userData, "helpers", "t1", "transcript.jsonl"), '{"line":1}\n');
+  put(join(userData, "helpers", "t1", "card-bodies", "outcome.html"), "<p>done</p>");
+  put(join(userData, "helpers", "t1", "evidence", "run.log"), "ok\n");
+  put(join(userData, "helpers", "t1", "temp", "scratch.txt"), "this computer's only");
+  put(join(userData, "helpers", "t1", "move", "pack.bin"), "this computer's only");
+  put(join(userData, "helpers", "t1", "evidence", "temp", "kept.txt"), "deeper: in the record");
   put(join(userData, "devices", "devices.json"), "[]\n");
   put(join(userData, "devices", "standbys.json"), "{}\n");
   put(join(userData, "devices", "returning-key.json"), "never leaves");
   put(join(userData, "auth", "token.json"), "this computer's sign-in");
   put(join(userData, "fleet", "personal", "notes.md"), "# notes\n");
   put(
-    join(claudeDir, "projects", encodeClaudeProjectDir(join(userData, "firstmate")), "s.jsonl"),
+    join(claudeDir, "projects", encodeClaudeProjectDir(join(userData, "gm")), "s.jsonl"),
     '{"type":"user"}\n',
   );
   return { userData, claudeDir };
 }
 
-const PAGES = ["firstmate.db", "knowledge/knowledge.db"];
+const PAGES = ["gm.db", "knowledge/knowledge.db"];
 
 describe("the record's thread", () => {
-  // The review reason on INF-13481's plan: a file the thread's walk missed
+  // The review reason on a plan: a file the thread's walk missed
   // would leave a kept copy silently different from the record, so its walk
   // lists what the record walk the full copy and a move use lists.
   it("finds every file of the record that listRecord lists, with the same total size", async () => {
@@ -64,9 +64,9 @@ describe("the record's thread", () => {
           .sort(),
       );
       expect(found).toContain("knowledge/old.db-wal");
-      expect(found).toContain("crewmates/t1/evidence/temp/kept.txt");
+      expect(found).toContain("helpers/t1/evidence/temp/kept.txt");
       expect(found).toContain("claude/1/s.jsonl");
-      expect(found).not.toContain("crewmates/t1/temp/scratch.txt");
+      expect(found).not.toContain("helpers/t1/temp/scratch.txt");
       expect(await looks.bytes()).toBe(listed.reduce((sum, entry) => sum + entry.size, 0));
     } finally {
       looks.close();
@@ -83,17 +83,17 @@ describe("the record's thread", () => {
       await looks.look(PAGES, (paths) => quiet.push(...paths));
       expect(quiet).toEqual([]);
       writeFileSync(
-        join(userData, "crewmates", "t1", "transcript.jsonl"),
+        join(userData, "helpers", "t1", "transcript.jsonl"),
         '{"line":2}\n{"line":3}\n',
       );
-      writeFileSync(join(userData, "crewmates", "t1", "card-bodies", "next.html"), "<p>next</p>");
+      writeFileSync(join(userData, "helpers", "t1", "card-bodies", "next.html"), "<p>next</p>");
       rmSync(join(userData, "devices", "devices.json"));
-      writeFileSync(join(userData, "firstmate.db"), "SQLite format 3\0 and more pages");
+      writeFileSync(join(userData, "gm.db"), "SQLite format 3\0 and more pages");
       const found: string[] = [];
       await looks.look(PAGES, (paths) => found.push(...paths));
       expect(found.sort()).toEqual([
-        "crewmates/t1/card-bodies/next.html",
-        "crewmates/t1/transcript.jsonl",
+        "helpers/t1/card-bodies/next.html",
+        "helpers/t1/transcript.jsonl",
         "devices/devices.json",
       ]);
     } finally {
@@ -106,14 +106,14 @@ describe("the record's thread", () => {
     const looks = new LookThread(recordPlaces(userData, claudeDir), () => {});
     try {
       await looks.list(PAGES);
-      const sent = join(userData, "crewmates", "t1", "transcript.jsonl");
+      const sent = join(userData, "helpers", "t1", "transcript.jsonl");
       const later = join(userData, "fleet", "personal", "notes.md");
       writeFileSync(sent, '{"line":2}\n');
       utimesSync(sent, 1_700_000_000, 1_700_000_000);
       writeFileSync(later, "# notes\n\nmore\n");
       utimesSync(later, 1_700_000_000, 1_700_000_000);
       looks.seen([
-        ["crewmates/t1/transcript.jsonl", { size: 11, mtimeMs: 1_700_000_000_000 }],
+        ["helpers/t1/transcript.jsonl", { size: 11, mtimeMs: 1_700_000_000_000 }],
         ["fleet/personal/notes.md", { size: 14, mtimeMs: 1_700_000_000_000 }],
       ]);
       writeFileSync(later, "# notes\n\nmore, and more\n");
@@ -163,19 +163,14 @@ describe("a look's findings, every case of two files", () => {
     const { userData, claudeDir } = record();
     const places = recordPlaces(userData, claudeDir);
     const firstFile = {
-      path: "crewmates/t1/evidence/run.log",
-      abs: join(userData, "crewmates", "t1", "evidence", "run.log"),
+      path: "helpers/t1/evidence/run.log",
+      abs: join(userData, "helpers", "t1", "evidence", "run.log"),
     };
     const secondFile = {
       path: "claude/1/s.jsonl",
-      abs: join(
-        claudeDir,
-        "projects",
-        encodeClaudeProjectDir(join(userData, "firstmate")),
-        "s.jsonl",
-      ),
+      abs: join(claudeDir, "projects", encodeClaudeProjectDir(join(userData, "gm")), "s.jsonl"),
     };
-    const pagesDb = join(userData, "firstmate.db");
+    const pagesDb = join(userData, "gm.db");
     const put = (abs: string, state: State) => {
       if (state === null) rmSync(abs, { force: true });
       else {

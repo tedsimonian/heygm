@@ -1,7 +1,7 @@
 import Foundation
 
-/// INF-2566 (approved B): one frame from the computer, parsed and its heavy payloads decoded off the main thread,
-/// so a large board, card list or feed never holds the main thread while the crew scene is moving.
+/// An earlier task (approved B): one frame from the computer, parsed and its heavy payloads decoded off the main thread,
+/// so a large board, card list or feed never holds the main thread while the studio scene is moving.
 /// The session reads it on the main actor in arrival order; a payload whose decoding failed throws only where the
 /// session would have decoded it, so a payload the session ignores still fails nothing.
 struct PhoneFrame: Sendable {
@@ -76,7 +76,7 @@ struct PhoneFrame: Sendable {
             return wrap(result)
         }
         switch (channel, pushed) {
-        case ("inf:cards", true), (PhoneContract.cards, false):
+        case ("gm:cards", true), (PhoneContract.cards, false):
             let known = Dictionary(held.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             return decoded([PhoneCard].self) { cards in
                 .cards(cards.map { card in
@@ -85,9 +85,9 @@ struct PhoneFrame: Sendable {
                     return card
                 })
             }
-        case ("inf:tasks", true), (PhoneRequest.board.rawValue, false): return decoded(PhoneBoard.self, Payload.board)
-        case ("inf:tasks:delta", true): return decoded(PhoneBoardDelta.self, Payload.delta)
-        case ("inf:computers:presence", true), (PhoneRequest.computers.rawValue, false):
+        case ("gm:tasks", true), (PhoneRequest.board.rawValue, false): return decoded(PhoneBoard.self, Payload.board)
+        case ("gm:tasks:delta", true): return decoded(PhoneBoardDelta.self, Payload.delta)
+        case ("gm:computers:presence", true), (PhoneRequest.computers.rawValue, false):
             return decoded([PhoneComputerPresence].self, Payload.computers)
         case (PhoneContract.feed, false): return decoded([ActivityLine].self, Payload.feed)
         case (PhoneRequest.conversationState.rawValue, false): return decoded(PhoneConversationState.self, Payload.conversation)
@@ -107,7 +107,7 @@ struct PhoneFrame: Sendable {
     func firstRun() throws -> PhoneFirstRun { if case .firstRun(let value) = payload { return value }; throw PhoneError.invalidReply }
 }
 
-/// INF-2832 (`frame-parts`): a frame longer than one piece comes as a `parts` message naming its length in UTF-8
+/// An earlier task (`frame-parts`): a frame longer than one piece comes as a `parts` message naming its length in UTF-8
 /// bytes, then whole text messages, each a piece of the frame's text, that add up to it. Only a call's frame comes between
 /// them (`call-between-parts`): whole, and starting with a line feed, which no part does.
 /// The session hears each part as it arrives, so an answer still arriving is never taken for one that is stuck.

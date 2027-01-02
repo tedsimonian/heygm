@@ -1,4 +1,4 @@
-// INF-80: the captain's existing square asset, flat, opaque and 1024px for iOS.
+// The person's existing square asset, flat, opaque and 1024px for iOS.
 // Run with HOME=CFFIXED_USER_HOME=HEYGM_ICON_HOME set to a scratch folder.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

@@ -1,5 +1,5 @@
 // Intent: the outside report that reasoning levels a custom server's model list
-// names are lost on import, and the approved plan for it (INF-9029, part 1): a
+// names are lost on import, and the approved plan for it: a
 // listed model offers exactly the listed levels Save's check accepts, xhigh and
 // max included; a refused level is dropped and named; every other line keeps
 // its saved reasoning. Part 2 (accept-unseen-levels): when no way shows a
@@ -28,7 +28,7 @@ import { customPiModel, customStatedCapabilities } from "./customApiModels";
 import { CustomApiError } from "./customApiPolicy";
 import type { CustomApiTransport } from "./customApiTransport";
 
-const token = "FIRSTMATE_CUSTOM_API_OK";
+const token = "GM_CUSTOM_API_OK";
 
 function listing(data: unknown[]): CustomApiTransport {
   return {
@@ -164,12 +164,12 @@ function server(
           (thinks ? chatFrame({ reasoning_content: "I should echo the check text." }) : "") +
           (result
             ? customChatText(token)
-            : customChatCall("firstmate_echo", JSON.stringify({ text: token })));
+            : customChatCall("gm_echo", JSON.stringify({ text: token })));
       } else {
         stream = (
           result
             ? customResponsesText(token)
-            : customResponsesCall("firstmate_echo", JSON.stringify({ text: token }))
+            : customResponsesCall("gm_echo", JSON.stringify({ text: token }))
         )
           .split("\n\n")
           .map((frame) => {

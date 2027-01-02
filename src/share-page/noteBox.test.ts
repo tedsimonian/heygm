@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { noteEnter, noteFieldHeight } from "./noteBox";
 
-// The captain's ask for the shared page's note box: "it should be made similar to how a card reply works there for
+// The person's ask for the shared page's note box: "it should be made similar to how a card reply works there for
 // familiarity".
 
 const plain = {

@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs
 import { join } from "node:path";
 
 /**
- * Who holds a key to the endpoint (`docs/forge.md`, "Crew git through the
+ * Who holds a key to the endpoint (`docs/forge.md`, "Studio git through the
  * app"): a task's shell, every other child, which only fetches, or one
  * pushing operation of the app's own git. A key is 32 random bytes
  * in hex, written to a 0600 file in a 0700 folder; the shell is told the

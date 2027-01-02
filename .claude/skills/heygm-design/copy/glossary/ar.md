@@ -292,7 +292,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | tag (a project's name for a kind of task) | وسم | The word the catalog already uses ("الوسوم", "إضافة وسم"); masculine, plural "وسوم". A task carries one ("تحمله"), and tagging a task is "وضع وسم على مهمة". |
 | take over (another computer's GM) | التولّي | |
 | task | مهمة | Feminine, plural "مهام"; feed lines about a task agree in the feminine. |
-| task key (a project's task numbering, "INF") | رمز المهام | "رمزه" for a project's own; kept apart from "مفتاح", which unlocks something. |
+| task key (a project's task numbering, "HGM") | رمز المهام | "رمزه" for a project's own; kept apart from "مفتاح", which unlocks something. |
 | tenant (a Microsoft Entra tenant) | مستأجر | Microsoft's own Arabic word, plural "مستأجرون"; in the administrator guide's section on the helpers' browser. |
 | test call (a live voice model's check) | مكالمة تجريبية | Feminine; "مكالمة تجريبية قصيرة". |
 | Text size; Text Size, Control Center (iOS's own names) | حجم النص; حجم النص, مركز التحكم | iOS's own Arabic names for the control. |

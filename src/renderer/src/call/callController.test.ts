@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { lendCardStage } from "../app/cardStage";
 import { followDictationKey } from "../app/dictationKey";
 import { READING_MS } from "../app/lastTurnFade";
-import { callFirstMate } from "../app/shellCommands";
+import { callGm } from "../app/shellCommands";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { card, DECIDE } from "../app/storeTestKit";
@@ -88,11 +88,11 @@ const call = () => {
 // The approved look gives the dictation key to the call, so a recording would have no key left to stop it.
 it("starts no call while a recording runs", async () => {
   useShellStore.setState({ recording: true });
-  callFirstMate();
+  callGm();
   await settled();
   expect(useCallStore.getState().state).toBe("idle");
   useShellStore.setState({ recording: false });
-  await onACall(callFirstMate);
+  await onACall(callGm);
 });
 
 describe("the dictation key on a call", () => {
@@ -154,7 +154,7 @@ it("sends a second of silence after a mute, so the voice answers words said just
   expect(stage.computer.spoken).toEqual(Array(10).fill(btoa("\0".repeat(3_200))));
 });
 
-// The captain's ask (INF-17105): "Make sure the audio can actually be heard before saying the
+// The person's ask: "Make sure the audio can actually be heard before saying the
 // call has started, otherwise the response comes back and the user cannot hear anything."
 // Chromium says a new context is running before its first sound reaches the device, which took
 // 0.3 seconds on a Mac mini.
@@ -173,7 +173,7 @@ describe("a call that waits for its speakers to play", () => {
     await settled();
   }
 
-  it("says the call is on only once its speakers play, and sends the captain's words only from then", async () => {
+  it("says the call is on only once its speakers play, and sends the person's words only from then", async () => {
     await toTheSpeakers();
     speak();
     await new Promise((later) => setTimeout(later, SPEAKERS_POLL_MS * 3));
@@ -202,9 +202,9 @@ describe("a call that waits for its speakers to play", () => {
   });
 });
 
-// The captain's pick on the INF-15074 answer: a steady 30 Hz hum from call
+// The person's pick on the earlier task answer: a steady 30 Hz hum from call
 // start to call end keeps USB speakers and adapters awake, so each reply
-// keeps its first word. INF-15944 measured its level on a MacBook's built-in
+// keeps its first word. An earlier task measured its level on a MacBook's built-in
 // microphone: at -40 dB peak the echo canceller dropped the person's first
 // words in the call's first seconds; at -60 dB the sentence stayed whole and
 // the USB speakers stayed awake.
@@ -244,7 +244,7 @@ describe("the hum that keeps the sound device awake", () => {
     const [hum] = humOf(ctx);
     if (!hum) throw new Error("the call plays no hum");
     expect(reaches(hum, meter)).toBe(false);
-    expect(readCallLevels()).toMatchObject({ firstMate: 0, speaking: false });
+    expect(readCallLevels()).toMatchObject({ gm: 0, speaking: false });
 
     const reply = btoa("\x01\x00".repeat(2_400));
     stage.computer.push({ kind: "audio", callId: "call-1", pcm: reply });
@@ -258,7 +258,7 @@ describe("the hum that keeps the sound device awake", () => {
 });
 
 // The last is what a joined computer's window hears when its connection to
-// the first mate's computer drops (INF-13680).
+// the GM's computer drops.
 it.each<[CallEnd, CallProblem]>([
   ["provider-closed", "dropped"],
   ["failed", "dropped"],
@@ -269,7 +269,7 @@ it.each<[CallEnd, CallProblem]>([
   expect(useCallStore.getState()).toMatchObject({ state: "idle", problem });
 });
 
-it("says why a call never came on, and nothing after the captain's own hang-up", async () => {
+it("says why a call never came on, and nothing after the person's own hang-up", async () => {
   void startCall();
   await settled();
   stage.computer.take();
@@ -301,7 +301,7 @@ it("says no model is picked when the call's end arrives before the answer to its
   expect(useCallStore.getState()).toMatchObject({ state: "idle", problem: null });
 });
 
-// INF-15533's approved plan, part voice-card-moves: the voice says what moved, so its answer to
+// An approved plan, part voice-card-moves: the voice says what moved, so its answer to
 // putting the card in front aside names the card in front once the home has saved it aside.
 it("answers a put-aside with the card in front once the home saved it aside, however long that takes", async () => {
   vi.stubGlobal("document", {
@@ -415,7 +415,7 @@ it("answers a bring-back with the card in front once the home brought the cards 
   expect(stage.computer.moved).toEqual([{ moveId: "move-1", ran: true, cardId: "card-a" }]);
 });
 
-// INF-15591's review finding overlay-voice-moves-target, on INF-15533's ask "Put aside this current
+// A review finding overlay-voice-moves-target, on an earlier task's ask "Put aside this current
 // card and show me the next one": a move acts on the card the person sees. While the overlay names
 // its card to the window's call, the voice was told that card is in front, so the window passes
 // the move on and leaves its own hidden cards alone; once the overlay lets go, its own cards move.
@@ -492,7 +492,7 @@ it("passes a voice move on while the overlay names its card, and runs it on its 
   }
 });
 
-// INF-15546's approved part voice-held-presses, and INF-15618's handoff for the overlay: "Send both
+// An earlier task's approved part voice-held-presses, and an earlier task's handoff for the overlay: "Send both
 // to the page naming its card, as voice moves do."
 it("tells the other pages the button the voice got ready, and that its light went out", async () => {
   await onACall();
@@ -542,7 +542,7 @@ it("passes a hand-off and a view switch on while the overlay names its card, and
 });
 
 /**
- * Intent: INF-15922's approved plan, rule 6 ("the voice's words appear in
+ * Intent: An approved plan, rule 6 ("the voice's words appear in
  * step with playback and stop at the last word played when you cut in") and
  * its edge cases "The call ends mid-turn" and an older home. Fixture: the
  * plan's reply about the board, eight seconds of sound that all comes at once.
@@ -615,10 +615,9 @@ describe("the turns of a call", () => {
 
   it("reads the words alone until turns come, and gives them up to a recorded round and to turns", async () => {
     await onACall();
-    const words = (who: "captain" | "first-mate", text: string) =>
-      push({ kind: "words", who, text });
+    const words = (who: "person" | "gm", text: string) => push({ kind: "words", who, text });
     const shown = () => useCallStore.getState().turns.map((one) => turnWords(one.turn).text);
-    words("captain", "Show me the board.");
+    words("person", "Show me the board.");
     expect(shown()).toEqual(["Show me the board."]);
     // The request is recorded; its words written out late and its answer are its round's own.
     push({ kind: "working", open: 1 });
@@ -626,18 +625,18 @@ describe("the turns of a call", () => {
       lastTurn: { you: "Show me the board.", reply: null, spoken: true },
       lastTurnSeq: 1,
     });
-    words("captain", "Show me the board.");
-    words("first-mate", "It is up.");
+    words("person", "Show me the board.");
+    words("gm", "It is up.");
     expect(shown()).toEqual([]);
-    words("captain", "Thanks.");
+    words("person", "Thanks.");
     expect(shown()).toEqual(["Thanks."]);
     // A typed message takes the exchange's place, and what is said after it is a new one.
     useShellStore.setState({ lastTurn: { you: "Also this", reply: null }, lastTurnSeq: 2 });
     expect(shown()).toEqual([]);
-    words("captain", "And one more thing.");
+    words("person", "And one more thing.");
     expect(shown()).toEqual(["And one more thing."]);
     push({ kind: "turn", turn: turn() });
-    words("captain", "How is the board?");
+    words("person", "How is the board?");
     expect(shown()).toEqual(["How is the board?"]);
   });
 });

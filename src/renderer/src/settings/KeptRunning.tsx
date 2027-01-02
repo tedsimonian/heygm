@@ -11,8 +11,8 @@ import { LABEL_GAP, SettingError } from "./settingRows";
 
 /**
  * Kept running, under Settings → Automation's rules (docs/leftover-programs.md,
- * "Kept running"; INF-4381's approved plan, piece 2): each job the captain
- * asked a crewmate to keep running past its task's close, by its label,
+ * "Kept running"; an approved plan, piece 2): each job the person
+ * asked a helper to keep running past its task's close, by its label,
  * the computer it runs on, the account it runs as and the task that set it
  * up. Check runs the job's own check there; Remove asks once - its button
  * turns into Remove for good, which takes the keyboard - then runs the

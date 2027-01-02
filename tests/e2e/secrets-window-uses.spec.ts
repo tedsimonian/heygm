@@ -25,7 +25,7 @@ import { selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
-import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import { launchSecrets, type SecretsJourneyGlobal, secretsArea, studioUse } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
@@ -33,14 +33,14 @@ import { thisUser } from "./thisUser";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * INF-7970's approved plan, part 1 (docs/secrets.md, "From a window on another
+ * An approved plan, part 1 (docs/secrets.md, "From a window on another
  * computer"), the uses half: a window on another computer follows Secrets
  * changed elsewhere as they happen; reviews and cancels a waiting request; ends
  * a temporary read with one feed line; exports Use history to its own computer
  * and deletes it behind a question only that window shows; keeps every
- * control only the first mate's window has off, refused when sent anyway; and
+ * control only the GM's window has off, refused when sent anyway; and
  * a value typed there reaches no diagnostics or saved file of either app.
- * Data: the first mate on `launchSecrets`' disposable custody, an invented
+ * Data: the GM on `launchSecrets`' disposable custody, an invented
  * calendar credential whose broker records delivery instead of reaching
  * Google, and a second app joined to it as a window, both on this computer
  * with their own data.
@@ -151,7 +151,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
           ).secretsJourney.core.services.secrets.view() as Promise<SecretsView>,
       );
     const invite = await pro.page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
-    // The same build as the first mate's, so no Update the app card takes either window's stage.
+    // The same build as the GM's, so no Update the app card takes either window's stage.
     air = await launchSecrets({ env: { HEYGM_DEVICE_NAME: AIR } });
     const { page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
@@ -172,8 +172,8 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
     const add = section.getByRole("button", { name: SECRETS_WORDS.add, exact: true });
     const there = m.settingsSecretsOnlyThere({ mac: PRO });
 
-    await test.step("before Secrets are set up on the first mate's computer, Add is off in the window and names that computer", async () => {
-      // Where the first mate's computer cannot confirm the person, setting up still comes first.
+    await test.step("before Secrets are set up on the GM's computer, Add is off in the window and names that computer", async () => {
+      // Where the GM's computer cannot confirm the person, setting up still comes first.
       await pro.app.evaluate(() => {
         (globalThis as SecretsJourneyGlobal).secretsJourney.canConfirm = false;
       });
@@ -206,7 +206,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       await expect(move).not.toHaveAttribute("aria-disabled", "true");
     });
 
-    await test.step("a secret added on the first mate's computer shows in the open window without a reload, clearing a failed read's line", async () => {
+    await test.step("a secret added on the GM's computer shows in the open window without a reload, clearing a failed read's line", async () => {
       // A read that failed leaves the unavailable line; the next one that works takes it away.
       await page.keyboard.press("Escape");
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
@@ -239,7 +239,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       await expect(section.getByText(SECRETS_WORDS.unavailable, { exact: true })).toHaveCount(0);
     });
 
-    await test.step("a value typed in the window, then its replacement, is kept on the first mate's computer and shows on its own page", async () => {
+    await test.step("a value typed in the window, then its replacement, is kept on the GM's computer and shows on its own page", async () => {
       await focusOn(add);
       await pressKey(add, "Enter");
       const name = section.getByLabel(SECRETS_WORDS.name, { exact: true });
@@ -251,7 +251,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         "Enter",
       );
       await expect(rowOf(TYPED_HERE)).toBeVisible();
-      // Search in the window finds the first mate's secrets by name.
+      // Search in the window finds the GM's secrets by name.
       const search = section.getByLabel(SECRETS_WORDS.search, { exact: true });
       await search.fill(CALENDAR);
       await expect(rowOf(CALENDAR)).toBeVisible();
@@ -270,7 +270,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         "Enter",
       );
       await expect(value).toHaveCount(0);
-      // The first mate's own page shows the window's secret at its replaced version.
+      // The GM's own page shows the window's secret at its replaced version.
       await runFromSearch(pro.app, pro.page, "settings.secrets");
       const homeSection = settingsSection(pro.page, "secrets");
       await expect(
@@ -287,7 +287,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       const asked = await request("window-cancelled-read");
       expect(asked.state).toBe("waiting");
       await expect(waiting).toContainText(CALENDAR);
-      // The first mate's own window sits in Settings, so a review that moved it would show.
+      // The GM's own window sits in Settings, so a review that moved it would show.
       await runFromSearch(pro.app, pro.page, "settings.secrets");
       await expect(pro.page.locator("[data-settings-column]")).toHaveCount(1);
       await pressKey(
@@ -296,7 +296,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       );
       await expect(page.locator("[data-settings-column]")).toHaveCount(0);
       await expect(shownCard(page, title)).toBeVisible();
-      // The first mate's own window stays where it was: the review was the other window's.
+      // The GM's own window stays where it was: the review was the other window's.
       await expect(pro.page.locator("[data-settings-column]")).toHaveCount(1);
       await pro.page.keyboard.press("Escape");
       await expect(pro.page.locator("[data-settings-column]")).toHaveCount(0);
@@ -349,7 +349,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
     await test.step("End access on a temporary read ends it from the window with one feed line", async () => {
       const asked = await request("window-allowed-read");
       expect(asked.state).toBe("waiting");
-      // Approving a use stays a decision on the card; here the first mate's window gives it.
+      // Approving a use stays a decision on the card; here the GM's window gives it.
       await expect(cardBody(pro.page, title).locator("body")).toBeVisible();
       await runFromSearch(pro.app, pro.page, "focus.card-actions");
       await pressKey(
@@ -389,7 +389,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       }, saved);
       await secretsArea(page, "history");
       const history = section.getByRole("region", { name: SECRETS_WORDS.historyRegion });
-      // The history is the first mate's computer's to keep, and the line says so.
+      // The history is the GM's computer's to keep, and the line says so.
       await expect(history).toContainText(`kept on ${PRO}`);
       await pressKey(
         history.getByRole("button", { name: m.settingsSecretsExportHistory(), exact: true }),
@@ -410,7 +410,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       await expect(
         history.getByRole("button", { name: SECRET_QUESTION_WORDS.keepHistory, exact: true }),
       ).toBeFocused();
-      // The question is this window's: the first mate's own window has none open.
+      // The question is this window's: the GM's own window has none open.
       expect((await homeView()).question).toBeNull();
       await runFromSearch(pro.app, pro.page, "settings.secrets");
       await secretsArea(pro.page, "history");
@@ -434,11 +434,11 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
       ).toBe(false);
     });
 
-    await test.step("each control only the first mate's window has is off in the window, in the state it shows in, and refused when sent", async () => {
+    await test.step("each control only the GM's window has is off in the window, in the state it shows in, and refused when sent", async () => {
       const confirmationsBefore = await pro.app.evaluate(
         () => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations,
       );
-      // The key set to Always allowed, from Always allow on the first mate's card.
+      // The key set to Always allowed, from Always allow on the GM's card.
       const always = await request("window-saved-decision", "calendar-window-always");
       expect(always.state).toBe("waiting");
       await expect(cardBody(pro.page, title).locator("body")).toBeVisible();
@@ -448,7 +448,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         "Enter",
       );
       await expect.poll(async () => (await homeView()).alwaysAllowed?.length).toBe(1);
-      // A phone that approves uses, set up on the first mate's computer with its code.
+      // A phone that approves uses, set up on the GM's computer with its code.
       const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
         .publicKey.export({ format: "der", type: "spki" })
         .toString("base64");
@@ -468,10 +468,10 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         await expect
           .poll(
             async () =>
-              (await phone.invoke("inf:secrets:approvals", [{ device: PHONE.device }]))?.asked,
+              (await phone.invoke("gm:secrets:approvals", [{ device: PHONE.device }]))?.asked,
           )
           .toBe(true);
-        await phone.invoke("inf:secrets:enroll", [{ ...PHONE, key }]);
+        await phone.invoke("gm:secrets:enroll", [{ ...PHONE, key }]);
         const homeRow = pro.page.locator(`[data-device-row="${grant.deviceId}"]`);
         const compare = homeRow.getByRole("button", {
           name: SECRET_DEVICE_WORDS.compare,
@@ -488,7 +488,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         await expect.poll(async () => (await homeView()).devices.length).toBe(1);
         await pro.page.keyboard.press("Escape");
 
-        // The window: the phone's switch in Devices; Crew use and Stop approvals in Secrets.
+        // The window: the phone's switch in Devices; Studio use and Stop approvals in Secrets.
         await page.keyboard.press("Escape");
         await toDevices(page);
         await selectDevice(page, grant.deviceId);
@@ -501,18 +501,18 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         await focusOn(summary);
         await pressKey(summary, "Enter");
         // Both choices stay in sight, each saying why neither can change here.
-        await expect(crewUse(rowOf(CALENDAR), "allow")).toBeChecked();
+        await expect(studioUse(rowOf(CALENDAR), "allow")).toBeChecked();
         for (const rule of ["ask", "allow"] as const) {
-          const choice = crewUse(rowOf(CALENDAR), rule);
+          const choice = studioUse(rowOf(CALENDAR), rule);
           await expect(choice).toBeVisible();
           await expect(choice).toHaveAttribute("aria-disabled", "true");
           await expect(choice).toHaveAttribute("aria-description", there);
         }
         await pressKey(summary, "Tab");
-        await expect(crewUse(rowOf(CALENDAR), "allow")).toBeFocused();
+        await expect(studioUse(rowOf(CALENDAR), "allow")).toBeFocused();
         await expect(page.locator("[data-icon-label]")).toHaveText(there);
         await page.keyboard.press("ArrowLeft");
-        await expect(crewUse(rowOf(CALENDAR), "allow")).toBeChecked();
+        await expect(studioUse(rowOf(CALENDAR), "allow")).toBeChecked();
         await expect(rowOf(CALENDAR).locator("[data-secret-question]")).toHaveCount(0);
         await secretsArea(page, "phone");
         const stop = section
@@ -593,7 +593,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
         return { clipboard, confirmations };
       });
       expect(fixture.clipboard).toEqual({ held: null, writes: 0, clears: 0 });
-      // The refused requests asked for no confirmation beyond the first mate's own two above.
+      // The refused requests asked for no confirmation beyond the GM's own two above.
       expect(fixture.confirmations).toBe(confirmationsBefore + 2);
       const after = await homeView();
       expect(after.alwaysAllowed).toEqual([entry.ref]);
@@ -621,11 +621,11 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
   }
 });
 
-// The approved plan for a first mate's computer with no screen (part 4, keyring-from-window;
-// docs/secrets.md, "From a window on another computer"): where the first mate's store is GNOME
+// The approved plan for a GM's computer with no screen (part 4, keyring-from-window;
+// docs/secrets.md, "From a window on another computer"): where the GM's store is GNOME
 // Keyring, a window on another computer sets up its login keyring with the password typed twice,
 // and unlocks it with the password, saying so when it is wrong; the password reaches no
-// diagnostics or saved file of either app. Data: the first mate on `launchSecrets`' disposable
+// diagnostics or saved file of either app. Data: the GM on `launchSecrets`' disposable
 // custody with a stand-in for GNOME Keyring's password methods, and a second app joined as a
 // window. Completion: the window's form, notice and rows, and the stand-in store's state.
 test("a window on another computer sets up and unlocks a GNOME Keyring there with its password", async () => {
@@ -744,8 +744,8 @@ test("a window on another computer sets up and unlocks a GNOME Keyring there wit
   }
 });
 
-// INF-7970's approved plan, part 1: Start over is the first mate's computer's own. Data: the
-// first mate launched on custody a removed data folder left, so its Secrets need recovery, and
+// An approved plan, part 1: Start over is the GM's computer's own. Data: the
+// GM launched on custody a removed data folder left, so its Secrets need recovery, and
 // a second app joined as a window. Completion: the window's notice and its Start over control.
 test("a window on another computer shows Secrets needing recovery there, with Start over off", async () => {
   test.setTimeout(180_000);
@@ -801,7 +801,7 @@ test("a window on another computer shows Secrets needing recovery there, with St
     const before = await availability();
     expect(["lost", "tampered"]).toContain(before);
     await pressKey(startOver, "Enter");
-    // Pressed anyway, nothing starts over on the first mate's computer.
+    // Pressed anyway, nothing starts over on the GM's computer.
     expect(await availability()).toBe(before);
   } finally {
     await air?.close();
@@ -809,12 +809,12 @@ test("a window on another computer shows Secrets needing recovery there, with St
   }
 });
 
-// INF-7970's approved plan, part 1: a first mate's computer without the change shows Secrets
+// An approved plan, part 1: a GM's computer without the change shows Secrets
 // in the window with one line saying to update HeyGM there, and sends nothing. Data: the
-// first mate's welcome leaves the change out (`HEYGM_CONTRACT_CHANGES_WITHOUT`, a
+// GM's welcome leaves the change out (`HEYGM_CONTRACT_CHANGES_WITHOUT`, a
 // development stand-in for an older copy), and a second app joined as a window. Completion:
 // the window's line, and the home's Secrets reads counted while the window asks.
-test("a window whose first mate lacks the change shows Secrets with the line to update there, and asks nothing", async () => {
+test("a window whose GM lacks the change shows Secrets with the line to update there, and asks nothing", async () => {
   test.setTimeout(180_000);
   const pro = await launchSecrets({
     env: {
@@ -870,8 +870,8 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
   }
 });
 
-// INF-7970's approved plan, part 1: a window follows the first mate's Secrets, including a
-// change made while its link was down. Data: the first mate on disposable custody, restarted
+// An approved plan, part 1: a window follows the GM's Secrets, including a
+// change made while its link was down. Data: the GM on disposable custody, restarted
 // on its own data folder and custody, and a second app joined as a window. Completion: the
 // window's open list once the link is back, without reopening Settings.
 test("a window on another computer reads Secrets again when its link returns", async () => {
@@ -907,7 +907,7 @@ test("a window on another computer reads Secrets again when its link returns", a
       return mac.role === "view" ? mac.contact : mac.role;
     };
 
-    // The first mate's computer stops; a secret is added to its storage while the window cannot hear.
+    // The GM's computer stops; a secret is added to its storage while the window cannot hear.
     const slots = await pro.app.evaluate(() =>
       [...(globalThis as SecretsJourneyGlobal).secretsJourney.custody.slots].map(
         ([slot, bytes]) => [slot, bytes.toString("base64")] as const,

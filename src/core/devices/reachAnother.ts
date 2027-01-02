@@ -7,26 +7,26 @@ import {
   typedDialAddress,
 } from "@shared/devices";
 import { HomeKeyMismatchError, probeHome } from "./dial";
-import { type FirstMates, PRIMARY } from "./firstMates";
+import { type Gms, PRIMARY } from "./gms";
 import { JoinedHome } from "./joinedHome";
 
 /** How long Try it waits for the typed address to answer, in milliseconds. */
 const REACH_AT_MS = 5_000;
 
 /**
- * Try it for the first mate the window shows: `reachAnother` with one
- * `probeHome` pinned to its key. An answer is kept in that first mate's
- * grant, in the work grant when it is the first mate this computer runs work
+ * Try it for the GM the window shows: `reachAnother` with one
+ * `probeHome` pinned to its key. An answer is kept in that GM's
+ * grant, in the work grant when it is the GM this computer runs work
  * for, and in the live link, which then dials there and gives the home that
- * address once welcomed. With no first mate shown there is no route.
+ * address once welcomed. With no GM shown there is no route.
  */
 export function reachShown(
   text: string,
-  firstMates: Pick<FirstMates, "store">,
+  gms: Pick<Gms, "store">,
   shown: { id: string; view: { reachAt(at: string): void } } | null,
   work: { dataDir: string } | undefined,
 ): Promise<ReachAtAnswer> {
-  const store = shown ? firstMates.store(shown.id) : null;
+  const store = shown ? gms.store(shown.id) : null;
   const record = store?.read();
   if (!shown || !store || !record) return Promise.resolve({ outcome: "no-route" });
   const workDir = shown.id === PRIMARY ? work?.dataDir : undefined;
@@ -43,10 +43,10 @@ export function reachShown(
 }
 
 /**
- * Try it under the Controlling row while the first mate is out of reach
+ * Try it under the Controlling row while the GM is out of reach
  * (docs/view.md, "Out of reach: another address"): the typed address is
- * dialed once, pinned to the first mate's key, and kept only when the first
- * mate answered there. Another computer's key, or no answer, keeps nothing.
+ * dialed once, pinned to the GM's key, and kept only when the
+ * GM answered there. Another computer's key, or no answer, keeps nothing.
  *
  * `probe` is that one pinned dial (`probeHome`), which rejects with
  * `HomeKeyMismatchError` when another computer answers. `keep` is told the
@@ -105,9 +105,9 @@ export function keptRoutes(
 }
 
 /**
- * The work this computer runs for the same first mate keeps `at` too, in the
- * grant its folder holds, so its next try dials there (docs/helper.md,
- * "Finding the home again"). A folder joined to another first mate is left
+ * The work this computer runs for the same GM keeps `at` too, in the
+ * grant its folder holds, so its next try dials there (docs/work-mode.md,
+ * "Finding the home again"). A folder joined to another GM is left
  * as it was, and so is everything when this computer runs no work.
  */
 export function keepInWorkFolder(dataDir: string | undefined, homeKey: string, at: string): void {

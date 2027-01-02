@@ -25,7 +25,7 @@ import { openWindow } from "./window";
  * a read again started by a change to the card then dropped the second
  * step's answer and drew without bringing it into sight, so the folded
  * section opened and stayed below the body's sight. Data: the journey's
- * card, its question in the thread, and the first mate's answer arriving
+ * card, its question in the thread, and the GM's answer arriving
  * while the step is on its way. Completion: the folded words' box inside the
  * card body's scrolled sight. The order is held, not raced: the page's
  * answers to marks wait until Find starts its read again, and the window's
@@ -74,9 +74,9 @@ test("a step's match reaches sight when Find reads the card again before its pag
   const home = subscribed(await seededHome({ title: TITLE, body: BODY, question: QUESTION }));
   const bridge = fakeBridge(home);
   // The card's ⋯ menu, opened for Find, also reads whether the card offers Share (docs/card-links.md).
-  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
+  bridge.answer("gm:card-links:card", { shareable: true, closed: false });
   answerStack(bridge, home);
-  const read = home["inf:cards:thread"];
+  const read = home["gm:cards:thread"];
   const seeded = typeof read === "function" ? await read("card-find") : read;
   if (!seeded) throw new Error("The seeded home read no thread");
   // The journey's window, whose card body scrolls.
@@ -137,18 +137,18 @@ test("a step's match reaches sight when Find reads the card again before its pag
       .poll(() => inCardBody(TITLE, () => document.querySelector("details")?.open))
       .toBe(true);
 
-    // The first mate's answer reaches the thread: a change to the card, so
+    // The GM's answer reaches the thread: a change to the card, so
     // Find reads it again while the step is on its way.
     const answer: CardMessage = {
       id: Math.max(0, ...seeded.messages.map((message) => message.id)) + 1,
       cardId: seeded.cardId,
-      who: "firstmate",
+      who: "gm",
       text: ANSWER,
       at: Date.now(),
     };
     const thread: CardThread = { ...seeded, messages: [...seeded.messages, answer] };
     changed = true;
-    bridge.push("inf:cards:thread", thread);
+    bridge.push("gm:cards:thread", thread);
     await expect.poll(() => inShown("[data-thread-messages]").textContent).toContain(ANSWER);
     // Every timer due before the window would stop hearing the page runs,
     // Find's read again among them: the read starts while both steps are

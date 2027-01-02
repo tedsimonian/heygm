@@ -33,7 +33,7 @@ import {
 import { oneAntigravityRow, settleAntigravityAccounts } from "./oneAccount";
 
 /**
- * Formal verification (bounded checks), from the captain's words "our
+ * Formal verification (bounded checks), from the person's words "our
  * antigravity integration should just use whatever sign-in that lives with
  * their agy cli. we should not separately manage sign-ins ... disable the
  * multi-account feature all together", the approved plan's three rules and

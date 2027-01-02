@@ -147,7 +147,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
     const { root, paths, workspace } = setup();
     const repo = await project(root);
     // A start that did not finish left the task's branch under its default name.
-    await git(repo, ["checkout", "--quiet", "-b", "fm/task-seedagn1"]);
+    await git(repo, ["checkout", "--quiet", "-b", "heygm/task-seedagn1"]);
     writeFileSync(join(repo, "README.md"), "the task's own\n");
     await git(repo, ["commit", "--quiet", "-am", "the task's own"]);
     const own = await git(repo, ["rev-parse", "HEAD"]);
@@ -155,7 +155,7 @@ describe.runIf(process.platform === "darwin")("cloned working copies", () => {
 
     const again = await workspace.createTaskWorktree("seedagn1", repo);
 
-    expect(await git(again.cwd, ["branch", "--show-current"])).toBe("fm/task-seedagn1");
+    expect(await git(again.cwd, ["branch", "--show-current"])).toBe("heygm/task-seedagn1");
     expect(await git(again.cwd, ["rev-parse", "HEAD"])).toBe(own);
     expect(readFileSync(join(again.cwd, "README.md"), "utf8")).toBe("the task's own\n");
     expect(await status(again.cwd)).toBe("");

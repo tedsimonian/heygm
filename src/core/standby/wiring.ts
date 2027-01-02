@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { deviceLabel, deviceRunsWork, wordedDeviceLabel } from "@shared/devices";
-import { lastSwitch } from "@shared/firstMateRoles";
+import { lastSwitch } from "@shared/gmRoles";
 import type { HomeMoveGap } from "@shared/homeMove";
 import { catalogEntry } from "@shared/providers";
 import {
@@ -46,14 +46,14 @@ const FACTS_FRESH_MS = 60_000;
 export type Standbys = {
   policyChanged: () => void;
   stream: StandbyStream;
-  /** Where each copy stands, with whether it keeps the first mate's secrets, and a second home that answers with this one's number. */
+  /** Where each copy stands, with whether it keeps the GM's secrets, and a second home that answers with this one's number. */
   views: () => StandbyViews;
-  /** The captain's choice between two homes with one number: "here", or the other's id. */
+  /** The person's choice between two homes with one number: "here", or the other's id. */
   keepHome: (choice: string) => { ok: boolean; text: string };
   /** A window heard another home with this one's number, which this home may not reach itself. */
   otherHome: (other: OtherHome) => { ok: boolean };
   name: (deviceId: string, on: boolean) => { ok: boolean; text: string };
-  /** The captain's Keep secrets there (docs/devices.md, "Secrets on a computer that keeps a copy"). */
+  /** The person's Keep secrets there (docs/devices.md, "Secrets on a computer that keeps a copy"). */
   keepSecrets: (deviceId: string) => Promise<{ ok: boolean; text: string }>;
   ready: (deviceId: string) => Promise<StandbyReady>;
   dispose: () => void;
@@ -67,10 +67,10 @@ export function standbyCopies(
   back: {
     /** This computer's own name, which its way back carries. */
     ownName: () => Promise<string>;
-    /** A computer that kept a copy took over: the first mate stops here and this computer opens as a Mac of it. */
+    /** A computer that kept a copy took over: the GM stops here and this computer opens as a Mac of it. */
     stepDown: (handOver: HomeHandOver) => void;
   },
-  /** This computer's own lock, should this first mate have started here from a copy. */
+  /** This computer's own lock, should this GM have started here from a copy. */
   ownLock?: SecretCustody,
 ): Standbys {
   const userData = services.paths.userData;
@@ -138,7 +138,7 @@ export function standbyCopies(
     claudeDir: defaultClaudeConfigDir(hostEnv()),
     stagingDir: join(userData, STANDBY_STAGING),
     pagesDatabases: () => [
-      { path: "firstmate.db", connection: () => services.recordDatabase },
+      { path: "gm.db", connection: () => services.recordDatabase },
       {
         path: `knowledge/${KNOWLEDGE_DB_FILE}`,
         connection: () => services.knowledge?.openConnection() ?? null,
@@ -151,7 +151,7 @@ export function standbyCopies(
     inReach: (deviceId) => workDevices.inReach(deviceId),
     addressesChanged: () => {
       void workDevices.tellRoutes();
-      emit("inf:standby:views", views());
+      emit("gm:standby:views", views());
     },
     speaksCopy: (deviceId) => speaks(deviceId, STANDBY_CHANGE),
     speaksPacks: (deviceId) => speaks(deviceId, STANDBY_COPY_PACKS_CHANGE),
@@ -172,7 +172,7 @@ export function standbyCopies(
       return facts.read;
     },
     nameOf: (deviceId) => computer(deviceId)?.name ?? deviceId,
-    emit: () => emit("inf:standby:views", views()),
+    emit: () => emit("gm:standby:views", views()),
     log: (line) => console.warn(`[standby] ${line}`),
   });
   const speaksSecrets = (deviceId: string) => speaks(deviceId, STANDBY_SECRETS_CHANGE);
@@ -181,7 +181,7 @@ export function standbyCopies(
     if (!workDevices.inReach(deviceId)) return undefined;
     return workDevices.version(deviceId)?.changes?.includes(STANDBY_SECRETS_HYBRID_CHANGE);
   };
-  // The first mate's secrets kept with each copy (docs/devices.md, "Secrets
+  // The GM's secrets kept with each copy (docs/devices.md, "Secrets
   // on a computer that keeps a copy"): sealed in the record, so the stream
   // carries them like any other change.
   const secrets = new StandbySecrets({
@@ -195,14 +195,14 @@ export function standbyCopies(
       return workDevices.ask(deviceId, channel, args);
     },
     listed: () => stream.listed(),
-    changed: () => emit("inf:standby:views", views()),
+    changed: () => emit("gm:standby:views", views()),
     log: (line) => console.warn(`[standby] ${line}`),
   });
   function decorated(views: StandbyView[]): StandbyView[] {
     return views.map((view) => ({ ...view, secrets: secrets.state(view.deviceId) }));
   }
   // A computer no longer on the list keeps no copy: removed, or the
-  // computer this first mate now runs on after a move.
+  // computer this GM now runs on after a move.
   // While what each computer may do cannot be read, a computer whose take
   // work was off reads as one that only controls, so nothing listed is
   // forgotten for its kind then (docs/devices.md, "What a computer can do").
@@ -253,7 +253,7 @@ export function standbyCopies(
     stepDown: (handOver) => back.stepDown(handOver),
     twoHomes: (other) => {
       services.settledBeforeAct.hold(other !== null);
-      emit("inf:standby:views", views());
+      emit("gm:standby:views", views());
     },
     log: (line) => console.warn(`[standby] ${line}`),
   });
@@ -275,7 +275,7 @@ export function standbyCopies(
       }
     });
   };
-  // A first mate started from a copy takes the secrets sealed to this
+  // A GM started from a copy takes the secrets sealed to this
   // computer's own lock first, before any sealing of its own.
   void secrets.adopt().then(() => sweep());
   keepWayBack();
@@ -287,8 +287,8 @@ export function standbyCopies(
   );
   services.settledBeforeAct.follow(() => stream.settled());
   const stopHearing = subscribe((channel) => {
-    if (channel === "inf:devices") sweep();
-    if (channel === "inf:secrets:changed") void secrets.seal();
+    if (channel === "gm:devices") sweep();
+    if (channel === "gm:secrets:changed") void secrets.seal();
   });
   const missingSignIns = async (deviceId: string) => {
     const there = await services.deviceSignIns.signInsOf(deviceId).catch(() => null);
@@ -325,7 +325,7 @@ export function standbyCopies(
       const name = found?.name ?? deviceId;
       if (on && !found?.runsWork) return { ok: false, text: STANDBY_WORDS.notWork(name) };
       // A listed computer keeps at least one of Can control, Can take work and Can run your
-      // first mate: its row asks to remove it instead, and the first mate's or a panel's
+      // GM: its row asks to remove it instead, and the GM's or a panel's
       // copy-stop is held here by the same rule.
       if (
         !on &&
@@ -432,7 +432,7 @@ export function standbyCopies(
       const signIns = missing
         ? [...missing.providers, ...missing.forges].map((each) => each.name)
         : [];
-      // A first mate that uses no sign-in has no line to say about them.
+      // A GM that uses no sign-in has no line to say about them.
       const usesSignIns = services.vault.list().length + services.forges.view().signIns.length;
       const signInGap: HomeMoveGap[] = !missing
         ? [{ id: "sign-ins", level: "notes", text: STANDBY_WORDS.signInsUnknown(name) }]

@@ -48,7 +48,7 @@ function edit(path: string, change: Record<string, unknown>) {
 }
 
 describe("the listing check and the installer", () => {
-  it.each(["crew-reports", "open-prs", "quota-glance", "token-watch", "tokyo-clock"])(
+  it.each(["studio-reports", "open-prs", "quota-glance", "token-watch", "tokyo-clock"])(
     "both take the sample panel %s",
     async (name) => {
       const dir = h.plugin(`sample-${name}`, { LICENSE: LICENCE });
@@ -115,7 +115,7 @@ const book = (change: Record<string, unknown>) => ({
   description: "Keeps things tidy.",
   author: "octocat",
   version: "1",
-  firstmate: "guide.md",
+  gm: "guide.md",
   ...change,
 });
 const BOOK_MANIFESTS: (Variant & { change?: Record<string, unknown> })[] = [

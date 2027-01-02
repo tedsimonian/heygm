@@ -5,13 +5,13 @@ import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
-import { ANNOTATION_FIRSTMATE_PROMPT, cardAnnotations } from "./scenarios/cardAnnotations";
+import { ANNOTATION_GM_PROMPT, cardAnnotations } from "./scenarios/cardAnnotations";
 import { provideSpeech, waitForSpeechCapture } from "./speech";
 import { cardReply, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
- * Intent: INF-5369's approved plan, piece 2, "the dictation key writes into
+ * Intent: An approved plan, piece 2, "the dictation key writes into
  * whichever field has focus": with focus in a card's reply or a note's
  * comment, the dictation key records into that field, its words land at the
  * field's caret, the field keeps focus, and the main message stays as it was;
@@ -35,7 +35,7 @@ test("the dictation key writes into a card's reply and a note's comment by keys"
     await provideSpeech(page);
     await voiceSettled(page);
     const prompt = promptInput(page);
-    await prompt.fill(ANNOTATION_FIRSTMATE_PROMPT);
+    await prompt.fill(ANNOTATION_GM_PROMPT);
     await pressKey(prompt, "Enter");
     await expect(shownCard(page, ANNOTATION_TITLE)).toBeVisible();
     await expect(prompt).toHaveValue("");

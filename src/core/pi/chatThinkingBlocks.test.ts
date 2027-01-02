@@ -29,7 +29,7 @@ const model: Model<"openai-completions"> = {
   id: "claude-opus-4-8",
   name: "claude-opus-4-8",
   api: "openai-completions",
-  provider: "fm-custom-gateway",
+  provider: "gm-custom-gateway",
   baseUrl: "http://127.0.0.1:9/v1",
   reasoning: false,
   input: ["text"],
@@ -49,7 +49,7 @@ const toolCall = {
       index: 0,
       id: "call_1",
       type: "function",
-      function: { name: "firstmate_echo", arguments: '{"text":"OK"}' },
+      function: { name: "gm_echo", arguments: '{"text":"OK"}' },
     },
   ],
 };
@@ -84,7 +84,7 @@ async function replayed(deltas: object[]): Promise<Record<string, unknown>> {
         {
           role: "toolResult",
           toolCallId: "call_1",
-          toolName: "firstmate_echo",
+          toolName: "gm_echo",
           content: [{ type: "text", text: "OK" }],
           isError: false,
           timestamp: 0,

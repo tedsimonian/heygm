@@ -144,10 +144,10 @@ async function originOf(gitDir: string): Promise<string | undefined> {
 export function renderLocated(name: string, { found, held }: Located, limitMs?: number): string {
   const heldLines = held.length > 0 ? [heldFoldersWords(held, limitMs)] : [];
   if (found.length === 0) {
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     const where = held.length > 0 ? " in the folders that could be read" : "";
     return [
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       `No project matching "${name}" found on disk${where}. Ask the user with one decision card if the work needs it.`,
       ...heldLines,
     ].join("\n");
@@ -155,17 +155,17 @@ export function renderLocated(name: string, { found, held }: Located, limitMs?: 
   const lines = found.map((result) => {
     const parts = [
       result.path,
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       result.unread ? "not looked inside yet" : result.isGitRepo ? "git repo" : "not a git repo",
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       ...(result.origin ? [`origin ${result.origin}`] : []),
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       ...(result.repoId ? [`already managed (repo_id: ${result.repoId})`] : []),
     ];
     return `- ${parts.join(" | ")}`;
   });
   return [
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     `Found ${found.length} candidate${found.length > 1 ? "s" : ""}:`,
     ...lines,
     ...heldLines,

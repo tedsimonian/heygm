@@ -13,8 +13,8 @@ import { reportLine, taskKey } from "./rails";
 import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./scenarios/gitStatus";
 
 /**
- * An app started from a `git bisect run` step in a linked working copy
- * (INF-3587). Git hands that step `GIT_DIR`, and an app that passed it on
+ * An app started from a `git bisect run` step in a linked working copy.
+ * Git hands that step `GIT_DIR`, and an app that passed it on
  * made its default-workspace and personal-workspace commits in that
  * repository, deleting its tracked files from the new commit, and wrote its
  * own identity into the settings every working copy of the project reads.
@@ -22,8 +22,8 @@ import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./s
  * This runs a real `git bisect run` in a scratch project's linked working
  * copy, launches the app with the repository variables its step was given,
  * and asks for a task in no project: the app makes its personal workspace
- * and its default workspace, and the crewmate runs `git status` in its own
- * working copy. Every commit lands in the app's own folders, the crewmate's
+ * and its default workspace, and the helper runs `git status` in its own
+ * working copy. Every commit lands in the app's own folders, the helper's
  * git answers for its own branch, and the scratch project's commits, files
  * and settings are as they were.
  */
@@ -36,7 +36,7 @@ const SPEC_FILES: ReadonlyArray<readonly [string, string]> = [
 
 /**
  * The test's own git, which never follows a repository whoever ran the
- * tests chose (a runner inside its own `git bisect run`, as INF-3587's was).
+ * tests chose (a runner inside its own `git bisect run`, as an earlier task's was).
  */
 function git(cwd: string, ...args: string[]): string {
   const env = { ...process.env };

@@ -9,7 +9,7 @@ import type { ScenarioAnswer } from "../mockProvider";
 import { MOCK_NODE_REPORT_PREFIX, NODE_VERSION_PROMPT_MARKER, nodeVersion } from "./nodeVersion";
 
 /**
- * INF-1529: on a loaded Mac mini, login-search-path's crewmate reported
+ * On a loaded Mac mini, login-search-path's helper reported
  * "This Mac's node answers not found.": its `node --version` took 3,004 ms
  * against the shell's 3-second limit, the stand-in read the job's receipt as
  * node's answer and found "not found" in the request's open_change tool, then
@@ -38,18 +38,18 @@ async function bashAnswer(outcome: BashOutcome): Promise<string> {
   return content.map((part) => (part.type === "text" ? part.text : "")).join("");
 }
 
-/** A host message to the crewmate, as the journey's Pi seat sends it. */
+/** A host message to the helper, as the journey's Pi seat sends it. */
 function userMessage(text: string) {
   return { role: "user", content: [{ type: "text", text }] };
 }
 
 for (const slow of [false, true]) {
-  test(`the node-version crewmate reports node's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
+  test(`the node-version helper reports node's own answer${slow ? " after its job outlasts the shell and the host asks" : ""}`, async () => {
     const answerer = nodeVersion();
     const messages: Record<string, unknown>[] = [
       userMessage(`commission a helper: ${NODE_VERSION_PROMPT_MARKER}`),
     ];
-    // The request carries the crewmate's tools, whose words hold "not found".
+    // The request carries the helper's tools, whose words hold "not found".
     const tools = [
       {
         type: "function",
@@ -66,7 +66,7 @@ for (const slow of [false, true]) {
       const lastUser = body.lastIndexOf('"role":"user"');
       return answerer({
         body,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         latestUserTail: body.slice(lastUser),
         hasToolResults: messages.length > 1,
@@ -115,13 +115,13 @@ for (const slow of [false, true]) {
             jobExitWake(
               {
                 jobId,
-                ownerId: "crewmate",
+                ownerId: "helper",
                 command: COMMAND,
                 exitCode: 0,
                 durationMs: 3_052,
                 tail: PRINTED,
               },
-              "crewmate",
+              "helper",
             ),
           ),
         ),

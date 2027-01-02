@@ -11,7 +11,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { openSize, openWindow } from "./window";
 
 /**
- * A spending budget (docs/quota.md, "A spending budget"; INF-9941's plan,
+ * A spending budget (docs/quota.md, "A spending budget"; a plan,
  * part 2, from an outside request to have a pay-per-use connection share
  * routed work with its spending visible): command search and the row's menu
  * open the sheet on a pay-per-use account, which saves US dollars per day,
@@ -69,15 +69,13 @@ function readSnapshot(budget: AccountBudget | undefined): QuotaSnapshotView {
 test("an OpenRouter row's spending budget is set from command search, shown on the row and opened again from its menu", async () => {
   let saved: AccountBudget | undefined;
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:accounts:list", () => [
-    { ...OPENROUTER, ...(saved ? { budget: saved } : {}) },
-  ]);
-  bridge.answer("inf:accounts:custom:list", []);
-  bridge.answer("inf:quota:snapshot", () => readSnapshot(saved));
-  bridge.answer("inf:quota:opened", null);
-  bridge.answer("inf:accounts:budget", (_accountId: string, budget: AccountBudget | null) => {
+  bridge.answer("gm:accounts:list", () => [{ ...OPENROUTER, ...(saved ? { budget: saved } : {}) }]);
+  bridge.answer("gm:accounts:custom:list", []);
+  bridge.answer("gm:quota:snapshot", () => readSnapshot(saved));
+  bridge.answer("gm:quota:opened", null);
+  bridge.answer("gm:accounts:budget", (_accountId: string, budget: AccountBudget | null) => {
     saved = budget ?? undefined;
-    bridge.push("inf:quota", readSnapshot(saved));
+    bridge.push("gm:quota", readSnapshot(saved));
     return { ok: true };
   });
   await openSize();
@@ -88,7 +86,7 @@ test("an OpenRouter row's spending budget is set from command search, shown on t
 
   // Section: command search finds the sheet by a word a person would type,
   // and opens it with focus on the amount.
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
+  bridge.push("gm:keyboard:command", { command: "commands.search" });
   await userEvent.keyboard("budget");
   const entry = () => document.querySelector<HTMLElement>('[data-command="allowance.budget"]');
   await expect.poll(entry).not.toBeNull();
@@ -102,7 +100,7 @@ test("an OpenRouter row's spending budget is set from command search, shown on t
   await userEvent.keyboard("ten");
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => sheet()?.textContent?.includes(m.settingsBudgetAmountWrong())).toBe(true);
-  expect(bridge.requests("inf:accounts:budget")).toEqual([]);
+  expect(bridge.requests("gm:accounts:budget")).toEqual([]);
 
   // Section: 25 a week is saved, and the row says what it spent of it.
   await userEvent.clear(amount() as HTMLInputElement);
@@ -114,7 +112,7 @@ test("an OpenRouter row's spending budget is set from command search, shown on t
   expect(focusedAction()).toBe("save");
   await userEvent.keyboard("{Enter}");
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:budget")).toEqual([
+  expect(bridge.requests("gm:accounts:budget")).toEqual([
     [OPENROUTER.id, { usd: 25, period: "week" }],
   ]);
   const line = () =>
@@ -143,5 +141,5 @@ test("an OpenRouter row's spending budget is set from command search, shown on t
   expect(amount()?.value).toBe("25");
   await userEvent.keyboard("{Escape}");
   await expect.poll(sheet).toBeNull();
-  expect(bridge.requests("inf:accounts:budget")).toHaveLength(1);
+  expect(bridge.requests("gm:accounts:budget")).toHaveLength(1);
 });

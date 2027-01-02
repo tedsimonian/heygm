@@ -135,7 +135,7 @@ async function masked(field: Locator, value: string) {
   await expect(field).toHaveJSProperty("value.length", value.length);
 }
 
-// Intent: the captain's ask (INF-4830): "when i set a secret value, can i paste
+// Intent: the person's ask: "when i set a secret value, can i paste
 // a multi-line text string into it? does line breaks work in the secret value?
 // [...] need a fix, right?" A multi-line value pasted into Settings is saved and
 // reaches an approved command with every line break, and stays masked.
@@ -193,8 +193,8 @@ test("a multi-line value pasted in Settings reaches the command with its line br
   }
 });
 
-// Intent: the captain's ask (INF-4830), on the other surface where a value is
-// entered: a crewmate's ask to keep a secret, answered in the masked field
+// Intent: the person's ask, on the other surface where a value is
+// entered: a helper's ask to keep a secret, answered in the masked field
 // HeyGM draws on its own card. The pasted value keeps every line break on
 // its way to an approved command.
 // Data: a freshly made, invented PEM private key and an invented token; the

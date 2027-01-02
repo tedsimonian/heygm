@@ -1,19 +1,18 @@
 /**
  * The next-move check (`NextMove`; docs/report-sort.md, "The next-move
- * check"), INF-3846 piece 2: the captain's ask to find why a workstream
+ * check"), an earlier task: the person's ask to find why a workstream
  * paused half way and broke continuity, and to avoid it by design. Every
- * open part of begun work is moving, waiting on the captain with a card up,
- * or stopped by the captain; otherwise the first mate is told, told again
- * when that wake goes unanswered, and the captain gets one card saying so
- * only after two unanswered wakes (INF-15889's plan, part owner-first: the
- * captain's safety-net answer).
- * Each case drives a real CrewSupervisor through the crew harness on seeded
- * tasks and reads what the first mate was served, the cards and the record.
+ * open part of begun work is moving, waiting on the person with a card up,
+ * or stopped by the person; otherwise the GM is told, told again
+ * when that wake goes unanswered, and the person gets one card saying so
+ * only after two unanswered wakes (a plan, part owner-first: the
+ * person's safety-net answer).
+ * Each case drives a real StudioSupervisor through the studio harness on seeded
+ * tasks and reads what the GM was served, the cards and the record.
  */
 
 import type { PutOffUntil } from "@shared/putOff";
 import { describe, expect, it } from "vitest";
-import { fakeCrewmate, fakeCrewTimersEachTest, intentOf } from "../../../tests/helpers/crewHarness";
 import {
   failTurn,
   idleLadderHarness,
@@ -21,21 +20,26 @@ import {
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import {
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+} from "../../../tests/helpers/studioHarness";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TIMELINE_CAP } from "../tasks/timelineCompaction";
 import { IDLE_IGNORED_MS, STALL_WAKE_MS } from "./idleLadder";
 import { nextMoveCardId, nextMoveCardTitle } from "./nextMove";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("the next-move check (INF-3846 piece 2)", () => {
+describe("the next-move check", () => {
   const { clock, clockedSetup } = idleLadderHarness();
 
-  function harness(firstmate: "live" | "paused" = "live") {
-    const crewmate = fakeCrewmate();
-    const h = wakesThroughInbox(clockedSetup(crewmate), firstmate);
+  function harness(gm: "live" | "paused" = "live") {
+    const helper = fakeHelper();
+    const h = wakesThroughInbox(clockedSetup(helper), gm);
     const start = clock.now;
     const at = async (ms: number) => {
       clock.now = start + ms;
@@ -56,11 +60,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       await at(from + STALL_WAKE_MS + 2 * IDLE_IGNORED_MS);
       return from + STALL_WAKE_MS + 2 * IDLE_IGNORED_MS;
     };
-    return { ...h, crewmate, start, at, told, card, toCard };
+    return { ...h, helper, start, at, told, card, toCard };
   }
 
   /**
-   * The workstream the captain named: a main task whose first part started,
+   * The workstream the person named: a main task whose first part started,
    * and a second part filed on request that nothing will ever start.
    */
   function workstream(h: ReturnType<typeof harness>) {
@@ -90,11 +94,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   }
 
   /**
-   * A first mate card about the task with a plain choice and a Not until
-   * choice (INF-3846 piece 3), and the captain's click on Not until.
+   * A GM card about the task with a plain choice and a Not until
+   * choice, and the person's click on Not until.
    */
   function putOff(h: ReturnType<typeof harness>, taskId: string, until: PutOffUntil): string {
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       taskId,
       title: `Go on with ${h.tasks.get(taskId)?.title}?`,
       body: "<p>It can wait for its moment.</p>",
@@ -103,12 +107,12 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "later", label: "Not until then", until },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     h.supervisor.cardActions.act(asked, "later");
     return asked;
   }
 
-  it("tells the first mate after the settle time, again when that wake goes unanswered, then shows the captain one card, which comes down when the part starts", async () => {
+  it("tells the GM after the settle time, again when that wake goes unanswered, then shows the person one card, which comes down when the part starts", async () => {
     const h = harness();
     const { main, part } = workstream(h);
     await h.at(STALL_WAKE_MS - minutes(1));
@@ -124,7 +128,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     // Only the part stands: the main task is read through its parts, and the
     // started part is the ladder's own.
     expect(h.ops.filter((line) => line.includes("is begun work"))).toHaveLength(1);
-    // The first mate's turn handled the news and left it standing: no card
+    // The GM's turn handled the news and left it standing: no card
     // after one unanswered wake.
     await h.at(STALL_WAKE_MS + minutes(1));
     expect(h.card(part.id)).toBeUndefined();
@@ -155,7 +159,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeUndefined();
   });
 
-  it("raises no card while the first mate has not finished a turn on the news", async () => {
+  it("raises no card while the GM has not finished a turn on the news", async () => {
     const h = harness("paused");
     const { part } = workstream(h);
     for (const later of [10, 20, 60, 600]) await h.at(minutes(later));
@@ -163,17 +167,17 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeUndefined();
   });
 
-  it("takes the card down when the first mate gives the part a next move", async () => {
+  it("takes the card down when the GM gives the part a next move", async () => {
     const h = harness();
     const { part } = workstream(h);
     const shown = await h.toCard();
     expect(h.card(part.id)).toBeDefined();
-    h.tasks.starts.declareCaptainStop(part.id, "firstmate");
+    h.tasks.starts.declarePersonStop(part.id, "gm");
     await h.at(shown + minutes(1));
     expect(h.card(part.id)).toBeUndefined();
   });
 
-  it("does not bring the card back once the captain chose Leave it in the same stay", async () => {
+  it("does not bring the card back once the person chose Leave it in the same stay", async () => {
     const h = harness();
     const { part } = workstream(h);
     await h.toCard();
@@ -201,7 +205,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   it("does not bring the card back after Leave it on started work whose timeline is past the compaction cap", async () => {
     const h = harness();
     longTask(h, "long", "Watch the nightly build");
-    h.supervisor.hostOps.moveToBacklog("long", { actor: "firstmate", via: "tool", decision: null });
+    h.supervisor.hostOps.moveToBacklog("long", { actor: "gm", via: "tool", decision: null });
     await settle();
     const shown = await h.toCard();
     expect(h.card("long")).toBeDefined();
@@ -216,15 +220,15 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     ]);
   });
 
-  // #1110: past the cap, compaction folded the captain's own move to the
+  // #1110: past the cap, compaction folded the person's own move to the
   // backlog, so their stop read as none and the wake and card came.
-  it("keeps the captain's own move to the backlog as their stop on started work whose timeline is past the compaction cap", async () => {
+  it("keeps the person's own move to the backlog as their stop on started work whose timeline is past the compaction cap", async () => {
     const h = harness();
     longTask(h, "parked", "Watch the nightly build");
-    h.supervisor.hostOps.moveToBacklog("parked", { actor: "captain", via: "tool", decision: null });
+    h.supervisor.hostOps.moveToBacklog("parked", { actor: "person", via: "tool", decision: null });
     await settle();
     for (const later of [10, 11, 30, 120]) await h.at(minutes(later));
-    expect(h.tasks.starts.stoppedByCaptain(h.tasks.get("parked") as TaskRecord)).toBe(true);
+    expect(h.tasks.starts.stoppedByPerson(h.tasks.get("parked") as TaskRecord)).toBe(true);
     expect(h.told("parked")).toEqual([]);
     expect(h.card("parked")).toBeUndefined();
   });
@@ -244,7 +248,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       status: "running",
       createdAt: h.start,
     });
-    h.tasks.graph.link(blocker.id, waiter.id, "blocks", "firstmate");
+    h.tasks.graph.link(blocker.id, waiter.id, "blocks", "gm");
     await h.at(STALL_WAKE_MS);
     expect(h.told(blocker.id)).toHaveLength(1);
     expect(h.told(blocker.id)[0]).toContain(
@@ -252,26 +256,26 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     );
   });
 
-  it("tells the first mate about started work it moved to the backlog, and nothing about the captain's own move", async () => {
+  it("tells the GM about started work it moved to the backlog, and nothing about the person's own move", async () => {
     const h = harness();
     for (const [id, actor] of [
-      ["parked-by-firstmate", "firstmate"],
-      ["parked-by-captain", "captain"],
+      ["parked-by-gm", "gm"],
+      ["parked-by-person", "person"],
     ] as const) {
       seedTask(h.tasks, { id, title: `Parked by ${actor}`, status: "idle", createdAt: h.start });
       h.supervisor.hostOps.moveToBacklog(id, { actor, via: "tool", decision: null });
     }
     await settle();
     await h.at(STALL_WAKE_MS);
-    expect(h.told("parked-by-firstmate")).toHaveLength(1);
-    expect(h.told("parked-by-firstmate")[0]).toContain("is begun work (it started before)");
-    expect(h.told("parked-by-captain")).toEqual([]);
+    expect(h.told("parked-by-gm")).toHaveLength(1);
+    expect(h.told("parked-by-gm")[0]).toContain("is begun work (it started before)");
+    expect(h.told("parked-by-person")).toEqual([]);
   });
 
-  it("leaves alone a part the captain stopped, and a part under a main task the captain stopped", async () => {
+  it("leaves alone a part the person stopped, and a part under a main task the person stopped", async () => {
     const h = harness();
     const { part } = workstream(h);
-    const stopped = h.tasks.starts.declareCaptainStop(part.id, "firstmate");
+    const stopped = h.tasks.starts.declarePersonStop(part.id, "gm");
     expect(stopped).toEqual({ ok: true, changed: true });
     await h.at(STALL_WAKE_MS);
     expect(h.told(part.id)).toEqual([]);
@@ -279,7 +283,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     const other = harness();
     const second = workstream(other);
     // Stopping the main task stops its unstarted parts too.
-    expect(other.tasks.starts.declareCaptainStop(second.main.id, "firstmate").ok).toBe(true);
+    expect(other.tasks.starts.declarePersonStop(second.main.id, "gm").ok).toBe(true);
     await other.at(STALL_WAKE_MS);
     expect(other.told(second.part.id)).toEqual([]);
   });
@@ -303,22 +307,22 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeDefined();
   });
 
-  it("ends the captain's stop when a later edit sets the start policy again", async () => {
+  it("ends the person's stop when a later edit sets the start policy again", async () => {
     const h = harness();
     const { part } = workstream(h);
-    h.tasks.starts.declareCaptainStop(part.id, "firstmate");
-    expect(h.tasks.starts.stoppedByCaptain(h.tasks.get(part.id) ?? part)).toBe(true);
+    h.tasks.starts.declarePersonStop(part.id, "gm");
+    expect(h.tasks.starts.stoppedByPerson(h.tasks.get(part.id) ?? part)).toBe(true);
     await h.at(minutes(1));
-    h.tasks.updateFields(part.id, { startPolicy: "when-ready" }, "firstmate");
+    h.tasks.updateFields(part.id, { startPolicy: "when-ready" }, "gm");
     await h.at(minutes(2));
-    h.tasks.updateFields(part.id, { startPolicy: "on-request" }, "firstmate");
-    expect(h.tasks.starts.stoppedByCaptain(h.tasks.get(part.id) ?? part)).toBe(false);
+    h.tasks.updateFields(part.id, { startPolicy: "on-request" }, "gm");
+    expect(h.tasks.starts.stoppedByPerson(h.tasks.get(part.id) ?? part)).toBe(false);
     await h.at(minutes(2) + STALL_WAKE_MS);
     expect(h.told(part.id)).toHaveLength(1);
   });
 
-  // The captain's answer on the review: work they stopped is no reason for begun-ness.
-  it("counts no work the captain stopped as the reason a part is begun, as a waiter or as a sibling", async () => {
+  // The person's answer on the review: work they stopped is no reason for begun-ness.
+  it("counts no work the person stopped as the reason a part is begun, as a waiter or as a sibling", async () => {
     const h = harness();
     const blocker = seedTask(h.tasks, {
       id: "owner-first",
@@ -333,11 +337,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       status: "idle",
       createdAt: h.start,
     });
-    h.tasks.graph.link(blocker.id, "waiter", "blocks", "firstmate");
-    h.supervisor.hostOps.moveToBacklog("waiter", { actor: "captain", via: "tool", decision: null });
+    h.tasks.graph.link(blocker.id, "waiter", "blocks", "gm");
+    h.supervisor.hostOps.moveToBacklog("waiter", { actor: "person", via: "tool", decision: null });
     const { part } = workstream(h);
     h.supervisor.hostOps.moveToBacklog("secrets-1", {
-      actor: "captain",
+      actor: "person",
       via: "tool",
       decision: null,
     });
@@ -348,7 +352,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.ops.filter((line) => line.includes("is begun work"))).toEqual([]);
   });
 
-  // The captain's answer on the review: the stay begins when the part became standing.
+  // The person's answer on the review: the stay begins when the part became standing.
   it("begins the stay when the last work the part waited on closes", async () => {
     const h = harness();
     const { part } = workstream(h);
@@ -358,7 +362,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       status: "running",
       createdAt: h.start,
     });
-    h.tasks.graph.link("first-step", part.id, "blocks", "firstmate");
+    h.tasks.graph.link("first-step", part.id, "blocks", "gm");
     await h.at(minutes(30));
     h.tasks.close("first-step", { status: "done", reason: "answered", actor: "host" });
     await h.at(minutes(30) + STALL_WAKE_MS - minutes(1));
@@ -371,7 +375,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   it("waits the settle time again after another card about the part ends", async () => {
     const h = harness();
     const { part } = workstream(h);
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       taskId: part.id,
       title: "Start the second part now?",
       body: "<p>The first part is underway.</p>",
@@ -380,7 +384,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "wait", label: "Wait" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     await h.at(minutes(30));
     expect(h.told(part.id)).toEqual([]);
     h.supervisor.cardActions.act(asked, "wait");
@@ -391,7 +395,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.told(part.id)).toHaveLength(1);
   });
 
-  // The captain's answer on the review: begun-ness reads through live parents.
+  // The person's answer on the review: begun-ness reads through live parents.
   it("reads begun work through parents: started work waiting on a parent, and parts under a sub-task of begun work", async () => {
     const h = harness();
     seedTask(h.tasks, {
@@ -415,7 +419,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       status: "running",
       createdAt: h.start,
     });
-    h.tasks.graph.link("group", "rollout", "blocks", "firstmate");
+    h.tasks.graph.link("group", "rollout", "blocks", "gm");
 
     const { main } = workstream(h);
     seedTask(h.tasks, {
@@ -443,10 +447,10 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.told(deep.id)[0]).toContain('it is a part of SCR-4 "Move secrets behind one owner"');
   });
 
-  it("leaves alone a part held at a gate, which starts by itself or waits on the captain", async () => {
+  it("leaves alone a part held at a gate, which starts by itself or waits on the person", async () => {
     const h = harness();
     const { main } = workstream(h);
-    // Reviewer's finding on INF-3860: a part whose start waits for a time is
+    // Reviewer's finding on an earlier task: a part whose start waits for a time is
     // not standing, since the ladder's gate sweep starts it when the time comes.
     const gated = seedTask(h.tasks, {
       id: "secrets-3",
@@ -473,14 +477,14 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   it("refuses a stop on work that does not wait for a start", async () => {
     const h = harness();
     seedTask(h.tasks, { id: "queued-work", title: "Queued work", status: "queued" });
-    const refused = h.tasks.starts.declareCaptainStop("queued-work", "firstmate");
+    const refused = h.tasks.starts.declarePersonStop("queued-work", "gm");
     expect(refused.ok).toBe(false);
   });
 
-  it("leaves alone a part with a card that asks the captain something", async () => {
+  it("leaves alone a part with a card that asks the person something", async () => {
     const h = harness();
     const { part } = workstream(h);
-    h.supervisor.cards.addFirstmateCard({
+    h.supervisor.cards.addGmCard({
       taskId: part.id,
       title: "Start the second part now?",
       body: "<p>The first part is underway.</p>",
@@ -489,17 +493,17 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "wait", label: "Wait" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     await h.at(STALL_WAKE_MS);
     expect(h.told(part.id)).toEqual([]);
   });
 
-  // INF-12216: a captain gate must not conceal a part's missing next move
+  // A person gate must not conceal a part's missing next move
   // just because its off-stack card is still open.
-  it("wakes for an on-request part that names an off-stack card in its captain gate", async () => {
+  it("wakes for an on-request part that names an off-stack card in its person gate", async () => {
     const h = harness();
     const { part } = workstream(h);
-    const id = h.supervisor.cards.emitCrewmateCard(
+    const id = h.supervisor.cards.emitHelperCard(
       part.id,
       {
         title: "The second part needs a decision",
@@ -511,16 +515,16 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       },
       "Second part",
     );
-    h.tasks.placement.setGate(part.id, { kind: "captain", ref: id });
+    h.tasks.placement.setGate(part.id, { kind: "person", ref: id });
     await h.at(STALL_WAKE_MS);
     expect(h.told(part.id)).toHaveLength(1);
     await h.toCard();
     expect(h.card(part.id)).toBeDefined();
   });
 
-  // INF-5004: a builder moved to the backlog while its reviewer's question
+  // A builder moved to the backlog while its reviewer's question
   // card was up was reported as begun work standing still.
-  it("leaves alone started work whose reviewer's question card asks the captain something", async () => {
+  it("leaves alone started work whose reviewer's question card asks the person something", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "builder",
@@ -536,7 +540,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       shape: { kind: "review", kind_source: "host:review", basis: "builder" },
       createdAt: h.start,
     });
-    h.supervisor.cards.emitCrewmateCard(
+    h.supervisor.cards.emitHelperCard(
       "review",
       {
         id: "review-meter",
@@ -549,9 +553,9 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       },
       "Review",
     );
-    h.supervisor.cards.closeOut({ kind: "crewmate", taskId: "review" }, "report");
+    h.supervisor.cards.closeOut({ kind: "helper", taskId: "review" }, "report");
     h.supervisor.hostOps.moveToBacklog("builder", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });
@@ -560,16 +564,16 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.told("builder")).toEqual([]);
   });
 
-  // INF-4165 finding 3: the first mate asked about three held tasks on one
+  // The GM asked about three held tasks on one
   // card of its own, and the app still raised a standing-still card for each.
-  it("counts a first mate question that names the part in related as its question, and takes the app's card down", async () => {
+  it("counts a GM question that names the part in related as its question, and takes the app's card down", async () => {
     const h = harness();
     const { part } = workstream(h);
     const shown = await h.toCard();
     expect(h.card(part.id)).toBeDefined();
-    // The first mate's own decision, filed as emit_card files one without
+    // The GM's own decision, filed as emit_card files one without
     // task_id, whose related names the part.
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       title: "Three steps wait on things only you can do",
       body: "<p>Each waits on a step only you can take.</p>",
       actions: [
@@ -577,19 +581,19 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "start", label: "Start them" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const question = h.tasks.capture.fileDecision({
-      id: "fm-question",
+      id: "gm-question",
       title: "Three steps wait on things only you can do",
       cardId: asked,
     });
-    h.tasks.graph.link(question.id, part.id, "related", "firstmate");
+    h.tasks.graph.link(question.id, part.id, "related", "gm");
     await h.at(shown + minutes(1));
     expect(h.card(part.id)).toBeUndefined();
     for (const later of [120, 600]) await h.at(minutes(later));
     expect(h.card(part.id)).toBeUndefined();
     expect(h.told(part.id)).toHaveLength(2);
-    // #1001: the captain's answer that keeps it waiting changes nothing about
+    // #1001: the person's answer that keeps it waiting changes nothing about
     // the part, so neither the wake nor the card comes back.
     h.supervisor.cardActions.act(asked, "wait");
     await settle();
@@ -598,14 +602,14 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeUndefined();
   });
 
-  // INF-15889's plan, part owner-first: a captain outcome names what only the
-  // captain gives, and the first mate's own card carries the question.
-  it("raises no card while the first mate's card about the part asks the captain, and counts the wakes again from its close", async () => {
+  // A plan, part owner-first: a person outcome names what only the
+  // person gives, and the GM's own card carries the question.
+  it("raises no card while the GM's card about the part asks the person, and counts the wakes again from its close", async () => {
     const h = harness();
     const { part } = workstream(h);
     await h.at(STALL_WAKE_MS);
     expect(h.told(part.id)).toHaveLength(1);
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       taskId: part.id,
       title: "Allow the owner to read the production secrets?",
       body: "<p>Only you can allow reading the production secrets.</p>",
@@ -614,11 +618,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "wait", label: "Not yet" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     for (const later of [60, 120, 300]) await h.at(minutes(later));
     expect(h.told(part.id)).toHaveLength(1);
     expect(h.card(part.id)).toBeUndefined();
-    // The captain's answer is news the first mate acts on: a first wake again
+    // The person's answer is news the GM acts on: a first wake again
     // after the settle time, then the second, then the card.
     h.supervisor.cardActions.act(asked, "wait");
     await settle();
@@ -634,9 +638,9 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeDefined();
   });
 
-  /** #1001: the first mate's own decision on the task, answered Keep it paused by the captain. */
+  /** #1001: the GM's own decision on the task, answered Keep it paused by the person. */
   function keptPaused(h: ReturnType<typeof harness>, taskId: string): string {
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       taskId,
       title: `Keep ${h.tasks.get(taskId)?.title} paused?`,
       body: "<p>It went back to the backlog and nothing will start it.</p>",
@@ -645,14 +649,14 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "paused", label: "Keep it paused" },
       ],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     return asked;
   }
 
-  // #1001: after Leave it, each Keep it paused the captain gave on a first mate
+  // #1001: after Leave it, each Keep it paused the person gave on a GM
   // card about the parked task began a new stay, so the standing-still card
   // came back every 12 minutes.
-  it("does not bring the card back after Leave it when the captain keeps the parked task paused on first mate cards", async () => {
+  it("does not bring the card back after Leave it when the person keeps the parked task paused on GM cards", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "parked",
@@ -661,7 +665,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       createdAt: h.start,
     });
     h.supervisor.hostOps.moveToBacklog("parked", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });
@@ -685,9 +689,9 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     ]);
   });
 
-  // #1001: when the first mate answered each wake with its own card and the
-  // captain kept the task paused, the wake came back every 11 minutes.
-  it("asks the captain once after the first mate's card about a parked task is answered Keep it paused", async () => {
+  // #1001: when the GM answered each wake with its own card and the
+  // person kept the task paused, the wake came back every 11 minutes.
+  it("asks the person once after the GM's card about a parked task is answered Keep it paused", async () => {
     const h = harness();
     seedTask(h.tasks, {
       id: "parked",
@@ -696,7 +700,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       createdAt: h.start,
     });
     h.supervisor.hostOps.moveToBacklog("parked", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });
@@ -707,7 +711,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card("parked")).toBeUndefined();
     h.supervisor.cardActions.act(first, "paused");
     await settle();
-    // The captain's answer on the first mate's card is news: the first mate
+    // The person's answer on the GM's card is news: the GM
     // is woken about it, and the card comes after two more unanswered wakes.
     const shown = await h.toCard(STALL_WAKE_MS + minutes(1));
     expect(h.told("parked")).toHaveLength(3);
@@ -730,10 +734,10 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     ]);
   });
 
-  it("does not count a first mate question that names other work, or a note naming the part", async () => {
+  it("does not count a GM question that names other work, or a note naming the part", async () => {
     const h = harness();
     const { main, part } = workstream(h);
-    const asked = h.supervisor.cards.addFirstmateCard({
+    const asked = h.supervisor.cards.addGmCard({
       title: "Go on with the secrets work?",
       body: "<p>The owner is underway.</p>",
       actions: [
@@ -741,32 +745,32 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         { id: "wait", label: "Wait" },
       ],
     });
-    const told = h.supervisor.cards.addFirstmateCard({
+    const told = h.supervisor.cards.addGmCard({
       title: "Where the secrets work stands",
       body: "<p>Halfway.</p>",
       actions: [],
     });
-    h.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    h.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
     const question = h.tasks.capture.fileDecision({
-      id: "fm-other",
+      id: "gm-other",
       title: "Go on?",
       cardId: asked,
     });
-    h.tasks.graph.link(question.id, main.id, "related", "firstmate");
-    // A note the first mate answered with: its record is a question, closed at birth.
+    h.tasks.graph.link(question.id, main.id, "related", "gm");
+    // A note the GM answered with: its record is a question, closed at birth.
     const note = h.tasks.capture.fileQuestion({
-      id: "fm-note",
+      id: "gm-note",
       title: "Where the secrets work stands",
       outcome: "<p>Halfway.</p>",
       cardId: told,
     });
-    h.tasks.graph.link(note.id, part.id, "related", "firstmate");
+    h.tasks.graph.link(note.id, part.id, "related", "gm");
     await h.at(STALL_WAKE_MS);
     expect(h.told(part.id)).toHaveLength(1);
   });
 
   /**
-   * INF-16076, part failed-start-nets: two parts of an approved plan had
+   * Part failed-start-nets: two parts of an approved plan had
    * their start go and failed to start while the work they waited on was
    * only approved, so they went back on request under a plan that had
    * closed, and nothing read them again after that work merged.
@@ -784,7 +788,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       return plan;
     }
 
-    it("reads a part whose start failed as begun, holds it while its wait runs, and tells the first mate once that wait closes", async () => {
+    it("reads a part whose start failed as begun, holds it while its wait runs, and tells the GM once that wait closes", async () => {
       const h = harness();
       const plan = closedPlan(h);
       seedTask(h.tasks, {
@@ -801,7 +805,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         startPolicy: "when-ready",
         createdAt: h.start,
       });
-      h.tasks.graph.link("base", part.id, "blocks", "firstmate");
+      h.tasks.graph.link("base", part.id, "blocks", "gm");
       h.tasks.starts.recordGo(part.id, "as-is", { text: "Started as it was." }, true);
       h.tasks.starts.claimForDispatch(part.id);
       h.tasks.starts.returnStart(part.id, {
@@ -877,7 +881,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   });
 
   it("ends the walk at a live task that delivers an answer, even under a main task with a started part", async () => {
-    // The captain's answer (b) on review INF-3891's ideas-under-live-plan-begun:
+    // The person's answer (b) on review an earlier task's ideas-under-live-plan-begun:
     // work filed under a live plan stays an idea for later, whatever started above it.
     const h = harness();
     const { main, part } = workstream(h);
@@ -903,7 +907,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   });
 
   it("reads an on-request task that delivers an answer itself, though ideas sit under it", async () => {
-    // Review INF-3891's answer-parent-skipped-as-container: the walk never reads
+    // Review an answer-parent-skipped-as-container: the walk never reads
     // the parts of an answer task, so the task must not be skipped for them.
     const h = harness();
     const { main } = workstream(h);
@@ -928,14 +932,14 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.told(plan.id)).toHaveLength(1);
     expect(h.told(idea.id)).toEqual([]);
   });
-  // INF-3928: a put-off (Not until…) is the captain holding the work, so no
+  // A put-off (Not until…) is the person holding the work, so no
   // standing-still wake or card follows one.
-  it("leaves alone a part the captain put off, and started work in the backlog they put off, until the card is back and answered", async () => {
+  it("leaves alone a part the person put off, and started work in the backlog they put off, until the card is back and answered", async () => {
     const h = harness();
     const { part } = workstream(h);
     seedTask(h.tasks, { id: "parked", title: "Parked work", status: "idle", createdAt: h.start });
     h.supervisor.hostOps.moveToBacklog("parked", {
-      actor: "firstmate",
+      actor: "gm",
       via: "tool",
       decision: null,
     });
@@ -951,8 +955,8 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.card(part.id)).toBeUndefined();
     expect(h.card("parked")).toBeUndefined();
 
-    // The captain's word brings the same card back, and their answer on it
-    // ends the hold: the part stands again and the first mate hears once.
+    // The person's word brings the same card back, and their answer on it
+    // ends the hold: the part stands again and the GM hears once.
     expect(h.supervisor.cards.putOffs.raiseForTask(part.id)).toBe(1);
     await h.at(minutes(601));
     expect(h.told(part.id)).toEqual([]);
@@ -962,7 +966,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     expect(h.told(part.id)).toHaveLength(1);
   });
 
-  it("leaves alone the parts of a main task the captain put off", async () => {
+  it("leaves alone the parts of a main task the person put off", async () => {
     const h = harness();
     const { main, part } = workstream(h);
     putOff(h, main.id, { kind: "date", at: h.start + minutes(60 * 24) });
@@ -1000,12 +1004,12 @@ describe("the next-move check (INF-3846 piece 2)", () => {
   });
 
   /**
-   * #690's plan, part 2 (INF-9942, approved): no crew filing stands
-   * unjudged. A crewmate files follow-ups through file_followup during its
-   * turn, its report reaches the first mate, and the first mate gives some of
+   * #690's plan, part 2 (approved): no studio filing stands
+   * unjudged. A helper files follow-ups through file_followup during its
+   * turn, its report reaches the GM, and the GM gives some of
    * them no verdict, start, drop or stop.
    */
-  describe("a crew filing nobody judged (#690's plan, part 2)", () => {
+  describe("a studio filing nobody judged (#690's plan, part 2)", () => {
     const filingTold = (h: ReturnType<typeof harness>, taskId: string) =>
       h.ops.filter((line) =>
         line.includes(`"${h.tasks.get(taskId)?.title}", a helper's filing from`),
@@ -1040,15 +1044,15 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         filings.push(record);
       }
       if (reported) {
-        h.crewmate.emit({ type: "assistant_delta", taskId, text: "Fixed; filed two follow-ups." });
-        h.crewmate.emit({ type: "turn_end", taskId });
-        h.crewmate.finishPrompt();
+        h.helper.emit({ type: "assistant_delta", taskId, text: "Fixed; filed two follow-ups." });
+        h.helper.emit({ type: "turn_end", taskId });
+        h.helper.finishPrompt();
         await settle();
       }
       return { origin: h.tasks.get(taskId), filings };
     }
 
-    it("tells the first mate once, naming the origin and the four outcomes, and shows the captain no card", async () => {
+    it("tells the GM once, naming the origin and the four outcomes, and shows the person no card", async () => {
       const h = harness();
       const { origin, filings } = await filed(h, ["Show deferred follow-ups without a start"]);
       const [filing] = filings;
@@ -1073,7 +1077,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       expect(h.card(filing.id)).toBeUndefined();
     });
 
-    it("waits for the origin's turn to report it and for the first mate to handle that report", async () => {
+    it("waits for the origin's turn to report it and for the GM to handle that report", async () => {
       const h = harness("paused");
       const { origin, filings } = await filed(h, ["Show deferred follow-ups without a start"], {
         reported: false,
@@ -1083,20 +1087,20 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       // The origin's turn still runs: its report naming the filing is not made.
       await h.at(STALL_WAKE_MS + minutes(5));
       expect(filingTold(h, filing.id)).toEqual([]);
-      h.crewmate.emit({ type: "assistant_delta", taskId: origin.id, text: "Filed one." });
-      h.crewmate.emit({ type: "turn_end", taskId: origin.id });
-      h.crewmate.finishPrompt();
+      h.helper.emit({ type: "assistant_delta", taskId: origin.id, text: "Filed one." });
+      h.helper.emit({ type: "turn_end", taskId: origin.id });
+      h.helper.finishPrompt();
       await settle();
-      // The report waits on the first mate's lane, unhandled.
+      // The report waits on the GM's lane, unhandled.
       await h.at(STALL_WAKE_MS + minutes(20));
       expect(filingTold(h, filing.id)).toEqual([]);
-      // Its origin closes: the first mate could have judged it.
-      h.tasks.close(origin.id, { status: "dropped", reason: "superseded", actor: "firstmate" });
+      // Its origin closes: the GM could have judged it.
+      h.tasks.close(origin.id, { status: "dropped", reason: "superseded", actor: "gm" });
       await h.at(STALL_WAKE_MS + minutes(21));
       expect(filingTold(h, filing.id)).toHaveLength(1);
     });
 
-    it("tells nothing about a filing the first mate judged: a verdict, a queue, a stop or a drop", async () => {
+    it("tells nothing about a filing the GM judged: a verdict, a queue, a stop or a drop", async () => {
       const h = harness();
       const titles = [
         "Verdict: wait for the user",
@@ -1113,19 +1117,19 @@ describe("the next-move check (INF-3846 piece 2)", () => {
       h.tasks.updateFields(
         verdict ?? "",
         { verdict: "Waits for your Start: only you can say whether the phone needs it." },
-        "firstmate",
+        "gm",
       );
-      h.tasks.graph.link(origin.id, queued ?? "", "blocks", "firstmate");
-      h.tasks.updateFields(queued ?? "", { startPolicy: "when-ready" }, "firstmate");
-      h.tasks.starts.declareCaptainStop(stopped ?? "", "firstmate");
-      h.tasks.close(dropped ?? "", { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      h.tasks.graph.link(origin.id, queued ?? "", "blocks", "gm");
+      h.tasks.updateFields(queued ?? "", { startPolicy: "when-ready" }, "gm");
+      h.tasks.starts.declarePersonStop(stopped ?? "", "gm");
+      h.tasks.close(dropped ?? "", { status: "dropped", reason: "cancelled", actor: "gm" });
       for (const later of [10, 30, 600]) await h.at(minutes(later));
       for (const judged of [verdict, queued, stopped, dropped])
         expect(filingTold(h, judged ?? "")).toEqual([]);
       expect(filingTold(h, unjudged ?? "")).toHaveLength(1);
     });
 
-    it("wakes the first mate about every filing one turn made in the same pass, however far apart they were filed, so its drain serves them as one turn", async () => {
+    it("wakes the GM about every filing one turn made in the same pass, however far apart they were filed, so its drain serves them as one turn", async () => {
       const h = harness();
       const titles = ["First stray filing", "Second stray filing", "Third stray filing"];
       // Filed at minutes 0, 4 and 8; the turn's report follows at minute 8.
@@ -1142,7 +1146,7 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     });
 
     // Formal verification, bounded check. The rule, from #690's plan: an
-    // unjudged crew filing gets exactly one next-move wake per stay, never
+    // unjudged studio filing gets exactly one next-move wake per stay, never
     // before the end of the turn that filed it was handled, and every filing
     // one turn's end names comes due in the same pass. Every case on the grid
     // below runs on the real check, minute by minute, and a later reporting
@@ -1160,16 +1164,16 @@ describe("the next-move check (INF-3846 piece 2)", () => {
         const filingMinutes = [0, 3, 6, 9];
         const stall = STALL_WAKE_MS / minutes(1);
         const handle = async (h: ReturnType<typeof harness>, minute: number) => {
-          const waiting = h.inbox.pending(FIRSTMATE_RECIPIENT, Number.POSITIVE_INFINITY);
+          const waiting = h.inbox.pending(GM_RECIPIENT, Number.POSITIVE_INFINITY);
           h.inbox.markDelivered(waiting.map((row) => row.id));
           h.inbox.ack(waiting.map((row) => row.id));
           h.supervisor.watch.reconcileIdle(h.start + minutes(minute));
           await settle();
         };
         const report = async (h: ReturnType<typeof harness>, taskId: string) => {
-          h.crewmate.emit({ type: "assistant_delta", taskId, text: "Filed two." });
-          h.crewmate.emit({ type: "turn_end", taskId });
-          h.crewmate.finishPrompt();
+          h.helper.emit({ type: "assistant_delta", taskId, text: "Filed two." });
+          h.helper.emit({ type: "turn_end", taskId });
+          h.helper.finishPrompt();
           await settle();
         };
         for (const first of filingMinutes)
@@ -1190,11 +1194,11 @@ describe("the next-move check (INF-3846 piece 2)", () => {
               if (minute > second) await h.at(minutes(minute));
               if (minute === ended) {
                 if (ending === "report") await report(h, origin.id);
-                else await failTurn(h.crewmate, origin.id);
+                else await failTurn(h.helper, origin.id);
               }
               if (minute === handled) await handle(h, minute);
               if (minute === later) {
-                await h.supervisor.steer.steerCrewmate(origin.id, "Go on with the fix.");
+                await h.supervisor.steer.steerHelper(origin.id, "Go on with the fix.");
                 await settle();
                 await report(h, origin.id);
                 expect(

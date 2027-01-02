@@ -7,7 +7,7 @@ import { remoteLoginWords } from "../../../shared/remoteLogin";
 import { type HomePhase, SetUpThereView, type SetUpThereViewProps } from "./SetUpThere";
 
 /**
- * INF-6207's approved plan, part 2, as the person reads it on the welcome
+ * An approved plan, part 2, as the person reads it on the welcome
  * screen: the seven steps with the one under way lit and what each done
  * step found, and a stop with its three ways on and how many steps it left.
  */
@@ -43,7 +43,7 @@ const states = (markup: string) =>
     ([, step, state]) => `${step}:${state}`,
   );
 
-describe("setting the first mate up on another computer", () => {
+describe("setting the GM up on another computer", () => {
   it("lights the step under way and says what each done step found", () => {
     const sending = draw({ at: "working", step: "send", name: "studio", sentMb: 42 });
     expect(sending).toContain(m.devicesHomeTitle({ computer: "studio" }));
@@ -85,7 +85,7 @@ describe("setting the first mate up on another computer", () => {
     for (const way of [m.devicesHomeAskAgain(), m.devicesHomeCommands(), m.devicesHomeBack()])
       expect(stopped).toContain(`>${way}<`);
     expect(stopped).toContain(m.devicesHomeLeftNothing({ count: 5, computer: "studio" }));
-    // After the first mate started there, the footer says it keeps running instead.
+    // After the GM started there, the footer says it keeps running instead.
     const connecting = draw({
       at: "stopped",
       step: "connect",

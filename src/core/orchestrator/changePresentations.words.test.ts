@@ -10,7 +10,7 @@ import {
 import { readPresentationRegion } from "../forge";
 import { stageChangePresentation } from "../pi/changePresentation";
 
-// INF-497 (the captain on INF-100's PR #138): correct only the words around the
+// An earlier task (the person on an earlier task's PR #138): correct only the words around the
 // published story, leave the story unchanged, and refuse a concurrent edit.
 describe("the words around a published story", () => {
   const obsolete =
@@ -112,7 +112,7 @@ describe("the words around a published story", () => {
   });
 });
 
-// INF-717: republishing keeps the change's title the story's, or says a person's rename.
+// Republishing keeps the change's title the story's, or says a person's rename.
 // The stand-in journeys own the ordinary rename and refusal; these own the races and old records.
 describe("the title of a republished story", () => {
   const BREAKING = "feat!: share the change story";
@@ -121,7 +121,7 @@ describe("the title of a republished story", () => {
     return at.service.publish(TASK, revision, at.forge, BRANCH, title);
   }
 
-  /** What a publication before INF-717 left on record: no title it set. */
+  /** What a publication before an earlier task left on record: no title it set. */
   function forgetTitles(at: Awaited<ReturnType<typeof arrange>>) {
     at.tasks.delivery.updateChangePresentation(TASK, (record) => {
       if (!record?.published) throw new Error("Missing publication");
@@ -150,7 +150,7 @@ describe("the title of a republished story", () => {
     await at.publish();
     const opened = at.change?.title;
     await republish(at);
-    // Before INF-717 the breaking story was published and the opening's title kept.
+    // Before an earlier task the breaking story was published and the opening's title kept.
     if (!at.change || !opened) throw new Error("No open change");
     at.change = { ...at.change, title: opened };
     forgetTitles(at);
@@ -159,7 +159,7 @@ describe("the title of a republished story", () => {
       `Nothing was sent: the pull request's title on GitHub reads "${opened}", not the story's "${BREAKING}". The app has no record of setting that title.`,
     );
     expect(at.update).not.toHaveBeenCalled();
-    // The crewmate set the story's title alone, after asking the captain.
+    // The helper set the story's title alone, after asking the person.
     at.change = { ...at.change, title: BREAKING };
     await republish(at);
     expect(at.tasks.delivery.changePresentation(TASK)?.published).toMatchObject({

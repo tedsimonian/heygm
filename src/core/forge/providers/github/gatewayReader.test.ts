@@ -11,20 +11,20 @@ afterEach(async () => {
 });
 
 describe("the GitHub gateway for an unsafe data reader", () => {
-  // INF-6427's piece 1: the mark on a reader's project reads names its host.
+  // The mark on a reader's project reads names its host.
   it("names an unsafe data reader's fence after its project's host", () => {
     expect(readerFenceLabel("github")).toBe("github-data");
     expect(readerFenceLabel("gitlab")).toBe("gitlab-data");
     expect(readerFenceLabel("bitbucket")).toBe("bitbucket-data");
   });
 
-  // INF-6358's piece 4: a task that reads words strangers can write reads only
+  // A task that reads words strangers can write reads only
   // its own project, gets every answer fenced, and keeps every write for the
-  // captain's card, run starts included.
+  // person's card, run starts included.
   it("keeps an unsafe data reader to its own project, fences each answer afresh, and keeps every write for its card", async () => {
     const { service, writeAs, seen, presentReaderAsk, tasks } = await fixture();
     const read = bindTool(GITHUB_READ_TOOL, {
-      onGithubRead: (i) => service.readForCrew("task-reader", i),
+      onGithubRead: (i) => service.readForStudio("task-reader", i),
     });
     const first = (await read.run({ path: "/repos/octo/meter/pulls" })).text;
     const second = (await read.run({ path: "/repos/octo/meter/pulls" })).text;
@@ -90,13 +90,13 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     ]);
   });
 
-  // INF-8685: GitHub names a listing's next page by the repository's number,
+  // GitHub names a listing's next page by the repository's number,
   // a path a reader is refused, so an outside intake round's listing of its
   // own issues stopped after the first page.
   it("lets an unsafe data reader follow its own listing's nextPath to the last page", async () => {
     const { service, seen } = await fixture();
     const read = bindTool(GITHUB_READ_TOOL, {
-      onGithubRead: (i) => service.readForCrew("task-reader", i),
+      onGithubRead: (i) => service.readForStudio("task-reader", i),
     });
     const numbers: number[] = [];
     let path: string | null = "/repos/octo/meter/issues?state=open&per_page=2";
@@ -117,7 +117,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     ]);
   });
 
-  // INF-7712's approved plan, part 5: a reword takes the place of the
+  // An approved plan, part 5: a reword takes the place of the
   // waiting row it names, and is refused for anything but that row's call.
   it("keeps a reword in the place of the waiting write it names, and refuses any other", async () => {
     const { writeAs, seen, presentReaderAsk, tasks } = await fixture();
@@ -181,7 +181,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
 
   // A withdrawn card's asks never run, so a reword of one is refused and
   // the withdrawn write stays as it was.
-  it("refuses a reword of a write whose card its crewmate withdrew", async () => {
+  it("refuses a reword of a write whose card its helper withdrew", async () => {
     const { service, writeAs, seen, presentReaderAsk, tasks } = await fixture();
     const waits = vi.fn((_taskId: string, _askId: string) => false);
     service.presentReaderAsksWith(presentReaderAsk, waits);
@@ -208,7 +208,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     expect(seen).toEqual([]);
   });
 
-  // INF-7712's approved plan, part 5: only a reader's card has rows to
+  // An approved plan, part 5: only a reader's card has rows to
   // reword, so an ordinary task's write that would go at once is refused.
   it("refuses a reword from a task that is no unsafe data reader, sending nothing", async () => {
     const { writeAs, seen } = await fixture();
@@ -226,12 +226,12 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     expect(seen).toEqual([]);
   });
 
-  // INF-6427's piece 4: a reader with no project never falls back to the
-  // captain's own github.com sign-in, which an ordinary task with none uses.
+  // A reader with no project never falls back to the
+  // person's own github.com sign-in, which an ordinary task with none uses.
   it("refuses every read and write of an unsafe data reader with no project, sending nothing", async () => {
     const { service, writeAs, seen, presentReaderAsk, tasks } = await fixture();
     const read = bindTool(GITHUB_READ_TOOL, {
-      onGithubRead: (i) => service.readForCrew("task-reader-alone", i),
+      onGithubRead: (i) => service.readForStudio("task-reader-alone", i),
     });
     const refused =
       "Refused: this unsafe data reader has no project, so it reads and writes nothing where projects live.";
@@ -252,13 +252,13 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     expect(tasks.get("task-reader-alone")?.delivery?.writeAsks ?? []).toEqual([]);
   });
 
-  // The captain's answer on INF-6432's review: on a public project, a read
+  // The person's answer on a review: on a public project, a read
   // beyond what anyone may see (here Actions secrets) makes the reader hold,
-  // so its later web pages wait for the captain's click.
+  // so its later web pages wait for the person's click.
   it("marks an unsafe data reader as holding once it reads its project beyond the public areas", async () => {
     const { service, tasks } = await fixture();
     const read = bindTool(GITHUB_READ_TOOL, {
-      onGithubRead: (i) => service.readForCrew("task-reader", i),
+      onGithubRead: (i) => service.readForStudio("task-reader", i),
     });
     for (const path of [
       "/repos/octo/meter/pulls",
@@ -275,7 +275,7 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     );
   });
 
-  // INF-6426's piece A: a reader's Build row names an open issue of its own
+  // A reader's Build row names an open issue of its own
   // project, which the app reads once before keeping the row.
   it("keeps a Build row only on an open issue of the reader's own project", async () => {
     const { service, seen } = await fixture();
@@ -304,12 +304,12 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     ]);
   });
 
-  // INF-6388's review: a reader has no shell and its fence refuses the
+  // A review: a reader has no shell and its fence refuses the
   // temporary folder, so an answer saved there as a file would never be read.
   it("serves an unsafe data reader's long listing as the largest page its model reads whole, and refuses one no page fits", async () => {
     const { service, seen } = await fixture();
     const read = bindTool(GITHUB_READ_TOOL, {
-      onGithubRead: (i) => service.readForCrew("task-reader", i),
+      onGithubRead: (i) => service.readForStudio("task-reader", i),
     });
     const paged = (await read.run({ path: "/repos/octo/meter/actions/runs?per_page=50" })).text;
     expect(paged.length).toBeLessThanOrEqual(ANSWER_WHOLE_MAX_CHARACTERS);

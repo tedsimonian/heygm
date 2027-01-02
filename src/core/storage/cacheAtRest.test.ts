@@ -5,7 +5,7 @@ import { TaskService } from "../tasks/taskService";
 import { CACHE_REST_CHECK_MS, CACHE_REST_QUIET_CHECKS, giveCacheBackAtRest } from "./cacheAtRest";
 import { type AppDatabase, openDatabase } from "./db";
 
-// INF-15579's approved db-cache part: the record keeps its large page cache
+// An earlier task's approved db-cache part: the record keeps its large page cache
 // while work runs and gives it back once the background is at rest.
 
 let db: AppDatabase;

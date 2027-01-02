@@ -19,10 +19,10 @@ import { prepared } from "./statements";
 
 /**
  * The capture table (task-system design section 4.5, P1): one row per
- * captain turn, opened BEFORE the Firstmate turn runs and attached to a task
+ * person turn, opened BEFORE the GM turn runs and attached to a task
  * by the agent's own tool calls - or, failing that, by the host at turn end.
  * The invariant every ask carries once its turn closes: `taskId` is never
- * null (captain requirement 1, decision D1: attach to the work it is about
+ * null (person requirement 1, decision D1: attach to the work it is about
  * by default; a task of its own only when genuinely standalone).
  *
  * Raw SQL over the row shape only; every write goes through
@@ -34,10 +34,10 @@ import { prepared } from "./statements";
  * How an ask reached its task. `tool:<name>` is the agent's own attribution
  * (the quality signal); `host:fallback` is the floor the host guarantees;
  * `host:carried` is the one-time step that kept a message's thread whole
- * when the app moved to one thread per message (INF-6115);
+ * when the app moved to one thread per message;
  * `host:feedback` is a /feedback message the app started its feedback task
- * for while the first mate could not answer (docs/feedback.md, "When the
- * first mate cannot answer"), which the first mate was never served.
+ * for while the GM could not answer (docs/feedback.md, "When the
+ * GM cannot answer"), which the GM was never served.
  * The share of fallbacks is the attribution-quality metric to watch.
  */
 export type AskAttachedVia =
@@ -49,17 +49,17 @@ export type AskAttachedVia =
 /** How a /feedback message the app started its own task for attaches to it. */
 export const FEEDBACK_FROM_APP_VIA = "host:feedback";
 
-/** How many of the newest messages `latestForFirstmate` reads past the app's own. */
-export const FIRSTMATE_ASK_LOOKBACK = 20;
+/** How many of the newest messages `latestForGm` reads past the app's own. */
+export const GM_ASK_LOOKBACK = 20;
 
 /**
- * The SQL test that the message `alias` names still shows to the captain:
+ * The SQL test that the message `alias` names still shows to the person:
  * one a call's spoken request finished and replaced is part of that request
  * (docs/live-voice.md, "The bridge"), so only the whole request shows.
  */
 // i18n-exempt: SQL, never shown to a person
 export const shownAsk = (alias: string) =>
-  `NOT EXISTS (SELECT 1 FROM captain_asks AS whole WHERE whole.correction_of = ${alias}.id AND whole.spoken = 1)`;
+  `NOT EXISTS (SELECT 1 FROM person_asks AS whole WHERE whole.correction_of = ${alias}.id AND whole.spoken = 1)`;
 
 export type AskTurnState = "open" | "closed" | "failed";
 
@@ -90,7 +90,7 @@ export type AskRecord = {
   turnState: AskTurnState;
   /** Where the answer-delivery check has this message (`AskDelivery`). */
   delivery: AskDelivery;
-  /** What took effect, and what was refused, after Firstmate read it. */
+  /** What took effect, and what was refused, after GM read it. */
   deliveryFacts: DeliveryFacts;
   /** The one notice card raised for it, once it had no answer after its retry. */
   noticeCardId: string | null;
@@ -102,25 +102,25 @@ export type AskRecord = {
   followed: boolean;
   /** The earlier message whose work this one joined, when it joined one still open. */
   continues: string | null;
-  /** The card the captain accepted as the answer, and when, until it is final. */
+  /** The card the person accepted as the answer, and when, until it is final. */
   answerCardId: string | null;
   acceptedAt: number | null;
   /** When the message was answered; final, so the answer never moves. */
   answeredAt: number | null;
-  /** When the crewmate whose task ended its work was asked once for the answering card. */
-  crewmateAskedAt: number | null;
-  /** Sent from the captain's own command, `heygm-axi`; absent is the window or an older row. */
+  /** When the helper whose task ended its work was asked once for the answering card. */
+  helperAskedAt: number | null;
+  /** Sent from the person's own command, `heygm-axi`; absent is the window or an older row. */
   through?: Through;
-  /** Spoken on a call with the first mate (docs/live-voice.md); absent is typed. */
+  /** Spoken on a call with the GM (docs/live-voice.md); absent is typed. */
   spoken?: true;
   /** The call's turn it was spoken in (docs/live-voice.md, "Turns"); absent before turns were kept. */
   callTurn?: string;
   /**
-   * The card the message was typed under and its line there (INF-6115
+   * The card the message was typed under and its line there (an earlier task
    * piece 3); absent for a message typed in the main input or saved before.
    */
   typedUnder?: AskTypedUnder;
-  /** When the captain took the message back (docs/task-capture.md, "Taking back a message"). */
+  /** When the person took the message back (docs/task-capture.md, "Taking back a message"). */
   takenBackAt?: number;
   /** The message this one replaced, which was taken back as it was sent. */
   correctionOf?: string;
@@ -128,7 +128,7 @@ export type AskRecord = {
 
 /**
  * The saved facts, or null when they hold nothing. A receipt, even an empty
- * one, is kept through every write: it is what the captain is shown in place
+ * one, is kept through every write: it is what the person is shown in place
  * of the model's text, so dropping it would show the preview again.
  */
 function factsJson(facts: DeliveryFacts): string | null {
@@ -138,7 +138,7 @@ function factsJson(facts: DeliveryFacts): string | null {
 }
 
 /**
- * Captain-facing words; model readers keep the original text and its full
+ * Person-facing words; model readers keep the original text and its full
  * target detail. A message that sent text files names them after its
  * receipt, never their previews, so a reader that draws no file row still
  * shows what was sent (docs/composer.md, "Files you sent").
@@ -169,7 +169,7 @@ type Row = {
   answer_card_id: string | null;
   accepted_at: number | null;
   answered_at: number | null;
-  crewmate_asked_at: number | null;
+  helper_asked_at: number | null;
   through?: string | null;
   spoken?: number | null;
   call_turn?: string | null;
@@ -263,7 +263,7 @@ function fromRow(row: Row): AskRecord {
     answerCardId: row.answer_card_id ?? null,
     acceptedAt: row.accepted_at ?? null,
     answeredAt: row.answered_at ?? null,
-    crewmateAskedAt: row.crewmate_asked_at ?? null,
+    helperAskedAt: row.helper_asked_at ?? null,
     ...(row.through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
     ...(row.spoken === 1 ? { spoken: true as const } : {}),
     ...(row.call_turn ? { callTurn: row.call_turn } : {}),
@@ -279,38 +279,38 @@ function fromRow(row: Row): AskRecord {
 // i18n-exempt: SQL, never shown to a person
 const NOT_ENDED =
   "followed = 1 AND answered_at IS NULL AND delivery != 'unresolved' AND taken_back_at IS NULL AND turn_state != 'open'";
-/** The same, with the messages whose reply is still running (INF-2664). */
+/** The same, with the messages whose reply is still running. */
 // i18n-exempt: SQL, never shown to a person
 const NOT_ENDED_OR_RUNNING =
   "followed = 1 AND answered_at IS NULL AND delivery != 'unresolved' AND taken_back_at IS NULL";
 
 export class AskStore {
-  private readonly captainListeners = new Set<(ask: AskRecord, text: string) => void>();
-  onCaptainInput(listener: (ask: AskRecord, text: string) => void): () => void {
-    this.captainListeners.add(listener);
-    return () => this.captainListeners.delete(listener);
+  private readonly personListeners = new Set<(ask: AskRecord, text: string) => void>();
+  onPersonInput(listener: (ask: AskRecord, text: string) => void): () => void {
+    this.personListeners.add(listener);
+    return () => this.personListeners.delete(listener);
   }
 
   *originalTurnsBefore(
     id: string,
   ): Generator<{ text: string | undefined; reply: string | undefined }> {
     const rows = this.db
-      .prepare(`SELECT captain_text, reply FROM captain_asks
-      WHERE rowid < (SELECT rowid FROM captain_asks WHERE id = ?) ORDER BY rowid DESC`)
-      .iterate(id) as Iterable<{ captain_text: string | null; reply: string | null }>;
+      .prepare(`SELECT person_text, reply FROM person_asks
+      WHERE rowid < (SELECT rowid FROM person_asks WHERE id = ?) ORDER BY rowid DESC`)
+      .iterate(id) as Iterable<{ person_text: string | null; reply: string | null }>;
     for (const row of rows) {
       const reply = replyOf(row.reply);
-      yield { text: row.captain_text ?? undefined, reply: reply?.words ?? reply?.text };
+      yield { text: row.person_text ?? undefined, reply: reply?.words ?? reply?.text };
     }
   }
 
   constructor(private readonly db: AppDatabase) {}
 
-  insert(ask: AskRecord, captainText?: string): void {
-    const original = captainText !== undefined;
+  insert(ask: AskRecord, personText?: string): void {
+    const original = personText !== undefined;
     this.db
       .prepare(
-        `INSERT INTO captain_asks (id, at, text, images_json, hint_task_id, task_id, attached_via, attached_at, turn_state, delivery, delivery_facts, notice_card_id, followed, continues, answer_card_id, accepted_at, answered_at, crewmate_asked_at, through, spoken, call_turn, typed_card_id, typed_line, correction_of${original ? ", captain_text" : ""})
+        `INSERT INTO person_asks (id, at, text, images_json, hint_task_id, task_id, attached_via, attached_at, turn_state, delivery, delivery_facts, notice_card_id, followed, continues, answer_card_id, accepted_at, answered_at, helper_asked_at, through, spoken, call_turn, typed_card_id, typed_line, correction_of${original ? ", person_text" : ""})
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?${original ? ", ?" : ""})`,
       )
       .run(
@@ -335,36 +335,36 @@ export class AskStore {
         ask.answerCardId,
         ask.acceptedAt,
         ask.answeredAt,
-        ask.crewmateAskedAt,
+        ask.helperAskedAt,
         ask.through ?? null,
         ask.spoken ? 1 : null,
         ask.callTurn ?? null,
         ask.typedUnder?.cardId ?? null,
         ask.typedUnder?.line ?? null,
         ask.correctionOf ?? null,
-        ...(original ? [captainText] : []),
+        ...(original ? [personText] : []),
       );
-    if (captainText !== undefined) {
-      for (const listener of this.captainListeners) {
+    if (personText !== undefined) {
+      for (const listener of this.personListeners) {
         try {
-          this.db.transaction(() => listener(ask, captainText))();
+          this.db.transaction(() => listener(ask, personText))();
         } catch {
-          console.warn("[asks] captain-input observer failed");
+          console.warn("[asks] person-input observer failed");
         }
       }
     }
   }
 
   /** Private source-owner input, never reconstructed from decorated history. */
-  captainText(id: string): string | undefined {
-    const row = this.db.prepare("SELECT captain_text FROM captain_asks WHERE id = ?").get(id) as
-      | { captain_text: string | null }
+  personText(id: string): string | undefined {
+    const row = this.db.prepare("SELECT person_text FROM person_asks WHERE id = ?").get(id) as
+      | { person_text: string | null }
       | undefined;
-    return row?.captain_text ?? undefined;
+    return row?.person_text ?? undefined;
   }
 
   get(id: string): AskRecord | undefined {
-    const row = prepared(this.db, "SELECT * FROM captain_asks WHERE id = ?").get(id) as
+    const row = prepared(this.db, "SELECT * FROM person_asks WHERE id = ?").get(id) as
       | Row
       | undefined;
     return row ? fromRow(row) : undefined;
@@ -378,7 +378,7 @@ export class AskStore {
   attach(id: string, taskId: string, via: AskAttachedVia, at: number): boolean {
     const result = this.db
       .prepare(
-        "UPDATE captain_asks SET task_id = ?, attached_via = ?, attached_at = ? WHERE id = ? AND task_id IS NULL",
+        "UPDATE person_asks SET task_id = ?, attached_via = ?, attached_at = ? WHERE id = ? AND task_id IS NULL",
       )
       .run(taskId, via, at, id);
     return result.changes > 0;
@@ -394,12 +394,12 @@ export class AskStore {
     const rows = this.db
       .prepare(
         // i18n-exempt: SQL, never shown to a person
-        `UPDATE captain_asks SET (task_id, attached_via, attached_at) = (
+        `UPDATE person_asks SET (task_id, attached_via, attached_at) = (
            SELECT events.task_id,
              CASE WHEN json_valid(events.data_json) THEN json_extract(events.data_json, '$.via') END,
              events.at
            FROM task_events AS events
-           WHERE events.kind = 'ask' AND events.ref = captain_asks.id AND events.task_id <> ?
+           WHERE events.kind = 'ask' AND events.ref = person_asks.id AND events.task_id <> ?
            ORDER BY events.id LIMIT 1)
          WHERE task_id = ?
          RETURNING task_id`,
@@ -409,28 +409,28 @@ export class AskStore {
   }
 
   setTurnState(id: string, turnState: AskTurnState): void {
-    this.db.prepare("UPDATE captain_asks SET turn_state = ? WHERE id = ?").run(turnState, id);
+    this.db.prepare("UPDATE person_asks SET turn_state = ? WHERE id = ?").run(turnState, id);
   }
 
   setDelivery(id: string, delivery: AskDelivery, facts?: DeliveryFacts): void {
     if (facts === undefined) {
-      this.db.prepare("UPDATE captain_asks SET delivery = ? WHERE id = ?").run(delivery, id);
+      this.db.prepare("UPDATE person_asks SET delivery = ? WHERE id = ?").run(delivery, id);
       return;
     }
     this.db
-      .prepare("UPDATE captain_asks SET delivery = ?, delivery_facts = ? WHERE id = ?")
+      .prepare("UPDATE person_asks SET delivery = ?, delivery_facts = ? WHERE id = ?")
       .run(delivery, factsJson(facts), id);
   }
 
   setNoticeCard(id: string, cardId: string): void {
-    this.db.prepare("UPDATE captain_asks SET notice_card_id = ? WHERE id = ?").run(cardId, id);
+    this.db.prepare("UPDATE person_asks SET notice_card_id = ? WHERE id = ?").run(cardId, id);
   }
 
-  /** The captain accepted a card as the answer; the newest acceptance stands until it is final. */
+  /** The person accepted a card as the answer; the newest acceptance stands until it is final. */
   setAccepted(id: string, cardId: string, at: number): void {
     this.db
       .prepare(
-        "UPDATE captain_asks SET answer_card_id = ?, accepted_at = ? WHERE id = ? AND answered_at IS NULL",
+        "UPDATE person_asks SET answer_card_id = ?, accepted_at = ? WHERE id = ? AND answered_at IS NULL",
       )
       .run(cardId, at, id);
   }
@@ -439,17 +439,17 @@ export class AskStore {
   setAnswered(id: string, cardId: string | null, at: number): void {
     this.db
       .prepare(
-        "UPDATE captain_asks SET answer_card_id = ?, answered_at = ? WHERE id = ? AND answered_at IS NULL",
+        "UPDATE person_asks SET answer_card_id = ?, answered_at = ? WHERE id = ? AND answered_at IS NULL",
       )
       .run(cardId, at, id);
   }
 
-  /** The captain took the message back; set once, so the first press's time stands. */
+  /** The person took the message back; set once, so the first press's time stands. */
   setTakenBack(id: string, at: number): boolean {
     return (
       this.db
         // i18n-exempt: SQL, never shown to a person
-        .prepare("UPDATE captain_asks SET taken_back_at = ? WHERE id = ? AND taken_back_at IS NULL")
+        .prepare("UPDATE person_asks SET taken_back_at = ? WHERE id = ? AND taken_back_at IS NULL")
         .run(at, id).changes > 0
     );
   }
@@ -458,32 +458,32 @@ export class AskStore {
   replacementOf(id: string): AskRecord | undefined {
     // i18n-exempt: SQL, never shown to a person
     const row = this.db
-      .prepare("SELECT * FROM captain_asks WHERE correction_of = ? LIMIT 1")
+      .prepare("SELECT * FROM person_asks WHERE correction_of = ? LIMIT 1")
       .get(id) as Row | undefined;
     return row ? fromRow(row) : undefined;
   }
 
-  setCrewmateAsked(id: string, at: number): void {
-    this.db.prepare("UPDATE captain_asks SET crewmate_asked_at = ? WHERE id = ?").run(at, id);
+  setHelperAsked(id: string, at: number): void {
+    this.db.prepare("UPDATE person_asks SET helper_asked_at = ? WHERE id = ?").run(at, id);
   }
 
-  /** The captain message typed under a card at a given thread line (`captain_asks_typed`). */
+  /** The person message typed under a card at a given thread line (`person_asks_typed`). */
   getTypedUnder(cardId: string, line: number): AskRecord | undefined {
     const row = this.db
       .prepare(
         // i18n-exempt: SQL, never shown to a person
-        "SELECT * FROM captain_asks WHERE typed_card_id = ? AND typed_line = ? ORDER BY at, rowid LIMIT 1",
+        "SELECT * FROM person_asks WHERE typed_card_id = ? AND typed_line = ? ORDER BY at, rowid LIMIT 1",
       )
       .get(cardId, line) as Row | undefined;
     return row ? fromRow(row) : undefined;
   }
 
-  /** A captain reply's own text and time in a card's thread, when no ask row names it. */
+  /** A person reply's own text and time in a card's thread, when no ask row names it. */
   cardReply(cardId: string, line: number): { text: string; at: number } | undefined {
     const row = this.db
       .prepare(
         // i18n-exempt: SQL, never shown to a person
-        "SELECT COALESCE(captain_text, text) AS text, at FROM card_messages WHERE card_id = ? AND id = ? AND who = 'captain'",
+        "SELECT COALESCE(person_text, text) AS text, at FROM card_messages WHERE card_id = ? AND id = ? AND who = 'person'",
       )
       .get(cardId, line) as { text: string; at: number } | undefined;
     return row ? { text: row.text, at: row.at } : undefined;
@@ -502,13 +502,13 @@ export class AskStore {
 
   /**
    * The followed messages that have not ended, oldest first, each its own
-   * thread (INF-6115). `running` also selects messages whose reply has not
+   * thread. `running` also selects messages whose reply has not
    * finished.
    */
   listNotEnded(running = false): AskRecord[] {
     const rows = prepared(
       this.db,
-      `SELECT * FROM captain_asks WHERE ${running ? NOT_ENDED_OR_RUNNING : NOT_ENDED}
+      `SELECT * FROM person_asks WHERE ${running ? NOT_ENDED_OR_RUNNING : NOT_ENDED}
        ORDER BY at, rowid`,
     ).all() as Row[];
     return rows.map(fromRow);
@@ -517,14 +517,14 @@ export class AskStore {
   /**
    * The messages the move to one thread per message has yet to carry, each
    * with every message of the merged thread it was in: the retired
-   * `continues` column is read here alone (INF-6115).
+   * `continues` column is read here alone.
    */
   pendingCarries(): { ask: AskRecord; members: AskRecord[] }[] {
     const pending = this.db
       .prepare(
         // i18n-exempt: SQL, never shown to a person
         `SELECT carries.root_id AS root_id, asks.* FROM ask_thread_carries AS carries
-         CROSS JOIN captain_asks AS asks ON asks.id = carries.ask_id
+         CROSS JOIN person_asks AS asks ON asks.id = carries.ask_id
          WHERE carries.carried_at IS NULL`,
       )
       .all() as (Row & { root_id: string })[];
@@ -532,7 +532,7 @@ export class AskStore {
     pending.sort((a, b) => a.at - b.at);
     const members = this.db.prepare(
       // i18n-exempt: SQL, never shown to a person
-      "SELECT * FROM captain_asks WHERE id = ? OR continues = ? ORDER BY at, rowid",
+      "SELECT * FROM person_asks WHERE id = ? OR continues = ? ORDER BY at, rowid",
     );
     return pending.map((row) => ({
       ask: fromRow(row),
@@ -550,30 +550,28 @@ export class AskStore {
       .run(at, id);
   }
 
-  /** The Firstmate's reply line beside the message (docs/composer.md "The last turn"). */
+  /** The GM's reply line beside the message (docs/composer.md "The last turn"). */
   setReply(id: string, reply: LastTurnReply): void {
-    this.db
-      .prepare("UPDATE captain_asks SET reply = ? WHERE id = ?")
-      .run(JSON.stringify(reply), id);
+    this.db.prepare("UPDATE person_asks SET reply = ? WHERE id = ?").run(JSON.stringify(reply), id);
   }
 
   latestId(): string | undefined {
     const row = this.db
-      .prepare("SELECT id FROM captain_asks ORDER BY at DESC, rowid DESC LIMIT 1")
+      .prepare("SELECT id FROM person_asks ORDER BY at DESC, rowid DESC LIMIT 1")
       .get() as { id: string } | undefined;
     return row?.id;
   }
 
   /**
-   * The newest message the first mate was handed: every one but a /feedback
-   * the app answered itself, among the newest `FIRSTMATE_ASK_LOOKBACK`, so
+   * The newest message the GM was handed: every one but a /feedback
+   * the app answered itself, among the newest `GM_ASK_LOOKBACK`, so
    * the read stays on the newest rows of the time index.
    */
-  latestForFirstmate(): AskRecord | undefined {
+  latestForGm(): AskRecord | undefined {
     const rows = this.db
       // i18n-exempt: SQL
-      .prepare("SELECT * FROM captain_asks ORDER BY at DESC, rowid DESC LIMIT ?")
-      .all(FIRSTMATE_ASK_LOOKBACK) as Row[];
+      .prepare("SELECT * FROM person_asks ORDER BY at DESC, rowid DESC LIMIT ?")
+      .all(GM_ASK_LOOKBACK) as Row[];
     const row = rows.find((each) => each.attached_via !== FEEDBACK_FROM_APP_VIA);
     return row ? fromRow(row) : undefined;
   }
@@ -598,15 +596,15 @@ export class AskStore {
         // A card reply's typed words live on the card line it wrote (`typed`).
         // i18n-exempt: SQL, never shown to a person
         `SELECT a.id, a.at, a.text, a.reply, a.delivery_facts, a.through, a.spoken, a.call_turn, a.taken_back_at, a.images_json,
-           COALESCE(a.captain_text, (SELECT m.captain_text FROM card_messages AS m
-             WHERE m.id = a.typed_line AND m.card_id = a.typed_card_id AND m.who = 'captain')) AS typed
-         FROM captain_asks AS a WHERE a.at <= (SELECT MAX(at) FROM captain_asks) AND ${shownAsk("a")} ORDER BY a.at DESC, a.rowid DESC LIMIT 2`,
+           COALESCE(a.person_text, (SELECT m.person_text FROM card_messages AS m
+             WHERE m.id = a.typed_line AND m.card_id = a.typed_card_id AND m.who = 'person')) AS typed
+         FROM person_asks AS a WHERE a.at <= (SELECT MAX(at) FROM person_asks) AND ${shownAsk("a")} ORDER BY a.at DESC, a.rowid DESC LIMIT 2`,
       )
       .all() as Saved[];
     if (!row) return null;
     const round = (saved: Saved) => {
       const deliveryFacts = parseDeliveryFacts(saved.delivery_facts);
-      // A text file's preview stays the Firstmate's: the line shows their own
+      // A text file's preview stays the GM's: the line shows their own
       // words, when they are known, and names the file beside them.
       const words = deliveryFacts.receipt ?? saved.typed ?? undefined;
       const files = words === undefined ? undefined : sentFilesOf(askFiles(saved.images_json));
@@ -631,14 +629,14 @@ export class AskStore {
 
   listOpen(): AskRecord[] {
     const rows = this.db
-      .prepare("SELECT * FROM captain_asks WHERE turn_state = 'open' ORDER BY at, rowid")
+      .prepare("SELECT * FROM person_asks WHERE turn_state = 'open' ORDER BY at, rowid")
       .all() as Row[];
     return rows.map(fromRow);
   }
 
   listByDelivery(delivery: AskDelivery): AskRecord[] {
     const rows = this.db
-      .prepare("SELECT * FROM captain_asks WHERE delivery = ? ORDER BY at, rowid")
+      .prepare("SELECT * FROM person_asks WHERE delivery = ? ORDER BY at, rowid")
       .all(delivery) as Row[];
     return rows.map(fromRow);
   }
@@ -647,13 +645,13 @@ export class AskStore {
   listFor(taskId: string): AskRecord[] {
     const rows = prepared(
       this.db,
-      "SELECT * FROM captain_asks WHERE task_id = ? ORDER BY at, rowid",
+      "SELECT * FROM person_asks WHERE task_id = ? ORDER BY at, rowid",
     ).all(taskId) as Row[];
     return rows.map(fromRow);
   }
 
   /**
-   * Up to `limit` followed messages the captain did not take back, newest
+   * Up to `limit` followed messages the person did not take back, newest
    * first, from just before `after` (the last one a page ended on), each
    * with only its id and time: Your asks walks them a page a turn
    * (`AskBoard`) and reads the words of only the messages it lists
@@ -667,7 +665,7 @@ export class AskStore {
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
-      `SELECT id, at FROM captain_asks ${indexedBy(this.db, "captain_asks_followed_newest")}
+      `SELECT id, at FROM person_asks ${indexedBy(this.db, "person_asks_followed_newest")}
        WHERE followed = 1 AND taken_back_at IS NULL AND (at, id) < (?, ?)
        ORDER BY at DESC, id DESC LIMIT ?`,
     ).all(after?.at ?? Number.MAX_SAFE_INTEGER, after?.id ?? "", limit) as Pick<
@@ -679,7 +677,7 @@ export class AskStore {
   /** One message's words as the app recorded them. */
   textOf(id: string): string | undefined {
     // i18n-exempt: SQL, never shown to a person
-    const row = prepared(this.db, "SELECT text FROM captain_asks WHERE id = ?").get(id) as
+    const row = prepared(this.db, "SELECT text FROM person_asks WHERE id = ?").get(id) as
       | { text: string }
       | undefined;
     return row?.text;
@@ -687,17 +685,17 @@ export class AskStore {
 
   /** Every ask, oldest first (tests and the offline scripts). */
   list(): AskRecord[] {
-    const rows = this.db.prepare("SELECT * FROM captain_asks ORDER BY at, rowid").all() as Row[];
+    const rows = this.db.prepare("SELECT * FROM person_asks ORDER BY at, rowid").all() as Row[];
     return rows.map(fromRow);
   }
 
   deleteAll(): void {
-    this.db.prepare("DELETE FROM captain_asks").run();
+    this.db.prepare("DELETE FROM person_asks").run();
   }
 
   /** Every message no turn has finished with. */
   deleteOpen(): void {
     // i18n-exempt: SQL, never shown to a person
-    this.db.prepare("DELETE FROM captain_asks WHERE turn_state = 'open'").run();
+    this.db.prepare("DELETE FROM person_asks WHERE turn_state = 'open'").run();
   }
 }

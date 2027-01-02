@@ -67,7 +67,7 @@ export function providerPrefix(model: Pick<SlotModelView, "providerLabel" | "lab
     : model.providerLabel;
 }
 
-/** INF-910 direction A: split display words only; stored and accessible labels stay intact. */
+/** Split display words only; stored and accessible labels stay intact. */
 export function chipDisplayParts(model: Pick<SlotModelView, "providerLabel" | "label">): {
   provider: string;
   label: string;

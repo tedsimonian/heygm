@@ -96,7 +96,7 @@ describe("voice capture duration", () => {
   });
 });
 
-// INF-12338's answer: a recording past two minutes hands its pieces out as it goes.
+// An answer: a recording past two minutes hands its pieces out as it goes.
 describe("a recording in pieces", () => {
   beforeEach(() => {
     fixture.transcribe.mockReset();
@@ -158,7 +158,7 @@ describe("a recording in pieces", () => {
   });
 });
 
-// Formal verification, bounded check. The rule, from INF-12338's answer ("each
+// Formal verification, bounded check. The rule, from an answer ("each
 // new piece's words follow at the caret"): a recording's words land in the
 // order they were spoken - every piece's before any later piece's, and the
 // last piece's after all of them - whatever order the transcriptions are

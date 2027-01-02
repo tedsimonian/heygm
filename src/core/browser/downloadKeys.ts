@@ -9,7 +9,7 @@ import { hidePageKeys, namesKey } from "./keyShapes";
 import { hideCodes, labelWords, namesCodes, onlyCodes } from "./recoveryCodes";
 
 /**
- * The keys in a file a signed-in task browser downloads, which its crewmate
+ * The keys in a file a signed-in task browser downloads, which its helper
  * never reads (docs/task-browser.md, "A key in a download"). The rule of
  * what is a key is the page's own (`hidePageKeys`); this adds how a file
  * labels one: a setting's name, a table's heading, a key block's frame.
@@ -340,7 +340,7 @@ async function* linesOf(
 /**
  * The file with its keys hidden, a piece at a time through `write`, and
  * whether it holds any. A file that holds none, or that is not text, is the
- * crewmate's as it is, so what `write` took of it is to be thrown away.
+ * helper's as it is, so what `write` took of it is to be thrown away.
  */
 export async function readKeysHidden(
   path: string,
@@ -370,7 +370,7 @@ export async function readKeysHidden(
 }
 
 /** What stands in `downloads/` for a file that could not be read for keys. */
-// i18n-exempt: served only to the crewmate's model
+// i18n-exempt: served only to the helper's model
 export const UNREAD_COPY =
   "This file could not be read for keys, so none of it is here. The whole file is kept for the user.\n";
 
@@ -381,9 +381,9 @@ export function copyRecordOf(original: string): string {
 
 /**
  * The whole file a download's copy was made from, for a card's files
- * (docs/card-authoring.md, "Files for the captain"). Nothing when the file
+ * (docs/card-authoring.md, "Files for the person"). Nothing when the file
  * is no such copy, or is no longer the copy the app wrote: a file the
- * crewmate changed is its own work, and goes on the card as it is. The
+ * helper changed is its own work, and goes on the card as it is. The
  * copy's recorded hash decides, never today's rules read again: an update
  * may have changed them since the copy was written.
  */

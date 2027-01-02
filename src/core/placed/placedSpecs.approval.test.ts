@@ -1,26 +1,26 @@
-import type { CrewApproval } from "@shared/approvalMode";
+import type { StudioApproval } from "@shared/approvalMode";
 import type { HookRun } from "@shared/hooks";
 import { NO_POLICY } from "@shared/managedPolicy";
 import { describe, expect, it } from "vitest";
-import { homeCrewHooks } from "../helper/homeActionGate";
 import { organizationRuns } from "../hooks/organizationHooks";
+import { homeStudioHooks } from "../workMode/homeActionGate";
 import {
   ACTION_GATE,
   approvalRefusal,
-  CREW_APPROVAL,
   hooksRefusal,
   ORGANIZATION_HOOKS,
   PERSONAL_HOOKS,
+  STUDIO_APPROVAL,
 } from "./placedSpecs";
 
 /**
- * Review INF-11094's R3 on the approval-modes-policy part of INF-10461's
+ * Review an earlier task on the approval-modes-policy part of an earlier task's
  * plan: a computer that cannot ask the home's action gate (`action-gate.md`)
- * is refused a crewmate outside Full access or under review rules, and the
+ * is refused a helper outside Full access or under review rules, and the
  * refusal holds only while that is still so, so its task goes on once the
  * mode returns to Full access.
  */
-describe("a computer that cannot take the crew's approval", () => {
+describe("a computer that cannot take the studio's approval", () => {
   const RULES = {
     environment: [],
     allow: [],
@@ -28,8 +28,8 @@ describe("a computer that cannot take the crew's approval", () => {
     hard_deny: [],
   };
 
-  it("is refused while the crew runs outside Full access, until the mode returns to it", () => {
-    let now: CrewApproval = { mode: "auto", autoReview: RULES };
+  it("is refused while the studio runs outside Full access, until the mode returns to it", () => {
+    let now: StudioApproval = { mode: "auto", autoReview: RULES };
     const refusal = approvalRefusal({ approval: () => now }, "work-mac", () => false);
     expect(refusal?.change).toBe(ACTION_GATE);
     expect(refusal?.deviceId).toBe("work-mac");
@@ -49,8 +49,8 @@ describe("a computer that cannot take the crew's approval", () => {
         "work-mac",
         (change) => change === listed,
       )?.change;
-    expect(refusedListing(ACTION_GATE)).toBe(CREW_APPROVAL);
-    expect(refusedListing(CREW_APPROVAL)).toBe(ACTION_GATE);
+    expect(refusedListing(ACTION_GATE)).toBe(STUDIO_APPROVAL);
+    expect(refusedListing(STUDIO_APPROVAL)).toBe(ACTION_GATE);
   });
 
   it("is not refused at Full access with no rules, or once it lists the change", () => {
@@ -64,8 +64,8 @@ describe("a computer that cannot take the crew's approval", () => {
 });
 
 /**
- * INF-11292's plan, part personal-hooks: hooks run on the computer that runs
- * the crewmate, so a computer that cannot run them is sent no message while
+ * A plan, part personal-hooks: hooks run on the computer that runs
+ * the helper, so a computer that cannot run them is sent no message while
  * the task has a hook turned on, and the hold ends once none is.
  */
 describe("a computer that cannot run the person's hooks", () => {
@@ -97,8 +97,8 @@ describe("a computer that cannot run the person's hooks", () => {
 });
 
 /**
- * INF-11292's plan, part organization-hooks: an administrator's hooks run
- * ahead of the person's on every computer that runs a crewmate, and
+ * A plan, part organization-hooks: an administrator's hooks run
+ * ahead of the person's on every computer that runs a helper, and
  * `allowManagedHooksOnly` leaves only those. A computer that runs the
  * person's hooks but not the organization's refusals would run a hook the
  * policy wrote wrong instead of stopping its calls, so it waits too.
@@ -139,19 +139,19 @@ describe("a computer and an organization's hooks", () => {
       hooks: [PERSON, ...(HOME_ORG ? [HOME_ORG] : []), ...(OWN_ORG ? [OWN_ORG] : [])],
       task: "t",
     };
-    const { hooks } = homeCrewHooks([PERSONAL_HOOKS], sent, undefined, () => own);
+    const { hooks } = homeStudioHooks([PERSONAL_HOOKS], sent, undefined, () => own);
     expect(hooks?.runs().map((hook) => hook.id)).toEqual([HOME_ORG?.id, OWN_ORG?.id, PERSON.id]);
   });
 
   it("runs its own organization's hooks even when the home sends none", () => {
     const own = { ...NO_POLICY, hooks: pre("/opt/company/own-guard.sh") };
-    const { hooks } = homeCrewHooks(null, { hooks: [PERSON], task: "t" }, undefined, () => own);
+    const { hooks } = homeStudioHooks(null, { hooks: [PERSON], task: "t" }, undefined, () => own);
     expect(hooks?.runs().map((hook) => hook.id)).toEqual([OWN_ORG?.id]);
   });
 
   it("leaves only the organization's hooks when its own policy sets allowManagedHooksOnly", () => {
     const own = { ...NO_POLICY, allowManagedHooksOnly: true };
-    const { hooks } = homeCrewHooks(
+    const { hooks } = homeStudioHooks(
       [PERSONAL_HOOKS],
       { hooks: BOTH, task: "t" },
       undefined,

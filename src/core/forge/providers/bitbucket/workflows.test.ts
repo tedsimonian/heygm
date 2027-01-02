@@ -6,7 +6,7 @@ import type { RepoRegistry } from "../../../workspace/repoRegistry";
 import type { ForgeWorkflows } from "../../workflows";
 import { BitbucketForge } from "./bitbucketForge";
 
-// The task's intent (the captain's "adding bitbucket as another forge
+// The task's intent (the person's "adding bitbucket as another forge
 // integration just like github and gitlab, reaching parity as much as
 // possible"; its plan's piece 4): read_workflow reads a Bitbucket pipeline's
 // steps and a step's log, and download_artifact says plainly that Bitbucket
@@ -98,7 +98,7 @@ function standIn(
   return { forge, workflows: forge.workflows, sent };
 }
 
-describe("Bitbucket Pipelines for the crewmate's evidence tools", () => {
+describe("Bitbucket Pipelines for the helper's evidence tools", () => {
   it("reads a pipeline by its build number as a finished, failed run with its page", async () => {
     const { workflows } = standIn(null);
     const run = await workflows.run(57);
@@ -160,7 +160,7 @@ describe("Bitbucket Pipelines for the crewmate's evidence tools", () => {
     expect(sent).toEqual([]);
   });
 
-  // INF-18500's approved plan, part logs-once, "the same for GitLab's and Bitbucket's log
+  // An approved plan, part logs-once, "the same for GitLab's and Bitbucket's log
   // readers. Confirm that a rerun gives a job a new number": on Bitbucket it does not, a
   // step keeping its place, so the kept log must not outlive the rerun.
   it("reads a finished step's log once for every page, and again once the pipeline was rerun", async () => {

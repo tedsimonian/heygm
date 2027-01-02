@@ -1,4 +1,4 @@
-import type { FmUsage } from "@shared/events";
+import type { GmUsage } from "@shared/events";
 import type { WebSearchChoice } from "@shared/webSearch";
 import { describe, expect, it } from "vitest";
 import type {
@@ -14,7 +14,7 @@ import { homeWebSearch } from "./homeWebSearch";
 type ModelRuntime = Extract<SessionBinding, { backend: "pi" }>["runtime"];
 
 /**
- * INF-10079's approved plan, part 3: a plan row searches on the crewmate's
+ * An approved plan, part 3: a plan row searches on the helper's
  * own account when the row is its own and this home holds that account,
  * otherwise on the account the account policy picks, and the search is
  * counted on the account it ran on (docs/web-search.md, "The sources").
@@ -73,7 +73,7 @@ function home(options: {
 }) {
   const opened: SessionSpec[] = [];
   const bound: { accountId: string; providerId: string }[] = [];
-  const booked: { taskId: string; accountId?: string; model?: unknown; usage: FmUsage }[] = [];
+  const booked: { taskId: string; accountId?: string; model?: unknown; usage: GmUsage }[] = [];
   const pi: SessionFactory = {
     open: async (spec: SessionSpec) => {
       opened.push(spec);
@@ -122,7 +122,7 @@ function home(options: {
 }
 
 describe("a plan row's search runs on the right account and is counted there", () => {
-  it("a Codex crewmate whose account this home holds searches on that account and its own model", async () => {
+  it("a Codex helper whose account this home holds searches on that account and its own model", async () => {
     const { service, opened, bound, booked } = home({
       choice: {},
       accounts: {
@@ -153,7 +153,7 @@ describe("a plan row's search runs on the right account and is counted there", (
     ]);
   });
 
-  it("a crewmate on another provider searches Codex on the policy's pick and the cheapest Codex model", async () => {
+  it("a helper on another provider searches Codex on the policy's pick and the cheapest Codex model", async () => {
     const { service, opened, booked } = home({
       choice: {},
       accounts: { "openai-codex": [{ id: "acct-picked", enabled: true }] },

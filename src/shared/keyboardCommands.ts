@@ -57,7 +57,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [{ key: "l", meta: true }],
   },
-  // The card's one field (INF-924): a reply, or words for a choice.
+  // The card's one field: a reply, or words for a choice.
   "focus.card-reply": {
     get label() {
       return m.commandFocusCardReply();
@@ -368,9 +368,9 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCancelWords());
     },
   },
-  "crew.browse": {
+  "studio.browse": {
     get label() {
-      return m.commandCrewBrowse();
+      return m.commandStudioBrowse();
     },
     scope: "window",
     runs: "shell",
@@ -426,10 +426,10 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandProjectFocusClearWords());
     },
   },
-  // The top line's switcher between kept first mates (docs/view.md, "Several first mates").
-  "first-mates.open": {
+  // The top line's switcher between kept GMs (docs/view.md, "Several GMs").
+  "gms.open": {
     get label() {
-      return m.commandFirstMatesOpen();
+      return m.commandGmsOpen();
     },
     scope: "window",
     runs: "shell",
@@ -437,7 +437,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [{ key: "i", meta: true }],
     get searchWords() {
-      return searchWords(m.commandFirstMatesOpenWords());
+      return searchWords(m.commandGmsOpenWords());
     },
   },
   // ⇧⌘[ as a Mac reports it while ⌘ is down (`[` with Shift), and as the
@@ -468,7 +468,7 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, shift: true },
     ],
   },
-  // INF-4541: "N new" in keys - the next new card besides the shown one,
+  // "N new" in keys - the next new card besides the shown one,
   // beside ⇧⌘] for the next card; ⌥ held as a Mac reports it while ⌘ is down.
   "cards.next-new": {
     get label() {
@@ -540,7 +540,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [{ key: "m", meta: true, shift: true }],
   },
-  // INF-4002: every entry on the stage gets what its own minus does, in one
+  // Every entry on the stage gets what its own minus does, in one
   // move; on an empty stage the same key brings back every card put aside.
   // ⌥ means every, as ⌥⌘M minimizes every window of a Mac app.
   "cards.minimize-all": {
@@ -569,7 +569,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "close",
     keys: [],
   },
-  // INF-3108: the shown decision's way to say no, the app's Decline or the
+  // The shown decision's way to say no, the app's Decline or the
   // author's own, chosen by name; ⌘1-⌘4 also reach it by its place.
   "cards.decline": {
     get label() {
@@ -597,7 +597,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsMaximizeWords());
     },
   },
-  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. INF-15064
+  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. An earlier task
   // gives it ⇧⌘S once Share moved into the ⋯ menu, a key no other command, preset or system key holds.
   "cards.share": {
     get label() {
@@ -627,7 +627,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsLinkInputWords());
     },
   },
-  // INF-5167's plan: ⌘F finds words in the shown card, as ⌘F finds in a
+  // A plan: ⌘F finds words in the shown card, as ⌘F finds in a
   // page; ⇧⌘F stays Find a task. ⌘G and ⇧⌘G step through the matches, as
   // on every Mac app.
   "cards.find": {
@@ -669,7 +669,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [{ key: "g", meta: true, shift: true }],
   },
-  // INF-8998's plan: Vim's / searches what is in front of the person, the
+  // A plan: Vim's / searches what is in front of the person, the
   // shown card, or the tasks when no card is shown. One key runs one
   // command, so this is its own command, with no key outside Vim and tmux.
   "cards.find-or-task": {
@@ -811,7 +811,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsThreadWords());
     },
   },
-  // The shown card's jump down in its thread, while the captain reads above
+  // The shown card's jump down in its thread, while the person reads above
   // its foot (docs/card-threads.md, "Keeping your place"): chosen by name.
   "cards.thread-new": {
     get label() {
@@ -842,8 +842,8 @@ export const KEYBOARD_COMMANDS = {
     },
   },
   // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
-  // Activity (INF-2261), the crewmate's session and the browser's pages,
-  // and on a card about a task its way to them (INF-358). No key of their
+  // Activity, the helper's session and the browser's pages,
+  // and on a card about a task its way to them. No key of their
   // own yet: chosen by name.
   "cards.advanced": ADVANCED_COMMAND,
   "cards.show-info": {
@@ -911,9 +911,9 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsShowActivityWords());
     },
   },
-  "cards.show-crewmate": {
+  "cards.show-helper": {
     get label() {
-      return m.commandCardsShowCrewmate();
+      return m.commandCardsShowHelper();
     },
     scope: "window",
     runs: "shell",
@@ -921,7 +921,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandCardsShowCrewmateWords());
+      return searchWords(m.commandCardsShowHelperWords());
     },
   },
   "browser.control": {
@@ -937,7 +937,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandBrowserControlWords());
     },
   },
-  // The shown browser's address field while the captain holds its page
+  // The shown browser's address field while the person holds its page
   // (docs/task-browser.md, "Typing an address"): ⌘L stays the way to the
   // main message, so a browser's ⌘L, ⌘V, Enter never sends a link there.
   "browser.address": {
@@ -985,7 +985,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandBrowserCardWords());
     },
   },
-  // The shown task record's Move to a computer (docs/helper.md, "Moving a
+  // The shown task record's Move to a computer (docs/work-mode.md, "Moving a
   // started task"): opens its picker, which saves nothing until Move.
   "task.move-computer": {
     get label() {
@@ -1015,7 +1015,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandTaskSwitchModelWords());
     },
   },
-  // The shown task record's Close as done (INF-3169's plan, piece 3): opens
+  // The shown task record's Close as done (a plan, piece 3): opens
   // its one confirm, which closes nothing until its own Close as done.
   "task.close-done": {
     get label() {
@@ -1175,7 +1175,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  // Settings → Panels (INF-2344), chosen by name: no default key.
+  // Settings → Panels, chosen by name: no default key.
   "settings.panels": {
     get label() {
       return m.commandSettingsPanels();
@@ -1203,8 +1203,8 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandUpdatesShowWords());
     },
   },
-  // INF-2245: the update notice's Update later, chosen by name while an
-  // update saves the crew's work; a person may give it a key.
+  // The update notice's Update later, chosen by name while an
+  // update saves the studio's work; a person may give it a key.
   "updates.later": {
     get label() {
       return m.commandUpdatesLater();
@@ -1218,7 +1218,7 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandUpdatesLaterWords());
     },
   },
-  // INF-2073: Settings → General's Check for updates, chosen by name; a person may give it a key.
+  // Settings → General's Check for updates, chosen by name; a person may give it a key.
   "updates.check": {
     get label() {
       return m.commandUpdatesCheck();
@@ -1232,8 +1232,8 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandUpdatesCheckWords());
     },
   },
-  // INF-4012 direction 1: on a Mac that controls another, Settings → General's
-  // row for the first mate's computer's update, chosen by name; it asks before
+  // On a Mac that controls another, Settings → General's
+  // row for the GM's computer's update, chosen by name; it asks before
   // anything installs.
   "updates.home": {
     get label() {
@@ -1282,10 +1282,10 @@ export const KEYBOARD_COMMANDS = {
   // The conversation at the front, at its newest round (docs/composer.md
   // "The conversation"): chosen by name, so it opens after the line above
   // the input has faded too. Its id is the one the reply note had, so a key
-  // the captain bound to it keeps working.
-  "firstmate.reply": {
+  // the person bound to it keeps working.
+  "gm.reply": {
     get label() {
-      return m.commandFirstmateReply();
+      return m.commandGmReply();
     },
     scope: "window",
     runs: "shell",
@@ -1293,10 +1293,10 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandFirstmateReplyWords());
+      return searchWords(m.commandGmReplyWords());
     },
   },
-  // A call with the first mate (docs/live-voice.md): the same key starts
+  // A call with the GM (docs/live-voice.md): the same key starts
   // one and ends the one on.
   "call.toggle": {
     get label() {
@@ -1439,8 +1439,8 @@ export const KEYBOARD_COMMANDS = {
     },
     section: "secretsTab",
   },
-  // INF-4718's plan, piece 2: starts the ask to move secrets from another tool
-  // in the message box, for the captain to name the tool; no default key.
+  // A plan, piece 2: starts the ask to move secrets from another tool
+  // in the message box, for the person to name the tool; no default key.
   "secrets.move": {
     get label() {
       return m.commandSecretsMove();
@@ -1471,7 +1471,7 @@ export const KEYBOARD_COMMANDS = {
     },
   },
   // The ambient music on or off (docs/ambient-music.md), kept for this
-  // window like Settings → Appearance's switch. ⌥⌘P, P for play (INF-5053).
+  // window like Settings → Appearance's switch. ⌥⌘P, P for play.
   "ambient.toggle": {
     get label() {
       return m.commandAmbientToggle();
@@ -1516,11 +1516,11 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandPrivateToggleWords());
     },
   },
-  // Settings → Appearance's Group crew animation, one command for each of its
-  // three choices (docs/crew-stage.md, "Grouping the crew"). No default keys.
-  "crew-grouping.computer": {
+  // Settings → Appearance's Group studio animation, one command for each of its
+  // three choices (docs/studio-stage.md, "Grouping the studio"). No default keys.
+  "studio-grouping.computer": {
     get label() {
-      return m.commandCrewGroupingComputer();
+      return m.commandStudioGroupingComputer();
     },
     scope: "window",
     runs: "shell",
@@ -1528,12 +1528,12 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandCrewGroupingComputerWords());
+      return searchWords(m.commandStudioGroupingComputerWords());
     },
   },
-  "crew-grouping.project": {
+  "studio-grouping.project": {
     get label() {
-      return m.commandCrewGroupingProject();
+      return m.commandStudioGroupingProject();
     },
     scope: "window",
     runs: "shell",
@@ -1541,12 +1541,12 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandCrewGroupingProjectWords());
+      return searchWords(m.commandStudioGroupingProjectWords());
     },
   },
-  "crew-grouping.none": {
+  "studio-grouping.none": {
     get label() {
-      return m.commandCrewGroupingNone();
+      return m.commandStudioGroupingNone();
     },
     scope: "window",
     runs: "shell",
@@ -1554,7 +1554,7 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandCrewGroupingNoneWords());
+      return searchWords(m.commandStudioGroupingNoneWords());
     },
   },
   // Tokens or estimated dollars, everywhere in Usage at once; it opens
@@ -1619,8 +1619,8 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandAllowanceReaderWords());
     },
   },
-  // The spending budget sheet on the first pay-per-use account of the first
-  // mate's computer that takes one, with focus on its amount
+  // The spending budget sheet on the first pay-per-use account of the
+  // GM's computer that takes one, with focus on its amount
   // (docs/quota.md, "A spending budget"). No default key.
   "allowance.budget": {
     get label() {

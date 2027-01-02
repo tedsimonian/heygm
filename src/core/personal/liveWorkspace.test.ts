@@ -76,7 +76,7 @@ describe("liveWorkspace", () => {
     expect(await changedExtensionIds(dir)).toEqual(["open-prs", "tokyo-clock"]);
   });
 
-  // INF-1055: a panel is a folder named like a panel id holding panel.tsx or
+  // A panel is a folder named like a panel id holding panel.tsx or
   // server.ts, now or in the last commit; a record folder is never one.
   it("attributes only panels: never lesson files or notes, a deleted or renamed panel through its last commit, a half-built one once its panel.tsx lands", async () => {
     const dir = repo();
@@ -115,7 +115,7 @@ describe("liveWorkspace", () => {
   });
 
   it("never lets a reader see the manifest empty or partial while it is stamped", async () => {
-    // INF-7603: a turn's `git add` read the manifest mid-stamp and committed
+    // A turn's `git add` read the manifest mid-stamp and committed
     // it empty. Every read made while stamps land must parse whole.
     const dir = repo();
     mkdirSync(join(dir, "clock"));
@@ -149,7 +149,7 @@ describe("liveWorkspace", () => {
   });
 
   it("commits only the panels it is given, leaving out every other panel whenever its edit landed", async () => {
-    // INF-7603's credit rule: a turn commit carries no panel its task does
+    // An earlier task's credit rule: a turn commit carries no panel its task does
     // not hold, committed before or new on disk, and still carries records.
     const dir = repo();
     mkdirSync(join(dir, "clock"));

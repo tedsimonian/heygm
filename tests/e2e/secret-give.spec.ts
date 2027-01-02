@@ -44,12 +44,12 @@ import {
   stopHomesAndComputers,
 } from "./workComputerSecrets";
 
-// Intent: INF-17632, from the captain's words "the app should NEVER rely on
+// Intent: From the person's words "the app should NEVER rely on
 // the user to do manual steps like this ... the user should only need to grant
-// permissions, never doing manual mechanical steps themselves": a crewmate asks
+// permissions, never doing manual mechanical steps themselves": a helper asks
 // by command, one Allow by keys hands a kept secret to a connection's program,
 // and a failure changes nothing. Its goal adds "works from every window" and
-// "every crewmate": an approving window on another computer, and a crewmate on
+// "every helper": an approving window on another computer, and a helper on
 // a computer that runs work.
 // Data: the notes stand-in (`tests/helpers/mcpStandIn.ts`), a real MCP program
 // started by the app, which stops when its book names a key and the variable
@@ -80,7 +80,7 @@ async function launch(options: Parameters<typeof launchSecrets>[0] = {}) {
 }
 
 /**
- * An app whose asking crewmate rests with a conversation to hear in: the app
+ * An app whose asking helper rests with a conversation to hear in: the app
  * drops its own notice to a task that has none, as no real asker does.
  */
 async function launchWithAsker() {
@@ -176,7 +176,7 @@ async function home({ connected, at }: { connected: boolean; at?: LaunchedApp })
       (await page.evaluate(() => window.heygm.integrations.list())).integrations.find(
         (one) => one.name === NAME,
       ),
-    /** What the program answers a crewmate's call of the action set to Always allow. */
+    /** What the program answers a helper's call of the action set to Always allow. */
     addNote: () =>
       app.evaluate(
         async (_electron, { taskId, name, action }) => {
@@ -392,7 +392,7 @@ test("an approving window on another computer gives it with its own one confirma
     expect(text, file).not.toContain(SECRET.value);
 });
 
-test("a crewmate on a computer that runs work hands the home's connection its key", async () => {
+test("a helper on a computer that runs work hands the home's connection its key", async () => {
   test.setTimeout(240_000);
   let secret = "";
   const { app, deviceId, dataDir } = await homeAndComputer([
@@ -415,10 +415,10 @@ test("a crewmate on a computer that runs work hands the home's connection its ke
     { path: projectWithOrigin(), device: deviceId },
   );
   const title = "Connect the notes from there";
-  // e2e-typed-words: the captain asks for a task in the project that runs on the Mac mini
+  // e2e-typed-words: the person asks for a task in the project that runs on the Mac mini
   await ask(app, "Connect the notes for website.", [
     {
-      name: "spawn_crewmate",
+      name: "spawn_helper",
       args: {
         title,
         goal: GIVE_GOAL,

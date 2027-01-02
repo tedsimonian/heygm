@@ -11,15 +11,15 @@ import {
 } from "./appToolRegistry";
 
 /**
- * The first mate's commands (docs/axi-commands.md, "The first mate's
+ * The GM's commands (docs/axi-commands.md, "The GM's
  * commands"): its typed tools as verbs of six commands, which its one
- * command tool runs (`seatCommands.ts`). A tool a crewmate holds too keeps
- * the crew's command and verb, so one name means one thing in both seats;
+ * command tool runs (`seatCommands.ts`). A tool a helper holds too keeps
+ * the studio's command and verb, so one name means one thing in both seats;
  * the rest join the command whose noun they act on. `read_more` stays a
  * tool: it reads on in the command tool's own answer.
  */
 
-export const CREW_AXI_COMMAND = "heygm-crew-axi";
+export const STUDIO_AXI_COMMAND = "heygm-studio-axi";
 export const PROJECT_AXI_COMMAND = "heygm-project-axi";
 
 /**
@@ -39,27 +39,27 @@ type SeatVerb =
 
 /**
  * A rule under a seat verb's template names its field: the seat's line already carries the tool's
- * whole description, so a rule from it, as the crew's emit names, would be said twice.
+ * whole description, so a rule from it, as the studio's emit names, would be said twice.
  */
 type SeatRule = { readonly field: string; readonly opens: string };
 
 type SeatVerbTool<S> = S extends string ? S : S extends { readonly tool: infer T } ? T : never;
 
 /**
- * A verb as both seats' template code reads it. A verb a crewmate holds too, the same command,
- * verb and tool, shows what the crew's template shows as well as the seat's own, so a choice made
- * for the crew's template is made once. Its rules are the seat's own (`SeatRule`).
+ * A verb as both seats' template code reads it. A verb a helper holds too, the same command,
+ * verb and tool, shows what the studio's template shows as well as the seat's own, so a choice made
+ * for the studio's template is made once. Its rules are the seat's own (`SeatRule`).
  */
 function seatVerb<T extends string>(command: string, verb: string, given: SeatVerb) {
   const own = typeof given === "string" ? { tool: given } : given;
-  const crew: AppToolVerbDef | undefined = (
+  const studio: AppToolVerbDef | undefined = (
     APP_TOOL_COMMANDS.find((def) => def.command === command)?.verbs as
       | readonly AppToolVerbDef[]
       | undefined
   )?.find((entry) => entry.verb === verb && entry.tool === own.tool);
-  const shows = [...new Set([...(crew?.shows ?? []), ...(own.shows ?? [])])];
+  const shows = [...new Set([...(studio?.shows ?? []), ...(own.shows ?? [])])];
   const showsWhenNeeded = [
-    ...new Set([...(crew?.showsWhenNeeded ?? []), ...(own.showsWhenNeeded ?? [])]),
+    ...new Set([...(studio?.showsWhenNeeded ?? []), ...(own.showsWhenNeeded ?? [])]),
   ].filter((field) => !shows.includes(field));
   const rulesUnder = own.rulesUnder ?? [];
   return {
@@ -77,7 +77,7 @@ function seatVerb<T extends string>(command: string, verb: string, given: SeatVe
  * own: what a tool is for, and when and how to call it, is said once, in the
  * tool's own description and fields, which the typed tool, the prompt's list
  * and the command's help all serve (`seatCommands.ts`). A second wording here
- * would be heard only by a first mate on commands.
+ * would be heard only by a GM on commands.
  */
 function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
   command: string,
@@ -86,7 +86,7 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
   const names = Object.keys(verbs);
   return {
     command,
-    // i18n-exempt: served to the first mate in English
+    // i18n-exempt: served to the GM in English
     description: `Verbs: ${names.join(", ")}.`,
     verbs: names.map((verb) =>
       seatVerb<SeatVerbTool<V[keyof V]>>(command, verb, verbs[verb] as SeatVerb),
@@ -95,13 +95,13 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
 }
 
 /**
- * The first mate's own template choices are the optional fields most of its calls sent in a round
+ * The GM's own template choices are the optional fields most of its calls sent in a round
  * of its evaluations at commands, where each first call followed a whole help read: shown when
  * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
  * a template are the field rules whose absence its calls were refused for once that read was gone:
  * an action without an id, a title or short title past its limit, a free constraint with no text
  * and queued work with no blocked_by. Update shows the title that makes an unstarted task an
- * approved plan's piece: shown only its start fields, a first mate filed a new first piece beside
+ * approved plan's piece: shown only its start fields, a GM filed a new first piece beside
  * the plan's waiting build where, after update's help, it retitled that build. Shown its start
  * policy too, it queued the build with --start-now and no blocked_by, which is refused. Emit
  * shows the title, which only a reply alone leaves out, so a card's first call writes it as it did
@@ -121,8 +121,8 @@ const BLOCKED_BY_RULE: SeatRule = { field: "blocked_by", opens: "Required for wh
 
 /**
  * A work call's source fields, which the host refuses a call without when its turn read several
- * sources: on a day of the first mate on commands, 30 of 106 refusals were origin or ask_id left
- * out. Their rule stays in the first mate's core and in the refusal that states it
+ * sources: on a day of the GM on commands, 30 of 106 refusals were origin or ask_id left
+ * out. Their rule stays in the GM's core and in the refusal that states it
  * (`withAskAttribution`).
  */
 const SOURCE_FIELDS = ["origin", "ask_id"] as const;
@@ -147,16 +147,16 @@ export const SEAT_COMMANDS = [
     close: "close_card",
     "flag-duplicate": "flag_duplicate",
   }),
-  seatCommand(CREW_AXI_COMMAND, {
+  seatCommand(STUDIO_AXI_COMMAND, {
     spawn: {
-      tool: "spawn_crewmate",
+      tool: "spawn_helper",
       shows: ["short_title", "user_words", "constraints", "shape.runs_on_ask", "shape.review_of"],
       showsWhenNeeded: ["repo_id", "personal_ui", ...SOURCE_FIELDS],
       rulesUnder: BRIEF_RULES,
     },
-    steer: { tool: "steer_crewmate", showsWhenNeeded: SOURCE_FIELDS },
-    interrupt: "interrupt_crewmate",
-    status: { tool: "crew_status", showsWhenNeeded: ["task_id"] },
+    steer: { tool: "steer_helper", showsWhenNeeded: SOURCE_FIELDS },
+    interrupt: "interrupt_helper",
+    status: { tool: "studio_status", showsWhenNeeded: ["task_id"] },
     log: "supervision_log",
     "flag-missed": "flag_missed_escalation",
   }),
@@ -172,7 +172,7 @@ export const SEAT_COMMANDS = [
         "kind",
         "blocked_by",
         "constraints",
-        "captain_stop",
+        "person_stop",
         ...SOURCE_FIELDS,
       ],
       rulesUnder: [...BRIEF_RULES, BLOCKED_BY_RULE],
@@ -198,7 +198,7 @@ export const SEAT_COMMANDS = [
       showsWhenNeeded: ["closing_sentence", ...SOURCE_FIELDS],
     },
     "open-work": { tool: "open_work", showsWhenNeeded: ["index"] },
-    // Only a first mate on commands holds it (`sqlTool.ts`).
+    // Only a GM on commands holds it (`sqlTool.ts`).
     sql: { tool: "sql", showsWhenNeeded: ["param"] },
   }),
   seatCommand(KNOWLEDGE_AXI_COMMAND, {
@@ -221,7 +221,7 @@ export const SEAT_COMMANDS = [
     "say-on-call": "say_on_call",
     correction: "correction_case",
   }),
-  // Reads of a project's folder, which only a first mate on commands holds (`projectReadTools.ts`).
+  // Reads of a project's folder, which only a GM on commands holds (`projectReadTools.ts`).
   seatCommand(PROJECT_AXI_COMMAND, {
     read: "read_project_file",
     search: { tool: "search_project", showsWhenNeeded: ["text", "names", "under"] },

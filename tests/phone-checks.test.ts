@@ -10,14 +10,14 @@ import {
 import { phoneRecording } from "../scripts/phone-recording";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-663 (captain: "will that discover all the test failures across all journeys, or will it
+// An earlier task (person: "will that discover all the test failures across all journeys, or will it
 // only discover the first one that failed?"): a failed check before the simulator tests no
 // longer hides the checks after it. The messages are the native gate's own, from scripts/test-phone.ts.
 const failed = (command: string, log: string) => async () => {
   throw new Error(`${command} failed (1); see ${log}`);
 };
 
-// INF-1936 / INF-2176 observer-close-replaces-result: the native outcome and output
+// Earlier tasks observer-close-replaces-result: the native outcome and output
 // survive an evidence writer's real EISDIR, and later diagnostics still finish.
 // Native result fixture: run 41118788839's retained testCards failure.
 describe("diagnostic failures preserve the native result", () => {
@@ -35,7 +35,7 @@ describe("diagnostic failures preserve the native result", () => {
     const finished: string[] = [];
     let output = "";
     let result: unknown;
-    // INF-2176: mirror the runner's required-output boundary, not its superseded diagnostic wrapper.
+    // Mirror the runner's required-output boundary, not its superseded diagnostic wrapper.
     await finishPhoneCheck(
       (outcome === "failed" ? Promise.reject(nativeError) : Promise.resolve(nativeOutput)).then(
         (log) => {
@@ -93,7 +93,7 @@ describe("diagnostic failures preserve the native result", () => {
   });
 });
 
-// INF-2176 demo-failure-swallowed: a requested recording is a deliverable, while
+// An earlier task demo-failure-swallowed: a requested recording is a deliverable, while
 // its failure cannot replace an earlier native failure. Exercise an actual missing raw file.
 describe("required phone check finalization", () => {
   it.each(["passed", "failed"])(
@@ -190,7 +190,7 @@ describe("the native gate's checks before its simulator tests", () => {
   });
 });
 
-// INF-3042: an observer can fail before stop joins it, without escaping cleanup.
+// An observer can fail before stop joins it, without escaping cleanup.
 it("observes an early observer failure and still throws it at the required join", async () => {
   const folder = scratchDir("phone-observer-failure-");
   const joinObserver = joinPhoneObserver(

@@ -15,11 +15,11 @@ import { LoadLine, workLoadLine } from "./loadLine";
 import { MovedPlaces, placesDueOn, placesHeld } from "./movedPlaces";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-15034, the captain: "moving a task should not break continuity of
+// The person: "moving a task should not break continuity of
 // anything. it should be almost not perceivable by the user". The rule, in one
 // sentence: a waiting run that leaves a line because its task moves is offered
 // its place back exactly once, on the computer where the task continues, and
-// its crewmate is woken exactly once, whatever way the move ends.
+// its helper is woken exactly once, whatever way the move ends.
 //
 // A bounded check: both directions (the home's own line to a computer that
 // runs work, and back), every way a move ends, 0, 1 or 2 waiting runs, and
@@ -31,7 +31,7 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // `SourceConfirmations` do and then tell `MovedPlaces` the end
 // (taskMoves.computerMoveEnded.test.ts checks those callers tell it).
 // After the sequence, the home sends two orders, as its two-second rounds do,
-// and the task's crewmate runs the same commands again.
+// and the task's helper runs the same commands again.
 // Fixture: recorded Mac ps rows, a wrapper (parent 4210) leading each group,
 // and a 14-processor reading with 9.5 idle, so an 8-processor run of another
 // task runs first on each line and every other run waits.
@@ -204,7 +204,7 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
   for (const line of [home, mini.line]) await line.forTask("later").claim(LATER);
 
   const at = WALL + clock;
-  const move = { from, to, by: "captain" as const, at, phase: "waiting" as const };
+  const move = { from, to, by: "person" as const, at, phase: "waiting" as const };
   tasks.placement.setComputerMove(taskId, move);
   let told: MoveEnding | undefined;
   const finish = () => {
@@ -216,13 +216,13 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
         worktreeDir: "",
         branch: "heygm/chart-harbour",
         move: { ...move, phase: "retiring" },
-        actor: "captain",
+        actor: "person",
         text: "moved",
       });
-      told = { move: at, outcome: "landed", from, to, by: "captain" };
+      told = { move: at, outcome: "landed", from, to, by: "person" };
     } else if (end === "cancelled") {
       tasks.placement.setComputerMove(taskId, null);
-      told = { move: at, outcome: "called-off", from, to, by: "captain" };
+      told = { move: at, outcome: "called-off", from, to, by: "person" };
     } else {
       if (end !== "failed-before-crossing")
         tasks.placement.setComputerMove(taskId, { ...move, phase: "moving" });
@@ -235,7 +235,7 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
       const reason = "Mac mini could not open the working copy";
       tasks.placement.setComputerMove(taskId, { ...move, phase: "undoing", problem: reason });
       tasks.placement.setComputerMove(taskId, null);
-      told = { move: at, outcome: "stayed", from, to, by: "captain", reason };
+      told = { move: at, outcome: "stayed", from, to, by: "person", reason };
     }
     moved.moveEnded(taskId, told);
   };
@@ -312,7 +312,7 @@ async function play(from: string, end: End, runs: number, sequence: readonly Ste
   }
 }
 
-describe("a waiting run that leaves a line because its task moves is offered its place back exactly once, on the computer where the task continues, and its crewmate is woken exactly once, whatever way the move ends", () => {
+describe("a waiting run that leaves a line because its task moves is offered its place back exactly once, on the computer where the task continues, and its helper is woken exactly once, whatever way the move ends", () => {
   // One test per run count, so each checks its 86 sequences within the unit cohort's own time limit.
   for (const from of [RUNS_ON_THIS_MAC, MINI])
     for (const end of ENDS)

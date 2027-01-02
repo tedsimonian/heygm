@@ -18,8 +18,8 @@ import {
   ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME,
   applyAntigravityLink,
 } from "../antigravity/antigravityFolder";
-import { antigravityCrewHome } from "../antigravity/antigravityHomes";
-import { appPathsFor, crewmateSessionsDir } from "../paths";
+import { antigravityStudioHome } from "../antigravity/antigravityHomes";
+import { appPathsFor, helperSessionsDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
@@ -33,12 +33,12 @@ import {
 } from "./taskTemp";
 
 /**
- * The HeyGM rename (step 8 of FI3-1780's plan): a task's temporary
- * folder is marked with HeyGM's marker now, and one Firstmate 3000
+ * The HeyGM rename (step 8 of a plan): a task's temporary
+ * folder is marked with HeyGM's marker now, and one GM 3000
  * provisioned before the update is still the app's to remove at the close.
  */
 describe("a task's temporary folder across the rename", () => {
-  it("removes a folder Firstmate 3000 provisioned under its own marker, and marks new ones HeyGM's", async () => {
+  it("removes a folder GM 3000 provisioned under its own marker, and marks new ones HeyGM's", async () => {
     const root = scratchDir("heygm-task-temp-");
     const older = join(root, "older");
     mkdirSync(join(older, TEMP_DIR_NAME), { recursive: true });
@@ -71,7 +71,7 @@ describe("a task's temporary folder across the rename", () => {
 });
 
 /**
- * A pass reads only the closes since the last one (INF-3032), so a removal
+ * A pass reads only the closes since the last one, so a removal
  * its computer could not make yet comes back at the next pass with no close.
  */
 describe("closed tasks' temporary folders", () => {
@@ -109,7 +109,7 @@ describe("closed tasks' temporary folders", () => {
    * Every pass tries each folder it kept again and says why it keeps it
    * once. Finding that earlier note by reading each kept task's whole
    * timeline held the main thread for over a second after a start, on a
-   * record with thousands of tasks kept on computers out of reach (INF-5047).
+   * record with thousands of tasks kept on computers out of reach.
    */
   it("finds a kept folder's earlier note without decoding the task's history", async () => {
     const paths = appPathsFor(scratchDir("heygm-task-temp-history-"));
@@ -177,8 +177,8 @@ describe("the Antigravity sign-in in a closed task's record", () => {
     const paths = appPathsFor(scratchDir("heygm-task-temp-sign-in-"));
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "placed", title: "placed", status: "cancelled", deviceId: "mini" });
-    const record = crewmateSessionsDir(paths, "placed");
-    const program = join(await antigravityCrewHome(record), "antigravity-cli");
+    const record = helperSessionsDir(paths, "placed");
+    const program = join(await antigravityStudioHome(record), "antigravity-cli");
     mkdirSync(join(program, "conversations"), { recursive: true });
     writeFileSync(join(program, ANTIGRAVITY_TOKEN_FILE_NAME), "fake-token-copied-home");
     writeFileSync(join(program, ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME), "fake-token-copied-home");
@@ -209,7 +209,7 @@ describe("the Antigravity sign-in in a closed task's record", () => {
       seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
       const account = accountToken();
       const link = async (task: string) => {
-        const home = await antigravityCrewHome(crewmateSessionsDir(paths, task));
+        const home = await antigravityStudioHome(helperSessionsDir(paths, task));
         const from = join(home, "antigravity-cli", ANTIGRAVITY_TOKEN_FILE_NAME);
         applyAntigravityLink({ from, to: account }, platform);
         return from;
@@ -233,7 +233,7 @@ describe("the Antigravity sign-in in a closed task's record", () => {
     const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => 1_000, strict: true });
     seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
     const account = accountToken();
-    const home = await antigravityCrewHome(crewmateSessionsDir(paths, "closed"));
+    const home = await antigravityStudioHome(helperSessionsDir(paths, "closed"));
     symlinkSync(join(account, ".."), join(home, "antigravity-cli"), "dir");
 
     await closedTemp(paths, tasks).sweep();

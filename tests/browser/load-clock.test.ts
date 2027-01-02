@@ -5,9 +5,9 @@ import { pageLoadClock } from "./loadClock";
 
 /**
  * A browser test's limit counts only the time its test got to run, as every
- * other project's does (INF-1083, the captain's choice "a deadline counts
+ * other project's does (the person's choice "a deadline counts
  * only the time the test gets to run, capped at 20 times its budget"), and a
- * flaky test is fixed at its root (the captain's standing direction). A
+ * flaky test is fixed at its root (the person's standing direction). A
  * shared runner's starved disk once held the command process inside a seeded
  * home's boot for longer than the test's whole limit, and the page's
  * wall-clock limit failed a test with nothing wrong in it. The page's clock
@@ -16,14 +16,14 @@ import { pageLoadClock } from "./loadClock";
  * A click, a fill or a hover has a limit of its own: the time its test has
  * left, so a stuck one says what it waited for just before the test's limit
  * would. On a busy Mac a test with seconds of load time left once ended at a
- * click given tens of milliseconds, the wall time left (INF-4644). The page
+ * click given tens of milliseconds, the wall time left. The page
  * now gives each one the load time its test has left (the patched
  * `@vitest/runner`), and the command process, where Playwright keeps that
  * limit, counts it on a load clock of its own (tests/helpers/browserCommandClock.ts).
  *
  * One core boots at a time, so a seeded home waits in line behind the boots
  * other pages asked first, and on that busy Mac a test once spent most of its
- * limit there (INF-4644). The page's clock now counts none of that wait
+ * limit there. The page's clock now counts none of that wait
  * (tests/helpers/browserCommands.ts, `loadReading`).
  */
 
@@ -127,6 +127,6 @@ test("the page's clock counts the time a test runs, so its limit still ends it",
   async () => {
     await commands.holdBootLine(5_000);
     const home = await seededHome();
-    expect(home["inf:tasks:board"]).toBeDefined();
+    expect(home["gm:tasks:board"]).toBeDefined();
   },
 );

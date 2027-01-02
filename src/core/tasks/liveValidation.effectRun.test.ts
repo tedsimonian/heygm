@@ -1,5 +1,5 @@
 /**
- * INF-15072: on INF-13705 the captain approved one exact internal upload, the
+ * On an earlier task the person approved one exact internal upload, the
  * reviewer cleared it, it ran once and passed, and the host then refused to
  * record that run because its check had no separate approval, while refusing
  * the upload's card as that approval. The exact-action approval covers the
@@ -206,12 +206,12 @@ function observed(
   );
 }
 
-/** An upload the captain approved on its card and the reviewer cleared, not yet started. */
+/** An upload the person approved on its card and the reviewer cleared, not yet started. */
 const approved = () =>
   clicked(cleared(recordValidation(planned([upload]), effect("upload"), ctx())), "upload");
 
-describe("INF-15072: an approved exact action's one run records under that approval", () => {
-  it("records the observation of the upload the captain approved and ran once, with no check request", () => {
+describe("an approved exact action's one run records under that approval", () => {
+  it("records the observation of the upload the person approved and ran once, with no check request", () => {
     const ran = moved(moved(approved(), "upload", "started"), "upload", "succeeded");
     const state = observed(ran, "build-13", { [upload.id]: "pass" });
     expect(state.runs.at(-1)).toMatchObject({ id: "build-13", checkApprovals: ["upload"] });
@@ -310,11 +310,11 @@ describe("INF-15072: an approved exact action's one run records under that appro
 });
 
 /**
- * INF-16179: a write the forge gateway sends as its exact call keeps the
- * captain's yes at later versions, so its one run is the one at the version
+ * A write the forge gateway sends as its exact call keeps the
+ * person's yes at later versions, so its one run is the one at the version
  * it started at, not the version it was asked at.
  */
-describe("INF-16179: an exact write's one run is at the version it started at", () => {
+describe("an exact write's one run is at the version it started at", () => {
   it("records the run at the later version the write started at, and refuses it at the version it was asked at", () => {
     const dispatch = effect("dispatch", upload.id, {
       forgeWrite: {

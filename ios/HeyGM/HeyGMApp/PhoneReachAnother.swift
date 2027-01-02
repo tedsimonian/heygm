@@ -2,7 +2,7 @@ import HeyGMKit
 import SwiftUI
 
 /// Reach <name> at another address, inside the computer's own row on Settings' Your computer page while it is out of
-/// reach (docs/ios.md, "Moving the first mate"), under the out-of-reach line it answers. As a computer's window offers it
+/// reach (docs/ios.md, "Moving the GM"), under the out-of-reach line it answers. As a computer's window offers it
 /// under its Controlling row, a link opens a field and Try it in the row: the typed address is dialed once, pinned to
 /// the kept key, and kept first only when that computer answered there. Escape or Cancel closes the field and gives
 /// focus back to the link.

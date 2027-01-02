@@ -4,17 +4,17 @@ import * as m from "@shared/i18n/messages.generated";
 import type { StandbyReady, StandbyView, StandbyViews } from "@shared/standby";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { sinceWhen } from "../devices/viewWords";
 import { LookForSpace, ReachTried } from "./HomeMove";
 import { SignInsThere } from "./SignInsThere";
 
 /**
- * Keeping a copy of the first mate on other computers (design skill
+ * Keeping a copy of the GM on other computers (design skill
  * `components/devices/DevicesTab`, "Keeping a copy"): where each copy
- * stands, by computer, as the first mate pushes it.
+ * stands, by computer, as the GM pushes it.
  */
-/** Where each copy stands, and a second home that answers with this one's number, as the first mate pushes them. */
+/** Where each copy stands, and a second home that answers with this one's number, as the GM pushes them. */
 export function useStandbyViews(): StandbyViews {
   const [views, setViews] = useState<StandbyViews>({ standbys: [] });
   useEffect(() => {
@@ -59,12 +59,12 @@ export function StandbyLine({ view, now }: { view: StandbyView; now: number }) {
               : m.settingsDevicesStandbyAway({ time: sinceWhen(view.copyAt, now) });
   return (
     <span
-      className="fm-devices-version"
+      className="gm-devices-version"
       data-standby={view.state}
       data-tone={view.state === "needs-update" ? "warn" : undefined}
     >
       {text}
-      {count && <span className="fm-devices-move-count">{count}</span>}
+      {count && <span className="gm-devices-move-count">{count}</span>}
     </span>
   );
 }
@@ -131,24 +131,24 @@ export function StandbyQuestion({
       .catch(() => setProblem(m.settingsDevicesMoveCouldNot({ device: label })));
   };
   return (
-    <div className="fm-devices-aside" data-standby-ready={device.id}>
-      <div className="fm-devices-question">
+    <div className="gm-devices-aside" data-standby-ready={device.id}>
+      <div className="gm-devices-question">
         {m.settingsDevicesStandbyQuestion({ device: label })}
       </div>
-      <div className="fm-devices-aside-say">{m.settingsDevicesStandbySay({ device: label })}</div>
+      <div className="gm-devices-aside-say">{m.settingsDevicesStandbySay({ device: label })}</div>
       {ready === null && !problem ? (
-        <div className="fm-devices-aside-say" role="status">
+        <div className="gm-devices-aside-say" role="status">
           {m.settingsDevicesMoveChecking({ device: label })}
         </div>
       ) : ready ? (
-        <ul className="fm-devices-move-gaps" data-standby-gaps="">
+        <ul className="gm-devices-move-gaps" data-standby-gaps="">
           {ready.gaps.map((gap) => (
             <li key={gap.id} data-level={gap.level} data-tone={gap.tone} data-gap={gap.id}>
               {here(gap.text)}
               <ReachTried gap={gap} />
               <LookForSpace deviceId={device.id} label={label} gap={gap} />
               {gap.id === "secrets" && gap.level === "blocks" && secrets !== "asking" && (
-                <div className="fm-devices-aside-actions">
+                <div className="gm-devices-aside-actions">
                   <Button variant="ghost" size="sm" onClick={keepSecrets}>
                     {m.settingsDevicesStandbyKeepSecrets()}
                   </Button>
@@ -162,16 +162,16 @@ export function StandbyQuestion({
         </ul>
       ) : null}
       {said && !problem && (
-        <div className="fm-devices-aside-say" role="status">
+        <div className="gm-devices-aside-say" role="status">
           {here(said)}
         </div>
       )}
       {problem && (
-        <div className="fm-devices-aside-say" data-tone="warn" role="alert">
+        <div className="gm-devices-aside-say" data-tone="warn" role="alert">
           {here(problem)}
         </div>
       )}
-      <div className="fm-devices-aside-actions">
+      <div className="gm-devices-aside-actions">
         <Button variant="ghost" size="sm" onClick={stop}>
           {m.settingsDevicesStandbyStop()}
         </Button>

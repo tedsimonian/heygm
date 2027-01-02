@@ -6,7 +6,7 @@ import { ForgeWriteError } from "../forge";
 /**
  * Outside issue #1989: GitHub refused to open a fork contribution's pull
  * request with 404 Not Found while the account held the repository's open
- * pull request limit, and open_change told the crewmate to push a branch
+ * pull request limit, and open_change told the helper to push a branch
  * already pushed. The real GitHub forge answers against a stand-in GitHub;
  * the error it throws goes through the real open_change refusal words.
  */

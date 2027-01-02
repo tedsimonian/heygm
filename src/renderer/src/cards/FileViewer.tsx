@@ -28,7 +28,7 @@ import { setDemoSounding, stopAnyCardSound } from "./playingSound";
 
 /**
  * The app's own file viewer (the design skill's FileViewer;
- * docs/card-authoring.md, "Files for the captain"): View on a card file's row
+ * docs/card-authoring.md, "Files for the person"): View on a card file's row
  * opens the file over the whole window, as the picture viewer opens a
  * picture. The window draws every word and control - the file's name, its
  * page or time, zoom, Save to Downloads and Close - and the file itself draws
@@ -36,7 +36,7 @@ import { setDemoSounding, stopAnyCardSound } from "./playingSound";
  * viewer's frame"), which the window drives by messages and whose own keys
  * come back here, so every key works wherever focus stands.
  *
- * A recording or a sound plays only on the captain's press, one pass, and
+ * A recording or a sound plays only on the person's press, one pass, and
  * pauses when the window hides; while it plays with sound, a card's sound
  * clip stops and the ambient music steps aside. A file that does not open or
  * play says so in words and keeps Save.
@@ -387,7 +387,7 @@ export function FileViewer({
             sandbox={FRAME_SANDBOX}
             allow={FRAME_ALLOW_WITH_SOUND}
             title={name}
-            // The window's chrome holds the keys; the frame takes focus only on the captain's click.
+            // The window's chrome holds the keys; the frame takes focus only on the person's click.
             tabIndex={-1}
             style={
               {

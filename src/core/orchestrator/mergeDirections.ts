@@ -34,8 +34,8 @@ import {
   type MergeReceipt,
 } from "../storage/decisionStore";
 import type { DirectionApproval, MergeAuthorization, TaskRecord } from "../storage/taskRecords";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { MergeQuestionReads, type MergeReadsAhead } from "./mergeQuestionReads";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
@@ -58,7 +58,7 @@ export type MergeDecisionInputs = {
   /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
   everyDirection?(): MergeDirection[];
 } & MergeReadsAhead;
-type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
+type Host = Pick<StudioSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
 /** What the question read of the offered card: its words and the risk radar it declared. */
 type OfferedCard = { title: string; text: string; risk?: RiskDeclaration };
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -153,7 +153,7 @@ export type MergeRecheck =
 
 /** Only a direction heard from the person themself permits a merge (docs/decision-models.md). */
 const permitsMerges = (d: MergeDirection): boolean =>
-  Boolean(d.heard) && d.origin === "captain-turn";
+  Boolean(d.heard) && d.origin === "person-turn";
 
 /** Each change between two digests of what the merge question read, in the catalog's words. */
 export function mergeFactChanges(
@@ -257,7 +257,7 @@ export class MergeDirections {
       // The project's own setting: a start-set task's own is the direction's.
       projectMerges: start ? project?.autonomy === true : policy.autonomy.value,
       ...(start ? { start } : {}),
-      captainWords: this.input.words(record),
+      personWords: this.input.words(record),
       automation: run
         ? {
             ruleId: run.ruleId,
@@ -301,7 +301,7 @@ export class MergeDirections {
     const project = this.host.repos.get(repo);
     return {
       parts: {
-        words: short(facts.captainWords),
+        words: short(facts.personWords),
         rigor: short(facts.care),
         review: short(facts.reviewAtHead),
         other: short([
@@ -349,7 +349,7 @@ export class MergeDirections {
 
   /**
    * Whether the direction behind an approval a newer version ended may still
-   * approve that version once its crewmate offers it (INF-17450): the merge
+   * approve that version once its helper offers it: the merge
    * question decides this task, and the direction still applies. An answer
    * needs no reading here, since the merge card it is about takes the place
    * of the note that waits on this.
@@ -386,10 +386,10 @@ export class MergeDirections {
   /**
    * A direction-issued approval whose answer no longer reads as current
    * (`current`): when only the facts the question read changed - a
-   * direction recorded, revised or retired, the captain's words, the
+   * direction recorded, revised or retired, the person's words, the
    * rigor or the review - the question is asked again at the same
    * version with the card's own words, and the approval stands on an
-   * answer that names a current, heard direction of the captain's. Any
+   * answer that names a current, heard direction of the person's. Any
    * other answer, or a change the question cannot be asked again for,
    * ends it in words that say what changed.
    */
@@ -520,7 +520,7 @@ export class MergeDirections {
       const current = this.host.tasks.get(record.id);
       const now = current && target(current, review);
       if (this.pending.get(key) !== token || now?.head !== t.head || now.key !== t.key || !current)
-        // i18n-exempt: a tool refusal served to the crewmate offering the merge
+        // i18n-exempt: a tool refusal served to the helper offering the merge
         throw new SupersededMergeOffer(
           "Another version or newer merge offer took the place of this card. Show the current offer instead.",
         );
@@ -530,7 +530,7 @@ export class MergeDirections {
         this.input.models.switchMark() !== mark ||
         this.context(current, t.repo, latest) !== contextSha
       )
-        // i18n-exempt: a tool refusal served to the crewmate offering the merge
+        // i18n-exempt: a tool refusal served to the helper offering the merge
         throw new SupersededMergeOffer(
           "The facts for this merge changed while its card was being checked. Show the current offer instead.",
         );

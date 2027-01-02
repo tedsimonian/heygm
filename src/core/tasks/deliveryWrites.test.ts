@@ -7,7 +7,7 @@ import type { CardRefusal, CiWatch } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// INF-2220: a delivery write saved the task's change evidence, every
+// A delivery write saved the task's change evidence, every
 // permission column, the history its column keeps and the turn's
 // declarations whatever it changed, and a write that changed nothing still
 // moved the task's updated time and the board. Each family is now written
@@ -35,7 +35,7 @@ function setup() {
   return { db, tasks, watch, refusal, checkBack, changes, writes: rowWrites(db) };
 }
 
-describe("a task's delivery write (INF-2220)", () => {
+describe("a task's delivery write", () => {
   it("writes nothing for an evidence update that changes no saved fact", () => {
     const { tasks, watch, refusal, checkBack, changes, writes } = setup();
     const before = tasks.get("t1");
@@ -129,11 +129,11 @@ describe("a task's delivery write (INF-2220)", () => {
   });
 });
 
-// INF-2993: Allow for the rest of this task is kept on the task and lets
+// Allow for the rest of this task is kept on the task and lets
 // none of its calls run once it closes; choosing it again for the same
-// place replaces the older one. INF-8232 part 3: the closed task's record
+// place replaces the older one. The closed task's record
 // keeps them, where a task doing its work again reads them.
-describe("a task's Allow for the rest of this task (INF-2993)", () => {
+describe("a task's Allow for the rest of this task", () => {
   const allowance = {
     connection: "c-github",
     action: "write",
@@ -166,8 +166,8 @@ describe("a task's Allow for the rest of this task (INF-2993)", () => {
   });
 });
 
-// INF-7712's approved plan, part 5: "The cap never drops an unanswered ask."
-describe("a task's kept write asks past the cap (INF-7712 part 5)", () => {
+// An approved plan, part 5: "The cap never drops an unanswered ask."
+describe("a task's kept write asks past the cap", () => {
   const ask = (id: string, at: number, sentAt?: number): WriteAsk => ({
     id,
     kind: "integration",
@@ -207,9 +207,9 @@ describe("a task's kept write asks past the cap (INF-7712 part 5)", () => {
   });
 });
 
-// INF-7712's approved plan, part 5: "When the captain asks to reword a
+// An approved plan, part 5: "When the person asks to reword a
 // waiting row, the new ask names the row it replaces and takes its place."
-describe("a reword of a waiting write (INF-7712 part 5)", () => {
+describe("a reword of a waiting write", () => {
   const reply = (id: string, at: number, words: string): ForgeWriteAsk => ({
     id,
     kind: "github",
@@ -248,7 +248,7 @@ describe("a reword of a waiting write (INF-7712 part 5)", () => {
     expect(tasks.get("t1")?.delivery?.writeAsks?.[1]).toMatchObject({ id: "old-147", revision: 2 });
   });
 
-  it("refuses to replace a write the captain already answered, and keeps nothing", () => {
+  it("refuses to replace a write the person already answered, and keeps nothing", () => {
     const { tasks } = setup();
     tasks.delivery.keepWriteAsk("t1", { ...reply("old-147", 2, "We will add this."), sentAt: 5 });
 
@@ -259,10 +259,10 @@ describe("a reword of a waiting write (INF-7712 part 5)", () => {
   });
 });
 
-// INF-7339 piece 6, review finding respect-explicit-no: a decision model
-// never screens a connection and action the captain turned down on the
+// Review finding respect-explicit-no: a decision model
+// never screens a connection and action the person turned down on the
 // task, so the turn-down outlives the ask leaving the capped list.
-describe("a task's kept turn-downs of integration asks (INF-7339 piece 6)", () => {
+describe("a task's kept turn-downs of integration asks", () => {
   const ask = (id: string, at: number, extra: Partial<WriteAsk> = {}): WriteAsk =>
     ({
       id,
@@ -276,11 +276,11 @@ describe("a task's kept turn-downs of integration asks (INF-7339 piece 6)", () =
       ...extra,
     }) as WriteAsk;
 
-  it("keeps a turned-down crewmate ask past the cap, ignores other refusals, and drops it at close", () => {
+  it("keeps a turned-down helper ask past the cap, ignores other refusals, and drops it at close", () => {
     const { tasks } = setup();
     tasks.delivery.keepWriteAsk("t1", ask("not-now", 1, { sentAt: 1 }));
     tasks.delivery.keepWriteAsk("t1", ask("off", 2, { action: "read" }));
-    tasks.delivery.keepWriteAsk("t1", ask("firstmate", 3, { action: "comment", by: "firstmate" }));
+    tasks.delivery.keepWriteAsk("t1", ask("gm", 3, { action: "comment", by: "gm" }));
     tasks.delivery.recordWriteAskOutcome("t1", "not-now", {
       kind: "refused",
       why: "The user chose Not now. Nothing ran.",
@@ -290,7 +290,7 @@ describe("a task's kept turn-downs of integration asks (INF-7339 piece 6)", () =
       kind: "refused",
       why: "GitHub's action read is off",
     });
-    tasks.delivery.recordWriteAskOutcome("t1", "firstmate", {
+    tasks.delivery.recordWriteAskOutcome("t1", "gm", {
       kind: "refused",
       why: "The user chose Not now. Nothing ran.",
       declined: true,

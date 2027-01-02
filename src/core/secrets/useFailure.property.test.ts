@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { failureOf, NO_CHANNEL_CODE, NO_CHANNEL_LEADS } from "./useFailure";
 
 /**
- * Intent: INF-7917's approved plan, part 2, the captain's choice "A reason
+ * Intent: An approved plan, part 2, the person's choice "A reason
  * from the fixed list only; the output stays private" (docs/secrets.md, "Why
  * a run failed"). The rule, over seeded random error and standard output
  * built from the pieces real failures print - the run's own folder paths,

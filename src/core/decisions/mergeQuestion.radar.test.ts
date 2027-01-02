@@ -24,7 +24,7 @@ const radar: MergeDirection = {
   text: "A change rated low on every risk dimension merges on its own once its checks pass.",
   revision: 1,
   scope: "everywhere",
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
 };
 const other: MergeDirection = {
@@ -32,7 +32,7 @@ const other: MergeDirection = {
   text: "A change rated high on Sensitivity asks me before it merges.",
   revision: 1,
   scope: "everywhere",
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
 };
 
@@ -71,10 +71,10 @@ function mergesAt(reading: RadarReading | undefined, risk: RiskDeclaration | und
 }
 
 /**
- * INF-11293's written-in answer: "user should also be able to set direction
+ * An earlier task's written-in answer: "user should also be able to set direction
  * based on risk radar that affects whether the PR can merge without asking or
- * not", and the first mate's ruling on INF-14691 that a wrong merge is a
- * merge without the captain's consent. Code, not the model, compares a
+ * not", and the GM's ruling on an earlier task that a wrong merge is a
+ * merge without the person's consent. Code, not the model, compares a
  * direction's reading with the declared ratings, across every declaration,
  * reading and model answer: a merge stands only when its direction's reading
  * is met and every direction was read, a met ask reading always asks, none
@@ -134,7 +134,7 @@ it("merges only when the declared ratings meet the merge direction's reading, ac
 /**
  * The merge question is served each direction's reading already compared with
  * the declared ratings, so the model never compares ratings itself
- * (INF-14691's hillclimb: the low-tier model answered unsure on directions it
+ * (an earlier task's hillclimb: the low-tier model answered unsure on directions it
  * had to compare). Across every declaration and reading, risk_condition_met is
  * the reading's own condition, and a reading naming no rating serves none.
  */
@@ -143,7 +143,7 @@ it("serves each direction's risk condition already met or not, across every decl
     card: { title: "The meter export writes dates as the utility reads them", text: "" },
     files: [{ path: "src/export/format.ts", status: "M", added: 4, deleted: 1 }],
     projectMerges: false,
-    captainWords: "Fix the meter export's date format.",
+    personWords: "Fix the meter export's date format.",
     automation: null,
     batchFix: false,
     care: "standard",

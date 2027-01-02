@@ -28,7 +28,7 @@ export function seedDelivery(
 }
 
 /**
- * A crewmate's progress lines, written as the one writer writes each
+ * A helper's progress lines, written as the one writer writes each
  * (`noteProgress`): the event, the other tasks it concerns and the
  * timeline's fold past its cap, all through `TaskWriter.addEvent`, in one
  * write. It leaves out what `noteProgress` does around each line, reading
@@ -42,6 +42,6 @@ export function seedProgressLines(
   const { writer } = tasks as unknown as { writer: TaskWriter };
   writer.write(() => {
     for (const line of lines)
-      writer.addEvent({ ...line, actor: "crewmate", kind: "progress", feed: false });
+      writer.addEvent({ ...line, actor: "helper", kind: "progress", feed: false });
   })();
 }

@@ -3,7 +3,7 @@ import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import type { LiveValidation } from "@shared/liveValidation";
 import type { PlanPart } from "@shared/planParts";
-import { type CaptainAction, stepWayBackWords } from "@shared/requiredActions";
+import { type PersonAction, stepWayBackWords } from "@shared/requiredActions";
 import { foldForSearch } from "@shared/searchText";
 import { tagExpressionRefusal } from "@shared/tagExpression";
 import { taskChangeOf } from "@shared/taskFacts";
@@ -21,7 +21,7 @@ import type { TaskSelection, TaskSelectionInput } from "../storage/taskSelection
 import type { WindowUsage, WindowUsageInput } from "../storage/windowUsage";
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
-import { crewFilingStateOf, queueWaitOf } from "./queueWait";
+import { queueWaitOf, studioFilingStateOf } from "./queueWait";
 import { servedAskLines } from "./readerAskLines";
 import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
@@ -42,7 +42,7 @@ import {
 
 /**
  * The `tasks` query (task-system P2, design section 7): the full query
- * side of the record for the Firstmate and the supervision session - the
+ * side of the record for the GM and the supervision session - the
  * context block's index is bounded, this is not. Compact rows, keys for
  * every reference, and the derived flags (blocked, held, ready) computed
  * at read time, never stored (design principle 4).
@@ -66,7 +66,7 @@ export type TaskQueryInput = {
   /**
    * true: only side-effect tasks, such as the ones waiting to send an
    * outside action when work ends; false: none of them. Typed, so a reader
-   * finds every waiting task without a text search over long goals (INF-9156).
+   * finds every waiting task without a text search over long goals.
    */
   side_effect?: boolean;
   /**
@@ -78,7 +78,7 @@ export type TaskQueryInput = {
   /** As `marker`, for every marker that starts with this prefix. */
   marker_prefix?: string;
   limit?: number;
-  /** Row pagination for a crewmate collecting a complete task list. */
+  /** Row pagination for a helper collecting a complete task list. */
   skip?: number;
   /**
    * A list that stops short also answers `order`: every matching task id in
@@ -90,7 +90,7 @@ export type TaskQueryInput = {
   ids?: string[];
   /**
    * Every project instead of tasks: its key, name and folder on the
-   * computer where the first mate lives (INF-1217), so a crewmate names a
+   * computer where the GM lives, so a helper names a
    * project's folder instead of searching the disk for it.
    */
   projects?: boolean;
@@ -116,12 +116,12 @@ export type TaskQueryProject = {
   name: string;
   /** The first repository's folder. */
   folder?: string;
-  /** Present when the project holds several repositories, first first (INF-4220). */
+  /** Present when the project holds several repositories, first first. */
   repositories?: TaskQueryRepository[];
 };
 
 /**
- * Where a task's crewmate ran, as a by-key read names it (INF-1217): the
+ * Where a task's helper ran, as a by-key read names it: the
  * computer, and its evidence folder there, so a file on another computer
  * is a gap to report rather than a search.
  */
@@ -129,7 +129,7 @@ export type TaskQueryPlace = { computer: string; evidence_folder?: string };
 
 /** What a key read has read off the main thread before it builds its row (`TaskQueryReach.ahead`). */
 export type TaskReadAhead = {
-  /** The crewmate's turns, from its kept sessions. */
+  /** The helper's turns, from its kept sessions. */
   turns: readonly TaskTimeSpan[];
 };
 
@@ -139,13 +139,13 @@ export type TaskTimeRead = { events: readonly TaskEvent[] } & Partial<TaskReadAh
 /** What the core's composition supplies beyond the record; each absent says nothing. */
 export type TaskQueryReach = {
   select?: (input: TaskSelectionInput) => Promise<TaskSelection>;
-  pendingResponses?: (taskId: string) => import("@shared/crewResponses").ResponseRequest[];
+  pendingResponses?: (taskId: string) => import("@shared/studioResponses").ResponseRequest[];
   timeline?: Pick<TaskTimeline, "sources" | "replyUnder">;
-  /** A project's folder on the computer where the first mate lives. */
+  /** A project's folder on the computer where the GM lives. */
   projectFolder?: (repoId: string) => string | undefined;
   /** The tag waits' reader of the project's tags, which a merged task's `first_tag` shares. */
   tags?: Pick<TagReader, "firstTag">;
-  /** Where the task's crewmate ran, once one did. */
+  /** Where the task's helper ran, once one did. */
   placeOf?: (record: TaskRecord) => TaskQueryPlace | undefined;
   /** This computer's retained files, including copies from another computer. */
   sessionFolderOf?: (record: TaskRecord) => { dir: string; computer: string };
@@ -174,7 +174,7 @@ export type TaskQueryReach = {
 type ClosingBody<T extends { body: string }> = Omit<T, "body"> & { body?: string };
 /**
  * The served resolution goes without its row's typed `ending`: every
- * resolution served here is the captain's own, and its card's actions say
+ * resolution served here is the person's own, and its card's actions say
  * whether its `action` is a choice of one.
  */
 export type TaskQueryResolution = Omit<CardResolution, "card" | "offer" | "ending"> & {
@@ -209,15 +209,15 @@ export type TaskQueryRow = {
   sessions?: ReturnType<TaskService["archive"]["sessions"]>;
   earlier_attempt?: string;
   policies?: EffectiveTaskPolicies;
-  required_action?: CaptainAction;
+  required_action?: PersonAction;
   /**
    * On a by-key read of a plan whose card declared parts, those parts as the
    * card kept them: start_plan's changes name them by these ids.
    */
   plan_parts?: PlanPart[];
   /**
-   * On a by-key read, each yes the captain gave that this task's turns are
-   * served as already allowed (INF-3170 piece 2): its card, their click's
+   * On a by-key read, each yes the person gave that this task's turns are
+   * served as already allowed: its card, their click's
    * words, what it covers, and the task it was given on when that is another.
    */
   allowed?: { card: string; words: string; covers: string; at: string; from?: string }[];
@@ -271,7 +271,7 @@ export type TaskQueryRow = {
   assignee?: string;
   repo?: string;
   /**
-   * The task's change where the project lives (FI3-1307): its label (`#N`,
+   * The task's change where the project lives: its label (`#N`,
    * or a pushed branch) and its page where the host has one, so an author
    * that names the pull request on a card links the page it was given.
    */
@@ -280,7 +280,7 @@ export type TaskQueryRow = {
   /** Where its wait stands: for queued work, the screens' own queue line. */
   waiting?: string;
   /**
-   * The time the first mate set, in the captain's time zone, with its reason
+   * The time the GM set, in the person's time zone, with its reason
    * (#1162; `servedHoldWords`): `waiting` names only when a timed wait began,
    * or "a set time" for a started task's hold.
    */
@@ -288,8 +288,8 @@ export type TaskQueryRow = {
   closed_reason?: string;
   goal?: string;
   /** Explicit task override; absent inherits the selected model’s default. */
-  crew_speed?: import("@shared/crewSpeed").CrewSpeed;
-  /** The captain's named effort for this task; absent inherits Settings → Models. */
+  studio_speed?: import("@shared/studioSpeed").StudioSpeed;
+  /** The person's named effort for this task; absent inherits Settings → Models. */
   reasoning?: import("@shared/modelSlots").ReasoningPick;
   /**
    * The row's latest report. Only a fetch BY KEY carries it (Task B): a
@@ -302,21 +302,21 @@ export type TaskQueryRow = {
   reports?: {
     event_id: number;
     text: string;
-    /** What the report asked the first mate to do, whole even where its delivered copy was cut. */
-    needs_firstmate?: string;
-    /** What it said the captain still had to read or decide, whole. */
-    waiting_on_captain?: string;
+    /** What the report asked the GM to do, whole even where its delivered copy was cut. */
+    needs_gm?: string;
+    /** What it said the person still had to read or decide, whole. */
+    waiting_on_person?: string;
     /** What its check-back waited for, whole. */
     check_back?: string;
   }[];
   /** Durable expectations; ordinary reports do not clear them. By-key only. */
-  response_requests?: import("@shared/crewResponses").ResponseRequest[];
+  response_requests?: import("@shared/studioResponses").ResponseRequest[];
   /** The exact pinned dispatch content, independent of later reports. By-key only. */
   brief?: string;
   /**
    * Saved closing choices/answers from the timeline, not inferred from prose,
-   * each with who ended the card: the captain's choice, or its author's
-   * withdrawal, which holds no action the captain chose (INF-2828).
+   * each with who ended the card: the person's choice, or its author's
+   * withdrawal, which holds no action the person chose.
    */
   decisions?: {
     event_id: number;
@@ -334,12 +334,12 @@ export type TaskQueryRow = {
   usage?: TaskWindowFields["usage"];
   /**
    * Every task that names this one as its basis, open or closed, with its
-   * status, closing reason, short outcome and change (INF-976): the work
+   * status, closing reason, short outcome and change: the work
    * already built on an answer, read before filing or starting more on it.
    * By-key only.
    */
   built_on_by?: TaskQueryBuiltOn[];
-  /** The task whose last commit its working copy starts at (INF-799). */
+  /** The task whose last commit its working copy starts at. */
   branch_from?: string;
   /** The program parts, in listed order, whose saved work this part brings in (docs/programs.md). */
   merge_from?: string[];
@@ -355,15 +355,15 @@ export type TaskQueryRow = {
   needs_merge?: string[];
   /** A side-effect task: every wait needs the merge (docs/task-graph.md, "A side-effect task"). */
   side_effect?: true;
-  /** A side-effect task's moment, when the first mate set one; merge when absent. */
+  /** A side-effect task's moment, when the GM set one; merge when absent. */
   moment?: "tag" | "merge";
-  /** A tag-moment task's tag name expression, when the first mate set one; any tag when absent. */
+  /** A tag-moment task's tag name expression, when the GM set one; any tag when absent. */
   moment_tag?: string;
-  /** The final branch name the first mate requested. */
+  /** The final branch name the GM requested. */
   branch?: string;
-  /** The JSON Schema its report's result must fit (INF-799). By-key only. */
+  /** The JSON Schema its report's result must fit. By-key only. */
   result_schema?: Record<string, unknown>;
-  /** Its latest typed result, as the host checked it (INF-799). By-key only. */
+  /** Its latest typed result, as the host checked it. By-key only. */
   result?: Record<string, unknown>;
   /**
    * The body of the task's newest card, open or resolved - an answer task's
@@ -378,7 +378,7 @@ export type TaskQueryRow = {
   /** Persisted closing offer/action/answers, not the proposal defaults. By-key only. */
   resolution?: TaskQueryResolution;
   /**
-   * The captain's pictures that came with the task's messages, by name and
+   * The person's pictures that came with the task's messages, by name and
    * the app's own copy (`TaskService.capture.pictures`). By-key only.
    */
   pictures?: { name: string; path: string }[];
@@ -390,14 +390,14 @@ export type TaskQueryRow = {
    */
   time?: TaskTime;
   validation_assignment?: TaskDelivery["validationAssignment"];
-  /** The computer the task's crewmate ran on (INF-1217). By-key only. */
+  /** The computer the task's helper ran on. By-key only. */
   computer?: string;
-  /** Its evidence folder on that computer (INF-1217). By-key only. */
+  /** Its evidence folder on that computer. By-key only. */
   evidence_folder?: string;
   updated_at: string;
 };
 
-/** One task built on the read task, as a by-key read names it (INF-976). */
+/** One task built on the read task, as a by-key read names it. */
 export type TaskQueryBuiltOn = {
   key: string;
   task_id: string;
@@ -436,7 +436,7 @@ export function builtOnRows(tasks: TaskService, id: string): TaskQueryBuiltOn[] 
  * why it closed. A full row with its goal and policies runs to kilobytes,
  * and a runtime that cuts long tool answers kept the start and end of a
  * 15-row list and dropped the middle rows, so a search for every waiting
- * task missed most of them (INF-9156). Everything else is one by-key read away.
+ * task missed most of them. Everything else is one by-key read away.
  */
 export type TaskListRow = Pick<TaskQueryRow, TaskListRowKey>;
 
@@ -731,7 +731,7 @@ export function queryTasks(
       })();
   const projectKeys = new Map(tasks.projects.list().map((entry) => [entry.id, entry.key]));
   // One projection composes each task once for the whole page: a row and
-  // the parents, blockers and follow-ups its neighbours share (INF-3412).
+  // the parents, blockers and follow-ups its neighbours share.
   const rows = tasks.readProjection(
     () =>
       matched
@@ -856,20 +856,20 @@ function agentTimeline(
 }
 
 function reportRead(entry: ReportEntry): NonNullable<TaskQueryRow["reports"]>[number] {
-  const ask = entry.whole.needsFirstmate ?? entry.declared.needsFirstmate;
-  const reason = entry.whole.waitReason ?? entry.declared.waitingOnCaptain?.reason;
+  const ask = entry.whole.needsGm ?? entry.declared.needsGm;
+  const reason = entry.whole.waitReason ?? entry.declared.waitingOnPerson?.reason;
   const waitingFor = entry.whole.waitingFor ?? entry.declared.checkBack?.waitingFor;
   return {
     event_id: entry.eventId,
     text: entry.text,
-    ...(ask ? { needs_firstmate: ask } : {}),
-    ...(reason ? { waiting_on_captain: reason } : {}),
+    ...(ask ? { needs_gm: ask } : {}),
+    ...(reason ? { waiting_on_person: reason } : {}),
     ...(waitingFor ? { check_back: waitingFor } : {}),
   };
 }
 
 /**
- * A live captain gate's words in a task read: what it asks the captain, or,
+ * A live person gate's words in a task read: what it asks the person, or,
  * on a step whose card is still held on its waits (`askingDecision`), what
  * brings that card up, since the step asks nothing until then.
  */
@@ -932,10 +932,10 @@ function toRow(
             tasks.graph.requestedStartHolds(record, "tool").queueWaits,
             tasks.graph.linksTo(record.id),
             children,
-            tasks.graph.awaitsFirstmateGo(record),
+            tasks.graph.awaitsGmGo(record),
             tasks.graph.awaitingTag(record),
-            crewFilingStateOf(record, tasks.crewFilingOrigin(record.id) !== undefined, () =>
-              tasks.starts.stoppedByCaptain(record),
+            studioFilingStateOf(record, tasks.studioFilingOrigin(record.id) !== undefined, () =>
+              tasks.starts.stoppedByPerson(record),
             ),
           ),
         )?.line
@@ -960,7 +960,7 @@ function toRow(
     key: record.key || record.id,
     task_id: record.id,
     ...(mergeCommit ? { merge_commit: mergeCommit } : {}),
-    ...(record.delivery?.captainAction ? { required_action: record.delivery.captainAction } : {}),
+    ...(record.delivery?.personAction ? { required_action: record.delivery.personAction } : {}),
     ...(cardBody && record.delivery?.requiredActionOffer?.chain
       ? { plan_parts: record.delivery.requiredActionOffer.chain.parts }
       : {}),
@@ -1021,7 +1021,7 @@ function toRow(
     ...(hold ? { hold } : {}),
     ...(record.closedReason ? { closed_reason: record.closedReason } : {}),
     ...(record.goal ? { goal: record.goal } : {}),
-    ...(record.shape?.override_speed ? { crew_speed: record.shape.override_speed } : {}),
+    ...(record.shape?.override_speed ? { studio_speed: record.shape.override_speed } : {}),
     ...(record.shape?.override_reasoning
       ? {
           reasoning:

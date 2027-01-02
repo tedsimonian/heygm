@@ -2,45 +2,45 @@ import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reboot,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { accountLimits } from "../placed/accountLimits";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { SessionSpec } from "../session/session";
 import { claudeSwitchCard } from "./hostCards";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Work on a computer that runs work whose Claude account ran out moves to
 // another of that computer's own Claude accounts, on the same model,
-// carrying the conversation: on the captain's click on the switch card, and
-// by itself when the account actually runs out (INF-8296's approved plan,
-// "First mate and crew", built on computers that run work at the
-// captain's answer on the review of INF-8491).
+// carrying the conversation: on the person's click on the switch card, and
+// by itself when the account actually runs out (an approved plan,
+// "GM and studio", built on computers that run work at the
+// person's answer on the review of an earlier task).
 async function idleOnTheMinisSpentAccount(
   proUseOn?: string[],
   resumeOn?: string,
   statesNoAccount = false,
 ) {
   const fable = { provider: CLAUDE_PROVIDER_ID, id: "claude-fable-5-1" };
-  const crewmate = fakeCrewmate({ model: fable });
-  const h = setup(crewmate, { routeResult: { choice: fable, bucket: "premium", rule: "R0" } });
+  const helper = fakeHelper({ model: fable });
+  const h = setup(helper, { routeResult: { choice: fable, bucket: "premium", rule: "R0" } });
   const { taskId } = await h.supervisor.intake.commission({
     title: "Skill packs",
     intent: intentOf("build it on fable"),
   });
   await tick();
-  crewmate.finishPrompt();
+  helper.finishPrompt();
   await tick();
   await h.supervisor.disposeAll();
   h.tasks.placement.setDevice(taskId, "mac-mini");
-  const boot = fakeCrewmate({ model: fable });
+  const boot = fakeHelper({ model: fable });
   const opened: SessionSpec[] = [];
   const factory = {
     backend: "claude" as const,
@@ -89,7 +89,7 @@ async function idleOnTheMinisSpentAccount(
     accountOf: () => (statesNoAccount ? undefined : "max@mac-mini"),
     cutOffOf: () => undefined,
     knows: () => false,
-  } as unknown as CrewMachines;
+  } as unknown as StudioMachines;
   const fresh = reboot(
     h,
     vi.fn(async () => boot),
@@ -140,13 +140,13 @@ describe("the Claude switch card's Move for work on a computer that runs work", 
     expect(opened.at(-1)).toMatchObject({ machine: "mac-mini", model: fable });
     expect(h.tasks.get(taskId)).toMatchObject({ status: "active", accountId: null });
     expect(h.tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
-      "captain",
-      m.crewmateClaudeSwitched({ account: "pro@example.com" }),
+      "person",
+      m.helperClaudeSwitched({ account: "pro@example.com" }),
     ]);
     await fresh.disposeAll();
   });
 
-  // The captain's ask (docs/subscriptions-tab.md, "Use on"): no click puts a
+  // The person's ask (docs/subscriptions-tab.md, "Use on"): no click puts a
   // task on an account whose Use on leaves its project out, on a computer
   // that runs work as on this Mac.
   it("leaves the task on its account there when the other account's Use on leaves its project out", async () => {
@@ -164,14 +164,14 @@ describe("the Claude switch card's Move for work on a computer that runs work", 
     fresh.cardActions.act("card-claude-switch-max@mac-mini", "move");
     await tick();
     expect(h.tasks.timeline(taskId).map((event) => event.text)).not.toContain(
-      m.crewmateClaudeSwitched({ account: "pro@example.com" }),
+      m.helperClaudeSwitched({ account: "pro@example.com" }),
     );
     expect(opened.slice(openedBefore).map((spec) => spec.binding)).not.toContainEqual(
       expect.objectContaining({ accountId: "pro" }),
     );
     await expect(fresh.moves.switchAccount(taskId, "pro@mac-mini")).resolves.toMatchObject({
       ok: false,
-      said: { m: "crewmateSwitchNotForProject" },
+      said: { m: "helperSwitchNotForProject" },
     });
     await fresh.disposeAll();
   });
@@ -189,13 +189,13 @@ describe("the move by itself of work on a spent Claude account on a computer tha
     expect(h.tasks.get(taskId)).toMatchObject({ status: "active", accountId: null });
     expect(h.tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
       "host",
-      m.crewmateClaudeRanOutMoved({ from: "max@example.com", account: "pro@example.com" }),
+      m.helperClaudeRanOutMoved({ from: "max@example.com", account: "pro@example.com" }),
     ]);
     await fresh.disposeAll();
   });
 });
 
-// INF-11370's review: an account a computer that runs work binds is named
+// A review: an account a computer that runs work binds is named
 // there by its own id, which names none of this Mac's, so a resume there is
 // held only where that computer binds it (`accountLeftOut`, `bindHere`).
 describe("a resume on a computer that runs work, read by the real Use on reader", () => {
@@ -219,7 +219,7 @@ describe("a resume on a computer that runs work, read by the real Use on reader"
     );
     await fresh.sessions.resumeTask(taskId, "lane-resume");
     const openedAfterResume = opened.length;
-    await fresh.steer.steerCrewmate(taskId, "carry on");
+    await fresh.steer.steerHelper(taskId, "carry on");
     await vi.waitFor(() => expect(boot.promptCalls.length).toBeGreaterThan(0));
     expect(opened.length).toBe(openedAfterResume);
     await fresh.disposeAll();

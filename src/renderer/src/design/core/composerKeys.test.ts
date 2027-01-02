@@ -266,7 +266,7 @@ describe("joinKill", () => {
   });
 });
 
-describe("messageKey: page the shown card (INF-7877 part 1)", () => {
+describe("messageKey: page the shown card", () => {
   const down: KeyPress = { ...control("PageDown", "PageDown"), ctrl: false };
   const up: KeyPress = { ...down, key: "PageUp", code: "PageUp" };
 

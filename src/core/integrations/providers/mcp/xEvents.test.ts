@@ -13,7 +13,7 @@ import { hostEnv } from "../../../hostEnv";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
@@ -22,7 +22,7 @@ import { mcpIntegration } from "./mcpIntegration";
 import { xApiReach } from "./xEvents";
 
 /**
- * X's mention event (INF-14405's approved plan, part x-mentions): an X row
+ * X's mention event (an approved plan, part x-mentions): an X row
  * tells Automation "Someone mentions you" every five minutes, optionally
  * from one handle, read from X's API v2 with the row's own sign-in. These
  * drive a rule through the real Scheduler, the integrations service and
@@ -88,7 +88,7 @@ async function xMentions() {
   const store = new ScheduleStore(db);
   const scheduler = new Scheduler({
     store,
-    notify: (wake, origin) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin),
+    notify: (wake, origin) => inbox.enqueueWake(GM_RECIPIENT, wake, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -116,7 +116,7 @@ async function xMentions() {
       await scheduler.settled();
     }
   };
-  const served = () => inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => renderWake(row));
+  const served = () => inbox.allFor(GM_RECIPIENT).map((row) => renderWake(row));
   const rule = (filter?: Record<string, string>) =>
     scheduler.create(
       { kind: "event", integration: "X", event: "mentioned", ...(filter ? { filter } : {}) },
@@ -146,7 +146,7 @@ async function xMentions() {
 const summary = (who: { id: string; username: string }, id: string, at: number) =>
   `@${who.username} (${who.id}) mentioned you on X in the post ${id} at ${new Date(at).toISOString()}: https://x.com/${who.username}/status/${id}`;
 
-describe("X's mention event (INF-14405 part x-mentions)", () => {
+describe("X's mention event (HGM-14405 part x-mentions)", () => {
   it("an X row tells Someone mentions you every 5 minutes, from an optional handle", async () => {
     const { integrations } = await xMentions();
     const found = integrations.listenable("X", "mentioned");
@@ -184,7 +184,7 @@ describe("X's mention event (INF-14405 part x-mentions)", () => {
     expect(told).toContain(summary(GRACE, second, secondAt));
     expect(told.match(/mentioned you on X/g)).toHaveLength(2);
     expect(told).not.toContain(WORDS);
-    // Each summary reaches the first mate between X's own data marks.
+    // Each summary reaches the GM between X's own data marks.
     const spans = fencedSpans(told);
     expect(spans.map((span) => [span.label, span.closed])).toEqual([
       [X_DATA_FENCE, true],

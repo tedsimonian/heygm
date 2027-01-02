@@ -74,7 +74,7 @@ export function recordCarefulClick(
   } else recordCarefulApproval(tasks, record, offer, at);
 }
 
-/** The captain's click on a merge card's merge action: the careful decision, then the click itself. */
+/** The person's click on a merge card's merge action: the careful decision, then the click itself. */
 export function recordMergeClick(
   tasks: TaskService,
   record: TaskRecord | undefined,
@@ -86,7 +86,7 @@ export function recordMergeClick(
   tasks.delivery.recordMergeClick(card.taskId as string, card.id, card.offerId);
 }
 
-/** Called by the host only inside a captain merge decision, never an automatic approval. */
+/** Called by the host only inside a person merge decision, never an automatic approval. */
 export function recordCarefulApproval(
   tasks: TaskService,
   record: TaskRecord,
@@ -134,8 +134,8 @@ export function recordCarefulApproval(
 }
 
 /**
- * A standing captain approval kept by a build that recorded no careful
- * approval at its click (INF-10745, "reuse verifiable history"): it counts
+ * A standing person approval kept by a build that recorded no careful
+ * approval at its click ("reuse verifiable history"): it counts
  * only when its clicked offer's version is the one a passed review covered
  * before the click, with proof accepted there, exactly as the click would
  * have recorded it now. Anything the record cannot show - an app approval,
@@ -150,7 +150,7 @@ export function adoptCarefulHistory(tasks: TaskService, record: TaskRecord): voi
     !delivery ||
     !kept ||
     kept.status !== "standing" ||
-    kept.issuer !== "captain" ||
+    kept.issuer !== "person" ||
     kept.review ||
     delivery.carefulApprovals?.some((item) => item.offerId === kept.card.offerId) ||
     delivery.reviewedAt === undefined ||

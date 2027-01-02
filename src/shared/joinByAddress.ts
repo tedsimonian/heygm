@@ -8,7 +8,7 @@ import {
 } from "./remoteLogin";
 
 /**
- * Joining the first mate on another computer by its address, from this
+ * Joining the GM on another computer by its address, from this
  * app's first launch (docs/view.md, "Joining by its address"; design skill
  * `components/devices/JoinAnotherMac`, "By its address"): this computer
  * signs in there with the person's own SSH, asks the HeyGM open there
@@ -23,7 +23,7 @@ export const joinAtOptionsSchema = z.strictObject({
   password: z.string().min(1).max(1024).optional(),
   /**
    * The asking program reads where an `unreachable` refusal stopped
-   * (`join-by-address-reach`); a first mate answers `reach` only when asked.
+   * (`join-by-address-reach`); a GM answers `reach` only when asked.
    */
   reach: z.literal(true).optional(),
 });
@@ -97,10 +97,10 @@ export const joinAtAnswerSchema = z.union([
 export type JoinAtAnswer = z.infer<typeof joinAtAnswerSchema>;
 
 /**
- * What the first mate answers for one step (`RemoteLogin.linkAt`): the same
+ * What the GM answers for one step (`RemoteLogin.linkAt`): the same
  * questions and refusals, or the link with the host the person's SSH
  * reached, which the join dials first. Beside a command, the window's
- * program asks it of the command's first mate (`inf:devices:link-at`,
+ * program asks it of the command's GM (`gm:devices:link-at`,
  * docs/run.md, "Joining another computer"); the shell holds the link and
  * never hands it to the window's page.
  */
@@ -157,7 +157,7 @@ export function joinAtRefusalWords(
  * Set up from your GM's computer, at this app's first launch
  * (docs/view.md, "Joining"; design skill `components/devices/JoinAnotherMac`,
  * "Set up from your GM's computer"): what the person types or
- * compares on their first mate's computer to add this one by its address,
+ * compares on their GM's computer to add this one by its address,
  * read here without an administrator. `offered` is false on a system the
  * address way cannot set up (a Windows PC, or Linux on an unsupported chip),
  * where the window shows no such choice.
@@ -175,7 +175,7 @@ export const setUpHereSchema = z.strictObject({
   localName: z.string().min(1).max(255).nullable(),
   /** Whether this computer's SSH server, Remote Login on a Mac, answers here; unknown before the keys are read. */
   remoteLogin: z.enum(["on", "off", "unknown"]),
-  /** The check line its first mate's computer asks the person to compare, as `lineAt` answers. */
+  /** The check line its GM's computer asks the person to compare, as `lineAt` answers. */
   line: z.string().min(1).max(160).nullable(),
   /** The address shown whose key `line` is: the private network address first, else the local one. */
   lineAt: z.string().min(1).max(255).nullable(),

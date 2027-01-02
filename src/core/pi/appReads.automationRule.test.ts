@@ -24,10 +24,10 @@ function setup() {
   let list = (): AutomationList => ({ state: "ready", rules: automationRulesOf({ scheduler }) });
   const tool = createAppTools({
     dispatch: ((channel: string) => {
-      if (channel !== "inf:automation:list") throw new Error(`Unexpected request ${channel}`);
+      if (channel !== "gm:automation:list") throw new Error(`Unexpected request ${channel}`);
       return list();
     }) as never,
-    actor: () => ({ kind: "firstmate", wake: "captain" }),
+    actor: () => ({ kind: "gm", wake: "person" }),
   }).find((candidate) => candidate.name === "app_state");
   if (!tool) throw new Error("Missing app_state");
   const read = async (args: unknown) =>
@@ -39,10 +39,10 @@ function setup() {
   return { scheduler, rule, read, unreadable };
 }
 
-// Intent: INF-8353's fix, part 1, as the captain chose it - a wake points to
-// the rule whose run led to a task, and the first mate reads that rule's whole
+// Intent: A fix, part 1, as the person chose it - a wake points to
+// the rule whose run led to a task, and the GM reads that rule's whole
 // prompt by its id, since its context cuts each prompt to 80 characters.
-describe("the first mate's read of one automation rule", () => {
+describe("the GM's read of one automation rule", () => {
   it("answers the rule whole by its id, its full prompt included", async () => {
     const f = setup();
     const answer = JSON.parse(await f.read({ id: f.rule.id }));

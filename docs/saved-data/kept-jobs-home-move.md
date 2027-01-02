@@ -1,12 +1,12 @@
-# Kept jobs and stops in a first mate's move
+# Kept jobs and stops in a GM's move
 
-A first mate's move carries `kept/jobs.json` as part of the record (`RECORD_ROOTS`,
+A GM's move carries `kept/jobs.json` as part of the record (`RECORD_ROOTS`,
 `src/core/homeMove/record.ts`),
-and leaves each task's `crewmates/<task>/stops.json` and every kept folder where they are (docs/leftover-programs.md,
-"A first mate's move").
+and leaves each task's `helpers/<task>/stops.json` and every kept folder where they are (docs/leftover-programs.md,
+"A GM's move").
 The destination sets its own earlier `kept/jobs.json` aside in `moved-away/<move>/` with the rest of its earlier record, and the old home sets its file aside there too once it moved.
 On the old home,
-each task's `stops.json` goes from `moved-away/<move>/crewmates/<task>/` to `work/tasks/<task>/` in its work folder,
+each task's `stops.json` goes from `moved-away/<move>/helpers/<task>/` to `work/tasks/<task>/` in its work folder,
 a task folder like any other there;
 an older build reads it as one,
 and its home closes it as a leftover.

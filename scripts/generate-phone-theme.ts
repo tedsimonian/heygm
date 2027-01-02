@@ -22,8 +22,8 @@ function rgbaParts(scope: string, token: string): number[] {
   if (!parts) throw new Error(`Not a direct color: ${token}`);
   return parts;
 }
-const tokens = { background: "bg-0", surface: "bg-2", line: "line-1", text: "fg-1", secondary: "fg-2", accent: "accent", ok: "ok", warning: "warn", danger: "danger", muted: "fg-3", panel: "bg-1", captain: "captain", wire: "wire-accent", wireDim: "wire-dim", wireHot: "wire-hot", hot: "hot",
-  // INF-1926: the crew summary's brighter hairline, idle marks, quiet bar fill, lit plan dot and intelligence levels.
+const tokens = { background: "bg-0", surface: "bg-2", line: "line-1", text: "fg-1", secondary: "fg-2", accent: "accent", ok: "ok", warning: "warn", danger: "danger", muted: "fg-3", panel: "bg-1", person: "person", wire: "wire-accent", wireDim: "wire-dim", wireHot: "wire-hot", hot: "hot",
+  // The studio summary's brighter hairline, idle marks, quiet bar fill, lit plan dot and intelligence levels.
   lineStrong: "line-2", idle: "idle", raised: "bg-3", accentDim: "accent-dim",
   slotPremium: "slot-premium", slotHigh: "slot-high", slotMedium: "slot-medium", slotLow: "slot-low" };
 const geometry = ["spacing.css", "effects.css"].map((file) => readFileSync(join(REPO_ROOT, ".claude/skills/heygm-design/tokens", file), "utf8")).join("\n");
@@ -33,11 +33,11 @@ const metrics = Object.entries(lengths).map(([name, token]) => {
   if (!value) throw new Error(`Missing native length ${token}`);
   return `    static let ${name}: CGFloat = ${Number(value)}`;
 }).join("\n");
-/** A surface's move (--dur-med on --ease-out), such as a card turning over to its thread (INF-1919). */
+/** A surface's move (--dur-med on --ease-out), such as a card turning over to its thread. */
 const surfaceMs = /--dur-med:([\d.]+)ms;/.exec(geometry)?.[1];
 const glide = /--ease-out:cubic-bezier\(([^)]+)\);/.exec(geometry)?.[1]?.split(",").map(Number);
 if (!surfaceMs || glide?.length !== 4) throw new Error("Missing --dur-med or --ease-out");
-/** INF-3110: a card paging in (--dur-page) and the one fade reduced motion keeps (--dur-fade), as seconds. */
+/** A card paging in (--dur-page) and the one fade reduced motion keeps (--dur-fade), as seconds. */
 const pageMs = /--dur-page:([\d.]+)ms;/.exec(geometry)?.[1];
 const fadeMs = /--dur-fade:([\d.]+)ms;/.exec(geometry)?.[1];
 /** Chrome coming back over a card the person reads (--dur-quick), faster than it stepped aside. */
@@ -60,7 +60,7 @@ function scalar(scope: string, token: string): number {
 const scalars = { wireBoost: "wire-boost", haloBoost: "halo-boost" };
 const boosts = Object.entries(scalars).map(([name, token]) => `    static func ${name}(_ scheme: ColorScheme) -> Double { scheme == .light ? ${scalar(light!, token)} : ${scalar(dark!, token)} }`).join("\n");
 /**
- * INF-1524: a card's raised surface is the Mac's solid card material, `--acrylic-shadow` in effects.css: an inset light
+ * A card's raised surface is the Mac's solid card material, `--acrylic-shadow` in effects.css: an inset light
  * top edge and soft drop shadows, each read as written for each appearance.
  */
 const [effectsDark, effectsLight] = readFileSync(join(REPO_ROOT, ".claude/skills/heygm-design/tokens/effects.css"), "utf8").split('[data-theme="light"]{');
@@ -156,7 +156,7 @@ const kit = [
   "}",
   "",
 ].join("\n");
-/** INF-7417: the Home Screen widget's built-in look, Dark and Light as `#rrggbbaa`, for a record that carries no colors. */
+/** The Home Screen widget's built-in look, Dark and Light as `#rrggbbaa`, for a record that carries no colors. */
 const glanceNames = ["background", "surface", "line", "text", "secondary", "muted", "accent", "hot", "wire", "wireDim"] as const;
 function hexOf(scope: string, token: string): string {
   const parts = /UIColor\(red: ([\d.e-]+), green: ([\d.e-]+), blue: ([\d.e-]+), alpha: ([\d.e-]+)\)/.exec(rgba(scope, token))!.slice(1).map(Number);

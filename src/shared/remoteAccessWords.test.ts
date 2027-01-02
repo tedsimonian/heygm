@@ -4,7 +4,7 @@ import * as m from "./i18n/messages.generated";
 import { remoteAllowsLine, remoteAllowsWords } from "./remoteAccessWords";
 
 /**
- * INF-17551: the organization's remote access line joined its catalog words
+ * The organization's remote access line joined its catalog words
  * with an English colon in every language. Each language's own colon is in
  * the glossaries (.claude/skills/heygm-design/copy/glossary/): French
  * puts a no-break space before it, and Chinese and Japanese use the

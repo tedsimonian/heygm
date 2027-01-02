@@ -11,15 +11,14 @@ import { sinceLastUser } from "../providerRequest";
 
 /**
  * An unsafe data reader that reads web pages (docs/agents-reach.md, "Web
- * pages"): it reads its project, so it holds something of the captain's, then
+ * pages"): it reads its project, so it holds something of the person's, then
  * the page its brief names and one it does not, and reports both answers.
- * Once the captain's click opens the second, it reports what came back.
+ * Once the person's click opens the second, it reports what came back.
  */
 export const unsafeDataReaderWeb: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(UNSAFE_DATA_READER_WEB_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(UNSAFE_DATA_READER_WEB_MARKER)) return undefined;
     const { user, results } = sinceLastUser(body);
     if (user.includes(WRITE_ASK_SENT_WAKE)) {
       if (results.length) return { text: "The opened page is reported." };

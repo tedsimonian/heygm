@@ -47,7 +47,7 @@ export type MergeEvent = {
   repoId?: string;
   number?: number;
   result?: MergeResult;
-  by?: "captain";
+  by?: "person";
   at: number | null;
   local?: boolean;
 };
@@ -58,7 +58,7 @@ type Merged = ChangeReceipt & { outcome: "merged" } & (
   );
 
 /** Only the result of an actual send may carry approval. A host that cannot
- * identify its commit leaves the range unknown, even with a captain click. */
+ * identify its commit leaves the range unknown, even with a person click. */
 function observed(event: MergeEvent): Merged {
   const { result, by, at } = event;
   return {
@@ -137,7 +137,7 @@ export function mergeEvents(
     add(approval.target.prNumber, {
       result: mergeResult({ head, sha, from }, { sent }),
       at,
-      by: approval.issuer === "captain" ? "captain" : undefined,
+      by: approval.issuer === "person" ? "person" : undefined,
       repoId: approval.review?.repoId,
     });
   }
@@ -151,7 +151,7 @@ export function mergeEvents(
     add(review.number, {
       result: mergeResult(
         { head, sha, from },
-        { sent: (approved ?? by === "captain") ? head : undefined },
+        { sent: (approved ?? by === "person") ? head : undefined },
       ),
       at,
       by,

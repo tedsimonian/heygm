@@ -8,7 +8,7 @@ HeyGM helps anyone make a game; `FORK.md` lists what changed from the original a
 Where the rules below differ from these lines, these lines win:
 
 - The maintainer decided that a step-by-step game wizard guides people, so rules here and in `docs/first-launch.md` that forbid a tour or modes do not apply to it.
-- People talk to one agent, the GM (game master), and the agents that work for it are helpers; code names and the pages in `docs/` also say first mate, crewmate and captain for the GM, a helper and the person.
+- People talk to one agent, the GM (game master), and the agents that work for it are helpers; code names and the pages in `docs/` also say GM, helper and person for the GM, a helper and the person.
 - Windows and Linux come first; iPhone and iPad work is out of this release, so a change need not edit the phone apps.
 - The original GitHub jobs are in `.github/upstream-workflows/` and do not run, so there are no batches; `.github/workflows/checks.yml` checks each pull request (`docs/contributions.md`), and before pushing you run `pnpm check:quick` and the tests near your change and say what you ran.
 - Before calling anything a person sees done, press every choice on it in the real window and check that it does what its words promise (`docs/testing/before-done.md`).
@@ -34,14 +34,14 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Build the agent's reach, never its verdicts.** Hard-code only held typed facts, effect consent and physical limits; refusals say what passes (`docs/delivery-rigor.md`, `docs/agents-reach.md`).
 - **A test runs on the Mac only when it needs a Mac.**
 - **Integrations reach every surface the same way** (`docs/integrations.md`).
-- **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/helper.md`, "A new feature").
+- **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/work-mode.md`, "A new feature").
 - **Assume nobody visits the GM's computer**: give the person full control from another computer's HeyGM window (`docs/principles.md`, 2026-12-20).
 - **Only a click updates the home first; other computers and apps only catch up** (`docs/principles.md`).
 - **The person decides and grants permission; the GM and its helpers do the work, every mechanical step included** (`docs/principles.md`, `docs/required-actions.md`).
 
 ## Rules no check will stop you from breaking
 
-- **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
+- **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person (`docs/local-code-signing.md`, "In a helper's working copy").
 - **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).
 - **Tests.** Get the maintainer’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally, call an edited test a flake or crash an app on purpose on a Mac someone uses (`docs/testing.md`, "A crash on purpose").
 - **Pictures.** Photograph changed views before the first edit and after; show old and new rule wording side by side (`docs/testing.md`, "Capturing pictures of a change").
@@ -49,7 +49,7 @@ Vision and interaction: `.claude/skills/heygm-design/readme.md`.
 - **Vision.** Align with `STRATEGY.md`; edit it only on the maintainer’s deliberate ask or approval.
 - **Served text.** Served text and automatic host behavior speak for every project, never this repository’s setup (`docs/orchestrator-contract.md`, "What the served text may name").
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
-- **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
+- **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/gm-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
 - **One owner.** Find the store’s sole writer before writing (`docs/primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
 - **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).

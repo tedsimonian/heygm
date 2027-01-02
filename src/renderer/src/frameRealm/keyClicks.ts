@@ -9,7 +9,7 @@ import { clickedCommand } from "../app/keyClick";
  * marked with one of its own commands (`data-key-command`, which each entry
  * of `PanelProps.keys` carries). The window checks the command is this
  * panel's and has a key, and shows its reminder; a page it does not answer,
- * such as a crewmate's draft, goes unheard. Heard at capture, since a
+ * such as a helper's draft, goes unheard. Heard at capture, since a
  * control may go with its own click. Returns how to stop.
  */
 export function followKeyClicks(doc: Document, bridge: FrameBridgeApi): () => void {

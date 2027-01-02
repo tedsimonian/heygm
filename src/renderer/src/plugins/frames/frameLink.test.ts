@@ -4,7 +4,7 @@ import { type FrameLinkSteps, noteDroppedLinkMessage, openFrameLink } from "./fr
 /**
  * A card frame's link, step by step: each step that does not open it
  * leaves one quiet line on the console saying why, and the one that does
- * says so too (FI3-1093).
+ * says so too.
  */
 
 const PR = "https://github.com/octo/meterlab/pull/58";
@@ -121,9 +121,9 @@ describe("openFrameLink", () => {
 describe("noteDroppedLinkMessage", () => {
   it("names a dropped link message with its address, and nothing else", () => {
     vi.spyOn(console, "info").mockImplementation(() => {});
-    noteDroppedLinkMessage({ fm: 2, type: "link", href: PR }, "its frame is gone");
-    noteDroppedLinkMessage({ fm: 2, type: "link" }, "its message is not one the bridge sends");
-    noteDroppedLinkMessage({ fm: 2, type: "resize", height: 1 }, "its frame is gone");
+    noteDroppedLinkMessage({ gm: 2, type: "link", href: PR }, "its frame is gone");
+    noteDroppedLinkMessage({ gm: 2, type: "link" }, "its message is not one the bridge sends");
+    noteDroppedLinkMessage({ gm: 2, type: "resize", height: 1 }, "its frame is gone");
     noteDroppedLinkMessage("noise", "its frame is gone");
     expect(lines()).toEqual([
       `[heygm] link ${PR}: not opened, its frame is gone`,

@@ -15,7 +15,7 @@ type ProjectBook = RunbookView & { project: ProjectRunbookView };
  * Settings, Runbooks' From your projects (docs/runbooks.md, "From a
  * project"): each runbook a repository's own folder brings, grouped by the
  * project it serves, naming its repository and commit. Its switch puts up
- * the add card the first time, and a change the captain did not merge
+ * the add card the first time, and a change the person did not merge
  * shows each changed file Before and After with Apply, which takes the
  * commit shown.
  */
@@ -127,7 +127,7 @@ export function ProjectRunbookGroup({
   );
 }
 
-/** A change to an added runbook's folder the captain did not merge, with Apply at its commit. */
+/** A change to an added runbook's folder the person did not merge, with Apply at its commit. */
 function Waiting({
   book,
   saving,

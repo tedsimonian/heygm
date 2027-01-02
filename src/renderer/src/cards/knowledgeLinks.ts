@@ -89,7 +89,7 @@ export function useKnowledgeLinks(body: string): KnowledgeLinks {
 /**
  * A click or Enter on a linked reference: the Knowledge browser comes to
  * the front with its inspector on that entry, at its current revision. A
- * body the captain cannot act on now (`admitted` false) opens nothing.
+ * body the person cannot act on now (`admitted` false) opens nothing.
  * Opening reads: it records no use and checks nothing.
  */
 export function knowledgeReferenceGesture(

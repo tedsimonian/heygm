@@ -14,7 +14,7 @@ import { TaskService } from "../tasks/taskService";
 import { ChangePresentations } from "./changePresentations";
 
 /**
- * INF-3749's free-form part, as the captain amended it: "the freeform part
+ * An earlier task's free-form part, as the person amended it: "the freeform part
  * should replace the structured content in 'what changed' instead. it should
  * be a freeform expression of what changed, and it should follow the
  * picture-first principle as well". The pictures are the project's own
@@ -23,7 +23,7 @@ import { ChangePresentations } from "./changePresentations";
 
 const HEAD = "5ca2d466ee21f9733827383f23df81f3874e0d10";
 const TASK = "ab12cd34";
-const BRANCH = `fm/task-${TASK}`;
+const BRANCH = `heygm/task-${TASK}`;
 const risk = Object.fromEntries(
   RISK_DIMENSIONS.map((dimension) => [
     dimension,
@@ -35,7 +35,7 @@ afterEach(() => {
   for (const close of closes.splice(0)) close();
 });
 
-/** A crewmate's part: a drawn figure of the change, a picture beside its sentence, the rest folded. */
+/** A helper's part: a drawn figure of the change, a picture beside its sentence, the rest folded. */
 const PART = [
   '<figure aria-label="Reply line before and after"><svg viewBox="0 0 750 120" width="100%"><rect x="0" y="20" width="300" height="80" fill="var(--bg-2)"/><text x="20" y="64">Before: two lines</text><rect x="420" y="20" width="300" height="80" fill="var(--accent-dim)"/><text x="440" y="64">After: one line</text></svg></figure>',
   "<p>The reply sits on one line under its card.</p>",

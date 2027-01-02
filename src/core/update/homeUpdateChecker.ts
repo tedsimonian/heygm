@@ -1,12 +1,12 @@
 import type { HostCapabilities } from "../host";
-import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { StudioSupervisor } from "../orchestrator/studioSupervisor";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { channelPolicyOf } from "./channelLock";
 import { createInstalledUpdateChecker } from "./updateChecker";
-import { crewWorkFor } from "./updateWork";
+import { studioWorkFor } from "./updateWork";
 
 /**
- * The home's update checker, saving running crew work before an update
+ * The home's update checker, saving running studio work before an update
  * replaces the copy and following any channel locked by managed policy
  * (docs/alpha.md, docs/managed-policy.md).
  */
@@ -19,7 +19,7 @@ export function startHomeUpdateChecker({
     HostCapabilities,
     "app" | "macUpdates" | "openExternal" | "relaunch" | "endForInstaller"
   >;
-  supervisor: Pick<CrewSupervisor, "updates">;
+  supervisor: Pick<StudioSupervisor, "updates">;
   policy: ManagedPolicyOwner;
 }) {
   return createInstalledUpdateChecker({
@@ -28,9 +28,9 @@ export function startHomeUpdateChecker({
     openExternal: (url) => host.openExternal(url),
     ...(host.relaunch ? { relaunch: host.relaunch } : {}),
     ...(host.endForInstaller ? { endForInstaller: host.endForInstaller } : {}),
-    // This computer's crew saves its running work before an update
+    // This computer's studio saves its running work before an update
     // replaces the copy (docs/alpha.md, "Saving work before an update").
-    work: crewWorkFor(supervisor.updates),
+    work: studioWorkFor(supervisor.updates),
     // An update channel the organization locks is the one read (docs/managed-policy.md).
     policy: channelPolicyOf(policy),
   });

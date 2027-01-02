@@ -237,6 +237,6 @@ it("compacts a long session at the reserve the file states, instead of Pi's", as
   expect(await run({ reserveTokens: 90000 })).toBeGreaterThan(0);
   // Kept history stated past the window still leaves the summary its room.
   expect(await run({ reserveTokens: 90000, keepRecentTokens: 1e8 })).toBeGreaterThan(0);
-  // A session capped below the window, as the first mate's is, keeps turns below that cap.
+  // A session capped below the window, as the GM's is, keeps turns below that cap.
   expect(await run({ reserveTokens: 4096, keepRecentTokens: 1e8 }, 30000)).toBeGreaterThan(0);
 });

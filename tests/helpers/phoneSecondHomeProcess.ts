@@ -1,5 +1,5 @@
 /**
- * INF-5265: the phone part's second computer (tests/helpers/phoneSecondHome.ts), a disposable real home in a process
+ * The phone part's second computer (tests/helpers/phoneSecondHome.ts), a disposable real home in a process
  * of its own, so its HOME, port and stand-in relay are its own. Its arguments are the private file its control
  * address is written to and the computer's name.
  */

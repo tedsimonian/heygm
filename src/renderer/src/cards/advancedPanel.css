@@ -1,5 +1,5 @@
 /* Advanced information beside a card or a job (docs/advanced-information.md). */
-.fm-advanced {
+.gm-advanced {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -10,20 +10,20 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-.fm-advanced > header {
+.gm-advanced > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   padding: 12px 12px 4px var(--space-4);
 }
-.fm-advanced h2 {
+.gm-advanced h2 {
   margin: 0;
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--fg-1);
 }
-.fm-advanced > .body {
+.gm-advanced > .body {
   flex: 1;
   min-height: 0;
   margin: 0;
@@ -35,27 +35,27 @@
   gap: var(--space-3);
   padding: var(--space-4);
 }
-.fm-advanced .body > button {
+.gm-advanced .body > button {
   align-self: flex-start;
 }
-.fm-advanced p {
+.gm-advanced p {
   margin: 0;
 }
-.fm-advanced .quiet {
+.gm-advanced .quiet {
   color: var(--fg-3);
   overflow-wrap: anywhere;
 }
-.fm-advanced code {
+.gm-advanced code {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
-.fm-advanced ol,
-.fm-advanced ul {
+.gm-advanced ol,
+.gm-advanced ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.fm-advanced .did li {
+.gm-advanced .did li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-3);
@@ -63,12 +63,12 @@
   border-bottom: 1px solid var(--line-1);
   overflow-wrap: anywhere;
 }
-.fm-advanced .did .age {
+.gm-advanced .did .age {
   color: var(--fg-3);
   font-size: var(--text-xs);
   white-space: nowrap;
 }
-.fm-advanced .risks li {
+.gm-advanced .risks li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2px var(--space-3);
@@ -76,76 +76,76 @@
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--line-1);
 }
-.fm-advanced .risks b {
+.gm-advanced .risks b {
   font-weight: 600;
   color: var(--fg-1);
 }
-.fm-advanced .risks .means,
-.fm-advanced .risks .why {
+.gm-advanced .risks .means,
+.gm-advanced .risks .why {
   grid-column: 1 / -1;
 }
-.fm-advanced .risks .why {
+.gm-advanced .risks .why {
   color: var(--fg-3);
 }
-.fm-risk-steps {
+.gm-risk-steps {
   display: inline-flex;
   gap: 3px;
 }
-.fm-risk-steps i {
+.gm-risk-steps i {
   box-sizing: border-box;
   width: 14px;
   height: 10px;
   border: 1.5px solid currentColor;
   border-radius: 2px;
 }
-.fm-risk-steps i[data-on] {
+.gm-risk-steps i[data-on] {
   background: currentColor;
 }
-.fm-advanced .copy {
+.gm-advanced .copy {
   width: 100%;
   max-width: 320px;
 }
-.fm-advanced .copy > path {
+.gm-advanced .copy > path {
   fill: none;
   stroke-width: 4;
 }
-.fm-advanced .copy > path.game {
+.gm-advanced .copy > path.game {
   stroke: var(--ok);
 }
-.fm-advanced .copy > path.work {
+.gm-advanced .copy > path.work {
   stroke: var(--accent);
 }
-.fm-advanced .copy > path.later {
+.gm-advanced .copy > path.later {
   stroke: var(--line-3, var(--line-2));
   stroke-dasharray: 6 6;
 }
-.fm-advanced .copy g.game {
+.gm-advanced .copy g.game {
   fill: var(--ok);
 }
-.fm-advanced .copy g.work {
+.gm-advanced .copy g.work {
   fill: var(--accent);
 }
-.fm-advanced .key {
+.gm-advanced .key {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
 }
-.fm-advanced .key li {
+.gm-advanced .key li {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
-.fm-advanced .key li::before {
+.gm-advanced .key li::before {
   content: "";
   width: 12px;
   height: 12px;
   background: var(--ok);
 }
-.fm-advanced .key li.work::before {
+.gm-advanced .key li.work::before {
   background: var(--accent);
 }
 /* The door to it, on the card's foot. */
-.fm-advanced-button {
+.gm-advanced-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -160,21 +160,21 @@
   color: var(--fg-2);
   cursor: pointer;
 }
-.fm-advanced-button[data-small] {
+.gm-advanced-button[data-small] {
   width: 32px;
 }
-.fm-advanced-button[data-small] > span {
+.gm-advanced-button[data-small] > span {
   display: none;
 }
-.fm-advanced-button:hover {
+.gm-advanced-button:hover {
   background: var(--bg-3);
   color: var(--fg-1);
 }
-.fm-advanced-button:focus-visible {
+.gm-advanced-button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.fm-advanced-button::before {
+.gm-advanced-button::before {
   content: "";
   box-sizing: border-box;
   width: 16px;
@@ -183,20 +183,20 @@
   border-radius: 3px;
   background: linear-gradient(currentColor, currentColor) 100% 0 / 5px 100% no-repeat;
 }
-.fm-advanced-button:dir(rtl)::before {
+.gm-advanced-button:dir(rtl)::before {
   background-position: 0 0;
 }
-.fm-record-advanced {
+.gm-record-advanced {
   display: flex;
   padding: 0 var(--space-3) var(--space-1);
 }
 /* AI and cost: one row for each fact, its name before it. */
-.fm-advanced .fm-record-strip .cells {
+.gm-advanced .gm-record-strip .cells {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
-.fm-advanced .fm-record-strip .cell {
+.gm-advanced .gm-record-strip .cell {
   display: grid;
   grid-template-columns: 7.5em minmax(0, 1fr);
   gap: var(--space-3);
@@ -205,7 +205,7 @@
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--line-1);
 }
-.fm-advanced .fm-record-strip .cell .label {
+.gm-advanced .gm-record-strip .cell .label {
   margin: 0;
   color: var(--fg-3);
   font-family: inherit;
@@ -213,7 +213,7 @@
   letter-spacing: normal;
   text-transform: none;
 }
-.fm-advanced .fm-record-strip .cell .value {
+.gm-advanced .gm-record-strip .cell .value {
   min-width: 0;
   color: var(--fg-1);
   font-family: inherit;

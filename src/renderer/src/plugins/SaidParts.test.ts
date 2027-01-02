@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { wholePartsShown } from "./SaidParts";
 
-// INF-8181's plan, "Whole parts only": widths are the header's 11 px mono,
+// A plan, "Whole parts only": widths are the header's 11 px mono,
 // 6.6 px a character, as measured with the app's own font; the dot is one
 // character and 4 px each side. Room is 142 px at a 300 px rail and 226 px
 // at a 384 px rail.

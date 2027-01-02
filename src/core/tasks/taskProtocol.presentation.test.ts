@@ -25,7 +25,7 @@ import type { TaskService } from "./taskService";
  */
 
 describe("the task protocol (task-system P3)", () => {
-  // INF-2255: the retained 41-row measurement found two complete place,
+  // The retained 41-row measurement found two complete place,
   // posture and move readings across a presentation refresh and its board.
   it("shares refreshed facts with its board, but drops them on a new invalidation or task write", () => {
     let reachable = true;
@@ -36,7 +36,7 @@ describe("the task protocol (task-system P3)", () => {
     }));
     const posture = vi.fn(
       (record: import("../storage/taskRecords").TaskRecord): WorkPosture =>
-        record.gate ? { state: "idle", reason: "captain" } : { state: "idle", reason: "inactive" },
+        record.gate ? { state: "idle", reason: "person" } : { state: "idle", reason: "inactive" },
     );
     const f = taskProtocolFixture({ place, workPosture: posture });
     try {
@@ -56,7 +56,7 @@ describe("the task protocol (task-system P3)", () => {
       const first = f.protocol.board();
       console.info(
         JSON.stringify({
-          intent: "INF-2255 refresh publication",
+          intent: "HGM-2255 refresh publication",
           placeReads: place.mock.calls.length,
           postureReads: posture.mock.calls.length,
         }),
@@ -73,11 +73,11 @@ describe("the task protocol (task-system P3)", () => {
 
       reachable = true;
       f.protocol.refreshPresentation();
-      f.tasks.placement.setGate("work", { kind: "captain", ref: "review" });
+      f.tasks.placement.setGate("work", { kind: "person", ref: "review" });
       expect(f.protocol.board()).toEqual(f.fresh());
       expect(f.protocol.board().tasks[0]?.workPosture).toEqual({
         state: "idle",
-        reason: "captain",
+        reason: "person",
       });
     } finally {
       f.protocol.dispose();
@@ -85,7 +85,7 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2255: a nested owner's publication must not inherit the older live facts.
+  // A nested owner's publication must not inherit the older live facts.
   it("keeps a nested presentation invalidation fresh during refresh publication", () => {
     let reach: TaskPlace["reach"] = "in-reach";
     const place = () => ({ name: "Studio Mac", where: "on Studio Mac", reach });
@@ -131,10 +131,10 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: the row cache already owns current records; a presentation
+  // The row cache already owns current records; a presentation
   // pass must not rebuild them from SQLite merely to publish live facts.
   it("refreshes presentation from cached records including pending creates and closes", () => {
-    const f = taskProtocolFixture({ workPosture: () => ({ state: "idle", reason: "captain" }) });
+    const f = taskProtocolFixture({ workPosture: () => ({ state: "idle", reason: "person" }) });
     try {
       f.tasks.create({ id: "old", title: "Keep Tasks responsive", prompt: "", repoId: "r1" });
       seedDelivery(f.tasks, "old", {
@@ -150,7 +150,7 @@ describe("the task protocol (task-system P3)", () => {
       } finally {
         parse.mockRestore();
       }
-      console.info(JSON.stringify({ intent: "INF-2186 cached presentation records", parsed }));
+      console.info(JSON.stringify({ intent: "HGM-2186 cached presentation records", parsed }));
       expect(parsed).toBe(0);
       // Consume the first posture publication before measuring an unchanged pass.
       const first = f.protocol.board();
@@ -162,7 +162,7 @@ describe("the task protocol (task-system P3)", () => {
         const requested = links.mock.calls.flatMap(([ids]) => ids);
         console.info(
           JSON.stringify({
-            intent: "INF-2186 warm board links and moves",
+            intent: "HGM-2186 warm board links and moves",
             linkIdsRequested: requested.length,
           }),
         );
@@ -182,9 +182,9 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: borrowing the cached records must preserve intervening writes.
+  // Borrowing the cached records must preserve intervening writes.
   it("does not publish the borrowed presentation snapshot after its callback writes a task", () => {
-    const held: WorkPosture = { state: "idle", reason: "captain" };
+    const held: WorkPosture = { state: "idle", reason: "person" };
     const f = taskProtocolFixture({
       workPosture: (record) => (record.gate ? held : { state: "idle", reason: "inactive" }),
     });
@@ -192,7 +192,7 @@ describe("the task protocol (task-system P3)", () => {
       f.tasks.create({ id: "work", title: "Verify the shared read", prompt: "", repoId: "r1" });
       f.protocol.board();
       f.protocol.refreshPresentation((record) => {
-        f.tasks.placement.setGate(record.id, { kind: "captain", ref: "completion-choice" });
+        f.tasks.placement.setGate(record.id, { kind: "person", ref: "completion-choice" });
       });
       expect(f.events.filter((event) => event.type === "task_changed").at(-1)?.workPosture).toEqual(
         held,
@@ -203,11 +203,11 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: a presentation change rechecks cached rows' live facts, but
+  // A presentation change rechecks cached rows' live facts, but
   // witnesses must read the current cached record, not decode it afresh.
   it("reuses cached task records and derives their posture once during a board recheck", () => {
     let tasks: TaskService | undefined;
-    let posture: WorkPosture = { state: "idle", reason: "captain" };
+    let posture: WorkPosture = { state: "idle", reason: "person" };
     const readPosture = vi.fn((record: import("../storage/taskRecords").TaskRecord) => {
       if (!tasks) throw new Error("Missing task reader");
       expect(tasks.get(record.id)).toBe(record);
@@ -250,10 +250,10 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: a presentation refresh's synchronous task-change listener
+  // A presentation refresh's synchronous task-change listener
   // must reuse the posture it just derived, rather than gathering witnesses again.
   it("derives each row's posture once while publishing a presentation refresh", () => {
-    const posture = vi.fn(() => ({ state: "idle" as const, reason: "captain" as const }));
+    const posture = vi.fn(() => ({ state: "idle" as const, reason: "person" as const }));
     const f = taskProtocolFixture({ workPosture: posture });
     try {
       for (const id of ["one", "two"])
@@ -267,7 +267,7 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-2186: minimized tasks and ready decisions share one staged-card read.
+  // Minimized tasks and ready decisions share one staged-card read.
   it("reads the staged card facts once for a board", () => {
     const f = taskProtocolFixture();
     try {
@@ -281,7 +281,7 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
   it("publishes presentation-only changes through events, detail and sequenced deltas without changing the idle clock", async () => {
-    let posture: WorkPosture = { state: "idle", reason: "captain" };
+    let posture: WorkPosture = { state: "idle", reason: "person" };
     const f = taskProtocolFixture({
       workPosture: () => posture,
     });
@@ -311,7 +311,7 @@ describe("the task protocol (task-system P3)", () => {
     const f = taskProtocolFixture({
       workPosture: (record) => {
         asked.push(record.id);
-        return { state: "idle", reason: record.status === "open" ? "captain" : "inactive" };
+        return { state: "idle", reason: record.status === "open" ? "person" : "inactive" };
       },
     });
     f.tasks.create({ id: "parent", title: "Old parent", prompt: "p", repoId: "r1" });
@@ -333,7 +333,7 @@ describe("the task protocol (task-system P3)", () => {
     const counts = board.projects.find((project) => project.repo?.name === "nimbus-api")?.counts;
     expect(counts).toMatchObject({ open: 1, active: 0, doneRecent: 0, needsYou: 0 });
     expect(f.protocol.projects()).toEqual(board.projects);
-    // INF-2255: neither the board nor project counts repeats that same reading.
+    // Neither the board nor project counts repeats that same reading.
     expect(asked).toEqual([]);
     // Its close published the row; the next walk answers the move, writing nothing.
     f.tasks.close("live", { status: "done", reason: "settled", actor: "host" });
@@ -346,12 +346,12 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
-  it("says on each live work row which lifecycle moves it allows and whether its waiting card merges (FI3-1014 piece 4)", () => {
+  it("says on each live work row which lifecycle moves it allows and whether its waiting card merges", () => {
     const { tasks, protocol, cards } = taskProtocolFixture();
     tasks.create({ id: "a", title: "A", prompt: "p", repoId: "r1" });
     tasks.create({ id: "b", title: "B", prompt: "p", repoId: "r1", blockedBy: ["a"] });
     tasks.starts.dispatch("a", {
-      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "fm/a" },
+      workspace: { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/a", branch: "heygm/a" },
       accountId: null,
       assignee: "helper 1",
     });
@@ -359,7 +359,7 @@ describe("the task protocol (task-system P3)", () => {
     cards.push({
       id: "card-a",
       taskId: "a",
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Merge?",
       meta: "",
@@ -380,7 +380,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(view("b")?.waitingCardMerges).toBeUndefined();
     const blocked = view("b");
     if (!blocked) throw new Error("The blocked work row is missing.");
-    // INF-1879 adds two explicit endings; their refusal words come from the move-policy owner.
+    // An earlier task adds two explicit endings; their refusal words come from the move-policy owner.
     const policy = taskMovesOf(blocked);
     expect(blocked.moves).toEqual({
       "answer-done": policy?.["answer-done"],
@@ -405,19 +405,19 @@ describe("the task protocol (task-system P3)", () => {
 
   it("reads the gate on an active row: held, and waiting on you only while its card is up", () => {
     const { tasks, protocol, cards } = taskProtocolFixture();
-    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/x", branch: "fm/x" };
+    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/x", branch: "heygm/x" };
     for (const id of ["capped", "carded", "timed", "free"]) {
       tasks.create({ id, title: id, prompt: "p", repoId: "r1" });
       tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "helper 1" });
     }
-    // A round cap before the Firstmate's card: held, and the Firstmate's
-    // turn - not the captain's, so not waiting on him.
-    tasks.placement.setGate("capped", { kind: "captain", ref: "abc1234", reason: "the CI cap" });
-    // The card the gate names is up: the captain's turn.
-    tasks.placement.setGate("carded", { kind: "captain", ref: "card-fm-9", reason: "the CI cap" });
+    // A round cap before the GM's card: held, and the GM's
+    // turn - not the person's, so not waiting on him.
+    tasks.placement.setGate("capped", { kind: "person", ref: "abc1234", reason: "the CI cap" });
+    // The card the gate names is up: the person's turn.
+    tasks.placement.setGate("carded", { kind: "person", ref: "card-gm-9", reason: "the CI cap" });
     cards.push({
-      id: "card-fm-9",
-      author: "firstmate",
+      id: "card-gm-9",
+      author: "gm",
       priority: 1,
       title: "Retry?",
       meta: "",
@@ -431,14 +431,14 @@ describe("the task protocol (task-system P3)", () => {
     tasks.capture.fileHostCardTask({
       id: "host-row",
       title: "Your GM hit a problem",
-      cardId: "card-fm-9",
+      cardId: "card-gm-9",
     });
     const board = protocol.board();
     const view = (id: string) => board.tasks.find((task) => task.id === id);
     expect(view("capped")?.flags).toMatchObject({ held: true, needsYou: false });
     expect(view("carded")).toMatchObject({
       flags: { held: true, needsYou: true },
-      waitingCardId: "card-fm-9",
+      waitingCardId: "card-gm-9",
     });
     expect(view("timed")?.flags).toMatchObject({ held: true, needsYou: false });
     expect(view("free")?.flags).toMatchObject({ held: false, needsYou: false });
@@ -446,7 +446,7 @@ describe("the task protocol (task-system P3)", () => {
       kind: "operation",
       status: "open",
       flags: { held: true, needsYou: true, ready: false },
-      waitingCardId: "card-fm-9",
+      waitingCardId: "card-gm-9",
     });
     for (const id of ["capped", "carded", "timed", "free"]) {
       const record = tasks.get(id);
@@ -454,12 +454,12 @@ describe("the task protocol (task-system P3)", () => {
     }
   });
 
-  // INF-17075: a step whose card waits on other work or a tag, and a merge
-  // card whose Merge waits on its crewmate's newer card, read as Waiting on
-  // you though the captain could do nothing yet.
-  it("lists neither a held merge card nor a step held on other work as waiting on the captain", () => {
+  // A step whose card waits on other work or a tag, and a merge
+  // card whose Merge waits on its helper's newer card, read as Waiting on
+  // you though the person could do nothing yet.
+  it("lists neither a held merge card nor a step held on other work as waiting on the person", () => {
     const { tasks, protocol, cards } = taskProtocolFixture();
-    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/m", branch: "fm/m" };
+    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/m", branch: "heygm/m" };
     for (const id of ["held", "ready"]) {
       tasks.create({ id, title: `Keep kept jobs (${id})`, prompt: "p", repoId: "r1" });
       tasks.starts.dispatch(id, { workspace, accountId: null, assignee: "helper 1" });
@@ -478,18 +478,18 @@ describe("the task protocol (task-system P3)", () => {
     const mergeCard = (taskId: string, held: boolean): Card => ({
       id: `card-${taskId}-merge`,
       taskId,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: "fix(home-move): keep kept jobs on the computer that runs them",
-      meta: "crewmate",
+      meta: "helper",
       body: `${held ? heldLine("pushed", [merge]) : ""}<h3>Why</h3><p>Kept jobs stay listed where they run.</p>`,
       actions: held ? [discard, { id: DECLINE_ACTION_ID, label: DECLINE_LABEL }] : [merge, discard],
       status: "ready",
       createdAt: 1,
     });
     cards.push(mergeCard("held", true), mergeCard("ready", false));
-    tasks.placement.setGate("held", { kind: "captain", ref: "card-held-merge" });
-    tasks.placement.setGate("ready", { kind: "captain", ref: "card-ready-merge" });
+    tasks.placement.setGate("held", { kind: "person", ref: "card-held-merge" });
+    tasks.placement.setGate("ready", { kind: "person", ref: "card-ready-merge" });
     // A step that waits for a prerequisite and a tag, as a release step does.
     tasks.create({ id: "build", title: "Build the scheduler", prompt: "p", repoId: "r1" });
     const source = tasks.create({
@@ -537,10 +537,10 @@ describe("the task protocol (task-system P3)", () => {
     expect(step?.waits?.some((wait) => wait.kind === "decision")).toBe(false);
     expect(nowGroupOf(step as TaskView)).toBe("queued");
     expect(board.projects.find((project) => project.key === "NIA")?.counts.waitingOnYou).toBe(1);
-    // The work it waits on merges and its card comes up: now it asks the captain.
+    // The work it waits on merges and its card comes up: now it asks the person.
     seedDelivery(tasks, "build", { mergedSha: "a".repeat(40) });
     tasks.close("build", { status: "done", reason: "merged", actor: "host" });
-    expect(tasks.delivery.presentCaptainAction(step?.id ?? "")?.state).toBe("ready");
+    expect(tasks.delivery.presentPersonAction(step?.id ?? "")?.state).toBe("ready");
     const up = protocol.board();
     const shown = up.tasks.find((task) => task.id === step?.id);
     expect(shown).toMatchObject({ requiredAction: { state: "ready" }, flags: { needsYou: true } });
@@ -549,9 +549,9 @@ describe("the task protocol (task-system P3)", () => {
     expect(up.projects.find((project) => project.key === "NIA")?.counts.waitingOnYou).toBe(2);
   });
 
-  it("retains a declared hold without listing a cardless task as waiting on the captain (FI3-702)", () => {
+  it("retains a declared hold without listing a cardless task as waiting on the person", () => {
     const { tasks, protocol } = taskProtocolFixture();
-    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/w", branch: "fm/w" };
+    const workspace = { repoDir: "/fleet/nimbus-api", worktreeDir: "/wt/w", branch: "heygm/w" };
     tasks.create({ id: "w", title: "Release", prompt: "p", repoId: "r1" });
     tasks.starts.dispatch("w", { workspace, accountId: null, assignee: "helper 1" });
     tasks.turns.setActivity("w", "running");
@@ -561,24 +561,24 @@ describe("the task protocol (task-system P3)", () => {
     });
     const waiting = protocol.board();
     const row = waiting.tasks.find((task) => task.id === "w");
-    expect(row).toMatchObject({ captainWait: true, waitingCardId: null });
+    expect(row).toMatchObject({ personWait: true, waitingCardId: null });
     expect(row?.flags.needsYou).toBe(true);
     expect(row && nowGroupOf(row)).toBe("working");
     expect(waiting.projects.find((project) => project.key === "NIA")?.counts.waitingOnYou).toBe(0);
     // It survives the wire the window reads the board through.
-    expect(taskBoardSchema.parse(waiting).tasks.find((task) => task.id === "w")?.captainWait).toBe(
+    expect(taskBoardSchema.parse(waiting).tasks.find((task) => task.id === "w")?.personWait).toBe(
       true,
     );
 
     // The next turn releases it.
     expect(tasks.turns.clearDeclaration("w")).toBe(true);
     const moved = protocol.board().tasks.find((task) => task.id === "w");
-    expect(moved?.captainWait).toBeUndefined();
+    expect(moved?.personWait).toBeUndefined();
     expect(moved && nowGroupOf(moved)).toBe("working");
     expect(tasks.turns.clearDeclaration("w")).toBe(false);
   });
 
-  // INF-11967: the refresh no longer publishes a row whose board row and newest task change
+  // The refresh no longer publishes a row whose board row and newest task change
   // already carry what it reads, so a write's refresh 250 ms later sends no second board push.
   // The rule it must keep: once a refresh has run and the push after it has gone out, every live
   // row on the board and its newest task change carry the posture and place that refresh read,
@@ -586,7 +586,7 @@ describe("the task protocol (task-system P3)", () => {
   // came in before it. A bounded check: every sequence of up to four such events, after the first
   // board and refresh a running app has already made. "b" waits on "a", so a push that rebuilds
   // "a" rebuilds "b" too, as a blocker's write moves its waiter with no write of the waiter's own.
-  // A push's board goes out on a timer after its build (`sendTurn`, INF-16804), so a push event
+  // A push's board goes out on a timer after its build (`sendTurn`), so a push event
   // also sends the board the push before it built.
   it("leaves each live row's board row and newest change carrying what the refresh read, across every order of four events", () => {
     type Kind = "write" | "write-both" | "silent-a" | "silent-b" | "read" | "push" | "refresh";
@@ -643,7 +643,7 @@ describe("the task protocol (task-system P3)", () => {
               repoId: "r1",
               status: "active",
             });
-          f.tasks.graph.link("a", "b", "blocks", "firstmate");
+          f.tasks.graph.link("a", "b", "blocks", "gm");
           vi.runOnlyPendingTimers();
           f.protocol.refreshPresentation();
           vi.runAllTimers();
@@ -673,7 +673,7 @@ describe("the task protocol (task-system P3)", () => {
           let board: TaskBoard | null | undefined;
           for (const push of f.carried())
             board =
-              push.channel === "inf:tasks"
+              push.channel === "gm:tasks"
                 ? (push.payload as TaskBoard)
                 : board && applyTaskBoardDelta(board, push.payload as TaskBoardDelta);
           for (const id of ["a", "b"]) {

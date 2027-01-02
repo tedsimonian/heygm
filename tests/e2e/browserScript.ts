@@ -7,7 +7,7 @@ import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { providerMessages } from "./providerRequest";
 
 /**
- * A scripted crewmate's browser commands and how it reads their answers
+ * A scripted helper's browser commands and how it reads their answers
  * (docs/axi-commands.md): the command it runs in its shell, the browser's
  * answer in the browser's own words, a command that ran past the shell's
  * limit read again with the next look, and the refs an outline names.
@@ -17,7 +17,7 @@ import { providerMessages } from "./providerRequest";
 export const MOCK_LEAVE_WAITING = "Leave waiting";
 
 /**
- * A crewmate's browser command, as it runs it in its shell
+ * A helper's browser command, as it runs it in its shell
  * (docs/axi-commands.md): `heygm-browser-axi` and its arguments, each one
  * shell word. Pi serves the shell as `bash` and Claude's client as `Bash`
  * (`servedToolName`), so one script drives both.
@@ -77,7 +77,7 @@ function stillRunning(text: string): boolean {
 }
 
 /**
- * INF-634: the shell may legitimately become a job before the launcher
+ * The shell may legitimately become a job before the launcher
  * reaches the app, or after its bounded grace. Its receipt is not browser
  * output. Resume from that job's exit wake, or the wake that says a quit
  * stopped it, never by sending the action again. Keep message positions so
@@ -114,17 +114,17 @@ export function browserShellMessages(messages: ReturnType<typeof providerMessage
 const HOLE = "\u0000";
 
 /**
- * The job a crewmate's wake says ended, read in the wake renderer's own
+ * The job a helper's wake says ended, read in the wake renderer's own
  * words: its exit, or that the app's quit or end stopped it. A job the quit
  * stopped never exits, so its wake after the restart is the only end the
- * crewmate hears of it.
+ * helper hears of it.
  */
 function endedJob(wake: string): string | undefined {
   for (const interrupted of [undefined, "quit", "crash", "client"] as const) {
     const [before, after] = renderWake({
       facts: {
         kind: "job-exit",
-        to: "crewmate",
+        to: "helper",
         jobId: HOLE,
         command: HOLE,
         exitCode: 0,
@@ -150,7 +150,7 @@ function exitOf(wake: string, id: string): boolean {
   const exit = renderWake({
     facts: {
       kind: "job-exit",
-      to: "crewmate",
+      to: "helper",
       jobId: id,
       command: HOLE,
       exitCode: 0,
@@ -164,7 +164,7 @@ function exitOf(wake: string, id: string): boolean {
  * Whether a shell command of this conversation is still running as a
  * background job: its receipt came back and no exit wake has followed yet,
  * across every message, so several jobs may end in one wake turn. A file a
- * stand-in wrote that way is not written until its job has exited (INF-1128).
+ * stand-in wrote that way is not written until its job has exited.
  */
 export function shellJobsRunning(body: string): boolean {
   const running = new Set<string>();
@@ -257,7 +257,7 @@ export function knownRefOf(
 }
 
 /**
- * A browser journey's next step, looking again first while the crewmate's
+ * A browser journey's next step, looking again first while the helper's
  * last command still runs in its browser: a command past a Pi shell's
  * limit keeps running, and the bare command reads its answer.
  */

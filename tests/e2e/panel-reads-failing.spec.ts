@@ -18,16 +18,16 @@ import { FAILING_READ_ANSWER, seedFailingReadPanel } from "./personalFixtures";
 import { pressKey } from "./windowKeys";
 
 /**
- * The captain's plan for the panel status mark, part 2: a background job of
+ * The person's plan for the panel status mark, part 2: a background job of
  * their own panel that keeps failing gets a mark by the panel's name, the
- * first mate hears it once, Ask the GM - pressed from the
+ * GM hears it once, Ask the GM - pressed from the
  * keyboard - tells it once, and the first run that works clears the mark.
  *
  * - Promised result: after two failed runs that span the app's window, the
  *   mark appears with the failing line on rest, its details say the job
  *   fails with the newest answer and that the panel still shows what it last
- *   read, the first mate's request carries the failing wake, and Ask the
- *   first mate turns to Asked and tells the first mate; once the limit comes
+ *   read, the GM's request carries the failing wake, and Ask the
+ *   GM turns to Asked and tells the GM; once the limit comes
  *   back, the next run clears the row and the mark.
  * - Data: `growth`, whose one job runs every minute and throws the
  *   connector's read limit each time until its `raise-limit` action.
@@ -49,7 +49,7 @@ test.afterAll(async () => {
   await launched?.close();
 });
 
-test("a background job that keeps failing gets a mark, and Ask the GM tells the first mate once", async () => {
+test("a background job that keeps failing gets a mark, and Ask the GM tells the GM once", async () => {
   test.setTimeout(TURNS_FAILING_MS + NEXT_RUN_MS + 90_000);
   const userDataDir = scratchDir("heygm-e2e-panel-reads-failing-");
   const workspace = appPathsFor(userDataDir).personalWorkspaceDir;
@@ -76,7 +76,7 @@ test("a background job that keeps failing gets a mark, and Ask the GM tells the 
     await expect(panelStatusMark(page, "growth")).toHaveCount(0);
   });
 
-  await test.step("the second failed run turns it failing, and the first mate hears it", async () => {
+  await test.step("the second failed run turns it failing, and the GM hears it", async () => {
     await expect.poll(failingOf, { timeout: TURNS_FAILING_MS }).toEqual([
       expect.objectContaining({
         read: { kind: "background", task: "refresh" },
@@ -107,9 +107,7 @@ test("a background job that keeps failing gets a mark, and Ask the GM tells the 
       .poll(() => told(PANEL_READS_ASKED_OPENING), { timeout: 30_000 })
       .toBeGreaterThan(0);
     // A second ask while the first stands tells no one.
-    expect(await page.evaluate(() => window.heygm.plugins.personal.askFirstmate("growth"))).toBe(
-      false,
-    );
+    expect(await page.evaluate(() => window.heygm.plugins.personal.askGm("growth"))).toBe(false);
   });
 
   await test.step("the first run that works clears the row and the mark", async () => {

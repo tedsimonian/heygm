@@ -1,6 +1,6 @@
 # A merged task's read gives its first tag
 
-Part 2 of the captain's approved plan to record the first release of all merged work, built from its Approve and build.
+Part 2 of the person's approved plan to record the first release of all merged work, built from its Approve and build.
 A merged or landed task's `tasks` read now gives `first_tag`: the earliest tag in the project folder whose history holds the merge commit, ordered by the tagged commit's date, or null.
 The host works it out with git at each read and stores nothing, so no model runs to fill it and it cannot go stale.
 A tag is only what a project tagged, so `first_tag` sits beside `first_release` and does not replace it here; a later part of the plan retires `first_release`.

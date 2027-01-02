@@ -13,7 +13,7 @@ import { initAttachmentsDir, keepFiles } from "./attachments";
 import { prepareComposerTurn } from "./composerTurn";
 import { referencedFilesLines } from "./orchestrator/handedPictures";
 import { handOverFiles } from "./orchestrator/pictureHandover";
-import { ATTACHED_FILE_FIRSTMATE_HINT, REFERENCED_FILE_FIRSTMATE_HINT } from "./overflow";
+import { ATTACHED_FILE_GM_HINT, REFERENCED_FILE_GM_HINT } from "./overflow";
 import { LOCAL_MACHINE_ID } from "./session/session";
 
 /** Deterministic PRNG (Mulberry32) so property checks are reproducible. */
@@ -193,7 +193,7 @@ describe("formal verification: message attached files", () => {
       if (!kept) throw new Error("missing kept file");
       const label = `[attached file: ${safeDisplayName(name)}, ${fileSizeWords(payload.length)}]`;
       expect(turn.text).toContain(label);
-      expect(turn.text).toContain(ATTACHED_FILE_FIRSTMATE_HINT);
+      expect(turn.text).toContain(ATTACHED_FILE_GM_HINT);
       expect(turn.text).not.toContain(kept.path);
       expect(turn.text).not.toContain(dir);
       expect(turn.receipt).toBe(`Check file ${c}`);
@@ -258,7 +258,7 @@ describe("formal verification: message attached files", () => {
       expect(turn.text).toContain(
         `[attached file: ${name}, ${fileSizeWords(bytes)}, stays on ${source.computer}: ${path}]`,
       );
-      expect(turn.text).toContain(REFERENCED_FILE_FIRSTMATE_HINT);
+      expect(turn.text).toContain(REFERENCED_FILE_GM_HINT);
 
       // Unified brief/steer formatter handles both home and work computers.
       const brief = referencedFilesLines(

@@ -3,12 +3,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { useShellStore } from "../app/store";
 
 /**
- * What the docked request's field gives Return control (INF-4587, the
- * captain's choice on its review): a return carries words alone, so
+ * What the docked request's field gives Return control (the
+ * person's choice on its review): a return carries words alone, so
  * pictures, files or notes in the field go first as an ordinary reply,
  * words and all; words past a reply's limit hold the return with a plain
  * line, as the field already shows. A reply refused or still preparing
- * keeps the field, and the browser stays the captain's (`held`).
+ * keeps the field, and the browser stays the person's (`held`).
  */
 export async function returnWordsOf(
   cardId: string,

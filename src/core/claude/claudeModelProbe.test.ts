@@ -29,7 +29,7 @@ vi.setConfig({ testTimeout: 10_000 });
  * - a starter or listed id the client no longer serves - it would fail at
  *   spawn, in front of a task;
  * - a family whose newest generation CLAUDE_MODELS does not name - the
- *   FI3-74 shape, where Fable was reachable and never offered;
+ *   an earlier task shape, where Fable was reachable and never offered;
  * - a starter a generation behind its family, unless HELD_BACK says why.
  *
  * Earlier generations the client re-lists (it began answering six of them

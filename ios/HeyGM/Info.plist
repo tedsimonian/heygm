@@ -11,7 +11,7 @@
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
-<!-- INF-1066: permit ProMotion; the display and power state still choose the delivered cadence. -->
+<!-- HGM-1066: permit ProMotion; the display and power state still choose the delivered cadence. -->
 <key>CADisableMinimumFrameDurationOnPhone</key><true/>
 <key>LSRequiresIPhoneOS</key><true/>
 <!-- swift-certificates builds the phone's sign-in certificate and brings BoringSSL as a dependency; connections use iOS TLS. -->
@@ -28,9 +28,9 @@
 <key>NSPhotoLibraryAddUsageDescription</key><string>HeyGM saves a picture or video from a card’s file to your photos when you choose to.</string>
 <key>NSCameraUsageDescription</key><string>HeyGM scans the code you open in Devices on your computer so this phone can join it, and takes the photos you add to a reply.</string>
 <key>NSBonjourServices</key><array><string>_heygm._tcp</string><string>_ssh._tcp</string></array>
-<!-- INF-1903: iOS counts a Tailscale address (100.64.0.0/10) as not local and fails the Mac's self-signed certificate there; PinnedTransport checks the Mac's pin itself (docs/ios.md). -->
+<!-- HGM-1903: iOS counts a Tailscale address (100.64.0.0/10) as not local and fails the Mac's self-signed certificate there; PinnedTransport checks the Mac's pin itself (docs/ios.md). -->
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
-<!-- INF-4794: the relay's grant for this phone's push address arrives as a background push (docs/ios.md, "Card pushes"). -->
+<!-- HGM-4794: the relay's grant for this phone's push address arrives as a background push (docs/ios.md, "Card pushes"). -->
 <key>UIBackgroundModes</key><array><string>remote-notification</string></array>
 <key>UIAppFonts</key><array><string>SpaceGrotesk.ttf</string><string>JetBrainsMono.ttf</string></array>
 </dict></plist>

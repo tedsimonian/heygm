@@ -46,20 +46,20 @@ import {
  * An earlier revision - one a task record's Knowledge used row opened, or
  * one chosen in History - reads as it was, with how it compares to the
  * current revision first in Overview (docs/knowledge.md, "Knowledge used on
- * a task"). Ask about this, under every section, starts the captain's next
+ * a task"). Ask about this, under every section, starts the person's next
  * message with a question about exactly what is shown.
  */
 
 /**
- * The tasks the inspector's words name (FI3-1271): with them, every
+ * The tasks the inspector's words name: with them, every
  * recorded task's key it writes outside a row - a report a source came
- * from, the crewmate who observed, checked or revised it, a Used in row,
+ * from, the helper who observed, checked or revised it, a Used in row,
  * and the finding's and a check's own words - is a link to that task.
  */
 export type InspectorTaskKeys = {
   taskOf: PanelTaskKeys;
   point: Pick<PanelPoint, "peekTask" | "openRecord">;
-  /** The panel's `view.litTaskId` (INF-237). */
+  /** The panel's `view.litTaskId`. */
   litTaskId: string | null;
 };
 export const InspectorTaskKeysContext = createContext<InspectorTaskKeys | null>(null);
@@ -108,14 +108,14 @@ export type InspectorProps = {
   onBack: (() => void) | null;
   /** The entry's current revision, read beside an earlier one for the comparison. */
   current: PanelKnowledgeEntryRead | null;
-  /** Ask about this: starts the captain's next message with a question about what is shown. */
+  /** Ask about this: starts the person's next message with a question about what is shown. */
   onAsk: (() => void) | null;
 };
 
 function Chip({ standing }: { standing: PanelKnowledgeStanding }) {
   return (
     <span
-      className="fm-kb-chip"
+      className="gm-kb-chip"
       data-knowledge-standing={standing}
       data-warn={standingWarns(standing) ? "" : undefined}
     >
@@ -136,16 +136,16 @@ function LinkRow({
   testId: string;
 }) {
   return (
-    <button type="button" className="fm-kb-linkrow" data-knowledge-link={testId} onClick={onOpen}>
-      <span className="fm-kb-linkrow-title">{title}</span>
-      {detail ? <span className="fm-kb-linkrow-detail">{detail}</span> : null}
+    <button type="button" className="gm-kb-linkrow" data-knowledge-link={testId} onClick={onOpen}>
+      <span className="gm-kb-linkrow-title">{title}</span>
+      {detail ? <span className="gm-kb-linkrow-detail">{detail}</span> : null}
     </button>
   );
 }
 
 export function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="fm-kb-block">
+    <section className="gm-kb-block">
       <h4>{title}</h4>
       {children}
     </section>
@@ -154,12 +154,12 @@ export function Block({ title, children }: { title: string; children: ReactNode 
 
 function sourceBlock(source: PanelKnowledgeSource) {
   return (
-    <div key={source.id} className="fm-kb-source" data-knowledge-source={source.id}>
-      <div className="fm-kb-source-origin">
+    <div key={source.id} className="gm-kb-source" data-knowledge-source={source.id}>
+      <div className="gm-kb-source-origin">
         <Words text={originLine(source.origin)} look="quiet" />
       </div>
       <div
-        className="fm-kb-source-check"
+        className="gm-kb-source-check"
         data-knowledge-check={source.check.state}
         data-warn={
           source.check.state === "changed" || source.check.state === "missing" ? "" : undefined
@@ -170,7 +170,7 @@ function sourceBlock(source: PanelKnowledgeSource) {
           when: whenOf(source.capturedAt),
         })}
       </div>
-      <pre className="fm-kb-source-text">{source.text}</pre>
+      <pre className="gm-kb-source-text">{source.text}</pre>
     </div>
   );
 }
@@ -199,7 +199,7 @@ function connectionOf(
 export function AskButton({ onAsk }: { onAsk: (() => void) | null }) {
   if (!onAsk) return null;
   return (
-    <div className="fm-kb-actions fm-kb-ask">
+    <div className="gm-kb-actions gm-kb-ask">
       <Button variant="secondary" size="sm" data-knowledge-ask="" onClick={onAsk}>
         {m.knowledgePanelAskAboutThis()}
       </Button>
@@ -225,11 +225,11 @@ function CompareRow({
   const same = then.trim() === now.trim();
   return (
     <div
-      className="fm-kb-compare-row"
+      className="gm-kb-compare-row"
       data-knowledge-compare-row={name}
       data-changed={same ? undefined : ""}
     >
-      <div className="fm-kb-check-head">
+      <div className="gm-kb-check-head">
         {same
           ? m.knowledgePanelCompareUnchanged({ label })
           : m.knowledgePanelCompareChanged({ label })}
@@ -239,13 +239,13 @@ function CompareRow({
       ) : (
         <>
           <p>
-            <span className="fm-kb-label">
+            <span className="gm-kb-label">
               {m.knowledgePanelRevisionLabel({ revision: String(revision) })}
             </span>{" "}
             {then || m.knowledgePanelNone()}
           </p>
           <p data-knowledge-compare-now="">
-            <span className="fm-kb-label">
+            <span className="gm-kb-label">
               {m.knowledgePanelRevisionLabel({ revision: String(current) })}
             </span>{" "}
             {now || m.knowledgePanelNone()}
@@ -283,7 +283,7 @@ export function Inspector({
   onAsk,
 }: InspectorProps) {
   const back = onBack ? (
-    <div className="fm-kb-back">
+    <div className="gm-kb-back">
       <Button variant="secondary" size="sm" onClick={onBack}>
         {m.knowledgePanelBack()}
       </Button>
@@ -291,25 +291,25 @@ export function Inspector({
   ) : null;
   if (!selection) {
     return (
-      <div className="fm-kb-inspector-inner" data-knowledge-inspector="">
+      <div className="gm-kb-inspector-inner" data-knowledge-inspector="">
         {back}
-        <p className="fm-kb-quiet">{m.knowledgePanelSelectPrompt()}</p>
+        <p className="gm-kb-quiet">{m.knowledgePanelSelectPrompt()}</p>
       </div>
     );
   }
   if (!read) {
     return (
-      <div className="fm-kb-inspector-inner" data-knowledge-inspector="">
+      <div className="gm-kb-inspector-inner" data-knowledge-inspector="">
         {back}
-        <p className="fm-kb-quiet">{m.knowledgePanelReading()}</p>
+        <p className="gm-kb-quiet">{m.knowledgePanelReading()}</p>
       </div>
     );
   }
   if (read.state !== "ready") {
     return (
-      <div className="fm-kb-inspector-inner" data-knowledge-inspector="">
+      <div className="gm-kb-inspector-inner" data-knowledge-inspector="">
         {back}
-        <p className="fm-kb-quiet">
+        <p className="gm-kb-quiet">
           {read.state === "missing" ? m.knowledgePanelEntryMissing() : read.reason}
         </p>
       </div>
@@ -338,9 +338,9 @@ export function Inspector({
       .join(" ");
 
   const compare = (): ReactNode => (
-    <section className="fm-kb-block fm-kb-compare" data-knowledge-compare="">
+    <section className="gm-kb-block gm-kb-compare" data-knowledge-compare="">
       <h4>{m.knowledgePanelCompareHeading()}</h4>
-      <p className="fm-kb-note">
+      <p className="gm-kb-note">
         {m.knowledgePanelCompareNote({
           revision: String(entry.revision),
           current: String(entry.current),
@@ -380,11 +380,11 @@ export function Inspector({
             />
           )}
           <div
-            className="fm-kb-compare-row"
+            className="gm-kb-compare-row"
             data-knowledge-compare-row="sources"
             data-changed={sourcesOf(entry) === sourcesOf(now) ? undefined : ""}
           >
-            <div className="fm-kb-check-head">
+            <div className="gm-kb-check-head">
               {sourcesOf(entry) === sourcesOf(now)
                 ? m.knowledgePanelCompareSourcesSame()
                 : m.knowledgePanelCompareSourcesChanged()}
@@ -399,7 +399,7 @@ export function Inspector({
             </p>
           </div>
           {now.standing ? (
-            <p className="fm-kb-note" data-knowledge-standing-now="">
+            <p className="gm-kb-note" data-knowledge-standing-now="">
               {aroundSlot(m.knowledgePanelStandingNow({ standing: SLOT }))[0]}
               <Chip standing={now.standing} />
               {aroundSlot(m.knowledgePanelStandingNow({ standing: SLOT }))[1]}
@@ -407,9 +407,9 @@ export function Inspector({
           ) : null}
         </>
       ) : (
-        <p className="fm-kb-quiet">{m.knowledgePanelReadingCurrent()}</p>
+        <p className="gm-kb-quiet">{m.knowledgePanelReadingCurrent()}</p>
       )}
-      <div className="fm-kb-actions">
+      <div className="gm-kb-actions">
         <Button
           variant="secondary"
           size="sm"
@@ -453,7 +453,7 @@ export function Inspector({
               detail={STANDING_WORDS[entry.standing ?? "unchecked"]}
               onOpen={() => onSelect({ kind: "finding", id: entry.id })}
             />
-            <p className="fm-kb-note">{m.knowledgePanelOpenEvidenceNote()}</p>
+            <p className="gm-kb-note">{m.knowledgePanelOpenEvidenceNote()}</p>
           </Block>
           <Block title={m.knowledgePanelConnectedConcepts()}>
             {concept(connection.from)}
@@ -467,7 +467,7 @@ export function Inspector({
         <>
           <Block title={m.knowledgePanelWhyConnect()}>
             <p>{connection.reason}</p>
-            <p className="fm-kb-note">{m.knowledgePanelReadingSuggestionNote()}</p>
+            <p className="gm-kb-note">{m.knowledgePanelReadingSuggestionNote()}</p>
           </Block>
           <Block title={m.knowledgePanelConnectedConcepts()}>
             {concept(connection.from)}
@@ -477,7 +477,7 @@ export function Inspector({
       );
     }
     if (selection.kind === "connection") {
-      return <p className="fm-kb-quiet">{m.knowledgePanelConnectionMissing()}</p>;
+      return <p className="gm-kb-quiet">{m.knowledgePanelConnectionMissing()}</p>;
     }
     if (entry.kind === "concept") {
       return (
@@ -485,18 +485,18 @@ export function Inspector({
           {earlier ? (
             compare()
           ) : (
-            <p className="fm-kb-text" data-knowledge-explanation="">
+            <p className="gm-kb-text" data-knowledge-explanation="">
               <Words text={entry.explanation} />
             </p>
           )}
           {entry.aliases.length > 0 ? (
-            <p className="fm-kb-note" data-knowledge-aliases="">
+            <p className="gm-kb-note" data-knowledge-aliases="">
               {m.knowledgePanelAliases({ aliases: entry.aliases.join(", ") })}
             </p>
           ) : null}
           <Block title={m.knowledgePanelConnectedIdeas()}>
             {entry.connections.length === 0 ? (
-              <p className="fm-kb-quiet">{m.knowledgePanelNoConnections()}</p>
+              <p className="gm-kb-quiet">{m.knowledgePanelNoConnections()}</p>
             ) : (
               entry.connections.map((link) => {
                 const other = link.from.id === entry.id ? link.to : link.from;
@@ -521,7 +521,7 @@ export function Inspector({
           </Block>
           <Block title={m.knowledgePanelSupportingFindings()}>
             {entry.findings.length === 0 ? (
-              <p className="fm-kb-quiet">{m.knowledgePanelNoFindings()}</p>
+              <p className="gm-kb-quiet">{m.knowledgePanelNoFindings()}</p>
             ) : (
               <>
                 {entry.findings.map((finding) => (
@@ -534,7 +534,7 @@ export function Inspector({
                   />
                 ))}
                 {entry.findingsTotal > entry.findings.length ? (
-                  <p className="fm-kb-note">
+                  <p className="gm-kb-note">
                     {m.knowledgePanelMoreFindings({
                       count: entry.findingsTotal - entry.findings.length,
                     })}
@@ -543,7 +543,7 @@ export function Inspector({
               </>
             )}
           </Block>
-          <div className="fm-kb-actions">
+          <div className="gm-kb-actions">
             <Button variant="secondary" size="sm" onClick={() => onShowOnGraph(entry.id)}>
               {m.knowledgePanelShowOnGraph()}
             </Button>
@@ -559,7 +559,7 @@ export function Inspector({
     return (
       <>
         {earlier ? compare() : null}
-        <p className="fm-kb-note">
+        <p className="gm-kb-note">
           {basisAround[0]}
           <Words text={entry.author} look="quiet" />
           {basisAround[1]}
@@ -581,13 +581,13 @@ export function Inspector({
         ) : null}
         <Block title={m.knowledgePanelAbout()}>
           {entry.about.length === 0 ? (
-            <p className="fm-kb-quiet">{m.knowledgePanelNoConcept()}</p>
+            <p className="gm-kb-quiet">{m.knowledgePanelNoConcept()}</p>
           ) : (
             entry.about.map(concept)
           )}
         </Block>
         {entry.about[0] ? (
-          <div className="fm-kb-actions">
+          <div className="gm-kb-actions">
             <Button
               variant="secondary"
               size="sm"
@@ -603,7 +603,7 @@ export function Inspector({
 
   const evidence = (): ReactNode => {
     if (connection?.kind === "context") {
-      return <p className="fm-kb-quiet">{m.knowledgePanelContextNoEvidence()}</p>;
+      return <p className="gm-kb-quiet">{m.knowledgePanelContextNoEvidence()}</p>;
     }
     return (
       <>
@@ -613,7 +613,7 @@ export function Inspector({
           }
         >
           {entry.sources.length === 0 ? (
-            <p className="fm-kb-quiet">{m.knowledgePanelNoSources()}</p>
+            <p className="gm-kb-quiet">{m.knowledgePanelNoSources()}</p>
           ) : (
             entry.sources.map(sourceBlock)
           )}
@@ -621,7 +621,7 @@ export function Inspector({
         {entry.kind === "finding" ? (
           <Block title={m.knowledgePanelChecks()}>
             {entry.checks.length === 0 ? (
-              <p className="fm-kb-quiet">{m.knowledgePanelNoChecks()}</p>
+              <p className="gm-kb-quiet">{m.knowledgePanelNoChecks()}</p>
             ) : (
               entry.checks.map((check) => {
                 const head = aroundSlot(
@@ -635,26 +635,26 @@ export function Inspector({
                 return (
                   <div
                     key={check.id}
-                    className="fm-kb-check"
+                    className="gm-kb-check"
                     data-knowledge-verdict={check.verdict}
                   >
-                    <div className="fm-kb-check-head">
+                    <div className="gm-kb-check-head">
                       {head[0]}
                       <Words text={check.by} look="quiet" />
                       {head[1]}
                     </div>
                     <p>
-                      <span className="fm-kb-label">{m.knowledgePanelMethod()}</span>{" "}
+                      <span className="gm-kb-label">{m.knowledgePanelMethod()}</span>{" "}
                       <Words text={check.method} />
                     </p>
                     {check.conditions ? (
                       <p>
-                        <span className="fm-kb-label">{m.knowledgePanelConditions()}</span>{" "}
+                        <span className="gm-kb-label">{m.knowledgePanelConditions()}</span>{" "}
                         <Words text={check.conditions} />
                       </p>
                     ) : null}
                     {check.sources.length === 0 ? (
-                      <p className="fm-kb-note">{m.knowledgePanelCheckNoEvidence()}</p>
+                      <p className="gm-kb-note">{m.knowledgePanelCheckNoEvidence()}</p>
                     ) : (
                       check.sources.map(sourceBlock)
                     )}
@@ -683,10 +683,10 @@ export function Inspector({
           return (
             <div
               key={revision.revision}
-              className="fm-kb-revision"
+              className="gm-kb-revision"
               data-knowledge-revision={revision.revision}
             >
-              <div className="fm-kb-check-head">
+              <div className="gm-kb-check-head">
                 {head[0]}
                 <Words text={revision.by} look="quiet" />
                 {head[1]}
@@ -695,16 +695,16 @@ export function Inspector({
                 <Words text={revision.title} />
               </p>
               {revision.reason ? (
-                <p className="fm-kb-note">
+                <p className="gm-kb-note">
                   <Words text={revision.reason} />
                 </p>
               ) : null}
               {selection.kind === "connection" ? null : revision.revision === entry.revision ? (
-                <p className="fm-kb-note" data-knowledge-revision-shown="">
+                <p className="gm-kb-note" data-knowledge-revision-shown="">
                   {earlier ? m.knowledgePanelShownHere() : m.knowledgePanelCurrentShownHere()}
                 </p>
               ) : (
-                <div className="fm-kb-actions">
+                <div className="gm-kb-actions">
                   <Button
                     variant="secondary"
                     size="sm"
@@ -729,14 +729,14 @@ export function Inspector({
           );
         })}
         {entry.olderRevisions > 0 ? (
-          <p className="fm-kb-note">
+          <p className="gm-kb-note">
             {m.knowledgePanelEarlierRevisions({ count: entry.olderRevisions })}
           </p>
         ) : null}
       </Block>
       <Block title={m.knowledgePanelDisagreements()}>
         {entry.relations.length === 0 ? (
-          <p className="fm-kb-quiet">{m.knowledgePanelNoDisagreements()}</p>
+          <p className="gm-kb-quiet">{m.knowledgePanelNoDisagreements()}</p>
         ) : (
           entry.relations.map((relation) => (
             <LinkRow
@@ -757,12 +757,12 @@ export function Inspector({
 
   const used = (): ReactNode =>
     connection?.kind === "context" ? (
-      <p className="fm-kb-quiet">{m.knowledgePanelContextNoUse()}</p>
+      <p className="gm-kb-quiet">{m.knowledgePanelContextNoUse()}</p>
     ) : entry.uses.count === 0 ? (
-      <p className="fm-kb-quiet">{m.knowledgePanelNoUses()}</p>
+      <p className="gm-kb-quiet">{m.knowledgePanelNoUses()}</p>
     ) : (
       <>
-        <p className="fm-kb-note">{m.knowledgePanelDeclaredUseNote()}</p>
+        <p className="gm-kb-note">{m.knowledgePanelDeclaredUseNote()}</p>
         {entry.uses.recent.map((use) => {
           const head = aroundSlot(
             m.knowledgePanelUseHead({
@@ -772,8 +772,8 @@ export function Inspector({
             }),
           );
           return (
-            <div key={`${use.at}:${use.by}`} className="fm-kb-revision" data-knowledge-use="">
-              <div className="fm-kb-check-head">
+            <div key={`${use.at}:${use.by}`} className="gm-kb-revision" data-knowledge-use="">
+              <div className="gm-kb-check-head">
                 {head[0]}
                 <Words text={use.task ?? use.by} look="quiet" />
                 {head[1]}
@@ -785,7 +785,7 @@ export function Inspector({
           );
         })}
         {entry.uses.count > entry.uses.recent.length ? (
-          <p className="fm-kb-note">
+          <p className="gm-kb-note">
             {m.knowledgePanelEarlierUses({ count: entry.uses.count - entry.uses.recent.length })}
           </p>
         ) : null}
@@ -803,29 +803,29 @@ export function Inspector({
 
   return (
     <div
-      className="fm-kb-inspector-inner"
+      className="gm-kb-inspector-inner"
       data-knowledge-inspector={selection.id}
       data-knowledge-revision-read={entry.revision}
     >
       {back}
-      <div className="fm-kb-eyebrow">{eyebrowOf(selection, entry)}</div>
-      <h3 className="fm-kb-heading" data-knowledge-heading="">
+      <div className="gm-kb-eyebrow">{eyebrowOf(selection, entry)}</div>
+      <h3 className="gm-kb-heading" data-knowledge-heading="">
         <Words text={title} />
       </h3>
       {earlier ? (
-        <span className="fm-kb-chip" data-knowledge-earlier="">
+        <span className="gm-kb-chip" data-knowledge-earlier="">
           {m.knowledgePanelEarlierRevision()}
         </span>
       ) : standing ? (
         <Chip standing={standing} />
       ) : null}
       {selection.kind === "finding" && entry.attention?.recheck && entry.standing !== "recheck" ? (
-        <p className="fm-kb-note" data-warn="">
+        <p className="gm-kb-note" data-warn="">
           {m.knowledgePanelSourceChangedNote()}
         </p>
       ) : null}
       <div
-        className="fm-kb-sections"
+        className="gm-kb-sections"
         role="tablist"
         aria-label={m.knowledgePanelInspectorSections()}
       >
@@ -844,7 +844,7 @@ export function Inspector({
           </button>
         ))}
       </div>
-      <div className="fm-kb-section" role="tabpanel" data-knowledge-section-body={section}>
+      <div className="gm-kb-section" role="tabpanel" data-knowledge-section-body={section}>
         {body}
       </div>
       <AskButton onAsk={onAsk} />

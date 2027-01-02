@@ -23,14 +23,14 @@ beforeEach(() => {
   const usage = core.prepare(
     "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES (?, 'openai-codex', 'gpt-6-sol', ?, ?, ?)",
   );
-  usage.run("firstmate", 100, 10, 1_000);
-  usage.run("firstmate", 200, 20, 2_000);
+  usage.run("gm", 100, 10, 1_000);
+  usage.run("gm", 200, 20, 2_000);
   core
     .prepare(
-      "INSERT INTO cards (id, task_id, kind, priority, title, meta, body, actions_json, status, created_at) VALUES ('c1', NULL, 'card', 1, 'Secret', '', 'the captain''s words', '[]', 'open', 1)",
+      "INSERT INTO cards (id, task_id, kind, priority, title, meta, body, actions_json, status, created_at) VALUES ('c1', NULL, 'card', 1, 'Secret', '', 'the person''s words', '[]', 'open', 1)",
     )
     .run();
-  engine = new SqlEngine(join(dir, "firstmate.db"));
+  engine = new SqlEngine(join(dir, "gm.db"));
 });
 
 afterEach(() => {
@@ -61,7 +61,7 @@ describe("the sql engine", () => {
       ),
     );
     expect(answer.columns).toEqual(["key", "tokens", "last_at"]);
-    expect(answer.rows).toEqual([{ key: "FIRSTMATE", tokens: 330, last_at: 2_000 }]);
+    expect(answer.rows).toEqual([{ key: "GM", tokens: 330, last_at: 2_000 }]);
     expect(answer.truncated).toBe(false);
   });
 
@@ -167,7 +167,7 @@ describe("the sql engine", () => {
     expect(ask(sql)).toBe(first);
     core
       .prepare(
-        "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES ('firstmate', 'x', 'y', 1, 1, 3000)",
+        "INSERT INTO usage_events (task_id, provider, model, input, output, at) VALUES ('gm', 'x', 'y', 1, 1, 3000)",
       )
       .run();
     const after = ask(sql);

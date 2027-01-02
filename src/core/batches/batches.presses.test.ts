@@ -6,7 +6,7 @@ import { START_TRIES_MS } from "./asks";
 import { BATCH_WORDS } from "./batches";
 import { batchesView } from "./view";
 
-// Intent: the captain's report, "i clicked 'start now' on the batch panel. the button turned
+// Intent: the person's report, "i clicked 'start now' on the batch panel. the button turned
 // disabled, but i don't see the batch actually starting": the press waited in memory behind a
 // long pass and was lost when the app restarted. A Start now, Pause or Resume is saved, answered
 // at once and carried out even after a restart; a start that fails is shown; and a combined batch
@@ -205,7 +205,7 @@ describe("a Start now that starts no batch", () => {
     expect(shown(home)).toMatchObject({ startFailed: { reason } });
     expect(shown(home).starting).toBeUndefined();
     expect(failures(home)).toEqual([`meter: Start now did not start a batch. ${reason}`]);
-    // The captain pressed it, so the first mate is not woken.
+    // The person pressed it, so the GM is not woken.
     expect(home.heard.startFailed).toEqual([]);
 
     home.conflicting.clear();
@@ -217,7 +217,7 @@ describe("a Start now that starts no batch", () => {
     expect(failures(home)).toHaveLength(1);
   });
 
-  it("says what stopped the combine, and tells the first mate when it asked", async () => {
+  it("says what stopped the combine, and tells the GM when it asked", async () => {
     const home = await gapRunning();
     home.whileCombining(() => {
       throw Object.assign(new Error("Command failed: git fetch --quiet --no-tags origin"), {

@@ -39,7 +39,7 @@ function asked(app: ElectronApplication) {
   );
 }
 
-// INF-10846's approved plan: on a computer whose own policy sets
+// An approved plan: on a computer whose own policy sets
 // requireLocalApproval, a window on another computer drives nothing there
 // until the person at that computer says yes. The ask shows as a sheet in
 // the window, answered from the keyboard, and as a notification with Allow

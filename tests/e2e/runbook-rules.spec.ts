@@ -8,7 +8,7 @@ import { feedLine } from "./rails";
 import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
-// Intent: INF-16678's approved plan, part runbook-rules - turning a runbook on brings the automation
+// Intent: An approved plan, part runbook-rules - turning a runbook on brings the automation
 // rules its folder holds, Pause holds across restarts, and turning it off removes them. The Heartbeat
 // runbook's own rule is the built-in one this journey reads, through the real switch, core and scheduler.
 

@@ -1,18 +1,18 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { transcriptLines } from "../tasks/crewTranscript";
 import { condenseActivity } from "../tasks/recordActivity";
+import { transcriptLines } from "../tasks/studioTranscript";
 import { REVIEW_HANDOFF_NEXT } from "./reportWakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -21,7 +21,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const HEAD = "0123456789abcdef0123456789abcdef01234567";
 const FIXED = "fedcba9876543210fedcba9876543210fedcba98";
@@ -37,8 +37,8 @@ const MIN = 60_000;
 const STATUS =
   "Status check: what are you waiting on, and when will the verdict on the repairs come?";
 
-// INF-7440: a review quiet after its builder's repairs, whose model request
-// sends nothing back, whose status requests and Crewmate tab lines wait behind
+// A review quiet after its builder's repairs, whose model request
+// sends nothing back, whose status requests and Helper tab lines wait behind
 // interrupts, and whose next turns go quiet too until it is cancelled. A quiet
 // review says what it waits for (A), queued messages read apart from delivered
 // ones (B), and a follow-up turn that stops too gets a way on (C). Guidance to
@@ -47,8 +47,8 @@ describe("a review quiet after its builder's repairs", () => {
   it("names what it waits for, tells queued messages from delivered ones, and gives a way on", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       // When each prompt reached the reviewer's conversation, as its session file stamps it, and
       // the session's word that it read it, naming the entry it saved it as within its session and
       // the order it was handed with, as a Pi session does.
@@ -67,7 +67,7 @@ describe("a review quiet after its builder's repairs", () => {
       };
       const { supervisor, tasks, repos, ops, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -102,7 +102,7 @@ describe("a review quiet after its builder's repairs", () => {
       reviewer.emit({ type: "request_started" });
       const t0 = Date.now();
       const opsAtRepair = ops.length;
-      const waiting = () => supervisor.facts.crewStatus(reviewId)[0]?.waiting;
+      const waiting = () => supervisor.facts.studioStatus(reviewId)[0]?.waiting;
       const at = async (minutes: number) => {
         vi.setSystemTime(t0 + minutes * MIN);
         supervisor.watch.checkQuietTasks(t0 + minutes * MIN);
@@ -119,7 +119,7 @@ describe("a review quiet after its builder's repairs", () => {
       );
 
       // B: the status request waits for the review's next turn, as it did, and says so.
-      expect(await supervisor.steer.steerCrewmate(reviewId, STATUS)).toBe("queued-next-turn");
+      expect(await supervisor.steer.steerHelper(reviewId, STATUS)).toBe("queued-next-turn");
       await tick();
       const statusRow = () =>
         condenseActivity(tasks.timeline(reviewId), (model) => model).find((row) =>
@@ -143,7 +143,7 @@ describe("a review quiet after its builder's repairs", () => {
       expect(queued[0]).toContain("its current turn has produced no events for 41 minutes");
 
       // An interrupt lets it in as the next turn, and its Activity line no longer waits.
-      await supervisor.sessions.interruptCrewmate(reviewId, "interrupt");
+      await supervisor.sessions.interruptHelper(reviewId, "interrupt");
       reviewer.emit({ type: "turn_end", taskId: reviewId });
       reviewer.finishPrompt();
       await tick();
@@ -156,9 +156,9 @@ describe("a review quiet after its builder's repairs", () => {
       const t1 = since();
       await at(t1 + 11);
       await at(t1 + 17);
-      await supervisor.steer.steerCrewmate(reviewId, "Second status check: reply in one line.");
-      await supervisor.steer.steerFromCrewmateTab(reviewId, "Are you still there?");
-      await supervisor.sessions.interruptCrewmate(reviewId, "interrupt");
+      await supervisor.steer.steerHelper(reviewId, "Second status check: reply in one line.");
+      await supervisor.steer.steerFromHelperTab(reviewId, "Are you still there?");
+      await supervisor.sessions.interruptHelper(reviewId, "interrupt");
       reviewer.emit({ type: "turn_end", taskId: reviewId });
       reviewer.finishPrompt();
       await tick();
@@ -169,7 +169,7 @@ describe("a review quiet after its builder's repairs", () => {
       await at(t2 + 11);
       // Queued before this stretch's quiet wake, which names it: no wake of its own.
       const third = Date.now();
-      await supervisor.steer.steerCrewmate(reviewId, "Third status check.");
+      await supervisor.steer.steerHelper(reviewId, "Third status check.");
       await at(t2 + 21);
       const stuck = ops.slice(opsAtRepair).filter((line) => line.includes("may be stuck"));
       expect(stuck).toHaveLength(2);
@@ -188,9 +188,9 @@ describe("a review quiet after its builder's repairs", () => {
         ops.slice(opsAtRepair).filter((line) => line.includes("is still queued for its next turn")),
       ).toHaveLength(1);
 
-      // The cancel leaves a Crewmate tab line undelivered, and the builder's repairs without a verdict.
-      await supervisor.steer.steerFromCrewmateTab(reviewId, "Please answer.");
-      await supervisor.sessions.interruptCrewmate(reviewId, "cancel");
+      // The cancel leaves a Helper tab line undelivered, and the builder's repairs without a verdict.
+      await supervisor.steer.steerFromHelperTab(reviewId, "Please answer.");
+      await supervisor.sessions.interruptHelper(reviewId, "cancel");
       reviewer.emit({ type: "turn_end", taskId: reviewId });
       reviewer.finishPrompt();
       await tick();
@@ -202,10 +202,10 @@ describe("a review quiet after its builder's repairs", () => {
             event.text.startsWith("guidance never delivered - the task cancelled first"),
           ),
       ).toBe(true);
-      expect(supervisor.facts.crewStatus(builderId)[0]?.review).toBe(
+      expect(supervisor.facts.studioStatus(builderId)[0]?.review).toBe(
         "review: findings at 0123456; fedcba9 has no verdict",
       );
-      // The Crewmate tab's read of the conversation: every prompt the session took, as Pi writes it.
+      // The Helper tab's read of the conversation: every prompt the session took, as Pi writes it.
       const entries = reviewer.promptCalls.map((text, index) => ({
         type: "message",
         id: `u${index}`,

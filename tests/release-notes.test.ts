@@ -110,7 +110,7 @@ const pictured = (id: string, highlight?: number) => {
 const sha256 = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
 
 /**
- * The release crewmate's pin of a published release: its record, with a
+ * The release helper's pin of a published release: its record, with a
  * promoted stable's picked highlights, and the exclusion that excuses the commit.
  */
 function pin(f: Fixture, version: string, highlights?: string): string {
@@ -238,7 +238,7 @@ describe("the release check", () => {
       "src.txt": "1",
       "release-notes/changes/reviewed.json": note("reviewed-change"),
     });
-    // The release crewmate's review, committed on its own branch, is the candidate.
+    // The release helper's review, committed on its own branch, is the candidate.
     f.git("checkout", "-q", "-b", "release-review");
     f.commit("docs(release-notes): review the next alpha", {
       "release-notes/changes/reviewed.json": note("reviewed-change", "A clearer title"),
@@ -271,7 +271,7 @@ describe("the release check", () => {
     expect(refusal).not.toContain(reviewed.slice(0, 12));
   });
 
-  // INF-2259: an automatic alpha uses exact-main code, without a notes-only
+  // An automatic alpha uses exact-main code, without a notes-only
   // commit that would invalidate its full-check proof. Immutable tags supply
   // historical manifests through the existing publishedReleases reader.
   it("checks an exact-main cut against tagged history without requiring a new notes commit", () => {
@@ -372,8 +372,8 @@ describe("the release check", () => {
 });
 
 /**
- * The pull request's own step (ci.yml, `change --base`; INF-2414, the
- * captain: "why can't we catch release note problems before merge?"): the
+ * The pull request's own step (ci.yml, `change --base`; an earlier task, the
+ * person: "why can't we catch release note problems before merge?"): the
  * alpha's coverage rule for one change, before its squash commit exists.
  */
 describe("the pull request's notes step", () => {
@@ -390,7 +390,7 @@ describe("the pull request's notes step", () => {
     });
     expect(() => f.cli("change", "--base", "main")).toThrow(/adds no file/);
     // Inside GitHub Actions the refusal is an error line, so the check's
-    // summary says why it failed (INF-4305; docs/testing.md, "A failed check
+    // summary says why it failed (docs/testing.md, "A failed check
     // says why").
     const step = spawnSync(
       process.execPath,
@@ -452,7 +452,7 @@ describe("the pull request's notes step", () => {
 });
 
 /**
- * The captain's INF-6704 plan: a feature, improvement or removal note names
+ * The person's an earlier task plan: a feature, improvement or removal note names
  * the docs site pages its change edited, or says why none needs to, and the
  * notes step of every change and every batch holds it to that.
  */
@@ -562,7 +562,7 @@ describe("the docs site declaration", () => {
 });
 
 /**
- * The batch's own step (batch-checks.yml, `batch --base`): the captain's ask
+ * The batch's own step (batch-checks.yml, `batch --base`): the person's ask
  * on a held batch's repair, "we simply rely on them being covered by the
  * batch's checks run", has the batch's run read every change of the batch,
  * one commit each, by the alpha's coverage rule, a held batch's fix whose own
@@ -635,14 +635,14 @@ describe("the batch's notes step", () => {
 
   // An outside pull request joining a batch counts as one change (plan for
   // outside pull requests joining the merge batch): the app carries it as one
-  // merge commit with the crew's title and the outside pull request trailer,
+  // merge commit with the studio's title and the outside pull request trailer,
   // whose second parent is the contributor's head, and leaves the
   // contributor's commits as they wrote them.
   describe("an outside pull request", () => {
     const OUTSIDE_TITLE = "feat(cards): sort cards by their project";
     const OUTSIDE_MESSAGE = `${OUTSIDE_TITLE}\n\nThe helpers' verified words.\n\nHeyGM-Outside-Pull-Request: someone/heygm#42`;
 
-    /** A batch holding one crew change, ready to carry the contributor's three commits. */
+    /** A batch holding one studio change, ready to carry the contributor's three commits. */
     function withContributor(contributorNote: Record<string, unknown> = {}): Fixture {
       const { f } = released();
       f.git("checkout", "-q", "-b", "contributor");
@@ -734,7 +734,7 @@ describe("a stable promotion", () => {
     ]);
   });
 
-  it("ships the highlights the captain picked over the alpha's catalog, and its record keeps them", () => {
+  it("ships the highlights the person picked over the alpha's catalog, and its record keeps them", () => {
     const { f } = released();
     f.commit("feat: one", pictured("one-change", 1));
     f.commit("feat: two", { "release-notes/changes/two.json": note("two-change") });
@@ -928,7 +928,7 @@ describe("the offline catalog", () => {
 
 describe("published manifests", () => {
   it("pins a release once and never rewrites it", () => {
-    // released() pins 1.0.0 the way the release crewmate does.
+    // released() pins 1.0.0 the way the release helper does.
     const { f } = released();
     expect(f.read("release-notes/releases/1.0.0.json")).toMatchObject({
       version: "1.0.0",
@@ -967,7 +967,7 @@ describe("published manifests", () => {
 });
 
 /**
- * Step 7 of the HeyGM rename (FI3-1780's plan): the release tooling
+ * Step 7 of the HeyGM rename (a plan): the release tooling
  * works in a repository that starts again from one parentless commit of the
  * archived tree, through a typed record of past releases, and every new
  * version numbers above the archived ones (docs/release-notes.md "A fresh
@@ -1098,7 +1098,7 @@ describe("a fresh history", () => {
   });
 
   it("keeps published membership when the separate archived history and its tags are fetched", () => {
-    // INF-1883: fetching the old repository must not turn a parentless copy
+    // Fetching the old repository must not turn a parentless copy
     // back into that repository or re-derive its immutable published notes.
     const old = archivedHistory();
     const fresh = freshCopy(old);
@@ -1217,7 +1217,7 @@ describe("a fresh history", () => {
 });
 
 /**
- * INF-2465 (docs/alpha.md, "An alpha with nothing new to build"): a rolling
+ * An earlier task (docs/alpha.md, "An alpha with nothing new to build"): a rolling
  * alpha reads which paths on the desktop build list changed since the
  * previous release, found by the notes check's own rule.
  */
@@ -1263,7 +1263,7 @@ describe("what a rolling alpha would ship", () => {
   });
 });
 
-// INF-4960: the release resolver gates publication on the actual installer inputs.
+// The release resolver gates publication on the actual installer inputs.
 describe("the post-merge signed installer source", () => {
   const select = (f: Fixture, source: string, main = source) =>
     f.cli("installer-source", "--source", source, "--main", main);
@@ -1274,7 +1274,7 @@ describe("the post-merge signed installer source", () => {
     expect(select(f, main)).toBe(`source=${main}`);
   });
 
-  // INF-5466: the captain's tight rule. Only the Mac update code, the updater
+  // The person's tight rule. Only the Mac update code, the updater
   // library or Electron, the app's executables, signing, electron-builder.yml's
   // Mac, signing or fuse settings, or app shutdown hold an alpha for the check.
   // The fixture is the project's own package.json and electron-builder.yml.
@@ -1336,7 +1336,7 @@ describe("the post-merge signed installer source", () => {
       "a comment in the Mac settings": {
         "electron-builder.yml": edit("mac:\n", "mac:\n  # A note for whoever reads this next.\n"),
       },
-      // INF-17614, the captain's pick: a language-only change skips the check.
+      // The person's pick: a language-only change skips the check.
       "a new language alone": { "electron-builder.yml": withLanguage(builder) },
       "another package's version": {
         "package.json": withVersion("dependencies", "zod", "0.0.1-other"),
@@ -1352,7 +1352,7 @@ describe("the post-merge signed installer source", () => {
         "tests/e2e/virtualMac.ts": "export {};",
       },
       "a test beside the update code": { "src/core/update/macUpdates.test.ts": "it" },
-      // The captain's split: alpha 0.8.5-alpha.6 ran the check only because a
+      // The person's split: alpha 0.8.5-alpha.6 ran the check only because a
       // Windows installer download kind was added beside the Mac update code.
       "a new Windows or Linux download kind": {
         "src/core/update/releaseBuilds.ts": editReal(
@@ -1412,7 +1412,7 @@ describe("the post-merge signed installer source", () => {
       expect(selectsFrom(f, base, files), what).toBe(true);
   });
 
-  // INF-17614: only the language list is left out, so each other Mac setting
+  // Only the language list is left out, so each other Mac setting
   // counts alone and beside a new language.
   it("runs the check for every other Mac setting, alone or beside a new language", () => {
     const mac = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;

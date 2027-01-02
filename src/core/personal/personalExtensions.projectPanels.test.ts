@@ -23,7 +23,7 @@ afterEach(disposeRuntimes);
 describe("PersonalExtensions keeps a project's panels' saved data", () => {
   // The approved plan for panels from a project's .heygm folder (docs/project-files.md,
   // "Panels"): removing a repository clears the saved data of every panel it brings, standalone
-  // or listed by its runbooks, and no other repository's or the captain's own; while the panels
+  // or listed by its runbooks, and no other repository's or the person's own; while the panels
   // switch is off, the off list names each project panel with its project.
   it("clears one repository's project panels' slices only, and names project panels on the off list", async () => {
     const h = await harness();

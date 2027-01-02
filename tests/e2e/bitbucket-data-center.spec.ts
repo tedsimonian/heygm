@@ -46,14 +46,14 @@ import { pressKey } from "./windowKeys";
 
 /**
  * Bitbucket Data Center (`docs/forge.md`, "Bitbucket Data Center"), for the
- * captain's "adding bitbucket as another forge integration just like github
- * and gitlab, reaching parity as much as possible": the captain signs in to
+ * person's "adding bitbucket as another forge integration just like github
+ * and gitlab, reaching parity as much as possible": the person signs in to
  * their own Bitbucket Data Center server with an HTTP access token through
  * real Settings and HTTP, where a refused token and a server older than
- * 8.19 are kept nowhere; and the captain's click on a pull request's card
+ * 8.19 are kept nowhere; and the person's click on a pull request's card
  * merges it at the version the app read, while a push that lands in the
  * moment of the merge makes the server refuse it and nothing goes in. A
- * crewmate opens its pull request on the server with its own tools, and the
+ * helper opens its pull request on the server with its own tools, and the
  * build statuses on the version it pushed read as the card's checks; a
  * failed build merges nothing.
  *
@@ -65,10 +65,10 @@ import { pressKey } from "./windowKeys";
 const git = (...args: string[]) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
 
 test("signs in to a Bitbucket Data Center server with an HTTP access token, and keeps neither a refused token nor a server older than 8.19", async () => {
-  const userDataDir = scratchDir("fm-bitbucket-dc-data-");
+  const userDataDir = scratchDir("gm-bitbucket-dc-data-");
   const stub = await startDataCenterStub();
   const launched = await launchApp({
-    homeDir: scratchDir("fm-bitbucket-dc-home-"),
+    homeDir: scratchDir("gm-bitbucket-dc-home-"),
     userDataDir,
     withMockProvider: true,
     env: stub.env,
@@ -160,11 +160,11 @@ const READY_CARD_TITLE = "The pull request is ready";
 /**
  * One project on a Data Center server with an open pull request for a
  * task's branch, its build passed and its card up; `arrange` changes the
- * server before the captain's click.
+ * server before the person's click.
  */
 async function seededMerge(
   arrange: (stub: DataCenterStub, push: (subject: string) => void) => void,
-  crewVerdict: "ready" | "red" = "ready",
+  studioVerdict: "ready" | "red" = "ready",
 ) {
   const userDataDir = scratchDir("heygm-bitbucket-dc-merge-");
   const taskId = "notestask";
@@ -221,8 +221,8 @@ async function seededMerge(
       declarations: [
         {
           headSha: approved,
-          verdict: crewVerdict,
-          evidence: "The scripted crew judged the arranged build status before the click.",
+          verdict: studioVerdict,
+          evidence: "The scripted studio judged the arranged build status before the click.",
           at: Date.now(),
         },
       ],
@@ -231,7 +231,7 @@ async function seededMerge(
   new CardStore(db).upsert({
     id: `card-${taskId}-1`,
     taskId,
-    author: "crewmate",
+    author: "helper",
     priority: 30,
     title: READY_CARD_TITLE,
     meta: "helper 1",
@@ -270,7 +270,7 @@ async function seededMerge(
   };
 }
 
-test("the captain's click squash-merges a Data Center pull request at the version the app read", async () => {
+test("the person's click squash-merges a Data Center pull request at the version the app read", async () => {
   const merge = await seededMerge(() => {});
   try {
     const { page, key, detail, stub, approved } = merge;
@@ -348,7 +348,7 @@ async function send(page: Page, text: string) {
   await input.press("Enter");
 }
 
-test("a crewmate opens a pull request on a Data Center server, its build statuses read as the checks, and the captain's click merges that version", async () => {
+test("a helper opens a pull request on a Data Center server, its build statuses read as the checks, and the person's click merges that version", async () => {
   const userDataDir = scratchDir("heygm-bitbucket-dc-delivery-");
   const bare = join(userDataDir, "field-notes-server.git");
   git("init", "--bare", "--initial-branch=main", bare);
@@ -423,7 +423,7 @@ test("a crewmate opens a pull request on a Data Center server, its build statuse
       delivery: { changeLabel: "#1", prNumber: 1, prUrl: webUrl, ci: "green", headSha: pushed },
     });
     if (evidence) await regionShot(card, join(evidence, "dc-completion-card-after.png"));
-    // The captain's click: the merge names the version the app read, at the pushed head.
+    // The person's click: the merge names the version the app read, at the pushed head.
     await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
     await expect(putInLine(page, task.key)).toBeVisible({ timeout: 30_000 });
     expect(stub.merges()).toEqual([

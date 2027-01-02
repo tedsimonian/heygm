@@ -114,7 +114,7 @@ data class JoinedMac(
     val pin: String,
     @SerialName("deviceID") val deviceId: String,
     val name: String,
-    /** The highest home number this phone heard (docs/devices.md, "Moving the first mate"); none before a move. */
+    /** The highest home number this phone heard (docs/devices.md, "Moving the GM"); none before a move. */
     val homeNumber: Int? = null,
     val takeOver: String? = null,
     /** The computers that keep a copy, as the home last listed them; kept whole for the phase that reads them. */

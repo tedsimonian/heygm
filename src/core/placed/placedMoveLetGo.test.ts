@@ -19,10 +19,10 @@ import { git } from "../workspace/git";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { accountKeyOn } from "./placedAccounts";
 
-// Intent: INF-13309's finding 4, the captain's pick "Start a task now to build it": "A move
-// finishes once the crewmate's conversation on the old computer is let go, instead of failing
+// Intent: The person's pick "Start a task now to build it": "A move
+// finishes once the helper's conversation on the old computer is let go, instead of failing
 // on it." Since Dec 7 every move off a computer that runs work that ended, but three, failed
-// with "The task's conversation there is still held here." A Claude crewmate's client ends
+// with "The task's conversation there is still held here." A Claude helper's client ends
 // when the move lets its conversation go there, and that computer tells the home so
 // (`ClaudeRollingSession.streamEnded`, a background_work_changed with no count); the home took
 // that as a turn it did not follow and opened the conversation there again. Both sides are
@@ -41,7 +41,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
 /**
- * The rule (docs/helper.md, "The work crossing"): while a task's work crosses
+ * The rule (docs/work-mode.md, "The work crossing"): while a task's work crosses
  * off a computer that runs work, nothing that computer sends reopens the
  * task's conversation on it, at any step of the move; after a move that does
  * not finish its next event is taken there again, right after the last one
@@ -84,7 +84,7 @@ async function movingHome(step: Step) {
   // computer sends on from the next; a lower answer has it send this one again, and it is stuck.
   const say = async (seq = numbered() + 1) =>
     home.placed
-      .answer(at.deviceId, "inf:work:events", {
+      .answer(at.deviceId, "gm:work:events", {
         task: "t-let-go",
         events: [{ seq, at: Date.now(), event: { type: "background_work_changed" } }],
       })
@@ -122,7 +122,7 @@ async function movingHome(step: Step) {
     });
   const afterCommit = numbered() + 1;
   expect(
-    await home.supervisor.moves.requestComputerMove("t-let-go", RUNS_ON_THIS_MAC, "captain"),
+    await home.supervisor.moves.requestComputerMove("t-let-go", RUNS_ON_THIS_MAC, "person"),
   ).toMatchObject({ ok: true });
   await expect
     .poll(() => home.tasks.get("t-let-go")?.shape?.computer_move, { timeout: 15_000 })
@@ -164,7 +164,7 @@ describe("a task moving off a computer that runs work", () => {
     expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
   });
 
-  // The commit's case is INF-15993's: the home's place was set aside before the commit, so a
+  // The commit's case is an earlier task's: the home's place was set aside before the commit, so a
   // commit that threw left that computer's next event unread.
   it.each<[Step, string]>([
     ["after a move that did not finish", "this disk is full"],
@@ -215,13 +215,13 @@ describe("a task moving off a computer that runs work", () => {
       return moveOut(...args);
     });
     expect(
-      await home.supervisor.moves.requestComputerMove("t-ran-out", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-ran-out", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     await expect
       .poll(() => home.tasks.get("t-ran-out")?.shape?.computer_move, { timeout: 15_000 })
       .toBeUndefined();
 
-    expect(switched).toEqual([{ crossing: true, ok: false, refused: "crewmateSwitchMoving" }]);
+    expect(switched).toEqual([{ crossing: true, ok: false, refused: "helperSwitchMoving" }]);
     expect(home.tasks.get("t-ran-out")?.deviceId ?? null).toBeNull();
     const here = home.tasks.get("t-ran-out")?.worktreeDir ?? "";
     expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
@@ -229,7 +229,7 @@ describe("a task moving off a computer that runs work", () => {
     expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
   });
 
-  // INF-13309's care list for finding 4: "The hold may guard a real case, a turn still running
+  // An earlier task's care list for finding 4: "The hold may guard a real case, a turn still running
   // there. The move waits for it and never cuts it."
   it("waits for a turn still running on that computer, never cuts it, and moves once it ends", async () => {
     const project = await gitProject();
@@ -247,7 +247,7 @@ describe("a task moving off a computer that runs work", () => {
 
     const moveOut = vi.spyOn(home.placed, "moveOut");
     expect(
-      await home.supervisor.moves.requestComputerMove("t-in-turn", RUNS_ON_THIS_MAC, "captain"),
+      await home.supervisor.moves.requestComputerMove("t-in-turn", RUNS_ON_THIS_MAC, "person"),
     ).toMatchObject({ ok: true });
     // One whole pass of the move, awaited to its end, while the turn still runs there.
     await home.supervisor.moves.runComputerMove("t-in-turn");

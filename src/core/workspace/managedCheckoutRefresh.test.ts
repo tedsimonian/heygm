@@ -54,7 +54,7 @@ describe("refreshManagedCheckout", () => {
   });
 
   /**
-   * INF-549, the captain's words: "when a project folder couldn't be brought
+   * The person's words: "when a project folder couldn't be brought
    * up to date ... this needs to be corrected durably". The refusal names
    * which state stopped it, so the task the host files can say so.
    */
@@ -86,7 +86,7 @@ describe("refreshManagedCheckout", () => {
     }
 
     /**
-     * INF-14571: when the folder's fetch failed after a merge, the record kept
+     * When the folder's fetch failed after a merge, the record kept
      * only "fetch-failed", so its repair could not tell a timeout from a git
      * error. The refusal says how the fetch failed, from git's exit and the
      * app's time limit, with git's own line.
@@ -102,7 +102,7 @@ describe("refreshManagedCheckout", () => {
 
       it("git could not write the branch's copy", async () => {
         const { workspace, local, last } = await trackingBehind();
-        // A fresh lock, as a git still running holds it; INF-14130 removes only an hour-old one.
+        // A fresh lock, as a git still running holds it; an earlier task removes only an hour-old one.
         writeFileSync(join(local, ".git", "refs", "remotes", "origin", "main.lock"), "");
         expect(await workspace.refreshManagedCheckout(local)).toEqual({
           refreshed: false,
@@ -151,7 +151,7 @@ describe("refreshManagedCheckout", () => {
     });
 
     /**
-     * INF-14571: a batch settles its changes one by one, and each asked for its
+     * A batch settles its changes one by one, and each asked for its
      * own fetch of the same folder. A change whose merged commit the folder
      * already holds is up to date without one: here where the project lives is
      * gone, so any fetch would refuse.
@@ -236,7 +236,7 @@ describe("refreshManagedCheckout", () => {
     });
 
     it("never removes the folder a task worked in place in", async () => {
-      // A folder repair starts in the project's own folder (INF-549); a
+      // A folder repair starts in the project's own folder; a
       // failed start hands that folder back as its "worktree".
       const { workspace, local } = await behindOrigin();
       writeFileSync(join(local, "draft.txt"), "the user's draft\n");
@@ -265,7 +265,7 @@ describe("refreshManagedCheckout", () => {
     });
 
     /**
-     * INF-572, the captain's approved plan: a merge's update on a folder
+     * The person's approved plan: a merge's update on a folder
      * that is not there says "it is missing", and one git cannot read says
      * so, never that it does not know where the project lives.
      */
@@ -285,7 +285,7 @@ describe("refreshManagedCheckout", () => {
     });
 
     /**
-     * INF-14995: a shared folder whose config said `core.bare=true` failed
+     * A shared folder whose config said `core.bare=true` failed
      * git status, and the merge's update said it had uncommitted edits, which
      * it did not. A folder git status cannot read is refused as one git
      * cannot read, with git's own line, and left as it is.
@@ -307,7 +307,7 @@ describe("refreshManagedCheckout", () => {
   });
 
   /**
-   * INF-572, the captain's answers for the check at each app start: a clean
+   * The person's answers for the check at each app start: a clean
    * folder behind on its default branch is brought up to date as after a
    * merge; one with edits or its own commits is refused for its repair; a
    * folder on another branch or on none is left alone; a missing folder is
@@ -390,7 +390,7 @@ describe("refreshManagedCheckout", () => {
       expect(await git(local, ["rev-parse", "HEAD"])).toBe(before);
     });
 
-    // INF-14995: a folder git status cannot read is one that cannot be read, never one with edits.
+    // A folder git status cannot read is one that cannot be read, never one with edits.
     it("changes nothing when git status cannot read the folder", async () => {
       const { workspace, local, before } = await behind();
       await git(local, ["config", "core.bare", "true"]);

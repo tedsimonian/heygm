@@ -7,7 +7,7 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerMoveEligibility } from "../orchestrator/computerMoveEligibility";
-import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
+import type { StudioSupervisorOptions } from "../orchestrator/studioSupervisorOptions";
 import { homeLineLeaves, movingOffLine } from "../tasks/movingOffLine";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -15,13 +15,13 @@ import { ComputerLoads } from "./computerLoads";
 import { LoadLine, workLoadLine } from "./loadLine";
 import { processesFromPs } from "./processResources";
 
-// The captain's approved plan for long heavy-run line waits, part 3, which takes over
-// INF-7904's step 3 check: a task whose only command waits in its computer's line moves
+// The person's approved plan for long heavy-run line waits, part 3, which takes over
+// an earlier task check: a task whose only command waits in its computer's line moves
 // once the line refuses that command, while a running run still holds the move.
 // Fixture: the recorded 14-core, 24 GB Mac reading and ps rows loadLine.test.ts uses,
 // a real line on the computer the task leaves, the home's real load reader and its
 // saved task records. The work computer answers the order through the line its helper
-// runs (workLoadLine, src/core/helper/run.ts).
+// runs (workLoadLine, src/core/workMode/run.ts).
 const gib = 1024 ** 3;
 const busy: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
@@ -101,11 +101,11 @@ async function world() {
   const eligibility = new ComputerMoveEligibility(
     {
       tasks,
-      // The home's composition (homeCrew.ts): the task's jobs, none here, or its runs in its computer's line.
+      // The home's composition (homeStudio.ts): the task's jobs, none here, or its runs in its computer's line.
       hasRunningJobs: (taskId: string) =>
         loads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
       machines: { ready: () => true },
-    } as unknown as CrewSupervisorOptions,
+    } as unknown as StudioSupervisorOptions,
     {
       computerSaid: () => "MacBook Air",
       now: () => 0,
@@ -125,7 +125,7 @@ async function world() {
     tasks.placement.setComputerMove(taskId, {
       from: "air",
       to: "this-mac",
-      by: "captain",
+      by: "person",
       at: 1,
       phase: "waiting",
     });
@@ -273,7 +273,7 @@ it("is read by a computer built before the moving list, which keeps its line as 
   loads.dispose();
 });
 
-// INF-10198 finding 1: INF-10094's move waited on its review INF-10165 while its
+// An earlier task's move waited on its review an earlier task while its
 // computer's line refused the builder's runs as moving three times. A move that
 // waits for the task's own open review leaves its runs in the line until the
 // review closes; then the line refuses them as it does for any move.
@@ -297,7 +297,7 @@ it("keeps a moving task's runs in the line while its own review is open", async 
 });
 
 // The code review's finding on the line-claim door: a closing or closed task's waiting run was told
-// its task is moving, that it keeps its place and that its crewmate would be woken.
+// its task is moving, that it keeps its place and that its helper would be woken.
 it.each(["move", "close", "discard", "closed"] as const)(
   "tells a waiting run on the home's own line why it leaves: %s",
   async (why) => {
@@ -308,7 +308,7 @@ it.each(["move", "close", "discard", "closed"] as const)(
     tasks.starts.dispatch("leaving", {
       workspace: { repoDir: "/work/gauge", worktreeDir: "", branch: "heygm/gauge-scale" },
       accountId: null,
-      assignee: "crewmate",
+      assignee: "helper",
     });
     const line = new LoadLine({
       stateFile: join(scratchDir("home-line-leaves-"), "holds.json"),
@@ -325,7 +325,7 @@ it.each(["move", "close", "discard", "closed"] as const)(
     await line.forTask("front").claim(running);
     expect((await line.forTask("leaving").claim(waiting)).state).toBe("waiting");
     if (why === "closed")
-      tasks.close("leaving", { status: "done", reason: "answered", actor: "captain" });
+      tasks.close("leaving", { status: "done", reason: "answered", actor: "person" });
     else expect(tasks.stays.take("leaving", why)).toBe(true);
     line.reconsider();
     expect(line.taskIds()).toEqual(["front"]);

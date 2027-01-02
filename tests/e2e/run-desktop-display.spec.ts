@@ -3,7 +3,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Readable } from "node:stream";
 import { expect, test } from "@playwright/test";
-import { OWN_DISPLAY_SWITCH } from "../../src/core/helper/serviceLifecycle";
+import { OWN_DISPLAY_SWITCH } from "../../src/core/workMode/serviceLifecycle";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -31,7 +31,7 @@ import { closeSite } from "./taskBrowser";
  * crashes the GPU process, three times, before Chromium turns graphics off.
  *
  * Data: a throwaway data folder and HOME (`runEnv`, tests/e2e/commandRun.ts),
- * the mock provider's crewmate opening a task's browser on a sign-up page
+ * the mock provider's helper opening a task's browser on a sign-up page
  * served here (`taskBrowser`), and, as the desktop, a fresh X server with no
  * other client, so the first client to reach it owns no window at the run
  * page's window number, as a desktop's X server owns none at a number another
@@ -87,9 +87,9 @@ async function startDesktop(): Promise<{ display: string; stop: () => Promise<vo
 }
 
 /**
- * #610's report and INF-12655's reproduction: "the graphics helper crashed
+ * #610's report and an earlier task's reproduction: "the graphics helper crashed
  * repeatedly while a task browser started", in a run the Linux user service
- * started with the desktop's DISPLAY. Promised result: the crewmate's task
+ * started with the desktop's DISPLAY. Promised result: the helper's task
  * browser opens, fills and photographs the page and reports what it said,
  * the run still runs, and its graphics never crashed.
  */

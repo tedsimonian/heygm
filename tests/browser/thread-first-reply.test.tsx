@@ -7,19 +7,19 @@ import { inShown } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * A card's thread follows at its foot (INF-3124: "Ideally: it doesn't auto
- * scroll to the latest" only while the captain reads above). The bug this
- * holds: the captain's first reply opens the thread column beside a card
+ * A card's thread follows at its foot ("Ideally: it doesn't auto
+ * scroll to the latest" only while the person reads above). The bug this
+ * holds: the person's first reply opens the thread column beside a card
  * whose body fills it, the list follows to its foot, and then the card's
  * choices move under the reply field and shorten the list. The scroll the
- * follow fired was read after that, as if the captain had scrolled up, so
+ * follow fired was read after that, as if the person had scrolled up, so
  * the author's acknowledgement stayed below the list and counted as one new
- * line. Data: the decision card a first mate leaves, a first reply of 25
+ * line. Data: the decision card a GM leaves, a first reply of 25
  * lines and a one-line acknowledgement a push later. Completion: the list's
  * own scroll position and the jump down's absence.
  */
 
-const CARD_ID = "fm-thread-card";
+const CARD_ID = "gm-thread-card";
 const TITLE = "Two ways to phrase the welcome";
 const REPLY = [
   "does it cover the caption on a narrow window too?",
@@ -43,18 +43,18 @@ test("a first reply that opens the thread beside a full card leaves it following
   const thread = (): CardThread => ({ cardId: CARD_ID, messages: [...messages] });
   const add = (who: CardMessage["who"], text: string) =>
     messages.push({ id: messages.length + 1, cardId: CARD_ID, who, text, at: Date.now() });
-  // The core records the captain's reply and answers with the thread; the
-  // first mate's acknowledgement comes a push later.
-  bridge.answer("inf:cards:reply", (_cardId, reply) => {
-    add("captain", typeof reply === "string" ? reply : (reply.text ?? ""));
+  // The core records the person's reply and answers with the thread; the
+  // GM's acknowledgement comes a push later.
+  bridge.answer("gm:cards:reply", (_cardId, reply) => {
+    add("person", typeof reply === "string" ? reply : (reply.text ?? ""));
     void (async () => {
       await later();
-      add("firstmate", ACK);
-      bridge.push("inf:cards:thread", thread());
+      add("gm", ACK);
+      bridge.push("gm:cards:thread", thread());
     })();
     return thread();
   });
-  bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("gm:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -63,14 +63,12 @@ test("a first reply that opens the thread beside a full card leaves it following
   await userEvent.click(field);
   await userEvent.fill(field, REPLY);
   await userEvent.click(page.getByRole("button", { name: "Chat", exact: true }));
-  await expect
-    .poll(() => list().querySelectorAll('[data-thread-message="firstmate"]').length)
-    .toBe(1);
+  await expect.poll(() => list().querySelectorAll('[data-thread-message="gm"]').length).toBe(1);
   expect(list().scrollHeight > list().clientHeight, "the reply is taller than the thread").toBe(
     true,
   );
 
-  // The captain never scrolled: the acknowledgement shows at the foot, with no jump down.
+  // The person never scrolled: the acknowledgement shows at the foot, with no jump down.
   await expect.poll(fromFoot).toBeLessThanOrEqual(24);
   expect(jump()).toBeNull();
   expect([...new Set(bridge.unanswered)]).toEqual([]);

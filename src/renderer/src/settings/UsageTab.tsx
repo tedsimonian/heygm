@@ -36,7 +36,7 @@ import { UsageWrapped } from "./UsageWrapped";
 import { WrappedMark } from "./WrappedMark";
 import { askWrapped, onWrappedAsk, takeDoorReturn, takeWrappedAsk } from "./wrappedAsk";
 import "./usage.css";
-import { useHereAs } from "../devices/useFirstMatePlace";
+import { useHereAs } from "../devices/useGmPlace";
 import { rereadLine } from "./usageToolWords";
 import {
   createdWords,
@@ -69,8 +69,8 @@ const ALL_TASKS: CostSelection = { projects: null, kinds: null };
 /**
  * Settings → Usage (docs/usage.md; the design skill's
  * `components/usage/UsageTab.prompt.md`): recorded model usage across the
- * fleet, in estimated dollars or tokens. The unit is the captain's and the
- * core remembers it, dollars until the captain picks tokens; the period, the
+ * fleet, in estimated dollars or tokens. The unit is the person's and the
+ * core remembers it, dollars until the person picks tokens; the period, the
  * kind of work and Cost per task's filters start over on every opening. The summary is the `usage.summary` read and the recent tasks
  * the `usage.tasks` read, each re-read after every model response while
  * the tab is open.
@@ -180,7 +180,7 @@ export function UsageTab() {
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape from anywhere in the tab closes a model's details.
-    <div ref={root} className="fm-usage" data-usage="" onKeyDown={onKeyDown}>
+    <div ref={root} className="gm-usage" data-usage="" onKeyDown={onKeyDown}>
       {wrapped ? (
         <UsageWrapped
           onClose={(by) => {
@@ -194,7 +194,7 @@ export function UsageTab() {
         <>
           {reporting && <ReportingLine reporting={reporting} />}
           <SettingError error={unitError} surface="usage-unit" />
-          <div className="fm-usage-filters-end" data-usage-header="">
+          <div className="gm-usage-filters-end" data-usage-header="">
             <div data-usage-unit="">
               <GroupedPills<UsageUnit>
                 name={m.settingsUsageShowAs()}
@@ -223,14 +223,14 @@ export function UsageTab() {
           </div>
           <UsageGlance unit={unit} sortsTasks={canSortTasks} onTaskTools={showTaskTools} />
           <details
-            className="fm-usage-all"
+            className="gm-usage-all"
             data-usage-all=""
             open={all}
             onToggle={(event) => setAll(event.currentTarget.open)}
           >
             <summary>{m.settingsUsageAllNumbers()}</summary>
             {reporting && <ConnectionLine reporting={reporting} />}
-            <div className="fm-usage-filters">
+            <div className="gm-usage-filters">
               <label>
                 {m.settingsUsagePeriodLabel()}
                 <select
@@ -259,7 +259,7 @@ export function UsageTab() {
                   ))}
                 </select>
               </label>
-              {shown && <span className="fm-usage-muted">{periodLabel(summary)}</span>}
+              {shown && <span className="gm-usage-muted">{periodLabel(summary)}</span>}
             </div>
             {failed && <SettingError error={m.settingsUsageReadFailed()} surface="usage" />}
             {shown ? (
@@ -288,7 +288,7 @@ export function UsageTab() {
               />
             ) : (
               !failed && (
-                <p className="fm-usage-muted" style={{ marginTop: "var(--space-5)" }}>
+                <p className="gm-usage-muted" style={{ marginTop: "var(--space-5)" }}>
                   {m.settingsUsageReading()}
                 </p>
               )
@@ -360,23 +360,23 @@ function UsageBody({
   return (
     <>
       {summary.total.records === 0 ? (
-        <div className="fm-usage-empty" data-usage-empty="">
+        <div className="gm-usage-empty" data-usage-empty="">
           <h3>{m.settingsUsageEmptyTitle()}</h3>
-          <p className="fm-usage-muted">{m.settingsUsageEmptyLead()}</p>
-          <p className="fm-usage-muted">{m.settingsUsageEmptyNote()}</p>
+          <p className="gm-usage-muted">{m.settingsUsageEmptyLead()}</p>
+          <p className="gm-usage-muted">{m.settingsUsageEmptyNote()}</p>
         </div>
       ) : (
         <>
           <UsageTotal summary={summary} unit={unit} />
           <DailyUsage summary={summary} unit={unit} />
           <SpendLess summary={summary} sortsTasks={sortsTasks} onTaskTools={showTools} />
-          <div className="fm-usage-columns">
+          <div className="gm-usage-columns">
             <ModelList summary={summary} unit={unit} open={model?.id ?? null} onModel={onModel} />
             <WhereItWent
               of="selection"
               where={summary.where}
               unit={unit}
-              withFirstmate={summary.query.scope === "all" || summary.query.scope === "firstmate"}
+              withGm={summary.query.scope === "all" || summary.query.scope === "gm"}
               legend={m.settingsUsageWhereLegend()}
             />
           </div>
@@ -418,23 +418,23 @@ function UsageTotal({ summary, unit }: { summary: UsageSummary; unit: UsageUnit 
   const reread = rereadLine(summary);
   return (
     <>
-      <div className="fm-usage-total">
-        <span className="fm-usage-total-value fm-usage-mono" data-usage-readout="usage">
+      <div className="gm-usage-total">
+        <span className="gm-usage-total-value gm-usage-mono" data-usage-readout="usage">
           {total?.value}
         </span>
-        <span className="fm-usage-muted">
+        <span className="gm-usage-muted">
           <span style={{ color: "var(--fg-2)" }}>{total?.label}</span>
           <br />
           {total?.note}
         </span>
-        <span className="fm-usage-muted fm-usage-total-counts">
+        <span className="gm-usage-muted gm-usage-total-counts">
           {finished && <Count readout={finished} data="finished" />}
           <br />
           {models && <Count readout={models} data="models" />}
         </span>
       </div>
       {reread && (
-        <p className="fm-usage-muted" style={{ margin: "0 0 var(--space-5)" }} data-usage-reread="">
+        <p className="gm-usage-muted" style={{ margin: "0 0 var(--space-5)" }} data-usage-reread="">
           {reread}
         </p>
       )}
@@ -460,7 +460,7 @@ function DailyUsage({ summary, unit }: { summary: UsageSummary; unit: UsageUnit 
   return (
     <section aria-label={m.settingsUsageDailyHeading()} data-usage-daily="">
       <div
-        className="fm-usage-chart"
+        className="gm-usage-chart"
         role="img"
         aria-label={
           unit === "tokens" ? m.settingsUsageDailyChartTokens() : m.settingsUsageDailyChartUsd()
@@ -473,7 +473,7 @@ function DailyUsage({ summary, unit }: { summary: UsageSummary; unit: UsageUnit 
             // biome-ignore lint/a11y/noStaticElementInteractions: the pointer's rest names a day; the Daily values table is the keyboard's way to every value.
             <span
               key={day.date}
-              className="fm-usage-day"
+              className="gm-usage-day"
               data-today={index === summary.days.length - 1 ? "" : undefined}
               onMouseEnter={() => setHovered(index)}
             >
@@ -485,11 +485,11 @@ function DailyUsage({ summary, unit }: { summary: UsageSummary; unit: UsageUnit 
           );
         })}
       </div>
-      <div className="fm-usage-chart-foot">
+      <div className="gm-usage-chart-foot">
         <span>{first ? shortDate(first.date) : ""}</span>
         <span>{m.settingsUsageTodaySoFar()}</span>
       </div>
-      <p className="fm-usage-legend">
+      <p className="gm-usage-legend">
         {hoveredDay
           ? m.settingsUsageDayValue({
               date: shortDate(hoveredDay.date),
@@ -536,29 +536,29 @@ export function ModelList({
   const models = sortedModels(summary.models, unit);
   const max = Math.max(...models.map((model) => usageValue(model.amount, unit) ?? 0), 0);
   return (
-    <section className="fm-usage-section" data-usage-models="">
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section" data-usage-models="">
+      <div className="gm-usage-section-head">
         <h3>{unit === "usd" ? m.settingsUsageModelsUsd() : m.settingsUsageModelsTokens()}</h3>
       </div>
       {models.map((model) => {
         const value = usageValue(model.amount, unit);
         return (
-          <div key={model.id} className="fm-usage-row">
+          <div key={model.id} className="gm-usage-row">
             <div style={{ minWidth: 0 }}>
               <button
                 type="button"
-                className="fm-usage-model"
+                className="gm-usage-model"
                 data-usage-model={model.id}
                 aria-expanded={open === model.id}
-                aria-controls={open === model.id ? "fm-usage-model-detail" : undefined}
+                aria-controls={open === model.id ? "gm-usage-model-detail" : undefined}
                 onClick={() => onModel(model.id)}
               >
                 {modelName(model)}
               </button>
-              <span className="fm-usage-muted">{modelLine(model, unit)}</span>
+              <span className="gm-usage-muted">{modelLine(model, unit)}</span>
             </div>
-            <span className="fm-usage-mono">{formatUsage(value, unit)}</span>
-            <span className="fm-usage-track" aria-hidden="true">
+            <span className="gm-usage-mono">{formatUsage(value, unit)}</span>
+            <span className="gm-usage-track" aria-hidden="true">
               <span style={{ width: max > 0 && value ? `${(value / max) * 100}%` : 0 }} />
             </span>
           </div>
@@ -572,7 +572,7 @@ function WhereItWent({
   of,
   where,
   unit,
-  withFirstmate,
+  withGm,
   legend,
   heading,
 }: {
@@ -580,59 +580,59 @@ function WhereItWent({
   of: "selection" | "model";
   where: UsageWhere;
   unit: UsageUnit;
-  withFirstmate: boolean;
+  withGm: boolean;
   legend?: string;
   heading?: string;
 }) {
-  const rows = whereRows(where, unit, withFirstmate);
+  const rows = whereRows(where, unit, withGm);
   return (
-    <section className="fm-usage-section" data-usage-where={of}>
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section" data-usage-where={of}>
+      <div className="gm-usage-section-head">
         <h3>{heading ?? m.settingsUsageWhereHeading()}</h3>
       </div>
-      {rows.firstmate && (
-        <div className="fm-usage-row" data-usage-place="firstmate">
+      {rows.gm && (
+        <div className="gm-usage-row" data-usage-place="gm">
           <div style={{ minWidth: 0 }}>
-            <span className="fm-usage-row-name">{m.settingsUsageWhereFirstmate()}</span>
-            <span className="fm-usage-muted">{m.settingsUsageWhereFirstmateNote()}</span>
+            <span className="gm-usage-row-name">{m.settingsUsageWhereGm()}</span>
+            <span className="gm-usage-muted">{m.settingsUsageWhereGmNote()}</span>
           </div>
-          <span className="fm-usage-mono">{formatRecorded(rows.firstmate, unit)}</span>
+          <span className="gm-usage-mono">{formatRecorded(rows.gm, unit)}</span>
         </div>
       )}
       {rows.projects.map((project) => (
         <section
           key={project.key}
-          className="fm-usage-project"
+          className="gm-usage-project"
           data-usage-project={project.key}
           aria-label={project.name}
         >
-          <div className="fm-usage-project-head">
+          <div className="gm-usage-project-head">
             <h4>{project.name}</h4>
-            <span className="fm-usage-subtotal">
-              <span className="fm-usage-mono" data-usage-subtotal="">
+            <span className="gm-usage-subtotal">
+              <span className="gm-usage-mono" data-usage-subtotal="">
                 {formatRecorded(project.amount, unit)}
               </span>
-              <span className="fm-usage-subtotal-label">{m.settingsUsageSubtotal()}</span>
+              <span className="gm-usage-subtotal-label">{m.settingsUsageSubtotal()}</span>
             </span>
           </div>
           {project.kinds.map((kind) => (
-            <div key={kind.key} className="fm-usage-row fm-usage-kind" data-usage-kind={kind.key}>
-              <span className="fm-usage-row-name">{kind.name}</span>
-              <span className="fm-usage-mono">{formatRecorded(kind.amount, unit)}</span>
+            <div key={kind.key} className="gm-usage-row gm-usage-kind" data-usage-kind={kind.key}>
+              <span className="gm-usage-row-name">{kind.name}</span>
+              <span className="gm-usage-mono">{formatRecorded(kind.amount, unit)}</span>
             </div>
           ))}
         </section>
       ))}
       {rows.other && (
-        <div className="fm-usage-row fm-usage-other" data-usage-place="other">
+        <div className="gm-usage-row gm-usage-other" data-usage-place="other">
           <div style={{ minWidth: 0 }}>
-            <span className="fm-usage-row-name">{m.settingsUsageWhereOther()}</span>
-            <span className="fm-usage-muted">{m.settingsUsageWhereOtherNote()}</span>
+            <span className="gm-usage-row-name">{m.settingsUsageWhereOther()}</span>
+            <span className="gm-usage-muted">{m.settingsUsageWhereOtherNote()}</span>
           </div>
-          <span className="fm-usage-mono">{formatRecorded(rows.other, unit)}</span>
+          <span className="gm-usage-mono">{formatRecorded(rows.other, unit)}</span>
         </div>
       )}
-      {legend && <p className="fm-usage-legend">{legend}</p>}
+      {legend && <p className="gm-usage-legend">{legend}</p>}
     </section>
   );
 }
@@ -640,7 +640,7 @@ function WhereItWent({
 /**
  * Where usage is also reported, or, while the collector of the person's own
  * setup or of the organization's managed setup keeps refusing, that the
- * crew's usage is not reaching it and why. A setup the organization's
+ * studio's usage is not reaching it and why. A setup the organization's
  * managed Claude Code settings name also says the app keeps the reports
  * until the collector takes them (docs/usage-report.md, "Kept until the
  * collector takes it"); a setup in the person's own settings keeps nothing.
@@ -650,7 +650,7 @@ export function ReportingLine({ reporting }: { reporting: UsageReporting }) {
   if (refusal)
     return (
       <p
-        className="fm-usage-muted"
+        className="gm-usage-muted"
         data-usage-reporting=""
         data-tone="warn"
         {...(managed ? { "data-usage-reporting-managed": "" } : {})}
@@ -670,25 +670,25 @@ export function ReportingLine({ reporting }: { reporting: UsageReporting }) {
     );
   if (!host) return null;
   return (
-    <p className="fm-usage-muted" data-usage-reporting="">
+    <p className="gm-usage-muted" data-usage-reporting="">
       {claudeOnly ? m.settingsUsageReportsClaudeTo({ host }) : m.settingsUsageReportsTo({ host })}
     </p>
   );
 }
 
 /**
- * Where the person's own reporting connection sends the crew's usage, or,
+ * Where the person's own reporting connection sends the studio's usage, or,
  * while its last send did not get through, that usage is not reaching it
  * and why.
  */
 export function ConnectionLine({ reporting }: { reporting: UsageReporting }) {
   const { connection: host, connectionRefusal: refusal } = reporting;
-  // The usage goes from the first mate's computer, so another computer's window names it.
+  // The usage goes from the GM's computer, so another computer's window names it.
   const here = useHereAs();
   if (!host) return null;
   return (
     <p
-      className="fm-usage-muted"
+      className="gm-usage-muted"
       data-usage-reporting-connection=""
       {...(refusal ? { "data-tone": "warn" } : {})}
     >
@@ -731,12 +731,12 @@ function ModelDetail({
 }) {
   return (
     <section
-      id="fm-usage-model-detail"
-      className="fm-usage-detail"
+      id="gm-usage-model-detail"
+      className="gm-usage-detail"
       data-usage-detail={model.id}
       aria-label={m.settingsUsageModelDetails({ model: modelName(model) })}
     >
-      <div className="fm-usage-head">
+      <div className="gm-usage-head">
         <div style={{ minWidth: 0 }}>
           <h3
             style={{
@@ -748,7 +748,7 @@ function ModelDetail({
           >
             {modelName(model)}
           </h3>
-          <span className="fm-usage-muted">
+          <span className="gm-usage-muted">
             {unit === "tokens"
               ? m.settingsUsageModelBreakdownTokens({ line: modelLine(model) })
               : m.settingsUsageModelBreakdownUsd({ line: modelLine(model) })}
@@ -758,16 +758,16 @@ function ModelDetail({
           {m.settingsUsageCloseDetails()}
         </Button>
       </div>
-      <div className="fm-usage-detail-grid">
+      <div className="gm-usage-detail-grid">
         {CATEGORIES.map((category) => (
-          <div key={category} className="fm-usage-muted" data-usage-category={category}>
+          <div key={category} className="gm-usage-muted" data-usage-category={category}>
             {categoryLabel(category)}
             <strong data-usage-value={usageCategoryValue(model.amount, category, unit) ?? ""}>
               {formatUsage(usageCategoryValue(model.amount, category, unit), unit)}
             </strong>
             {unit === "tokens" && (
               <span
-                className="fm-usage-mono"
+                className="gm-usage-mono"
                 data-usage-token-coverage={category}
                 data-usage-reported={model.amount.tokenReported?.[category] ?? ""}
                 data-usage-records={model.amount.records}
@@ -779,7 +779,7 @@ function ModelDetail({
         ))}
       </div>
       {provenance(model, unit).map((line) => (
-        <p key={line} className="fm-usage-muted">
+        <p key={line} className="gm-usage-muted">
           {line}
         </p>
       ))}
@@ -787,7 +787,7 @@ function ModelDetail({
         of="model"
         where={model.where}
         unit={unit}
-        withFirstmate={false}
+        withGm={false}
         heading={m.settingsUsageItsWork()}
       />
     </section>
@@ -797,7 +797,7 @@ function ModelDetail({
 function Milestone({ finishedEver }: { finishedEver: number }) {
   const words = milestoneWords(finishedEver);
   return (
-    <div className="fm-usage-milestone" data-usage-milestone={finishedEver}>
+    <div className="gm-usage-milestone" data-usage-milestone={finishedEver}>
       <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
         <circle cx="20" cy="20" r="15" style={{ fill: "none", stroke: "var(--line-2)" }} />
         {finishedEver > 0 && (
@@ -809,7 +809,7 @@ function Milestone({ finishedEver }: { finishedEver: number }) {
       </svg>
       <div>
         <p style={{ fontSize: "var(--text-sm)", color: "var(--fg-1)" }}>{words.title}</p>
-        <p className="fm-usage-muted">{words.note}</p>
+        <p className="gm-usage-muted">{words.note}</p>
       </div>
     </div>
   );
@@ -926,11 +926,11 @@ export function RecentTasksView({
   const tasks = value?.tasks ?? [];
   const more = value !== null && tasks.length < value.matching && tasks.length < USAGE_TASKS_MAX;
   return (
-    <section className="fm-usage-section fm-usage-recent" data-usage-recent="">
-      <div className="fm-usage-section-head">
+    <section className="gm-usage-section gm-usage-recent" data-usage-recent="">
+      <div className="gm-usage-section-head">
         <h3>{m.settingsUsageRecentHeading()}</h3>
         {onSort && (
-          <label className="fm-usage-task-sort">
+          <label className="gm-usage-task-sort">
             {m.settingsUsageSortLabel()}
             <select
               data-usage-sort=""
@@ -942,53 +942,53 @@ export function RecentTasksView({
             </select>
           </label>
         )}
-        <span className="fm-usage-muted">{unitHeading(unit)}</span>
+        <span className="gm-usage-muted">{unitHeading(unit)}</span>
       </div>
-      <p className="fm-usage-muted fm-usage-recent-lead">{m.settingsUsageRecentLead()}</p>
-      <p className="fm-usage-legend fm-usage-recent-lead">
+      <p className="gm-usage-muted gm-usage-recent-lead">{m.settingsUsageRecentLead()}</p>
+      <p className="gm-usage-legend gm-usage-recent-lead">
         {unit === "tokens" ? m.settingsUsageRecentTokensLegend() : m.settingsUsageRecentUsdLegend()}
       </p>
       {value === null ? (
         failed ? (
           <TasksRetry words={m.settingsUsageRecentFailed()} onRetry={onRetry} />
         ) : (
-          <p className="fm-usage-muted">{m.settingsUsageRecentReading()}</p>
+          <p className="gm-usage-muted">{m.settingsUsageRecentReading()}</p>
         )
       ) : tasks.length === 0 ? (
-        <p className="fm-usage-muted fm-usage-tasks-empty" data-usage-tasks-empty="">
+        <p className="gm-usage-muted gm-usage-tasks-empty" data-usage-tasks-empty="">
           {m.settingsUsageRecentEmpty()}
         </p>
       ) : (
         <>
-          <div className="fm-usage-task fm-usage-task-head" aria-hidden="true">
+          <div className="gm-usage-task gm-usage-task-head" aria-hidden="true">
             <span>{m.settingsUsageTaskColumn()}</span>
             {taskFigureLabels().map(([figure, label]) => (
               <span key={figure}>{label}</span>
             ))}
           </div>
-          <ol ref={listRef} className="fm-usage-tasks" aria-label={m.settingsUsageRecentList()}>
+          <ol ref={listRef} className="gm-usage-tasks" aria-label={m.settingsUsageRecentList()}>
             {tasks.map((each) => {
               const note = taskNote(each, unit);
               return (
                 <li
                   key={each.task.key}
-                  className="fm-usage-task"
+                  className="gm-usage-task"
                   data-usage-task={each.task.key}
                   tabIndex={-1}
                 >
-                  <div className="fm-usage-task-name">
-                    <span className="fm-usage-row-name">{each.task.title}</span>
-                    <span className="fm-usage-muted">
+                  <div className="gm-usage-task-name">
+                    <span className="gm-usage-row-name">{each.task.title}</span>
+                    <span className="gm-usage-muted">
                       {each.task.project ? `${each.task.project} · ` : ""}
-                      <span className="fm-usage-mono">
+                      <span className="gm-usage-mono">
                         <KeyedText text={each.task.key} look="quiet" />
                       </span>
                     </span>
-                    <span className="fm-usage-muted">{createdWords(each.createdAt)}</span>
+                    <span className="gm-usage-muted">{createdWords(each.createdAt)}</span>
                     {onTools && (
                       <button
                         type="button"
-                        className="fm-usage-model fm-usage-task-tools"
+                        className="gm-usage-model gm-usage-task-tools"
                         data-usage-task-tools=""
                         aria-label={m.settingsUsageTaskToolsLabel({ task: each.task.title })}
                         onClick={() => onTools({ key: each.task.key, title: each.task.title })}
@@ -997,25 +997,25 @@ export function RecentTasksView({
                       </button>
                     )}
                   </div>
-                  <dl className="fm-usage-figures">
+                  <dl className="gm-usage-figures">
                     {taskFigures(each, unit).map((figure) => (
                       <div key={figure.figure} data-usage-figure={figure.figure}>
                         <dt>{figure.label}</dt>
-                        <dd className="fm-usage-mono">{figure.value}</dd>
+                        <dd className="gm-usage-mono">{figure.value}</dd>
                         {figure.coverage && (
-                          <dd className="fm-usage-coverage">{figure.coverage}</dd>
+                          <dd className="gm-usage-coverage">{figure.coverage}</dd>
                         )}
                       </div>
                     ))}
                   </dl>
-                  {note && <p className="fm-usage-task-note">{note}</p>}
+                  {note && <p className="gm-usage-task-note">{note}</p>}
                 </li>
               );
             })}
           </ol>
           {failed && <TasksRetry words={m.settingsUsageMoreFailed()} onRetry={onRetry} />}
-          <div className="fm-usage-tasks-foot" data-usage-tasks-foot="">
-            <span className="fm-usage-muted" data-usage-task-count="" aria-live="polite">
+          <div className="gm-usage-tasks-foot" data-usage-tasks-foot="">
+            <span className="gm-usage-muted" data-usage-task-count="" aria-live="polite">
               {taskCount(tasks.length, value.matching)}
             </span>
             {more && (
@@ -1032,7 +1032,7 @@ export function RecentTasksView({
 
 function TasksRetry({ words, onRetry }: { words: string; onRetry: () => void }) {
   return (
-    <p className="fm-usage-muted fm-usage-tasks-retry" data-usage-tasks-retry="">
+    <p className="gm-usage-muted gm-usage-tasks-retry" data-usage-tasks-retry="">
       {words}{" "}
       <Button variant="secondary" size="sm" onClick={onRetry}>
         {m.settingsUsageTryAgain()}

@@ -26,9 +26,9 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { PlanCritique, PlanCritiqueRun } from "../storage/taskRecordTypes";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
-import type { CrewCore } from "./crewCore";
-import { SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
 import type { PickTarget } from "./reviewModelMenu";
+import type { StudioCore } from "./studioCore";
+import { SUPERVISOR_STEER, type TaskRuntime } from "./studioRuntime";
 import { deliverableOf } from "./workShape";
 
 type Tasks = Pick<TaskService, "get" | "delivery" | "graph">;
@@ -73,7 +73,7 @@ export function planCardVersion(card: {
 }
 
 /**
- * Whether a card is a ready plan its captain may have critiqued: an open
+ * Whether a card is a ready plan its person may have critiqued: an open
  * answer task's decision that is a plan (its task's shape, or parts it
  * declares), asks nothing more, is no design-only preview, and has exactly
  * one default and no host effect, so its one choice is the approval.
@@ -127,7 +127,7 @@ export function withCritiqueAction<A extends { critique?: true }>(
 }
 
 // i18n-exempt: the Critique line's markup attributes, never words
-const LINE_ATTRIBUTES = 'class="inf-plan-critique" data-inf-plan-critique';
+const LINE_ATTRIBUTES = 'class="gm-plan-critique" data-gm-plan-critique';
 
 /** The line's state dot: running, done with nothing serious, done with something serious, read an earlier version, or not run. */
 function critiqueDot(run: PlanCritiqueRun, version: string): FactDotState {
@@ -200,7 +200,7 @@ function readyVersion(tasks: Tasks, taskId: string, declared: PlanCardInput): st
 }
 
 /**
- * A crewmate's card as it goes up, with the plan's Critique button and line
+ * A helper's card as it goes up, with the plan's Critique button and line
  * when it is a ready plan; its version is what the planner declared, read
  * before the host added anything.
  */
@@ -327,14 +327,14 @@ export function refreshPlanCard(
 }
 
 /**
- * The captain's Critique press on a ready plan card and the critique it
+ * The person's Critique press on a ready plan card and the critique it
  * starts (#426, docs/delivery-rigor.md "Critiquing a plan"): the press
  * closes, approves and files nothing; the critique is a review child of the
  * planner whose one typed verdict goes to the planner once, and the card's
  * Critique line follows it.
  */
 export class PlanCritiques {
-  constructor(private readonly core: CrewCore) {}
+  constructor(private readonly core: StudioCore) {}
 
   private get tasks(): TaskService {
     return this.core.options.tasks;
@@ -353,7 +353,7 @@ export class PlanCritiques {
    * started line in the card's thread and on the feed, and starts the
    * critique behind it. The card comes back once the critique is in
    * (`critiqueHolds`); one that cannot start says why on the line and comes
-   * back at once. Its choices stay the captain's either way, and the press
+   * back at once. Its choices stay the person's either way, and the press
    * resolves nothing: its click answers with no choice.
    */
   press(
@@ -565,7 +565,7 @@ export class PlanCritiques {
     void this.core.steer
       .steerInternal(planner.id, wake, SUPERVISOR_STEER)
       .catch((caught: unknown) => {
-        console.warn("[crew] the plan critique's findings were not delivered:", caught);
+        console.warn("[studio] the plan critique's findings were not delivered:", caught);
         endCritiqueAway(this.tasks, { id: run.cardId, taskId: planner.id });
       });
   }

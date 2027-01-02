@@ -17,10 +17,10 @@ export const BATCH_WORDS = {
       ? said("feedBatchHeldChecks", { project, label, checks: checks.join(", ") })
       : said("feedBatchHeldUnnamed", { project, label }),
   noWay: (project: string, label: string): Said => said("feedBatchHeldNoWay", { project, label }),
-  /** Ready to merge, it waits for a member's crewmate to answer the captain's newer words. */
+  /** Ready to merge, it waits for a member's helper to answer the person's newer words. */
   waitsForWords: (project: string, label: string, task: string): Said =>
     said("feedBatchWaitsForWords", { project, label, task }),
-  /** That member's crewmate did not answer in time: it left, and the rest combine again. */
+  /** That member's helper did not answer in time: it left, and the rest combine again. */
   leftForWords: (project: string, label: string, task: string): Said =>
     said("feedBatchLeftForWords", { project, label, task }),
   /** The host's own words on a refused merge, kept as it gave them. */
@@ -89,7 +89,7 @@ export const BATCH_WORDS = {
     said("feedBatchChecksNotCancelled", { project, label, detail }),
   /** A held batch runs its checks early with its declared fix, before the fix is approved. */
   trial: (project: string, label: string): Said => said("feedBatchTrial", { project, label }),
-  /** That early run failed: the hold stays, and the fix's crewmate hears it. */
+  /** That early run failed: the hold stays, and the fix's helper hears it. */
   trialFailed: (project: string, label: string, checks: readonly string[]): Said =>
     checks.length
       ? said("feedBatchTrialFailed", { project, label, checks: checks.join(", ") })
@@ -101,18 +101,18 @@ export const BATCH_WORDS = {
     said("recordNoteMergeBatchTrialNotStarted", { label, reason }),
   /**
    * Why a held batch's early run did not start though its combine left nothing out, in words
-   * the fix's crewmate reads beside the combine's own reasons (`startTrial`).
+   * the fix's helper reads beside the combine's own reasons (`startTrial`).
    */
-  // i18n-exempt: a reason served to the crewmate beside the combine's English left-out reasons
+  // i18n-exempt: a reason served to the helper beside the combine's English left-out reasons
   trialOffHeld: (held: string) =>
     `the fix does not build on ${held}, the version the batch holds, so an early run cannot carry it as its own difference from that version; build the fix on ${held} and confirm its story again for the batch's checks to run with it before approval`,
-  // i18n-exempt: a reason served to the crewmate beside the combine's English left-out reasons
+  // i18n-exempt: a reason served to the helper beside the combine's English left-out reasons
   trialEarlierHeld: (base: string, held: string) =>
     `the fix builds on ${base}, an earlier version of the held batch, and an early run carries only a fix built on ${held}, the version the batch holds now`,
-  // i18n-exempt: a reason served to the crewmate beside the combine's English left-out reasons
+  // i18n-exempt: a reason served to the helper beside the combine's English left-out reasons
   trialWaiting: (titles: readonly string[]) =>
     `${titles.map((title) => `"${title}"`).join(", ")} would wait for the change ${titles.length === 1 ? "it was" : "each was"} built on, which is neither merged nor ahead of it in the batch, so the run would not carry every held change with the fix`,
-  // i18n-exempt: a reason served to the crewmate beside the combine's English left-out reasons
+  // i18n-exempt: a reason served to the helper beside the combine's English left-out reasons
   trialNotCarried: (held: string) => `it could not be carried with the held batch at ${held}`,
   noStory: (project: string, label: string, titles: readonly string[]): Said =>
     said("feedBatchNoStory", {
@@ -136,18 +136,18 @@ export const BATCH_WORDS = {
   /** Left out for a clash with a change ahead only: the branch work goes into does not hold that change yet. */
   leftOutAhead: (reason: string): Said => said("recordNoteMergeBatchLeftOutAhead", { reason }),
   /**
-   * Its crewmate was told to rebuild the change on the open batch's version
+   * Its helper was told to rebuild the change on the open batch's version
    * (docs/forge.md, "A change rebuilt on an open batch"), as a line on its task.
    */
   rebuild: (reason: string, head: string): Said =>
     said("recordNoteMergeBatchRebuild", { reason, head }),
   /**
-   * Its crewmate was told, while the change waited in line, to rebuild it on
+   * Its helper was told, while the change waited in line, to rebuild it on
    * a practice version of the next batch (docs/forge.md, "A change rebuilt while it waits").
    */
   rebuildWaiting: (reason: string, head: string): Said =>
     said("recordNoteMergeBatchRebuildWaiting", { reason, head }),
-  /** Its crewmate was told, while the change waited in line, to bring it up to date with the branch work goes into. */
+  /** Its helper was told, while the change waited in line, to bring it up to date with the branch work goes into. */
   rebuildMain: (reason: string, head: string): Said =>
     said("recordNoteMergeBatchRebuildMain", { reason, head }),
   /** The change ahead that a left-out change clashed with merged with its batch. */
@@ -161,7 +161,7 @@ export const BATCH_WORDS = {
     `This change merged as part of ${label}${link ? ` (${link})` : ""}, so this pull request is closed.`,
   ended:
     "That batch is no longer held or waiting at that version, so nothing was done; Settings shows it as it is now.",
-  /** The captain's batch controls' refusals (docs/forge.md, "Batch controls"), shown where they asked. */
+  /** The person's batch controls' refusals (docs/forge.md, "Batch controls"), shown where they asked. */
   controlNotBatched: (project: string): Said => said("batchesControlNotBatched", { project }),
   startOpen: (project: string, label: string, paused?: boolean): Said =>
     said(paused ? "batchesControlStartOpenPaused" : "batchesControlStartOpen", { project, label }),
@@ -182,18 +182,18 @@ export const BATCH_WORDS = {
   stopOpening: said("batchesControlStopOpening"),
   stopStillOpen: (label: string): Said => said("batchesControlStopStillOpen", { label }),
   stopUnread: (label: string): Said => said("batchesControlStopUnread", { label }),
-  // i18n-exempt: a refusal served to the first mate's tool, never shown to a person
+  // i18n-exempt: a refusal served to the GM's tool, never shown to a person
   noRepairHeld: "No batch of this project is held, so there is no repair to record.",
   notMember: (task: string) => `${task} is not in the held batch, so nothing was sent back.`,
   namedTwice: (task: string) =>
     `${task} is named more than once, so nothing was sent back: name each change once, with one reason.`,
 } as const;
 
-/** What a crewmate's batch write waits behind for its turn at the record (`BatchTurns`). */
+/** What a helper's batch write waits behind for its turn at the record (`BatchTurns`). */
 export type TurnBehind = {
   project: string;
   /** The turn running as the write was asked. */
-  kind: "pass" | "job" | "write" | "crew";
+  kind: "pass" | "job" | "write" | "studio";
   /** How long that turn had run, as "45s" or "9m". */
   ran: string;
   /** Writes asked earlier that still wait. */
@@ -201,33 +201,33 @@ export type TurnBehind = {
 };
 
 function turnBehind(behind: TurnBehind): string {
-  // i18n-exempt: part of a step and an answer served to the crew
+  // i18n-exempt: part of a step and an answer served to the studio
   const what =
     behind.kind === "pass"
       ? `${behind.project}'s batch pass`
       : behind.kind === "job"
         ? `other work on ${behind.project}'s batches`
         : `another write to ${behind.project}'s batches`;
-  // i18n-exempt: part of a step and an answer served to the crew
+  // i18n-exempt: part of a step and an answer served to the studio
   const ahead =
     behind.ahead === 0
       ? ""
       : `, with ${behind.ahead} ${behind.ahead === 1 ? "write" : "writes"} ahead`;
-  // i18n-exempt: part of a step and an answer served to the crew
+  // i18n-exempt: part of a step and an answer served to the studio
   return `${what}, running ${behind.ran}${ahead}`;
 }
 
 /**
- * The steps and answer of a crewmate's request whose write waits its turn at a project's batch
- * record (`BatchTurns`), served to the crewmate's tool and named in its crew status and the home's
- * limit on the request (docs/helper.md, "The home's limit on a request").
+ * The steps and answer of a helper's request whose write waits its turn at a project's batch
+ * record (`BatchTurns`), served to the helper's tool and named in its studio status and the home's
+ * limit on the request (docs/work-mode.md, "The home's limit on a request").
  */
 export const BATCH_TURN_WORDS = {
-  // i18n-exempt: a step served to the crew, beside the request limit's other English steps
+  // i18n-exempt: a step served to the studio, beside the request limit's other English steps
   waiting: (behind: TurnBehind) => `waiting for ${turnBehind(behind)}`,
-  // i18n-exempt: a step served to the crew, beside the request limit's other English steps
+  // i18n-exempt: a step served to the studio, beside the request limit's other English steps
   recording: (project: string) => `recording in ${project}'s batches`,
-  // i18n-exempt: an answer served to the crewmate's tool, not shown to a person
+  // i18n-exempt: an answer served to the helper's tool, not shown to a person
   dropped: (behind: TurnBehind, waitedMs: number) =>
     `${HOME.The} waited ${Math.round(waitedMs / 60_000)} minutes for this write's turn at ${behind.project}'s batches, behind ${turnBehind(behind)} when it was asked, and dropped it before it ran, so nothing of it was recorded there. Send it again.`,
 } as const;

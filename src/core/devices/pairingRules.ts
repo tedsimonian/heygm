@@ -54,7 +54,7 @@ export function joinedKind(
 ): DeviceKind {
   // A phone only controls, whichever link it used.
   if (isPhone({ system })) return "view";
-  // A computer that hosts its own first mate or runs work for another only controls.
+  // A computer that hosts its own GM or runs work for another only controls.
   if (controls && link === "mac") return "view";
   // A device whose system runs no work only controls (`systemRunsWork`).
   if (window && !systemRunsWork(system) && link === "mac") return "view";

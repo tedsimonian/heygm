@@ -79,7 +79,7 @@ export async function commitsTouching(
 }
 
 /**
- * The commits a merge that counts as the captain's brought onto the default
+ * The commits a merge that counts as the person's brought onto the default
  * branch: for a local land or a plain Git host's push, every commit from
  * the one the branch stood at before, `from`, to `sha`. For a GitHub rebase
  * with a distinct `source`, count the matching suffix or just the confirmed

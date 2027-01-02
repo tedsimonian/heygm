@@ -2,8 +2,8 @@ import type { Scenario } from "../mockProvider";
 import { answering, lookUpTask, sinceLastUser } from "../providerRequest";
 
 /**
- * The captain asks the first mate to make one task urgent; the mock first
- * mate follows the served tool contract by script: it looks the task up and
+ * The person asks the GM to make one task urgent; the mock
+ * GM follows the served tool contract by script: it looks the task up and
  * sets its priority to 0 with update_task and ends its turn with no reply, so
  * nothing but the task change can push the stack again. Asked for the release check's
  * status, it asks a decision naming that task in related.
@@ -18,8 +18,8 @@ export const STACK_NEW_CARD_TITLE = "Hold the release until its check passes?";
 
 export const stackTaskPriority: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (!isGm || !wantsStream) return undefined;
     const { user, results } = sinceLastUser(body);
     if (user.includes(STACK_NEW_CARD_ASK))
       return results.length > 0

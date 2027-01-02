@@ -4,7 +4,7 @@ import type { DnsSdRun } from "./dnsSd";
 import { ANNOUNCED_HOMES_MAX, announcedWithAvahi, announcedWithDnsSd } from "./findHome";
 
 /**
- * INF-4207 piece 1: a device that reaches its home at no address it keeps
+ * A device that reaches its home at no address it keeps
  * listens for the home's announcement and answers where each computer
  * announcing HeyGM can be reached (docs/devices.md, "Finding the home
  * again"). Against a stand-in for dns-sd or avahi-browse in memory, printing
@@ -67,7 +67,7 @@ describe("hearing where a home announces itself", () => {
   });
 
   it("looks up a bounded number of announced names, a few at a time, however many a network announces", async () => {
-    // Review of INF-4207 piece 1: anyone on the network may announce many names.
+    // Review of an earlier task: anyone on the network may announce many names.
     const many = Array.from({ length: ANNOUNCED_HOMES_MAX + 20 }, (_, n) => `mac-${n}`);
     let running = 0;
     let most = 0;

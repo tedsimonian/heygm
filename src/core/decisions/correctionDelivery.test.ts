@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { GM_RECIPIENT } from "../storage/inboxStore";
 import { CORRECTION_CASES, CorrectionConsumer } from "./correctionConsumer";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { CorrectionSources } from "./correctionSources";
@@ -14,16 +14,16 @@ import { CorrectionSources } from "./correctionSources";
 /** Intent: the approved detector must not delay ordinary delivery to the
  * current author. Real tab input, durable rows and a live disposable model
  * session cross that boundary while the classifier deliberately stays held. */
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 describe("correction checks do not hold author delivery", () => {
   it("delivers a genuine tab correction while its question is still unanswered", async () => {
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate);
+    const helper = fakeHelper();
+    const h = setup(helper);
     const { taskId } = await h.supervisor.intake.commission({
       title: "Review the current scope",
       intent: intentOf("Review the current scope"),
     });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     const answer = {
       correction: {
         value: "ordinary" as const,
@@ -56,27 +56,25 @@ describe("correction checks do not hold author delivery", () => {
     const stop = h.inbox.onEnqueue((row) => {
       if (
         row.recipient === taskId &&
-        row.facts?.kind === "crewmate-tab-line" &&
-        row.facts.captainText !== undefined
+        row.facts?.kind === "helper-tab-line" &&
+        row.facts.personText !== undefined
       ) {
-        sourceKey = `crew-input:${row.id}`;
-        sources.crewmate(
-          { kind: "crewmate-tab", key: sourceKey, taskId, inboxId: row.id, at: row.createdAt },
-          row.facts.captainText,
+        sourceKey = `studio-input:${row.id}`;
+        sources.helper(
+          { kind: "helper-tab", key: sourceKey, taskId, inboxId: row.id, at: row.createdAt },
+          row.facts.personText,
         );
       }
     });
     try {
       const text = "For the next 3 reviews, ask before adding scope.";
-      expect(await h.supervisor.steer.steerFromCrewmateTab(taskId, text)).toEqual({ ok: true });
+      expect(await h.supervisor.steer.steerFromHelperTab(taskId, text)).toEqual({ ok: true });
       await vi.waitFor(() => expect(decide).toHaveBeenCalledTimes(1));
-      await vi.waitFor(() => expect(crewmate.steers).toHaveLength(1));
-      expect(crewmate.steers[0]?.text).toContain(text);
+      await vi.waitFor(() => expect(helper.steers).toHaveLength(1));
+      expect(helper.steers[0]?.text).toContain(text);
       expect(h.inbox.allFor(CORRECTION_CASES)).toEqual([]);
       expect(
-        h.inbox
-          .allFor(FIRSTMATE_RECIPIENT)
-          .filter((row) => row.facts?.kind === "correction-review"),
+        h.inbox.allFor(GM_RECIPIENT).filter((row) => row.facts?.kind === "correction-review"),
       ).toEqual([]);
       release?.(answer);
       await vi.waitFor(() =>

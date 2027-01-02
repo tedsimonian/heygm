@@ -109,7 +109,7 @@ export function runningAdd(): SignInView | null {
 
 /**
  * The person answered the prompt: a tab that comes back must not draw it
- * again beside the next step (INF-838).
+ * again beside the next step.
  */
 export function answeredSignInPrompt(promptId: string): void {
   if (prompt?.promptId !== promptId) return;

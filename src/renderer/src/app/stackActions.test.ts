@@ -90,7 +90,7 @@ describe("stack visibility (WI-18)", () => {
   beforeEach(reset);
   afterEach(reset);
 
-  // INF-1404: a later close must not return to the first already-read card.
+  // A later close must not return to the first already-read card.
   it("restores initial unread cards without arrival effects, and closes to the first unread", () => {
     const a = ready("a", { actions: DECIDE, seen: true });
     const b = ready("b", { actions: DECIDE, seen: false, holdsPlace: true });
@@ -111,7 +111,7 @@ describe("stack visibility (WI-18)", () => {
     expect(shownId()).toBe("a");
   });
 
-  it("INF-476 removes minimized cards from paging and unread, and a revision returns unread without stealing the shown card", () => {
+  it("HGM-476 removes minimized cards from paging and unread, and a revision returns unread without stealing the shown card", () => {
     const choice = ready("choice", { actions: DECIDE });
     const note = ready("note");
     state().applyCards([choice, note]);
@@ -134,7 +134,7 @@ describe("stack visibility (WI-18)", () => {
     state().applyCards([{ ...item, awaiting: "answer" }]);
     expect(shownId()).toBeUndefined();
     expect(stackOf(state())).toHaveLength(0);
-    const message = (id: number, who: "captain" | "crewmate" | "host") => ({
+    const message = (id: number, who: "person" | "helper" | "host") => ({
       id,
       cardId: "a",
       who,
@@ -144,9 +144,9 @@ describe("stack visibility (WI-18)", () => {
 
     // The author's acknowledgement and its revision line paint the thread,
     // and the card stays off the stage: it waits on the author's close-out.
-    state().applyThread("a", [message(1, "captain"), message(2, "crewmate")]);
+    state().applyThread("a", [message(1, "person"), message(2, "helper")]);
     state().applyCards([{ ...item, title: "Revised", awaiting: "close-out" }]);
-    state().applyThread("a", [message(1, "captain"), message(2, "crewmate"), message(3, "host")]);
+    state().applyThread("a", [message(1, "person"), message(2, "helper"), message(3, "host")]);
     expect(shownId()).toBeUndefined();
     expect(state().threads.a).toHaveLength(3);
 
@@ -160,7 +160,7 @@ describe("stack visibility (WI-18)", () => {
   it("keeps a collapsed thread collapsed until a message arrives, and lets the collapse go with its card", () => {
     const item = ready("a", { actions: DECIDE });
     state().applyCards([item]);
-    const said = (id: number, who: "captain" | "firstmate" | "host") => ({
+    const said = (id: number, who: "person" | "gm" | "host") => ({
       id,
       cardId: "a",
       who,
@@ -168,7 +168,7 @@ describe("stack visibility (WI-18)", () => {
       at: T0 + id,
     });
     const thread = (count: number) =>
-      [said(1, "captain"), said(2, "firstmate"), said(3, "captain")].slice(0, count);
+      [said(1, "person"), said(2, "gm"), said(3, "person")].slice(0, count);
     state().applyThread("a", thread(1));
     state().closeThread("a");
     state().closeThread("a");
@@ -176,7 +176,7 @@ describe("stack visibility (WI-18)", () => {
     // A read that brings nothing new, such as a window catching up, keeps it.
     state().applyThread("a", thread(1));
     expect(state().closedThreadIds).toEqual(["a"]);
-    // The author's answer opens it again (the captain's FI3-1130 answers)...
+    // The author's answer opens it again (the person's an earlier task answers)...
     state().applyThread("a", thread(2));
     expect(state().closedThreadIds).toEqual([]);
     // ...and so does his own reply, sent from the collapsed card.
@@ -211,7 +211,7 @@ describe("stack visibility (WI-18)", () => {
   });
 
   it("leaves the stack alone when a reply is refused, the draft kept", async () => {
-    const a = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
+    const a = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
     const b = ready("b", { actions: DECIDE });
     state().applyCards([a, b]);
     const reply = vi.fn(async () => {
@@ -235,7 +235,7 @@ describe("stack visibility (WI-18)", () => {
   });
 
   it("holds a reply while its own file is being prepared, not another card's", async () => {
-    const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
+    const item = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
     state().applyCards([item]);
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
     vi.stubGlobal("window", { heygm: { cards: { reply, list: async () => [] } } });
@@ -257,7 +257,7 @@ describe("stack visibility (WI-18)", () => {
   });
 
   it("keeps four reply file chips on refusal and sends them beside a full typed reply", async () => {
-    const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
+    const item = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
     state().applyCards([item]);
     const reply = vi.fn(async () => {
       throw new Error("not sent");
@@ -367,7 +367,7 @@ describe("stack visibility (WI-18)", () => {
   });
 
   it("reads current reply settings before hiding the frame and sends partial context once", async () => {
-    const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
+    const item = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
     state().applyCards([item]);
     const answers = [
       { name: "look", values: ['{"tiltDeg":57}'], changed: true, json: true as const },
@@ -397,7 +397,7 @@ describe("stack visibility (WI-18)", () => {
   });
 
   it("sends a multi-line reply with its lines, and keeps one past the limit unsent", async () => {
-    const item = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
+    const item = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
     state().applyCards([item]);
     const reply = vi.fn(async () => ({ cardId: "a", messages: [] }));
     vi.stubGlobal("window", { heygm: { cards: { reply } } });
@@ -422,7 +422,7 @@ describe("stack visibility (WI-18)", () => {
     }
   });
 
-  // INF-770 direction A: a reply never moves a card, whatever waits behind it.
+  // A reply never moves a card, whatever waits behind it.
   it("keeps the shown card up through a reply send and its core pushes, with others behind", async () => {
     const a = ready("a", { actions: DECIDE });
     const b = ready("b", { actions: DECIDE });
@@ -483,7 +483,7 @@ describe("stack visibility (WI-18)", () => {
     expect(takeCharacterNotice()).toBe(false);
   });
 
-  // INF-3155 direction A: with nothing unread, the card after the closed one comes up.
+  // With nothing unread, the card after the closed one comes up.
   it("reveals the next card after a middle close or reply, skipping open records", () => {
     const a = ready("a", { actions: DECIDE });
     const b = ready("b", { actions: DECIDE });
@@ -514,7 +514,7 @@ describe("stack visibility (WI-18)", () => {
     expect(state().records).toEqual([{ taskId: "t1" }]);
   });
 
-  // INF-4541, the captain's approved plan: the arrows go round past either end.
+  // The person's approved plan: the arrows go round past either end.
   it("pages round the stack: next on the last card shows the first, previous on the first the last", () => {
     const a = ready("a", { actions: DECIDE });
     const b = ready("b", { actions: DECIDE });
@@ -527,7 +527,7 @@ describe("stack visibility (WI-18)", () => {
     expect(shownId()).toBe("a");
   });
 
-  // INF-3155 direction A: at the last card the one before it comes up, never the first.
+  // At the last card the one before it comes up, never the first.
   it("brings up the card before it when the shown card was the last one", () => {
     const a = ready("a", { actions: DECIDE });
     const b = ready("b", { actions: DECIDE });
@@ -545,7 +545,7 @@ describe("stack visibility (WI-18)", () => {
     expect(shownId()).toBe("b");
   });
 
-  // INF-3155: "next" is the card the next arrow would have shown; one that left too is passed over.
+  // "next" is the card the next arrow would have shown; one that left too is passed over.
   it("brings up the card after the next one when both leave at once, and the stage prepared it", () => {
     const a = ready("a", { actions: DECIDE });
     const b = ready("b", { actions: DECIDE });
@@ -578,7 +578,7 @@ describe("stack visibility (WI-18)", () => {
     state().applyCards([a, c, e, { ...d, awaiting: "answer" }]);
     expect(shownId()).toBe("e");
     expect(state().unreadCardIds).toEqual([]);
-    // Nothing unread: "e" was last, so the card before it (INF-3155).
+    // Nothing unread: "e" was last, so the card before it.
     state().applyCards([a, c, { ...d, awaiting: "answer" }]);
     expect(shownId()).toBe("c");
   });
@@ -590,7 +590,7 @@ describe("stack visibility (WI-18)", () => {
     const stack = [a, b, c];
     // Shown "a": nothing unread, so "b", never the shown card itself.
     expect(dismissalSuccessor(stack, 0, [])?.id).toBe("b");
-    // Shown "b": the next arrow's card, and at the last card the one before it (INF-3155).
+    // Shown "b": the next arrow's card, and at the last card the one before it.
     expect(dismissalSuccessor(stack, 1, [])?.id).toBe("c");
     expect(dismissalSuccessor(stack, 2, [])?.id).toBe("b");
     // An unread card wins wherever it is.
@@ -665,17 +665,17 @@ describe("stack visibility (WI-18)", () => {
     expect(shownId()).toBe("b");
   });
 
-  // INF-770 direction A: the reply opens the thread beside the card and
+  // The reply opens the thread beside the card and
   // moves nothing; the pager and what is unread stay as they were.
   it("keeps a paged-to card shown with its thread when it is replied under", async () => {
-    const a = ready("a", { actions: DECIDE, author: "crewmate", taskId: "t1" });
-    const b = ready("b", { actions: DECIDE, author: "crewmate", taskId: "t2" });
-    const c = ready("c", { actions: DECIDE, author: "crewmate", taskId: "t3" });
+    const a = ready("a", { actions: DECIDE, author: "helper", taskId: "t1" });
+    const b = ready("b", { actions: DECIDE, author: "helper", taskId: "t2" });
+    const c = ready("c", { actions: DECIDE, author: "helper", taskId: "t3" });
     state().applyCards([a, b]);
     state().focusCard("b");
     state().applyCards([a, b, c]);
     expect(state().unreadCardIds).toEqual(["c"]);
-    const sent = [{ id: 1, cardId: "b", who: "captain" as const, text: "why", at: 1 }];
+    const sent = [{ id: 1, cardId: "b", who: "person" as const, text: "why", at: 1 }];
     const reply = vi.fn(async () => ({ cardId: "b", messages: sent }));
     vi.stubGlobal("window", { heygm: { cards: { reply }, firstRun: undefined } });
     try {
@@ -706,7 +706,7 @@ describe("stack visibility (WI-18)", () => {
     expect(reconciled.state.cardIndex).toBe(0);
   });
 
-  // INF-11095's plan: a task priority change re-sorts the stack the core
+  // A plan: a task priority change re-sorts the stack the core
   // sends, and the shown card stays shown at its new place.
   it("keeps the shown card shown when a push moves it to another place", () => {
     const a = ready("a", { actions: DECIDE });
@@ -743,7 +743,7 @@ describe("stack visibility (WI-18)", () => {
     expect(state().unreadCardIds).toEqual([]);
   });
 
-  // INF-2022: reading, elapsed time and paging never hide a note, including an answered note.
+  // Reading, elapsed time and paging never hide a note, including an answered note.
   it("keeps a note while its author waits and after its answer, through elapsed time and paging", () => {
     vi.useFakeTimers();
     vi.setSystemTime(T0);
@@ -828,7 +828,7 @@ describe("stack visibility (WI-18)", () => {
     expect(state().unreadCardIds).toEqual([]);
   });
 
-  // INF-2022 / INF-2020: read findings, read a newer sampler, page away, then exceed the old boundary.
+  // Read findings, read a newer sampler, page away, then exceed the old boundary.
   it("keeps read task notes, taskless notes and decisions after the old boundary and longer waits", () => {
     vi.useFakeTimers();
     vi.setSystemTime(T0);
@@ -880,7 +880,7 @@ describe("stack visibility (WI-18)", () => {
     expect(shownId()).toBe("b");
   });
 
-  // INF-2022: a restoration read may finish after a newer owner push; it must not restore old newness.
+  // A restoration read may finish after a newer owner push; it must not restore old newness.
   it("keeps a newer seen push when an older restoration snapshot finishes late", async () => {
     let finish: (cards: Card[]) => void = () => {};
     const response = new Promise<Card[]>((resolve) => {
@@ -934,7 +934,7 @@ describe("stack visibility (WI-18)", () => {
   });
 });
 
-// INF-4243's plan, piece 5: "Notifications appear and open their card".
+// A plan, piece 5: "Notifications appear and open their card".
 describe("a click on a card's notification", () => {
   const state = () => useShellStore.getState();
   const shownId = () => {
@@ -970,8 +970,8 @@ describe("a click on a card's notification", () => {
 });
 
 describe("the project focus holds other projects' cards back (docs/project-focus.md)", () => {
-  // The captain's answer to INF-1091's question 2: "Hold other projects'
-  // cards back until focus changes", and how they come back (INF-1098).
+  // The person's answer to an earlier task's question 2: "Hold other projects'
+  // cards back until focus changes", and how they come back.
   const ready = (id: string, overrides: Partial<Card> = {}) =>
     card({ id, status: "ready", actions: DECIDE, body: id, ...overrides });
   const state = () => useShellStore.getState();
@@ -990,7 +990,7 @@ describe("the project focus holds other projects' cards back (docs/project-focus
   const reset = () => {
     focus.on = null;
     focus.taskProjects = new Map([
-      ["inf-1", "repo-inf"],
+      ["gm-1", "repo-gm"],
       ["web-1", "repo-web"],
       ["web-2", "repo-web"],
     ]);
@@ -1000,22 +1000,22 @@ describe("the project focus holds other projects' cards back (docs/project-focus
   beforeEach(reset);
   afterEach(reset);
 
-  const inf = ready("inf", { taskId: "inf-1" });
+  const app = ready("app", { taskId: "gm-1" });
   const web = ready("web", { taskId: "web-1" });
-  const mate = ready("mate");
+  const gm = ready("gm");
 
   it("takes another project's cards off the stack as a close would, keeping cards about no task", () => {
-    state().applyCards([web, inf, mate]);
+    state().applyCards([web, app, gm]);
     expect(shownId()).toBe("web");
     const presses = state().focusRequest;
-    focusOn("repo-inf");
-    expect(stackIds()).toEqual(["inf", "mate"]);
+    focusOn("repo-gm");
+    expect(stackIds()).toEqual(["app", "gm"]);
     expect(state().heldBackCardIds).toEqual(["web"]);
-    expect(shownId()).toBe("inf");
+    expect(shownId()).toBe("app");
     expect(takeCharacterNotice()).toBe(false);
     expect(state().focusRequest).toBe(presses);
-    state().applyCards([web, inf, mate]);
-    expect(stackIds()).toEqual(["inf", "mate"]);
+    state().applyCards([web, app, gm]);
+    expect(stackIds()).toEqual(["app", "gm"]);
     // A focus move that changes nothing on the stack writes nothing.
     const before = state();
     state().applyHold();
@@ -1023,40 +1023,40 @@ describe("the project focus holds other projects' cards back (docs/project-focus
   });
 
   it("brings a seen card back seen and an arrival made while held back unread, in their places", () => {
-    state().applyCards([inf, web]);
-    focusOn("repo-inf");
+    state().applyCards([app, web]);
+    focusOn("repo-gm");
     takeCharacterNotice();
     const late = ready("late", { taskId: "web-2" });
-    state().applyCards([inf, web, late]);
+    state().applyCards([app, web, late]);
     // Held back on arrival: unread for later, and no notice now.
-    expect(stackIds()).toEqual(["inf"]);
+    expect(stackIds()).toEqual(["app"]);
     expect(state().unreadCardIds).toEqual(["late"]);
     expect(takeCharacterNotice()).toBe(false);
     focusOn(null);
-    expect(stackIds()).toEqual(["inf", "web", "late"]);
-    expect(shownId()).toBe("inf");
+    expect(stackIds()).toEqual(["app", "web", "late"]);
+    expect(shownId()).toBe("app");
     expect(state().unreadCardIds).toEqual(["late"]);
     expect(takeCharacterNotice()).toBe(false);
   });
 
-  it("lets a card the captain points at through, without moving the focus, until the focus changes", () => {
-    state().applyCards([inf, web]);
-    focusOn("repo-inf");
+  it("lets a card the person points at through, without moving the focus, until the focus changes", () => {
+    state().applyCards([app, web]);
+    focusOn("repo-gm");
     expect(state().focusCard("web")).toBe(true);
     expect(shownId()).toBe("web");
-    expect(stackIds()).toEqual(["inf", "web"]);
-    expect(focus.on).toBe("repo-inf");
-    state().applyCards([inf, { ...web, body: "web, revised" }]);
-    expect(stackIds()).toEqual(["inf", "web"]);
+    expect(stackIds()).toEqual(["app", "web"]);
+    expect(focus.on).toBe("repo-gm");
+    state().applyCards([app, { ...web, body: "web, revised" }]);
+    expect(stackIds()).toEqual(["app", "web"]);
     focusOn("repo-web");
     expect(stackIds()).toEqual(["web"]);
-    focusOn("repo-inf");
-    expect(stackIds()).toEqual(["inf"]);
+    focusOn("repo-gm");
+    expect(stackIds()).toEqual(["app"]);
   });
 });
 
-describe("put every card aside or bring them back (INF-4002)", () => {
-  // The captain's ask, "a keybind to minimize all cards", and their answer
+describe("put every card aside or bring them back", () => {
+  // The person's ask, "a keybind to minimize all cards", and their answer
   // to the plan's first question: one key both ways.
   const ready = (id: string, overrides: Partial<Card> = {}) =>
     card({
@@ -1072,7 +1072,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
   const reset = () => {
     focus.on = null;
     focus.taskProjects = new Map([
-      ["inf-1", "repo-inf"],
+      ["gm-1", "repo-gm"],
       ["web-1", "repo-web"],
       ["web-2", "repo-web"],
     ]);
@@ -1083,11 +1083,11 @@ describe("put every card aside or bring them back (INF-4002)", () => {
   afterEach(reset);
 
   it("drops every entry in one move, leaves held-back cards alone, and brings back what the focus lets through", async () => {
-    const inf = ready("inf", { taskId: "inf-1" });
-    const mate = ready("mate");
+    const app = ready("app", { taskId: "gm-1" });
+    const gm = ready("gm");
     const web = ready("web", { taskId: "web-1" });
     const asideWeb = ready("aside-web", { taskId: "web-2", minimized: true });
-    let owned: Card[] = [inf, mate, web, asideWeb];
+    let owned: Card[] = [app, gm, web, asideWeb];
     let answer: () => void = () => {};
     const answered = new Promise<{ ok: true }>((resolve) => {
       answer = () => resolve({ ok: true });
@@ -1098,23 +1098,23 @@ describe("put every card aside or bring them back (INF-4002)", () => {
       heygm: { cards: { close, minimize, list: async () => owned } },
     });
     state().applyCards(owned);
-    focus.on = "repo-inf";
+    focus.on = "repo-gm";
     state().applyHold();
     state().openRecord("t1");
-    expect(stackIds()).toEqual(["record:t1", "inf", "mate"]);
+    expect(stackIds()).toEqual(["record:t1", "app", "gm"]);
 
     state().putEveryCardAside();
     // The stage empties at once: the record hides, each card goes through its minus.
     expect(stackIds()).toEqual([]);
     expect(state().records).toEqual([]);
-    expect(close.mock.calls.map(([id]) => id)).toEqual(["inf", "mate"]);
+    expect(close.mock.calls.map(([id]) => id)).toEqual(["app", "gm"]);
     // A push the owner sent before it heard the closes draws none of them again.
-    state().applyCards([inf, mate, web, asideWeb]);
+    state().applyCards([app, gm, web, asideWeb]);
     expect(stackIds()).toEqual([]);
     // Held back by the focus, so never on this window's stage, it is not touched.
     expect(state().heldBackCardIds).toEqual(["web"]);
 
-    owned = [{ ...inf, minimized: true }, { ...mate, minimized: true }, web, asideWeb];
+    owned = [{ ...app, minimized: true }, { ...gm, minimized: true }, web, asideWeb];
     answer();
     await vi.waitFor(() => expect(state().goingAsideCardIds).toEqual([]));
     await vi.waitFor(() => expect(state().cards).toEqual(owned));
@@ -1123,8 +1123,8 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     // On the empty stage, the way back: the cards put aside the focus lets through.
     state().bringBackEveryCard();
     expect(minimize.mock.calls).toEqual([
-      ["inf", false],
-      ["mate", false],
+      ["app", false],
+      ["gm", false],
     ]);
   });
 
@@ -1161,7 +1161,7 @@ describe("task records on the card stack", () => {
       records: [],
       cardIndex: 0,
       recording: false,
-      firstmateBusy: false,
+      gmBusy: false,
       unreadCardIds: [],
       cardsSeeded: true,
     }),
@@ -1201,7 +1201,7 @@ describe("task records on the card stack", () => {
     expect(shell().unreadCardIds).toEqual([]);
     expect(shell().cardIndex).toBe(0);
   });
-  it("INF-1879: dismissing a question behind its shown record does not take focus from the record's minus", () => {
+  it("dismissing a question behind its shown record does not take focus from the record's minus", () => {
     const shell = () => useShellStore.getState();
     shell().applyCards([
       card({ id: "question", title: "Choose when to review", status: "ready", actions: DECIDE }),
@@ -1215,7 +1215,7 @@ describe("task records on the card stack", () => {
     );
     expect(shell().focusRequest).toBe(before);
   });
-  // INF-3818's accepted rule: closing an entry asks nothing of the main
+  // An earlier task's accepted rule: closing an entry asks nothing of the main
   // message itself; the lost-focus fallback lands (focusLanding.ts), in the
   // main message once no card is left.
   it("never asks for the main message as entries close, the final one included", () => {
@@ -1227,7 +1227,7 @@ describe("task records on the card stack", () => {
     expect(shell().focusRequest).toBe(before);
     shell().closeRecord();
     expect(stackOf(shell())).toHaveLength(0);
-    expect(shell()).toMatchObject({ firstmateBusy: false, recording: false });
+    expect(shell()).toMatchObject({ gmBusy: false, recording: false });
     expect(shell().focusRequest).toBe(before);
   });
   it("closes one task's record by task and keeps whatever is shown on screen", () => {
@@ -1263,7 +1263,7 @@ describe("past cards on the card stack", () => {
       records: [],
       cardIndex: 0,
       recording: false,
-      firstmateBusy: false,
+      gmBusy: false,
       unreadCardIds: [],
       cardsSeeded: true,
     }),
@@ -1315,7 +1315,7 @@ describe("past cards on the card stack", () => {
     const send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", { heygm: { conversation: { send } } });
     useShellStore.setState({
-      cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
+      cards: [card({ id: "card-gm-1", status: "ready", title: "Quota", body: "ok" })],
       records: [{ pastCardId: "old-plan" }, { taskId: "t1" }],
       cardIndex: 0,
       inputText: "build this plan again",
@@ -1336,7 +1336,7 @@ describe("past cards on the card stack", () => {
     expect(send).toHaveBeenLastCalledWith({
       text: "and now?",
       images: undefined,
-      visibleCardId: "card-fm-1",
+      visibleCardId: "card-gm-1",
       taskId: undefined,
       pastCardId: undefined,
     });
@@ -1352,7 +1352,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
       records: [],
       cardIndex: 0,
       recording: false,
-      firstmateBusy: false,
+      gmBusy: false,
       unreadCardIds: [],
       cardsSeeded: true,
     }),
@@ -1378,19 +1378,19 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     expect(shell().records).toEqual([]);
   });
 
-  it("is the task card's Crewmate tab too: it replaces the record and the browser view, at the stage's full width", () => {
+  it("is the task card's Helper tab too: it replaces the record and the browser view, at the stage's full width", () => {
     shell().openBrowserView("t1");
-    shell().openCrewmateView("t1");
-    shell().openCrewmateView("t1");
-    expect(shell().records).toEqual([{ crewmateTaskId: "t1" }]);
-    expect(shown()).toMatchObject({ id: "crewmate:t1", crewmateTaskId: "t1", width: "full" });
+    shell().openHelperView("t1");
+    shell().openHelperView("t1");
+    expect(shell().records).toEqual([{ helperTaskId: "t1" }]);
+    expect(shown()).toMatchObject({ id: "helper:t1", helperTaskId: "t1", width: "full" });
     expect(isHeldEntry(shown())).toBe(true);
     shell().openRecord("t1");
     expect(shell().records).toEqual([{ taskId: "t1" }]);
-    shell().openCrewmateView("t1");
+    shell().openHelperView("t1");
     shell().openBrowserView("t1");
     expect(shell().records).toEqual([{ browserTaskId: "t1" }]);
-    shell().openCrewmateView("t1");
+    shell().openHelperView("t1");
     shell().closeRecord();
     expect(shell().records).toEqual([]);
   });
@@ -1447,9 +1447,9 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     expect(shown()?.id).toBe("first");
   });
 
-  // The captain on INF-4587's review: the docked thread's waiting line
+  // The person on a review: the docked thread's waiting line
   // "should be consistent with how normal card threads behave".
-  it("puts a docked request waiting on its crewmate's answer aside with the view, so it comes back with the answer", async () => {
+  it("puts a docked request waiting on its helper's answer aside with the view, so it comes back with the answer", async () => {
     const minimize = vi.fn(async () => undefined);
     vi.stubGlobal("window", { heygm: { cards: { minimize, list: async () => [] } } });
     const request = (awaiting?: "answer") =>
@@ -1457,7 +1457,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
         id: "ask",
         status: "ready",
         actions: DECIDE,
-        author: "crewmate",
+        author: "helper",
         taskId: "t1",
         ...(awaiting ? { awaiting, sentBackAt: 1 } : {}),
         attachment: {
@@ -1473,7 +1473,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     useShellStore.setState({ cards: [request()], cardIndex: 0 });
     shell().openBrowserView("t1", from);
     shell().closeRecord();
-    // Nothing waits on the crewmate: the card stays as it was.
+    // Nothing waits on the helper: the card stays as it was.
     expect(minimize).not.toHaveBeenCalled();
     useShellStore.setState({ cards: [request("answer")], cardIndex: 0 });
     shell().openBrowserView("t1", from);
@@ -1482,7 +1482,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     expect(minimize).toHaveBeenCalledWith("ask", true);
   });
 
-  // INF-4578's direction A, piece 3: "a card the task raises while its
+  // Piece 3: "a card the task raises while its
   // Browser tab is shown arrives in the column".
   it("docks a card its task raises while the Browser tab is shown beside the page, and the view keeps the stage", () => {
     takeCharacterNotice();
@@ -1493,7 +1493,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
       id: "changed",
       status: "ready",
       actions: DECIDE,
-      author: "crewmate",
+      author: "helper",
       taskId: "t1",
       createdAt: 2,
       holdsPlace: true,
@@ -1502,7 +1502,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
       id: "other",
       status: "ready",
       actions: DECIDE,
-      author: "crewmate",
+      author: "helper",
       taskId: "t2",
       createdAt: 3,
     });
@@ -1530,7 +1530,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
       id: "ask",
       status: "ready",
       actions: DECIDE,
-      author: "crewmate",
+      author: "helper",
       taskId: "t1",
       attachment: {
         kind: "browser",
@@ -1541,7 +1541,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
         handoff: true,
       },
     });
-    const note = card({ id: "note", status: "ready", author: "crewmate", taskId: "t1" });
+    const note = card({ id: "note", status: "ready", author: "helper", taskId: "t1" });
     shell().applyCards([]);
     shell().openBrowserView("t1");
     shell().applyCards([request]);
@@ -1551,7 +1551,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     expect(shown()?.id).toBe("browser:t1");
   });
 
-  it("opens a task's record from its card, and Hide returns to that card from any of its tabs (INF-358)", () => {
+  it("opens a task's record from its card, and Hide returns to that card from any of its tabs", () => {
     const first = card({ id: "first", status: "ready", actions: DECIDE, title: "First" });
     const about = card({ id: "about", status: "ready", actions: DECIDE, taskId: "t1" });
     useShellStore.setState({ cards: [first, about], cardIndex: 1 });
@@ -1564,8 +1564,8 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     shell().closeRecord();
     expect(shown()?.id).toBe("about");
     // The task's next tab keeps the card it came from (`goToTab` hands it on).
-    shell().openCrewmateView("t1", { cardId: "about" });
-    expect(shown()?.crewmateTaskId).toBe("t1");
+    shell().openHelperView("t1", { cardId: "about" });
+    expect(shown()?.helperTaskId).toBe("t1");
     shell().openBrowserView("t1", taskEntryFrom(shell(), "t1"));
     expect(shown()).toMatchObject({ browserTaskId: "t1", browserFrom: { cardId: "about" } });
     shell().closeRecord();
@@ -1581,7 +1581,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     expect(shown()?.id).toBe("first");
   });
 
-  it("starts the captain's words with Report a problem's, keeping what was typed after them", () => {
+  it("starts the person's words with Report a problem's, keeping what was typed after them", () => {
     shell().setInputText("the page is blank");
     shell().beginDraft("This task's browser has a problem: ");
     expect(shell().inputText).toBe("This task's browser has a problem: the page is blank");
@@ -1598,7 +1598,7 @@ describe("a task's browser view on the card stack (docs/task-browser.md)", () =>
     shell().beginDraft("Start a new project called ");
     expect(shell().inputText).toBe("Start a new project called github.com/octo/app");
     expect(shell().inputCaret).toBe("Start a new project called ".length);
-    // Words the captain changed at the head are his: the next draft goes in front of them.
+    // Words the person changed at the head are his: the next draft goes in front of them.
     shell().setInputText("A new project called meterlab");
     shell().beginDraft("Work in the folder ");
     expect(shell().inputText).toBe("Work in the folder A new project called meterlab");
@@ -1615,14 +1615,14 @@ describe("a panel's cards on the card stack (docs/ui-plugins.md, \"A panel's car
       records: [],
       cardIndex: 0,
       recording: false,
-      firstmateBusy: false,
+      gmBusy: false,
       unreadCardIds: [],
       cardsSeeded: true,
     }),
   );
   afterEach(resetShell);
 
-  it("puts a card up at the front from the captain's click or key, a held entry as wide as asked", () => {
+  it("puts a card up at the front from the person's click or key, a held entry as wide as asked", () => {
     shell().applyCards([card({ id: "decision", status: "ready", actions: DECIDE })]);
     const id = shell().emitPanelCard("reading-list", { ...reader, width: "regular" }, true);
     expect(id).toBe("card-1");
@@ -1687,7 +1687,7 @@ describe("a panel's cards on the card stack (docs/ui-plugins.md, \"A panel's car
     const send = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", { heygm: { conversation: { send } } });
     useShellStore.setState({
-      cards: [card({ id: "card-fm-1", status: "ready", title: "Quota", body: "ok" })],
+      cards: [card({ id: "card-gm-1", status: "ready", title: "Quota", body: "ok" })],
     });
     shell().emitPanelCard("now", { id: "board", view: "board", title: "Task board" }, true);
     shell().setInputText("what about this one?");
@@ -1711,7 +1711,7 @@ describe("a panel's cards on the card stack (docs/ui-plugins.md, \"A panel's car
     expect(send).toHaveBeenLastCalledWith({
       text: "and the card?",
       images: undefined,
-      visibleCardId: "card-fm-1",
+      visibleCardId: "card-gm-1",
       taskId: undefined,
       pastCardId: undefined,
     });

@@ -7,13 +7,13 @@ import type { HomeRead } from "../browserFreshHome";
 const CARD_ID = "card-head-narrow-review-1";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 /** What the card-head-narrow test's story reads back. */
 type Words = { title: string; card: string; model: string };
 
 /**
- * A reviewer's decision card about a change it reviewed, as a crewmate
+ * A reviewer's decision card about a change it reviewed, as a helper
  * writes one: its head carries the Decision and Review finding chips, its
  * task's key and title, and the model it ran on.
  */
@@ -36,7 +36,7 @@ export default function seed(userDataDir: string, { title, card, model }: Words)
     new CardStore(db).upsert({
       id: CARD_ID,
       taskId: review.id,
-      author: "crewmate",
+      author: "helper",
       priority: 15,
       title: card,
       meta: title,

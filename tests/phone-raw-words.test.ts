@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { isPhoneCheckedFile, phoneRawWordsIn } from "../scripts/phone-raw-words";
 
-// The approved plan for the phone's languages (INF-3675, piece 1): a phone
+// The approved plan for the phone's languages: a phone
 // raw-words check with a shrink-only ledger and `i18n-exempt`, so the phone's
 // words move into the catalog file by file as the window's did.
 

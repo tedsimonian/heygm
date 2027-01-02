@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { AdminSource } from "@shared/adminStep";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import type { CaptainAction, StepReceipt } from "@shared/requiredActions";
+import type { PersonAction, StepReceipt } from "@shared/requiredActions";
 import {
   TERMINAL_HOME_ID,
   type TerminalStepPress,
@@ -24,13 +24,13 @@ export type TerminalStepComputer = {
 };
 
 export type TerminalStepsHost = {
-  /** The step's task: its key, title and current captain action. */
+  /** The step's task: its key, title and current person action. */
   task: (
     id: string,
-  ) => { key: string; status: string; action: CaptainAction | undefined } | undefined;
+  ) => { key: string; status: string; action: PersonAction | undefined } | undefined;
   ready: (id: string) => boolean;
   complete: (id: string, generation: number, ran: StepReceipt) => boolean;
-  /** Keeps the run still out on the step, or drops it once heard (`CaptainAction.opened`). */
+  /** Keeps the run still out on the step, or drops it once heard (`PersonAction.opened`). */
   opened: (id: string, run: StepReceipt | undefined) => void;
   /** Offers the step's card again, as It failed does. */
   offerAgain: (id: string) => void;
@@ -41,7 +41,7 @@ export type TerminalStepsHost = {
   inFrontOf: (computerId: string) => boolean;
   /** Opens the step on the home, or sends the order to a computer that runs work. */
   open: (computerId: string, run: TerminalStepRun) => Promise<TerminalStepResult>;
-  /** Tells the first mate a run that did not complete the step. */
+  /** Tells the GM a run that did not complete the step. */
   tell: (wake: TypedWake) => void;
 };
 
@@ -215,7 +215,7 @@ export class TerminalSteps {
 
   private heard(
     taskId: string,
-    action: CaptainAction,
+    action: PersonAction,
     generation: number,
     run: StepReceipt,
     result: TerminalStepResult,
@@ -226,7 +226,7 @@ export class TerminalSteps {
     const completes = action.requirements.every(
       (entry) => entry.action.completion.kind === "terminal",
     );
-    // The captain's I ran it myself finished the step while this run was out:
+    // The person's I ran it myself finished the step while this run was out:
     // the record keeps their word, so a run that ended says how in the thread
     // and neither completes, offers again nor wakes anyone.
     const state = this.host.task(taskId)?.action?.state;
@@ -260,7 +260,7 @@ export class TerminalSteps {
       say(words);
       if (finished) return;
       this.host.offerAgain(taskId);
-      // The person's own no needs nothing from the first mate; a folder that is not ready does.
+      // The person's own no needs nothing from the GM; a folder that is not ready does.
       if (result.reason !== "closed" && result.reason !== "declined")
         this.tellFailed(taskId, action, computer, {
           refused: result.reason,
@@ -268,7 +268,7 @@ export class TerminalSteps {
         });
       return;
     }
-    // Both lines tell the captain what to do next, which a finished step no longer asks.
+    // Both lines tell the person what to do next, which a finished step no longer asks.
     if (finished) return;
     say(
       result.status === "no-terminal"
@@ -280,7 +280,7 @@ export class TerminalSteps {
 
   private tellFailed(
     taskId: string,
-    action: CaptainAction,
+    action: PersonAction,
     computer: string,
     outcome:
       | { exit: number; ssh: true }

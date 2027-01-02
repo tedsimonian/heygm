@@ -2,17 +2,17 @@ import AppIntents
 import HeyGMKit
 import SwiftUI
 
-/// INF-7418, piece 2 of INF-7404's approved plan (docs/ios.md, "Shortcuts"): three actions Shortcuts, Siri and Spotlight
-/// offer. Message your first mate sends over the phone's own pinned connection without opening the app; Check what's
+/// Piece 2 of an approved plan (docs/ios.md, "Shortcuts"): three actions Shortcuts, Siri and Spotlight
+/// offer. Message your GM sends over the phone's own pinned connection without opening the app; Check what's
 /// waiting answers from the computer when it answers in time, otherwise from the Home Screen widget's record, and Open a
-/// waiting card opens one from that record. None answers a card or merges. The captain's pick, unlocked only: every
+/// waiting card opens one from that record. None answers a card or merges. The person's pick, unlocked only: every
 /// action asks for Face ID or the passcode first.
 ///
 /// Their fixed words are keyed by message name in the app's own `Localizable.strings`, and their phrases by the English
 /// phrase in `AppShortcuts.strings`, both written by `scripts/generate-messages.ts` from the catalog.
 struct PhoneShortcutsProvider: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        AppShortcut(intent: MessageFirstMateIntent(),
+        AppShortcut(intent: MessageGmIntent(),
                     // i18n-exempt: a phrase iOS keys its translations by, checked against the catalog's English
                     phrases: ["Message my GM in \(.applicationName)"],
                     shortTitle: "phoneShortcutMessageTitle", systemImageName: "bubble.left")
@@ -27,8 +27,8 @@ struct PhoneShortcutsProvider: AppShortcutsProvider {
     }
 }
 
-/// Sends one message to the first mate of the computer the app shows, and says so only once that computer accepted it.
-struct MessageFirstMateIntent: AppIntent {
+/// Sends one message to the GM of the computer the app shows, and says so only once that computer accepted it.
+struct MessageGmIntent: AppIntent {
     static let title: LocalizedStringResource = "phoneShortcutMessageTitle"
     static let description = IntentDescription("phoneShortcutMessageDescription")
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
@@ -93,7 +93,7 @@ struct OpenWaitingCardIntent: AppIntent {
     }
 }
 
-/// A card waiting on the captain, as the widget's record lists it: its ids, its title, and its key and project beneath.
+/// A card waiting on the person, as the widget's record lists it: its ids, its title, and its key and project beneath.
 struct WaitingCardEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "phoneShortcutCardType")
     static let defaultQuery = WaitingCardQuery()

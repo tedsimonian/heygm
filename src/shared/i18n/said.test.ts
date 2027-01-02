@@ -18,7 +18,7 @@ import {
   wordSaidBody,
 } from "./said.ts";
 
-// The approved plan (INF-3674, piece 3): the app's own lines are saved as
+// The approved plan: the app's own lines are saved as
 // facts and worded where they are shown, with the English beside each fact
 // for a reader that words nothing itself; a line written before a language
 // change follows it.
@@ -51,7 +51,7 @@ describe("a saved fact", () => {
     expect(wordedLine({ text: "Plain" })).toBe("Plain");
   });
 
-  // The captain's pick on INF-7021's review: a direction's override line on
+  // The person's pick on a review: a direction's override line on
   // a task's Activity names each hold it passes, in the reader's language.
   it("words a list of messages it fills a blank with as one list in the reader's language", () => {
     const line = saidLine(
@@ -85,7 +85,7 @@ describe("a saved fact", () => {
     expect(wordedLine(line)).toBe("Saved English");
   });
 
-  // INF-15287: a checks reading's tally is worded item by item, so a tally
+  // A checks reading's tally is worded item by item, so a tally
   // this catalog cannot word whole keeps the English saved beside it.
   it("shows its saved English when its tally names a message this catalog cannot word, or nothing", () => {
     const tallied = (tally: ReturnType<typeof saidTally>) => ({
@@ -135,7 +135,7 @@ describe("a run of the app's own words in a card body", () => {
   });
 
   it("keeps a run whose fact it cannot read as it was saved", () => {
-    const saved = `<span data-inf-said="{&quot;m&quot;:&quot;gone&quot;}">Old words</span>`;
+    const saved = `<span data-gm-said="{&quot;m&quot;:&quot;gone&quot;}">Old words</span>`;
     setCurrentLanguage("en-XA");
     expect(wordSaidBody(saved).body).toBe(saved);
   });
@@ -160,17 +160,17 @@ describe("a sentence of the app's own words in a card body", () => {
 
   it("words a title from the sentence beside it, and the places after it move by as much as it grew", () => {
     const saved = `<span class="state"${saidTitle(sentence)}>Checks</span><p id="after">Kept</p>`;
-    expect(saved).toContain(` title="Read ${time()} a reviewer's note" data-inf-said-title=`);
+    expect(saved).toContain(` title="Read ${time()} a reviewer's note" data-gm-said-title=`);
     const after = saved.indexOf('<p id="after">');
     setCurrentLanguage("de");
     const { body, at } = wordSaidBody(saved);
-    expect(body).toContain(` title="Gelesen ${time()} a reviewer's note" data-inf-said-title=`);
+    expect(body).toContain(` title="Gelesen ${time()} a reviewer's note" data-gm-said-title=`);
     expect(body.slice(at(after))).toBe('<p id="after">Kept</p>');
   });
 
   it("keeps the saved English whole when one of its facts names a message this catalog lacks", () => {
     const gone = "[{&quot;m&quot;:&quot;gone&quot;},&quot;words&quot;]";
-    const saved = `<span title="Old words" data-inf-said-title="${gone}"><span data-inf-said-sentence="${gone}">Old words</span></span>`;
+    const saved = `<span title="Old words" data-gm-said-title="${gone}"><span data-gm-said-sentence="${gone}">Old words</span></span>`;
     setCurrentLanguage("de");
     expect(wordSaidBody(saved).body).toBe(saved);
   });

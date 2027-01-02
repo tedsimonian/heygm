@@ -15,12 +15,12 @@ const MOST = 4;
 
 /** Each note's thread, read when it shows or is prepared. */
 export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
+  "gm:cards:thread",
   [`width-${i + 1}`],
 ]);
 
 /**
- * A crewmate holding for the captain under the notes it showed in one turn,
+ * A helper holding for the person under the notes it showed in one turn,
  * each as wide as the host decides at emit (`decidedCardWidth`): from the
  * body's own facts, widened by the author's hint.
  */
@@ -29,7 +29,7 @@ export default function seed(userDataDir: string, { notes }: Input): void {
   const db = openDatabase(userDataDir);
   try {
     // A real idle task has a working copy; without one, boot starts it again.
-    const worktreeDir = join(userDataDir, "crew", "widths");
+    const worktreeDir = join(userDataDir, "studio", "widths");
     mkdirSync(worktreeDir, { recursive: true });
     const task = seedTask(new TaskService({ db, strict: true }), {
       id: "widths-task",
@@ -44,7 +44,7 @@ export default function seed(userDataDir: string, { notes }: Input): void {
       store.upsert({
         id: `width-${index + 1}`,
         taskId: task.id,
-        author: "crewmate",
+        author: "helper",
         priority: 15,
         title: note.title,
         meta: task.title,

@@ -13,12 +13,12 @@ import org.junit.runner.RunWith
 import java.util.regex.Pattern
 
 /**
- * The `sent-rows` part (scripts/android-test-plan.ts), what the iPhone's `testSentPicturesAndFiles` checks (INF-7521's
- * approved plan, parts 2 and 3; docs/composer.md, "Pictures you sent" and "Files you sent"): what the captain sent shows
+ * The `sent-rows` part (scripts/android-test-plan.ts), what the iPhone's `testSentPicturesAndFiles` checks (an earlier task's
+ * approved plan, parts 2 and 3; docs/composer.md, "Pictures you sent" and "Files you sent"): what the person sent shows
  * where they sent it, each picture small and opened large on a press, a paste as a row named Pasted text, never its
  * words.
  *
- * Data: the disposable test home's first mate card with a reply carrying two pictures and an 11 KB build log, a
+ * Data: the disposable test home's GM card with a reply carrying two pictures and an 11 KB build log, a
  * conversation message with words, the two pictures and the log, and one with a picture alone, and a task's steer with
  * the two pictures and the log. The home holds back, fails or answers gone each picture's read on the test's word and
  * counts the reads that reached it. Completion: each place shows its words, its pictures and the paste row; the viewer
@@ -40,7 +40,7 @@ class SentRowsJourney : TalkJourney() {
         val logLine = seeded.getString("logLine")
         conversation(seeded, north, south, alone, logLine)
         thread(seeded, north, south, logLine)
-        crewmateTab(seeded, north, south, logLine)
+        helperTab(seeded, north, south, logLine)
     }
 
     /**
@@ -174,11 +174,11 @@ class SentRowsJourney : TalkJourney() {
         }
 
     /**
-     * The task's Crewmate tab: the steer shows its words, pictures and paste row. With the first picture's read failing,
+     * The task's Helper tab: the steer shows its words, pictures and paste row. With the first picture's read failing,
      * the second shows alone; the first's read, tried again once the computer is back, lights its tile, and the viewer
      * then pages both.
      */
-    private fun crewmateTab(seeded: JSONObject, north: String, south: String, logLine: String) {
+    private fun helperTab(seeded: JSONObject, north: String, south: String, logLine: String) {
         val task = seeded.getJSONObject("task")
         val steer = seeded.getJSONObject("steer").getString("words")
         gate("steer", 1, "fail")
@@ -186,17 +186,17 @@ class SentRowsJourney : TalkJourney() {
         tap(By.res("task-${task.getString("id")}"))
         // A tab pressed while the record still settles can be undone by its first read, so the press repeats until the
         // transcript shows.
-        requireSoon("The Crewmate tab shows the transcript") {
-            device.hasObject(By.res("crew-transcript")) || run { device.findObject(By.res("record-tab-crewmate"))?.tapWhenStill(); false }
+        requireSoon("The Helper tab shows the transcript") {
+            device.hasObject(By.res("studio-transcript")) || run { device.findObject(By.res("record-tab-helper"))?.tapWhenStill(); false }
         }
-        val scroller = { device.findObjects(By.clazz("android.widget.ScrollView").hasDescendant(By.res("crew-line-sent"))).firstOrNull() }
-        val line = reveal(By.res("crew-line-sent").hasDescendant(By.text(steer)), "the steer's line", scroller)
+        val scroller = { device.findObjects(By.clazz("android.widget.ScrollView").hasDescendant(By.res("studio-line-sent"))).firstOrNull() }
+        val line = reveal(By.res("studio-line-sent").hasDescendant(By.text(steer)), "the steer's line", scroller)
         reveal(tile(south), "the south picture in the steer", scroller)
         tileLit(south, "the south picture in the steer")
         home("sent-reads", body = read("steer", 1, atLeast = 1))
         requireThat(!requireVisible(tile(north), "the north picture").isEnabled, "A picture whose read failed waits unread")
         pasteRow(logLine, line)
-        picture("9-crewmate-tab-rows")
+        picture("9-helper-tab-rows")
 
         reveal(tile(south), "the south picture", scroller).tapWhenStill()
         viewerShows(south)

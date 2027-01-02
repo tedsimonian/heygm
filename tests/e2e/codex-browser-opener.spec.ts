@@ -3,11 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
-import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { chooseWhereGmLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 
 /**
- * Intent: issue #616 & idea #513 (INF-9630) - when the system browser opener
+ * Intent: issue #616 & idea #513 - when the system browser opener
  * fails during Codex browser sign-in, the step stays alive, shows a clear alert
  * that no browser opened pointing to the device code, displays the
  * full authorize address with a working Copy address button, and keeps the
@@ -38,7 +38,7 @@ test("Codex browser sign-in keeps copyable address and shows alert when opener f
 
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await gate.locator('[data-connect-provider="openai-codex"]').click();
 
     const step = gate.locator('[data-sign-in-step="openai-codex"]');
@@ -65,7 +65,7 @@ test("Codex browser sign-in keeps copyable address and shows alert when opener f
 
 test("Linux app detects failing xdg-open through real host.openExternal wiring", async () => {
   test.skip(process.platform !== "linux", "Linux xdg-open opener runs only on Linux");
-  const binDir = mkdtempSync(join(tmpdir(), "inf-xdg-open-"));
+  const binDir = mkdtempSync(join(tmpdir(), "gm-xdg-open-"));
   const recorded = join(binDir, "opened.txt");
   const script = join(binDir, "xdg-open");
   writeFileSync(
@@ -83,7 +83,7 @@ test("Linux app detects failing xdg-open through real host.openExternal wiring",
     const { page } = launched;
     const gate = page.locator("[data-first-run-gate]");
     await expect(gate).toHaveAttribute("data-first-run-gate", "open", { timeout: 20_000 });
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await gate.locator('[data-connect-provider="openai-codex"]').click();
 
     const step = gate.locator('[data-sign-in-step="openai-codex"]');

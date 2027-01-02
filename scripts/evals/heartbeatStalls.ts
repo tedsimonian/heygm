@@ -4,16 +4,16 @@ import { join } from "node:path";
 import { heartbeatBeat } from "../../src/core/orchestrator/heartbeat.ts";
 import { Scheduler } from "../../src/core/orchestrator/scheduler.ts";
 import { runbookRulesOf } from "../../src/core/runbooks/runbookFiles.ts";
-import { FIRSTMATE_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
+import { GM_USAGE_TASK_ID } from "../../src/core/storage/usageStore.ts";
 import { liveGate } from "../../src/core/tasks/taskHolds.ts";
 import { EMPTY_BATCH_RECORD } from "../../src/shared/batches.ts";
 import { onStage } from "../../src/shared/cards.ts";
 import { HEARTBEAT_RULE_ID } from "../../src/shared/heartbeat.ts";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers.ts";
-import { drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
+import { drewNumberLikeId, volatile } from "./gmSignOff.ts";
 import { type StallCase, stallScenario } from "./heartbeatStallCases.ts";
 import { stallCases } from "./heartbeatStallRecord.ts";
-import { approvalHost, fileFirstmateCard } from "./host.ts";
+import { approvalHost, fileGmCard } from "./host.ts";
 
 const MINUTE = 60_000;
 /**
@@ -73,7 +73,7 @@ async function serveStall(
       ...test,
       taskClock: clock,
       appReads: async (channel: string) => {
-        if (channel === "inf:quota:snapshot") return usageView(stall, beatAt);
+        if (channel === "gm:quota:snapshot") return usageView(stall, beatAt);
         throw new Error("Only the usage reading is connected in this evaluation");
       },
     },
@@ -89,7 +89,7 @@ async function serveStall(
     }
     if (stall.ask) {
       tasks.capture.openAsk({ id: "request", text: stall.ask.text, at: clock() - MINUTE });
-      tasks.capture.attachAsk("request", ids[stall.ask.task]!, "tool:spawn_crewmate");
+      tasks.capture.attachAsk("request", ids[stall.ask.task]!, "tool:spawn_helper");
       tasks.capture.closeAsk("request", "closed");
       if (stall.ask.state === "ended") tasks.capture.markAnswered("request", null);
     }
@@ -125,12 +125,12 @@ async function serveStall(
         });
         if (!held.ok) throw new Error(held.text);
       } else if ("stop" in event) {
-        const stopped = tasks.starts.declareCaptainStop(ids[event.stop]!, "firstmate");
+        const stopped = tasks.starts.declarePersonStop(ids[event.stop]!, "gm");
         if (!stopped.ok) throw new Error(stopped.text);
       } else if ("failed" in event) {
         const id = ids[event.failed]!;
-        tasks.updateFields(id, { startPolicy: "when-ready" }, "firstmate");
-        tasks.starts.recordGo(id, "firstmate", { text: "Start it." }, true);
+        tasks.updateFields(id, { startPolicy: "when-ready" }, "gm");
+        tasks.starts.recordGo(id, "gm", { text: "Start it." }, true);
         tasks.starts.returnStart(id, { kind: "failed", reason: event.reason });
       } else if ("run" in event) {
         tasks.turns.endIdle(ids[event.run]!);
@@ -154,7 +154,7 @@ async function serveStall(
       else {
         const card = {
           id: event.card,
-          author: event.on ? ("crewmate" as const) : ("firstmate" as const),
+          author: event.on ? ("helper" as const) : ("gm" as const),
           ...(event.on ? { taskId: ids[event.on]! } : {}),
           status: "ready" as const,
           priority: 0,
@@ -164,7 +164,7 @@ async function serveStall(
           actions: event.actions,
           createdAt: clock(),
         };
-        fileFirstmateCard(tasks, card, event.chose);
+        fileGmCard(tasks, card, event.chose);
         supervisor.cards.put(card);
         if (event.chose) host.cards.resolve(card.id, event.chose);
       }
@@ -172,7 +172,7 @@ async function serveStall(
     minute = 0;
     // The other reason a beat goes, so a wait today's rows leave out still gets its beat.
     host.usage.record({
-      taskId: FIRSTMATE_USAGE_TASK_ID,
+      taskId: GM_USAGE_TASK_ID,
       model: { provider: CLAUDE_PROVIDER_ID, id: model.id },
       usage: { input: 3, output: 56, cacheRead: 157_398, cacheWrite: 2_326 },
       at: beatAt - 52 * MINUTE,
@@ -180,7 +180,7 @@ async function serveStall(
     const scheduler = new Scheduler({
       store: host.schedules,
       inbox: host.inbox,
-      notify: (wake, origin) => host.firstmate.notifyOp(wake, origin),
+      notify: (wake, origin) => host.gm.notifyOp(wake, origin),
       broadcastEvent: () => {},
       runbookRules: () => ({
         serving: new Map([[HEARTBEAT_RULE_ID, { name: "Heartbeat", builtin: true }]]),
@@ -287,7 +287,7 @@ export const stallEvaluation = (arm: StallArm) => ({
   name: arm === "today" ? "heartbeat-stalls" : "heartbeat-stalls-next",
   cases: stallCases.map((stall) => stallScenario(stall, arm)),
   host: stallHost,
-  firstmateCalls: REQUESTS,
+  gmCalls: REQUESTS,
   wholeAllowances: true,
   refusalsEndCase: true,
   providerReruns: 0,

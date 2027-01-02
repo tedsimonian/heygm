@@ -7,16 +7,16 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { StarterSession } from "./devStarter";
 import { compareUrlOf, createSourceUpdateChecker } from "./sourceUpdates";
-import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
+import { createUpdateSaving, type StudioWorkForUpdate } from "./updateWork";
 
 // The product's git runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-5635's approved plan, piece 2: a copy run by pnpm dev's starter offers
+// An approved plan, piece 2: a copy run by pnpm dev's starter offers
 // Update and restart when main has newer commits and the copy is clean and
-// can move forward, and says why otherwise; the update saves the crew's work
+// can move forward, and says why otherwise; the update saves the studio's work
 // before it asks the starter, as an installed update does.
 
 const run = (cwd: string, ...args: string[]) =>
@@ -56,7 +56,7 @@ function project() {
 
 function checker(
   copy: string,
-  options: { work?: CrewWorkForUpdate; last?: StarterSession["last"] } = {},
+  options: { work?: StudioWorkForUpdate; last?: StarterSession["last"] } = {},
 ) {
   const starterDir = scratchDir("heygm-starter-");
   const session: StarterSession = {
@@ -197,12 +197,12 @@ describe("a copy run from source", () => {
     expect(await pressed).toMatchObject({ latestVersion: to.slice(0, 7), source: { behind: 1 } });
   });
 
-  it("saves the crew's work, then asks the starter for the newest commit and ends", async () => {
+  it("saves the studio's work, then asks the starter for the newest commit and ends", async () => {
     const { copy, advance } = project();
     const from = run(copy, "rev-parse", "HEAD");
     const to = advance("two\n");
     const order: string[] = [];
-    const work: CrewWorkForUpdate = {
+    const work: StudioWorkForUpdate = {
       save: async () => {
         order.push("saved");
         return "saved";
@@ -221,7 +221,7 @@ describe("a copy run from source", () => {
     const { copy, advance } = project();
     advance("two\n");
     let asked = false;
-    const work: CrewWorkForUpdate = {
+    const work: StudioWorkForUpdate = {
       save: ({ signal, waiting }) =>
         new Promise((resolve) => {
           waiting(["Release notes"]);

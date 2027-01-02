@@ -6,8 +6,8 @@ import { expect, test } from "@playwright/test";
 import electronPath from "electron";
 import { joinCommand, shellWord } from "../../src/core/devices/joinCommand";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { readInstalled } from "../../src/core/helper/background";
-import { afterLogout, helperWords, macAsk } from "../../src/core/helper/words";
+import { readInstalled } from "../../src/core/workMode/background";
+import { afterLogout, macAsk, workModeWords } from "../../src/core/workMode/words";
 import { NO_SCREEN_WORDS } from "../../src/main/noScreen";
 import { macRelease } from "../helpers/macRelease";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -31,7 +31,7 @@ import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * The command a home gives for a computer that runs its work
- * (src/core/devices/joinCommand.ts, docs/helper.md), typed into Terminal:
+ * (src/core/devices/joinCommand.ts, docs/work-mode.md), typed into Terminal:
  * for another user on this Mac, for another Mac that gets HeyGM from the
  * home or downloads the published version, and on Linux with no screen,
  * where the window says to use that command instead.
@@ -66,9 +66,9 @@ test("the command for another user on this Mac starts this Mac's app, which asks
   const ran = terminal(command, me.env, "yes\n");
   expect(await ran.exited).toBe(0);
   expect(ran.lines()).toEqual([
-    ...helperWords.ask(THIS_MAC, ME.name, process.platform),
-    `${helperWords.prompt}yes`,
-    ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+    ...workModeWords.ask(THIS_MAC, ME.name, process.platform),
+    `${workModeWords.prompt}yes`,
+    ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
   ]);
   const [device] = at.pairing.list();
   expect(device).toMatchObject({ kind: "work", user: ME.name, onThisMac: true });
@@ -78,14 +78,14 @@ test("the command for another user on this Mac starts this Mac's app, which asks
     // That user dials from this Mac itself, so its grant names loopback, not 192.168.65.2.
     expect(new JoinedHome(me.dataDir).read()?.grant.at).toBe(at.at());
     const running = work(["run"], me.env);
-    const inReach = helperWords.inReach(THIS_MAC, "MacBook Pro")[0];
+    const inReach = workModeWords.inReach(THIS_MAC, "MacBook Pro")[0];
     await expect.poll(running.lines, { timeout: RUN_START_TIMEOUT_MS }).toContain(inReach);
     // This Mac moves to another network, and the home listens anew there.
     address = "192.168.65.77";
     await at.quit();
     await expect
       .poll(() => running.lines().at(-1))
-      .toBe(helperWords.quit(THIS_MAC, "MacBook Pro")[0]);
+      .toBe(workModeWords.quit(THIS_MAC, "MacBook Pro")[0]);
     await at.reopen();
     await expect.poll(() => running.lines().at(-1)).toBe(inReach);
     expect(at.pairing.list()).toEqual([device]);
@@ -93,17 +93,17 @@ test("the command for another user on this Mac starts this Mac's app, which asks
   });
 });
 
-test("the command for another Mac gets Firstmate from the home, and the copy it got joins and runs in the background", {
+test("the command for another Mac gets GM from the home, and the copy it got joins and runs in the background", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   // The command gets a Mac's app bundle from the home and starts it: a Linux
-  // computer joins by a link pasted into its own Firstmate (docs/devices.md).
+  // computer joins by a link pasted into its own GM (docs/devices.md).
   test.skip(process.platform !== "darwin", "the command for another Mac gets a Mac's app");
   // The home sends a bundle whose program starts the built app, as an
-  // installed Firstmate's own program is the app itself.
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
+  // installed GM's own program is the app itself.
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
-  const program = join(bundle, "Contents", "MacOS", "Firstmate 3000");
+  const program = join(bundle, "Contents", "MacOS", "GM 3000");
   writeFileSync(
     program,
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
@@ -124,18 +124,18 @@ test("the command for another Mac gets Firstmate from the home, and the copy it 
   expect(ran.lines()).toEqual([
     ...macAsk("MacBook Pro", ME.name),
     "Type yes to agree: Getting HeyGM from MacBook Pro… done.",
-    ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+    ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
   ]);
   expect(at.pairing.list()).toEqual([
     expect.objectContaining({ kind: "work", name: "Studio Mac", user: ME.name }),
   ]);
-  const kept = join(me.dataDir, "app", "Firstmate 3000.app");
+  const kept = join(me.dataDir, "app", "GM 3000.app");
   const installed = readInstalled(me.dataDir);
   expect(installed.app).toBe(kept);
   expect(readFileSync(installed.service?.file ?? "", "utf8")).toContain(
-    `<string>${join(kept, "Contents", "MacOS", "Firstmate 3000")}</string>`,
+    `<string>${join(kept, "Contents", "MacOS", "GM 3000")}</string>`,
   );
-  expect(readFileSync(join(kept, "Contents", "MacOS", "Firstmate 3000"), "utf8")).toBe(
+  expect(readFileSync(join(kept, "Contents", "MacOS", "GM 3000"), "utf8")).toBe(
     readFileSync(program, "utf8"),
   );
 });
@@ -146,7 +146,7 @@ function noScreen(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 /**
- * INF-1181's accepted plan: on Linux with no display, HeyGM's window
+ * An accepted plan: on Linux with no display, HeyGM's window
  * says in two plain lines to use Run a command there, and exits 1 without
  * Chromium's crash. Data: the built app started as its window, with the
  * display unset. Completion: the process exits. Linux only: a Mac always
@@ -171,7 +171,7 @@ test("on Linux with no screen, the window says to use Run a command there and ex
 });
 
 /**
- * INF-1181's accepted plan and the captain's "linger" pick. Promise: on
+ * An accepted plan and the person's "linger" pick. Promise: on
  * Linux with no display, the command from Run a command there joins with
  * the HeyGM installed there - nothing downloaded or got from the home -
  * which asks its own yes and runs in the background, and the command's last
@@ -202,9 +202,9 @@ test("on Linux with no screen, the command joins with the HeyGM installed there 
   const ran = terminal(command, noScreen(onLinuxThatRunsIt(me.env, record)), "yes\n");
   expect(await ran.exited, ran.error()).toBe(0);
   expect(ran.lines()).toEqual([
-    ...helperWords.ask(THIS_MAC, ME.name, process.platform),
-    `${helperWords.prompt}yes`,
-    ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+    ...workModeWords.ask(THIS_MAC, ME.name, process.platform),
+    `${workModeWords.prompt}yes`,
+    ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     ...afterLogout(ME.name, false),
   ]);
   expect(at.pairing.list()).toEqual([expect.objectContaining({ kind: "work", user: ME.name })]);
@@ -216,7 +216,7 @@ test("on Linux with no screen, the command joins with the HeyGM installed there 
 });
 
 /**
- * INF-322 direction B, adding by a command (INF-330). Promise: the command
+ * Adding by a command. Promise: the command
  * for another Mac downloads this computer's published version there, checks
  * it and joins with it, so the copy it downloaded is the one kept and run in
  * the background. Data: a real universal zip of a bundle whose program starts
@@ -230,9 +230,9 @@ test("the command for another Mac downloads the published version, and the copy 
   tag: MAC_ONLY_TAG,
 }, async () => {
   test.skip(process.platform !== "darwin", "the command downloads a Mac's app");
-  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "Firstmate 3000");
+  const program = (bundle: string) => join(bundle, "Contents", "MacOS", "GM 3000");
   const app = (marker: string) => {
-    const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
+    const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
     mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
     mkdirSync(join(bundle, "Contents", "Resources"), { recursive: true });
     writeFileSync(
@@ -268,12 +268,12 @@ test("the command for another Mac downloads the published version, and the copy 
     expect(shown).toEqual([
       ...macAsk("MacBook Pro", ME.name),
       expect.stringMatching(/^Downloading HeyGM… \S+ [KMG]?B of \S+ [KMG]?B, done\.$/),
-      ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+      ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     ]);
     expect(at.pairing.list()).toEqual([
       expect.objectContaining({ kind: "work", name: "Studio Mac", user: ME.name }),
     ]);
-    const kept = join(me.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(me.dataDir, "app", "GM 3000.app");
     expect(readInstalled(me.dataDir).app).toBe(kept);
     expect(readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8")).toBe(
       "the published copy\n",

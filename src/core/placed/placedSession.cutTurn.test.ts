@@ -1,6 +1,6 @@
 /**
- * INF-8661's disagreement 19, settled by INF-8738: a turn the stop or crash
- * of the computer running it cut reaches the home's crew as a cut turn,
+ * An earlier task's disagreement 19, settled by an earlier task: a turn the stop or crash
+ * of the computer running it cut reaches the home's studio as a cut turn,
  * which gives its messages their attempt back as the home's own quit does;
  * a turn whose end never arrived stays an ordinary failed turn.
  */
@@ -21,7 +21,7 @@ function linkThere(sent: { channel: string; args: unknown }[] = [], firstSteer =
     callbacks: undefined,
     order: async (channel: string, args: unknown) => {
       sent.push({ channel, args });
-      return (channel === "inf:session:steer" ? { delivered: true } : { turn: 1 }) as never;
+      return (channel === "gm:session:steer" ? { delivered: true } : { turn: 1 }) as never;
     },
     inReach: () => true,
     takesIdleLetGo: () => true,
@@ -54,7 +54,7 @@ async function promptedThere() {
 }
 
 describe("a turn held on a computer that runs work, cut there", () => {
-  it("reaches the crew as cut when that computer's stop or restart ended it", async () => {
+  it("reaches the studio as cut when that computer's stop or restart ended it", async () => {
     const { placed, events, answered } = await promptedThere();
     await placed.take({
       type: "turn_ended",
@@ -70,7 +70,7 @@ describe("a turn held on a computer that runs work, cut there", () => {
   });
 
   it("says the cut was unexpected when that computer said its last run ended without its stop", async () => {
-    // INF-9988 part 6: the home counts such ends toward holding the lane (`unexpected-end.md`).
+    // The home counts such ends toward holding the lane (`unexpected-end.md`).
     const { placed, events, answered } = await promptedThere();
     await placed.take({
       type: "turn_ended",
@@ -96,10 +96,10 @@ describe("a turn held on a computer that runs work, cut there", () => {
   });
 });
 
-// INF-11366's approved plan, part 3, gap 3: a Claude continuation a quit or
+// An approved plan, part 3, gap 3: a Claude continuation a quit or
 // crash there ends returns as cut, never as a model failure (`continuation-cut.md`).
 describe("a continuation carried on by a computer that runs work, cut there", () => {
-  it("reaches the crew as cut, with no error, when that computer's stop or restart ended it", async () => {
+  it("reaches the studio as cut, with no error, when that computer's stop or restart ended it", async () => {
     const placed = sessionThere(linkThere());
     const events: SessionEvent[] = [];
     placed.subscribe((event) => events.push(event));
@@ -115,11 +115,11 @@ describe("a continuation carried on by a computer that runs work, cut there", ()
     ]);
   });
 
-  it("reaches the crew as cut when a stop there ends a turn the crewmate started by itself", async () => {
+  it("reaches the studio as cut when a stop there ends a turn the helper started by itself", async () => {
     const placed = sessionThere(linkThere());
     const events: SessionEvent[] = [];
     placed.subscribe((event) => events.push(event));
-    // A numbered turn no prompt of the home's asked for: the crewmate carried on there.
+    // A numbered turn no prompt of the home's asked for: the helper carried on there.
     await placed.take({ type: "turn_started", turn: 1, orderId: "rows:7:wake" });
     await placed.take({
       type: "turn_ended",
@@ -146,7 +146,7 @@ describe("a continuation carried on by a computer that runs work, cut there", ()
   });
 });
 
-// INF-11366's approved plan, part 3, gap 1: the fold's recovery line goes
+// An approved plan, part 3, gap 1: the fold's recovery line goes
 // ahead of queued steers there (`steer-first.md`).
 describe("a steer first, asked of a computer that runs work", () => {
   it("asks for first place only of a computer that lists steer-first", async () => {
@@ -154,7 +154,7 @@ describe("a steer first, asked of a computer that runs work", () => {
     await sessionThere(linkThere(sent, true)).steerFirst("Recover the fold.");
     await sessionThere(linkThere(sent, false)).steerFirst("Recover the fold.");
     const firsts = sent
-      .filter((order) => order.channel === "inf:session:steer")
+      .filter((order) => order.channel === "gm:session:steer")
       .map((order) => (order.args as [{ first?: true; text: string }])[0]);
     expect(firsts.map((args) => [args.text, args.first])).toEqual([
       ["Recover the fold.", true],

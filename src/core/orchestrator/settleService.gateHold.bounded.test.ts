@@ -3,8 +3,8 @@ import type { TaskGate } from "../storage/taskRecords";
 import { gateHoldWords } from "./settleService";
 
 /**
- * The rule (INF-16161's follow-up): a gate on the task holds a merge the
- * captain did not click only while something can end it where the task
+ * The rule (an earlier task's follow-up): a gate on the task holds a merge the
+ * person did not click only while something can end it where the task
  * stands. A parked decision the merge itself does not end, a timed hold, an
  * outside event's hold and an app update's hold always hold it; a check-back
  * on a running job, a parked decision on a card that waits on the merge
@@ -19,23 +19,23 @@ const UNTIL = Date.UTC(2026, 11, 20, 23, 0);
 /** A card whose wait is on the merge itself, such as the story note of work that merges on its own. */
 const STORY_NOTE = "card-meter-story";
 
-type Ends = "captain" | "app" | "allowance" | "none";
+type Ends = "person" | "app" | "allowance" | "none";
 
 type Shape = { name: string; gate: TaskGate | null; checkBack?: number; ends: Ends };
 
 /** Each gate as the writer named beside it sets it. */
 const SHAPES: Shape[] = [
   { name: "no gate", gate: null, ends: "none" },
-  // `IdleLadder.syncCaptainGate` from a crewmate's card, and a parked decision.
-  { name: "a parked decision", gate: { kind: "captain", ref: "card-meter-plan" }, ends: "captain" },
-  // `IdleLadder.syncCaptainGate` from a crewmate's wait on the captain with no card.
+  // `IdleLadder.syncPersonGate` from a helper's card, and a parked decision.
+  { name: "a parked decision", gate: { kind: "person", ref: "card-meter-plan" }, ends: "person" },
+  // `IdleLadder.syncPersonGate` from a helper's wait on the person with no card.
   {
     name: "a wait on the user with no card",
-    gate: { kind: "captain", reason: "which meter vendor to keep" },
-    ends: "captain",
+    gate: { kind: "person", reason: "which meter vendor to keep" },
+    ends: "person",
   },
-  // `IdleLadder.syncCaptainGate` from the story note of work that merges on its own.
-  { name: "a story note", gate: { kind: "captain", ref: STORY_NOTE }, ends: "none" },
+  // `IdleLadder.syncPersonGate` from the story note of work that merges on its own.
+  { name: "a story note", gate: { kind: "person", ref: STORY_NOTE }, ends: "none" },
   // `TaskService.turns.hold` on started work, `start_after` at_time on open work.
   {
     name: "a timed hold",
@@ -56,7 +56,7 @@ const SHAPES: Shape[] = [
   },
   // A report's check-back on a running job.
   { name: "a check-back", gate: { kind: "at-time", until: UNTIL }, checkBack: UNTIL, ends: "none" },
-  // A first mate's hold set after an earlier report's check-back at another time.
+  // A GM's hold set after an earlier report's check-back at another time.
   {
     name: "a timed hold beside an older check-back",
     gate: { kind: "at-time", until: UNTIL + 3_600_000, reason: "the nightly run" },
@@ -90,7 +90,7 @@ type Case = { status: (typeof STATUSES)[number]; shape: Shape };
 /** The words the rule says the merge is held with, worked out from the case. */
 function expectedWords({ status, shape }: Case): string | undefined {
   switch (shape.ends) {
-    case "captain":
+    case "person":
       return "the task is parked on the user";
     case "app":
       return "the task is waiting for its scheduled continuation";
@@ -118,7 +118,7 @@ function recordOf({ status, shape }: Case): Parameters<typeof gateHoldWords>[0] 
   };
 }
 
-describe("a gate on the task holds a merge the captain did not click", () => {
+describe("a gate on the task holds a merge the person did not click", () => {
   it("only while something ends it where the task stands, for every live status and gate", () => {
     const cases = STATUSES.flatMap((status) => SHAPES.map((shape) => ({ status, shape })));
     expect(cases).toHaveLength(24);

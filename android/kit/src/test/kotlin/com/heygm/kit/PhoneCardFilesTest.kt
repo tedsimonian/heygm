@@ -26,7 +26,7 @@ import java.util.Base64
 import kotlin.random.Random
 
 /**
- * INF-7850 part 2, as the captain approved it for the iPhone and INF-10380's plan carries to Android: Open reads a card's
+ * As the person approved it for the iPhone and a plan carries to Android: Open reads a card's
  * file from the computer a piece at a time, checks each piece's offset, size and sha256 and the whole file's sha256, and
  * keeps its copy in the app's private cache only while the viewer shows it, removing it when the viewer returns and at each
  * start. The iPhone's `PhoneCardFilesTests`.
@@ -328,7 +328,7 @@ class PhoneCardFilesTest {
         const val SEED = 7850
         const val CASES = 120
 
-        /** A tide table a crewmate might hand the captain, long enough to arrive in two pieces. */
+        /** A tide table a helper might hand the person, long enough to arrive in two pieces. */
         val tideTable: ByteArray by lazy {
             val table = StringBuilder("date,time,height_m,kind\n")
             var day = 0
@@ -348,7 +348,7 @@ class PhoneCardFilesTest {
         }
 
         /**
-         * The computer's answer to `inf:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
+         * The computer's answer to `gm:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
          * name, size and sha256, the offset asked and at most 1 MB from it, base64.
          */
         fun piece(file: PhoneCardFile, data: ByteArray, offset: Int): JsonElement {

@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 
 /** How many told events are remembered, past the most a guard's record keeps. */
 const REMEMBERED = 100;
@@ -13,7 +13,7 @@ export class SilencesHeard {
   constructor(
     private readonly options: {
       nameOf: (deviceId: string) => string | undefined;
-      broadcastEvent: (event: FmEvent) => void;
+      broadcastEvent: (event: GmEvent) => void;
     },
   ) {}
 

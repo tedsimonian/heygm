@@ -32,7 +32,7 @@ import { scratchDir } from "../helpers/scratchDirs";
  *
  * Turn mode (`turns`): a session that runs turns is handed to the SDK's
  * own co-released client from node_modules - never the client the machine
- * has installed - so a Claude crewmate's turn runs the real stream-json and
+ * has installed - so a Claude helper's turn runs the real stream-json and
  * in-process tool protocol at the version the SDK ships with. That client
  * is boxed in: its config dir - the account's own folder the app names,
  * or `$HOME/.claude` when it names none - and its temp dir live in the
@@ -527,7 +527,7 @@ exec ${shellLiteral(process.execPath)} ${shellLiteral(path)} "$@"
 }
 
 /**
- * INF-2394 measure 1: one owner for a signed-in throwaway HOME.
+ * An earlier task measure 1: one owner for a signed-in throwaway HOME.
  * The stand-in client reads its marker; the product reads its credential file.
  * A seat relaunch preserves credentials changed by the journey, like a real home.
  */

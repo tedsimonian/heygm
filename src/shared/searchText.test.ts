@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { foldForSearch } from "./searchText";
 
-/** Task search's one fold (FI3-930): case, and typographic quotes, never matter. */
+/** Task search's one fold: case, and typographic quotes, never matter. */
 describe("foldForSearch", () => {
   const finds = (field: string, typed: string) =>
     foldForSearch(field).includes(foldForSearch(typed));

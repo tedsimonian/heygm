@@ -16,7 +16,7 @@ import { settingRow } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * Reset HeyGM (docs/reset.md; the captain's ask that a reset button in
+ * Reset HeyGM (docs/reset.md; the person's ask that a reset button in
  * Settings "should make the app go back to the initial installed state no
  * matter what"): Keep everything and a declined system confirmation change
  * nothing, and a confirmed reset quits the app, whose next start wipes its
@@ -94,7 +94,7 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
   const ownCommits = git("rev-parse", "main", "my-notes");
   const userDataDir = scratchDir("heygm-e2e-");
   // A job a task kept running past its close: the reset runs its own remove
-  // before quitting, which shows the first mate's side undid its work first.
+  // before quitting, which shows the GM's side undid its work first.
   // It is recorded before the app starts, through the record's one writer:
   // the app reads the record once and answers from memory after that.
   const outside = scratchDir("reset-kept-");
@@ -112,7 +112,7 @@ test("Reset HeyGM keeps everything until the person confirms, then opens fresh o
         account: "",
       },
     ],
-    { computer: null, task: "t-kept", key: "INF-1" },
+    { computer: null, task: "t-kept", key: "HGM-1" },
   );
   // The system's own confirmation is a stand-in here, never a real prompt.
   const launched = await launchSecrets({ withMockProvider: true, userDataDir });

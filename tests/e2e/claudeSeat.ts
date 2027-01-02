@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/claude/
  * @journey-area src/core/pi/accountVault.ts
  */
@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
 import type { AccountRecord } from "../../src/core/pi/accountVault";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { entriesOf, holdsQueued } from "../helpers/claudeQueue";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
@@ -20,7 +20,7 @@ import type { MockProviderServer } from "./mockProvider";
 import { starterFor } from "./starters";
 
 /**
- * An app whose Firstmate runs on Claude (W1 S12): a Claude account signed
+ * An app whose GM runs on Claude (W1 S12): a Claude account signed
  * in inside its own folder seats it, on turn-mode sessions of the SDK's own client against the
  * mock provider (tests/e2e/mockClaudeClient.ts). Optionally a Codex account
  * sits beside it - the other provider a paused seat is offered - on a dummy
@@ -40,10 +40,10 @@ export const NO_CLAUDE_LOGIN_USER = "heygm-e2e-no-claude-login";
 export const CLAUDE_SEAT_ACCOUNT = "acct_claude_seat";
 export const CODEX_SEAT_ACCOUNT = "acct_codex_seat";
 /** The Claude account's label, the name a pause or a move says it by. */
-// INF-2318: Claude names its current store identity, not a custom account label.
+// Claude names its current store identity, not a custom account label.
 export const CLAUDE_SEAT_LABEL = "sailor@example.com";
 
-/** The Claude model the captain picks for Firstmate (Claude's medium slot). */
+/** The Claude model the person picks for GM (Claude's medium slot). */
 export const CLAUDE_SEAT_MODEL = {
   provider: "anthropic-claude",
   id: starterFor("anthropic-claude", "medium"),
@@ -201,9 +201,9 @@ export type ClaudeSeatLaunch = Pick<
   };
 
 /**
- * Launch the app with the Firstmate on Claude. A first launch seeds the
- * accounts and a signed-in Claude store, and the captain picks the Claude
- * model for Firstmate the way the Intelligence tab does; a relaunch
+ * Launch the app with the GM on Claude. A first launch seeds the
+ * accounts and a signed-in Claude store, and the person picks the Claude
+ * model for GM the way the Intelligence tab does; a relaunch
  * (`userDataDir` given) keeps them, and `homeDir` keeps the Claude store
  * and the seat's transcripts.
  */
@@ -255,34 +255,34 @@ export async function launchClaudeSeat(options: ClaudeSeatLaunch): Promise<Launc
     relaunch,
   );
   if (relaunch) return launched;
-  // The captain's pick: nothing moves to Claude on its own.
+  // The person's pick: nothing moves to Claude on its own.
   await launched.page.evaluate(
-    (model) => window.heygm.settings.setFirstmateModel(model),
+    (model) => window.heygm.settings.setGmModel(model),
     CLAUDE_SEAT_MODEL,
   );
   return launched;
 }
 
-/** Every Firstmate request the Claude client made, oldest first. */
+/** Every GM request the Claude client made, oldest first. */
 export function claudeSeatRequests(mockProvider: MockProviderServer): string[] {
   const headers = mockProvider.requestHeaders();
   return mockProvider
     .requestBodies()
     .filter(
       (body, index) =>
-        body.includes(FIRSTMATE_PERSONA) &&
+        body.includes(GM_PERSONA) &&
         headers[index]?.["user-agent"]?.startsWith("claude-cli/") === true,
     );
 }
 
-/** Every Firstmate request any other client made (a Pi seat's). */
+/** Every GM request any other client made (a Pi seat's). */
 export function otherSeatRequests(mockProvider: MockProviderServer): string[] {
   const headers = mockProvider.requestHeaders();
   return mockProvider
     .requestBodies()
     .filter(
       (body, index) =>
-        body.includes(FIRSTMATE_PERSONA) &&
+        body.includes(GM_PERSONA) &&
         headers[index]?.["user-agent"]?.startsWith("claude-cli/") !== true,
     );
 }

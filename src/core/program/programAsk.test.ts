@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ASK_INSTRUCTION, askJson, parseAnswer } from "./programAsk";
 
-// INF-799 piece 2: a program's ask(prompt, schema) answers with JSON the
-// host checks against the schema (the captain's "the host checks"), asked
+// A program's ask(prompt, schema) answers with JSON the
+// host checks against the schema (the person's "the host checks"), asked
 // once more with why when it does not fit, then null.
 
 const VERDICT = {

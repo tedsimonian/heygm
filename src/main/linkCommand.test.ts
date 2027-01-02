@@ -28,7 +28,7 @@ import {
 } from "./linkCommand";
 
 /**
- * INF-1228's approved plan, piece 3: "`heygm link` prints a link for
+ * An approved plan, piece 3: "`heygm link` prints a link for
  * another computer or a code for a phone", from the HeyGM running in
  * this account. These hold the words it takes, what it reads when no app
  * answers, and the code it prints; tests/e2e/link-command.spec.ts holds the
@@ -103,7 +103,7 @@ describe("asking the app running here", () => {
     expect(parsePairingLink(phone.link).code).not.toBe(parsePairingLink(computer.link).code);
   });
 
-  // INF-6043's change 5: on a server, the link command also prints the
+  // An earlier task's change 5: on a server, the link command also prints the
   // firewall line Settings -> Devices shows in a window.
   it("prints under the link the firewall line Settings shows, and leaves it out of the JSON", async () => {
     const { data } = await answering();
@@ -191,7 +191,7 @@ describe("asking the app running here", () => {
     expect(await askForLink(held, "computer", () => false, "win32")).toEqual({ kind: "no-answer" });
   });
 
-  it("reads an app that controls a first mate on another computer", async () => {
+  it("reads an app that controls a GM on another computer", async () => {
     const data = scratchDir("heygm-link-command-");
     mkdirSync(join(data, "joined"));
     writeFileSync(join(data, "joined", "home.json"), "{}");
@@ -235,7 +235,7 @@ describe("what it prints", () => {
     expect(said.code).toBe(0);
     expect(said.out.split("\n")).toEqual([
       ...LINK_SAY.phone,
-      // INF-7401's approved plan, piece 6: the phone's words name the live App Store listing.
+      // An approved plan, piece 6: the phone's words name the live App Store listing.
       "Get HeyGM for iPhone and iPad on the App Store. https://apps.apple.com/app/heygm/id0000000000",
       "",
       ...terminalCode(phoneCodeModules(invite.link)),

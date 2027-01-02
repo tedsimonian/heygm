@@ -8,10 +8,10 @@ import { canonical, sha256 } from "./custody";
 import { ProtectedSecrets } from "./protected";
 import { SecretRequests } from "./requests";
 
-// Intent: INF-3865, filed from INF-1659's live Linux check. A data folder
+// Intent: Filed from an earlier task's live Linux check. A data folder
 // removed while the computer's Keychain or Secret Service still holds that
 // flavor's root and rules head opened Secrets as tampered, with only a restore
-// from recovery files. Starting over is the captain's way out: one fresh system
+// from recovery files. Starting over is the person's way out: one fresh system
 // confirmation, a fresh root and empty rules, history kept, and nothing for a
 // store that can still be used. Native custody and human confirmation stand in;
 // the actual owner, sealed files, rules record and journal run.

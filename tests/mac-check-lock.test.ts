@@ -8,7 +8,7 @@ import { hostEnv } from "../src/core/hostEnv";
 import { writeNodeStandIn } from "./helpers/nodeStandIn";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-869: remove command admission after the tests tolerate heavy load.
+// Remove command admission after the tests tolerate heavy load.
 // Execute real workflow/package commands, holding only their expensive workload.
 const require = createRequire(import.meta.url);
 const yaml = createRequire(require.resolve("electron-builder/package.json"))("js-yaml");
@@ -24,7 +24,7 @@ if (require('node:path').basename(process.argv[1]) === 'pnpm' && process.argv[2]
 console.log('args:' + JSON.stringify(process.argv.slice(2)));
 console.log('started:' + process.env.CHECK_NAME);
 process.stdin.once('data', () => process.exit(0));
-// INF-2259 adds a runner after the build: releasing the command also releases
+// An earlier task adds a runner after the build: releasing the command also releases
 // later workloads inheriting its now-closed input, not just the first stage.
 process.stdin.once('end', () => process.exit(0));
 setInterval(() => {}, 60000);
@@ -47,7 +47,7 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
   const events: string[] = [];
   const children: { stop(): void; result: Promise<number | null> }[] = [];
   function launch(name: string, kind: Kind, fail = false, plan = "") {
-    // INF-2202: release checks now call the combined unsigned gate, not host steps.
+    // Release checks now call the combined unsigned gate, not host steps.
     const release = kind === "release-phone";
     const phoneWorkflow = release
       ? yaml.load(readFileSync(".github/upstream-workflows/ios-release.yml", "utf8")).jobs.phone
@@ -75,7 +75,7 @@ exec ${JSON.stringify(process.execPath)} ${JSON.stringify(join(root, "workload")
         CHECK_VMM: kind === "placed-phone" ? "1" : "0",
         PHONE_VIRTUAL_MAC: kind === "virtual-phone" ? "together" : "",
         PHONE_PLAN: plan,
-        // INF-2970's fix 1: each device runs in its own job; the lock facts hold for either.
+        // Each device runs in its own job; the lock facts hold for either.
         PHONE_DEVICE: "iphone",
       },
       detached: true,
@@ -168,10 +168,10 @@ describe.skipIf(process.platform === "win32")("Mac check commands without admiss
         expect(f.events.some((line) => line.includes("exited"))).toBe(false);
         if (kind !== "package") {
           const args = JSON.parse((await phone.wait(/^args:/)).slice(5));
-          // INF-2202: ordinary and release calls check their device in the guest, even with a
-          // stale clone switch or a host-looking sysctl reading (one job per device, INF-2970's fix 1).
+          // Ordinary and release calls check their device in the guest, even with a
+          // stale clone switch or a host-looking sysctl reading (one job per device).
           expect(args.at(-1)).toMatch(/\/phone\/iphone$/);
-          // INF-4241 piece 3: the gate sizes its simulators to the phone Mac itself (phoneLanes).
+          // The gate sizes its simulators to the phone Mac itself (phoneLanes).
           expect(args).not.toContain("--simulators");
           expect(args).not.toContain("--part");
           console.info(
@@ -187,8 +187,8 @@ describe.skipIf(process.platform === "win32")("Mac check commands without admiss
       }
     },
   );
-  // INF-2101: changing the VM default preserves requests for named parts, not just full gates. Run the same real
-  // workflow command used above, with a dealt job of the Cards/rest request the sampler reaches (INF-5387's plan,
+  // Changing the VM default preserves requests for named parts, not just full gates. Run the same real
+  // workflow command used above, with a dealt job of the Cards/rest request the sampler reaches (a plan,
   // piece 2), which is not the request's first.
   it.each(["phone", "placed-phone"] as const)("preserves selected parts on %s", async (kind) => {
     const f = fixture();

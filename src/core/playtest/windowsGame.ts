@@ -79,11 +79,11 @@ const pictureOf = ({ width, height }: HostGameWindow, bgra: Buffer): Picture => 
 async function untilIdle(desktop: HostGameDesktop, signal: AbortSignal): Promise<void> {
   const until = now() + IDLE_WAIT_MS;
   while (desktop.idleMs() < IDLE_MS) {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (signal.aborted) throw new NotTested("The test was stopped before it began.");
     if (now() > until)
       throw new NotTested(
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         "The keyboard and mouse were in use for 2 minutes, so the game was not started.",
       );
     await pause(200);
@@ -93,7 +93,7 @@ async function untilIdle(desktop: HostGameDesktop, signal: AbortSignal): Promise
 export const windowsGames =
   (desktop: HostGameDesktop, spareMs?: number): StartGame =>
   async ({ plan, gameDir, signal }) => {
-    // i18n-exempt: the report, served to the crew (docs/playtest.md)
+    // i18n-exempt: the report, served to the studio (docs/playtest.md)
     if (!("program" in plan.start)) throw new NotTested("The plan names no program to start.");
     const program = await gameFile(gameDir, plan.start.program);
     await untilIdle(desktop, signal);
@@ -141,7 +141,7 @@ export const windowsGames =
         child.kill();
         if (end === null)
           throw new NotTested(
-            // i18n-exempt: the report, served to the crew (docs/playtest.md)
+            // i18n-exempt: the report, served to the studio (docs/playtest.md)
             `The game was not played: ${error instanceof Error ? error.message : String(error)}`,
           );
       }
@@ -195,7 +195,7 @@ export const windowsGames =
       if (inFront()) {
         leftAt = null;
         // A key let go halfway through its step says nothing of the game.
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         if (cutShort) doubt = "The game's window left the front while a key was held.";
         return;
       }
@@ -206,12 +206,12 @@ export const windowsGames =
       cutShort = holding || cutShort;
       const windowless = desktop.biggestWindow(held?.pids() ?? []) === null;
       if (now() - leftAt >= (windowless ? BETWEEN_WINDOWS_MS : LEAVES_MS))
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         doubt = "The game's window left the front, so the test stopped and pressed nothing more.";
     }, WATCH_MS);
     const lastCall = setTimeout(
       () => {
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         doubt ??= "The test reached its fixed end time.";
         letGo();
         endGame();
@@ -279,7 +279,7 @@ export const windowsGames =
           await pause(LOOK_MS - (now() - began));
         }
       } catch (error) {
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         doubt ??= `No picture could be taken: ${error instanceof Error ? error.message : String(error)}`;
       } finally {
         await camera?.close();
@@ -310,7 +310,7 @@ export const windowsGames =
         const after = looks + 2;
         while (looks < after && doubt === null && end === null) await pause(4);
         if (doubt !== null) throw new CouldNotTell(doubt);
-        // i18n-exempt: the report, served to the crew (docs/playtest.md)
+        // i18n-exempt: the report, served to the studio (docs/playtest.md)
         if (!newest) throw new CouldNotTell("The game has no window.");
         return pictureOf(newest.area, newest.bgra);
       },
@@ -352,7 +352,7 @@ export const windowsGames =
       doubt: () =>
         doubt ??
         (window && !wasInFront
-          ? // i18n-exempt: the report, served to the crew (docs/playtest.md)
+          ? // i18n-exempt: the report, served to the studio (docs/playtest.md)
             "Windows did not bring the game to the front, so nothing was pressed."
           : null),
       drawnBy: async () => {

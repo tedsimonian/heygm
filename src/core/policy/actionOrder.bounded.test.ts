@@ -4,21 +4,21 @@ import { expect, it } from "vitest";
 import { gateOrder, type OrderFacts } from "./actionOrder";
 
 /**
- * Bounded check of the action gate's order, from INF-10838's brief: "Reads,
+ * Bounded check of the action gate's order, from an earlier task's brief: "Reads,
  * edits inside the working copy and the app's own tools run; typed
  * administrator rules refuse; then the mode decides: Full runs, Auto asks
- * the reviewer, Ask refuses unless the captain's yes on a consent card
+ * the reviewer, Ask refuses unless the person's yes on a consent card
  * covers that exact call, once", "A failure or timeout blocks", "hard_deny
- * blocks even after a yes", and the captain's words "when we know claude or
+ * blocks even after a yes", and the person's words "when we know claude or
  * antigravity is forced to auto review, we should disable ours to avoid
- * double gates", and the captain's choice on the review: "Read up to
+ * double gates", and the person's choice on the review: "Read up to
  * 100,000; longer commands wait for your yes".
  *
- * INF-11292's approved plan adds the person's hooks, ahead of the pass
+ * An approved plan adds the person's hooks, ahead of the pass
  * with the administrator's step: "A hook can only stop or ask. It never
  * lets a call run that another step would stop, and it holds in every mode,
  * Full access included", "Exit 2, deny or block is a hard stop that no yes
- * lifts", "ask stops the call until the captain's yes on a consent card
+ * lifts", "ask stops the call until the person's yes on a consent card
  * covers that exact call once" and "allow never skips a later step".
  *
  * Every case: each first-step pass or none (4), an administrator refusal or
@@ -74,7 +74,7 @@ it("decides every call in the brief's order", async () => {
                         expect(asked, label).toBe(0);
                         continue;
                       }
-                      // A hook's ask runs only on the captain's yes, which it spends.
+                      // A hook's ask runs only on the person's yes, which it spends.
                       if (out.run)
                         expect(out, label).toMatchObject({ step: "consent", usesGrant: true });
                       // It never lets a call run that the steps after it stop with that same yes:
@@ -99,7 +99,7 @@ it("decides every call in the brief's order", async () => {
                     // A yes is used up exactly when a call ran on it.
                     expect(out.usesGrant, label).toBe(out.step === "consent");
                     if (out.usesGrant) expect(out.run && grant, label).toBe(true);
-                    // A call its program held runs only on the captain's yes.
+                    // A call its program held runs only on the person's yes.
                     if (held) {
                       expect(out.run, label).toBe(grant);
                       continue;
@@ -108,7 +108,7 @@ it("decides every call in the brief's order", async () => {
                       expect(out, label).toEqual({ run: true, step: "full", usesGrant: false });
                       continue;
                     }
-                    // Ask first runs a call only on the captain's yes for it.
+                    // Ask first runs a call only on the person's yes for it.
                     if (mode === "ask") {
                       expect(out.run, label).toBe(grant);
                       expect(out.step, label).toBe(grant ? "consent" : "ask");
@@ -122,7 +122,7 @@ it("decides every call in the brief's order", async () => {
                       });
                       continue;
                     }
-                    // A call too long to read fails the review, so it waits for the captain's yes.
+                    // A call too long to read fails the review, so it waits for the person's yes.
                     if (cut) {
                       expect(out, label).toMatchObject({ run: grant, review: "failed", cut: true });
                       continue;
@@ -142,7 +142,7 @@ it("decides every call in the brief's order", async () => {
                       expect(out.run, label).toBe(false);
                       continue;
                     }
-                    // Any other block, a failure or a timeout included, gives way only to the captain's yes.
+                    // Any other block, a failure or a timeout included, gives way only to the person's yes.
                     expect(out.run, label).toBe(grant);
                   }
   expect(cases).toBe(4 * 2 * 3 * 3 * 2 * 2 * 2 * 2 * 6);

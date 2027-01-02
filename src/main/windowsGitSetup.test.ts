@@ -9,7 +9,7 @@ import {
 } from "./windowsGitSetup";
 
 /**
- * INF-4243 piece 1: an installed Windows app with no suitable Git offers
+ * An installed Windows app with no suitable Git offers
  * Git for Windows before it opens, and runs its installer only once the
  * download is the pinned release signed by its publisher
  * (docs/windows.md, "Git for Windows").

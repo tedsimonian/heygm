@@ -17,7 +17,7 @@ import { githubLimitOf } from "./failures";
 import { GitHubForge } from "./githubForge";
 
 /**
- * INF-16087's rule, from GitHub's rate-limit page ("If the retry-after
+ * An earlier task's rule, from GitHub's rate-limit page ("If the retry-after
  * response header is present, you should not retry your request until
  * after that many seconds has elapsed ... Otherwise, wait for at least one
  * minute before retrying. If your request continues to fail ..., wait for
@@ -231,7 +231,7 @@ async function lookCase(sequence: readonly Answer[], laterFirst: boolean) {
   return looks;
 }
 
-describe("waits on GitHub's rate limit (INF-16087)", () => {
+describe("waits on GitHub's rate limit", () => {
   // Each check is split by its first answer to keep every test inside the
   // in-memory budget (docs/test-cohorts.md).
   it.each(ANSWERS)(

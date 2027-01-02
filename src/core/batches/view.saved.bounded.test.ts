@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import type { PracticeLineState } from "./practice";
 import { batchesView } from "./view";
 
-// Intent: INF-17282's approved plan for the captain's ask why a line with "30+ changes already
+// Intent: An approved plan for the person's ask why a line with "30+ changes already
 // fit" read "52 not checked yet". As one rule: the panel shows a saved result for a change only
 // while that change is in line at the version the check read and no check of this app run stands,
 // always with the check's age, and whatever batch is open now.

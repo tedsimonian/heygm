@@ -26,12 +26,12 @@ function impactOf(
 }
 
 /**
- * `inf:repos:move` (INF-5005, docs/fleet.md "Moving a repository to another
+ * `gm:repos:move` (docs/fleet.md "Moving a repository to another
  * project"): repositories join another project in one write. Each keeps its
  * id, name, folder, settings and cost limit; its tasks join with their keys
  * kept; a project it empties is archived with its key reserved, and every
  * automation about that project becomes about the one it joined. It runs
- * on the captain's click or words only, so the timeline names the captain.
+ * on the person's click or words only, so the timeline names the person.
  * The catalog's `project-move` line writes its feed line and operation.
  * `expected`, a move card's `moveFingerprint`, is compared with the move and
  * what it takes along in the same synchronous run as the write.
@@ -51,7 +51,7 @@ export function moveRepositories(
       sources: move.sources.map((source) => ({ projectId: source.id, whole: source.empties })),
       repos: move.repos,
     },
-    "captain",
+    "person",
     () => {
       const project = services.repos.applyMove(move);
       // A repository's own rules belong to the project it is in and arrive

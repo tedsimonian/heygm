@@ -6,7 +6,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
-// Intent: outside issue #1505, reproduced by INF-13501: a long answer in a card question's
+// Intent: outside issue #1505, reproduced by an earlier task: a long answer in a card question's
 // Something else field was cut at 500 characters mid-word with nothing shown, and the
 // default sent the cut words. The field now keeps every character, shows its count from
 // 400, and past 500 holds the default, its click putting focus back in the field.
@@ -21,9 +21,9 @@ const ACTIONS: CardAction[] = [
 const BODY =
   `<p>The weekly summary goes to the team every Friday.</p>` +
   `<fieldset><legend>How should the summary read?</legend>` +
-  `<label><input type="radio" name="tone" value="short" required data-inf-recommended> A short list</label>` +
+  `<label><input type="radio" name="tone" value="short" required data-gm-recommended> A short list</label>` +
   `<label><input type="radio" name="tone" value="long" required> A long letter</label>` +
-  `<label><input type="radio" name="tone" value="other" data-inf-write-in> Something else</label>` +
+  `<label><input type="radio" name="tone" value="other" data-gm-write-in> Something else</label>` +
   `</fieldset>`;
 const LONG =
   "Please do write it as a short letter rather than a list, but keep it skimmable: open with one sentence that says whether the week went to plan, then give each project its own short paragraph with what shipped, what slipped and why, and who is waiting on whom. Name people only when they need to act. Leave out the numbers from the build dashboard unless something broke, and if it did, say what broke, when it was fixed and whether anyone outside the team noticed. End with the three things we most need help with next week, each with an owner and a date. Keep the whole thing under four hundred words, use plain language with no acronyms we have not spelled out before, and send me a draft on Thursday afternoon so I can check the tone before it goes to everyone on Friday morning.";
@@ -32,15 +32,15 @@ const SHORTENED = LONG.slice(0, 431);
 
 const readField = () =>
   inCardBody(TITLE, () => {
-    const field = document.querySelector<HTMLTextAreaElement>("textarea[data-inf-write-in-field]");
-    const count = document.querySelector<HTMLElement>("[data-inf-write-in-count]");
+    const field = document.querySelector<HTMLTextAreaElement>("textarea[data-gm-write-in-field]");
+    const count = document.querySelector<HTMLElement>("[data-gm-write-in-count]");
     return {
       value: field?.value ?? "",
       invalid: field?.getAttribute("aria-invalid") ?? null,
       focused: document.activeElement === field,
       describedByCount: Boolean(count?.id) && field?.getAttribute("aria-describedby") === count?.id,
       count: count && !count.hidden ? count.textContent : null,
-      band: count?.getAttribute("data-inf-band") ?? null,
+      band: count?.getAttribute("data-gm-band") ?? null,
     };
   });
 
@@ -64,7 +64,7 @@ test("a long Something else answer is kept whole, counted and held until it fits
   );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:cards:act", {});
+  bridge.answer("gm:cards:act", {});
   await openSize();
   await openWindow(bridge);
   const frame = page.frameLocator(page.elementLocator(await bodyDrawn(TITLE)));
@@ -95,7 +95,7 @@ test("a long Something else answer is kept whole, counted and held until it fits
   // Playwright never clicks an aria-disabled button, so the held press goes to the element itself.
   (writeIt.element() as HTMLElement).click();
   await expect.poll(async () => (await readField()).focused).toBe(true);
-  expect(bridge.requests("inf:cards:act")).toEqual([]);
+  expect(bridge.requests("gm:cards:act")).toEqual([]);
 
   await pasteIntoField(SHORTENED);
   await expect
@@ -103,8 +103,8 @@ test("a long Something else answer is kept whole, counted and held until it fits
     .toMatchObject({ value: SHORTENED, count: "431 / 500", band: "near", invalid: null });
   await expect.element(writeIt).not.toHaveAttribute("aria-disabled");
   await writeIt.click();
-  await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(1);
-  const value = bridge.requests("inf:cards:act")[0]?.[3] as {
+  await expect.poll(() => bridge.requests("gm:cards:act").length).toBe(1);
+  const value = bridge.requests("gm:cards:act")[0]?.[3] as {
     answers?: { name: string; written?: string }[];
   };
   expect(value.answers?.find((answer) => answer.name === "tone")?.written).toBe(SHORTENED);

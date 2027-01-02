@@ -53,7 +53,7 @@ class CallScreensTest : PhoneScreenFixture() {
     @Test @Config(fontScale = 2.0f) fun callAtTwiceTheTextSize() = drawCall("text-200")
     @Test @Config(qualifiers = WIDE) fun callOnAWideTablet() = drawCall("wide", wide = true)
 
-    /** The phones start "the same call with the home computer's first mate", so a computer that holds none offers none. */
+    /** The phones start "the same call with the home computer's GM", so a computer that holds none offers none. */
     @Test fun aComputerFromBeforeCallsOffersNone() {
         val session = inReach(StandInComputer())
         assertTrue(session.canChange)
@@ -68,7 +68,7 @@ class CallScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("call-start").assertDoesNotExist()
     }
 
-    /** The captain's "let's gate this to alpha builds for now": a computer on a stable release says no, and shows none. */
+    /** The person's "let's gate this to alpha builds for now": a computer on a stable release says no, and shows none. */
     @Test fun aComputerOnAStableReleaseOffersNoCall() {
         val computer = StandInComputer(mapOf(PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to false))))
         val session = inReach(computer, changes = listOf(PhoneContract.callsOffered))
@@ -94,7 +94,7 @@ class CallScreensTest : PhoneScreenFixture() {
         assertEquals(mapOf("ran" to false, "refusal" to PhoneVoiceMoveRefusal.noThread), moved(computer, "move-2"))
     }
 
-    /** The button the voice got ready waits lit for the captain's yes, and goes out when the home puts it out. */
+    /** The button the voice got ready waits lit for the person's yes, and goes out when the home puts it out. */
     @Test fun lightsTheButtonTheVoiceGotReady() {
         val (computer, session) = liveCall()
         until { session.call.shown.value.stage == PhoneCall.Stage.Live && chartShows() }
@@ -154,10 +154,10 @@ class CallScreensTest : PhoneScreenFixture() {
             says(computer, "kind" to "state", "state" to "live")
             session.call.shown.value.stage == PhoneCall.Stage.Live
         }
-        says(computer, "kind" to "words", "who" to "captain", "text" to "Which card needs me first?")
-        says(computer, "kind" to "words", "who" to "first-mate", "text" to "The harbour card does.")
-        until { computer.answer(); session.call.shown.value.caption?.mate == "The harbour card does." }
-        compose.onNodeWithTag("call-caption-mate", useUnmergedTree = true).assertTextEquals("The harbour card does.")
+        says(computer, "kind" to "words", "who" to "person", "text" to "Which card needs me first?")
+        says(computer, "kind" to "words", "who" to "gm", "text" to "The harbour card does.")
+        until { computer.answer(); session.call.shown.value.caption?.gm == "The harbour card does." }
+        compose.onNodeWithTag("call-caption-gm", useUnmergedTree = true).assertTextEquals("The harbour card does.")
         whole("call-end"); whole("call-mute")
         picture("call-$look")
 
@@ -180,7 +180,7 @@ class CallScreensTest : PhoneScreenFixture() {
         whole("call-problem-action"); whole("call-problem-dismiss"); whole("call-start")
         picture("call-dropped-$look")
 
-        // The captain's ask of the dropped call's line: "this banner should have a dismiss button, right?"
+        // The person's ask of the dropped call's line: "this banner should have a dismiss button, right?"
         val starts = { computer.invokes.count { it["channel"].text == PhoneRequest.`callStart`.raw } }
         val started = starts()
         compose.onNodeWithTag("call-problem-dismiss").performClick()

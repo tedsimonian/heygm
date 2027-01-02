@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { allowedApprovalModes, crewApproval } from "./approvalMode";
+import { allowedApprovalModes, studioApproval } from "./approvalMode";
 import { type PolicySource, strictestOf } from "./managedPolicy";
 
 /**
- * The approved approval-modes-policy part of INF-10461's plan: "review lists
+ * The approved approval-modes-policy part of a plan: "review lists
  * are the union of every source, each list capped". Two sources whose lists
- * are each within the reader's limits reach past the crew's caps together
+ * are each within the reader's limits reach past the studio's caps together
  * (64 rules in a list, 16,000 characters in all); a merge past either is never
  * cut, since a cut deny rule would loosen the review, so Automatic review is
  * not allowed and no rule is sent.
  */
-describe("the crew's review rules past their caps", () => {
+describe("the studio's review rules past their caps", () => {
   function source(location: string, soft_deny: string[], hard_deny: string[] = []): PolicySource {
     return {
       kind: "file",
@@ -36,7 +36,7 @@ describe("the crew's review rules past their caps", () => {
       source("/policy/managed-policy.d/security.json", repositories("identity", 32)),
     ]);
     expect(allowedApprovalModes(policy)).toEqual(["full", "auto", "ask"]);
-    expect(crewApproval(policy, "auto").autoReview?.soft_deny).toHaveLength(64);
+    expect(studioApproval(policy, "auto").autoReview?.soft_deny).toHaveLength(64);
   });
 
   it("65 rules in one list leave Automatic review out and send no rule", () => {
@@ -45,8 +45,8 @@ describe("the crew's review rules past their caps", () => {
       source("/policy/managed-policy.d/security.json", repositories("identity", 33)),
     ]);
     expect(allowedApprovalModes(policy)).toEqual(["full", "ask"]);
-    expect(crewApproval(policy, "auto")).toEqual({ mode: "ask" });
-    expect(crewApproval(policy, "full")).toEqual({ mode: "full" });
+    expect(studioApproval(policy, "auto")).toEqual({ mode: "ask" });
+    expect(studioApproval(policy, "full")).toEqual({ mode: "full" });
   });
 
   it("rules past 16,000 characters in all leave Automatic review out and send no rule", () => {
@@ -70,6 +70,6 @@ describe("the crew's review rules past their caps", () => {
     ]);
     expect(policy.autoReview.hard_deny).toHaveLength(20);
     expect(allowedApprovalModes(policy)).toEqual(["full", "ask"]);
-    expect(crewApproval(policy, "auto")).toEqual({ mode: "ask" });
+    expect(studioApproval(policy, "auto")).toEqual({ mode: "ask" });
   });
 });

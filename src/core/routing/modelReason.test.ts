@@ -9,7 +9,7 @@ import { modelReasonOf } from "./modelReason";
 import { Router } from "./router";
 
 const MODEL = { provider: "openai-codex", id: "gpt-5.5" };
-const KEYS: Record<string, string> = { "basis-task": "FI3-419", "builder-task": "FI3-423" };
+const KEYS: Record<string, string> = { "basis-task": "PI3-419", "builder-task": "PI3-423" };
 
 /** One signed-in model, which with no slot record routes at medium. */
 function setup() {
@@ -39,7 +39,7 @@ function setup() {
 }
 
 describe("modelReasonOf", () => {
-  it("records a program choice without mislabelling it as kind-based routing (INF-974)", () => {
+  it("records a program choice without mislabelling it as kind-based routing", () => {
     const { router, decisions, reasonOf } = setup();
     const shape: WorkShape = {
       kind: "research",
@@ -70,9 +70,9 @@ describe("modelReasonOf", () => {
       asked: "medium",
       served: "medium",
       work: "fix",
-      basis: "FI3-419",
+      basis: "PI3-419",
     });
-    expect(reason && modelReasonLine(reason)).toBe("Fixing a bug already reproduced in FI3-419");
+    expect(reason && modelReasonLine(reason)).toBe("Fixing a bug already reproduced in PI3-419");
   });
 
   it("carries the slot that served when the slot asked for could not", () => {
@@ -147,10 +147,10 @@ describe("modelReasonOf", () => {
     const { decisions, router, reasonOf } = setup();
     const escalated: WorkShape = {
       kind: "fix",
-      escalation: { from: "FI3-411", attempt: 1, floor: "medium" },
+      escalation: { from: "PI3-411", attempt: 1, floor: "medium" },
     };
     router.decide("task-1", "again", escalated, { placed: { work: [], samples: [], charges: {} } });
-    expect(reasonOf("task-1", escalated)).toMatchObject({ rule: "R1b", escalatedFrom: "FI3-411" });
+    expect(reasonOf("task-1", escalated)).toMatchObject({ rule: "R1b", escalatedFrom: "PI3-411" });
 
     const review: WorkShape = { kind: "review", kind_source: "host:review" };
     const row = { bucket: "high", served: "high", reasons: [] };
@@ -167,7 +167,7 @@ describe("modelReasonOf", () => {
       asked: "high",
       served: "high",
       work: "review",
-      reviewOf: "FI3-423",
+      reviewOf: "PI3-423",
       elsewhere: true,
     });
     // The builder's provider served the review after all: nothing claims otherwise.

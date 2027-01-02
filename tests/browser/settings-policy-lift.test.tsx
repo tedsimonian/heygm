@@ -13,7 +13,7 @@ import { openSize, openWindow } from "./window";
  * Once an organization's policy lifts, Settings > Intelligence shows the
  * saved Global instructions and skills switch, in whatever order the opening
  * tab hears of it, and also when the window's link was down as it lifted
- * (INF-17793; docs/managed-policy.md, "In Settings"). The home reads the
+ * (docs/managed-policy.md, "In Settings"). The home reads the
  * switch as off while the policy holds, Electron keeps no order between an
  * answer and a push (docs/connection.md, "Pacing and liveness"), and a push
  * missed in a drop never comes (docs/view.md, "A drop").
@@ -69,11 +69,9 @@ test("the saved switch comes back once a policy lifts, however the window hears 
     reads.push(read);
     return read.promise;
   };
-  bridge.answer("inf:policy:get", () => (opening ? hold(policyReads) : lifted ? LIFTED : HELD));
+  bridge.answer("gm:policy:get", () => (opening ? hold(policyReads) : lifted ? LIFTED : HELD));
   // The home's own rule (src/core/settingsChannels.ts), with the switch saved on.
-  bridge.answer("inf:settings:personal-resources:get", () =>
-    opening ? hold(switchReads) : lifted,
-  );
+  bridge.answer("gm:settings:personal-resources:get", () => (opening ? hold(switchReads) : lifted));
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
@@ -113,7 +111,7 @@ test("the saved switch comes back once a policy lifts, however the window hears 
         for (const read of switchReads) read.resolve(switchReadAfter);
       } else {
         lifted = true;
-        bridge.push("inf:policy", LIFTED);
+        bridge.push("gm:policy", LIFTED);
       }
       // An answer reaches the tab over a few promise turns, a drawing only over a frame.
       if (drawn) await afterNextFrame();
@@ -136,12 +134,12 @@ test("the saved switch comes back once a policy lifts, however the window hears 
   ];
   for (const welcome of back) {
     lifted = false;
-    bridge.push("inf:policy", HELD);
+    bridge.push("gm:policy", HELD);
     await expect.poll(shown).toEqual(locked);
     lifted = true;
     await afterNextFrame();
     expect(shown()).toEqual(locked);
-    bridge.push("inf:devices:this-mac", welcome);
+    bridge.push("gm:devices:this-mac", welcome);
     await expect.poll(shown, { message: JSON.stringify(welcome) }).toEqual(SAVED_ON);
   }
 });

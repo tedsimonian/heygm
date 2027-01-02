@@ -57,7 +57,7 @@ export function removeRefusalWords(state: Extract<RemoveState, { kind: "refused"
   if (refusal.kind === "failed") return m.panelRemoveFailed({ title: panel.title });
   return refusal.taskKey
     ? m.panelRemoveBuilding({ title: panel.title, task: refusal.taskKey })
-    : m.panelRemoveBuildingCrew({ title: panel.title });
+    : m.panelRemoveBuildingStudio({ title: panel.title });
 }
 
 export function RemoveQuestion({

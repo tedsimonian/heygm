@@ -19,7 +19,7 @@ function devJsxCalls(dir: string): Record<string, number> {
 }
 
 describe("the frame realm's library", () => {
-  // The captain's ask on INF-5635's plan: fix pnpm dev, whose panels threw
+  // The person's ask on a plan: fix pnpm dev, whose panels threw
   // "jsxDEV is not a function". electron-vite dev sets NODE_ENV=development
   // before the main build builds the library, which carries React's
   // production runtime, where jsxDEV is undefined.

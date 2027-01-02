@@ -6,7 +6,7 @@ import { scratchDir } from "./scratchDirs";
 
 describe("a check's data folder marked active today", () => {
   it("sends no mark that Pacific day, and only a day mark the next, never a second month", () => {
-    const dataDir = scratchDir("inf-marked-today-");
+    const dataDir = scratchDir("gm-marked-today-");
     const clock = { at: Date.parse("2026-11-27T18:00:00Z") };
     markActiveToday(dataDir, clock.at);
     const marks = createActiveMarks(dataDir, () => clock.at);
@@ -19,7 +19,7 @@ describe("a check's data folder marked active today", () => {
   });
 
   it("marks a data folder the launch has not made yet", () => {
-    const dataDir = join(scratchDir("inf-marked-today-"), "not-yet", "made");
+    const dataDir = join(scratchDir("gm-marked-today-"), "not-yet", "made");
     const at = Date.parse("2026-12-14T20:00:00Z");
     markActiveToday(dataDir, at);
     expect(createActiveMarks(dataDir, () => at).next()).toBeNull();

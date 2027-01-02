@@ -21,13 +21,13 @@ import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * Moving a key a website shows into Secrets (docs/secrets.md, "Bringing a
- * key a website shows"; INF-17633). The captain's words: "the app should
+ * key a website shows"; HGM-17633). The person's words: "the app should
  * NEVER rely on the user to do manual steps like this ... the user should
  * only need to grant permissions".
  *
  * The page is a made-up developer console this computer serves on loopback,
  * laid out as such consoles are: a key in a code box beside its own Copy
- * button, made only while the captain holds the page. The crewmate's side
+ * button, made only while the person holds the page. The helper's side
  * is its real commands in a real shell; the app, its page, card, press,
  * journal and sealed files are the real ones over the disposable custody of
  * `launchSecrets`. It needs no account, native store or network, and no Mac.
@@ -35,7 +35,7 @@ import { focusOn, pressKey } from "./windowKeys";
 
 const KEYS = consoleKeys(17_633);
 const AGAIN = consoleKeys(4_133);
-/** What the captain types while they hold the page: key-shaped, so only where it stands keeps it from moving. */
+/** What the person types while they hold the page: key-shaped, so only where it stands keeps it from moving. */
 const TYPED = consoleKeys(920).consumerSecret;
 /** One key the page breaks over two lines, each long enough to read as a key. */
 const BROKEN = [AGAIN.consumerSecret.slice(0, 26), AGAIN.consumerSecret.slice(26)];
@@ -102,7 +102,7 @@ async function signedInConsole(launched: LaunchedApp, id: string, html = CONSOLE
     return stdout;
   };
   await run(BROWSER_COMMAND, "open", url);
-  // The captain signs in and makes the key while they hold the page.
+  // The person signs in and makes the key while they hold the page.
   const control = (press: "take" | "return") =>
     page.evaluate(
       async ([taskId, press]) => {
@@ -158,7 +158,7 @@ const keptLabels = (app: ElectronApplication) =>
     return { labels: view.entries.map((one) => one.label), brought: view.history[0]?.brought };
   });
 
-/** Ticked already, so Enter on the row brings it, as the captain's keys do. */
+/** Ticked already, so Enter on the row brings it, as the person's keys do. */
 async function pressBring(page: Page, title: string) {
   const row = shownCard(page, title).locator('[data-secret-bring-row="s1"]');
   await expect(row).toBeChecked();
@@ -167,7 +167,7 @@ async function pressBring(page: Page, title: string) {
   await expect(shownCard(page, title)).toHaveCount(0);
 }
 
-/** No answer to the crewmate and no saved file holds a value, plain or in base64. */
+/** No answer to the helper and no saved file holds a value, plain or in base64. */
 function expectNowhere(userDataDir: string, said: string[], values: string[]) {
   for (const { file, text } of [
     ...savedText(userDataDir),
@@ -181,7 +181,7 @@ function expectNowhere(userDataDir: string, said: string[], values: string[]) {
 
 const hiddenKeyRef = (text: string) => /\[key hidden\][^\n]*?\[(g\d+:e\d+)\]/.exec(text)?.[1];
 
-test("the captain's press moves the key a page shows into Secrets, and a typed field never moves", async () => {
+test("the person's press moves the key a page shows into Secrets, and a typed field never moves", async () => {
   const launched = await launchSecrets();
   const { app, page, userDataDir } = launched;
   const f = await signedInConsole(launched, "bring-page-kept");

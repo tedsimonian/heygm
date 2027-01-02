@@ -1,9 +1,9 @@
 /**
- * The captain's card actions on a task's browser (docs/task-browser.md):
+ * The person's card actions on a task's browser (docs/task-browser.md):
  * taking the browser over and returning control, a saved sign-in offered on
  * a request card, and a card's browser button.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  */
 import type { Card } from "@shared/cards";
 import {
@@ -15,24 +15,24 @@ import {
 } from "@shared/taskBrowser";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
+} from "../../../tests/helpers/studioHarness";
 import { startWords } from "../browser/pageStartSteps";
 import { BROWSER_SIGN_IN_STEP, EMIT_CARD_TOOL } from "../pi/cardTool";
-import { CREWMATE_BROWSER_LINE } from "../pi/piResources";
+import { HELPER_BROWSER_LINE } from "../pi/piResources";
 import { bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
-import { THREAD_BROWSER_HELD } from "./captainWakes";
-import type { CrewmateSpec } from "./crewSession";
+import { THREAD_BROWSER_HELD } from "./personWakes";
+import type { HelperSpec } from "./studioSession";
 import { renderWake } from "./wakes";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe('the captain takes a task\'s browser over (docs/task-browser.md, "Taking control")', () => {
+describe('the person takes a task\'s browser over (docs/task-browser.md, "Taking control")', () => {
   // On the host's one clock: the case moves `hostNow`; nothing fakes a timer.
   let hostNow = 0;
   const hostClock = () => hostNow;
@@ -71,22 +71,22 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ],
   };
 
-  /** A crewmate on this Mac whose browser the stand-in holds, in its first turn. */
-  async function crewmateWithBrowser(
+  /** A helper on this Mac whose browser the stand-in holds, in its first turn. */
+  async function helperWithBrowser(
     answers: {
       requestHelp?: () => Promise<
         { ok: true; handle: { session: string; generation: number } } | { ok: false; text: string }
       >;
       /** The sign-in this Mac has saved for the browser's site, if any. */
       saved?: { site: string; savedAt: number; failedAt?: number };
-      /** Whether the browser uses a save its crewmate's word can mark. */
+      /** Whether the browser uses a save its helper's word can mark. */
       marks?: boolean;
       grant?: () => Promise<{ ok: true } | { ok: false; text: string }>;
-      /** A read-only check whose deliverable is an answer (INF-1317), not a booking. */
+      /** A read-only check whose deliverable is an answer, not a booking. */
       readOnly?: boolean;
     } = {},
   ) {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const held = { current: false };
     /** The task's browser fact as the stand-in holds it now; a case moves it. */
     const shown: { fact: TaskBrowserFact | undefined } = { fact: OPEN };
@@ -101,7 +101,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         pages: vi.fn(async () => ({ text: "one page" })),
       }),
       fact: () => shown.fact,
-      withCaptain: () => held.current,
+      withPerson: () => held.current,
       requestHelp: vi.fn(async (taskId: string) => {
         calls.push(`pause ${taskId}`);
         held.current = true;
@@ -124,7 +124,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
           answers.grant ? answers.grant() : { ok: true },
       ),
     };
-    const h = setup(crewmate, {
+    const h = setup(helper, {
       now: hostClock,
       browsers,
       ...(answers.readOnly
@@ -155,24 +155,24 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await tick();
     /** The turn ends: a card it emitted goes on the stage. */
     const endTurn = async () => {
-      crewmate.emit({ type: "turn_end", taskId });
-      crewmate.finishPrompt();
+      helper.emit({ type: "turn_end", taskId });
+      helper.finishPrompt();
       await tick();
     };
-    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
     const saved = () => h.cardStore.listOpen().find((card) => card.taskId === taskId);
-    return { ...h, crewmate, taskId, emitCard, saved, browsers, held, shown, calls, endTurn };
+    return { ...h, helper, taskId, emitCard, saved, browsers, held, shown, calls, endTurn };
   }
 
   /**
-   * INF-1317 (INF-1322): a read-only check asked the captain to sign in to
+   * A read-only check asked the person to sign in to
    * Azure, and his "Open browser and sign in" closed the task answered,
    * which stopped the browser he had just taken. A hand-off card is never
    * an answer task's answer: the click hands the browser over and the task
-   * waits for Return control, and any other choice reaches the crewmate.
+   * waits for Return control, and any other choice reaches the helper.
    */
-  it("keeps a read-only answer task open when the captain chooses on its browser hand-off card", async () => {
-    const h = await crewmateWithBrowser({ readOnly: true });
+  it("keeps a read-only answer task open when the person chooses on its browser hand-off card", async () => {
+    const h = await helperWithBrowser({ readOnly: true });
     expect(h.tasks.get(h.taskId)?.shape).toMatchObject({ deliverable: "answer" });
     await h.emitCard.run(REQUEST);
     h.specs.at(-1)?.onReport?.("The sign-in card is up; I resume when control returns.");
@@ -196,20 +196,20 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.act(again.id, "leave");
     await tick();
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", closedReason: null });
-    expect(h.crewmate.steer).toHaveBeenCalledTimes(1);
-    expect(h.crewmate.steer.mock.calls[0]?.[0]).toContain('chose "Leave waiting"');
+    expect(h.helper.steer).toHaveBeenCalledTimes(1);
+    expect(h.helper.steer.mock.calls[0]?.[0]).toContain('chose "Leave waiting"');
   });
 
-  // INF-4585's plan: a sign-in request opens its site in the kept profile, so the host
-  // carries the crewmate's declared sign-in to the browser it pauses.
-  it("carries the crewmate's sign-in mark to the paused browser, and nothing without it", async () => {
-    const h = await crewmateWithBrowser();
+  // A plan: a sign-in request opens its site in the kept profile, so the host
+  // carries the helper's declared sign-in to the browser it pauses.
+  it("carries the helper's sign-in mark to the paused browser, and nothing without it", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run({ ...REQUEST, browser_sign_in: true });
     expect(h.browsers.requestHelp).toHaveBeenLastCalledWith(h.taskId, { ...HANDOFF, signIn: true });
   });
 
-  it("pauses the browser before the request card goes up, and the captain's click hands it over in silence", async () => {
-    const h = await crewmateWithBrowser();
+  it("pauses the browser before the request card goes up, and the person's click hands it over in silence", async () => {
+    const h = await helperWithBrowser();
     h.browsers.requestHelp.mockImplementationOnce(async (taskId: string) => {
       h.calls.push(`pause ${taskId} with ${h.saved() ? "a card" : "no card"}`);
       h.held.current = true;
@@ -220,7 +220,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(h.browsers.requestHelp).toHaveBeenCalledWith(h.taskId, HANDOFF);
     expect(answer.text).toContain("Your browser is paused for the user");
     const card = h.saved();
-    // The site the strip names is the host's; the crewmate named no door, so it reads Open browser.
+    // The site the strip names is the host's; the helper named no door, so it reads Open browser.
     expect(card?.attachment).toEqual({
       kind: "browser",
       label: "Open browser",
@@ -234,14 +234,14 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       target: "browser",
     });
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     // A script in the body can never press it.
     expect(() => h.supervisor.cardActions.act(card?.id ?? "", "sign-in", "frame")).toThrow(
       "This action is available only from the card controls.",
     );
     expect(h.browsers.takeControl).not.toHaveBeenCalled();
 
-    // The captain's click takes the card's own browser and opens its view; the card stays
+    // The person's click takes the card's own browser and opens its view; the card stays
     // docked beside the page, which the effect says so the field keeps what waits in it.
     expect(h.supervisor.cardActions.act(card?.id ?? "", "sign-in")).toEqual({
       effect: {
@@ -261,42 +261,42 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       generation: 2,
     });
     await tick();
-    // The request stays with the page (INF-4578): the click answers nothing.
+    // The request stays with the page: the click answers nothing.
     expect(h.saved()?.id).toBe(card?.id);
     expect(h.supervisor.cards.snapshot().map((shown) => shown.id)).toContain(card?.id);
-    // The crewmate hears nothing of it; with its browser in his hands it is
+    // The helper hears nothing of it; with its browser in his hands it is
     // his turn, so the idle ladder never nudges it.
-    expect(h.crewmate.steer).not.toHaveBeenCalled();
+    expect(h.helper.steer).not.toHaveBeenCalled();
     expect(h.supervisor.postures.workPosture(h.tasks.get(h.taskId) as TaskRecord)).toEqual({
       state: "idle",
-      reason: "captain",
+      reason: "person",
     });
     hostNow += minutes(45);
     h.supervisor.watch.reconcileIdle(hostNow);
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts);
+    expect(h.helper.promptCalls).toHaveLength(prompts);
   });
 
-  // INF-4578: the captain lost the steps on the card once the page opened,
-  // and had no way to ask the crewmate while looking at the page.
-  it("keeps the request beside the page until Return control, which carries the captain's words once", async () => {
-    const h = await crewmateWithBrowser();
+  // The person lost the steps on the card once the page opened,
+  // and had no way to ask the helper while looking at the page.
+  it("keeps the request beside the page until Return control, which carries the person's words once", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run({ ...REQUEST, id: "sign-in-card" });
     await h.endTurn();
     const card = h.saved() as Card;
     h.supervisor.cardActions.act(card.id, "sign-in");
     await tick();
-    h.shown.fact = { ...OPEN, control: "captain" };
+    h.shown.fact = { ...OPEN, control: "person" };
     expect(h.saved()?.id).toBe(card.id);
 
     h.supervisor.cardActions.replyToCard(card.id, "Which email should I use?");
     await tick();
-    expect(h.crewmate.promptCalls.at(-1)).toContain(THREAD_BROWSER_HELD);
-    expect(h.crewmate.promptCalls.at(-1)).toContain("Which email should I use?");
+    expect(h.helper.promptCalls.at(-1)).toContain(THREAD_BROWSER_HELD);
+    expect(h.helper.promptCalls.at(-1)).toContain("Which email should I use?");
     await h.endTurn();
     expect(h.saved()?.id).toBe(card.id);
 
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     h.supervisor.cardActions.holdReturnWords(h.taskId, "  I used my work email.  ");
     const returned = {
       site: "aurora.example",
@@ -306,8 +306,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.browserReturned(h.taskId, returned);
     await tick();
     expect(h.saved()).toBeUndefined();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "browser-returned",
@@ -323,21 +323,21 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       once: "browser-returned:run-1:2:2",
     });
     await tick();
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: { kind: "browser-returned", site: "aurora.example", after: HANDOFF.after },
       }),
     );
   });
 
-  it("redraws a request revised under its id while the captain holds its browser, and refuses a new one", async () => {
-    const h = await crewmateWithBrowser();
+  it("redraws a request revised under its id while the person holds its browser, and refuses a new one", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run({ ...REQUEST, id: "sign-in-card" });
     await h.endTurn();
     const card = h.saved() as Card;
     h.supervisor.cardActions.act(card.id, "sign-in");
     await tick();
-    h.shown.fact = { ...OPEN, control: "captain" };
+    h.shown.fact = { ...OPEN, control: "person" };
     expect(h.browsers.requestHelp).toHaveBeenCalledTimes(1);
 
     const answer = await h.emitCard.run({
@@ -359,19 +359,19 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     );
   });
 
-  it("takes the request down and tells the crewmate when its browser is gone before he holds it", async () => {
-    const h = await crewmateWithBrowser();
+  it("takes the request down and tells the helper when its browser is gone before he holds it", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run(REQUEST);
     await h.endTurn();
     const card = h.saved() as Card;
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     // The browser stops between the click and the take.
     h.browsers.takeControl.mockImplementationOnce(async () => {
       h.shown.fact = {
         state: "stopped",
         site: "aurora.example",
         url: OPEN.url,
-        stopped: "crewmate",
+        stopped: "helper",
         at: hostNow,
         session: "run-1",
         generation: 2,
@@ -382,12 +382,12 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await tick();
     await tick();
     expect(h.saved()).toBeUndefined();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "card-choice",
-          to: "crewmate",
+          to: "helper",
           source: "chrome",
           card: { title: REQUEST.title },
           choice: { id: "sign-in", label: BROWSER_SIGN_IN_STEP },
@@ -397,12 +397,12 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     );
   });
 
-  it("tells the crewmate the captain's choice when the card's browser ended with the app's quit", async () => {
-    const h = await crewmateWithBrowser();
+  it("tells the helper the person's choice when the card's browser ended with the app's quit", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run(REQUEST);
     const card = h.saved();
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     // The app quit and started again: this run has no browser for the task yet.
     h.shown.fact = undefined;
     h.held.current = false;
@@ -421,12 +421,12 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await tick();
     await tick();
     expect(h.saved()).toBeUndefined();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "card-choice",
-          to: "crewmate",
+          to: "helper",
           source: "chrome",
           card: { title: REQUEST.title },
           choice: { id: "sign-in", label: BROWSER_SIGN_IN_STEP },
@@ -439,16 +439,16 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         .timeline(h.taskId)
         .filter((event) => event.kind === "steered")
         .map((event) => event.actor),
-    ).toEqual(["captain"]);
+    ).toEqual(["person"]);
     expect(h.events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `The card's browser for "Help me book a flight to Lisbon" had stopped when HeyGM quit, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });
 
-  it("tells the crewmate when the card's browser stopped and a newer one followed it", async () => {
-    const h = await crewmateWithBrowser();
+  it("tells the helper when the card's browser stopped and a newer one followed it", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run(REQUEST);
     const card = h.saved();
     await h.endTurn();
@@ -462,11 +462,11 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.act(card?.id ?? "", "sign-in");
     await tick();
     await tick();
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "card-choice",
-          to: "crewmate",
+          to: "helper",
           source: "chrome",
           card: { title: REQUEST.title },
           choice: { id: "sign-in", label: BROWSER_SIGN_IN_STEP },
@@ -475,14 +475,14 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       }),
     );
     expect(h.events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
   });
 
-  it("tells the crewmate, never naming the saved sign-in, when a grant finds the card's browser stopped", async () => {
-    const h = await crewmateWithBrowser({
+  it("tells the helper, never naming the saved sign-in, when a grant finds the card's browser stopped", async () => {
+    const h = await helperWithBrowser({
       saved: { site: "aurora.example", savedAt: Date.parse("2026-10-02T09:00:00Z") },
       grant: async () => ({
         ok: false,
@@ -492,12 +492,12 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await h.emitCard.run(REQUEST);
     const card = h.saved();
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     h.shown.fact = {
       state: "stopped",
       site: "aurora.example",
       url: OPEN.url,
-      stopped: "captain",
+      stopped: "person",
       at: hostNow,
       session: "run-1",
       generation: 2,
@@ -506,13 +506,13 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.act(card?.id ?? "", USE_SAVED_SIGN_IN_ACTION);
     await tick();
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    const told = h.crewmate.promptCalls.at(-1) ?? "";
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    const told = h.helper.promptCalls.at(-1) ?? "";
     expect(told).toBe(
       renderWake({
         facts: {
           kind: "card-choice",
-          to: "crewmate",
+          to: "helper",
           source: "chrome",
           card: { title: REQUEST.title },
           choice: { id: USE_SAVED_SIGN_IN_ACTION, label: savedSignInLabel("aurora.example") },
@@ -520,23 +520,23 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         },
       }),
     );
-    // The crewmate never learns which sites this Mac keeps a sign-in for.
+    // The helper never learns which sites this Mac keeps a sign-in for.
     expect(told).not.toContain("saved");
     // The feed no longer says the browser is still paused for him.
     expect(h.events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: `The card's browser for "Help me book a flight to Lisbon" had stopped, so its helper is told to open the site again and ask you anew.`,
       taskId: expect.any(String),
     });
     expect(
       h.events.some(
-        (event) => event.type === "firstmate_note" && event.text.includes("still paused for you"),
+        (event) => event.type === "gm_note" && event.text.includes("still paused for you"),
       ),
     ).toBe(false);
   });
 
   it("refuses a request it cannot pause for, and an open-browser action with no request, in words", async () => {
-    const h = await crewmateWithBrowser({
+    const h = await helperWithBrowser({
       requestHelp: async () => ({
         ok: false,
         text: "browser_handoff names aurora.example, but this task's browser is on skyfare.example. Name the site it is on.",
@@ -563,7 +563,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
   });
 
   it("offers this Mac's saved sign-in for the site as the request card's default, beside Sign in myself", async () => {
-    const h = await crewmateWithBrowser({
+    const h = await helperWithBrowser({
       saved: { site: "aurora.example", savedAt: Date.parse("2026-10-02T09:00:00Z") },
     });
     await h.emitCard.run(REQUEST);
@@ -618,10 +618,10 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(h.saved()).toBeUndefined();
   });
 
-  // INF-1849, the captain's answer: after a save fails, keep it as a second
+  // The person's answer: after a save fails, keep it as a second
   // choice that says it did not work last time; Sign in myself is the default.
-  it("leads with Sign in myself and keeps a save a crewmate marked as a second choice that says it did not work", async () => {
-    const h = await crewmateWithBrowser({
+  it("leads with Sign in myself and keeps a save a helper marked as a second choice that says it did not work", async () => {
+    const h = await helperWithBrowser({
       saved: {
         site: "aurora.example",
         savedAt: Date.parse("2026-10-02T09:00:00Z"),
@@ -643,8 +643,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ]);
   });
 
-  it("marks the save its browser uses when the crewmate says it did not sign the page in, before the card is offered", async () => {
-    const h = await crewmateWithBrowser({ marks: true });
+  it("marks the save its browser uses when the helper says it did not sign the page in, before the card is offered", async () => {
+    const h = await helperWithBrowser({ marks: true });
     const answer = await h.emitCard.run({
       ...REQUEST,
       browser_handoff: { ...HANDOFF, saved_failed: true },
@@ -655,8 +655,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(h.saved()?.title).toBe(REQUEST.title);
   });
 
-  it("tells the crewmate its word marked nothing when its browser uses no saved sign-in", async () => {
-    const h = await crewmateWithBrowser({ marks: false });
+  it("tells the helper its word marked nothing when its browser uses no saved sign-in", async () => {
+    const h = await helperWithBrowser({ marks: false });
     const answer = await h.emitCard.run({
       ...REQUEST,
       browser_handoff: { ...HANDOFF, saved_failed: true },
@@ -664,16 +664,16 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(answer.text).toContain(
       "Your browser uses no saved sign-in for aurora.example, so saved_failed marked nothing.",
     );
-    const plain = await crewmateWithBrowser({ marks: true });
+    const plain = await helperWithBrowser({ marks: true });
     await plain.emitCard.run(REQUEST);
     expect(plain.browsers.markSavedSignInFailed).not.toHaveBeenCalled();
   });
 
-  it("never counts the saved sign-in against the crewmate's own 2 or 3 actions (FI3-411)", async () => {
-    const h = await crewmateWithBrowser({
+  it("never counts the saved sign-in against the helper's own 2 or 3 actions", async () => {
+    const h = await helperWithBrowser({
       saved: { site: "aurora.example", savedAt: Date.parse("2026-10-02T09:00:00Z") },
     });
-    // The crewmate never learns a site is saved, so the three it gave stand
+    // The helper never learns a site is saved, so the three it gave stand
     // and the host's offer goes beside them.
     await h.emitCard.run({
       ...REQUEST,
@@ -688,7 +688,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
   });
 
   it("leaves a request card as declared when no sign-in is saved for its site", async () => {
-    const h = await crewmateWithBrowser({
+    const h = await helperWithBrowser({
       saved: { site: "skyfare.example", savedAt: Date.parse("2026-10-02T09:00:00Z") },
     });
     await h.emitCard.run(REQUEST);
@@ -698,15 +698,15 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     ]);
   });
 
-  it("never carries a saved sign-in a crewmate declares, and says in the feed when one cannot be used", async () => {
-    const h = await crewmateWithBrowser({
+  it("never carries a saved sign-in a helper declares, and says in the feed when one cannot be used", async () => {
+    const h = await helperWithBrowser({
       saved: { site: "aurora.example", savedAt: Date.parse("2026-10-02T09:00:00Z") },
       grant: async () => ({
         ok: false,
         text: "No sign-in for aurora.example is kept on this computer.",
       }),
     });
-    // The tool carries no saved sign-in field: the crewmate's action is only a second open-browser one.
+    // The tool carries no saved sign-in field: the helper's action is only a second open-browser one.
     await expect(
       h.emitCard.run({
         ...REQUEST,
@@ -731,17 +731,17 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     h.supervisor.cardActions.act(card?.id ?? "", USE_SAVED_SIGN_IN_ACTION);
     await tick();
     expect(h.events).toContainEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: 'Your sign-in was not used for "Help me book a flight to Lisbon": No sign-in for aurora.example is kept on this computer. Its browser is still paused for you.',
       taskId: expect.any(String),
     });
-    expect(h.crewmate.steer).not.toHaveBeenCalled();
+    expect(h.helper.steer).not.toHaveBeenCalled();
   });
 
-  it("wakes the crewmate once when the captain lets it use a saved sign-in, in words of their own", async () => {
-    const h = await crewmateWithBrowser();
+  it("wakes the helper once when the person lets it use a saved sign-in, in words of their own", async () => {
+    const h = await helperWithBrowser();
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     h.supervisor.cardActions.browserReturned(h.taskId, {
       site: "aurora.example",
       after: "fill in the passenger details",
@@ -749,9 +749,9 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       once: "browser-saved-sign-in:run-1:2:aurora.example",
     });
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
     // Its words are the wake's own (wakes.test.ts holds them).
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "browser-returned",
@@ -763,10 +763,10 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     );
   });
 
-  it("wakes the crewmate once when the captain returns control, through its lane", async () => {
-    const h = await crewmateWithBrowser();
+  it("wakes the helper once when the person returns control, through its lane", async () => {
+    const h = await helperWithBrowser();
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     const returned = {
       site: "aurora.example",
       after: "fill in the passenger details",
@@ -774,9 +774,9 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     };
     h.supervisor.cardActions.browserReturned(h.taskId, returned);
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
     // Its words are the wake's own (wakes.test.ts holds them).
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: {
           kind: "browser-returned",
@@ -795,12 +795,12 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await h.endTurn();
     h.supervisor.cardActions.browserReturned(h.taskId, returned);
     await tick();
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
   });
 
-  it("wakes the crewmate once for a page nothing answers at, queued while its turn runs", async () => {
-    const h = await crewmateWithBrowser();
-    const prompts = h.crewmate.promptCalls.length;
+  it("wakes the helper once for a page nothing answers at, queued while its turn runs", async () => {
+    const h = await helperWithBrowser();
+    const prompts = h.helper.promptCalls.length;
     const unanswered = {
       site: "localhost:5173",
       url: "http://localhost:5173/settings",
@@ -814,8 +814,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
       },
     });
     const told = () => [
-      ...h.crewmate.promptCalls.slice(prompts),
-      ...h.crewmate.steer.mock.calls.map(([text]) => text),
+      ...h.helper.promptCalls.slice(prompts),
+      ...h.helper.steer.mock.calls.map(([text]) => text),
     ];
     // Its turn is running: the wake still goes, into that turn at its next chance.
     h.supervisor.cardActions.pageUnanswered(h.taskId, unanswered);
@@ -827,15 +827,15 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(told()).toEqual([wake]);
   });
 
-  // INF-7971: a refused open's words promise it "opens once one of them closes".
-  it("wakes the crewmate once for a browser stop that frees room under the limit", async () => {
-    const h = await crewmateWithBrowser();
-    const prompts = h.crewmate.promptCalls.length;
+  // A refused open's words promise it "opens once one of them closes".
+  it("wakes the helper once for a browser stop that frees room under the limit", async () => {
+    const h = await helperWithBrowser();
+    const prompts = h.helper.promptCalls.length;
     const free = { once: "browser-slot-free:run-1:t2:1" };
     const wake = renderWake({ facts: { kind: "browser-slot-free" } });
     const told = () => [
-      ...h.crewmate.promptCalls.slice(prompts),
-      ...h.crewmate.steer.mock.calls.map(([text]) => text),
+      ...h.helper.promptCalls.slice(prompts),
+      ...h.helper.steer.mock.calls.map(([text]) => text),
     ];
     h.supervisor.cardActions.browserSlotFree(h.taskId, free);
     await tick();
@@ -847,10 +847,10 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     expect(told()).toEqual([wake]);
   });
 
-  // The captain's words on INF-155's sign-in card: "i clicked "open browser",
+  // The person's words on an earlier task's sign-in card: "i clicked "open browser",
   // finished the sign in process and came back. but the card is still here".
-  it("takes a request card down when the captain returns the browser he took from its record, leaving a plain door", async () => {
-    const h = await crewmateWithBrowser();
+  it("takes a request card down when the person returns the browser he took from its record, leaving a plain door", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run({ ...REQUEST, id: "sign-in" });
     await h.emitCard.run({
       title: "The fare on aurora.example",
@@ -865,8 +865,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         .filter((card) => card.taskId === h.taskId)
         .map((card) => card.title);
     expect(open()).toEqual([REQUEST.title, "The fare on aurora.example"]);
-    h.shown.fact = { ...OPEN, control: "captain" };
-    const prompts = h.crewmate.promptCalls.length;
+    h.shown.fact = { ...OPEN, control: "person" };
+    const prompts = h.helper.promptCalls.length;
     h.supervisor.cardActions.browserReturned(h.taskId, {
       site: "aurora.example",
       after: HANDOFF.after,
@@ -875,8 +875,8 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
     await tick();
     expect(open()).toEqual(["The fare on aurora.example"]);
     expect(h.supervisor.cards.snapshot().map((card) => card.title)).not.toContain(REQUEST.title);
-    expect(h.crewmate.promptCalls).toHaveLength(prompts + 1);
-    expect(h.crewmate.promptCalls.at(-1)).toBe(
+    expect(h.helper.promptCalls).toHaveLength(prompts + 1);
+    expect(h.helper.promptCalls.at(-1)).toBe(
       renderWake({
         facts: { kind: "browser-returned", site: "aurora.example", after: HANDOFF.after },
       }),
@@ -884,38 +884,38 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
   });
 
   it("cancels a saved enterprise browser handoff even without the worker page fact", async () => {
-    const h = await crewmateWithBrowser();
+    const h = await helperWithBrowser();
     await h.emitCard.run(REQUEST);
     await h.endTurn();
-    const prompts = h.crewmate.promptCalls.length;
+    const prompts = h.helper.promptCalls.length;
     h.shown.fact = undefined;
     h.supervisor.cardActions.cancelBrowserHandoffs(h.taskId);
     h.supervisor.cardActions.cancelBrowserHandoffs(h.taskId);
     await tick();
     expect(h.cardStore.listOpen().some((card) => card.taskId === h.taskId)).toBe(false);
-    expect(h.crewmate.promptCalls.slice(prompts)).toEqual([
+    expect(h.helper.promptCalls.slice(prompts)).toEqual([
       "The disableBrowser policy closed the task browser and cancelled its handoff. The user did not act on its request.",
     ]);
   });
 
-  it("leaves a request card naming an older browser when the captain returns a newer one", async () => {
-    const h = await crewmateWithBrowser();
+  it("leaves a request card naming an older browser when the person returns a newer one", async () => {
+    const h = await helperWithBrowser();
     await h.emitCard.run(REQUEST);
     await h.endTurn();
     // That browser stopped and a newer one took its place, which he took and returns.
-    h.shown.fact = { ...OPEN, generation: 3, control: "captain" };
+    h.shown.fact = { ...OPEN, generation: 3, control: "person" };
     h.supervisor.cardActions.browserReturned(h.taskId, {
       site: "aurora.example",
       once: "browser-returned:run-1:3:1",
     });
     await tick();
-    // Its click is what tells the crewmate that its browser is gone.
+    // Its click is what tells the helper that its browser is gone.
     expect(h.saved()?.title).toBe(REQUEST.title);
   });
 });
 
 describe("a task's own browser (docs/task-browser.md)", () => {
-  it("hands a crewmate on this Mac its own task's browser, and none when the app has no browser", async () => {
+  it("hands a helper on this Mac its own task's browser, and none when the app has no browser", async () => {
     const asked: string[] = [];
     const browser = {
       navigate: vi.fn(async () => ({ text: "opened" })),
@@ -925,14 +925,14 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       close: vi.fn(async () => ({ text: "stopped" })),
       pages: vi.fn(async () => ({ text: "one page" })),
     };
-    const h = setup(fakeCrewmate(), {
+    const h = setup(fakeHelper(), {
       browsers: {
         forTask: (taskId) => {
           asked.push(taskId);
           return browser;
         },
         fact: () => undefined,
-        withCaptain: () => false,
+        withPerson: () => false,
         requestHelp: async () => ({ ok: false, text: "no browser" }),
         takeControl: async () => ({ ok: false, text: "no browser" }),
       },
@@ -950,12 +950,12 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       env: { HEYGM_AXI_KEY: `/channel/${taskId}.key` },
       path: ["/app/axi-bin"],
     });
-    expect(h.sessionSpecs.at(-1)?.instructions.base).toContain(CREWMATE_BROWSER_LINE);
+    expect(h.sessionSpecs.at(-1)?.instructions.base).toContain(HELPER_BROWSER_LINE);
     expect(h.sessionSpecs.at(-1)?.tools.filter((tool) => tool.name.startsWith("browser_"))).toEqual(
       [],
     );
 
-    const bare = setup(fakeCrewmate());
+    const bare = setup(fakeHelper());
     await bare.supervisor.intake.commission({
       title: "Check the sign-up page",
       intent: intentOf("check the sign-up page the project serves"),
@@ -963,7 +963,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
     await tick();
     expect(bare.specs.at(-1)?.browser).toBeUndefined();
     expect(bare.sessionSpecs.at(-1)?.shell).toBeUndefined();
-    expect(bare.sessionSpecs.at(-1)?.instructions.base).not.toContain(CREWMATE_BROWSER_LINE);
+    expect(bare.sessionSpecs.at(-1)?.instructions.base).not.toContain(HELPER_BROWSER_LINE);
     const emitCardOf = (harness: typeof h) =>
       harness.sessionSpecs.at(-1)?.tools.find((tool) => tool.name === "emit_card");
     expect(emitCardOf(h)?.parameters.properties).toHaveProperty("browser_button");
@@ -980,16 +980,16 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       pages: vi.fn(async () => ({ text: "one page" })),
     };
 
-    async function crewmateWithBrowser(
+    async function helperWithBrowser(
       fact: { current: TaskBrowserFact | undefined },
       unstarted = { current: false },
     ) {
-      const h = setup(fakeCrewmate(), {
+      const h = setup(fakeHelper(), {
         browsers: {
           forTask: () => browser,
           fact: () => fact.current,
           unstarted: () => unstarted.current,
-          withCaptain: () => false,
+          withPerson: () => false,
           requestHelp: async () => ({ ok: false, text: "no browser" }),
           takeControl: async () => ({ ok: false, text: "no browser" }),
         },
@@ -999,7 +999,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
         intent: intentOf("check the sign-up page the project serves"),
       });
       await tick();
-      const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+      const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as HelperSpec);
       const saved = () => h.cardStore.listOpen().find((card) => card.taskId === taskId);
       return { ...h, taskId, emitCard, saved };
     }
@@ -1023,9 +1023,9 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       ],
     };
 
-    it("puts the browser the task holds on the card, labeled as the crewmate asked", async () => {
+    it("puts the browser the task holds on the card, labeled as the helper asked", async () => {
       const fact = { current: OPEN as TaskBrowserFact | undefined };
-      const { emitCard, saved, taskId, cardStore } = await crewmateWithBrowser(fact);
+      const { emitCard, saved, taskId, cardStore } = await helperWithBrowser(fact);
       await emitCard.run({ ...DECISION, id: "try-sign-up", browser_button: "  Try   it " });
       const card = saved();
       expect(card?.attachment).toEqual({
@@ -1049,14 +1049,14 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       expect(saved()?.attachment).toBeUndefined();
     });
 
-    it("tells the task's browser when its crewmate's turn begins and ends, for a build it started", async () => {
-      const crewmate = fakeCrewmate();
+    it("tells the task's browser when its helper's turn begins and ends, for a build it started", async () => {
+      const helper = fakeHelper();
       const turns: string[] = [];
-      const h = setup(crewmate, {
+      const h = setup(helper, {
         browsers: {
           forTask: () => browser,
           fact: () => OPEN,
-          withCaptain: () => false,
+          withPerson: () => false,
           requestHelp: async () => ({ ok: false, text: "no browser" }),
           takeControl: async () => ({ ok: false, text: "no browser" }),
           turn: (taskId, running) => turns.push(`${taskId} ${running ? "running" : "ended"}`),
@@ -1068,7 +1068,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
       });
       await tick();
       expect(turns).toEqual([`${taskId} running`]);
-      crewmate.finishPrompt();
+      helper.finishPrompt();
       await tick();
       expect(turns).toEqual([`${taskId} running`, `${taskId} ended`]);
     });
@@ -1076,7 +1076,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
     it("says in one line, and refuses nothing, when its served page has no saved start", async () => {
       const fact = { current: OPEN as TaskBrowserFact | undefined };
       const unstarted = { current: true };
-      const { emitCard, saved } = await crewmateWithBrowser(fact, unstarted);
+      const { emitCard, saved } = await helperWithBrowser(fact, unstarted);
       const answer = await emitCard.run({ ...DECISION, browser_button: "Try it" });
       expect(saved()?.attachment).toMatchObject({ kind: "browser", label: "Try it" });
       expect(answer.text).toContain(startWords.missing());
@@ -1092,7 +1092,7 @@ describe("a task's own browser (docs/task-browser.md)", () => {
 
     it("refuses a button with no browser to open, or no label, in words", async () => {
       const fact = { current: undefined as TaskBrowserFact | undefined };
-      const { emitCard, saved } = await crewmateWithBrowser(fact);
+      const { emitCard, saved } = await helperWithBrowser(fact);
       await expect(emitCard.run({ ...DECISION, browser_button: "Try it" })).rejects.toThrow(
         "Card refused: this task has no browser for browser_button to open. Open one with `heygm-browser-axi open <url>` first, or emit the card without browser_button.",
       );

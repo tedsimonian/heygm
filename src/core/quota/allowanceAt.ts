@@ -4,7 +4,7 @@ import type { Computer } from "../computers/computers";
 import type { CustomTokenConnection } from "./readerless";
 
 /**
- * One computer's accounts as the first mate's allowance line reads them,
+ * One computer's accounts as the GM's allowance line reads them,
  * the home's own and each computer that runs work's alike (`allowanceLine`).
  */
 export type AllowanceAt = {
@@ -19,7 +19,7 @@ export type AllowanceAt = {
 
 /**
  * What each computer that runs work last said of its accounts, read through
- * the computer port (`Computer.signIns.now`), for the first mate's
+ * the computer port (`Computer.signIns.now`), for the GM's
  * allowance line: one that has said nothing since the home started is left
  * out.
  */

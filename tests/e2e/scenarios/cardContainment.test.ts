@@ -13,11 +13,11 @@ import {
 } from "./cardContainment";
 
 /**
- * INF-2029: on the alpha's Mac lane, `card-containment.spec.ts` waited ten
+ * On the alpha's Mac lane, `card-containment.spec.ts` waited ten
  * minutes for the project-font card. When both font writes came back as
  * background jobs' receipts, the stand-in offered the card before the files
  * existed, and after the host refused the missing file it never offered the
- * real one. Replay the crewmate at the stand-in's own boundary, without
+ * real one. Replay the helper at the stand-in's own boundary, without
  * starting Electron or waiting on a clock; the journey owns how the card draws.
  */
 
@@ -38,7 +38,7 @@ function replay() {
       last = answerer({
         body,
         latestUserTail,
-        isFirstmate: false,
+        isGm: false,
         wantsStream: true,
         hasToolResults: latestUserTail.includes('"tool_call_id"'),
         anthropicMessages: false,
@@ -74,7 +74,7 @@ function replay() {
             body: renderWake({
               facts: {
                 kind: "job-exit",
-                to: "crewmate",
+                to: "helper",
                 jobId: job,
                 command: "mkdir -p shots && printf",
                 exitCode: 0,
@@ -94,7 +94,7 @@ const offered = (answer: ScenarioAnswer | undefined) => {
   return JSON.stringify(answer.calls[0]?.args);
 };
 
-test("the font crewmate offers the real font once the host refuses the damaged copy", () => {
+test("the font helper offers the real font once the host refuses the damaged copy", () => {
   const r = replay();
   const writes = r.next();
   if (!writes || !("calls" in writes)) throw new Error("Expected the writes");
@@ -107,7 +107,7 @@ test("the font crewmate offers the real font once the host refuses the damaged c
   expect(real).not.toContain(DAMAGED);
 });
 
-test("the font crewmate waits for both slow font writes before offering its card", () => {
+test("the font helper waits for both slow font writes before offering its card", () => {
   const r = replay();
   r.next();
   r.results([backgroundJobReceipt("5f0c2a91"), backgroundJobReceipt("b37e04d6")]);
@@ -116,7 +116,7 @@ test("the font crewmate waits for both slow font writes before offering its card
   expect(offered(r.next())).toContain(DAMAGED);
 });
 
-test("the font crewmate still offers the real font after a missing-file refusal", () => {
+test("the font helper still offers the real font after a missing-file refusal", () => {
   const r = replay();
   r.next();
   r.results(["exit 0", "exit 0"]);

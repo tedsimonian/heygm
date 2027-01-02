@@ -23,7 +23,7 @@ Read `readme.md` first, then the page of each part you touch under `components/`
 **For a mock-up or a prototype**, copy the tokens and assets you need and draw the screen on its own; nothing here needs a build.
 Asked for by the GM, it is a plan whose result is one playable card, revised under the same id, not a page on its own and not a change to the product.
 Private scratch files may help, but do not commit, push, open a pull request or wire it into the app: once the person approves, a builder working from the plan does that.
-An adjustable preview stages a named, bounded JSON snapshot in the body (a hidden field its script fills, or `inf.stage(name, value)`).
+An adjustable preview stages a named, bounded JSON snapshot in the body (a hidden field its script fills, or `gm.stage(name, value)`).
 The snapshot leaves the card only with the footer button the person clicks, or as context on their reply, never on a slider's tick.
 Every card action closes the card, so the person asks for changes by reply; a reply's settings are context, not approval.
 

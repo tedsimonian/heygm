@@ -37,13 +37,13 @@ import { setThemeViaSettings } from "./theme";
 import { pressWindowKey, untilWindowCommands } from "./windowKeys";
 
 /**
- * Review first (INF-562, the captain's plan: "the most natural place to
+ * Review first (the person's plan: "the most natural place to
  * make use of the careful rigor level is when a merge completion card is
  * raised, and they looked at the card and felt it's risky"), end to end by
  * keys: a Default pull request's merge card offers Review first at ⌘2;
- * the key closes the card, makes the task Careful and starts its crewmate,
+ * the key closes the card, makes the task Careful and starts its helper,
  * which reports without pushing; the app starts the review of the version
- * the card offered (INF-1875), whose brief names the card the captain read;
+ * the card offered, whose brief names the card the person read;
  * the pass brings a new merge card,
  * Careful with the review's verdict and no Review first, while the pull
  * request was never touched.
@@ -125,7 +125,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   const frame = cardBody(page, MOCK_CAREFUL_CARD_TITLE);
   await openAdvancedTab(page, "ai");
   await expect(factsStrip(frame).checks).toHaveText(CHECK_WORDS.green);
-  // Default care is not named on the card (INF-3709's plan, the captain's answer 3).
+  // Default care is not named on the card (a plan, the person's answer 3).
   await expect(factsStrip(frame).care).toHaveCount(0);
   const footer = card.getByRole("button", {
     name: new RegExp(`^(Discard|${REVIEW_CAREFULLY_WORDS}|${MERGE_WORDS["merge-pr"]})`),
@@ -135,7 +135,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
     new RegExp(`^${REVIEW_CAREFULLY_WORDS}`),
     new RegExp(`^${MERGE_WORDS["merge-pr"]}`),
   ]);
-  // The choice by its whole name: the captain's question above it quotes
+  // The choice by its whole name: the person's question above it quotes
   // "review carefully", and a short question's bubble is a button too.
   const reviewChoice = { name: REVIEW_CAREFULLY_WORDS, exact: true };
   await expect(card.getByRole("button", reviewChoice)).toHaveAttribute(
@@ -163,7 +163,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   });
 
   // 2. ⌘2 closes the card, grants no merge and makes this task Careful,
-  //    from the captain and the merge card.
+  //    from the person and the merge card.
   await untilWindowCommands(page);
   // A card drawn again by the trip to Settings takes no key for its first moment.
   await expect(page.locator("[data-card-settling]")).toHaveCount(0);
@@ -176,16 +176,16 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   const edit = (await detail()).events.find(
     (event) => event.kind === "note" && event.text.includes(RIGOR_WORDS.reviewed),
   );
-  expect(edit).toMatchObject({ actor: "captain" });
+  expect(edit).toMatchObject({ actor: "person" });
   expect(edit?.text).toContain("from the merge card");
 
-  // 3. The crewmate started with the care notice, carrying the Careful
+  // 3. The helper started with the care notice, carrying the Careful
   //    guidance the raise selects, ahead of the choice, and reported
   //    without pushing.
   await expect(
     reportLine(page, builder.key).filter({ hasText: reportSummary(MOCK_CAREFUL_BUILDER_REPORT) }),
   ).toBeVisible({ timeout: 30_000 });
-  // The notice and the choice reached the crewmate on the same turn, the
+  // The notice and the choice reached the helper on the same turn, the
   // notice first.
   const started = (mockProvider?.requestBodies() ?? []).find((body) =>
     body.includes(POLICY_GUIDANCE_HEADING),
@@ -196,9 +196,9 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   );
 
   // 4. The app started the review of the version the card offered; its
-  //    brief names the open pull request and the card the captain read,
+  //    brief names the open pull request and the card the person read,
   //    saved whole as a file. The reviewer sends its brief only after its
-  //    row exists (INF-632).
+  //    row exists.
   const review = await taskRow((task) => task.reviewOf === builder.id);
   const briefed = () =>
     (mockProvider?.requestBodies() ?? []).find(
@@ -227,7 +227,7 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
   await openAdvancedTab(page, "ai");
   const againFacts = factsStrip(cardBody(page, MOCK_CAREFUL_REVIEWED_CARD_TITLE));
   await expect(againFacts.care).toHaveText("Careful rigor");
-  // The review's risk is among its state's words on rest (INF-3709's plan).
+  // The review's risk is among its state's words on rest (a plan).
   await expect(againFacts.cell("review")).toHaveAttribute("title", /risk low/);
   await expect(again.getByRole("button", reviewChoice)).toHaveCount(0);
   await expect(again.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible();
@@ -242,12 +242,12 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
 });
 
 /**
- * INF-11293's plan: a standing direction can leave a merge to the captain on
- * a project that merges on its own; the crewmate declares asks_first, as the
+ * A plan: a standing direction can leave a merge to the person on
+ * a project that merges on its own; the helper declares asks_first, as the
  * scripted card does, and the card waits for their click with Review
  * carefully beside Merge, as on a project that asks first.
  */
-test("a merge card a direction leaves to the captain offers Review first where the project merges on its own", async () => {
+test("a merge card a direction leaves to the person offers Review first where the project merges on its own", async () => {
   await start(true);
   const { page, app } = launched;
   await resizeWindow(app, page, { width: 1200, height: 800 });

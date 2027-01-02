@@ -21,12 +21,12 @@ import { commitOf } from "../workspace/bundles";
 import { git } from "../workspace/git";
 import { taskOfBranch } from "../workspace/taskBranches";
 
-// Formal verification, bounded check. Intent (INF-17471, from the held batch INF-17451
+// Formal verification, bounded check. Intent (from the held batch an earlier task
 // diagnosed): a move back asked while the task's own branch arrives from the computer it
 // runs on is not refused as if that branch were someone else's. The rule: whichever git step
 // of the arrival a move back is asked at, it is refused for the branch only when what this
 // Mac held under that name before the arrival was someone else's. Its second half, from the
-// review of INF-17471: an arrival a git step fails leaves the branch one the next arrival and
+// review of an earlier task: an arrival a git step fails leaves the branch one the next arrival and
 // move back take, and never leaves the task's mark on a branch someone else made. Real home,
 // computer, connection and git; each git step of the arrival is held, or fails, in turn.
 
@@ -112,9 +112,9 @@ async function runningThere() {
   const made = (message: string) =>
     git(project.home, [
       "-c",
-      "user.name=Crewmate",
+      "user.name=Helper",
       "-c",
-      "user.email=crew@localhost",
+      "user.email=studio@localhost",
       "commit-tree",
       blank,
       "-p",
@@ -133,7 +133,7 @@ async function runningThere() {
     there,
     turn,
     theirs,
-    ask: () => home.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "captain"),
+    ask: () => home.supervisor.moves.requestComputerMove(TASK, RUNS_ON_THIS_MAC, "person"),
     arrive: () => arriving.run(true, () => home.placed.bringBranchHome(TASK)),
     /** Puts this Mac and that computer where an arrival starts; answers the commit that arrives. */
     prepare: async (heldHere: HeldHere, work: "new" | "known", step: number) => {
@@ -155,7 +155,7 @@ async function runningThere() {
       return commit(there, `feat: footer ${step}`);
     },
     cancelled: async () => {
-      await home.supervisor.moves.cancelComputerMove(TASK, "captain");
+      await home.supervisor.moves.cancelComputerMove(TASK, "person");
       await expect
         .poll(() => {
           const shape = home.tasks.get(TASK)?.shape;

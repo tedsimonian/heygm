@@ -11,19 +11,19 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { appPathsFor, crewmateTempDir } from "../../src/core/paths";
+import { appPathsFor, helperTempDir } from "../../src/core/paths";
 import { HANDOVER_IN_DIR_NAME } from "../../src/core/tasks/handoverFiles";
 import { FILE_WORDS } from "../../src/shared/composer";
 import { scratchDir } from "../helpers/scratchDirs";
-import { FM_THREAD_CARD_TITLE } from "./crewCards";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
 import { expectPrivate } from "./privateFile";
 import { dropFiles, promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
-import { FM_THREAD_PROMPT_MARKER, firstmateThread } from "./scenarios/firstmateThread";
+import { GM_THREAD_PROMPT_MARKER, gmThread } from "./scenarios/gmThread";
 import { cardReply, closeOpenCards, shownCard } from "./stack";
+import { GM_THREAD_CARD_TITLE } from "./studioCards";
 
 /**
  * Files given to the main input and to a card's reply (docs/composer.md,
@@ -39,7 +39,7 @@ let files: string;
 test.beforeAll(async () => {
   files = scratchDir("heygm-file-drop-files-");
   launched = await launchApp({
-    scenarios: [firstmateThread],
+    scenarios: [gmThread],
     withMockProvider: true,
     userDataDir: scratchDir("heygm-file-drop-"),
   });
@@ -226,9 +226,9 @@ test("a drop on a card's reply goes to that reply alone, while the main draft st
   const { page } = launched;
   await closeOpenCards(page);
   const main = promptInput(page);
-  await main.fill(FM_THREAD_PROMPT_MARKER);
+  await main.fill(GM_THREAD_PROMPT_MARKER);
   await page.getByRole("button", { name: "Submit" }).click();
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({
     timeout: 30_000,
   });
   await main.fill("main draft stays");
@@ -250,7 +250,7 @@ test("a drop on a card's reply goes to that reply alone, while the main draft st
   await expect(reply.row.getByRole("button", { name: "Add files to this reply" })).toBeVisible();
 });
 
-test("dropping a PDF and starting a crewmate delivers the copy into its hand-over folder and names it in the brief", async () => {
+test("dropping a PDF and starting a helper delivers the copy into its hand-over folder and names it in the brief", async () => {
   const { page } = launched;
   await closeOpenCards(page);
   const input = promptInput(page);
@@ -292,14 +292,14 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
   );
   expect(taskId).toBeDefined();
   const handoverDir = join(
-    crewmateTempDir(appPathsFor(launched.userDataDir), taskId as string),
+    helperTempDir(appPathsFor(launched.userDataDir), taskId as string),
     HANDOVER_IN_DIR_NAME,
   );
   expect(dirname(deliveredPath)).toBe(handoverDir);
   expect(readFileSync(deliveredPath).equals(PDF)).toBe(true);
 });
 
-test("dropping a >25 MB file creates a reference chip, copies nothing at send, and briefs the crewmate with sha256 and heygm-files-axi", async () => {
+test("dropping a >25 MB file creates a reference chip, copies nothing at send, and briefs the helper with sha256 and heygm-files-axi", async () => {
   const { page } = launched;
   await closeOpenCards(page);
   const input = promptInput(page);

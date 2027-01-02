@@ -5,23 +5,16 @@ import { expect, test } from "@playwright/test";
 import type { FoundTools } from "@shared/connection";
 import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import { DevicePairing } from "../../src/core/devices/pairing";
-import { helperWords } from "../../src/core/helper/words";
 import { writeLoginShellStub } from "../../src/core/loginShellStub";
-import { crewmatePlacedDir, crewmateSessionsDir } from "../../src/core/paths";
+import { helperPlacedDir, helperSessionsDir } from "../../src/core/paths";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
 import { couldNotStartOf, seedTask } from "../../src/core/tasks/seedTask";
+import { workModeWords } from "../../src/core/workMode/words";
 import { git } from "../../src/core/workspace/git";
 import { keptRefFor } from "../../src/core/workspace/workspaceService";
 import { claimedPort } from "../helpers/claimedPort";
 import { startPlacedHome } from "../helpers/placedHome";
 import { scratchDir } from "../helpers/scratchDirs";
-import {
-  CLAUDE_CREW_PROMPT_MARKER,
-  CLAUDE_STEER_MARKER,
-  MOCK_CLAUDE_CARD_TITLE,
-  MOCK_CLAUDE_HELD_PROGRESS,
-  MOCK_CLAUDE_STEERED_REPORT,
-} from "./crewScripts";
 import { builtAppDir } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import {
@@ -43,20 +36,27 @@ import {
   placedClaudeControl,
 } from "./scenarios/bedrock";
 import { GIT_STATUS_PROMPT_MARKER, gitStatus, MOCK_GIT_REPORT_PREFIX } from "./scenarios/gitStatus";
+import {
+  CLAUDE_STEER_MARKER,
+  CLAUDE_STUDIO_PROMPT_MARKER,
+  MOCK_CLAUDE_CARD_TITLE,
+  MOCK_CLAUDE_HELD_PROGRESS,
+  MOCK_CLAUDE_STEERED_REPORT,
+} from "./studioScripts";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
- * A task the home places on a computer that runs work (docs/helper.md): a
- * crewmate's turn runs there on Claude's boxed client while the home's
- * record and crew hold it, and a task in a project works in a working copy
+ * A task the home places on a computer that runs work (docs/work-mode.md): a
+ * helper's turn runs there on Claude's boxed client while the home's
+ * record and studio hold it, and a task in a project works in a working copy
  * the app cloned there, its unmerged work brought home before that copy is
  * deleted, with the app's own git where the Mac has none.
  */
 
 test.afterEach(endRunWork);
 
-test("a crewmate's turn runs on the app as a computer that runs work: the home holds it out of reach and catches up with nothing run twice", async () => {
-  // The home is the home's own record, crew and connection, in this process;
+test("a helper's turn runs on the app as a computer that runs work: the home holds it out of reach and catches up with nothing run twice", async () => {
+  // The home is the home's own record, studio and connection, in this process;
   // the work is the built app as its own process, on Claude's client.
   const model = await startMockProvider({ scenarios: [gitStatus] });
   providers.push(model);
@@ -86,7 +86,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
   let running = work(["run"], me.env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
   const progress = () =>
     home.tasks.timeline("t-rivets").filter((event) => event.kind === "progress").length;
@@ -95,7 +95,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
     seedTask(home.tasks, {
       id: "t-rivets",
       title: "website",
-      prompt: `Count the rivets ${CLAUDE_CREW_PROMPT_MARKER}.`,
+      prompt: `Count the rivets ${CLAUDE_STUDIO_PROMPT_MARKER}.`,
       status: "queued",
       deviceId,
     });
@@ -112,10 +112,10 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
     await home.drop();
     await expect.poll(() => home.devices.inReach(deviceId)).toBe(false);
     expect(
-      await home.supervisor.steer.steerCrewmate("t-rivets", `Please ${CLAUDE_STEER_MARKER}.`),
+      await home.supervisor.steer.steerHelper("t-rivets", `Please ${CLAUDE_STEER_MARKER}.`),
     ).toBe("recorded-held");
     // The model goes on there; its progress note waits for the home.
-    model.releaseHeldCrew();
+    model.releaseHeldStudio();
     await expect.poll(() => model.heldRequests()).toBe(0);
     expect(progress()).toBe(0);
   });
@@ -127,7 +127,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
     await expect
       .poll(
         () => {
-          if (model.heldRequests() > 0) model.releaseHeldCrew();
+          if (model.heldRequests() > 0) model.releaseHeldStudio();
           return home.tasks.get("t-rivets")?.outcome;
         },
         { timeout: 30_000 },
@@ -137,18 +137,15 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
     for (const event of home.tasks.timeline("t-rivets").filter((each) => each.kind === "progress"))
       expect(event.text).toBe(MOCK_CLAUDE_HELD_PROGRESS);
     // One effect per callback: every answer the home kept, once.
-    const calls = readFileSync(
-      join(crewmatePlacedDir(home.paths, "t-rivets"), "calls.jsonl"),
-      "utf8",
-    )
+    const calls = readFileSync(join(helperPlacedDir(home.paths, "t-rivets"), "calls.jsonl"), "utf8")
       .trim()
       .split("\n")
       .map((line) => JSON.parse(line) as { callId: string; channel: string });
     expect(new Set(calls.map((call) => call.callId)).size).toBe(calls.length);
-    expect(calls.filter((call) => call.channel === "inf:work:progress")).toHaveLength(progress());
+    expect(calls.filter((call) => call.channel === "gm:work:progress")).toHaveLength(progress());
     await expect
       .poll(() =>
-        readdirSync(crewmateSessionsDir(home.paths, "t-rivets")).some((name) =>
+        readdirSync(helperSessionsDir(home.paths, "t-rivets")).some((name) =>
           name.endsWith(".jsonl"),
         ),
       )
@@ -166,7 +163,7 @@ test("a crewmate's turn runs on the app as a computer that runs work: the home h
     running = work(["run"], me.env);
     await expect
       .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-      .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+      .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
     await expect.poll(() => home.placed.ready(deviceId, "t-rivets")).toBe(true);
     expect(model.requests()).toBe(asked);
     expect(home.tasks.get("t-rivets")?.outcome).toBe(outcome);
@@ -183,7 +180,7 @@ test("a closed task with unreadable work history stays present and brings its wo
   const website = join(root, "website");
   await git(root, ["clone", "--quiet", origin, website]);
   writeFileSync(join(website, "README.md"), "# website\n");
-  const identity = ["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"];
+  const identity = ["-c", "user.name=Helper", "-c", "user.email=studio@localhost"];
   await git(website, ["add", "-A"]);
   await git(website, [...identity, "commit", "-q", "-m", "chore: start the website"]);
   await git(website, ["push", "--quiet", "origin", "HEAD:main"]);
@@ -218,7 +215,7 @@ test("a closed task with unreadable work history stays present and brings its wo
   const running = work(["run"], me.env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
   const copy = join(me.dataDir, "worktrees", "t-tidy");
 
@@ -248,7 +245,7 @@ test("a closed task with unreadable work history stays present and brings its wo
     writeFileSync(join(copy, "only-copy.txt"), "unique work\n");
     const metadata = readFileSync(join(copy, ".git"), "utf8");
     writeFileSync(join(copy, ".git"), `gitdir: ${join(me.homeDir, "missing")}\n`);
-    await home.supervisor.sessions.interruptCrewmate("t-tidy", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-tidy", "cancel");
     await expect(home.placed.bringHome(deviceId)).rejects.toThrow();
     expect(home.tasks.get("t-tidy")?.workspaceState).toBe("present");
     expect(readFileSync(join(copy, "only-copy.txt"), "utf8")).toBe("unique work\n");
@@ -278,7 +275,7 @@ test("a task in a project works in a working copy the app that runs work cloned,
   const website = join(root, "website");
   await git(root, ["clone", "--quiet", origin, website]);
   writeFileSync(join(website, "README.md"), "# website\n");
-  const identity = ["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"];
+  const identity = ["-c", "user.name=Helper", "-c", "user.email=studio@localhost"];
   await git(website, ["add", "-A"]);
   await git(website, [...identity, "commit", "-q", "-m", "chore: start the website"]);
   await git(website, ["push", "--quiet", "origin", "HEAD:main"]);
@@ -313,7 +310,7 @@ test("a task in a project works in a working copy the app that runs work cloned,
   const running = work(["run"], me.env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
   const copy = join(me.dataDir, "worktrees", "t-tidy");
 
@@ -344,7 +341,7 @@ test("a task in a project works in a working copy the app that runs work cloned,
     await git(copy, ["add", "-A"]);
     await git(copy, [...identity, "commit", "-q", "-m", "docs: tidy the readme"]);
     writeFileSync(join(copy, "notes.txt"), "still thinking\n");
-    await home.supervisor.sessions.interruptCrewmate("t-tidy", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-tidy", "cancel");
     await expect
       .poll(() => home.tasks.get("t-tidy")?.workspaceState, { timeout: 30_000 })
       .toBe("removed");
@@ -377,7 +374,7 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
   const website = join(root, "website");
   await git(root, ["clone", "--quiet", origin, website]);
   writeFileSync(join(website, "README.md"), "# website\n");
-  const identity = ["-c", "user.name=Crewmate", "-c", "user.email=crew@localhost"];
+  const identity = ["-c", "user.name=Helper", "-c", "user.email=studio@localhost"];
   await git(website, ["add", "-A"]);
   await git(website, [...identity, "commit", "-q", "-m", "chore: start the website"]);
   await git(website, ["push", "--quiet", "origin", "HEAD:main"]);
@@ -421,10 +418,10 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
   const running = work(["run"], env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
 
-  await test.step("it clones the project with its own git, and the crewmate's shell runs that git", async () => {
+  await test.step("it clones the project with its own git, and the helper's shell runs that git", async () => {
     seedTask(home.tasks, {
       id: "t-git",
       title: "website",
@@ -449,7 +446,7 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
     writeFileSync(join(copy, "README.md"), "# website\n\nWhich git.\n");
     await git(copy, ["add", "-A"]);
     await git(copy, [...identity, "commit", "-q", "-m", "docs: say which git"]);
-    await home.supervisor.sessions.interruptCrewmate("t-git", "cancel");
+    await home.supervisor.sessions.interruptHelper("t-git", "cancel");
     await expect
       .poll(() => home.tasks.get("t-git")?.workspaceState, { timeout: 30_000 })
       .toBe("removed");
@@ -459,7 +456,7 @@ test("a Mac with no git of its own runs a project's work with the app's own git,
   });
 });
 
-test("placed Claude strips ambient AWS settings and refuses managed Bedrock (INF-3451)", async () => {
+test("placed Claude strips ambient AWS settings and refuses managed Bedrock", async () => {
   const model = await startMockProvider({ scenarios: [placedClaudeControl] });
   providers.push(model);
   const me = user(model);
@@ -494,11 +491,11 @@ test("placed Claude strips ambient AWS settings and refuses managed Bedrock (INF
     try {
       await expect
         .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-        .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+        .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
       await expect.poll(() => home.placed.ready(deviceId, "none")).toBe(true);
       await run();
     } finally {
-      model.releaseHeldCrew();
+      model.releaseHeldStudio();
       running.child.kill("SIGTERM");
       expect(await running.exited).toBe(0);
     }

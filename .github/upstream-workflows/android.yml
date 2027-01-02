@@ -1,10 +1,10 @@
 name: android
 
 # The Android app's check (docs/testing.md, "The Android check on request"; docs/android-build.md), part android-ci
-# of the approved Android plan (INF-10335). Every job runs on GitHub's free hosted Ubuntu, which costs this public
+# of the approved Android plan. Every job runs on GitHub's free hosted Ubuntu, which costs this public
 # project nothing a minute, and none takes a phone Mac (tests/phone-pool-isolation.test.ts).
 #
-# Like phone.yml, it runs on request and from releases, never on a pull request (INF-2139, the captain: "let's pull
+# Like phone.yml, it runs on request and from releases, never on a pull request (the person: "let's pull
 # journeys and phone checks off PRs now"). A request runs the Gradle build, the JVM tests of android/kit and
 # android/app (Robolectric) and the screen pictures in one job, the release bundle's build and its launch on an
 # emulator in two more (android-release-launch.yml), and the emulator journeys its chooser deals into jobs of about 10

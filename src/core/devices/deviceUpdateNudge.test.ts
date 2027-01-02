@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
 import { DeviceUpdateNudge } from "./deviceUpdateNudge";
 
-// INF-5372's plan, piece 2: an app on another computer updates by itself, "falling back to the
+// A plan, piece 2: an app on another computer updates by itself, "falling back to the
 // existing per-computer card when it cannot".
 
 /** A MacBook Pro whose app is open on 0.8.3 while this computer runs 0.8.4, and what it said. */
@@ -67,7 +67,7 @@ describe("the card for an app that cannot follow this computer's version by itse
     ]);
   });
 
-  // The captain's rule: the home updates first on a click, and the other computers then catch up.
+  // The person's rule: the home updates first on a click, and the other computers then catch up.
   it("raises no card when the app waits for this computer's own update first", () => {
     const h = home();
     h.nudge.appsChanged([macBook({ version: "0.8.4", step: "cannot", reason: "home-first" })]);
@@ -103,7 +103,7 @@ describe("the card for an app that cannot follow this computer's version by itse
   });
 });
 
-// INF-5635's plan, piece 3: "ask once per computer before it first runs source, then follow by
+// A plan, piece 3: "ask once per computer before it first runs source, then follow by
 // itself".
 describe("matching a computer to this computer's source", () => {
   const COMMIT = "c".repeat(40);
@@ -185,7 +185,7 @@ describe("matching a computer to this computer's source", () => {
     }
   });
 
-  it("matches a computer the captain allowed by itself, with no card", async () => {
+  it("matches a computer the person allowed by itself, with no card", async () => {
     const h = sourceHome(true);
     h.nudge.refresh("mac-mini");
     await new Promise((resolve) => setImmediate(resolve));
@@ -194,7 +194,7 @@ describe("matching a computer to this computer's source", () => {
     expect(h.raised.size).toBe(0);
   });
 
-  // INF-5646's proof: a failed build raised the card that asks for the yes the captain already gave.
+  // An earlier task's proof: a failed build raised the card that asks for the yes the person already gave.
   it("offers an allowed computer's match again after it did not go through, without asking once more", async () => {
     const why = m.devicesSourceKeepsVersion();
     const h = sourceHome(true, mini, why);

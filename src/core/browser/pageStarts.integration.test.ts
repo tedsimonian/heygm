@@ -111,7 +111,7 @@ describe("a page's saved start", () => {
     await expect.poll(() => probeLoopback("127.0.0.1", port), { timeout: 5_000 }).toBe("refused");
   });
 
-  it("lives through its crewmate's turn when its browser stops, and stops at the turn's end", async () => {
+  it("lives through its helper's turn when its browser stops, and stops at the turn's end", async () => {
     const folders = scratchDir("heygm-page-starts-");
     const starts = startsIn(folders);
     const port = await freePort();
@@ -184,7 +184,7 @@ describe("a page's saved start", () => {
     });
     expect(starts.starting("t1")).toBe(false);
     expect(readFileSync(join(folders, "t1", PAGE_START_LOG), "utf8")).toContain("ENOENT");
-    // The crewmate's corrected start runs, rather than the failure coming back.
+    // The helper's corrected start runs, rather than the failure coming back.
     const fixed = await starts.run("t1", { ...gone, folder: folders }, target);
     expect(fixed.kind).toBe("answered");
   });
@@ -195,7 +195,7 @@ describe("a page's saved start", () => {
     const port = await freePort();
     const target = answerTarget(`http://127.0.0.1:${port}/`);
     if (!target) throw new Error("no target");
-    // It would answer only after the wait the crewmate gave.
+    // It would answer only after the wait the helper gave.
     const slow = `sleep 2; ${serverCommand(port)}`;
     const outcome = await starts.run("t1", startFor(port, slow, 500, folders), target);
     expect(outcome).toEqual({

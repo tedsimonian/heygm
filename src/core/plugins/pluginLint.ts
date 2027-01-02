@@ -13,7 +13,7 @@ import { undeclaredIntegrationMessage } from "@shared/personal/manifest";
  * layer 5; docs/personal-panels.md).
  *
  * It is the design system's voice at the one boundary where a panel's code
- * is admitted: the crewmate runs it before its report, and the host runs it
+ * is admitted: the helper runs it before its report, and the host runs it
  * again when it commits the turn. Three severities, and they mean different
  * things:
  *
@@ -201,7 +201,7 @@ function lintFile(file: PanelSourceFile): PanelLintFinding[] {
 
 /**
  * One accent per panel (design skill, VISUAL FOUNDATIONS): the ice-cyan
- * accent OR the ember OR the captain's violet lights the one current thing.
+ * accent OR the ember OR the person's violet lights the one current thing.
  * Two families in one panel means two things claiming to be the most
  * important. Counted across the whole extension, because a panel is read as
  * one thing however many files it is written in.
@@ -290,7 +290,7 @@ function lintSendFields(files: PanelSourceFile[]): PanelLintFinding[] {
         severity: "note",
         file: file.path,
         line: found.line,
-        // i18n-exempt: a lint finding served only to the panel-building crewmate's model
+        // i18n-exempt: a lint finding served only to the panel-building helper's model
         message:
           "A raw <textarea> has no send key. Use TextArea from @heygm/ui and pass what the panel sends as onSend: ⌘Enter or Ctrl+Enter sends, and Enter adds a line.",
       });
@@ -301,7 +301,7 @@ function lintSendFields(files: PanelSourceFile[]): PanelLintFinding[] {
         severity: "note",
         file: file.path,
         line: found.line,
-        // i18n-exempt: a lint finding served only to the panel-building crewmate's model
+        // i18n-exempt: a lint finding served only to the panel-building helper's model
         message:
           "A panel's frame never fires a form's submit, so this handler never runs. Pass what the panel sends as onSend to Input or TextArea from @heygm/ui, and as onClick to its Button.",
       });
@@ -404,7 +404,7 @@ export function panelLintRefused(findings: readonly PanelLintFinding[]): boolean
   return findings.some((finding) => finding.severity === "refuse");
 }
 
-/** The findings as the crewmate's tool reads them back. */
+/** The findings as the helper's tool reads them back. */
 export function formatPanelLint(findings: readonly PanelLintFinding[]): string {
   if (findings.length === 0) return "No findings.";
   return findings

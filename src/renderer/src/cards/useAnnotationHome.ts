@@ -25,9 +25,9 @@ export function useChoiceAttachmentsHome(): boolean {
 }
 
 /**
- * The Crewmate tab's box takes pictures and files only where its home reads them
- * (`crewmate-tab-files.md`): an older home would drop the files and refuse a line of pictures alone.
+ * The Helper tab's box takes pictures and files only where its home reads them
+ * (`helper-tab-files.md`): an older home would drop the files and refuse a line of pictures alone.
  */
-export function useCrewmateFilesHome(): boolean {
-  return useShellStore((s) => s.thisMac?.role !== "view" || s.thisMac.crewmateFiles === true);
+export function useHelperFilesHome(): boolean {
+  return useShellStore((s) => s.thisMac?.role !== "view" || s.thisMac.helperFiles === true);
 }

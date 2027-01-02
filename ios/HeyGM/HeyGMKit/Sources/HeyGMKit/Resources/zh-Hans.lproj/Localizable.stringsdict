@@ -1207,7 +1207,7 @@
       <string>改动 %2$@ 会影响另外 %1$ld 个。</string>
     </dict>
   </dict>
-  <key>crewAreaHelpers</key>
+  <key>studioAreaHelpers</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1221,7 +1221,7 @@
       <string>%2$@，%1$ld 个帮手</string>
     </dict>
   </dict>
-  <key>crewShowAll</key>
+  <key>studioShowAll</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1235,7 +1235,7 @@
       <string>显示全部 %1$ld 个</string>
     </dict>
   </dict>
-  <key>crewmateCut</key>
+  <key>helperCut</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1249,7 +1249,7 @@
       <string>另有 %1$ld 个字符未显示。</string>
     </dict>
   </dict>
-  <key>crewmateEarlier</key>
+  <key>helperEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1263,7 +1263,7 @@
       <string>更早的 %1$ld 行未显示。</string>
     </dict>
   </dict>
-  <key>crewmateMoreLines</key>
+  <key>helperMoreLines</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -1277,7 +1277,7 @@
       <string>+%1$ld 行</string>
     </dict>
   </dict>
-  <key>crewmatePicturesMissing</key>
+  <key>helperPicturesMissing</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -2215,7 +2215,7 @@
       <string>第 %2$@ 张，共 %1$ld 张</string>
     </dict>
   </dict>
-  <key>phoneRecordCrewEarlier</key>
+  <key>phoneRecordStudioEarlier</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3027,7 +3027,7 @@
       <string>%1$ld 分钟前</string>
     </dict>
   </dict>
-  <key>recordNoteCrewAnsweringAgain</key>
+  <key>recordNoteStudioAnsweringAgain</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3041,7 +3041,7 @@
       <string>在其服务商处失败 %1$ld 次后，正在重新作答</string>
     </dict>
   </dict>
-  <key>recordNoteCrewLintAtCommit</key>
+  <key>recordNoteStudioLintAtCommit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>
@@ -3055,7 +3055,7 @@
       <string>提交时的 lint 检查：%1$ld 条发现——%2$@</string>
     </dict>
   </dict>
-  <key>recordNoteCrewQuietSteersUnread</key>
+  <key>recordNoteStudioQuietSteersUnread</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
     <string>%1$#@count@</string>

@@ -8,8 +8,8 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { closeEach, home, server, THEIR_UID } from "../../../tests/helpers/remoteLoginHome";
 import { socketScratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE } from "../../../tests/helpers/sshServer";
-import { privateSocket } from "../helper/route";
 import { hostEnv } from "../hostEnv";
+import { privateSocket } from "../workMode/route";
 import { claimLink } from "./dial";
 import { SSH_OPTIONS } from "./ssh";
 
@@ -43,8 +43,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("a private socket the home's own SSH forwar
       `${readFileSync(settings, "utf8")}  LocalForward 127.0.0.1:${unasked} 127.0.0.1:9\n`,
     );
     const at = await home({ ssh, bundle: null });
-    const control = join(socketScratchDir("fm-c-"), "c");
-    const socket = join(socketScratchDir("fm-r-"), "h");
+    const control = join(socketScratchDir("gm-c-"), "c");
+    const socket = join(socketScratchDir("gm-r-"), "h");
     const env = hostEnv();
     delete env.SSH_ASKPASS;
     delete env.SSH_ASKPASS_REQUIRE;

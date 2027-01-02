@@ -6,7 +6,7 @@ import { home } from "../../../tests/helpers/connectionHome";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import type { CoreDispatch } from "../dispatcher";
 
-// Intent: INF-11679 - a native decision model's key kept in Secrets
+// Intent: A native decision model's key kept in Secrets
 // (`decision-model-keys.md`). A view from before the change reads a Secrets
 // entry's consumer as a closed set, so it gets each answer without that
 // consumer, and still sees every other entry's.
@@ -31,7 +31,7 @@ it("shows an older view a decision model's key as a kept sign-in, and a current 
   const view = await secrets.keys.view();
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:secrets:view") return view;
+      if (channel === "gm:secrets:view") return view;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -46,13 +46,13 @@ it("shows an older view a decision model's key as a kept sign-in, and a current 
   const entry = (ref: string | undefined, entries: { ref: string; consumer?: string }[]) =>
     entries.find((each) => each.ref === ref);
 
-  const read = await older.invoke("inf:secrets:view", []);
+  const read = await older.invoke("gm:secrets:view", []);
   expect(olderSecrets.safeParse(read).success).toBe(true);
   expect(entry(decision, read.entries)).toMatchObject({ label: "Jev key", kept: true });
   expect(entry(decision, read.entries)?.consumer).toBeUndefined();
   expect(entry(search, read.entries)?.consumer).toBe("web-search");
 
-  const now = secretsViewSchema.parse(await current.invoke("inf:secrets:view", []));
+  const now = secretsViewSchema.parse(await current.invoke("gm:secrets:view", []));
   expect(entry(decision, now.entries)?.consumer).toBe("decision-models");
   await older.close();
   await current.close();

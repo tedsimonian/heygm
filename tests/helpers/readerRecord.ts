@@ -25,7 +25,7 @@ export const READER_WORDS = {
  * An unsafe data reader's record as the host keeps it: its progress note,
  * report and follow-up written between reader-data marks with their
  * reminders by the same helpers the report intake uses
- * (`reportIntake.noteProgress`, `crewToolHooks`' report, `fileFollowup`).
+ * (`reportIntake.noteProgress`, `studioToolHooks`' report, `fileFollowup`).
  */
 export function seedReaderRecord(tasks: TaskService, at = Date.now()) {
   const reader = seedTask(tasks, {

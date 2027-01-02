@@ -3,9 +3,9 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-3704, the captain's "why is there a horizontal line towards the top of the card i'm dragging? that seems
+/// The person's "why is there a horizontal line towards the top of the card i'm dragging? that seems
 /// unintended": on iOS 27 a leaning card's own scroller drew the top bar's edge band, a lighter strip along the card's
-/// top ending in a bright line. The card sits on the bar's bottom edge, leaned and moved as in the captain's screenshot.
+/// top ending in a bright line. The card sits on the bar's bottom edge, leaned and moved as in the person's screenshot.
 @MainActor final class PhoneCardRowLeanTests: XCTestCase {
     private func until(_ what: String, _ done: () -> Bool) async throws {
         var deadline = PhoneWaitDeadline(20)
@@ -54,7 +54,7 @@ import XCTest
         // The upright card's place: its global frame takes the lean's turned bounds once it leans.
         let upright = card.frame
 
-        // The captain's screenshot: the row dragged left, about 150 points, the card leaning 2.9 degrees.
+        // The person's screenshot: the row dragged left, about 150 points, the card leaning 2.9 degrees.
         row.grabbed = "dragged"
         row.offset = -150
         row.lean = -2.9

@@ -11,7 +11,7 @@ import type { TaskService } from "../tasks/taskService";
 export type HoldEvent = { integration: string; event: string; filter?: Record<string, string> };
 
 /**
- * A hold as the first mate gives it: its latest time, its reason, an event
+ * A hold as the GM gives it: its latest time, its reason, an event
  * that ends it sooner, and an app update that ends it sooner - the version
  * it waits for, or with none named the next newer one.
  */
@@ -32,7 +32,7 @@ export type HoldRuleScheduler = {
   create(
     spec: ScheduleSpec,
     prompt: string,
-    captainRequested: boolean,
+    personRequested: boolean,
     name: string | undefined,
     projectId: string | undefined,
     options: { task: string },
@@ -54,7 +54,7 @@ type HoldRulesHost = {
   endHold(taskId: string, ruleId: string, events: string): boolean;
   /** End the task's hold on an app update, saying what was installed (`IdleLadder.endHoldOnEvent`). */
   endUpdateHold(taskId: string, installed: string): boolean;
-  /** Tell the first mate, once, that nothing watches for an unstarted part's outside event any more. */
+  /** Tell the GM, once, that nothing watches for an unstarted part's outside event any more. */
   unwatched?(task: TaskRecord, waitsFor: string, watched: HoldEvent | undefined): void;
 };
 
@@ -67,7 +67,7 @@ function lastMove(task: TaskRecord | undefined): string {
 }
 
 /**
- * A started task's hold that ends sooner on an event (INF-5145 part 2): the
+ * A started task's hold that ends sooner on an event: the
  * hold is the task's `at-time` gate, and its `ref` names a one-run
  * Automation event rule tied to the task, whose run ends the hold with what
  * arrived, on its own, as a put-off's rule raises its card. The rule lives
@@ -79,7 +79,7 @@ export class HoldRules {
   private rules: HoldRuleScheduler | undefined;
   /** Rules still taking their place, which no gate names yet. */
   private readonly arming = new Set<string>();
-  /** The startup look for parts whose watch is gone runs once Automation is bound and the first mate hears wakes. */
+  /** The startup look for parts whose watch is gone runs once Automation is bound and the GM hears wakes. */
   private wakesHeard = false;
   private lookedAtStart = false;
   /** The app version each computer last said it runs, the home computer's under `HOME_COMPUTER` (`appRan`). */
@@ -100,7 +100,7 @@ export class HoldRules {
     this.lookAtStart();
   }
 
-  /** The first mate's wake path is attached (`CrewSupervisor.setFirstmateHooks`); a wake sent before it is lost. */
+  /** The GM's wake path is attached (`StudioSupervisor.setGmHooks`); a wake sent before it is lost. */
   wakePathReady(): void {
     this.wakesHeard = true;
     this.lookAtStart();
@@ -109,7 +109,7 @@ export class HoldRules {
   /**
    * A rule an older build or a quit took away while its part still waited:
    * no `removed` call told it, so the part's kept plan names the event.
-   * Automation and the first mate start in either order, so this waits for both.
+   * Automation and the GM start in either order, so this waits for both.
    */
   private lookAtStart(): void {
     const rules = this.rules;
@@ -130,7 +130,7 @@ export class HoldRules {
     const partId = Object.entries(filed?.tasks ?? {}).find(([, id]) => id === task.id)?.[0];
     const waits =
       filed?.parts.find((part) => part.id === partId)?.waits_for ??
-      task.delivery?.captainAction?.requirements.find((entry) => entry.action.waits_for)?.action
+      task.delivery?.personAction?.requirements.find((entry) => entry.action.waits_for)?.action
         .waits_for;
     return waits
       ? {
@@ -142,10 +142,10 @@ export class HoldRules {
   }
 
   /**
-   * A rule was taken away - from Automation, by the first mate, or by this
+   * A rule was taken away - from Automation, by the GM, or by this
    * class's own `letGo` - and an unstarted part's start still waits on it:
    * only that rule could lift the part's gate, which has no time, so the
-   * first mate hears it once and restores the watch or asks the captain.
+   * GM hears it once and restores the watch or asks the person.
    */
   ruleGone(rule: Pick<ScheduleRecord, "id" | "task" | "spec">): void {
     const task = rule.task ? this.host.tasks.get(rule.task) : undefined;
@@ -173,7 +173,7 @@ export class HoldRules {
    * named: the event is checked and the hold's refusals read first, so a
    * refused hold makes no rule; `null` lifts the hold, and its rule goes
    * with it. An event hold is written only once its rule holds its place
-   * in the event, so whatever the first mate does next comes after the
+   * in the event, so whatever the GM does next comes after the
    * first event the rule can see; until then the task keeps whatever hold
    * it had, and a rule that cannot take its place refuses the new hold and
    * leaves that one as it was.
@@ -187,14 +187,14 @@ export class HoldRules {
 
   /**
    * The tasks a `blocks` link holds the held task on (`TaskGraph.waitingOn`),
-   * as a typed fact the first mate reads beside a hold that may repeat one;
+   * as a typed fact the GM reads beside a hold that may repeat one;
    * the host judges nothing about the hold's words.
    */
   private links(taskId: string): string {
     const waits = this.host.tasks.graph.waitingOn(taskId);
     if (waits.length === 0) return "";
     const named = waits.map((task) => `${task.key || task.id} "${cutText(task.title, 60)}"`);
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     return ` It also waits on ${named.join(", ")} through a link, whose close wakes it.`;
   }
 
@@ -219,7 +219,7 @@ export class HoldRules {
       hold.onEvent &&
       part?.status === "open" &&
       part.startedAt === null &&
-      !part.delivery?.captainAction &&
+      !part.delivery?.personAction &&
       !liveGate(part) &&
       (part.shape?.side_effect || this.host.tasks.graph.waitingOn(part.id).some(isSideEffectWait))
     ) {
@@ -234,7 +234,7 @@ export class HoldRules {
       );
       return this.watchStart(taskId, hold.onEvent, hold.reason);
     }
-    // A step for the captain takes the same wait, which holds its card
+    // A step for the person takes the same wait, which holds its card
     // instead of a start (docs/required-actions.md, "A step's waits").
     if (hold.onEvent && part && waitingStep(part)) {
       const refusal =
@@ -319,7 +319,7 @@ export class HoldRules {
   }
 
   /**
-   * The app update a hold waits for (INF-5578 finding 4), on the computer
+   * The app update a hold waits for, on the computer
    * the task runs on: the version named, or with none the next one newer
    * than the version that computer runs now. Refused when nothing could
    * tell that update: no version named and none heard from that computer,
@@ -332,21 +332,21 @@ export class HoldRules {
     const device = this.host.tasks.get(taskId)?.deviceId ?? null;
     const from = this.running.get(device ?? HOME_COMPUTER);
     const named = version?.trim() || undefined;
-    // i18n-exempt: a tool answer served to the first mate, not shown to a person
+    // i18n-exempt: a tool answer served to the GM, not shown to a person
     const where = device ? "the computer it runs on" : "this computer";
     if (named !== undefined && compareSemver(named, named) === null)
       return {
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         refusal: `on_update.version takes an app version, such as 0.8.5-alpha.7; "${named}" is not one.`,
       };
     if (named !== undefined && from !== undefined && (compareSemver(from, named) ?? -1) >= 0)
       return {
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         refusal: `The app on ${where} already runs ${from}, at or past ${named}, so that update is installed; nothing changed.`,
       };
     if (named === undefined && from === undefined)
       return {
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         refusal: `The app version on ${where} is not known now, so nothing would tell its update; name the version it waits for in on_update.version, or hold without on_update. Nothing changed.`,
       };
     return {
@@ -355,7 +355,7 @@ export class HoldRules {
         ...(from !== undefined ? { from } : {}),
         ...(named ? { version: named } : {}),
       },
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       ends: `It ends sooner, with one steer, once the app on ${where} runs ${named ?? `a version newer than ${from}`}.`,
     };
   }
@@ -364,7 +364,7 @@ export class HoldRules {
    * A computer said which app version it runs: the home computer's own at each
    * start (`device` null), and each computer that runs work at each
    * welcome. Each started task held for an update there that this version
-   * meets is woken, its hold ended (INF-5578 finding 4).
+   * meets is woken, its hold ended.
    */
   appRan(device: string | null, version: string): void {
     this.running.set(device ?? HOME_COMPUTER, version);
@@ -374,7 +374,7 @@ export class HoldRules {
       if (!updateInstalled(update, version)) continue;
       this.host.endUpdateHold(
         record.id,
-        // i18n-exempt: a steer served to the crewmate, not shown to a person
+        // i18n-exempt: a steer served to the helper, not shown to a person
         `HeyGM ${version} is installed on ${device ? "the computer this task runs on" : "this computer"}`,
       );
     }
@@ -406,17 +406,17 @@ export class HoldRules {
    * it. A rule that cannot be made lifts the gate at once, so the part waits
    * only on its needs, and the answer says why. The rule's first look is
    * async, so the gate names it before any event can reach it. A watch the
-   * first mate restores (`place`) may name what it waits for anew, which
+   * GM restores (`place`) may name what it waits for anew, which
    * the part's row then reads after Waiting for.
    */
   watchStart(taskId: string, event: HoldEvent, anew?: string): { ok: boolean; text: string } {
     const task = this.host.tasks.get(taskId);
     const name = task?.key || taskId;
     const reason = anew?.trim() ? cutText(anew.trim(), 120) : (task?.gate?.reason ?? "");
-    const step = Boolean(task?.delivery?.captainAction);
+    const step = Boolean(task?.delivery?.personAction);
     const pending = liveGates(task).continuation;
     if (task?.status !== "open" || !pending || pending.until !== undefined)
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       return {
         ok: false,
         text: `${name} is not waiting ${step ? "to show its card" : "to start"}, so nothing watches for it.`,
@@ -430,7 +430,7 @@ export class HoldRules {
       );
       return {
         ok: false,
-        // i18n-exempt: a tool answer served to the first mate, not shown to a person
+        // i18n-exempt: a tool answer served to the GM, not shown to a person
         text: `${name} does not wait for ${reason}, because ${why}; ${step ? "its card shows" : "it starts"} once its other waits clear.`,
       };
     };
@@ -441,7 +441,7 @@ export class HoldRules {
     try {
       ruleId = rules.create(
         eventSpec(event),
-        // i18n-exempt: the rule's prompt, served to the first mate as a hold's rule prompt is
+        // i18n-exempt: the rule's prompt, served to the GM as a hold's rule prompt is
         `${step ? `Show ${name}'s card` : `Let ${name}`} "${cutText(task.title, 60)}"${step ? "" : " start"} when this comes: ${cutText(reason, 120)}`,
         false,
         undefined,
@@ -454,15 +454,15 @@ export class HoldRules {
     this.host.tasks.placement.setGate(taskId, { ...pending, reason, ref: ruleId });
     return {
       ok: true,
-      // i18n-exempt: a tool answer served to the first mate, not shown to a person
+      // i18n-exempt: a tool answer served to the GM, not shown to a person
       text: `${step ? `${name}'s card shows` : `${name} starts`} once ${event.event} from ${event.integration} comes (${reason}) and its other waits clear.`,
     };
   }
 
   /**
    * Each step filed waiting for its declared outside event whose rule is not
-   * made yet (`TaskDeliveries.fileStepWait`): a merge card's or the first
-   * mate's step is filed inside the merge's or the card's write, so the
+   * made yet (`TaskDeliveries.fileStepWait`): a merge card's or the
+   * GM's step is filed inside the merge's or the card's write, so the
    * ready sweep makes its rule after that write commits. A rule made already
    * names itself on the gate, so this makes each one once.
    */
@@ -505,7 +505,7 @@ export class HoldRules {
           // i18n-exempt: an English timeline note, as a hold's own lines are
           `Its card waits for ${why}`,
         );
-        tasks.delivery.deferCaptainAction(step.id, { state: "blocked" });
+        tasks.delivery.deferPersonAction(step.id, { state: "blocked" });
       },
       () => {},
     );
@@ -515,7 +515,7 @@ export class HoldRules {
    * A rule ran: end the started task's hold it names, or lift the unstarted
    * part's start wait it names, if either still stands. A part's lift keeps
    * none of what arrived: its brief already names what it waited for, and
-   * outside words reach a crewmate only fenced, through a hold's steer.
+   * outside words reach a helper only fenced, through a hold's steer.
    */
   ran(taskId: string, ruleId: string, events: string): void {
     const task = this.host.tasks.get(taskId);
@@ -525,7 +525,7 @@ export class HoldRules {
         taskId,
         gateAfterEventWait(task),
         // i18n-exempt: an English timeline note, as a hold's own lines are
-        `What its ${task.delivery?.captainAction ? "card" : "start"} waited for came: ${task.gate?.reason ?? "its outside event"}`,
+        `What its ${task.delivery?.personAction ? "card" : "start"} waited for came: ${task.gate?.reason ?? "its outside event"}`,
       );
       this.host.sweep?.();
       return;
@@ -555,7 +555,7 @@ export class HoldRules {
 }
 
 function stepHoldRefusal(reason: string): string | undefined {
-  // i18n-exempt: a tool answer served to the first mate, not shown to a person
+  // i18n-exempt: a tool answer served to the GM, not shown to a person
   return reason.trim() ? undefined : "Give the hold's reason: what the step waits for.";
 }
 

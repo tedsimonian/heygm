@@ -10,7 +10,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { type DeviceGrant, parsePairingLink } from "../../src/shared/devices";
 import { scratchDir } from "../helpers/scratchDirs";
 /**
- * `counts[m]` idle crewmates on computer `m` (0 is this Mac), as
+ * `counts[m]` idle helpers on computer `m` (0 is this Mac), as
  * `sample-<m>-<i>`; `relate` then adds rows and relationships among them,
  * given each computer's device id. Optional facts describe each real task
  * before its normal start; device placement and workspace stay owned here.
@@ -26,7 +26,7 @@ export function clusterFixture(
     index: number,
   ) => Partial<Pick<TaskSeed, "title" | "model" | "outcome" | "shape">>,
 ) {
-  const dir = scratchDir("fm-cluster-capture-");
+  const dir = scratchDir("gm-cluster-capture-");
   const pairing = new DevicePairing({ dir: join(dir, "devices"), ownUid: 501 });
   const ids: (string | undefined)[] = [undefined];
   for (let i = 1; i < counts.length; i++) {
@@ -62,7 +62,7 @@ export function clusterFixture(
   const tasks = new TaskService({ db, strict: true });
   counts.forEach((count, m) => {
     for (let i = 0; i < count; i++) {
-      const worktreeDir = join(dir, "crew", `${m}-${i}`);
+      const worktreeDir = join(dir, "studio", `${m}-${i}`);
       mkdirSync(worktreeDir, { recursive: true });
       seedTask(tasks, {
         id: `sample-${m}-${i}`,

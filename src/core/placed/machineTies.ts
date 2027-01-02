@@ -2,7 +2,7 @@ import { sep } from "node:path";
 import { pathFold } from "./workingFolders";
 
 /**
- * Which open task a machine counts as (docs/helper.md, "A task's machines"). A
+ * Which open task a machine counts as (docs/work-mode.md, "A task's machines"). A
  * machine is a program that runs a whole guest system, such as a Linux
  * container's or virtual machine's, which the system's own launcher starts, so
  * it sits outside every task's process tree. What ties it to a task is read
@@ -40,7 +40,7 @@ export function machineNames(
 /** One open task here and what can tie a machine to it. */
 export type TaskTies = {
   taskId: string;
-  /** Its key, such as INF-1361, where this computer knows it. */
+  /** Its key, such as an earlier task, where this computer knows it. */
   key?: string;
   /** Its working copy and temporary folder, in their own spellings and real paths. */
   prefixes: readonly string[];

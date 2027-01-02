@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import type { CrewmateBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
+import type { HelperBrowser, TaskBrowsers } from "../../src/core/browser/taskBrowsers";
 import { findChrome } from "../../src/main/host/chrome/findChrome";
 import { ENGINE_SWITCH } from "../../src/main/host/engineChoice";
 import { claimedPort } from "../helpers/claimedPort";
@@ -36,21 +36,21 @@ const SITE = `<!doctype html><title>Browser identity</title>
 
 /**
  * How long the app's main process holds still as each of the site's
- * documents commits (INF-1139): longer than a page takes to run its first
+ * documents commits: longer than a page takes to run its first
  * script, so that script runs before the main process hears of the commit.
  */
 const COMMIT_PAUSE_MS = 200;
 
 /**
- * INF-985; docs/task-browser.md, "The page itself": sites see an ordinary
+ * An earlier task; docs/task-browser.md, "The page itself": sites see an ordinary
  * Chrome user agent, not the app's identity. The real core and Electron
  * host visit a loopback site, reload and navigate to another document. Both
  * the server's request headers and the page's navigator must keep that promise.
- * INF-1015: a website-opened page must use that same identity from its first
+ * A website-opened page must use that same identity from its first
  * request and first script, without reloading or replaying a submitted form.
  * Native links, window.open (including a blank page), a redirect and a POST
  * keep their usual opener, cookies and one-submission behavior.
- * INF-1139: on a busy computer a page opened without an opener ran its first
+ * On a busy computer a page opened without an opener ran its first
  * script with the app's identity. The app's main process holds still as each
  * of the site's documents commits, so that ordering is the journey's own.
  * Runs with the hermetic launcher's disposable HOME, userData and claimed
@@ -143,7 +143,7 @@ test("sites and their popups see Chrome from the first request without replaying
     const chrome = installed
       ? `Chrome/${/(\d+)\./.exec(execFileSync(installed, ["--version"]).toString())?.[1]}.`
       : builtIn;
-    const call = (method: keyof CrewmateBrowser, input: unknown) =>
+    const call = (method: keyof HelperBrowser, input: unknown) =>
       launched.app.evaluate(
         async (_electron, args) => {
           const browsers = (globalThis as typeof globalThis & { __userAgentProbe: TaskBrowsers })
@@ -163,7 +163,7 @@ test("sites and their popups see Chrome from the first request without replaying
       readings.push({ state, userAgent });
       expect(userAgent).toContain(chrome);
       expect(userAgent).toMatch(/^Mozilla\/5\.0 .* AppleWebKit\/\S+ .* Safari\/\S+$/);
-      expect(userAgent).not.toMatch(/heygm|electron|firstmate/i);
+      expect(userAgent).not.toMatch(/heygm|electron|gm/i);
       const received = requests.filter((request) => request.path === path);
       expect(received.length).toBeGreaterThan(0);
       for (const request of received) expect(request.userAgent).toBe(userAgent);

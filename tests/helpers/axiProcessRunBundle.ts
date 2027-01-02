@@ -11,7 +11,7 @@ import type { Plugin, ViteDevServer } from "vite";
  * process of its own. Inside a test worker it shared that worker's heap with
  * the file's own tests: `src/core/placed/placedCallbacks.test.ts`, which asked
  * for it six times, rose from about 700 MB of heap to 2.1-2.2 GB, past the
- * 2 GB V8 gives Node on a 7 GB hosted Mac, and its worker died (INF-16717).
+ * 2 GB V8 gives Node on a 7 GB hosted Mac, and its worker died.
  *
  * Every worker asks Vitest's own process for its modules, so this plugin
  * serves one module there, `virtual:heygm-axi-process`, whose first load

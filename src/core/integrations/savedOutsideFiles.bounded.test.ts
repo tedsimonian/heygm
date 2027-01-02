@@ -4,7 +4,7 @@ import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { appPathsFor, crewmateTempDir } from "../paths";
+import { appPathsFor, helperTempDir } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { seedTask } from "../tasks/seedTask";
@@ -12,7 +12,7 @@ import { TaskService } from "../tasks/taskService";
 import { OutsideReads, type PlacedOutsideVisit, SavedOutsideData } from ".";
 
 /**
- * INF-17555, over every case of two due files: "the file is tried again
+ * Over every case of two due files: "the file is tried again
  * later", and a task whose computer is no longer listed is not read again
  * "for a saved file nobody can remove". So a due file leaves the list
  * exactly when no place still holds it, or only a computer off the list can.
@@ -55,7 +55,7 @@ it("keeps a due file listed for the next sweep exactly while a place that can be
       for (const wordsDue of [true, false]) {
         cases += 1;
         const taskId = `task-${cases}`;
-        const paths = appPathsFor(join(scratchDir("fm-outside-files-"), "userData"));
+        const paths = appPathsFor(join(scratchDir("gm-outside-files-"), "userData"));
         seedTask(tasks, {
           id: taskId,
           title: "File the invoice",
@@ -64,7 +64,7 @@ it("keeps a due file listed for the next sweep exactly while a place that can be
         });
         const now = READ_AT + 31 * DAY;
         const reads = new OutsideReads(paths.integrationsDir);
-        const handover = join(crewmateTempDir(paths, taskId), HANDOVER_IN_DIR_NAME);
+        const handover = join(helperTempDir(paths, taskId), HANDOVER_IN_DIR_NAME);
         mkdirSync(handover, { recursive: true });
         for (const file of [INVOICE, SHOOT, RECENT]) {
           reads.saved(taskId, file, GOOGLE_DATA_FENCE, file === RECENT ? now - DAY : READ_AT);
@@ -82,7 +82,7 @@ it("keeps a due file listed for the next sweep exactly while a place that can be
           kept: () => [{ label: GOOGLE_DATA_FENCE, ...GOOGLE_DATA_KEPT }],
           legacy: () => [],
           claudeConfigDirs: () => [],
-          firstmateClaudeSessions: () => [],
+          gmClaudeSessions: () => [],
           conversations: { busy: () => false, release: async () => true, held: () => false },
           placed: async () => place.answer ?? "gone",
           runs: { rewrite: () => 0 },

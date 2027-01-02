@@ -6,15 +6,15 @@ import { answerStack, bodyDrawn, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * INF-13019: a sighting the first mate did not take was never sent again, so
- * the card the captain was reading stayed "1 new". While the same update
+ * A sighting the GM did not take was never sent again, so
+ * the card the person was reading stayed "1 new". While the same update
  * stays drawn in front with someone there, the window sends it again.
  */
 
 const TITLE = "Sampler result";
 
 function listedCard(home: Awaited<ReturnType<typeof seededHome>>): Card {
-  const listed = home["inf:cards:list"];
+  const listed = home["gm:cards:list"];
   if (!Array.isArray(listed) || listed.length !== 1)
     throw new Error("The seeded home lists no single card");
   return listed[0] as Card;
@@ -31,7 +31,7 @@ test("a refused sighting of the shown card goes again, and the card then reads a
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   let refusals = 1;
-  bridge.answer("inf:cards:seen-update", () => {
+  bridge.answer("gm:cards:seen-update", () => {
     if (refusals > 0) {
       refusals -= 1;
       throw new Error("The link to the GM dropped");
@@ -46,11 +46,11 @@ test("a refused sighting of the shown card goes again, and the card then reads a
     await stageAtRest();
 
     const sighting = [card.id, card.lifecycleId, card.currentUpdateId];
-    await expect.poll(() => bridge.requests("inf:cards:seen-update")).toEqual([sighting]);
+    await expect.poll(() => bridge.requests("gm:cards:seen-update")).toEqual([sighting]);
     // Refused, the card is new again until the sighting goes again.
     await expect.poll(() => newMark()?.textContent).toBe("1 new");
     await expect
-      .poll(() => bridge.requests("inf:cards:seen-update"), { timeout: 10_000 })
+      .poll(() => bridge.requests("gm:cards:seen-update"), { timeout: 10_000 })
       .toEqual([sighting, sighting]);
     await expect.poll(() => newMark()).toBeUndefined();
   } finally {

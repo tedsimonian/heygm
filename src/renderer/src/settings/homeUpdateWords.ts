@@ -11,8 +11,8 @@ import {
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 
 /**
- * What the first mate's computer's update row says on a Mac that controls it
- * (docs/view.md, "Updating the first mate's computer"), from the home's own
+ * What the GM's computer's update row says on a Mac that controls it
+ * (docs/view.md, "Updating the GM's computer"), from the home's own
  * answer. The phone says the same from the same answer (`PhoneHomeUpdate.swift`).
  */
 
@@ -133,9 +133,9 @@ export function homeUpdateConfirm(
   };
 }
 
-/** Where the window stands with the first mate's computer as the row draws it. */
+/** Where the window stands with the GM's computer as the row draws it. */
 export type HomeUpdateFacts = {
-  /** The first mate's computer's own name. */
+  /** The GM's computer's own name. */
   name: string;
   /** This window hears that computer now. */
   inReach: boolean;
@@ -163,8 +163,8 @@ export type HomeUpdateView = HomeUpdateButtons & {
 };
 
 /**
- * What the first mate's computer's row says and offers (docs/view.md,
- * "Updating the first mate's computer"; INF-14651's plan): its state line
+ * What the GM's computer's row says and offers (docs/view.md,
+ * "Updating the GM's computer"; a plan): its state line
  * and the buttons on its title line, Check for updates beside a filled
  * Update. Out of reach nothing is offered; a computer too old to check
  * from here says its own last check and keeps Update.
@@ -254,8 +254,8 @@ export type HomeFollowerView = {
 };
 
 /**
- * What the row says of each computer that follows the first mate's
- * computer (INF-14651's plan, the captain's pick "A row for every computer,
+ * What the row says of each computer that follows the GM's
+ * computer (a plan, the person's pick "A row for every computer,
  * with its version and progress"): the view's own computer offers Restart
  * once it has the version, and Try again after it failed; a computer that
  * needs a person opens Settings → Devices, where its Update is.
@@ -264,7 +264,7 @@ export function homeFollowerView(
   follower: HomeFollower,
   update: HomeUpdate,
   facts: Pick<HomeUpdateFacts, "name" | "inReach"> & {
-    /** Drawn on the first mate's own window, which names its computer as this computer. */
+    /** Drawn on the GM's own window, which names its computer as this computer. */
     here?: boolean;
   },
 ): HomeFollowerView {

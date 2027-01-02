@@ -18,7 +18,7 @@ const OPENAI_KEY = ["sk", "from-the-environment"].join("-");
 const OPENAI_KEY_2 = ["sk", "pasted-by-the-person"].join("-");
 
 /**
- * The captain's hard requirements on the live pi.dev catalog: every failure
+ * The person's hard requirements on the live pi.dev catalog: every failure
  * mode falls back to pi-ai's bundled static catalog and continues - no
  * error, no hang, no empty model list - and nothing waits on the fetch at
  * all: the runtime is created offline and the overlay lands in the
@@ -92,7 +92,7 @@ function staticGrokIds(runtime: {
 }
 
 /**
- * The exact defs pi.dev served the captain's dogfood install (2026-09-01):
+ * The exact defs pi.dev served the person's dogfood install (2026-09-01):
  * grok-build-0.1 claims `reasoning: true` on the openai-responses api while
  * its thinkingLevelMap pins no level to an effort token, and grok-4.6 pins
  * real tokens.
@@ -178,7 +178,7 @@ describe("createModelRuntime", () => {
     expect(staticGrokIds(next)).toContain("grok-9.9");
   });
 
-  // INF-8664's approved plan, part 3, and the captain's answer on its
+  // An approved plan, part 3, and the person's answer on its
   // review: a person's Check for new models asks pi.dev now, even inside
   // Pi's own 4-hour window, and says whether the catalog landed.
   it("asks pi.dev again inside Pi's window only when forced, and says whether it landed", async () => {
@@ -235,7 +235,7 @@ describe("createModelRuntime", () => {
   });
 
   it("serves an effort-less live reasoning def as non-reasoning through getModel", async () => {
-    // The exact defs pi.dev served the captain's dogfood install
+    // The exact defs pi.dev served the person's dogfood install
     // (2026-09-01): grok-build-0.1 claims `reasoning: true` on the
     // openai-responses api while its thinkingLevelMap pins no level to an
     // effort token, and xai 400s any reasoningEffort sent to it. The def
@@ -253,7 +253,7 @@ describe("createModelRuntime", () => {
   });
 
   it("modelLookup serves getModel's defs from one catalog listing per provider", async () => {
-    // INF-803: the account model list resolved each listed model through
+    // The account model list resolved each listed model through
     // getModel, which rebuilds the provider's whole catalog per call; with
     // OpenRouter's catalog that blocked the main process for seconds after
     // a key sign-in. One read now lists each provider once and must still
@@ -285,7 +285,7 @@ describe("createModelRuntime", () => {
 });
 
 /**
- * INF-6873: an OpenCode Go account comes only from the person's own pasted
+ * An OpenCode Go account comes only from the person's own pasted
  * key. Pi's OpenCode Go key auth falls back to OPENCODE_API_KEY when nothing
  * is stored, so a variable set on the computer must sign nothing in.
  */
@@ -394,7 +394,7 @@ describe("GitHub Copilot's own list", () => {
     expect(copilotIds(runtime)).toEqual(["claude-sonnet-5.5"]);
   });
 
-  it("keeps listing only the account's own Copilot models while pi.dev's answer is awaited (INF-6929)", async () => {
+  it("keeps listing only the account's own Copilot models while pi.dev's answer is awaited", async () => {
     let asked: () => void = () => {};
     const fetching = new Promise<void>((resolve) => {
       asked = resolve;
@@ -541,7 +541,7 @@ describe("keys set on the computer", () => {
 });
 
 describe("catalog refresh teardown", () => {
-  // INF-8962 and docs/testing.md: both placed fixture callers must wait for
+  // An earlier task and docs/testing.md: both placed fixture callers must wait for
   // Pi's final write, which can recreate a directory the runner removed.
   it("keeps placed teardown pending until the background refresh writes to the store", async () => {
     const held: (() => void)[] = [];
@@ -581,7 +581,7 @@ describe("catalog refresh teardown", () => {
   });
 });
 
-// INF-7139's approved plan, part 1 (extended to google-ai-ultra in Pi 1.9.0):
+// An approved plan, part 1 (extended to google-ai-ultra in Pi 1.9.0):
 // Pi's coding agent adds Google AI plan providers signed in through Pi's own
 // Google client to every runtime it creates, and no HeyGM runtime may
 // offer those sign-ins.

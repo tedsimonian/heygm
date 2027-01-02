@@ -26,12 +26,12 @@ function byId(view: ReturnType<typeof decisionUsesView>) {
 
 describe("decision model uses", () => {
   it("keeps task classification on and locked, and starts every default-on use on", () => {
-    // Intent: the captain asked that mandated uses such as task
+    // Intent: the person asked that mandated uses such as task
     // classification show their switch locked, and that most uses default on.
     const fresh = byId(decisionUsesView(DEFAULT_DECISIONS, {}));
     expect(fresh.kind).toMatchObject({ name: "Task classification", kind: "always-on", on: true });
     expect(fresh["reply-checks"]).toMatchObject({ kind: "default-on", on: true });
-    // The uses INF-4000 added wait for the person's own OK (below).
+    // The uses an earlier task added wait for the person's own OK (below).
     expect(fresh["event-screen"]).toMatchObject({ kind: "needs-ok", on: false });
     expect(fresh["card-reader"]).toMatchObject({ kind: "needs-ok", on: false });
     expect(Object.keys(fresh)).toEqual(DECISION_USES.map((use) => use.id));
@@ -47,7 +47,7 @@ describe("decision model uses", () => {
   });
 
   it("holds a use an older Jev or OpenRouter approval predates until the person allows it once", () => {
-    // Intent: the captain asked that people who turned Jev or OpenRouter on
+    // Intent: the person asked that people who turned Jev or OpenRouter on
     // under the old approval screen get reply checks off until they consent,
     // while new approvals cover every use.
     const old = byId(decisionUsesView(jevApproved(DECISION_FIRST_APPROVAL_VERSION), {}));
@@ -79,8 +79,8 @@ describe("decision model uses", () => {
   });
 
   it("keeps a use that needs its own OK off until that disclosure is agreed", () => {
-    // Intent: the captain asked that a use needing the person's agreement
-    // start off and turn on only after its disclosure is shown; INF-4000's
+    // Intent: the person asked that a use needing the person's agreement
+    // start off and turn on only after its disclosure is shown; an earlier task's
     // event screen is the first listed use of that kind.
     const use = decisionUse("event-screen");
     if (!use?.disclosure) throw new Error("the event screen is listed with its disclosure");
@@ -102,7 +102,7 @@ describe("decision model uses", () => {
   });
 
   it("asks the action review on a picked Jev only after its current approval screen", () => {
-    // Intent: the captain asked that the reviewer's calls go to the decision
+    // Intent: the person asked that the reviewer's calls go to the decision
     // model picked in Settings, whatever it is, so that model's approval
     // covers the review as it covers every other use.
     const use = decisionUse("action-review");

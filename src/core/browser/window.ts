@@ -1,7 +1,7 @@
 /**
  * Which part of the page one answer shows (docs/task-browser.md, "Reading
  * a long page"): a window of the outline's lines, chosen by what the
- * crewmate just did. A read starts at the top, or at a line it names
+ * helper just did. A read starts at the top, or at a line it names
  * (`from`); a search for words starts just above the first line that holds
  * them (`find`, and a wait for words), or shows a page small enough whole;
  * a scroll shows the lines the page's window shows. Lines keep their

@@ -7,14 +7,14 @@ import { FramedPanelBody, FramedPanelStatus } from "./FramedPanelBody";
 import { framedCodeOf } from "./framedCode";
 
 /**
- * The captain's own panels as the crewmates building them have them now
+ * The person's own panels as the helpers building them have them now
  * (docs/personal-panels.md, "Built apart"). The rails keep each panel's
  * last commit until the build's report; the draft - the snapshot's
  * `drafts` - is drawn here instead, out of sight at rail width, in the same
  * chrome a rail gives it, under `personalDraftPanelId`. That copy is what
- * the crewmate's capture photographs. Its body is a frame like the panel's
- * on the rail (INF-2205 piece C), bound apart: it is inert and hidden from
- * assistive technology, so no click, key or F6 of the captain's reaches it,
+ * the helper's capture photographs. Its body is a frame like the panel's
+ * on the rail, bound apart: it is inert and hidden from
+ * assistive technology, so no click, key or F6 of the person's reaches it,
  * and its page reaches its own store and background work, never his.
  */
 let drafts: readonly PersonalExtensionView[] = [];

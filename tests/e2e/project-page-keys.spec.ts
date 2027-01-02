@@ -6,7 +6,7 @@ import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
 /**
- * The captain's ask: a project's settings open on a page of their own, not
+ * The person's ask: a project's settings open on a page of their own, not
  * inline in an open row, and every feature works from the keyboard. A person
  * opens a project of two repositories from its line, moves between the
  * repositories' tabs with the arrows, chooses one with Enter, and goes back
@@ -37,7 +37,7 @@ test("a project's page opens, moves between its repositories and goes back by ke
 
     const walletTab = page.locator(`[data-repository-tab="${wallet.id}"]`);
     const apiTab = page.locator(`[data-repository-tab="${api.id}"]`);
-    // The settings follow the project's name at once: the tabs are the next Tab stop (INF-17677, candidate 17).
+    // The settings follow the project's name at once: the tabs are the next Tab stop (candidate 17).
     await pressKey(back, "Tab");
     await expect(walletTab).toBeFocused();
     await expect(walletTab).toHaveAttribute("aria-selected", "true");

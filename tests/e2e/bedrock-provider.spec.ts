@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { FIRSTMATE_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
+import { GM_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
 import {
-  FIRSTMATE_RETRIES,
+  GM_RETRIES,
   keptMessageWords,
   seatPausedLine,
   signedOutSentence,
 } from "../../src/core/orchestrator/seat";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { classifyBedrockCode } from "../../src/shared/authFailure";
 import { formatUsd } from "../../src/shared/i18n/format";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -19,11 +19,10 @@ import {
 } from "../../src/shared/providers";
 import { BEDROCK_BILLED } from "../../src/shared/quota";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { chooseWhereFirstMateLives, firstGameBox, justTalkFromStart } from "./firstLaunch";
+import { chooseWhereGmLives, firstGameBox, justTalkFromStart } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { bubbleWords, gmBubble } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { CLASSIFY_CHORE_MARKER } from "./mockProvider";
@@ -32,14 +31,14 @@ import { served } from "./providerRequest";
 import { feedLine, startedLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
 import {
-  BEDROCK_CREW_RESULT,
-  BEDROCK_CREW_TITLE,
-  BEDROCK_CREW_WORDS,
   BEDROCK_FIXTURE_USAGE,
   BEDROCK_KEY,
   BEDROCK_MODEL,
   BEDROCK_PROFILE,
   BEDROCK_REPLY,
+  BEDROCK_STUDIO_RESULT,
+  BEDROCK_STUDIO_TITLE,
+  BEDROCK_STUDIO_WORDS,
   bedrockLoginExecutable,
   DENIED_BEDROCK_MODEL,
   installBedrockProfile,
@@ -54,11 +53,12 @@ import {
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { closeOpenCards, showCard } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 const name = catalogEntry(BEDROCK_PROVIDER_ID)?.name ?? BEDROCK_PROVIDER_ID;
 
-test("a connected Bedrock account serves checked Claude models and shows a refused key (INF-3451)", async () => {
+test("a connected Bedrock account serves checked Claude models and shows a refused key", async () => {
   const aws = await startBedrockStandIn();
   const env = {
     HEYGM_BEDROCK_TEST_URL: aws.url,
@@ -73,7 +73,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
   try {
     let { page } = launched;
     expect(aws.calls).toEqual([]);
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await pressKey(page.getByRole("button", { name: new RegExp(name), exact: false }), "Enter");
     await pressKey(page.getByRole("button", { name: BEDROCK_SIGN_IN.key, exact: true }), "Enter");
     await page.getByPlaceholder(BEDROCK_SIGN_IN.regionExample).fill(BEDROCK_SIGN_IN.regionExample);
@@ -99,7 +99,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     expect(aws.calls.filter((call) => call.check)).toHaveLength(checks);
     await justTalkFromStart(page, "Reply to this test message.");
     const input = promptInput(page);
-    const reply = bubbleWords(mateBubble(page));
+    const reply = bubbleWords(gmBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     expect(
@@ -177,7 +177,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         });
       return served;
     };
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const beforeRefusals = await expectSpend("not_measured");
     for (const refusal of ["AccessDeniedException", "bare-403", "ThrottlingException"] as const) {
       const before = aws.calls.length;
@@ -187,11 +187,11 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       await expect.poll(() => aws.calls.length).toBeGreaterThan(before);
       const { error } = classifyBedrockCode(refusal === "bare-403" ? undefined : refusal);
       // Pi retries a throttle inside the prompt before the failure reaches the
-      // card: FIRSTMATE_RETRIES times, waiting 2 s and doubling each time (Pi's
+      // card: GM_RETRIES times, waiting 2 s and doubling each time (Pi's
       // default retry.baseDelayMs). The stand-in throttles every attempt.
       const retrying =
         refusal === "ThrottlingException"
-          ? Array.from({ length: FIRSTMATE_RETRIES }, (_, attempt) => 2_000 * 2 ** attempt).reduce(
+          ? Array.from({ length: GM_RETRIES }, (_, attempt) => 2_000 * 2 ** attempt).reduce(
               (sum, wait) => sum + wait,
               0,
             )
@@ -203,18 +203,18 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
             page.evaluate(async (title) => {
               const cards = await window.heygm.cards.list();
               return cards.find((card) => card.title === title)?.body;
-            }, FIRSTMATE_FAILURE_TITLE),
+            }, GM_FAILURE_TITLE),
           { timeout: 5_000 + retrying },
         )
         .toContain(error);
-      await showCard(page, FIRSTMATE_FAILURE_TITLE);
+      await showCard(page, GM_FAILURE_TITLE);
       await expect(
-        cardBody(page, FIRSTMATE_FAILURE_TITLE).getByText(error, { exact: false }).first(),
+        cardBody(page, GM_FAILURE_TITLE).getByText(error, { exact: false }).first(),
       ).toBeVisible();
       if (refusal === "ThrottlingException")
         await expect.poll(() => aws.calls.length).toBeGreaterThan(before + 1);
       await expect(input).toBeEnabled();
-      await waitForFirstmateIdle(page);
+      await waitForGmIdle(page);
       await expectSpend("not_measured", beforeRefusals);
       const rows = await page.evaluate(() => window.heygm.accounts.list());
       expect(rows.find((row) => row.providerId === BEDROCK_PROVIDER_ID)?.cutOff?.class).not.toBe(
@@ -231,24 +231,26 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         }),
       `${BEDROCK_PROVIDER_ID}/${BEDROCK_MODEL}`,
     );
-    const beforeCrew = aws.calls.length;
-    await input.fill(BEDROCK_CREW_WORDS);
+    const beforeStudio = aws.calls.length;
+    await input.fill(BEDROCK_STUDIO_WORDS);
     await pressKey(input, "Enter");
-    await expect(startedLine(page, await taskKey(page, BEDROCK_CREW_TITLE))).toBeVisible();
+    await expect(startedLine(page, await taskKey(page, BEDROCK_STUDIO_TITLE))).toBeVisible();
     await expect
       .poll(() =>
         aws.calls
-          .slice(beforeCrew)
+          .slice(beforeStudio)
           .filter((call) => call.signed && call.model === BEDROCK_MODEL)
           .map((call) => call.role),
       )
-      .toEqual(expect.arrayContaining(["decision", "crew"]));
+      .toEqual(expect.arrayContaining(["decision", "studio"]));
     await expect
       .poll(() =>
         readSavedData(userDataDir, (db) => {
           const task = db
             .prepare("SELECT shape_json, outcome FROM task_records WHERE title = ?")
-            .get(BEDROCK_CREW_TITLE) as { shape_json: string; outcome: string | null } | undefined;
+            .get(BEDROCK_STUDIO_TITLE) as
+            | { shape_json: string; outcome: string | null }
+            | undefined;
           return task && { shape: JSON.parse(task.shape_json), outcome: task.outcome };
         }),
       )
@@ -257,10 +259,10 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
           kind: "research",
           kind_source: `classifier:${BEDROCK_PROVIDER_ID}/${BEDROCK_MODEL}`,
         },
-        outcome: BEDROCK_CREW_RESULT,
+        outcome: BEDROCK_STUDIO_RESULT,
       });
-    await waitForFirstmateIdle(page);
-    // INF-9941's plan, part 1: the row in Intelligence draws that month. Each
+    await waitForGmIdle(page);
+    // A plan, part 1: the row in Intelligence draws that month. Each
     // reply costs $0.0165 at the listed prices, so the amount has cents.
     // Opening Settings can serve one more check, so the amount is read again.
     await runFromSearch(launched.app, page, "settings.open");
@@ -276,7 +278,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       });
     }).toPass({ timeout: 10_000 });
     await leaveSettings(page);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     const beforeExpiry = await expectSpend("not_measured");
     aws.refuse("ExpiredTokenException");
     await input.fill("Try the lapsed AWS sign-in.");
@@ -294,14 +296,14 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
       .toBe("fallback");
     const signedOut = signedOutSentence(account.label);
     await expect(feedLine(page, seatPausedLine("signed_out", signedOut, name))).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await expectSpend("auth_required", beforeExpiry);
     const afterRefusal = aws.calls.length;
     await closeOpenCards(page);
     await input.fill("Keep this follow-up until I sign in again.");
     await pressKey(input, "Enter");
     await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     expect(aws.calls).toHaveLength(afterRefusal);
     await launched.close();
     launched = await launchApp({ userDataDir, homeDir, env, withMockProvider: true });
@@ -311,19 +313,19 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     const offering = `${BEDROCK_PROVIDER_ID}/${BEDROCK_MODEL}`;
     const mockSeat = { provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID };
     await expect(
-      page.evaluate((model) => window.heygm.settings.setFirstmateModel(model), mockSeat),
+      page.evaluate((model) => window.heygm.settings.setGmModel(model), mockSeat),
     ).resolves.toEqual(mockSeat);
     await expect(promptInput(page)).toBeEnabled();
     const decisionTitle = "Fallback decision check";
     const pinnedTitle = "Withheld Bedrock helper check";
     const dispatch = async (title: string, pin?: string) => {
       const words = `Please ${CLASSIFY_CHORE_MARKER} for ${title}.`;
-      await waitForFirstmateIdle(page);
-      const scripted = fallback.scriptFirstmateTurn(
-        served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+      await waitForGmIdle(page);
+      const scripted = fallback.scriptGmTurn(
+        served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
         [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title,
               goal: words,
@@ -387,7 +389,7 @@ test("a Bedrock account sent through the organization's own address names it on 
   });
   try {
     const { page } = launched;
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await pressKey(page.getByRole("button", { name: new RegExp(name), exact: false }), "Enter");
     await pressKey(page.getByRole("button", { name: BEDROCK_SIGN_IN.key, exact: true }), "Enter");
     const region = page.getByPlaceholder(BEDROCK_SIGN_IN.regionExample);
@@ -421,7 +423,7 @@ test("a Bedrock account sent through the organization's own address names it on 
   }
 });
 
-test("a named Bedrock profile that cannot resolve offers recovery without claiming expiry (INF-3451)", async () => {
+test("a named Bedrock profile that cannot resolve offers recovery without claiming expiry", async () => {
   const aws = await startBedrockStandIn();
   const env = {
     HEYGM_BEDROCK_TEST_URL: aws.url,
@@ -436,7 +438,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
   );
   try {
     const { page } = launched;
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await pressKey(page.getByRole("button", { name: new RegExp(name) }), "Enter");
     await pressKey(
       page.getByRole("button", { name: BEDROCK_SIGN_IN.profile, exact: true }),
@@ -460,12 +462,12 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     aws.requireProfileRotation(launched.homeDir);
     await justTalkFromStart(page, "Answer after the AWS sign-in renews.");
     const input = promptInput(page);
-    const reply = bubbleWords(mateBubble(page));
+    const reply = bubbleWords(gmBubble(page));
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     // The first request after the rotation meets the ended sign-in and its
     // asker sends it once more on the renewed key. The reply check runs beside
-    // the first mate's turn, so the other asker's request can arrive between
+    // the GM's turn, so the other asker's request can arrive between
     // the two, and its resend can land after the reply shows.
     await expect
       .poll(() => {
@@ -538,7 +540,7 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
   }
 });
 
-test("shared AWS recovery restores successful regions and keeps a denied region withheld after restart (INF-4973)", async () => {
+test("shared AWS recovery restores successful regions and keeps a denied region withheld after restart", async () => {
   const aws = await startBedrockStandIn();
   const userDataDir = scratchDir("bedrock-shared-recovery-");
   const homeDir = scratchDir("bedrock-shared-home-");

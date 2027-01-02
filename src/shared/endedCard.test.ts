@@ -3,22 +3,22 @@ import { wordedNoteDone } from "./cardLeave.ts";
 import { endedCloseOf, endedLineOf, endedLineWords, settledLineOf } from "./endedCard.ts";
 import { inLanguage } from "./i18n/current.ts";
 
-// INF-15156: an ended card's Close, its rest words and its ender line were
+// An ended card's Close, its rest words and its ender line were
 // typed English, so a window or phone in another language read them in English.
 const REASON = "The helper on this task answered it under its own card.";
 
 describe("an ended card's line", () => {
   test("saves its English beside the fact it was worded from, whatever the home's language", () => {
-    expect(inLanguage("fr", () => endedLineOf("firstmate", REASON))).toEqual({
+    expect(inLanguage("fr", () => endedLineOf("gm", REASON))).toEqual({
       line: "Your GM ended this card: The helper on this task answered it under its own card. Nothing on it waits on you.",
       said: {
-        m: "cardEndedLineFirstmateReason",
+        m: "cardEndedLineGmReason",
         a: { reason: "The helper on this task answered it under its own card" },
       },
     });
-    expect(endedLineOf("crewmate", " ")).toEqual({
+    expect(endedLineOf("helper", " ")).toEqual({
       line: "Its helper ended this card. Nothing on it waits on you.",
-      said: { m: "cardEndedLineCrewmate" },
+      said: { m: "cardEndedLineHelper" },
     });
     expect(inLanguage("de", () => settledLineOf("Use kWh, as the bills do.")).line).toBe(
       "Settled by your reply: Use kWh, as the bills do. Nothing on it waits on you.",
@@ -26,10 +26,10 @@ describe("an ended card's line", () => {
   });
 
   test("reads in the window's language from its fact", () => {
-    expect(inLanguage("fr", () => endedLineWords(endedLineOf("crewmate", REASON)))).toBe(
+    expect(inLanguage("fr", () => endedLineWords(endedLineOf("helper", REASON)))).toBe(
       "Son assistant a terminé cette carte : The helper on this task answered it under its own card. Rien n’y attend plus de vous.",
     );
-    expect(inLanguage("ar", () => endedLineWords(endedLineOf("crewmate")))).toBe(
+    expect(inLanguage("ar", () => endedLineWords(endedLineOf("helper")))).toBe(
       "أنهى المساعد هذه البطاقة. لا شيء فيها بانتظارك.",
     );
   });

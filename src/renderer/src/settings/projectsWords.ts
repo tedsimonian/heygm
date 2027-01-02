@@ -55,7 +55,7 @@ export const PROJECT_POLICY_WORDS = {
   /**
    * What the Require pull request checks row says under its name: on, that
    * checks hold the merge; off, that the project runs none, since when, and
-   * the task whose crewmate found it.
+   * the task whose helper found it.
    */
   checks: (noChecks: NoChecksRecord | undefined) => {
     if (!noChecks) return PROJECT_POLICY_WORDS.checksOn;
@@ -78,7 +78,7 @@ export const PROJECT_POLICY_WORDS = {
     return m.settingsProjectsReviewGate();
   },
   /**
-   * What Merges need a review does: on, that the crew's pull requests open
+   * What Merges need a review does: on, that the studio's pull requests open
    * as drafts the merge click sends for review; off, that they open ready
    * for review.
    */
@@ -127,7 +127,7 @@ export type BatchFixRunPhase = "running" | "running-failed" | "failed" | "passed
  * A held batch of this person's own approved changes in Settings
  * (docs/forge.md, "A held batch"): why it holds, its pull request, and the
  * by-hand answers - Try again, or Send back the chosen changes, each with
- * the reason its crewmate reads.
+ * the reason its helper reads.
  */
 export const BATCH_HOLD_WORDS = {
   get title() {
@@ -192,7 +192,7 @@ export const BATCH_HOLD_WORDS = {
   sentBack: (changes: number) => m.settingsProjectsBatchSentBack({ count: changes }),
   /**
    * The box's title: held, and who has its next step (`batchHoldState`). A merge the host never
-   * confirmed is the captain's step as a setting is, but no setting blocked it.
+   * confirmed is the person's step as a setting is, but no setting blocked it.
    */
   heldTitle: (state: BatchHoldState, unconfirmed = false) => {
     if (unconfirmed) return m.settingsProjectsBatchHeldTitleUnconfirmed();
@@ -220,7 +220,7 @@ export const BATCH_HOLD_WORDS = {
     }
   },
   /**
-   * Who has the hold and what is asked of the captain, naming the repair by
+   * Who has the hold and what is asked of the person, naming the repair by
    * key; null where the summary already says it (a setting, a rule) or while
    * the board has not named the repair yet.
    */
@@ -275,9 +275,9 @@ export const BATCH_HOLD_WORDS = {
       : run === "passed"
         ? m.settingsProjectsBatchCheckingFixPassed({ key })
         : m.settingsProjectsBatchCheckingFix({ key }),
-  /** A held batch's declared fix could not be carried (INF-5323), naming the fix and combine's words. */
+  /** A held batch's declared fix could not be carried, naming the fix and combine's words. */
   fixRefused: (key: string, reason: string) => m.settingsProjectsBatchFixRefused({ key, reason }),
-  /** A held batch's member could not be carried (INF-5323), naming the member and reason. */
+  /** A held batch's member could not be carried, naming the member and reason. */
   memberRefused: (key: string, reason: string) =>
     m.settingsProjectsBatchMemberRefused({ key, reason }),
   latestReport: (report: string) => m.settingsProjectsBatchLatestReport({ report }),
@@ -310,7 +310,7 @@ export function batchNoHostWords(): string {
 }
 
 /**
- * The quiet words after a closed project row's name (INF-1495, the captain's
+ * The quiet words after a closed project row's name (the person's
  * direction A): each names one way the project differs from a new one, which
  * is offered as pull requests where it lives, asks first, takes Default rigor
  * and runs on a computer chosen automatically.

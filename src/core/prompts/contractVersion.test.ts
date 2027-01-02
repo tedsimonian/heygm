@@ -2,7 +2,7 @@ import { cpSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { FIRSTMATE_CONTRACT_VERSION } from "../pi/piResources";
+import { GM_CONTRACT_VERSION } from "../pi/piResources";
 import { contractRevisionFiles, contractRevisionsDir, contractVersionOf } from "./contractVersion";
 
 function branchOfRevisions(...added: string[]): string {
@@ -23,10 +23,10 @@ describe("the contract version", () => {
     const dir = branchOfRevisions("notes.txt");
     expect(contractRevisionFiles(dir)).not.toContain("README.md");
     expect(contractRevisionFiles(dir)).not.toContain("notes.txt");
-    expect(contractVersionOf(contractRevisionFiles(dir))).toBe(FIRSTMATE_CONTRACT_VERSION);
+    expect(contractVersionOf(contractRevisionFiles(dir))).toBe(GM_CONTRACT_VERSION);
   });
 
   it("serves the version its revision folder counts", () => {
-    expect(FIRSTMATE_CONTRACT_VERSION).toBe(contractVersionOf(contractRevisionFiles()));
+    expect(GM_CONTRACT_VERSION).toBe(contractVersionOf(contractRevisionFiles()));
   });
 });

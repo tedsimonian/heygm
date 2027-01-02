@@ -3,7 +3,7 @@
  * words, the chosen one over a square accent underline as wide as its words.
  * Nothing here is rounded, the focus ring included.
  */
-.fm-tab-strip {
+.gm-tab-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -11,7 +11,7 @@
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--line-1);
 }
-.fm-tab-strip-tab {
+.gm-tab-strip-tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -31,28 +31,28 @@
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.fm-tab-strip-tab:hover {
+.gm-tab-strip-tab:hover {
   color: var(--fg-2);
 }
-.fm-tab-strip-tab[aria-selected="true"] {
+.gm-tab-strip-tab[aria-selected="true"] {
   color: var(--fg-1);
   cursor: default;
 }
-.fm-tab-strip-tab:focus-visible {
+.gm-tab-strip-tab:focus-visible {
   outline: none;
   border-radius: 0;
   box-shadow: var(--focus-ring-inset);
 }
 /* The underline sits on the words alone, so a mark beside them stays outside it. */
-.fm-tab-strip-words {
+.gm-tab-strip-words {
   min-width: 0;
   padding: var(--space-2) 0;
   overflow-wrap: anywhere;
 }
-.fm-tab-strip-tab[aria-selected="true"] .fm-tab-strip-words {
+.gm-tab-strip-tab[aria-selected="true"] .gm-tab-strip-words {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
-.fm-tab-strip-mark {
+.gm-tab-strip-mark {
   flex: none;
   width: 6px;
   height: 6px;

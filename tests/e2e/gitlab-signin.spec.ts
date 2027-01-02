@@ -29,12 +29,12 @@ import { openAddProject } from "./projects";
 import { openSettingsPlace } from "./settingsPlaces";
 import { pressKey } from "./windowKeys";
 
-/** The captain signs in and clones through real Settings, HTTP and git, using throwaway state. */
+/** The person signs in and clones through real Settings, HTTP and git, using throwaway state. */
 for (const host of ["gitlab.com", "gitlab.example.com"]) {
   test(`signs in to ${host} by keys, refuses an invalid key and clones a project in a subgroup`, async () => {
-    const home = scratchDir("fm-gitlab-home-");
-    const userDataDir = scratchDir("fm-gitlab-data-");
-    const source = join(scratchDir("fm-gitlab-source-"), "field-notes");
+    const home = scratchDir("gm-gitlab-home-");
+    const userDataDir = scratchDir("gm-gitlab-data-");
+    const source = join(scratchDir("gm-gitlab-source-"), "field-notes");
     execFileSync("git", ["init", "-q", "-b", "main", source]);
     execFileSync("git", [
       "-C",
@@ -89,7 +89,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
       // Opening the key page is a recorded browser open, not a real sign-in.
       await launched.app.evaluate(({ shell }) => {
         const opened: string[] = [];
-        (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+        (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
         shell.openExternal = async (url: string) => {
           opened.push(url);
         };
@@ -99,7 +99,7 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
       // so the open is recorded some time after the key press.
       await expect
         .poll(() =>
-          launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+          launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
         )
         .toEqual([forgeKeyPage("gitlab", host)]);
       if (evidence) await regionShot(section, join(evidence, `${host}-key-form.png`));
@@ -166,15 +166,15 @@ for (const host of ["gitlab.com", "gitlab.example.com"]) {
 }
 
 /**
- * The captain could not sign in to gitlab.com with browser sign-in and saw
- * one generic message (INF-1671): GitLab leaves Device authorization grant
+ * The person could not sign in to gitlab.com with browser sign-in and saw
+ * one generic message: GitLab leaves Device authorization grant
  * off on a new application and refuses it as `access_denied`, and an ID it
  * does not know is a 404. Setup names the missing step, the form says which
  * reason GitLab gave, and an application set up that way gets its code.
  */
 test("browser sign-in to gitlab.com names the setting GitLab refused and then shows a code", async () => {
-  const home = scratchDir("fm-gitlab-browser-home-");
-  const userDataDir = scratchDir("fm-gitlab-browser-data-");
+  const home = scratchDir("gm-gitlab-browser-home-");
+  const userDataDir = scratchDir("gm-gitlab-browser-data-");
   const stub = await startGitLabStub("gitlab.com");
   const launched = await launchApp({
     homeDir: home,

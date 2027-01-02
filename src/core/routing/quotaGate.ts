@@ -31,7 +31,7 @@ export type QuotaGateReads = {
 };
 
 /**
- * A gate's reads from one computer's routing pool (`CrewMachines.served`):
+ * A gate's reads from one computer's routing pool (`StudioMachines.served`):
  * the models it serves, and its catalog and readings as read where they
  * run; the slots are the Models board's, which is the home's alone.
  */
@@ -96,7 +96,7 @@ export function quotaGateCleared(ref: string, reads: QuotaGateReads): boolean {
           .filter((effective) => effective.effectivePercentRemaining !== undefined);
         return measured.length === 0 || measured.some((effective) => !allowanceSpent(effective));
       }
-      // A spent allowance that keeps going on credits serves (INF-4104).
+      // A spent allowance that keeps going on credits serves.
       return !(row && allowanceSpent(row));
     });
   }

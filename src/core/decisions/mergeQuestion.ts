@@ -21,7 +21,7 @@ export type MergeFacts = {
   card: { title: string; text: string };
   files: ChangeFileStat[];
   projectMerges: boolean;
-  captainWords: string;
+  personWords: string;
   /**
    * The automation run the task's work came from, with its rule's name (or
    * its prompt's opening words) and schedule in English, so a direction
@@ -51,7 +51,7 @@ export function mergeQuestion(directions: readonly MergeDirection[]): DecisionQu
   };
   for (const d of directions) {
     // i18n-exempt: the options and instructions served to the decision model
-    if (d.origin === "captain-turn" && d.heard)
+    if (d.origin === "person-turn" && d.heard)
       criteria[`merge:d:${d.id}`] =
         `Direction d:${d.id} alone authorizes merging this whole change.`;
     // i18n-exempt: the options and instructions served to the decision model
@@ -104,7 +104,7 @@ export function mergeState(
       care: RIGOR_WORDS[input.care],
       review_at_offered_head: input.reviewAtHead,
       risk_radar: riskRadarFact(input.risk),
-      captain_words: input.captainWords,
+      person_words: input.personWords,
       applicable_directions: JSON.stringify(
         input.directions.map((d) => ({
           id: `d:${d.id}`,
@@ -279,7 +279,7 @@ export function mergeChoice(
   if (answer.value === "none") return everyRead ? "none" : "unsure";
   for (const d of directions) {
     if (answer.value === `ask:d:${d.id}`) return `ask:d:${d.id}`;
-    if (d.origin === "captain-turn" && d.heard && answer.value === `merge:d:${d.id}`) {
+    if (d.origin === "person-turn" && d.heard && answer.value === `merge:d:${d.id}`) {
       const reading = readings[d.id];
       if (!everyRead) return "unsure";
       if (reading === "none" || (reading?.startsWith("merge-") && radarMet(reading, risk)))
@@ -300,7 +300,7 @@ export type StartHold = "changed" | "unread" | "risk" | "ask" | "unsure";
  * or unsure; when it is a merge reading the declared ratings do not meet, or
  * an ask reading they meet, compared as `mergeChoice` compares them; or when
  * the merge question's choice is anything but that this direction covers the
- * whole change. The first mate cited the direction before the change existed,
+ * whole change. The GM cited the direction before the change existed,
  * so unsure, none, another direction's ask, an abstention or a failed call
  * leaves nothing the person said that permits this merge, and it asks.
  */
@@ -315,7 +315,7 @@ export function startHold(
     !current ||
     current.id !== cited.id ||
     current.revision !== cited.revision ||
-    current.origin !== "captain-turn" ||
+    current.origin !== "person-turn" ||
     !current.heard
   )
     return "changed";

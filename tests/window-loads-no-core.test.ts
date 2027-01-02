@@ -4,7 +4,7 @@ import { build, type Rollup } from "vite";
 import { expect, test, vi } from "vitest";
 
 /**
- * A window beside a run, or viewing another computer's first mate, loads none
+ * A window beside a run, or viewing another computer's GM, loads none
  * of the core's start in its main process: the core's start alone loads it, by
  * dynamic import (src/main/coreCode.ts). This builds the main entry with the
  * app's own bundler and reads which modules the chunks a start loads before
@@ -45,8 +45,8 @@ async function mainChunks(): Promise<Rollup.OutputChunk[]> {
       },
     },
     define: {
-      __FM_CONTRACT_REVISIONS__: "[]",
-      __INF_CONTRACT_CHANGES__: "[]",
+      __GM_CONTRACT_REVISIONS__: "[]",
+      __HEYGM_CONTRACT_CHANGES__: "[]",
     },
     build: {
       write: false,

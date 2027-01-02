@@ -21,8 +21,8 @@ import { DevicePairing } from "./pairing";
 import { PhoneDoor } from "./phoneDoor";
 
 /**
- * INF-1827's accepted plan, "Join by its address" at first launch, with the
- * captain's answers (the desktop's own SSH, a port on the row, the password
+ * An accepted plan, "Join by its address" at first launch, with the
+ * person's answers (the desktop's own SSH, a port on the row, the password
  * once): this computer signs in to the other over the person's own SSH and
  * runs the one fixed command there, which asks the HeyGM open there
  * for a computer link at its door. The other computer is a real door over
@@ -94,7 +94,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("asking a computer for a link by its addres
     expect(await at.remote.linkAt(sshd.address)).toEqual({ refused: "remote-login-off" });
   });
 
-  // The captain's choice on this change's review: joining by its address names the
+  // The person's choice on this change's review: joining by its address names the
   // step and port it could not reach, as adding a computer by its address does.
   it("names the step and port it could not reach, only to a program that asks for them", async () => {
     const sshd = await server();

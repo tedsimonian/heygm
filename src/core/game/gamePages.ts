@@ -8,23 +8,23 @@ import { GUIDED_STORES, STORE_GUIDES } from "@shared/game/storeGuides";
  * of the plan (docs/game-path.md, "The files"). Helpers read them before they work,
  * so they stay English, and each says only what the person answered.
  */
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const LEVEL = {
   never: "has never done it",
   little: "has done a little",
   comfortable: "is comfortable",
   professional: "is a professional",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const PURPOSE = {
   fun: "for fun",
   learn: "to learn",
   show: "to show people",
   sell: "to sell",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const HOURS = { few: "1 to 3", some: "4 to 10", many: "more than 10" };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const GENRE = {
   action2d: "2D action or platformer",
   roguelike_survival2d: "2D roguelike or survival",
@@ -42,7 +42,7 @@ const GENRE = {
   idle: "idle, it grows while the player is away",
   not_sure: "not decided yet",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const FEATURE = {
   physics: "things that fall, bounce and push",
   big_world: "a big open world",
@@ -51,29 +51,29 @@ const FEATURE = {
   story_choices: "story choices",
   top_graphics: "very realistic graphics",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const SIZE = {
   tiny: "tiny, a few minutes of play",
   small: "small, under an hour",
   medium: "medium, a few hours",
   large: "large, many hours",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const DEVICE = {
   old: "an old computer or phone",
   usual: "a usual one, a few years old",
   strong: "a strong gaming computer",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const CROWD = {
   few: "fewer than 10",
   dozens: "dozens",
   hundreds: "hundreds",
   thousands: "thousands",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const LOOK = { "2d": "2D", "3d": "3D, stylized", realistic3d: "3D, realistic" };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const STYLE = {
   pixel: "pixel art",
   drawn: "hand-drawn",
@@ -84,47 +84,47 @@ const STYLE = {
   clay: "clay or toy-like",
   realistic: "realistic",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const PALETTE = {
   dusk: "dusk: deep blue, plum, warm yellow light",
   forest: "forest: dark green, moss, cream",
   candy: "candy: pink, mint, sunny yellow",
   ink: "ink: black, paper white, one red",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const ARTIST = {
   helpers: "the GM makes it; ask before a costly job",
   me: "the person makes it",
   free: "free asset packs, each with its license written down",
   have: "the person already has some; look at it before making any, and ask where it is",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const WORK = {
   agent: "the GM builds it; the person plays and decides",
   visual: "the person wants a visual editor",
   code: "the person wants to write code",
 };
 
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const PLAYED = {
   yes: "played, and people want more",
   change: "played, and the person wants to change something first",
   not_yet: "nobody has played it yet",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const WHOLE = {
   yes: "yes, somebody played all of it",
   change: "played, and something must change first",
   not_yet: "nobody has played all of it yet",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const COMFORT = {
   captions: "text on screen for every sound that matters",
   buttons: "buttons the player can change",
   text: "bigger text",
   colors: "nothing shown by color alone",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const STORE = {
   itch: "itch.io",
   steam: "Steam",
@@ -133,14 +133,14 @@ const STORE = {
   console: "a console store",
   website: "their own website",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const SAFETY = {
   crash: "crash reports that ask the player first",
   feedback: "one clear place for feedback",
   version: "a version number players see, with each version's files kept",
   rights: "everything they did not make may be used in this game",
 };
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const OPEN = "_Not answered yet._";
 
 function page(title: string, rows: readonly (readonly [string, string | undefined])[]): string {
@@ -153,7 +153,7 @@ function page(title: string, rows: readonly (readonly [string, string | undefine
 }
 
 export function engineName(choice: EngineChoice): string {
-  // i18n-exempt: a page the crew reads, written in English
+  // i18n-exempt: a page the studio reads, written in English
   if (choice.kind === "none") return "no engine, plain code";
   if (choice.kind === "other") return choice.name;
   return isEngineId(choice.id) ? engineNameOf(choice.id) : choice.id;
@@ -163,7 +163,7 @@ export function engineName(choice: EngineChoice): string {
 const line = (words: string | undefined) => words?.replace(/\s+/g, " ").trim();
 
 /** A listed answer with the person's own words, which win where the two differ. */
-// i18n-exempt: pages the crew reads, written in English
+// i18n-exempt: pages the studio reads, written in English
 const both = (listed: string | undefined, own: string | undefined) =>
   own === undefined
     ? listed
@@ -187,7 +187,7 @@ export function gamePages(journey: Journey): Record<string, string> {
   const due = (page: string, step: OpenStepId, answer: unknown) =>
     ended(step) || answer !== undefined || journey.pages[page] !== undefined;
   if (due("setup.md", "idea", undefined)) {
-    // i18n-exempt: a page the crew reads, written in English
+    // i18n-exempt: a page the studio reads, written in English
     pages["setup.md"] = page(`${line(journey.name)}: setup`, [
       ...(own.levels ? [["What they know, in their words", line(own.levels)] as const] : []),
       ["Game design", levels && LEVEL[levels.design]],
@@ -207,7 +207,7 @@ export function gamePages(journey: Journey): Record<string, string> {
         "keep them all in one language file from the first day, never mixed into the code",
       ],
     ]);
-    // i18n-exempt: a page the crew reads, written in English
+    // i18n-exempt: a page the studio reads, written in English
     pages["concept.md"] = page(`${line(journey.name)}: concept`, [
       ["The idea, in their words", line(a.pitch)],
       ["Kind of game", both(a.genre && GENRE[a.genre], own.genre)],
@@ -250,14 +250,14 @@ export function gamePages(journey: Journey): Record<string, string> {
     ]);
   }
   if (due("look.md", "plan", a.style ?? own.style))
-    // i18n-exempt: a page the crew reads, written in English
+    // i18n-exempt: a page the studio reads, written in English
     pages["look.md"] = page(`${line(journey.name)}: look`, [
       ["Style", both(a.style && STYLE[a.style], own.style)],
       ["Colors", both(a.palette && PALETTE[a.palette], own.palette)],
       ["Who makes the final art", both(a.artist && ARTIST[a.artist], own.artist)],
     ]);
   if (due("engine.md", "prototype", a.engine))
-    // i18n-exempt: a page the crew reads, written in English
+    // i18n-exempt: a page the studio reads, written in English
     pages["engine.md"] = page(`${line(journey.name)}: engine`, [
       ["Engine", a.engine && line(engineName(a.engine))],
       [
@@ -273,7 +273,7 @@ export function gamePages(journey: Journey): Record<string, string> {
       ["Create, run, test, take pictures, measure speed, export", "untested"],
     ]);
   if (due("release.md", "polish", a.comfort ?? own.comfort))
-    // i18n-exempt: a page the crew reads, written in English
+    // i18n-exempt: a page the studio reads, written in English
     pages["release.md"] = page(`${line(journey.name)}: release`, [
       [
         "Build in, to help more people play",

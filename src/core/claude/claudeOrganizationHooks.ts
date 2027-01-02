@@ -2,7 +2,7 @@ import type { HookRun } from "@shared/hooks";
 import { clientHookKey } from "./claudePermissionMode";
 
 /**
- * A Claude crewmate's hooks with each organization's hook the client's own
+ * A Claude helper's hooks with each organization's hook the client's own
  * managed tier already runs left out (docs/hooks.md, "An organization's
  * hooks"): the same command never gates one call twice. One the policy
  * wrote in a way HeyGM refuses stays, since its refusal is the stop.

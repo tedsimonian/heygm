@@ -305,7 +305,7 @@ export function PanelMount({
     if (folded) railStore.expand(panel.id);
     else railStore.toggleCollapsed(panel.id);
   };
-  // The header is the panel's handle (INF-2344): a press that travels
+  // The header is the panel's handle: a press that travels
   // picks it up, ⌥ and an arrow on its controls moves it one place.
   const removable = removablePanel(panel);
   const onHeaderPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
@@ -320,7 +320,7 @@ export function PanelMount({
       zones: railZones,
       drop: (move) =>
         railStore.move(panel.id, move, knownArrangedPanels(pluginHost.sidePanels.list())),
-      // Only a panel the captain may remove offers the remove zone.
+      // Only a panel the person may remove offers the remove zone.
       ...(removable
         ? {
             remove: {

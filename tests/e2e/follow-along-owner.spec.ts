@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { joinHome } from "../../src/core/helper/join";
+import { joinHome } from "../../src/core/workMode/join";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { runLabelOf } from "../../src/shared/codeNames";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -17,9 +17,9 @@ import {
 import { thisUser } from "./thisUser";
 
 /**
- * Following along beside a command (docs/view.md, "Following along"; the review of INF-5409):
- * when the computer where the first mate lives adds this one by its address, it leaves a grant in
- * this computer's work folder, and a window beside an empty command's first mate follows along,
+ * Following along beside a command (docs/view.md, "Following along"; the review of an earlier task):
+ * when the computer where the GM lives adds this one by its address, it leaves a grant in
+ * this computer's work folder, and a window beside an empty command's GM follows along,
  * stopping that command, only when the command is the one its own starter owns, and offers no join
  * beside one started by hand. Data: a home app
  * on this computer, each window's throwaway data folder and HOME, and a stand-in for this
@@ -43,10 +43,10 @@ let standIn: ServiceManagerStandIn | null = null;
 /**
  * The work folder named for the work this window sets up once it follows along: a window whose
  * data folder a test isolated keeps its work inside it, and the work service it sets up carries a
- * named work folder (`HELPER_DATA_DIR`) but never the window's own, so the service opens this one.
+ * named work folder (`WORK_MODE_DATA_DIR`) but never the window's own, so the service opens this one.
  */
-function namedWork(userDataDir: string): { HEYGM_HELPER_DATA_DIR: string } {
-  return { HEYGM_HELPER_DATA_DIR: join(userDataDir, "work") };
+function namedWork(userDataDir: string): { HEYGM_WORK_MODE_DATA_DIR: string } {
+  return { HEYGM_WORK_MODE_DATA_DIR: join(userDataDir, "work") };
 }
 
 test.afterEach(() => {

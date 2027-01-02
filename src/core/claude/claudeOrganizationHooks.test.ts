@@ -6,7 +6,7 @@ import { clientRunsOnce } from "./claudeOrganizationHooks";
 import { claudeModePolicy } from "./claudePermissionMode";
 
 /**
- * INF-11292's approved plan, part organization-hooks: on Claude, "do not
+ * An approved plan, part organization-hooks: on Claude, "do not
  * run the same command twice there (no double gates)". The client's managed
  * tier runs its command hooks in every session unless that tier sets
  * `disableAllHooks` (read from the 0.3.234 SDK's client), so the app runs

@@ -1,24 +1,24 @@
-// The stage clock: the one time source the home character and its crew read.
+// The stage clock: the one time source the home character and its studio read.
 // Stage time advances by real time times a rate, so everything painted from
-// it - the character's turning, the crew's travel and spin, spawns,
+// it - the character's turning, the studio's travel and spin, spawns,
 // departures, packets, nudges, flickers and emotes - slows and stops together
 // and stays one coherent picture. DOM-free and time-injected like the
 // character's machine (./machine.ts); the shared instance is a module ref
 // like liveVoiceLevel, never store state.
 //
-// The captain's three levels (FI3-398): full speed away from the formation, a
-// tenth inside it, and a complete pause while the pointer is on a crewmate.
+// The person's three levels: full speed away from the formation, a
+// tenth inside it, and a complete pause while the pointer is on a helper.
 // Every change is eased, never a cut. At rate 1 stage time is real time minus
 // a constant, so a stage nobody has slowed is bit-identical to the raw frame
 // time, and at rate 0 it does not move at all.
 
 export const STAGE_CLOCK = {
-  /** The rate inside the formation's zone: the captain's "a tenth of normal". */
+  /** The rate inside the formation's zone: the person's "a tenth of normal". */
   slow: 0.1,
   /** Time constants of the ease, in seconds: about a third of a second down, 0.7 s back up. */
   dropSeconds: 0.11,
   riseSeconds: 0.23,
-  /** A pointer resting this long inside the zone, off every crewmate, lets the stage go. */
+  /** A pointer resting this long inside the zone, off every helper, lets the stage go. */
   restMs: 3000,
   /** The ease lands on its target once it is this close. */
   settle: 0.01,
@@ -89,12 +89,12 @@ export function stageNow(): number {
 }
 
 export type StageAttention = {
-  /** Someone is out to inspect: the formation has crew. */
-  crew: boolean;
+  /** Someone is out to inspect: the formation has studio. */
+  studio: boolean;
   /** The pointer is inside the formation's zone. */
   inZone: boolean;
-  /** The pointer is on a crewmate (or its name has the keyboard). */
-  onCrewmate: boolean;
+  /** The pointer is on a helper (or its name has the keyboard). */
+  onHelper: boolean;
   /** Ms since the pointer last moved. */
   restedMs: number;
 };
@@ -102,12 +102,12 @@ export type StageAttention = {
 /**
  * The rate the stage should ease toward. Away from the formation, or with
  * nobody out, it runs at full speed; inside the zone it slows until the
- * pointer has rested a while; on a crewmate it stops, for as long as the
+ * pointer has rested a while; on a helper it stops, for as long as the
  * pointer stays there.
  */
 export function stageRateTarget(attention: StageAttention | null): number {
-  if (!attention?.crew) return 1;
-  if (attention.onCrewmate) return 0;
+  if (!attention?.studio) return 1;
+  if (attention.onHelper) return 0;
   if (!attention.inZone || attention.restedMs >= STAGE_CLOCK.restMs) return 1;
   return STAGE_CLOCK.slow;
 }

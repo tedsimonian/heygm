@@ -39,7 +39,7 @@ export async function accountForOrigin(
     signInRefusal({
       host: found.host,
       name,
-      // i18n-exempt: a refusal served to the first mate, which stays English
+      // i18n-exempt: a refusal served to the GM, which stays English
       context: `${where.name ?? "This project"} could not be added. Sign in to an account that can open it, then try again.`,
     }),
   );

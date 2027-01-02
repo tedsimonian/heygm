@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { entriesMeet, listMatches, parseUrlFilter } from "./urlFilters";
 
 /**
- * The address lists an administrator writes for the crew's browser read as
+ * The address lists an administrator writes for the studio's browser read as
  * Chrome's URLBlocklist reads them (the approved plan's part "browser-native
  * rules"), so a list kept for Chrome is pasted as it is. Each case below is
  * one of the examples Chrome's own policy page gives for that format

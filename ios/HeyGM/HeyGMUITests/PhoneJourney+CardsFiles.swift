@@ -3,11 +3,11 @@ import XCTest
 
 /// The cards-files part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-7850 part 2, as the captain approved it: a card's files show as rows on the phone, each with Open, which reads
+    /// As the person approved it: a card's files show as rows on the phone, each with Open, which reads
     /// the file from the computer with a progress bar and Cancel and shows it in the system viewer, whose Share hands it
     /// on; five or more fold to three rows and a counting row with Show all, and no Save all.
     /// Data: the harbour answer note's five files, real copies the test home's core keeps and serves through its own
-    /// `inf:cards:file` read, with their names and sizes as the computer words them; the tide table takes two pieces.
+    /// `gm:cards:file` read, with their names and sizes as the computer words them; the tide table takes two pieces.
     /// Completion, on the iPhone and the iPad: the rows fold and open; a held read shows progress and Cancel, and folding
     /// keeps that row and its Cancel; Cancel stops it; a refused read keeps the row's name and size and shows the
     /// computer's words; the PDF opens showing its page, Share brings up the system's share sheet, and the viewer's close
@@ -29,7 +29,7 @@ extension PhoneJourney {
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
         reveal(toggle)
 
-        // Folded: the first three in the crewmate's order, then the count of the other two.
+        // Folded: the first three in the helper's order, then the count of the other two.
         XCTAssertEqual(rows.count, 3, app.debugDescription)
         XCTAssertEqual(rowLines(), Array(lines.prefix(3)))
         XCTAssertTrue(app.staticTexts["card-files-count"].label.hasPrefix("2 more files · "), app.debugDescription)
@@ -46,7 +46,7 @@ extension PhoneJourney {
         // The computer holds the fourth file's read: its row shows progress and Cancel, and folding keeps that row.
         let survey = rows.element(boundBy: 3)
         XCTAssertEqual(survey.staticTexts["card-file-line"].label, lines[3])
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:file"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:file"}"#)
         tapOnPhone(survey.buttons["card-file-open"])
         _ = try await home("card-action-held")
         let cancel = survey.buttons["card-file-cancel"]
@@ -70,7 +70,7 @@ extension PhoneJourney {
 
         // The computer holds the tide table's second piece: the first is written, and Cancel removes it while held.
         let tides = rows.element(boundBy: 1)
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:file","from":1048576}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:file","from":1048576}"#)
         tapOnPhone(tides.buttons["card-file-open"])
         _ = try await home("card-action-held")
         let firstPiece = try await copies()
@@ -82,7 +82,7 @@ extension PhoneJourney {
 
         // The computer refuses the next read: the row keeps its name and size and says why, in the computer's words.
         let refusal = "The app no longer keeps tide-table.csv: its card copies were removed. Ask for the file again."
-        _ = try await home("refuse-next-change", body: #"{"channel":"inf:cards:file","words":"\#(refusal)"}"#)
+        _ = try await home("refuse-next-change", body: #"{"channel":"gm:cards:file","words":"\#(refusal)"}"#)
         tapOnPhone(tides.buttons["card-file-open"])
         XCTAssertTrue(tides.staticTexts["card-file-failure"].waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(tides.staticTexts["card-file-failure"].label, refusal)
@@ -173,12 +173,12 @@ extension PhoneJourney {
         try await launchPhoneApp(app)
         try await noCopies("The app started again and kept a copy")
 
-        // INF-9315 part 1: after closing the card with Done, reopening it as a past card still draws its folded file
-        // rows and opens them through `inf:cards:file`.
+        // After closing the card with Done, reopening it as a past card still draws its folded file
+        // rows and opens them through `gm:cards:file`.
         showCard(againTitle)
         let noteDone = app.buttons["note-done"]
         XCTAssertTrue(noteDone.waitForPresence(timeout: 10), app.debugDescription)
-        // INF-14163: a note's button takes no press until its body has drawn.
+        // A note's button takes no press until its body has drawn.
         waitUntilEnabled(noteDone)
         tapOnPhone(noteDone)
         XCTAssertTrue(cardHeading(againTitle).waitForAbsence(timeout: 10), app.debugDescription)

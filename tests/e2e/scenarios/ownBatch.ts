@@ -6,14 +6,14 @@ import { MOCK_GITHUB_STORY, preparedRevision, prepareMockStory } from "./changeS
 import { mergeShellCall, mergeShellTurn } from "./mergeShell";
 
 /**
- * Hermetic replay for INF-3759 piece 1, batches of the captain's own, not a
- * claim that a live model obeys: one prompt has the first mate start a
- * crewmate for each named change of a project. Each crewmate commits one
+ * Hermetic replay for an earlier task, batches of the person's own, not a
+ * claim that a live model obeys: one prompt has the GM start a
+ * helper for each named change of a project. Each helper commits one
  * file, pushes its branch, prepares its story, confirms it with open_change
  * (which opens no pull request where the project gets batches of its own),
  * reads its pushed branch's checks and puts up its merge card. Nothing here
  * merges: the journey presses each card, and the app combines the approved
- * changes. INF-5097: a crewmate told its change was sent back from its
+ * changes. A helper told its change was sent back from its
  * batch repairs it in a new commit it pushes, declares the repair changed
  * work with check_change conflictRepair, which ends the kept approval, and
  * puts up a new merge card; its first step waits for the journey to let it
@@ -21,15 +21,15 @@ import { mergeShellCall, mergeShellTurn } from "./mergeShell";
  */
 export const OWN_BATCH_MARKER = "exercise a batch of my own";
 
-/** The prompt that starts one crewmate per named change in `project`. */
+/** The prompt that starts one helper per named change in `project`. */
 export const ownBatchPrompt = (project: string, changes: readonly string[]) =>
   `${SPAWN_PROMPT_MARKER} ${project} ${OWN_BATCH_MARKER} ${changes.join(" ")}`;
 
-/** A change's task title, as the first mate starts it. */
+/** A change's task title, as the GM starts it. */
 export const ownBatchTask = (project: string, change: string) =>
   `${project} ${OWN_BATCH_MARKER} ${change}`;
 
-/** A change's task goal, as the first mate starts it: its crewmate's brief names it on a `Goal:` line. */
+/** A change's task goal, as the GM starts it: its helper's brief names it on a `Goal:` line. */
 export const ownBatchGoal = (change: string) => `Keep the ${change} file`;
 
 /** A change's checked title: its merge card's title and its commit's subject in a batch. */
@@ -45,7 +45,7 @@ export const ownBatchChanged = (change: string) => `The ${change} file is kept w
 export const ownBatchRepaired = (change: string) => `${change}, repaired after its batch`;
 
 /**
- * INF-4759: the changes whose stories are long. Each fits a description on
+ * The changes whose stories are long. Each fits a description on
  * GitHub alone, and together they pass its 65,536-character limit, as the
  * stories of a large batch did.
  */
@@ -66,16 +66,16 @@ const PUSH = "git push --quiet origin HEAD";
 
 export const ownBatch: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) =>
-    wantsStream ? ownBatchMove(body, isFirstmate) : undefined;
+  ({ body, isGm, wantsStream }) =>
+    wantsStream ? ownBatchMove(body, isGm) : undefined;
 
-function ownBatchMove(body: string, firstmate: boolean): ScenarioAnswer | undefined {
-  const { user, results, pending } = firstmate
+function ownBatchMove(body: string, gm: boolean): ScenarioAnswer | undefined {
+  const { user, results, pending } = gm
     ? { ...sinceLastUser(body), pending: false }
     : mergeShellTurn(body, OWN_BATCH_MARKER);
   if (!user.includes(OWN_BATCH_MARKER)) return undefined;
   if (pending) return { text: "" };
-  if (firstmate) {
+  if (gm) {
     if (!user.includes(SPAWN_PROMPT_MARKER)) return undefined;
     if (results.length) return { text: "Opened." };
     const asked = user.slice(user.indexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
@@ -87,7 +87,7 @@ function ownBatchMove(body: string, firstmate: boolean): ScenarioAnswer | undefi
         .split(/\s+/)
         .filter(Boolean)
         .map((change) => ({
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
             title: ownBatchTask(project, change),
             goal: ownBatchGoal(change),

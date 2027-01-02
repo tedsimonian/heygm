@@ -6,7 +6,7 @@ import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { setThemeViaSettings } from "./theme";
 
 /**
- * The captain's presentation choices are the CORE's, not the window's
+ * The person's presentation choices are the CORE's, not the window's
  * (src/shared/preferences.ts): the theme in the `appearance` KV, the rail
  * collapse in `layout`. The proof is a relaunch with a FRESH WINDOW PROFILE
  * - Chromium's own per-origin storage wiped between runs, the app's
@@ -71,7 +71,7 @@ test("the theme and the rail collapse survive a relaunch with a fresh window pro
   }
 
   // The record is the core's database, not anything the window kept.
-  expect(existsSync(join(userDataDir, "firstmate.db"))).toBe(true);
+  expect(existsSync(join(userDataDir, "gm.db"))).toBe(true);
   // The wipe has to be real: Chromium writes "Local Storage" on every run,
   // and that is where the collapse state used to be kept.
   expect(wipeWindowProfile(userDataDir)).toContain("Local Storage");

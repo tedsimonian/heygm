@@ -1,5 +1,5 @@
 /**
- * A task's delivery facts as three records (INF-1296 piece 4,
+ * A task's delivery facts as three records (an earlier task,
  * `docs/task-record.md` "A task's change evidence and permissions"):
  *
  * - its change evidence, one `task_delivery_evidence` row: how it delivers
@@ -7,10 +7,10 @@
  *   checks, reviews, repair and round ledgers, live validation, the
  *   published story, its risk and the watches;
  * - its permissions and effects, one `task_permissions` row: the
- *   captain's merge approval with its lineage and the attempt in flight,
+ *   person's merge approval with its lineage and the attempt in flight,
  *   the completion offers a click approves, reviewed pull requests a
  *   merge card may name, write asks, required actions, the
- *   captain's override, a refused card, the validation permissions with
+ *   person's override, a refused card, the validation permissions with
  *   their effect states, and a settle that has not run;
  * - what stays on the delivery column as history: the closed policy
  *   snapshot and an older release's copy of the latest result.
@@ -30,7 +30,7 @@ export const PERMISSION_COLUMNS = {
   checkTarget: "check_target_json",
   writeAsks: "write_asks_json",
   requiredActionOffer: "required_action_offer_json",
-  captainAction: "captain_action_json",
+  personAction: "person_action_json",
   cardRefusal: "card_refusal_json",
   override: "override_json",
 } as const;
@@ -40,7 +40,7 @@ export type PermissionField = keyof typeof PERMISSION_COLUMNS;
 export const HISTORY_FIELDS = ["closedPolicies", "result"] as const;
 
 /** The fields the turn's declarations hold; the execution record keeps them, not these records. */
-const TURN_FIELDS = new Set(["captainWait", "finishedAt", "needsFirstmate", "checkBack"]);
+const TURN_FIELDS = new Set(["personWait", "finishedAt", "needsGm", "checkBack"]);
 
 /** The format of an evidence row; a later format names its own number. */
 export const EVIDENCE_FORMAT = 1;
@@ -176,9 +176,9 @@ export function composeDelivery(
     ...changes,
     ...permissionFields(permissions, changes.liveValidation),
   };
-  // Captain INF-1555 F12: discard only the obsolete current cache.
+  // Person an earlier task F12: discard only the obsolete current cache.
   // Its old declarations and timeline remain history, never merge authority.
-  delete delivery.crewVerdict;
+  delete delivery.studioVerdict;
   return delivery;
 }
 
@@ -189,7 +189,7 @@ type SavedDatabase = {
 /**
  * For a tool that reads a saved database's `tasks` rows itself: each row's
  * `delivery_json` as the app reads its delivery facts, its change evidence
- * and permissions in it (INF-1296 piece 4). A database from before those
+ * and permissions in it. A database from before those
  * records kept them in the column already, so its rows read unchanged.
  */
 export function savedDeliveryReader(

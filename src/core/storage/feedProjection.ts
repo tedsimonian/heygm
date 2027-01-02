@@ -3,9 +3,9 @@ import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 
 /**
- * The feed's grouped view, kept between reads (INF-2971's first finding).
+ * The feed's grouped view, kept between reads (an earlier task's first finding).
  * The feed shows the newest feed-worthy events, with a program and its
- * direct parts sharing one row at their latest event (INF-1137, INF-1348).
+ * direct parts sharing one row at their latest event.
  * Grouping the whole history on every read walked every feed-worthy event
  * on the main thread each time the feed changed, and its cost grew with
  * every day of use. This keeps the newest groups for each connection and,
@@ -43,24 +43,24 @@ type Kept = {
 const kept = new WeakMap<AppDatabase, Kept>();
 
 /** The connection function each trigger calls with the event id or 0 it touched. */
-const TOUCH = "fm_feed_touched";
+const TOUCH = "gm_feed_touched";
 
 /** Each write the fold cannot see; `id` 0 makes the view stale whatever it read. */
 const TRIGGERS: Record<string, string> = {
-  fm_feed_event_inserted: `AFTER INSERT ON task_events WHEN NEW.feed = 1
+  gm_feed_event_inserted: `AFTER INSERT ON task_events WHEN NEW.feed = 1
     BEGIN SELECT ${TOUCH}(NEW.id); END`,
-  fm_feed_event_updated: `AFTER UPDATE ON task_events WHEN OLD.feed = 1 OR NEW.feed = 1
+  gm_feed_event_updated: `AFTER UPDATE ON task_events WHEN OLD.feed = 1 OR NEW.feed = 1
     BEGIN SELECT ${TOUCH}(min(OLD.id, NEW.id)); END`,
-  fm_feed_event_deleted: `AFTER DELETE ON task_events WHEN OLD.feed = 1
+  gm_feed_event_deleted: `AFTER DELETE ON task_events WHEN OLD.feed = 1
     BEGIN SELECT ${TOUCH}(OLD.id); END`,
-  fm_feed_task_parent: `AFTER UPDATE OF parent_id ON tasks
+  gm_feed_task_parent: `AFTER UPDATE OF parent_id ON tasks
     WHEN OLD.parent_id IS NOT NEW.parent_id BEGIN SELECT ${TOUCH}(0); END`,
-  fm_feed_task_deleted: `AFTER DELETE ON tasks BEGIN SELECT ${TOUCH}(0); END`,
-  fm_feed_program_inserted: `AFTER INSERT ON task_programs BEGIN SELECT ${TOUCH}(0); END`,
-  fm_feed_program_updated: `AFTER UPDATE ON task_programs
+  gm_feed_task_deleted: `AFTER DELETE ON tasks BEGIN SELECT ${TOUCH}(0); END`,
+  gm_feed_program_inserted: `AFTER INSERT ON task_programs BEGIN SELECT ${TOUCH}(0); END`,
+  gm_feed_program_updated: `AFTER UPDATE ON task_programs
     WHEN OLD.value_json IS NOT NEW.value_json OR OLD.task_id IS NOT NEW.task_id
     BEGIN SELECT ${TOUCH}(0); END`,
-  fm_feed_program_deleted: `AFTER DELETE ON task_programs BEGIN SELECT ${TOUCH}(0); END`,
+  gm_feed_program_deleted: `AFTER DELETE ON task_programs BEGIN SELECT ${TOUCH}(0); END`,
 };
 
 const PROGRAM = `CASE

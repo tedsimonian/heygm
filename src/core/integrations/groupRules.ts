@@ -6,7 +6,7 @@ import type { IntegrationGroupRule } from "./store";
  * Group rules (docs/integrations.md, "Group rules"): one press on a
  * connection's Reads or Changes line sets every action of that effect the
  * place does not mark destructive, a paid one never, and leaves a standing
- * rule that a tool the place adds later takes (the captain's answer "Yes: it takes its
+ * rule that a tool the place adds later takes (the person's answer "Yes: it takes its
  * group's rule at once"). Every action keeps its own rule: the pressed
  * group's actions, every action not following its group at that press,
  * and any action a press on its own rule set are known, and a known tool

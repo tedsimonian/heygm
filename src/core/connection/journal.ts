@@ -108,8 +108,8 @@ export class EventJournal {
  * what the newest of each leaves (docs/connection.md, "Catching up").
  */
 export const WHOLE_LISTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ["inf:cards", new Set(["inf:cards"])],
-  ["inf:tasks", new Set(["inf:tasks", "inf:tasks:delta"])],
+  ["gm:cards", new Set(["gm:cards"])],
+  ["gm:tasks", new Set(["gm:tasks", "gm:tasks:delta"])],
 ]);
 
 /** One push of a replay, or the empty push standing in for a whole list a later one replaces. */

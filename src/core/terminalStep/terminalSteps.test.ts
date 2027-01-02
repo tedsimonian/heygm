@@ -1,4 +1,4 @@
-import type { CaptainAction } from "@shared/requiredActions";
+import type { PersonAction } from "@shared/requiredActions";
 import type { TerminalStepResult, TerminalStepRun } from "@shared/terminalStep";
 import { describe, expect, it } from "vitest";
 import type { TypedWake } from "../orchestrator/wakes";
@@ -12,7 +12,7 @@ import { type TerminalStepComputer, TerminalSteps, type TerminalStepsHost } from
 
 const COMMAND = "sudo darwin-rebuild switch --flake .#my-mac";
 
-function action(on: string[], completion: "terminal" | "manual" = "terminal"): CaptainAction {
+function action(on: string[], completion: "terminal" | "manual" = "terminal"): PersonAction {
   return {
     requirements: [
       {
@@ -57,7 +57,7 @@ function setup(options: {
   const completed: unknown[] = [];
   const opened: { computer: string; run: TerminalStepRun }[] = [];
   const host: TerminalStepsHost = {
-    task: (id) => (id === "task-1" ? { key: "INF-7", status: "open", action: step } : undefined),
+    task: (id) => (id === "task-1" ? { key: "HGM-7", status: "open", action: step } : undefined),
     ready: () => true,
     complete: (id, generation, ran) => {
       completed.push({ id, generation, ran });
@@ -151,7 +151,7 @@ describe("Run in Terminal", () => {
     expect(f.told).toEqual([]);
   });
 
-  it("offers a step that exited 3 again and tells the first mate with its output", async () => {
+  it("offers a step that exited 3 again and tells the GM with its output", async () => {
     const f = setup({
       on: ["this-mac"],
       front: ["this-mac"],
@@ -165,7 +165,7 @@ describe("Run in Terminal", () => {
       {
         facts: {
           kind: "terminal-step",
-          task: { id: "task-1", key: "INF-7" },
+          task: { id: "task-1", key: "HGM-7" },
           card: { id: "card-rebuild", title: "Rebuild this Mac's system" },
           computer: "Studio",
           exit: 3,
@@ -175,7 +175,7 @@ describe("Run in Terminal", () => {
     ]);
   });
 
-  it("offers a step again without waking anyone when the captain closed the terminal", async () => {
+  it("offers a step again without waking anyone when the person closed the terminal", async () => {
     const f = setup({
       on: ["this-mac"],
       front: ["this-mac"],
@@ -199,7 +199,7 @@ describe("Run in Terminal", () => {
     expect(f.offered).toEqual(["task-1"]);
   });
 
-  it("never completes a step the captain confirms by hand, even on exit 0", async () => {
+  it("never completes a step the person confirms by hand, even on exit 0", async () => {
     const f = setup({ on: ["this-mac"], front: ["this-mac"], completion: "manual" });
     f.steps.check(f.press, "task-1");
     await f.steps.start(f.press);
@@ -211,7 +211,7 @@ describe("Run in Terminal", () => {
     let finish: (result: TerminalStepResult) => void = () => {};
     const f = setup({ on: ["this-mac"], front: ["this-mac"] });
     const steps = new TerminalSteps({
-      task: () => ({ key: "INF-7", status: "open", action: action(["this-mac"]) }),
+      task: () => ({ key: "HGM-7", status: "open", action: action(["this-mac"]) }),
       ready: () => true,
       complete: () => true,
       opened: () => {},

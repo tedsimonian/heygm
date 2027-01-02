@@ -13,8 +13,8 @@ import { TaskService } from "../tasks/taskService";
 import { ChangePresentations } from "./changePresentations";
 
 /**
- * INF-8259's approved plan: a story's sections, declared by a runbook or
- * written by the crewmate, are checked and filled when the story is saved.
+ * An approved plan: a story's sections, declared by a runbook or
+ * written by the helper, are checked and filled when the story is saved.
  * Data that fails its schema is refused, naming the path; a section a
  * runbook asks for is refused missing only on a task the ask was served to.
  */
@@ -40,7 +40,7 @@ function arrange(served: string[][] | undefined) {
     id: TASK,
     title: "Name the sign in button",
     prompt: "The screen reader reads the sign in button as button",
-    branch: `fm/task-${TASK}`,
+    branch: `heygm/task-${TASK}`,
     worktreeDir: worktree,
     repoDir: worktree,
     status: "idle",
@@ -127,7 +127,7 @@ describe("a story's sections when it is saved", () => {
     expect(at.tasks.delivery.changePresentation(TASK)).toBeUndefined();
   });
 
-  it("refuses a section that is neither a declared one nor the crewmate's own", async () => {
+  it("refuses a section that is neither a declared one nor the helper's own", async () => {
     const at = arrange(undefined);
     await expect(
       at.prepare({
@@ -143,7 +143,7 @@ describe("a story's sections when it is saved", () => {
     expect(at.tasks.delivery.changePresentation(TASK)).toBeUndefined();
   });
 
-  it("draws the crewmate's own section at its place on the card and as text in the pull request", async () => {
+  it("draws the helper's own section at its place on the card and as text in the pull request", async () => {
     const at = arrange(undefined);
     const body = join(at.bodies, "load-test.html");
     writeFileSync(body, "<p>Held 200 sign ins a second for ten minutes.</p>");

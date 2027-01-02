@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { prepareReset, type ResetPrepareDeps, resetScope } from "./prepare";
 
 /**
- * The first mate's side of a reset (docs/reset.md, "Before it quits"): it
+ * The GM's side of a reset (docs/reset.md, "Before it quits"): it
  * undoes what the folder's deletion alone would leave elsewhere, and a step
  * that fails or times out is counted, never stops the next.
  */
@@ -46,13 +46,13 @@ function deps(overrides: Partial<ResetPrepareDeps> = {}) {
   return { steps, deps: { ...base, ...overrides } };
 }
 
-describe("the first mate's side of a reset", () => {
+describe("the GM's side of a reset", () => {
   it("is asked only by the window's own program, so no agent can start a reset", () => {
     // Program-only channels are refused to the command and never forwarded
-    // to the page (captainCommands.test.ts owns that refusal).
-    expect(PROGRAM_ONLY_CHANNELS.has("inf:app:reset-prepare")).toBe(true);
-    // The reset itself is a host channel, which the first mate never serves.
-    expect(CORE_INVOKE_CHANNELS).not.toContain("inf:app:reset");
+    // to the page (personCommands.test.ts owns that refusal).
+    expect(PROGRAM_ONLY_CHANNELS.has("gm:app:reset-prepare")).toBe(true);
+    // The reset itself is a host channel, which the GM never serves.
+    expect(CORE_INVOKE_CHANNELS).not.toContain("gm:app:reset");
   });
 
   it("counts the open tasks the reset stops", () => {
@@ -98,7 +98,7 @@ describe("the first mate's side of a reset", () => {
     expect(steps).toContain("remove integration github");
   });
 
-  // INF-14427's plan: Reset HeyGM ends every open card link first, and its question says how many.
+  // A plan: Reset HeyGM ends every open card link first, and its question says how many.
   it("ends the open card links before anything else, while their owner keys are kept, and counts them for the question", async () => {
     const { steps, deps: d } = deps();
     const cardLinks = {

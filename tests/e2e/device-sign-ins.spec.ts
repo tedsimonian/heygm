@@ -9,14 +9,14 @@ import type { ClaudeModelRow } from "../../src/core/claude/claudeModelCatalog";
 import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
 import { acquireSessionLease } from "../../src/core/claude/claudeStoreLease";
-import { startComputerAccounts } from "../../src/core/helper/accounts";
-import { joinHome } from "../../src/core/helper/join";
-import { startSignIns } from "../../src/core/helper/signIns";
 import type { HostKeychain, HostKeychainQuery } from "../../src/core/host";
 import { configureGitRoute } from "../../src/core/hostEnv";
-import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
+import { personTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import type { QuotaHttp } from "../../src/core/quota/http";
+import { startComputerAccounts } from "../../src/core/workMode/accounts";
+import { joinHome } from "../../src/core/workMode/join";
+import { startSignIns } from "../../src/core/workMode/signIns";
 import { DEVICE_FORGE_WORDS } from "../../src/renderer/src/settings/deviceForgeWords";
 import type { ACTIONS } from "../../src/shared/actions";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
@@ -41,7 +41,6 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { showEveryAi } from "./connectList";
-import { waitForFirstmateIdle } from "./crew";
 import {
   addCustomHeader,
   customApiBlock,
@@ -56,8 +55,8 @@ import { showComputerAccounts, showHomeAccounts } from "./deviceFixtures";
 import { type GitHubStub, STUB_USER_CODE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
-import { askFirstmate } from "./lastTurn";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
+import { askGm } from "./lastTurn";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import { writeMockClaudeClient } from "./mockClaudeClient";
@@ -76,17 +75,18 @@ import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
 import { openSettingsPlace, settingsTab } from "./settingsPlaces";
 import { expectNoCard, showCard, shownCard, shownCardFrame } from "./stack";
+import { waitForGmIdle } from "./studio";
 import { focusOn, pressKey, typeInto, untilFocused } from "./windowKeys";
 
 const OPENAI_KEY = ["sk", "e2e-custom-here"].join("-");
 
 /**
  * A computer that runs work signs in to its own subscriptions from the Mac
- * where Firstmate lives (docs/helper.md, "Its own sign-ins"; design skill
+ * where GM lives (docs/work-mode.md, "Its own sign-ins"; design skill
  * `components/devices/SignInOnAMac`): Settings -> Intelligence lists it in
  * its own group, its chips start a sign-in there, the aside draws the flow
- * that runs there, Firstmate's card opens it with the sign-in started, and
- * the allowance it reads shows in its row. What the captain types goes to
+ * that runs there, GM's card opens it with the sign-in started, and
+ * the allowance it reads shows in its row. What the person types goes to
  * that computer once: nothing the home saves holds it.
  *
  * Settings -> Integrations does the same for the computer's own GitHub
@@ -269,9 +269,9 @@ function savedPasswords(allows: boolean, holds: (service: string) => boolean = (
 function recordOpens(launched: LaunchedApp): Promise<void> {
   return readInMain(() =>
     launched.app.evaluate(({ shell }) => {
-      const marks = globalThis as { __fmOpened?: string[] };
-      marks.__fmOpened ??= [];
-      const recorded = marks.__fmOpened;
+      const marks = globalThis as { __gmOpened?: string[] };
+      marks.__gmOpened ??= [];
+      const recorded = marks.__gmOpened;
       shell.openExternal = async (url: string) => {
         recorded.push(url);
       };
@@ -281,7 +281,7 @@ function recordOpens(launched: LaunchedApp): Promise<void> {
 
 function opened(launched: LaunchedApp): Promise<string[]> {
   return readInMain(() =>
-    launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+    launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
   );
 }
 
@@ -380,7 +380,7 @@ async function signInClaudeThere(page: Page, deviceId: string) {
 
 let restoreFetch: (() => void) | undefined;
 let github: GitHubStub | undefined;
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   claudeSpent = false;
@@ -406,7 +406,7 @@ async function homeAndComputer(
     keychain?: HostKeychain;
     /** GitHub CLI on that computer, by its path; none otherwise, so the one on this Mac is never found. */
     githubCli?: string;
-    /** That computer runs the built app's own version, as a move of the first mate needs. */
+    /** That computer runs the built app's own version, as a move of the GM needs. */
     sameVersion?: true;
     /** Lays out that computer's data folder before it starts, such as its saved accounts. */
     prepare?: (dataDir: string) => void;
@@ -446,7 +446,7 @@ async function homeAndComputer(
   });
   if (!joined.ok) throw new Error(joined.reason);
   options.prepare?.(dataDir);
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -516,12 +516,12 @@ function projectWithOrigin(): string {
   return studio;
 }
 
-/** The captain's words, answered by the first mate's scripted calls. */
+/** The person's words, answered by the GM's scripted calls. */
 async function askWithCalls(app: LaunchedApp, words: string, calls: ScriptedCall[]): Promise<void> {
   if (!app.mockProvider) throw new Error("Asking the GM needs the mock provider");
-  await waitForFirstmateIdle(app.page);
-  const answer = app.mockProvider.scriptFirstmateTurn(
-    served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
+  await waitForGmIdle(app.page);
+  const answer = app.mockProvider.scriptGmTurn(
+    served({ kind: "user", origin: "person", body: renderWake(personTurn(words, false)) }),
     calls,
   );
   const input = promptInput(app.page);
@@ -556,7 +556,7 @@ test("a computer signs in to its own subscriptions from Settings here, and nothi
   const aside = group.locator('[data-sign-in-step="openrouter"]');
   const send = aside.getByRole("button", { name: `Send to ${PLACE.who}`, exact: true });
   await expect(send).toBeDisabled();
-  // The captain's accepted row 6: the home owns the prompt, not this mounted tab.
+  // The person's accepted row 6: the home owns the prompt, not this mounted tab.
   const [before] = await page.evaluate(() => window.heygm.devices.signIns());
   const signInId = before?.flows?.find((flow) => flow.target === "account")?.signInId;
   expect(signInId).toBeTruthy();
@@ -676,7 +676,7 @@ test("a computer signs in to Claude with the link opened here and the code it sh
 
 test("a computer's Claude row says why its allowance is not read there when macOS would have to ask", async () => {
   // The account's own login there, made from a pasted code; macOS there would
-  // ask before Firstmate reads it.
+  // ask before GM reads it.
   const claude = scriptedClaude();
   const saved = savedPasswords(false, claude.holds);
   const { page, deviceId } = await homeAndComputer({
@@ -710,7 +710,7 @@ test("a computer's Claude row says why its allowance is not read there when macO
   expect(claude.ownLogins()).toBe(0);
 });
 
-// INF-8204, the captain's claude-folder answer: every Claude account there, the first
+// The person's claude-folder answer: every Claude account there, the first
 // included, signs in once into a folder of its own, and the terminal's login there stays.
 test("a computer already signed in to Claude signs a new account in with a code into its own folder, and leaves that login", async () => {
   // Claude Code there is signed in, its login in that Mac's saved passwords alone.
@@ -744,7 +744,7 @@ test("a computer already signed in to Claude signs a new account in with a code 
   expect(claude.terminalSignedIn()).toBe(true);
 });
 
-// INF-8661's approved plan, part 4: the home asks a computer's Claude account
+// An approved plan, part 4: the home asks a computer's Claude account
 // still on that computer's Terminal login for its one sign-in by the rule it
 // asks its own by, naming the organization its client signs in under, and
 // asks again once a sign-in there ends with the account still on that login.
@@ -830,7 +830,7 @@ test("a computer's own Claude account keeps going on credits, turned on by keys 
   await pressKey(kebab, "Enter");
   const item = page.locator('[data-menu-item="keep-going"]');
   await expect(item).toHaveText(new RegExp(m.settingsSubscriptionsMenuKeepGoing()));
-  // The menu opens on Prefer for crew work, as this Mac's rows do; Use on is
+  // The menu opens on Prefer for studio work, as this Mac's rows do; Use on is
   // next, then the switch.
   await expect(page.locator('[data-menu-item="prefer"]')).toBeFocused();
   await page.keyboard.press("ArrowDown");
@@ -853,8 +853,8 @@ test("a computer's own Claude account keeps going on credits, turned on by keys 
 // providers"): a Claude row on a computer that runs work offers Check for
 // new models as this Mac's rows do, its client there is asked while a
 // session there holds the account's store, and the row names the model it
-// gained; the first mate's models-check reaches that row the same way.
-test("a computer's Claude row checks for new models there while a session uses the account, from its menu here or the first mate", async () => {
+// gained; the GM's models-check reaches that row the same way.
+test("a computer's Claude row checks for new models there while a session uses the account, from its menu here or the GM", async () => {
   const claude = scriptedClaude();
   const saved = savedPasswords(true, claude.holds);
   // The client there before and after a new Sonnet shipped: the shipped
@@ -887,7 +887,7 @@ test("a computer's Claude row checks for new models there while a session uses t
   const folder = listed.folders[0];
   if (!folder) throw new Error("the client there read no list");
   listed.rows = [{ value: gained.id }, ...current];
-  // A crewmate's session there holds the account's store for the whole press.
+  // A helper's session there holds the account's store for the whole press.
   const release = await acquireSessionLease(folder);
   try {
     const before = listed.folders.length;
@@ -922,11 +922,11 @@ test("a computer's Claude row checks for new models there while a session uses t
     });
 
     const pressed = listed.folders.length;
-    // The first mate's prompt is behind Settings, which Escape closes.
+    // The GM's prompt is behind Settings, which Escape closes.
     await page.keyboard.press("Escape");
     await ask(page, "models-check", { accountId, deviceId });
     await expect.poll(() => listed.folders.length, { timeout: 25_000 }).toBeGreaterThan(pressed);
-    // The first mate is told what the row was: the read there landed, asked as Claude Code 2.1.356.
+    // The GM is told what the row was: the read there landed, asked as Claude Code 2.1.356.
     const answered = () =>
       (app.mockProvider?.requestBodies() ?? [])
         .flatMap((body) => latestServedTurn(body)?.toolResults ?? [])
@@ -961,7 +961,7 @@ test("a computer's own account is preferred, renamed and paused by keys from its
   await expect(prefer).toHaveText(new RegExp(m.settingsSubscriptionsMenuPrefer()));
   await expect(prefer).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(row.locator("[data-crew-preferred]")).toBeVisible();
+  await expect(row.locator("[data-studio-preferred]")).toBeVisible();
   await expect(prefer).toHaveAttribute("aria-checked", "true");
   await page.keyboard.press("Escape");
 
@@ -998,7 +998,7 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   const { app, page, deviceId, dataDir } = await homeAndComputer({ github });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
 
-  // The captain: these sign-ins do not belong in Projects "any more. it should
+  // The person: these sign-ins do not belong in Projects "any more. it should
   // be only in integrations tab". Projects draws no sign-in, this Mac's or the
   // computer's, and no pointer to them.
   await openSettingsPlace(page, "games");
@@ -1053,19 +1053,19 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
   expect(savedText(dataDir).filter(({ text }) => text.includes(COMPUTER_GITHUB))).toEqual([]);
 });
 
-// INF-5326's approved plan, piece 2, and its review: the first mate's card for a computer's own
-// act opens that computer's row, where only the captain's click acts, or starts its GitHub sign-in
+// An approved plan, piece 2, and its review: the GM's card for a computer's own
+// act opens that computer's row, where only the person's click acts, or starts its GitHub sign-in
 // here; and none goes up where the row shows no such control. The computer is the one this file
 // joins, on the built app's version, with the GitHub stand-in; the completion signal is the
 // chosen row with its control, nothing started, the computer's code, and no card for a refusal.
-test("the first mate's cards for a computer open its row or its GitHub sign-in, and none goes up where its row has no such control", async () => {
+test("the GM's cards for a computer open its row or its GitHub sign-in, and none goes up where its row has no such control", async () => {
   github = await startGitHubStub();
   const { page, deviceId } = await homeAndComputer({ github, sameVersion: true });
   const askFor = (action: keyof typeof ACTIONS, value: unknown) =>
-    askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+    askGm(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
   const devices = await page.evaluate(() => window.heygm.devices.list());
 
-  await test.step("joined by a command, it has no address to change, and one first mate needs no keeping", async () => {
+  await test.step("joined by a command, it has no address to change, and one GM needs no keeping", async () => {
     const computer = devices.find((device) => device.id === deviceId);
     expect(() => offeredCard("device-change-address", { deviceId }, devices)).toThrow(
       "not added by its address",
@@ -1077,13 +1077,13 @@ test("the first mate's cards for a computer open its row or its GitHub sign-in, 
     await expect(page.locator("[data-settings-column]")).toHaveCount(0);
   });
 
-  await test.step("the home-move card chooses its row, where the captain's own button is, and starts nothing", async () => {
+  await test.step("the home-move card chooses its row, where the person's own button is, and starts nothing", async () => {
     const offer = offeredCard("home-move", { deviceId }, devices);
     await askFor("home-move", { deviceId });
     const card = await handoverCard(page, offer);
     await pressKey(card.getByRole("button", { name: offer.label, exact: true }), "Enter");
     const row = page.locator(`[data-device-row="${deviceId}"]`);
-    // The captain's own choice is that row's switch, Runs your GM.
+    // The person's own choice is that row's switch, Runs your GM.
     await expect(row.locator('[data-ability="runs"]').getByRole("switch")).toHaveAttribute(
       "aria-checked",
       "false",
@@ -1189,7 +1189,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
   };
 }
 
-// INF-3145, the captain's user: registering a separate computer, its GitHub
+// The person's user: registering a separate computer, its GitHub
 // sign-in "doesn't have the recent change where it allows to sign with GH via
 // already authenticated cli".
 test("a computer signs in to GitHub through its own GitHub CLI from Settings -> Games and tools here", async () => {
@@ -1244,8 +1244,8 @@ test("a custom API added on a computer is kept there and its model can be placed
   if (!port) throw new Error("The stand-in provider did not start.");
   const api = await startCustomApiFixture(port, undefined, {
     object: "list",
-    // A crewmate prompt is never sent past its model's window (docs/inbox.md, "The honest
-    // retry"), and this journey runs a crewmate turn on the model, so it lists a window that
+    // A helper prompt is never sent past its model's window (docs/inbox.md, "The honest
+    // retry"), and this journey runs a helper turn on the model, so it lists a window that
     // holds one.
     data: [{ id: "operator-model", context_length: 200_000, max_completion_tokens: 4096 }],
   });
@@ -1297,7 +1297,7 @@ test("a custom API added on a computer is kept there and its model can be placed
       block.block.getByRole("button", { name: "Disconnect", exact: true }),
     ).toBeVisible();
     await expect(block.block.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
-    await expect(block.firstmate("operator-model")).toHaveCount(0);
+    await expect(block.gm("operator-model")).toHaveCount(0);
 
     const models = await openModelsBoard(page);
     const off = levelLane(models, "off");
@@ -1335,7 +1335,7 @@ test("a custom API added on a computer is kept there and its model can be placed
     expect(savedText(app.userDataDir).some(({ text }) => text.includes(key))).toBe(false);
     expect(savedText(dataDir).some(({ text }) => text.includes(key))).toBe(true);
 
-    // INF-9941's plan, part 1: "a connection's copy on a computer that runs
+    // A plan, part 1: "a connection's copy on a computer that runs
     // work shows the same line". A task on that computer runs on its model,
     // the home books the turn under that computer's own account id, and the
     // computer's block here says the month from it.
@@ -1357,7 +1357,7 @@ test("a custom API added on a computer is kept there and its model can be placed
     await leaveSettings(page);
     await askWithCalls(app, "Tidy the readme in studio on the Studio model.", [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Tidy the readme",
           goal: "The readme is tidy.",
@@ -1393,7 +1393,7 @@ test("a custom API added on a computer is kept there and its model can be placed
   }
 });
 
-// INF-6581's plan, piece 3: a connection here is used on a computer that runs
+// A plan, piece 3: a connection here is used on a computer that runs
 // work, which keeps its own key, runs its own check and follows later edits.
 test("a custom API here is used on a computer, which keeps its own key and follows its edits", async () => {
   test.setTimeout(150_000);
@@ -1526,7 +1526,7 @@ test("a custom API here is used on a computer, which keeps its own key and follo
   }
 });
 
-// INF-8364's plan, part 4 (the captain's answer "borrow"): Use checks the
+// A plan, part 4 (the person's answer "borrow"): Use checks the
 // first model this Mac checked with that computer's own key, and each other
 // model its list names takes this Mac's check; one it does not list is checked
 // there. Approve again, after a change here holds it there, does the same.
@@ -1668,7 +1668,7 @@ test("a custom API used on a computer, and approved again there, checks there on
   }
 });
 
-// INF-6581's plan, piece 3: a connection from the connection file here is
+// A plan, piece 3: a connection from the connection file here is
 // used on a computer too, and the file moving its address pauses it there
 // until it is approved again there, which leaves one working connection.
 test("a connection from the connection file here is used on a computer, and a new address there is approved again there", async () => {
@@ -1724,7 +1724,7 @@ test("a connection from the connection file here is used on a computer, and a ne
     await file.pending("team-gateway").approve.click();
     const f = customApiForm(page);
     // A person ticks the HTTP box after reading where Save sends, so each tick
-    // first waits for the line under the address to name it (INF-6840).
+    // first waits for the line under the address to name it.
     const approveHttp = async (address: string) => {
       await expect(f.sendsTo).toContainText(address);
       await f.http.check();

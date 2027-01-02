@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-10796: in a right-to-left language a Swipe to decide card moved and leaned against the finger, because SwiftUI
+/// In a right-to-left language a Swipe to decide card moved and leaned against the finger, because SwiftUI
 /// mirrors the deck's offset and lean there, while the throw made the choice on the side the finger headed to. The deck
 /// places a full-width card as a 60-point drag each way places it, in each layout direction, and the window's pixels
 /// say where the card went, which way it leans and which edge the bookmark comes out of.

@@ -1,4 +1,3 @@
-import type { AllowanceOffer, CaptainAllowance } from "@shared/captainAllowances";
 import type {
   CheckRepairLedger,
   MergeRepairDeclaration,
@@ -8,10 +7,11 @@ import type { CheckSnapshot, MainCheckEvidence } from "@shared/checkSnapshot";
 import type { HoldOverride } from "@shared/holds";
 import type { LiveValidation } from "@shared/liveValidation";
 import type { MergeReview } from "@shared/mergeReview";
+import type { AllowanceOffer, PersonAllowance } from "@shared/personAllowances";
 import type { CommittedPlacement } from "@shared/placement";
 import type { ProjectFileChange, ProjectSettingChange } from "@shared/projectFiles";
 import type { RoundLines } from "@shared/provenance";
-import type { CaptainAction, RequiredActionOffer } from "@shared/requiredActions";
+import type { PersonAction, RequiredActionOffer } from "@shared/requiredActions";
 import type { ReviewRisk, ReviewVerdict } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
 import type { WorkShape } from "@shared/routingPolicy";
@@ -60,7 +60,7 @@ export type TaskGate = {
    * time, or the user (a parked decision, or an explicit reasoning ask that
    * cannot be served yet). "After another task" is a `blocks` link now.
    */
-  kind: "quota-reset" | "at-time" | "captain";
+  kind: "quota-reset" | "at-time" | "person";
   /** The gate's subject: a quota scope (`bucket:high`), a card id. */
   ref?: string;
   /** Epoch ms when a time-gated row surfaces on its own. */
@@ -74,9 +74,9 @@ export type TaskGate = {
   cause?: LevelWaitCause;
   /**
    * An `at-time` hold that ends sooner once the app is updated on a
-   * computer (INF-5578 finding 4): the computer (`device`, null for this
+   * computer: the computer (`device`, null for this
    * Mac), the version it ran when held (`from`, when known), and the
-   * version the hold waits for (`version`, when the first mate named one).
+   * version the hold waits for (`version`, when the GM named one).
    * It ends at that version or later, or at any newer one than `from`.
    */
   update?: AppUpdateWait;
@@ -97,8 +97,8 @@ export type PendingSettleIntent = {
   questionHead?: string;
   direction?: DirectionApproval;
   mode: "merge-pr" | "land";
-  actor: "captain" | "firstmate" | "app";
-  /** The merge card declared the task continues after this merge (INF-2744). */
+  actor: "person" | "gm" | "app";
+  /** The merge card declared the task continues after this merge. */
   continues?: true;
   requestedAt: number;
   proceedWithOpen: boolean;
@@ -109,16 +109,16 @@ export type PendingSettleIntent = {
 /**
  * The unversioned kept click of contract 4.66 (`TaskDelivery.mergeOrder`):
  * it names no approved head, so it is never carried forward - the boot
- * retires it and says so (FI3-304: no upgrade without a provable baseline).
+ * retires it and says so (no upgrade without a provable baseline).
  */
 export type MergeOrder = { at: number; proceedWithOpen: boolean };
 
 /**
  * A merge card the host published after its checks passed, and the
  * head those checks read: the baseline a click on that exact offer
- * approves. A card without one (seeded, or a Firstmate card) approves no head.
+ * approves. A card without one (seeded, or a GM card) approves no head.
  * An offer that approves no head is still kept for the change it was shown
- * for (INF-2490), so its click refuses once another change is current.
+ * for, so its click refuses once another change is current.
  */
 export type CompletionOffer = {
   cardId: string;
@@ -127,8 +127,8 @@ export type CompletionOffer = {
   /** Absent for a plain branch or local-only work; consent still binds the story and head. */
   prNumber?: number;
   /**
-   * The task's current change, by number, when the card went up (INF-2490):
-   * a click on it refuses once another change is current. A first mate
+   * The task's current change, by number, when the card went up:
+   * a click on it refuses once another change is current. A GM
    * card's offer, and any offer that approves no head, names it here alone.
    */
   shownFor?: number;
@@ -140,7 +140,7 @@ export type CompletionOffer = {
   afterDraft?: string;
   /** A move retired this offer; a return to that address cannot revive it. */
   retired?: true;
-  /** The merge card declared the task continues after this merge (INF-2744). */
+  /** The merge card declared the task continues after this merge. */
   continues?: true;
   /** The saved story this offer showed, when it uses one. */
   presentationRevision?: number;
@@ -149,10 +149,10 @@ export type CompletionOffer = {
 };
 
 /**
- * The merge card offer the captain's own click merged from, for a task's own
- * change (`TaskDelivery.mergeClick`, INF-4574): a merge with no kept approval
+ * The merge card offer the person's own click merged from, for a task's own
+ * change (`TaskDelivery.mergeClick`): a merge with no kept approval
  * - a local branch, or a host with no checks - reads which card's steps the
- * captain saw from it. Each click replaces it; it grants nothing by itself.
+ * person saw from it. Each click replaces it; it grants nothing by itself.
  */
 export type MergeClick = { cardId: string; offerId: string; at: number };
 
@@ -174,17 +174,17 @@ export type CarefulApproval = {
 };
 
 /**
- * The captain's own click on a merge card of the task's own change
+ * The person's own click on a merge card of the task's own change
  * (`SeenMerge.act`): `approved` for its merge, `chose` for any other button
  * by its label. Absent when the window only had the card in front of them.
  */
 export type SeenMergeAct = { kind: "approved" } | { kind: "chose"; button: string };
 
-/** The merge card the captain last saw for a task's own change (`TaskDelivery.seenMerge`). */
+/** The merge card the person last saw for a task's own change (`TaskDelivery.seenMerge`). */
 export type SeenMerge = {
   cardId: string;
   offerId: string;
-  /** When the window first had that version in front of the captain, or when they clicked on it. */
+  /** When the window first had that version in front of the person, or when they clicked on it. */
   at: number;
   /** Their click on that version, the last thing they did there. */
   act?: SeenMergeAct;
@@ -197,8 +197,8 @@ export type SeenMerge = {
 };
 
 /**
- * The independent assessment of a repair its crewmate declared unknown
- * (FI3-663): the task the host commissioned to read it and, once it
+ * The independent assessment of a repair its helper declared unknown:
+ * the task the host commissioned to read it and, once it
  * answered, its verdict. One per undecided repair.
  */
 export type MergeRepairAssessment = {
@@ -206,13 +206,13 @@ export type MergeRepairAssessment = {
   at: number;
   /**
    * `taskId` is the Careful review of the repaired version, which settles
-   * the repair too (INF-8988 part 2), not a separate assessment: its
+   * the repair too, not a separate assessment: its
    * `unstated` hands the repair to one.
    */
   review?: true;
   /**
    * `unstated`: it reported without the impact line; `failed`: it could not
-   * start or ended with no report. Rows before INF-493 say `conflict-only` for `none`.
+   * start or ended with no report. Rows before an earlier task say `conflict-only` for `none`.
    */
   verdict?: MergeRepairImpact | "unstated" | "failed";
   decidedAt?: number;
@@ -232,7 +232,7 @@ export type MergeRepairStep = MergeRepairDeclaration & {
   paths?: { approved: string[]; repaired: string[]; approvedBase?: string };
   /**
    * The repaired head's change reading, stored when the repair is recorded
-   * (INF-416 G). Absent when that commit could not be read.
+   * (an earlier task G). Absent when that commit could not be read.
    */
   changeReading?: string;
   /** The independent assessment that decides an unknown repair. */
@@ -263,11 +263,11 @@ export type MergeWait =
   | "transient"
   /** The merge request's outcome is unknown and is being read back. */
   | "outcome"
-  /** Another refusal the crewmate can fix: a title, a missing version, access. */
+  /** Another refusal the helper can fix: a title, a missing version, access. */
   | "refused"
   /** The task's close rules hold it: a task it waits on, or its own parts, is still open. */
   | "open-work"
-  /** The captain's newer guidance waits for its crewmate to declare its impact. */
+  /** The person's newer guidance waits for its helper to declare its impact. */
   | "guidance"
   /** A batched project's batch has not passed this version yet: its batch check is waiting. The saved name stays. */
   | "queue"
@@ -275,11 +275,11 @@ export type MergeWait =
   | "host-queue"
   /** The host removed this version from its own merge queue without merging it. */
   | "host-removed"
-  /** The review's questions about the task wait on the captain's answers. */
+  /** The review's questions about the task wait on the person's answers. */
   | "questions";
 
 /**
- * The captain's merge approval (FI3-304), version 1: minted by his click on
+ * The person's merge approval, version 1: minted by his click on
  * a completion offer the host published at a known head, in the same
  * transaction as the card's resolution. It covers that pull request, that
  * head and the repairs the host accepted after it, and it
@@ -295,24 +295,24 @@ export type MergeAuthorization = {
   id: string;
   generation: number;
   /**
-   * A captain click or the app using the task policy or a head-bound standing direction.
+   * A person click or the app using the task policy or a head-bound standing direction.
    * An app approval must still pass the current gate at dispatch.
    */
-  issuer: "captain" | "autonomy" | "direction";
+  issuer: "person" | "autonomy" | "direction";
   /** Even a project-policy fallback from the merge question covers only the offered version. */
   questionHead?: string;
   direction?: DirectionApproval;
   /** Only a fresh merge click made after this review-only handoff. */
   afterDraft?: string;
   /**
-   * Kept in the captain's name from the captain's words recorded as passing
-   * asking first, never from a click (`SettleService.mergeOnCaptainWords`):
-   * like the first mate's merge it stands for, it still waits on the
+   * Kept in the person's name from the person's words recorded as passing
+   * asking first, never from a click (`SettleService.mergeOnPersonWords`):
+   * like the GM's merge it stands for, it still waits on the
    * decisions hold at every last look. An older app reads it as a click.
    */
   fromWords?: true;
   at: number;
-  /** The offer the captain clicked: the card, its occurrence and version, the action and the gesture. */
+  /** The offer the person clicked: the card, its occurrence and version, the action and the gesture. */
   card: {
     id: string;
     lifecycleId?: string;
@@ -334,7 +334,7 @@ export type MergeAuthorization = {
     delivery: "direct-pr";
     method: "squash";
   };
-  /** The head the captain approved: the one the merge card's checks read. */
+  /** The head the person approved: the one the merge card's checks read. */
   approvedHead: string;
   /** The admitted parent change at this click; absent on older approvals or an unverified base. */
   stackBase?: NonNullable<
@@ -343,26 +343,26 @@ export type MergeAuthorization = {
   /** The reviewed pull request a merge card named; its snapshot survives review-list eviction. */
   review?: MergeReview;
   /**
-   * What the merge card declared follows the merge (INF-2744). Absent on an
+   * What the merge card declared follows the merge. Absent on an
    * approval from before it: a review's merge continued the task, the
    * current change's closed it.
    */
   after?: "close" | "continue";
   /**
-   * The approved head's change reading, stored at the captain's approval
-   * (INF-416 G). Absent when that commit could not be read.
+   * The approved head's change reading, stored at the person's approval
+   * (an earlier task G). Absent when that commit could not be read.
    */
   changeReading?: string;
   /** Accepted repairs, each declared to leave the approved work as it was, oldest first. */
   lineage: MergeRepairStep[];
-  /** The captain's leave to merge with open children (`proceed_with_open`). */
+  /** The person's leave to merge with open children (`proceed_with_open`). */
   proceedWithOpen: boolean;
   status: "standing" | "consumed" | "revoked" | "invalidated" | "superseded";
   /** Why it ended, in the host's words. */
   reason?: string;
   endedAt?: number;
   /**
-   * The end holds the task's merge for the captain: he withdrew it, his
+   * The end holds the task's merge for the person: he withdrew it, his
    * newer guidance changed the work, or a repair changed it on a task that
    * did not merge on its own then. Project autonomy does not merge past it;
    * a new click does.
@@ -371,14 +371,14 @@ export type MergeAuthorization = {
   /**
    * A version newer than the one the standing direction answered ended this
    * approval, so that direction may still approve the change once it is asked
-   * at that version (`MergeDirections.mayApproveAgain`, INF-17450). Absent on
+   * at that version (`MergeDirections.mayApproveAgain`). Absent on
    * any other end.
    */
   newerVersion?: true;
   /**
    * Approvals the app took for the task's other changes that new work ended,
    * one per change, kept once another approval stands in their place: each
-   * still names the story note held for its change's merge (INF-17474). An
+   * still names the story note held for its change's merge. An
    * end that ends the app's other approvals too drops them.
    */
   replaced?: MergeAuthorization[];
@@ -387,7 +387,7 @@ export type MergeAuthorization = {
   /**
    * The newest send-back from the project's batch of a version this approval
    * covers (`head`, at `at`; docs/forge.md, "A change sent back"). Its
-   * crewmate owes it a repair until a repair is accepted after it or,
+   * helper owes it a repair until a repair is accepted after it or,
    * when the approval already covered a newer version than the one sent
    * back, until it declares that newer version answers it (`answered`).
    * While it is owed the kept merge does not rest (`keptMergeRests`).
@@ -402,25 +402,25 @@ export type MergeAuthorization = {
   handed?: { head: string; at: number; removed?: number };
   /**
    * A declared repair whose impact is unknown: not eligible until its
-   * independent assessment decides it (FI3-663).
+   * independent assessment decides it.
    */
   undecided?: MergeRepairStep;
   /**
-   * The captain's guidance since his click (FI3-662): each steer or reply
+   * The person's guidance since his click: each steer or reply
    * of his takes the next mark, and the merge holds while `latest` is past
-   * `declared`, the newest mark its crewmate declared it read and judged.
+   * `declared`, the newest mark its helper declared it read and judged.
    * `scope` names the approval whose click began the marks, which a queued
    * approval coming to the front carries on: a lane row's mark counts only
    * under its own scope, so a new click never reads an older row's. `stranded` lists the lane rows the lane set aside
    * unread with their marks: each holds the merge, whatever later mark is
-   * declared, until the first mate's next message puts it back on the lane
+   * declared, until the GM's next message puts it back on the lane
    * under a new mark (`KeptApproval.resendStranded`), or leaves it set aside while its row would
-   * still not fit its task's link (`CrewFacts.guidanceUnfit`). `vacated` lists the marks such rows
+   * still not fit its task's link (`StudioFacts.guidanceUnfit`). `vacated` lists the marks such rows
    * carried before they went back under a new one, and a waiting message's mark before it took a
    * new one behind them: no words name them any more, so none is read or
    * declared. `from` is the last
    * mark the approvals before this one gave: a new click's marks go on past
-   * it, so a mark the crewmate declares names one approval's guidance only,
+   * it, so a mark the helper declares names one approval's guidance only,
    * and one at or below `from` declares nothing here.
    */
   guidance?: {
@@ -470,10 +470,10 @@ export type MergeAuthorization = {
   receipt?: { head: string; sha?: string; from?: string; at: number; already?: true };
   /**
    * Approvals of the task's other pull requests, kept while this one
-   * stands (INF-2746): a task may ask for many merges, and every merge
+   * stands: a task may ask for many merges, and every merge
    * card's approval stands on its own until its pull request merges. When
    * this one ends the oldest stands next; an end that holds the task's
-   * merge for the captain, or revokes it, ends them too. Each carries no
+   * merge for the person, or revokes it, ends them too. Each carries no
    * queue of its own.
    */
   queued?: MergeAuthorization[];
@@ -513,7 +513,7 @@ export type PlanCritiqueRun = {
   miss?: import("@shared/modelSwitch").SwitchMiss;
   /** The words for why it did not run: the critic's own when blocked, else the app's English for the record. */
   why?: string;
-  /** The words the captain sent with the press. */
+  /** The words the person sent with the press. */
   words?: string;
   /**
    * When the press sent the card off the stack: the card waits off it for
@@ -554,7 +554,7 @@ export type TaskDelivery = {
    * The task's own pull request, opened as a draft because its project's
    * merges need a review (docs/forge.md, "A project whose merges need a
    * review"): whether its host last read it a draft, and the one time the
-   * captain's approved merge marked it ready, so the app never marks it
+   * person's approved merge marked it ready, so the app never marks it
    * ready again under that approval once a person returns it to a draft.
    */
   reviewDraft?: import("@shared/pullReview").ReviewDraft;
@@ -579,26 +579,26 @@ export type TaskDelivery = {
   /**
    * Where the comment reading of the task's pull request stands
    * (docs/forge.md, "Comments on a pull request"): what it last read, so a
-   * restart never wakes the crewmate about a comment twice.
+   * restart never wakes the helper about a comment twice.
    */
   commentCursor?: import("@shared/pullComments").CommentCursor;
-  /** The comments and reviews this task's crewmate sent where the project lives: never woken about. */
+  /** The comments and reviews this task's helper sent where the project lives: never woken about. */
   sentComments?: number[];
   /**
-   * The host wakes the guidance served when the crewmate's conversation last
-   * opened asks for (`Runbooks.crew`): the host sends only those, so a wake
-   * never points at guidance the crewmate does not hold.
+   * The host wakes the guidance served when the helper's conversation last
+   * opened asks for (`Runbooks.studio`): the host sends only those, so a wake
+   * never points at guidance the helper does not hold.
    */
   servedWakes?: string[];
   /**
-   * The card sections the guidance served when the crewmate's conversation
-   * last opened asks for (`Runbooks.crew`), each as the ids any one of which
-   * answers it: the host refuses a story without one, so only a crewmate
+   * The card sections the guidance served when the helper's conversation
+   * last opened asks for (`Runbooks.studio`), each as the ids any one of which
+   * answers it: the host refuses a story without one, so only a helper
    * told to give it is ever refused.
    */
   servedSectionAsks?: string[][];
   /**
-   * The task's latest typed result as a release before INF-1296 piece 1
+   * The task's latest typed result as a release before an earlier task
    * kept it: a copy of the newest report's. Nothing writes it now; the
    * report entries hold the result, and `TaskService.latestResult` still
    * reads a copy saved before, with the precedence it had.
@@ -607,18 +607,18 @@ export type TaskDelivery = {
   /**
    * Versioned public story and native-upload receipts of the task's current
    * change; only TaskService writes them. Each other change keeps its own in
-   * `presentations` (INF-2490).
+   * `presentations`.
    */
   presentation?: import("@shared/changePresentation").ChangePresentationRecord;
   /**
-   * The story ledgers of the task's other changes, each naming its branch
-   * (INF-2490). When another change becomes the current one, its ledger
+   * The story ledgers of the task's other changes, each naming its branch.
+   * When another change becomes the current one, its ledger
    * moves into `presentation` and the one it replaces moves here.
    */
   presentations?: import("@shared/changePresentation").ChangePresentationRecord[];
   liveValidation?: LiveValidation;
   /**
-   * The captain's Review first on the merge card asked for one review and
+   * The person's Review first on the merge card asked for one review and
    * nothing more (`reviewOnlyAsked`). A review the app starts for a high risk
    * clears it, since that change keeps its live proof.
    */
@@ -640,11 +640,11 @@ export type TaskDelivery = {
   };
   reviewRoundPairs?: string[];
   requiredActionOffer?: RequiredActionOffer;
-  captainAction?: CaptainAction;
+  personAction?: PersonAction;
   /**
    * A plan card's critique (#426, docs/delivery-rigor.md "Critiquing a
    * plan"): the version of the plan card shown now and the newest critique
-   * the captain's Critique press started. Saved with the change evidence, so
+   * the person's Critique press started. Saved with the change evidence, so
    * no migration adds it.
    */
   planCritique?: PlanCritique;
@@ -662,8 +662,8 @@ export type TaskDelivery = {
   gameVersions?: import("@shared/factory/gameVersions").GameVersion[];
   /** This task's helper was told once to add a game map (docs/game-map.md, "A game with no map"). */
   gameMapAsked?: true;
-  /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */
-  firstmateStep?: import("@shared/afterMerge").FirstmateStepRow;
+  /** This row is a gm step a merge filed; saved with the change evidence, so no migration adds it. */
+  gmStep?: import("@shared/afterMerge").GmStepRow;
   /** Policies frozen with the closed outcome, never a routing/dispatch stamp. */
   closedPolicies?: EffectiveTaskPolicies;
   mode: TaskDeliveryMode;
@@ -676,7 +676,7 @@ export type TaskDelivery = {
    */
   changeLabel?: string;
   /**
-   * The branch the pull request targets, as the host names it (INF-1873):
+   * The branch the pull request targets, as the host names it:
    * the default branch, or the branch `open_change` asked for. Written with
    * the number group and refreshed by each reading; the change record's base.
    */
@@ -698,17 +698,17 @@ export type TaskDelivery = {
   headSha?: string;
   /**
    * Commits on the task's branch in its working copy that `pushed`, the
-   * `headSha` read beside it, does not hold (INF-7438): `head` is the
+   * `headSha` read beside it, does not hold: `head` is the
    * checked-out tip, `commits` the newest of the commits it is ahead by (at
    * most `UNPUSHED_COMMITS_KEPT`). Read by the host after
-   * the crewmate's turn; absent while nothing is unpushed or nothing was
+   * the helper's turn; absent while nothing is unpushed or nothing was
    * read, such as on another computer. A merge card at `pushed` refuses its
    * click while this stands, since the merge would leave these out.
    */
   unpushed?: { pushed: string; head: string; commits: string[] };
   /**
    * The commit a local-only task's working copy has checked out, read by
-   * the host after the crewmate's turn (#483): a local change has no
+   * the host after the helper's turn (#483): a local change has no
    * version where the project lives, so this is the version a land would
    * take. `at` is when it was read, so a reading taken before a merge card
    * offered its version says nothing about that card. Absent until read,
@@ -719,7 +719,7 @@ export type TaskDelivery = {
   /** A local merge refused at this commit, even if the landing branch moves again. */
   localConflict?: { into: string; target: string; head: string; files: string[] };
   /**
-   * The lines the whole offered change adds and deletes (INF-820), read by
+   * The lines the whole offered change adds and deletes, read by
    * the host from git at `head` against its starting commit `base`; the fact
    * strip shows them only while `head` is the offered version. Absent
    * until a reading succeeded: an unread change is never zero.
@@ -743,41 +743,41 @@ export type TaskDelivery = {
     projectSettings?: ProjectSettingChange[];
   };
   /**
-   * The merge card of the task's own change the captain last saw (INF-3715):
+   * The merge card of the task's own change the person last saw:
    * when, the version and story it offered, and the lines its strip showed.
    * A later merge card at another version or story hands these to its
-   * crewmate, who writes what changed since (`sinceSeen.ts`).
+   * helper, who writes what changed since (`sinceSeen.ts`).
    */
   seenMerge?: SeenMerge;
-  /** The merge card offer the captain's own click merged from (`MergeClick`). */
+  /** The merge card offer the person's own click merged from (`MergeClick`). */
   mergeClick?: MergeClick;
   ci?: "green" | "red" | "pending" | "no-pr" | "merged";
   ciAt?: number;
-  /** Current raw check facts; the merge offer itself is the crew's judgment. */
+  /** Current raw check facts; the merge offer itself is the studio's judgment. */
   checks?: CheckSnapshot;
   /** A raw reading's durable identity; forwarded by a tool response or the inbox, never a verdict. */
   ciObservation?: { id: string; signature: string; forwarded: boolean; notice?: string };
-  /** When the host says the first check on that head started (INF-587). */
+  /** When the host says the first check on that head started. */
   ciStartedAt?: number;
   /** When the checks finished: the last finish when green, the first failure's when red. */
   ciFinishedAt?: number;
   /**
    * The default branch's newest run of each check the reading at `head` found
-   * red (INF-1915 fix 1), read with that reading of the task's own pull
+   * red, read with that reading of the task's own pull
    * request and replaced or cleared by the next. Evidence about a failure's
-   * cause for the crew's diagnosis and the merge card, never a merge
+   * cause for the studio's diagnosis and the merge card, never a merge
    * input: the merge boundary does not read it; the merge card's
    * checks hold does, letting the card up at once when that branch fails
-   * every failed check too (`pendingCiGate` in `crewmateCardChecks.ts`).
+   * every failed check too (`pendingCiGate` in `helperCardChecks.ts`).
    */
   mainChecks?: MainCheckEvidence & { head: string };
-  /** The newest watched run's state and host times, kept after its watch ends (INF-594). */
+  /** The newest watched run's state and host times, kept after its watch ends. */
   runChecks?: RunChecks;
   landedMode?: "fast-forward" | "merge" | "pr";
   /** Finished work that is not in the project: waiting for the person's word, or left out by them. */
   unjoined?: "waiting" | "left";
   /**
-   * The branch head a local merge landed (INF-2678): the version its
+   * The branch head a local merge landed: the version its
    * receipt names, so after a merge that kept the task open a later story
    * of the same change waits for its own merge.
    */
@@ -785,7 +785,7 @@ export type TaskDelivery = {
   /** Local land inputs and legacy delivery facts. Read the saved result from the receipt. */
   mergedSha?: string;
   landedFrom?: string;
-  landedBy?: "captain";
+  landedBy?: "person";
   /** Only legacy records encode attribution separately from the receipt. */
   mergedByApp?: true;
   /**
@@ -809,7 +809,7 @@ export type TaskDelivery = {
   reviewSha?: string;
   /**
    * The change reading the review was assigned, sha256 of the
-   * position-stripped diff (INF-148). Absent when that commit could not
+   * position-stripped diff. Absent when that commit could not
    * be read, including a computer on an older app.
    */
   reviewChange?: string;
@@ -824,7 +824,7 @@ export type TaskDelivery = {
   reviewLines?: RoundLines;
   /**
    * On a REVIEW task: the version an earlier review of its builder passed,
-   * when this review was commissioned for a later one (INF-401). Every
+   * when this review was commissioned for a later one. Every
    * turn of this review reads only the difference since it. Not a
    * published field.
    */
@@ -837,12 +837,12 @@ export type TaskDelivery = {
   reviewCarrySha?: string;
   /**
    * Change readings stored with a version before it is an approval or a
-   * repair, keyed by head (INF-416 G). Not a published field.
+   * repair, keyed by head (an earlier task G). Not a published field.
    */
   versionReadings?: Record<string, string>;
   /**
-   * The git tree id of each version the home compared, keyed by head
-   * (INF-7520): two versions with the same tree id hold the same files,
+   * The git tree id of each version the home compared, keyed by head:
+   * two versions with the same tree id hold the same files,
    * so a review and the proof it accepted at one cover the other. Absent
    * for a version no computer could read, including one an older computer
    * reviewed. Not a published field.
@@ -852,7 +852,7 @@ export type TaskDelivery = {
   reviewRiskNote?: string;
   reviewedAt?: number;
   /**
-   * The earlier task whose pass the review facts above are (INF-6536
+   * The earlier task whose pass the review facts above are (an earlier task
    * finding 3): a takeover at the very commit that task's review passed
    * carries the pass, and `proof` when the proof accepted there came with
    * it. Absent on a pass this task's own review recorded.
@@ -870,12 +870,12 @@ export type TaskDelivery = {
   /** The head the last COUNTED findings round read: a round is one per head. */
   reviewRoundSha?: string;
   reviewCapAt?: number;
-  /** Absent on older holds: those remain captain-owned. */
-  reviewCapOwner?: "firstmate" | "captain";
+  /** Absent on older holds: those remain person-owned. */
+  reviewCapOwner?: "gm" | "person";
   capAnsweredAt?: number;
   /**
-   * The captain's one recorded override (docs/delivery-rigor.md, "The
-   * holds"): his words, the soft holds the first mate declared they pass,
+   * The person's one recorded override (docs/delivery-rigor.md, "The
+   * holds"): his words, the soft holds the GM declared they pass,
    * and for how long. Only update_task override writes it, in a turn that
    * carries his words; `override` with empty `holds` clears it.
    */
@@ -883,12 +883,12 @@ export type TaskDelivery = {
   /**
    * The host's watch on the change's checks (docs/forge.md, "The check
    * watch"): present while a reading found them running and the host reads
-   * them for the crewmate, absent otherwise.
+   * them for the helper, absent otherwise.
    */
   ciWatch?: CiWatch;
   /**
    * Set when that watch ended at its bound with checks still running, and
-   * the crewmate was told: those checks running on start no watch and send
+   * the helper was told: those checks running on start no watch and send
    * no notice (`checksToldRunning.ts`). A new check or a changed result
    * does; a new version or a finished run drops it.
    */
@@ -896,23 +896,23 @@ export type TaskDelivery = {
   /** The Batch check cell's reading; the name is the one saved records carry. */
   queueStatus?: import("@shared/batches").BatchCheckFact;
   /**
-   * The crew's declaration that a pushed branch's version runs no checks,
+   * The studio's declaration that a pushed branch's version runs no checks,
    * for a change with no pull request of its own (docs/forge.md, "Batches
    * of your own"). A pull request's declaration rides its merge review.
    */
   branchAbsence?: import("@shared/mergeReview").AbsentChecksDeclaration & { branch: string };
-  /** Non-PR run watches, saved until their named terminal wake or a crewmate outcome read. */
+  /** Non-PR run watches, saved until their named terminal wake or a helper outcome read. */
   runWatches?: RunWatch[];
   /** Contract 4.66's unversioned kept click; retired at boot, never run. */
   mergeOrder?: MergeOrder;
   /**
-   * The captain's merge approval and its lifecycle (FI3-304,
+   * The person's merge approval and its lifecycle (an earlier task,
    * docs/delivery-rigor.md "A kept merge approval"): the newest one, standing
    * or ended. An ended one stays as the record of how it ended.
    */
   mergeAuthorization?: MergeAuthorization;
   /**
-   * Reviewed pull requests a merge card may name (FI3-1543).
+   * Reviewed pull requests a merge card may name.
    * Selecting a referenced one updates the displayed `prNumber` and checks,
    * but only `checkTarget` selects it; the task's own branch remains its own.
    */
@@ -920,84 +920,84 @@ export type TaskDelivery = {
   /** Explicitly selected referenced pull request for status and check watches, never branch ownership. */
   checkTarget?: MergeReview;
   /**
-   * Writes the crewmate asked to send where a project lives, kept until the
-   * captain's click sends one (FI3-1571 piece 4). `TaskService` is their one
+   * Writes the helper asked to send where a project lives, kept until the
+   * person's click sends one. `TaskService` is their one
    * writer: it keeps, takes and records them, and a close drops the ones
    * never sent.
    */
   writeAsks?: WriteAsk[];
   /**
-   * The captain's Allow for the rest of this task choices (INF-2993): an
-   * integration call of this task's crewmate that one covers runs without a
+   * The person's Allow for the rest of this task choices: an
+   * integration call of this task's helper that one covers runs without a
    * card. `TaskService` is their one writer, and a close drops them.
    */
   integrationAllowances?: IntegrationAllowance[];
   /**
-   * The connections and actions the captain turned down a crewmate's ask of
-   * (INF-7339 piece 6), which a decision model never screens for this task.
+   * The connections and actions the person turned down a helper's ask of,
+   * which a decision model never screens for this task.
    * `TaskService` is their one writer, and a close drops them.
    */
   integrationDeclines?: IntegrationDecline[];
   /**
-   * When an unsafe data reader first held something of the captain's, such
+   * When an unsafe data reader first held something of the person's, such
    * as an integration's answer or a read of its project past the public
    * areas, and what: from then on a web address it has not opened waits for
-   * the captain's click (docs/agents-reach.md, "Web pages"). Only
+   * the person's click (docs/agents-reach.md, "Web pages"). Only
    * `TaskDeliveries.markReaderHolds` writes it, and the first mark stays.
    */
   readerHolds?: { at: number; what: string };
-  /** The crewmate's cards whose marked action records the captain's yes (INF-3170 piece 2). */
+  /** The helper's cards whose marked action records the person's yes. */
   allowanceOffers?: AllowanceOffer[];
-  /** The captain's recorded yeses, kept past a close (docs/delivery-rigor.md, "What the captain already allowed"). */
-  captainAllowances?: CaptainAllowance[];
+  /** The person's recorded yeses, kept past a close (docs/delivery-rigor.md, "What the person already allowed"). */
+  personAllowances?: PersonAllowance[];
   /** The newest completion offers the host published, with the head each one's checks read. */
   completionOffers?: CompletionOffer[];
   /**
    * The risk assessment on the newest merge card the host published
-   * (docs/card-authoring.md "The risk chart"): its crewmate's levels and
+   * (docs/card-authoring.md "The risk chart"): its helper's levels and
    * lines alone. A new merge card replaces it.
    */
   risk?: RiskAssessment;
   /**
    * The host's last refusal of this task's merge card, present until
    * a merge card goes up (docs/card-authoring.md, "A refused
-   * merge card"): what the report wake and `crew_status` say beside
+   * merge card"): what the report wake and `studio_status` say beside
    * a report that claims the card went up.
    */
   cardRefusal?: CardRefusal;
   /**
-   * What the crewmate's latest report declared about whose turn follows it
-   * (FI3-435): it waits on the captain (`captainWait`, which places the
-   * task's `captain` gate), or its work is finished and the captain has
+   * What the helper's latest report declared about whose turn follows it:
+   * it waits on the person (`personWait`, which places the
+   * task's `person` gate), or its work is finished and the person has
    * acknowledged its outcome (`finishedAt`). Present from that report until
    * its next turn starts, including an ordinary-read or duplicate notification.
    * Aside and saved-answer reads do not start that turn.
    */
-  captainWait?: CaptainWait;
+  personWait?: PersonWait;
   finishedAt?: number;
   /**
-   * Beside either, what that report asked the Firstmate to do (FI3-710,
-   * `needs_firstmate`), kept until the crewmate's next turn starts so the
-   * idle ladder can raise it again while the Firstmate has not acted on
-   * the task since (FI3-714).
+   * Beside either, what that report asked the GM to do (an earlier task,
+   * `needs_gm`), kept until the helper's next turn starts so the
+   * idle ladder can raise it again while the GM has not acted on
+   * the task since.
    */
-  needsFirstmate?: FirstmateAsk;
+  needsGm?: GmAsk;
   /**
-   * Beside a running job, when that report said its crewmate looks at it
-   * again and what it waits for (INF-1244, `check_back`): kept until its
+   * Beside a running job, when that report said its helper looks at it
+   * again and what it waits for (`check_back`): kept until its
    * next turn starts, with the task's `at-time` gate it places.
    */
   checkBack?: CheckBack;
 };
 
-/** A crewmate's check-back: when its report named it, when it is due, and what it waits for. */
+/** A helper's check-back: when its report named it, when it is due, and what it waits for. */
 export type CheckBack = { at: number; until: number; waitingFor: string };
 
-/** A wait on the captain a crewmate declared in its report: why, and the card he is to read. */
-export type CaptainWait = { at: number; reason: string; cardId?: string };
+/** A wait on the person a helper declared in its report: why, and the card he is to read. */
+export type PersonWait = { at: number; reason: string; cardId?: string };
 
-/** A crewmate's request that the Firstmate act: when its report asked, and what. */
-export type FirstmateAsk = { at: number; request: string };
+/** A helper's request that the GM act: when its report asked, and what. */
+export type GmAsk = { at: number; request: string };
 
 /**
  * Why the host refused a merge card: its checks had not passed, its review
@@ -1029,7 +1029,7 @@ export type RunWatch = {
   /** The queue's account of this watch (`WatchQueue`); absent on a watch saved before the app kept it. */
   queue?: WatchQueue;
   /**
-   * The cancelled run the crewmate asked about, which this run took the place
+   * The cancelled run the helper asked about, which this run took the place
    * of, through any runs between them, and when the app first moved on from it.
    */
   replaced?: { runId: number; at: number };
@@ -1062,7 +1062,7 @@ export type RunWatchReading = {
  * One check watch, durable so it outlives a restart: the head it watches,
  * when it began at that head (what bounds it and names its wakes), when it
  * reads next, how many reads it has taken, and whether the early failure
- * wake for this head already went or the crewmate already read a red check.
+ * wake for this head already went or the helper already read a red check.
  */
 export type CiWatch = {
   head: string;
@@ -1074,7 +1074,7 @@ export type CiWatch = {
   queue?: WatchQueue;
 };
 
-/** The version whose checks still ran at the watch's bound, and each check as the crewmate last heard it. */
+/** The version whose checks still ran at the watch's bound, and each check as the helper last heard it. */
 export type ChecksToldRunning = {
   head: string;
   /** When the watch that ended began. */
@@ -1111,11 +1111,11 @@ export type TaskRecord = {
   worktreeDir: string;
   branch: string;
   sessionFile: string | null;
-  /** The vault account the crewmate is bound to; null = base runtime. */
+  /** The vault account the helper is bound to; null = base runtime. */
   accountId: string | null;
   /**
-   * The computer that runs work for this home where the task's crewmate
-   * runs (docs/helper.md, "Holding a conversation"); null, or absent on a
+   * The computer that runs work for this home where the task's helper
+   * runs (docs/work-mode.md, "Holding a conversation"); null, or absent on a
    * row read before the column, is this Mac.
    */
   deviceId?: string | null;
@@ -1123,8 +1123,8 @@ export type TaskRecord = {
   /**
    * The tier this task routes at, carried to dispatch (P7/R1). Computed by
    * the work-shape policy since S2 (`src/core/routing/policy.ts`), not
-   * judged by the Firstmate; `premium` is only ever reached by the
-   * captain's own ask or an escalation.
+   * judged by the GM; `premium` is only ever reached by the
+   * person's own ask or an escalation.
    */
   difficulty: "low" | "medium" | "high" | "premium" | null;
   /**
@@ -1134,13 +1134,13 @@ export type TaskRecord = {
   shape: WorkShape | null;
   gate: TaskGate | null;
   /**
-   * open (waiting to start), active (a crewmate has it, including idle with
+   * open (waiting to start), active (a helper has it, including idle with
    * unlanded work waiting to be merged, landed or discarded), done (landed,
    * merged, released, answered or settled), dropped (cancelled, discarded, failed,
    * superseded).
    */
   status: TaskStatus;
-  /** While active: what the crewmate is doing right now. */
+  /** While active: what the helper is doing right now. */
   activity: TaskActivity | null;
   closedReason: TaskClosedReason | null;
   /** 0 urgent .. 3 low; 2 by default. */
@@ -1152,21 +1152,21 @@ export type TaskRecord = {
   outcome: string | null;
   outcomeSummary: string | null;
   delivery: TaskDelivery | null;
-  /** A merge/land click captured while the crewmate's current turn finishes. */
+  /** A merge/land click captured while the helper's current turn finishes. */
   pendingSettle?: PendingSettleIntent | null;
   /**
    * The idle clock (docs/report-sort.md, "The idle ladder"): when the
-   * crewmate last went idle, null while a turn runs. Durable, so a restart
+   * helper last went idle, null while a turn runs. Durable, so a restart
    * or a sleep reads the same clock.
    */
   idleSince?: number | null;
   /** The ladder's highest rung this idle episode: 0 none, 1 nudged, 2 woken, 3 card raised. */
   recoveryRung?: number;
-  /** The Firstmate wakes this idle episode sent. */
+  /** The GM wakes this idle episode sent. */
   recoveryCount?: number;
   /** When the ladder last acted this episode. */
   recoveryAt?: number | null;
-  /** The crewmate label and routed model id (denormalized; logs stay authoritative). */
+  /** The helper label and routed model id (denormalized; logs stay authoritative). */
   assignee: string | null;
   model: string | null;
   createdAt: number;
@@ -1178,9 +1178,9 @@ export type TaskRecord = {
    * second open row for the same path. Null on every other row.
    */
   testPath?: string | null;
-  /** When the captain first opened this record. Null until then. */
-  captainOpenedAt?: number | null;
-  /** The Firstmate's one-line verdict on a filing. Null until recorded. */
+  /** When the person first opened this record. Null until then. */
+  personOpenedAt?: number | null;
+  /** The GM's one-line verdict on a filing. Null until recorded. */
   verdict?: string | null;
   /**
    * A confirmed manual start that did not begin, as JSON `{ reason }`.
@@ -1188,13 +1188,13 @@ export type TaskRecord = {
    */
   startNotice?: string | null;
   /**
-   * When this started task went back to the backlog (INF-2062): it waits
+   * When this started task went back to the backlog: it waits
    * for a Start with its work kept, and nothing the host sends wakes it.
    * Null while it is not there; only `task_execution` holds it.
    */
   backlogSince?: number | null;
   /**
-   * When the captain pinned this task to the top of Tasks (INF-3127). Null
+   * When the person pinned this task to the top of Tasks. Null
    * while it is not pinned, and on rows written before the column.
    */
   pinnedAt?: number | null;

@@ -14,9 +14,9 @@ afterEach(() => {
   resetShell();
 });
 
-// INF-17886, the captain's "why you stayed idle after my last message?": no
-// page may assume the first mate rests, the card overlay's included.
-it("shows the first mate working when the overlay opens during its turn", async () => {
+// The person's "why you stayed idle after my last message?": no
+// page may assume the GM rests, the card overlay's included.
+it("shows the GM working when the overlay opens during its turn", async () => {
   const quiet = () => () => {};
   vi.stubGlobal("window", {
     heygm: {
@@ -31,5 +31,5 @@ it("shows the first mate working when the overlay opens during its turn", async 
   await startOverlayStore();
   await settle();
 
-  expect(useShellStore.getState().firstmateBusy).toBe(true);
+  expect(useShellStore.getState().gmBusy).toBe(true);
 });

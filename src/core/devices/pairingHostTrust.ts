@@ -15,7 +15,7 @@ import { makeOwnKey, type OwnKey, OwnKeyPlaced, ownKeySshOptions, readOwnKey } f
 /**
  * How HeyGM's own SSH checks and signs in to a computer it reaches by
  * its address (docs/devices.md, "Your yes on the check line" and "The
- * password, once"): the captain's yes for each address's host key, kept in
+ * password, once"): the person's yes for each address's host key, kept in
  * `host-trust.json` and the known-hosts file only HeyGM's SSH reads,
  * and HeyGM's own key with where it is let in. `DevicePairing` builds
  * it and is still the one writer of the devices folder: it hands its own
@@ -25,9 +25,9 @@ export class PairingHostTrust {
   private hostTrust = new Map<string, HostKey>();
   /** That list cannot be read: it is never written over, and no new yes is kept. */
   private hostTrustUnreadable = false;
-  /** The addresses where Firstmate's own SSH key is let in. */
+  /** The addresses where GM's own SSH key is let in. */
   private readonly ownKeyPlaced: OwnKeyPlaced;
-  /** Firstmate's own SSH key while it is being made, so two adds make one. */
+  /** GM's own SSH key while it is being made, so two adds make one. */
   private makingOwnKey: Promise<OwnKey> | null = null;
 
   constructor(
@@ -39,8 +39,8 @@ export class PairingHostTrust {
   }
 
   /**
-   * The key the captain said was that Mac, for the address they typed, or
-   * null when Firstmate has no yes for it. Null too when the list cannot be
+   * The key the person said was that Mac, for the address they typed, or
+   * null when GM has no yes for it. Null too when the list cannot be
    * read: a missing yes asks again, and a yes that cannot be read is never
    * replaced.
    */
@@ -54,8 +54,8 @@ export class PairingHostTrust {
   }
 
   /**
-   * Remembers the captain's yes for `address`. Writes Firstmate's own list
-   * and the known-hosts file SSH reads for it, never the captain's SSH
+   * Remembers the person's yes for `address`. Writes GM's own list
+   * and the known-hosts file SSH reads for it, never the person's SSH
    * settings. Refuses when the list cannot be read, so nothing in it is lost.
    */
   rememberHost(address: string, key: HostKey): void {
@@ -67,7 +67,7 @@ export class PairingHostTrust {
 
   /**
    * What ssh adds so it checks the remembered key and writes nothing of the
-   * captain's. Null when nothing is remembered for `address`.
+   * person's. Null when nothing is remembered for `address`.
    */
   hostTrustOptions(address: string): string[] | null {
     const key = this.hostTrust.get(address);
@@ -77,7 +77,7 @@ export class PairingHostTrust {
 
   /**
    * What every ssh to `address` adds: the remembered check, then, once
-   * Firstmate's own key is let in there, that key first. Null when neither.
+   * GM's own key is let in there, that key first. Null when neither.
    */
   sshOptions(address: string): string[] | null {
     const trusted = this.hostTrustOptions(address) ?? [];
@@ -87,7 +87,7 @@ export class PairingHostTrust {
   }
 
   /**
-   * Firstmate's own SSH key (docs/devices.md, "The password, once"), made
+   * GM's own SSH key (docs/devices.md, "The password, once"), made
    * in its own folder the first time it is needed.
    */
   ownSshKey(): Promise<OwnKey> {
@@ -97,12 +97,12 @@ export class PairingHostTrust {
     return this.makingOwnKey;
   }
 
-  /** Whether Firstmate's own key was let in at `address`. */
+  /** Whether GM's own key was let in at `address`. */
   ownKeyPlacedIn(address: string): boolean {
     return this.ownKeyPlaced.has(address);
   }
 
-  /** Remembers that Firstmate's own key is let in at `address`, so later SSH offers it. */
+  /** Remembers that GM's own key is let in at `address`, so later SSH offers it. */
   ownKeyPlacedAt(address: string): void {
     this.ownKeyPlaced.add(address);
   }

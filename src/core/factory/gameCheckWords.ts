@@ -8,13 +8,13 @@ import { overridePasses, softHoldWords } from "@shared/holds";
 import { appTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
 
-/** Each result as a crewmate and the first mate read it. */
+/** Each result as a helper and the GM read it. */
 const RESULT_WORDS: Record<GameCheckResult, string> = {
   passed: "passed",
   failed: "failed",
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   "could-not-tell": "could not tell",
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   "not-tested": "not tested",
 };
 
@@ -38,16 +38,16 @@ export function gameCheckWords(check: Pick<GameCheck, "rows">): string {
 export function gameCheckRefusal(
   record: Pick<TaskRecord, "delivery"> | null | undefined,
   head: string,
-  reader: "crewmate" | "firstmate",
+  reader: "helper" | "gm",
 ): string | undefined {
   const delivery = record?.delivery;
   if (overridePasses(delivery, "game-check", head)) return undefined;
   const check = delivery?.gameCheck;
   const hold = softHoldWords("game-check", reader);
   if (check?.head !== head)
-    // i18n-exempt: a refusal served to the crewmate or the first mate
+    // i18n-exempt: a refusal served to the helper or the GM
     return `HeyGM has not checked the game at this version. The helper's ${appTool("show_merge_card")} runs HeyGM's checks of it. ${hold}`;
   if (gameCheckVerdict(check) !== "failed") return undefined;
-  // i18n-exempt: a refusal served to the crewmate or the first mate
+  // i18n-exempt: a refusal served to the helper or the GM
   return `HeyGM checked the game at this version and it failed. ${gameCheckWords(check)} ${hold}`;
 }

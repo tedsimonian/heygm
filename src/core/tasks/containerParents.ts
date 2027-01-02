@@ -8,7 +8,7 @@ import { keyOrId, type TaskWriter } from "./taskWriter";
  * Whether a container, read as open, would wait on its own part: given its id,
  * the words naming the live part that waits on it, directly or through other
  * tasks, or undefined when none does. Opened, it and that part could never
- * move, so no site opens it while this answers (INF-3846).
+ * move, so no site opens it while this answers.
  */
 export type ContainerLoop = (parent: string) => string | undefined;
 
@@ -16,11 +16,11 @@ export type ContainerLoop = (parent: string) => string | undefined;
 const CONTAINER_CLOSE_REASONS = new Set(["finished", "cancelled"]);
 
 /**
- * A parent tells the truth about its parts (INF-3846 piece 1,
+ * A parent tells the truth about its parts (an earlier task,
  * docs/task-graph.md "The close rules"): a container the host closed because
  * every part had closed is open again as soon as a part under it is live. A
  * parent that closed for its own reasons - its merge, its answer, the
- * captain's drop - keeps that close: its own work is over, and a part filed
+ * person's drop - keeps that close: its own work is over, and a part filed
  * under it carries that work on.
  */
 
@@ -81,7 +81,7 @@ function reopenContainer(
  * while a part under it is live opens again. It corrects parents an earlier
  * release closed before their parts were filed, and any filing that reached a
  * closed container some other way. A parent closed for another reason is left
- * as it is - the captain's own drop keeps its open parts planned on purpose -
+ * as it is - the person's own drop keeps its open parts planned on purpose -
  * and so is a container a live part waits on (`loop`): opened, it would wait
  * on its own part and neither could ever move. Returns the ids it opened.
  */

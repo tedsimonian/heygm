@@ -23,7 +23,7 @@ import { lineFiles } from "./sentFiles";
 
 /**
  * A thread row with the payload of the `message_ref` observation written
- * with it in one transaction, whose `answers` are the settings a captain's
+ * with it in one transaction, whose `answers` are the settings a person's
  * reply carried.
  */
 export type MessageRow = {
@@ -40,24 +40,24 @@ export type MessageRow = {
   clarification: number | null;
   through: string | null;
   attachments_json: string | null;
-  captain_text: string | null;
+  person_text: string | null;
   files_json: string | null;
   said_json: string | null;
 };
 
 export const MESSAGE_COLUMNS = `m.notes_json, m.id, m.card_id, m.who, m.text, m.at, m.revision_json,
   m.contributor_json, m.answers_message, m.clarification, m.through, m.attachments_json,
-  m.captain_text, m.files_json, m.said_json,
+  m.person_text, m.files_json, m.said_json,
   (SELECT o.payload_json FROM card_observations o
     WHERE o.card_id = m.card_id AND o.kind = 'message_ref' AND o.message_id = m.id
     ORDER BY o.seq LIMIT 1) AS ref_json`;
 
 export function messageOf(row: MessageRow): CardMessage {
-  return withWords(storedMessageOf(row), row.captain_text ?? undefined, lineFiles(row.files_json));
+  return withWords(storedMessageOf(row), row.person_text ?? undefined, lineFiles(row.files_json));
 }
 
 /**
- * A captain's line as a view that draws what rode along shows it
+ * A person's line as a view that draws what rode along shows it
  * (docs/card-threads.md, "Pictures and files you sent"): their own words in
  * `words`, apart from the app's picture line and their files' previews, and
  * each file by name and size. A line saved without their words alone keeps
@@ -68,7 +68,7 @@ export function withWords(
   typed: string | undefined,
   files: readonly { name: string; bytes: number }[] | undefined,
 ): CardMessage {
-  if (message.who !== "captain") return message;
+  if (message.who !== "person") return message;
   const shown = typed !== undefined ? sentFilesOf(files) : undefined;
   if (!message.sent && !shown) return message;
   const words = typed ?? withoutPictureLine(message.text, message.sent);
@@ -109,7 +109,7 @@ function storedMessageOf(row: MessageRow): CardMessage {
   }
   if (row.answers_message !== null) message.answersMessage = row.answers_message;
   if (row.clarification === 1) message.clarification = true;
-  const through = row.who === "captain" ? markedThroughOf(row.through) : undefined;
+  const through = row.who === "person" ? markedThroughOf(row.through) : undefined;
   if (through) message.through = through;
   if (row.who === "host" && row.revision_json) {
     try {
@@ -135,11 +135,11 @@ function storedMessageOf(row: MessageRow): CardMessage {
       /* An unreadable note never removes the rest of the thread. */
     }
   }
-  if (row.who === "captain" && row.attachments_json) {
+  if (row.who === "person" && row.attachments_json) {
     const sent = sentPicturesOf({ kind: "card-message", id: row.id }, attachmentsOf(row));
     if (sent) message.sent = sent;
   }
-  if (row.who !== "captain" || row.ref_json === null) return message;
+  if (row.who !== "person" || row.ref_json === null) return message;
   let ref: unknown;
   try {
     ref = JSON.parse(row.ref_json);
@@ -153,10 +153,10 @@ function storedMessageOf(row: MessageRow): CardMessage {
 }
 
 /**
- * A captain's reply is saved as its author read it: his words, then the
+ * A person's reply is saved as its author read it: his words, then the
  * settings the card sent with them (`replyWithSettings`), then the app's
  * picture line when pictures rode along. The thread shows the settings
- * apart (FI3-617), so they come off only where the text holds exactly the
+ * apart, so they come off only where the text holds exactly the
  * app's own rendering of the answers recorded with that reply. Anything
  * else is shown whole, never cut on a guess, and carries no `answers`.
  */
@@ -170,7 +170,7 @@ function wordsWithoutSettings(text: string, answers: readonly CardAnswer[]): str
   return words ? `${words}\n${pictures}` : pictures;
 }
 
-/** The kept copies a captain's line names (`card_messages.attachments_json`); none when unreadable. */
+/** The kept copies a person's line names (`card_messages.attachments_json`); none when unreadable. */
 export function attachmentsOf(row: Pick<MessageRow, "attachments_json">): AttachmentRef[] {
   if (!row.attachments_json) return [];
   try {

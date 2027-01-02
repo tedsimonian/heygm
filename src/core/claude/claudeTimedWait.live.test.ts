@@ -3,32 +3,32 @@ import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewmate, intentOf, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, intentOf, setup } from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { hostEnv } from "../hostEnv";
-import { IDLE_CLIENT_MS } from "../orchestrator/crewSessions";
 import { timedWaitOver } from "../orchestrator/jobWakes";
 import { quietLookDue } from "../orchestrator/quietLook";
+import { IDLE_CLIENT_MS } from "../orchestrator/studioSessions";
 import { Ticker } from "../orchestrator/ticker";
 import { renderWake } from "../orchestrator/wakes";
 import { restClock } from "../restClock";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
 import { UsageStore } from "../storage/usageStore";
-import { CrewActions } from "../tasks/crewActions";
+import { StudioActions } from "../tasks/studioActions";
 import { CLAUDE_MODEL_PROVIDER } from "./claudeQueryCore";
 import { defaultClaudeConfigDir } from "./claudeQuota";
 import { clientTranscriptAt, encodeClaudeProjectDir } from "./claudeTranscript";
 import { createClaudeSessionFactory } from "./session";
 
 /**
- * A real Claude crewmate that waits for time alone (INF-7775's approved plan,
- * part B), on this machine's own Claude login: the captain asked for live
+ * A real Claude helper that waits for time alone (an approved plan,
+ * part B), on this machine's own Claude login: the person asked for live
  * proof that the reopen disrupts nothing, prompt caching included. A real
- * CrewSupervisor commissions the task and serves the production prompt,
+ * StudioSupervisor commissions the task and serves the production prompt,
  * tools and report intake; the watchdog's own jobs, ticked on the real
  * clock, let the waiting client go (part A) and end the check-back with the
- * gate sweep's one steer. The test reads whether the crewmate waited by
+ * gate sweep's one steer. The test reads whether the helper waited by
  * `check_back` without a background sleep, and whether the first request
  * after the reopen read the conversation from the cache.
  *
@@ -36,17 +36,17 @@ import { createClaudeSessionFactory } from "./session";
  * two turns of the person's plan and waits several minutes. The Claude
  * client itself sends at most `MODEL_TURNS_PER_PROMPT` model requests a
  * turn (its `maxTurns`, checked before each request), and the probe refuses
- * a third turn: at most 8 requests, the cost the captain was asked to allow,
+ * a third turn: at most 8 requests, the cost the person was asked to allow,
  * besides the client's own recovery of an answer cut short by its output
  * cap. It never starts a sign-in. `HEYGM_CLAUDE_TIMED_WAIT_OUT` names a file for the
  * readings. Stand-ins: the workspace (a plain folder), the routing (this
- * model) and the first mate (its wakes are only kept).
+ * model) and the GM (its wakes are only kept).
  */
 
 const LIVE = process.env.HEYGM_CLAUDE_TIMED_WAIT_LIVE === "1";
 const OUT = process.env.HEYGM_CLAUDE_TIMED_WAIT_OUT;
 const PUBLISH_MINUTES = 6;
-/** Below this the crewmate did not take the brief's "about 6 minutes" as its wait. */
+/** Below this the helper did not take the brief's "about 6 minutes" as its wait. */
 const SHORTEST_WAIT_MINUTES = 5;
 /**
  * The idle-client job asks every 15 s once a client has waited a minute
@@ -54,7 +54,7 @@ const SHORTEST_WAIT_MINUTES = 5;
  * after the client's last reply.
  */
 const LET_GO_WITHIN_MS = [IDLE_CLIENT_MS, IDLE_CLIENT_MS + 15_000 + 5_000] as const;
-/** Past this the crewmate did not take the brief's "about 6 minutes" as its wait. */
+/** Past this the helper did not take the brief's "about 6 minutes" as its wait. */
 const LONGEST_WAIT_MINUTES = 15;
 /** The brief's turn and the sweep's steer; a third is a turn the probe did not ask for. */
 const MAX_TURNS = 2;
@@ -160,7 +160,7 @@ async function until(what: string, done: () => boolean, withinMs: number): Promi
     if (Date.now() > deadline) throw new Error(`timed out waiting for ${what}`);
 }
 
-describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () => {
+describe.runIf(LIVE)("a Claude helper that waits for time, on this login", () => {
   it("waits by check_back with no sleep, its client lets go, and the sweep's steer carries it on from the cache", async () => {
     const configDir = defaultClaudeConfigDir();
     // The factory's own clock, started on real time just before the task is
@@ -246,7 +246,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       session = live;
       return live;
     };
-    const harness = setup(fakeCrewmate(), {
+    const harness = setup(fakeHelper(), {
       now: () => Date.now(),
       open,
       alsoServes: ["claude"],
@@ -393,8 +393,8 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
 });
 
 /**
- * The quiet look on a real Claude crewmate (docs/report-sort.md, "The quiet
- * look"; the approved plan for a waiting crewmate's cache), on this
+ * The quiet look on a real Claude helper (docs/report-sort.md, "The quiet
+ * look"; the approved plan for a waiting helper's cache), on this
  * machine's own Claude login, with the real usage ledger and the watchdog's
  * own quiet-look tick on the real clock. Each wait scenario serves a brief
  * whose wake comes about 90 minutes later, past the cache's hour: the host
@@ -402,7 +402,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
  * the wake past the hour reads its conversation from the cache. A turn
  * that is neither the brief, the look nor the wake is recorded and never
  * sent, and fails the run. The fill scenarios send one look for the
- * change's own watched checks and one for the first mate's hold, each right
+ * change's own watched checks and one for the GM's hold, each right
  * after a brief. Every look leaves the task's Now line, read from the real
  * client's transcript, on the brief's words. The lifetime scenario runs one short turn on the default
  * lifetime and one with five-minute caching forced.
@@ -411,7 +411,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
  * scenario takes about two hours and three turns of the person's plan.
  * `HEYGM_CLAUDE_TIMED_WAIT_OUT` names a file for the readings.
  * Stand-ins: the workspace (a plain folder), the routing (this model), the
- * first mate (its wakes are only kept) and, for the run, the forge's
+ * GM (its wakes are only kept) and, for the run, the forge's
  * reading of the watched run; the fill scenarios set the watch or the hold
  * on the record and run the host's clock ahead.
  */
@@ -426,7 +426,7 @@ type LookTurn = {
   endedAt?: number;
 };
 
-/** A real Claude crewmate under a real supervisor with the real ledger, on this login. */
+/** A real Claude helper under a real supervisor with the real ledger, on this login. */
 function quietLookHarness(options: {
   fiveMinutes?: boolean;
   dueAt: () => number;
@@ -493,7 +493,7 @@ function quietLookHarness(options: {
     return live;
   };
   const hostNow = () => Date.now() + (options.ahead?.() ?? 0);
-  const harness = setup(fakeCrewmate(), {
+  const harness = setup(fakeHelper(), {
     now: hostNow,
     open,
     alsoServes: ["claude"],
@@ -507,7 +507,7 @@ function quietLookHarness(options: {
   const transcript = () =>
     mainEntries(session ? clientTranscriptAt(configDir, cwd, session.sessionId) : null);
   // The task's Now line as the app reads it, from the real client's own transcript.
-  const actions = new CrewActions({
+  const actions = new StudioActions({
     recordDirOf: () => "",
     currentSession: () => (session ? clientTranscriptAt(configDir, cwd, session.sessionId) : null),
     appTools: new Set(),
@@ -540,7 +540,7 @@ function quietLookHarness(options: {
   return { ...harness, turns, starts, ledger, transcript, nowLine, cleanup, cwd: () => cwd };
 }
 
-describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on this login", () => {
+describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude helper, on this login", () => {
   it.each(["check-back", "run"] as const)(
     "a %s wait past the hour gets one look that leaves the task as it was, and its wake reads the cache",
     async (wait) => {
@@ -742,10 +742,10 @@ describe.runIf(QUIET_LOOK_LIVE)("the quiet look on a real Claude crewmate, on th
   );
 
   // The two fills no hour-long scenario reaches: the change's own checks the
-  // check watch times, and the first mate's hold. The host's clock runs 54
+  // check watch times, and the GM's hold. The host's clock runs 54
   // minutes ahead once the brief ends, so the look goes on the real tick by
   // the real due rule without the wait; what it shows is that a real
-  // crewmate answers these words in one request with no tool call and the
+  // helper answers these words in one request with no tool call and the
   // task stays as it was, never what the cache does over the hour.
   it.each(["checks", "hold"] as const)(
     "a look for %s is answered in one request with no tool call and leaves the task as it was",

@@ -34,7 +34,7 @@ test.beforeAll(async () => {
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${EMIT_CARDS_PROMPT_MARKER}`);
   await input.press("Enter");
-  // The crewmate emits three cards through its tool and then reports. Two of
+  // The helper emits three cards through its tool and then reports. Two of
   // them are decisions, so the stack is three cards and which one tops it is
   // not something to assert on (see ./stack).
   await expect(pager(page, 3)).toBeVisible({ timeout: 30_000 });
@@ -53,10 +53,10 @@ test("a click inside the preview rounds the declared action back, and resolving 
     // click - a fresh srcdoc commit can otherwise swallow the first event.
     await expect
       .poll(() =>
-        frame.locator("body").evaluate(() => typeof (window as { infAction?: unknown }).infAction),
+        frame.locator("body").evaluate(() => typeof (window as { gmAction?: unknown }).gmAction),
       )
       .toBe("function");
-    // The e2e window stays hidden (captain directive), and Chromium drops
+    // The e2e window stays hidden (person directive), and Chromium drops
     // native input routed into an out-of-process sandboxed frame when the
     // window has no compositor - so dispatch the click in-frame. Everything
     // from the bridge listener onward (postMessage, validation, orchestrator
@@ -80,8 +80,8 @@ test("a click inside the preview rounds the declared action back, and resolving 
 });
 
 test("an entity-escaped body is refused by name and the raw-tag retry renders as markup", async () => {
-  // Contract v2.0: the Sep 15 Claude crewmates sent &lt;p&gt; bodies and
-  // were told about sentence counts four times running. The mock crewmate
+  // Contract v2.0: the Sep 15 Claude helpers sent &lt;p&gt; bodies and
+  // were told about sentence counts four times running. The mock helper
   // repeats the mistake and re-emits with raw tags only once the tool
   // result names the escaping, so the card on screen is the proof.
   const { page } = launched;

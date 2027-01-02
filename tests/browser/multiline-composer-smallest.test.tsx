@@ -15,10 +15,10 @@ import { openSize, openWindow } from "./window";
  * as pixel numbers - and the card still closes with the draft up.
  */
 
-const CARD_ID = "fm-thread-card";
+const CARD_ID = "gm-thread-card";
 const TITLE = "Two ways to phrase the welcome";
-/** The captain's last message, which the card answers. */
-const ASK = "keep a firstmate thread open";
+/** The person's last message, which the card answers. */
+const ASK = "keep a gm thread open";
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
@@ -59,7 +59,7 @@ test("at the smallest window a tall draft stays in view and clear of the card, a
     )
     .not.toBeNull();
   await expect.poll(() => messageBox()?.disabled).toBe(false);
-  // The last turn above the input rises with it, as it did when the captain sent the message.
+  // The last turn above the input rises with it, as it did when the person sent the message.
   await expect
     .poll(() => document.querySelector("[data-last-turn] [data-last-turn-bubble]")?.textContent)
     .toContain(ASK);
@@ -83,7 +83,7 @@ test("at the smallest window a tall draft stays in view and clear of the card, a
   if (!layer) throw new Error("The window drew no card layer");
   await userEvent.click(cardLeave());
   await expect.element(title).not.toBeInTheDocument();
-  expect(bridge.requests("inf:cards:close").map(([id]) => id)).toEqual([CARD_ID]);
+  expect(bridge.requests("gm:cards:close").map(([id]) => id)).toEqual([CARD_ID]);
   expect(field.value).toBe(draft);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   reboot,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { APPROVED, approved, cleanFacts, REPAIRED } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { APPROVED, approved, cleanFacts, REPAIRED } from "../../../tests/helpers/studioHarnessGit";
 import { unconfirmedMerge } from "../forge";
 import { TaskService } from "../tasks/taskService";
 import { createChangeDelivery } from "./changeDelivery";
@@ -20,12 +20,12 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Intent: outside issue #1941's follow-up for one change's merge, outside a batch. GitHub took
 // the background merge (202) and every read of its result failed with its 502, so the merge it
 // took may still land; the GitHub forge answers that as `unconfirmedMerge`. The rule, in
-// one sentence: a merge of one change under the captain's kept approval that the host took and
+// one sentence: a merge of one change under the person's kept approval that the host took and
 // did not confirm is never sent again at that version, whatever happens before each later run
 // of the approval, until its pull request reads merged or closed.
 //
@@ -120,7 +120,7 @@ async function sentVersions(
   await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
   // A merge sent again from here on would go through.
   h.forge.refuse = undefined;
-  h.crewmate.finishPrompt();
+  h.helper.finishPrompt();
   await tick();
   let supervisor = h.supervisor;
   for (const event of events) {
@@ -136,7 +136,7 @@ async function sentVersions(
         validateRange: async () => {},
         lineageFacts: async () => cleanFacts,
       });
-      const resumed = fakeCrewmate();
+      const resumed = fakeHelper();
       supervisor = reboot(
         { paths: h.paths, db: h.db, workspace: h.workspace },
         vi.fn(async () => resumed),
@@ -151,7 +151,7 @@ async function sentVersions(
             delivery.merges.pullState(id, number, mergeTask, place),
         },
       );
-      supervisor.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+      supervisor.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     }
     if (event === "GitHub cannot be read") h.forge.unreadable.add(7);
     if (event === "a push moves the pull request to another version") h.forge.headSha = REPAIRED;

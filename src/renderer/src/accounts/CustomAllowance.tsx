@@ -13,7 +13,7 @@ export function CustomReaderTag({ view }: { view: CustomApiView }) {
   if (!view.allowanceReader) return null;
   return (
     <span
-      className="fm-custom-tag"
+      className="gm-custom-tag"
       title={m.settingsSubscriptionsReaderTagTitle()}
       data-reader-tag=""
     >
@@ -46,7 +46,7 @@ export function CustomAllowance({
     now,
   );
   return (
-    <div className="fm-custom-allowance" data-custom-allowance="">
+    <div className="gm-custom-allowance" data-custom-allowance="">
       {reading.meters.map((meter) => (
         <QuotaMicroMeter
           key={meter.id}
@@ -59,15 +59,15 @@ export function CustomAllowance({
         />
       ))}
       {reading.verdict && (
-        <span className="fm-custom-allowance-note" data-tone={reading.verdict.tone}>
+        <span className="gm-custom-allowance-note" data-tone={reading.verdict.tone}>
           {reading.verdict.text}
         </span>
       )}
       {reading.kind === "ok" && row?.measuredAt !== undefined && (
-        <span className="fm-custom-allowance-note">{measuredAgeText(row.measuredAt, now)}</span>
+        <span className="gm-custom-allowance-note">{measuredAgeText(row.measuredAt, now)}</span>
       )}
       {reading.stateText && (
-        <span className="fm-custom-allowance-note" data-tone={reading.stateTone}>
+        <span className="gm-custom-allowance-note" data-tone={reading.stateTone}>
           {reading.stateText}
         </span>
       )}

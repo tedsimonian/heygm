@@ -39,17 +39,14 @@ describe("a device list sent to a view that may not know android", () => {
   it("says ios for an android phone to a view that does not list android-system", () => {
     const unread = unreadLook(older);
     expect(unread).toContain("androidSystem");
-    expect(lookFor("inf:devices", [pixel, mac], unread)).toEqual([
-      { ...pixel, system: "ios" },
-      mac,
-    ]);
-    expect(lookFor("inf:devices:push", pixel, unread)).toEqual({ ...pixel, system: "ios" });
+    expect(lookFor("gm:devices", [pixel, mac], unread)).toEqual([{ ...pixel, system: "ios" }, mac]);
+    expect(lookFor("gm:devices:push", pixel, unread)).toEqual({ ...pixel, system: "ios" });
   });
 
   it("leaves android as it is for a view that lists android-system", () => {
     const unread = unreadLook(newer);
     expect(unread).not.toContain("androidSystem");
-    expect(lookFor("inf:devices", [pixel, mac], unread)).toEqual([pixel, mac]);
+    expect(lookFor("gm:devices", [pixel, mac], unread)).toEqual([pixel, mac]);
   });
 });
 
@@ -65,30 +62,30 @@ describe("a look sent to a view that may not know sizes below 100", () => {
   it("sends an older view 100 for a size below 100, and a newer view the size", () => {
     for (const [size, heard] of Object.entries(HEARD_BY_OLDER).map(([a, b]) => [Number(a), b])) {
       const look = { theme: "dark", size, sideBySideViews: false };
-      expect(lookFor("inf:settings:appearance:get", look, unreadLook(older)), `${size}`).toEqual({
+      expect(lookFor("gm:settings:appearance:get", look, unreadLook(older)), `${size}`).toEqual({
         ...look,
         size: heard,
       });
       expect(
-        lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
+        lookFor("gm:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
         `${size} pushed`,
       ).toEqual({ appearance: { ...look, size: heard }, layout: {} });
-      expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer)), `${size}`).toEqual(
+      expect(lookFor("gm:settings:appearance:get", look, unreadLook(newer)), `${size}`).toEqual(
         look,
       );
     }
   });
 });
 
-// INF-14053's plan: a computer or phone whose hello does not list
-// `crew-grouping-none` is never sent none and reads By computer, on every way
-// the first mate's computer hands it the grouping; one that lists it reads
+// A plan: a computer or phone whose hello does not list
+// `studio-grouping-none` is never sent none and reads By computer, on every way
+// the GM's computer hands it the grouping; one that lists it reads
 // each choice as saved. Bounded check over every choice, both kinds of hello
 // and all four answers and pushes.
-describe("a crew grouping sent to a view or phone that may not know No grouping", () => {
-  const older = { protocolVersion: "16.0.0", system: "ios", changes: ["crew-grouping"] };
-  const olderMac = { protocolVersion: "16.0.0", system: "macos", changes: ["crew-grouping"] };
-  const newer = { ...older, changes: ["crew-grouping", "crew-grouping-none"] };
+describe("a studio grouping sent to a view or phone that may not know No grouping", () => {
+  const older = { protocolVersion: "16.0.0", system: "ios", changes: ["studio-grouping"] };
+  const olderMac = { protocolVersion: "16.0.0", system: "macos", changes: ["studio-grouping"] };
+  const newer = { ...older, changes: ["studio-grouping", "studio-grouping-none"] };
   // How each saved choice reads in the look (by computer is no field) and in the pair.
   const SAVED = [
     { look: undefined, pair: "computer" },
@@ -102,16 +99,19 @@ describe("a crew grouping sent to a view or phone that may not know No grouping"
       for (const saved of SAVED) {
         const heardLook = saved.look === "none" && !knows ? undefined : saved.look;
         const heardPair = saved.pair === "none" && !knows ? "computer" : saved.pair;
-        const look = { theme: "dark", ...(saved.look ? { crewGrouping: saved.look } : {}) };
-        const heard = { theme: "dark", ...(heardLook ? { crewGrouping: heardLook } : {}) };
+        const look = { theme: "dark", ...(saved.look ? { studioGrouping: saved.look } : {}) };
+        const heard = { theme: "dark", ...(heardLook ? { studioGrouping: heardLook } : {}) };
         const unread = unreadLook(hello);
         const label = `${hello.system} ${knows ? "with" : "without"} the change, ${saved.pair}`;
-        expect(lookFor("inf:settings:appearance:get", look, unread), label).toEqual(heard);
+        expect(lookFor("gm:settings:appearance:get", look, unread), label).toEqual(heard);
         expect(
-          lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unread),
+          lookFor("gm:shell:preferences", { appearance: look, layout: {} }, unread),
           `${label} pushed`,
         ).toEqual({ appearance: heard, layout: {} });
-        for (const channel of ["inf:settings:crew-grouping:get", "inf:settings:crew-grouping:set"])
+        for (const channel of [
+          "gm:settings:studio-grouping:get",
+          "gm:settings:studio-grouping:set",
+        ])
           expect(lookFor(channel, { grouping: saved.pair }, unread), `${label} ${channel}`).toEqual(
             {
               grouping: heardPair,
@@ -133,7 +133,7 @@ it("answers and pushes an android phone as ios to a connected view that does not
   };
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:devices:list") return [pixel];
+      if (channel === "gm:devices:list") return [pixel];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -143,19 +143,19 @@ it("answers and pushes an android phone as ios to a connected view that does not
   const olderList = z.array(
     deviceViewSchema.extend({ system: z.enum(["macos", "linux", "windows", "ios"]).optional() }),
   );
-  expect(olderList.parse(await older.invoke("inf:devices:list", []))).toEqual([
+  expect(olderList.parse(await older.invoke("gm:devices:list", []))).toEqual([
     { ...pixel, system: "ios" },
   ]);
-  expect(await current.invoke("inf:devices:list", [])).toEqual([pixel]);
-  at.events.emit("inf:devices", [pixel]);
-  const pushed = await older.push((push) => push.channel === "inf:devices");
+  expect(await current.invoke("gm:devices:list", [])).toEqual([pixel]);
+  at.events.emit("gm:devices", [pixel]);
+  const pushed = await older.push((push) => push.channel === "gm:devices");
   expect(olderList.parse(pushed.payload)).toEqual([{ ...pixel, system: "ios" }]);
-  expect((await current.push((push) => push.channel === "inf:devices")).payload).toEqual([pixel]);
+  expect((await current.push((push) => push.channel === "gm:devices")).payload).toEqual([pixel]);
   await older.close();
   await current.close();
 });
 
-// INF-13043: a work service's join into its home that was taken back is a new
+// A work service's join into its home that was taken back is a new
 // field of the device list, which a view whose hello does not list
 // `work-joins-home` reads strictly, so it hears the row without it.
 describe("a device list sent to a view that may not know a work service's join", () => {
@@ -171,8 +171,8 @@ describe("a device list sent to a view that may not know a work service's join",
 
   it("leaves joinFailed out for a view that does not list work-joins-home, and keeps it for one that does", () => {
     const { joinFailed: _, ...without } = service;
-    expect(lookFor("inf:devices", [service], unreadLook(older))).toEqual([without]);
-    expect(lookFor("inf:devices:push", service, unreadLook(older))).toEqual(without);
-    expect(lookFor("inf:devices", [service], unreadLook(newer))).toEqual([service]);
+    expect(lookFor("gm:devices", [service], unreadLook(older))).toEqual([without]);
+    expect(lookFor("gm:devices:push", service, unreadLook(older))).toEqual(without);
+    expect(lookFor("gm:devices", [service], unreadLook(newer))).toEqual([service]);
   });
 });

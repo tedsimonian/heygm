@@ -44,9 +44,9 @@ it("leaves How it sounds out for an older view, which still reads the pick, and 
   const current = await connectClient(grant, { changes: [...changes, "live-voice-style"] });
   try {
     const asks = [
-      ["inf:settings:live-voice", []],
-      ["inf:settings:live-voice:set", [{ pick: styled.pick }]],
-      ["inf:live-voice:key:remove", []],
+      ["gm:settings:live-voice", []],
+      ["gm:settings:live-voice:set", [{ pick: styled.pick }]],
+      ["gm:live-voice:key:remove", []],
     ] as const;
     for (const [channel, args] of asks) {
       const read = await older.invoke(channel, [...args] as never);
@@ -58,7 +58,7 @@ it("leaves How it sounds out for an older view, which still reads the pick, and 
     }
     expect(
       liveVoiceViewSchema.parse(
-        await current.invoke("inf:settings:live-voice:style", [{ pace: "slower" }] as never),
+        await current.invoke("gm:settings:live-voice:style", [{ pace: "slower" }] as never),
       ),
     ).toEqual(styled);
   } finally {

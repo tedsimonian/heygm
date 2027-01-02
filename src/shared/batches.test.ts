@@ -19,13 +19,13 @@ import {
   batchHoldState,
   batchRepairOf,
   creditable,
-  crewHolds,
   keepsCommits,
   type LeftOutFacts,
   leftOutNext,
   type MergeWays,
   mergeWayFor,
   type OpenBatch,
+  studioHolds,
   waitingUntilWords,
   waitsByItself,
 } from "./batches";
@@ -33,14 +33,14 @@ import { inLanguage } from "./i18n/current";
 import type { PanelBatchRepo, PanelTaskRow } from "./personal/contracts";
 import { ownsBatches, type RepoView } from "./repos";
 
-// Intent: the captain's approved plan for batches of their own, piece 1: a batch merges
+// Intent: the person's approved plan for batches of their own, piece 1: a batch merges
 // keeping one commit per change, by a rebase merge where the project allows it and a
 // merge commit otherwise; a project that allows only squash merges is not offered them.
 
 const EVERY_WAY: MergeWays = { squash: true, rebase: true, merge: true };
 
-// Intent: a batch check's words are served to the crew, which reads English whatever the
-// captain's language (INF-16706, docs/i18n.md, "What stays English"), and a person keeps
+// Intent: a batch check's words are served to the studio, which reads English whatever the
+// person's language (docs/i18n.md, "What stays English"), and a person keeps
 // reading the next batch's time in their own form.
 describe("when the next batch starts, as the batch check says it", () => {
   const startsAt = new Date(2026, 11, 22, 14, 5).getTime();
@@ -79,7 +79,7 @@ describe("the merge a batch takes, from what the project's host allows", () => {
     expect(keepsCommits({ squash: false, rebase: false, merge: true })).toBe(true);
   });
 
-  // Intent: INF-7343's approved plan, the captain's pick "Keep the batch's commit as written,
+  // Intent: An approved plan, the person's pick "Keep the batch's commit as written,
   // for every one-change batch": a squash lets the host pick the commit's author.
   it("keeps a batch of one's commit as written, squashing only where nothing else is allowed", () => {
     expect(mergeWayFor(EVERY_WAY, 1)).toBe("rebase");
@@ -145,9 +145,9 @@ describe("which batched projects get batches of the person's own", () => {
   });
 });
 
-// Intent: the captain's ask that the Batches panel and Settings show a held batch's actual
+// Intent: the person's ask that the Batches panel and Settings show a held batch's actual
 // state "and don't mislead users into thinking they have to answer the hold": each hold says
-// who has its next step, and only the captain's and no one's ask anything of the captain.
+// who has its next step, and only the person's and no one's ask anything of the person.
 describe("who has a held batch's next step", () => {
   const working = { status: "active", activity: "running", waiting: false, waitingCardId: null };
   const facts = (over: Partial<BatchHoldFacts>): BatchHoldFacts => ({
@@ -163,7 +163,7 @@ describe("who has a held batch's next step", () => {
     ...over,
   });
 
-  it("names the crew while a repair works, the captain while it waits on their card, and no one without one", () => {
+  it("names the studio while a repair works, the person while it waits on their card, and no one without one", () => {
     expect(batchHoldState(facts({}))).toBe("repairing");
     expect(batchHoldState(facts({ repair: { own: true, fixing: false } }))).toBe("own");
     expect(batchHoldState(facts({ repair: { own: false, fixing: true } }))).toBe("fixing");
@@ -186,7 +186,7 @@ describe("who has a held batch's next step", () => {
     expect(batchHoldState(facts({ task: null }))).toBe("repairing");
   });
 
-  // Intent: INF-9564's approved part 2, from batch #611: a held batch reads as the crew's only
+  // Intent: From batch #611: a held batch reads as the studio's only
   // while something moves it, and a rerun declaration that misses a check the hold names now
   // is no pass; otherwise it reads stalled, which draws as no one.
   it("reads stalled when an idle repair waits on nothing and nothing else moves the batch", () => {
@@ -202,7 +202,7 @@ describe("who has a held batch's next step", () => {
     // An open review, or repair assessment, of the repair moves it: the repair waits on it.
     expect(batchHoldState(facts({ task: idle, reviewing: true }))).toBe("repairing");
     expect(batchHoldState(facts({ task: { ...idle, activity: "interrupted" } }))).toBe("stalled");
-    expect(crewHolds("stalled")).toBe(false);
+    expect(studioHolds("stalled")).toBe(false);
   });
 
   it("counts only waits that end by themselves as the repair waiting", () => {
@@ -213,14 +213,14 @@ describe("who has a held batch's next step", () => {
     expect(waitsByItself(undefined)).toBe(false);
   });
 
-  it("asks nothing of the captain only while the crew has it", () => {
-    const crew = ["repairing", "own", "fixing", "sent-back", "passed"] as const;
+  it("asks nothing of the person only while the studio has it", () => {
+    const studio = ["repairing", "own", "fixing", "sent-back", "passed"] as const;
     const others = ["approve", "card", "setting", "rule", "none", "stalled"] as const;
-    for (const state of crew) expect(crewHolds(state)).toBe(true);
-    for (const state of others) expect(crewHolds(state)).toBe(false);
+    for (const state of studio) expect(studioHolds(state)).toBe(true);
+    for (const state of others) expect(studioHolds(state)).toBe(false);
   });
 
-  // Intent: INF-9564 approved plan part 1: a failed check shows the part after its last " / ",
+  // Intent: A failed check shows the part after its last " / ",
   // and a passed rerun names how many other checks are still running or the app's next look.
   it("shows a check's job name after the last ' / ' and words a passed rerun by running checks", () => {
     expect(shortCheckName("Batch checks / Integration tests (Linux; group 2/2)")).toBe(
@@ -251,9 +251,9 @@ describe("who has a held batch's next step", () => {
     );
   });
 
-  // Formal verification, bounded check (INF-9564's approved part 2), over every combination of
+  // Formal verification, bounded check, over every combination of
   // the facts the rule reads, in both copies of the rule. The two rules, as the plan words them:
-  // 1. A held batch reads as the crew's only while its repair is working or waiting, a check
+  // 1. A held batch reads as the studio's only while its repair is working or waiting, a check
   //    still runs, or a declared fix is still to join - or a rerun declaration names every
   //    check the hold names now.
   // 2. A held batch reads as passed on a rerun only when the declaration names every check
@@ -318,7 +318,7 @@ describe("who has a held batch's next step", () => {
                       const moving = works || checksRun || fixJoins || reviewing;
                       const held = reason === "checks";
                       // Rule 1.
-                      expect(crewHolds(state), JSON.stringify(each)).toBe(
+                      expect(studioHolds(state), JSON.stringify(each)).toBe(
                         held && (covered || (open && !asks && moving)),
                       );
                       // Rule 2.
@@ -332,11 +332,11 @@ describe("who has a held batch's next step", () => {
     expect(cases).toBe(3 * 4 * 5 * 5 * 2 * 2 * 2 * 2 * 161);
   });
 
-  // Intent: INF-9564's approved part 2: the app never reads a repair as stopped before it has
+  // Intent: The app never reads a repair as stopped before it has
   // read the board and the checks, and both surfaces read the same facts of `batches.list`.
   it("reads the rule's facts from batches.list and the board the same way in both copies", () => {
     const listed = {
-      repair: { taskId: "t-repair", key: "INF-611", title: "Repair", own: false, fixing: false },
+      repair: { taskId: "t-repair", key: "HGM-611", title: "Repair", own: false, fixing: false },
       awaitsFix: false,
       passed: false,
       checks: { head: "a".repeat(40), at: 0, passed: 70, failed: 1, running: 0, failedNames: [] },
@@ -346,14 +346,14 @@ describe("who has a held batch's next step", () => {
     const row = (over: Partial<PanelTaskRow>): PanelTaskRow =>
       ({
         id: "t-repair",
-        key: "INF-611",
+        key: "HGM-611",
         title: "Repair",
         status: "active",
         activity: "idle",
         waitingCardId: null,
         ...over,
       }) as PanelTaskRow;
-    const underReview = { taskId: "t-review", key: "INF-700", title: "Review the repair" };
+    const underReview = { taskId: "t-review", key: "HGM-700", title: "Review the repair" };
     const opens = [
       listed,
       { ...listed, checks: null },
@@ -362,7 +362,7 @@ describe("who has a held batch's next step", () => {
       { ...listed, passed: true, passedChecks: ["mac"] },
       { ...listed, fixJoins: true },
       // The declared fix's early run passed: it no longer moves the batch.
-      { ...listed, checkingFix: { taskId: "t-fix", key: "INF-612", title: "Fix" } },
+      { ...listed, checkingFix: { taskId: "t-fix", key: "HGM-612", title: "Fix" } },
       { ...listed, repair: { ...listed.repair, review: null } },
       { ...listed, repair: { ...listed.repair, review: underReview } },
       { ...listed, repair: null },
@@ -430,7 +430,7 @@ describe("who has a held batch's next step", () => {
     expect(beside({ activity: "idle", waitingCardId: "c-review" })).toBe(true);
     expect(beside({ activity: "idle" })).toBe(false);
     // A review waiting on something that ends by itself, such as its model's allowance reset,
-    // is waiting, not stopped; one waiting on the captain's decision or Start is not.
+    // is waiting, not stopped; one waiting on the person's decision or Start is not.
     expect(
       beside({ waits: [{ id: "w", kind: "allowance", label: "reset" }] as PanelTaskRow["waits"] }),
     ).toBe(true);
@@ -478,7 +478,7 @@ describe("who has a held batch's next step", () => {
   });
 });
 
-// Intent: INF-7728's approved plan, the captain's ask that each left-out row's label say "what
+// Intent: An approved plan, the person's ask that each left-out row's label say "what
 // are we doing about each of these rows": one rule names the next step and who has it, in the
 // plan's order, and the Batches panel keeps an equal copy.
 describe("what happens next to a change left out of its batch", () => {
@@ -492,8 +492,8 @@ describe("what happens next to a change left out of its batch", () => {
     task: null,
   };
 
-  it("names the captain's card, a carried approval, the crew, a change ahead, a lone merge or no one", () => {
-    // The four rows of the captain's screenshot: two merge cards up, an open review, and an
+  it("names the person's card, a carried approval, the studio, a change ahead, a lone merge or no one", () => {
+    // The four rows of the person's screenshot: two merge cards up, an open review, and an
     // approval carried to a rebuilt version whose checks run.
     const mergeCard = { ...idle, waitingCardId: "card-merge", waitingCardMerges: true };
     expect(leftOutNext({ ...none, task: mergeCard })).toBe("merge");
@@ -509,11 +509,11 @@ describe("what happens next to a change left out of its batch", () => {
     expect(leftOutNext({ ...none, task: null, review: true })).toBe("review");
   });
 
-  // Intent: the captain's report of a left-out row reading "no one on it" while its own
-  // crewmate sat idle and the app watched the journey and phone runs on its new version:
-  // a crewmate that still has the change is named with what it does, and no one only once
+  // Intent: the person's report of a left-out row reading "no one on it" while its own
+  // helper sat idle and the app watched the journey and phone runs on its new version:
+  // a helper that still has the change is named with what it does, and no one only once
   // its task closed.
-  it("names the crewmate while its task is open, and no one only once its task closed", () => {
+  it("names the helper while its task is open, and no one only once its task closed", () => {
     expect(leftOutNext({ ...none, task: { ...idle, checks: true } })).toBe("checks");
     expect(leftOutNext({ ...none, task: idle })).toBe("idle");
     expect(leftOutNext({ ...none, task: { ...idle, activity: "interrupted" } })).toBe("idle");
@@ -529,7 +529,7 @@ describe("what happens next to a change left out of its batch", () => {
     ).toBe("none");
   });
 
-  it("takes the first that holds: the card, a carried approval, the crew, a change ahead, then alone", () => {
+  it("takes the first that holds: the card, a carried approval, the studio, a change ahead, then alone", () => {
     const every: LeftOutFacts = {
       rejoins: true,
       review: true,
@@ -584,7 +584,7 @@ describe("what happens next to a change left out of its batch", () => {
   });
 });
 
-// Intent: the captain's answer to the review of the batch credit (INF-7363): a batch's commit
+// Intent: the person's answer to the review of the batch credit: a batch's commit
 // passes over known AI model and bot addresses, so it credits people and never a model.
 describe("who a batch's commit can credit", () => {
   it("passes over AI models and bots, and keeps people", () => {
@@ -601,14 +601,14 @@ describe("who a batch's commit can credit", () => {
   });
 });
 
-// Intent: the approved plan's panel buttons for the captain's batch controls: Start now and Pause
+// Intent: the approved plan's panel buttons for the person's batch controls: Start now and Pause
 // under the waiting row, or Start now and Resume while paused; Stop under a batch whose checks run or
 // passed, never a held one or one in the host's merge queue; Try again on a held batch; and no
 // controls from a home before them.
 describe("the controls the Batches panel offers", () => {
   const change = {
     taskId: "t-legend",
-    key: "INF-12",
+    key: "HGM-12",
     title: "fix(chart): keep the legend inside the chart",
   };
   const waiting = { ...change, at: 1_000, afterKey: null, fix: false };
@@ -647,14 +647,14 @@ describe("the controls the Batches panel offers", () => {
     ...over,
   });
 
-  // Intent: INF-11419's approved plan (keep-batch-place): while a batch ready to merge waits for a
-  // member's crewmate to answer the captain's newer words, the panel names the task it waits for.
+  // Intent: An approved plan (keep-batch-place): while a batch ready to merge waits for a
+  // member's helper to answer the person's newer words, the panel names the task it waits for.
   it("names the task a batch ready to merge waits for, and how long, in place of checking", () => {
     const waits = [{ ...change, since: 61_000 }];
     expect(stateShort(open(), 61_000 + 5 * 60_000)).toBe("checking 6m");
-    expect(stateShort(open({ waits }), 61_000 + 5 * 60_000)).toBe("waits for INF-12 5m");
+    expect(stateShort(open({ waits }), 61_000 + 5 * 60_000)).toBe("waits for HGM-12 5m");
     expect(stateFull(open({ waits }))).toMatch(
-      /^Checks passed; waiting since .+ for INF-12’s helper to answer your newer words$/,
+      /^Checks passed; waiting since .+ for HGM-12’s helper to answer your newer words$/,
     );
   });
 
@@ -679,9 +679,9 @@ describe("the controls the Batches panel offers", () => {
     expect(toneOf(open())).toBe("busy");
     expect(toneOf(open({ merging: merging(0) }))).toBe("busy");
     expect(toneOf(open({ merging: merging(4) }))).toBe("warn");
-    // Words a member's crewmate still owes come first: the batch waits on them, not the host.
+    // Words a member's helper still owes come first: the batch waits on them, not the host.
     const waits = [{ ...change, since: 61_000 }];
-    expect(stateShort(open({ merging: merging(4), waits }), now)).toBe("waits for INF-12 5m");
+    expect(stateShort(open({ merging: merging(4), waits }), now)).toBe("waits for HGM-12 5m");
     // Stop stays a way out of a merge that keeps failing.
     expect(controlsOf(repo({ open: open({ merging: merging(4) }) }))).toEqual(["stop"]);
   });
@@ -751,16 +751,16 @@ describe("the controls the Batches panel offers", () => {
   });
 });
 
-// Intent: the captain's answer on INF-11002's card, bringing back the waiting row's counts line
+// Intent: the person's answer on an earlier task's card, bringing back the waiting row's counts line
 // "adding “not checked yet” so it sums to the total": every waiting change is counted once,
 // in the part its state names, so the parts add up to the changes waiting. A change practice
 // skipped for another change is counted as waiting for that change, by its key, never as not
-// checked yet (the captain's ask "why is that one not checked?", INF-11415's answer). While the
+// checked yet (the person's ask "why is that one not checked?", an answer). While the
 // held batch ahead is stale, a change clashing on its early run, or waiting for that batch with no
-// early run to count on, is counted apart (the captain's ask "usually the waiting batch should
-// show how many fits", INF-11973). A change a finished check left out is counted under its reason,
-// and a saved result ends with its age, which counts nothing (the captain's ask why "30+ changes
-// already fit" read "52 not checked yet", INF-17282's approved plan). A bounded check runs every line of up to five changes over the
+// early run to count on, is counted apart (the person's ask "usually the waiting batch should
+// show how many fits"). A change a finished check left out is counted under its reason,
+// and a saved result ends with its age, which counts nothing (the person's ask why "30+ changes
+// already fit" read "52 not checked yet", an approved plan). A bounded check runs every line of up to five changes over the
 // states a waiting change can be in on the default branch or a held snapshot, waiting for one of
 // two changes among them, and every line of up to four over those and the stale batch's states,
 // practiced on the default branch, a held snapshot or an early run, read live or as a saved result.
@@ -771,8 +771,8 @@ describe("the Batches panel's waiting counts", () => {
     | "waiting-repair"
     | "unchecked"
     | "fix"
-    | "waits-INF-1"
-    | "waits-INF-2"
+    | "waits-HGM-1"
+    | "waits-HGM-2"
     | "clashes"
     | "waits-batch"
     | "clashes-main"
@@ -783,8 +783,8 @@ describe("the Batches panel's waiting counts", () => {
     "waiting-repair",
     "unchecked",
     "fix",
-    "waits-INF-1",
-    "waits-INF-2",
+    "waits-HGM-1",
+    "waits-HGM-2",
   ];
   const STATES: readonly State[] = [...SETTLED, "clashes", "waits-batch", "clashes-main", "moved"];
   type On = "line" | "held" | "trial";
@@ -794,8 +794,8 @@ describe("the Batches panel's waiting counts", () => {
     [/^(\d+) rebuilding$/, "rebuilding"],
     [/^(\d+) waiting on repair$/, "waiting-repair"],
     [/^(\d+) not checked yet$/, "unchecked"],
-    [/^(\d+) waits? for INF-1$/, "waits-INF-1"],
-    [/^(\d+) waits? for INF-2$/, "waits-INF-2"],
+    [/^(\d+) waits? for HGM-1$/, "waits-HGM-1"],
+    [/^(\d+) waits? for HGM-2$/, "waits-HGM-2"],
     [/^(\d+) clash(es)?$/, "clashes"],
     [/^(\d+) waits? for #1142’s repair$/, "waits-batch"],
     [/^(\d+) clash(?:es)? with main$/, "clashes-main"],
@@ -815,7 +815,7 @@ describe("the Batches panel's waiting counts", () => {
     url: null,
     head: "1".repeat(40),
     since: 500,
-    members: [{ taskId: "t-held", key: "INF-99", title: "Held change" }],
+    members: [{ taskId: "t-held", key: "HGM-99", title: "Held change" }],
     hold: { reason: "checks", at: 600, checks: ["android"], detail: null },
     queued: false,
     stale: true,
@@ -841,7 +841,7 @@ describe("the Batches panel's waiting counts", () => {
     ...(saved ? { practiceAt: CHECKED_AT } : {}),
     line: states.map((state, at) => ({
       taskId: `t-${at}`,
-      key: `INF-${100 + at}`,
+      key: `HGM-${100 + at}`,
       title: `Change ${at}`,
       at: 1_000 + at,
       afterKey: null,
@@ -849,7 +849,7 @@ describe("the Batches panel's waiting counts", () => {
       ...(state === "fits" || state === "rebuilding" || state === "waiting-repair"
         ? { practice: state }
         : {}),
-      ...(state.startsWith("waits-INF") ? { practiceWaitsKey: state.slice("waits-".length) } : {}),
+      ...(state.startsWith("waits-HGM") ? { practiceWaitsKey: state.slice("waits-".length) } : {}),
       ...(state === "clashes" ? { practiceClashes: true } : {}),
       ...(state === "waits-batch" ? { practiceWaitsBatch: true } : {}),
       ...(state === "clashes-main" ? { practiceClashesWith: "main" } : {}),
@@ -882,7 +882,7 @@ describe("the Batches panel's waiting counts", () => {
     for (const state of STATES.filter((each) => each !== "fix"))
       expect(counted.get(state) ?? 0).toBe(states.filter((each) => each === state).length);
     expect(fixKeys).toEqual(
-      states.flatMap((state, at) => (state === "fix" ? [`INF-${100 + at}`] : [])),
+      states.flatMap((state, at) => (state === "fix" ? [`HGM-${100 + at}`] : [])),
     );
     const total = [...counted.values()].reduce((sum, count) => sum + count, 0);
     expect(total + fixKeys.length).toBe(states.length);
@@ -932,7 +932,7 @@ describe("the Batches panel's waiting counts", () => {
   });
 });
 
-// Intent: the captain's ask "usually the waiting batch should show how many fits" (INF-11973):
+// Intent: the person's ask "usually the waiting batch should show how many fits":
 // while the batch ahead is stale, each change says what it waits for, and the count names
 // that batch's repair while it is held, or its next combine while it is not.
 describe("the line behind a stale batch", () => {
@@ -941,7 +941,7 @@ describe("the line behind a stale batch", () => {
     url: null,
     head: "1".repeat(40),
     since: 500,
-    members: [{ taskId: "t-held", key: "INF-99", title: "Held change" }],
+    members: [{ taskId: "t-held", key: "HGM-99", title: "Held change" }],
     hold: { reason: "checks", at: 600, checks: ["android"], detail: null },
     queued: false,
     stale: true,
@@ -969,7 +969,7 @@ describe("the line behind a stale batch", () => {
   });
   const waiting = {
     taskId: "t-audit",
-    key: "INF-10843",
+    key: "HGM-10843",
     title: "Audit each command",
     at: 1_000,
     afterKey: null,
@@ -1034,7 +1034,7 @@ describe("the line behind a stale batch", () => {
   });
 });
 
-// Intent: the captain's ask "why is that one not checked?" (INF-11415's answer): the details card
+// Intent: the person's ask "why is that one not checked?" (an answer): the details card
 // says which change a waiting part waits for, and a part waiting on its base no longer reads as
 // waiting for that change to merge first, since it goes right behind it in the same batch.
 describe("why a part built on another change waits, in the details card", () => {
@@ -1053,16 +1053,16 @@ describe("why a part built on another change waits, in the details card", () => 
   };
   const part = {
     taskId: "t-audit",
-    key: "INF-10843",
+    key: "HGM-10843",
     title: "Audit each command",
     at: 1_000,
-    afterKey: "INF-10842",
+    afterKey: "HGM-10842",
     fix: false,
   };
 
   it("names the change practice skipped it for", () => {
-    expect(waitCells(repo, { ...part, practiceWaitsKey: "INF-10842" })).toMatchObject({
-      state: "Waits for INF-10842",
+    expect(waitCells(repo, { ...part, practiceWaitsKey: "HGM-10842" })).toMatchObject({
+      state: "Waits for HGM-10842",
       joins: "Once checked",
     });
   });
@@ -1070,7 +1070,7 @@ describe("why a part built on another change waits, in the details card", () => 
   it("goes right behind the change it is built on before practice reads it", () => {
     expect(waitCells(repo, part)).toMatchObject({
       state: "Not checked yet",
-      joins: "Right behind INF-10842",
+      joins: "Right behind HGM-10842",
     });
   });
 });

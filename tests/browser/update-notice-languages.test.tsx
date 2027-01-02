@@ -114,7 +114,7 @@ const rowsOf = (notice: HTMLElement): number =>
 test.each(CATALOG_LANGUAGES)("both notices keep their buttons inside in %s", async (tag) => {
   speak(tag);
   const own = await draw(
-    <div className="fm-update-tray">
+    <div className="gm-update-tray">
       <UpdatePanel status={OFFERED} now={NOW} onAction={() => {}} />
     </div>,
     "[data-update-channel]",
@@ -125,7 +125,7 @@ test.each(CATALOG_LANGUAGES)("both notices keep their buttons inside in %s", asy
   mounted?.root.unmount();
   mounted?.host.remove();
 
-  const bridge = fakeBridge({ "inf:home-update:status": HOME_OFFERED });
+  const bridge = fakeBridge({ "gm:home-update:status": HOME_OFFERED });
   Object.assign(window, { heygm: bridge.api });
   useHomeUpdateState.setState({ update: HOME_OFFERED });
   setUpdateNoticeOpen(true);

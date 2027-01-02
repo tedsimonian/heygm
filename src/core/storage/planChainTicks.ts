@@ -20,7 +20,7 @@ type SavedOffer = {
  * into the tick reading, so careful review is read from the `careful` answer
  * alone:
  *
- * - an answered card: what the older readings made of the captain's answers
+ * - an answered card: what the older readings made of the person's answers
  *   (the first answer, not a part's condition, whose every value is a part id,
  *   and each part whose own condition's answer holds one of its `careful`
  *   values) becomes the card's `careful` answer, and the chain is stamped;
@@ -202,7 +202,7 @@ function carefulList(body: string, ids: Set<string>, gating: Set<string>): strin
   for (const [tag] of body.matchAll(INPUT)) {
     const name = attribute(tag, "name");
     if (attribute(tag, "type")?.toLowerCase() !== "checkbox" || !name) continue;
-    if (/\sdata-inf-write-in\b/i.test(tag)) continue;
+    if (/\sdata-gm-write-in\b/i.test(tag)) continue;
     groups.set(name, [...(groups.get(name) ?? []), attribute(tag, "value") ?? "on"]);
   }
   return [...groups].find(

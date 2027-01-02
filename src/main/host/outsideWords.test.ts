@@ -2,10 +2,10 @@ import type { HostNotifications } from "@core/host";
 import { afterEach, describe, expect, it } from "vitest";
 import { followWindowHiding, outsideNotifications } from "./outsideWords";
 
-// Intent: INF-16010's plan, part words-outside, with the captain's answer on what counts ("email, ip address, keys
+// Intent: A plan, part words-outside, with the person's answer on what counts ("email, ip address, keys
 // etc. ... local machine names, user name etc are fine"): while the window hides personal details, every
 // notification this computer posts, the asks-to-use-this-computer one included, carries stand-ins for them, and once
-// the captain shows details in the open it carries the real words (docs/private-details.md, "Words the system draws").
+// the person shows details in the open it carries the real words (docs/private-details.md, "Words the system draws").
 
 function posted() {
   const shown: unknown[] = [];

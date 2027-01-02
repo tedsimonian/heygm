@@ -2,7 +2,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 
 /**
  * The copy of its folder a task left on a computer it moved off while that
- * computer was out of reach (docs/helper.md, "Moving a task off a computer
+ * computer was out of reach (docs/work-mode.md, "Moving a task off a computer
  * that is out of reach"). The task's own visits read only where it runs now,
  * so until that computer removes the copy it is a reader of its own in the
  * ledger (`OutsideReads`), by `key`.

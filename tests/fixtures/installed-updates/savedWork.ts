@@ -13,7 +13,7 @@ const id = "installer-saved-work";
 const title = "Finish the installation guide";
 const draft = "Keep the introduction and the annotated installation notes.\n";
 
-/** INF-640: a real saved task and a person's draft survive replacement and the old-folder handover. */
+/** HGM-640: a real saved task and a person's draft survive replacement and the old-folder handover. */
 export function seedSavedWork(root: string) {
   const db = openDatabase(root);
   try {

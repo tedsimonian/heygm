@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 
 /**
- * Intent: a skip recorded with its Default (INF-4425) must not make an older
- * home, which reads answers strictly, refuse the captain's click or reply.
+ * Intent: a skip recorded with its Default must not make an older
+ * home, which reads answers strictly, refuse the person's click or reply.
  */
 const SKIPPED: CardAnswer = {
   name: "width",
@@ -19,23 +19,23 @@ const { skipped: _mark, ...UNMARKED } = SKIPPED;
 describe("a view sends a skip's mark only to a home that lists it", () => {
   it("keeps the mark for a home with the change", () => {
     const args = ["card", "send", "chrome", { answers: [SKIPPED] }, {}];
-    expect(skippedAnswersFor("inf:cards:act", args, [CARD_ANSWER_SKIPPED])).toBe(args);
+    expect(skippedAnswersFor("gm:cards:act", args, [CARD_ANSWER_SKIPPED])).toBe(args);
   });
 
   it("leaves it out of a choice and a reply for an older home, keeping the Default", () => {
     const act = skippedAnswersFor(
-      "inf:cards:act",
+      "gm:cards:act",
       ["card", "send", "chrome", { answers: [SKIPPED] }, {}],
       [],
     );
     expect(act[3]).toEqual({ answers: [UNMARKED] });
     const reply = skippedAnswersFor(
-      "inf:cards:reply",
+      "gm:cards:reply",
       ["card", { text: "Go", answers: [SKIPPED] }],
       null,
     );
     expect(reply[1]).toEqual({ text: "Go", answers: [UNMARKED] });
     const plain = ["card", "Go ahead"];
-    expect(skippedAnswersFor("inf:cards:reply", plain, null)).toBe(plain);
+    expect(skippedAnswersFor("gm:cards:reply", plain, null)).toBe(plain);
   });
 });

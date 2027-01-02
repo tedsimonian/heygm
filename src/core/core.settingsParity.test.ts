@@ -4,7 +4,7 @@ import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/
 import { ACTIONS, type ActionName } from "@shared/actions";
 import { type OwnStyle, ownStyleId, type SavedOwnStyle } from "@shared/ambientOwn";
 import type { DeviceView } from "@shared/devices";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { feedLineFrom } from "@shared/feed";
 import { inLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
@@ -37,14 +37,14 @@ vi.mock("./utilityQos", async (importOriginal) =>
 );
 
 /**
- * The captain's ask (INF-5326, piece 1 INF-5354): what a person can do in
- * Settings, the first mate can do through the same requests. Each new or
+ * The person's ask (piece 1 an earlier task): what a person can do in
+ * Settings, the GM can do through the same requests. Each new or
  * widened action runs through app_change in the whole core, changes only its
  * own part of its request and leaves one Activity line; what stays the
- * captain's is refused there, and app_state carries none of the captain's
+ * person's is refused there, and app_state carries none of the person's
  * private values.
  */
-describe("the first mate's Settings actions, driven through the whole core", () => {
+describe("the GM's Settings actions, driven through the whole core", () => {
   let userDataDir: string;
   let core: Core;
 
@@ -74,13 +74,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   const tool = (name: "app_change" | "app_state") => {
     const found = createAppTools({
       dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
+      actor: () => ({ kind: "gm", wake: "person" }),
     }).find((each) => each.name === name);
     if (!found) throw new Error(`Missing ${name}`);
     return found;
   };
   const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
-  /** Runs one action as the captain asked it; answers its reply and the Activity lines it left. */
+  /** Runs one action as the person asked it; answers its reply and the Activity lines it left. */
   const asked = async (
     action: ActionName,
     value: Record<string, unknown>,
@@ -101,14 +101,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .map((task) => task.title),
     };
   };
-  const appearance = () => core.dispatch("inf:settings:appearance:get", []);
+  const appearance = () => core.dispatch("gm:settings:appearance:get", []);
 
   it("plays and stops music, and sets card size, language and usage units, each alone", async () => {
     const off = await appearance();
     const played = await asked("ambient-music", { on: true });
-    // INF-6406: on true and on false turn the same switch the sound button turns.
+    // On true and on false turn the same switch the sound button turns.
     expect(await appearance()).toEqual({ ...off, ambientMusic: true, ambientVolume: 40 });
-    // INF-10333: the default style is named HeyGM, as the captain renamed it (INF-8184).
+    // The default style is named HeyGM, as the person renamed it.
     expect(played.lines).toEqual(["ambient music on, volume 40%, style HeyGM"]);
     expect((await asked("ambient-music", { on: false })).lines).toEqual([
       "ambient music off, volume 40%, style HeyGM",
@@ -126,7 +126,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(sized.lines).toEqual(["cards open wide, keep maximized on"]);
 
     const wasUnit = await appearance();
-    // Usage shows dollars until the captain picks tokens, so tokens is the change.
+    // Usage shows dollars until the person picks tokens, so tokens is the change.
     const unit = await asked("usage-unit", { unit: "tokens" });
     expect(await appearance()).toEqual({ ...wasUnit, usageUnit: "tokens" });
     expect(unit.lines).toEqual(["usage shown in tokens"]);
@@ -142,22 +142,22 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(paused.lines).toEqual(["ambient music pauses while you're away"]);
   });
 
-  // INF-6955's plan, the captain's "a real toggle setting to change the
-  // grouping to by project": the first mate, a window and the phone turn one
+  // A plan, the person's "a real toggle setting to change the
+  // grouping to by project": the GM, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.
-  it("groups the crew animation by project and back, from the first mate and from the phone", async () => {
+  it("groups the studio animation by project and back, from the GM and from the phone", async () => {
     const was = await appearance();
-    const grouped = await asked("crew-grouping", { grouping: "project" });
-    expect(await appearance()).toEqual({ ...was, crewGrouping: "project" });
+    const grouped = await asked("studio-grouping", { grouping: "project" });
+    expect(await appearance()).toEqual({ ...was, studioGrouping: "project" });
     expect(grouped.lines).toEqual(["Helper animation grouped by project"]);
     const before = new Set(operations().map((task) => task.id));
     expect(
-      await core.dispatch("inf:settings:crew-grouping:set", [{ grouping: "computer" }]),
+      await core.dispatch("gm:settings:studio-grouping:set", [{ grouping: "computer" }]),
     ).toEqual({
       grouping: "computer",
     });
-    expect((await appearance()).crewGrouping).toBeUndefined();
-    expect(await core.dispatch("inf:settings:crew-grouping:get", [])).toEqual({
+    expect((await appearance()).studioGrouping).toBeUndefined();
+    expect(await core.dispatch("gm:settings:studio-grouping:get", [])).toEqual({
       grouping: "computer",
     });
     expect(
@@ -167,30 +167,32 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     ).toEqual(["Helper animation grouped by computer"]);
   });
 
-  // INF-14053's plan, the captain's "an option for this setting to do no
-  // grouping": the first mate sets it on its own computer's look, with its
+  // A plan, the person's "an option for this setting to do no
+  // grouping": the GM sets it on its own computer's look, with its
   // own Activity line, and the pair answers it to a view that reads none.
-  it("sets No grouping from the first mate and reads it back", async () => {
+  it("sets No grouping from the GM and reads it back", async () => {
     const was = await appearance();
-    const none = await asked("crew-grouping", { grouping: "none" });
-    expect(await appearance()).toEqual({ ...was, crewGrouping: "none" });
+    const none = await asked("studio-grouping", { grouping: "none" });
+    expect(await appearance()).toEqual({ ...was, studioGrouping: "none" });
     expect(none.lines).toEqual(["Helper animation not grouped"]);
-    expect(await core.dispatch("inf:settings:crew-grouping:get", [])).toEqual({ grouping: "none" });
-    await asked("crew-grouping", { grouping: "computer" });
+    expect(await core.dispatch("gm:settings:studio-grouping:get", [])).toEqual({
+      grouping: "none",
+    });
+    await asked("studio-grouping", { grouping: "computer" });
   });
 
-  // INF-10333, from the captain's rename of the default style to HeyGM
-  // (INF-8184): the music's Activity line names a style as Settings names it,
+  // From the person's rename of the default style to HeyGM:
+  // the music's Activity line names a style as Settings names it,
   // a shipped one by its name in the reader's language and an own one by its
   // saved name, while the saved id stays cold-sleep.
   it("names the music's style in its Activity line as Settings names it", async () => {
     const was = await appearance();
     const lines: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      const event = payload as FmEvent;
+      const event = payload as GmEvent;
       // The own style saved below writes its own line, which is not the music's.
       const music = event.type === "personalized" && event.text.startsWith("ambient music");
-      const line = channel === "inf:event" && music ? feedLineFrom(event) : null;
+      const line = channel === "gm:event" && music ? feedLineFrom(event) : null;
       if (line) lines.push(inLanguage("de", () => wordedLine(line)));
     });
     try {
@@ -198,11 +200,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect((await appearance()).ambientStyle).toBe("cold-sleep");
       const cruise = await asked("ambient-music", { on: true, style: "star-cruise" });
       expect(cruise.lines).toEqual(["ambient music on, volume 40%, style Star cruise"]);
-      // Fixture: a sample style a first mate wrote (src/renderer/src/ambient/own-samples/).
+      // Fixture: a sample style a GM wrote (src/renderer/src/ambient/own-samples/).
       const own: OwnStyle = JSON.parse(
         readFileSync(join(process.cwd(), "src/renderer/src/ambient/own-samples/lofi.json"), "utf8"),
       );
-      await core.dispatch("inf:settings:own-list:set", [
+      await core.dispatch("gm:settings:own-list:set", [
         { styles: [{ ...own, id: ownStyleId(own.name) }] },
       ]);
       const late = await asked("ambient-music", { on: false, style: ownStyleId(own.name) });
@@ -214,14 +216,14 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       ]);
     } finally {
       detach();
-      await core.dispatch("inf:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("gm:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
+      await core.dispatch("gm:settings:appearance:set", [was]);
     }
   });
 
-  // INF-6289, the captain's pick on INF-6278: own ambient styles reach the
-  // first mate by name, so how many are saved costs it no context and the
-  // cap of 12 goes. Fixture: the sample styles a first mate wrote
+  // The person's pick on an earlier task: own ambient styles reach the
+  // GM by name, so how many are saved costs it no context and the
+  // cap of 12 goes. Fixture: the sample styles a GM wrote
   // (src/renderer/src/ambient/own-samples/), saved under 13 names.
   it("names any number of own ambient styles and reads one whole by its name", async () => {
     const was = await appearance();
@@ -247,8 +249,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     };
     const said: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized") said.push(event.text);
+      const event = payload as GmEvent;
+      if (channel === "gm:event" && event.type === "personalized") said.push(event.text);
     });
     try {
       let saved: Awaited<ReturnType<typeof asked>> | undefined;
@@ -289,13 +291,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(ownLines()).toBe(2);
     } finally {
       detach();
-      await core.dispatch("inf:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
+      await core.dispatch("gm:settings:own-list:set", [{ styles: was.ambientOwnStyles ?? [] }]);
     }
   });
 
-  // The approved plan for color themes (INF-6888, part 2): the first mate saves a theme the
+  // The approved plan for color themes: the GM saves a theme the
   // person describes; the answer names what the app moved; the theme line wears it by its id;
-  // app_state reads it whole by name; a removed theme worn leaves its base. INF-9312's
+  // app_state reads it whole by name; a removed theme worn leaves its base. An earlier task's
   // approved plan, part 2: saving keeps it in the one list and wears nothing by itself.
   // Fixture: the plan trial's old green terminal.
   it("saves an own color theme, wears it, reads it whole and removes it to its base", async () => {
@@ -335,7 +337,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(read).toEqual({
         id: "own-old-terminal",
         name: "Old terminal",
-        colors: { ...terminal.colors, captain: expect.stringMatching(/^#[0-9a-f]{6}$/) },
+        colors: { ...terminal.colors, person: expect.stringMatching(/^#[0-9a-f]{6}$/) },
       });
 
       const worn = await asked("theme", { theme: "own-old-terminal" });
@@ -359,12 +361,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(after.colorTheme).toBeUndefined();
       expect(after.ownColorThemes).toBeUndefined();
     } finally {
-      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("gm:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("gm:settings:appearance:set", [was]);
     }
   });
 
-  // INF-6888's part 3, Yours on the phone: the phone holds none of the math, so the computer
+  // Yours on the phone: the phone holds none of the math, so the computer
   // answers each saved theme worked out, its base and its tokens, and an empty list once removed.
   // Fixture: the plan trial's old green terminal, whose background, text and accent no floor moves.
   it("reads each own color theme worked out for a view that holds none of the math", async () => {
@@ -380,9 +382,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       },
     };
     try {
-      expect(await core.dispatch("inf:settings:own-themes:get", [])).toEqual({ themes: [] });
+      expect(await core.dispatch("gm:settings:own-themes:get", [])).toEqual({ themes: [] });
       await asked("own-theme", { save: terminal });
-      const { themes } = await core.dispatch("inf:settings:own-themes:get", []);
+      const { themes } = await core.dispatch("gm:settings:own-themes:get", []);
       expect(themes).toEqual([
         {
           id: "own-old-terminal",
@@ -399,10 +401,10 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         },
       ]);
       await asked("own-theme", { remove: "Old terminal" });
-      expect(await core.dispatch("inf:settings:own-themes:get", [])).toEqual({ themes: [] });
+      expect(await core.dispatch("gm:settings:own-themes:get", [])).toEqual({ themes: [] });
     } finally {
-      await core.dispatch("inf:settings:own-list:set", [{ themes: [] }]);
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("gm:settings:own-list:set", [{ themes: [] }]);
+      await core.dispatch("gm:settings:appearance:set", [was]);
     }
   });
 
@@ -418,22 +420,22 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect((await appearance()).language).toBeUndefined();
   });
 
-  it("changes dictation in the captain's words, keeping what it leaves out", async () => {
-    const was = await core.dispatch("inf:settings:dictation:get", []);
+  it("changes dictation in the person's words, keeping what it leaves out", async () => {
+    const was = await core.dispatch("gm:settings:dictation:get", []);
     const turned = await asked("dictation", { enabled: !was.enabled }, "Turn dictation off.");
-    expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual({
+    expect(await core.dispatch("gm:settings:dictation:get", [])).toEqual({
       ...was,
       enabled: !was.enabled,
     });
     expect(turned.lines).toHaveLength(1);
-    await core.dispatch("inf:settings:dictation:set", [was]);
+    await core.dispatch("gm:settings:dictation:set", [was]);
   });
 
   it("picks a panel to its slot's edge, then puts every panel back where it asks to be", async () => {
     const [first] = knownPanels(core.services.personal.snapshot());
     if (!first) throw new Error("The core knows no panel");
     const pick = await asked("panel", { surface: first.id, pick: true });
-    expect((await core.dispatch("inf:settings:layout:get", [])).morePick).toBe(first.id);
+    expect((await core.dispatch("gm:settings:layout:get", [])).morePick).toBe(first.id);
     // A More pick is one line, even for a panel already at its slot's edge.
     expect(pick.lines).toHaveLength(1);
     await asked("panel", {
@@ -441,43 +443,43 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       rail: first.preferred.x === "left" ? "right" : "left",
     });
     const reset = await asked("panel", { reset: true });
-    const layout = await core.dispatch("inf:settings:layout:get", []);
+    const layout = await core.dispatch("gm:settings:layout:get", []);
     expect(layout.morePick).toBeUndefined();
     expect(layout.placements).toEqual({});
     expect(reset.lines).toHaveLength(1);
   });
 
   it("turns a decision model use off, and never on", async () => {
-    const use = (await core.dispatch("inf:settings:decisions", [])).uses?.find(
+    const use = (await core.dispatch("gm:settings:decisions", [])).uses?.find(
       (each) => each.kind !== "always-on" && each.on,
     );
     if (!use) throw new Error("No decision model use is on to turn off");
     const off = await asked("decision-use-off", { use: use.id });
     expect(
-      (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
+      (await core.dispatch("gm:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
     ).toBe(false);
     expect(off.lines).toEqual([`decision model use ${use.name} off`]);
     // The line's own request, asked for the other act, is refused and changes nothing.
     await expect(
-      core.dispatch("inf:decisions:use:set", [{ id: use.id, on: true }], {
-        kind: "firstmate",
-        wake: "captain",
+      core.dispatch("gm:decisions:use:set", [{ id: use.id, on: true }], {
+        kind: "gm",
+        wake: "person",
         action: "decision-use-off",
         evidence: "Turn it on.",
       }),
     ).rejects.toThrow("stays with the user");
     expect(
-      (await core.dispatch("inf:settings:decisions", [])).uses?.find((each) => each.id === use.id)
+      (await core.dispatch("gm:settings:decisions", [])).uses?.find((each) => each.id === use.id)
         ?.on,
     ).toBe(false);
-    // The captain's own switch turns it back on, as Settings does.
-    await core.dispatch("inf:decisions:use:set", [{ id: use.id, on: true }]);
+    // The person's own switch turns it back on, as Settings does.
+    await core.dispatch("gm:decisions:use:set", [{ id: use.id, on: true }]);
   });
 
   it("checks a kept job, as its Check does", async () => {
     const jobs = core.services.leftovers.keptJobs;
-    const folder = join(keptRoot(core.services.paths.crewmatesDir), "task-7-s1");
+    const folder = join(keptRoot(core.services.paths.helpersDir), "task-7-s1");
     mkdirSync(folder, { recursive: true });
     const marker = join(folder, "sync.timer");
     writeFileSync(marker, "[Timer]\n");
@@ -490,19 +492,19 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           check: `test -f "${marker}"`,
           remove: `rm "${marker}"`,
           folder,
-          account: "captain",
+          account: "person",
         },
       ],
-      { computer: null, task: "task-7", key: "INF-7" },
+      { computer: null, task: "task-7", key: "HGM-7" },
     );
     const checked = await asked("kept-job-check", { id: "task-7-s1" });
     expect(checked.reply.answer).toEqual({ checked: "running" });
     expect(checked.lines).toEqual([`checked ${label}: running`]);
-    await core.dispatch("inf:automation:kept-forget", ["task-7-s1"]);
+    await core.dispatch("gm:automation:kept-forget", ["task-7-s1"]);
   });
 
   it("checks for updates and changes the update channel through the update checker", async () => {
-    const status = await core.dispatch("inf:update:status", []);
+    const status = await core.dispatch("gm:update:status", []);
     const newer = { ...status, latestVersion: "10.0.0", updateAvailable: true };
     const check = vi.spyOn(core.services.updateChecker, "checkNow").mockResolvedValue(newer);
     const checked = await asked("update-check", {});
@@ -525,8 +527,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(refused.text).toContain("does not support changing its update channel");
   });
 
-  // INF-8664's approved plan, part 3, and the review that made Check for new
-  // models a catalog line: the first mate checks one account when asked, and
+  // An approved plan, part 3, and the review that made Check for new
+  // models a catalog line: the GM checks one account when asked, and
   // the check leaves one Activity line naming the account and how it ended.
   it("checks one account for new models when asked, and leaves no line for a paused one", async () => {
     const account = await core.services.vault.add("xai", "api_key", {
@@ -535,11 +537,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       openExternal: async () => {},
     });
     try {
-      await core.dispatch("inf:accounts:rename", [account.id, "Grok work"]);
+      await core.dispatch("gm:accounts:rename", [account.id, "Grok work"]);
       const checked = await asked("models-check", { accountId: account.id });
-      // INF-12506's finding 1: a checked answer also names when the catalog
+      // A checked answer also names when the catalog
       // HeyGM runs from was published; this account has no pi.dev
-      // overlay, so that is the date of the data Pi ships. INF-16348's
+      // overlay, so that is the date of the data Pi ships. An earlier task's
       // approved plan, part 2: it also says no new models when the board
       // marks none of Grok's as new.
       const shipped = getBuiltinModelDataGeneratedAt();
@@ -551,17 +553,17 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       });
       expect(checked.lines).toEqual(["checked Grok work for new models: checked"]);
 
-      await core.dispatch("inf:accounts:set-enabled", [account.id, false]);
+      await core.dispatch("gm:accounts:set-enabled", [account.id, false]);
       const paused = await asked("models-check", { accountId: account.id });
       expect(paused.reply.answer).toEqual({ outcome: "none" });
       expect(paused.lines).toEqual([]);
     } finally {
-      await core.dispatch("inf:accounts:remove", [account.id]);
+      await core.dispatch("gm:accounts:remove", [account.id]);
     }
   });
 
-  // INF-12506's finding 1 and the review choice to name models Pi leaves out
-  // on purpose apart, "in the row and in the first mate's answer": a Codex
+  // An earlier task and the review choice to name models Pi leaves out
+  // on purpose apart, "in the row and in the GM's answer": a Codex
   // check's answer carries the version asked as, the catalog's date and
   // both lists of offered models, by id.
   it("answers a Codex check with the version asked as, the catalog's date and both model lists", async () => {
@@ -590,7 +592,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // INF-16348's approved plan, part 2: the first mate's models-check carries
+  // An approved plan, part 2: the GM's models-check carries
   // what the row says - the Claude Code version asked as and each model the
   // board marks new with the levels it takes, or an empty list.
   it("answers a Claude check with the Claude Code version asked as and each new model's levels", async () => {
@@ -637,7 +639,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  it("refuses own-words and asked lines without the captain's words, and acts their line does not own", async () => {
+  it("refuses own-words and asked lines without the person's words, and acts their line does not own", async () => {
     for (const action of [
       "panel-retry",
       "private-site-remove",
@@ -655,23 +657,23 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(answer.text, action).toContain("Give the user's words");
     }
     for (const [channel, args, action] of [
-      ["inf:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
-      ["inf:standby:name", ["mini", true], "copy-stop"],
+      ["gm:secrets:action", [{ kind: "delete-history" }], "secret-end-read"],
+      ["gm:standby:name", ["mini", true], "copy-stop"],
     ] as const)
       await expect(
         core.dispatch(channel, args as never, {
-          kind: "firstmate",
-          wake: "captain",
+          kind: "gm",
+          wake: "person",
           action,
           evidence: "Please.",
         }),
       ).rejects.toThrow("stays with the user");
   });
 
-  it("leaves the captain's own clicks on newly claimed requests as they were", async () => {
+  it("leaves the person's own clicks on newly claimed requests as they were", async () => {
     const before = operations().length;
-    const copy = await core.dispatch("inf:standby:name", ["mini", true]);
-    const secrets = await core.dispatch("inf:secrets:action", [{ kind: "delete-history" }]);
+    const copy = await core.dispatch("gm:standby:name", ["mini", true]);
+    const secrets = await core.dispatch("gm:secrets:action", [{ kind: "delete-history" }]);
     // This core keeps no copies and has no Secrets turned on: each answers as Settings sees it.
     expect(copy).toEqual({ ok: false, text: STANDBY_WORDS.noCopies });
     expect(secrets.availability).toBe("not-enabled");
@@ -679,9 +681,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(operations()).toHaveLength(before);
   });
 
-  it("keeps the captain's private values out of app_state (INF-5350, INF-5339)", async () => {
-    await core.dispatch("inf:settings:sharing:set", ["diagnostics", true]);
-    const sharing = await core.dispatch("inf:settings:sharing:get", []);
+  it("keeps the person's private values out of app_state", async () => {
+    await core.dispatch("gm:settings:sharing:set", ["diagnostics", true]);
+    const sharing = await core.dispatch("gm:settings:sharing:get", []);
     const installId = sharing.diagnostics.installId;
     expect(installId).toBeTruthy();
     // A sign-in under way, a computer reached by its Remote Login and an MCP
@@ -740,7 +742,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       forgesView.mockRestore();
       devices.mockRestore();
       integrationsView.mockRestore();
-      await core.dispatch("inf:settings:sharing:set", ["diagnostics", false]);
+      await core.dispatch("gm:settings:sharing:set", ["diagnostics", false]);
     }
   });
 
@@ -749,7 +751,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     ({ id: "mini", kind: "mac", name: "Mac mini", inReach: true, ...extra }) as DeviceView;
 
   it("follows the alpha releases through the update checker's own channel", async () => {
-    const status = await core.dispatch("inf:update:status", []);
+    const status = await core.dispatch("gm:update:status", []);
     let channel = status.channel;
     const checker = core.services.updateChecker;
     const hadSetChannel = checker.setChannel;
@@ -764,7 +766,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const changed = await asked("update-channel", { channel: "alpha" });
       expect(setChannel).toHaveBeenCalledWith("alpha");
-      expect((await core.dispatch("inf:update:status", [])).channel).toBe("alpha");
+      expect((await core.dispatch("gm:update:status", [])).channel).toBe("alpha");
       expect(changed.lines).toEqual(["updates follow the alpha releases"]);
     } finally {
       read.mockRestore();
@@ -834,13 +836,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  it("ends a permission to read secrets by its id, in the captain's words", async () => {
-    const real = await core.dispatch("inf:secrets:view", []);
+  it("ends a permission to read secrets by its id, in the person's words", async () => {
+    const real = await core.dispatch("gm:secrets:view", []);
     const read = {
       id: "read-1",
       key: "k1",
       label: "the deploy token",
-      destination: "INF-12",
+      destination: "HGM-12",
       secrets: ["deploy"],
       expires: Date.now() + 600_000,
       remaining: 1,
@@ -863,17 +865,17 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): End access
+  // A plan, part 1 (docs/secrets.md, "From a window on another computer"): End access
   // pressed in a window on another computer writes one feed line, the one Secrets writes naming
-  // that computer, and keeps the operation on the record; the same press on the first mate's own
+  // that computer, and keeps the operation on the record; the same press on the GM's own
   // window keeps the Activity line it has.
-  it("writes no second feed line, but keeps the operation, for a read the captain ends in a window on another computer", async () => {
-    const real = await core.dispatch("inf:secrets:view", []);
+  it("writes no second feed line, but keeps the operation, for a read the person ends in a window on another computer", async () => {
+    const real = await core.dispatch("gm:secrets:view", []);
     const read = {
       id: "read-1",
       key: "k1",
       label: "the deploy token",
-      destination: "INF-12",
+      destination: "HGM-12",
       secrets: ["deploy"],
       expires: Date.now() + 600_000,
       remaining: 1,
@@ -893,9 +895,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .length;
     const lines: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      const event = payload as FmEvent;
+      const event = payload as GmEvent;
       if (
-        channel === "inf:event" &&
+        channel === "gm:event" &&
         event.type === "personalized" &&
         event.text.includes("the deploy token")
       )
@@ -903,15 +905,15 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     });
     try {
       const before = operations();
-      await core.dispatch("inf:secrets:action", [{ kind: "end-read", id: "read-1" }], {
-        kind: "captain",
+      await core.dispatch("gm:secrets:action", [{ kind: "end-read", id: "read-1" }], {
+        kind: "person",
         view: "air",
       });
       expect(operations()).toBe(before + 1);
       expect(lines).toEqual([]);
       reads = [read];
-      await core.dispatch("inf:secrets:action", [{ kind: "end-read", id: "read-1" }], {
-        kind: "captain",
+      await core.dispatch("gm:secrets:action", [{ kind: "end-read", id: "read-1" }], {
+        kind: "person",
       });
       expect(operations()).toBe(before + 2);
       expect(lines).toHaveLength(1);
@@ -949,9 +951,9 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // Intent: the approved plan's first mate device-rename and the captain's own rename each leave
+  // Intent: the approved plan's GM device-rename and the person's own rename each leave
   // one Activity line naming the device as it showed and the name it now shows.
-  it("names a renamed device by what it showed and its new name, from the first mate or the captain", async () => {
+  it("names a renamed device by what it showed and its new name, from the GM or the person", async () => {
     let shown: Partial<DeviceView> = {};
     const list = vi
       .spyOn(core.services.computers, "list")
@@ -962,8 +964,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     });
     const lines: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      const event = payload as FmEvent;
-      if (channel === "inf:event" && event.type === "personalized") lines.push(event.text);
+      const event = payload as GmEvent;
+      if (channel === "gm:event" && event.type === "personalized") lines.push(event.text);
     });
     try {
       const named = await asked("device-rename", { deviceId: "mini", name: "Build box" });
@@ -972,7 +974,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       const cleared = await asked("device-rename", { deviceId: "mini", name: null });
       expect(cleared.lines).toEqual(["Build box goes by its own name again"]);
       lines.length = 0;
-      await core.dispatch("inf:devices:rename", ["mini", "Rack mini"], { kind: "captain" });
+      await core.dispatch("gm:devices:rename", ["mini", "Rack mini"], { kind: "person" });
       expect(lines).toEqual(["renamed Mac mini to Rack mini"]);
     } finally {
       detach();
@@ -981,7 +983,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // Restart HeyGM, run by the first mate as the captain asks (INF-7554).
+  // Restart HeyGM, run by the GM as the person asks.
   it("restarts HeyGM on a computer when asked, reads how each one restarts, and leaves no line for a refusal", async () => {
     const list = vi
       .spyOn(core.services.computers, "list")
@@ -1031,7 +1033,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
 
   it("removes a private site on the list, and leaves no line for one it never held", async () => {
     const site = "wiki.corp.example";
-    expect(await core.dispatch("inf:browser:private-sites:add", [site])).toEqual({
+    expect(await core.dispatch("gm:browser:private-sites:add", [site])).toEqual({
       ok: true,
       sites: [site],
     });
@@ -1040,7 +1042,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       { site },
       "Take wiki.corp.example off the private sites.",
     );
-    expect(await core.dispatch("inf:browser:private-sites", [])).toEqual({
+    expect(await core.dispatch("gm:browser:private-sites", [])).toEqual({
       available: true,
       sites: [],
     });
@@ -1079,7 +1081,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       const restored = await asked("model-pins", { restore: true });
       expect(set).toHaveBeenCalledWith(expect.objectContaining({ pins: [pin], dormantPins: [] }));
-      const after = await core.dispatch("inf:settings:routing:get", []);
+      const after = await core.dispatch("gm:settings:routing:get", []);
       expect(after.pins).toEqual([pin]);
       expect(after.dormantPins ?? []).toEqual([]);
       expect(restored.lines).toEqual(["model pins xai/grok-4"]);
@@ -1091,7 +1093,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   it("hands reconnect to the scheduler, leaving no line when nothing moved", async () => {
-    const created = await core.dispatch("inf:automation:save", [
+    const created = await core.dispatch("gm:automation:save", [
       { name: "Morning", spec: { kind: "every", minutes: 60 }, prompt: "Say good morning." },
     ]);
     const update = vi.spyOn(core.services.scheduler, "update");
@@ -1106,7 +1108,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(edited.lines).toEqual([]);
     } finally {
       update.mockRestore();
-      await core.dispatch("inf:automation:delete", [created.id]);
+      await core.dispatch("gm:automation:delete", [created.id]);
     }
   });
 
@@ -1117,16 +1119,16 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     let copies: StandbyViews = { standbys: [{ deviceId: "mini", state: "in-sync", copyAt: 1 }] };
     let moving = true;
     const held: Partial<CoreHandlers> = {
-      "inf:app:healthcheck": () => core.dispatch("inf:app:healthcheck", []),
-      "inf:home-move:cancel": () => {
+      "gm:app:healthcheck": () => core.dispatch("gm:app:healthcheck", []),
+      "gm:home-move:cancel": () => {
         if (!moving) return { ok: false, text: HOME_MOVE_WORDS.notMoving };
         moving = false;
         return { ok: true, text: HOME_MOVE_WORDS.cancelling };
       },
       // Starting a copy is another line on the same request, whose value is the computers.
-      "inf:devices:list": () => core.dispatch("inf:devices:list", []),
-      "inf:standby:list": () => copies,
-      "inf:standby:name": (deviceId, on) => {
+      "gm:devices:list": () => core.dispatch("gm:devices:list", []),
+      "gm:standby:list": () => copies,
+      "gm:standby:name": (deviceId, on) => {
         if (on || !copies.standbys.some((copy) => copy.deviceId === deviceId))
           return { ok: false, text: STANDBY_WORDS.noCopies };
         copies = { standbys: copies.standbys.filter((copy) => copy.deviceId !== deviceId) };
@@ -1150,8 +1152,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const act = async (action: ActionName, channel: CoreInvokeChannel, args: unknown[]) => {
       const before = operations().length;
       await dispatch(channel as never, args, {
-        kind: "firstmate",
-        wake: "captain",
+        kind: "gm",
+        wake: "person",
         action,
         evidence: "Please.",
       });
@@ -1159,20 +1161,20 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         .slice(before)
         .map((task) => task.title);
     };
-    expect(await act("home-move-cancel", "inf:home-move:cancel", [])).toEqual([
+    expect(await act("home-move-cancel", "gm:home-move:cancel", [])).toEqual([
       HOME_MOVE_WORDS.cancelling,
     ]);
     expect(moving).toBe(false);
     // Activity shows the words cut to its line's length.
-    const stopped = await act("copy-stop", "inf:standby:name", ["mini", false]);
+    const stopped = await act("copy-stop", "gm:standby:name", ["mini", false]);
     expect(stopped).toHaveLength(1);
     expect(STANDBY_WORDS.stopped("mini").startsWith(stopped[0]?.replace(/…$/, "") ?? "-")).toBe(
       true,
     );
     expect(copies.standbys).toEqual([]);
     // Asked again, neither has anything left to do, and neither leaves a line.
-    expect(await act("home-move-cancel", "inf:home-move:cancel", [])).toEqual([]);
-    expect(await act("copy-stop", "inf:standby:name", ["mini", false])).toEqual([]);
+    expect(await act("home-move-cancel", "gm:home-move:cancel", [])).toEqual([]);
+    expect(await act("copy-stop", "gm:standby:name", ["mini", false])).toEqual([]);
   });
 
   it("reconnects a stopped event rule to what its integration is connected to now, leaving one line", async () => {
@@ -1191,7 +1193,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       .spyOn(scheduler, "checkEvent")
       .mockImplementation((spec) => ({ spec, connection: connected }));
     const reading = vi.spyOn(scheduler, "eventsNow").mockReturnValue({ find: mail });
-    const created = await core.dispatch("inf:automation:save", [
+    const created = await core.dispatch("gm:automation:save", [
       {
         name: "Mail",
         spec: { kind: "event", integration: "mail", event: "new-mail" },
@@ -1204,9 +1206,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       // The connection was replaced, so the rule waits on the old one until it is reconnected.
       connected = "mail-2";
       const stoppedOf = async () =>
-        (await core.dispatch("inf:automation:list", [])).rules.find(
-          (rule) => rule.id === created.id,
-        )?.stopped;
+        (await core.dispatch("gm:automation:list", [])).rules.find((rule) => rule.id === created.id)
+          ?.stopped;
       expect(await stoppedOf()).toBeDefined();
       const edited = await asked("automation-edit", { id: created.id, reconnect: true });
       expect(ruleOf()?.connection).toBe("mail-2");
@@ -1219,7 +1220,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     } finally {
       check.mockRestore();
       reading.mockRestore();
-      await core.dispatch("inf:automation:delete", [created.id]);
+      await core.dispatch("gm:automation:delete", [created.id]);
     }
   });
 
@@ -1227,8 +1228,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     playSettingsWindow(core, deviceId, own);
 
   // The approved plan's part 1 (panel setting changes from another computer's window): a
-  // window's own setting pressed in a panel there changes that window and, as the first
-  // mate's change there does, its Activity line names the computer. A run of presses there
+  // window's own setting pressed in a panel there changes that window and, as the
+  // GM's change there does, its Activity line names the computer. A run of presses there
   // settles as one line (docs/orchestrator-contract.md, "Settled runs"), apart from this
   // computer's own run on the same setting.
   it("changes the look of the Mac whose panel was pressed, naming that Mac on Activity", async () => {
@@ -1241,7 +1242,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     const window = playWindow("studio", theirs);
     const was = await appearance();
     try {
-      await core.dispatch("inf:settings:appearance:set", [{ ...was, usageUnit: "usd" }]);
+      await core.dispatch("gm:settings:appearance:set", [{ ...was, usageUnit: "usd" }]);
       const here = await appearance();
       const before = operations().length;
       const titles = () =>
@@ -1269,13 +1270,13 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(await press("usd", { view: "studio" })).toEqual({ ok: true });
       expect(titles()).toEqual(["usage shown in tokens", "usage shown in usd on Studio"]);
     } finally {
-      await core.dispatch("inf:settings:appearance:set", [was]);
+      await core.dispatch("gm:settings:appearance:set", [was]);
       window.mockRestore();
       devices.mockRestore();
     }
   });
 
-  // The approved first mate switch must not report success to a window that only stores the view.
+  // The approved GM switch must not report success to a window that only stores the view.
   it("switches the named window's card view only when it follows, leaving manual moves quiet", async () => {
     const devices = vi
       .spyOn(core.services.computers, "list")
@@ -1292,8 +1293,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     };
     const activity: string[] = [];
     const detach = core.events.subscribe((channel, payload) => {
-      const event = payload as FmEvent;
-      if (channel !== "inf:event" || event.type !== "personalized") return;
+      const event = payload as GmEvent;
+      if (channel !== "gm:event" || event.type !== "personalized") return;
       const line = feedLineFrom(event);
       // Czech too: the switch reached a batch without its Czech words once Czech was on main.
       if (line)
@@ -1314,7 +1315,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         (await tool("app_state").run({ area: "appearance", computer: "Studio" })).text,
       );
       expect(lines.find((line) => line.action === "card-view")?.current).toEqual({ view: "list" });
-      await core.dispatch("inf:settings:appearance:set", [
+      await core.dispatch("gm:settings:appearance:set", [
         { ...home, cardView: home.cardView === "list" ? "stack" : "list" },
       ]);
       expect(
@@ -1330,20 +1331,20 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       detach();
       window.mockRestore();
       devices.mockRestore();
-      await core.dispatch("inf:settings:appearance:set", [home]);
+      await core.dispatch("gm:settings:appearance:set", [home]);
     }
   });
 
-  // A window's own setting (docs/view.md): the named first mate action and a panel press each
+  // A window's own setting (docs/view.md): the named GM action and a panel press each
   // change only the supplied fields, preserving a concurrent edit to the other one.
   it("targets dictation at the named or pressing computer, never falling back to this one", async () => {
     const devices = vi
       .spyOn(core.services.computers, "list")
       .mockReturnValue([device({ id: "studio", name: "Studio" })]);
-    const here = await core.dispatch("inf:settings:dictation:get", []);
+    const here = await core.dispatch("gm:settings:dictation:get", []);
     const theirs: Parameters<typeof playWindow>[1] = {
       appearance: await appearance(),
-      update: await core.dispatch("inf:update:status", []),
+      update: await core.dispatch("gm:update:status", []),
     };
     const window = playWindow("studio", theirs);
     const request = (value: Record<string, unknown>) =>
@@ -1358,7 +1359,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         WINDOW_ASK_WORDS.noWindow("Studio"),
       );
       const initial = { enabled: true, key: "AltRight" } as const;
-      for (const via of ["firstmate", "panel"]) {
+      for (const via of ["gm", "panel"]) {
         for (const value of [
           { enabled: false },
           { key: "ControlRight" },
@@ -1369,7 +1370,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
             enabled: value.enabled !== undefined,
             key: value.key ? "AltRight" : "ControlRight",
           };
-          if (via === "firstmate") {
+          if (via === "gm") {
             const answer = await request(value);
             expect(JSON.parse(answer.text).current).toEqual({
               enabled: false,
@@ -1389,7 +1390,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
             ).toEqual({ ok: true });
           }
           expect(theirs.dictation).toEqual({ enabled: false, key: "ControlRight" });
-          expect(await core.dispatch("inf:settings:dictation:get", [])).toEqual(here);
+          expect(await core.dispatch("gm:settings:dictation:get", [])).toEqual(here);
         }
       }
       const state = await tool("app_state").run({ area: "general", computer: "Studio" });
@@ -1445,7 +1446,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           .slice(before)
           .map((task) => task.title),
       ).toEqual(["usage shown in usd on Studio"]);
-      // A setting of the first mate's computer is never asked of a window.
+      // A setting of the GM's computer is never asked of a window.
       const refused = await tool("app_change").run({
         action: "decision-use-off",
         value: { use: "anything" },
@@ -1461,8 +1462,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       });
       expect(unknown.text).toContain("No computer that controls this one is named Laptop");
 
-      // Its own Settings switch to a light theme after the first mate read its look:
-      // the first mate's change of the usage unit keeps that edit, and its one
+      // Its own Settings switch to a light theme after the GM read its look:
+      // the GM's change of the usage unit keeps that edit, and its one
       // Activity line is the usage unit alone, never the window's own theme.
       theirs.appearance = { ...theirs.appearance, theme: "dark" };
       theirs.editsAfterRead = (look) => ({ ...look, theme: "light" });
@@ -1481,7 +1482,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
           .map((task) => task.title),
       ).toEqual(["usage shown in tokens on Studio"]);
 
-      // Its own Settings change the music after the first mate read it.
+      // Its own Settings change the music after the GM read it.
       const playThere = async (value: Record<string, unknown>) => {
         const was = operations().length;
         const answer = await tool("app_change").run({
@@ -1548,12 +1549,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       // the hidden panel stays hidden.
       const [moved, other] = knownPanels(core.services.personal.snapshot());
       if (!moved || !other) throw new Error("The core knows fewer than two panels");
-      theirs.layout = await core.dispatch("inf:settings:layout:get", []);
+      theirs.layout = await core.dispatch("gm:settings:layout:get", []);
       theirs.layoutEditsAfterRead = (layout) => ({
         ...layout,
         hiddenPanels: { ...layout.hiddenPanels, [other.id]: true },
       });
-      const homeLayout = await core.dispatch("inf:settings:layout:get", []);
+      const homeLayout = await core.dispatch("gm:settings:layout:get", []);
       const move = await tool("app_change").run({
         action: "panel",
         value: { surface: moved.id, rail: moved.preferred.x === "left" ? "right" : "left" },
@@ -1563,11 +1564,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(move.text).not.toContain("changed in this computer's own Settings");
       expect(theirs.layout?.hiddenPanels[other.id]).toBe(true);
       expect(theirs.layout?.arrangement).not.toEqual(homeLayout.arrangement);
-      expect(await core.dispatch("inf:settings:layout:get", [])).toEqual(homeLayout);
+      expect(await core.dispatch("gm:settings:layout:get", [])).toEqual(homeLayout);
 
       // Check for updates there checks that Mac's own app, and says where.
       theirs.update = {
-        ...(await core.dispatch("inf:update:status", [])),
+        ...(await core.dispatch("gm:update:status", [])),
         currentVersion: "1.0.0",
         latestVersion: "1.0.1",
         updateAvailable: true,
@@ -1612,7 +1613,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(unanswered.text).toContain("is not connected now");
   });
 
-  // INF-9312 Part 1: app_state takes computer so the first mate reads the
+  // An earlier task Part 1: app_state takes computer so the GM reads the
   // remote window's values, and answers noWindow when disconnected. Part 2:
   // own styles and themes are one list kept here, so their lines and reads
   // answer this computer's list whichever window is named, and a read refuses computer.
@@ -1636,7 +1637,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
         accent: "#52d18a",
         hot: "#f2c14e",
         danger: "#e85d5d",
-        captain: "#7db7ff",
+        person: "#7db7ff",
       },
     };
     core.services.preferences.setOwnList({ styles: [studioStyle], themes: [studioTheme] });
@@ -1719,37 +1720,37 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     }
   });
 
-  // INF-9312 Part 1: every captain input path through the real core dispatcher
-  // carries the paired computer it came from to the first mate, and omits it
+  // An earlier task Part 1: every person input path through the real core dispatcher
+  // carries the paired computer it came from to the GM, and omits it
   // when no other device is paired.
-  it("carries captainPlace from a paired Mac through the core dispatcher on converse, card reply, /feedback, and suggest-tags", async () => {
+  it("carries personPlace from a paired Mac through the core dispatcher on converse, card reply, /feedback, and suggest-tags", async () => {
     const studio = device({ id: "studio", name: "Studio" });
     const devices = vi.spyOn(core.services.devices, "list").mockReturnValue([studio]);
-    const converse = vi.spyOn(core.services.firstmate, "converse").mockResolvedValue(undefined);
-    const fromStudio = { kind: "captain" as const, view: studio.id };
+    const converse = vi.spyOn(core.services.gm, "converse").mockResolvedValue(undefined);
+    const fromStudio = { kind: "person" as const, view: studio.id };
     try {
-      await core.dispatch("inf:converse", [{ text: "write me rain music" }], fromStudio);
+      await core.dispatch("gm:converse", [{ text: "write me rain music" }], fromStudio);
       expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
-        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+        personPlace: { kind: "computer", id: "studio", name: "Studio" },
       });
 
-      const cardId = core.services.supervisor.addFirstmateCard({
+      const cardId = core.services.supervisor.addGmCard({
         title: "Music style",
         body: "<p>Adjust tempo.</p>",
         actions: [{ id: "ok", label: "OK", default: true }],
       });
-      await core.dispatch("inf:cards:reply", [cardId, "make it slower"], fromStudio);
+      await core.dispatch("gm:cards:reply", [cardId, "make it slower"], fromStudio);
       expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
-        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+        personPlace: { kind: "computer", id: "studio", name: "Studio" },
       });
 
       await core.dispatch(
-        "inf:task:steer",
+        "gm:task:steer",
         ["task-feedback-1", "/feedback rain is too loud"],
         fromStudio,
       );
       expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
-        captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+        personPlace: { kind: "computer", id: "studio", name: "Studio" },
       });
 
       const project = core.services.tasks.projects.scratch();
@@ -1764,21 +1765,21 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       });
       try {
         await core.dispatch(
-          "inf:projects:suggest-tags",
+          "gm:projects:suggest-tags",
           [{ projectId: project.id, words: "suggest tags" }],
           fromStudio,
         );
         expect(converse.mock.calls.at(-1)?.[0]).toMatchObject({
-          captainPlace: { kind: "computer", id: "studio", name: "Studio" },
+          personPlace: { kind: "computer", id: "studio", name: "Studio" },
         });
       } finally {
         suggestion.mockRestore();
       }
 
-      // With no paired devices, captainPlace is omitted.
+      // With no paired devices, personPlace is omitted.
       devices.mockReturnValue([]);
-      await core.dispatch("inf:converse", [{ text: "switch to light" }]);
-      expect((converse.mock.calls.at(-1)?.[0] as { captainPlace?: unknown })?.captainPlace).toBe(
+      await core.dispatch("gm:converse", [{ text: "switch to light" }]);
+      expect((converse.mock.calls.at(-1)?.[0] as { personPlace?: unknown })?.personPlace).toBe(
         undefined,
       );
     } finally {

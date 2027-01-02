@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { SECRETS_WORDS, type SecretsView, type SecretUseAnswer } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
@@ -120,15 +120,15 @@ export class SecretOffers {
         place: "card",
         ...(action.kind ? { kind: action.kind } : {}),
       });
-    // A use a task asked for is its crewmate's to talk over: a reply under
+    // A use a task asked for is its helper's to talk over: a reply under
     // the card reaches it, and the head names its task.
     const asker = taskId ? this.host.options.taskTitle?.(taskId) : undefined;
     this.host.options.raise({
       id: `card-secrets-${group}`,
       title,
       body,
-      meta: asker ?? FIRSTMATE_CARD_META,
-      ...(taskId ? { answeredBy: "crewmate" as const } : {}),
+      meta: asker ?? GM_CARD_META,
+      ...(taskId ? { answeredBy: "helper" as const } : {}),
       ...(taskId ? { taskId } : {}),
       actions: offered.map((action, i) => ({
         id: action.id,
@@ -141,7 +141,7 @@ export class SecretOffers {
     });
   }
 
-  /** Keeps a pass only the program of the window `window` spends (`inf:secrets:enroll-confirm`). */
+  /** Keeps a pass only the program of the window `window` spends (`gm:secrets:enroll-confirm`). */
   offerTo(group: string, window: string, run: Offer["run"]): string {
     const pass = randomUUID();
     this.passes.set(pass, { group, run, place: "controller", window });
@@ -225,7 +225,7 @@ export class SecretOffers {
     // A question asked in one window never answers from another.
     if (offer.window !== undefined && offer.window !== askingWindow()) return;
     // An Allow pressed in a window on another computer needs that computer's
-    // own key and confirmation (`inf:secrets:decide`), never this computer's:
+    // own key and confirmation (`gm:secrets:decide`), never this computer's:
     // the pass stays unspent and the use keeps waiting.
     if (offer.kind && offer.kind !== "deny" && askingView()) return;
     this.drop(offer.group);

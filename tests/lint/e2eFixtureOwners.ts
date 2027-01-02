@@ -11,11 +11,11 @@ export type FixtureOwnerDiagnostic = {
   message: string;
 };
 
-/** One declaration parser serves selection and ownership (INF-2394 measures 2 and 4). */
+/** One declaration parser serves selection and ownership (an earlier task measures 2 and 4). */
 export { fixtureAreas };
 
 /**
- * INF-2394 measure 4: filesystem-shaped saved state and home preparation belong
+ * An earlier task measure 4: filesystem-shaped saved state and home preparation belong
  * to an imported, declared owner. Empty directories have no saved-state format. Project content and artifacts are test input,
  * not stand-ins for the app's saved state; a reasoned adjacent annotation names
  * those inputs or a mutation the journey actually proves. This is a lexical
@@ -93,7 +93,7 @@ export function lintFixtureOwners(files: string[]): FixtureOwnerDiagnostic[] {
       // The account vault's own folder (`accounts/`, src/core/pi/accountVault.ts)
       // under any data folder, however the folder is named: a helper's `dir`
       // parameter is as much the app's saved state as `userDataDir`
-      // (INF-2456, the account files INF-2417's ledger found the lint missed).
+      // (the account files an earlier task's ledger found the lint missed).
       if (
         ts.isCallExpression(node) &&
         calleeName(node.expression) === "join" &&
@@ -161,7 +161,7 @@ export function lintFixtureOwners(files: string[]): FixtureOwnerDiagnostic[] {
         if (!initializer || !importedOwner(initializer))
           report(
             node,
-            "Pass an imported home-fixture owner (or its factory) to prepareHome; declare its @journey-area product reader (INF-2394).",
+            "Pass an imported home-fixture owner (or its factory) to prepareHome; declare its @journey-area product reader (HGM-2394).",
           );
       }
       if (!declared && ts.isCallExpression(node)) {
@@ -179,12 +179,12 @@ export function lintFixtureOwners(files: string[]): FixtureOwnerDiagnostic[] {
           if (destinations.some((destination) => homePath(destination)))
             report(
               node,
-              "Move home/userData fixture writes to an imported owner declaring @journey-area. A journey proving a mutation or authoring project input names it adjacently with e2e-fixture: mutation|input -- <reason> (INF-2394).",
+              "Move home/userData fixture writes to an imported owner declaring @journey-area. A journey proving a mutation or authoring project input names it adjacently with e2e-fixture: mutation|input -- <reason> (HGM-2394).",
             );
           else if (destinations.some((destination) => quotaEnvelope(destination)))
             report(
               node,
-              "Seed the quota reading through seedQuotaFixture (tests/e2e/quotaFixtures.ts), which owns snapshot.json and models.json and checks them against the reader's schemas (INF-2455).",
+              "Seed the quota reading through seedQuotaFixture (tests/e2e/quotaFixtures.ts), which owns snapshot.json and models.json and checks them against the reader's schemas (HGM-2455).",
             );
         }
       }
@@ -198,7 +198,7 @@ export function lintFixtureOwners(files: string[]): FixtureOwnerDiagnostic[] {
       )
         report(
           node,
-          "An exported seed/mock helper declares the product reader it stands in for with @journey-area (INF-2394).",
+          "An exported seed/mock helper declares the product reader it stands in for with @journey-area (HGM-2394).",
         );
       ts.forEachChild(node, visit);
     };

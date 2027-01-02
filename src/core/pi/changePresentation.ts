@@ -79,7 +79,7 @@ async function readPart(
   root: CardPictureRoot,
   cardBodiesDir: string | undefined,
   /** What the card calls the part, which the card shape lint names. */
-  // i18n-exempt: the part's name in a refusal served to the crewmate
+  // i18n-exempt: the part's name in a refusal served to the helper
   title = "What changed",
 ): Promise<string> {
   const evidence = root.evidenceDir
@@ -121,7 +121,7 @@ async function readPart(
 export function storyPartRefusal(part: string, title: string): string | undefined {
   // The part sits inside the app's own merge card: it carries no question
   // or button, since only the app's merge action answers that card.
-  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || /data-inf-action\b/i.test(part))
+  if (/<\s*(?:input|select|textarea|button|form)\b/i.test(part) || /data-gm-action\b/i.test(part))
     return "the part is pictures and words only, with no question, field or button; the merge card's one answer is the app's merge action.";
   return lintCardShape({ title, body: part, actions: [] });
 }
@@ -164,7 +164,7 @@ async function fullCommitIdsFit(
       () => undefined,
     );
     if (resolved && FULL_HEX_COMMIT.test(resolved)) {
-      // i18n-exempt: served only to crewmates as a prepare_change tool refusal
+      // i18n-exempt: served only to helpers as a prepare_change tool refusal
       problems.push(`${field} is short commit ${value}; give the full commit id ${resolved}.`);
     }
   }
@@ -177,14 +177,14 @@ export async function stageChangePresentation(
   root: CardPictureRoot,
   /** The task's card body folder, where a free-form part's file usually is. */
   cardBodiesDir?: string,
-  /** Where the story's files for the captain are kept (`keepStoryFiles`). */
+  /** Where the story's files for the person are kept (`keepStoryFiles`). */
   fileRoot?: CardFileRoot,
 ): Promise<StagedChangePresentation> {
   afterMergeTitlesFit(input.afterMerge);
   await fullCommitIdsFit(input, root.worktree);
   const draft = parseWithZodRefusal(changePresentationDraftSchema, input, {
     prefix: "story",
-    // i18n-exempt: refusal served only to the crewmate
+    // i18n-exempt: refusal served only to the helper
     lead: "Story refused",
   });
   const oldName = oldNameRefusal(JSON.stringify(draft));
@@ -194,7 +194,7 @@ export async function stageChangePresentation(
   const body = selected
     .map((media) => {
       const text = presentationHtmlText;
-      return `<figure${media.poster ? ` data-inf-demo="${text(media.path)}"` : ""}><img src="${text(media.poster ?? media.path)}" alt="${text(media.alt)}"></figure>`;
+      return `<figure${media.poster ? ` data-gm-demo="${text(media.path)}"` : ""}><img src="${text(media.poster ?? media.path)}" alt="${text(media.alt)}"></figure>`;
     })
     .join("\n");
   const copies = new Set<string>();

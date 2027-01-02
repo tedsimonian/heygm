@@ -13,21 +13,21 @@ import { escapeCardText } from "./cardText";
 import { FOLDER_REPAIR_TITLE, PULL_REPAIR_TITLE } from "./intentBrief";
 
 /**
- * The feed's receipt of a settle the captain clicked, in the app's words
+ * The feed's receipt of a settle the person clicked, in the app's words
  * (`SettleService`): the click itself, a discard that went through, and a
  * merge that did not, said in what its failure means (`plainProblem`). Each
  * is a line on the task's own record, so Activity paints the task's key
- * before it and the words never name the task again (INF-1845); and the words around
- * the first mate's own sentence when it closes started work without their
+ * before it and the words never name the task again; and the words around
+ * the GM's own sentence when it closes started work without their
  * click. A plain module, so a journey reads the receipt from its owner;
  * The settle owners' tests (`settleOwners.discard.test.ts`,
  * `settleOwners.keptMerge.test.ts`) and the card tests that import it own the sentences.
  */
 
 /**
- * The captain's click, until its outcome takes the line's place: the change
+ * The person's click, until its outcome takes the line's place: the change
  * by its label where it has one ("Merging #709"), and whether it waits for
- * the crewmate's turn to end.
+ * the helper's turn to end.
  */
 export function settlingText(
   mode: "merge-pr" | "land" | "discard",
@@ -37,7 +37,7 @@ export function settlingText(
   return englishOf(settlingSaid(mode, change, waitsForTurn));
 }
 
-/** The captain's click as a fact (`settlingText`), worded where it is shown. */
+/** The person's click as a fact (`settlingText`), worded where it is shown. */
 export function settlingSaid(
   mode: "merge-pr" | "land" | "discard",
   change: string | undefined,
@@ -70,8 +70,8 @@ export function cannotMergeSaid(plain: string | SaidPart): Said {
 }
 
 /**
- * A discard's refusal over work that never merged, served to the first mate
- * alone: the captain's own discard passes it. `keepMode` names the merge
+ * A discard's refusal over work that never merged, served to the GM
+ * alone: the person's own discard passes it. `keepMode` names the merge
  * that keeps the work instead; a review has none, since its working copy
  * delivers nothing.
  */
@@ -89,14 +89,14 @@ export function unlandedWorkText(
   const merge =
     keepMode === undefined
       ? ""
-      : // i18n-exempt: the discard's refusal served to the first mate, not shown to a person
+      : // i18n-exempt: the discard's refusal served to the GM, not shown to a person
         `, or ${keepMode === "merge-pr" ? "merge the pull request" : "merge the branch"} instead`;
   return `Cannot discard ${task.key} "${task.title}" without confirm: ${parts.join(" and ")} that were never merged. Discard with confirm to abandon ${parts.length === 1 ? "it" : "them"}${merge}.`;
 }
 
 /**
- * A merge whose project folder the host could not bring up to date
- * (INF-549): why, in plain words, and the task that does it - filed now, or
+ * A merge whose project folder the host could not bring up to date:
+ * why, in plain words, and the task that does it - filed now, or
  * already standing for the project. The fact its record saves; its English
  * is the settle's own sentence.
  */
@@ -120,7 +120,7 @@ export function folderNotUpdatedSaid(
 }
 
 /**
- * Work refused because the project's folder is missing (INF-572): the
+ * Work refused because the project's folder is missing: the
  * folder, what could not happen, and the task that brings it back - filed
  * now, or already standing for the project.
  */
@@ -144,7 +144,7 @@ export function folderMissingText(
 
 /**
  * The task the host files for a pull request an abandoned task could not
- * close (INF-549's sibling): filed now, or already standing for it. Said
+ * close (an earlier task's sibling): filed now, or already standing for it. Said
  * after what the host answered.
  */
 export function pullLeftOpenText(repair: { key: string; filed: boolean }): string {
@@ -154,13 +154,13 @@ export function pullLeftOpenText(repair: { key: string; filed: boolean }): strin
 }
 
 /**
- * What became of started work the first mate closed without the captain's
- * click (INF-547), from the close's own reason: the word the first mate's
+ * What became of started work the GM closed without the person's
+ * click, from the close's own reason: the word the GM's
  * note leads with and the one Activity's line for a drop opens with.
  */
 export type ClosedWithoutClick = "merged" | "released" | "finished" | "dropped";
 
-/** The close reasons a first mate's closing sentence rides, by what they mean. */
+/** The close reasons a GM's closing sentence rides, by what they mean. */
 export function closedWithoutClick(reason: string): ClosedWithoutClick | undefined {
   if (reason === "merged" || reason === "landed") return "merged";
   if (reason === "released") return "released";
@@ -170,23 +170,23 @@ export function closedWithoutClick(reason: string): ClosedWithoutClick | undefin
 }
 
 /**
- * The line the app writes on the card that answers the captain's message
- * when its work closes later (INF-1610's at most one closing note): what
- * became of the work and the first mate's sentence, found again by its
+ * The line the app writes on the card that answers the person's message
+ * when its work closes later (an earlier task's at most one closing note): what
+ * became of the work and the GM's sentence, found again by its
  * `data-close-line` mark, never by its words. A merge writes the merge line
  * instead.
  */
 export const CLOSE_LINE_MARK = "data-close-line";
-const CLOSE_LINE_OPEN = `<p class="inf-panel" ${CLOSE_LINE_MARK}>`;
+const CLOSE_LINE_OPEN = `<p class="gm-panel" ${CLOSE_LINE_MARK}>`;
 const CLOSE_LINE = new RegExp(`${CLOSE_LINE_OPEN}[\\s\\S]*?</p>`);
 
 export function closedLine(key: string, outcome: ClosedWithoutClick, sentence?: string): string {
-  return `${CLOSE_LINE_OPEN}${saidMark(closingNoteSaid(key, outcome), "strong")}${firstMateSaid(sentence)}</p>`;
+  return `${CLOSE_LINE_OPEN}${saidMark(closingNoteSaid(key, outcome), "strong")}${gmSaid(sentence)}</p>`;
 }
 
-function firstMateSaid(sentence: string | undefined): string {
+function gmSaid(sentence: string | undefined): string {
   const trimmed = sentence?.trim();
-  return trimmed ? `<br>${saidMark(said("closeYourFirstMate", { sentence: trimmed }))}` : "";
+  return trimmed ? `<br>${saidMark(said("closeYourGm", { sentence: trimmed }))}` : "";
 }
 
 export function withCloseLine(body: string, line: string): string {
@@ -210,7 +210,7 @@ export function closingNoteSaid(key: string, outcome: ClosedWithoutClick): Said 
   }
 }
 
-/** Activity's line for a drop that carries the first mate's sentence. */
+/** Activity's line for a drop that carries the GM's sentence. */
 export function droppedLine(sentence: string): string {
   return englishOf(droppedSaid(sentence));
 }
@@ -221,18 +221,18 @@ export function droppedSaid(sentence: string): Said {
 
 /**
  * The line a task that merges on its own opens its story note with
- * (INF-1219, the captain's direction A): before the merge, the app's words
+ * (the person's direction A): before the merge, the app's words
  * from the setting; at the merge, the same line rewritten on the same note
- * with when it merged, its pull request and the first mate's closing
+ * with when it merged, its pull request and the GM's closing
  * sentence. The host writes it after the card lint and finds it again by
  * its `data-merge-line` mark, never by its words.
  */
 export const MERGE_LINE_MARK = "data-merge-line";
-const MERGE_LINE_OPEN = `<p class="inf-panel" ${MERGE_LINE_MARK}>`;
+const MERGE_LINE_OPEN = `<p class="gm-panel" ${MERGE_LINE_MARK}>`;
 const MERGE_LINE = new RegExp(`${MERGE_LINE_OPEN}[\\s\\S]*?</p>`);
 
 const MERGE_SETTING_SAID = {
-  task: said("mergeSetByFirstMate"),
+  task: said("mergeSetByGm"),
   project: said("mergeSetInProject"),
 } as const;
 
@@ -243,7 +243,7 @@ export const MERGE_SETTING_WORDS = {
 
 export const MERGES_NEXT_WORDS = englishOf(said("mergesNext"));
 
-/** The merged line's lead: on its own, or by the captain's own click. */
+/** The merged line's lead: on its own, or by the person's own click. */
 export function mergedWords(at: string, onItsOwn: boolean): string {
   return englishOf(said(onItsOwn ? "mergedOnItsOwnAt" : "mergedAt", { at }));
 }
@@ -253,10 +253,10 @@ export function pendingMergeLine(
   direction?: { id: string; words: string },
   start?: Pick<StartDirection, "id" | "item">,
 ): string {
-  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(direction ? said("mergeDirectionSource", { id: `d:${direction.id}`, words: direction.words }) : start ? startSetSaid(start) : MERGE_SETTING_SAID[source], "span", 'class="inf-muted"')}</p>`;
+  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(direction ? said("mergeDirectionSource", { id: `d:${direction.id}`, words: direction.words }) : start ? startSetSaid(start) : MERGE_SETTING_SAID[source], "span", 'class="gm-muted"')}</p>`;
 }
 
-/** The direction and item a task's merging by itself was set from as it started (INF-15301). */
+/** The direction and item a task's merging by itself was set from as it started. */
 function startSetSaid(start: Pick<StartDirection, "id" | "item">) {
   return start.item
     ? said("mergeStartSetItem", { id: `d:${start.id}`, item: start.item })
@@ -269,7 +269,7 @@ export function mergedLine(input: {
   onItsOwn: boolean;
   change?: { label: string; url?: string };
   sentence?: string;
-  /** The merge kept the task open (INF-2533): the line says it continues. */
+  /** The merge kept the task open: the line says it continues. */
   continues?: boolean;
   direction?: { id: string; words: string };
   /** The direction a task's merging by itself was set from at start, named when no direction approved it. */
@@ -279,13 +279,13 @@ export function mergedLine(input: {
   const change = input.change
     ? ` · ${
         input.change.url && /^https:\/\//.test(input.change.url)
-          ? `<a class="inf-mono" href="${escapeCardText(input.change.url)}">${escapeCardText(input.change.label)}</a>`
-          : `<span class="inf-mono">${escapeCardText(input.change.label)}</span>`
+          ? `<a class="gm-mono" href="${escapeCardText(input.change.url)}">${escapeCardText(input.change.label)}</a>`
+          : `<span class="gm-mono">${escapeCardText(input.change.label)}</span>`
       }`
     : "";
   const continues = input.continues ? `<br>${saidMark(said("mergeContinues"))}` : "";
   const lead = said(input.onItsOwn ? "mergedOnItsOwnAt" : "mergedAt", { at });
-  return `${MERGE_LINE_OPEN}${saidMark(lead, "strong")}${change}${input.direction ? `<br>${saidMark(said("mergeDirectionSource", { id: `d:${input.direction.id}`, words: input.direction.words }))}` : input.start ? `<br>${saidMark(startSetSaid(input.start))}` : ""}${continues}${firstMateSaid(input.sentence)}</p>`;
+  return `${MERGE_LINE_OPEN}${saidMark(lead, "strong")}${change}${input.direction ? `<br>${saidMark(said("mergeDirectionSource", { id: `d:${input.direction.id}`, words: input.direction.words }))}` : input.start ? `<br>${saidMark(startSetSaid(input.start))}` : ""}${continues}${gmSaid(input.sentence)}</p>`;
 }
 
 /**
@@ -318,13 +318,13 @@ export function mergedDirection(record: TaskRecord, head: string | undefined, ca
 }
 
 /**
- * A story note's merge line once its change's receipt says merged
- * (INF-2678): when, who, its pull request, that the task continues while it
- * is open, and the first mate's closing sentence the close recorded.
+ * A story note's merge line once its change's receipt says merged:
+ * when, who, its pull request, that the task continues while it
+ * is open, and the GM's closing sentence the close recorded.
  */
 export function receiptMergedLine(
   record: TaskRecord,
-  receipt: { at: number; head?: string; by?: "captain" },
+  receipt: { at: number; head?: string; by?: "person" },
   close: { actor?: string; sentence?: string } | undefined,
   cardId: string,
 ): string {
@@ -335,10 +335,10 @@ export function receiptMergedLine(
       : delivery?.changeLabel;
   return mergedLine({
     at: receipt.at,
-    ...(receipt.by !== "captain" && close?.actor !== "captain"
+    ...(receipt.by !== "person" && close?.actor !== "person"
       ? mergedSource(record, receipt.head, cardId)
       : {}),
-    onItsOwn: receipt.by !== "captain" && close?.actor !== "captain",
+    onItsOwn: receipt.by !== "person" && close?.actor !== "person",
     ...(label ? { change: { label, ...(delivery?.prUrl ? { url: delivery.prUrl } : {}) } } : {}),
     ...(close?.sentence ? { sentence: close.sentence } : {}),
     ...(close ? {} : { continues: true }),
@@ -368,7 +368,7 @@ export function contributionStatusLine(record: TaskRecord): string {
   const change = record.delivery?.prNumber;
   const link =
     url && /^https:\/\//.test(url) && change !== undefined
-      ? ` · <a class="inf-mono" href="${escapeCardText(url)}">${escapeCardText(changeName(record, change))}</a>`
+      ? ` · <a class="gm-mono" href="${escapeCardText(url)}">${escapeCardText(changeName(record, change))}</a>`
       : "";
   const uncredited = record.delivery?.contributionCredit?.uncredited ?? 0;
   const credit = uncredited
@@ -382,8 +382,8 @@ export function withMergeLine(body: string, line: string): string {
 }
 
 /**
- * The id of the note an earlier version put up after a merge click
- * (INF-1275). INF-2913 retired the note: a merge click raises no card of the
+ * The id of the note an earlier version put up after a merge click.
+ * An earlier task retired the note: a merge click raises no card of the
  * host's own, and only a task's close still takes one down that a running
  * app put up before it updated.
  */

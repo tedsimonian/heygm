@@ -12,7 +12,6 @@ import {
 import { SessionRecordStore } from "../storage/sessionRecordStore";
 import { assertClaudeWorkSettings } from "./claudeAccess";
 import { ClaudeCostReports } from "./claudeCostReports";
-import { withCrewShell } from "./claudeCrewShell";
 import { ClaudeOneShotSession } from "./claudeOneShotSession";
 import {
   CLAUDE_CONTROL_PROFILE,
@@ -23,14 +22,15 @@ import {
 } from "./claudeQueryCore";
 import { ClaudeRollingSession } from "./claudeRollingSession";
 import { acquireSessionLease } from "./claudeStoreLease";
+import { withStudioShell } from "./claudeStudioShell";
 import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
 
 /**
  * Claude's implementation of the one session contract
  * (`src/core/session/`): the only place a Claude session is built from a
  * `SessionSpec`, on the machine's own client. It serves the three roles'
- * shapes with two classes: a rolling session - the Firstmate seat's with no
- * built-ins (W1 S6), the crewmate's with the client's own coding set - and
+ * shapes with two classes: a rolling session - the GM seat's with no
+ * built-ins (W1 S6), the helper's with the client's own coding set - and
  * the adapted decision model's one-shot question (W1 S10).
  *
  * Every Claude session runs its account's own login, or the token
@@ -66,14 +66,14 @@ import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
  *   explicit cap at or under the legacy thinking floor requests thinking
  *   disabled, but newer models need not honor it. The question preset
  *   therefore leaves Claude's output allowance to its client: Sonnet 5.5
- *   can consume a small cap entirely in hidden thinking (INF-1451). The
+ *   can consume a small cap entirely in hidden thinking. The
  *   adapter still bounds the whole question with its own wall clock.
  * - A rolling session keeps one conversation across prompts, steers and
  *   client attachments. With no built-ins its prompt is the spec's base,
- *   the dynamic boundary and the captain's served text; with the coding set
+ *   the dynamic boundary and the person's served text; with the coding set
  *   it is the client's own coding preset with the base appended. Its rules
  *   are measured against the real client and pinned by
- *   `claudeFirstmateSession.integration.test.ts` and
+ *   `claudeGmSession.integration.test.ts` and
  *   `claudeSession.integration.test.ts`:
  *   - A steer rides `priority: "next"`. On the pinned client that folds the
  *     message into the running turn at its next step, after the in-flight
@@ -100,7 +100,7 @@ import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
  *
  *   Every rolling session's durable record is the app's own
  *   (`SessionRecordStore`, in the spec's record dir: the seat's
- *   `firstmate/claude/`, a crewmate's `crewmates/<task>/sessions/`): at
+ *   `gm/claude/`, a helper's `helpers/<task>/sessions/`): at
  *   every idle boundary, attach and exit, on each tick while its client
  *   is attached, and when the home's copy order requests a refresh, the
  *   session copies what the client appended to its own
@@ -256,7 +256,7 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // The session's own shell (its task's commands) rides the client's
       // environment, so every command the client runs carries it, through
       // the program that names each command's shell to the task channel.
-      const env = withCrewShell(
+      const env = withStudioShell(
         withTaskShell((deps.env ?? (() => hostEnv()))(), spec.shell),
         spec.shell,
       );

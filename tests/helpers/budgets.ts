@@ -11,8 +11,8 @@ import {
 } from "./loadClock.ts";
 
 /**
- * Whether this run grades durations against their budgets (captain's B1,
- * "one clock, budgets measured", 2026-09-24; INF-857, the captain's choice:
+ * Whether this run grades durations against their budgets (person's B1,
+ * "one clock, budgets measured", 2026-09-24; an earlier task, the person's choice:
  * "Grade durations only on a quiet run, as journeys already do").
  *
  * A duration measured on a host running other work grades the load, not the
@@ -169,7 +169,7 @@ export function unitLoadClock(): LoadClock | undefined {
 /**
  * The product's own request deadlines, made with `AbortSignal.timeout`,
  * counted on `clock` while a unit test drives real requests through them, as
- * the boxed classifier's are (INF-1614). Each keeps the length the product
+ * the boxed classifier's are. Each keeps the length the product
  * gave it. A worker the runner stalls past a deadline then keeps its request,
  * as it keeps the test's own limit, and a deadline still ends by its wall cap.
  * With no clock, as on a graded run, the deadlines stay native. Answers how to

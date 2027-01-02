@@ -2,25 +2,25 @@ import { type FetchFailure, folderRefreshWords, type StatusFailure } from "@shar
 import type { InPlaceFacts, InPlacePull } from "@shared/routingPolicy";
 import { appTool } from "../axi/appToolWords";
 
-/** The title of the task the host files for a folder a merge left behind (INF-549). */
+/** The title of the task the host files for a folder a merge left behind. */
 export const FOLDER_REPAIR_TITLE = "Bring the folder up to date";
 
-/** What the project itself can do when its folder moved (`saveFollowingFolder`): the crewmate's to ask, the first mate's to do. */
+/** What the project itself can do when its folder moved (`saveFollowingFolder`): the helper's to ask, the GM's to do. */
 const followMoved = () =>
-  // i18n-exempt: served to the repair's crewmate
-  `When it moved, the project can follow it there with its open tasks and their working copies, so nobody has to move it back: on that card offer to use the folder at the exact place you found, beside moving it back. On that choice ${appTool("report")} it with needs_firstmate, naming the project and that full path, for the GM to change the project's folder; HeyGM then reads the folder there and closes this task itself.`;
+  // i18n-exempt: served to the repair's helper
+  `When it moved, the project can follow it there with its open tasks and their working copies, so nobody has to move it back: on that card offer to use the folder at the exact place you found, beside moving it back. On that choice ${appTool("report")} it with needs_gm, naming the project and that full path, for the GM to change the project's folder; HeyGM then reads the folder there and closes this task itself.`;
 
 /** How the in-place brief's own sentence opens; a scripted stand-in tells it by this. */
 export const IN_PLACE_OPENING = "You work in place";
 
 /**
  * The brief of the task the host files when it could not bring a project's
- * folder up to date after a merge (INF-549, approved by the captain), or
- * when other work found the folder missing or behind (INF-572): every line
+ * folder up to date after a merge (approved by the person), or
+ * when other work found the folder missing or behind: every line
  * is filled from the facts on the record, modelled on INB-9's hand-written
  * brief without its delivery line. It names no delivery, no pull request and
  * no completion decision, because the task ships nothing. A missing folder's
- * brief has the crewmate find out why, from the folder above it, and clone
+ * brief has the helper find out why, from the folder above it, and clone
  * it again only when it was deleted. A project with no address gets briefs
  * that add no remote: a missing folder's has nothing to clone it from, and
  * any other asks only that its folder holds the merged version.
@@ -31,7 +31,7 @@ export function renderFolderRepairBrief(
     folder: string;
     /** Where the project lives, when it has an address. */
     origin?: string | null;
-    /** The crewmate's working directory, when it is not the folder itself. */
+    /** The helper's working directory, when it is not the folder itself. */
     workdir?: string;
   },
 ): string {
@@ -45,14 +45,14 @@ export function renderFolderRepairBrief(
     `- Where the project lives: ${facts.origin || "nowhere; it is kept only on this computer"}`,
     `- Default branch: ${facts.branch ?? (facts.origin ? "not named by where the project lives" : "none named")}`,
     `- Merged version: ${facts.reach ?? "not known"}`,
-    // i18n-exempt: served to the repair's crewmate
+    // i18n-exempt: served to the repair's helper
     ...(facts.origin
       ? [`- ${branch} where the project lives, as last read: ${facts.remote ?? "not read"}`]
       : []),
     `- Why it was not brought up to date: ${folderRefreshWords(facts.cause)}`,
-    // i18n-exempt: served to the repair's crewmate
+    // i18n-exempt: served to the repair's helper
     ...(facts.fetch ? [`- How the fetch failed: ${fetchFailureWords(facts.fetch)}`] : []),
-    // i18n-exempt: served to the repair's crewmate
+    // i18n-exempt: served to the repair's helper
     ...(facts.status
       ? [`- How reading the folder failed: ${statusFailureWords(facts.status)}`]
       : []),
@@ -65,7 +65,7 @@ export function renderFolderRepairBrief(
     // branch to be level with: the host closes this task once the folder is
     // back and clean on its branch (#1854, #1978).
     if (!facts.origin) {
-      // i18n-exempt: served to the repair's crewmate
+      // i18n-exempt: served to the repair's helper
       return [
         `Goal: bring back the folder of ${facts.project} at ${facts.folder}: there again, checked out on the branch work goes into, with no uncommitted edits.`,
         "",
@@ -100,7 +100,7 @@ export function renderFolderRepairBrief(
   // this task the host reads its working branch, or with none the branch the
   // folder has checked out, so the brief asks for no remote (#1854, #1978).
   if (!facts.branch && !facts.origin) {
-    // i18n-exempt: served to the repair's crewmate
+    // i18n-exempt: served to the repair's helper
     return [
       `Goal: make sure the folder of ${facts.project} at ${facts.folder} holds the merged version: checked out on the branch work goes into, with no uncommitted edits, and at or past ${facts.reach ?? "the merged version"}.`,
       "",
@@ -119,7 +119,7 @@ export function renderFolderRepairBrief(
   }
   // With no default branch read, the folder is up to date only once origin's
   // HEAD names one: the host reads it there to close this task, and the next
-  // merge's update reads it there too (INF-583).
+  // merge's update reads it there too.
   const unnamed = facts.branch
     ? []
     : [
@@ -150,11 +150,11 @@ export function renderFolderRepairBrief(
 }
 
 /**
- * How a folder's fetch failed, for the repair's crewmate (INF-14571): its
+ * How a folder's fetch failed, for the repair's helper: its
  * kind, and git's own line when it said one.
  */
 export function fetchFailureWords(fetch: FetchFailure): string {
-  // i18n-exempt: served to the repair's crewmate, in its brief and the update it is told
+  // i18n-exempt: served to the repair's helper, in its brief and the update it is told
   const how = {
     timeout: "it ran past the app's time limit and was stopped",
     "ref-update":
@@ -166,15 +166,15 @@ export function fetchFailureWords(fetch: FetchFailure): string {
   return fetch.said ? `${how}; git said: ${fetch.said}` : how;
 }
 
-/** How git status failed on the folder, for the repair's crewmate (INF-14995). */
+/** How git status failed on the folder, for the repair's helper. */
 export function statusFailureWords(status: StatusFailure): string {
-  // i18n-exempt: served to the repair's crewmate, in its brief and the update it is told
+  // i18n-exempt: served to the repair's helper, in its brief and the update it is told
   return status.said
     ? `git status failed; git said: ${status.said}`
     : "git status failed and said nothing";
 }
 
-/** What found the folder, opening the repair brief's account (INF-572). */
+/** What found the folder, opening the repair brief's account. */
 function folderFoundBy(facts: InPlaceFacts): string {
   const who = facts.after ?? "a task";
   switch (facts.noticed) {
@@ -191,13 +191,13 @@ function folderFoundBy(facts: InPlaceFacts): string {
   }
 }
 
-/** The title of the task the host files for a pull request an abandoned task left open (INF-549). */
+/** The title of the task the host files for a pull request an abandoned task left open. */
 export const PULL_REPAIR_TITLE = "Close the pull request";
 
 /**
  * The brief of the task the host files when a discarded, cancelled, failed
- * or superseded task's pull request could not be closed (INF-549's sibling,
- * approved by the captain: "a brief that says close the pull request or
+ * or superseded task's pull request could not be closed (an earlier task's sibling,
+ * approved by the person: "a brief that says close the pull request or
  * report why not"). Filled from the facts on the record like the folder's,
  * and like it the task ships nothing: no delivery line, no pull request of
  * its own and no completion decision.

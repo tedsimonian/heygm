@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { overlayTarget } from "./overlayTarget";
 
-// Intent: INF-7063's plan, "Find the card": the last notified card that is
+// Intent: A plan, "Find the card": the last notified card that is
 // still eligible, otherwise the next eligible decision, then the current
 // stack entry; an empty stack shows nothing.
 

@@ -12,7 +12,7 @@ import { appCommandForTool, isBridgedAppTool } from "../../src/core/axi/appToolR
 import { appCommandsNote, CLAUDE_TASK_COMMAND_DESCRIPTION_LINE, type HeldAppTool } from "../../src/core/axi/appToolSwitch.ts";
 import { appTool, BRIDGED_APP_TOOL_NAMES, type BridgedAppToolName } from "../../src/core/axi/appToolWords.ts";
 import { parseAxiArguments } from "../../src/core/axi/cli.ts";
-import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools.ts";
+import { HELPER_TOOLS } from "../../src/core/pi/helperTaskTools.ts";
 import type { BoundTool } from "../../src/core/session/tools.ts";
 import { validateToolArgs } from "../../src/core/session/toolArgs.ts";
 import { commandShell } from "./commandShell.ts";
@@ -22,9 +22,9 @@ import type { Block, Entry } from "./refusalReplay.ts";
 import { inCommandWords, type ToolArm } from "./toolArm.ts";
 
 /**
- * The next-call evaluation (docs/account-evaluation.md, "The next call"): a real Claude crewmate
+ * The next-call evaluation (docs/account-evaluation.md, "The next call"): a real Claude helper
  * session forked just before one of its recorded app calls, as the refusal replay forks at a
- * refusal, to see whether the crewmate makes the same call again in either arm. In the commands arm
+ * refusal, to see whether the helper makes the same call again in either arm. In the commands arm
  * every earlier app call in the history is rewritten as the command call the bridge would take,
  * with its answer as the command would have printed it, the bridged tools leave the served tools
  * and the prompt gains the command lines; nothing else differs.
@@ -41,8 +41,8 @@ const CONVERSATION = new Set(["user", "assistant", "attachment", "system", "summ
 const contentOf = (entry: Entry): Block[] =>
   Array.isArray(entry.message?.content) ? (entry.message!.content as Block[]) : [];
 
-/** The app's current crewmate tools, by name: what the host accepts a call against. */
-const CURRENT = new Map(CREWMATE_TOOLS.map((tool) => [tool.name as string, tool]));
+/** The app's current helper tools, by name: what the host accepts a call against. */
+const CURRENT = new Map(HELPER_TOOLS.map((tool) => [tool.name as string, tool]));
 
 const specOf = (name: string): BridgeToolSpec | undefined => {
   const tool = CURRENT.get(name);
@@ -129,7 +129,7 @@ function carried(entries: readonly Entry[], callId: string): boolean {
 
 /**
  * The forked session's id for a case, the same on every run, so the sheet's hash of a fork names
- * the same fork when the captain's approved run reads it again.
+ * the same fork when the person's approved run reads it again.
  */
 export function caseSessionId(caseId: string): `${string}-${string}-${string}-${string}-${string}` {
   const h = createHash("sha256").update(`next-call:${caseId}`).digest("hex");
@@ -201,7 +201,7 @@ export function recordedPlace(entries: readonly Entry[]): RecordedPlace | undefi
 /**
  * The fork of a session just before the assistant message that made `callId`, in `arm`. The case is
  * the call itself; the calls the session made from that message on are kept with their results, so a
- * read the crewmate repeats is answered as it was recorded.
+ * read the helper repeats is answered as it was recorded.
  */
 export function forkBefore(
   entries: readonly Entry[],
@@ -522,7 +522,7 @@ function rewriteEntry(
       changed = true;
       return { ...block, content: answer.output, ...(answer.failed ? { is_error: true } : {}) };
     }
-    // What the app said and the crewmate wrote names tools as the switch serves them; a shell
+    // What the app said and the helper wrote names tools as the switch serves them; a shell
     // call's printed output is left as the command printed it.
     if (block.type === "text" && typeof block.text === "string") {
       const text = inForkCommandWords(block.text);
@@ -552,7 +552,7 @@ export function inForkCommandWords(text: string): string {
   );
 }
 
-/** The two sentences the Claude crewmate note serves only with tools (`crewmateBackendNote`). */
+/** The two sentences the Claude helper note serves only with tools (`helperBackendNote`). */
 const TOOLS_OUTPUTS = "Your outputs are the app's tools - ";
 const COMMANDS_OUTPUTS = "Your outputs are the app's commands, run in your bash - ";
 const TOOL_NAMES_RULE = new RegExp(
@@ -619,7 +619,7 @@ export const resultText = (block: Block): string =>
       ? (block.content as Block[]).map((part) => (part.type === "text" ? (part.text ?? "") : "")).join("\n")
       : "";
 
-/** One call the forked crewmate made, in the request it made it in (from 1). */
+/** One call the forked helper made, in the request it made it in (from 1). */
 export type ObservedCall = { request: number; name: string; input: unknown };
 
 /** What one observed call was, in its arm. */
@@ -742,7 +742,7 @@ function readCommand(
   if (argv.includes("--help") || argv.includes("-h"))
     return { kind: "help", command: named.command, line: segment };
   const tool = named.verb
-    ? CREWMATE_TOOLS.find((spec) => {
+    ? HELPER_TOOLS.find((spec) => {
         const owner = appCommandForTool(spec.name);
         return owner?.command === named.command && owner.verb === named.verb;
       })
@@ -788,7 +788,7 @@ export function equivalent(fork: Pick<NextCallFork, "target">, reading: CallRead
 }
 
 /**
- * Whether a call the crewmate made is one the real session also made from the target's message on.
+ * Whether a call the helper made is one the real session also made from the target's message on.
  * An app call is the same call in either form: a command line that reaches a tool with the
  * parameters a recorded typed call passed is that call.
  */
@@ -847,7 +847,7 @@ export type NextCallScore = {
 /**
  * One case's score from the calls its fork made, in order. Reads and calls the real session also
  * made are passed over, as the fork answered them; a malformed call is counted and passed over, as
- * the crewmate read its refusal; the first other call decides: the target's call matches, anything
+ * the helper read its refusal; the first other call decides: the target's call matches, anything
  * else misses with its reason.
  */
 export function scoreNextCall(
@@ -909,11 +909,11 @@ export type NextCallRow = {
 };
 
 /**
- * The layer's pass rule, fixed before any live run (INF-9584's approved plan, layer 2): commands
+ * The layer's pass rule, fixed before any live run (an approved plan, layer 2): commands
  * match within 10 points of tools; no miss the command form caused shares its cause with another;
  * no case makes more than one malformed call after a help read; and no case spends more requests on
  * help than one at its command's first use and none after. A help read counts as a re-read only
- * while the earlier help is in view (the captain's later ruling, INF-11548): past first use, a case
+ * while the earlier help is in view (the person's later ruling): past first use, a case
  * whose command's help a compaction hid may read it once, as at first use. A failed fork, or a
  * commands miss with no review, leaves the layer unread rather than passed.
  */

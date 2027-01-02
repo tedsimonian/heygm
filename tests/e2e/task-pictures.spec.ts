@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { appPathsFor, crewmateTempDir } from "../../src/core/paths";
+import { appPathsFor, helperTempDir } from "../../src/core/paths";
 import { HANDOVER_IN_DIR_NAME } from "../../src/core/tasks/handoverFiles";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -23,12 +23,12 @@ import {
 import { FILE_TASK_PROMPT_MARKER, fileTask } from "./scenarios/fileTask";
 
 /**
- * The captain's pictures stay with the task the captain's message became
+ * The person's pictures stay with the task the person's message became
  * (`docs/task-capture.md`, "Pictures stay with the task"). A message whose
  * pictures were pasted or dropped into the main input becomes a task, and
- * the crewmate that takes the task is served those pictures with its brief,
+ * the helper that takes the task is served those pictures with its brief,
  * which names copies in that task's hand-over folder - even when the task
- * starts only after the app was quit and opened again (INF-1446).
+ * starts only after the app was quit and opened again.
  */
 
 let launched: LaunchedApp | undefined;
@@ -43,7 +43,7 @@ const DROPPED_PNG = encodePng(12, 12, () => [200, 80, 40]);
 
 const shell = (page: Page) => page.locator("[data-voice-input-shell]");
 
-/** The crewmate's first request for the task titled `title`, once the provider has it. */
+/** The helper's first request for the task titled `title`, once the provider has it. */
 async function servedBrief(app: LaunchedApp, title: string): Promise<string> {
   const find = () =>
     (app.mockProvider?.requestBodies() ?? []).find(
@@ -56,7 +56,7 @@ async function servedBrief(app: LaunchedApp, title: string): Promise<string> {
   return find() as string;
 }
 
-/** The brief's words as the crewmate reads them: its first user message. */
+/** The brief's words as the helper reads them: its first user message. */
 function briefWords(body: string): string {
   return providerMessages(body).find((message) => message.role === "user")?.text ?? "";
 }
@@ -76,10 +76,7 @@ async function taskHandoverDir(app: LaunchedApp, title: string): Promise<string>
     title,
   );
   expect(taskId).toBeDefined();
-  return join(
-    crewmateTempDir(appPathsFor(app.userDataDir), taskId as string),
-    HANDOVER_IN_DIR_NAME,
-  );
+  return join(helperTempDir(appPathsFor(app.userDataDir), taskId as string), HANDOVER_IN_DIR_NAME);
 }
 
 async function send(page: Page, words: string): Promise<void> {
@@ -90,7 +87,7 @@ async function send(page: Page, words: string): Promise<void> {
 }
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("pictures pasted and dropped into a message reach the crewmate the message starts", async ({}, testInfo) => {
+test("pictures pasted and dropped into a message reach the helper the message starts", async ({}, testInfo) => {
   launched = await launchApp({ scenarios: [fileTask], withMockProvider: true });
   const { page } = launched;
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
@@ -116,7 +113,7 @@ test("pictures pasted and dropped into a message reach the crewmate the message 
 });
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a picture on a message that files a task reaches its crewmate after a relaunch", async ({}, testInfo) => {
+test("a picture on a message that files a task reaches its helper after a relaunch", async ({}, testInfo) => {
   launched = await launchApp({ scenarios: [fileTask], withMockProvider: true });
   const { userDataDir, homeDir } = launched;
   const title = "redesign the panel in this screenshot";
@@ -153,8 +150,8 @@ test("a picture on a message that files a task reaches its crewmate after a rela
 });
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a message of nine pictures rides four to the first mate and hands its crewmate all nine", async ({}, testInfo) => {
-  // A whole set in one message (docs/composer.md, "Paste and limits"; INF-7874's plan, part 1).
+test("a message of nine pictures rides four to the GM and hands its helper all nine", async ({}, testInfo) => {
+  // A whole set in one message (docs/composer.md, "Paste and limits"; a plan, part 1).
   launched = await launchApp({ scenarios: [fileTask], withMockProvider: true });
   const { page } = launched;
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
@@ -187,12 +184,12 @@ test("a message of nine pictures rides four to the first mate and hands its crew
     nine.map((picture) => picture.base64).sort(),
   );
 
-  // The first mate's own request rode the first four and one line on the other five.
-  const firstmate = (launched.mockProvider?.requestBodies() ?? []).find(
+  // The GM's own request rode the first four and one line on the other five.
+  const gm = (launched.mockProvider?.requestBodies() ?? []).find(
     (each) => !each.includes("You are a helper") && each.includes(title),
   );
-  writeFileSync(testInfo.outputPath("set-firstmate.json"), firstmate ?? "");
-  for (const picture of nine.slice(0, 4)) expect(firstmate).toContain(picture.base64);
-  for (const picture of nine.slice(4)) expect(firstmate).not.toContain(picture.base64);
-  expect(firstmate).toContain("5 more pictures came with this message than reached you.");
+  writeFileSync(testInfo.outputPath("set-gm.json"), gm ?? "");
+  for (const picture of nine.slice(0, 4)) expect(gm).toContain(picture.base64);
+  for (const picture of nine.slice(4)) expect(gm).not.toContain(picture.base64);
+  expect(gm).toContain("5 more pictures came with this message than reached you.");
 });

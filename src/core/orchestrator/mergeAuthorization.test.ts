@@ -6,7 +6,7 @@ import type { MergeAuthorization, MergeWait } from "../storage/taskRecords";
 import {
   carryUnsettled,
   FAILED_BATCH_NOTE,
-  isCaptainGuidance,
+  isPersonGuidance,
   keptFeedLine,
   keptNote,
   parseRepairAssessment,
@@ -25,7 +25,7 @@ import {
   withGuidanceMark,
 } from "./wakes";
 
-describe("the captain's guidance on a kept merge (FI3-662)", () => {
+describe("the person's guidance on a kept merge", () => {
   const reply: TypedWake = {
     facts: {
       kind: "thread-reply",
@@ -36,14 +36,14 @@ describe("the captain's guidance on a kept merge (FI3-662)", () => {
 
   it("is read from who sent a steer and its typed kind, never from the words", () => {
     // His reply, his choice and his ask to explain a card are his guidance.
-    expect(isCaptainGuidance({ actor: "captain" }, reply)).toBe(true);
+    expect(isPersonGuidance({ actor: "person" }, reply)).toBe(true);
     expect(
-      isCaptainGuidance(
-        { actor: "captain" },
+      isPersonGuidance(
+        { actor: "person" },
         {
           facts: {
             kind: "card-choice",
-            to: "crewmate",
+            to: "helper",
             source: "chrome",
             card: { title: "Rename it?" },
             choice: { id: "keep", label: "Keep the name" },
@@ -52,25 +52,25 @@ describe("the captain's guidance on a kept merge (FI3-662)", () => {
       ),
     ).toBe(true);
     expect(
-      isCaptainGuidance(
-        { actor: "captain" },
-        { facts: { kind: "crewmate-tab-line", words: "Keep its name." } },
+      isPersonGuidance(
+        { actor: "person" },
+        { facts: { kind: "helper-tab-line", words: "Keep its name." } },
       ),
     ).toBe(true);
-    // The Firstmate's steer is his guidance only in a turn that carries his words.
-    expect(isCaptainGuidance({ actor: "firstmate", captainWords: true }, "Keep it.")).toBe(true);
-    expect(isCaptainGuidance({ actor: "firstmate" }, "Bring it up to date.")).toBe(false);
+    // The GM's steer is his guidance only in a turn that carries his words.
+    expect(isPersonGuidance({ actor: "gm", personWords: true }, "Keep it.")).toBe(true);
+    expect(isPersonGuidance({ actor: "gm" }, "Bring it up to date.")).toBe(false);
     // A close is not a choice, Continue is the host's nudge, and the host's own steers are not his.
     expect(
-      isCaptainGuidance(
-        { actor: "captain" },
+      isPersonGuidance(
+        { actor: "person" },
         { facts: { kind: "card-closed", card: { id: "card-1", title: "Rename it?" } } },
       ),
     ).toBe(false);
     expect(
-      isCaptainGuidance({ actor: "captain" }, { facts: { kind: "idle-nudge", thread: false } }),
+      isPersonGuidance({ actor: "person" }, { facts: { kind: "idle-nudge", thread: false } }),
     ).toBe(false);
-    expect(isCaptainGuidance({ actor: "supervisor" }, "The checks finished.")).toBe(false);
+    expect(isPersonGuidance({ actor: "supervisor" }, "The checks finished.")).toBe(false);
   });
 
   it("rides the message after his words, inside the pictures it keeps", () => {
@@ -102,8 +102,8 @@ describe("the captain's guidance on a kept merge (FI3-662)", () => {
   });
 });
 
-// INF-4497 finding 2: only a change waiting in the batch line or the host's
-// merge queue is quiet on the line's account; any other wait stays the crew's.
+// Only a change waiting in the batch line or the host's
+// merge queue is quiet on the line's account; any other wait stays the studio's.
 describe("the line a kept merge waits in", () => {
   const head = "a".repeat(40);
   const waitingOn = (on: MergeWait, at = head) => ({ on, head: at, at: 1 });
@@ -160,10 +160,10 @@ describe("how soon a kept merge the branch's rules hold is tried again", () => {
   });
 });
 
-describe("a repair's declared impact (INF-493)", () => {
-  // `none` was named conflict-only before INF-493. A computer's work request
+describe("a repair's declared impact", () => {
+  // `none` was named conflict-only before an earlier task. A computer's work request
   // to its home still carries that name, and an assessment asked before the
-  // rename answers with it: either way it must keep the captain's approval,
+  // rename answers with it: either way it must keep the person's approval,
   // never read as no verdict, which ends it.
   it("reads conflict-only, none's older name, as none wherever it arrives", () => {
     expect(wireRepairImpact("none")).toBe("conflict-only");
@@ -184,35 +184,33 @@ describe("a repair's declared impact (INF-493)", () => {
   });
 });
 
-// Captain INF-1555 F12: the offer carries readiness; a checks hold names only checks.
+// Person an earlier task F12: the offer carries readiness; a checks hold names only checks.
 describe("kept merge check words", () => {
   it("names the batch a kept merge waits in", () => {
     expect(keptFeedLine("queue", "GitHub")).toBe(
       "Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.",
     );
-    expect(keptNote("captain", "queue", "feedbeef", "GitHub")).toContain(
+    expect(keptNote("person", "queue", "feedbeef", "GitHub")).toContain(
       "feedbeef is in line for one batch pull request, as one commit of its own, and the host merges that pull request once its checks pass",
     );
   });
 
-  // Captain F20/F27: a failed check waits for a fix, not merely another passing read.
+  // Person F20/F27: a failed check waits for a fix, not merely another passing read.
   it("names the fix and its fresh-check consequences after failed checks", () => {
     expect(keptFeedLine("checks", "GitHub", "red")).toBe(
       "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its helper asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.",
     );
-    expect(keptNote("captain", "checks", "feedbeef", "GitHub", "red")).toContain(
+    expect(keptNote("person", "checks", "feedbeef", "GitHub", "red")).toContain(
       "the checks failed and the merge waits for a fix",
     );
-    expect(keptNote("captain", "checks", "feedbeef", "GitHub", "red")).not.toContain(
-      "Merge anyway",
-    );
+    expect(keptNote("person", "checks", "feedbeef", "GitHub", "red")).not.toContain("Merge anyway");
   });
 
-  // INF-3208: a failed batch is what holds the kept approval, and no checks
-  // override passes a batch, so the first mate offers no Merge anyway and
+  // A failed batch is what holds the kept approval, and no checks
+  // override passes a batch, so the GM offers no Merge anyway and
   // hears what clears it before the ordinary repair words.
-  it("tells the first mate a failed batch takes a fix in a new version, never Merge anyway", () => {
-    const note = keptNote("captain", "checks", "feedbeef", "GitHub", "red", FAILED_BATCH_NOTE);
+  it("tells the GM a failed batch takes a fix in a new version, never Merge anyway", () => {
+    const note = keptNote("person", "checks", "feedbeef", "GitHub", "red", FAILED_BATCH_NOTE);
     expect(note).toContain("the checks failed and the merge waits for a fix");
     expect(note).toContain(FAILED_BATCH_NOTE);
     expect(note.indexOf(FAILED_BATCH_NOTE)).toBeLessThan(note.indexOf("conflictRepair"));
@@ -222,14 +220,14 @@ describe("kept merge check words", () => {
     expect(keptFeedLine("checks", "GitHub")).toBe(
       "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its helper asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.",
     );
-    const note = keptNote("captain", "checks", "feedbeef", "GitHub");
+    const note = keptNote("person", "checks", "feedbeef", "GitHub");
     expect(note).toContain("the host merges by itself once the gates pass");
     expect(note).toContain("The helper reads missing results; the merge runs when its checks pass");
     expect(note).not.toContain("The checks on feedbeef have not all passed");
     expect(keptFeedLine("conflict", "GitHub")).toContain(
       "brought it up to date and its checks pass",
     );
-    expect(keptNote("captain", "conflict", "feedbeef", "GitHub")).toContain(
+    expect(keptNote("person", "conflict", "feedbeef", "GitHub")).toContain(
       "read the current check facts",
     );
   });
@@ -246,7 +244,7 @@ it("retains a pending queue removal at the front when another approval rotates i
       target: {
         ...first.target,
         prNumber: (first.target.prNumber as number) + 1,
-        branch: "fm/task-other",
+        branch: "heygm/task-other",
       },
     }),
   ];
@@ -255,11 +253,11 @@ it("retains a pending queue removal at the front when another approval rotates i
   expect(rotated?.queued?.[0]?.queueRemovals).toBeUndefined();
 });
 
-// INF-5193 (the review of Bitbucket's merge): a merge sent whose outcome was
+// An earlier task (the review of Bitbucket's merge): a merge sent whose outcome was
 // never read back is kept by pull request, compared as its host compares a
 // project's owner and name. A self-hosted GitLab keeps case apart, so its
 // "Team/Meter" and "team/meter" are two pull requests, while GitHub's are one.
-describe("an unsettled merge kept by pull request (INF-5193)", () => {
+describe("an unsettled merge kept by pull request", () => {
   const sent = (owner: string, name: string, host: string, token: string) =>
     standingApproval({
       target: { ...standingApproval().target, host, owner, name },

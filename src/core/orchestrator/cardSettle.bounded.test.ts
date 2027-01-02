@@ -2,16 +2,16 @@ import { HOST_OPS } from "@shared/cardEffects";
 import type { Card, CardAction } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import type { TaskRecord } from "../storage/taskRecords";
-import { crewmateSettleRefusal, firstmateSettleRefusal } from "./cardSignOff";
+import { gmSettleRefusal, helperSettleRefusal } from "./cardSignOff";
 
 /**
- * The rule, from the captain's pick on INF-11646 ("Marked settled by your
+ * The rule, from the person's pick on an earlier task ("Marked settled by your
  * reply, your words kept as its answer") and its brief: an author's line
- * may end its own decision as settled by the captain's reply only when the
+ * may end its own decision as settled by the person's reply only when the
  * line is not an interim line, carries no signs_off, names what was decided
- * and the captain's message the card waits on, the card is the author's own
- * (a crewmate's on its still-open task) and offers choices, and nothing on
- * it is answered only by the captain's click: no merge, settle, kept write
+ * and the person's message the card waits on, the card is the author's own
+ * (a helper's on its still-open task) and offers choices, and nothing on
+ * it is answered only by the person's click: no merge, settle, kept write
  * or host action, no browser hand-off, no marked yes or validation question.
  *
  * A bounded check: every combination of those facts below, run on the real
@@ -33,7 +33,7 @@ const TASK = "t1";
 const WAITING = 7;
 
 function cardOf(c: {
-  owner: "own" | "other-task" | "firstmate" | "host";
+  owner: "own" | "other-task" | "gm" | "host";
   choices: boolean;
   extra: Extra;
   handoff: boolean;
@@ -43,7 +43,7 @@ function cardOf(c: {
   const id = {
     own: `card-${TASK}-1`,
     "other-task": "card-t2-1",
-    firstmate: "card-fm-1",
+    gm: "card-gm-1",
     host: "card-host-1",
   }[c.owner];
   const effect = EXTRA_EFFECTS[c.extra];
@@ -56,7 +56,7 @@ function cardOf(c: {
   return {
     id,
     taskId: c.owner === "other-task" ? "t2" : TASK,
-    author: c.owner === "firstmate" ? "firstmate" : c.owner === "host" ? "host" : "crewmate",
+    author: c.owner === "gm" ? "gm" : c.owner === "host" ? "host" : "helper",
     title: "Which export format should the report use?",
     body: "<p>I recommend CSV.</p>",
     actions,
@@ -78,7 +78,7 @@ function cardOf(c: {
 }
 
 function* cases() {
-  for (const owner of ["own", "other-task", "firstmate", "host"] as const)
+  for (const owner of ["own", "other-task", "gm", "host"] as const)
     for (const choices of [true, false])
       for (const extra of Object.keys(EXTRA_EFFECTS) as Extra[])
         for (const handoff of [false, true])
@@ -136,16 +136,14 @@ describe("when the host accepts a settles mark (bounded check)", () => {
         kind: "work",
         status: c.active ? "active" : "done",
       } as TaskRecord;
-      const crewmate = crewmateSettleRefusal({ ...facts, taskId: TASK, record });
-      const firstmate = firstmateSettleRefusal(facts);
+      const helper = helperSettleRefusal({ ...facts, taskId: TASK, record });
+      const gm = gmSettleRefusal(facts);
       const label = JSON.stringify(c);
-      expect(crewmate === undefined, `helper ${label}`).toBe(
+      expect(helper === undefined, `helper ${label}`).toBe(
         lineOk && cardOk && c.owner === "own" && c.active,
       );
-      expect(firstmate === undefined, `GM ${label}`).toBe(
-        lineOk && cardOk && c.owner === "firstmate",
-      );
-      if (crewmate === undefined) accepted += 1;
+      expect(gm === undefined, `GM ${label}`).toBe(lineOk && cardOk && c.owner === "gm");
+      if (helper === undefined) accepted += 1;
     }
     expect(count).toBe(4 * 2 * 6 * 2 * 2 * 2 * 2 * 2 * 3 * 2 * 2 * 2 * 2);
     expect(accepted).toBeGreaterThan(0);

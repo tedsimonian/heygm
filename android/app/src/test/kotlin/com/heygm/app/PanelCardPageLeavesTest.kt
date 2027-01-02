@@ -56,8 +56,8 @@ import org.robolectric.annotation.Config
  * view takes focus as a press lifts in it (`PressWebView`), and a new version of the panel, a changed grant or a renderer
  * Android ended mounts the page again (`PanelPage.remount`), which replaces the view keyed on the page's generation
  * (`PanelView`). Its view leaving with focus made Compose measure the row's pages while it was still in the card's body
- * column, and that column then placed it after it had gone: "LayoutNode should be attached to an owner" (INF-16661, as
- * Home's text card did in INF-16622).
+ * column, and that column then placed it after it had gone: "LayoutNode should be attached to an owner" (as
+ * Home's text card did in an earlier task).
  *
  * The page is Home's panel card (`PanelCardPage`): a card that scrolls when its page is taller than the row, or one that
  * fills the row, holding the edge, the title row and the body column with the keyed view, in a pager keyed by card with
@@ -134,7 +134,7 @@ class PanelCardPageLeavesTest {
                         )
                     }
                 }
-                Text("Sent by the docs crewmate", Modifier.padding(16.dp))
+                Text("Sent by the docs helper", Modifier.padding(16.dp))
                 Spacer(Modifier.height(1200.dp))
             }
         }

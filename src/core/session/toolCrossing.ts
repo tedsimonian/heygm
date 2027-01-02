@@ -7,19 +7,19 @@ import {
 } from "@shared/workTools";
 import type { z } from "zod";
 import type {
-  CrewmateToolDelegate,
   DeclaredAction,
   DeclaredCardInput,
+  HelperToolDelegate,
   KnowledgeBinding,
 } from "./tools";
 
 /**
- * A crewmate tool's crossing between a computer that runs work and its home,
+ * A helper tool's crossing between a computer that runs work and its home,
  * read off its one declaration (`WORK_TOOL_REQUESTS`, src/shared/workTools.ts;
- * docs/helper.md, "A crewmate tool there"). The computer's forwarders
- * (src/core/helper/toolCallbacks.ts), the home's answers
+ * docs/work-mode.md, "A helper tool there"). The computer's forwarders
+ * (src/core/workMode/toolCallbacks.ts), the home's answers
  * (src/core/placed/placedCallbacks.ts), the home's limit on each request
- * (`CrewToolHooks.limited`) and the tools a conversation there serves are
+ * (`StudioToolHooks.limited`) and the tools a conversation there serves are
  * all derived here, so a tool is declared once for both sides.
  */
 
@@ -31,7 +31,7 @@ export const APP_TOOL_REQUESTS = (() => {
   return requests as Readonly<Record<WorkTool, readonly WorkToolChannel[]>>;
 })();
 
-/** Whether a work request is one of a crewmate tool's own. */
+/** Whether a work request is one of a helper tool's own. */
 export function isToolChannel(channel: string): channel is WorkToolChannel {
   return Object.hasOwn(WORK_TOOL_REQUESTS, channel);
 }
@@ -78,7 +78,7 @@ type Callback = (...args: never[]) => unknown;
 
 /** The callback a request's slot names on these callbacks, if they have it. */
 export function slotOf(
-  callbacks: CrewmateToolDelegate | undefined,
+  callbacks: HelperToolDelegate | undefined,
   channel: WorkToolChannel,
 ): ((...args: unknown[]) => unknown) | undefined {
   const [member, inner] = WORK_TOOL_REQUESTS[channel].slot.split(".") as [string, string?];
@@ -98,7 +98,7 @@ export function slotOf(
  */
 export function slotsOf(
   make: (channel: WorkToolChannel) => ((...args: never[]) => unknown) | undefined,
-): Partial<CrewmateToolDelegate> {
+): Partial<HelperToolDelegate> {
   const out: Record<string, unknown> = {};
   for (const [channel, { slot }] of toolEntries()) {
     const callback = make(channel);
@@ -107,11 +107,11 @@ export function slotsOf(
     if (inner === undefined) out[member] = callback;
     else out[member] = { ...(out[member] as object | undefined), [inner]: callback };
   }
-  return out as Partial<CrewmateToolDelegate>;
+  return out as Partial<HelperToolDelegate>;
 }
 
 /**
- * The forwarders a computer that runs work gives a crewmate's tools: each
+ * The forwarders a computer that runs work gives a helper's tools: each
  * callback's arguments sent as its request within `deadline`, which spans
  * the request and ends with the tool's own cancellation, and its answer
  * read back. `send` asks one request and answers what the home said.
@@ -127,7 +127,7 @@ export function forwardedCallbacks(
     run: (signal: AbortSignal) => Promise<T>,
     toolSignal?: AbortSignal,
   ) => Promise<T>,
-): Partial<CrewmateToolDelegate> {
+): Partial<HelperToolDelegate> {
   return slotsOf(
     (channel) =>
       (...args: unknown[]) =>
@@ -143,7 +143,7 @@ export function forwardedCallbacks(
  * Each callback behind one of the app's own tools, wrapped by `wrap` with
  * the tool and request it answers: the home's limit runs every one alike.
  */
-export function wrapToolSlots<D extends Partial<CrewmateToolDelegate>>(
+export function wrapToolSlots<D extends Partial<HelperToolDelegate>>(
   callbacks: D,
   wrap: (
     tool: WorkTool,
@@ -165,11 +165,11 @@ export function wrapToolSlots<D extends Partial<CrewmateToolDelegate>>(
 // -- What the build checks ---------------------------------------------------
 
 type Entry<C extends WorkToolChannel> = (typeof WORK_TOOL_REQUESTS)[C];
-type SlotName = keyof CrewmateToolDelegate | `knowledge.${keyof KnowledgeBinding}`;
+type SlotName = keyof HelperToolDelegate | `knowledge.${keyof KnowledgeBinding}`;
 type SlotCallback<S> = S extends `knowledge.${infer M extends keyof KnowledgeBinding}`
   ? KnowledgeBinding[M]
-  : S extends keyof CrewmateToolDelegate
-    ? NonNullable<CrewmateToolDelegate[S]>
+  : S extends keyof HelperToolDelegate
+    ? NonNullable<HelperToolDelegate[S]>
     : never;
 type Args<C extends WorkToolChannel> = Parameters<
   Extract<SlotCallback<Entry<C>["slot"]>, (...args: never[]) => unknown>
@@ -201,15 +201,15 @@ type Uncarried<C extends WorkToolChannel> = Entry<C>["carries"] extends "fields"
  * the home resolves itself, or what the computer refuses before sending.
  */
 type NotCarried = {
-  /** The home resolves these, and only the first mate declares the rest (`EmittedCardInput`). */
-  "inf:work:card": "taskId" | "reviewTaskId" | "attachment" | "risk" | "afterMerge" | "aboutTask";
+  /** The home resolves these, and only the GM declares the rest (`EmittedCardInput`). */
+  "gm:work:card": "taskId" | "reviewTaskId" | "attachment" | "risk" | "afterMerge" | "aboutTask";
   /**
-   * The home reads the captain's words itself, from the card `captainWordsFrom`
+   * The home reads the person's words itself, from the card `personWordsFrom`
    * names, and keeps an ask's whole words itself when it cuts them (`deliveredAsk`).
    */
-  "inf:work:report": "captainWords" | "whole";
+  "gm:work:report": "personWords" | "whole";
   /** A release file never leaves its computer: the forwarder refuses it (`PLACED_RELEASE_FILE_REFUSAL`). */
-  "inf:work:github-write": "file";
+  "gm:work:github-write": "file";
 };
 
 /**
@@ -249,8 +249,8 @@ type UnknownSlot = Exclude<Entry<WorkToolChannel>["slot"], SlotName>;
 type None<T extends never> = T;
 
 /**
- * Fails the build when a crewmate tool's callback has a field its work
- * request has no place for, or a request names no callback (INF-8661's
+ * Fails the build when a helper tool's callback has a field its work
+ * request has no place for, or a request names no callback (an earlier task's
  * plan, part 8): a field the computer cannot send never reaches the home.
  * A callback must take exactly the arguments its request carries and then
  * its cancellation, and each name it carries must be a request field. A card's actions, its
@@ -260,16 +260,13 @@ type None<T extends never> = T;
 export type PlacedToolFieldCoverage = None<
   | Missing
   | UnknownSlot
-  | Exclude<
-      keyof DeclaredAction,
-      keyof InvokeRequest<"inf:work:card">[0]["card"]["actions"][number]
-    >
+  | Exclude<keyof DeclaredAction, keyof InvokeRequest<"gm:work:card">[0]["card"]["actions"][number]>
   | Exclude<
       keyof NonNullable<DeclaredCardInput["browserHandoff"]>,
-      keyof NonNullable<InvokeRequest<"inf:work:card">[0]["card"]["browserHandoff"]>
+      keyof NonNullable<InvokeRequest<"gm:work:card">[0]["card"]["browserHandoff"]>
     >
   | Exclude<
-      keyof Parameters<NonNullable<CrewmateToolDelegate["onCardRefused"]>>[0],
-      keyof InvokeRequest<"inf:work:card-refused">[0]["refusal"]
+      keyof Parameters<NonNullable<HelperToolDelegate["onCardRefused"]>>[0],
+      keyof InvokeRequest<"gm:work:card-refused">[0]["refusal"]
     >
 >;

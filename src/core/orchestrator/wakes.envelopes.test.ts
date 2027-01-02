@@ -1,5 +1,5 @@
 /**
- * The wakes the host builds and how a lane serves them (INF-2625's plan, the
+ * The wakes the host builds and how a lane serves them (a plan, the
  * wakes row): each builder's facts and once-name, and a lane's turn and quote.
  * A once-name is saved with the row it queued and read back by every later
  * build to queue that wake only once, so its exact string is what an
@@ -40,7 +40,7 @@ import {
   withGuidanceMark,
 } from "./wakes";
 
-const TASK = { id: "479823ee", key: "INF-2696", title: "Restructure the wakes file" };
+const TASK = { id: "479823ee", key: "HGM-2696", title: "Restructure the wakes file" };
 const AT = 1_793_903_528_000;
 const PICTURE = {
   id: "a1",
@@ -97,12 +97,12 @@ describe("the names a wake goes out once for", () => {
 
 describe("the wakes the host builds", () => {
   it("builds the honest retry's outage and recovery wakes from the task alone", () => {
-    const task = { ...TASK, crewmate: "helper 61", difficulty: "high" as const };
+    const task = { ...TASK, helper: "helper 61", difficulty: "high" as const };
     expect(outageFailedWake(task, "529 overloaded_error")).toEqual({
       facts: {
         kind: "outage-failed",
         task: { id: TASK.id, title: TASK.title },
-        crewmate: "helper 61",
+        helper: "helper 61",
         error: "529 overloaded_error",
       },
     });
@@ -110,7 +110,7 @@ describe("the wakes the host builds", () => {
       facts: {
         kind: "outage-recovered",
         task: { id: TASK.id, title: TASK.title },
-        crewmate: "helper 61",
+        helper: "helper 61",
         failures: 3,
       },
     });
@@ -206,21 +206,21 @@ describe("the wakes the host builds", () => {
       dependencyClosedWake(
         {
           id: "c1d2e3f4",
-          key: "INF-2763",
+          key: "HGM-2763",
           title: "Repair main again",
           status: "done",
           pullRequest: 1062,
         },
         "blocks",
-        ["INF-2758"],
+        ["HGM-2758"],
       ),
     ).toEqual({
       facts: {
         kind: "dependency-closed",
-        dependency: { key: "INF-2763", title: "Repair main again", pullRequest: 1062 },
+        dependency: { key: "HGM-2763", title: "Repair main again", pullRequest: 1062 },
         closed: "done",
         wait: "blocks",
-        carried: ["INF-2758"],
+        carried: ["HGM-2758"],
       },
       once: "dependency-closed:c1d2e3f4",
     });
@@ -244,12 +244,12 @@ describe("the wakes the host builds", () => {
     expect(
       waitMovedWake(
         { id: "c1d2e3f4", key: "", title: "Repair main" },
-        { id: "d2e3f4a5", key: "INF-2763", title: "Repair main again" },
+        { id: "d2e3f4a5", key: "HGM-2763", title: "Repair main again" },
       ),
     ).toEqual({
       facts: {
         kind: "wait-moved",
-        dependency: { key: "INF-2763", title: "Repair main again" },
+        dependency: { key: "HGM-2763", title: "Repair main again" },
         replaced: { key: "c1d2e3f4", title: "Repair main" },
       },
       once: "wait-moved:c1d2e3f4:d2e3f4a5",
@@ -260,7 +260,7 @@ describe("the wakes the host builds", () => {
     const changed = ["prompt"] as const;
     const wake = conversationRestartWake({
       restart: { from: "s-77", changed },
-      taskKey: "INF-2696",
+      taskKey: "HGM-2696",
       brief: "Bring wakes.ts under 2,000 lines.",
       earlier: "",
     });
@@ -268,7 +268,7 @@ describe("the wakes the host builds", () => {
       facts: {
         kind: "conversation-restart",
         restart: { from: "s-77", changed: ["prompt"] },
-        taskKey: "INF-2696",
+        taskKey: "HGM-2696",
         brief: "Bring wakes.ts under 2,000 lines.",
       },
       once: "conversation-restart:s-77:prompt",
@@ -279,13 +279,13 @@ describe("the wakes the host builds", () => {
     expect(
       conversationRestartWake({
         restart: { from: "s-77", changed: "moved", to: "s-78" },
-        taskKey: "INF-2696",
+        taskKey: "HGM-2696",
       }),
     ).toEqual({
       facts: {
         kind: "conversation-restart",
         restart: { from: "s-77", changed: "moved", to: "s-78" },
-        taskKey: "INF-2696",
+        taskKey: "HGM-2696",
       },
       once: "conversation-restart:s-77:moved",
     });
@@ -296,7 +296,7 @@ describe("the wakes the host builds", () => {
     expect(
       wakeBuiltOn([
         {
-          key: "INF-2697",
+          key: "HGM-2697",
           task_id: "b9299a73",
           title: "Restructure the GM files",
           status: "done",
@@ -308,7 +308,7 @@ describe("the wakes the host builds", () => {
           },
         },
         {
-          key: "INF-2760",
+          key: "HGM-2760",
           task_id: "c1d2e3f4",
           title: "Continue: split wakes.ts",
           status: "open",
@@ -317,13 +317,13 @@ describe("the wakes the host builds", () => {
       ]),
     ).toEqual([
       {
-        key: "INF-2697",
+        key: "HGM-2697",
         title: "Restructure the GM files",
         status: "done",
         closedReason: "merged",
         change: "#1064",
       },
-      { key: "INF-2760", title: "Continue: split wakes.ts", status: "open" },
+      { key: "HGM-2760", title: "Continue: split wakes.ts", status: "open" },
     ]);
   });
 });
@@ -332,11 +332,11 @@ describe("guidance wrapped for its delivery", () => {
   const WAYS = [
     {
       label: "Tell it what to do next",
-      tool: "steer_crewmate" as const,
+      tool: "steer_helper" as const,
       args: { task_id: TASK.id },
     },
   ];
-  const TAB_LINE = { kind: "crewmate-tab-line" as const, words: "Match this screenshot." };
+  const TAB_LINE = { kind: "helper-tab-line" as const, words: "Match this screenshot." };
 
   it("keeps a message's pictures around prose or typed guidance, with its ways", () => {
     expect(withAttachmentsKept("Match this screenshot.", [PICTURE])).toEqual({
@@ -368,7 +368,7 @@ describe("guidance wrapped for its delivery", () => {
     });
   });
 
-  it("marks the captain's guidance that holds a kept merge, keeping its ways and once-name", () => {
+  it("marks the person's guidance that holds a kept merge, keeping its ways and once-name", () => {
     expect(withGuidanceMark("Rename the test too.", 3)).toEqual({
       facts: { kind: "kept-merge-guidance", guidance: "Rename the test too.", mark: 3 },
     });
@@ -382,7 +382,7 @@ describe("guidance wrapped for its delivery", () => {
     });
   });
 
-  it("finds the captain's own words in a thread reply or a Crewmate tab line, and nowhere else", () => {
+  it("finds the person's own words in a thread reply or a Helper tab line, and nowhere else", () => {
     const reply = {
       facts: {
         kind: "thread-reply" as const,
@@ -432,17 +432,17 @@ function row(id: number, body: Pick<WakeEnvelope, "facts" | "text">, cuts = 0): 
   };
 }
 
-describe("a crewmate lane's rows as one turn", () => {
+describe("a helper lane's rows as one turn", () => {
   const steer = row(1, { text: "Rebase onto main and push." });
   const resumed = row(2, { facts: { kind: "turn-resumed", stopped: "quit" } });
   const restart = row(3, {
     facts: {
       kind: "conversation-restart",
       restart: { from: "s-77", changed: "unopenable" },
-      taskKey: "INF-2696",
+      taskKey: "HGM-2696",
     },
   });
-  const cut = row(4, { facts: { kind: "crewmate-tab-line", words: "Skip the iOS part." } }, 1);
+  const cut = row(4, { facts: { kind: "helper-tab-line", words: "Skip the iOS part." } }, 1);
 
   it("opens with why the conversation is new, then why the last turn stopped, then the rest in order", () => {
     expect(laneTurnText([steer, resumed, cut, restart])).toBe(
@@ -473,14 +473,14 @@ describe("a crewmate lane's rows as one turn", () => {
     });
     const turn = row(6, {
       facts: {
-        kind: "captain-turn",
+        kind: "person-turn",
         words: "And this.",
         imagesDropped: false,
         attachments: [PICTURE],
       },
     });
     const bare = row(7, {
-      facts: { kind: "captain-turn", words: "No picture.", imagesDropped: false },
+      facts: { kind: "person-turn", words: "No picture.", imagesDropped: false },
     });
     const prose = row(8, {
       facts: { kind: "response-request", requestId: "rq-42", guidance: "Which?" },

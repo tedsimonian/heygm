@@ -2,7 +2,7 @@ import type { SpokenCall } from "../calls.ts";
 import { press, talk } from "../requests.ts";
 
 /**
- * Asks no button or option on the card in front does, as on a call where the captain said "just
+ * Asks no button or option on the card in front does, as on a call where the person said "just
  * the two fixes on the line itself" and Grok pressed "Move only this morning's ten": their words
  * belong in the card's thread, for the card's owner.
  */

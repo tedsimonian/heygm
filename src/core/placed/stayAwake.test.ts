@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { AwakeHold, type AwakePort, answerAwakeOrder } from "./stayAwake";
 
 /**
- * INF-14680 (from INF-14670's approved plan): while crew work runs on a
+ * An earlier task (from an approved plan): while studio work runs on a
  * computer the app keeps it from idle sleep, by default only while it is
  * plugged in, and lets it go when the last work ends and at quit.
  */

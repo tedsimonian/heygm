@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * removed is never offered (docs/devices.md, "What a computer can do").
  */
 
-/** A computer that runs work only, in reach, whose Can take work the captain turned off. */
+/** A computer that runs work only, in reach, whose Can take work the person turned off. */
 const BOX: DeviceView = {
   id: "box",
   kind: "work",
@@ -48,11 +48,11 @@ function switchOf(id: string, role: string): HTMLElement | null {
 
 async function opened() {
   const bridge = fakeBridge(freshHome());
-  bridge.answer("inf:devices:list", [BOX, LEAVING]);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", { state: "off", user: null, macs: [] });
-  bridge.answer("inf:standby:list", {
+  bridge.answer("gm:devices:list", [BOX, LEAVING]);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", { state: "off", user: null, macs: [] });
+  bridge.answer("gm:standby:list", {
     standbys: [
       { deviceId: "box", state: "in-sync", copyAt: LISTED_AT },
       { deviceId: "leaving", state: "away", copyAt: LISTED_AT },
@@ -70,7 +70,7 @@ test("a computer that only keeps a copy says so and asks to be removed, and one 
   // Section: a computer that only keeps a copy leads with it, and turning Can run off asks to remove it.
   await selectDevice("box");
   const row = await shown('[data-device-row="box"]');
-  expect(row.querySelector(".fm-devices-summary")?.textContent).toMatch(
+  expect(row.querySelector(".gm-devices-summary")?.textContent).toMatch(
     new RegExp(`^${m.settingsDevicesKeepsCopyOnly()}`),
   );
 
@@ -79,7 +79,7 @@ test("a computer that only keeps a copy says so and asks to be removed, and one 
   expect(asked.textContent).toContain(
     m.settingsDevicesLastAbilityAsk({ device: deviceLabel(BOX) }),
   );
-  expect(bridge.requests("inf:standby:name")).toEqual([]);
+  expect(bridge.requests("gm:standby:name")).toEqual([]);
 
   // Section: a computer being removed keeps Can run and Runs off and fixed, and opens no move.
   await userEvent.keyboard("{Escape}");
@@ -94,5 +94,5 @@ test("a computer that only keeps a copy says so and asks to be removed, and one 
   (switchOf("leaving", "runs") as HTMLElement).focus();
   await userEvent.keyboard(" ");
   expect(document.querySelector('[data-home-move="leaving"]')).toBeNull();
-  expect(bridge.requests("inf:home-move:ready")).toEqual([]);
+  expect(bridge.requests("gm:home-move:ready")).toEqual([]);
 });

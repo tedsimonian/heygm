@@ -1,6 +1,6 @@
 /**
  * What the registry's review reads of a listing's files (docs/public-ci.md, "The registry"). The
- * intent is the captain's answer on INF-17176: "The reviewer looks at pictures too; other non-text
+ * intent is the person's answer on an earlier task: "The reviewer looks at pictures too; other non-text
  * files stay refused".
  */
 

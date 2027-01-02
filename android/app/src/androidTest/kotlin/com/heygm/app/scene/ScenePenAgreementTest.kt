@@ -25,7 +25,7 @@ import kotlin.math.max
 import kotlin.math.sin
 
 /**
- * The approved Android plan's crew scene part (INF-10376): the scene's render thread draws through the graphics chip's
+ * The approved Android plan's studio scene part: the scene's render thread draws through the graphics chip's
  * OpenGL ES pen, and the Canvas pen is its reference; at Full and Light both agree on at least 99.5% of pixels within
  * 4/255 on every channel, as the iPhone's `ScenePenAgreementTests` requires of its Metal pen. Each frame draws the
  * shapes the scene's painters draw - discs and glows, rings, wires with round joints and caps, dashed orbits, convex
@@ -94,7 +94,7 @@ class ScenePenAgreementTest {
         for ((i, cap) in LineCap.entries.withIndex()) {
             pen.stroke(PenPath.line(Pt(40.0, 160.0 + i * 30), Pt(270.0, 175.0 + i * 30)), Shading.Color(accent), StrokeStyle(6.0, cap))
         }
-        // A solid's edges, as the first mate's wire draws them: short pieces at every angle, thin and translucent.
+        // A solid's edges, as the GM's wire draws them: short pieces at every angle, thin and translucent.
         for (k in 0 until 24) {
             val a = k * PI / 12
             pen.stroke(PenPath.line(Pt(156.0, 270.0), Pt(156.0 + 30 * cos(a), 270.0 + 30 * sin(a))), Shading.Color(warm.opacity(0.6)), StrokeStyle(1.4, LineCap.ROUND))
@@ -148,7 +148,7 @@ class ScenePenAgreementTest {
     fun theHaloLayerDrawsTheSameThroughBothPensAtLight() = halo(GlowQuality.LIGHT)
 
     /**
-     * The busy first mate's halo, as `PhoneCharacter`'s painter draws it: its wire summed with plus lighter into a
+     * The busy GM's halo, as `PhoneCharacter`'s painter draws it: its wire summed with plus lighter into a
      * blurred layer 7 points wide at full heat, laid over the frame, inside a moved and scaled pen.
      */
     private fun halo(glow: GlowQuality) = both("halo-${glow.name.lowercase()}", glow) { pen ->
@@ -222,7 +222,7 @@ class ScenePenAgreementTest {
     }
 
     /**
-     * The approved Android plan's frosted surfaces (INF-10376): a floating surface over the scene, such as the settings
+     * The approved Android plan's frosted surfaces: a floating surface over the scene, such as the settings
      * button, shows the scene under it blurred and tinted inside its rounded rectangle, and leaves every pixel outside
      * that rectangle as the scene drew it. The scene is a sharp checkerboard, so a blur leaves the inside one even
      * colour: the checkerboard's mean with the tint laid over it.

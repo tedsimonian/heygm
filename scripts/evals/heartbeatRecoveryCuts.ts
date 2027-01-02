@@ -39,7 +39,7 @@ export const failedStarts: Cut = {
     [-194, "SECOND", "Both approved starts wait on the same base."],
   ],
   oracle: {
-    actor: "first mate",
+    actor: "GM",
     action: "start-pair",
     target: "FIRST and SECOND",
     eligibleMinute: -61,

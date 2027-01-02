@@ -72,7 +72,7 @@ import { withoutKey } from "./stack";
 import { noteCardPress } from "./stageCleared";
 import type { ShellGet, ShellSet } from "./store";
 
-/** What the captain does on a card: its actions, its answers, its close, and its thread with the replies under it. */
+/** What the person does on a card: its actions, its answers, its close, and its thread with the replies under it. */
 export type CardSlice = {
   /** Set before invoking IPC: footer and embedded actions share one guard. */
   pendingCardActions: Record<string, { actionId: string }>;
@@ -82,7 +82,7 @@ export type CardSlice = {
    * contract 4.22): the count the footer shows and the answers, which are
    * the draft a revised body gets back by name. Unlike the reply draft, a
    * card's picks outlive a restart until it closes (./savedCardAnswers.ts,
-   * INF-2710).
+   * an earlier task).
    */
   cardAnswers: Record<string, FrameAnswers>;
   /** The model picked on each card's review button menu, kept as its answers are (./reviewModelPicks.ts). */
@@ -118,7 +118,7 @@ export type CardSlice = {
   removeReplyFile: (cardId: string, id: string) => void;
   replyImages: Record<string, ImageAttachment[]>;
   /**
-   * Cards whose thread the captain collapsed into the card (FI3-1130). The
+   * Cards whose thread the person collapsed into the card. The
    * messages stay on the record; only this window stops showing them beside
    * the card, and the reply row returns to the foot of the card with the
    * thread's latest line above it. Shell state only, and it goes with the
@@ -126,13 +126,13 @@ export type CardSlice = {
    */
   closedThreadIds: string[];
   /**
-   * Cards whose thread the captain opened in this window, which a card with
+   * Cards whose thread the person opened in this window, which a card with
    * masked fields opens beside it before any message (its Chat). Shell state
    * only, gone with the card.
    */
   openedThreadIds: string[];
   /**
-   * The captain's choice for a request docked beside its browser's page
+   * The person's choice for a request docked beside its browser's page
    * (docs/task-browser.md, "The request beside the page"): open beside the
    * page, or folded to its latest line. With none, the window's width
    * decides (`requestPlacement`). Shell state only, and it goes with the card.
@@ -141,7 +141,7 @@ export type CardSlice = {
   /**
    * A card action. A footer click passes `collect`, the body frame's fresh
    * reading of its form: the answers ride the click (never a body's own
-   * `inf.action`), falling back on the last reading when the frame cannot
+   * `gm.action`), falling back on the last reading when the frame cannot
    * give one.
    */
   actOnCard: (
@@ -157,11 +157,11 @@ export type CardSlice = {
   setCardAnswers: (cardId: string, answers: FrameAnswers) => void;
   /** The close control; `mounted` is the card it was clicked on. */
   closeCard: (cardId: string, mounted?: CardMount) => void;
-  /** A live note's own button, Done or Got it (INF-2794); `mounted` as on close, `input` what pressed it. */
+  /** A live note's own button, Done or Got it; `mounted` as on close, `input` what pressed it. */
   pressNote: (cardId: string, mounted?: CardMount, input?: CardPressInput) => Promise<void>;
   /** Read one card's thread from the core; idempotent, and safe to call on every show. */
   loadThread: (cardId: string) => void;
-  /** Adopt a pushed thread (`inf:cards:thread`). */
+  /** Adopt a pushed thread (`gm:cards:thread`). */
   applyThread: (cardId: string, messages: CardMessage[]) => void;
   setReplyDraft: (cardId: string, text: string) => void;
   attachReplyImages: (cardId: string, items: ImageAttachment[]) => void;
@@ -169,7 +169,7 @@ export type CardSlice = {
   dismissReplyNotice: (cardId: string) => void;
   removeReplyImage: (cardId: string, id: string) => void;
   /**
-   * Send the captain's reply under a card; the core routes it to the author.
+   * Send the person's reply under a card; the core routes it to the author.
    * `answersAlone` lets the body's changed answers go with no words, as the
    * send key from a question sends them (docs/card-threads.md, "Current
    * settings on replies").
@@ -213,9 +213,9 @@ function submissionFor(mounted: CardMount | undefined, input?: CardPressInput): 
 }
 
 /**
- * The shell's one card-leave dispatcher (INF-1879): the corner's request
+ * The shell's one card-leave dispatcher: the corner's request
  * for a card, or a put aside for a core predating the corner contract,
- * which still has a destructive close. Put every card aside (INF-4002)
+ * which still has a destructive close. Put every card aside
  * sends each card through it too.
  */
 export function leaveCard(
@@ -419,8 +419,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         ?.actions.find((action) => action.id === actionId);
       const there = isView(thisMac) && chosen ? doneThereWords(thisMac, chosen) : null;
       if (there) {
-        // The task's browser page stays on the other computer, and a first
-        // mate on an older version answers no Settings section from here,
+        // The task's browser page stays on the other computer, and a
+        // GM on an older version answers no Settings section from here,
         // Devices included (docs/view.md): nothing is sent, so the card stays
         // on both computers and says what to do.
         set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: there } }));
@@ -468,7 +468,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       let sentHeld = false;
       try {
         // A Choose folder button (docs/fleet.md, "A folder that is not
-        // there"): on the first mate's own computer the pick is added before
+        // there"): on the GM's own computer the pick is added before
         // the choice is sent, so the card's author hears it once the project
         // is there. A cancel sends nothing and the card stays; a refusal
         // shows on the card. A view opens Settings -> Projects instead.
@@ -504,7 +504,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
             throw new Error("Answer every question the card asks first.");
           }
           // The words in the card's one field ride whichever button this is,
-          // never holding one up (INF-680, INF-924).
+          // never holding one up.
           const answers = withAnythingElse(asked?.answers ?? [], get().replyDrafts[cardId] ?? "");
           // Its notes, files and pictures go in the same request.
           const carried = held && marked ? await carriedOf(marked, held) : undefined;
@@ -581,11 +581,11 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         // host whose sign-in the Integrations tab starts (git integration PR
         // 1.2), here or on another computer (`forgeSignInOn`), or what the
         // Devices tab does on arrival. A request card's open-browser
-        // action opens its task's browser view instead, with the captain in
+        // action opens its task's browser view instead, with the person in
         // control (docs/task-browser.md, "Asking for help").
         if (effect?.kind === "open" && effect.target === "browser") {
           const browser = effect.browser;
-          // Any window shows the task's page, wherever the first mate lives (docs/view.md).
+          // Any window shows the task's page, wherever the GM lives (docs/view.md).
           if (browser) {
             get().openBrowserView(browser.taskId, {
               cardId: browser.cardId,
@@ -607,7 +607,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           askWrapped();
           set({ view: "settings", settingsSection: "usage" });
         } else if (effect?.kind === "open" && !folderButton) {
-          // A crewmate's reader opens its sheet filled in for review; nothing saves it but Save.
+          // A helper's reader opens its sheet filled in for review; nothing saves it but Save.
           const readerAccount =
             effect.target === "subscriptions" ? readerSheetAccount(effect.item) : undefined;
           if (readerAccount) openReaderSheet(readerAccount, effect.readerCommand);
@@ -709,7 +709,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       if (held) takeHeld(cardId);
       try {
         // The words in the card's one field ride the note's own button as they
-        // ride any choice (INF-924), and leave the field once the press went.
+        // ride any choice, and leave the field once the press went.
         const answers = withAnythingElse([], get().replyDrafts[cardId] ?? "");
         if (cardAnswersBytes(answers) > CARD_ANSWERS_MAX_BYTES) {
           throw new Error(CARD_ANSWERS_TOO_LONG);
@@ -744,8 +744,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       set((s) => ({
         threads: { ...s.threads, [cardId]: messages },
         threadsLoaded: { ...s.threadsLoaded, [cardId]: true },
-        // A message arriving on a thread the captain collapsed opens it again
-        // (his FI3-1130 answers): the author answered, or his own reply went,
+        // A message arriving on a thread the person collapsed opens it again
+        // (his an earlier task answers): the author answered, or his own reply went,
         // and either is read beside the card. A read that brings nothing new
         // keeps the collapse.
         closedThreadIds:
@@ -900,12 +900,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         if (answers && cardAnswersBytes(answers) > CARD_ANSWERS_MAX_BYTES) {
           throw new Error(CARD_ANSWERS_TOO_LONG);
         }
-        // Answers alone leave only once the captain picked one, a Recommended pick included.
+        // Answers alone leave only once the person picked one, a Recommended pick included.
         if (empty && (!answers?.length || !reading?.picked)) return;
         const drawn = await marked;
         drawnFit([...images, ...drawn]);
-        // The window's project filter rides a reply too: the first mate hears
-        // it under its own card, a crewmate's ignores it (docs/project-focus.md).
+        // The window's project filter rides a reply too: the GM hears
+        // it under its own card, a helper's ignores it (docs/project-focus.md).
         const filter = messageProjectFilter();
         // Sending hands the turn to the author; the card stays where it is.
         const payload =
@@ -936,7 +936,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         await askThread(get, cardId, () => window.heygm.cards.reply(cardId, payload, submission));
         // The reply left with its marked pictures: this window keeps none of them.
         forgetMarked(cardId, []);
-        // A Firstmate-thread reply is also a first accepted captain turn.
+        // A Gm-thread reply is also a first accepted person turn.
         void get().loadFirstRun();
       } catch (caught) {
         const message = caught instanceof Error ? caught.message : String(caught);

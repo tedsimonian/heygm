@@ -16,49 +16,49 @@ import {
 import type { AppToolWordsMode } from "./appToolWords";
 
 /**
- * Whether a crewmate's app tools, and the first mate's tools, reach it as
+ * Whether a helper's app tools, and the GM's tools, reach it as
  * commands instead of tools (docs/axi-commands.md, "The switch"): through its
- * shell, or through its command tool for an unsafe data reader and a crewmate
+ * shell, or through its command tool for an unsafe data reader and a helper
  * whose computer has no task channel. Each seat
- * (crewmates, the first mate) has a row per runtime with an alpha setting and
+ * (helpers, the GM) has a row per runtime with an alpha setting and
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build
- * reads the release setting. Every alpha setting is on (INF-9584 part 9,
- * `switch-on`). Release builds serve commands to every crewmate: on the
- * second alpha day Claude crewmates passed every bar the evaluation rules set
- * against the tools week (INF-14533, `claude-release`); Antigravity crewmates
+ * reads the release setting. Every alpha setting is on (an earlier task,
+ * `switch-on`). Release builds serve commands to every helper: on the
+ * second alpha day Claude helpers passed every bar the evaluation rules set
+ * against the tools week (`claude-release`); Antigravity helpers
  * passed 18 of 18 runs on commands, as on tools, at 31% fewer input tokens a
  * request, and on tools a project with many skills overflows Antigravity's
- * tool budget (INF-15568); Pi crewmates passed four of the six bars on a day
+ * tool budget; Pi helpers passed four of the six bars on a day
  * of alpha work and missed refused reports and cards and input per build
- * call, neither from the commands themselves, and the captain chose release
- * (INF-15109, `release`). Release builds serve commands to a Claude first
- * mate: it passed the first mate evaluation, which runs the same cases on
- * tools and on commands, and the captain chose to switch it although 3.0% of
+ * call, neither from the commands themselves, and the person chose release
+ * (`release`). Release builds serve commands to a Claude
+ * GM: it passed the GM evaluation, which runs the same cases on
+ * tools and on commands, and the person chose to switch it although 3.0% of
  * its command lines on a day of alpha work were refused and retried
- * (INF-15553, `switch-now`). They serve commands to a Pi first mate too: that
+ * (`switch-now`). They serve commands to a Pi GM too: that
  * choice held it back until a rerun passed, and it passed 235 of 300 runs on
- * commands against 224 on tools (INF-16711). Antigravity seats no first mate
- * (docs/antigravity-client.md), so its first mate row is never read.
+ * commands against 224 on tools. Antigravity seats no GM
+ * (docs/antigravity-client.md), so its GM row is never read.
  */
 
-/** The runtimes a crewmate or the first mate runs on, each with its own switch. */
+/** The runtimes a helper or the GM runs on, each with its own switch. */
 export type AppToolRuntime = "claude" | "pi" | "antigravity";
 
-/** Who reads the switch: a crewmate or the first mate, each with its own row per runtime. */
-export type AppToolSeat = "crewmate" | "firstmate";
+/** Who reads the switch: a helper or the GM, each with its own row per runtime. */
+export type AppToolSeat = "helper" | "gm";
 
 export type AppToolSwitch = Readonly<
   Record<AppToolRuntime, { readonly alpha: boolean; readonly release: boolean }>
 >;
 
 export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitch>> = {
-  crewmate: {
+  helper: {
     claude: { alpha: true, release: true },
     pi: { alpha: true, release: true },
     antigravity: { alpha: true, release: true },
   },
-  firstmate: {
+  gm: {
     claude: { alpha: true, release: true },
     pi: { alpha: true, release: true },
     antigravity: { alpha: true, release: false },
@@ -70,7 +70,7 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
  * whatever the build, for `all` runtimes or a comma-separated list of them
  * (`claude,pi`); `none` serves every runtime tools, for an evaluation's tools
  * arm and a journey's hermetic start, since a release build serves every
- * crewmate commands. Any other word changes nothing.
+ * helper commands. Any other word changes nothing.
  */
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
@@ -98,7 +98,7 @@ export function appToolCommandsOn(
   return isAlphaVersion(build.version) ? setting.alpha : setting.release;
 }
 
-/** The words mode a crewmate's session renders in, from whether it is served commands. */
+/** The words mode a helper's session renders in, from whether it is served commands. */
 export function appToolWordsFor(commands: boolean): AppToolWordsMode {
   return commands ? "commands" : "tools";
 }
@@ -138,7 +138,7 @@ export function commandOnlyTools<T extends { name: string }>(tools: readonly T[]
 export function commandOnlyNote(held: readonly HeldAppTool[]): string | undefined {
   const lines = appCommandLines(held, true);
   if (lines.length === 0) return undefined;
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return [
     "Beside your tools, these app commands for this task are in your shell alone:",
     ...lines,
@@ -158,20 +158,20 @@ export type HeldAppTool = {
  * lines (axi.md principles 7 and 9): it acts from a verb's template and reads
  * help only for what the template does not show, never a manual up front.
  */
-// i18n-exempt: served to the crew in English
+// i18n-exempt: served to the studio in English
 export const APP_COMMANDS_HELP_LINE =
   "Call a verb from its template. Read `<command> <verb> --help` when you need a flag the template does not show, and `<command> <verb> --help --full` for a field's whole rule.";
 
 /**
- * Claude's commands note says this (`crewmateBackendNote`): its client's Bash call takes an
+ * Claude's commands note says this (`helperBackendNote`): its client's Bash call takes an
  * optional description, which a session wrote on most lines calling the app's tool commands at
- * about 150 output tokens a trial (INF-13677). The line names only the commands listed as the
- * app's tools (`APP_TOOL_COMMANDS`), whose verb and flags say what the call does: the crew
+ * about 150 output tokens a trial. The line names only the commands listed as the
+ * app's tools (`APP_TOOL_COMMANDS`), whose verb and flags say what the call does: the studio
  * transcript names any task command by its command and verb and shows a written description as
  * the line's reading, so a load run or browser line keeps the description that names what it ran.
  * The action gate leaves the description out of its pass and key.
  */
-// i18n-exempt: served to the crew in English
+// i18n-exempt: served to the studio in English
 export const CLAUDE_TASK_COMMAND_DESCRIPTION_LINE =
   "A bash call running only commands listed as the app's tools needs no description: its command line says what it does.";
 
@@ -210,7 +210,7 @@ export function appCommandLines(
       ];
       return [template, ...under.map((line) => `    ${line}`)].join("\n");
     });
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     return [[`- \`${def.command}\`: ${description}`, ...templates].join("\n")];
   });
 }
@@ -244,7 +244,7 @@ export function appCommandsNote(
 ): string | undefined {
   const lines = appCommandLines(held, carrier.kind === "shell" || carrier.files);
   if (lines.length === 0) return undefined;
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return carrier.kind === "shell"
     ? [
         "The app's tools for this task are commands in your shell; each answers for this task alone:",

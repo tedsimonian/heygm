@@ -1,7 +1,7 @@
 name: HeyGM to TestFlight
 run-name: HeyGM ${{ inputs.version }}${{ inputs.check_build && format(' — check build {0}', inputs.check_build) || ' — TestFlight' }}
 
-# INF-64 piece 3 / INF-80. Only a deliberate dispatch on merged main releases.
+# Only a deliberate dispatch on merged main releases.
 # Unsigned checks use the vBoxx phone queue; Xcode signing stays on the host.
 # No explicit keychain operations, no certificate cleanup, no automatic retries.
 on:
@@ -77,7 +77,7 @@ jobs:
     # No release environment or signing secrets cross into the disposable guest.
     # One call that names no device checks every device PHONE_PARTS in scripts/phone-test-plan.ts
     # names: every part on the iPhone, and on the iPad and the iPhone Duo only the parts about each,
-    # the Duo's in the hinge its row names. INF-7079's fix 5: phone.yml deals those passes into jobs
+    # the Duo's in the hinge its row names. phone.yml deals those passes into jobs
     # of about 20 recorded minutes, each on its own phone Mac side by side, as a request of every part
     # is dealt, and the upload waits for all of them (tests/phone-ci.test.ts holds this).
     name: Requested TestFlight · Phone checks
@@ -92,7 +92,7 @@ jobs:
     with:
       trigger: Requested TestFlight
       source_commit: ${{ needs.resolve.outputs.source_commit }}
-      # Waits in the release phone queue, started ahead of branch phone checks (INF-7079's fix 4).
+      # Waits in the release phone queue, started ahead of branch phone checks.
       release: true
 
   testflight:
@@ -100,14 +100,14 @@ jobs:
     needs: [resolve, phone]
     if: needs.resolve.outputs.mode == 'release' && needs.phone.result == 'success'
     environment: ios-release
-    # INF-603: Xcode signs the upload with the captain's certificates on
+    # Xcode signs the upload with the person's certificates on
     # the real Mac, so it asks for the real Mac, never a virtual one, once
     # the switch sets REAL_MAC_RUNNER (docs/testing.md, "The real Mac's place"),
     # or the testflight kind's queue on the real Mac once MAC_QUEUES names it
     # (docs/testing.md, "Each Mac job's kind and size").
     runs-on: ${{ fromJSON(vars.MAC_QUEUES || '{}').testflight || vars.REAL_MAC_RUNNER || vars.MAC_RUNNER || 'mini-mac' }}
-    # TestFlight uploads keep a line of their own, apart from the phone checks'
-    # (INF-989), without excluding desktop checks.
+    # TestFlight uploads keep a line of their own, apart from the phone checks',
+    # without excluding desktop checks.
     concurrency:
       group: ios-testflight
       queue: max
@@ -135,7 +135,7 @@ jobs:
         with:
           dest: ${{ runner.temp }}/setup-pnpm
           package_json_file: Application Support/heygm/package.json
-      # No package cache on a Mac (journeys.yml says why, INF-724).
+      # No package cache on a Mac (journeys.yml says why).
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
@@ -212,7 +212,7 @@ jobs:
 
   tag:
     name: Requested TestFlight · Tag the build's source
-    # Work waits on a tag holding it (INF-7716's plan, part 4); phone-v keeps the
+    # Work waits on a tag holding it (a plan, part 4); phone-v keeps the
     # phone's tags apart from the desktop's v<version> ones, which scripts/resolve-release.sh lists.
     # Only a release's own confirmed build is tagged: a status request's source is the
     # commit it was dispatched from, not the build's.

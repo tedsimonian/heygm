@@ -27,7 +27,7 @@ import { sha256Hex, sha256Pin } from "./sha256";
 import { phoneTextRule, textScale } from "./textSize";
 import { type PhoneColorTheme, phoneThemeRule } from "./themeRule";
 
-/** INF-64 piece 4: trusted WK parent, never the agent-authored frame. Native chrome owns effects. */
+/** Trusted WK parent, never the agent-authored frame. Native chrome owns effects. */
 interface NativeHost { postMessage(value: unknown): Promise<unknown> }
 declare global {
   interface Window {
@@ -44,7 +44,7 @@ declare global {
   }
 }
 /**
- * INF-1524: `marks` are the starts of the parts new since the captain last saw the card, `keys` the recorded tasks, the
+ * `marks` are the starts of the parts new since the person last saw the card, `keys` the recorded tasks, the
  * card's own included, and `card` what decides whether the body's last fact strip stands apart, as on the Mac.
  */
 type Input = {
@@ -56,7 +56,7 @@ type Input = {
   fill: unknown; readOnly: boolean; actions: string[]; width: "regular" | "wide" | "full";
   marks?: number[]; keys?: string[]; card?: Pick<Card, "actions" | "reviewTaskId" | "risk">;
   /**
-   * INF-3881: this page is the full-screen cover of one of the body's parts (the map), drawn live. The same body is
+   * This page is the full-screen cover of one of the body's parts (the map), drawn live. The same body is
    * mounted read-only with the part's index and where it stood stamped on it, and the frame fills the cover.
    */
   expanded?: { index: number; state: string };
@@ -79,13 +79,13 @@ type Input = {
  */
 type Preview = { revision?: number; title: string; html: string; theme: FrameTheme; colorTheme?: PhoneColorTheme; language?: string; textScale?: number };
 /**
- * INF-5531 piece 2: the live reads and views the open card's crewmate declared, which its body's own script may
- * subscribe to through `inf.subscribe`, as on the Mac (docs/ui-plugins.md, "A card's reads"). Native code passes them
+ * The live reads and views the open card's helper declared, which its body's own script may
+ * subscribe to through `gm.subscribe`, as on the Mac (docs/ui-plugins.md, "A card's reads"). Native code passes them
  * only while the card is open, and none to a past card, a fact strip or a cover.
  */
 type CardReads = { reads?: string[]; sql?: string[] };
 /**
- * INF-3296's phone piece: what the native chrome holds about the card's notes. The frame hears only targets and
+ * An earlier task's phone piece: what the native chrome holds about the card's notes. The frame hears only targets and
  * offsets, never a comment (docs/card-threads.md, "Pointing at a card").
  */
 /** `clear` drops the words selected in the body, as a text note just queued from them leaves no selection behind. */
@@ -170,11 +170,11 @@ const reveals = new Map<number, (revealed: Revealed) => void>();
 const questionings = new Map<number, (questioned: Questioned) => void>();
 const questioned = (message: { end?: boolean; top?: number; height?: number }): Questioned =>
   message.end === true ? "end" : message.top === undefined || message.height === undefined ? "none" : { top: message.top, height: message.height };
-/** The captain's own press in the body, as a picture's viewer asks: only then does a link, draft or key leave it. */
+/** The person's own press in the body, as a picture's viewer asks: only then does a link, draft or key leave it. */
 const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
 let next = 0;
 const collections = new Map<number, { resolve: (answers: FrameAnswers) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
-const send = (message: object) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
+const send = (message: object) => frame?.contentWindow?.postMessage({ gm: 2, ...message }, "*");
 const fail = (message: string) => new Error(message);
 /**
  * The card's reads, through the same read catalog and executor a panel's page on the phone uses (phoneReads.ts): each
@@ -203,20 +203,20 @@ window.addEventListener("message", (event: MessageEvent) => {
     if (documentID || !message.document) return;
     documentID = message.document;
     reuseReads = message.reuseReads === true;
-    // INF-1338: the body can answer a ping from here on, so the native watchdog starts counting its own answers.
+    // The body can answer a ping from here on, so the native watchdog starts counting its own answers.
     void native({ type: "ready" }).catch(() => {});
     send({ type: "form", fill: cardAnswersSchema.parse(input.fill ?? []), readOnly: input.readOnly });
-    // INF-3881: a part such as the map opens live in a cover of its own (`inf.expand`); inside the cover the same call
+    // A part such as the map opens live in a cover of its own (`gm.expand`); inside the cover the same call
     // only tells the phone where the part now stands.
     // A card that may still be answered plays its sound clips in the strip under its body, so the bridge draws their
     // Listen buttons there; a past card and a part's cover draw the caption alone (docs/card-authoring.md "Sound clips").
-    // INF-7045: a card body's addresses written as words are links, as on the Mac.
+    // A card body's addresses written as words are links, as on the Mac.
     send({ type: "keys", pictures: true, escape: false, expand: true, addresses: true, ...(input.readOnly || input.expanded ? {} : { sound: true }) });
     send({ type: "width", width: input.width });
     // A Text Size change while the body loaded reaches it before it draws.
     send({ type: "text-scale", scale });
     if (linked.length > 0) send({ type: "tasks", keys: linked });
-    // INF-1562: a picture comes over the connection and waits while the computer is out of reach, so the body draws
+    // A picture comes over the connection and waits while the computer is out of reach, so the body draws
     // and takes its height without it; WebKit's fonts.ready alone would wait for every picture.
     send({ type: "initialize", document: documentID, latePictures: true, ...(input.rebuildsAccessibility ? { rebuildAccessibility: true } : {}) });
     return;
@@ -256,7 +256,7 @@ window.addEventListener("message", (event: MessageEvent) => {
       const request = frameRequestSchema.safeParse(message);
       const reply = (ok: boolean, value: unknown) => send({ type: "response", document: documentID, id: message.id,
         ...(ok ? { ok, result: value } : { ok, error: { code: "refused", message: String(value) } }) });
-      // A live read the open card declared (INF-5531 piece 2), answered as the Mac's frame controller answers it.
+      // A live read the open card declared, answered as the Mac's frame controller answers it.
       const answerRead = (refusal: FrameReadRefusal | undefined) => send({ type: "response", document: documentID, id: message.id,
         ...(refusal ? { ok: false, error: refusal } : { ok: true }) });
       if (request.success && request.data.verb === "subscribe") { answerRead(subscriptions.subscribe(declaration, request.data)); break; }
@@ -288,14 +288,14 @@ window.addEventListener("message", (event: MessageEvent) => {
     }
     case "image": {
       if (!document.hasFocus() || !navigator.userActivation.isActive) return;
-      // INF-3107: a tapped diagram comes as a picture of its own; a playable preview's drawings open
-      // nothing from a tap, only when its own script asks (`inf.picture`).
+      // A tapped diagram comes as a picture of its own; a playable preview's drawings open
+      // nothing from a tap, only when its own script asks (`gm.picture`).
       const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
       if (set) void native({ type: "image", ...set }).catch(() => {});
       break;
     }
     case "expand":
-      // INF-3881: in a card, a press on the part opens its cover; in the cover, the part says where it now stands, which
+      // In a card, a press on the part opens its cover; in the cover, the part says where it now stands, which
       // goes back to the card on Done. Neither carries more than the part's own place.
       if (!input.expanded && !pressed()) return;
       void native({ type: "expand", index: message.index, state: message.state }).catch(() => {});
@@ -304,24 +304,24 @@ window.addEventListener("message", (event: MessageEvent) => {
       if (document.hasFocus() && navigator.userActivation.isActive && demoSources(input.body).has(message.src) && viewablePictures(0, [message.poster]))
         void native({ type: "demo", src: message.src, poster: message.poster, caption: message.caption, play: message.play }).catch(() => {});
       break;
-    // A sound clip plays in the native strip under the body: only a clip this card's body names, on the captain's own press.
+    // A sound clip plays in the native strip under the body: only a clip this card's body names, on the person's own press.
     case "sound":
       if (pressed() && !input.readOnly && !input.expanded && playableSoundKind(message.src) && soundSources(input.body).has(message.src))
         void native({ type: "sound", src: message.src, caption: message.caption, durationMs: message.durationMs }).catch(() => {});
       break;
-    // INF-3887: a merge card's proof log opens in the phone's log reader, only a log the card names.
+    // A merge card's proof log opens in the phone's log reader, only a log the card names.
     case "log":
       if (pressed() && isReadableLogSource(message.src) && logSources(input.body).has(message.src))
         void native({ type: "log", src: message.src, name: message.name, bytes: message.bytes }).catch(() => {});
       break;
-    // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
+    // A link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
     case "link":
       if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {});
       break;
     case "draft":
       if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {});
       break;
-    // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
+    // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the person's own press.
     case "copy":
       if (pressed()) void native({ type: "copy", text: message.text }).catch(() => {});
       break;
@@ -331,7 +331,7 @@ window.addEventListener("message", (event: MessageEvent) => {
     case "entry":
       void native({ type: "mac-only" }).catch(() => {}); break;
     case "annotate": {
-      // A selection the captain has not asked to annotate yet only lit itself: the phone's Annotate in its menu asks.
+      // A selection the person has not asked to annotate yet only lit itself: the phone's Annotate in its menu asks.
       const asked = message.target.span ? message.focus === true && selectionAsked : pointing;
       if (message.target.span && message.focus) selectionAsked = false;
       if (!notes || !asked) { if (notes) native({ type: "annotation-idle" }).catch(() => {}); break; }
@@ -403,18 +403,18 @@ async function draw(given: Input, mount: number): Promise<void> {
   const marks = (value.marks ?? []).map((mark) => (split && mark > split.at ? mark - split.facts.length : mark));
   linked = value.keys?.length ? taskKeysIn(value.body).filter((key) => value.keys!.includes(key)) : [];
   void native({ type: "mounted", facts: split?.facts ?? null }).catch(() => {});
-  // INF-3296: the body carries the stamp the bridge's reveal asks for, as the Mac's revision navigation writes it,
+  // The body carries the stamp the bridge's reveal asks for, as the Mac's revision navigation writes it,
   // after every part, so no part's offset moves. A plain-words body is drawn as the Mac draws it, its paragraphs parts.
   const shown = split?.body ?? value.body;
-  // INF-3881: a cover's copy opens with its part's stamp before the body, so the part reads it as it starts.
+  // A cover's copy opens with its part's stamp before the body, so the part reads it as it starts.
   const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
-  const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
+  const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-gm-revision-offer="${OFFER}"></i>`;
   const toRendered = (start: number) => (split && start > split.at ? start - split.facts.length : start);
   notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
   pointing = false;
   selectionAsked = false;
   // The Mac's card mount (frameMounts.ts): each script the body runs opens with the frame's WebRTC guard, and only
-  // those texts are pinned, never an event attribute or a data block (INF-14701, frameBodyGuard.ts).
+  // those texts are pinned, never an event attribute or a data block (frameBodyGuard.ts).
   const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
   // The page answers the watchdog's pings while a library comes over a slow connection, so the wait is never a stall.
   const code = await libraryTexts(cardLibraryNames(markup).code);
@@ -431,13 +431,13 @@ async function draw(given: Input, mount: number): Promise<void> {
   frame.setAttribute("sandbox", FRAME_SANDBOX);
   frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
   if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
-  // INF-6865: a face's frame grows to its body, so the card's own scroller is the only one. WebKit can keep a frame's
+  // A face's frame grows to its body, so the card's own scroller is the only one. WebKit can keep a frame's
   // inner scroller measured at a stale height after a revision in place (folded sections with marked parts, read at
   // the card's end); that scroller then takes the swipe, slides the words up inside the frame and leaves the choices
   // out of reach. The frame never scrolls sideways either, as on the Mac: a table wider than the card scrolls in its
   // own box instead (CARD_TABLE_STYLE), and a drag that starts on it is the body's (CardClaims, CardBodyTouches).
   else frame.setAttribute("scrolling", "no");
-  // INF-1263 / INF-1651: native code keeps the web view out of reach and out of accessibility until it holds the
+  // Native code keeps the web view out of reach and out of accessibility until it holds the
   // drawn body's height. Hiding the frame here would stick on iOS 27.0, which never exposes the body again.
   frame.srcdoc = document;
   window.document.body.replaceChildren(frame);
@@ -505,7 +505,7 @@ window.phoneCard = {
     if (!documentID || !frame || !/^([1-9]|Enter)$/.test(key)) return;
     send({ type: "question-key", key, shift: shift === true });
   },
-  // INF-5445 piece 2: another screen changed the card's draft. The bridge applies the answers by name to the body on
+  // Another screen changed the card's draft. The bridge applies the answers by name to the body on
   // screen, leaving the question being typed in as it is; a body not yet born takes them at its birth.
   fill(value) {
     const answers = cardAnswersSchema.safeParse(value);
@@ -514,7 +514,7 @@ window.phoneCard = {
     send({ type: "fill", answers: answers.data });
     return true;
   },
-  // INF-5531 piece 2: the card's declaration changed under the body, as when its author ended it: a read it no longer
+  // The card's declaration changed under the body, as when its author ended it: a read it no longer
   // grants ends at once and the body's script hears why, keeping what it drew.
   reads(value) {
     const before = declaration;

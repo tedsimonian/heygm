@@ -10,8 +10,8 @@ import { ProtectedSecrets } from "../../src/core/secrets/protected";
 import { SECRETS_COMMAND } from "../../src/core/secrets/requests";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
-  SECRETS_CREW_OFF_WORDS,
   SECRETS_RECOVERY_WORDS,
+  SECRETS_STUDIO_OFF_WORDS,
   SECRETS_WORDS,
   type SecretsView,
 } from "../../src/shared/secrets";
@@ -33,11 +33,11 @@ const TASK = {
 const SECRET = { ref: "staging-deploy", label: "Staging deployment" };
 const TOKEN = "invented-cannot-confirm-token";
 
-// Intent: INF-7715's plan, the captain's pick "Keep it for your sign-ins; turn
-// off the crew's part and say why": on a computer that cannot confirm the
+// Intent: A plan, the person's pick "Keep it for your sign-ins; turn
+// off the studio's part and say why": on a computer that cannot confirm the
 // person and has no approving phone or Mac, Settings -> Secrets leads with the
 // notice and keeps Add secret and Move from another tool off, from the button
-// and from command search, the crew's check, inject and ask answer at once with
+// and from command search, the studio's check, inject and ask answer at once with
 // the reason instead of a card, and the app's own sign-in still runs.
 // Data: an invented secret kept, then replaced, through the real controller, the real app,
 // renderer, IPC and task command, over `launchSecrets`' disposable custody,
@@ -47,7 +47,7 @@ const TOKEN = "invented-cannot-confirm-token";
 // unavailable, a hidden sign-in's own use completes, and no card goes up.
 // Prerequisites: Electron and the built renderer; no account, native store or
 // network. Shared resources: none beyond its own scratch folders.
-test("a computer that cannot confirm the person turns off the crew's part of Secrets and says so", async () => {
+test("a computer that cannot confirm the person turns off the studio's part of Secrets and says so", async () => {
   const cwd = realpathSync(scratchDir("secrets-cannot-confirm-"));
   writeFileSync(join(cwd, "check.sh"), "exit 0\n");
   const launched = await launchSecrets();
@@ -100,7 +100,7 @@ test("a computer that cannot confirm the person turns off the crew's part of Sec
     await search.field.fill(m.commandSecretsMove());
     const move = search.row("secrets.move");
     await expect(move).toHaveAttribute("aria-disabled", "true");
-    await expect(move.locator("[data-command-refusal]")).toHaveText(SECRETS_CREW_OFF_WORDS.note);
+    await expect(move.locator("[data-command-refusal]")).toHaveText(SECRETS_STUDIO_OFF_WORDS.note);
     await pressWindowKey(app, "Enter");
     await expect(search.dialog).toBeVisible();
     await pressWindowKey(app, "Escape");
@@ -109,14 +109,14 @@ test("a computer that cannot confirm the person turns off the crew's part of Sec
 
     await runFromSearch(app, page, "settings.secrets");
     const section = settingsSection(page, "secrets");
-    const notice = section.locator("[data-secrets-crew-off]");
-    await expect(notice).toContainText(SECRETS_CREW_OFF_WORDS.title);
-    await expect(notice).toContainText(SECRETS_CREW_OFF_WORDS.body);
-    await expect(section.getByText(SECRETS_CREW_OFF_WORDS.custody)).toBeVisible();
+    const notice = section.locator("[data-secrets-studio-off]");
+    await expect(notice).toContainText(SECRETS_STUDIO_OFF_WORDS.title);
+    await expect(notice).toContainText(SECRETS_STUDIO_OFF_WORDS.body);
+    await expect(section.getByText(SECRETS_STUDIO_OFF_WORDS.custody)).toBeVisible();
     for (const name of [SECRETS_WORDS.add, m.settingsSecretsMove()]) {
       const button = section.getByRole("button", { name, exact: true });
       await expect(button).toHaveAttribute("aria-disabled", "true");
-      await expect(button).toHaveAttribute("aria-description", SECRETS_CREW_OFF_WORDS.note);
+      await expect(button).toHaveAttribute("aria-description", SECRETS_STUDIO_OFF_WORDS.note);
     }
 
     const [bin] = shell.path;
@@ -233,12 +233,12 @@ test("a computer that cannot confirm the person turns off the crew's part of Sec
         state: "completed",
         probe: { deliveries: 1, credentialMatched: true },
       });
-    // Every answer came before any card: none waits for the captain.
+    // Every answer came before any card: none waits for the person.
     expect(
       await app.evaluate(async () =>
         (
           await (globalThis as SecretsJourneyGlobal).secretsJourney.core.dispatch(
-            "inf:cards:list",
+            "gm:cards:list",
             [],
           )
         ).map((card) => card.title),
@@ -249,11 +249,11 @@ test("a computer that cannot confirm the person turns off the crew's part of Sec
   }
 });
 
-// Intent: INF-10063, from outside issue #451: where Secrets needs recovery on a computer that
+// Intent: From outside issue #451: where Secrets needs recovery on a computer that
 // cannot confirm the person, Settings -> Secrets, on that computer and in a window on another,
 // says Restore and Start over need a confirmation it cannot give and names the way out, instead
 // of offering both and answering "Confirmation was not accepted".
-// Data: an invented secret kept by an earlier data folder whose custody the first mate's
+// Data: an invented secret kept by an earlier data folder whose custody the GM's
 // computer launches on, so its Secrets need recovery, with its confirmation stand-in saying the
 // system cannot confirm anyone; a second app joins it as a window.
 // Completion: the notice's words and way out, Start over and Restore off with their note on both
@@ -303,7 +303,7 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
       const section = settingsSection(page, "secrets");
       const notice = section.locator("[data-secrets-recovery-cannot-confirm]");
       await expect(notice).toContainText(SECRETS_RECOVERY_WORDS.cannotConfirm(there));
-      await expect(notice).toContainText(SECRETS_CREW_OFF_WORDS.wayOut(install));
+      await expect(notice).toContainText(SECRETS_STUDIO_OFF_WORDS.wayOut(install));
       await expect(section.getByText(SECRETS_RECOVERY_WORDS.needed(there))).toHaveCount(0);
       const startOver = section.getByRole("button", {
         name: SECRETS_RECOVERY_WORDS.startOverButton,
@@ -324,7 +324,7 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
       return startOver;
     };
 
-    const startOver = await offered(home.page, null, SECRETS_CREW_OFF_WORDS.note);
+    const startOver = await offered(home.page, null, SECRETS_STUDIO_OFF_WORDS.note);
     await pressKey(startOver, "Enter");
     // Pressed anyway, nothing asks the system and nothing starts over.
     expect(await read()).toEqual(before);
@@ -340,7 +340,7 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
       "in-reach",
       { timeout: 30_000 },
     );
-    await offered(desk.page, HOME, SECRETS_CREW_OFF_WORDS.noteThere(HOME));
+    await offered(desk.page, HOME, SECRETS_STUDIO_OFF_WORDS.noteThere(HOME));
     expect(await read()).toEqual(before);
   } finally {
     await desk?.close();

@@ -12,7 +12,7 @@ export type GameCheckRow = {
   kind: GameCheckKind;
   what: string;
   result: GameCheckResult;
-  /** Why it is not a pass, for the crewmate. */
+  /** Why it is not a pass, for the helper. */
   why?: string;
   /** The end of what the command printed, kept when it did not pass. */
   output?: string;

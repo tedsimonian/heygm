@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "./helpers/scratchDirs";
 import { lintClaudeStore } from "./lint/e2eClaudeStore";
 
-/** INF-2394 measure 1: refuse the hand-composed seeds that made Claude journeys stale. */
+/** An earlier task measure 1: refuse the hand-composed seeds that made Claude journeys stale. */
 function lint(source: string) {
   const dir = join(scratchDir("heygm-claude-store-lint-"), "tests/e2e");
   mkdirSync(dir, { recursive: true });

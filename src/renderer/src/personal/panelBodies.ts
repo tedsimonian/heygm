@@ -1,5 +1,5 @@
 /**
- * How each of the captain's own panels' bodies fared, by id and version
+ * How each of the person's own panels' bodies fared, by id and version
  * (docs/personal-panels.md, "Placed on the rail"): its module imported and
  * drew, or it would not import, or it threw. A body that has not said so
  * for its current version is still loading. Only the panel on the rail

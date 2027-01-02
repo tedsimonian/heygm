@@ -22,7 +22,7 @@ const words = z.string().trim().min(1).max(200);
 const planFile = z
   .string()
   .max(300)
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   .regex(/^[\w-][\w .-]*(?:\/[\w-][\w .-]*)*\.json$/, "name a .json file inside the game's folder");
 
 const checkShape = z.strictObject({
@@ -50,12 +50,12 @@ export const gameMapCheckSchema = checkShape.superRefine((check, context) => {
   const say = (path: string, message: string) =>
     context.addIssue({ code: "custom", path: [path], message });
   if ((check.run === undefined) === (check.plan === undefined))
-    // i18n-exempt: served to the crewmate as a tool answer
+    // i18n-exempt: served to the helper as a tool answer
     say("run", "give a check one of run or plan");
   if (check.plan === undefined) return;
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   if (check.kind !== "play" && check.kind !== "look") say("kind", "a plan is a play or look check");
-  // i18n-exempt: served to the crewmate as a tool answer
+  // i18n-exempt: served to the helper as a tool answer
   for (const key of ["mustFail", "seconds"] as const)
     if (check[key] !== undefined) say(key, "a plan has no use for it");
 });
@@ -80,7 +80,7 @@ export const gameMapSchema = z
         context.addIssue({
           code: "custom",
           path: ["checks", index, "id"],
-          // i18n-exempt: served to the crewmate as a tool answer
+          // i18n-exempt: served to the helper as a tool answer
           message: `the id ${check.id} is used twice`,
         });
       known.add(check.id);
@@ -91,7 +91,7 @@ export const gameMapSchema = z
           context.addIssue({
             code: "custom",
             path: ["actions", index, "checks"],
-            // i18n-exempt: served to the crewmate as a tool answer
+            // i18n-exempt: served to the helper as a tool answer
             message: `no check has the id ${check}`,
           });
     });

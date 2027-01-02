@@ -4,10 +4,10 @@ import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { PlacedLedger } from "./placedLedger";
 
-// INF-18729's ask: keeping a remote turn's place "no longer holds the main thread while a disk
+// An earlier task's ask: keeping a remote turn's place "no longer holds the main thread while a disk
 // syncs, and a restart still reads a place that is whole and no newer than what it covers". Rule,
-// from those words, docs/helper.md, "Work requests" and "A place of one conversation", and
-// docs/helper/kept-answers-off-the-main-thread.md:
+// from those words, docs/work-mode.md, "Work requests" and "A place of one conversation", and
+// docs/work-mode/kept-answers-off-the-main-thread.md:
 //
 // Whenever the app stops, a restart reads a whole place of the conversation held there now: the
 // newest one saved or one asked since, never an older one than it could read before, and none

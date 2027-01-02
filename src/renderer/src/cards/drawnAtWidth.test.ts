@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { DrawnAtWidth, type FrameWidth } from "./drawnAtWidth";
 
-// INF-669: on hosted Linux the completion card's facts strip never got its
+// On hosted Linux the completion card's facts strip never got its
 // drawn mark. The widths are the ones read there: the strip's frame is 614
 // wide, and the card's first height flashes a 15 px scrollbar that narrows it
 // to 599 while the page's report is on its way.

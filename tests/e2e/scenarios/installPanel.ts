@@ -4,14 +4,14 @@ import { pathAtStart } from "../servedPath";
 /**
  * Install by talking (one plugin vehicle, Phase A): "add the panel from
  * <full folder path>" -> ONE install_plugin call naming that folder, and no
- * card of the Firstmate's own - the host's consent card is the only one.
+ * card of the GM's own - the host's consent card is the only one.
  */
 export const ADD_PANEL_PROMPT_MARKER = "add the panel from ";
 
 export const installPanel: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (hasToolResults || !latestUserTail.includes(ADD_PANEL_PROMPT_MARKER)) return undefined;
     const spec = pathAtStart(latestUserTail.split(ADD_PANEL_PROMPT_MARKER)[1] ?? "");
     return {

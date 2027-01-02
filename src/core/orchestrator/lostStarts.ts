@@ -1,11 +1,11 @@
 import { DeviceOutOfReachError } from "../connection/connection";
 
 /**
- * A start that loses a computer it needs (INF-5142 part 4): the connection
+ * A start that loses a computer it needs: the connection
  * to the computer the task runs on, or to one its brief reads from, went
- * before the start finished. This Mac ended the start with no crewmate turn
+ * before the start finished. This Mac ended the start with no helper turn
  * begun, so the task goes back in line and starts by itself once that
- * computer is back; the first mate hears only when the same start is lost
+ * computer is back; the GM hears only when the same start is lost
  * again at the same step, which is news a retry does not change.
  */
 
@@ -67,7 +67,7 @@ export function lostStartLine(who: string, step: StartStep): string {
   return `returned to the queue - ${who} went out of reach ${lostStepWords(step)}; it starts again once ${who} is back`;
 }
 
-/** The reason a start lost twice at the same step could not start, for the first mate. */
+/** The reason a start lost twice at the same step could not start, for the GM. */
 export function lostTwiceReason(who: string, step: StartStep, message: string): string {
   return `${who} went out of reach twice ${lostStepWords(step)} (${message})`;
 }

@@ -3,7 +3,7 @@ import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import type { DeviceGrant, SteppedDown } from "@shared/devices";
-import { KEEP_BOTH, type MoveLeave } from "@shared/firstMateRoles";
+import { KEEP_BOTH, type MoveLeave } from "@shared/gmRoles";
 import {
   HOME_ABANDON_ORDER,
   HOME_ARRIVE_ORDER,
@@ -69,9 +69,9 @@ export type LocalTask = {
 };
 
 /**
- * The captain's Look for space to free under a space line, as the first mate
+ * The person's Look for space to free under a space line, as the GM
  * hears it (docs/devices.md, "The Ready list"): the computer short of space,
- * null for the one the first mate lives on, and that disk's figures in bytes.
+ * null for the one the GM lives on, and that disk's figures in bytes.
  */
 export type MoveSpaceLook = {
   computerId: string | null;
@@ -84,7 +84,7 @@ export type MoveSpaceLook = {
 /** The Ready list's lines that can lack disk space: the destination's, and this computer's own. */
 export type MoveSpaceLine = "space" | "space-here";
 
-/** What the destination answers once the first mate is in place there. */
+/** What the destination answers once the GM is in place there. */
 type Arrived = { addresses: string[] };
 
 /** How long the old home waits before asking a destination out of reach again, after the stop. */
@@ -92,7 +92,7 @@ const ASK_AGAIN_MS = 2_000;
 
 /**
  * How long the destination stays out of reach during the commit before the
- * captain is offered to start the first mate here again: long enough for
+ * person is offered to start the GM here again: long enough for
  * that computer to restart and answer, as an update or a crash would.
  */
 export const START_HERE_OFFER_MS = 3 * 60_000;
@@ -163,12 +163,12 @@ export type OutgoingHost = {
    * The home's record of kept jobs (`KeptJobs`): at the stop the jobs this
    * computer runs itself are named under the entry `addMovedHome` made, and
    * a move that does not finish names them its own again
-   * (docs/leftover-programs.md, "A first mate's move").
+   * (docs/leftover-programs.md, "A GM's move").
    */
   keptJobs?: Pick<KeptJobs, "leave" | "stay">;
   /**
-   * What the window `addMovedHome` added keeps on once the first mate runs
-   * at the destination (`MoveLeave`, `src/shared/firstMateRoles.ts`): named
+   * What the window `addMovedHome` added keeps on once the GM runs
+   * at the destination (`MoveLeave`, `src/shared/gmRoles.ts`): named
    * to keep a copy when `run`, and its Can control off when not `control`.
    * Written at the stop, before the record's last files cross.
    */
@@ -185,14 +185,14 @@ export type OutgoingHost = {
   localTasks: (to: string, signal?: AbortSignal) => Promise<LocalTask[]>;
   moveTask: (taskId: string, to: string) => Promise<{ ok: boolean; text: string }>;
   cancelTask: (taskId: string) => void;
-  /** The project folders the first mate keeps, but the personal workspace, which is in the record. */
+  /** The project folders the GM keeps, but the personal workspace, which is in the record. */
   projects: () => { id: string; path: string }[];
   /** This home's subscriptions, by provider, and the hosts where projects live it is signed in to. */
   providers: () => { id: string; name: string }[];
   forges: () => { host: string; name: string; user?: string }[];
   signInsThere?: (deviceId: string) => Promise<Record<"providers" | "forges", string[]> | null>;
-  /** The provider of the model the first mate runs on, or null while it has not chosen one. */
-  firstMateProvider?: () => string | null;
+  /** The provider of the model the GM runs on, or null while it has not chosen one. */
+  gmProvider?: () => string | null;
   /** The computers that reach this home only through its own SSH connection. */
   sshComputers: () => { id: string; name: string }[];
   secretsKept: () => boolean;
@@ -206,7 +206,7 @@ export type OutgoingHost = {
    * Secrets crossing in a move (docs/devices.md, "Secrets in a move"):
    * whether that computer's version takes them (`home-move-secrets`),
    * whether Secrets here are open and the initiating computer can confirm
-   * the captain, the captain's fresh confirmation there that gives the
+   * the person, the person's fresh confirmation there that gives the
    * protected owner its one pass, the seal that spends it, and a move that
    * did not happen ending its pass and taking its key out. `approvers` says
    * what goes along of who may approve a use (docs/devices.md, "Approving
@@ -240,21 +240,21 @@ export type OutgoingHost = {
    * program its command starts and the search path the command sets, if any.
    */
   localServers?: () => { name: string; program: string; path?: string }[];
-  /** Stops everything the first mate does but its connection to its devices. */
+  /** Stops everything the GM does but its connection to its devices. */
   quiesce: () => Promise<void>;
   /** Refuses each change a device asks, with these words, or takes them again with null. */
   hold: (why: string | null) => void;
   tellMoved: (moved: HomeMoved) => Promise<void>;
   /** The move is done: this computer becomes a Mac of the new home, controlling it and running its work. */
   onMoved: (handOver: HomeHandOver) => void;
-  /** The move failed after the first mate stopped: it starts again whole, here. */
+  /** The move failed after the GM stopped: it starts again whole, here. */
   onStopped: () => void;
   emit: (progress: HomeMoveProgress) => void;
   /** Reads a disk's free space; `statfsFree` unless a test stands in a disk of known room. */
   free?: FreeBytes;
   /** Whether an enabled runbook offers a disk look (`CLEANUP_LOOK_OFFER`). */
   cleanupOffered?: () => boolean;
-  /** Tells the first mate the captain asked for a look on a computer short of space. */
+  /** Tells the GM the person asked for a look on a computer short of space. */
   askLook?: (look: MoveSpaceLook) => void;
   /** Where to stage a database's consistent copy before it crosses. */
   stagingDir: string;
@@ -297,12 +297,12 @@ function withoutGivenTried(reach: ReachResult, given?: string): ReachResult {
 }
 
 /**
- * The old home's side of moving the first mate (docs/devices.md, "Moving the
- * first mate"): the Ready list before the click, then the move - started
- * tasks first, then the record copied while the first mate still works, then
+ * The old home's side of moving the GM (docs/devices.md, "Moving the
+ * GM"): the Ready list before the click, then the move - started
+ * tasks first, then the record copied while the GM still works, then
  * a short stop in which only what changed crosses, then the new home starts
  * and every device follows it. Nothing moves the home by itself: only
- * `start`, from the captain's click, begins one.
+ * `start`, from the person's click, begins one.
  */
 export class OutgoingHomeMove {
   private running: Running | null = null;
@@ -329,9 +329,9 @@ export class OutgoingHomeMove {
   }
 
   /**
-   * The Ready list for `deviceId`: each gap the captain should know before
+   * The Ready list for `deviceId`: each gap the person should know before
    * moving there. `devices` asks your other devices to check that computer
-   * too, which only the move's own Ready list shows (`inf:home-move:ready`).
+   * too, which only the move's own Ready list shows (`gm:home-move:ready`).
    */
   async ready(
     deviceId: string,
@@ -401,8 +401,7 @@ export class OutgoingHomeMove {
         level: "blocks",
         text: words.version(name, facts.appVersion, this.host.appVersion),
       });
-    if (facts.firstMateRunning)
-      gaps.push({ id: "first-mate-there", level: "blocks", text: words.firstMateThere(name) });
+    if (facts.gmRunning) gaps.push({ id: "gm-there", level: "blocks", text: words.gmThere(name) });
     if (!facts.background)
       gaps.push({ id: "background", level: "blocks", text: words.noBackground(name) });
     const canGiveAddress = this.host.speaksAddedAddress?.(deviceId) === true;
@@ -413,7 +412,7 @@ export class OutgoingHomeMove {
     let reached: string | undefined;
     let devices: DialFound[] | undefined;
     if (facts.addresses.length) {
-      // Only an address that answers with that computer's own key keeps the devices with the first mate after the move.
+      // Only an address that answers with that computer's own key keeps the devices with the GM after the move.
       let reach: ReachResult;
       try {
         ({ reach, devices } = await this.reach(
@@ -475,7 +474,7 @@ export class OutgoingHomeMove {
     if (reached && addressCheck !== "reached")
       gaps.push({ id: "reached", level: "notes", text: words.reached(shown, reached) });
     const overSsh = this.host.sshComputers();
-    // What your other devices found follows and never blocks: the captain's answer was to warn.
+    // What your other devices found follows and never blocks: the person's answer was to warn.
     // A computer only this computer's SSH reaches stays out of reach whatever it dialed,
     // so its own SSH note below is its only line.
     if (devices) {
@@ -633,9 +632,9 @@ export class OutgoingHomeMove {
   }
 
   /**
-   * The captain's Look for space to free under `line` of the Ready list for
+   * The person's Look for space to free under `line` of the Ready list for
    * `deviceId`: read again, so a press after space was freed tells nothing,
-   * and told to the first mate only while the line still offers the look.
+   * and told to the GM only while the line still offers the look.
    */
   async lookForSpace(
     deviceId: string,
@@ -666,7 +665,7 @@ export class OutgoingHomeMove {
   }
 
   /**
-   * The captain's click: starts the move to `deviceId` when nothing on its
+   * The person's click: starts the move to `deviceId` when nothing on its
    * Ready list blocks it, and answers at once; the move says where it stands
    * in progress pushes, the first before this answers.
    */
@@ -700,7 +699,7 @@ export class OutgoingHomeMove {
       const blocking = ready.gaps.find((gap) => gap.level === "blocks");
       if (blocking) return { ok: false, text: blocking.text };
       // Kept here and not going: the move's first and last steps say so, as
-      // the Ready list the captain read may have said they go.
+      // the Ready list the person read may have said they go.
       if (checked.stay) secrets = "stay";
       if (checked.secrets === "move" || checked.secrets === "sign") {
         signal?.throwIfAborted();
@@ -761,7 +760,7 @@ export class OutgoingHomeMove {
   /**
    * Move now's one question before a move that carries the Secrets
    * (docs/devices.md, "Secrets in a move"): the destination's lock first,
-   * then fresh confirmation where the captain pressed Move now, which gives the
+   * then fresh confirmation where the person pressed Move now, which gives the
    * protected owner its pass for this move and that lock. A refusal starts
    * no move; any answer but a yes drops a lock the destination made for it.
    */
@@ -793,12 +792,12 @@ export class OutgoingHomeMove {
   }
 
   /**
-   * The captain's confirmed Start my first mate here again, offered once the
+   * The person's confirmed Start my GM here again, offered once the
    * destination stayed out of reach through `START_HERE_OFFER_MS` of the
    * commit (docs/devices.md, "A destination that never answers"). The mark
    * goes, and this home takes the number above the one the destination
    * would have, so every device follows this computer and refuses the
-   * destination should it come back running the first mate too.
+   * destination should it come back running the GM too.
    */
   startHere(): { ok: boolean; text: string } {
     const running = this.running;
@@ -806,7 +805,7 @@ export class OutgoingHomeMove {
     if (!running || !pending || running.startedHere)
       return { ok: false, text: HOME_MOVE_WORDS.notMoving };
     const now = this.clock();
-    // Back in reach, or with an order on its way, the destination may be starting the first mate.
+    // Back in reach, or with an order on its way, the destination may be starting the GM.
     if (
       running.asking ||
       this.host.inReach(running.to) ||
@@ -825,7 +824,7 @@ export class OutgoingHomeMove {
     return { ok: true, text: HOME_MOVE_WORDS.startedHere(running.name) };
   }
 
-  /** The captain's Cancel: stops a move that has not stopped the first mate yet. */
+  /** The person's Cancel: stops a move that has not stopped the GM yet. */
   cancel(): { ok: boolean; text: string } {
     const running = this.running;
     if (!running) return { ok: false, text: HOME_MOVE_WORDS.notMoving };
@@ -884,9 +883,9 @@ export class OutgoingHomeMove {
       await this.record.sendRecord(running, list, false);
       // The destination answers now, or the move waits for it before it stops
       // anything; a pause can last days, so the Ready list's lines that keep
-      // two computers from both running the first mate are read again here.
+      // two computers from both running the GM are read again here.
       const facts = homeMoveFactsSchema.parse(await this.ask(running, HOME_READY_ORDER, []));
-      if (facts.firstMateRunning) throw new Error(words.firstMateThere(running.name));
+      if (facts.gmRunning) throw new Error(words.gmThere(running.name));
       if (facts.appVersion !== this.host.appVersion)
         throw new Error(words.version(running.name, facts.appVersion, this.host.appVersion));
       // So is the reach check: an address may have gone while the copy crossed.
@@ -913,7 +912,7 @@ export class OutgoingHomeMove {
       running.reached = reach.answered;
       if (running.cancelled) throw new Cancelled();
       running.remoteSignal?.throwIfAborted();
-      // The stop: nothing the first mate does changes the record from here.
+      // The stop: nothing the GM does changes the record from here.
       running.frozen = true;
       this.say(running, "stopping", words.stopping);
       this.host.hold(words.holding(running.name));
@@ -951,7 +950,7 @@ export class OutgoingHomeMove {
       const manifestSha256 = await this.record.sendManifest(running, head, list);
       list.close();
       list = null;
-      // From here the destination may put the first mate in place: the mark
+      // From here the destination may put the GM in place: the mark
       // keeps this home stopped across a quit, a crash or a restart until the
       // destination answers (docs/devices.md, "The stop").
       pending = {
@@ -983,7 +982,7 @@ export class OutgoingHomeMove {
       this.host.moveSecrets?.drop(running.move, running.to);
       if (!cancelled) running.steps.failed();
       if (running.frozen) {
-        // The first mate stopped: it starts again whole, here.
+        // The GM stopped: it starts again whole, here.
         this.say(running, "failed", words.failedAfterStop(running.name, reason(caught)));
         this.host.onStopped();
         return;
@@ -1000,7 +999,7 @@ export class OutgoingHomeMove {
 
   /**
    * A launch that finds a move's mark: the old home stopped and sent its
-   * record, and no answer came before it quit. It keeps its first mate
+   * record, and no answer came before it quit. It keeps its GM
    * stopped and asks the destination again, as the move would have.
    * Answers whether it found one.
    */
@@ -1028,9 +1027,9 @@ export class OutgoingHomeMove {
 
   /**
    * The move's commit: only the destination's answer decides. It put the
-   * first mate in place, and every device follows it; or it refused and,
+   * GM in place, and every device follows it; or it refused and,
    * asked until it says so, dropped everything of the move, and only then
-   * the first mate starts again here.
+   * the GM starts again here.
    */
   private async commit(running: Running, pending: PendingMove): Promise<void> {
     const words = HOME_MOVE_WORDS;
@@ -1084,12 +1083,12 @@ export class OutgoingHomeMove {
       this.takeBackMovedHome(pending.movedHome.deviceId);
       rmSync(this.host.stagingDir, { recursive: true, force: true });
       running.steps.failed();
-      // The first mate stopped: it starts again whole, here.
+      // The GM stopped: it starts again whole, here.
       this.say(running, "failed", words.failedAfterStop(running.name, reason(refusal)));
       this.host.onStopped();
       return;
     }
-    // The first mate runs on the destination now: nothing here starts it
+    // The GM runs on the destination now: nothing here starts it
     // again, and the mark stays until this computer starts again as a Mac of it.
     rmSync(join(this.host.stagingDir, running.move), { recursive: true, force: true });
     // The addresses that answered before the stop go first, so every device dials one that answered.
@@ -1188,7 +1187,7 @@ export class OutgoingHomeMove {
         running.asking = false;
         const now = this.clock();
         running.outSince ??= now;
-        // A destination out of reach this long may never answer: the captain may start the first mate here again.
+        // A destination out of reach this long may never answer: the person may start the GM here again.
         const offer =
           running.pending !== undefined &&
           now - running.outSince >= (this.host.offerMs ?? START_HERE_OFFER_MS);
@@ -1212,7 +1211,7 @@ export class OutgoingHomeMove {
   /** A move that did not finish: the entry `addMovedHome` made goes, and the kept jobs named under it are this computer's again. */
   private takeBackMovedHome(deviceId: string): void {
     // A list that cannot be written must not stop the rest of the undo,
-    // which starts the first mate here again.
+    // which starts the GM here again.
     try {
       this.host.keptJobs?.stay(deviceId);
     } catch (caught) {
@@ -1366,7 +1365,7 @@ export class OutgoingHomeMove {
 
   /**
    * Waits, once for every order on its way, until the destination is in
-   * reach again or the captain cancels, saying so in the move's words with
+   * reach again or the person cancels, saying so in the move's words with
    * where the copy stood, and marking the step it waits in.
    */
   private untilBack(running: Running): Promise<void> {
@@ -1408,7 +1407,7 @@ export class OutgoingHomeMove {
   }
 }
 
-/** The captain started the first mate here again: the commit stops asking. */
+/** The person started the GM here again: the commit stops asking. */
 class StartedHere extends Error {}
 
 function reason(caught: unknown): string {

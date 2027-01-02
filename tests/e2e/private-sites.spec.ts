@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { ACTIONS } from "../../src/shared/actions";
 import { normalizePrivateSite, PRIVATE_SITES_WORDS } from "../../src/shared/privateSites";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { settingsSection } from "./settings";
@@ -10,12 +10,12 @@ import { pressKey, typeInto } from "./windowKeys";
 
 /**
  * The private sites list (docs/task-browser.md, "Private sites"; the
- * keyboard rule, docs/keyboard.md "A new feature"): the first mate offers
- * the app's own Allow card for a site a crewmate named, the captain's Allow
+ * keyboard rule, docs/keyboard.md "A new feature"): the GM offers
+ * the app's own Allow card for a site a helper named, the person's Allow
  * - pressed by key - opens Settings › Integrations with the Private sites box
- * in focus and the site added, and the captain opens the field with + Site,
+ * in focus and the site added, and the person opens the field with + Site,
  * adds a suffix, is refused an address, closes the field with Escape and
- * removes the first site, all from the keyboard (INF-4150's plan), with each
+ * removes the first site, all from the keyboard (a plan), with each
  * change saved where task browsers read it and the add on the record as one
  * operation naming the site.
  * What a listed or unlisted site reaches is the connection guard's and the
@@ -34,7 +34,7 @@ test("an Allow card adds a private site, and Settings adds, refuses and removes 
     const saved = () => page.evaluate(() => window.heygm.browser.privateSites());
 
     await test.step("the Allow card's key adds the site and lands on Integrations", async () => {
-      await askFirstmate(
+      await askGm(
         page,
         APP_CATALOG_PROMPT_MARKER +
           JSON.stringify({ action: "private-site-allow", value: { site: SITE } }),
@@ -53,7 +53,7 @@ test("an Allow card adds a private site, and Settings adds, refuses and removes 
       await expect(section.locator(`[data-private-site="${SITE}"]`)).toBeVisible();
       await expect(section).toBeFocused();
       await expect.poll(async () => (await saved()).sites).toEqual([SITE]);
-      // The captain's add is one operation on the record, naming the site it saved.
+      // The person's add is one operation on the record, naming the site it saved.
       const done = ACTIONS["private-site-allow"].done({ site: SITE });
       await expect
         .poll(() =>

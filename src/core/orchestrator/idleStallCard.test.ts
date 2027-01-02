@@ -1,7 +1,7 @@
 /**
  * The host's stall card names the task's pull request with its link (outside
- * issue #407, reproduced by INF-10929): on stable 0.8.13 the card repeated a
- * crewmate's "PR #412" as plain text though the record held the page.
+ * issue #407, reproduced by an earlier task): on stable 0.8.13 the card repeated a
+ * helper's "PR #412" as plain text though the record held the page.
  */
 
 import type { Card } from "@shared/cards";
@@ -60,7 +60,7 @@ describe("the host's stall card", () => {
   it("links the pull request the task's record names", () => {
     const [card] = stalledTask({ prNumber: 412, prUrl: PR_URL });
     expect(card?.body).toContain(
-      `<p>Its pull request is <a class="inf-mono" href="${PR_URL}">PR #412</a>.</p>`,
+      `<p>Its pull request is <a class="gm-mono" href="${PR_URL}">PR #412</a>.</p>`,
     );
   });
 
@@ -71,9 +71,9 @@ describe("the host's stall card", () => {
     expect(card?.body).not.toContain("Its pull request is");
   });
 
-  // INF-14931: a crewmate's failure the honest retry did not take woke the first
-  // mate, so the card says so instead of asking the captain to try again.
-  it("says the first mate heard a last failure the app did not retry", () => {
+  // A helper's failure the honest retry did not take woke the
+  // GM, so the card says so instead of asking the person to try again.
+  it("says the GM heard a last failure the app did not retry", () => {
     const [card] = stalledTask(undefined, (tasks, id) =>
       tasks.turns.recordTurnFailure(id, "Connection error."),
     );

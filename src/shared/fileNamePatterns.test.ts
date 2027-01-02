@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fileNameMatcher, fileNamePatternSchema, projectHoldsFile } from "./fileNamePatterns.ts";
 
-// Intent: INF-17678's approved plan, parts 1 and 2 - a runbook names patterns of
+// Intent: An approved plan, parts 1 and 2 - a runbook names patterns of
 // file names, and reaches a project or a review only where one matches.
 
 /** Every string of up to `most` of the letters, the empty one left out. */

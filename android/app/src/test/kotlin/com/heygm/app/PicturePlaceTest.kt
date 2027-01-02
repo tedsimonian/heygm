@@ -13,7 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * INF-14149: in Arabic the picture viewer's count read "2 من ٣", its place in Latin digits beside a total in Arabic ones.
+ * In Arabic the picture viewer's count read "2 من ٣", its place in Latin digits beside a total in Arabic ones.
  * Both are in the digits the phone's own region writes: Egypt's Arabic ones and the Emirates' Latin ones.
  */
 @RunWith(RobolectricTestRunner::class)

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-1517, the captain's picks: Home loses its Minimized menu, so a card put aside on the Mac is reached from the
+/// The person's picks: Home loses its Minimized menu, so a card put aside on the Mac is reached from the
 /// phone's Tasks, placed by the Mac's own rule (`presentTask` and `presentBoard`, src/shared/taskWaiting.ts).
 struct PhoneBoardTests {
     private func task(_ id: String, key: String, title: String, status: String, activity: String? = nil) -> [String: Any] {
@@ -22,7 +22,7 @@ struct PhoneBoardTests {
 
     private func card(_ id: String, title: String, task: String?, minimized: Bool, awaiting: String? = nil) throws -> PhoneCard {
         var value: [String: PhoneJSON] = [
-            "id": .string(id), "title": .string(title), "author": .string(task == nil ? "firstmate" : "crewmate"),
+            "id": .string(id), "title": .string(title), "author": .string(task == nil ? "gm" : "helper"),
             "body": .string("<p>\(title).</p>"), "actions": .array([]),
         ]
         if let task { value["taskId"] = .string(task) }
@@ -33,8 +33,8 @@ struct PhoneBoardTests {
 
     @Test func aCardPutAsideListsItsTaskUnderWaitingOnYou() throws {
         let raw = try board([
-            task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
-            task("t-buoys", key: "INF-13", title: "Count the buoys", status: "open"),
+            task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
+            task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "open"),
         ])
         let cards = [try card("c-chart", title: "The chart is ready", task: "t-chart", minimized: true)]
         let shown = raw.presenting(cards)
@@ -45,12 +45,12 @@ struct PhoneBoardTests {
         #expect(PhoneBoard.minimized(of: try #require(shown.tasks.first), in: cards).map(\.id) == ["c-chart"])
     }
 
-    /// INF-17075: a step whose card waits on other work or a tag, and a merge card whose Merge waits on its crewmate's
-    /// newer card, ask the captain nothing yet, so neither lists under Waiting on you.
+    /// A step whose card waits on other work or a tag, and a merge card whose Merge waits on its helper's
+    /// newer card, ask the person nothing yet, so neither lists under Waiting on you.
     @Test func aStepHeldOnOtherWorkListsUnderQueuedAndOneThatAsksUnderWaitingOnYou() throws {
         var rows: [[String: Any]] = []
         for step in ["blocked", "ready", "deferred"] {
-            var row = task("t-\(step)", key: "INF-3\(rows.count)", title: "Set the harbour scheduler", status: "open")
+            var row = task("t-\(step)", key: "HGM-3\(rows.count)", title: "Set the harbour scheduler", status: "open")
             row["requiredAction"] = ["cardId": "c-\(step)", "state": step]
             rows.append(row)
         }
@@ -61,11 +61,11 @@ struct PhoneBoardTests {
     }
 
     @Test func aHeldMergeCardPutAsideLeavesItsTaskOffWaitingOnYou() throws {
-        let raw = try board([task("t-jobs", key: "INF-14", title: "Keep the harbour jobs", status: "active", activity: "idle")])
+        let raw = try board([task("t-jobs", key: "HGM-14", title: "Keep the harbour jobs", status: "active", activity: "idle")])
         let held = try PhoneCard(.object([
-            "id": .string("c-jobs-merge"), "title": .string("Keep the harbour jobs"), "author": .string("crewmate"),
+            "id": .string("c-jobs-merge"), "title": .string("Keep the harbour jobs"), "author": .string("helper"),
             "taskId": .string("t-jobs"), "minimized": .bool(true),
-            "body": .string(#"<p class="inf-panel" data-inf-merge-held="[]"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><p>Kept jobs stay listed where they run.</p>"#),
+            "body": .string(#"<p class="gm-panel" data-gm-merge-held="[]"><strong>A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</strong></p><p>Kept jobs stay listed where they run.</p>"#),
             "actions": .array([.object(["id": .string("discard"), "label": .string("Discard")])]),
         ]))
         #expect(raw.presenting([held]).groups["t-jobs"] == .working)
@@ -73,14 +73,14 @@ struct PhoneBoardTests {
         #expect(raw.presenting([ready]).groups["t-jobs"] == .waiting)
     }
 
-    /// INF-18779, the captain's report: "consistently crash when i switch to the tasks tab". Tasks searched every card put
+    /// The person's report: "consistently crash when i switch to the tasks tab". Tasks searched every card put
     /// aside once for each task, long enough for iOS to end the app. The sizes are those of the record that froze.
     @Test func aLargeRecordSearchesEachCardPutAsideOnce() throws {
-        let raw = try board((0..<1_715).map { task("t-\($0)", key: "INF-\($0)", title: "Chart sounding \($0)", status: "open") })
+        let raw = try board((0..<1_715).map { task("t-\($0)", key: "HGM-\($0)", title: "Chart sounding \($0)", status: "open") })
         let line = "<p>The northern entrance was sounded at low water and the chart shows each depth beside its buoy.</p>"
         let cards = try (0..<11).map { n in
             try PhoneCard(.object([
-                "id": .string("c-\(n)"), "title": .string("Sounding \(n) is ready"), "author": .string("crewmate"),
+                "id": .string("c-\(n)"), "title": .string("Sounding \(n) is ready"), "author": .string("helper"),
                 "taskId": .string("t-\(n * 100)"), "minimized": .bool(true), "actions": .array([]),
                 "body": .string(String(repeating: line, count: 40_800 / line.count)),
             ]))
@@ -90,9 +90,9 @@ struct PhoneBoardTests {
         #expect(cards.map(\.worded.heldSearches) == Array(repeating: 1, count: 11))
     }
 
-    /// INF-1293's mask: while the author still works, putting its card aside does not give the captain the turn.
+    /// An earlier task's mask: while the author still works, putting its card aside does not give the person the turn.
     @Test func aWorkingAuthorKeepsItsTaskUnderWorking() throws {
-        let raw = try board([task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "running")])
+        let raw = try board([task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "active", activity: "running")])
         let cards = [try card("c-chart", title: "The chart is ready", task: "t-chart", minimized: true)]
         let shown = raw.presenting(cards)
         #expect(shown.groups["t-chart"] == .working)
@@ -109,11 +109,11 @@ struct PhoneBoardTests {
         #expect(raw.presenting(cards).tasklessMinimized(cards).map(\.title) == ["Your phone is reading your Mac"])
     }
 
-    // INF-3588, the captain's report on INF-3586: a task's row should show its latest available card, and open the task
+    // The person's report on an earlier task: a task's row should show its latest available card, and open the task
     // only when no card is up. The row follows the Mac's `openTask` order (src/renderer/src/plugins/point/openTask.ts).
     private func row(_ id: String, kind: String = "work", status: String, waiting: String? = nil, step: String? = nil,
                      away: String? = nil) throws -> PhoneTask {
-        var row = task(id, key: "INF-21", title: "Explain the harbour launch window", status: status, activity: "idle")
+        var row = task(id, key: "HGM-21", title: "Explain the harbour launch window", status: status, activity: "idle")
         row["kind"] = kind
         if let waiting { row["waitingCardId"] = waiting }
         if let away { row["awayCardId"] = away }
@@ -121,7 +121,7 @@ struct PhoneBoardTests {
         return try #require(try board([row]).tasks.first)
     }
 
-    private func shown(_ id: String, task: String, at: Double, actions: Bool = false, by author: String = "crewmate",
+    private func shown(_ id: String, task: String, at: Double, actions: Bool = false, by author: String = "helper",
                        extra: [String: PhoneJSON] = [:]) throws -> PhoneCard {
         var value: [String: PhoneJSON] = [
             "id": .string(id), "title": .string(id), "author": .string(author), "taskId": .string(task),
@@ -129,7 +129,7 @@ struct PhoneBoardTests {
             "createdAt": .number(at),
             "actions": .array(actions ? [.object(["id": .string("merge"), "label": .string("Merge"), "default": .bool(true)])] : []),
         ]
-        if author == "firstmate" { value["meta"] = .string("firstmate"); value["taskId"] = nil }
+        if author == "gm" { value["meta"] = .string("gm"); value["taskId"] = nil }
         value.merge(extra) { _, new in new }
         return try PhoneCard(.object(value))
     }
@@ -146,7 +146,7 @@ struct PhoneBoardTests {
             try shown("c-other", task: "t-mast", at: 1_793_000_006_000),
         ]
         #expect(PhoneBoard.opening(task, in: cards, canChange: true) == .card("c-answer"))
-        // A card the captain replied under stays on the stack while its author answers, and shows as the newest.
+        // A card the person replied under stays on the stack while its author answers, and shows as the newest.
         let replied = try shown("c-replied", task: "t-harbour", at: 1_793_000_007_000,
                                 extra: ["awaiting": .string("answer"), "sentBackAt": .number(1_793_000_007_500)])
         #expect(PhoneBoard.opening(task, in: cards + [replied], canChange: true) == .card("c-replied"))
@@ -184,13 +184,13 @@ struct PhoneBoardTests {
         #expect(PhoneBoard.opening(try row("t-harbour", status: "open", step: "blocked"), in: [], canChange: true) == .record)
     }
 
-    /// INF-16580, the captain's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
+    /// The person's "dismiss the plan card and let it come back when critique is done"; its plan: opening the
     /// card early from its task on a phone shows it. Its row asks the computer's show-card move, which brings it forward.
     /// Only the card its task names comes forward: another task's card held for its close-out stays held, as on the Mac.
     @Test func aPlanAwayForItsCritiqueComesForwardFromItsRow() throws {
-        var harbour = task("t-harbour", key: "INF-21", title: "Explain the harbour launch window", status: "active", activity: "idle")
+        var harbour = task("t-harbour", key: "HGM-21", title: "Explain the harbour launch window", status: "active", activity: "idle")
         harbour["awayCardId"] = "c-plan"
-        let chart = task("t-chart", key: "INF-22", title: "Chart the northern entrance", status: "active", activity: "running")
+        let chart = task("t-chart", key: "HGM-22", title: "Chart the northern entrance", status: "active", activity: "running")
         let tasks = try board([harbour, chart])
         let task = try #require(tasks.tasks.first { $0.id == "t-harbour" })
         let cards = [
@@ -204,15 +204,15 @@ struct PhoneBoardTests {
         #expect(PhoneBoard.opening(task, in: cards, canChange: false) == .card("c-note"))
     }
 
-    /// INF-2928 piece 1, the captain's pick, until INF-2941: a first mate question's card names no task, so its row opens
+    /// The person's pick, until an earlier task: a GM question's card names no task, so its row opens
     /// the record, where Dismiss is.
-    @Test func aFirstMateQuestionOpensItsRecord() throws {
+    @Test func aGmQuestionOpensItsRecord() throws {
         let task = try row("t-question", kind: "decision", status: "open", waiting: "harbour-review-day")
-        let cards = [try shown("harbour-review-day", task: "t-question", at: 1_793_000_001_000, actions: true, by: "firstmate")]
+        let cards = [try shown("harbour-review-day", task: "t-question", at: 1_793_000_001_000, actions: true, by: "gm")]
         #expect(PhoneBoard.opening(task, in: cards, canChange: true) == .record)
     }
 
-    // INF-1854: re-reading a whole 1,227-row board on every task change stalled the phone's scene each couple of
+    // Re-reading a whole 1,227-row board on every task change stalled the phone's scene each couple of
     // seconds. A delta folds onto the board held, as the Mac's applyTaskBoardDelta does; only a gap re-reads.
     private func delta(base: Int, seq: Int, upserts: [[String: Any]], removed: [String],
                        added: [[String: String]] = [], unlinked: [[String: String]] = []) throws -> PhoneBoardDelta {
@@ -222,15 +222,15 @@ struct PhoneBoardTests {
     }
 
     @Test func aDeltaOnItsBaseGivesTheNextBoard() throws {
-        var later = task("t-tide", key: "INF-14", title: "Read the tide table", status: "open")
+        var later = task("t-tide", key: "HGM-14", title: "Read the tide table", status: "open")
         later["createdAt"] = 1_793_000_000_500
         let held = try board([
-            task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
-            task("t-buoys", key: "INF-13", title: "Count the buoys", status: "open"),
+            task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
+            task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "open"),
         ])
         let next = try #require(held.applying(delta(
             base: 41, seq: 42,
-            upserts: [later, task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "running")],
+            upserts: [later, task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "active", activity: "running")],
             removed: ["t-buoys"], added: [["fromId": "t-chart", "toId": "t-tide", "type": "blocks"]])))
         #expect(next.seq == 42)
         #expect(next.tasks.map(\.id) == ["t-chart", "t-tide"])
@@ -243,30 +243,30 @@ struct PhoneBoardTests {
     }
 
     @Test func aDeltaPastAGapAsksForTheWholeBoardAndAnOldOneChangesNothing() throws {
-        let held = try board([task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "open")])
+        let held = try board([task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "open")])
         #expect(held.applying(try delta(base: 43, seq: 44, upserts: [], removed: ["t-chart"])) == nil)
         let stale = try #require(held.applying(delta(base: 40, seq: 41, upserts: [], removed: ["t-chart"])))
         #expect(stale.seq == 41 && stale.tasks.map(\.id) == ["t-chart"])
     }
 
-    /// INF-2773: a reopen reads a run of deltas and folds them with one sort; the board is the one applying each in
+    /// A reopen reads a run of deltas and folds them with one sort; the board is the one applying each in
     /// turn gives, through an upsert after a removal, a task removed after its upsert, a link added then taken away,
     /// an older delta passed over, and a later gap that asks for the whole board.
     @Test func aRunOfDeltasGivesTheBoardThatApplyingEachInTurnGives() throws {
         func at(_ row: [String: Any], _ createdAt: Double) -> [String: Any] { var row = row; row["createdAt"] = createdAt; return row }
         let held = try board([
-            task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
-            at(task("t-buoys", key: "INF-13", title: "Count the buoys", status: "open"), 1_793_000_000_200),
+            task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "active", activity: "idle"),
+            at(task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "open"), 1_793_000_000_200),
         ])
         let run = [
             try delta(base: 40, seq: 41, upserts: [], removed: ["t-chart"]),
-            try delta(base: 41, seq: 42, upserts: [at(task("t-tide", key: "INF-14", title: "Read the tide table", status: "queued"), 1_793_000_000_100)],
+            try delta(base: 41, seq: 42, upserts: [at(task("t-tide", key: "HGM-14", title: "Read the tide table", status: "queued"), 1_793_000_000_100)],
                       removed: ["t-buoys"], added: [["fromId": "t-chart", "toId": "t-tide", "type": "blocks"]]),
-            try delta(base: 42, seq: 43, upserts: [at(task("t-buoys", key: "INF-13", title: "Count the buoys", status: "active", activity: "running"), 1_793_000_000_200)],
+            try delta(base: 42, seq: 43, upserts: [at(task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "active", activity: "running"), 1_793_000_000_200)],
                       removed: [], added: [["fromId": "t-buoys", "toId": "t-tide", "type": "blocks"]]),
-            try delta(base: 43, seq: 44, upserts: [at(task("t-mast", key: "INF-15", title: "Step the mast", status: "queued"), 1_793_000_000_100)],
+            try delta(base: 43, seq: 44, upserts: [at(task("t-mast", key: "HGM-15", title: "Step the mast", status: "queued"), 1_793_000_000_100)],
                       removed: ["t-tide"], unlinked: [["fromId": "t-chart", "toId": "t-tide", "type": "blocks"]]),
-            try delta(base: 44, seq: 45, upserts: [task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "done")], removed: []),
+            try delta(base: 44, seq: 45, upserts: [task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "done")], removed: []),
         ]
         let stepped = try run.reduce(held) { board, next in try #require(board.applying(next)) }
         let folded = try #require(held.applying(run: run))
@@ -279,13 +279,13 @@ struct PhoneBoardTests {
         #expect(held.applying(run: [try delta(base: 39, seq: 40, upserts: [], removed: ["t-chart"])])?.tasks.count == 2)
     }
 
-    /// INF-3764: a board read without its closed rows names the Done rows it left out; a delta that brings one or
+    /// A board read without its closed rows names the Done rows it left out; a delta that brings one or
     /// removes one takes it off that list, and Done counts the rows it left out until they are read.
     @Test func aBoardWithoutItsClosedRowsCountsTheDoneRowsItLeftOut() throws {
-        var done = task("t-anchor", key: "INF-11", title: "Set the anchor", status: "done")
+        var done = task("t-anchor", key: "HGM-11", title: "Set the anchor", status: "done")
         done["closedAt"] = 1_793_000_000_400
         let json: [String: Any] = [
-            "seq": 41, "tasks": [done, task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "open")],
+            "seq": 41, "tasks": [done, task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "open")],
             "projects": [["id": "proj-harbour", "name": "Harbour"]],
             "closedLeftOut": ["done": ["proj-harbour": ["t-a", "t-b"]]],
         ]
@@ -296,7 +296,7 @@ struct PhoneBoardTests {
         let searched = PhoneTaskList(board: held, cards: [], query: "anchor").parts.first { $0.section == .group(.landed) }
         #expect(searched?.count == searched?.rows.count)
 
-        var brought = task("t-a", key: "INF-9", title: "Sound the channel", status: "done")
+        var brought = task("t-a", key: "HGM-9", title: "Sound the channel", status: "done")
         brought["closedAt"] = 1_793_000_000_300
         let next = try #require(held.applying(delta(base: 41, seq: 42, upserts: [brought], removed: [])))
         #expect(next.closedLeftOut?.done["proj-harbour"] == ["t-b"])
@@ -304,7 +304,7 @@ struct PhoneBoardTests {
         #expect(emptied.leftOutDone == 0)
     }
 
-    // INF-6620 piece 5: tags on the phone, as the Mac's Tasks panel and task record read them (docs/task-tags.md).
+    // Tags on the phone, as the Mac's Tasks panel and task record read them (docs/task-tags.md).
     private func tagged(_ tasks: [[String: Any]], projectTags: [String]) throws -> PhoneBoard {
         let tags = projectTags.map { ["id": "tag-\($0)", "name": $0] }
         let json: [String: Any] = ["seq": 41, "tasks": tasks, "projects": [["id": "proj-harbour", "name": "Harbour", "tags": tags]]]
@@ -320,8 +320,8 @@ struct PhoneBoardTests {
     /// A card put aside with no task carries no tag: it counts under No tag and lists only under All tags or No tag.
     @Test func aCardPutAsideWithNoTaskListsOnlyUnderAllTagsOrNoTag() throws {
         let raw = try tagged([
-            carrying(task("t-buoys", key: "INF-13", title: "Count the buoys", status: "open"), ["bug"]),
-            task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "open"),
+            carrying(task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "open"), ["bug"]),
+            task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "open"),
         ], projectTags: ["bug", "idea"])
         let cards = [try card("c-note", title: "Your phone is reading your Mac", task: nil, minimized: true)]
         func aside(_ tag: String?) -> [String] {
@@ -338,8 +338,8 @@ struct PhoneBoardTests {
     /// The record's Tags row: the carried names, No tags once the project has tags, and no row while it has none.
     @Test func theRecordsTagsRowNamesTheTagsOrNoTags() throws {
         let raw = try tagged([
-            carrying(task("t-buoys", key: "INF-13", title: "Count the buoys", status: "open"), ["bug", "idea"]),
-            task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "open"),
+            carrying(task("t-buoys", key: "HGM-13", title: "Count the buoys", status: "open"), ["bug", "idea"]),
+            task("t-chart", key: "HGM-12", title: "Chart the northern entrance", status: "open"),
         ], projectTags: ["bug", "idea"])
         let buoys = try #require(raw.tasks.first { $0.id == "t-buoys" })
         let chart = try #require(raw.tasks.first { $0.id == "t-chart" })

@@ -17,11 +17,11 @@ import type { Played } from "./callTurns";
  * Speech lives only in these buffers and is never kept.
  */
 
-/** How much speech one piece sent to the first mate's computer holds. */
+/** How much speech one piece sent to the GM's computer holds. */
 const PIECE_MS = 100;
 /**
- * How much silence follows the captain's last words once they mute. The
- * provider ends a turn when it hears the captain stop, so without it words
+ * How much silence follows the person's last words once they mute. The
+ * provider ends a turn when it hears the person stop, so without it words
  * said just before a mute, or while the key is held, would wait unanswered
  * until the microphone opens again.
  */
@@ -55,7 +55,7 @@ export function base64Pcm16(pcm: string): Float32Array {
 }
 
 /**
- * What of the microphone leaves the window: pieces of the captain's speech
+ * What of the microphone leaves the window: pieces of the person's speech
  * while the microphone is open, `MUTE_TAIL_MS` of silence after it closes,
  * then nothing. Nothing said while it is closed is in any piece.
  */
@@ -64,7 +64,7 @@ export class SpeechGate {
   private heldSamples = 0;
   private tail = 0;
   private open: boolean;
-  /** How loud the captain is now; 0 while the microphone is closed. */
+  /** How loud the person is now; 0 while the microphone is closed. */
   level = 0;
 
   constructor(
@@ -77,7 +77,7 @@ export class SpeechGate {
   setOpen(open: boolean): void {
     if (open === this.open) return;
     this.open = open;
-    // Speech not sent yet when the captain mutes never leaves the window.
+    // Speech not sent yet when the person mutes never leaves the window.
     this.held = [];
     this.heldSamples = 0;
     this.level = 0;
@@ -137,7 +137,7 @@ export class CallCapture {
     this.gate.setOpen(open);
   }
 
-  /** How loud the captain is now, 0 to 1. */
+  /** How loud the person is now, 0 to 1. */
   get level(): number {
     return this.gate.level;
   }
@@ -207,7 +207,7 @@ export const SPEAKERS_POLL_MS = 10;
  */
 export const SPEAKERS_WAIT_MS = 10_000;
 
-/** The voice's speech, played in order as it comes, and cut when the captain talks over it. */
+/** The voice's speech, played in order as it comes, and cut when the person talks over it. */
 export class CallPlayback {
   private ctx: AudioContext | null = null;
   private heard: AnalyserNode | null = null;
@@ -270,7 +270,7 @@ export class CallPlayback {
     return { ctx, through: this.heard };
   }
 
-  /** How loud the first mate is now, 0 to 1. */
+  /** How loud the GM is now, 0 to 1. */
   get level(): number {
     if (!this.heard || !this.speaking) return 0;
     this.heard.getFloatTimeDomainData(this.samples as Float32Array<ArrayBuffer>);

@@ -7,7 +7,7 @@ You are the one agent the person talks to about their game. Helpers do the work 
 Most asks are a small job: one bug or one feature, where the person said what they want and it can be undone. Do it this way:
 - Start one helper at once. No plan, no parent task, no separate step to reproduce, no second guide and no skill named in the brief: this page is enough.
 - Send its own words and the outcome, not a list of how. One line does it:
-  `heygm-crew-axi spawn --title "<title>" --short-title "<2 or 3 words>" --goal "<what the player will notice when it works>" --user-words "<their exact words>" --repo-id "<id>" --shape-json '{"skipped_plan_because":"<why it is a small job>"}'`
+  `heygm-studio-axi spawn --title "<title>" --short-title "<2 or 3 words>" --goal "<what the player will notice when it works>" --user-words "<their exact words>" --repo-id "<id>" --shape-json '{"skipped_plan_because":"<why it is a small job>"}'`
 - Do not read the project first. The helper reads it anyway, and reading it twice costs twice. If it has a `game/` folder, tell the helper the person's answers are there.
 - Tell the helper to choose sensibly where the person left something open and to say what it chose, instead of asking.
 

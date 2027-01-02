@@ -11,7 +11,7 @@ import { type ResolveClaudeSettings, resolveSettings } from "./claudeAccess";
  * plugin following its own `defaultEnabled`), where Claude Code installed
  * each for the person (`installed_plugins.json`, user scope), and each
  * plugin's skill folders. Nothing else of a plugin - its hooks, MCP servers,
- * agents, commands or any other part - is read for a crewmate.
+ * agents, commands or any other part - is read for a helper.
  */
 
 /** One plugin as the reader serves it: its id, its manifest's name, its folder and its skills. */
@@ -26,7 +26,7 @@ export type ClaudePlugin = {
 export const PLUGIN_SET_ROOT = ".claude/plugins";
 
 /**
- * A plugin's top-level entries that never travel or reach a crewmate: every
+ * A plugin's top-level entries that never travel or reach a helper: every
  * component location Claude Code documents but skills, and how it was
  * fetched. Its manifest travels alone (`PLUGIN_MANIFEST`), for its name.
  */
@@ -125,7 +125,7 @@ const isFile = (path: string) => {
 /**
  * Whether `path`, its links followed, stays inside the plugin folder `root`,
  * its links followed too: a link to a file inside the plugin is its own,
- * one that leads outside it never reaches a crewmate or another computer.
+ * one that leads outside it never reaches a helper or another computer.
  */
 export function insidePlugin(root: string, path: string): boolean {
   try {

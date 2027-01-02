@@ -7,7 +7,7 @@ import {
   type WebSearchRow,
 } from "@shared/webSearch";
 import { describe, expect, it } from "vitest";
-import { crewWebSearch } from "../orchestrator/crewWebSearch";
+import { studioWebSearch } from "../orchestrator/studioWebSearch";
 import { placedProviderSearch } from "../placed/placedSpecs";
 import { LOCAL_MACHINE_ID, type SessionBinding } from "../session/session";
 import {
@@ -18,16 +18,16 @@ import {
 } from "./webSearchService";
 
 /**
- * The rule INF-10079's approved plan, part 3, sets for the Web search list:
+ * The rule an approved plan, part 3, sets for the Web search list:
  * a web search never sends its query to a row whose switch is off when that
  * row is asked. A bounded check: every case below runs on the real routing
  * code, and the expected answer is the rule itself, read off the switches at
- * the moment each row is asked. The search runs on the crewmate's own
+ * the moment each row is asked. The search runs on the helper's own
  * computer: at the home it reads the saved list itself, and on a computer
  * that runs work it asks the home for it, an answer that arrives later.
  */
 
-/** Where the search runs: at the home, or beside a crewmate on a computer that asks the home. */
+/** Where the search runs: at the home, or beside a helper on a computer that asks the home. */
 const PLACES = ["home", "beside"] as const;
 
 /** A row's switch as saved: on, off, or never switched (which starts on). */
@@ -47,15 +47,15 @@ function everyChoice(): WebSearchChoice[] {
   return choices;
 }
 
-/** The crewmates that may search: a Codex one, a Claude one, one on another Pi provider, and Antigravity. */
-const CREWMATES: { provider: string; backend: BackendId; own?: WebSearchPlanRow }[] = [
+/** The helpers that may search: a Codex one, a Claude one, one on another Pi provider, and Antigravity. */
+const HELPERS: { provider: string; backend: BackendId; own?: WebSearchPlanRow }[] = [
   { provider: "openai-codex", backend: "pi", own: "codex" },
   { provider: "anthropic-claude", backend: "claude", own: "claude" },
   { provider: "xai", backend: "pi" },
   { provider: "google-antigravity", backend: "antigravity" },
 ];
 
-/** Which plan rows have an account connected on the crewmate's computer. */
+/** Which plan rows have an account connected on the helper's computer. */
 const CONNECTED: Record<WebSearchPlanRow, boolean>[] = [
   { codex: false, claude: false },
   { codex: true, claude: false },
@@ -86,10 +86,10 @@ const TURNS: Turn[] = [
 ];
 
 describe("no web search reaches a row that is off", () => {
-  it("in every choice, crewmate, connection, row answer and mid-search switch", async () => {
+  it("in every choice, helper, connection, row answer and mid-search switch", async () => {
     let cases = 0;
     for (const saved of everyChoice())
-      for (const crewmate of CREWMATES)
+      for (const helper of HELPERS)
         for (const connected of CONNECTED)
           for (const codex of ANSWERS)
             for (const claude of ANSWERS)
@@ -107,14 +107,14 @@ describe("no web search reaches a row that is off", () => {
                         return outcomeOf(answers[id] ?? "none");
                       };
                     const service = new WebSearchService({
-                      // Beside a crewmate the list is the home's answer, a copy taken when asked.
+                      // Beside a helper the list is the home's answer, a copy taken when asked.
                       choice: place === "home" ? () => choice : async () => structuredClone(choice),
                       connected: (plan) => connected[plan],
                       rows: { codex: row("codex"), claude: row("claude"), exa: row("exa") },
                       recordUsage: () => {},
                     });
                     await service.search(
-                      { taskId: "task-1", ...(crewmate.own ? { own: crewmate.own } : {}) },
+                      { taskId: "task-1", ...(helper.own ? { own: helper.own } : {}) },
                       "electron showInactive",
                     );
                     for (const call of asked)
@@ -123,13 +123,13 @@ describe("no web search reaches a row that is off", () => {
                     expect(new Set(asked.map((call) => call.row)).size).toBe(asked.length);
                     cases += 1;
                   }
-    // 27 choices, 4 crewmates, 4 connections, 64 answer sets, 11 switch moments, 2 places.
+    // 27 choices, 4 helpers, 4 connections, 64 answer sets, 11 switch moments, 2 places.
     expect(cases).toBe(27 * 4 * 4 * 64 * 11 * 2);
   });
 
-  it("serves a crewmate its own provider's search only while that row is on, here or on another computer, until the switch goes off", async () => {
+  it("serves a helper its own provider's search only while that row is on, here or on another computer, until the switch goes off", async () => {
     for (const saved of everyChoice())
-      for (const crewmate of CREWMATES)
+      for (const helper of HELPERS)
         for (const connected of CONNECTED)
           for (const here of [true, false]) {
             const choice: WebSearchChoice = { ...saved };
@@ -145,11 +145,11 @@ describe("no web search reaches a row that is off", () => {
               recordUsage: () => {},
             });
             const binding = (
-              crewmate.backend === "pi"
+              helper.backend === "pi"
                 ? { backend: "pi", accountId: "acct-1", runtime: {} }
-                : { backend: crewmate.backend, accountId: "acct-1" }
+                : { backend: helper.backend, accountId: "acct-1" }
             ) as SessionBinding;
-            const served = crewWebSearch(
+            const served = studioWebSearch(
               {
                 webSearch: service,
                 machines: { listsChange: () => true } as never,
@@ -159,24 +159,24 @@ describe("no web search reaches a row that is off", () => {
                 taskId: "task-1",
                 machineId: here ? LOCAL_MACHINE_ID : "device-2",
                 cwd: "/work",
-                model: { provider: crewmate.provider, id: "a-model" },
+                model: { provider: helper.provider, id: "a-model" },
               } as never,
               binding,
             );
-            const what = JSON.stringify({ saved, crewmate, here });
+            const what = JSON.stringify({ saved, helper, here });
             const keepsOwn = served.providerSearch !== false;
-            if (crewmate.own && keepsOwn) {
-              expect(saved[crewmate.own], what).not.toBe(false);
+            if (helper.own && keepsOwn) {
+              expect(saved[helper.own], what).not.toBe(false);
               // A session that keeps its own plan's search, here or there, asks the row before each search.
               expect(typeof served.providerSearch, what).toBe("function");
             }
-            // A Codex crewmate's own search always goes through the routed tool, which reads the list at each call.
-            if (crewmate.own === "codex") expect(served.providerSearch).toBe(false);
+            // A Codex helper's own search always goes through the routed tool, which reads the list at each call.
+            if (helper.own === "codex") expect(served.providerSearch).toBe(false);
             const gate = served.providerSearch;
-            if (typeof gate === "function" && crewmate.own) {
+            if (typeof gate === "function" && helper.own) {
               expect(gate(), what).toBe(true);
               // The session opened; then the person turns its row off; its next search asks and is refused.
-              choice[crewmate.own] = false;
+              choice[helper.own] = false;
               expect(gate(), what).toBe(false);
               // A computer that runs work is told to ask its home before each search.
               if (!here) expect(placedProviderSearch(gate), what).toBe("ask");
@@ -184,9 +184,9 @@ describe("no web search reaches a row that is off", () => {
             // There the list it asks for is the home's as it stands now.
             if (!here && (served.onWebSearch || served.providerSearch)) {
               expect((await served.webSearchChoice?.())?.choice, what).toEqual(choice);
-              if (crewmate.own) {
-                choice[crewmate.own] = false;
-                expect((await served.webSearchChoice?.())?.choice[crewmate.own], what).toBe(false);
+              if (helper.own) {
+                choice[helper.own] = false;
+                expect((await served.webSearchChoice?.())?.choice[helper.own], what).toBe(false);
               }
             }
           }
@@ -242,11 +242,11 @@ function isOn(choice: WebSearchChoice, row: WebSearchRow): boolean {
 }
 
 describe("no web search reaches a row that is off, with the services a person adds", () => {
-  it("in every choice, added services and their order, crewmate, service answer and mid-search change", async () => {
+  it("in every choice, added services and their order, helper, service answer and mid-search change", async () => {
     let cases = 0;
     const SERVICE_ANSWERS: Answer[] = ["pages", "none", "limited", "refused"];
     for (const saved of everyChoiceWithServices())
-      for (const crewmate of CREWMATES)
+      for (const helper of HELPERS)
         for (const brave of SERVICE_ANSWERS)
           for (const exaKey of SERVICE_ANSWERS)
             for (const change of CHANGES)
@@ -286,7 +286,7 @@ describe("no web search reaches a row that is off, with the services a person ad
                   recordUsage: () => {},
                 });
                 await service.search(
-                  { taskId: "task-1", ...(crewmate.own ? { own: crewmate.own } : {}) },
+                  { taskId: "task-1", ...(helper.own ? { own: helper.own } : {}) },
                   "electron showInactive",
                 );
                 for (const call of asked)
@@ -294,7 +294,7 @@ describe("no web search reaches a row that is off, with the services a person ad
                 expect(new Set(asked.map((call) => call.row)).size).toBe(asked.length);
                 cases += 1;
               }
-    // 270 choices, 4 crewmates, 16 service answer pairs, 15 changes, 2 places.
+    // 270 choices, 4 helpers, 16 service answer pairs, 15 changes, 2 places.
     expect(cases).toBe(270 * 4 * 16 * 15 * 2);
   });
 

@@ -39,28 +39,28 @@ const passed = (iid: number) => ({
 });
 
 /**
- * INF-3759 piece 1, the captain's approved plan for batches of their own
+ * The person's approved plan for batches of their own
  * "on GitHub (incl. Enterprise) and GitLab": on GitLab the batch is one
  * merge request, and a batch of several merges without squash so main keeps
- * "one commit per change". INF-7343's approved plan, the captain's pick
+ * "one commit per change". An approved plan, the person's pick
  * "Keep the batch's commit as written, for every one-change batch": a batch
  * of one merges without squash too, so GitLab keeps the commit the app
  * wrote. A batch whose pipeline failed holds, and Try again in Settings, by
  * keys, combines it again on the same merge request.
  *
- * Real git supplies three crewmates' commits and the app's own combine and
+ * Real git supplies three helpers' commits and the app's own combine and
  * push; a disposable GitLab serves a project on batched pull requests,
  * a passed pipeline on each pushed branch, the merge requests the app
  * opens and their pipelines, and records each merge, writing it to the
  * project's default branch as GitLab does: a squash commit, or a merge
- * commit over the batch's commits. The crewmates' moves are scripted
+ * commit over the batch's commits. The helpers' moves are scripted
  * (`scenarios/ownBatch.ts`). One journey: its sections share the project
  * and each needs the batch before it. Completion signals are GitLab's own
  * records: the merge requests opened, the merges accepted, the default
  * branch's commits and each task's close. Requires desktop Electron and
  * local git; no real sign-in or shared merge request.
  */
-test("approved changes of a GitLab project merge in batches of the captain's own: one kept as written, two kept as their own commits after Try again by keys", async () => {
+test("approved changes of a GitLab project merge in batches of the person's own: one kept as written, two kept as their own commits after Try again by keys", async () => {
   test.setTimeout(5 * 60_000);
   const userDataDir = scratchDir("heygm-gitlab-own-batches-");
   const repoDir = join(userDataDir, "field-notes");
@@ -125,7 +125,7 @@ test("approved changes of a GitLab project merge in batches of the captain's own
     const cardTitles = async () =>
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
 
-    // Three crewmates each commit a change, save its story and put up its merge card.
+    // Three helpers each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
     await input.fill(ownBatchPrompt("field-notes", changes));
     await input.press("Enter");

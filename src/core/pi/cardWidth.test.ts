@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { contentCardWidth, decidedCardWidth } from "./cardWidth";
 
 /**
- * The width a card's body asks for (the captain's Q5 A of 2026-09-28): closed
+ * The width a card's body asks for (the person's Q5 A of 2026-09-28): closed
  * facts the host reads off the markup and the verified pictures, then the
  * author's hint, which only widens.
  */
@@ -83,18 +83,18 @@ describe("the width a card's body asks for", () => {
 
   it("is wide for a picture group of two or more, never for a lone picture's figure", () => {
     const group =
-      '<figure class="inf-pictures"><img src="a.png" alt="a"><img src="b.png" alt="b"></figure>';
+      '<figure class="gm-pictures"><img src="a.png" alt="a"><img src="b.png" alt="b"></figure>';
     expect(contentCardWidth(`${ANSWER}${group}`)).toBe("wide");
-    const lone = '<figure class="inf-pictures"><img src="a.png" alt="a"></figure>';
+    const lone = '<figure class="gm-pictures"><img src="a.png" alt="a"></figure>';
     expect(contentCardWidth(`${ANSWER}${lone}`)).toBe("regular");
   });
 
-  // INF-11387's plan, parts 2 and any-card-wording: a card goes wide when it
+  // A plan, parts 2 and any-card-wording: a card goes wide when it
   // holds old and new wording, which every reader sets side by side.
   it("is wide for old and new wording set side by side", () => {
     const wordings =
-      "<figure data-inf-wording><blockquote data-inf-before>Ask before merging.</blockquote>" +
-      "<blockquote data-inf-after>Ask before merging in docs.</blockquote></figure>";
+      "<figure data-gm-wording><blockquote data-gm-before>Ask before merging.</blockquote>" +
+      "<blockquote data-gm-after>Ask before merging in docs.</blockquote></figure>";
     expect(contentCardWidth(`${ANSWER}${wordings}`)).toBe("wide");
   });
 

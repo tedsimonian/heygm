@@ -13,7 +13,7 @@ import { mergedTree, rebased, unread } from "./stackReplay";
  * `version` back then clashes, though its own work landed. Neither half is
  * enough alone. A change merged ahead of it under the same subject is under
  * `version`'s own work, never the last of it, and a commit of the default
- * branch its crewmate copied on top is not under its subject.
+ * branch its helper copied on top is not under its subject.
  */
 export async function ownLanding(
   repoDir: string,

@@ -3,7 +3,7 @@ import { ACTIONS } from "../../src/shared/actions";
 import { showCard, shownCard } from "./stack";
 
 /**
- * The first mate's hand-over cards as the journeys read them
+ * The GM's hand-over cards as the journeys read them
  * (docs/primitives/app-actions.md, "Hand over"): the card a line offers, worded by
  * the host's own offer from the value and what the window reads, the card
  * once it shows its one dismissal, and the way back from Settings.

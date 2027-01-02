@@ -67,12 +67,12 @@ export function routingRow(
 }
 
 /**
- * How a routing record or the first mate's allowance line names a held
+ * How a routing record or the GM's allowance line names a held
  * reading, so none passes it off as fresh: when it was measured, as an age
  * in whole minutes.
  */
 export function heldReadingNote(heldReadingAt: number, nowMs: number): string {
-  // i18n-exempt: a routing record's words, read by the first mate's model, never shown as is.
+  // i18n-exempt: a routing record's words, read by the GM's model, never shown as is.
   return `held reading, measured ${Math.max(0, Math.round((nowMs - heldReadingAt) / 60_000))}m ago`;
 }
 
@@ -421,7 +421,7 @@ export function buildModelsCatalog(
   // Spend-priority order: the scope whose paid
   // allowance is most on track to expire unused comes first, among models
   // projected to last through their resets before those projected to run
-  // out (INF-898). Models without a measurable signal keep runway order
+  // out. Models without a measurable signal keep runway order
   // among themselves - unknown is not zero, and headroom is still real
   // evidence.
   catalog.sort(

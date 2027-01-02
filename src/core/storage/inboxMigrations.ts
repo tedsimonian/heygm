@@ -4,7 +4,7 @@ import { INBOX_GRACE_MS, inboxContentHash } from "./inboxStore";
 
 /**
  * The durable inbox's migrations (docs/inbox.md) that need code: a row's
- * content hash, its origin, its retry clock, and the crew's response records.
+ * content hash, its origin, its retry clock, and the studio's response records.
  * Each is a step of the ledger (migrations.ts) and runs once, by its number.
  */
 
@@ -39,14 +39,14 @@ function legacyInboxOrigin(row: {
   payload: string;
   ref: string | null;
 }): string | null {
-  if (row.recipient !== "firstmate" && row.recipient !== "supervision") return null;
+  if (row.recipient !== "gm" && row.recipient !== "supervision") return null;
   const payload = row.payload;
-  if (payload.startsWith("[fm-op] scheduled")) return "scheduled";
-  if (payload.startsWith("[fm-op] fleet event escalated to you")) return "supervision";
-  if (/(?:^|\n)\[fm-op\].* reported on task ([a-z0-9-]+) /.test(payload)) {
-    return "crewmate-report";
+  if (payload.startsWith("[gm-op] scheduled")) return "scheduled";
+  if (payload.startsWith("[gm-op] fleet event escalated to you")) return "supervision";
+  if (/(?:^|\n)\[gm-op\].* reported on task ([a-z0-9-]+) /.test(payload)) {
+    return "helper-report";
   }
-  if (row.ref === "captain-turn" && payload.startsWith("[user]\n")) return "captain";
+  if (row.ref === "person-turn" && payload.startsWith("[user]\n")) return "person";
   return "agent";
 }
 
@@ -79,7 +79,7 @@ export function migrateIdleRecovery(db: AppDatabase): void {
 }
 
 /**
- * A task lane stuck at its provider (INF-3714's direction A, docs/inbox.md
+ * A task lane stuck at its provider (docs/inbox.md
  * "Stuck at its provider"): the words of the last provider failure a row met
  * (`refusal`, their hash), how many failures in a row met those same words
  * (`refusals`), and when the lane stopped retrying (`stuck_at`).
@@ -91,7 +91,7 @@ export function addProviderRefusals(db: AppDatabase): void {
 }
 
 /**
- * A task lane held after the app stopped under its turn (INF-9988 part 6,
+ * A task lane held after the app stopped under its turn (an earlier task,
  * docs/inbox.md "A turn the app stops under twice"): how many unexpected
  * ends in a row cut a turn serving the row (`crashes`), and, beside
  * `stuck_at`, how many held the lane (`stuck_crashes`, null for a lane stuck
@@ -104,7 +104,7 @@ export function addCrashCounts(db: AppDatabase): void {
 }
 
 /** The inbox owns these additive records; worker closure never cascades into them. */
-export function addCrewResponses(db: AppDatabase): void {
+export function addStudioResponses(db: AppDatabase): void {
   db.exec(`
     CREATE TABLE response_requests (
       id TEXT PRIMARY KEY,
@@ -119,7 +119,7 @@ export function addCrewResponses(db: AppDatabase): void {
       created_at INTEGER NOT NULL
     );
     CREATE INDEX response_requests_target ON response_requests (target_task, state, created_at);
-    CREATE TABLE crew_responses (
+    CREATE TABLE studio_responses (
       response_id TEXT PRIMARY KEY,
       request_id TEXT NOT NULL REFERENCES response_requests(id),
       contributor_task TEXT NOT NULL,
@@ -131,6 +131,6 @@ export function addCrewResponses(db: AppDatabase): void {
       delivered_at INTEGER,
       handled_at INTEGER
     );
-    CREATE INDEX crew_responses_request ON crew_responses (request_id, contributor_task, at);
+    CREATE INDEX studio_responses_request ON studio_responses (request_id, contributor_task, at);
   `);
 }

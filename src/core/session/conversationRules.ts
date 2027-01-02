@@ -2,10 +2,10 @@ import type { JobExit } from "../jobs/jobManager";
 import type { ClientBackgroundTask } from "./session";
 
 /**
- * The rules about a crewmate's conversation that hold wherever it runs, on
- * the home or on a computer that runs work (docs/helper.md, "A new
+ * The rules about a helper's conversation that hold wherever it runs, on
+ * the home or on a computer that runs work (docs/work-mode.md, "A new
  * feature"): written once here and read by both sides' holders, the home's
- * crew (`CrewSessions`, `CrewToolHooks`, `CrewSupervisor`, boot recovery)
+ * studio (`StudioSessions`, `StudioToolHooks`, `StudioSupervisor`, boot recovery)
  * and a computer's `SessionHost`. What differs between them is where the
  * rows are kept (`JobRowStore`) and how an owner is told (`JobEnds.tell`).
  *
@@ -16,11 +16,11 @@ import type { ClientBackgroundTask } from "./session";
  *   that ended with its client - reaches its owner exactly once, across any
  *   restart of either computer: its row stays kept until its owner's home
  *   has kept the end, and the home keeps each job's end once.
- * - The provider's retries a crewmate's turn gets.
+ * - The provider's retries a helper's turn gets.
  */
 
-/** The provider's retries a crewmate's turn gets when routing named none. */
-export const CREWMATE_RETRIES = 2;
+/** The provider's retries a helper's turn gets when routing named none. */
+export const HELPER_RETRIES = 2;
 
 /** What a holder knows of one conversation now. */
 export type ConversationFacts = {
@@ -28,7 +28,7 @@ export type ConversationFacts = {
   opening: boolean;
   /** A prompt's turn its holder started, from its start until its end is written. */
   turn: boolean;
-  /** The live session says it works: a prompt's turn, or one its crewmate carries on by itself. */
+  /** The live session says it works: a prompt's turn, or one its helper carries on by itself. */
   streaming: boolean;
   /** Background tasks its own client runs (a Claude conversation's). */
   clientTasks: number;
@@ -65,7 +65,7 @@ export function keepsClient(
  */
 export type JobRow = {
   id: string;
-  /** The task, or `firstmate`, that started it. */
+  /** The task, or `gm`, that started it. */
   ownerId: string;
   command: string;
   /** On the clock of the computer it runs on. */
@@ -108,7 +108,7 @@ export type JobRowStore = {
   atomically?<T>(run: () => T): T;
 };
 
-/** Rows that end with their holder, for a crew whose app keeps none of its own. */
+/** Rows that end with their holder, for a studio whose app keeps none of its own. */
 export function memoryJobRows(): JobRowStore {
   const rows = new Map<string, JobRow>();
   return {
@@ -271,7 +271,7 @@ export class JobEnds {
   /**
    * The owner's client ended while its computer runs on (it was let go, it
    * moved, or it stopped by itself), and each background task it still ran
-   * ended with it: each end is told once, so its crewmate never waits on it.
+   * ended with it: each end is told once, so its helper never waits on it.
    */
   clientEnded(ownerId: string): void {
     const kept = this.client.get(ownerId);

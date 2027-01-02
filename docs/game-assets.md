@@ -25,10 +25,10 @@ The app answers one thing: where the game's folder is, and the person's limit.
 
 ## Where it works
 
-- Every crewmate whose task runs on the first mate's computer has the command, in a project's working copy or in its task folder.
+- Every helper whose task runs on the GM's computer has the command, in a project's working copy or in its task folder.
 - A reader that takes in untrusted data does not, like every other command that writes.
-- A task on another of the person's computers does not have it yet, because the command's app half is answered only by the first mate's computer.
-  The skill tells a crewmate without the command to say so and never to call an asset checked.
+- A task on another of the person's computers does not have it yet, because the command's app half is answered only by the GM's computer.
+  The skill tells a helper without the command to say so and never to call an asset checked.
 - The phone apps show nothing of it: the limit is set on the computer, beside the cost limit of a task.
 
 ## The asset folder
@@ -68,7 +68,7 @@ A person can hand over files they already have, such as a folder of packs they b
 
 1. `scan <folder> --pack <name>` measures every file and writes a plan in the task's folder, outside the game, because it holds the folder's full path.
    Each row has a suggested kind and name, read from the words in the file's path, and none is marked.
-2. The crewmate marks and corrects the rows the game needs.
+2. The helper marks and corrects the rows the game needs.
 3. `bring <plan>` adds the marked rows, or with `--all` every file that passed, through the same check as `add`, and each record says which `pack` it came from.
 
 - The pack is only read, and so is the game until `bring`.
@@ -128,7 +128,7 @@ The $1 is a starting guess.
 - `SettingsStore.setPaidJobLimit` is the one writer, and only the person's own click reaches it: a model cannot raise the limit.
 
 `price` only answers whether to ask.
-It cannot stop a crewmate that reaches a paid service some other way; that stop belongs to the connection the job goes through.
+It cannot stop a helper that reaches a paid service some other way; that stop belongs to the connection the job goes through.
 
 ## Previews
 
@@ -140,7 +140,7 @@ a changed copy of a screenshot,
 one picture from the person's own plan,
 and a small try-out in the game only when a still cannot answer the question.
 A preview says that it is one, never enters `art/ready`, and so needs no record.
-How to make one is this runbook's; when the first mate offers one belongs to its own guidance.
+How to make one is this runbook's; when the GM offers one belongs to its own guidance.
 
 ## Import
 

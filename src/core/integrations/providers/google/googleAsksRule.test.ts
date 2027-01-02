@@ -7,14 +7,14 @@ import { seedTask } from "../../../tasks/seedTask";
 import type { IntegrationCaller } from "../../binding";
 
 /**
- * INF-10361, the captain's answer "Reads and changes: HeyGM asks only
+ * The person's answer "Reads and changes: HeyGM asks only
  * before sends", as one rule (docs/integrations.md, "The rules"):
  * HeyGM puts its own card before a Google call exactly when the call is
  * a send not set to Always allowed, a read or change the person set to Asks
  * you, a read or change not set to Always allowed while the record of Asks
  * you choices cannot be read, or any call of an unsafe data reader but a
- * read the person saved at Always allowed (INF-10853, the captain's yes to
- * "a reader runs a Google read only when the captain saved an explicit Always
+ * read the person saved at Always allowed (the person's yes to
+ * "a reader runs a Google read only when the person saved an explicit Always
  * allowed grant for it"); every other Google call goes straight to Google,
  * and a call with a blank reason is refused before either, except a panel's,
  * whose reason is its manifest's.
@@ -29,7 +29,7 @@ afterEach(async () => {
   for (const run of cleanup.splice(0).reverse()) await run();
 });
 
-const CALLERS = ["task", "firstmate", "reader", "panel"] as const;
+const CALLERS = ["task", "gm", "reader", "panel"] as const;
 const EFFECTS = ["reads", "changes", "sends"] as const;
 const CHOICES = ["untouched", "asks", "always"] as const;
 const RECORDS = ["readable", "missing", "unreadable"] as const;
@@ -86,7 +86,7 @@ async function worldFor(choice: Choice, record: Record_): Promise<GoogleWorld> {
 function callerOf(caller: Caller): IntegrationCaller {
   if (caller === "task") return { kind: "task", taskId: "task-1" };
   if (caller === "reader") return { kind: "task", taskId: "reader-1" };
-  if (caller === "firstmate") return { kind: "firstmate" };
+  if (caller === "gm") return { kind: "gm" };
   return {
     kind: "panel",
     panel: {
@@ -100,7 +100,7 @@ function callerOf(caller: Caller): IntegrationCaller {
 const kept = (world: GoogleWorld) =>
   (world.tasks.get("task-1")?.delivery?.writeAsks?.length ?? 0) +
   (world.tasks.get("reader-1")?.delivery?.writeAsks?.length ?? 0) +
-  world.firstmateAsks.length +
+  world.gmAsks.length +
   world.panelAsks.length;
 
 async function observed(

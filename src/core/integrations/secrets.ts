@@ -4,7 +4,7 @@ import type { KeyUnavailable, UseState } from "../secrets/requests";
 
 /**
  * Where an integration keeps a key (docs/integrations.md, "Keys"): in
- * Secrets (docs/secrets.md, "App services"), as a hidden entry the crew's
+ * Secrets (docs/secrets.md, "App services"), as a hidden entry the studio's
  * catalog never lists, used only through a broker the binding registers -
  * so a value is applied to one checked request, or given to one checked
  * program as it starts, inside the protected owner and never returns to the

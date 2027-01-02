@@ -12,14 +12,14 @@ import { CardService } from "./cardService";
 import { requiredActionCard } from "./requiredActionCard";
 
 /**
- * Shared cards (INF-2214's approved second piece, carried out by INF-2225;
+ * Shared cards (an earlier task's approved second piece, carried out by an earlier task;
  * docs/card-threads.md "Shared cards", docs/required-actions.md "Correcting
- * the words"). The captain approved that any crewmate or first mate may
+ * the words"). The person approved that any helper or GM may
  * write on a card without a per-card grant, recorded as itself, while the
  * card keeps its author, task, lifecycle and answerer; that a final answer
- * names the captain message it ends; and that a receipt says only what the
+ * names the person message it ends; and that a receipt says only what the
  * host saved. The required action is DOP-217's: its words named a remover
- * the captain could not find on the PC.
+ * the person could not find on the PC.
  */
 
 const REMOVER = "C:\\FleetCheckSetup\\shell-pc-job-host-remove.cmd";
@@ -33,11 +33,11 @@ function setup(now: () => number = () => 1_000) {
     now,
     tasks,
     cardStore,
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: (shown) => pushes.push(shown),
   });
@@ -52,12 +52,12 @@ function setup(now: () => number = () => 1_000) {
   };
 }
 
-const t2 = { actor: "crewmate", taskId: "t2" } as const;
-const firstmate = { actor: "firstmate" } as const;
+const t2 = { actor: "helper", taskId: "t2" } as const;
+const gm = { actor: "gm" } as const;
 
-/** A crewmate note on t1, on the captain's stage. */
+/** A helper note on t1, on the person's stage. */
 function noteOnT1(cards: CardService): string {
-  const id = cards.emitCrewmateCard(
+  const id = cards.emitHelperCard(
     "t1",
     {
       title: "Run the job host remover",
@@ -66,7 +66,7 @@ function noteOnT1(cards: CardService): string {
     },
     "m",
   );
-  cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+  cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
   return id;
 }
 
@@ -93,9 +93,9 @@ function requiredAction(f: ReturnType<typeof setup>) {
     },
     true,
   );
-  const row = f.tasks.listOpen().find((task) => task.delivery?.captainAction);
+  const row = f.tasks.listOpen().find((task) => task.delivery?.personAction);
   if (!row) throw new Error("no required action");
-  const action = f.tasks.delivery.presentCaptainAction(row.id);
+  const action = f.tasks.delivery.presentPersonAction(row.id);
   if (!action) throw new Error("not presented");
   f.cards.put(requiredActionCard(row.id, action, 1_000, { filedFrom: () => "DOP-208" }));
   return { taskId: row.id, cardId: action.cardId };
@@ -114,7 +114,7 @@ describe("shared cards", () => {
     const id = noteOnT1(f.cards);
     const before = f.cards.get(id) as Card;
     const read = f.cards.cardRead(id);
-    expect(read).toMatchObject({ id, author: "crewmate", open: true, revision: before.offerId });
+    expect(read).toMatchObject({ id, author: "helper", open: true, revision: before.offerId });
 
     const result = f.cards.contribute(
       t2,
@@ -125,13 +125,13 @@ describe("shared cards", () => {
     expect(result).toMatchObject({
       effect: "revised",
       cardId: id,
-      contributor: { actor: "crewmate", taskId: "t2", label: `the helper on ${key}` },
+      contributor: { actor: "helper", taskId: "t2", label: `the helper on ${key}` },
       unchanged: ["author", "task", "lifecycle", "answerer"],
       display: "held",
     });
     const after = f.cards.get(id) as Card;
     expect(after).toMatchObject({
-      author: "crewmate",
+      author: "helper",
       taskId: "t1",
       lifecycleId: before.lifecycleId,
       body: `<p>Run ${REMOVER}.</p>`,
@@ -147,12 +147,12 @@ describe("shared cards", () => {
       "The user sees the new version when your turn ends.",
     );
 
-    // The stage keeps the version the captain had until the writer's own
+    // The stage keeps the version the person had until the writer's own
     // turn ends; the card's author closing out does not release it.
     expect(f.cards.shown(id)?.body).toBe(before.body);
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.shown(id)?.body).toBe(before.body);
-    f.cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
     expect(f.cards.shown(id)?.body).toBe(after.body);
   });
 
@@ -161,7 +161,7 @@ describe("shared cards", () => {
     const id = noteOnT1(f.cards);
     const read = f.cards.cardRead(id);
     f.cards.contribute(
-      firstmate,
+      gm,
       { id, title: "Run the remover", body: "<p>First fix.</p>", actions: [] },
       { expectedRevision: read?.revision },
     );
@@ -203,10 +203,10 @@ describe("shared cards", () => {
     ).toMatchObject({ effect: "refused" });
   });
 
-  it("ends only the captain message a line names, and a queued answerer then hears that answer", () => {
+  it("ends only the person message a line names, and a queued answerer then hears that answer", () => {
     const f = setup();
     const id = noteOnT1(f.cards);
-    const asked = f.cards.addMessage(id, "captain", "Where is the remover?");
+    const asked = f.cards.addMessage(id, "person", "Where is the remover?");
     const card = f.cards.get(id) as Card;
     expect(card.awaiting).toBe("answer");
     expect(f.cards.cardRead(id)?.waitingOn).toEqual({
@@ -235,10 +235,10 @@ describe("shared cards", () => {
     expect(f.cards.get(id)?.awaiting).not.toBe("answer");
     expect(f.cards.answeredByContributor(id, asked.id)?.text).toBe(`It is at ${REMOVER}.`);
 
-    // The card's own crewmate, queued behind that answer, hears it: its
+    // The card's own helper, queued behind that answer, hears it: its
     // line is a comment, and the question is not answered twice.
     const late = f.cards.replyAs(
-      { actor: "crewmate", taskId: "t1" },
+      { actor: "helper", taskId: "t1" },
       { cardId: id, text: "The remover is on the share." },
     );
     expect(late).toMatchObject({
@@ -251,28 +251,28 @@ describe("shared cards", () => {
   });
 
   it("leaves the question open after its author's handoff line, and ends it with the line that names it", () => {
-    // The captain's choice on handoff-ends-question: "Only a line that says
+    // The person's choice on handoff-ends-question: "Only a line that says
     // it answers it; a handoff stays open".
     const f = setup();
     const id = noteOnT1(f.cards);
-    const asked = f.cards.addMessage(id, "captain", "Where is the remover?");
+    const asked = f.cards.addMessage(id, "person", "Where is the remover?");
     expect(
-      f.cards.replyFromCrewmate("t1", { cardId: id, text: "I asked the shell PC task to look." }),
+      f.cards.replyFromHelper("t1", { cardId: id, text: "I asked the shell PC task to look." }),
     ).toContain(`The user's message ${asked.id} still waits`);
     expect(f.cards.get(id)?.awaiting).toBe("answer");
-    // A revision whose reply names nothing is refused (INF-2884), and one
+    // A revision whose reply names nothing is refused, and one
     // marked a progress note leaves it open too.
     const title = (f.cards.get(id) as Card).title;
     const body = "<p>Looking for the remover.</p>";
     const revision = { id, title, body, actions: [], reply: "Updated it." };
-    expect(() => f.cards.emitCrewmateCard("t1", revision, "m")).toThrow(
+    expect(() => f.cards.emitHelperCard("t1", revision, "m")).toThrow(
       `answers_message ${asked.id}`,
     );
-    f.cards.emitCrewmateCard("t1", { ...revision, interim: true }, "m");
+    f.cards.emitHelperCard("t1", { ...revision, interim: true }, "m");
     expect(f.cards.get(id)?.awaiting).toBe("answer");
 
     expect(
-      f.cards.replyFromCrewmate("t1", {
+      f.cards.replyFromHelper("t1", {
         cardId: id,
         text: `It is at ${REMOVER}.`,
         answersMessage: asked.id,
@@ -284,7 +284,7 @@ describe("shared cards", () => {
   });
 
   it("ends the author's own turn holds while another writer's revision waits, and that writer's turn end releases the card", () => {
-    // INF-2555: the author's close-out skipped a card another writer had
+    // The author's close-out skipped a card another writer had
     // revised, so its answer stayed held and its next revision was refused.
     const f = setup();
     const id = noteOnT1(f.cards);
@@ -294,8 +294,8 @@ describe("shared cards", () => {
       { id, title: before.title, body: `<p>Run ${REMOVER}.</p>`, actions: [] },
       { expectedRevision: before.offerId, reason: "The remover's path was missing" },
     );
-    const asked = f.cards.addMessage(id, "captain", "Which PC is it on?");
-    const t1 = { actor: "crewmate", taskId: "t1" } as const;
+    const asked = f.cards.addMessage(id, "person", "Which PC is it on?");
+    const t1 = { actor: "helper", taskId: "t1" } as const;
     expect(
       f.cards.replyAs(t1, { cardId: id, text: "The shell PC.", answersMessage: asked.id }),
     ).toMatchObject({ answered: asked.id });
@@ -303,42 +303,42 @@ describe("shared cards", () => {
 
     // The author's turn ends: the card still waits for the other writer,
     // and the author's next turn revises without being refused.
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
     const body = `<p>Run ${REMOVER} as an administrator.</p>`;
     expect(() =>
-      f.cards.emitCrewmateCard("t1", { id, title: before.title, body, actions: [] }, "m"),
+      f.cards.emitHelperCard("t1", { id, title: before.title, body, actions: [] }, "m"),
     ).not.toThrow();
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
 
-    f.cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBeUndefined();
     expect(f.cards.shown(id)?.body).toBe(body);
   });
 
   it("brings back another writer's named answer when that writer's turn ends", () => {
-    // INF-2555: a named answer from someone other than the card's author
+    // A named answer from someone other than the card's author
     // waited for the author's next turn end, which may never come.
     const f = setup();
     const id = noteOnT1(f.cards);
-    const asked = f.cards.addMessage(id, "captain", "Where is the remover?");
+    const asked = f.cards.addMessage(id, "person", "Where is the remover?");
     f.cards.replyAs(t2, { cardId: id, text: `It is at ${REMOVER}.`, answersMessage: asked.id });
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
-    f.cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBeUndefined();
   });
 
   it("holds another writer's revision and its named answer together until that writer's turn ends", () => {
     // docs/card-threads.md, "Shared cards": another writer's write reaches
     // the stage when that writer's turn ends, never the author's; one write
-    // that revises the card and answers the captain moves as one.
+    // that revises the card and answers the person moves as one.
     const f = setup();
     const id = noteOnT1(f.cards);
     const before = f.cards.get(id) as Card;
-    const asked = f.cards.addMessage(id, "captain", "Where is the remover?");
+    const asked = f.cards.addMessage(id, "person", "Where is the remover?");
     const body = `<p>Run ${REMOVER}.</p>`;
     const result = f.cards.contribute(
       t2,
@@ -349,35 +349,35 @@ describe("shared cards", () => {
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
     expect(f.cards.shown(id)?.body).toBe(before.body);
 
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
     expect(f.cards.shown(id)?.body).toBe(before.body);
 
-    f.cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBeUndefined();
     expect(f.cards.shown(id)?.body).toBe(body);
   });
 
   it("leaves the author's turn end alone when another writer's revision is not held", () => {
-    // INF-2555: the first mate's revision of an idle card shows at once, so
+    // The GM's revision of an idle card shows at once, so
     // nothing waits for its turn end and the author's answer comes back
     // when the author's turn ends.
     const f = setup();
     const id = noteOnT1(f.cards);
     const before = f.cards.get(id) as Card;
     const result = f.cards.contribute(
-      firstmate,
+      gm,
       { id, title: before.title, body: `<p>Run ${REMOVER}.</p>`, actions: [] },
       { expectedRevision: before.offerId, reason: "The remover's path was missing" },
     );
     expect(result).toMatchObject({ effect: "revised", display: "available" });
-    const asked = f.cards.addMessage(id, "captain", "Which PC is it on?");
+    const asked = f.cards.addMessage(id, "person", "Which PC is it on?");
     f.cards.replyAs(
-      { actor: "crewmate", taskId: "t1" },
+      { actor: "helper", taskId: "t1" },
       { cardId: id, text: "The shell PC.", answersMessage: asked.id },
     );
     expect(f.cards.get(id)?.awaiting).toBe("close-out");
-    f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+    f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
     expect(f.cards.get(id)?.awaiting).toBeUndefined();
   });
 
@@ -385,7 +385,7 @@ describe("shared cards", () => {
     [
       "its author withdraws it",
       (f: ReturnType<typeof setup>, id: string) => {
-        f.cards.close(id, { kind: "crewmate", taskId: "t1" });
+        f.cards.close(id, { kind: "helper", taskId: "t1" });
       },
     ],
     [
@@ -397,7 +397,7 @@ describe("shared cards", () => {
   ])(
     "forgets another writer once %s, so the card returning under its id comes up with its author's turn end",
     (_how, leave) => {
-      // INF-2555: the other writer's record outlived the card, so the author's
+      // The other writer's record outlived the card, so the author's
       // every close-out then skipped a card returning under the same id.
       const f = setup();
       const id = noteOnT1(f.cards);
@@ -408,12 +408,12 @@ describe("shared cards", () => {
         { expectedRevision: before.offerId, reason: "The remover's path was missing" },
       );
       leave(f, id);
-      f.cards.closeOut({ kind: "crewmate", taskId: "t2" }, "idle");
+      f.cards.closeOut({ kind: "helper", taskId: "t2" }, "idle");
 
       const body = `<p>Run ${REMOVER} as an administrator.</p>`;
-      f.cards.emitCrewmateCard("t1", { id, title: before.title, body, actions: [] }, "m");
+      f.cards.emitHelperCard("t1", { id, title: before.title, body, actions: [] }, "m");
       expect(f.cards.get(id)?.lifecycleId).not.toBe(before.lifecycleId);
-      f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+      f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
       expect(f.cards.get(id)?.awaiting).toBeUndefined();
       expect(f.cards.shown(id)?.body).toBe(body);
     },
@@ -423,7 +423,7 @@ describe("shared cards", () => {
     const f = setup();
     const id = noteOnT1(f.cards);
     const read = f.cards.cardRead(id);
-    // INF-2794: the captain's Got it closes the note.
+    // The person's Got it closes the note.
     f.cards.pressNote(f.cards.get(id) as Card);
     const closed = f.cardStore.get(id) as Card;
 
@@ -458,23 +458,23 @@ describe("shared cards", () => {
     });
   });
 
-  // INF-10198 finding 3, which the captain chose to build: three answers
-  // were refused because the card closed seconds after the captain replied
+  // Which the person chose to build: three answers
+  // were refused because the card closed seconds after the person replied
   // under it (their click, a returned browser, the author's close).
-  it("answers the captain's newest message on a card's latest showing after the card has ended", () => {
+  it("answers the person's newest message on a card's latest showing after the card has ended", () => {
     const f = setup(() => Date.now());
     vi.setSystemTime(new Date("2026-12-06T02:44:00Z"));
     const id = noteOnT1(f.cards);
     vi.setSystemTime(new Date("2026-12-06T02:44:10Z"));
-    const earlier = f.cards.addMessage(id, "captain", "Is it signed in?");
+    const earlier = f.cards.addMessage(id, "person", "Is it signed in?");
     vi.setSystemTime(new Date("2026-12-06T02:44:20Z"));
-    const asked = f.cards.addMessage(id, "captain", "Why is the spinner still turning?");
+    const asked = f.cards.addMessage(id, "person", "Why is the spinner still turning?");
     vi.setSystemTime(new Date("2026-12-06T02:44:47Z"));
-    f.cards.close(id, { kind: "crewmate", taskId: "t1" }, "The sign-in finished.");
+    f.cards.close(id, { kind: "helper", taskId: "t1" }, "The sign-in finished.");
     expect(f.cards.get(id)).toBeUndefined();
 
     const older = f.cards.replyAs(
-      { actor: "crewmate", taskId: "t1" },
+      { actor: "helper", taskId: "t1" },
       { cardId: id, text: "Yes, it is signed in.", answersMessage: earlier.id },
     );
     expect(older).toMatchObject({ effect: "refused" });
@@ -482,7 +482,7 @@ describe("shared cards", () => {
 
     vi.setSystemTime(new Date("2026-12-06T02:45:09Z"));
     const answer = f.cards.replyAs(
-      { actor: "crewmate", taskId: "t1" },
+      { actor: "helper", taskId: "t1" },
       {
         cardId: id,
         text: "The spinner was the site's own; the sign-in finished.",
@@ -507,24 +507,24 @@ describe("shared cards", () => {
     vi.setSystemTime(new Date("2026-12-06T02:40:00Z"));
     const id = noteOnT1(f.cards);
     vi.setSystemTime(new Date("2026-12-06T02:41:00Z"));
-    const asked = f.cards.addMessage(id, "captain", "What has been in the line?");
-    f.cards.close(id, { kind: "crewmate", taskId: "t1" }, "Moved on.");
+    const asked = f.cards.addMessage(id, "person", "What has been in the line?");
+    f.cards.close(id, { kind: "helper", taskId: "t1" }, "Moved on.");
     vi.setSystemTime(new Date("2026-12-06T02:50:00Z"));
-    f.cards.emitCrewmateCard(
+    f.cards.emitHelperCard(
       "t1",
       { id, title: "Run the job host remover", body: "<p>Run it again.</p>", actions: [] },
       "m",
     );
-    f.cards.close(id, { kind: "crewmate", taskId: "t1" }, "Done again.");
+    f.cards.close(id, { kind: "helper", taskId: "t1" }, "Done again.");
 
     const stale = f.cards.replyAs(
-      { actor: "crewmate", taskId: "t1" },
+      { actor: "helper", taskId: "t1" },
       { cardId: id, text: "Two builds.", answersMessage: asked.id },
     );
     expect(stale).toMatchObject({ effect: "refused" });
     expect(stale.refusal).toContain("latest showing");
     expect(
-      f.cards.replyAs({ actor: "crewmate", taskId: "t1" }, { cardId: id, text: "Two builds." }),
+      f.cards.replyAs({ actor: "helper", taskId: "t1" }, { cardId: id, text: "Two builds." }),
     ).toMatchObject({ effect: "reply-only", clarification: true });
   });
 
@@ -571,8 +571,8 @@ describe("shared cards", () => {
     expect(settle.refusal).toContain("carries an effect");
     expect(f.cards.get(id)?.actions).toEqual([]);
 
-    f.cards.hostCards.addFirstmateQuietCard("<p>Your GM has not answered for ten minutes.</p>");
-    const quiet = f.cards.get("card-fm-quiet") as Card;
+    f.cards.hostCards.addGmQuietCard("<p>Your GM has not answered for ten minutes.</p>");
+    const quiet = f.cards.get("card-gm-quiet") as Card;
     const app = f.cards.contribute(
       t2,
       { id: quiet.id, title: quiet.title, body: "<p>It is answering now.</p>", actions: [] },
@@ -633,26 +633,26 @@ describe("shared cards", () => {
 
   /**
    * Formal verification, bounded check. The rule, from the goal of the
-   * follow-up a review of the first mate's card reach filed, and INF-17157's
+   * follow-up a review of the GM's card reach filed, and an earlier task's
    * for the last two: a write on another author's card that names reads,
    * sql, files, holds_place or asks_again is refused in words, as the card's
    * other owned fields are, for both authors, and the card keeps its own.
    * Before, the write took only the card's words and dropped the rest with
    * no word.
    *
-   * Every case: three writer and author pairs (another task's crewmate on a
-   * crewmate's card, the first mate on a crewmate's card, a crewmate on the
-   * first mate's card), a revision or a reply alone, the card open or
+   * Every case: three writer and author pairs (another task's helper on a
+   * helper's card, the GM on a helper's card, a helper on the
+   * GM's card), a revision or a reply alone, the card open or
    * closed, and each of the 32 subsets of the five fields the write names -
-   * 384 cases through `CardService.contribute`, the door the crewmate's
-   * emit_card and the first mate's both write through.
+   * 384 cases through `CardService.contribute`, the door the helper's
+   * emit_card and the GM's both write through.
    */
   it("refuses reads, views, files, holds_place and asks_again on another author's card for every writer, write and card state, and the card keeps its own", () => {
     const LOG = "run 1: 12 passed, 0 failed\n";
     const fileOf = (taskId: string, name: string, text: string) => {
       const sha256 = createHash("sha256").update(text).digest("hex");
       const id = `${taskId}-${sha256.slice(0, 32)}`;
-      const cards = `/Users/someone/Library/Application Support/heygm/crewmates/${taskId}/cards`;
+      const cards = `/Users/someone/Library/Application Support/heygm/helpers/${taskId}/cards`;
       return { id, name, bytes: Buffer.byteLength(text), sha256, path: `${cards}/${id}.file` };
     };
     const own = {
@@ -668,9 +668,9 @@ describe("shared cards", () => {
       asksAgain: { card: "card-t1-board", why: "The board gained a column." },
     };
     const PAIRS = [
-      { writer: t2, author: "crewmate" },
-      { writer: firstmate, author: "crewmate" },
-      { writer: t2, author: "firstmate" },
+      { writer: t2, author: "helper" },
+      { writer: gm, author: "helper" },
+      { writer: t2, author: "gm" },
     ] as const;
     const FIELDS = ["reads", "sql", "files", "holdsPlace", "asksAgain"] as const;
     const SERVED = {
@@ -694,10 +694,10 @@ describe("shared cards", () => {
           for (const fields of subsets) {
             const words = { title: "Tasks on the record, live", body: "<p>Tasks: -</p>" };
             const id =
-              author === "crewmate"
-                ? f.cards.emitCrewmateCard("t1", { ...words, actions: [], ...own }, "m")
-                : f.cards.addFirstmateCard({ ...words, actions: [], ...own });
-            if (author === "crewmate") f.cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
+              author === "helper"
+                ? f.cards.emitHelperCard("t1", { ...words, actions: [], ...own }, "m")
+                : f.cards.addGmCard({ ...words, actions: [], ...own });
+            if (author === "helper") f.cards.closeOut({ kind: "helper", taskId: "t1" }, "idle");
             const read = f.cards.cardRead(id);
             if (state === "closed") f.cards.pressNote(f.cards.get(id) as Card);
             const before = (f.cards.get(id) ?? f.cardStore.get(id)) as Card;
@@ -758,10 +758,10 @@ describe("shared cards", () => {
   it("corrects the DOP-217 remover path on its required action, keeping the filing and moving the generation", () => {
     const f = setup();
     const { taskId, cardId } = requiredAction(f);
-    f.cards.addMessage(cardId, "captain", "Where is the remover? I cannot find it on the PC.");
+    f.cards.addMessage(cardId, "person", "Where is the remover? I cannot find it on the PC.");
     const read = f.cards.cardRead(cardId);
     expect(read?.requiredAction).toMatchObject({ generation: 1, state: "ready" });
-    const filing = f.tasks.get(taskId)?.delivery?.captainAction;
+    const filing = f.tasks.get(taskId)?.delivery?.personAction;
 
     const correct = (generation: number, operationId: string, instructions: string[]) =>
       f.cards.reviseRequiredAction(t2, {
@@ -781,7 +781,7 @@ describe("shared cards", () => {
       expect.arrayContaining(["target", "filing", "completion", "state", "title", "criterion"]),
     );
 
-    const action = f.tasks.get(taskId)?.delivery?.captainAction;
+    const action = f.tasks.get(taskId)?.delivery?.personAction;
     expect(action).toMatchObject({ generation: 2, state: "ready", presentedGeneration: 2 });
     expect(action?.requirements[0]).toMatchObject({
       source: filing?.requirements[0]?.source,
@@ -790,7 +790,7 @@ describe("shared cards", () => {
       corrections: [
         {
           operationId: "op-1",
-          actor: "crewmate",
+          actor: "helper",
           taskId: "t2",
           generation: 2,
           previous: { instructions: filing?.requirements[0]?.action.instructions },
@@ -803,12 +803,12 @@ describe("shared cards", () => {
     expect(
       f.cards.thread(cardId).messages.map((line) => [line.who, line.contributor?.taskId]),
     ).toEqual([
-      ["captain", undefined],
+      ["person", undefined],
       ["host", "t2"],
     ]);
     expect(f.cards.get(cardId)?.awaiting).toBe("answer");
 
-    expect(f.tasks.delivery.completeCaptainAction(taskId, 1, "confirmed")).toBe(false);
+    expect(f.tasks.delivery.completePersonAction(taskId, 1, "confirmed")).toBe(false);
 
     expect(correct(1, "op-2", ["Something else."])).toMatchObject({
       effect: "refused",
@@ -820,6 +820,6 @@ describe("shared cards", () => {
       generation: 2,
       repeated: true,
     });
-    expect(f.tasks.get(taskId)?.delivery?.captainAction?.generation).toBe(2);
+    expect(f.tasks.get(taskId)?.delivery?.personAction?.generation).toBe(2);
   });
 });

@@ -70,7 +70,7 @@ export function SlotBadge({ slot = "medium", style }: SlotBadgeProps) {
       }}
     >
       <SlotBars slot={slot} />
-      <span className="fm-slot-word">{b.label}</span>
+      <span className="gm-slot-word">{b.label}</span>
     </span>
   );
 }

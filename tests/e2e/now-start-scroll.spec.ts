@@ -9,7 +9,7 @@ import { expandDock, nowFrame, nowRowGroup, openGroup } from "./rails";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * INF-1951: the captain wants to hover and Start consecutive backlog rows
+ * The person wants to hover and Start consecutive backlog rows
  * without the Tasks panel pulling the started task's new group into view.
  * Data: the reproduction's 60 on-request tasks and isolated mock provider.
  * Completion: two pointer starts reach Working, leave the next row visible
@@ -62,7 +62,7 @@ test("sequential pointer Starts keep the backlog in view; keyboard Start reveals
     const scroller = page.locator('[data-side-panel="now"] [data-side-panel-body]');
     const row = (n: number) => frame.locator(`[data-now-row="scroll-${n}"]`);
     const start = (n: number) => frame.locator(`[data-now-start="scroll-${n}"]`);
-    // INF-2395: record the actual dispatch behind each group transition,
+    // Record the actual dispatch behind each group transition,
     // not just the drawing that previously remained queued after Start.
     const started = async (n: number) => {
       const task = await page.evaluate((id) => window.heygm.tasks.detail(id), `scroll-${n}`);

@@ -68,7 +68,7 @@ export const COMPUTER_PRIVATE_NETWORK_CHANGE = "computer-private-network";
  * What a paired phone says of its own Tailscale (`phone-tailscale`): whether
  * Tailscale in its app runs, and whether it holds a private-network address
  * of its own, as the Tailscale app gives it, so Settings -> Devices can say
- * whether it reaches the first mate's computer from another network.
+ * whether it reaches the GM's computer from another network.
  */
 export const phoneTailscaleSchema = z.strictObject({
   inApp: z.boolean(),
@@ -94,17 +94,17 @@ export const COMPUTER_TAILNET_CHANGE = "computer-tailnet";
 
 /** Orders the home asks a connected work computer for its own built-in Tailscale device. */
 export const tailscaleOrders = {
-  "inf:tailscale:status": {
+  "gm:tailscale:status": {
     effect: "read",
     request: z.tuple([]),
     response: tailscaleStatusSchema,
   },
-  "inf:tailscale:set": {
+  "gm:tailscale:set": {
     effect: "change",
     request: z.tuple([z.strictObject({ enabled: z.boolean() })]),
     response: tailscaleStatusSchema,
   },
-  "inf:tailscale:logout": {
+  "gm:tailscale:logout": {
     effect: "change",
     request: z.tuple([]),
     response: tailscaleStatusSchema,

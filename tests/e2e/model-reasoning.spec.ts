@@ -4,14 +4,14 @@ import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { expectClaudeConnected, launchSignedInClaude } from "./claudeAccount";
-import { launchClaudeCrew } from "./claudeCrew";
-import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
+import { launchClaudeStudio } from "./claudeStudio";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { levelLane, openModelsBoard } from "./modelsBoard";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { claudeStarter } from "./starters";
+import { CLAUDE_STUDIO_PROMPT_MARKER } from "./studioScripts";
 
 const GROK_DISABLED = "acct_grok_off";
 const GROK_PERSONAL = "acct_grok1";
@@ -98,10 +98,10 @@ async function open(app: LaunchedApp) {
  * carries its row. Until a launch's first allowance read builds that catalog,
  * or a catalog read rebuilds it over the saved reading, the board names a
  * model by the account's own name for it, and by the catalog's name after
- * (`ModelSlots.view`). The two agree for Opus since INF-713; before it the
+ * (`ModelSlots.view`). The two agree for Opus since an earlier task; before it the
  * first launch on hosted Linux named Opus "claude-opus-5-5" and the relaunch
  * "Claude Opus 5.5", so a name read before the catalog missed the boxes
- * (verify run 39474081020, INF-686). The wait is the launch's own work, for
+ * (verify run 39474081020). The wait is the launch's own work, for
  * as long as the test allows.
  */
 async function catalogedOpus(app: LaunchedApp): Promise<SlotModelView> {
@@ -162,14 +162,14 @@ test("independent model reasoning persists, restores inherited defaults and reco
       high: { chosen: "high", effective: { level: "high" } },
       medium: { chosen: "low", effective: { level: "low" } },
     });
-    await refuseNext(app.app, "inf:models:reasoning:set");
+    await refuseNext(app.app, "gm:models:reasoning:set");
     await high.selectOption("low");
     await expect(modelPill(board, "high", key).locator("..").getByRole("alert")).toBeVisible();
     await expect(high).toHaveValue("high");
-    if (process.env.FM_REASONING_EVIDENCE_DIR)
+    if (process.env.GM_REASONING_EVIDENCE_DIR)
       await regionShot(
         levelLane(board, "high"),
-        join(process.env.FM_REASONING_EVIDENCE_DIR, "refusal-after.png"),
+        join(process.env.GM_REASONING_EVIDENCE_DIR, "refusal-after.png"),
       );
     await expect(high).toBeEnabled();
     await expect(high).toHaveAttribute("aria-busy", "false");
@@ -213,8 +213,8 @@ test("independent model reasoning persists, restores inherited defaults and reco
   }
 });
 
-test("new Quick crew conversations use the saved level while running conversations keep their opening reasoning", async () => {
-  const app = await launchClaudeCrew();
+test("new Quick studio conversations use the saved level while running conversations keep their opening reasoning", async () => {
+  const app = await launchClaudeStudio();
   try {
     const board = await open(app);
     const starter = claudeStarter("low");
@@ -231,7 +231,7 @@ test("new Quick crew conversations use the saved level while running conversatio
     await expect(control).toHaveValue("high");
     await pressKey(control, "Escape");
     const input = promptInput(app.page);
-    const firstTitle = `reasoning first ${CLAUDE_CREW_PROMPT_MARKER}`;
+    const firstTitle = `reasoning first ${CLAUDE_STUDIO_PROMPT_MARKER}`;
     await input.fill(`${SPAWN_PROMPT_MARKER} ${firstTitle}`);
     await pressKey(input, "Enter");
     const findTask = async (title: string) =>
@@ -240,7 +240,7 @@ test("new Quick crew conversations use the saved level while running conversatio
       );
     await expect.poll(async () => (await findTask(firstTitle))?.id).toBeTruthy();
     const first = await findTask(firstTitle);
-    if (!first) throw new Error("The first crew did not start");
+    if (!first) throw new Error("The first studio did not start");
     const detail = (id: string) =>
       app.page.evaluate((taskId) => window.heygm.tasks.detail(taskId), id);
     await expect.poll(async () => (await detail(first.id)).reasoning).toEqual({ level: "high" });
@@ -253,12 +253,12 @@ test("new Quick crew conversations use the saved level while running conversatio
     await next.selectOption("");
     await expect(next).toHaveValue("");
     await pressKey(next, "Escape");
-    const secondTitle = `reasoning second ${CLAUDE_CREW_PROMPT_MARKER}`;
+    const secondTitle = `reasoning second ${CLAUDE_STUDIO_PROMPT_MARKER}`;
     await input.fill(`${SPAWN_PROMPT_MARKER} ${secondTitle}`);
     await pressKey(input, "Enter");
     await expect.poll(async () => (await findTask(secondTitle))?.id).toBeTruthy();
     const second = await findTask(secondTitle);
-    if (!second) throw new Error("The second crew did not start");
+    if (!second) throw new Error("The second studio did not start");
     await expect
       .poll(async () => (await detail(second.id)).reasoning)
       .toEqual({ level: "low", lower: "quick" });
@@ -276,8 +276,8 @@ test("new Quick crew conversations use the saved level while running conversatio
     };
     writeFileSync(
       join(
-        process.env.FM_REASONING_EVIDENCE_DIR ?? test.info().outputPath("."),
-        "crew-reasoning.json",
+        process.env.GM_REASONING_EVIDENCE_DIR ?? test.info().outputPath("."),
+        "studio-reasoning.json",
       ),
       JSON.stringify(evidence, null, 2),
     );
@@ -285,7 +285,7 @@ test("new Quick crew conversations use the saved level while running conversatio
       true,
     );
     expect(evidence.requests?.some((request) => request.output_config.effort === "low")).toBe(true);
-    app.mockProvider?.releaseHeldCrew();
+    app.mockProvider?.releaseHeldStudio();
   } finally {
     await app.close();
   }

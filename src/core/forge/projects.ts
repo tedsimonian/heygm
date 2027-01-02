@@ -4,9 +4,9 @@ import { renderSignInRefusal, signInRefusal } from "./signInRefusal";
 
 /**
  * locate_project's remote half (git integration PR 1.2): the person's
- * projects where they live, from the app's own sign-in, so the Firstmate's
+ * projects where they live, from the app's own sign-in, so the GM's
  * "which project?" card is one call rather than a request for a link. No
- * new tool - the Firstmate's count stays 24.
+ * new tool - the GM's count stays 24.
  *
  * With a sign-in, the listing reads every page the host gives, looks up an
  * exact owner/name (or a pasted address) on its own, matches loosely
@@ -32,7 +32,7 @@ export type RemoteHost = {
   nestedNamespace?: boolean;
 };
 
-/** What a captain wrote for a project, reduced to the owner/name it may mean, or null. */
+/** What a person wrote for a project, reduced to the owner/name it may mean, or null. */
 export function exactName(written: string, nestedNamespace = false): string | null {
   const text = written
     .trim()

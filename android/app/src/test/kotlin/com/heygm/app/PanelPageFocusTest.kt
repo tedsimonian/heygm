@@ -65,11 +65,11 @@ import org.robolectric.annotation.Config
 
 /**
  * On a touch screen, a panel's page that holds focus hands focus to no field when it leaves. The bug (found on
- * INF-16661): a page takes focus as a press lifts in it (`PressWebView`), and when it then mounts again (a new version of
+ * an earlier task): a page takes focus as a press lifts in it (`PressWebView`), and when it then mounts again (a new version of
  * the panel, a changed grant, a renderer Android ended), stops and shows Retry, or is released as Home's row turns to
  * another card, its view leaves the window still focused. Compose then searched from it and focused the next field it
  * found, a neighbouring card's reply field on Home or the message box under the Panels tab, which opens the keyboard with
- * nothing pressed, as a card's body did before `focusLeavesPageOnPress` (INF-13233).
+ * nothing pressed, as a card's body did before `focusLeavesPageOnPress`.
  *
  * Home's row is `CardRow`'s: a pager keyed by card with a neighbour on each side, each a text card whose reply field sits
  * under its scroll (`CardPage`), around a panel's card at the row's full height (`PanelCardPage`); as on Home, only the
@@ -127,7 +127,7 @@ class PanelPageFocusTest {
                     factory = ::Page,
                     modifier = Modifier.fillMaxWidth().height(320.dp).padding(horizontal = 16.dp).focusLeavesPageOnPress(input),
                 )
-                Text("Sent by the docs crewmate", Modifier.padding(16.dp))
+                Text("Sent by the docs helper", Modifier.padding(16.dp))
             }
             BasicTextField("", {}, Modifier.fillMaxWidth().height(48.dp).testTag("reply-${card.id}"))
         }

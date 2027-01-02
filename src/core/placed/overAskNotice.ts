@@ -12,21 +12,21 @@ export type OverAskUse =
 
 export type OverAskFacts = {
   kind: "heavy-run-over-ask";
-  /** The computer whose line holds the run, as the captain names it. */
+  /** The computer whose line holds the run, as the person names it. */
   label: string;
   hold: string;
   demand: LoadDemand;
   use: OverAskUse;
-  /** The app moved the command its crewmate waited on to the background to deliver this. */
+  /** The app moved the command its helper waited on to the background to deliver this. */
   moved?: true;
 };
 
 /**
- * Tells a task's crewmate that its running heavy run is far over its ask, once
+ * Tells a task's helper that its running heavy run is far over its ask, once
  * for each level of each resource (`overAsk`). A run that passed several levels
  * hears only the highest, and the lower ones never after it. It needs no
  * waiting run, no memory pressure and no scheduler, and only informs: nothing
- * here stops, pauses or re-queues a run (INF-1621).
+ * here stops, pauses or re-queues a run.
  */
 export class OverAskNotice {
   /** The highest level told of each run and resource, by the once-name less its level. */
@@ -34,7 +34,7 @@ export class OverAskNotice {
 
   constructor(
     private readonly options: {
-      /** Whether the task is open or active, so a crewmate can hear it. */
+      /** Whether the task is open or active, so a helper can hear it. */
       open: (taskId: string) => boolean;
       /** Whether the task's lane already took this once-name, across restarts. */
       woken: (taskId: string, once: string) => boolean;

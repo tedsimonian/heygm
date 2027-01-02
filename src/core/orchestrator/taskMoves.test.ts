@@ -1,6 +1,6 @@
 /**
- * How a started task moves (docs/helper.md, "Moving a started task";
- * INF-849 for a move to another provider; `TaskMoves`): where a task
+ * How a started task moves (docs/work-mode.md, "Moving a started task";
+ * an earlier task for a move to another provider; `TaskMoves`): where a task
  * could move now and why each other computer cannot take it, the refusals
  * a move to a computer or a provider meets before anything is written, a
  * move cancelled before it crosses, and the move facts a task's record
@@ -20,21 +20,21 @@ import { moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it, vi } from "vitest";
+import { pngImage } from "../../../tests/helpers/images";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   catalogLessRouter,
-  type FakeCrewmate,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  type FakeHelper,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { pngImage } from "../../../tests/helpers/images";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { keepImages } from "../attachments";
 import { seatTool } from "../axi/appToolWords";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
-import type { CrewMachines } from "../placed/crewMachines";
+import type { StudioMachines } from "../placed/studioMachines";
 import type { SessionSpec } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
@@ -42,7 +42,7 @@ import { seedProject } from "../workspace/seedProject";
 import { moveTaskAsked } from "./cancelledOnCard";
 import { describeStatus } from "./settleService";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const MINI = "mini-device";
 const AIR = "air-device";
@@ -77,13 +77,13 @@ function computers() {
       modelAccounts: { has: () => id === MINI },
     }),
     moveIn,
-  } as unknown as CrewMachines;
+  } as unknown as StudioMachines;
   return { machines, moveIn };
 }
 
 async function withComputers() {
   const { machines, moveIn } = computers();
-  const h = setup(fakeCrewmate(), { machines });
+  const h = setup(fakeHelper(), { machines });
   const repo = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -109,7 +109,7 @@ function started(
     id,
     title: fields.title ?? "Fix the meter",
     repoId: fields.repoId ?? h.repo.id,
-    branch: `fm/task-${id}`,
+    branch: `heygm/task-${id}`,
     worktreeDir: `/work/${id}`,
     sessionFile: `/sessions/${id}.jsonl`,
     model: CODEX,
@@ -125,7 +125,7 @@ function handle(record: TaskRecord | undefined): string {
 }
 
 function move(fields: Partial<ComputerMove>): ComputerMove {
-  return { from: RUNS_ON_THIS_MAC, to: MINI, by: "captain", at: 1, phase: "waiting", ...fields };
+  return { from: RUNS_ON_THIS_MAC, to: MINI, by: "person", at: 1, phase: "waiting", ...fields };
 }
 
 describe("a started task's move", () => {
@@ -167,8 +167,8 @@ describe("a started task's move", () => {
   // to turn it on.
   it("refuses a move to a computer whose Can take work is off", async () => {
     const { machines } = computers();
-    const h = setup(fakeCrewmate(), {
-      machines: { ...machines, takesNewWork: (id: string) => id !== MINI } as CrewMachines,
+    const h = setup(fakeHelper(), {
+      machines: { ...machines, takesNewWork: (id: string) => id !== MINI } as StudioMachines,
     });
     seedProject(h.db, {
       id: "meter",
@@ -180,7 +180,7 @@ describe("a started task's move", () => {
       id: "t1",
       title: "Fix the meter",
       repoId: "meter",
-      branch: "fm/task-t1",
+      branch: "heygm/task-t1",
       worktreeDir: "/work/t1",
       sessionFile: "/sessions/t1.jsonl",
       model: CODEX,
@@ -196,7 +196,7 @@ describe("a started task's move", () => {
     });
   });
 
-  // INF-7295's plan, the captain's "why do we have tasks that can't be read?":
+  // A plan, the person's "why do we have tasks that can't be read?":
   // the home move's Ready list reads which refusal is a computer that did not
   // answer, while the window's list stays as it was.
   it("marks only the refusal of a computer out of reach as not answering", async () => {
@@ -241,7 +241,7 @@ describe("a started task's move", () => {
 
     for (const [id, text] of Object.entries(refusals)) {
       expect(await h.supervisor.moves.moveOptions(id)).toEqual({ ok: false, text });
-      expect(await h.supervisor.moves.requestComputerMove(id, MINI, "captain")).toEqual({
+      expect(await h.supervisor.moves.requestComputerMove(id, MINI, "person")).toEqual({
         ok: false,
         text,
       });
@@ -255,12 +255,12 @@ describe("a started task's move", () => {
     const waiting = started(h, "waiting");
     h.tasks.placement.setComputerMove("waiting", move({ phase: "waiting" }), {
       text: "the user asked to move it",
-      actor: "captain",
+      actor: "person",
     });
     const finishing = started(h, "finishing");
     h.tasks.placement.setComputerMove("finishing", move({ phase: "retiring" }), {
       text: "it moved",
-      actor: "captain",
+      actor: "person",
     });
     const onOld = started(h, "on-old", { deviceId: OLD });
     const onAway = started(h, "on-away", { deviceId: AWAY });
@@ -278,7 +278,7 @@ describe("a started task's move", () => {
       text: "HeyGM on Office iMac cannot move a started task yet. Update it first.",
     });
     // Out of reach and holding none of its commits here, nothing could continue elsewhere
-    // (docs/helper.md, "Moving a task off a computer that is out of reach").
+    // (docs/work-mode.md, "Moving a task off a computer that is out of reach").
     expect(await h.supervisor.moves.moveOptions("on-away")).toEqual({
       ok: false,
       text: `${handle(onAway)} stays on Spare MacBook Pro: ${moveOutOfReach("Spare MacBook Pro")} ${HERE.This} holds none of its commits, so nothing could continue elsewhere. Wait for Spare MacBook Pro to be back, or drop the task.`,
@@ -300,7 +300,7 @@ describe("a started task's move", () => {
     const h = await withComputers();
     const record = started(h, "t1");
     const ask = (to: string, keep: string[] = []) =>
-      h.supervisor.moves.requestComputerMove("t1", to, "firstmate", keep);
+      h.supervisor.moves.requestComputerMove("t1", to, "gm", keep);
 
     expect(await ask("Basement Mac")).toMatchObject({ ok: false });
     expect(await ask("automatic")).toEqual({
@@ -324,7 +324,7 @@ describe("a started task's move", () => {
       ok: false,
       text: `${handle(record)} cannot move: ${moveOutOfReach("Spare MacBook Pro")}`,
     });
-    expect(await h.supervisor.moves.requestComputerMove("nope", MINI, "captain")).toEqual({
+    expect(await h.supervisor.moves.requestComputerMove("nope", MINI, "person")).toEqual({
       ok: false,
       text: 'Unknown task "nope".',
     });
@@ -338,7 +338,7 @@ describe("a started task's move", () => {
   it("cancels only a move still waiting for its pause, and says why it cannot cancel any other", async () => {
     const h = await withComputers();
     const record = started(h, "t1");
-    expect(await h.supervisor.moves.cancelComputerMove("t1", "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove("t1", "person")).toEqual({
       ok: false,
       text: `${handle(record)} is not moving to another computer.`,
     });
@@ -346,7 +346,7 @@ describe("a started task's move", () => {
       text: "its move did not finish",
       actor: "host",
     });
-    expect(await h.supervisor.moves.cancelComputerMove("t1", "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove("t1", "person")).toEqual({
       ok: false,
       text: `${handle(record)} is not moving to another computer.`,
     });
@@ -362,7 +362,7 @@ describe("a started task's move", () => {
         actor: "host",
       },
     );
-    expect(await h.supervisor.moves.cancelComputerMove("t1", "firstmate")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove("t1", "gm")).toEqual({
       ok: false,
       text: `${handle(record)} is already moving to Studio Mac mini, so the move can no longer be cancelled.`,
     });
@@ -379,31 +379,31 @@ describe("a started task's move", () => {
     expect(h.tasks.placement.giveStayBack("t1", "move")).toBe(true);
     h.tasks.placement.setComputerMove("t1", move({ phase: "waiting" }), {
       text: "the GM asked to move it",
-      actor: "firstmate",
+      actor: "gm",
     });
-    expect(await h.supervisor.moves.cancelComputerMove("t1", "firstmate")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove("t1", "gm")).toEqual({
       ok: true,
       text: `${handle(record)} stays on ${HERE.this}.`,
     });
     expect(h.tasks.get("t1")?.shape?.computer_move).toBeUndefined();
     expect(h.tasks.timeline("t1").at(-1)).toMatchObject({
-      actor: "firstmate",
-      text: m.crewmateMoveCancelled({ to: "Studio Mac mini", from: HERE.this }),
+      actor: "gm",
+      text: m.helperMoveCancelled({ to: "Studio Mac mini", from: HERE.this }),
     });
-    expect(await h.supervisor.moves.cancelComputerMove("nope", "captain")).toEqual({
+    expect(await h.supervisor.moves.cancelComputerMove("nope", "person")).toEqual({
       ok: false,
       text: 'Unknown task "nope".',
     });
   });
 
-  // INF-10198 finding 1: the captain chose "Move INF-10094 to this computer" on a
-  // card, the first mate cancelled the move later, and nothing in that card's
-  // thread said so. A move asked from a card keeps it, and the first mate's
+  // The person chose "Move HGM-10094 to this computer" on a
+  // card, the GM cancelled the move later, and nothing in that card's
+  // thread said so. A move asked from a card keeps it, and the GM's
   // cancel says why there, as its own line.
-  it("writes the first mate's why for cancelling a move the captain chose on a card in that card's thread", async () => {
+  it("writes the GM's why for cancelling a move the person chose on a card in that card's thread", async () => {
     const h = await withComputers();
     const record = started(h, "t1");
-    // Its open review holds the move at its safe pause, as INF-10165 held INF-10094's.
+    // Its open review holds the move at its safe pause, as an earlier task held an earlier task's.
     seedTask(h.tasks, {
       id: "r1",
       title: "Review the meter fix",
@@ -411,7 +411,7 @@ describe("a started task's move", () => {
       status: "running",
       shape: { kind: "review" },
     });
-    const cardId = h.supervisor.cards.addFirstmateCard({
+    const cardId = h.supervisor.cards.addGmCard({
       title: "Move work out of the line on this computer",
       body: "<p>Fix the meter has waited 34 minutes for room.</p>",
       actions: [
@@ -442,16 +442,16 @@ describe("a started task's move", () => {
     });
     expect(h.tasks.get("t1")?.shape?.computer_move).toBeUndefined();
     expect(h.supervisor.cards.thread(cardId).messages.at(-1)).toMatchObject({
-      who: "firstmate",
+      who: "gm",
       text: why,
     });
   });
 
-  // INF-16619: the captain chose "Move only this morning's ten" on card
-  // card-fm-move-more-to-macbook, one first mate turn cancelled the moves of
-  // the tasks the captain then left out with one why each, and the card's
+  // The person chose "Move only this morning's ten" on card
+  // card-gm-move-more-to-macbook, one GM turn cancelled the moves of
+  // the tasks the person then left out with one why each, and the card's
   // thread held that why five times within half a second. The why lands once;
-  // after another line it is the first mate's newest words again.
+  // after another line it is the GM's newest words again.
   it("writes one why line for several moves cancelled on one card with the same why", async () => {
     const h = await withComputers();
     const titles = [
@@ -475,7 +475,7 @@ describe("a started task's move", () => {
       });
       return record;
     });
-    const cardId = h.supervisor.cards.addFirstmateCard({
+    const cardId = h.supervisor.cards.addGmCard({
       title: "Move 25 tasks waiting in the Mac mini's line to your MacBook",
       body: "<p>25 tasks wait for room in the Mac mini's line.</p>",
       actions: [
@@ -499,7 +499,7 @@ describe("a started task's move", () => {
     const whyLines = () =>
       h.supervisor.cards
         .thread(cardId)
-        .messages.filter((line) => line.who === "firstmate" && line.text === why);
+        .messages.filter((line) => line.who === "gm" && line.text === why);
     const [first, ...rest] = records.slice(0, 5);
     if (!first) throw new Error("no task to cancel");
     expect(await cancel(first)).toEqual({
@@ -514,12 +514,12 @@ describe("a started task's move", () => {
       expect(h.tasks.get(record.id)?.shape?.computer_move).toBeUndefined();
     }
     expect(whyLines()).toEqual([
-      expect.objectContaining({ who: "firstmate", text: why, clarification: true }),
+      expect.objectContaining({ who: "gm", text: why, clarification: true }),
     ]);
 
     const other =
-      "INF-16612, SCR-2875 and SCR-2876 were already moving, so they go to your MacBook.";
-    h.supervisor.cards.replyAs({ actor: "firstmate" }, { cardId, text: other });
+      "HGM-16612, SCR-2875 and SCR-2876 were already moving, so they go to your MacBook.";
+    h.supervisor.cards.replyAs({ actor: "gm" }, { cardId, text: other });
     const last = records[5];
     if (!last) throw new Error("no task to cancel after the other line");
     expect(await cancel(last)).toEqual({
@@ -529,12 +529,12 @@ describe("a started task's move", () => {
     expect(
       h.supervisor.cards
         .thread(cardId)
-        .messages.filter((line) => line.who === "firstmate")
+        .messages.filter((line) => line.who === "gm")
         .map((line) => line.text),
     ).toEqual([why, other, why]);
   });
 
-  // INF-10198 finding 1: the move waited on review INF-10165 while the line refused
+  // The move waited on review an earlier task while the line refused
   // the builder's runs. What a move would wait for is offered before it is asked.
   it("says a move would wait for the task's open independent review", async () => {
     const h = await withComputers();
@@ -555,7 +555,7 @@ describe("a started task's move", () => {
   });
 
   // #1112: a review that passed but stays open waits for something else than its reading.
-  it("says what a passed independent review still waits for: its live validation read, or the first mate's answer", async () => {
+  it("says what a passed independent review still waits for: its live validation read, or the GM's answer", async () => {
     const h = await withComputers();
     started(h, "t1");
     seedTask(h.tasks, {
@@ -572,7 +572,7 @@ describe("a started task's move", () => {
     ]);
     h.tasks.turns.recordReport("r1", {
       text: "The code is clean.",
-      declared: { needsFirstmate: "The pass is in; please also look at the header." },
+      declared: { needsGm: "The pass is in; please also look at the header." },
     });
     expect(h.supervisor.moves.eligibility.moveWouldWaitFor("t1")).toEqual([
       "your GM answers its independent review",
@@ -580,11 +580,11 @@ describe("a started task's move", () => {
   });
 
   it("shows no move on a started task when no other computer runs work", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const record = seedTask(h.tasks, {
       id: "t1",
       title: "Fix the meter",
-      branch: "fm/task-t1",
+      branch: "heygm/task-t1",
       sessionFile: "/sessions/t1.jsonl",
       status: "completed",
     });
@@ -598,8 +598,8 @@ describe("a started task's move", () => {
 
   it("refuses a move to another provider before it reroutes anything", async () => {
     const copilot = { provider: "github-copilot", id: "gpt-5.1" };
-    const crewmate = fakeCrewmate({ model: copilot });
-    const h = setup(crewmate, {
+    const helper = fakeHelper({ model: copilot });
+    const h = setup(helper, {
       routedModel: copilot,
       movePick: (shape) =>
         shape.override_model_id === "xai/grok-5"
@@ -620,32 +620,32 @@ describe("a started task's move", () => {
       title: "t",
       intent: intentOf("work"),
     });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     const record = h.tasks.get(taskId);
 
-    expect(await h.supervisor.moves.requestMove("nope", { by: "captain" })).toEqual({
+    expect(await h.supervisor.moves.requestMove("nope", { by: "person" })).toEqual({
       ok: false,
       text: 'Unknown task "nope".',
     });
-    const notStarted = await h.supervisor.moves.requestMove("queued", { by: "captain" });
+    const notStarted = await h.supervisor.moves.requestMove("queued", { by: "person" });
     expect(notStarted).toEqual({
       ok: false,
       text: `${handle(queued)} is ${describeStatus(queued)}; only started work moves.`,
     });
-    // Its conversation would reopen on a computer this app cannot reach (INF-3714, piece 2).
-    expect(await h.supervisor.moves.requestMove("elsewhere", { by: "captain" })).toEqual({
+    // Its conversation would reopen on a computer this app cannot reach.
+    expect(await h.supervisor.moves.requestMove("elsewhere", { by: "person" })).toEqual({
       ok: false,
       text: `${handle(elsewhere)} stays where it runs: ${moveOutOfReach("the other computer")}`,
     });
-    expect(
-      await h.supervisor.moves.requestMove(taskId, { by: "firstmate", model: "xai/grok-5" }),
-    ).toEqual({
-      ok: false,
-      text: `xai/grok-5 cannot take ${handle(record)} now, so it stays where it runs.`,
-    });
+    expect(await h.supervisor.moves.requestMove(taskId, { by: "gm", model: "xai/grok-5" })).toEqual(
+      {
+        ok: false,
+        text: `xai/grok-5 cannot take ${handle(record)} now, so it stays where it runs.`,
+      },
+    );
     expect(
       await h.supervisor.moves.requestMove(taskId, {
-        by: "firstmate",
+        by: "gm",
         model: "github-copilot/gpt-5.1",
       }),
     ).toEqual({
@@ -654,10 +654,10 @@ describe("a started task's move", () => {
     });
     // A move asked mid-turn is taken and waits for the turn to end; what it
     // says then is taskMoves.computer.test.ts's.
-    const asked = await h.supervisor.moves.requestMove(taskId, { by: "captain" });
+    const asked = await h.supervisor.moves.requestMove(taskId, { by: "person" });
     expect(asked.ok).toBe(true);
     expect(h.tasks.get(taskId)?.model).toBe("github-copilot/gpt-5.1");
-    expect(crewmate.aborts).toEqual([]);
+    expect(helper.aborts).toEqual([]);
     await tick();
   });
 
@@ -676,8 +676,8 @@ describe("a started task's move", () => {
     ]);
     const slots = (model: { id: string }) =>
       model.id === readsPictures.id ? (["medium"] as const) : (["high"] as const);
-    const crewmate = fakeCrewmate();
-    const h = setup(crewmate, {
+    const helper = fakeHelper();
+    const h = setup(helper, {
       realRouter: (db) =>
         catalogLessRouter(db, [CODEX, textOnly, readsPictures], {
           capabilityFor: (ref) => defs.get(ref.id),
@@ -692,10 +692,10 @@ describe("a started task's move", () => {
       attachments,
       shape: { intelligence: "high" },
     });
-    // The captain's message attaches to the task once its spawn returns.
+    // The person's message attaches to the task once its spawn returns.
     h.tasks.capture.openAsk({ id: "dialog", text: words, attachments });
     h.tasks.capture.attachAsk("dialog", taskId, "tool:create_task");
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     expect(h.sessionSpecs[0]?.model).toEqual(CODEX);
 
     // Off Codex, the one model left at its level takes text only, so the
@@ -709,8 +709,8 @@ describe("a started task's move", () => {
 
   it("says on the timeline and the feed when a move between turns cannot reopen the task", async () => {
     const copilot = { provider: "github-copilot", id: "gpt-5.1" };
-    const crewmate = fakeCrewmate({ model: copilot });
-    const h = setup(crewmate, {
+    const helper = fakeHelper({ model: copilot });
+    const h = setup(helper, {
       routedModel: copilot,
       movePick: () => ({ provider: "openai-codex", id: "gpt-6.1-sol" }),
     });
@@ -718,14 +718,14 @@ describe("a started task's move", () => {
       title: "t",
       intent: intentOf("work"),
     });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    crewmate.finishPrompt();
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    helper.finishPrompt();
     await tick();
     h.sessions.open.mockRejectedValueOnce(new Error("Codex did not answer"));
-    expect((await h.supervisor.moves.requestMove(taskId, { by: "captain" })).ok).toBe(true);
+    expect((await h.supervisor.moves.requestMove(taskId, { by: "person" })).ok).toBe(true);
     await vi.waitFor(() =>
       expect(h.events).toContainEqual({
-        type: "firstmate_note",
+        type: "gm_note",
         text: "Task t could not move: Codex did not answer",
         taskId,
       }),
@@ -738,29 +738,29 @@ describe("a started task's move", () => {
   });
 
   it("refuses a move to another provider for a task that names none to move off", async () => {
-    const h = setup(fakeCrewmate());
+    const h = setup(fakeHelper());
     const record = seedTask(h.tasks, { id: "bare", title: "Check the meter", status: "completed" });
-    expect(await h.supervisor.moves.requestMove("bare", { by: "firstmate" })).toEqual({
+    expect(await h.supervisor.moves.requestMove("bare", { by: "gm" })).toEqual({
       ok: false,
       text: `${handle(record)} has no provider on its record to move off.`,
     });
   });
 
   /**
-   * INF-3714's piece 2, approved by the captain ("Ask the GM, and
+   * Approved by the person ("Ask the GM, and
    * stop the retry after three identical refusals"): a started task on a
    * computer that runs work moves in place to another model among that
-   * computer's own sign-ins, so the sign-in card's Move and the first
-   * mate's answer to a stuck task work there too. This Mac's own sign-ins
+   * computer's own sign-ins, so the sign-in card's Move and the
+   * GM's answer to a stuck task work there too. This Mac's own sign-ins
    * would pick Grok; only the Mac mini's sign-ins hold Claude.
    */
-  describe("on a computer that runs work (INF-3714)", () => {
+  describe("on a computer that runs work", () => {
     const COPILOT = { provider: "github-copilot", id: "gpt-5.1" };
     const CLAUDE = { provider: "anthropic-claude", id: "claude-fable-5" };
     const GROK = { provider: "xai", id: "grok-5" };
 
     function onTheMini(reach: { ready: boolean; said: boolean }) {
-      const moved = fakeCrewmate({ model: CLAUDE, sessionId: "s-moved-there" });
+      const moved = fakeHelper({ model: CLAUDE, sessionId: "s-moved-there" });
       const opened: SessionSpec[] = [];
       const factory = {
         backend: "pi" as const,
@@ -809,9 +809,9 @@ describe("a started task's move", () => {
         accountOf: () => undefined,
         cutOffOf: () => undefined,
         knows: () => false,
-      } as unknown as CrewMachines;
+      } as unknown as StudioMachines;
       const selectForSpawn = vi.fn(() => "home-account");
-      const h = setup(fakeCrewmate({ model: COPILOT }), {
+      const h = setup(fakeHelper({ model: COPILOT }), {
         machines,
         routedModel: COPILOT,
         accounts: {
@@ -827,7 +827,7 @@ describe("a started task's move", () => {
       const record = seedTask(h.tasks, {
         id: "there",
         title: "Fix the meter",
-        branch: "fm/task-there",
+        branch: "heygm/task-there",
         sessionFile: "/sessions/there/s-there.jsonl",
         model: COPILOT,
         status: "completed",
@@ -841,7 +841,7 @@ describe("a started task's move", () => {
       const plan = await h.supervisor.moves.planMove(record.id);
       expect("refused" in plan ? plan.refused : plan.choice).toEqual(CLAUDE);
       const asked = await h.supervisor.moves.requestMove(record.id, {
-        by: "firstmate",
+        by: "gm",
         from: COPILOT.provider,
         offered: "anthropic-claude/claude-fable-5",
       });
@@ -866,20 +866,20 @@ describe("a started task's move", () => {
       expect(after?.accountId).toBeNull();
       expect(after?.deviceId).toBe(MINI);
       expect(h.tasks.timeline(record.id).map((event) => [event.actor, event.text])).toContainEqual([
-        "firstmate",
+        "gm",
         "your GM switched it from gpt-5.1 to claude-fable-5 on Claude",
       ]);
     });
 
     it("refuses in words while that computer is out of reach or serves no other model", async () => {
       const away = onTheMini({ ready: false, said: true });
-      expect(await away.h.supervisor.moves.requestMove(away.record.id, { by: "captain" })).toEqual({
+      expect(await away.h.supervisor.moves.requestMove(away.record.id, { by: "person" })).toEqual({
         ok: false,
         text: `${handle(away.record)} stays where it runs: ${moveOutOfReach(NAMES[MINI] ?? "")}`,
       });
       const silent = onTheMini({ ready: true, said: false });
       expect(
-        await silent.h.supervisor.moves.requestMove(silent.record.id, { by: "captain" }),
+        await silent.h.supervisor.moves.requestMove(silent.record.id, { by: "person" }),
       ).toEqual({
         ok: false,
         text: `No other provider signed in on ${NAMES[MINI]} can take ${handle(silent.record)} now, so it stays on Copilot.`,
@@ -892,42 +892,42 @@ describe("a started task's move", () => {
   });
 });
 
-describe("CrewSupervisor", () => {
-  // INF-849: a card left up after the task moved does nothing again.
+describe("StudioSupervisor", () => {
+  // A card left up after the task moved does nothing again.
   it("refuses a second Move from a card whose task already left that provider", async () => {
     const copilot = { provider: COPILOT_PROVIDER_ID, id: "gpt-5.1" };
-    const crewmate = fakeCrewmate({ model: copilot });
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper({ model: copilot });
+    const { supervisor, tasks } = setup(helper, {
       routedModel: copilot,
       movePick: () => ({ provider: "openai-codex", id: "gpt-6.1-sol" }),
     });
     const { taskId } = await supervisor.intake.commission({ title: "t", intent: intentOf("work") });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    crewmate.finishPrompt();
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    helper.finishPrompt();
     await tick();
-    expect(await supervisor.moves.requestMove(taskId, { by: "captain", from: "xai" })).toEqual({
+    expect(await supervisor.moves.requestMove(taskId, { by: "person", from: "xai" })).toEqual({
       ok: false,
       text: `${tasks.get(taskId)?.key} "t" already moved off Grok.`,
     });
   });
 
-  // INF-849, the captain: "it's better if we can show "Move to <model>"" - a
+  // The person: "it's better if we can show "Move to <model>"" - a
   // click moves to the model its card named, or does not move.
   it("refuses a Move whose card named a model the app would no longer pick", async () => {
     const copilot = { provider: COPILOT_PROVIDER_ID, id: "gpt-5.1" };
-    const crewmate = fakeCrewmate({ model: copilot });
-    const { supervisor, tasks } = setup(crewmate, {
+    const helper = fakeHelper({ model: copilot });
+    const { supervisor, tasks } = setup(helper, {
       routedModel: copilot,
       movePick: () => ({ provider: "openai-codex", id: "gpt-6.1-sol" }),
       modelName: (model) => (model.id === "gpt-6.1-sol" ? "GPT-6.1 Sol" : model.id),
     });
     const { taskId } = await supervisor.intake.commission({ title: "t", intent: intentOf("work") });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
-    crewmate.finishPrompt();
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
+    helper.finishPrompt();
     await tick();
     expect(
       await supervisor.moves.requestMove(taskId, {
-        by: "captain",
+        by: "person",
         from: COPILOT_PROVIDER_ID,
         offered: "xai/grok-5",
       }),
@@ -938,42 +938,42 @@ describe("CrewSupervisor", () => {
     expect(tasks.get(taskId)?.model).toBe(`${COPILOT_PROVIDER_ID}/gpt-5.1`);
   });
 
-  // INF-849: "A turn is never cut short" - a move asked for mid-turn waits
+  // "A turn is never cut short" - a move asked for mid-turn waits
   // for the turn to end; from a Claude conversation, which Pi cannot reopen,
-  // the crewmate starts a new conversation told it moved.
-  it("moves a crewmate mid-turn once its turn ends, and tells a new conversation it moved", async () => {
+  // the helper starts a new conversation told it moved.
+  it("moves a helper mid-turn once its turn ends, and tells a new conversation it moved", async () => {
     const claude = { provider: CLAUDE_PROVIDER_ID, id: "claude-fable-5" };
     const codex = { provider: "openai-codex", id: "gpt-6.1-sol" };
-    const crewmate = fakeCrewmate({
+    const helper = fakeHelper({
       model: claude,
       sessionId: "0f3a2c1e-5b6d-4e7f-8a9b-0c1d2e3f4a5b",
       resume: { backend: "claude", sessionId: "0f3a2c1e-5b6d-4e7f-8a9b-0c1d2e3f4a5b" },
     });
-    const moved = fakeCrewmate({
+    const moved = fakeHelper({
       model: codex,
       sessionId: "s-moved",
       resume: { backend: "pi", sessionFile: "/tmp/s-moved.jsonl" },
     });
-    const { supervisor, tasks, specs, sessionSpecs } = setup(crewmate, {
+    const { supervisor, tasks, specs, sessionSpecs } = setup(helper, {
       routedModel: claude,
-      crewmates: [moved],
+      helpers: [moved],
       movePick: (shape) =>
         shape.override_model_id === "openai-codex/gpt-6.1-sol" ? codex : undefined,
     });
     const { taskId } = await supervisor.intake.commission({ title: "t", intent: intentOf("work") });
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1));
     const asked = await supervisor.moves.requestMove(taskId, {
-      by: "firstmate",
+      by: "gm",
       model: "openai-codex/gpt-6.1-sol",
     });
     expect(asked.ok).toBe(true);
     expect(asked.text).toContain("once its helper's turn ends");
     expect(specs).toHaveLength(1);
-    expect(crewmate.aborts).toEqual([]);
-    crewmate.finishPrompt();
+    expect(helper.aborts).toEqual([]);
+    helper.finishPrompt();
     await vi.waitFor(() => expect(specs).toHaveLength(2));
     // The next message reaches the new conversation after what it is told first.
-    await supervisor.steer.steerCrewmate(taskId, "carry on");
+    await supervisor.steer.steerHelper(taskId, "carry on");
     await vi.waitFor(() => expect(moved.promptCalls.length).toBeGreaterThan(0));
     expect(moved.promptCalls[0]).toContain("carry on");
     expect(specs.at(-1)).toMatchObject({ model: codex });
@@ -982,10 +982,10 @@ describe("CrewSupervisor", () => {
     expect(moved.promptCalls[0]).toContain(
       "your task moved to Codex, which cannot reopen a conversation another provider held",
     );
-    // INF-1288: moving creates a second association, not a rewritten history.
+    // Moving creates a second association, not a rewritten history.
     expect(tasks.archive.sessions(taskId)).toMatchObject([
       {
-        conversation: crewmate.sessionId,
+        conversation: helper.sessionId,
         provider: claude.provider,
         model: claude.id,
         began: "start",
@@ -1001,26 +1001,26 @@ describe("CrewSupervisor", () => {
     ]);
     expect(tasks.get(taskId)?.model).toBe("openai-codex/gpt-6.1-sol");
     expect(tasks.timeline(taskId).map((event) => [event.actor, event.text])).toContainEqual([
-      "firstmate",
+      "gm",
       "your GM switched it from claude-fable-5 to gpt-6.1-sol on Codex",
     ]);
   });
 });
 
 /**
- * INF-13042 (INF-13035's plan, part 1): a task the work service on this
- * computer handed to the first mate arriving here reopens from its own
+ * An earlier task (a plan, part 1): a task the work service on this
+ * computer handed to the GM arriving here reopens from its own
  * conversation file, and only a file that cannot be read here opens a new one.
  */
 describe("a task this computer's work service handed over", () => {
   const resumes = (spec: SessionSpec | undefined) =>
     spec?.shape.turns === "rolling" ? spec.shape.record.resume !== undefined : false;
-  async function handedOver(open: (spec: SessionSpec) => Promise<FakeCrewmate>) {
+  async function handedOver(open: (spec: SessionSpec) => Promise<FakeHelper>) {
     const machines = {
       ...computers().machines,
       placeOf: (id: string) => ({ label: NAMES[id], where: `on ${NAMES[id]}`, who: NAMES[id] }),
-    } as CrewMachines;
-    const h = setup(fakeCrewmate(), { machines, open });
+    } as StudioMachines;
+    const h = setup(fakeHelper(), { machines, open });
     const repo = seedProject(h.db, {
       ...{ id: "meter", name: "meter", setupKind: "init" },
       path: join(h.paths.fleetDir, "meter"),
@@ -1036,8 +1036,8 @@ describe("a task this computer's work service handed over", () => {
     return { h, notices };
   }
 
-  it("reopens from its own file, telling its crewmate once", async () => {
-    const reopened = fakeCrewmate();
+  it("reopens from its own file, telling its helper once", async () => {
+    const reopened = fakeHelper();
     const { h, notices } = await handedOver(async () => reopened);
     await vi.waitFor(() => expect(h.tasks.get("t1")?.shape?.computer_move).toBeUndefined());
     expect(h.sessions.open).toHaveBeenCalledTimes(1);
@@ -1051,7 +1051,7 @@ describe("a task this computer's work service handed over", () => {
   });
 
   it("opens a new conversation told what changed when its file cannot reopen here", async () => {
-    const reopened = fakeCrewmate();
+    const reopened = fakeHelper();
     const { h, notices } = await handedOver(async (spec) => {
       if (resumes(spec)) throw new Error("This conversation's file cannot be read here.");
       return reopened;
@@ -1061,7 +1061,7 @@ describe("a task this computer's work service handed over", () => {
     await vi.waitFor(() => expect(h.tasks.get("t1")?.shape?.computer_move).toBeUndefined());
     expect(resumes(h.sessionSpecs.at(-1))).toBe(false);
     // Its next turn opens told why its conversation is new.
-    await h.supervisor.steer.steerCrewmate("t1", "Check the header too.");
+    await h.supervisor.steer.steerHelper("t1", "Check the header too.");
     await vi.waitFor(() => expect(reopened.promptCalls).toHaveLength(1));
     expect(reopened.promptCalls[0]).toContain(
       "your GM moved to this computer, the computer your task already ran on",

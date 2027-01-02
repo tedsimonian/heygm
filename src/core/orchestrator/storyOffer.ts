@@ -28,7 +28,7 @@ export async function offerStory(
     const number = ledger && storyNumberOf(ledger);
     const known = number ?? opening?.selectedRequest ?? opening?.known;
     return {
-      // INF-2509: the revision the author named stands for the host's republication of it.
+      // The revision the author named stands for the host's republication of it.
       revision: (ledger && shownRevision(ledger, named)) ?? named,
       at: number !== undefined ? { number } : { base: ledger?.publication?.base ?? opening?.base },
       which: known !== undefined ? { number: known } : undefined,

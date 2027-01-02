@@ -6,7 +6,7 @@ import { cutText } from "@shared/textCut";
 
 /**
  * What a sealed push tells the phone's Home Screen widget of this computer
- * (docs/phone-push.md, "What the widget is told"; INF-7404's approved plan,
+ * (docs/phone-push.md, "What the widget is told"; an approved plan,
  * piece 3): the record the phone's own app writes from the same board and
  * cards (`PhoneGlance.of`, ios/HeyGM/HeyGMKit/.../PhoneGlanceFacts.swift),
  * so the widget draws the same facts whichever wrote them last.
@@ -27,8 +27,8 @@ export const GLANCE_TITLE_CUT = 100;
 /**
  * The glance for `board` and the cards broadcast, as of `now`. The counts are
  * the phone's `PhoneProjectFocus.pills` totals: every task waiting on you, and
- * every one working now by its row's ember mark (`workingCountsOf`, INF-9261),
- * so an idle crewmate, a checks wait included, and a task resting at
+ * every one working now by its row's ember mark (`workingCountsOf`),
+ * so an idle helper, a checks wait included, and a task resting at
  * Working's end are left out; the cards are the open stack in the broadcast's
  * order, minimized, ended and author-awaited ones left out; the working tasks
  * are the ones the working count counts, as the phone's `PhoneGlance.of` lists

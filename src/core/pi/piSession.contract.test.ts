@@ -49,7 +49,7 @@ describeSessionContract({
   world,
 });
 
-// INF-2223's approved lifecycle: retain actual late outcomes before releasing
+// An earlier task's approved lifecycle: retain actual late outcomes before releasing
 // the session, so a reopen reads the result instead of repeating the callback.
 it("keeps a callback's late result in the saved conversation after close", async () => {
   const fixture = await world();
@@ -80,7 +80,7 @@ it("keeps a callback's late result in the saved conversation after close", async
     cwd: fixture.homeDir,
     owner: "late-result",
     instructions: "Look up the record, then answer the question.",
-    recordDir: fixture.paths.firstmateSessionsDir,
+    recordDir: fixture.paths.gmSessionsDir,
     model: fixture.model,
     tools: [tool],
   };

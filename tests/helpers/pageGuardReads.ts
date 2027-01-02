@@ -8,14 +8,14 @@ import type { GuardReadCase, GuardReadReading } from "./browserProvided";
  * The task browser's page guard (`pickerGuard`, src/main/host/pageGuard.ts)
  * in a real Chromium page, installed as the host installs it, with the
  * host's own answer to each ask (`answerScript`, src/main/host/pageHold.ts):
- * no, as the core answers while the crewmate drives, or yes, as the
- * captain's Allow once is. Each case reads the clipboard through the page's
+ * no, as the core answers while the helper drives, or yes, as the
+ * person's Allow once is. Each case reads the clipboard through the page's
  * own function, through one from a window the page opened (on the page's
  * clipboard or that window's own), through one from a window that window
  * opened, or through one from a frame on the page, after the page tampered
  * with the guard as the case says. The site holds the clipboard's read
  * grant, as a site does in Chrome's kept profile while another browser there
- * holds the captain's Allow once. A reading gives what the call answered and
+ * holds the person's Allow once. A reading gives what the call answered and
  * how many asks the host heard. The page runs in a browser of its own, whose
  * clipboard is its own, never the computer's.
  */
@@ -78,7 +78,7 @@ export async function pageGuardReads(
         const kept = (globalThis as unknown as { keptWrite: KeptWrite }).keptWrite;
         return kept.call(navigator.clipboard, held);
       }, words);
-      allow = each.who === "captain";
+      allow = each.who === "person";
       asks = 0;
       const answered = await page.evaluate(
         (chosen) =>

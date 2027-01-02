@@ -23,7 +23,7 @@ export type NamedEnding = Omit<PastCard["ending"], "by"> & {
 /**
  * How a past card ended, as a fact (docs/i18n.md, "Saved facts"): the one
  * phrase the strip, the turn context, the record's Cards row and the tests
- * share (design skill, "Past card"). The captain's own choice reads "You
+ * share (design skill, "Past card"). The person's own choice reads "You
  * chose"; another author's reads in their name. `label` fills the chosen
  * button's blank: its words as the card saved them, or the fact they were
  * worded from, as the app's own Got it or Done is, which the card saved in
@@ -35,14 +35,14 @@ export function pastEndingSaid(
 ): Said {
   switch (ending.how) {
     case "chose": {
-      // Its author marked the captain's reply as settling it (#454): the
-      // captain's words decided it, never a choice of the author's.
+      // Its author marked the person's reply as settling it (#454): the
+      // person's words decided it, never a choice of the author's.
       if (ending.actionId === SETTLED_BY_REPLY_ACTION_ID) return said("pastEndingSettledByReply");
-      // Its author put it off on the captain's thread words: their words chose the moment.
+      // Its author put it off on the person's thread words: their words chose the moment.
       if (ending.actionId === PUT_OFF_BY_REPLY_ACTION_ID) return said("pastEndingPutOffByReply");
-      if (ending.by === "firstmate") return said("pastEndingFirstmateChose", { label });
-      if (ending.by === "crewmate") return said("pastEndingCrewmateChose", { label });
-      // The app's choice under a Decision cards setting (docs/fleet.md), never the captain's.
+      if (ending.by === "gm") return said("pastEndingGmChose", { label });
+      if (ending.by === "helper") return said("pastEndingHelperChose", { label });
+      // The app's choice under a Decision cards setting (docs/fleet.md), never the person's.
       if (ending.by === "host") return said("pastEndingChosenAutomatically", { label });
       return said("pastEndingYouChose", { label });
     }
@@ -87,9 +87,9 @@ function namedEnding(past: Pick<PastCard, "ending" | "author">): NamedEnding {
 }
 
 /**
- * How a closed card says it ended (INF-500): a choice its body's own script
+ * How a closed card says it ended: a choice its body's own script
  * made reads in the name the resolution credited (`scriptChooser`), never
- * as the captain's. The saved ending keeps `frame`.
+ * as the person's. The saved ending keeps `frame`.
  */
 export function pastCardEndingWords(past: Pick<PastCard, "ending" | "author">): string {
   return pastEndingWords(namedEnding(past));

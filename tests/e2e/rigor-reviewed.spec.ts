@@ -2,13 +2,13 @@ import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { renderRigorSection } from "../../src/core/orchestrator/intentBrief";
 import { REVIEW_HANDOFF_NEXT, reviewFindingsNext } from "../../src/core/orchestrator/reportWakes";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { COMPLETION_CARD_HEADINGS } from "../../src/shared/cardHeadings";
 import {
   cardMetaWords,
-  FIRSTMATE_CARD_META,
+  GM_CARD_META,
   MERGE_CLOSES_WORDS,
   REVIEW_FINDING_LABEL,
 } from "../../src/shared/cards";
@@ -35,7 +35,7 @@ import {
   taskLine,
 } from "./rails";
 import { readSavedData } from "./savedData";
-import { captainWords } from "./scenarios/agentsReach";
+import { personWords } from "./scenarios/agentsReach";
 import {
   MOCK_CAP_RETRY_STEER,
   MOCK_REVIEW_ASK_CARD_TITLE,
@@ -64,21 +64,21 @@ import { setThemeViaSettings } from "./theme";
 /**
  * Delivery rigor, phase 2 (`docs/delivery-rigor.md`, the reviewed tier),
  * end to end through the real app on real Pi sessions: a direct-pr task
- * the captain asked to ship reviewed (`rigor_ask` - since the 2026-09-19
+ * the person asked to ship reviewed (`rigor_ask` - since the 2026-09-19
  * ruling nothing else derives reviewed) is briefed with the reviewed rigor
  * line and reports its green PR with NO completion card (this spec rides
  * the path where a pull request is already on record: the review still
  * reads the builder's committed branch head, which this journey keeps
  * equal to the recorded pull request head - `reviews.test.ts` covers
- * a recorded head that has fallen behind); the Firstmate checks CI and spawns the reviewer
+ * a recorded head that has fallen behind); the GM checks CI and spawns the reviewer
  * with `review_of`; the host briefs the reviewer read-only and holds
- * nothing on the builder for it (INF-1876); the reviewer's findings reach
+ * nothing on the builder for it; the reviewer's findings reach
  * the builder directly from the host, while ask-user findings become one
  * decision card; repeated re-reviews return findings without a host round
  * allowance; a later re-review passes, which closes the review task and is
  * one feed line; the completion card shows the review, says its merge leaves
- * the task open while the ask-user card stands (INF-2525), and once the
- * captain answers that card it merges and closes the task.
+ * the task open while the ask-user card stands, and once the
+ * person answers that card it merges and closes the task.
  *
  * Real: the repository, task working copies, care derivation, review brief,
  * the typed verdict, card path and settle. Stand-ins: models (the mock
@@ -116,18 +116,18 @@ let readings = 0;
 
 /**
  * The builder's own check_change after it pushes, through the app: the
- * captain asks, the first mate relays it, and the scripted builder reads the
+ * person asks, the GM relays it, and the scripted builder reads the
  * head and its green checks and revalidates it (`reviewedTier`), which is
- * what the Firstmate and the review round read. The app is the one writer
- * while it runs (INF-1153): a write from here could collide with its own
- * and fail with "database is locked", as agents-reach's did (INF-1148).
+ * what the GM and the review round read. The app is the one writer
+ * while it runs: a write from here could collide with its own
+ * and fail with "database is locked", as agents-reach's did.
  */
 async function builderReads(taskId: string, head: string): Promise<void> {
-  // Each reading is its own captain turn, told apart by its count.
+  // Each reading is its own person turn, told apart by its count.
   readings += 1;
   const words = `${MOCK_REVIEWED_READ_WORDS} (reading ${readings})`;
-  const read = launched.mockProvider?.scriptFirstmateTurn(captainWords(words), [
-    { name: "steer_crewmate", args: { task_id: taskId, message: MOCK_REVIEWED_READ_STEER } },
+  const read = launched.mockProvider?.scriptGmTurn(personWords(words), [
+    { name: "steer_helper", args: { task_id: taskId, message: MOCK_REVIEWED_READ_STEER } },
   ]);
   if (!read) throw new Error("this journey runs on the mock provider");
   const input = promptInput(launched.page);
@@ -159,9 +159,9 @@ async function boardRow(
   return (await find()) as TaskView;
 }
 
-function servedToFirstmate(): string[] {
+function servedToGm(): string[] {
   return (launched.mockProvider?.requestBodies() ?? [])
-    .filter((body) => body.includes(FIRSTMATE_PERSONA))
+    .filter((body) => body.includes(GM_PERSONA))
     .flatMap((body) => latestServedTurn(body)?.segments ?? [])
     .map((segment) => segment.body);
 }
@@ -214,8 +214,8 @@ test("a reviewed task's review passes before its completion card, which merges w
   const input = promptInput(page);
   await resizeWindow(launched.app, page, { width: 1280, height: 900 });
 
-  // 1. The builder: a direct-pr task the captain asked to ship reviewed
-  //    (the mock Firstmate passes rigor_ask, the captain's words on care).
+  // 1. The builder: a direct-pr task the person asked to ship reviewed
+  //    (the mock GM passes rigor_ask, the person's words on care).
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${BUILDER_TITLE}`);
   await input.press("Enter");
@@ -226,7 +226,7 @@ test("a reviewed task's review passes before its completion card, which merges w
     .toMatchObject({ rigor: "reviewed" });
 
   // 2. Its green report is one feed line and NO card: the reviewed brief
-  //    withholds the completion card until the Firstmate says so.
+  //    withholds the completion card until the GM says so.
   //    The builder reports again later (its fixes), so this is its first.
   const greenReport = reportLine(page, builder.key).first();
   await expect(greenReport).toBeVisible({ timeout: 30_000 });
@@ -244,8 +244,8 @@ test("a reviewed task's review passes before its completion card, which merges w
   await page.screenshot({ path: test.info().outputPath("rigor-reviewed-activity.png") });
   await expectNoCard(page, MOCK_REVIEWED_CARD_TITLE);
 
-  // 3. The Firstmate checked CI and spawned the reviewer with review_of:
-  //    a fresh crewmate on the same repository, titled by the host.
+  // 3. The GM checked CI and spawned the reviewer with review_of:
+  //    a fresh helper on the same repository, titled by the host.
   const review = await boardRow(launched, (task) => task.reviewOf === builder.id);
   await expect(startedLine(page, review.key)).toBeVisible({ timeout: 30_000 });
   await expect
@@ -267,7 +267,7 @@ test("a reviewed task's review passes before its completion card, which merges w
 
   // 4. The reviewer's findings: the auto-fix reached the builder as a steer
   //    (it reports the fix), and the reviewer put the ask-user finding to
-  //    the captain on its own decision card (INF-4338's direction D).
+  //    the person on its own decision card.
   await expect(reportLine(page, review.key).first()).toBeVisible({ timeout: 30_000 });
   await expect(shownCard(page, MOCK_REVIEW_ASK_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   const findingCard = shownCard(page, MOCK_REVIEW_ASK_CARD_TITLE);
@@ -276,10 +276,8 @@ test("a reviewed task's review passes before its completion card, which merges w
     (await page.evaluate(() => window.heygm.cards.list())).find(
       (card) => card.title === MOCK_REVIEW_ASK_CARD_TITLE,
     ),
-  ).toMatchObject({ taskId: review.id, author: "crewmate", reviewTaskId: review.id });
-  await expect(findingCard.locator("[data-card-meta]")).not.toHaveText(
-    cardMetaWords(FIRSTMATE_CARD_META),
-  );
+  ).toMatchObject({ taskId: review.id, author: "helper", reviewTaskId: review.id });
+  await expect(findingCard.locator("[data-card-meta]")).not.toHaveText(cardMetaWords(GM_CARD_META));
   await openAdvancedTab(page, "ai");
   const findingFacts = factsStrip(cardBody(page, MOCK_REVIEW_ASK_CARD_TITLE));
   await expect(findingFacts.project).toContainText(REPO_NAME);
@@ -318,15 +316,15 @@ test("a reviewed task's review passes before its completion card, which merges w
   );
   expect(initialAssignment).toMatchObject({ head: HEAD_SHA, revision: initialProofRevision });
 
-  // 5. No hold: the review holds nothing on the builder (INF-1876), so the
+  // 5. No hold: the review holds nothing on the builder, so the
   //    task waits on nothing while the review is open, and nothing was
-  //    merged - the merge is the captain's click on the completion card.
+  //    merged - the merge is the person's click on the completion card.
   expect(github.merges()).toEqual([]);
   await expect
     .poll(() => page.evaluate((id) => window.heygm.tasks.detail(id), builder.id))
     .toMatchObject({ status: "active", closedReason: null, blockedBy: [] });
 
-  // Accepted INF-1177: repeated review facts never create a host round allowance.
+  // Accepted in an earlier task: repeated review facts never create a host round allowance.
   const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), builder.id);
   for (const [index, subject] of [
     "fix: await the meter snapshot",
@@ -346,7 +344,7 @@ test("a reviewed task's review passes before its completion card, which merges w
     expect((await detail()).delivery?.reviewCapAt).toBeUndefined();
     expect((await detail()).delivery?.reviewRounds).toBeUndefined();
   }
-  // 8. The captain's re-review at yet another head: the pass closes the
+  // 8. The person's re-review at yet another head: the pass closes the
   //    review task, records the verdict and risk on the builder, releases
   //    the hold, and is one feed line - the builder's own.
   const FINAL_SHA = pushFix(builderBranch, "fix: finish the meter review");
@@ -393,7 +391,7 @@ test("a reviewed task's review passes before its completion card, which merges w
   );
   await expect(facts.checks).toHaveText(CHECK_WORDS.green);
   // The review state's words on rest name the head it read, the risk and
-  // the risk note, never a line of their own (INF-3709's plan).
+  // the risk note, never a line of their own (a plan).
   await expect(facts.review).toBeVisible();
   for (const words of [
     FINAL_SHA.slice(0, 7),
@@ -402,12 +400,12 @@ test("a reviewed task's review passes before its completion card, which merges w
   ])
     await expect.poll(() => facts.cell("review").getAttribute("title")).toContain(words);
   // While the ask-user card stands, the merge would leave the task open for
-  // that question, and the card says so (INF-2525, docs/forge.md "A
+  // that question, and the card says so (docs/forge.md "A
   // requested merge").
   await expect(facts.mergeLine).toHaveText(MERGE_CLOSES_WORDS.continues);
 
-  // 10. The captain answers the finding first. The click reaches the
-  //     builder straight from the reviewer's card, with no first mate turn,
+  // 10. The person answers the finding first. The click reaches the
+  //     builder straight from the reviewer's card, with no GM turn,
   //     and the builder has nothing to change.
   if (!mockProvider) throw new Error("this journey runs on the mock provider");
   await showCard(page, MOCK_REVIEW_ASK_CARD_TITLE);
@@ -439,13 +437,13 @@ test("a reviewed task's review passes before its completion card, which merges w
     .toMatchObject({ status: "done", closedReason: "merged" });
 
   // The steers reached the builder's session: the auto-fix finding, the
-  // re-findings, and the captain's answer on the ask-user finding, which
+  // re-findings, and the person's answer on the ask-user finding, which
   // came after the review passed and so asks for delivery of any change. What
   // each session's prompt says is piResources.test.ts's, intentBrief.test.ts's
   // and wakes.test.ts's.
   const builderBodies = (mockProvider?.requestBodies() ?? []).filter(
     (body) =>
-      !body.includes(FIRSTMATE_PERSONA) &&
+      !body.includes(GM_PERSONA) &&
       !body.includes(REVIEW_BRIEF_MARKER) &&
       body.includes(REVIEWED_TIER_PROMPT_MARKER),
   );
@@ -454,8 +452,8 @@ test("a reviewed task's review passes before its completion card, which merges w
   expect(builderBodies.some((body) => body.includes(REVIEW_HANDOFF_NEXT.decided))).toBe(true);
   expect(builderBodies.some((body) => body.includes(MOCK_CAP_RETRY_STEER))).toBe(false);
 
-  // Session audit finding E, as INF-4338 narrowed it: the ask-user finding
-  // is the reviewer's own card, so no findings wake reaches the first mate,
+  // Session audit finding E, as an earlier task narrowed it: the ask-user finding
+  // is the reviewer's own card, so no findings wake reaches the GM,
   // and the passed review reaches the builder directly without a relay.
   expect(
     builderBodies.some((body) =>
@@ -465,7 +463,7 @@ test("a reviewed task's review passes before its completion card, which merges w
       ),
     ),
   ).toBe(true);
-  const wakes = servedToFirstmate();
+  const wakes = servedToGm();
   expect(
     wakes.some(
       (wake) =>

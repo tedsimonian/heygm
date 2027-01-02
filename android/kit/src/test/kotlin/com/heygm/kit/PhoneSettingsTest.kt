@@ -24,7 +24,7 @@ import org.junit.Test
 class PhoneSettingsTest {
     private val mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Test Mac mini")
 
-    /** The test home's draft, as `inf:automation:list` lists it. */
+    /** The test home's draft, as `gm:automation:list` lists it. */
     private val draft = StandInComputer.json(mapOf(
         "id" to "rule-friday", "name" to "Friday wrap-up", "enabled" to false, "draft" to true,
         "spec" to mapOf("kind" to "weekly", "days" to listOf(5), "hour" to 16, "minute" to 0, "timeZone" to "America/Los_Angeles"),

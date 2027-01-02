@@ -21,11 +21,11 @@ import { DevicePairing } from "../../src/core/devices/pairing";
 import { RemoteLogin } from "../../src/core/devices/remoteLogin";
 import { SshConnections } from "../../src/core/devices/sshConnections";
 import { CoreEventBus } from "../../src/core/events";
-import { readInstalled } from "../../src/core/helper/background";
-import { HomeRoute } from "../../src/core/helper/route";
-import { helperWords } from "../../src/core/helper/words";
-import { WorkingCopies } from "../../src/core/helper/workingCopies";
 import { WorkDevices } from "../../src/core/placed/workDevices";
+import { readInstalled } from "../../src/core/workMode/background";
+import { HomeRoute } from "../../src/core/workMode/route";
+import { workModeWords } from "../../src/core/workMode/words";
+import { WorkingCopies } from "../../src/core/workMode/workingCopies";
 import { deviceChipOf } from "../../src/shared/platform";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir, socketScratchDir } from "../helpers/scratchDirs";
@@ -54,7 +54,7 @@ import { seedRetainedAccountDirectory, seedRetainedSignInSentinel } from "./work
 
 /**
  * A computer that runs work which the home reaches through its own SSH
- * connection (docs/helper.md, "Through the home's SSH"): a Mac added by its
+ * connection (docs/work-mode.md, "Through the home's SSH"): a Mac added by its
  * address over Remote Login, one a command joined and the home finds again by
  * its address, one whose old home is gone for good, and a run that dials
  * only the route the home's connection keeps.
@@ -63,8 +63,8 @@ import { seedRetainedAccountDirectory, seedRetainedSignInSentinel } from "./work
 test.afterEach(endRunWork);
 
 /**
- * A Firstmate whose program starts the built app, as an installed
- * Firstmate's own program is the app itself: what the home sends. On Linux
+ * A GM whose program starts the built app, as an installed
+ * GM's own program is the app itself: what the home sends. On Linux
  * it is the AppImage the home sends there, one file that is its own program
  * (src/core/devices/farSystems.ts).
  */
@@ -78,18 +78,18 @@ function builtAppBundle(): string {
     );
     return app;
   }
-  const bundle = join(scratchDir("heygm-run-work-bundle-"), "Firstmate 3000.app");
+  const bundle = join(scratchDir("heygm-run-work-bundle-"), "GM 3000.app");
   mkdirSync(join(bundle, "Contents", "MacOS"), { recursive: true });
   writeFileSync(
-    join(bundle, "Contents", "MacOS", "Firstmate 3000"),
+    join(bundle, "Contents", "MacOS", "GM 3000"),
     `#!/bin/sh\nexec ${shellWord(electronPath as unknown as string)} ${shellWord(builtAppDir())} "$@"\n`,
   );
-  chmodSync(join(bundle, "Contents", "MacOS", "Firstmate 3000"), 0o755);
+  chmodSync(join(bundle, "Contents", "MacOS", "GM 3000"), 0o755);
   return bundle;
 }
 
 function programOf(kept: string): string {
-  return kept.endsWith(".AppImage") ? kept : join(kept, "Contents", "MacOS", "Firstmate 3000");
+  return kept.endsWith(".AppImage") ? kept : join(kept, "Contents", "MacOS", "GM 3000");
 }
 
 /**
@@ -127,7 +127,7 @@ async function sshHome(options: {
     [
       "HOME",
       "CFFIXED_USER_HOME",
-      "HEYGM_HELPER_DATA_DIR",
+      "HEYGM_WORK_MODE_DATA_DIR",
       "XDG_CONFIG_HOME",
       "HEYGM_LAUNCHCTL",
       "HEYGM_SYSTEMCTL",
@@ -215,7 +215,7 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   const them = user();
   const said: string[] = [];
   const dir = join(scratchDir("heygm-run-work-home-"), "devices");
-  const controlBase = socketScratchDir("fm-c-");
+  const controlBase = socketScratchDir("gm-c-");
   const homeAt = () => sshHome({ sshd, them, bundle, dir, controlBase, said });
   const first = await homeAt();
   const { remote } = first;
@@ -243,7 +243,7 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   );
   // Another user here, added at this Mac's own address: the home's look found
   // it on this Mac and its welcome says so, so its agent keeps the low
-  // priority (captain on INF-255), and its grant keeps that word.
+  // priority (person on an earlier task), and its grant keeps that word.
   expect(readFileSync(installed.service?.file ?? "", "utf8")).not.toContain("ProcessType");
   const grant = new JoinedHome(them.dataDir, () => {}).read()?.grant;
   expect(grant).toMatchObject({ deviceId: device.id, via: "ssh", onHomeMac: true });
@@ -260,10 +260,10 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   writeFileSync(them.agentPid, `${running.child.pid}\n`);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(place, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(place, "MacBook Pro")[0]);
   await expect.poll(() => first.sshConnections.state(device.id)).toEqual({ state: "connected" });
 
-  // A grant kept before its home said where it runs (INF-472), as a join
+  // A grant kept before its home said where it runs, as a join
   // before alpha 0.5.0-alpha.5 kept it: the update below decides its agent.
   const joinedHome = new JoinedHome(them.dataDir, () => {});
   const joined = joinedHome.read();
@@ -272,7 +272,7 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   joinedHome.join(unheard, joined.joinedAt);
   if (joined.name) joinedHome.name(joined.name);
 
-  // Updated: the connection lets go, this Mac's Firstmate goes there again and replaces the
+  // Updated: the connection lets go, this Mac's GM goes there again and replaces the
   // copy, and the connection is made again to the new copy. The service manager here is a
   // stand-in, so the journey starts the new copy where its agent would: it proves the copy's
   // transfer and replacement and the return to reach, not an agent starting it unattended.
@@ -294,21 +294,21 @@ test("a Mac added by its address over Remote Login: the copy joins through the h
   writeFileSync(them.agentPid, `${updated.child.pid}\n`);
   await expect
     .poll(updated.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(place, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(place, "MacBook Pro")[0]);
 
   // The home quits and starts again at another port: its new connection forwards there,
   // and the run comes back by itself, with nothing run there and nothing told.
   await first.connection.close();
   await first.stopSsh();
-  await expect.poll(() => updated.lines().at(-1)).toBe(helperWords.quit(place, "MacBook Pro")[0]);
+  await expect.poll(() => updated.lines().at(-1)).toBe(workModeWords.quit(place, "MacBook Pro")[0]);
   const moved = await homeAt();
   await expect
     .poll(() => updated.lines().at(-1), { timeout: 30_000 })
-    .toBe(helperWords.inReach(place, "MacBook Pro")[0]);
+    .toBe(workModeWords.inReach(place, "MacBook Pro")[0]);
   await expect.poll(() => moved.sshConnections.state(device.id)).toEqual({ state: "connected" });
   expect(moved.pairing.list().map(({ id }) => id)).toEqual([device.id]);
 
-  // Removed in reach: it hears it through the connection and removes what Firstmate
+  // Removed in reach: it hears it through the connection and removes what GM
   // set up there; the home's connection lets go, and its cleanup over SSH finds nothing
   // of this home's left.
   moved.pairing.remove(device.id, { cleanUpThere: true });
@@ -332,7 +332,7 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   const them = user();
   const said: string[] = [];
   const dir = join(scratchDir("heygm-run-work-home-"), "devices");
-  const controlBase = socketScratchDir("fm-c-");
+  const controlBase = socketScratchDir("gm-c-");
   const homeAt = () => sshHome({ sshd, them, bundle, dir, controlBase, said });
   const first = await homeAt();
 
@@ -358,7 +358,7 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   writeFileSync(them.agentPid, `${running.child.pid}\n`);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   expect(first.sshConnections.state(deviceId)).toBeUndefined();
 
   // The home moves: the run keeps dialing where it was, out of reach.
@@ -366,7 +366,7 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   await first.stopSsh();
   await expect
     .poll(() => running.lines().at(-1))
-    .toBe(helperWords.quit(THIS_MAC, "MacBook Pro")[0]);
+    .toBe(workModeWords.quit(THIS_MAC, "MacBook Pro")[0]);
   const moved = await homeAt();
 
   said.splice(0);
@@ -392,21 +392,21 @@ test("a Mac a command joined, stranded when the home's address changes, is found
   writeFileSync(them.agentPid, `${after.child.pid}\n`);
   await expect
     .poll(after.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(place, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(place, "MacBook Pro")[0]);
   await expect.poll(() => moved.sshConnections.state(deviceId)).toEqual({ state: "connected" });
 
   // The home moves again: nothing is run there, and it comes back by itself.
   await moved.connection.close();
   await moved.stopSsh();
-  await expect.poll(() => after.lines().at(-1)).toBe(helperWords.quit(place, "MacBook Pro")[0]);
+  await expect.poll(() => after.lines().at(-1)).toBe(workModeWords.quit(place, "MacBook Pro")[0]);
   const again = await homeAt();
   await expect
     .poll(() => after.lines().at(-1), { timeout: 30_000 })
-    .toBe(helperWords.inReach(place, "MacBook Pro")[0]);
+    .toBe(workModeWords.inReach(place, "MacBook Pro")[0]);
   await expect.poll(() => again.sshConnections.state(deviceId)).toEqual({ state: "connected" });
 });
 
-test("its home gone for good, a new home adds it by its address: asked once, its captain's yes leaves the old home as a removal would, keeping unmerged work", async () => {
+test("its home gone for good, a new home adds it by its address: asked once, its person's yes leaves the old home as a removal would, keeping unmerged work", async () => {
   test.skip(!SSH_SERVER_AVAILABLE, "needs the Mac's own SSH server and client");
   const sshd = await startSshServer();
   sshServers.push(sshd);
@@ -425,7 +425,7 @@ test("its home gone for good, a new home adds it by its address: asked once, its
     them: me,
     bundle: builtAppBundle(),
     dir: join(scratchDir("heygm-run-work-home-"), "devices"),
-    controlBase: socketScratchDir("fm-c-"),
+    controlBase: socketScratchDir("gm-c-"),
     said,
   });
   const unchanged = () => {
@@ -494,14 +494,14 @@ test("a computer whose home reaches it over the home's own SSH connection dials 
   // where the home answers, is never dialed.
   await expect
     .poll(run.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toEqual(expect.arrayContaining(helperWords.outOfReach(place, "MacBook Pro")));
+    .toEqual(expect.arrayContaining(workModeWords.outOfReach(place, "MacBook Pro")));
   expect(forward.carried()).toBe(1);
   expect(at.pairing.list()).toEqual([expect.objectContaining({ onThisMac: false })]);
   // The home's connection keeps its route: in reach through that socket.
   publish();
   await expect
     .poll(run.lines)
-    .toEqual(expect.arrayContaining(helperWords.inReach(place, "MacBook Pro")));
+    .toEqual(expect.arrayContaining(workModeWords.inReach(place, "MacBook Pro")));
   expect(forward.carried()).toBe(2);
   run.child.kill("SIGTERM");
   expect(await run.exited).toBe(0);

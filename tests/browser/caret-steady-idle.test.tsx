@@ -10,7 +10,7 @@ import { openWindow } from "./window";
  * The text cursor blinks for 10 s after the last key, press or move of
  * focus, then holds steady (docs/renderer.md, "The text cursor"): each blink
  * repaints the window and keeps the graphics process drawing for half a
- * second after it. The captain's pick: "Blink for 10 seconds after typing or
+ * second after it. The person's pick: "Blink for 10 seconds after typing or
  * a click, then hold steady".
  */
 

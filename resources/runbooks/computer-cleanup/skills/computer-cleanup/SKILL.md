@@ -8,7 +8,7 @@ description: Look into a computer short on memory after the user agrees; measure
 The user chose ask first: the GM offers a read-only look before starting you, naming this computer and the use of the user’s plan’s allowance.
 Confirm that permission in the task’s brief or card choice; if missing, ask before looking and start no investigation until yes.
 Permission to look is not permission to stop anything.
-Use the computer named in the brief; a shell on another computer cannot inspect it, so {{tool:report}} needs_firstmate to coordinate a helper there rather than guessing from local readings.
+Use the computer named in the brief; a shell on another computer cannot inspect it, so {{tool:report}} needs_gm to coordinate a helper there rather than guessing from local readings.
 Keep one look per computer, no project, and reuse its card and task while open.
 After an answer, another offer waits for a new memory warning ID, which the app gives only after the computer read normal for 30 minutes, or a new line-blocked notice for a different run; missing readings prove neither.
 No pressure notice authorizes killing, pausing, slowing or moving running work.
@@ -71,8 +71,8 @@ Show open-task and CI owners separately as information, without controls.
 Use short plain labels and a compact table or still figure for the owners and memory; follow the app’s card and design rules, not a new screen.
 
 Give every candidate a stable checkbox value and an associated label, all under a fieldset whose legend asks what to stop.
-Leave every checkbox unchecked; mark eligible finished-task leftovers data-inf-recommended, but never mark unowned programs recommended.
-This is a closed list of measured candidates, so use data-inf-options-only: a new candidate needs another read, not a free-form stop command.
+Leave every checkbox unchecked; mark eligible finished-task leftovers data-gm-recommended, but never mark unowned programs recommended.
+This is a closed list of measured candidates, so use data-gm-options-only: a new candidate needs another read, not a free-form stop command.
 The footer offers Stop selected and Leave running; the body’s controls send nothing and stop nothing.
 Mark Stop selected with allows, naming the offered candidates, their stopping/deletion costs, and that the permission covers only the user’s explicit picks for the rest of this task.
 An empty selection stops nothing.

@@ -7,7 +7,7 @@ import kotlin.math.max
 import kotlin.math.roundToLong
 
 /**
- * A proof log cut into blocks that each draw, the iPhone's `PhoneLogBlocks` (INF-3887): whole lines while they fit, and
+ * A proof log cut into blocks that each draw, the iPhone's `PhoneLogBlocks`: whole lines while they fit, and
  * a line longer than a block cut at the block's length. Both caps keep one block's wrapped text well under the tallest
  * layer the phone draws: the characters for long lines, the lines for many short or blank ones. A whole half-megabyte
  * log in one text once drew nothing on the iPhone.

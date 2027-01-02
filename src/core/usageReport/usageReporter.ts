@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { isProgressTool } from "@shared/events";
 import type { UsageReportingRefusalReason, UsageWorkKind } from "@shared/usage";
 import type { CertificateFiles, ReportingProtocol } from "../claude/claudeReporting";
@@ -97,7 +97,7 @@ export type UsageReporterOptions = {
   workKind(taskId: string): UsageWorkKind | null;
   /** Whether a task id is a task on the record (otherwise its work is `other`). */
   isTask(taskId: string): boolean;
-  firstmateTaskId: string;
+  gmTaskId: string;
   /**
    * What a task's session records wrote after `since` and at or before
    * `until`, read only for a destination whose switch is on.
@@ -123,7 +123,7 @@ const WORDS_SETTLE_MS = 5_000;
 /**
  * What a recording says beside its rows: the session that made the request,
  * and the provider name a custom connection's model gives it
- * (`FmUsage.providerName`).
+ * (`GmUsage.providerName`).
  */
 export type RecordedFacts = { sessionId?: string; providerName?: string };
 
@@ -251,10 +251,10 @@ export class UsageReporter {
    * Every broadcast event; only a session's step and tool events and the
    * moments its owner settles the turn are read. A session ends a step
    * (`turn_end`, `turn_failed`) per model call, so a turn ends only where
-   * its owner settles it: the first mate no longer busy, a crewmate's task
+   * its owner settles it: the GM no longer busy, a helper's task
    * no longer running, or the task finished.
    */
-  heard(event: FmEvent): void {
+  heard(event: GmEvent): void {
     if (
       event.type !== "assistant_delta" &&
       event.type !== "thinking_delta" &&
@@ -262,15 +262,15 @@ export class UsageReporter {
       event.type !== "tool_end" &&
       event.type !== "turn_failed" &&
       event.type !== "task_changed" &&
-      event.type !== "firstmate_state" &&
+      event.type !== "gm_state" &&
       event.type !== "task_finished"
     ) {
       return;
     }
     if (!this.active()) return;
     const at = Date.now();
-    if (event.type === "firstmate_state") {
-      if (!event.busy) this.settle(this.options.firstmateTaskId, at, false);
+    if (event.type === "gm_state") {
+      if (!event.busy) this.settle(this.options.gmTaskId, at, false);
       return;
     }
     if (event.type === "task_changed") {
@@ -335,8 +335,8 @@ export class UsageReporter {
   }
 
   private roleOf(taskId: string): UsageRole {
-    if (taskId === this.options.firstmateTaskId) return "firstmate";
-    return this.options.isTask(taskId) ? "crewmate" : "other";
+    if (taskId === this.options.gmTaskId) return "gm";
+    return this.options.isTask(taskId) ? "helper" : "other";
   }
 
   /** The task's open turn, or a new one; a closed turn stays as the parent of calls recorded just after it ended. */

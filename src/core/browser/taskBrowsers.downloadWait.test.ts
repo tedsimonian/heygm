@@ -9,7 +9,7 @@ import { DOWNLOAD_READ_WAIT_MS } from "./pageNotices";
 
 /**
  * A download's reading when what is around it is slow or fails. An answer waits only so long for a download to be read for keys, and the
- * file's place is told once it has been (INF-17665's review of the downloads
+ * file's place is told once it has been (a review of the downloads
  * part; docs/task-browser.md, "A key in a download"). The real reading runs,
  * held back as a file of many gigabytes would be.
  */
@@ -78,7 +78,7 @@ it("answers while a large download is still being read, then says where the file
   await vi.waitFor(async () => expect((await browser.inspect({})).text).toContain(`- ${path} (`));
 });
 
-// INF-17665's second round: a virus scanner may still hold the working copy.
+// An earlier task's second round: a virus scanner may still hold the working copy.
 it("keeps a file with no key whole though its working copy cannot be removed", async () => {
   gate.open();
   removals.refused = true;

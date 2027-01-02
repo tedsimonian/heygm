@@ -71,11 +71,11 @@ describe("deliveryForRecord", () => {
   });
 });
 
-// INF-2430 piece 2: a project on GitHub may merge its pull requests through its own queue,
-// INF-2952 piece 2 brings the queue to GitLab and INF-5186 piece 5 to Bitbucket; the plan's not-offered answer keeps it
+// A project on GitHub may merge its pull requests through its own queue,
+// an earlier task brings the queue to GitLab and an earlier task to Bitbucket; the plan's not-offered answer keeps it
 // from a host whose CI cannot run it.
 // The order is the one Settings shows, local merge first, from the lightest choice
-// to the most involved (the captain's ask to move local merge to the very left).
+// to the most involved (the person's ask to move local merge to the very left).
 describe("a project's delivery choices", () => {
   it("offers the queue only to a project on a host whose CI runs it", () => {
     for (const host of [
@@ -92,7 +92,7 @@ describe("a project's delivery choices", () => {
     expect(deliveryChoices(undefined, true)).toEqual(["local-only"]);
   });
 
-  // The captain's ask (INF-4754): batched pull requests are a choice only once
+  // The person's ask: batched pull requests are a choice only once
   // their runbook is on, and a project already on them keeps them listed.
   it("offers batches only while a runbook offers them, or to a project already batching", () => {
     const github = { kind: "github", name: "github.com" } as const;
@@ -216,7 +216,7 @@ describe("autonomyFor: the ask, then the repository (contract v3.9)", () => {
 describe("autonomyForRecord", () => {
   it("reads the task ask ahead of the repo, and reads `false` as an ask", () => {
     expect(autonomyForRecord({ shape: { autonomy_ask: true } }, false)).toBe(true);
-    // The trap this field exists for: `false` is the captain asking to be
+    // The trap this field exists for: `false` is the person asking to be
     // asked, so it must not be read as "nothing was said".
     expect(autonomyForRecord({ shape: { autonomy_ask: false } }, true)).toBe(false);
     expect(autonomyForRecord({}, true)).toBe(true);
@@ -224,8 +224,8 @@ describe("autonomyForRecord", () => {
   });
 });
 
-describe("Runs on (docs/helper.md)", () => {
-  // INF-15297's approved plan, part B: only the personal workspace stays here; a
+describe("Runs on (docs/work-mode.md)", () => {
+  // An approved plan, part B: only the personal workspace stays here; a
   // project with no origin runs elsewhere, its history sent from this Mac.
   it("keeps only the personal workspace on this Mac", () => {
     expect(runsHereOnly({ kind: "personal" })).toBe(

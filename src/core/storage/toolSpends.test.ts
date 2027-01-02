@@ -1,4 +1,4 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -25,7 +25,7 @@ function record() {
     tokens: number,
     more: { skill?: string; isError?: boolean; at?: number } = {},
   ) => {
-    const event: Extract<FmEvent, { type: "tool_end" }> = {
+    const event: Extract<GmEvent, { type: "tool_end" }> = {
       type: "tool_end",
       taskId,
       callId: "c",
@@ -86,7 +86,7 @@ describe("tools and skills", () => {
     r.call(level.id, "read", 10);
     r.call(level.id, "old", 10, { at: NOW - 40 * DAY });
     r.call(page.id, "edit", 10);
-    r.call("firstmate", "bash", 10);
+    r.call("gm", "bash", 10);
     r.call("a-question", "grep", 10);
     const names = (query: Partial<Parameters<typeof toolSpends>[1]>) =>
       toolSpends(r.usage, { ...ALL, ...query }, NOW)
@@ -95,7 +95,7 @@ describe("tools and skills", () => {
     expect(names({})).toEqual(["bash", "edit", "grep", "read"]);
     expect(names({ period: "all" })).toContain("old");
     expect(names({ scope: "task" })).toEqual(["edit", "read"]);
-    expect(names({ scope: "firstmate" })).toEqual(["bash"]);
+    expect(names({ scope: "gm" })).toEqual(["bash"]);
     expect(names({ scope: "other" })).toEqual(["grep"]);
     expect(names({ project: page.projectId ?? undefined })).toEqual(["edit"]);
     expect(names({ task: level.key })).toEqual(["read"]);

@@ -102,7 +102,7 @@ export function directoryEntry(path: string, withToken = true) {
 }
 /**
  * GitHub's answer to a workflow dispatch that asked for `return_run_details`:
- * INF-724's nightly full check, run 39631227000 on Oct 21.
+ * An earlier task's nightly full check, run 39631227000 on Oct 21.
  */
 export const DISPATCHED_RUN = {
   workflow_run_id: 39631227000,
@@ -196,7 +196,7 @@ export function runRepository() {
 
 /**
  * One workflow run as GitHub lists it under `workflow_runs`, from a reading
- * of this project's own run listing on Oct 21 (INF-733), where a page of 20
+ * of this project's own run listing on Oct 21, where a page of 20
  * passed 256 KiB: a pull request's ci run, its squash commit's message, and
  * the repository twice. `message` stands in for a longer commit message.
  */
@@ -204,7 +204,7 @@ export function workflowRun(index: number, message?: string) {
   const id = 39647876291 - index;
   const sha = createHash("sha1").update(String(index)).digest("hex");
   const url = `https://api.github.com/repos/octo/meter/actions/runs/${id}`;
-  const branch = `fm/task-${sha.slice(0, 8)}`;
+  const branch = `heygm/task-${sha.slice(0, 8)}`;
   const repo = { id: 1296269, url: "https://api.github.com/repos/octo/meter", name: "meter" };
   const actor = account("kunchenguid", 3233006, "User");
   return {
@@ -253,7 +253,7 @@ export function workflowRun(index: number, message?: string) {
       tree_id: "8ac84a35d8406eea66624bca5a3167d56e7a4eff",
       message:
         message ??
-        "test(e2e): turn the microphone check off for the run-evidence fixture runs\n\nThe fixture runs in tests/run-evidence-playwright.test.ts go through the\ne2e global setup, which in a virtual Mac boots Electron to open the fake\nmicrophone (20 s budget) before the held spec writes. On a slow guest, or\na stage without the microphone grant, that outlasted the test's 12 s wait.\nTheir specs open no microphone, so the test sets\nHEYGM_E2E_MIC_PREFLIGHT=0, a new value that turns the check off.\n\nRefs: INF-726",
+        "test(e2e): turn the microphone check off for the run-evidence fixture runs\n\nThe fixture runs in tests/run-evidence-playwright.test.ts go through the\ne2e global setup, which in a virtual Mac boots Electron to open the fake\nmicrophone (20 s budget) before the held spec writes. On a slow guest, or\na stage without the microphone grant, that outlasted the test's 12 s wait.\nTheir specs open no microphone, so the test sets\nHEYGM_E2E_MIC_PREFLIGHT=0, a new value that turns the check off.\n\nRefs: HGM-726",
       timestamp: "2026-10-21T17:47:46Z",
       author: { name: "kunchenguid", email: "kun@kunchenguid.com" },
       committer: { name: "kunchenguid", email: "kun@kunchenguid.com" },
@@ -270,7 +270,7 @@ export const RUN_LISTING = (runs: unknown[]) => ({ total_count: RUNS.length, wor
 /**
  * GitHub's compare answer between two versions far apart: its commits and
  * every changed file with its patch, two lists in one object, where a
- * reading of per_page=1 still passed 256 KiB (INF-733).
+ * reading of per_page=1 still passed 256 KiB.
  */
 export function comparison() {
   const file = (index: number) => ({
@@ -381,7 +381,7 @@ export const ISSUES = [11, 12, 13, 14, 15].map((number) => issue(number, ["needs
 
 /**
  * The bytes of each of a real project's 96 oldest open issues as GitHub
- * listed them in INF-16131's read, oldest first: 100 of them passed 256 KiB,
+ * listed them in an earlier task's read, oldest first: 100 of them passed 256 KiB,
  * and so did the 47 from the 48th on.
  */
 const OPEN_ISSUE_BYTES = [
@@ -395,7 +395,7 @@ const OPEN_ISSUE_BYTES = [
 const REPORT = "It stops at 99 after the update, and starting it again does not help. ";
 
 /**
- * A project's 1,224 open issues, oldest first, as many as INF-16040's read
+ * A project's 1,224 open issues, oldest first, as many as an earlier task's read
  * of that project listed, each as long as the real issue in its place among
  * those 96, so a page of them passes the cap as the real pages did.
  */
@@ -502,7 +502,7 @@ export async function fixture(
       );
     };
     // GitHub's issue listing pages by a cursor: its next link names the last
-    // issue's cursor as `after`, beside a `page` it ignores (INF-16131).
+    // issue's cursor as `after`, beside a `page` it ignores.
     const cursorPaged = (items: { number: number }[], nextPath: string) => {
       const perPage = Number(url.searchParams.get("per_page") ?? 30);
       const page = Number(url.searchParams.get("page") ?? 1);
@@ -659,7 +659,7 @@ export async function fixture(
     },
   );
   forge.api.calls = hostCalls.share(signIn);
-  const dir = scratchDir("fm-gateway-");
+  const dir = scratchDir("gm-gateway-");
   const db = freshDatabase();
   cleanup.push(() => {
     db.close();
@@ -679,17 +679,17 @@ export async function fixture(
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-1",
+    branch: "heygm/task-1",
   });
   seedTask(tasks, { id: "task-2", title: "Find", status: "idle" });
-  // INF-724's shape: the nightly full check, a task that only answers, in its project.
+  // An earlier task's shape: the nightly full check, a task that only answers, in its project.
   seedTask(tasks, {
     id: "task-3",
     title: "Run the nightly full check",
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-3",
+    branch: "heygm/task-3",
     shape: { kind: "research", deliverable: "answer" },
   });
   seedTask(tasks, {
@@ -705,10 +705,10 @@ export async function fixture(
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-reader",
+    branch: "heygm/task-reader",
     shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true },
   });
-  // An unsafe data reader with no project, in an empty folder of its own (INF-6427's piece 4).
+  // An unsafe data reader with no project, in an empty folder of its own.
   seedTask(tasks, {
     id: "task-reader-alone",
     title: "Read the stand-in notes",
@@ -722,7 +722,7 @@ export async function fixture(
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-side-effect",
+    branch: "heygm/task-side-effect",
     shape: { kind: "unclear", side_effect: true },
   });
   seedTask(tasks, {
@@ -731,10 +731,10 @@ export async function fixture(
     status: "idle",
     repoId: "repo-1",
     worktreeDir: dir,
-    branch: "fm/task-operation",
+    branch: "heygm/task-operation",
     shape: { kind: "unclear", deliverable: "operation" },
   });
-  // The two kinds of task whose crewmate has no github_read or github_write (`holdsGithubPair`).
+  // The two kinds of task whose helper has no github_read or github_write (`holdsGithubPair`).
   seedTask(tasks, {
     id: "task-folder-repair",
     title: "Bring the project's folder up to date",

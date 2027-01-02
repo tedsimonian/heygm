@@ -1,8 +1,8 @@
 /**
- * Rules a runbook brings (INF-16678's approved plan, part runbook-rules;
+ * Rules a runbook brings (an approved plan, part runbook-rules;
  * docs/automation.md, "Rules a runbook brings"): a built-in or personal
  * runbook's `rules` folder brings automation rules while it serves, the
- * first mate may tie a rule it makes to a runbook, and added and project
+ * GM may tie a rule it makes to a runbook, and added and project
  * runbooks bring none. The runbooks are the real bundle and real folders a
  * person would write, read by the real reader, over the real Scheduler and
  * its SQLite store.
@@ -49,7 +49,7 @@ const REVIEW = {
   description: "A weekly look at how the week went.",
   author: "You",
   version: "1.0.0",
-  firstmate: "guide.md",
+  gm: "guide.md",
 };
 const REVIEW_RULES = {
   plan: {
@@ -68,7 +68,7 @@ const REVIEW_RULES = {
 function fixture(options: { installed?: string[]; locks?: Record<string, boolean> } = {}) {
   const db = openInMemoryDatabase();
   const clock = { now: T0 };
-  const personal = join(scratchDir("inf-runbook-rules-"), "runbooks");
+  const personal = join(scratchDir("gm-runbook-rules-"), "runbooks");
   const settings = new SettingsStore(db);
   const locks = options.locks ?? {};
   const books = new Runbooks(
@@ -86,7 +86,7 @@ function fixture(options: { installed?: string[]; locks?: Record<string, boolean
     store,
     notify: () => {},
     broadcastEvent: (event) => {
-      if (event.type === "firstmate_note") notes.push(event.text);
+      if (event.type === "gm_note") notes.push(event.text);
     },
     now: () => clock.now,
     runbookRules: () => books.rules(),
@@ -114,7 +114,7 @@ describe("rules a runbook brings", () => {
     expect(f.store.get(HEARTBEAT_RULE_ID)).toMatchObject({
       spec: { kind: "every", minutes: 55 },
       state: "enabled",
-      captainRequested: true,
+      personRequested: true,
       name: "Heartbeat",
       runbook: { id: "heartbeat", key: "heartbeat" },
     });
@@ -302,7 +302,7 @@ describe("rules a runbook brings", () => {
         description: "A copy from an earlier version.",
         author: "You",
         version: "1.0.0",
-        firstmate: "guide.md",
+        gm: "guide.md",
         wakes: ["heartbeat"],
         replaces: "heartbeat",
       },
@@ -337,7 +337,7 @@ describe("rules a runbook brings", () => {
       prompt: "My own check.",
       nextFire: T0 + 30 * MINUTE,
       createdAt: T0,
-      captainRequested: true,
+      personRequested: true,
       state: "enabled",
       revision: 1,
     });
@@ -351,7 +351,7 @@ describe("rules a runbook brings", () => {
   });
 });
 
-describe("rules the first mate ties to a runbook", () => {
+describe("rules the GM ties to a runbook", () => {
   function tools(f: ReturnType<typeof fixture>) {
     const [schedule] = createScheduleTools({
       create: (spec, prompt, extra) =>
@@ -377,7 +377,7 @@ describe("rules the first mate ties to a runbook", () => {
     });
     const tied = f.store.list().find((rule) => rule.name === "Backlog upkeep");
     expect(tied?.runbook).toEqual({ id: "heartbeat" });
-    // A tied rule is the first mate's own, so the person may still edit it.
+    // A tied rule is the GM's own, so the person may still edit it.
     f.scheduler.update(tied?.id ?? "", { name: "Backlog upkeep, weekdays" });
     f.books.set("heartbeat", false);
     expect(f.ids()).toEqual([]);
@@ -395,7 +395,7 @@ describe("rules the first mate ties to a runbook", () => {
 
 describe("runbooks that may not bring rules", () => {
   it("reads an added runbook holding rules as unreadable, saying why, and brings none of them", () => {
-    const added = join(scratchDir("inf-added-runbook-"), "weekly-review");
+    const added = join(scratchDir("gm-added-runbook-"), "weekly-review");
     writeRunbook(added, REVIEW, REVIEW_RULES);
     const f = fixture({ installed: [added] });
     const row = f.books.list().find((book) => book.path === added);
@@ -405,7 +405,7 @@ describe("runbooks that may not bring rules", () => {
   });
 
   it("reads a project's runbook holding rules as unreadable, saying why", async () => {
-    const dir = join(scratchDir("inf-project-runbook-"), "weekly-review");
+    const dir = join(scratchDir("gm-project-runbook-"), "weekly-review");
     const { author: _author, version: _version, ...manifest } = REVIEW;
     writeRunbook(dir, manifest, REVIEW_RULES);
     const checked = await checkProjectRunbook(

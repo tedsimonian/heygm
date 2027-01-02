@@ -11,7 +11,7 @@ import {
 
 const STRIPE_KEY = ["sk_test", "invented4718"].join("_");
 
-// Intent: INF-4718's plan, piece 1, chosen by the captain: a bring reads a
+// Intent: A plan, piece 1, chosen by the person: a bring reads a
 // tool's output as one value, as .env lines or as zero-ended entries, so
 // secrets kept in Automic Vault, a .env file or the macOS Keychain come into
 // Secrets without an agent reading them. Every value here is invented.

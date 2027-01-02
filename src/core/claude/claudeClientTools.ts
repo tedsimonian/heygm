@@ -4,14 +4,14 @@ import { join } from "node:path";
 import type { HookCallback } from "@anthropic-ai/claude-agent-sdk";
 
 /**
- * Which of the Claude client's own tools and skills a crewmate's coding
- * session is sent (INF-4201 and INF-9559, the captain's answers): a tool sent
- * whole or a skill listed in context rides every call a crewmate makes, so
- * only the ones crewmates use are kept. The four removed client tools either
+ * Which of the Claude client's own tools and skills a helper's coding
+ * session is sent (the person's answers): a tool sent
+ * whole or a skill listed in context rides every call a helper makes, so
+ * only the ones helpers use are kept. The four removed client tools either
  * duplicate what the app does or reach past its record; every other client
  * tool goes by name only and loads through ToolSearch on request. For skills,
  * the SDK's `skills` kept list holds every staged project, personal, plugin
- * and runbook skill plus the two bundled client skills crewmates use, so
+ * and runbook skill plus the two bundled client skills helpers use, so
  * every other bundled skill — and any new one — stays off.
  */
 
@@ -31,9 +31,9 @@ export const CLAUDE_KEPT_CLIENT_TOOLS = [
 ] as const;
 
 /**
- * The client tools a crewmate never gets: Workflow, which the app's programs
+ * The client tools a helper never gets: Workflow, which the app's programs
  * replace; ScheduleWakeup, the client's own repeat mode, where the report
- * tool's check-back wakes a crewmate; ReportFindings, for a review view the
+ * tool's check-back wakes a helper; ReportFindings, for a review view the
  * app has none of; and ListAgents, messages between sessions that bypass
  * the app's record.
  */
@@ -46,7 +46,7 @@ export const CLAUDE_REMOVED_CLIENT_TOOLS = [
 ] as const;
 
 /**
- * The bundled client skills a crewmate's coding session keeps (INF-9559,
+ * The bundled client skills a helper's coding session keeps (an earlier task,
  * piece A). Every other bundled client skill — and any new one — stays off
  * because the session passes the SDK's `skills` option as a kept list.
  */
@@ -54,9 +54,9 @@ export const CLAUDE_REMOVED_CLIENT_TOOLS = [
 export const CLAUDE_KEPT_BUNDLED_SKILLS = ["dataviz", "claude-api"] as const;
 
 /**
- * The kept skill list a crewmate's coding session hands the SDK's `skills`
+ * The kept skill list a helper's coding session hands the SDK's `skills`
  * option: every staged project, personal, plugin and runbook skill, plus the
- * two bundled client skills crewmates use.
+ * two bundled client skills helpers use.
  */
 export function claudeKeptClientSkills(staged: readonly string[] = []): string[] {
   return [...staged, ...CLAUDE_KEPT_BUNDLED_SKILLS];
@@ -309,7 +309,7 @@ export function claudeSkillHooksGate(plugins: readonly string[]): HookCallback {
 export const CLAUDE_WEB_SEARCH_TOOL = "WebSearch";
 
 /** What a WebSearch call refused by `claudeWebSearchGate` answers; the activity line reads it as nothing searched. */
-// i18n-exempt: served to the crewmate's model as a refused call
+// i18n-exempt: served to the helper's model as a refused call
 export const WEB_SEARCH_OFF_REFUSAL =
   "Refused: Claude is switched off for web search in Settings, so nothing was searched. Use web_search if you have it, or addresses you know.";
 

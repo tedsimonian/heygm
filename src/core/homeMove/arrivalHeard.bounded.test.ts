@@ -4,7 +4,7 @@ import { HOME_ARRIVE_ORDER, type HomeMoveOrderChannel } from "@shared/homeMove";
 import { describe, expect, it, vi } from "vitest";
 import {
   destination,
-  firstMateAt,
+  gmAt,
   listensEverywhere,
   move,
   oldHome,
@@ -13,9 +13,9 @@ import {
 } from "../../../tests/helpers/homeMoveHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { DEVICE, writeJson } from "../../../tests/helpers/workTakeoverWorld";
-import { readInstalled, writeInstalled } from "../helper/background";
-import { HandOverEnd } from "../helper/handOverEnd";
-import { handedOverMoves, type workHomeMoves } from "../helper/movedHomeWork";
+import { readInstalled, writeInstalled } from "../workMode/background";
+import { HandOverEnd } from "../workMode/handOverEnd";
+import { handedOverMoves, type workHomeMoves } from "../workMode/movedHomeWork";
 import { ARRIVED_FILE, HOME_ARRIVING_DIR, IncomingHomeMove } from "./arriving";
 import { UNHEARD_FILE } from "./handOver";
 
@@ -24,18 +24,18 @@ import { UNHEARD_FILE } from "./handOver";
  * asked forever at 98%, since the destination's work service had already
  * set its grant and background start aside and ended. The rule, checked on
  * the real destination code (`IncomingHomeMove`, `HandOverEnd`,
- * `handedOverMoves`), joined as `src/core/helper/run.ts` joins them:
+ * `handedOverMoves`), joined as `src/core/workMode/run.ts` joins them:
  *
  * 1. While the old home has no answer to its arrive, the work service runs,
  *    its grant and background start in place, so its next ask is answered.
- * 2. Every answer is the arrival, with the first mate answering here.
- * 3. Once the move's `inf:home:moved`, or a later home number, reaches the
+ * 2. Every answer is the arrival, with the GM answering here.
+ * 3. Once the move's `gm:home:moved`, or a later home number, reaches the
  *    service, its grant and background start go aside and it ends.
  *
  * Bounded check: every order of up to `LONGEST` events - the old home
  * sleeping, waking, giving up (Start my GM here again), asking the
  * arrive and losing the answer, hearing it, or hearing it while its
- * `inf:home:moved` is lost, and this computer shutting down and starting
+ * `gm:home:moved` is lost, and this computer shutting down and starting
  * again - from an arrival
  * the old home slept through, with Start at login on and off, each order
  * then closed by the old home waking and asking until it hears.
@@ -46,7 +46,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const LONGEST = 6;
-/** The move's number, which its `inf:home:moved` tells; the old home's own is one less. */
+/** The move's number, which its `gm:home:moved` tells; the old home's own is one less. */
 const MOVED_NUMBER = 2;
 /** The old home's number after Start my GM here again. */
 const STARTED_AGAIN_NUMBER = 3;
@@ -113,7 +113,7 @@ async function arrivalTheOldHomeSleptThrough(): Promise<Template> {
   await vi.waitFor(() => expect(existsSync(join(folder, ARRIVED_FILE))).toBe(true));
   expect(existsSync(join(folder, UNHEARD_FILE))).toBe(true);
   expect(finished).toEqual([]);
-  to.firstMate.stop();
+  to.gm.stop();
   return {
     work,
     unit,
@@ -122,7 +122,7 @@ async function arrivalTheOldHomeSleptThrough(): Promise<Template> {
   };
 }
 
-/** A work run as `startHelper` makes one: its move side, its end and what it hears of its home. */
+/** A work run as `startWorkMode` makes one: its move side, its end and what it hears of its home. */
 type Service = {
   incoming: IncomingHomeMove;
   end: HandOverEnd;
@@ -136,7 +136,7 @@ class World {
   readonly homeData: string;
   readonly work: string;
   readonly unit: string;
-  readonly firstMate: ReturnType<typeof firstMateAt>;
+  readonly gm: ReturnType<typeof gmAt>;
   service: Service | null = null;
   /** Whether this computer is on. */
   on = true;
@@ -147,7 +147,7 @@ class World {
   homeNumber = MOVED_NUMBER - 1;
   /** Whether the old home's link to the work service is up. */
   linked = false;
-  /** The move's `inf:home:moved` reached the work service. */
+  /** The move's `gm:home:moved` reached the work service. */
   toldMoved = false;
   readonly broken: string[] = [];
 
@@ -162,7 +162,7 @@ class World {
     this.unit = join(root, "units", "heygm-run.service");
     cpSync(template.unit, this.unit);
     writeInstalled(this.work, { service: { label: "heygm-run", file: this.unit }, app: null });
-    this.firstMate = firstMateAt(this.homeData);
+    this.gm = gmAt(this.homeData);
   }
 
   grantInPlace(): boolean {
@@ -197,7 +197,7 @@ class World {
       background: true,
       free: () => ROOMY,
       startHome: async () => {
-        await this.firstMate.start();
+        await this.gm.start();
         return true;
       },
       handOver: {
@@ -275,14 +275,14 @@ class World {
         break;
       case "shut down":
         this.on = false;
-        this.firstMate.stop();
+        this.gm.stop();
         if (this.service) this.service.alive = false;
         this.linked = false;
         this.service = null;
         break;
       case "start up":
         this.on = true;
-        if (this.atLogin) await this.firstMate.start();
+        if (this.atLogin) await this.gm.start();
         this.boot();
         break;
       case "give-up":
@@ -301,7 +301,7 @@ class World {
     const answer = await service.incoming.answer(HOME_ARRIVE_ORDER, template.order);
     if (JSON.stringify(answer) !== JSON.stringify(template.arrival))
       this.broken.push(`rule 2: answered ${JSON.stringify(answer)}`);
-    if (!(await service.incoming.firstMateRunning()))
+    if (!(await service.incoming.gmRunning()))
       this.broken.push("rule 2: answered with no GM answering here");
     if (event === "ask, answer lost") {
       this.unlink();
@@ -341,7 +341,7 @@ class World {
     if (this.home && !this.awake) await this.apply("wake", template);
     if (this.asking && this.linked) await this.apply("ask, heard", template);
     if (this.asking) this.broken.push("closing: the old home still has no answer");
-    this.firstMate.stop();
+    this.gm.stop();
   }
 }
 
@@ -354,8 +354,8 @@ describe("a move's arrival the old home slept through (#2066)", () => {
 
     const run = async (atLogin: boolean, events: Event[]): Promise<Event[]> => {
       const world = new World(template, atLogin);
-      // The arrive started the first mate before the old home slept.
-      await world.firstMate.start();
+      // The arrive started the GM before the old home slept.
+      await world.gm.start();
       world.boot();
       world.check();
       for (const event of events) await world.apply(event, template);

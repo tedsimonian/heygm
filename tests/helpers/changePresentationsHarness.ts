@@ -15,14 +15,14 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { bundledRunbooks } from "./crewHarness";
 import { scratchDir } from "./scratchDirs";
+import { bundledRunbooks } from "./studioHarness";
 
-// INF-92 / accepted INF-132 owns the upload barrier, saved story parity and recovery.
+// An earlier task / accepted in an earlier task owns the upload barrier, saved story parity and recovery.
 // Real, already committed app photographs exercise the existing media reader.
 export const HEAD = "5ca2d466ee21f9733827383f23df81f3874e0d10";
 export const TASK = "ab12cd34";
-export const BRANCH = `fm/task-${TASK}`;
+export const BRANCH = `heygm/task-${TASK}`;
 export const risk = Object.fromEntries(
   RISK_DIMENSIONS.map((dimension) => [
     dimension,

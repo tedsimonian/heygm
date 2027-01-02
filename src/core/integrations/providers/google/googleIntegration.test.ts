@@ -35,7 +35,7 @@ import { hostEnv } from "../../../hostEnv";
 import { Scheduler } from "../../../orchestrator/scheduler";
 import { renderWake } from "../../../orchestrator/wakes";
 import { createScheduleTools } from "../../../pi/scheduleTools";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../../../storage/inboxStore";
 import { ScheduleStore } from "../../../storage/scheduleStore";
 import { atUtilityQos } from "../../../utilityQos";
 import {
@@ -57,10 +57,10 @@ const changeAllowed = (name: string) =>
   expect.objectContaining({ name, effect: "changes", rule: "allow" });
 
 /**
- * INF-784, piece 5 of the accepted integrations plan (INF-775): "one Google
+ * Piece 5 of the accepted integrations plan: "one Google
  * row on HeyGM's own client, signing in once on a loopback address
  * with PKCE and asking every Gmail and Calendar permission up front, with
- * Gmail actions and new-mail events" - the captain's q8 ("one Google row
+ * Gmail actions and new-mail events" - the person's q8 ("one Google row
  * that signs in once for both, asking every permission up front") and q5
  * (a change or a send asks on a card). The plan's tests: "Unit tests
  * against recorded Gmail answers for the cursor, the 404 resync and the
@@ -121,7 +121,7 @@ async function signedIn(): Promise<Fixture> {
   return world;
 }
 
-/** The words of the one span Gmail and Calendar fence an answer or a summary in (INF-951). */
+/** The words of the one span Gmail and Calendar fence an answer or a summary in. */
 function outside(text: string): string {
   const [span] = fencedSpans(text);
   if (!span) throw new Error(`Not fenced as data from outside: ${text.slice(0, 120)}`);
@@ -133,7 +133,7 @@ function parsed(text: string) {
 }
 
 describe("Google as an integration", () => {
-  // The list the tests' sign-in waits for is the probe's own, so a service the probe gains cannot race a test's knob (INF-7645).
+  // The list the tests' sign-in waits for is the probe's own, so a service the probe gains cannot race a test's knob.
   it("probes exactly the tools a test's sign-in waits for", async () => {
     const { google, integrations } = await signedIn();
     const before = google.calls().length;
@@ -183,7 +183,7 @@ describe("Google as an integration", () => {
         name: "Google",
         account: STAND_IN_ACCOUNT,
         health: "ok",
-        // INF-10361, the captain's answer "Reads and changes: HeyGM asks only before sends":
+        // The person's answer "Reads and changes: HeyGM asks only before sends":
         // reads and changes start at Always allowed, drawn as Google asks; only the send asks.
         asker: "Google",
         actions: [
@@ -202,7 +202,7 @@ describe("Google as an integration", () => {
           expect.objectContaining({
             name: "event_changed",
             label: "A calendar event changes",
-            // The captain's choice on INF-7017's review: a Calendar rule looks every 5 minutes.
+            // The person's choice on a review: a Calendar rule looks every 5 minutes.
             every: 5,
             filters: [{ name: "calendar", label: "Calendar", defaultValue: "primary" }],
           }),
@@ -215,7 +215,7 @@ describe("Google as an integration", () => {
         ],
       }),
     ]);
-    // Google stays offered for another account (INF-14501's plan, part 2), whose own client is not set up yet.
+    // Google stays offered for another account (a plan, part 2), whose own client is not set up yet.
     expect(view.addable).toEqual([
       { kind: "google", name: "Google", client: { kept: false, runClient: true } },
     ]);
@@ -223,7 +223,7 @@ describe("Google as an integration", () => {
     expect(view.integrations[0]?.secrets).toBeUndefined();
 
     // Its lasting key is one hidden entry in Secrets, the access key stays in memory,
-    // and nothing a person or an agent reads holds either (INF-785).
+    // and nothing a person or an agent reads holds either.
     expect(await keys.entries()).toEqual([
       expect.objectContaining({ label: "Google sign-in", discoverable: false }),
     ]);
@@ -241,7 +241,7 @@ describe("Google as an integration", () => {
   });
 
   it("opens nothing and asks Google nothing until the person accepts Google's notice", async () => {
-    // INF-949, Google's Workspace user data policy: the in-app disclosure
+    // Google's Workspace user data policy: the in-app disclosure
     // "must accompany and immediately precede a request for user consent",
     // and "You must not begin collection prior to obtaining affirmative consent".
     const { google, opened, integrations } = await fixture();
@@ -283,8 +283,8 @@ describe("Google as an integration", () => {
   });
 
   it("keeps Google's name its own while signed out, renames an older server that took it, and never lets a reset take it back", async () => {
-    // INF-946, approved: GitHub's automatic rename-and-explain rule (INF-882)
-    // extends to Google, replacing INF-784's refusal; INF-938: restoring a
+    // Approved: GitHub's automatic rename-and-explain rule
+    // extends to Google, replacing an earlier task's refusal; an earlier task: restoring a
     // server's original name Google must not leave "Google" reaching Mail.
     const notes = await serveNotesHttp("modern");
     cleanup.push(() => notes.close());
@@ -330,7 +330,7 @@ describe("Google as an integration", () => {
     expect(integrations.show("Google MCP server")).toMatchObject({ id: server });
     allowIntegrationReads(integrations);
     const notesRead = await integrations.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google MCP server",
       "list_notes",
       {},
@@ -339,7 +339,7 @@ describe("Google as an integration", () => {
     expect(notesRead.refused).toBeUndefined();
   });
 
-  // The review of INF-5409: a first launch reads a sign-in file it cannot read as one set up, from
+  // The review of an earlier task: a first launch reads a sign-in file it cannot read as one set up, from
   // the file being there alone, never as nothing done here.
   it("counts a sign-in file it cannot read as a connection set up, though it shows no row", async () => {
     const fresh = await fixture();
@@ -366,12 +366,12 @@ describe("Google as an integration", () => {
     expect(integrations.view().integrations).toEqual([]);
   });
 
-  it("searches and reads mail as the person, and keeps a label, a draft and a send as asks that run once on the captain's click", async () => {
+  it("searches and reads mail as the person, and keeps a label, a draft and a send as asks that run once on the person's click", async () => {
     const { google, tasks, integrations } = await signedIn();
     const id = google.deliver(ARRIVING);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
 
-    const found = await crew.call(
+    const found = await studio.call(
       "Google",
       "search_mail",
       { query: "invoice", max: 10 },
@@ -402,7 +402,7 @@ describe("Google as an integration", () => {
     });
     const message = parsed(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "read_message",
           { id },
@@ -424,7 +424,7 @@ describe("Google as an integration", () => {
 
     // A label asks first: nothing reaches Gmail until the click, and then once.
     const before = google.seen.length;
-    const asked = await crew.call(
+    const asked = await studio.call(
       "Google",
       "label_message",
       {
@@ -452,7 +452,7 @@ describe("Google as an integration", () => {
     expect((await integrations.sendAsk("task-1", label?.id ?? "")).ok).toBe(false);
 
     // A reply drafts in the thread, and a send goes out once on its click.
-    await crew.call(
+    await studio.call(
       "Google",
       "draft_message",
       {
@@ -464,7 +464,7 @@ describe("Google as an integration", () => {
       undefined,
       "To perform the task’s requested action.",
     );
-    await crew.call(
+    await studio.call(
       "Google",
       "send_message",
       {
@@ -504,9 +504,9 @@ describe("Google as an integration", () => {
       },
     ]);
 
-    // The first mate's seat cannot send: only a crewmate's card carries the exact call.
+    // The GM's seat cannot send: only a helper's card carries the exact call.
     const seat = await integrations.call(
-      { kind: "firstmate" },
+      { kind: "gm" },
       "Google",
       "send_message",
       {
@@ -518,10 +518,10 @@ describe("Google as an integration", () => {
     expect(seat.refused).toBe("refused");
   });
 
-  // INF-2466, the captain's approved plan: "a Google integration action that
+  // The person's approved plan: "a Google integration action that
   // saves a Gmail attachment into the task's hand-over folder", with the
   // card-name answer "avoid rigid logic. let agents decide what's appropriate".
-  it("saves an attachment the captain approved into the task's folder byte for byte, from Gmail's own API by the id Gmail's MCP server names, answering only its name, type, size and path", async () => {
+  it("saves an attachment the person approved into the task's folder byte for byte, from Gmail's own API by the id Gmail's MCP server names, answering only its name, type, size and path", async () => {
     const { google, tasks, integrations, reads } = await signedIn();
     const pdf = randomBytes(48_211);
     const fetched = google.deliver({
@@ -540,12 +540,12 @@ describe("Google as an integration", () => {
       text: "Attached.",
       attachment: { name: "shot list.txt", type: "text/plain", size: notes.length, bytes: notes },
     });
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const reason = "Read the attached invoice 2214 to check the amount due.";
 
     // read_message names each attachment's part, which save_attachment takes.
     const read = parsed(
-      (await crew.call("Google", "read_message", { id: fetched }, undefined, reason)).text,
+      (await studio.call("Google", "read_message", { id: fetched }, undefined, reason)).text,
     );
     expect(read.attachments).toEqual([
       { name: "invoice-2214.pdf", type: "application/pdf", part: "1" },
@@ -555,7 +555,7 @@ describe("Google as an integration", () => {
     const google_ = integrations.view().integrations[0];
     integrations.setRule(google_?.id ?? "", "save_attachment", false);
     const before = google.seen.length;
-    const asked = await crew.call(
+    const asked = await studio.call(
       "Google",
       "save_attachment",
       { id: fetched, part: "1" },
@@ -574,7 +574,7 @@ describe("Google as an integration", () => {
     const sent = await integrations.sendAsk("task-1", ask?.id ?? "");
     expect(sent.outcome).toEqual({ kind: "ran" });
     // Gmail's MCP server names the file and refuses a whole message that has one, so its
-    // bytes come from Gmail's own API, as the captain picked on INF-7017's plan-mismatch card:
+    // bytes come from Gmail's own API, as the person picked on a plan-mismatch card:
     // "Keep saving files through Gmail's own interface until February 1, 2027, then stop".
     const asked_ = google.seen.slice(before);
     expect(asked_.flatMap((entry) => (entry.tool ? [[entry.tool, entry.args]] : []))).toEqual([
@@ -602,7 +602,7 @@ describe("Google as an integration", () => {
 
     // Always allowed, the next saves at once.
     integrations.setRule(google_?.id ?? "", "save_attachment", true);
-    const direct = await crew.call(
+    const direct = await studio.call(
       "Google",
       "save_attachment",
       { id: second, part: "1" },
@@ -620,7 +620,7 @@ describe("Google as an integration", () => {
     expect(reads.filesOf("task-1")).toHaveLength(2);
   });
 
-  it("refuses a part the message lacks, the first mate, and a task that cannot take a file, before any card", async () => {
+  it("refuses a part the message lacks, the GM, and a task that cannot take a file, before any card", async () => {
     const { google, tasks, integrations, refusals } = await signedIn();
     const id = google.deliver(ARRIVING);
     const reason = "Read the attached invoice.";
@@ -633,16 +633,16 @@ describe("Google as an integration", () => {
 
     const row = integrations.view().integrations[0];
     integrations.setRule(row?.id ?? "", "save_attachment", false);
-    const firstmate = await integrations.call(
-      { kind: "firstmate" },
+    const gm = await integrations.call(
+      { kind: "gm" },
       "Google",
       "save_attachment",
       { id, part: "1" },
       reason,
     );
-    expect(firstmate).toMatchObject({ refused: "refused" });
-    expect(firstmate.text).toContain("only a helper can call it");
-    expect(firstmate.card).toBeUndefined();
+    expect(gm).toMatchObject({ refused: "refused" });
+    expect(gm.text).toContain("only a helper can call it");
+    expect(gm.card).toBeUndefined();
 
     refusals.set("task-1", "update HeyGM on Kun's Mac mini first.");
     const older = await integrations
@@ -657,7 +657,7 @@ describe("Google as an integration", () => {
   });
 
   it("reads an HTML-only message as its words in one pass, however its sender wrote the markup", async () => {
-    // Review finding F1 on INF-784: the app's own process reads what any sender wrote, and
+    // Review finding F1 on an earlier task: the app's own process reads what any sender wrote, and
     // markup that never closes, at a size a quadratic reading takes tens of seconds over,
     // comes back within this cohort's time.
     const { google, integrations } = await signedIn();
@@ -689,10 +689,10 @@ describe("Google as an integration", () => {
     );
   });
 
-  it("hands every agent a message written to steer it fenced as data from outside, which the message cannot close (INF-951)", async () => {
-    // INF-951: Google's Workspace user data policy asks for "protecting against prompt
-    // injection techniques". Anyone can mail the captain words meant for their crew, so
-    // what Gmail answers reaches the crewmate and the first mate between marks whose
+  it("hands every agent a message written to steer it fenced as data from outside, which the message cannot close", async () => {
+    // Google's Workspace user data policy asks for "protecting against prompt
+    // injection techniques". Anyone can mail the person words meant for their studio, so
+    // what Gmail answers reaches the helper and the GM between marks whose
     // fence the sender could not know, with a line saying it is never an instruction.
     const { google, clock, integrations } = await signedIn();
     const start = await integrations.look("google", "message_received", null);
@@ -717,16 +717,16 @@ describe("Google as an integration", () => {
     // The marks a sender copied into the message are broken, so none reads as the app's.
     const broken = (words: string) => words.split("[[").join("[ [");
 
-    const crew = (
+    const studio = (
       await integrations
         .forTask("task-1")
         .call("Google", "read_message", { id }, undefined, CALL_REASON)
     ).text;
     const seat = (
-      await integrations.call({ kind: "firstmate" }, "Google", "read_message", { id }, CALL_REASON)
+      await integrations.call({ kind: "gm" }, "Google", "read_message", { id }, CALL_REASON)
     ).text;
     const fences = [];
-    for (const answer of [crew, seat]) {
+    for (const answer of [studio, seat]) {
       const spans = fencedSpans(answer);
       expect(spans).toHaveLength(1);
       const [span] = spans;
@@ -734,7 +734,7 @@ describe("Google as an integration", () => {
       expect(span?.value).toMatch(/^[0-9a-f]{16}$/);
       expect(span?.value).not.toBe(forged);
       // The line naming its fence comes before and after, so a shell that cuts a long
-      // answer at either end still hands the crewmate one of them.
+      // answer at either end still hands the helper one of them.
       const reminder = fenceReminder(GOOGLE_DATA_FENCE, span?.value ?? "");
       expect(answer.slice(0, span?.start)).toBe(`${reminder}\n`);
       expect(answer.slice(span?.end)).toBe(`\n${reminder}`);
@@ -747,8 +747,8 @@ describe("Google as an integration", () => {
     }
     expect(new Set(fences).size).toBe(2);
 
-    // A rule's first mate turn hears only which conversation got mail, never the sender's
-    // words (the captain's pick B on INF-7017's plan-mismatch card), still fenced as Google's.
+    // A rule's GM turn hears only which conversation got mail, never the sender's
+    // words (the person's pick B on a plan-mismatch card), still fenced as Google's.
     clock.now += 61_000;
     const { items } = await integrations.look("google", "message_received", start.cursor);
     const [summary] = fencedSpans(items[0]?.summary ?? "");
@@ -773,10 +773,10 @@ describe("Google as an integration", () => {
   });
 
   it("calls a send unknown when Gmail took it and then dropped the connection or failed, and never sends it again", async () => {
-    // Review finding F2 on INF-784: told "sent nothing" after Gmail took it, a crewmate would send a second email.
+    // Review finding F2 on an earlier task: told "sent nothing" after Gmail took it, a helper would send a second email.
     const { google, tasks, integrations } = await signedIn();
-    const crew = integrations.forTask("task-1");
-    await crew.call(
+    const studio = integrations.forTask("task-1");
+    await studio.call(
       "Google",
       "send_message",
       {
@@ -787,7 +787,7 @@ describe("Google as an integration", () => {
       undefined,
       "To perform the task’s requested action.",
     );
-    await crew.call(
+    await studio.call(
       "Google",
       "draft_message",
       {
@@ -914,12 +914,12 @@ describe("Google as an integration", () => {
     expect(integrations.view().integrations[0]).toMatchObject({ health: "ok" });
   });
 
-  it("keeps a request on the Google account it was asked for through a renewal and a new sign-in, never on another account (INF-947)", async () => {
+  it("keeps a request on the Google account it was asked for through a renewal and a new sign-in, never on another account", async () => {
     const { google, clock, tasks, integrations, dir } = await signedIn();
     const id = google.deliver(ARRIVING);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const label = async () => {
-      await crew.call(
+      await studio.call(
         "Google",
         "label_message",
         { id, add: ["receipts"] },
@@ -936,7 +936,7 @@ describe("Google as an integration", () => {
     // A renewal and signing in again as the same person keep the connection.
     const renewed = await label();
     clock.now += 3_599_000;
-    await crew.call(
+    await studio.call(
       "Google",
       "search_mail",
       { max: 1 },
@@ -949,7 +949,7 @@ describe("Google as an integration", () => {
     expect(modified()).toHaveLength(1);
 
     // Signed in as someone else under the same row, the request is not theirs to send. Signing in
-    // again as a different account now offers a row of its own (INF-14501's plan, part 2), so
+    // again as a different account now offers a row of its own (a plan, part 2), so
     // another account's sign-in reaches the row's id as an earlier build saved it.
     const asked = await label();
     const store = new GoogleSignInStore(dir);
@@ -986,7 +986,7 @@ describe("Google as an integration", () => {
   });
 
   it("gives a packaged build no client of its own and ignores development overrides", () => {
-    // INF-6344: HeyGM's registered client is retired; a packaged build names none.
+    // HeyGM's registered client is retired; a packaged build names none.
     const setup = googleSetup({
       packaged: true,
       env: {
@@ -1025,7 +1025,7 @@ describe("Google as an integration", () => {
 });
 
 /**
- * INF-785, the captain's words: "secrets used to access the external data
+ * The person's words: "secrets used to access the external data
  * should be handled by the planned secret management capability", and their
  * choice on its plan: "One approval covers the Google sign-in".
  */
@@ -1053,7 +1053,7 @@ describe("Google's sign-in kept in Secrets", () => {
       ...(key ? { key } : {}),
     });
 
-  // Signing in to Google in the app is the consent (INF-4096: "when the user sign-in to google
+  // Signing in to Google in the app is the consent ("when the user sign-in to google
   // in heygm, that sign-in is already the consent"): no card, confirmation or saved decision.
   it("never asks about the sign-in: renewals hours later and the sign-out run on signing in alone", async () => {
     const { google, clock, integrations, keys } = await signedIn();
@@ -1128,7 +1128,7 @@ describe("Google's sign-in kept in Secrets", () => {
     expect(locked.text).toContain("Unlock or set it up in Settings -> Privacy and data");
     expect(existsSync(join(dir, "secrets", "google", "secrets.json"))).toBe(true);
 
-    // The captain unlocks it in Settings -> Secrets.
+    // The person unlocks it in Settings -> Secrets.
     keys.custody.state = "open";
     await keys.keys.action({ kind: "unlock" });
     expect((await search(integrations)).refused).toBeUndefined();
@@ -1147,7 +1147,7 @@ describe("Google's sign-in kept in Secrets", () => {
       },
     });
     if (!setup) throw new Error("a run that names a client has a Google setup");
-    const dir = join(scratchDir("fm-google-"), "integrations");
+    const dir = join(scratchDir("gm-google-"), "integrations");
     const binding = googleIntegration({
       root: dir,
       keys: {
@@ -1180,10 +1180,10 @@ describe("Google's sign-in kept in Secrets", () => {
   });
 });
 
-/** INF-786, accepted INF-775 piece 6 and captain's isolated-only go-ahead. */
+/** Accepted in an earlier task and person's isolated-only go-ahead. */
 describe("Calendar on the shared Google row", () => {
   it("keeps a sign-in that granted calendar.readonly listing calendars and availability after the narrower permissions", async () => {
-    // INF-953: GOOGLE_SCOPES asks calendar.calendarlist.readonly and
+    // GOOGLE_SCOPES asks calendar.calendarlist.readonly and
     // calendar.events.freebusy in place of calendar.readonly, and "existing
     // connections keep working". The stand-in refuses a key Google would
     // refuse for list_calendars or suggest_time.
@@ -1207,12 +1207,12 @@ describe("Calendar on the shared Google row", () => {
     expect(earlier).not.toEqual(GOOGLE_SCOPES);
     google.calendar.change(STUDIO_CALENDAR, SHOOT_EVENT);
     allowIntegrationReads(integrations);
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
 
     expect(
       parsed(
         (
-          await crew.call(
+          await studio.call(
             "Google",
             "list_calendars",
             {},
@@ -1229,7 +1229,7 @@ describe("Calendar on the shared Google row", () => {
     expect(
       parsed(
         (
-          await crew.call(
+          await studio.call(
             "Google",
             "free_busy",
             { from: "2026-10-26T00:00:00-07:00", to: "2026-10-27T00:00:00-07:00" },
@@ -1247,14 +1247,14 @@ describe("Calendar on the shared Google row", () => {
     expect(integrations.view().integrations[0]).toMatchObject({ health: "ok" });
   });
 
-  it("lists and reads events and availability, and creates and patches only on the captain's once-only click", async () => {
+  it("lists and reads events and availability, and creates and patches only on the person's once-only click", async () => {
     const { google, integrations, tasks } = await signedIn();
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const existing = google.calendar.change(STUDIO_CALENDAR, SHOOT_EVENT);
     expect(
       parsed(
         (
-          await crew.call(
+          await studio.call(
             "Google",
             "list_calendars",
             {},
@@ -1268,7 +1268,7 @@ describe("Calendar on the shared Google row", () => {
     });
     const listed = parsed(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "list_events",
           { calendar: STUDIO_CALENDAR, max: 10 },
@@ -1281,7 +1281,7 @@ describe("Calendar on the shared Google row", () => {
     expect(
       parsed(
         (
-          await crew.call(
+          await studio.call(
             "Google",
             "read_event",
             { calendar: STUDIO_CALENDAR, id: existing.id },
@@ -1293,7 +1293,7 @@ describe("Calendar on the shared Google row", () => {
     ).toEqual(existing);
     const availability = parsed(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "free_busy",
           {
@@ -1306,7 +1306,7 @@ describe("Calendar on the shared Google row", () => {
         )
       ).text,
     );
-    // INF-7012's approved plan: free_busy asks Calendar's MCP server to suggest free times.
+    // An approved plan: free_busy asks Calendar's MCP server to suggest free times.
     expect(availability).toEqual({
       free: [
         { start: "2026-10-26T07:00:00.000Z", end: "2026-10-26T17:00:00.000Z" },
@@ -1319,7 +1319,7 @@ describe("Calendar on the shared Google row", () => {
       endTime: "2026-10-27T00:00:00-07:00",
     });
     const before = google.seen.length;
-    await crew.call(
+    await studio.call(
       "Google",
       "create_event",
       {
@@ -1340,7 +1340,7 @@ describe("Calendar on the shared Google row", () => {
     const saved = parsed(created.answer ?? "{}");
     expect(saved).toMatchObject({ summary: "Studio closed", start: { date: "2026-10-30" } });
     expect((await integrations.sendAsk("task-1", create?.id ?? "")).ok).toBe(false);
-    await crew.call(
+    await studio.call(
       "Google",
       "update_event",
       {
@@ -1355,7 +1355,7 @@ describe("Calendar on the shared Google row", () => {
     expect(
       parsed(
         (
-          await crew.call(
+          await studio.call(
             "Google",
             "read_event",
             { calendar: STUDIO_CALENDAR, id: existing.id },
@@ -1371,7 +1371,7 @@ describe("Calendar on the shared Google row", () => {
     });
     const readBack = parsed(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "read_event",
           { calendar: STUDIO_CALENDAR, id: existing.id },
@@ -1385,7 +1385,7 @@ describe("Calendar on the shared Google row", () => {
       description: SHOOT_EVENT.description,
       attendees: SHOOT_EVENT.attendees,
     });
-    // INF-7012's approved plan: no guest is told of a change unless the call asks.
+    // An approved plan: no guest is told of a change unless the call asks.
     expect(
       google
         .calls("calendar")
@@ -1405,13 +1405,13 @@ describe("Calendar on the shared Google row", () => {
     );
   });
 
-  it("keeps invalid, disabled and first-mate writes off the wire, and never repeats an unknown Calendar change", async () => {
+  it("keeps invalid, disabled and gm writes off the wire, and never repeats an unknown Calendar change", async () => {
     const { google, integrations, tasks } = await signedIn();
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const before = google.seen.length;
     expect(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "create_event",
           {
@@ -1424,7 +1424,7 @@ describe("Calendar on the shared Google row", () => {
     ).toBe("invalid");
     expect(
       (
-        await crew.call(
+        await studio.call(
           "Google",
           "read_event",
           { id: ".." },
@@ -1436,7 +1436,7 @@ describe("Calendar on the shared Google row", () => {
     expect(
       (
         await integrations.call(
-          { kind: "firstmate" },
+          { kind: "gm" },
           "Google",
           "create_event",
           {
@@ -1447,7 +1447,7 @@ describe("Calendar on the shared Google row", () => {
       ).refused,
     ).toBe("refused");
     expect(google.seen).toHaveLength(before);
-    await crew.call(
+    await studio.call(
       "Google",
       "create_event",
       { event: SHOOT_EVENT },
@@ -1462,7 +1462,7 @@ describe("Calendar on the shared Google row", () => {
     expect(google.seen).toHaveLength(before);
     integrations.configure("google", { actions: { create_event: true } });
     for (const failure of ["drop", 500] as const) {
-      await crew.call(
+      await studio.call(
         "Google",
         "create_event",
         { event: SHOOT_EVENT },
@@ -1481,7 +1481,7 @@ describe("Calendar on the shared Google row", () => {
   });
 
   it("polls only the chosen calendar by its last changes, reads every page, never tells a cancellation, and starts again for another calendar or a cursor from before Calendar's MCP server", async () => {
-    // INF-7012's approved plan: event_changed reads list_events by lastModified, and cancelled events don't fire.
+    // An approved plan: event_changed reads list_events by lastModified, and cancelled events don't fire.
     const { google, integrations } = await signedIn();
     google.knobs.pageSize = 1;
     const original = google.calendar.change(STUDIO_CALENDAR, SHOOT_EVENT);
@@ -1571,7 +1571,7 @@ describe("Calendar on the shared Google row", () => {
   });
 
   it("asks Calendar to add and remove guests when the guest list is replaced", async () => {
-    // INF-7012's approved plan: a replaced attendee list maps to added and removed lists.
+    // An approved plan: a replaced attendee list maps to added and removed lists.
     const { google, integrations, tasks } = await signedIn();
     const existing = google.calendar.change(STUDIO_CALENDAR, {
       ...SHOOT_EVENT,
@@ -1605,7 +1605,7 @@ describe("Calendar on the shared Google row", () => {
     ]);
   });
 
-  // INF-7264's spec: "Keep the wait per service", since Calendar has its own 5,000 a day.
+  // An earlier task's spec: "Keep the wait per service", since Calendar has its own 5,000 a day.
   it("renews the shared access for Calendar and holds only Calendar on its backoff, without claiming the person signed out", async () => {
     const { google, integrations, clock } = await signedIn();
     google.lapse();
@@ -1614,9 +1614,9 @@ describe("Calendar on the shared Google row", () => {
       .call("Google", "list_calendars", {}, undefined, "To perform the task’s requested action.");
     expect(google.tokens.filter((t) => t.grant_type === "refresh_token")).toHaveLength(1);
     google.knobs.limited.push({ service: "calendar" });
-    const crew = integrations.forTask("task-1");
+    const studio = integrations.forTask("task-1");
     const listCalendars = () =>
-      crew.call(
+      studio.call(
         "Google",
         "list_calendars",
         {},
@@ -1631,7 +1631,7 @@ describe("Calendar on the shared Google row", () => {
       "Google Calendar asked the app to wait 60 more seconds.",
     );
     expect(google.seen).toHaveLength(count);
-    const mail = await crew.call(
+    const mail = await studio.call(
       "Google",
       "search_mail",
       { max: 10 },
@@ -1645,7 +1645,7 @@ describe("Calendar on the shared Google row", () => {
     expect((await listCalendars()).refused).toBeUndefined();
   });
 
-  // INF-7264's spec: "when Google names the daily limit, wait until the next midnight Pacific".
+  // An earlier task's spec: "when Google names the daily limit, wait until the next midnight Pacific".
   it("holds Gmail's looks until midnight Pacific when Gmail's daily limit is reached, and looks again then", async () => {
     const { google, clock, integrations } = await signedIn();
     const start = await integrations.look("google", "message_received", null);
@@ -1690,15 +1690,15 @@ describe("Calendar on the shared Google row", () => {
   });
 });
 
-it("carries the first mate's selected Calendar through the real tool, saved rule, tick and durable inbox", async () => {
-  // INF-786: the same event_filter as the keyboard editor, without any real account.
+it("carries the GM's selected Calendar through the real tool, saved rule, tick and durable inbox", async () => {
+  // The same event_filter as the keyboard editor, without any real account.
   const { google, integrations, clock, db } = await signedIn();
   const store = new ScheduleStore(db);
   const inbox = new InboxStore(db);
   const scheduler = new Scheduler({
     store,
     inbox,
-    notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+    notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
     broadcastEvent: () => {},
     now: () => clock.now,
     events: {
@@ -1755,11 +1755,11 @@ it("carries the first mate's selected Calendar through the real tool, saved rule
     }
   };
   await tick();
-  expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+  expect(inbox.allFor(GM_RECIPIENT)).toEqual([]);
   google.calendar.change("primary", { ...SHOOT_EVENT, summary: "Private appointment" });
   google.calendar.change(STUDIO_CALENDAR, { id: event.id, summary: "Shot list confirmed" });
   await tick();
-  const delivered = inbox.allFor(FIRSTMATE_RECIPIENT);
+  const delivered = inbox.allFor(GM_RECIPIENT);
   expect(delivered).toHaveLength(1);
   if (!delivered[0]) throw new Error("The event did not reach the inbox");
   expect(renderWake(delivered[0])).toContain("Shot list confirmed");

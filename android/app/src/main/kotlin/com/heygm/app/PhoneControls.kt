@@ -79,7 +79,7 @@ fun PhoneButton(
     tag: String? = null,
     chosen: Boolean = false,
     /**
-     * The button a call's voice got ready, lit while it waits for the captain's yes with a ring just outside the button,
+     * The button a call's voice got ready, lit while it waits for the person's yes with a ring just outside the button,
      * as the Mac's window draws it, so it shows on the accent-filled default, where an accent edge would vanish.
      */
     armed: Boolean = false,
@@ -247,12 +247,12 @@ fun rememberFieldState(value: String, onValue: (String) -> Unit): TextFieldState
     return state
 }
 
-/** A floating surface over the crew scene, which the scene frosts itself: its key among the scene's and its corner radius. */
-class OverScene(val host: com.heygm.app.scene.CrewSceneHost, val key: String, val radius: androidx.compose.ui.unit.Dp)
+/** A floating surface over the studio scene, which the scene frosts itself: its key among the scene's and its corner radius. */
+class OverScene(val host: com.heygm.app.scene.StudioSceneHost, val key: String, val radius: androidx.compose.ui.unit.Dp)
 
 /**
  * A floating surface: frosted on Android 12 and later, where the content under it is blurred behind the panel's tint;
- * the solid panel elsewhere, as the iPhone draws before iOS 26. Both keep the same size, radius and words. Over the crew
+ * the solid panel elsewhere, as the iPhone draws before iOS 26. Both keep the same size, radius and words. Over the studio
  * scene the scene draws the same blur and tint under it, since a view cannot blur a SurfaceView's pixels.
  */
 fun Modifier.floating(haze: HazeState, shape: Shape, palette: PhonePalette, frosted: Boolean, over: OverScene? = null): Modifier {

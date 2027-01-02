@@ -75,7 +75,7 @@ test("the isolated source work entry reports its version", async () => {
         XDG_CONFIG_HOME: join(home, ".config"),
         XDG_CACHE_HOME: join(home, ".cache"),
         XDG_DATA_HOME: join(home, ".local", "share"),
-        HEYGM_HELPER_DATA_DIR: data,
+        HEYGM_WORK_MODE_DATA_DIR: data,
         PI_OFFLINE: "1",
       },
     },

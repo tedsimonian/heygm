@@ -186,10 +186,10 @@ const ASK_AGAIN_MS = 2_000;
  */
 /**
  * Names the computer a move leaves to keep a copy (docs/devices.md, "Moving
- * the first mate"), written at the move's stop, after the stream stopped and
+ * the GM"), written at the move's stop, after the stream stopped and
  * before the record's last files cross, so the new home starts following it
  * as a copy. Only this module writes the list: the stream itself while the
- * first mate runs, and this once it stopped for the move.
+ * GM runs, and this once it stopped for the move.
  */
 export function keepCopyOnLeaving(userData: string, deviceId: string): void {
   const file = join(userData, ...STANDBYS_FILE.split("/"));
@@ -353,7 +353,7 @@ export class StandbyStream {
     this.emit();
   }
 
-  /** A computer's Can run your first mate turned on or off, or Stop keeping a copy in its Ready to take over list. */
+  /** A computer's Can run your GM turned on or off, or Stop keeping a copy in its Ready to take over list. */
   name(deviceId: string, on: boolean): void {
     const standbys = this.read();
     const has = standbys.standbys.some((each) => each.deviceId === deviceId);
@@ -378,8 +378,8 @@ export class StandbyStream {
   /**
    * A computer that is no longer one that runs work for this home leaves the
    * list, with nothing more asked of it: a removal takes its copy there
-   * (`cleanUp`), and a computer the first mate moved to drops its own copy
-   * once the first mate starts there.
+   * (`cleanUp`), and a computer the GM moved to drops its own copy
+   * once the GM starts there.
    */
   forget(deviceId: string): void {
     const standbys = this.read();
@@ -470,7 +470,7 @@ export class StandbyStream {
   }
 
   /**
-   * Where each named computer's first mate would answer should it take over,
+   * Where each named computer's GM would answer should it take over,
    * as its hello last said, one list per computer: every device is told
    * them in its welcome.
    */
@@ -811,7 +811,7 @@ export class StandbyStream {
       const bare = sidecar ? path.slice(0, -sidecar.length) : path;
       if (!RECORD_ROOTS.some((root) => bare === root || bare.startsWith(`${root}/`))) return null;
       const parts = path.split("/");
-      if (parts[0] === "crewmates" && parts.length >= 3 && SKIPPED_IN_TASK.has(parts[2] ?? ""))
+      if (parts[0] === "helpers" && parts.length >= 3 && SKIPPED_IN_TASK.has(parts[2] ?? ""))
         return null;
       return path;
     }
@@ -839,7 +839,7 @@ export class StandbyStream {
     for (const root of RECORD_ROOTS) {
       const dir = join(this.host.userData, ...root.split("/"));
       try {
-        if (lstatSync(dir).isDirectory()) at(dir, true, root === "crewmates");
+        if (lstatSync(dir).isDirectory()) at(dir, true, root === "helpers");
       } catch {
         // Not there yet: the look over finds it once it is.
       }
@@ -1720,7 +1720,7 @@ export class StandbyStream {
  */
 export const FULL_PART_BYTES = 1024 * 1024 * 1024;
 
-/** A full copy's files over its `inf:standby:full` orders, in order; one empty order for no file. */
+/** A full copy's files over its `gm:standby:full` orders, in order; one empty order for no file. */
 export function fullParts<T extends { size: number }>(files: readonly T[]): T[][] {
   const parts: T[][] = [];
   let part: T[] = [];

@@ -27,5 +27,5 @@ export function GmPicture({ face, small = false }: { face: GmFace; small?: boole
     sizes.observe(el);
     return () => sizes.disconnect();
   }, [face, arrived]);
-  return <canvas ref={canvas} className="fm-game-gm" data-small={small || undefined} />;
+  return <canvas ref={canvas} className="gm-game-gm" data-small={small || undefined} />;
 }

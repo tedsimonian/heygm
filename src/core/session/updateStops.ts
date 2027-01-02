@@ -8,8 +8,8 @@ export type UpdateStopsOutcome = "saved" | "withdrawn" | "limit";
 
 /**
  * The turns an update's save stops on one computer, the home's own
- * (../orchestrator/crewUpdates.ts) and a computer that runs work
- * (../helper/updateSaves.ts) alike (docs/alpha.md and docs/helper.md,
+ * (../orchestrator/studioUpdates.ts) and a computer that runs work
+ * (../workMode/updateSaves.ts) alike (docs/alpha.md and docs/work-mode.md,
  * "Saving work before an update"): each turn's latest stop, by its task,
  * and the wait for all of them, a stop asked while it waits included.
  */

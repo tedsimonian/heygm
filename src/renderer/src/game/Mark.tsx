@@ -20,7 +20,7 @@ const ICONS = {
 export type IconName = keyof typeof ICONS;
 
 export const PixelIcon = ({ name }: { name: IconName }) => (
-  <svg viewBox="0 0 12 12" className="fm-pixel-icon" aria-hidden="true">
+  <svg viewBox="0 0 12 12" className="gm-pixel-icon" aria-hidden="true">
     <path d={ICONS[name]} fillRule="evenodd" />
   </svg>
 );
@@ -42,7 +42,7 @@ const TONE_ICONS: Record<Tone, IconName> = {
 export function Mark({ tone, children }: { tone: Tone; children: ReactNode }) {
   const [first] = useState(tone);
   return (
-    <span className="fm-mark" data-tone={tone} data-news={tone !== first || undefined}>
+    <span className="gm-mark" data-tone={tone} data-news={tone !== first || undefined}>
       <PixelIcon name={TONE_ICONS[tone]} />
       {children}
     </span>

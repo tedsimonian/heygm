@@ -55,7 +55,7 @@ export type ViewerPicture = {
 /**
  * Point at in the viewer (the design skill's PictureViewer, "Pointing at a
  * place"): what the card layer gives the viewer for the picture shown now, so
- * the captain can mark a place in it. The viewer draws the marks and makes a
+ * the person can mark a place in it. The viewer draws the marks and makes a
  * place from the pointer or the keys; whose note it becomes is the giver's.
  */
 export type ViewerMarking = {
@@ -103,7 +103,7 @@ export type ViewerDemo = {
   caption: string;
   /** The length the host wrote on the figure, until the player reads the real one. */
   durationMs: number;
-  /** Opened from its Play button by the captain's press: it plays at once. */
+  /** Opened from its Play button by the person's press: it plays at once. */
   play: boolean;
   /** The host's mark that the recording keeps a sound track: playing it calls `onSound`. */
   sound?: boolean | undefined;
@@ -125,7 +125,7 @@ export type ViewerMenu = {
 };
 
 /** The event the Save command sends the open viewer (`viewer.save-picture`). */
-export const SAVE_PICTURE_EVENT = "inf-save-picture";
+export const SAVE_PICTURE_EVENT = "gm-save-picture";
 
 /** How long what the menu did stays where the foot's hint is. */
 const SAID_MS = 4000;
@@ -276,7 +276,7 @@ export function PictureViewer({
   const box: Size | null = row
     ? { width: Math.max(0, row.width - 2 * SIDE_GUTTER), height: row.height }
     : null;
-  // A diagram (INF-3107) is a drawing, sharp at any size: fitted, it fills
+  // A diagram is a drawing, sharp at any size: fitted, it fills
   // the room there is, larger than its own size where the window allows. A
   // picture is never drawn larger than its own pixels.
   const drawing = isDrawingSource(picture.src);
@@ -872,7 +872,7 @@ export function PictureViewer({
             autoPlay={demo.play}
             preload="metadata"
             // Its sound, when the host marked one, plays with its pictures;
-            // nothing starts it but the captain's press.
+            // nothing starts it but the person's press.
             muted={!demo.sound}
             playsInline
             aria-describedby={captionId}

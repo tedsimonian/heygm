@@ -25,7 +25,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
  * The main build bundles a few packages to load less code at start, "without
- * losing any functionality" (the captain's words on the startup work): a
+ * losing any functionality" (the person's words on the startup work): a
  * bundled file must still find the files it ships beside - its package's own
  * folder, a wasm file, a worker script - in a development checkout and in a
  * packaged app's flat folders, and the build must refuse a lookup it cannot
@@ -60,8 +60,8 @@ async function bundle(
     configFile: false,
     logLevel: "silent",
     root: dirnameOf(entry),
-    // Minified as the main build writes its chunks: the captain asked that
-    // minifying keep bundled packages' place lookups (INF-14715's plan).
+    // Minified as the main build writes its chunks: the person asked that
+    // minifying keep bundled packages' place lookups (a plan).
     plugins: [bundledPackagesPlugin(appRoot), asciiSourcePlugin(), minifyMainPlugin()],
     ssr: { noExternal: true, target: "node" },
     build: {

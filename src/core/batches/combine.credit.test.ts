@@ -12,8 +12,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as combine.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
 
-// Intent: INF-7343's approved plan, part 1 and part 3, both ticked for Careful review by the
-// captain: the batch's commit names the change's first author with a Co-authored-by line for
+// Intent: An approved plan, part 1 and part 3, both ticked for Careful review by the
+// person: the batch's commit names the change's first author with a Co-authored-by line for
 // every other author of its own commits, and after the merge the app checks the landed commit
 // still names them.
 
@@ -44,7 +44,7 @@ function commitAs(at: Host, person: Person, message: string, files: Record<strin
 
 /** Push the working copy's branch and answer it as an approved change. */
 function approved(at: Host, taskId: string, fields: Partial<BatchChange> = {}): BatchChange {
-  const branch = `fm/${taskId}`;
+  const branch = `heygm/${taskId}`;
   run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${branch}`);
   return {
     taskId,
@@ -70,29 +70,29 @@ function written(at: Host, commit: string) {
 describe("the credit on a batch's commit", () => {
   it("names the first author and credits everyone else who wrote the change's own commits", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "origin/main");
     commitAs(at, ALICE, "fix(parser): read the zone", { "src/parser.ts": "// zone\n" });
     commitAs(
       at,
       BOB,
-      `fix(parser): keep the offset\n\nCo-authored-by: ${CAROL.name} <${CAROL.email}>\nCo-authored-by: Test Crew <crew@example.com>\nCo-authored-by: Claude <noreply@anthropic.com>`,
+      `fix(parser): keep the offset\n\nCo-authored-by: ${CAROL.name} <${CAROL.email}>\nCo-authored-by: Test Studio <studio@example.com>\nCo-authored-by: Claude <noreply@anthropic.com>`,
       { "src/offset.ts": "// offset\n" },
     );
-    // The captain's answer to the review: a batch's commit credits people, never a model or a bot.
+    // The person's answer to the review: a batch's commit credits people, never a model or a bot.
     commitAs(
       at,
       { name: "dependabot[bot]", email: "49699333+dependabot[bot]@users.noreply.github.com" },
       "chore(deps): bump the parser's date library",
       { "src/deps.ts": "// deps\n" },
     );
-    // A crew commit under the app's own name, and the default branch merged in by a person.
-    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "chore: crew note", {
+    // A studio commit under the app's own name, and the default branch merged in by a person.
+    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "chore: studio note", {
       "src/note.ts": "// note\n",
     });
     run(at.work, "checkout", "--quiet", "main");
     commitAs(at, DAN, "docs: a line on main", { "README.md": "meter\n" });
     run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
-    run(at.work, "checkout", "--quiet", "fm/task-parser");
+    run(at.work, "checkout", "--quiet", "heygm/task-parser");
     run(
       at.work,
       "-c",
@@ -138,9 +138,9 @@ describe("the credit on a batch's commit", () => {
 
   it("keeps the head's author and credits nobody when no commit has anyone to credit", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
-    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "fix: crew", {
-      "src/parser.ts": "// crew\n",
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "origin/main");
+    commitAs(at, { name: "HeyGM", email: "heygm@localhost" }, "fix: studio", {
+      "src/parser.ts": "// studio\n",
     });
     commitAs(at, { name: "Sam", email: "sam@Studio-iMac.local" }, "fix: guessed", {
       "src/parser.ts": "// guessed\n",
@@ -164,7 +164,7 @@ describe("the credit on a batch's commit", () => {
   // git and stopped every batch of the project from forming.
   it("credits a person whose name starts with a dash", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "origin/main");
     commitAs(at, BOB, "fix(parser): zone\n\nCo-authored-by: -x <x@meter.dev>", {
       "src/parser.ts": "// zone\n",
     });
@@ -185,7 +185,7 @@ describe("the credit on a batch's commit", () => {
 
   it("credits only a change's own commits, never those of the change it builds on or ones already on the default branch", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-export", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-export", "origin/main");
     commitAs(at, DAN, "feat(export): rows", { "src/export.ts": "// rows\n" });
     const exported = approved(at, "task-export", { title: "feat(export): add a CSV export" });
     commitAs(at, BOB, "feat(export): header", { "src/header.ts": "// header\n" });
@@ -196,7 +196,7 @@ describe("the credit on a batch's commit", () => {
       at: 2_000,
     });
     // A third change stacked on the export's branch, with a commit someone already put on main.
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-totals", exported.head);
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-totals", exported.head);
     commitAs(at, CAROL, "fix(report): a typo", {
       "src/report.ts": "export const rows = ['date'];\n",
     });
@@ -240,10 +240,10 @@ describe("the credit on a batch's commit", () => {
   it("credits a change rebuilt on an open batch, or a held batch's fix, with only its own commits, never the batch's", async () => {
     const at = host();
     const BATCH = "heygm-batch/7c3d";
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-column", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-column", "origin/main");
     commitAs(at, ALICE, "feat(report): a zone column", { "src/zone.ts": "// zone\n" });
     const column = approved(at, "task-column", { title: "feat(report): add a zone column" });
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-page", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-page", "origin/main");
     commitAs(at, CAROL, "docs(report): the column page", { "docs/report.md": "| zone |\n" });
     const page = approved(at, "task-page", {
       title: "docs(report): add the column page",
@@ -258,7 +258,7 @@ describe("the credit on a batch's commit", () => {
     await pushBatch({ repoDir: at.home, branch: BATCH, head: first.head, expected: null });
     run(at.work, "fetch", "--quiet", "origin");
     // The batch's own commits, written under Alice's and Carol's names, sit under both branches.
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-count", `origin/${BATCH}`);
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-count", `origin/${BATCH}`);
     commitAs(at, BOB, "feat(report): a count row", { "src/count.ts": "// count\n" });
     const onBatch = {
       head: first.head,
@@ -272,7 +272,7 @@ describe("the credit on a batch's commit", () => {
       at: 3_000,
       onBatch,
     });
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-fix", `origin/${BATCH}`);
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-fix", `origin/${BATCH}`);
     commitAs(at, DAN, "fix(report): name the zone", { "src/zone-name.ts": "// name\n" });
     const fix = approved(at, "task-fix", {
       title: "fix(report): name the zone column",
@@ -305,10 +305,10 @@ describe("the credit on a batch's commit", () => {
   it("credits a change approved again on the batch version that carried it with its earlier version's people, never another change's", async () => {
     const at = host();
     const BATCH = "heygm-batch/5b1e";
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-column", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-column", "origin/main");
     commitAs(at, ALICE, "feat(report): a zone column", { "src/zone.ts": "// zone\n" });
     const column = approved(at, "task-column", { title: "feat(report): add a zone column" });
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-count", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-count", "origin/main");
     commitAs(at, BOB, "feat(report): a count row", { "src/count.ts": "// count\n" });
     commitAs(at, CAROL, "test(report): count rows", { "src/count.test.ts": "// counted\n" });
     const count = approved(at, "task-count", { title: "feat(report): add a count row", at: 2_000 });
@@ -320,7 +320,7 @@ describe("the credit on a batch's commit", () => {
     });
     await pushBatch({ repoDir: at.home, branch: BATCH, head: first.head, expected: null });
     run(at.work, "fetch", "--quiet", "origin");
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-count", `origin/${BATCH}`);
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-count", `origin/${BATCH}`);
     commitAs(at, DAN, "fix(report): count blank rows", { "src/blank.ts": "// blank\n" });
     const members = [column, count].map(({ taskId, head }) => ({ taskId, head }));
     const again = approved(at, "task-count", { title: "feat(report): add a count row", at: 3_000 });
@@ -357,7 +357,7 @@ describe("the credit on a batch's commit", () => {
     run(at.work, "add", ".mailmap");
     run(at.work, "commit", "--quiet", "-m", "chore: map old addresses");
     run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "main");
     commitAs(at, BOB, `fix(parser): zone\n\nCo-authored-by: A <a.moreno@old-mail.net>`, {
       "src/parser.ts": "// zone\n",
     });
@@ -382,7 +382,7 @@ describe("the credit on a batch's commit", () => {
 describe("the credit check after a batch merged", () => {
   it("finds nobody missing where the landed commit kept the credit, and names who a squash lost", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "origin/main");
     commitAs(at, ALICE, "fix(parser): zone", { "src/parser.ts": "// zone\n" });
     commitAs(at, BOB, "fix(parser): offset", { "src/offset.ts": "// offset\n" });
     const parser = approved(at, "task-parser");
@@ -425,7 +425,7 @@ describe("the credit check after a batch merged", () => {
   // of its own leaves no member's commit to find, so the check reads the commit the merge wrote.
   it("reads a merge queue's squash against every member, and a merge commit or a rebase's last commit against none", async () => {
     const at = host();
-    run(at.work, "checkout", "--quiet", "-B", "fm/task-parser", "origin/main");
+    run(at.work, "checkout", "--quiet", "-B", "heygm/task-parser", "origin/main");
     commitAs(at, ALICE, "fix(parser): zone", { "src/parser.ts": "// zone\n" });
     commitAs(at, BOB, "fix(parser): offset", { "src/offset.ts": "// offset\n" });
     const parser = approved(at, "task-parser");
@@ -458,7 +458,7 @@ describe("the credit check after a batch merged", () => {
       "--no-ff",
       "-m",
       "Merge the batch",
-      "fm/task-parser",
+      "heygm/task-parser",
     );
     const mergeCommit = run(at.work, "rev-parse", "HEAD");
     run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
@@ -508,7 +508,7 @@ describe("the credit check after a batch merged", () => {
       members: [
         {
           taskId: "task-parser",
-          branch: "fm/task-parser",
+          branch: "heygm/task-parser",
           head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
           title: PARSER.title,
           body: PARSER.body,

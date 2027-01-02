@@ -5,7 +5,7 @@ import { ProjectAccountChoices } from "../../src/renderer/src/settings/ProjectAc
 import { fakeBridge } from "./bridge";
 import { shown } from "./devicesTab";
 
-// The task's ask (INF-17005): a computer out of reach says it is out of
+// The task's ask: a computer out of reach says it is out of
 // reach, never to update HeyGM there. Add project offers its accounts
 // with a Use on limit, and adding a project to one asks that computer.
 const computer = (
@@ -39,9 +39,9 @@ const computer = (
 
 test("Add project offers a limited account on a computer in reach, and says why one on an away or older computer cannot be picked", async () => {
   const bridge = fakeBridge({
-    "inf:accounts:list": [],
-    "inf:devices:shown": { shown: true },
-    "inf:devices:sign-ins": [
+    "gm:accounts:list": [],
+    "gm:devices:shown": { shown: true },
+    "gm:devices:sign-ins": [
       computer("mini", "Mac mini", { reach: "in-reach", allowNewProject: true }),
       computer("mbp", "MacBook Pro", { reach: "out-of-reach", allowNewProject: true }),
       computer("studio", "Mac Studio", { reach: "in-reach" }),

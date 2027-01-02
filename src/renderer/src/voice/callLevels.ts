@@ -5,15 +5,15 @@
  * is, so a call does not reconcile the shell on every sample.
  */
 export type CallLevels = {
-  /** The captain's voice, 0 to 1: 0 while muted. */
-  captain: number;
-  /** The first mate's voice, 0 to 1. */
-  firstMate: number;
-  /** The first mate's speech is playing, its quiet moments included. */
+  /** The person's voice, 0 to 1: 0 while muted. */
+  person: number;
+  /** The GM's voice, 0 to 1. */
+  gm: number;
+  /** The GM's speech is playing, its quiet moments included. */
   speaking: boolean;
 };
 
-const SILENT: CallLevels = { captain: 0, firstMate: 0, speaking: false };
+const SILENT: CallLevels = { person: 0, gm: 0, speaking: false };
 
 let source: (() => CallLevels) | null = null;
 

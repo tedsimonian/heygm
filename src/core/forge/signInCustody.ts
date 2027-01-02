@@ -52,7 +52,7 @@ export type SignInCustodyReach = {
  * Where each sign-in's values are while the app runs (docs/forge.md, "Where a
  * sign-in is kept"): the token held in memory, the lasting value in this
  * computer's custody, and everything that changes either - renewal, the move
- * out of a file, the seal before a first mate leaves, and forgetting.
+ * out of a file, the seal before a GM leaves, and forgetting.
  */
 export class SignInCustody {
   private readonly renewing = new Map<string, Promise<Renewal>>();
@@ -102,7 +102,7 @@ export class SignInCustody {
   }
 
   /**
-   * Before a first mate moves away from this computer (docs/forge.md,
+   * Before a GM moves away from this computer (docs/forge.md,
    * "Where a sign-in is kept"): each sign-in kept in Secrets is sealed into
    * its file under `sealed`, this computer's own sealing key its work half
    * opens after the move, and its entry is forgotten, so the record carries
@@ -501,7 +501,7 @@ export class SignInCustody {
 
   /**
    * One host's move into this computer's custody: from its file, or, at a
-   * home, from a seal the computer's work half made before a first mate
+   * home, from a seal the computer's work half made before a GM
    * arrived here. A Secrets entry's reference is written to the file first,
    * then the value is kept under it, then the token fields leave the file,
    * so an interrupted move repeats onto the same entry. A sign-in that

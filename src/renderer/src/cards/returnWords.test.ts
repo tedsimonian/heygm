@@ -6,8 +6,8 @@ import { card, DECIDE, picture, resetShell } from "../app/storeTestKit";
 import { returnWordsOf } from "./returnWords";
 
 /**
- * What Return control carries from the docked request's field. The captain's
- * choice on INF-4587's review: "Both: the plain limit line and pictures
+ * What Return control carries from the docked request's field. The person's
+ * choice on a review: "Both: the plain limit line and pictures
  * sent as a reply".
  */
 describe("returnWordsOf", () => {
@@ -16,7 +16,7 @@ describe("returnWordsOf", () => {
     id: "ask",
     status: "ready",
     actions: DECIDE,
-    author: "crewmate",
+    author: "helper",
     taskId: "t1",
   });
   afterEach(() => {

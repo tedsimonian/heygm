@@ -172,7 +172,7 @@ function packagedCopy(): void {
   vi.stubEnv("XDG_CACHE_HOME", join(home, ".cache"));
 }
 
-// INF-4948: Diagnostics' install ID is the one identifier that leaves for us
+// Diagnostics' install ID is the one identifier that leaves for us
 // (docs/sharing.md). electron-updater sent its own per-install ID, kept in the
 // data folder, with every feed read, whatever the Diagnostics switch said.
 describe("the Mac update check's feed read", () => {
@@ -215,7 +215,7 @@ describe("the Mac update check's feed read", () => {
   });
 });
 
-// INF-4956's approved plan, piece 3: the active mark rides the feed read it was
+// An approved plan, piece 3: the active mark rides the feed read it was
 // handed, and the library's later requests, such as the download, never carry it.
 describe("the Mac update check's active mark", () => {
   const mark = (value: "day" | "day, month") => ({ value, answered: vi.fn() });
@@ -255,7 +255,7 @@ describe("the Mac update check's active mark", () => {
   });
 });
 
-// INF-5372's plan, piece 2: an app on another computer gets "the home's version" from that
+// A plan, piece 2: an app on another computer gets "the home's version" from that
 // version's own published manifest, whatever channel it follows.
 describe("reading one exact version", () => {
   // The manifest the download host publishes for that alpha, read from it unchanged.

@@ -1,4 +1,4 @@
-import { PlacedTasks } from "../../src/core/helper/placedTasks";
+import { PlacedTasks } from "../../src/core/workMode/placedTasks";
 
 /**
  * Entry the temporary folder test bundles and runs inside Electron, on a

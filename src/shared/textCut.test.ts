@@ -1,7 +1,7 @@
-// A user's report (INF-3734): a cut through the middle of an emoji left half
-// of it behind and the first mate stopped answering. The fix asked for: cut
+// A user's report: a cut through the middle of an emoji left half
+// of it behind and the GM stopped answering. The fix asked for: cut
 // text by whole characters wherever it gets truncated. These cases own what a
-// cut keeps; firstmateContext.cuts.test.ts owns the turn that reads it.
+// cut keeps; gmContext.cuts.test.ts owns the turn that reads it.
 import { describe, expect, it } from "vitest";
 import { characterBoundary, cutAtSentenceOrWord, cutText, cutTextEnd } from "./textCut";
 
@@ -42,7 +42,7 @@ describe("characterBoundary", () => {
   });
 });
 
-// INF-15539: a call's card note cut through a word ("...those crews k…"), so
+// A call's card note cut through a word ("...those studios k…"), so
 // the voice heard a fragment and none of the card's choices. Its words are to
 // end at a sentence or a word end instead; cardNote.test.ts owns the note.
 describe("cutAtSentenceOrWord", () => {

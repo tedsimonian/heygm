@@ -3,7 +3,7 @@ import { DeviceOutOfReachError } from "../connection/connection";
 import { type ComputerCopiesSide, retireCopy } from "./copies";
 
 /**
- * Review finding (INF-11366's plan, part copy-shape): a save cut off by the
+ * Review finding (a plan, part copy-shape): a save cut off by the
  * link says nothing about the copy, so the rule throws and the next contact
  * tries again; only a save the computer itself refused keeps the copy, which
  * the feed then names for the person to discard.

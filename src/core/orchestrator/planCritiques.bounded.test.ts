@@ -1,11 +1,11 @@
 /**
- * The rule the captain's words set for Critique on a plan card (#426's plan,
- * part critique-button, and INF-16580's part critique-sends-card-away): no
+ * The rule the person's words set for Critique on a plan card (#426's plan,
+ * part critique-button, and an earlier task's part critique-sends-card-away): no
  * order of Critique presses closes the plan or approves it, and the plan
  * card is back on the stack once nothing holds it. A bounded check on the
  * real path: every sequence of three steps - a Critique press, a press with
  * words, the critic's clear, findings or blocked verdict, the planner
- * revising its card, a planner turn ending, the critic stopped, the captain
+ * revising its card, a planner turn ending, the critic stopped, the person
  * bringing the card forward - runs through the real `CardActions.act`, card
  * emit, critique start, settle, close-out and stage, and every shorter
  * sequence is checked as a prefix. After each step the plan card is still
@@ -23,20 +23,20 @@
 import { onStage } from "@shared/cards";
 import { isPlanCritique, PLAN_CRITIQUE_ACTION } from "@shared/planCritique";
 import { describe, expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+} from "../../../tests/helpers/studioHarness";
 import { initOverflowDir } from "../overflow";
 import { seedProject } from "../workspace/seedProject";
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 initOverflowDir(scratchDir("plan-critique-bounded-overflow-"));
 
 const STEPS = [
@@ -145,11 +145,11 @@ function offered(state: Expected): boolean {
 }
 
 async function run(steps: readonly Step[]): Promise<void> {
-  const planner = fakeCrewmate();
-  const critics = [fakeCrewmate(), fakeCrewmate(), fakeCrewmate()];
+  const planner = fakeHelper();
+  const critics = [fakeHelper(), fakeHelper(), fakeHelper()];
   const h = setup(planner, {
-    crewmates: critics,
-    routedModel: { provider: "fm-mock", id: "mock-1" },
+    helpers: critics,
+    routedModel: { provider: "gm-mock", id: "mock-1" },
   });
   seedProject(h.db, {
     id: "meter",
@@ -252,7 +252,7 @@ async function run(steps: readonly Step[]): Promise<void> {
         await h.supervisor.settling.closing.closeTask(critique.id, {
           status: "dropped",
           reason: "cancelled",
-          actor: "firstmate",
+          actor: "gm",
         });
       await tick();
       state = expectedAfter(state, step);
@@ -262,11 +262,11 @@ async function run(steps: readonly Step[]): Promise<void> {
       state = expectedAfter(state, step);
     } else {
       // A planner works in a turn of its own: the one a verdict's findings
-      // started, or one the first mate's words start here.
-      await h.supervisor.steer.steerCrewmate(
+      // started, or one the GM's words start here.
+      await h.supervisor.steer.steerHelper(
         taskId,
         step === "revise" ? "Revise the plan." : "Read the critique.",
-        "firstmate",
+        "gm",
       );
       await tick();
       if (step === "revise")

@@ -6,7 +6,7 @@ import { START_STEPS } from "./startStep";
  * The notice over the whole window opened beside HeyGM started by a
  * command, once that no longer runs (docs/run.md, "When the command
  * stops"; design skill `components/devices/CommandStopped.prompt.md`).
- * The window never starts a first mate of its own while it waits: it
+ * The window never starts a GM of its own while it waits: it
  * waits for whatever started the command to start it again, and offers
  * Start it here once nothing will, or nothing did in time.
  */
@@ -14,11 +14,11 @@ import { START_STEPS } from "./startStep";
 /**
  * How the command ended: as its own record says, or `crashed` when it left
  * none. `not-answering` is a command that still runs and has not answered
- * the window in time (INF-4622): it never ended. Beside the program this
+ * the window in time: it never ended. Beside the program this
  * window started, Restart it ends it by force and starts it again; Start it
- * here stops it before this window runs the first mate itself. `restart` ends it to start its first mate again here, after a move
- * to another computer failed or the captain started it here again
- * (docs/devices.md, "Moving the first mate"); its notice speaks as any
+ * here stops it before this window runs the GM itself. `restart` ends it to start its GM again here, after a move
+ * to another computer failed or the person started it here again
+ * (docs/devices.md, "Moving the GM"); its notice speaks as any
  * other stop does.
  */
 export const commandEndingSchema = z.enum([
@@ -53,7 +53,7 @@ export const commandNoticeSchema = z.strictObject({
   /**
    * Set when this window started the program itself (docs/run.md, "The
    * window starts it"): the person never ran a command, so the line speaks
-   * of their first mate, and Start it here starts that program again.
+   * of their GM, and Start it here starts that program again.
    */
   byWindow: z.literal(true).optional(),
   /**
@@ -81,7 +81,7 @@ export type CommandNotice = z.infer<typeof commandNoticeSchema>;
 /**
  * The words on the notice. Beside a command the person set up they say
  * "started by a command", never the command's own word; beside the program
- * this window started they speak of the person's first mate, from the
+ * this window started they speak of the person's GM, from the
  * catalog (docs/i18n.md).
  */
 function byWindowLine(notice: CommandNotice): string {
@@ -172,9 +172,9 @@ export const startStepNames: Record<(typeof START_STEPS)[number], () => string> 
   devices: m.commandNoticeStepDevices,
   "personal-workspace": m.commandNoticeStepPersonalWorkspace,
   "task-channel": m.commandNoticeStepTaskChannel,
-  "crew-plugins": m.commandNoticeStepCrewPlugins,
+  "studio-plugins": m.commandNoticeStepStudioPlugins,
   "local-orchestrator": m.commandNoticeStepLocalOrchestrator,
-  "firstmate-wiring": m.commandNoticeStepFirstmateWiring,
+  "gm-wiring": m.commandNoticeStepGmWiring,
   door: m.commandNoticeStepDoor,
   connected: m.commandNoticeStepConnected,
 };

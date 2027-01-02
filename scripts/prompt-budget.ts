@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 /**
  * The prompt-budget check (docs/testing.md, "The prompt budget's two lines";
- * INF-2930). The fixed-context tests fail only past each budget's hard line;
+ * an earlier task). The fixed-context tests fail only past each budget's hard line;
  * this check holds the budget itself. It runs the
  * same budget tests with `PROMPT_BUDGET_LINE=budget`, prints every reading,
  * and exits with a failure naming each reading over its budget.
@@ -20,8 +20,8 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
 /** The budget tests, by file and by the name of the test that reads the budget. */
 export const BUDGET_TESTS = [
-  "tests/crewmate-fixed-context.test.ts",
-  "tests/firstmate-fixed-context.test.ts",
+  "tests/helper-fixed-context.test.ts",
+  "tests/gm-fixed-context.test.ts",
 ] as const;
 export const BUDGET_TEST_NAME = "under its hard line";
 

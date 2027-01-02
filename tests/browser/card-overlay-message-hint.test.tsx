@@ -6,9 +6,9 @@ import { stageAtRest } from "./stack";
 
 /**
  * The overlay's message box shows the window's hint (docs/card-overlay.md,
- * "The message box"). The captain: "but it missed the keybind hints like
+ * "The message box"). The person: "but it missed the keybind hints like
  * \"press i to write a message\" which is really nice. also, \"for a
- * crewmate\" is not accurate - the message goes to first mate", and chose
+ * helper\" is not accurate - the message goes to GM", and chose
  * "message your GM" for the typed-only line.
  * Under Vim's keys, while a card holds focus the box names the key that
  * reaches it; once the box holds focus it reads the typed-only line.

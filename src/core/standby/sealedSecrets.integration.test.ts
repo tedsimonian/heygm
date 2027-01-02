@@ -8,7 +8,7 @@ vi.setConfig({ testTimeout: 40_000 });
 // Integration budget (docs/test-cohorts.md): a vite build and the Electron
 // binary, once.
 //
-// Intent: INF-8542's approved plan, "ML-KEM-768 available in Electron's
+// Intent: An approved plan, "ML-KEM-768 available in Electron's
 // runtime on the Mac, Windows and Linux runners": the app seals with the
 // crypto Electron bundles, not this test runner's Node, so the hybrid seal is
 // checked inside Electron on each computer that runs this file.

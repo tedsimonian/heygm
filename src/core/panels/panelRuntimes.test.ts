@@ -11,7 +11,7 @@ import {
 import { type PanelRuntimeIdentity, type PanelStop, PanelStops } from "./panelStops";
 
 /**
- * The watch's decisions on a controlled clock (INF-2205 piece B, the
+ * The watch's decisions on a controlled clock (the
  * approved plan: "Derive/document liveness deadlines from healthy operation
  * and test decisions with controlled clocks"; "Sleep, hidden drawing and
  * connection loss do not establish panel blame"). The process is a stand-in
@@ -273,7 +273,7 @@ describe("PanelRuntimes' watch", () => {
     expect(stopped).toMatchObject([{ reason: "exited", silentMs: null, termination: "confirmed" }]);
   });
 
-  // #1519, reproduced in INF-13555: an app-wide stop (a Linux scope stop)
+  // #1519, reproduced in an earlier task: an app-wide stop (a Linux scope stop)
   // ends the panels' processes before the app's quit reaches them, so their
   // ends read as their own. An exit holds for its launch only; a freeze
   // holds across launches until Retry.
@@ -361,7 +361,7 @@ describe("PanelRuntimes' watch", () => {
     expect(writes).toEqual([]);
     expect(child.sent.filter((m) => m.type === "answer")).toEqual([]);
   });
-  // The captain's plan for the panel status mark: the app counts each failed
+  // The person's plan for the panel status mark: the app counts each failed
   // run of a panel's background job, at the job's own cadence.
   it("reports each background run with the job's cadence, and nothing for a job it never loaded", async () => {
     const runs: [string, number, string | null][] = [];

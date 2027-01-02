@@ -175,7 +175,7 @@ async function openVerified(
       // Codex refusing the read with a sign-in kept from before may mean that
       // sign-in stopped working, or only that the read failed (offline, an
       // outage). Only Settings, where a sign-in is shown, signs Codex out and
-      // in again; a card's or the first mate's use keeps the sign-in and says
+      // in again; a card's or the GM's use keeps the sign-in and says
       // Codex's reason.
       if (!signedIn || !(error instanceof CodexRefusal)) return codexStopped(error);
       if (!use.bridge)
@@ -248,7 +248,7 @@ async function redeemIn(
  * opens in the browser and the link is shown, and the address the browser
  * ends on can be pasted back, which reaches Codex's own sign-in on this
  * computer as the browser would have. That is how a computer that runs work
- * signs in when the browser is on the captain's screen.
+ * signs in when the browser is on the person's screen.
  */
 async function signIn(
   server: CodexAppServer,

@@ -1,15 +1,15 @@
 /**
- * A repair its crewmate declares changed-work through check_change, on a project
- * that asks before merging with the decision model's merge question on (INF-15301):
- * the end holds nothing, and the new merge card is asked of the captain's standing
- * directions. Drives a real CrewSupervisor and change delivery through the kept
- * merge fixture (tests/helpers/crewHarnessGit.ts), a real project folder.
+ * A repair its helper declares changed-work through check_change, on a project
+ * that asks before merging with the decision model's merge question on:
+ * the end holds nothing, and the new merge card is asked of the person's standing
+ * directions. Drives a real StudioSupervisor and change delivery through the kept
+ * merge fixture (tests/helpers/studioHarnessGit.ts), a real project folder.
  */
 
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
-import { kept, REPAIRED, repair, repairTurn } from "../../../tests/helpers/crewHarnessGit";
 import { mergeAsks, readingsNone } from "../../../tests/helpers/mergeReadings";
+import { fakeStudioTimersEachTest } from "../../../tests/helpers/studioHarness";
+import { kept, REPAIRED, repair, repairTurn } from "../../../tests/helpers/studioHarnessGit";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { EventScreenModels } from "../decisions/eventScreen";
@@ -21,14 +21,14 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 describe("a declared changed-work repair on a project the merge question decides", () => {
-  // INF-15301, the captain's "don't i have standing direction to auto merge all batch
+  // The person's "don't i have standing direction to auto merge all batch
   // repairs like this?": on a project that asks before merging, with the merge question
   // on, a declared changed-work repair holds nothing, and the new card is asked of the
-  // captain's standing directions.
-  it("ends on changed-work with no hold when the merge question decides, and a covering direction merges the new card (INF-15301)", async () => {
+  // person's standing directions.
+  it("ends on changed-work with no hold when the merge question decides, and a covering direction merges the new card", async () => {
     const answers = ["unsure", "merge:d:d-meter-tests"];
     const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
       const readings = readingsNone(questions);
@@ -53,7 +53,7 @@ describe("a declared changed-work repair on a project the merge question decides
             id: "d-meter-tests",
             text: "In meter, a held batch's fix merges on its own once all checks pass.",
             revision: 1,
-            origin: "captain-turn",
+            origin: "person-turn",
             heard: { from: "turn" },
             scope: "meter",
           },
@@ -66,7 +66,7 @@ describe("a declared changed-work repair on a project the merge question decides
           ],
         }) as unknown as ComputerCopiesSide,
     });
-    expect(harness.authorization()).toMatchObject({ status: "standing", issuer: "captain" });
+    expect(harness.authorization()).toMatchObject({ status: "standing", issuer: "person" });
     await repairTurn(harness, async () => {
       harness.forge.headSha = REPAIRED;
       expect(await harness.declare(repair("changed-work"))).toContain(

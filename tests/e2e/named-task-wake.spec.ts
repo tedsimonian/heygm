@@ -5,7 +5,6 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -25,11 +24,12 @@ import {
   NAMED_WAKE_TITLE,
   namedTaskWake,
 } from "./scenarios/namedTaskWake";
+import { waitForGmIdle } from "./studio";
 
 /**
- * INF-16227, part card-facts-wake, from the captain's chair: a crewmate's open
- * decision card says a task waits for other work. When the captain drops that
- * task from its record, the card's crewmate hears once which task changed and
+ * Part card-facts-wake, from the person's chair: a helper's open
+ * decision card says a task waits for other work. When the person drops that
+ * task from its record, the card's helper hears once which task changed and
  * how, and nothing is drawn on the card. The served words are the unit tests'
  * to own; this reads that the running app delivers them to the card's author.
  */
@@ -41,7 +41,7 @@ async function openRecord(page: Page, key: string, id: string): Promise<void> {
   await expectRecordBody(page);
 }
 
-test("a task an open card names is dropped, and the card's crewmate hears it once", async () => {
+test("a task an open card names is dropped, and the card's helper hears it once", async () => {
   const userDataDir = scratchDir("heygm-named-task-wake-");
   const db = openDatabase(userDataDir);
   // TaskService performs boot recovery in its constructor, so construct it only before launch.
@@ -88,11 +88,11 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
         .timeline(authorId)
         .filter((event) => event.kind === "steered" && event.actor === "supervisor");
     expect(steers()).toEqual([]);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: evidence("named-task-wake-card-open.png") });
 
-    // The captain drops the named task from its record.
+    // The person drops the named task from its record.
     await expandDock(page, "now");
     await openRecord(page, named.key, named.id);
     await recordBarButton(page, "end").click();
@@ -111,9 +111,9 @@ test("a task an open card names is dropped, and the card's crewmate hears it onc
     );
     expect(steers()).toHaveLength(1);
     expect(steers()[0]?.text).toContain(named.key);
-    // Nothing is drawn on the card: its body is the crewmate's own.
+    // Nothing is drawn on the card: its body is the helper's own.
     expect((await cardOf())?.body).toBe(before?.body);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: evidence("named-task-wake-heard.png") });
     writeFileSync(

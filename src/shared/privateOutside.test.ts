@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { withoutPrivateDetails } from "./privateOutside";
 
-// Intent: the captain's answer on what counts as personal (INF-16010's plan, part words-outside): "only information
+// Intent: the person's answer on what counts as personal (a plan, part words-outside): "only information
 // that when exposed can be used to affect the user. like email, ip address, keys etc. user’s first name, local machine
 // names, user name etc are fine". Words the system draws outside the window, such as a notification, carry no email,
 // numbered network address or key, and keep every other word (docs/private-details.md, "Words the system draws").

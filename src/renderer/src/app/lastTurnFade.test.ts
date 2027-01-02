@@ -10,7 +10,7 @@ import {
   syncFade,
 } from "./lastTurnFade";
 
-// The captain's added request on INF-1969: fade 15 seconds after becoming
+// The person's added request on an earlier task: fade 15 seconds after becoming
 // second-to-last, not after the newest reply. These are the two rounds from
 // the real-provider-stand-in reproduction; only the window's clock is virtual.
 const turn: LastTurn = {

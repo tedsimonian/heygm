@@ -16,7 +16,7 @@ import { computerFlow } from "../accounts/signInFlow";
 import { useShellStore } from "../app/store";
 import { Badge, Button, RowMenu, StatusDot, type StatusDotTone } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
-import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useGmPlace } from "../devices/useGmPlace";
 import { DEVICE_SIGN_INS_WORDS } from "./accountRows";
 import { CommitsAs } from "./CommitsAs";
 import { ComputerGroup } from "./ComputerGroup";
@@ -32,7 +32,7 @@ import { useDeviceSignIns } from "./useDeviceSignIns";
 /**
  * Settings -> Integrations, a group for each computer that runs work (design
  * skill `components/devices/SignInOnAMac`, "GitHub on another device";
- * docs/forge.md, "A computer's own sign-in"), under the first mate's
+ * docs/forge.md, "A computer's own sign-in"), under the GM's
  * computer's group in "Where your projects live": a row per host - "GitHub ·
  * octo" over "clones and pushes", with a Commits as row under it, or
  * "GitHub" over "not signed in to GitHub" with a Sign in. The host's device
@@ -44,8 +44,8 @@ import { useDeviceSignIns } from "./useDeviceSignIns";
  * GitLab's browser code runs there like GitHub's, and a key typed here goes
  * there once and is kept only there. Each host it signs in to gets its row.
  *
- * A computer that controls the first mate draws it the same way, for that
- * first mate's computers (docs/view.md, "Settings on a view").
+ * A computer that controls the GM draws it the same way, for that
+ * GM's computers (docs/view.md, "Settings on a view").
  */
 
 export type DeviceForgeRow = {
@@ -134,10 +134,10 @@ export function deviceForgeServers(device: DeviceSignIns): ForgeServerView[] {
 /** A server sign-in open for one computer: which, and the form on screen. */
 type DeviceKeyForm = KeyForm & { deviceId: string };
 
-/** Each computer that runs work as its own group, after the first mate's computer's. */
+/** Each computer that runs work as its own group, after the GM's computer's. */
 export function DeviceForgeRows() {
   const devices = useDeviceSignIns();
-  const home = useFirstMatePlace();
+  const home = useGmPlace();
   const rows = deviceForgeRows(devices);
   const [form, setForm] = useState<DeviceKeyForm | null>(null);
 
@@ -266,13 +266,13 @@ export function DeviceForgeRows() {
               label={worded.label}
               line={DEVICE_SIGN_INS_WORDS.own(worded.where)}
             >
-              <div className="fm-forges-row" data-device-forge-wait={device.deviceId}>
-                <span className="fm-forges-dot" aria-hidden="true">
+              <div className="gm-forges-row" data-device-forge-wait={device.deviceId}>
+                <span className="gm-forges-dot" aria-hidden="true">
                   <StatusDot tone="idle" label={line} />
                 </span>
                 {/* The group's head already names the computer; the row says only why it waits. */}
-                <span className="fm-forges-who" style={{ gridColumn: "2 / -1" }}>
-                  <span className="fm-forges-sub">{line}</span>
+                <span className="gm-forges-who" style={{ gridColumn: "2 / -1" }}>
+                  <span className="gm-forges-sub">{line}</span>
                 </span>
               </div>
             </ComputerGroup>
@@ -287,7 +287,7 @@ export function DeviceForgeRows() {
         const formUnderRow = formHere && listed.has(formHere.host) ? formHere : null;
         const foot = servers.length > 0 && flows && (
           <div data-device-forge-servers={device.deviceId} style={{ display: "contents" }}>
-            <div className="fm-connect-chips" data-connect-chips="computer">
+            <div className="gm-connect-chips" data-connect-chips="computer">
               {servers.map((server) => (
                 <HostChip
                   key={server.kind}
@@ -436,29 +436,29 @@ function DeviceForgeRowLine({
   return (
     <>
       <div
-        className="fm-forges-row"
+        className="gm-forges-row"
         data-device-forge-row={row.deviceId}
         data-forge-host={row.host}
         data-forge-state={row.signIn?.state ?? "none"}
       >
-        <span className="fm-forges-dot">
+        <span className="gm-forges-dot">
           <StatusDot tone={view.tone} label={view.label} nativeTitle={nativeTitle} focusable />
         </span>
-        <span className="fm-forges-name">{view.title}</span>
-        <span className="fm-forges-who">
+        <span className="gm-forges-name">{view.title}</span>
+        <span className="gm-forges-who">
           {row.signIn &&
             (view.reauth ? (
-              <span className="fm-forges-state" data-tone="danger">
+              <span className="gm-forges-state" data-tone="danger">
                 {cli ? FORGE_CLI_WORDS.reauth : m.settingsForgeSignInAgainSay()}
               </span>
             ) : (
               <Badge tone="ok">{m.settingsForgeSignedIn()}</Badge>
             ))}
-          <span className="fm-forges-sub" ref={notSignedIn ? lineFit.ref : undefined}>
+          <span className="gm-forges-sub" ref={notSignedIn ? lineFit.ref : undefined}>
             {view.line}
           </span>
         </span>
-        <span className="fm-forges-action">
+        <span className="gm-forges-action">
           {cli && view.reauth && (
             <Button
               variant="primary"
@@ -497,7 +497,7 @@ function DeviceForgeRowLine({
             </Button>
           )}
         </span>
-        <span className="fm-forges-menu">
+        <span className="gm-forges-menu">
           {row.signIn && (
             <RowMenu
               label={m.settingsForgeRowActions({
@@ -519,7 +519,7 @@ function DeviceForgeRowLine({
       {problem && (
         <p
           role="alert"
-          className="fm-forges-cli-problem"
+          className="gm-forges-cli-problem"
           data-device-forge-problem={row.deviceId}
           style={{
             margin: 0,

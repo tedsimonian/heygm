@@ -7,7 +7,7 @@ import { automationRuleOf } from "../automationViews";
 import { IntegrationSettingsStore, IntegrationsService, standInIntegration } from "../integrations";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { TaskService } from "../tasks/taskService";
 import { PutOffs, waitThroughAutomation } from "./putOffs";
@@ -15,7 +15,7 @@ import { Scheduler } from "./scheduler";
 import { integrationEvents, withTaskEvents } from "./taskEvents";
 
 /**
- * An Automation rule on a connection limited by Use on (INF-14501's approved
+ * An Automation rule on a connection limited by Use on (an earlier task's approved
  * plan, part 4: "An Automation rule needs a project on the list";
  * docs/automation.md, "Events"): the rule's project is the work its events
  * reach, so a rule with none or another is refused when saved, and a rule
@@ -23,7 +23,7 @@ import { integrationEvents, withTaskEvents } from "./taskEvents";
  */
 
 function setup() {
-  const root = scratchDir("fm-automation-use-on-");
+  const root = scratchDir("gm-automation-use-on-");
   const items = join(root, "items.jsonl");
   writeFileSync(items, "");
   const integrations = new IntegrationsService({
@@ -35,7 +35,7 @@ function setup() {
   let now = Date.UTC(2026, 11, 17, 17, 0);
   const scheduler = new Scheduler({
     store: new ScheduleStore(db),
-    notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+    notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
     inbox,
     broadcastEvent: () => {},
     now: () => now,
@@ -58,7 +58,7 @@ function setup() {
       "Triage new items",
       project,
     );
-  const delivered = () => inbox.allFor(FIRSTMATE_RECIPIENT).length;
+  const delivered = () => inbox.allFor(GM_RECIPIENT).length;
   const tasks = new TaskService({ db, strict: true, now: () => now });
   return { scheduler, limit, arrive, tick, rule, delivered, db, tasks, now: () => now };
 }
@@ -120,7 +120,7 @@ describe("an Automation rule on a connection limited by Use on", () => {
     const request = saveOf({ ...formOf(view), prompt: "Sort these: {{events}}" });
     if (typeof request === "string") throw new Error(request);
     expect(request.reconnect).toBeUndefined();
-    // The fields the inf:automation:save handler passes (automationHandlers.ts).
+    // The fields the gm:automation:save handler passes (automationHandlers.ts).
     const updated = scheduler.update(saved.id, {
       name: request.name,
       spec: request.spec,

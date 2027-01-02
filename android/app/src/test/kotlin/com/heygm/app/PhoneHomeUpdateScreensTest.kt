@@ -28,9 +28,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-14651's plan, part 2 (docs/android.md, "Updating the computer"): the phone checks the first mate's computer for
+ * A plan, part 2 (docs/android.md, "Updating the computer"): the phone checks the GM's computer for
  * updates beside Update, says when it last checked, keeps the known update when a check fails, and confirms with counts
- * in the open and the names in a closed list (the captain: "this gigantic text blob is bad UX that needs improvement").
+ * in the open and the names in a closed list (the person: "this gigantic text blob is bad UX that needs improvement").
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -96,7 +96,7 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
     }
 
     /**
-     * The captain's choice on the saving line (review of this change): while the computer saves work, the row and the
+     * The person's choice on the saving line (review of this change): while the computer saves work, the row and the
      * line under the message box count the tasks it waits on, and the row keeps their names closed under Running tasks.
      */
     @Test fun whileSavingTheRowCountsTheTasksAndKeepsTheirNamesClosed() {
@@ -124,7 +124,7 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
     }
 
     @Test fun confirmationWithNoRunningTask() {
-        confirmation(0, "No crewmate is running work there now.")
+        confirmation(0, "No helper is running work there now.")
         compose.onNodeWithTag("home-update-stops-toggle").assertDoesNotExist()
     }
 
@@ -199,7 +199,7 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
     }
 
     private companion object {
-        /** Running tasks' titles as a busy first mate's computer lists them. */
+        /** Running tasks' titles as a busy GM's computer lists them. */
         val RUNNING_TASKS = listOf(
             "Add in-app reporting for generated content on phones",
             "Repo rule: a private benchmark sitting on the builds, all tests",
@@ -207,18 +207,18 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
             "Fit an approval card's five actions without wrapping labels",
             "Capture the installer picture in the signed installer check",
             "Open a shared card on the web, vote and leave notes",
-            "Show confirm dialogs to the captain in a task's browser",
+            "Show confirm dialogs to the person in a task's browser",
             "A journey's app leaves its dns-sd announcement running on close",
             "App change: approved work that cannot start says why and retries",
             "App change: task moves finish, and a failed one is told",
-            "App change: computer list changes reach crew as a message",
-            "Picture tool drops after a reopen and restarts Claude crew",
+            "App change: computer list changes reach studio as a message",
+            "Picture tool drops after a reopen and restarts Claude studio",
             "Keep app and phone card frames from reaching out through WebRTC",
             "App change: Automatic follows the hours in your directions",
             "App change: a computer stays awake while it runs your work",
             "Runbooks from a project's .heygm folder",
             "Protected runs: check says what runs from a copy",
-            "Crew git reaches code hosts only through the app",
+            "Studio git reaches code hosts only through the app",
             "App change: ambient list foot shows a sliver of a third line",
             "App change: directions read the risk radar for care and merging",
             "Add six journey request rows for this week's late journeys",

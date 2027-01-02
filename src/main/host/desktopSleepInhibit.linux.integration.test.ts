@@ -19,7 +19,7 @@ import { LINUX_HOLD_LOOK_MS } from "../linuxAwakeHold";
  * GNOME's session manager and Xfce's power service on a private session bus
  * and display, and this machine's own systemd.
  *
- * Intent: INF-14680 - the captain chose "the desktop's own blocker;
+ * Intent: The person chose "the desktop's own blocker;
  * systemd's idle lock where none exists", and the plan it belongs to lets
  * the display sleep. Each service is asked what it holds over gdbus, or
  * systemd-inhibit's own list is read, never the app.

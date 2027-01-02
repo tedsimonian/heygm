@@ -19,7 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
 /**
- * INF-17015's goal: on the phones a review's risk level reads in the phone's language, such as risque faible in
+ * An earlier task's goal: on the phones a review's risk level reads in the phone's language, such as risque faible in
  * French, as the desktop's feed words it through riskLow, riskMedium and riskHigh. The task is the desktop's own
  * recorded reading of a review with findings, at each level the desktop records (`reviewRiskSchema`).
  */

@@ -8,7 +8,7 @@ import { hoursOpen } from "./workHours";
 
 /**
  * Work the app placed on a computer whose own work hours end
- * (docs/helper/computer-work-hours.md; docs/devices.md, "Work hours"): at a
+ * (docs/work-mode/computer-work-hours.md; docs/devices.md, "Work hours"): at a
  * safe pause it moves to a computer inside its hours, or pauses there until
  * its computer's hours open again. The app compares the clock with the saved
  * hours itself, so no decision model is asked, whichever one is picked.
@@ -19,16 +19,16 @@ export type HoursEndStep = "none" | "move" | "pause" | "resume";
 
 /** The facts one look at one task reads. */
 export type HoursEndFacts = {
-  /** Its place follows Automatic: no computer named by the captain for it, its parent or its project, and no move the captain asked. */
+  /** Its place follows Automatic: no computer named by the person for it, its parent or its project, and no move the person asked. */
   automatic: boolean;
-  /** The captain kept it in its computer's line there (`WorkShape.line_kept`). */
+  /** The person kept it in its computer's line there (`WorkShape.line_kept`). */
   kept: boolean;
   /** HeyGM may move it to another computer now (no `moveBlocker`); this rules out only the move, never the pause. */
   movable: boolean;
   /** Its computer is outside its own work hours, and no Start now keeps the task there. */
   closed: boolean;
   paused: boolean;
-  /** Its crewmate's turn is over and nothing it started still runs (`pauseBlockers`). */
+  /** Its helper's turn is over and nothing it started still runs (`pauseBlockers`). */
   safePause: boolean;
   /** A computer inside its hours can take it now. */
   destination: boolean;
@@ -57,15 +57,15 @@ export type HoursEndHost = {
   hoursOf(computerId: string | null): WorkHours | undefined;
   /** Every active task. */
   active(): readonly TaskRecord[];
-  /** Every computer that runs work and the first mate's own, by id, null for that one. */
+  /** Every computer that runs work and the GM's own, by id, null for that one. */
   computers(): readonly (string | null)[];
   /** Whether that computer is in reach and caught up for the task. */
   inReach(computerId: string | null, taskId: string): boolean;
-  /** Its place follows Automatic: no computer named by the captain for it, its parent or its project, and no move the captain asked. */
+  /** Its place follows Automatic: no computer named by the person for it, its parent or its project, and no move the person asked. */
   automatic(record: TaskRecord): boolean;
   /** HeyGM may move it now (no `moveBlocker`). */
   movable(record: TaskRecord): boolean;
-  /** The captain kept it in the line of the computer it runs on. */
+  /** The person kept it in the line of the computer it runs on. */
   kept(record: TaskRecord): boolean;
   safePause(taskId: string): boolean;
   /** Whether `computerId` can take the task now: its rehearsal there (`ComputerMoveEligibility.landingRefusal`). */
@@ -96,7 +96,7 @@ export class HoursEnd {
     return run;
   }
 
-  /** Whether its computer's own hours keep a task off it now; the captain's Start now outlasts them. */
+  /** Whether its computer's own hours keep a task off it now; the person's Start now outlasts them. */
   private closed(record: TaskRecord): boolean {
     return (
       !record.shape?.hours_watch?.startNow &&

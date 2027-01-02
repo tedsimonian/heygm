@@ -19,9 +19,9 @@ import type { SessionFactories } from "./session";
 
 /**
  * Every model session the app opens comes from one factory per backend
- * (the session contract): a crewmate's, the question's one-shots and the
- * Firstmate seat's rolling session alike, each its role's preset. Pi's in
- * process, a crewmate's bash the host's own event-driven one (R2); Claude's
+ * (the session contract): a helper's, the question's one-shots and the
+ * GM seat's rolling session alike, each its role's preset. Pi's in
+ * process, a helper's bash the host's own event-driven one (R2); Claude's
  * on the machine's own client and default login, a rolling session's record
  * in the app's own store. One watcher holds every session of both to its
  * spec's time bounds on the one clock (`session/bounds.ts`). The admission
@@ -58,7 +58,7 @@ export function startHomeSessionFactories({
   onLimitRefused: NonNullable<Parameters<typeof createClaudeSessionFactory>[0]["onLimitRefused"]>;
   /** The home's one rule for a typed cut-off a session met (`HomeQuota.noteCutOff`). */
   noteCutOff: (accountId: string, cutOff: CutOff) => void;
-  /** Late-bound: the crew whose stack holds the card is built after the factories. */
+  /** Late-bound: the studio whose stack holds the card is built after the factories. */
   addBypassCard: () => void;
   /** The Claude settings reader each session's admission and mode read; a journey's stand-in. */
   resolveWorkSettings?: ResolveClaudeSettings;
@@ -97,7 +97,7 @@ export function startHomeSessionFactories({
         ...claudeReportingDeps(),
       }),
     ),
-    // Crewmates on the person's installed Antigravity (docs/antigravity-client.md).
+    // Helpers on the person's installed Antigravity (docs/antigravity-client.md).
     antigravity: bounds.factory(antigravity.sessions(version, served)),
   };
 }

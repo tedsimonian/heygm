@@ -11,16 +11,16 @@ import {
 import { calledTool, contextRepos, sinceLastUser } from "../providerRequest";
 
 /**
- * A Careful builder that reports while its work still runs (INF-11936).
+ * A Careful builder that reports while its work still runs.
  * The journey commits on the builder's branch and steers it, and each
  * steer has it report one way: naming a check-back, naming one beside a
- * needs_firstmate ask, ending its turn in closing words while a background
- * job it started still runs, or plainly. The first mate starts the review
+ * needs_gm ask, ending its turn in closing words while a background
+ * job it started still runs, or plainly. The GM starts the review
  * only when a report wake asks it to, and the reviewer then stays at work,
  * so the review the journey finds is the one that wake started.
  */
 
-/** The builder's task: the marker has the stand-in first mate ask for Careful care. */
+/** The builder's task: the marker has the stand-in GM ask for Careful care. */
 export const CAREFUL_CHECK_BACK_TITLE = `meterlab ${REVIEWED_TIER_PROMPT_MARKER} with check-backs`;
 const BUILDER_MARKER = "with check-backs";
 
@@ -28,8 +28,8 @@ export const BRIEF_REPORT = "The meter fix is set up on its branch; nothing is c
 
 /**
  * The four steers, in the order the journey sends them, and what the builder
- * says on each. A steer's words carry no colon or quote: the stand-in first
- * mate reads the message after the task's title and its colon.
+ * says on each. A steer's words carry no colon or quote: the stand-in
+ * GM reads the message after the task's title and its colon.
  */
 export const CHECK_BACK_STEP = {
   steer: "Report the first save point with a check-back",
@@ -53,14 +53,14 @@ const CHECK_BACK = { minutes: 30, waiting_for: "the meter suite" };
 
 export const carefulCheckBack: Scenario = () => (request) => {
   if (!request.wantsStream) return undefined;
-  return request.isFirstmate ? firstmateMove(request) : crewmateMove(request);
+  return request.isGm ? gmMove(request) : helperMove(request);
 };
 
 /**
  * A report wake whose words ask for the review: start it, as the care guide
  * says. Held words name the version too, so only the plain line counts.
  */
-function firstmateMove({
+function gmMove({
   body,
   latestUserTail,
   hasToolResults,
@@ -72,12 +72,12 @@ function firstmateMove({
   if (!asked) return undefined;
   const taskId = latestUserTail.match(/reported on task ([\w-]+)/)?.[1];
   if (!taskId) return undefined;
-  // The captain's own project, never the personal workspace the app keeps beside it.
+  // The person's own project, never the personal workspace the app keeps beside it.
   const repo = contextRepos(body).find(([name]) => name !== PERSONAL_WORKSPACE_NAME);
   return {
     calls: [
       {
-        name: "spawn_crewmate",
+        name: "spawn_helper",
         args: {
           title: "Review the meter fix",
           goal: "The meter fix is reviewed.",
@@ -90,7 +90,7 @@ function firstmateMove({
   };
 }
 
-function crewmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
+function helperMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   // Its brief carries the builder's title too, so the reviewer is read first.
   if (body.includes(REVIEW_BRIEF_OPENING)) return { held: true };
   if (!body.includes(BUILDER_MARKER)) return undefined;
@@ -103,7 +103,7 @@ function crewmateMove({ body }: ScenarioRequest): ScenarioAnswer | undefined {
   if (turn.user.includes(ASK_STEP.steer))
     return done
       ? { text: ASK_STEP.report }
-      : report({ text: ASK_STEP.report, check_back: CHECK_BACK, needs_firstmate: ASK_STEP.ask });
+      : report({ text: ASK_STEP.report, check_back: CHECK_BACK, needs_gm: ASK_STEP.ask });
   // The job outlives the test: the app's quit stops it.
   if (turn.user.includes(CLOSING_STEP.steer))
     return done

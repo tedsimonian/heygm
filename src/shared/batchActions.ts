@@ -42,16 +42,16 @@ function batchControlDone(v: Record<string, unknown>): SaidPart {
 /**
  * The catalog lines for a batched project's batches (docs/forge.md, "Batch
  * controls"): the held batch's answer, and the controls the Batches panel and
- * the first mate share.
+ * the GM share.
  */
 export const batchLines = {
   "project-batch-answer": {
     area: "projects",
     tier: "judgment",
-    change: "inf:repos:batch-answer",
-    current: "inf:repos:list",
+    change: "gm:repos:batch-answer",
+    current: "gm:repos:list",
     value: z.strictObject({ repoId: z.string().min(1), answer: batchAnswerSchema }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Try a project's held batch of the user's approved changes again on your own judgment, with its approved fix and nothing else from the line; or send changes back from it, each by its taskId with the user's reason, only on their own words. head is the held version.",
     toRequest: (v) => [v.repoId, v.answer],
     readValue: (c) => ({
@@ -65,8 +65,8 @@ export const batchLines = {
   "project-batch-control": {
     area: "projects",
     tier: "asked",
-    change: "inf:repos:batch-control",
-    current: "inf:repos:list",
+    change: "gm:repos:batch-control",
+    current: "gm:repos:list",
     value: z
       .strictObject({
         repoId: z.string().min(1),
@@ -74,10 +74,10 @@ export const batchLines = {
         head: z.string().min(1).optional(),
       })
       .refine((v) => (v.control === "stop") === (v.head !== undefined), {
-        // i18n-exempt: served to the first mate, a model, never shown
+        // i18n-exempt: served to the GM, a model, never shown
         message: "stop names the open batch's head; the other controls name none",
       }),
-    // i18n-exempt: served to the first mate, a model, never shown
+    // i18n-exempt: served to the GM, a model, never shown
     line: "Control a batched project's batches when asked: start-now forms the next batch from the whole line without waiting for the gap; pause holds new batches past the gap until resume or start-now; resume lets the next one form once the gap passed; stop closes the open batch's pull request at head, its changes go back in line with their approvals, and new batches pause. start-now, pause and resume are saved and answered at once, before the batch forms; a start that fails wakes you. A held batch takes project-batch-answer instead.",
     toRequest: (v) => [
       v.repoId,

@@ -5,10 +5,10 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { KEPT_FILES_LENGTHS, KEPT_FILES_MS, type KeptFilesLength } from "@shared/keptFiles";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PlacedTasks } from "../helper/placedTasks";
 import { OutsideReads } from "../integrations/outsideReads";
 import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { ClosedTaskFiles } from "./closedTaskFiles";
 import { HANDOVER_IN_DIR_NAME } from "./handoverFiles";
@@ -20,7 +20,7 @@ import { TaskService } from "./taskService";
 import { TaskTempFiles, TEMP_DIR_NAME } from "./taskTemp";
 
 /**
- * The keep rules of INF-8658's approved plan, part 2 (docs/task-retention.md,
+ * The keep rules of an approved plan, part 2 (docs/task-retention.md,
  * "Keeping working files longer"), for a task on a computer that runs work
  * and lists `kept-files-there`, checked over seeded random histories of
  * closes, passing time, changed choices and Remove. Each step runs the
@@ -46,7 +46,7 @@ const SEED = 8667;
 const CASES = 40;
 const STEPS = 16;
 const COMPUTER = "mini";
-/** The task folder's own parts there, named as docs/helper.md names them rather than read from the code under test. */
+/** The task folder's own parts there, named as docs/work-mode.md names them rather than read from the code under test. */
 const OWN_PARTS = ["state.json", "orders.jsonl", "outbox.jsonl", "sessions"];
 /** What the app derives there, named as the plan names it. */
 const DERIVED = ["completions.sqlite", "browser.json", "stops.json", "jobs.json", "command-output"];
@@ -187,7 +187,7 @@ async function runCase(seed: number) {
         closeGoes.push(`answer-${id}.txt`);
       }
     }
-    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "person" });
     const record = tasks.get(id) as { key: string; closedAt: number };
     planted.push({
       id,
@@ -291,7 +291,7 @@ describe("the keep rules on a computer that runs work, over random histories", (
       total.gone += result.gone;
       total.removes += result.removes;
     }
-    console.info(JSON.stringify({ intent: "INF-8667 keep rules there", cases: CASES, ...total }));
+    console.info(JSON.stringify({ intent: "HGM-8667 keep rules there", cases: CASES, ...total }));
     // The histories reach every rule: files were kept apart there, went, and were removed.
     expect(total.kept).toBeGreaterThan(0);
     expect(total.gone).toBeGreaterThan(0);

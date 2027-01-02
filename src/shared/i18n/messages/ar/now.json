@@ -206,8 +206,8 @@
     "many": "تعذّر بدء {count}",
     "other": "تعذّر بدء {count}"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "وُجدت في {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "معلّقة",
   "nowPanelRowMaintainers": "المشرفون",
   "nowPanelRowNewCount": {

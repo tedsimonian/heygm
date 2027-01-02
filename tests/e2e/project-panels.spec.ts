@@ -67,13 +67,13 @@ async function focusProject(page: Page, key: string) {
   await expect(page.locator("[data-project-focus-row]")).toHaveCount(0);
 }
 
-// Intent: INF-14675's approved plan, part 2 (INF-14683), done-when 1 to 4: a panel in a repository's
+// Intent: An approved plan, part 2, done-when 1 to 4: a panel in a repository's
 // own .heygm/panels arrives off in Settings, Panels; turning it on shows the add card naming its
 // reads, and Add it draws it on a rail set to its project, with the project's name as its owner word;
 // a focus on another project takes it off its rail; a pushed change waits for Apply; one asking for
 // another read keeps the agreed version drawing while the status mark offers Allow, and Allow then
 // Add it draws the new one; a folder holding server.ts is refused by name; the panels switch takes it
-// away and the off list names its project. Real git folders, isolated home, scripted first mate; no
+// away and the off list names its project. Real git folders, isolated home, scripted GM; no
 // account or shared resource.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture argument before testInfo.
 test("a project's own panel arrives off, draws only in its project, and asks before reading more", async ({}, testInfo) => {

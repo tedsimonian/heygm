@@ -79,7 +79,7 @@ export type SchedulerEvents = {
    * when it cannot look now (paused, gone, replaced), and the rule waits.
    * `task` names the task a hold's rule hands what arrived to, which then
    * holds the outside words (docs/automation.md, "A rule that ends a hold");
-   * absent, they reach the first mate.
+   * absent, they reach the GM.
    */
   look(
     integration: string,

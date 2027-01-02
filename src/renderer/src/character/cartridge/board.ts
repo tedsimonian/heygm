@@ -1,4 +1,4 @@
-import type { Layer } from "../crew/crewCanvas";
+import type { Layer } from "../studio/studioCanvas";
 import { type PictureName, picture, ready } from "./art";
 import { lean, see, UNIT } from "./camera";
 import { dimmed, dimmedColor, quarter } from "./dimmed";

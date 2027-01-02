@@ -1,15 +1,15 @@
 /**
  * One headless attempt of the task-success benchmark (plan S1): boot the
  * whole HeyGM core in this process against a state directory of its own,
- * hand it one task the way the captain would, answer its decision cards
- * the way a scripted captain would, and turn what the crewmate left in its
+ * hand it one task the way the person would, answer its decision cards
+ * the way a scripted person would, and turn what the helper left in its
  * working copy into a scored row with every usage and routing record.
  *
  * Nothing here is product code and the core never learns it is being
  * driven: every lever is a primitive the app already has - `startCore`,
  * the repository row `configure_repo` and Settings write (delivery and
- * rigor), the persisted model pin `route()` reads first, `inf:converse`,
- * `inf:cards:act`, the task record's working copy and its kept ref, and the
+ * rigor), the persisted model pin `route()` reads first, `gm:converse`,
+ * `gm:cards:act`, the task record's working copy and its kept ref, and the
  * published `v_usage_v1` / `v_routing_v1` / `v_tasks_v1` views.
  *
  * Loaded through the Vite module runner (`scripts/moduleRunner.ts`) by
@@ -25,8 +25,8 @@ import type { Card } from "@shared/cards";
 import type { Rigor } from "@shared/rigor";
 import Database from "better-sqlite3";
 import { REPO_ROOT } from "../moduleRunner.ts";
-import { type CrewLogin, seedCrewLogin } from "./crewLogin.ts";
-import { assertIsolatedStateDir, type Care, captainMove, RIGOR_FOR_CARE } from "./policy.ts";
+import { type StudioLogin, seedStudioLogin } from "./studioLogin.ts";
+import { assertIsolatedStateDir, type Care, personMove, RIGOR_FOR_CARE } from "./policy.ts";
 import type { Reward, Verifier } from "./verifier.ts";
 import { SETTING_PREFIXES } from "../../src/shared/envSettings.ts";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV } from "../../src/core/axi/channel.ts";
@@ -40,7 +40,7 @@ export type ModelPin = { provider: string; id: string };
 export type AttemptOptions = {
   /** The task's id, as the verifier and the pool name it. */
   taskId: string;
-  /** The task's words, sent verbatim as the captain's message. */
+  /** The task's words, sent verbatim as the person's message. */
   instruction: string;
   /** A git source (path or URL) holding `baseCommit`. */
   repo: string;
@@ -56,38 +56,38 @@ export type AttemptOptions = {
   mirror?: string;
   /** Everything the attempt writes: the state directory, the working repo, the row. */
   outDir: string;
-  /** Written into the working repo as its instructions for the crew (AGENTS.md). */
+  /** Written into the working repo as its instructions for the studio (AGENTS.md). */
   repoInstructions: string;
   verifier: Verifier;
   /**
    * The environment the core boots in. `mock` is the e2e mock provider
    * served at `mockPort` (no model spend); `live` runs on the Claude login
-   * of the crewmate's client that started it (`crewLogin`).
+   * of the helper's client that started it (`studioLogin`).
    */
-  provider: { kind: "mock"; port: number; modelsJson: string } | { kind: "live"; login: CrewLogin };
+  provider: { kind: "mock"; port: number; modelsJson: string } | { kind: "live"; login: StudioLogin };
   /** Hard cap on the attempt (plan: 3 hours). */
   capMs?: number;
   /** How long everything must sit still before an idle attempt is over. */
   quietMs?: number;
-  /** Decisions the scripted captain answers before the attempt ends as over-asking. */
+  /** Decisions the scripted person answers before the attempt ends as over-asking. */
   maxDecisions?: number;
   /** The HeyGM commit the row names. */
   heygmCommit?: string;
   /**
-   * How crewmates reach the app's tools (docs/account-evaluation.md, "Tools or commands"): as
+   * How helpers reach the app's tools (docs/account-evaluation.md, "Tools or commands"): as
    * tools, or as task commands with every runtime's switch on. Tools when absent.
    */
   toolArm?: ToolArm;
   /**
    * The built task-command process (`src/core/axi/axiProcess.ts`), which the headless host forks
-   * for each command as the app's utility process runs it. Absent, no crewmate has a task command.
+   * for each command as the app's utility process runs it. Absent, no helper has a task command.
    */
   axiProcessEntry?: string;
   log?: (line: string) => void;
 };
 
 export type EndReason =
-  /** A crewmate's completion card offers to land the change: the work is done. */
+  /** A helper's completion card offers to land the change: the work is done. */
   | "ready"
   /** Every work task closed. */
   | "closed"
@@ -95,14 +95,14 @@ export type EndReason =
   | "idle"
   /** The host raised its own attention card (a stall or a sign-in): the attempt stopped. */
   | "host-card"
-  /** The scripted captain answered `maxDecisions` decisions and more came. */
+  /** The scripted person answered `maxDecisions` decisions and more came. */
   | "over-asking"
-  /** The Firstmate finished without starting any work. */
+  /** The GM finished without starting any work. */
   | "no-work"
   | "timeout"
   /**
    * The attempt never got going (no model to serve it, a refused ask, a boot failure), or the
-   * crewmate's client it ran under ended.
+   * helper's client it ran under ended.
    */
   | "infra";
 
@@ -151,7 +151,7 @@ export type AttemptRow = {
   task_id: string;
   arm: "auto" | "pinned";
   pin: ModelPin | null;
-  /** How the crew reached the app's tools: as tools, or as task commands. */
+  /** How the studio reached the app's tools: as tools, or as task commands. */
   tool_arm: ToolArm;
   care: Care;
   /** The rigor the rigor level asked the repository for. */
@@ -164,7 +164,7 @@ export type AttemptRow = {
   ended_at: string;
   wall_clock_ms: number;
   end: { reason: EndReason; detail: string };
-  captain: { decisions: { card: string; action: string }[] };
+  person: { decisions: { card: string; action: string }[] };
   graded: {
     task_id: string;
     key: string;
@@ -213,7 +213,7 @@ const START_COMMIT_DATE = "2026-01-01T00:00:00Z";
 
 /**
  * The attempt's own copy of the task repository: a clone at the base
- * commit on `main`, with the crew's instructions committed on top as the
+ * commit on `main`, with the studio's instructions committed on top as the
  * start commit. The remote is dropped (a local-only attempt has nowhere to
  * push); the careful arm points it at the mirror instead and sends the
  * start commit to the mirror's `main`, since a task's working copy is cut
@@ -256,7 +256,7 @@ export function prepareWorkingRepo(options: {
 /**
  * The tree a task's work amounts to, and where it was read from: the live
  * working copy (committed or not, through a temporary index so the
- * crewmate's own index is untouched), else the kept ref the close saved,
+ * helper's own index is untouched), else the kept ref the close saved,
  * else its branch, else - landed into the checkout - the checkout's head.
  */
 export function workTree(
@@ -282,7 +282,7 @@ export function workTree(
       return null;
     }
   };
-  // HeyGM's kept ref, or Firstmate 3000's from before the rename.
+  // HeyGM's kept ref, or GM 3000's from before the rename.
   const kept =
     resolveRef(`refs/heygm/kept/${task.id}`) ?? resolveRef(`refs/fm3000/kept/${task.id}`);
   if (kept) return { tree: kept, source: "kept-ref" };
@@ -375,7 +375,7 @@ function isolateForMock(outDir: string): void {
  * A live attempt must reach this machine's subscriptions exactly as the app
  * does, and never an API key: refuse to start with any usage-billed key or
  * test isolation in the environment. `CLAUDE_CONFIG_DIR` is not refused: it
- * names the folder of the crewmate's client the attempt runs on (`crewLogin`).
+ * names the folder of the helper's client the attempt runs on (`studioLogin`).
  */
 function assertLiveEnvironment(): void {
   const refused = [
@@ -393,17 +393,17 @@ function assertLiveEnvironment(): void {
 }
 
 /**
- * The core boots in the environment the app has. A crewmate's shell carries
+ * The core boots in the environment the app has. A helper's shell carries
  * its Claude client's own variables (its messaging socket, session id,
  * effort and scratch) and its task's channel, which the core's own Claude
  * clients and shells would otherwise inherit through `hostEnv()`.
  */
-function leaveCrewShell(env: NodeJS.ProcessEnv = process.env): void {
+function leaveStudioShell(env: NodeJS.ProcessEnv = process.env): void {
   leaveRunnerSession(env);
   for (const name of [AXI_ADDRESS_ENV, AXI_KEY_ENV, AXI_VERSION_ENV]) delete env[name];
 }
 
-/** How often a live attempt checks it still runs under the crewmate's client; each check reads the process table. */
+/** How often a live attempt checks it still runs under the helper's client; each check reads the process table. */
 const CLIENT_CHECK_MS = 5_000;
 
 async function liveKeychain(): Promise<HostKeychain> {
@@ -483,8 +483,8 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     writeFileSync(join(stateDir, "auth", "models.json"), options.provider.modelsJson);
   } else {
     assertLiveEnvironment();
-    seedCrewLogin(stateDir, options.provider.login);
-    leaveCrewShell();
+    seedStudioLogin(stateDir, options.provider.login);
+    leaveStudioShell();
     keychain = await liveKeychain();
   }
 
@@ -508,10 +508,10 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
   let graded: AttemptRow["graded"] = null;
 
   try {
-    // The switch is read from this process's environment whenever a crewmate opens.
+    // The switch is read from this process's environment whenever a helper opens.
     applyToolArm(options.toolArm ?? "tools");
     core = await startCore(headlessHost(stateDir, keychain, options.axiProcessEntry));
-    views = openViews(join(stateDir, "firstmate.db"));
+    views = openViews(join(stateDir, "gm.db"));
     const available = core.services.availableModels();
     log(
       `models available: ${available.map((model) => `${model.provider}/${model.id}`).join(", ")}`,
@@ -524,16 +524,16 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     // The repository, registered the way setup_repo does it, then given its
     // posture through the same row configure_repo and Settings write.
     const setup = await core.services.repos.setup({ kind: "adopt", path: repoDir });
-    await core.dispatch("inf:repos:configure", [
+    await core.dispatch("gm:repos:configure", [
       setup.repo.id,
       { delivery: options.mirror ? "direct-pr" : "local-only", rigor },
     ]);
     // Auto clears the pin; a pinned attempt writes the one pin route() reads first.
-    await core.dispatch("inf:settings:routing:set", [
+    await core.dispatch("gm:settings:routing:set", [
       { dynamicRouting: true, pins: options.pin ? [options.pin] : [] },
     ]);
 
-    await core.dispatch("inf:converse", [options.instruction]);
+    await core.dispatch("gm:converse", [options.instruction]);
     log("ask sent");
 
     const answered = new Set<string>();
@@ -558,7 +558,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
       let ready: Card | undefined;
       let hostCard: Card | undefined;
       for (const card of cards) {
-        const move = captainMove(card);
+        const move = personMove(card);
         if (move.kind === "ready") ready ??= card;
         if (move.kind === "host") hostCard ??= card;
         if (move.kind === "answer" && !answered.has(`${card.id}:${card.createdAt}`)) {
@@ -568,8 +568,8 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
           }
           answered.add(`${card.id}:${card.createdAt}`);
           decisions.push({ card: card.title, action: move.label });
-          log(`captain: "${card.title}" -> ${move.label}`);
-          await core.dispatch("inf:cards:act", [card.id, move.actionId, "chrome"]);
+          log(`person: "${card.title}" -> ${move.label}`);
+          await core.dispatch("gm:cards:act", [card.id, move.actionId, "chrome"]);
           quietSince = null;
         }
       }
@@ -581,7 +581,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
 
       const work = core.services.tasks.list().filter((task) => task.kind === "work");
       const moving =
-        core.services.firstmate.isBusy() ||
+        core.services.gm.isBusy() ||
         views.inboxRows() > 0 ||
         work.some(
           (task) =>
@@ -683,7 +683,7 @@ export async function runAttempt(options: AttemptOptions): Promise<AttemptRow> {
     ended_at: new Date(endedAt).toISOString(),
     wall_clock_ms: endedAt - startedAt,
     end,
-    captain: { decisions },
+    person: { decisions },
     graded,
     patch: { path: patchPath, bytes: Buffer.byteLength(patch), files: patchFiles(patch) },
     verifier: { kind: options.verifier.kind, error: verifierError },

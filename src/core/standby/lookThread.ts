@@ -59,7 +59,7 @@ export type SeenFile = [path: string, facts: { size: number; mtimeMs: number } |
 
 /**
  * The thread's code, as plain JavaScript a worker thread evaluates
- * (`new Worker(..., { eval: true })`), as `src/core/helper/outboxWriter.ts`
+ * (`new Worker(..., { eval: true })`), as `src/core/workMode/outboxWriter.ts`
  * keeps its writer: the app's main bundle has no built file of its own for
  * a thread. Its walk is `recordEntries`'s in `src/core/homeMove/record.ts`
  * with kinds off; `lookThread.test.ts` holds the two to the same files.
@@ -96,7 +96,7 @@ function recordLooks(fs, path, places) {
       }
       for (const name of entries) {
         const child = at + "/" + name;
-        if (at.startsWith("crewmates/") && at.indexOf("/", 10) === -1 && skipped.has(name)) continue;
+        if (at.startsWith("helpers/") && at.indexOf("/", 10) === -1 && skipped.has(name)) continue;
         add(path.join(dir, name), child);
       }
     }

@@ -10,7 +10,7 @@ describe("the mediated fetch seam", () => {
   });
 
   it("refuses every call and sends nothing: a panel reaches a service through an integration", async () => {
-    // The captain's answer on INF-2334: retire the per-panel hosts and keys.
+    // The person's answer on an earlier task: retire the per-panel hosts and keys.
     const fetchVia = createMediatedFetch();
     await expect(fetchVia(call)).resolves.toEqual({
       ok: false,

@@ -15,7 +15,7 @@ import { retryAfterMs } from "./slack";
  * its author's handle and id, the time and the post's link, never its
  * words: whoever reads it reads the post through the row's own read
  * action, under its rule. The person's own posts are left out, since every
- * post of the crew is the person's too, and a rule that answers a mention
+ * post of the studio is the person's too, and a rule that answers a mention
  * would otherwise hear its own answer.
  */
 

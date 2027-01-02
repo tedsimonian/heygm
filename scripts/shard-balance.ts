@@ -1,5 +1,5 @@
-// Splits test files into groups of about equal measured time (INF-2674, the
-// captain: "split main's unit tests into groups by measured time instead of
+// Splits test files into groups of about equal measured time (the
+// person: "split main's unit tests into groups by measured time instead of
 // by file name"). vitest's own --shard cuts a hash of each file's path into
 // equal counts of files, so a group that draws the slow files runs far past
 // the others (group 3 of 3 took 15 minutes against 6 to 9).
@@ -27,8 +27,8 @@ export const SHARD_TIMINGS_FILE = fileURLToPath(
 /**
  * The measured times of the integration, browser and probe files, which the unit
  * groups' record leaves out so the integration groups keep vitest's own
- * split; the branch check's reader step weighs its parts by them (INF-5493),
- * and its three browser groups split by them (INF-9365).
+ * split; the branch check's reader step weighs its parts by them,
+ * and its three browser groups split by them.
  */
 export const REACH_TIMINGS_FILE = fileURLToPath(
   new URL("../tests/helpers/reachTimings.json", import.meta.url),

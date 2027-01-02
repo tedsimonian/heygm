@@ -6,12 +6,12 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { mergeApproval } from "../../../tests/helpers/mergeApproval";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { WorkingCopies } from "../helper/workingCopies";
 import { appPathsFor } from "../paths";
 import type { AppDatabase } from "../storage/db";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { WorkingCopies } from "../workMode/workingCopies";
 import { git } from "../workspace/git";
 import { seedProject } from "../workspace/seedProject";
 import type { ApprovedVersion } from "../workspace/stackedBase";
@@ -27,8 +27,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // The slowest history chains real git for 11.4 s at its fastest (docs/test-cohorts/own-change-lines.md).
 vi.setConfig({ testTimeout: 60_000 });
 
-// Intent (INF-17151, the captain on a stacked change's merge card that showed +46,749 lines
-// for its own 133: "so many lines??"; INF-17160, the same after the change took in newer main or
+// Intent (the person on a stacked change's merge card that showed +46,749 lines
+// for its own 133: "so many lines??"; an earlier task, the same after the change took in newer main or
 // was rebased): a merge card leaves out of a change's lines every version under it that a merge
 // approval of another task in its project covers, standing or spent by its merge, or that the
 // change's own record says it started on, by its own commits or replayed whole by a rebase, and
@@ -325,8 +325,8 @@ async function project({ make, clash }: (typeof HISTORIES)[string]) {
   const dir = join(root, "clone");
   await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
   await git(root, ["clone", "--quiet", origin, dir]);
-  await git(dir, ["config", "user.name", "Crewmate"]);
-  await git(dir, ["config", "user.email", "crew@localhost"]);
+  await git(dir, ["config", "user.name", "Helper"]);
+  await git(dir, ["config", "user.email", "studio@localhost"]);
   const readme = join(dir, "README.md");
   /** What each side of the clash does to the README, and what settles it. */
   const clashes = (by: "main" | "second" | "settled") => {
@@ -351,7 +351,7 @@ async function project({ make, clash }: (typeof HISTORIES)[string]) {
   const commit: Parameters<Make>[0] = async (name, on, merging) => {
     await git(dir, ["checkout", "--quiet", "--detach", on]);
     if (merging) await settling(["merge", "--quiet", "--no-ff", "--no-commit", merging]);
-    // Git keeps the file of a version under the change though main dropped it; its crewmate does not.
+    // Git keeps the file of a version under the change though main dropped it; its helper does not.
     if (merging && merging === dropped) rmSync(join(dir, "first.csv"));
     writeFileSync(join(dir, `${name}.csv`), `${name},total\n`.repeat(LINES[name]));
     if (clash && (name === "main" || name === "second")) clashes(name);

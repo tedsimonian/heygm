@@ -43,7 +43,7 @@ import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowWebView
 
 /**
- * A panel offered Retry for one end in view (INF-18702): Android ended its page while the app was away, the app came back
+ * A panel offered Retry for one end in view: Android ended its page while the app was away, the app came back
  * before it heard so, and the page's last answer arrived between the app hearing of the end and acting on it. The end
  * then read as one in view and used up the panel's one redraw. "On my phone - why all these?" asked for the rule: an end
  * counts as one in view only when the page answered since the panel last showed, before the app heard of the end.

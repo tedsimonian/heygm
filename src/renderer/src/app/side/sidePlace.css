@@ -27,9 +27,9 @@ html [data-rail-row] [data-rail="right"][data-side-place] {
   background: var(--bg-1);
   color: var(--fg-1);
   visibility: visible;
-  animation: fm-side-in var(--dur-med) var(--ease-out);
+  animation: gm-side-in var(--dur-med) var(--ease-out);
 }
-@keyframes fm-side-in {
+@keyframes gm-side-in {
   from {
     transform: translateX(24px);
     opacity: 0;
@@ -59,7 +59,7 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
   }
 }
 
-.fm-side-tabs {
+.gm-side-tabs {
   flex: none;
   display: flex;
   align-items: center;
@@ -69,7 +69,7 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
   /* The line lies inside, so the pressed tab's own line covers it. */
   box-shadow: inset 0 -2px 0 var(--line-1);
 }
-.fm-side-tab {
+.gm-side-tab {
   min-width: 0;
   max-width: 100%;
   height: 40px;
@@ -84,15 +84,15 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.fm-side-tab:hover {
+.gm-side-tab:hover {
   color: var(--fg-1);
   background: var(--bg-3);
 }
-.fm-side-tab[aria-pressed="true"] {
+.gm-side-tab[aria-pressed="true"] {
   color: var(--fg-1);
   border-bottom-color: var(--accent);
 }
-.fm-side-foot {
+.gm-side-foot {
   flex: none;
   display: flex;
   padding: var(--space-2);
@@ -100,8 +100,8 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
 }
 
 /* One or two parts share the height evenly, the first one on top. */
-.fm-side-chat,
-.fm-side-empty,
+.gm-side-chat,
+.gm-side-empty,
 [data-side-place] > [data-side-panel]:not([data-side-panel-off-rail]) {
   flex: 1 1 0;
   min-height: 0;
@@ -110,15 +110,15 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
   margin: 0;
   order: 1;
 }
-.fm-side-tabs {
+.gm-side-tabs {
   order: 0;
 }
-.fm-side-empty[data-second],
+.gm-side-empty[data-second],
 [data-side-place] > [data-side-panel][data-side-panel-placed="second"] {
   order: 2;
   border-top: 2px solid var(--line-1);
 }
-.fm-side-foot {
+.gm-side-foot {
   order: 3;
 }
 [data-side-place] [data-side-panel-body] {
@@ -127,25 +127,25 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
 [data-side-place] [data-side-panel-placed="first"] > [data-side-panel-body] {
   padding-top: var(--space-3);
 }
-.fm-side-empty {
+.gm-side-empty {
   box-sizing: border-box;
   padding: var(--space-5) var(--space-4);
   color: var(--fg-2);
   font: 400 var(--text-base) / 1.5 var(--font-ui);
 }
 
-.fm-side-chat {
+.gm-side-chat {
   container-type: size;
   display: flex;
   flex-direction: column;
 }
-.fm-side-messages {
+.gm-side-messages {
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
   padding: var(--space-4);
 }
-.fm-side-starts {
+.gm-side-starts {
   flex: none;
   display: flex;
   flex-wrap: wrap;
@@ -154,25 +154,25 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
 }
 /* With little height the messages come before the four starts. */
 @container (max-height: 380px) {
-  .fm-side-starts {
+  .gm-side-starts {
     display: none;
   }
 }
-.fm-side-box {
+.gm-side-box {
   flex: none;
   padding: var(--space-2) var(--space-3) var(--space-3);
 }
 
 /* A few words beside the GM, on the empty middle of the board, where no
    area and no helper stands; the painter moves them with it. */
-.fm-gm-says {
+.gm-gm-says {
   position: absolute;
   top: 0;
   left: 164px; /* physical: half the console, which the scene places from its left */
-  translate: 0 calc(var(--crew-console-y, 0px) - 50%);
+  translate: 0 calc(var(--studio-console-y, 0px) - 50%);
   /* The words keep their size where the board shrinks to fit. */
   transform-origin: 0 50%;
-  scale: max(1, calc(1 / var(--crew-fit-scale, 1)));
+  scale: max(1, calc(1 / var(--studio-fit-scale, 1)));
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -189,6 +189,6 @@ html[data-rails-folded-for-settings] [data-rail-row] [data-rail="right"][data-si
   cursor: pointer;
   pointer-events: auto;
 }
-.fm-gm-says:hover {
+.gm-gm-says:hover {
   background: var(--bg-3);
 }

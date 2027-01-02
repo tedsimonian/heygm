@@ -16,7 +16,6 @@ import {
   requireRepairAttestation,
   routineRepairReviewDeferred,
 } from "./carefulRepair";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import {
   ASSESSMENT_BOUND_MS,
   candidateHead,
@@ -27,9 +26,10 @@ import {
 import { acceptedValidationOf, reviewCoversHead } from "./reviewCarry";
 import { Reviews, type ReviewsHost } from "./reviews";
 import { StoryValidation } from "./storyValidation";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import type { TypedWake } from "./wakes";
 
-const BRANCH = "fm/task-meter";
+const BRANCH = "heygm/task-meter";
 const NEXT = "7b6f749c811c430d21066f170643eba803be21ea";
 const BASE = "1fa47f8f13a0022c4dc4e0dd65b5c1c09a082032";
 const OFFER: CompletionOffer = {
@@ -43,7 +43,7 @@ const OFFER: CompletionOffer = {
 const PROOF = noSurfaceProof(HEAD, "docs-review", "The manual wording changes no running surface.");
 
 it("keeps review routing independent of merge authority across the approved repair boundary", () => {
-  // INF-10745: only an attributable approval of the same change ends its routine review.
+  // Only an attributable approval of the same change ends its routine review.
   const db = freshDatabase();
   try {
     const tasks = new TaskService({ db, strict: true });
@@ -56,7 +56,7 @@ it("keeps review routing independent of merge authority across the approved repa
       shape: { kind: "fix", rigor_ask: "reviewed" },
     });
     let cases = 0;
-    for (const source of ["captain", "autonomy", "legacy"] as const)
+    for (const source of ["person", "autonomy", "legacy"] as const)
       for (const currentTarget of ["original", "other-request"] as const)
         for (const originRead of ["confirmed", "unreadable"] as const)
           for (const from of [HEAD, BASE])
@@ -73,13 +73,13 @@ it("keeps review routing independent of merge authority across the approved repa
                   liveValidation: PROOF,
                   carefulApprovals: undefined,
                   mergeAuthorization: standingApproval({
-                    issuer: source === "autonomy" ? source : "captain",
+                    issuer: source === "autonomy" ? source : "person",
                   }),
                 });
                 const original = tasks.get(TASK)!;
-                if (source === "captain") recordCarefulApproval(tasks, original, OFFER, 21);
+                if (source === "person") recordCarefulApproval(tasks, original, OFFER, 21);
                 const captured = currentCarefulApproval(tasks.get(TASK));
-                expect(Boolean(captured), clue).toBe(source === "captain");
+                expect(Boolean(captured), clue).toBe(source === "person");
                 if (captured && scope !== captured.scope)
                   seedDelivery(tasks, TASK, { carefulApprovals: [{ ...captured, scope }] });
                 if (currentTarget === "other-request")
@@ -113,7 +113,7 @@ it("keeps review routing independent of merge authority across the approved repa
                 const permittedOutcomes =
                   scope === "same-change" ? ["none", "changed-work"] : ["none"];
                 expect(skipped, clue).toBe(
-                  source === "captain" &&
+                  source === "person" &&
                     currentTarget === "original" &&
                     originRead === "confirmed" &&
                     from === HEAD &&
@@ -187,7 +187,7 @@ it("does not make an unknown declaration review or merge permission before the a
     );
     const current = tasks.get(TASK)!;
     expect(routineRepairReviewDeferred(current, NEXT)).toBe(true);
-    // INF-16179, the review's finding version-bound-sibling-sites: a validation write asked at the
+    // The review's finding version-bound-sibling-sites: a validation write asked at the
     // approved version waits at the repaired one for a review there, so the repair takes one too.
     seedDelivery(tasks, TASK, { liveValidation: environmentWriteAsked(HEAD) });
     expect(routineRepairReviewDeferred(tasks.get(TASK)!, NEXT)).toBe(false);
@@ -221,7 +221,7 @@ it("does not make an unknown declaration review or merge permission before the a
 it.each(["none", "changed-work", "expired"] as const)(
   "settles a detached repair once without creating merge authority: %s",
   async (result) => {
-    // INF-10745: the bounded assessment applies to the repair, not to any right to merge.
+    // The bounded assessment applies to the repair, not to any right to merge.
     const db = freshDatabase();
     try {
       let now = 31;
@@ -263,7 +263,7 @@ it.each(["none", "changed-work", "expired"] as const)(
       );
       const wakes: TypedWake[] = [];
       const reviews = new Reviews(
-        { tasks, repos: { get: () => undefined } } as unknown as CrewSupervisorOptions,
+        { tasks, repos: { get: () => undefined } } as unknown as StudioSupervisorOptions,
         {
           now: () => now,
           steer: async (_id: string, wake: TypedWake) => wakes.push(wake),
@@ -323,7 +323,7 @@ it.each(["none", "changed-work", "expired"] as const)(
 );
 
 it("shows a carried observation's evidence from the run that kept it on the repair's rows", () => {
-  // INF-11899 part F: a run carries an unchanged scenario by reference; its
+  // A run carries an unchanged scenario by reference; its
   // evidence stays on the earlier run, which the repair card reads too.
   const db = freshDatabase();
   try {

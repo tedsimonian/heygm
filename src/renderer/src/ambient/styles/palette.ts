@@ -1,16 +1,16 @@
 // The presets a person's own style may name (docs/ambient-music.md, "Your
 // own styles"), by instrument, as src/shared/ambientOwn.ts lists them: the
-// shipped styles' own sounds, and four more the first mate's samples asked
+// shipped styles' own sounds, and four more the GM's samples asked
 // for. A style names a preset; it never writes one.
 
 import type { OwnInstrument } from "@shared/ambientOwn";
-import type { FmPreset, MalletPreset, PianoPreset, PluckPreset, SusPreset } from "../instruments";
+import type { GmPreset, MalletPreset, PianoPreset, PluckPreset, SusPreset } from "../instruments";
 import type { Voice } from "../player";
 import { DRUM, FM_CELESTA, HELD, MALLET, PLUCK, SHAKER, WOOD } from "./kit";
 import { PIANO } from "./piano";
 
 /** A soft electric piano: a bell-less FM tine. */
-const EP: FmPreset = {
+const EP: GmPreset = {
   ratio: 1,
   idx: 1.2,
   idxEnd: 0.1,

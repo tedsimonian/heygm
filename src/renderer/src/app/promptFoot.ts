@@ -186,7 +186,7 @@ function readPx(styles: CSSStyleDeclaration, name: string): number {
  * with reach as `--prompt-panels`, and whether that is above where the
  * window and the notices put the foot (`data-prompt-on-panels`). Returns how
  * far the headers lift the foot now, which the composer's growth gives up
- * so its top stays clear of the Firstmate's frame. It also marks each rail
+ * so its top stays clear of the GM's frame. It also marks each rail
  * with an expanded or held panel whose columns the input shares and room
  * above it for its headers (`data-rail-lifted`), or without that room
  * `data-rail-headers-only`.

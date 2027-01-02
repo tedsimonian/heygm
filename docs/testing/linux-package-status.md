@@ -1,7 +1,7 @@
 # The Linux package status
 
-A change that edits how the Linux packages are made or checked cannot merge until `linux-packages.yml` passed at its version (INF-17854's answer).
-It exists because INF-16590 changed how the package checks install, asked for no run, and its first real run was an alpha, which stopped on five package checks.
+A change that edits how the Linux packages are made or checked cannot merge until `linux-packages.yml` passed at its version (an answer).
+It exists because an earlier task changed how the package checks install, asked for no run, and its first real run was an alpha, which stopped on five package checks.
 
 The files that ask for the run are `PACKAGE_FILES` in `scripts/linux-package-status.ts`.
 An edit of `electron-builder.yml` inside its `mac` or `dmg` section alone asks for nothing.

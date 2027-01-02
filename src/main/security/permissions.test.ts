@@ -46,7 +46,7 @@ describe("isAllowedPermission", () => {
     }
   });
 
-  // The approved font plan (INF-3982, direction B): Settings lists the
+  // The approved font plan: Settings lists the
   // installed fonts, and no card, panel or page may read that list.
   it("lets only our own renderer list the installed fonts", () => {
     expect(isAllowedPermission("local-fonts", "http://localhost:5573/", options)).toBe(true);

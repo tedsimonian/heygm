@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-5183: the card-first layout's two narrow cases, which no device's own screen reaches at the default text size,
+/// The card-first layout's two narrow cases, which no device's own screen reaches at the default text size,
 /// drawn from the shipped views in a window held to a constrained width. A wide window with no fold, an iPad's, folds
 /// its sidebar once the stage beside it cannot fit the card, and the message box stays; an open Duo's folded foot stacks
 /// the pager over the message box once the two cannot share a row. Each reads what UIKit draws: where a control stands

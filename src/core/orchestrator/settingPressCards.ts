@@ -1,5 +1,5 @@
 import { ACTIONS } from "@shared/actions";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { type Card, GM_CARD_META } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { cardWordsMark, englishOf, type Said, said, saidMark, wordSaid } from "@shared/i18n/said";
 import {
@@ -37,8 +37,8 @@ function parsedArg(raw: string | undefined): SettingPressArg | undefined {
 
 /**
  * The cards whose press changes a setting (docs/primitives/app-actions.md, "A card
- * whose press changes the setting"). The first mate asks for one and changes
- * nothing; the captain's press runs the line's change as the captain. The facts
+ * whose press changes the setting"). The GM asks for one and changes
+ * nothing; the person's press runs the line's change as the person. The facts
  * the card says are read again before the card closes, and once more in the
  * step that makes the change, since a queued change can wait behind another.
  */
@@ -63,12 +63,12 @@ export class SettingPressCards {
     this.copiesOpen = copiesOpen;
   }
 
-  /** How each press went, which the first mate hears once. */
-  attachFirstmate(tell: (facts: SettingChanged) => void): void {
+  /** How each press went, which the GM hears once. */
+  attachGm(tell: (facts: SettingChanged) => void): void {
     this.tell = tell;
   }
 
-  /** Puts the card up, or throws why Settings would refuse the change, in English for the first mate. */
+  /** Puts the card up, or throws why Settings would refuse the change, in English for the GM. */
   propose(action: string, raw: unknown): { text: string; cardId: string } {
     if (!isSettingPress(action)) throw new Error(`${action} has no card whose press changes it.`);
     const value = parseWithZodRefusal(ACTIONS[action].value, raw, { prefix: "value" }) as Record<
@@ -84,13 +84,13 @@ export class SettingPressCards {
     }
     this.show(offer, { action, value });
     const pressed = offer.remove
-      ? // i18n-exempt: tool answer served to the first mate, never shown to a person
+      ? // i18n-exempt: tool answer served to the GM, never shown to a person
         "It is that computer's last switch on, so the card asks to remove the computer instead, and its button opens that question in Settings → Devices."
-      : // i18n-exempt: tool answer served to the first mate, never shown to a person
+      : // i18n-exempt: tool answer served to the GM, never shown to a person
         `Nothing changes until the user presses ${englishOf(offer.label)} on it; you hear once how the press went, and nothing when they choose Not now.`;
     return {
       cardId: offer.id,
-      // i18n-exempt: tool answer served to the first mate, never shown to a person
+      // i18n-exempt: tool answer served to the GM, never shown to a person
       text: `The app's card "${englishOf(offer.title)}" is up (${offer.id}). ${pressed} Do not write another card for it.`,
     };
   }
@@ -148,12 +148,12 @@ export class SettingPressCards {
     return offer;
   }
 
-  /** Runs the line's change as the captain; answers what it said beside having gone through. */
+  /** Runs the line's change as the person; answers what it said beside having gone through. */
   private async change(arg: SettingPressArg, offer: SettingOffer): Promise<string | undefined> {
     const dispatch = this.dispatch;
     if (!dispatch) throw new SettingMoved();
     const actor = {
-      kind: "captain" as const,
+      kind: "person" as const,
       ...askingViewActor(),
       stillStands: () => void this.stillStands(arg),
     };
@@ -161,7 +161,7 @@ export class SettingPressCards {
     switch (arg.action) {
       case "device-ability": {
         const answer = await dispatch(
-          "inf:devices:set-ability",
+          "gm:devices:set-ability",
           [value.deviceId as string, value.ability as "control" | "work", value.on === true],
           actor,
         );
@@ -170,7 +170,7 @@ export class SettingPressCards {
       }
       case "device-scheduler": {
         const answer = await dispatch(
-          "inf:devices:set-scheduler",
+          "gm:devices:set-scheduler",
           [value.deviceId as string | null, value.on === true, offer.startWaiting === true],
           actor,
         );
@@ -178,12 +178,12 @@ export class SettingPressCards {
         return undefined;
       }
       case "standby-keep": {
-        const answer = await dispatch("inf:standby:name", [value.deviceId as string, true], actor);
+        const answer = await dispatch("gm:standby:name", [value.deviceId as string, true], actor);
         if (!answer.ok) throw new SettingMoved();
         return answer.text;
       }
       case "kept-job-forget":
-        await dispatch("inf:automation:kept-forget", [value.id as string], actor);
+        await dispatch("gm:automation:kept-forget", [value.id as string], actor);
         return undefined;
     }
   }
@@ -206,7 +206,7 @@ export class SettingPressCards {
       this.options.raise(
         {
           id: arg.card,
-          meta: FIRSTMATE_CARD_META,
+          meta: GM_CARD_META,
           title: englishOf(title),
           body: `${cardWordsMark([title])}${saidMark(refused.why, "p")}`,
           actions: [],
@@ -225,7 +225,7 @@ export class SettingPressCards {
     const arg: SettingPressArg = { card: offer.id, action, value, stands: offer.stands };
     this.options.raise({
       id: offer.id,
-      meta: FIRSTMATE_CARD_META,
+      meta: GM_CARD_META,
       title: englishOf(offer.title),
       body: `${cardWordsMark([offer.title, offer.label, NOT_NOW])}${status ? saidMark(status, "p", 'role="status"') : ""}${offer.paragraphs.map((fact) => saidMark(fact, "p")).join("\n")}`,
       actions: [

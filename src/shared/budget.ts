@@ -3,7 +3,7 @@ import type { CustomModelCost } from "./customApi";
 import type { AccountSpend } from "./quota";
 
 /**
- * A spending budget (docs/quota.md, "A spending budget"; INF-9941's plan,
+ * A spending budget (docs/quota.md, "A spending budget"; a plan,
  * part 2): US dollars per calendar day, week or month, in the home's local
  * time, weeks from Monday, set on an account HeyGM reads no allowance
  * for. The home turns the period's estimated spend in its usage ledger into

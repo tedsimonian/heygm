@@ -21,7 +21,7 @@ function asksForBrowser(card: Card, taskId: string): boolean {
  * The request card docked beside a task's browser view
  * (docs/task-browser.md, "The request beside the page"): the card the view
  * was opened from, or, for a view opened another way, the task's open card
- * asking the captain to take over its browser - while it is still up,
+ * asking the person to take over its browser - while it is still up,
  * answered by its author or not. The view draws it as a column beside the
  * page, with its thread and its one field, until Return control takes it down.
  */
@@ -76,7 +76,7 @@ export function dockedCardOf(
 /**
  * The card a task raised that arrives in its shown browser view's column
  * rather than behind it (docs/task-browser.md, "A card beside the page"):
- * the newest of the arrivals its crewmate put up, unless the task has a
+ * the newest of the arrivals its helper put up, unless the task has a
  * request standing - the request docks with its own rule, and its page's
  * Return control carries its field - or the arrival is that request.
  */
@@ -90,7 +90,7 @@ export function arrivedInBrowser(
     (card) =>
       arrivedIds.includes(card.id) &&
       card.taskId === taskId &&
-      card.author === "crewmate" &&
+      card.author === "helper" &&
       !card.ended,
   );
   return arrivals.reduce<Card | undefined>(
@@ -100,11 +100,11 @@ export function arrivedInBrowser(
 }
 
 /**
- * The docked card as the column draws it: the crewmate's own words, with
+ * The docked card as the column draws it: the helper's own words, with
  * no choices or browser door of its own - the page beside it is the door;
  * a request's closing choice is Return control, and any other card's
  * choices wait behind Back to the card - and no "You asked" line, so its
- * steps lead in the column's small room (INF-4587, the captain's pick).
+ * steps lead in the column's small room (the person's pick).
  */
 export function dockedRequestShown(card: Card): Card {
   const { attachment: _door, asked: _asked, ...words } = card;

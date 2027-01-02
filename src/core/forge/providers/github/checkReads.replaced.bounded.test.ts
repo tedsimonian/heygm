@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GitHubChecks, REPLACED_RUN_WAIT_MS } from "./checkReads";
 
-// Bounded check of a check cancelled for a newer run GitHub has not listed yet
-// (INF-17475). The rule, written from the task's goal before the code: a check
+// Bounded check of a check cancelled for a newer run GitHub has not listed yet.
+// The rule, written from the task's goal before the code: a check
 // GitHub says a newer run replaced never reads as failed within ten minutes of
 // the cancel, and a check that failed, or was cancelled for any other reason,
 // always reads as it ended, unless a listed newer run decides it.

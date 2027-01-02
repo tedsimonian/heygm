@@ -10,11 +10,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -36,12 +36,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -81,7 +81,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -168,7 +168,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -270,10 +270,10 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "goal": null,
         "priority": 0,
         "status": "active",
@@ -296,12 +296,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -324,7 +324,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -356,17 +356,17 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -382,12 +382,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -428,7 +428,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -516,7 +516,7 @@
           "word": "Waiting on you",
           "reason": "Ready to add to the game"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -619,17 +619,17 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
         "workPosture": {
           "state": "idle",
-          "reason": "captain"
+          "reason": "person"
         },
         "closedReason": null,
         "startPolicy": "when-ready",
@@ -645,12 +645,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -667,7 +667,7 @@
           "word": "Waiting on you",
           "reason": "A decision card is ready"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -683,11 +683,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -709,12 +709,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -736,7 +736,7 @@
           "word": "Queued",
           "reason": "Waiting for prerequisites"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -752,11 +752,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -778,12 +778,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -805,7 +805,7 @@
           "word": "Waiting on you",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -821,11 +821,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -847,12 +847,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -878,7 +878,7 @@
           "word": "Queued",
           "reason": "Its card comes up once a tag matching ^v[0-9]+\\.[0-9]+\\.[0-9]+$ holds its work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -894,11 +894,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -920,12 +920,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -950,7 +950,7 @@
           "word": "Queued",
           "reason": "Its card comes up once a tag holds its work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -966,11 +966,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -992,12 +992,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1026,7 +1026,7 @@
           "word": "Queued",
           "reason": "Its card comes up once this work is done: INF-1880, INF-1881"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1042,11 +1042,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -1068,12 +1068,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1099,7 +1099,7 @@
           "word": "Queued",
           "reason": "Its card comes up after a workflow run succeeds"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1115,11 +1115,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -1141,12 +1141,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1171,7 +1171,7 @@
           "word": "Waiting on you",
           "reason": "Put off · nothing is set to bring its card back"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1187,11 +1187,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1209,12 +1209,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1235,7 +1235,7 @@
           "word": "Starting",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1251,11 +1251,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1273,12 +1273,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1298,7 +1298,7 @@
           "word": "Backlog",
           "reason": "Could not start"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1314,11 +1314,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1336,12 +1336,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1351,7 +1351,7 @@
         "startedAt": 1793288400000,
         "closedAt": null,
         "queueWait": {
-          "line": "Waiting for a crew place since 9:58 AM",
+          "line": "Waiting for a studio place since 9:58 AM",
           "since": 1793289480000
         }
       },
@@ -1360,9 +1360,9 @@
         "status": {
           "mark": "queued",
           "word": "Queued",
-          "reason": "Waiting for a crew place since 9:58 AM"
+          "reason": "Waiting for a studio place since 9:58 AM"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1370,7 +1370,7 @@
         "delivery": null,
         "browser": null,
         "priority": "Urgent",
-        "label": "Queued · Waiting for a crew place since 9:58 AM"
+        "label": "Queued · Waiting for a studio place since 9:58 AM"
       }
     },
     {
@@ -1378,11 +1378,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1400,12 +1400,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1422,7 +1422,7 @@
           "word": "Backlog",
           "reason": "Blocked by another task"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1438,11 +1438,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1460,12 +1460,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1482,7 +1482,7 @@
           "word": "Queued",
           "reason": "Held"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1498,11 +1498,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1520,12 +1520,12 @@
           "total": 3,
           "closed": 1
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1543,7 +1543,7 @@
           "word": "Queued",
           "reason": "Its 3 parts do the work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1559,11 +1559,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1581,12 +1581,12 @@
           "total": 3,
           "closed": 1
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1604,7 +1604,7 @@
           "word": "Working",
           "reason": "Its 3 parts do the work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1620,11 +1620,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1642,12 +1642,12 @@
           "total": 3,
           "closed": 1
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1665,7 +1665,7 @@
           "word": "Waiting on you",
           "reason": "Its 3 parts do the work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1681,11 +1681,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1703,12 +1703,12 @@
           "total": 1,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1726,7 +1726,7 @@
           "word": "Queued",
           "reason": "Its 1 part does the work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1742,11 +1742,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1764,12 +1764,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1793,7 +1793,7 @@
           "reason": "Mac mini is out of reach",
           "outOfReach": true
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1809,11 +1809,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1831,12 +1831,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1853,7 +1853,7 @@
           "word": "Backlog",
           "reason": "Starts when you press Start"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1865,15 +1865,15 @@
       }
     },
     {
-      "name": "handed to the first mate",
+      "name": "handed to the GM",
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1891,12 +1891,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "firstmate",
+        "assignee": "gm",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1905,7 +1905,7 @@
         "updatedAt": 1793293080000,
         "startedAt": 1793288400000,
         "closedAt": null,
-        "firstmate": "handed"
+        "gm": "handed"
       },
       "facts": {
         "key": "INF-1887",
@@ -1914,7 +1914,7 @@
           "word": "Working",
           "reason": "With your GM"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1926,15 +1926,15 @@
       }
     },
     {
-      "name": "assigned to the first mate",
+      "name": "assigned to the GM",
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "open",
         "activity": null,
@@ -1952,12 +1952,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "firstmate",
+        "assignee": "gm",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -1966,7 +1966,7 @@
         "updatedAt": 1793293080000,
         "startedAt": 1793288400000,
         "closedAt": null,
-        "firstmate": "assigned"
+        "gm": "assigned"
       },
       "facts": {
         "key": "INF-1887",
@@ -1975,7 +1975,7 @@
           "word": "Backlog",
           "reason": "Your GM does it when you press Start"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -1991,11 +1991,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -2018,12 +2018,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -2037,7 +2037,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -2125,7 +2125,7 @@
           "reason": "Waiting for the batch check",
           "wait": "batch"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -2207,11 +2207,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -2234,12 +2234,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -2253,7 +2253,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -2341,7 +2341,7 @@
           "reason": "Waiting for the batch check",
           "wait": "batch"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -2423,11 +2423,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -2450,12 +2450,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -2469,7 +2469,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -2557,7 +2557,7 @@
           "reason": "Waiting for the batch check",
           "wait": "batch"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -2639,11 +2639,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -2666,12 +2666,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -2685,7 +2685,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -2772,7 +2772,7 @@
           "word": "Working",
           "reason": "Retrying at its provider"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -2854,11 +2854,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -2881,12 +2881,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -2900,7 +2900,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -2987,7 +2987,7 @@
           "word": "Idle",
           "reason": "Stuck at its provider"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -3069,11 +3069,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "interrupted",
@@ -3096,12 +3096,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3115,7 +3115,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -3202,7 +3202,7 @@
           "word": "Interrupted",
           "reason": "The app stopped unexpectedly twice during its turn"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -3284,11 +3284,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -3310,12 +3310,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -3355,7 +3355,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -3443,7 +3443,7 @@
           "reason": "Waiting for checks",
           "wait": "checks"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -3546,11 +3546,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -3572,12 +3572,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3595,7 +3595,7 @@
           "reason": "Background work continues",
           "wait": "job"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3611,11 +3611,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -3637,12 +3637,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3665,7 +3665,7 @@
           "word": "Working",
           "reason": "Mac mini is connecting"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3681,11 +3681,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -3707,12 +3707,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3736,7 +3736,7 @@
           "reason": "Mac mini is out of reach",
           "outOfReach": true
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3752,11 +3752,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -3778,12 +3778,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3807,7 +3807,7 @@
           "word": "Working",
           "reason": "Mac mini is updating"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3823,11 +3823,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -3849,12 +3849,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3879,7 +3879,7 @@
           "word": "Idle",
           "reason": "Mac mini is updating"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3895,11 +3895,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "interrupted",
@@ -3917,12 +3917,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -3939,7 +3939,7 @@
           "word": "Interrupted",
           "reason": "Work was interrupted"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -3955,11 +3955,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -3983,12 +3983,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4012,7 +4012,7 @@
           ],
           "since": 1793291700000
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -4028,11 +4028,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4057,12 +4057,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4083,7 +4083,7 @@
             "INF-1881"
           ]
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -4099,11 +4099,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4125,12 +4125,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4154,7 +4154,7 @@
           "word": "Idle",
           "reason": "No continuing work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -4170,11 +4170,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4196,12 +4196,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4226,7 +4226,7 @@
           "reason": "Mac mini takes no new work",
           "outOfReach": true
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -4242,11 +4242,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4268,12 +4268,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "anthropic/claude-opus-5-5",
         "tier": "premium",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -4297,7 +4297,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -4384,7 +4384,7 @@
           "word": "Idle",
           "reason": "No continuing work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -4482,11 +4482,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4504,12 +4504,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": null,
         "tier": null,
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -4523,7 +4523,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -4610,7 +4610,7 @@
           "word": "Idle",
           "reason": "No continuing work"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -4688,11 +4688,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "idle",
@@ -4714,12 +4714,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -4753,7 +4753,7 @@
           "word": "Idle",
           "reason": "Paused for access"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -4786,11 +4786,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "done",
         "activity": null,
@@ -4808,12 +4808,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -4835,7 +4835,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -4922,7 +4922,7 @@
           "word": "Done",
           "reason": "Answered"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -5011,11 +5011,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "done",
         "activity": null,
@@ -5033,12 +5033,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -5060,7 +5060,7 @@
           "word": "Done",
           "reason": "Installed 1.4"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5076,11 +5076,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "dropped",
         "activity": null,
@@ -5098,12 +5098,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5127,7 +5127,7 @@
           "word": "Dropped",
           "reason": "Failed"
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5150,11 +5150,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5176,12 +5176,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5214,7 +5214,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5246,11 +5246,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5272,12 +5272,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5315,7 +5315,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5347,11 +5347,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5373,12 +5373,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5415,7 +5415,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5447,11 +5447,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5473,12 +5473,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5516,7 +5516,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5548,11 +5548,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5574,12 +5574,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5617,7 +5617,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5649,11 +5649,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5675,12 +5675,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5722,7 +5722,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5754,11 +5754,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5780,12 +5780,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5814,7 +5814,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5850,11 +5850,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5876,12 +5876,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -5916,7 +5916,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -5952,11 +5952,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -5978,12 +5978,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -6021,7 +6021,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6053,11 +6053,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6079,16 +6079,16 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "local-only",
-          "changeLabel": "fm/task-1887",
+          "changeLabel": "heygm/task-1887",
           "ci": "no-pr"
         },
         "outcomeSummary": null,
@@ -6105,7 +6105,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6113,7 +6113,7 @@
         "delivery": {
           "change": {
             "noun": "Branch",
-            "label": "fm/task-1887",
+            "label": "heygm/task-1887",
             "url": null
           },
           "checks": {
@@ -6137,11 +6137,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6163,12 +6163,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -6193,7 +6193,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6230,11 +6230,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6256,12 +6256,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "local-only",
@@ -6288,7 +6288,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6320,11 +6320,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6346,12 +6346,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "local-only",
@@ -6378,7 +6378,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6411,11 +6411,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6437,12 +6437,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": {
           "mode": "direct-pr",
@@ -6466,7 +6466,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "model": "GPT-6.1 Terra",
         "tier": "high",
         "reasoning": null,
@@ -6501,11 +6501,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6527,12 +6527,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6567,7 +6567,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": null,
         "plan": null,
         "model": "GPT-6.1 Terra",
@@ -6589,11 +6589,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6615,12 +6615,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6634,7 +6634,7 @@
             "id": 1,
             "at": 1793292720000,
             "kind": "dispatched",
-            "text": "The crewmate started."
+            "text": "The helper started."
           },
           {
             "id": 2,
@@ -6685,9 +6685,9 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
-          "text": "The crewmate started.",
+          "text": "The helper started.",
           "at": 1793292720000
         },
         "plan": {
@@ -6767,11 +6767,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -6793,12 +6793,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -6812,7 +6812,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -6983,7 +6983,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -7190,11 +7190,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -7216,12 +7216,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -7235,7 +7235,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -7442,7 +7442,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -7686,11 +7686,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -7712,12 +7712,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -7731,7 +7731,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -7854,7 +7854,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -7983,11 +7983,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -8009,12 +8009,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8028,7 +8028,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -8103,7 +8103,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000
@@ -8163,11 +8163,11 @@
       "row": {
         "id": "t-1887",
         "key": "INF-1887",
-        "projectId": "p-inf",
+        "projectId": "p-gm",
         "parentId": null,
         "kind": "work",
-        "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
+        "goal": "Show the helper's checks on the phone",
         "priority": 0,
         "status": "active",
         "activity": "running",
@@ -8189,12 +8189,12 @@
           "total": 0,
           "closed": 0
         },
-        "assignee": "crewmate",
+        "assignee": "helper",
         "model": "openai-codex/gpt-6.1-terra",
         "tier": "high",
         "repo": {
           "name": "heygm",
-          "branch": "fm/task-1887"
+          "branch": "heygm/task-1887"
         },
         "delivery": null,
         "outcomeSummary": null,
@@ -8208,7 +8208,7 @@
             "id": 1,
             "at": 1793288400000,
             "kind": "dispatched",
-            "text": "The crewmate started on GPT-6.1 Terra."
+            "text": "The helper started on GPT-6.1 Terra."
           },
           {
             "id": 2,
@@ -8289,7 +8289,7 @@
           "word": "Working",
           "reason": ""
         },
-        "title": "Show the crewmate's checks on the phone",
+        "title": "Show the helper's checks on the phone",
         "now": {
           "text": "Drawing the sheet's fact strip.",
           "at": 1793292900000

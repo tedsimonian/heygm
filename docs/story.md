@@ -51,7 +51,7 @@ What was just added, approved, taken out or put back takes the keyboard's place.
 Change tools opens the same list later.
 A tool put away keeps its words, and ticking it again shows them.
 Until somebody picks, `storyTools` (`src/shared/story/types.ts`) shows the tools that hold something.
-The first mate can pick them with the `story` tool's `tells`, and only while the person has not.
+The GM can pick them with the `story` tool's `tells`, and only while the person has not.
 
 ### Write
 
@@ -116,17 +116,17 @@ The window saves the draft as it is typed: when typing rests, at least every 2.5
 Only Approve on the Story screen makes a version, and it names the draft's revision, so words the person has not seen are never approved.
 A page that holds only a name has nothing to follow, so Approve waits until it says something.
 Editing an approved page leaves its last version in force until the person approves again.
-No tool, first mate action or model answer can approve; `StoryService.approve` has the window's channel as its one caller.
+No tool, GM action or model answer can approve; `StoryService.approve` has the window's channel as its one caller.
 The outline has no approval of its own: chapters and values hold no story text, and a helper sees only the scenes in it that are approved.
 Taking a page out keeps its row and its versions, and Undo puts it back whole.
 
 ## What a helper reads
 
 The `story` tool (`src/core/story/storyTool.ts`) reads, searches, checks and suggests over the approved pages.
-A crewmate on the first mate's computer reads its own project's story; the first mate names the project.
-A crewmate on another computer does not hold the tool.
-A crewmate's brief gets one line when its project has approved pages, telling it to read what it touches first and to check its words when it is done.
-The first mate reads in a project's row that its story has approved pages and how to read them, since the game's files do not hold it.
+A helper on the GM's computer reads its own project's story; the GM names the project.
+A helper on another computer does not hold the tool.
+A helper's brief gets one line when its project has approved pages, telling it to read what it touches first and to check its words when it is done.
+The GM reads in a project's row that its story has approved pages and how to read them, since the game's files do not hold it.
 
 One answer (`storyPack`, `src/shared/story/pack.ts`) holds the rules, the pages asked for in full, the facts of the pages they touch, and the names of the rest.
 It holds the needed part and not the whole story, since a model given a whole long story misses more of it, and names what it left out.

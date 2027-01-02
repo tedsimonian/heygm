@@ -19,7 +19,7 @@ import { type CheckedOut, FakeForge, insertDirectPrTask, recordPr, setup } from 
 
 export const original = "5ca2d466ee21f9733827383f23df81f3874e0d10";
 export const repaired = "c40687d8d4f738056e62db6ab98b90f7f7d17497";
-// The one story `saved` saves, as a crewmate prepares it.
+// The one story `saved` saves, as a helper prepares it.
 export function storyFixture(): ChangePresentation {
   return {
     version: 1,
@@ -122,9 +122,9 @@ export async function saved(
   return { ...at, bringBranchHome, update, story };
 }
 
-// INF-3717 piece 1, from INF-3472's night: the task's own pull request had
-// merged and the crewmate delivered from another branch it checked out.
-export const phone = "fm/task-212a7809-phone";
+// From an earlier task's night: the task's own pull request had
+// merged and the helper delivered from another branch it checked out.
+export const phone = "heygm/task-212a7809-phone";
 export async function deliveringFromAnotherBranch() {
   // The working copy's checkout, which a later commit moves.
   const checkedOut = { branch: phone, head: original };

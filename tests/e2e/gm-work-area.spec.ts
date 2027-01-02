@@ -12,7 +12,7 @@ import { heldHelper } from "./scenarios/heldHelper";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
- * Work the person asks an area for stands in that area (docs/crew-stage.md,
+ * Work the person asks an area for stands in that area (docs/studio-stage.md,
  * "Who stands where"), also when the GM first forgets to name one.
  *
  * - Promised result: "Ask your GM for Art" ends in a helper at Art called
@@ -24,8 +24,8 @@ import { pressKey, typeInto } from "./windowKeys";
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
  */
-const place = (page: Page, key: string) => page.locator(`[data-crew-place="${key}"]`);
-const list = (page: Page) => page.locator("[data-crew-closer]");
+const place = (page: Page, key: string) => page.locator(`[data-studio-place="${key}"]`);
+const list = (page: Page) => page.locator("[data-studio-closer]");
 
 test("a picture asked from Art stands at Art, though the GM forgot to say so", async () => {
   test.setTimeout(120_000);
@@ -59,10 +59,10 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     // A new game stands apart from this game's own buttons.
     expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (first.x + first.width));
 
-    const art = m.crewPlaceArt();
+    const art = m.studioPlaceArt();
     await pressKey(place(page, "art"), "Enter");
     await list(page)
-      .getByRole("button", { name: m.crewAreaAsk({ place: art }) })
+      .getByRole("button", { name: m.studioAreaAsk({ place: art }) })
       .press("Enter");
     await typeInto(promptInput(page), COIN_WORDS);
     await page.keyboard.press("Enter");
@@ -72,14 +72,14 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
       .poll(() => forgottenAreaCalls.areas, { timeout: 30_000 })
       .toEqual([undefined, "art"]);
     await pressKey(place(page, "art"), "Enter");
-    const coin = list(page).locator("[data-crew-closer-mate]").filter({ hasText: COIN_TITLE });
+    const coin = list(page).locator("[data-studio-closer-gm]").filter({ hasText: COIN_TITLE });
     await expect(coin).toBeVisible({ timeout: 30_000 });
     await expect(coin).toContainText("Art guy");
     await page.keyboard.press("Escape");
 
     await pressKey(place(page, "code"), "Enter");
-    await expect(list(page)).toHaveAttribute("data-crew-closer", "code");
-    await expect(list(page).locator("[data-crew-closer-mate]")).toHaveCount(0);
+    await expect(list(page)).toHaveAttribute("data-studio-closer", "code");
+    await expect(list(page).locator("[data-studio-closer-gm]")).toHaveCount(0);
   } finally {
     await close();
   }

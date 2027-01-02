@@ -6,13 +6,13 @@ import {
   harness,
   openPopup,
 } from "../../../tests/helpers/taskBrowserStandIn";
-import { type BrowserAnswer, HIDDEN_PAGE_WORDS } from "./crewmateCommands";
+import { type BrowserAnswer, HIDDEN_PAGE_WORDS } from "./helperCommands";
 import { WebSignIns } from "./webSignIns";
 
 /**
  * Hiding the page at Return control (docs/task-browser.md, "Hiding the
- * page"), against the stand-in host. Intent: piece 2 of INF-4121's approved
- * plan - "Ticked, the crewmate reads nothing of that page until it reloads it
+ * page"), against the stand-in host. Intent: piece 2 of an earlier task's approved
+ * plan - "Ticked, the helper reads nothing of that page until it reloads it
  * or goes to another page", and unticked nothing changes. The page's words
  * are ordinary ones, which no rule for keys hides, so only the tick can.
  */
@@ -24,7 +24,7 @@ const SHOWN = "violet";
 /** What a page itself says in a dialog or an error: the other page has a word of its own. */
 const wordOf = (page: FakePage) => (page.current === OTHER ? "amber" : SHOWN);
 
-/** The page the captain ticked, returned to its crewmate; without `hidePage`, returned as ever. */
+/** The page the person ticked, returned to its helper; without `hidePage`, returned as ever. */
 async function returned(hidePage = true) {
   const h = harness();
   const browser = h.browsers.forTask("t1");
@@ -133,15 +133,15 @@ function* sequences(length: number): Generator<Step[]> {
 }
 
 /**
- * Formal verification, bounded check. The rule: once the captain returns
- * control with the page hidden, nothing the page says reaches the crewmate
- * until the crewmate reloads that page, whatever it runs and whatever the
+ * Formal verification, bounded check. The rule: once the person returns
+ * control with the page hidden, nothing the page says reaches the helper
+ * until the helper reloads that page, whatever it runs and whatever the
  * page does meanwhile; another page reads, and coming back to the hidden one
  * does not.
  */
 async function check(steps: readonly Step[]): Promise<void> {
   const held = await returned();
-  // Whether each step of the page's history shows the page the captain hid.
+  // Whether each step of the page's history shows the page the person hid.
   let history = [true];
   let place = 0;
   let reloaded = false;
@@ -167,8 +167,8 @@ async function check(steps: readonly Step[]): Promise<void> {
   expect((await held.browser.inspect({})).text.includes(SHOWN)).toBe(!hidden);
 }
 
-describe("a page the captain hid at Return control", () => {
-  it(`says nothing of itself in every sequence of up to ${BOUND} steps, until the crewmate reloads it`, async () => {
+describe("a page the person hid at Return control", () => {
+  it(`says nothing of itself in every sequence of up to ${BOUND} steps, until the helper reloads it`, async () => {
     let checked = 0;
     for (const steps of sequences(BOUND)) {
       await check(steps);
@@ -178,9 +178,9 @@ describe("a page the captain hid at Return control", () => {
     expect(checked).toBe(6_174);
   }, 120_000);
 
-  it("opens the crewmate's fresh look with the captain's choice, never as a look at the page", async () => {
+  it("opens the helper's fresh look with the person's choice, never as a look at the page", async () => {
     const { browser, browsers, page } = await returned();
-    // A mark the captain makes on it with Point at leaves with no name from it.
+    // A mark the person makes on it with Point at leaves with no name from it.
     expect(await browsers.places("t1")).toEqual({ ok: false });
     const effects = page.effects.length;
     expect((await browser.inspect({})).text.split("\n")).toEqual([
@@ -190,14 +190,14 @@ describe("a page the captain hid at Return control", () => {
       "The user returned control of this browser, and refs from before are gone.",
       "The user kept this page from you when returning control. Open the page you need, go back, or reload it.",
     ]);
-    // Nothing was pressed on a page the crewmate cannot see.
+    // Nothing was pressed on a page the helper cannot see.
     await browser.act({ action: "press", key: "Enter" });
     expect(page.effects.slice(effects)).toEqual([]);
   });
 
-  // The independent review's finding: the captain's row said "fresh look at
-  // the page" though the crewmate was shown nothing.
-  it("tells the captain the crewmate did not read it, until it reads the page loaded again", async () => {
+  // The independent review's finding: the person's row said "fresh look at
+  // the page" though the helper was shown nothing.
+  it("tells the person the helper did not read it, until it reads the page loaded again", async () => {
     const { browser, browsers } = await returned();
     expect(browsers.fact("t1")).toMatchObject({ did: "did not read the page" });
     await browser.inspect({ find: "harbor" });
@@ -207,8 +207,8 @@ describe("a page the captain hid at Return control", () => {
     expect(browsers.fact("t1")).toMatchObject({ did: "read the page" });
   });
 
-  // The captain's answer on the review's card: "Keep it hidden until the
-  // crewmate reloads the page". Seen in an installed Chrome: back can bring
+  // The person's answer on the review's card: "Keep it hidden until the
+  // helper reloads the page". Seen in an installed Chrome: back can bring
   // the very page back, and Chrome says the load stopped before it says so.
   it("stays hidden when back brings it back, heard only once the page is being read", async () => {
     const { browser, page } = await returned();
@@ -228,7 +228,7 @@ describe("a page the captain hid at Return control", () => {
     expect(back).not.toContain(SHOWN);
   });
 
-  it("stays hidden at an address the site moved it to in place, once the crewmate comes back", async () => {
+  it("stays hidden at an address the site moved it to in place, once the helper comes back", async () => {
     const { browser, page } = await returned();
     page.current = `${PAGE}/new`;
     page.opened.onNavigated(page.current, true);
@@ -238,7 +238,7 @@ describe("a page the captain hid at Return control", () => {
 
   // The independent review's finding: a site the task may not use in the
   // kept profile opens in new pages, and the key page after it in new ones again.
-  it("stays hidden when the crewmate comes back in new pages, after leaving the kept profile", async () => {
+  it("stays hidden when the helper comes back in new pages, after leaving the kept profile", async () => {
     const account = "http://localhost:5173/account";
     const signIns = new WebSignIns(scratchDir("heygm-hidden-sign-ins-"), () => 1_000);
     const h = harness({ signIns, now: () => 1_000 });
@@ -276,7 +276,7 @@ describe("a page the captain hid at Return control", () => {
     expect((await browser.navigate({ go: "reload" })).text).not.toContain(HIDDEN_PAGE_WORDS);
   });
 
-  it("reads another page the crewmate opens, and one it goes back to", async () => {
+  it("reads another page the helper opens, and one it goes back to", async () => {
     const opened = await returned();
     expect((await opened.browser.navigate({ url: "http://localhost:5173/list" })).text).toContain(
       `Use ${SHOWN} harbor`,
@@ -304,7 +304,7 @@ describe("a page the captain hid at Return control", () => {
     expect((await browser.navigate({ page: 2 })).text).toContain(HIDDEN_PAGE_WORDS);
   });
 
-  it("hides nothing when the captain leaves it unticked, a later return included", async () => {
+  it("hides nothing when the person leaves it unticked, a later return included", async () => {
     const { browser, browsers, giveBack } = await returned(false);
     expect((await browser.inspect({})).text).toContain(`Use ${SHOWN} harbor`);
     await giveBack(true);

@@ -42,36 +42,36 @@ const build = (state: BitbucketStubStatus["state"]): BitbucketStubStatus[] => [
 ];
 
 /**
- * INF-5186's approved Bitbucket plan, piece 5, for the captain's "adding
+ * An earlier task's approved Bitbucket plan, piece 5, for the person's "adding
  * bitbucket as another forge integration just like github and gitlab,
- * reaching parity as much as possible": batches of the captain's own reach
+ * reaching parity as much as possible": batches of the person's own reach
  * Bitbucket Cloud as they do GitLab. A batch of one is one pull request
  * under the change's title; every batch keeps one commit per change, with
- * Bitbucket's rebase merge where the branch allows it (INF-7343's approved
- * plan, the captain's pick "Keep the batch's commit as written, for every
+ * Bitbucket's rebase merge where the branch allows it (an earlier task's approved
+ * plan, the person's pick "Keep the batch's commit as written, for every
  * one-change batch"). A batch whose build failed holds, and Try again in Settings, by keys,
  * combines it again on the same pull request. A merge Bitbucket takes and
  * keeps reading as running shows as a wait in Settings and once on the
  * Activity feed, is never asked for again, and Try again on it, by keys,
  * declines that pull request and combines the changes on a new one, so the
- * first merge can never take them (INF-5566). With Bitbucket's merge queue
+ * first merge can never take them. With Bitbucket's merge queue
  * on the main branch, the merge Bitbucket answers with its queue reads as
  * queued, nothing is sent again, and the batch finishes once the queue
  * merges it.
  *
- * Real git supplies three crewmates' commits and the app's own combine and
+ * Real git supplies three helpers' commits and the app's own combine and
  * push; a disposable Bitbucket (`./bitbucketStub.ts`) serves the project
  * with every merge strategy allowed, a passed build on each pushed branch,
  * the pull requests the app opens and their builds, and records each merge,
  * writing it to main as Bitbucket does: a squash commit, or the batch's
- * commits rebased onto main under a merge commit. The crewmates' moves are
+ * commits rebased onto main under a merge commit. The helpers' moves are
  * scripted (`scenarios/ownBatch.ts`). One journey: its sections share the
  * project and each needs the batch before it. Completion signals are
  * Bitbucket's own records: the pull requests opened, the merges made, the
  * queue, main's commits and each task's close. Requires desktop Electron
  * and local git; no real sign-in or shared pull request.
  */
-test("approved changes of a Bitbucket project merge in batches of the captain's own: one rebased, two rebased as their own commits through the merge queue after Try again by keys on a hold and on a merge still running", async () => {
+test("approved changes of a Bitbucket project merge in batches of the person's own: one rebased, two rebased as their own commits through the merge queue after Try again by keys on a hold and on a merge still running", async () => {
   test.setTimeout(5 * 60_000);
   const userDataDir = scratchDir("heygm-bitbucket-own-batches-");
   const repoDir = join(userDataDir, "field-notes");
@@ -160,7 +160,7 @@ test("approved changes of a Bitbucket project merge in batches of the captain's 
     const cardTitles = async () =>
       (await page.evaluate(() => window.heygm.cards.list())).map((card) => card.title);
 
-    // Three crewmates each commit a change, save its story and put up its merge card.
+    // Three helpers each commit a change, save its story and put up its merge card.
     const input = promptInput(page);
     await input.fill(ownBatchPrompt("field-notes", changes));
     await input.press("Enter");
@@ -256,7 +256,7 @@ test("approved changes of a Bitbucket project merge in batches of the captain's 
     expect(bitbucket.pullRequests()).toHaveLength(2);
     expect(bitbucket.merges()).toHaveLength(1);
 
-    // INF-5566, the captain's "Show the wait in Settings and the feed, with
+    // The person's "Show the wait in Settings and the feed, with
     // Try again": the new version's build passes and its merge is asked for
     // once, which Bitbucket still reads as running. Settings shows the wait
     // with its pull request, and nothing is sent again.
@@ -280,7 +280,7 @@ test("approved changes of a Bitbucket project merge in batches of the captain's 
     await leaveSettings(page);
     await expect(
       feedLineOf(page, {
-        type: "firstmate_note",
+        type: "gm_note",
         ...saidLine(BATCH_WORDS.mergeRunning("field-notes", "#2", "Bitbucket")),
       }),
     ).toHaveCount(1, { timeout: 30_000 });

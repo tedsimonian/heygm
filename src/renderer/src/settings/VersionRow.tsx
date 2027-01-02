@@ -61,7 +61,7 @@ function NoteRow({
     <li>
       <button
         type="button"
-        className="fm-version-note"
+        className="gm-version-note"
         data-release-note={note.version}
         tabIndex={stop ? 0 : -1}
         onFocus={onFocus}
@@ -70,10 +70,10 @@ function NoteRow({
         <span>
           {capitalized(note.name)}
           {!note.listed && (
-            <span className="fm-version-note-quiet"> {m.settingsVersionNoNewChanges()}</span>
+            <span className="gm-version-note-quiet"> {m.settingsVersionNoNewChanges()}</span>
           )}
         </span>
-        <span className="fm-version-note-date">{shownOn(note.shownAt)}</span>
+        <span className="gm-version-note-date">{shownOn(note.shownAt)}</span>
       </button>
     </li>
   );
@@ -99,8 +99,8 @@ export function VersionRow() {
 }
 
 /**
- * On the first mate's own window, every computer that follows this
- * computer's version, as a window controlling it lists them (INF-14651's
+ * On the GM's own window, every computer that follows this
+ * computer's version, as a window controlling it lists them (an earlier task's
  * plan); nothing while none is paired.
  */
 function FollowersHere() {
@@ -176,7 +176,7 @@ export function VersionRowView({
                 id={listId}
                 ref={list}
                 aria-label={m.settingsVersionReleaseNotes()}
-                className="fm-version-notes"
+                className="gm-version-notes"
                 onKeyDown={onKeyDown}
               >
                 {notes.map((note, index) => (

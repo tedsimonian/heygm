@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { BitbucketForge } from "./bitbucketForge";
 
-// The task's intent (the captain's "adding bitbucket as another forge
+// The task's intent (the person's "adding bitbucket as another forge
 // integration just like github and gitlab, reaching parity as much as
 // possible"; its plan's piece 4): the comment wake reads Bitbucket's pull
 // request comments - who wrote each and where, never its words - and the

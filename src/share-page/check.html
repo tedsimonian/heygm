@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <!-- Follows the page's light or dark: a frame whose scheme differs from its page's is drawn on an opaque backdrop. -->
     <meta name="color-scheme" content="light dark">
-    <meta name="inf-page-origin" content="%INF_PAGE_ORIGIN%">
-    <meta name="inf-turnstile-script" content="%INF_TURNSTILE_SCRIPT%">
-    <meta name="inf-turnstile-site" content="%INF_TURNSTILE_SITE%">
+    <meta name="gm-page-origin" content="%HEYGM_PAGE_ORIGIN%">
+    <meta name="gm-turnstile-script" content="%HEYGM_TURNSTILE_SCRIPT%">
+    <meta name="gm-turnstile-site" content="%HEYGM_TURNSTILE_SITE%">
     <style>
       html,
       body {
@@ -27,12 +27,12 @@
       // names or notes. It hands its page only the token, or that the check failed.
       (() => {
         const read = (name) => document.querySelector(`meta[name="${name}"]`).content;
-        const tell = (message) => parent.postMessage({ infCheck: 1, ...message }, read("inf-page-origin"));
-        const site = read("inf-turnstile-site");
+        const tell = (message) => parent.postMessage({ gmCheck: 1, ...message }, read("gm-page-origin"));
+        const site = read("gm-turnstile-site");
         if (!site) return tell({ failed: true });
         const language = new URLSearchParams(location.search).get("lang");
         const tag = document.createElement("script");
-        tag.src = read("inf-turnstile-script");
+        tag.src = read("gm-turnstile-script");
         tag.async = true;
         tag.addEventListener("error", () => tell({ failed: true }));
         tag.addEventListener("load", () => {

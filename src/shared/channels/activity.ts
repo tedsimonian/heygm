@@ -33,28 +33,28 @@ import { commitSchema } from "../workIdentity";
 import type { ChannelDeclaration } from "./common";
 
 export const activityChannels = {
-  "inf:observe:enabled": {
+  "gm:observe:enabled": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: z.object({ enabled: z.boolean() }),
   },
-  "inf:observe:sessions": {
+  "gm:observe:sessions": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: z.array(observeSessionSummarySchema),
   },
-  "inf:observe:detail": {
+  "gm:observe:detail": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([z.string()]),
     response: observeSessionDetailSchema,
   },
-  "inf:observe:live": {
+  "gm:observe:live": {
     effect: "read",
     surface: "core",
     reach: "home",
@@ -62,16 +62,16 @@ export const activityChannels = {
     response: observeLiveSchema,
   },
   // Settings → Automation (docs/automation.md): the schedules as rules.
-  // They run only where Firstmate lives; a Mac that controls it reads and
+  // They run only where GM lives; a Mac that controls it reads and
   // changes the same rules, so each reaches views.
-  "inf:automation:list": {
+  "gm:automation:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: automationListSchema,
   },
-  "inf:automation:history": {
+  "gm:automation:history": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -79,7 +79,7 @@ export const activityChannels = {
     response: z.array(automationRunSchema),
   },
   // The next dates a schedule would run; it sends nothing and changes nothing.
-  "inf:automation:preview": {
+  "gm:automation:preview": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -87,30 +87,30 @@ export const activityChannels = {
     response: automationPreviewSchema,
   },
   // A watch's read made once from Setup's Preview, its first lines; it changes nothing.
-  "inf:automation:watch-preview": {
+  "gm:automation:watch-preview": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([automationSpecSchema, automationWatchPreviewOptionsSchema.optional()]),
     response: automationWatchPreviewSchema,
   },
-  "inf:automation:save": {
+  "gm:automation:save": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([automationSaveSchema]),
     response: automationRuleSchema,
   },
-  // The captain's Apply of a file rule's waiting change, at the commit
+  // The person's Apply of a file rule's waiting change, at the commit
   // Settings showed (docs/project-files.md, "Apply"); null once it removed the rule.
-  "inf:automation:apply": {
+  "gm:automation:apply": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1), commitSchema]),
     response: automationRuleSchema.nullable(),
   },
-  "inf:automation:state": {
+  "gm:automation:state": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -118,31 +118,31 @@ export const activityChannels = {
     response: automationRuleSchema,
   },
   // A rule's notes: the newest version (`current`) or every version
-  // (`all`), newest first, and the captain's edit or clear, answering the
+  // (`all`), newest first, and the person's edit or clear, answering the
   // version it saved (docs/automation.md, "A rule's notes"). Saving makes
   // no new revision of the rule.
-  "inf:automation:notes": {
+  "gm:automation:notes": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1), z.enum(["current", "all"])]),
     response: z.array(automationNotesSchema),
   },
-  "inf:automation:notes-save": {
+  "gm:automation:notes-save": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1), z.string()]),
     response: automationNotesSchema.nullable(),
   },
-  "inf:automation:pause-all": {
+  "gm:automation:pause-all": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.object({ paused: z.number().int() }),
   },
-  "inf:automation:delete": {
+  "gm:automation:delete": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -150,30 +150,30 @@ export const activityChannels = {
     response: z.object({ id: z.string() }),
   },
   // Kept running (docs/leftover-programs.md, "Kept running"): the jobs the
-  // captain asked to keep past their task's close, recorded at the home,
+  // person asked to keep past their task's close, recorded at the home,
   // and one's own check or remove, run on the computer it runs on.
-  "inf:automation:kept": {
+  "gm:automation:kept": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: keptJobsViewSchema,
   },
-  "inf:automation:kept-check": {
+  "gm:automation:kept-check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(256)]),
     response: keptJobViewSchema,
   },
-  "inf:automation:kept-remove": {
+  "gm:automation:kept-remove": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(256)]),
     response: keptRemoveResultSchema,
   },
-  "inf:automation:kept-forget": {
+  "gm:automation:kept-forget": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -183,7 +183,7 @@ export const activityChannels = {
   // Settings → Usage (docs/usage.md): the usage ledger over a period and a
   // kind of work, in tokens and in estimated dollars at once. This Mac's
   // own: a Mac that controls it has no Usage tab.
-  "inf:usage:summary": {
+  "gm:usage:summary": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -192,7 +192,7 @@ export const activityChannels = {
   },
   // Usage's recent tasks: recorded usage in a period and kind of work,
   // ordered by creation time or estimated cost before the limit.
-  "inf:usage:tasks": {
+  "gm:usage:tasks": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -201,7 +201,7 @@ export const activityChannels = {
   },
   // Usage's Cost per task: each task finished in a period, and in the window
   // before it, with what it and its reviews spent.
-  "inf:usage:task-costs": {
+  "gm:usage:task-costs": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -210,16 +210,16 @@ export const activityChannels = {
   },
   // Usage's Tools and skills: how often each ran and about how much it put
   // in the conversations; names and sizes only, never arguments or answers.
-  "inf:usage:tools": {
+  "gm:usage:tools": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([usageToolsQuerySchema]),
     response: usageToolsSchema,
   },
-  // Usage's Wrapped numbers: what the crew did over a period, counts and
+  // Usage's Wrapped numbers: what the studio did over a period, counts and
   // measures only, never a project name, a task title or a card's words.
-  "inf:usage:wrapped": {
+  "gm:usage:wrapped": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -227,7 +227,7 @@ export const activityChannels = {
     response: usageWrappedSchema,
   },
   // Usage's reporting line: the host the usage report sends every model's work to, or where only Claude's own records go.
-  "inf:usage:reporting": {
+  "gm:usage:reporting": {
     effect: "read",
     surface: "core",
     reach: "views",

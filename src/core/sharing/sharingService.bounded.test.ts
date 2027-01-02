@@ -82,7 +82,7 @@ describe("while the policy turns Diagnostics off, nothing is kept or sent", () =
         settings,
         emit: () => undefined,
         raw: wire,
-        telemetryConfig: { websiteID: "site-1", app: "firstmate-3000", version: "1.2.3" },
+        telemetryConfig: { websiteID: "site-1", app: "gm-3000", version: "1.2.3" },
         destination: "a.example.com",
         decisions: { list: () => [], count: () => 0 },
         newInstallId: () => `00000000-0000-4000-8000-${String(++minted).padStart(12, "0")}`,
@@ -100,7 +100,7 @@ describe("while the policy turns Diagnostics off, nothing is kept or sent", () =
         const rowBefore = settings.getSharing().diagnostics;
         switch (op) {
           case "record":
-            service.record({ name: "main_agent_turn_end", data: { trigger: "captain" } });
+            service.record({ name: "main_agent_turn_end", data: { trigger: "person" } });
             break;
           case "phone":
             service.recordPhone(

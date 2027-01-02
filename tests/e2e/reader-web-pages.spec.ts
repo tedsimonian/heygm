@@ -107,12 +107,12 @@ async function send(page: Page, text: string) {
 
 /**
  * An unsafe data reader's web pages (docs/agents-reach.md, "Web pages"): its
- * project is private on GitHub, so it holds something of the captain's from the start.
+ * project is private on GitHub, so it holds something of the person's from the start.
  * The page its brief names opens at once, signed out, its words marked as
  * web-data; another waits as a row on the app's approval card and opens once
- * on the captain's click.
+ * on the person's click.
  */
-test("an unsafe data reader opens the page its brief names and waits on the captain for another", async () => {
+test("an unsafe data reader opens the page its brief names and waits on the person for another", async () => {
   const pages = await startPageStandIn({
     "docs.meterlab.example": {
       "/cold-start": `<html><head><title>Cold start</title></head><body><nav>Docs home</nav><p>${UNSAFE_DATA_READER_PAGE_WORDS.named}</p><script>document.title = "ran"</script></body></html>`,
@@ -132,7 +132,7 @@ test("an unsafe data reader opens the page its brief names and waits on the capt
     const cardTitle = cardReaderPagesTitle();
     const card = shownCard(page, cardTitle);
     await expect(card).toBeVisible({ timeout: 45_000 });
-    const rows = cardBody(page, cardTitle).locator("[data-inf-ask-row]");
+    const rows = cardBody(page, cardTitle).locator("[data-gm-ask-row]");
     await expect(rows).toHaveCount(1);
     await expect(rows.nth(0)).toContainText(`GET ${UNSAFE_DATA_READER_OTHER_PAGE}`);
     await expect(rows.nth(0).getByRole("checkbox")).toBeChecked();

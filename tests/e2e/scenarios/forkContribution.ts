@@ -22,8 +22,8 @@ export const forkContribution: Scenario = () => {
   let head = "";
   let base = "";
   let revision = 0;
-  return ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !isTaskRequest(body, CONTRIBUTION_TASK)) return undefined;
+  return ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !isTaskRequest(body, CONTRIBUTION_TASK)) return undefined;
     const results = sinceLastUser(body).results;
     const last = results.at(-1) ?? "";
     if (stage >= 6 && latestUserTail.includes(READ_CONTRIBUTION_STATUS))

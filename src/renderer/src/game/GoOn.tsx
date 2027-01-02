@@ -56,7 +56,7 @@ function TalkToGm() {
       data-talk-to-gm=""
       onClick={() => useShellStore.getState().focusMainMessage()}
     >
-      {unread && <i className="fm-lamp" data-tone="done" aria-hidden="true" />}
+      {unread && <i className="gm-lamp" data-tone="done" aria-hidden="true" />}
       {m.shellSideTalk()}
     </Button>
   );
@@ -97,27 +97,27 @@ export function GoOn() {
   // The games are a read away; talking never waits for them.
   if (!games)
     return quiet ? (
-      <div className="fm-go-on">
-        <div className="fm-go-on-row">
+      <div className="gm-go-on">
+        <div className="gm-go-on-row">
           <TalkToGm />
         </div>
       </div>
     ) : null;
   return (
     <div
-      className="fm-go-on"
+      className="gm-go-on"
       data-game-go-on=""
       data-wide={last && quiet && !chat ? "" : undefined}
     >
-      <div className="fm-go-on-row">
+      <div className="gm-go-on-row">
         {last ? (
           <>
             <Button onClick={openGamePath} style={{ minWidth: 0, flexShrink: 1 }}>
-              <span ref={cut.ref} title={cut.title} className="fm-go-on-words">
+              <span ref={cut.ref} title={cut.title} className="gm-go-on-words">
                 {words}
               </span>
               {last.step && (
-                <span className="fm-go-on-step" data-game-step-badge={last.step}>
+                <span className="gm-go-on-step" data-game-step-badge={last.step}>
                   {STEP_WORDS[last.step]()}
                 </span>
               )}
@@ -129,7 +129,7 @@ export function GoOn() {
                 pendingLabel={m.gamePlayShort()}
                 icon={playMark}
                 data-game-play=""
-                className="fm-play"
+                className="gm-play"
                 aria-label={m.gamePlayNamed({ name: last.name })}
                 style={{
                   background: "var(--play-bg)",
@@ -149,7 +149,7 @@ export function GoOn() {
             )}
             {quiet && <TalkToGm />}
             {/* A whole new game is no part of this one, so it stands apart. */}
-            <i className="fm-go-on-apart" />
+            <i className="gm-go-on-apart" />
             <Button variant="secondary" icon={newMark} data-game-new="" onClick={startAnother}>
               {m.gameNew()}
             </Button>
@@ -164,7 +164,7 @@ export function GoOn() {
         )}
       </div>
       {problem && (
-        <p role="alert" className="fm-game-error">
+        <p role="alert" className="gm-game-error">
           {problem}
         </p>
       )}

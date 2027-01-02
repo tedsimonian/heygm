@@ -3,11 +3,11 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-7850 part 2, as the captain approved it: Open reads a card's file from the computer a piece at a time, checks
+/// As the person approved it: Open reads a card's file from the computer a piece at a time, checks
 /// each piece's offset, size and sha256 and the whole file's sha256, and keeps its copy in the app's temporary folder
 /// only while the viewer shows it, removing it when the viewer closes and at each start.
 struct PhoneCardFilesTests {
-    /// A tide table a crewmate might hand the captain, long enough to arrive in two pieces.
+    /// A tide table a helper might hand the person, long enough to arrive in two pieces.
     private static let tideTable: Data = {
         var table = "date,time,height_m,kind\n"
         var day = 0
@@ -26,7 +26,7 @@ struct PhoneCardFilesTests {
         return PhoneCardFile(id: "task-\(sha.prefix(32))", name: name, bytes: data.count, sha256: sha)
     }
 
-    /// The computer's answer to `inf:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
+    /// The computer's answer to `gm:cards:file` (`CardFileReads.piece`, src/core/files/cardFileReads.ts): the card's
     /// name, size and sha256, the offset asked and at most 1 MB from it, base64.
     private static func piece(_ file: PhoneCardFile, _ data: Data, at offset: Int) -> PhoneJSON {
         let end = min(data.count, offset + 1024 * 1024)

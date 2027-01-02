@@ -21,10 +21,10 @@ import { isWorkWait, momentMissingRefusal, STEP_MOMENT_FIELDS } from "../tasks/s
 import { TaskGraphRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
-import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import type { TaskIntake } from "./intake";
 import { carefulAskRefusal } from "./planPartsStrip";
 import { planUnfiledWake } from "./startWakes";
+import type { GmHooks, StudioSupervisorOptions } from "./studioSupervisorOptions";
 import { choiceOrigin } from "./turnOrigins";
 
 export { keepPlanSteps } from "../tasks/planSteps";
@@ -32,19 +32,19 @@ export { keepPlanSteps } from "../tasks/planSteps";
 /**
  * An approved plan's chain where the supervisor meets it (docs/task-graph.md,
  * "An approved plan's chain"): a plan card's declaration checked before the
- * card goes up, the first mate's start_plan, and the one reminder when that
+ * card goes up, the GM's start_plan, and the one reminder when that
  * call never came.
  */
 export type PlanStartHost = {
   options: Pick<
-    CrewSupervisorOptions,
+    StudioSupervisorOptions,
     "tasks" | "repos" | "gameNotebook" | "gamePlanApproved" | "keepBuilding"
   >;
   cards: Pick<CardService, "newestResolutionForTask" | "holdStepsForTurn">;
   intake: Pick<TaskIntake, "plan" | "announcePlanned" | "closeUnhandled" | "dropTask">;
-  /** The captain's pending Starts (`HostOps.pendingStarts`), and ending one without a start. */
+  /** The person's pending Starts (`HostOps.pendingStarts`), and ending one without a start. */
   pendingStarts: { has(taskId: string): boolean; forget(taskId: string): boolean };
-  notifyOp: FirstmateHooks["notifyOp"];
+  notifyOp: GmHooks["notifyOp"];
   sweepGates: () => void;
   /** Automation for a part's outside event (`HoldRules.eventRefusal`, `HoldRules.watchStart`). */
   events?: {
@@ -59,8 +59,8 @@ export type PlanEventCheck = { eventRefusal?(event: PlanEvent): string | undefin
 
 /**
  * Refuses a step's `when` on a card whose steps start_plan never reads: a
- * card on a task that is no answer, or any card of the first mate's, so no
- * step is filed whatever the captain answered. Its other waits - a tag, the
+ * card on a task that is no answer, or any card of the GM's, so no
+ * step is filed whatever the person answered. Its other waits - a tag, the
  * merge, an outside event - every filed step takes (`TaskDeliveries.fileStepWait`).
  */
 export function refuseStepWhen(actions: readonly RequiredAction[] | undefined): void {
@@ -143,7 +143,7 @@ export function checkPlanDeclaration(
   merges = false,
   /**
    * The computer the card came from cannot send a moment (`step-moment.md`):
-   * a step with none is taken, and its id answered for the first mate to hear.
+   * a step with none is taken, and its id answered for the GM to hear.
    */
   olderComputer = false,
 ): string[] {
@@ -227,15 +227,15 @@ export function checkPlanDeclaration(
 }
 
 /**
- * The first mate's start of an approved plan (`startPlan`): its parts and
- * steps for the captain, filed in one write with the changes the words sent
- * with the approval make. The captain's answers on the plan's card decide its
+ * The GM's start of an approved plan (`startPlan`): its parts and
+ * steps for the person, filed in one write with the changes the words sent
+ * with the approval make. The person's answers on the plan's card decide its
  * conditional parts and its careful ones. Each step's card goes up at the end
- * of the first mate's turn, once what it waits on is done, and one sweep
- * starts each part nothing holds. A saved build of the plan the captain
+ * of the GM's turn, once what it waits on is done, and one sweep
+ * starts each part nothing holds. A saved build of the plan the person
  * pressed Start on is their approval, so the parts take its place
  * (`giveWay`) and its Start ends with nothing started; other open work on
- * the plan stays for the first mate to read.
+ * the plan stays for the GM to read.
  */
 export function startApprovedPlan(
   host: PlanStartHost,
@@ -256,7 +256,7 @@ export function startApprovedPlan(
     ? host.cards.newestResolutionForTask(planId, offer.cardId, true)
     : undefined;
   const answers = resolution?.answers ?? [];
-  // The captain's click that approved the plan is each part's own origin
+  // The person's click that approved the plan is each part's own origin
   // (docs/card-authoring.md, "The You asked line"); one that is no approval
   // of theirs leaves the parts the origin their walk reaches through the plan.
   const origin = choiceOrigin(resolution);
@@ -297,7 +297,7 @@ export function startApprovedPlan(
             id: entry.id,
             ...(host.events?.watch(entry.task.id, entry.event) ?? {
               ok: false,
-              // i18n-exempt: a tool answer served to the first mate, not shown to a person
+              // i18n-exempt: a tool answer served to the GM, not shown to a person
               text: `${entry.task.key} has nothing to watch for its event.`,
             }),
           },
@@ -333,7 +333,7 @@ export function startApprovedPlan(
 }
 
 /**
- * The saved build the captain started gives way to the plan's parts: each
+ * The saved build the person started gives way to the plan's parts: each
  * live wait on it becomes a wait on every part, keeping its merge mark, and
  * a waiter that named the build in needs_merge names every part there too,
  * as a wait on a later plan moves to what it files, so no moved wait starts
@@ -374,7 +374,7 @@ function giveWay(host: PlanStartHost, build: TaskRecord, parts: TaskRecord[]): b
       );
   }
   host.intake.dropTask(build.id, {
-    // i18n-exempt: recorded as the drop's reason, as the first mate's own drop reasons are
+    // i18n-exempt: recorded as the drop's reason, as the GM's own drop reasons are
     reason: "its plan's parts were filed in its place",
     replacedBy: carrier.id,
   });
@@ -384,7 +384,7 @@ function giveWay(host: PlanStartHost, build: TaskRecord, parts: TaskRecord[]): b
 /**
  * The one reminder for an approved plan whose chain start_plan never filed:
  * only after a default-choice approval with no words sent beside it, since
- * any other choice or words are the first mate's to read, and only once its
+ * any other choice or words are the GM's to read, and only once its
  * turn on the plan's close has ended, since that turn is where it files.
  * Every plan it reads is marked, so none is read twice.
  */

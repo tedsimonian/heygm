@@ -25,17 +25,17 @@ import { forwardSocket } from "../../../tests/helpers/socketForward";
 import { startConnection, type WorkDeviceVersion } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { CoreEventBus } from "../events";
+import * as platform from "../platform";
 import {
   type BackgroundContext,
   readInstalled,
   startInBackground,
   writeInstalled,
-} from "../helper/background";
-import { fetchedLauncher, keepApp } from "../helper/join";
-import { HomeRoute } from "../helper/route";
-import { updateHere } from "../helper/update";
-import { helperWords } from "../helper/words";
-import * as platform from "../platform";
+} from "../workMode/background";
+import { fetchedLauncher, keepApp } from "../workMode/join";
+import { HomeRoute } from "../workMode/route";
+import { updateHere } from "../workMode/update";
+import { workModeWords } from "../workMode/words";
 import type { DeviceUpdateEvent } from "./computers";
 import { claimLink, HomeRouteMissingError } from "./dial";
 import { JoinedHome } from "./joinedHome";
@@ -43,12 +43,12 @@ import { DevicePairing } from "./pairing";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 
 /**
- * Updating Firstmate on a computer that runs work over the connection
+ * Updating GM on a computer that runs work over the connection
  * (docs/devices.md, "Another version" and "Updating over the connection"),
  * end to end from the home's side: the real pairing and connection, the
  * home's list and Update (`Computers`) over a real task record, and on the
- * other side the work mode's own run (`startHelper`), which gets the home's
- * Firstmate at `/firstmate` with its own key, unpacks it with the Mac's own
+ * other side the work mode's own run (`startWorkMode`), which gets the home's
+ * GM at `/gm` with its own key, unpacks it with the Mac's own
  * tar and keeps it. The background that starts a run again is this test:
  * once a run ends updated, it starts the next one, as launchd would.
  */
@@ -66,7 +66,7 @@ afterEach(async () => {
   for (const stop of stops.splice(0).reverse()) await stop();
 });
 
-describe("a computer that runs work on another version of Firstmate", () => {
+describe("a computer that runs work on another version of GM", () => {
   it("says so on the list while it is connected, older or newer, and whether it still takes work", async () => {
     const at = await world();
     expect(at.view()?.otherVersion).toBeUndefined();
@@ -111,7 +111,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(at.view()?.otherVersion).toBeUndefined();
   });
 
-  it("is updated over the connection: it gets this Mac's Firstmate with its own key, keeps it, and starts again on this Mac's version", async () => {
+  it("is updated over the connection: it gets this Mac's GM with its own key, keeps it, and starts again on this Mac's version", async () => {
     const at = await world({ kept: true });
     const before = at.start({ appVersion: "0.1.20" });
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
@@ -119,11 +119,13 @@ describe("a computer that runs work on another version of Firstmate", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
     expect(at.kept()).toBe("the home's own copy");
-    // Its crew paused before its run ended, and waits for it to be back (INF-721 friction 9).
-    expect(at.crew).toEqual([`paused ${at.deviceId}`]);
+    // Its studio paused before its run ended, and waits for it to be back.
+    expect(at.studio).toEqual([`paused ${at.deviceId}`]);
     expect(at.pushed.flat().some((device) => device.updateWork)).toBe(false); // Cut, never saved.
     expect(at.lines).toEqual(
-      expect.arrayContaining(helperWords.updated({ thisMac: true, host: "127.0.0.1" }, null, true)),
+      expect.arrayContaining(
+        workModeWords.updated({ thisMac: true, host: "127.0.0.1" }, null, true),
+      ),
     );
     // Its background starts it again, on this Mac's version.
     at.start({ appVersion: HOME_APP });
@@ -131,7 +133,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     if ("asks" in updated) throw new Error("Update asked for a password.");
     expect(updated).toMatchObject({ id: at.deviceId, inReach: true });
     expect(updated.otherVersion).toBeUndefined();
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     const builder = { name: "Mac mini", user: "builder", onThisMac: true };
     const label = deviceLabel(builder);
     // What this Mac sent it is counted as it goes, in one line rewritten in place.
@@ -151,7 +153,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(readdirSync(at.dataDir).filter((entry) => entry.startsWith("update-"))).toEqual([]);
   });
 
-  // The ask: an update over the connection or Remote Login saves the computer's crew work first.
+  // The ask: an update over the connection or Remote Login saves the computer's studio work first.
   it.each(["connection", "remote-login"] as const)(
     "over %s, says on its row that its helpers' work is being saved, naming what it waits for, and Update later lets the update go with nothing replaced there",
     async (route) => {
@@ -183,19 +185,19 @@ describe("a computer that runs work on another version of Firstmate", () => {
       await expect
         .poll(() => at.view()?.updateWork)
         .toEqual({ state: "saving", tasks: ["Fix the footer"], until: expect.any(Number) });
-      // Its crew paused for the update: it reads updating while its work is saved, until let go.
+      // Its studio paused for the update: it reads updating while its work is saved, until let go.
       expect(at.view()?.updating).toBe(true);
       expect(at.computers.updateLater(at.deviceId)).toBe(true);
 
       const answered = await updating;
       if ("asks" in answered) throw new Error("Update asked a question.");
-      // Nothing there was replaced: it keeps its own copy, its run goes on, and its crew carries on.
+      // Nothing there was replaced: it keeps its own copy, its run goes on, and its studio carries on.
       expect(at.kept()).toBe("the copy it kept");
       expect(replaced).toEqual([]);
       expect(at.view()).toMatchObject({ inReach: true, otherVersion: { updateBy: route } });
       expect(at.view()?.updateWork).toBeUndefined();
       expect(at.view()).not.toHaveProperty("updating");
-      expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+      expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
       // This list says an update over the connection began; RemoteLogin says its own.
       const builder = { name: "Mac mini", user: "builder", onThisMac: true };
       expect(at.said.map((event) => event.text)).toEqual([
@@ -207,7 +209,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     },
   );
 
-  it("stopped while it gets this Mac's Firstmate, lets the copy go and leaves no temporary folder beside its work (INF-3307 audit)", async () => {
+  it("stopped while it gets this Mac's GM, lets the copy go and leaves no temporary folder beside its work (HGM-3307 audit)", async () => {
     const at = await world({ kept: true });
     let reached!: () => void;
     const getting = new Promise<void>((resolve) => {
@@ -232,7 +234,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
       },
     });
     await expect.poll(() => at.view()?.inReach).toBe(true);
-    const asked = at.work.ask(at.deviceId, "fm:firstmate:update", [], { anyVersion: true });
+    const asked = at.work.ask(at.deviceId, "gm:gm:update", [], { anyVersion: true });
     asked.catch(() => undefined);
     await getting;
 
@@ -255,7 +257,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(updated.otherVersion).toBeUndefined();
   });
 
-  // INF-1752, the captain's "Keep a copy" for every Mac that joined by its
+  // The person's "Keep a copy" for every Mac that joined by its
   // link: its agent starts the Mac's own installed app, so an update that got
   // nothing came back on the old version.
   it("joined by its link on another Mac, keeps this Mac's copy as its first, starts its agent from it and comes back on this Mac's version", async () => {
@@ -281,7 +283,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     const ownLauncher = fetchedLauncher(installedApp);
     if (!ownLauncher) throw new Error("no launcher");
     await startInBackground(
-      { ...context, spelling: "fm" },
+      { ...context, spelling: "gm" },
       { launcher: ownLauncher, env: {}, app: null },
     );
     const service = readInstalled(at.dataDir).service;
@@ -293,15 +295,13 @@ describe("a computer that runs work on another version of Firstmate", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
 
-    const kept = join(at.dataDir, "app", "Firstmate 3000.app");
+    const kept = join(at.dataDir, "app", "GM 3000.app");
     expect(readInstalled(at.dataDir)).toEqual({ service, app: kept });
     expect(readFileSync(join(kept, "Contents", "Resources", "marker"), "utf8").trim()).toBe(
       "the home's own copy",
     );
     const agent = readFileSync(service.file, "utf8");
-    expect(agent).toContain(
-      `<string>${join(kept, "Contents", "MacOS", "Firstmate 3000")}</string>`,
-    );
+    expect(agent).toContain(`<string>${join(kept, "Contents", "MacOS", "GM 3000")}</string>`);
     expect(agent).not.toContain(ownLauncher.executable);
     // launchd read the agent anew once the run let the folder go.
     expect(asked).toEqual([
@@ -354,7 +354,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(at.overRemoteLogin).toEqual([]); // Loopback supplies no Remote Login candidate.
   });
 
-  // The captain's choice on INF-5136's review: the app's own update hands an unchanged
+  // The person's choice on a review: the app's own update hands an unchanged
   // package worker to the card at once, never after the whole return wait.
   it("without the package route, refuses a legacy Linux worker as soon as it restarts unchanged without a copy", async () => {
     // The wait outlasts the test's own limit, so only a prompt answer passes.
@@ -377,7 +377,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(at.overRemoteLogin).toEqual([]);
   });
 
-  // INF-5136 review: a reconnect while the order is still being prepared is not that order's return.
+  // An earlier task review: a reconnect while the order is still being prepared is not that order's return.
   it("a Linux worker that reconnects before its update order is sent still waits for that order's own return", async () => {
     let release: () => void = () => {};
     const prepare = vi.fn(
@@ -401,17 +401,17 @@ describe("a computer that runs work on another version of Firstmate", () => {
     release();
     expect(await worker.ended).toBe("updated");
     expect(at.kept()).toBe("the home's own copy");
-    expect(at.crew).toEqual([`paused ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`]);
     at.start({ appVersion: HOME_APP });
     expect(await updating).toMatchObject({ id: at.deviceId, inReach: true });
     expect(at.view()?.otherVersion).toBeUndefined();
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.feed()).toContain(
       remoteLoginWords.updated(at.view() ?? { name: "Mac mini" }, "running"),
     );
   });
 
-  // INF-5136 review: a drop before the order is not remembered, so a welcome after it
+  // An earlier task review: a drop before the order is not remembered, so a welcome after it
   // from a second connection, with no new drop, is not the order's return.
   it("a Linux worker dropped before its update order is not taken as back unchanged on a later overlapping welcome", async () => {
     let release: () => void = () => {};
@@ -467,12 +467,12 @@ describe("a computer that runs work on another version of Firstmate", () => {
     // Whatever that welcome settles has run by the next turn of the loop.
     await new Promise((resolve) => setImmediate(resolve));
     expect(settled).toBe(false);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`]);
     restart();
     expect(await worker.ended).toBe("updated");
     at.start({ appVersion: HOME_APP });
     expect(await updating).toMatchObject({ id: at.deviceId, inReach: true });
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
   });
 
   // Unreachable, or reached but another account, worker or package there: each is correctable.
@@ -593,14 +593,14 @@ describe("a computer that runs work on another version of Firstmate", () => {
     await expect.poll(() => running.state().contact).toBe("in-reach");
     await at.computers.update(at.deviceId);
     expect(at.overRemoteLogin).toEqual([at.deviceId]);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.said).toEqual([]);
     expect(at.kept()).toBe("the copy it kept");
     expect(running.state().contact).toBe("in-reach");
   });
 
-  // The captain's ask: a work computer being updated reads updating, never out of reach.
-  it("reads updating from its crew's pause until the update ends, then its own reach", async () => {
+  // The person's ask: a work computer being updated reads updating, never out of reach.
+  it("reads updating from its studio's pause until the update ends, then its own reach", async () => {
     const at = await world({ kept: true });
     const before = at.start({ appVersion: "0.1.20" });
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
@@ -639,7 +639,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(at.view()).not.toHaveProperty("updating");
   });
 
-  it("reads its own reach once its update failed, and never updating when refused before its crew paused", async () => {
+  it("reads its own reach once its update failed, and never updating when refused before its studio paused", async () => {
     const at = await world({
       kept: true,
       remoteLogin: "sam@mini.local",
@@ -687,10 +687,10 @@ describe("a computer that runs work on another version of Firstmate", () => {
     ]);
     expect(at.said.every(({ stage, tone }) => stage === "refused" && tone === "warn")).toBe(true);
     expect(at.kept()).toBe("the copy it kept");
-    // Refused before anything there stops, its crew never paused.
-    expect(at.crew).toEqual([]);
+    // Refused before anything there stops, its studio never paused.
+    expect(at.studio).toEqual([]);
 
-    // This Mac has no Firstmate to send: the computer could not get it, kept
+    // This Mac has no GM to send: the computer could not get it, kept
     // its own, and runs on.
     const none = await world({ app: null, kept: true });
     const running = none.start({ appVersion: "0.1.20" });
@@ -699,7 +699,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
     expect(none.feed()).toEqual([remoteLoginWords.updating(builder), ...refused("failed")]);
     expect(none.kept()).toBe("the copy it kept");
     expect(running.state().contact).toBe("in-reach");
-    expect(none.crew).toEqual([`paused ${none.deviceId}`, `resumed ${none.deviceId}`]);
+    expect(none.studio).toEqual([`paused ${none.deviceId}`, `resumed ${none.deviceId}`]);
   });
 });
 
@@ -711,7 +711,7 @@ describe("a computer that runs work on another version of Firstmate", () => {
 describe("a computer its organization keeps on stable releases", () => {
   const ALPHA = "0.1.30-alpha.2";
 
-  it("is refused this Mac's alpha up front, with the organization's reason, its crew never paused", async () => {
+  it("is refused this Mac's alpha up front, with the organization's reason, its studio never paused", async () => {
     const asked: string[] = [];
     const at = await world({
       kept: true,
@@ -729,7 +729,7 @@ describe("a computer its organization keeps on stable releases", () => {
     );
     expect(asked).toEqual([at.deviceId]);
     expect(at.kept()).toBe("the copy it kept");
-    expect(at.crew).toEqual([]);
+    expect(at.studio).toEqual([]);
   });
 
   it("gets this Mac's alpha when nothing keeps it on Stable", async () => {
@@ -747,7 +747,7 @@ describe("a computer its organization keeps on stable releases", () => {
 });
 
 /**
- * The captain's ask on INF-2115: "The work computer installs the update the
+ * The person's ask on an earlier task: "The work computer installs the update the
  * home installed on its own, with no card to click" (docs/devices.md,
  * "Updating by itself"). The home's nudge, wired as the home wires it, over
  * the same real connection and run as the updates above.
@@ -755,13 +755,13 @@ describe("a computer its organization keeps on stable releases", () => {
 describe("a computer that connects on an older version than the home's", () => {
   const builder = { name: "Mac mini", user: "builder", onThisMac: true };
 
-  it("is updated by itself as it connects, its crew paused and carried on, with no card to click", async () => {
+  it("is updated by itself as it connects, its studio paused and carried on, with no card to click", async () => {
     const at = await world({ kept: true, nudge: true });
     const before = at.start({ appVersion: "0.1.20" });
     expect(await before.ended).toBe("updated");
     expect(at.kept()).toBe("the home's own copy");
     at.start({ appVersion: HOME_APP });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()).toMatchObject({ inReach: true });
     expect(at.view()?.otherVersion).toBeUndefined();
     expect(at.nudged.updates).toEqual([at.deviceId]);
@@ -775,7 +775,7 @@ describe("a computer that connects on an older version than the home's", () => {
   });
 
   it("whose update does not go through gets the card once, with what refused it, and is not tried again for that gap", async () => {
-    // This Mac has no Firstmate to send, so the computer cannot get it.
+    // This Mac has no GM to send, so the computer cannot get it.
     const at = await world({ app: null, kept: true, nudge: true });
     const running = at.start({ appVersion: "0.1.20" });
     await expect.poll(() => at.nudged.raised.length).toBe(1);
@@ -790,7 +790,7 @@ describe("a computer that connects on an older version than the home's", () => {
       `The last update was refused. ${refusal.join(" ")}`,
     );
     expect(at.nudged.updates).toEqual([at.deviceId]);
-    expect(at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    expect(at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.kept()).toBe("the copy it kept");
     expect(running.state().contact).toBe("in-reach");
 
@@ -800,7 +800,7 @@ describe("a computer that connects on an older version than the home's", () => {
     expect(at.nudged.updates).toEqual([at.deviceId]);
   });
 
-  it("is left on its version once the captain said Not now for that gap, and a task's wait recalls the card, not an update", async () => {
+  it("is left on its version once the person said Not now for that gap, and a task's wait recalls the card, not an update", async () => {
     const at = await world({ kept: true, nudge: true });
     const id = deviceUpdateCardId(at.deviceId);
     at.nudged.chosen.set(
@@ -824,9 +824,9 @@ describe("a computer that connects on an older version than the home's", () => {
     at.nudged.chosen.set(deviceUpdateCardId(at.deviceId), "dismissed");
     const before = at.start({ appVersion: "0.1.20" });
     expect(await before.ended).toBe("updated");
-    // Back on this Mac's version, the update ends inside the test, its crew carried on.
+    // Back on this Mac's version, the update ends inside the test, its studio carried on.
     at.start({ appVersion: HOME_APP });
-    await expect.poll(() => at.crew).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
+    await expect.poll(() => at.studio).toEqual([`paused ${at.deviceId}`, `resumed ${at.deviceId}`]);
     expect(at.view()?.otherVersion).toBeUndefined();
     expect(at.nudged.updates).toEqual([at.deviceId]);
     expect(at.nudged.raised).toEqual([]);
@@ -852,14 +852,14 @@ describe("a computer that connects on an older version than the home's", () => {
     await expect.poll(() => at.nudged.raised.length).toBe(1);
     expect(at.overRemoteLogin).toEqual([at.deviceId]);
     expect(at.nudged.updates).toEqual([at.deviceId]);
-    // Asked before anything there stops, its crew never paused.
-    expect(at.crew).toEqual([]);
+    // Asked before anything there stops, its studio never paused.
+    expect(at.studio).toEqual([]);
     expect(at.nudged.raised[0]?.body).not.toContain("The last update was refused.");
   });
 });
 
 describe("a computer that reaches its home through the home's SSH connection", () => {
-  it("gets this Mac's Firstmate through the route that connection keeps, never at an address", async () => {
+  it("gets this Mac's GM through the route that connection keeps, never at an address", async () => {
     const pairing = new DevicePairing({
       dir: join(scratchDir("heygm-update-home-"), "devices"),
       onProblem: () => {},

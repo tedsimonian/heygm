@@ -14,14 +14,14 @@ import { openSize, openWindow } from "./window";
 test("Settings' dictation key, while it waits for a key, speaks German", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: "de" },
     },
-    "inf:settings:dictation:get": { enabled: true, key: "AltRight" },
+    "gm:settings:dictation:get": { enabled: true, key: "AltRight" },
   });
   await openWindow(bridge);
   const de = <T,>(words: () => T): T => inLanguage("de", words);

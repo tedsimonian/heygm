@@ -5,7 +5,7 @@ import { savedCardAnswers } from "./savedCardAnswers";
 import { useShellStore } from "./store";
 
 /**
- * INF-2710: the captain chose "Keep picks across restarts" - a card's unsent
+ * The person chose "Keep picks across restarts" - a card's unsent
  * picks are saved on this computer until the card closes. The journey
  * (tests/e2e/card-minimize.spec.ts) shows them coming back after a restart;
  * this file holds what the saved copy keeps as the shell's readings change.
@@ -30,7 +30,7 @@ function windowStorage() {
 const plan: Card = {
   id: "card-bc46286c-large-files-plan",
   taskId: "large-files",
-  author: "crewmate",
+  author: "helper",
   meta: "helper 1",
   priority: 20,
   title: "Plan: restructure the 39 files over 2,000 lines in 29 pieces",
@@ -44,7 +44,7 @@ const plan: Card = {
   createdAt: 1_000,
 };
 
-/** The captain's own picks on it: every recommendation, so none reads as changed. */
+/** The person's own picks on it: every recommendation, so none reads as changed. */
 const picked: FrameAnswers = {
   answered: 6,
   of: 6,
@@ -117,7 +117,7 @@ describe("a card's saved picks", () => {
     expect(savedCardAnswers(storage)).toEqual({});
   });
 
-  it("are dropped when the captain takes every pick back", () => {
+  it("are dropped when the person takes every pick back", () => {
     state().setCardAnswers(plan.id, picked);
     state().setCardAnswers(plan.id, cleared);
     expect(savedCardAnswers(storage)).toEqual({});

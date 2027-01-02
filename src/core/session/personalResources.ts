@@ -87,7 +87,7 @@ export function personalResources(
   const skills = folders
     // The skill `heygm-axi setup` writes is the person's own: it points
     // their agents at a command that reads HeyGM as them, so it stays in
-    // their folder and is never handed to a crewmate.
+    // their folder and is never handed to a helper.
     .filter((skill) => skill.name !== HEYGM_COMMAND && !excluded.has(skill.name))
     .slice(0, 256)
     .flatMap((skill) => {

@@ -10,7 +10,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// INF-8988's approved part 1: with no batch version under it, the change
+// With no batch version under it, the change
 // reading measures from where the version meets a freshly fetched default
 // branch, so main's commits newer than this folder's last fetch are never
 // counted as the change's own.

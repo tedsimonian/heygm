@@ -325,7 +325,7 @@
       "left": {
         "top": [
           "open-prs",
-          "crew-reports"
+          "studio-reports"
         ],
         "bottom": [
           "tokyo-clock",
@@ -346,7 +346,7 @@
         "north-pier",
         "south-pier"
       ],
-      "crew-reports": [
+      "studio-reports": [
         "south-pier"
       ],
       "token-watch": [
@@ -375,7 +375,7 @@
       "order": 20
     },
     {
-      "id": "crew-reports",
+      "id": "studio-reports",
       "preferred": {
         "x": "left",
         "y": "top"
@@ -412,7 +412,7 @@
       "focus": null,
       "column": [
         "open-prs",
-        "crew-reports",
+        "studio-reports",
         "tokyo-clock",
         "quota-glance",
         "token-watch"
@@ -430,7 +430,7 @@
       "focus": "south-pier",
       "column": [
         "open-prs",
-        "crew-reports",
+        "studio-reports",
         "tokyo-clock",
         "quota-glance"
       ]

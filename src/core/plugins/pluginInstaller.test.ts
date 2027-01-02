@@ -22,7 +22,7 @@ import { retiredGrantWords } from "@shared/plugins/manifest";
 import { runbookPanelSlice } from "@shared/runbooks";
 import { READ_WORDS, viewWords } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
-import { runbookGuidesRead } from "../../../tests/helpers/firstmateGuides";
+import { runbookGuidesRead } from "../../../tests/helpers/gmGuides";
 import {
   harness,
   installSources,
@@ -47,7 +47,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 describe("PluginInstaller", () => {
-  it("fetches and checks a folder, asks on one consent card, and adds nothing until the captain's click", async () => {
+  it("fetches and checks a folder, asks on one consent card, and adds nothing until the person's click", async () => {
     const h = await harness();
     const sentinel = join(h.root, "panel-ran");
     const source = h.plugin("token-watch", {
@@ -67,7 +67,7 @@ describe("PluginInstaller", () => {
           { id: "decline", label: "Don't add", effect: { kind: "host", op: "decline-plugin" } },
         ],
       });
-      // What it reads in the captain's words in the open, the exact names under Full details.
+      // What it reads in the person's words in the open, the exact names under Full details.
       expect(card?.body).toContain(
         `${m.cardConsentReads()}</dt><dd>Your tasks and ${viewWords("v_usage_v1")}</dd>`,
       );
@@ -85,7 +85,7 @@ describe("PluginInstaller", () => {
       ).toThrow("only from the card controls");
       expect(h.records.installed()).toEqual([]);
 
-      // The captain's click adds it: files, record, one feed line, the panel.
+      // The person's click adds it: files, record, one feed line, the panel.
       h.supervisor.cardActions.act(consentCardId("token-watch"), "add");
       await h.settled();
       const [record] = h.records.installed();
@@ -136,7 +136,7 @@ describe("PluginInstaller", () => {
       expect(h.records.pending().map((record) => record.id)).toEqual(["clock-one", "clock-two"]);
 
       h.supervisor.cardActions.act(consentCardId("clock-one"), "decline");
-      // INF-1879: minimizing never grants or declines consent.
+      // Minimizing never grants or declines consent.
       h.supervisor.close(consentCardId("clock-two"));
       await h.settled();
       expect(h.records.pending().map((record) => record.id)).toEqual(["clock-two"]);
@@ -180,7 +180,7 @@ describe("PluginInstaller", () => {
         { "manifest.json": manifest({ version: undefined }), "panel.tsx": PANEL },
       ],
       [
-        // INF-2334: a host of its own is retired; it names an integration instead.
+        // A host of its own is retired; it names an integration instead.
         "sends-data",
         retiredGrantWords("net"),
         {
@@ -268,7 +268,7 @@ describe("PluginInstaller", () => {
       expect(updated?.pinned).not.toBe(first?.pinned);
       expect(updated?.installedAt).toBe(first?.installedAt);
 
-      // A version asking for more is the captain's call again; keeping the
+      // A version asking for more is the person's call again; keeping the
       // old one leaves it exactly as it was.
       writeFileSync(
         join(source, "manifest.json"),
@@ -314,7 +314,7 @@ describe("PluginInstaller", () => {
     }
   });
 
-  it("serves an added panel only what the captain agreed to, and never runs code dropped in after", async () => {
+  it("serves an added panel only what the person agreed to, and never runs code dropped in after", async () => {
     const h = await harness();
     const sentinel = join(h.root, "server-ran");
     const source = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
@@ -380,9 +380,9 @@ describe("PluginInstaller", () => {
       expect(entry).toContain('from "app-frame://lib/jsx-runtime.mjs"');
       expect(entry).not.toContain("app-plugin:");
       expect(h.personal.framePanelDir("installed", "token-watch", "0000000000000000")).toBeNull();
-      // An added panel is never handed out as one of the captain's own.
+      // An added panel is never handed out as one of the person's own.
       expect(h.personal.framePanelDir("yours", "token-watch", version)).toBeNull();
-      // The captain's own panels draw in a frame too (INF-2205 piece C), each
+      // The person's own panels draw in a frame too, each
       // under its own source and never as an added one.
       const mine = h.personal.snapshot().extensions.find((view) => view.id === "mine");
       const mineVersion = mine?.frame?.version ?? "";
@@ -467,14 +467,14 @@ describe("PluginInstaller", () => {
       expect(h.store.get("token-watch", "seen")).toBeUndefined();
       expect(h.installed()).toEqual([]);
       expect(await h.installer.uninstall("token-watch")).toEqual({ removed: false });
-      // The captain's own panels are not the installer's to remove.
+      // The person's own panels are not the installer's to remove.
       expect(await h.personal.remove("token-watch")).toEqual({ removed: false, committed: false });
     } finally {
       h.personal.dispose();
     }
   });
 
-  it("takes added panels back with the captain's own on the one switch, and brings them back", async () => {
+  it("takes added panels back with the person's own on the one switch, and brings them back", async () => {
     const h = await harness();
     mkdirSync(join(h.paths.personalWorkspaceDir, "mine"), { recursive: true });
     writeFileSync(join(h.paths.personalWorkspaceDir, "mine", "panel.tsx"), PANEL);
@@ -707,7 +707,7 @@ describe("PluginInstaller", () => {
     }
   });
 
-  it("INF-3307 audit: sweeps staging folders a quit mid-install left behind when the app starts again", async () => {
+  it("HGM-3307 audit: sweeps staging folders a quit mid-install left behind when the app starts again", async () => {
     const h = await harness();
     const waiting = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
     const added = h.plugin("clock", {
@@ -830,7 +830,7 @@ describe("PluginInstaller", () => {
 const LOOK = join(process.cwd(), "tests", "fixtures", "panel-settings", "look");
 
 describe('a panel that asks to move tasks (docs/ui-plugins.md, "A panel\'s cards", piece 4)', () => {
-  it("says so on its consent card in the captain's words, and is served moves only once he agrees", async () => {
+  it("says so on its consent card in the person's words, and is served moves only once he agrees", async () => {
     const h = await harness();
     const source = h.plugin("task-desk", {
       "manifest.json": manifest({ title: "Task desk", sql: undefined, moves: true }),
@@ -854,7 +854,7 @@ describe('a panel that asks to move tasks (docs/ui-plugins.md, "A panel\'s cards
     }
   });
 
-  // Intent: INF-2334 piece 1, the captain's "every panel": an added panel's
+  // Intent: The person's "every panel": an added panel's
   // consent card lists each integration it names, and an update naming more
   // asks again.
   it("lists the integrations an added panel names on its consent card, and asks again when an update names more", async () => {
@@ -908,7 +908,7 @@ describe('a panel that asks to move tasks (docs/ui-plugins.md, "A panel\'s cards
 
 // Intent: the approved plan's "one approval card line per setting": a panel
 // from elsewhere that names settings it may change lists each on its consent
-// card, is served them only once the captain agrees, never a setting the host
+// card, is served them only once the person agrees, never a setting the host
 // keeps from panels, and asks again when an update names more.
 // Fixture: the look panel's own manifest and code (tests/fixtures/panel-settings/look).
 describe('a panel that names settings it may change (docs/ui-plugins.md, "Changing settings")', () => {
@@ -922,7 +922,7 @@ describe('a panel that names settings it may change (docs/ui-plugins.md, "Changi
     "panel.tsx": readFileSync(join(LOOK, "panel.tsx"), "utf8"),
   });
 
-  it("lists each setting on its consent card and is granted them only once the captain agrees", async () => {
+  it("lists each setting on its consent card and is granted them only once the person agrees", async () => {
     const h = await harness();
     // Every setting a panel may name, so each one's line is read.
     const source = h.plugin("look", look(PANEL_CHANGE_NAMES));
@@ -995,13 +995,13 @@ describe('a panel that names settings it may change (docs/ui-plugins.md, "Changi
   });
 });
 
-// Intent: INF-1177 piece 3, accepted by the captain: guidance-only runbooks use the
+// Intent: Accepted by the person: guidance-only runbooks use the
 // existing installer consent, replace a declared built-in and reach both places.
 // Fixture: the shipped lessons skill and its real tested HTML parts, plus the
 // shipped Common workflows section. Real folder, local git and npm pack reads.
 describe("adding runbooks through the panel installer's consent", () => {
   it("keeps a personal runbook copy's id reserved when adding guidance from elsewhere", async () => {
-    // Intent: INF-1177 piece 4 keeps the captain's editable copy as the served source.
+    // Intent: An earlier task keeps the person's editable copy as the served source.
     const h = await harness();
     try {
       h.books.copy("sequences", "my-workflows", "My workflows");
@@ -1034,10 +1034,10 @@ describe("adding runbooks through the panel installer's consent", () => {
           description: "Plan and build with the studio's guidance.",
           author: "Studio",
           version: "1.0.0",
-          firstmate: "firstmate.json",
+          gm: "gm.json",
           replaces: "sequences",
         }),
-        "firstmate.json": JSON.stringify(
+        "gm.json": JSON.stringify(
           readFileSync(
             join(process.cwd(), "resources/runbooks/sequences/guide.md"),
             "utf8",
@@ -1074,10 +1074,10 @@ describe("adding runbooks through the panel installer's consent", () => {
           description: "Plan and build with the studio's guidance.",
           author: "Studio",
           version: "1.0.0",
-          firstmate: "firstmate.json",
+          gm: "gm.json",
           replaces: "sequences",
         }),
-        "firstmate.json": JSON.stringify(
+        "gm.json": JSON.stringify(
           readFileSync(
             join(process.cwd(), "resources/runbooks/sequences/guide.md"),
             "utf8",
@@ -1097,13 +1097,13 @@ describe("adding runbooks through the panel installer's consent", () => {
       h.personal.dispose();
     }
   });
-  // The captain's answer to the review of the install sources change: removing
+  // The person's answer to the review of the install sources change: removing
   // a runbook the policy blocks turns the built-in it replaced back on, so the
-  // removal changes nothing the crew is served (docs/runbooks.md, "Adding and removing").
+  // removal changes nothing the studio is served (docs/runbooks.md, "Adding and removing").
   // A built-in serves in a blocked runbook's place only while that runbook's
   // own switch is on, so removal turns it on only then.
   for (const switched of ["on", "off"] as const) {
-    it(`leaves the crew served what it was served when a blocked runbook switched ${switched} is removed`, async () => {
+    it(`leaves the studio served what it was served when a blocked runbook switched ${switched} is removed`, async () => {
       const id = "studio-workflows";
       let policy = UNMANAGED;
       const h = await harness({ policy: () => policy });
@@ -1115,10 +1115,10 @@ describe("adding runbooks through the panel installer's consent", () => {
             description: "Plan and build with the studio's guidance.",
             author: "Studio",
             version: "1.0.0",
-            firstmate: "firstmate.json",
+            gm: "gm.json",
             replaces: "sequences",
           }),
-          "firstmate.json": JSON.stringify(
+          "gm.json": JSON.stringify(
             readFileSync(
               join(process.cwd(), "resources/runbooks/sequences/guide.md"),
               "utf8",
@@ -1148,10 +1148,10 @@ describe("adding runbooks through the panel installer's consent", () => {
       }
     });
   }
-  // The captain's ask that a panel pressed in once may start sound afterwards
+  // The person's ask that a panel pressed in once may start sound afterwards
   // with no new press, until the panel goes (docs/live-prototype-security.md,
   // "Sound"): removing the runbook that brings a panel is its going too.
-  it("forgets the captain's press in a runbook's panel when the runbook is removed", async () => {
+  it("forgets the person's press in a runbook's panel when the runbook is removed", async () => {
     const h = await harness();
     const id = "studio-workflows";
     try {
@@ -1197,12 +1197,12 @@ describe("adding runbooks through the panel installer's consent", () => {
           description: "Plan and build with the studio's guidance.",
           author: "Studio",
           version: "1.0.0",
-          firstmate: "firstmate.json",
+          gm: "gm.json",
           skills: "skills",
           panels: ["panels/token-watch"],
           replaces: "sequences",
         }),
-        "firstmate.json": JSON.stringify(
+        "gm.json": JSON.stringify(
           readFileSync(
             join(process.cwd(), "resources/runbooks/sequences/guide.md"),
             "utf8",
@@ -1269,7 +1269,7 @@ describe("adding runbooks through the panel installer's consent", () => {
         expect(() => h.supervisor.cardActions.act(consentCardId(id), "add", "frame")).toThrow(
           "only from the card controls",
         );
-        // INF-1879: explicit refusal, not the minimize corner, ends consent.
+        // Explicit refusal, not the minimize corner, ends consent.
         h.supervisor.cardActions.act(consentCardId(id), "decline");
         await h.settled();
         expect(h.records.pending()).toEqual([]);
@@ -1324,7 +1324,7 @@ describe("adding runbooks through the panel installer's consent", () => {
         await h.personal.refresh();
         h.books.set("lessons", false);
         for (const place of ["project", "personal"] as const) {
-          const skills = h.books.crew({
+          const skills = h.books.studio({
             kind: "implement",
             place,
             delivery: "direct-pr",
@@ -1348,7 +1348,7 @@ describe("adding runbooks through the panel installer's consent", () => {
           new SettingsStore(h.db),
           () => [join(h.paths.pluginsDir, id)],
         );
-        expect(reopened.firstmate()).toEqual(h.books.firstmate());
+        expect(reopened.gm()).toEqual(h.books.gm());
         await h.installer.install({
           source: "path",
           spec: join(h.paths.pluginsDir, id, "panels/token-watch"),
@@ -1395,7 +1395,7 @@ describe("adding runbooks through the panel installer's consent", () => {
             description: "",
             author: "Studio",
             version: "1",
-            firstmate: "../outside.md",
+            gm: "../outside.md",
           }),
         },
         {

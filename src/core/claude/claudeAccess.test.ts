@@ -14,7 +14,7 @@ import {
 
 /**
  * What HeyGM reads of the Claude access an organization or the person
- * set up for Claude Code (INF-3449, the captain's words: "accept the
+ * set up for Claude Code (the person's words: "accept the
  * company's setup first" and, of the person's own settings, "Yes. Take the
  * gateway address and token command from the person's own Claude settings
  * too"). The reader is the client library's own, over a scratch Claude
@@ -114,7 +114,7 @@ describe("Claude access set up for Claude Code", () => {
     expect(read.access).toBeUndefined();
     // An address alone still reaches sessions, as it reaches Claude Code,
     // and the row names whose address the subscription's requests go to,
-    // as the captain chose an account's row to say where its access comes
+    // as the person chose an account's row to say where its access comes
     // from.
     expect(accessFlagSettings(read)).toEqual({
       env: { ANTHROPIC_BASE_URL: "https://proxy.example.com" },
@@ -152,7 +152,7 @@ describe("Claude access set up for Claude Code", () => {
   });
 });
 
-it("blocks managed Bedrock and unreadable policy at the shared Claude work boundary (INF-4973)", async () => {
+it("blocks managed Bedrock and unreadable policy at the shared Claude work boundary", async () => {
   await expect(
     assertClaudeWorkSettings(planted({ env: { CLAUDE_CODE_USE_BEDROCK: "1" } })),
   ).rejects.toThrow("send work to Amazon Bedrock");
@@ -164,7 +164,7 @@ it("blocks managed Bedrock and unreadable policy at the shared Claude work bound
   await expect(assertClaudeWorkSettings(planted())).resolves.toBeUndefined();
 });
 
-// INF-12340's reproduction of #877: the client applies its organization's server-managed
+// An earlier task's reproduction of #877: the client applies its organization's server-managed
 // policy from its own copy in the account's folder, which the library's reader leaves
 // unread, so the policy read before each start hands that copy over.
 it("reads the organization's policy from the account's own copy, and a copy the client cannot read as none", async () => {

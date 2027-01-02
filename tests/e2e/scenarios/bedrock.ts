@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { FIRSTMATE_PERSONA, KIND_CLASSIFIER_OPENING } from "../../../src/core/pi/piResources";
+import { GM_PERSONA, KIND_CLASSIFIER_OPENING } from "../../../src/core/pi/piResources";
 import { STARTER_SLOTS } from "../../../src/shared/modelSlots";
 import { BEDROCK_PROVIDER_ID } from "../../../src/shared/providers";
 import { bedrockEvent as event } from "../../helpers/bedrockEventStream";
@@ -28,8 +28,8 @@ export const PLACED_CLAUDE_CONTROL_REPORT = "The placed Claude environment revie
 /** The ambient control reports once and closes its turn without waiting for a steer. */
 export const placedClaudeControl: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream || !body.includes(PLACED_CLAUDE_CONTROL_PROMPT)) return;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream || !body.includes(PLACED_CLAUDE_CONTROL_PROMPT)) return;
     if (calledTool(body, "report") || latestUserTail.includes(PLACED_CLAUDE_CONTROL_REPORT))
       return { text: "done" };
     return { calls: [{ name: "report", args: { text: PLACED_CLAUDE_CONTROL_REPORT } }] };
@@ -39,8 +39,8 @@ export const BEDROCK_MODEL =
   Object.entries(STARTER_SLOTS[BEDROCK_PROVIDER_ID] ?? {}).find(
     ([id, slots]) => id.startsWith("us.") && slots.includes("medium"),
   )?.[0] ?? "";
-export const BEDROCK_CREW_WORDS = "Ask the Bedrock crew to review this fixture.";
-export const BEDROCK_CREW_TITLE = "Bedrock role check";
+export const BEDROCK_STUDIO_WORDS = "Ask the Bedrock studio to review this fixture.";
+export const BEDROCK_STUDIO_TITLE = "Bedrock role check";
 export const BEDROCK_REPLY = "Bedrock answered this turn.";
 export const BEDROCK_KEY = "disposable-bedrock-key";
 export const BEDROCK_PROFILE = "hermetic-bedrock";
@@ -57,7 +57,7 @@ export const DENIED_BEDROCK_MODEL =
   Object.entries(STARTER_SLOTS[BEDROCK_PROVIDER_ID] ?? {}).find(
     ([id, slots]) => id.startsWith("us.") && slots.includes("low"),
   )?.[0] ?? "";
-export const BEDROCK_CREW_RESULT = "The fixture review is complete.";
+export const BEDROCK_STUDIO_RESULT = "The fixture review is complete.";
 export const SHARED_BEDROCK_ROWS = [
   { id: "acct_bedrock_primary", region: "us-west-2" },
   { id: "acct_bedrock_restored", region: "us-east-1" },
@@ -187,7 +187,7 @@ export function removeBedrockProfile(home: string): void {
 
 export const BEDROCK_FIXTURE_USAGE = { inputTokens: 5000, outputTokens: 500, totalTokens: 5500 };
 
-type BedrockFixtureRole = "reply-check" | "decision" | "firstmate" | "crew";
+type BedrockFixtureRole = "reply-check" | "decision" | "gm" | "studio";
 
 export async function startBedrockStandIn() {
   const inferenceResponses: Array<{
@@ -235,14 +235,14 @@ export async function startBedrockStandIn() {
     const signed =
       authorization === `Bearer ${BEDROCK_KEY}` ||
       (profileId === acceptedProfile && region !== undefined);
-    // Reply checks carry the captain's words as data, not as a work request.
+    // Reply checks carry the person's words as data, not as a work request.
     const role = isReplyCheck(body)
       ? "reply-check"
       : body.includes(KIND_CLASSIFIER_OPENING)
         ? "decision"
-        : body.includes(FIRSTMATE_PERSONA)
-          ? "firstmate"
-          : "crew";
+        : body.includes(GM_PERSONA)
+          ? "gm"
+          : "studio";
     const requestNumber = calls.push({ model, check, signed, profileId, region, role });
     if (check && pauseRechecks) await pauseRechecks;
     const refusal = !signed
@@ -268,22 +268,25 @@ export async function startBedrockStandIn() {
     }
     response.writeHead(200, { "content-type": "application/vnd.amazon.eventstream" });
     const spawn =
-      role === "firstmate" && body.includes(BEDROCK_CREW_WORDS) && !body.includes("toolUseId");
+      role === "gm" && body.includes(BEDROCK_STUDIO_WORDS) && !body.includes("toolUseId");
     const report =
-      !check && role === "crew" && body.includes(BEDROCK_CREW_WORDS) && !body.includes("toolUseId");
+      !check &&
+      role === "studio" &&
+      body.includes(BEDROCK_STUDIO_WORDS) &&
+      !body.includes("toolUseId");
     const tool = spawn
       ? {
-          name: "spawn_crewmate",
+          name: "spawn_helper",
           args: {
-            title: BEDROCK_CREW_TITLE,
+            title: BEDROCK_STUDIO_TITLE,
             goal: "Review the supplied fixture.",
-            user_words: BEDROCK_CREW_WORDS,
+            user_words: BEDROCK_STUDIO_WORDS,
             constraints: [{ kind: "read-only" }],
             shape: { rigor_ask: "quick" },
           },
         }
       : report
-        ? { name: "report", args: { text: BEDROCK_CREW_RESULT } }
+        ? { name: "report", args: { text: BEDROCK_STUDIO_RESULT } }
         : undefined;
     const answer =
       role === "reply-check" ? "ordinary" : role === "decision" ? "research" : BEDROCK_REPLY;

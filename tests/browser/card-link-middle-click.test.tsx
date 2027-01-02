@@ -24,16 +24,14 @@ const THREAD = "https://www.electronjs.org/docs/latest/api/shell";
 const ANSWER = `It is at ${THREAD} for now.`;
 
 const threadLinks = () => [
-  ...document.querySelectorAll<HTMLElement>(
-    `${SHOWN_ENTRY} [data-thread-message="firstmate"] a[href]`,
-  ),
+  ...document.querySelectorAll<HTMLElement>(`${SHOWN_ENTRY} [data-thread-message="gm"] a[href]`),
 ];
 
 test("a middle click on a card body's link or a thread's address asks the opener once, as a click does", async () => {
   const home = subscribed(await seededHome({ title: TITLE, link: LINK, answer: ANSWER }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
-  bridge.answer("inf:app:open-external", { ok: true });
+  bridge.answer("gm:app:open-external", { ok: true });
   await page.viewport(1280, 820);
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
@@ -42,16 +40,14 @@ test("a middle click on a card body's link or a thread's address asks the opener
 
   // Section: a middle click on the body's link asks the opener for its address once.
   await frame.getByRole("link", { name: LINK.name }).click({ button: "middle" });
-  await expect.poll(() => bridge.requests("inf:app:open-external")).toEqual([[LINK.href]]);
+  await expect.poll(() => bridge.requests("gm:app:open-external")).toEqual([[LINK.href]]);
 
-  // Section: a script's middle click on the thread's address opens nothing; the captain's own asks once.
+  // Section: a script's middle click on the thread's address opens nothing; the person's own asks once.
   await expect.poll(() => threadLinks().map((link) => link.getAttribute("href"))).toEqual([THREAD]);
   const [link] = threadLinks();
   if (!link) throw new Error("The answer drew no link");
   link.dispatchEvent(new MouseEvent("auxclick", { button: 1, bubbles: true, cancelable: true }));
   await userEvent.click(link, { button: "middle" });
-  await expect
-    .poll(() => bridge.requests("inf:app:open-external"))
-    .toEqual([[LINK.href], [THREAD]]);
+  await expect.poll(() => bridge.requests("gm:app:open-external")).toEqual([[LINK.href], [THREAD]]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

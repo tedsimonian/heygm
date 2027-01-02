@@ -8,7 +8,7 @@ import { hoursMoveAskedLine, hoursMovedLine } from "./hoursEnd";
 import { hoursHost, hoursTask, MACBOOK, MINI } from "./hoursEndTestKit";
 
 /**
- * INF-17148: the Czech lines for a task moved, paused or resumed by hours
+ * The Czech lines for a task moved, paused or resumed by hours
  * read correctly when the computer is the one being used. The catalog gives
  * Czech one form of this computer, "tento počítač", so a line may name it
  * only where that form is right, never after "z počítače" or "na počítači".

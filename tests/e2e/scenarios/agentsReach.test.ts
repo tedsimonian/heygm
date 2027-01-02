@@ -8,7 +8,7 @@ import { MOCK_REVIEWED_BUILDER_REPORT } from "./reviewedTier";
 const CHANGE = "pull request #55 https://github.com/o/meterlab/pull/55";
 const HEAD = "a63a769f877faa5787a91c3ddc4fa9af4e603463";
 
-/** The first mate's relay of the captain's reading request (`REACH_READ_WORDS`). */
+/** The GM's relay of the person's reading request (`REACH_READ_WORDS`). */
 const READ_STEER: TypedWake = {
   facts: { kind: "response-request", requestId: "d3d80450", guidance: REACH_READ_STEER },
 };
@@ -24,7 +24,7 @@ const NOTICE: TypedWake = {
 };
 
 /**
- * INF-3603: `agents-reach.spec.ts` section 1 waited 30 seconds for the
+ * `agents-reach.spec.ts` section 1 waited 30 seconds for the
  * builder's proof at the version it had just read green, and none came. When
  * the app's own check watch read the pushed version before the builder did,
  * it steered its notice into the builder's running reading turn, after the
@@ -64,8 +64,8 @@ test("the reviewed builder revalidates a green reading the check watch's notice 
 });
 
 /**
- * INF-3627, found by INF-3605: the same race when the watch's notice and the
- * captain's reading request are both due on the builder's lane as its turn
+ * Found by an earlier task: the same race when the watch's notice and the
+ * person's reading request are both due on the builder's lane as its turn
  * starts. The lane serves them as one message, a paragraph each
  * (`laneTurnText`), in the order they were queued. That message still asks
  * for the reading, so the builder never reads past it; a reader that passed
@@ -109,7 +109,7 @@ function readingBuilder() {
     const body = JSON.stringify({ messages });
     last = answerer({
       body,
-      isFirstmate: false,
+      isGm: false,
       wantsStream: true,
       latestUserTail: body,
       hasToolResults: messages.at(-1)?.role === "tool",

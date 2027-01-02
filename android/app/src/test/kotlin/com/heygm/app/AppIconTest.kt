@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 
 /**
- * INF-13687: the app named no icon, so the home screen, the app list, recent apps and Android's settings drew Android's
+ * The app named no icon, so the home screen, the app list, recent apps and Android's settings drew Android's
  * default one. The icon is read as a launcher reads it, from the installed app's own window.
  */
 @RunWith(RobolectricTestRunner::class)

@@ -8,8 +8,8 @@ import {
 import { SEAT_TOOL_NAMES, type SeatToolName, seatCommandWords } from "./seatRegistry";
 
 /**
- * The one words helper for served mentions of the 27 bridged crewmate app
- * tools (INF-9584 part 3, `served-words`).
+ * The one words helper for served mentions of the 27 bridged helper app
+ * tools (`served-words`).
  *
  * Until part 6 turns a runtime's switch on, mode is `"tools"` and every
  * mention renders the exact tool name (`emit_card`, `check_change`, `report`,
@@ -25,8 +25,8 @@ export type AppToolWordsMode = "tools" | "commands";
 
 /**
  * `"kept"`: text written now and read later by a reader whose words are not
- * known yet. `"seat"`: text the first mate reads while its tools are commands
- * (seatRegistry.ts); nothing saves it, so a crewmate's saved mode is never it.
+ * known yet. `"seat"`: text the GM reads while its tools are commands
+ * (seatRegistry.ts); nothing saves it, so a helper's saved mode is never it.
  */
 type StoredMode = AppToolWordsMode | "kept" | "seat";
 const currentMode = new AsyncLocalStorage<StoredMode | (() => StoredMode)>();
@@ -52,7 +52,7 @@ export function keepAppToolMentions<T>(work: () => T): T {
 }
 
 /**
- * Runs `work` in the first mate's words: its commands while `commands` says
+ * Runs `work` in the GM's words: its commands while `commands` says
  * so, otherwise its tools. Asked at each mention, since a drain or a message
  * starts before the seat attaches and learns which runtime serves it.
  */
@@ -73,26 +73,26 @@ export function appToolWordsMode(): AppToolWordsMode {
 }
 
 /**
- * Names a first mate tool in text written for it: its command while its tools
- * are commands, and otherwise the tool, in a crewmate's words too, so a
- * crewmate reads the first mate's tool by the one name every record gives it.
+ * Names a GM tool in text written for it: its command while its tools
+ * are commands, and otherwise the tool, in a helper's words too, so a
+ * helper reads the GM's tool by the one name every record gives it.
  */
 export function seatTool(tool: SeatToolName): string {
   return storedMode() === "seat" ? (seatCommandWords(tool) ?? tool) : tool;
 }
 
 /**
- * A first mate tool named in fixed text. Prose also uses `tasks`, `knowledge`
+ * A GM tool named in fixed text. Prose also uses `tasks`, `knowledge`
  * and `integrations` as ordinary words, so those count only in wording that
  * can mean nothing but the tool; other text names them through `seatTool`.
  * A name already written as its command's verb is left alone, so rewording
  * twice changes nothing.
  */
-// i18n-exempt: matches wording served to the first mate in English
+// i18n-exempt: matches wording served to the GM in English
 const NAMED_SEAT_TOOL = new RegExp(
   [
     "(?:[Tt]he )?(?<named>tasks|knowledge|integrations) (?:tool|query)(?!\\w)",
-    "tasks(?= by key\\b| with projects\\b| key read\\b|/crew_status\\b)",
+    "tasks(?= by key\\b| with projects\\b| key read\\b|/studio_status\\b)",
     "(?<=\\w_\\w+, or )tasks(?!\\w)",
     "(?<=the task board or )tasks(?!\\w)",
     "integrations(?= shows only\\b| read the same\\b| lists it\\b)",
@@ -105,13 +105,13 @@ const NAMED_SEAT_TOOL = new RegExp(
 );
 
 /** A read the app's text names in words, such as `app_state read models.offered, args {"id": "..."}`. */
-// i18n-exempt: matches wording served to the first mate in English
+// i18n-exempt: matches wording served to the GM in English
 const NAMED_APP_READ =
   /(?<![\w{:.-])app_state read (?<read>[\w-]+(?:\.[\w-]+)+)(?:, args (?<args>\{[^{}\n]*\}))?/g;
 
 /**
- * Fixed app text, such as a prompt or a tool's description, with each first
- * mate tool it names as its command. A read named in words becomes the flags
+ * Fixed app text, such as a prompt or a tool's description, with each
+ * GM tool it names as its command. A read named in words becomes the flags
  * that run it: copied as words it is a line the command refuses.
  */
 export function inSeatCommands(text: string): string {
@@ -128,7 +128,7 @@ export function inSeatCommands(text: string): string {
 }
 
 /**
- * Fixed app text in the reader's words (`inSeatCommands` for a first mate
+ * Fixed app text in the reader's words (`inSeatCommands` for a GM
  * served commands). Only for words the app wrote: a person's own words that
  * happen to name a tool stay as they wrote them.
  */
@@ -136,7 +136,7 @@ export function seatWords(text: string): string {
   return storedMode() === "seat" ? inSeatCommands(text) : text;
 }
 
-/** All 27 bridged crewmate app tool names, in registry order. */
+/** All 27 bridged helper app tool names, in registry order. */
 export const BRIDGED_APP_TOOL_NAMES: readonly BridgedAppToolName[] = APP_TOOL_COMMANDS.flatMap(
   (entry) => entry.verbs.map((verb) => verb.tool),
 );
@@ -150,7 +150,7 @@ export const DISTINCTIVE_BRIDGED_APP_TOOLS: readonly BridgedAppToolName[] =
   BRIDGED_APP_TOOL_NAMES.filter((name) => name.includes("_"));
 
 /**
- * Names a bridged crewmate app tool in served text: the tool name in `"tools"`
+ * Names a bridged helper app tool in served text: the tool name in `"tools"`
  * mode, or `<command> <verb>` in `"commands"` mode.
  */
 export function appTool(tool: BridgedAppToolName, given?: AppToolWordsMode): string {
@@ -195,7 +195,7 @@ export function renderAppToolMentions(text: string, given?: AppToolWordsMode): s
 /**
  * Renders the placeholders a kept text holds (`keepAppToolMentions`) in the
  * reader's words. The text also carries words people wrote, such as the
- * captain's, so a placeholder naming no bridged tool is left as it was.
+ * person's, so a placeholder naming no bridged tool is left as it was.
  */
 export function renderKeptAppToolMentions(
   text: string,

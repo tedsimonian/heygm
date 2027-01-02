@@ -4,7 +4,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { installedBindings } from "../design/core/installedKeys";
 
 /**
- * What pressed a card's button (INF-4175, docs/card-evidence.md "What a
+ * What pressed a card's button (docs/card-evidence.md "What a
  * click carries"): the shell says it beside the press, so a choice's record
  * shows how it was made. It only names the input; a press acts the same
  * whatever pressed it.

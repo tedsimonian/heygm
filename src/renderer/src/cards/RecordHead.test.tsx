@@ -1,4 +1,4 @@
-// The top of the task record's Info tab (INF-2261, the captain's pick:
+// The top of the task record's Info tab (the person's pick:
 // "Folded under the goal, closed, with their count in the fold's name").
 // The filing, plan-skip and words cases moved here from the record's frame
 // tests with the parts they read.
@@ -98,7 +98,7 @@ const goal = (detail: TaskDetail, open = false) =>
   renderToStaticMarkup(<RecordGoal detail={detail} open={open} onToggle={() => {}} />);
 
 describe("the goal and the fold under it", () => {
-  it("shows the goal whole, the captain's words folded closed with their count in its name", () => {
+  it("shows the goal whole, the person's words folded closed with their count in its name", () => {
     const words = '<script>alert("not HTML")</script>\nKeep this verbatim.';
     const detail = task({
       intent: { goal: "Ship", userWords: words } as TaskDetail["intent"],
@@ -121,7 +121,7 @@ describe("the goal and the fold under it", () => {
   it("keeps a filing's reason in the fold once it is no longer charted, its verdict until it closes", () => {
     const filing = {
       why: "it failed twice while I ran the suite",
-      originKey: "FI3-1",
+      originKey: "PI3-1",
       verdict: null,
     };
     const live = goal(task({ filing: { ...filing, verdict: "still real on main" } }));
@@ -137,7 +137,7 @@ describe("the goal and the fold under it", () => {
     ).toBe(undefined);
   });
 
-  it("keeps the first mate's declared plan-skip reason in the fold", () => {
+  it("keeps the GM's declared plan-skip reason in the fold", () => {
     const html = goal(task({ skippedPlanBecause: "One title; inspect it" }));
     expect(textOf(find(html, "data-record-plan-skip"))).toBe("One title; inspect it");
     expect(textOf(find(html, "data-record-words-fold"))).toBe("Why there was no plan");
@@ -149,7 +149,7 @@ describe("the goal and the fold under it", () => {
       recordWordsFoldName(
         task({
           status: "active",
-          filing: { why: "flaky", originKey: "FI3-1", verdict: null },
+          filing: { why: "flaky", originKey: "PI3-1", verdict: null },
           asks: [ask("one", "why does this wait?", now)],
         }),
       ),
@@ -160,10 +160,10 @@ describe("the goal and the fold under it", () => {
 });
 
 describe("the head above the goal", () => {
-  it("leads with a charted filing's reason and the first mate's verdict", () => {
+  it("leads with a charted filing's reason and the GM's verdict", () => {
     const filing = {
       why: "it failed twice while I ran the suite",
-      originKey: "FI3-1",
+      originKey: "PI3-1",
       verdict: null,
     };
     const html = renderToStaticMarkup(
@@ -191,9 +191,9 @@ describe("the head above the goal", () => {
     );
   });
 
-  // INF-3169's plan, piece 3: "the facts on the record" - each delivery fact
+  // A plan, piece 3: "the facts on the record" - each delivery fact
   // the close as done recorded with how it is known, in the record's own
-  // labelled rows (the captain: the first drawing was "too inconsistent with
+  // labelled rows (the person: the first drawing was "too inconsistent with
   // surrounding UI"), under the closed line that says whose word closed it.
   it("lists a close as done's delivery facts as the record's Delivered row, each with how it is known", () => {
     const facts = [
@@ -241,7 +241,7 @@ describe("the head above the goal", () => {
     ).toMatch(/^Finished .*: The shoal is sounded\.$/);
   });
 
-  // INF-17283: "In every language, the desktop task record's Delivered row
+  // "In every language, the desktop task record's Delivered row
   // and Pull requests row show their labels and their fixed words in that
   // language." An older close's facts hold only the English it saved.
   it("words the Delivered row's label and how each fact is known in the window's language", () => {
@@ -267,9 +267,9 @@ describe("the head above the goal", () => {
     ]);
   });
 
-  // Intent (INF-17293): "the sentences a task record's Delivered row lists
+  // Intent: "the sentences a task record's Delivered row lists
   // read in the window's language, for closes saved from then on".
-  it("words a delivery fact in the window's language, the first mate's own words and an older close's line as saved", () => {
+  it("words a delivery fact in the window's language, the GM's own words and an older close's line as saved", () => {
     const facts = [
       {
         basis: "checked" as const,
@@ -324,7 +324,7 @@ describe("the head above the goal", () => {
     expect(amount?.attribs?.role).toBe("img");
   });
 
-  // Intent (INF-17525): "the values under a task record's Load and Cost labels
+  // Intent: "the values under a task record's Load and Cost labels
   // read in the window's language from the catalog".
   it("words the spend and its explanation in the window's language", () => {
     const spoken = (cost: TaskCostView) =>
@@ -370,7 +370,7 @@ describe("the head above the goal", () => {
     ).toBe("");
   });
 
-  // INF-6805: "there's no way to see children parts", and "the parts list
+  // "there's no way to see children parts", and "the parts list
   // should be foldable".
   it("lists a parent's parts in filing order in a fold, each with its word", () => {
     const merged = task({
@@ -434,7 +434,7 @@ describe("the head above the goal", () => {
     expect([...eight.matchAll(/data-record-part=/g)]).toHaveLength(8);
   });
 
-  // INF-6845's approved plan, piece 3: "the Info tab's Issue row" is
+  // An approved plan, piece 3: "the Info tab's Issue row" is
   // removed; a detail an older home still sends with an issue draws no row.
   it("draws no Issue row for a detail that still carries an issue", () => {
     const url = "https://github.com/octo/meter/issues/7";

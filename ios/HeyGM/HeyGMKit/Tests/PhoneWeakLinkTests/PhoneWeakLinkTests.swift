@@ -6,13 +6,13 @@ import XCTest
 @testable import HeyGMKit
 import PhoneTestIdentity
 
-/// INF-4326 (INF-4241's speed-ups): these checks drive no screen, and wait out real links and silences on real timers,
+/// An earlier task (an earlier task's speed-ups): these checks drive no screen, and wait out real links and silences on real timers,
 /// so they run on the Mac itself, beside the simulated devices, in the phone gate's weak-link part, with a phone identity
 /// kept only in memory (`ScratchPhone`).
-/// INF-2668, the captain: "i feel the ios app’s connection to the home has been flaky sometimes. it would flip between
+/// The person: "i feel the ios app’s connection to the home has been flaky sometimes. it would flip between
 /// out of reach and reaching a few times. this is especially prominent when the network condition is not strong like
-/// when i’m out on mobile." Each test is one of the seven checks of INF-2666's direction B, INF-2669's large catch-up or
-/// INF-6476's removal, run against the disposable real-core home through its relay, which shapes the path as a weak cell
+/// when i’m out on mobile." Each test is one of the seven checks of earlier tasks' large catch-up or
+/// An earlier task's removal, run against the disposable real-core home through its relay, which shapes the path as a weak cell
 /// does. Every connection dials the relay only.
 @MainActor final class PhoneWeakLinkTests: XCTestCase {
     /// The checks need the disposable home the phone gate starts for this part; a plain `swift test` of the package
@@ -50,7 +50,7 @@ import PhoneTestIdentity
     }
 
     /// A phone joined to a fresh home whose welcome names no address of its own, so every dial goes through the relay.
-    /// INF-2975, INF-7084: a wait that fails throws before `finish`, and a session left running dials again under the
+    /// A wait that fails throws before `finish`, and a session left running dials again under the
     /// same phone key once the next check pairs it, into that check's dial count, so it stops even when its check fails.
     private func joined() async throws -> ReadOnlySession {
         _ = try await home("remove")
@@ -154,7 +154,7 @@ import PhoneTestIdentity
         }
     }
 
-    /// INF-2666 measured a 1 KB/s link with 300 ms delay flipping between Out of reach and Reaching every 8 to 10 s,
+    /// An earlier task measured a 1 KB/s link with 300 ms delay flipping between Out of reach and Reaching every 8 to 10 s,
     /// never in reach, since its catch-up could not finish inside a fixed 10 s. The link carries this home's whole
     /// catch-up in about 40 s: 1 KB/s for a small record, faster for a grown one. A catch-up of several answers that
     /// outlasts the computer's own ping window is `testALargeCatchUpOnASlowLinkArrivesOnOneConnection`, and one answer
@@ -184,16 +184,16 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2669: the computer pings every 30 s and cut a phone whose answer had not come by the next ping, and its ping
+    /// The computer pings every 30 s and cut a phone whose answer had not come by the next ping, and its ping
     /// waited behind the catch-up on the same link, so at 1 KB/s a catch-up over about a minute was cut 60 s in and
     /// started over. It now writes in pieces, each followed by a ping a phone still receiving answers, and lets only a
     /// few seconds' worth go ahead of the answers, so the phone's own pings are answered during the catch-up too. Away
     /// from a computer whose card list grows by about 80 KB, the phone misses four card lists and the task board pushed
     /// with each, both as large as the home's record has grown. The home sends the lighter of a replay, which sends
-    /// only the newest card list and board whole (INF-3750's option C), and the phone's own re-read, whose board
-    /// leaves out the closed rows (INF-6832), so the link carries the lighter in about 85 s, at 1 KB/s or faster: a
+    /// only the newest card list and board whole, and the phone's own re-read, whose board
+    /// leaves out the closed rows, so the link carries the lighter in about 85 s, at 1 KB/s or faster: a
     /// slower link outlasts the phone's dial before the welcome. The newest list alone outlasts the phone's answer
-    /// wait and still arrives, in parts (INF-2832).
+    /// wait and still arrives, in parts.
     func testALargeCatchUpOnASlowLinkArrivesOnOneConnection() async throws {
         let session = try await joined()
         // The heavy cards and this connection leave the home shared with the other checks, even when this one fails.
@@ -208,7 +208,7 @@ import PhoneTestIdentity
         session.start()
         let first = Watch(session)
         try await inReach(session, first, within: 30)
-        // In reach comes before the board's first read (INF-3750); once it is read too, every first read has answered,
+        // In reach comes before the board's first read; once it is read too, every first read has answered,
         // so the phone can take a replay at the next welcome, and the home weighs one against a re-read.
         try await first.until(30, "the first board") { session.board != nil }
         session.stop()
@@ -235,7 +235,7 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2832: the phone hears a message only once it has arrived whole, and gives up on a read when nothing has
+    /// The phone hears a message only once it has arrived whole, and gives up on a read when nothing has
     /// arrived for `ReadOnlySession.answerWait`, so a reload whose card list took longer than that on a slow link was
     /// cut about 47 s in, every time, and never came in reach. The computer now sends a long frame in parts, each a
     /// whole message (`frame-parts`), so the phone hears every part. A card list of over 80 KB is read whole here, on
@@ -274,7 +274,7 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-14320: the phone hears a message only once all of it has arrived, and cuts a connection quiet for
+    /// The phone hears a message only once all of it has arrived, and cuts a connection quiet for
     /// `ReadOnlySession.patience` while it awaits no answer. The computer cut a long frame into parts a quarter of what
     /// it lets go ahead of an answer, measured on the link as it was, so a link that slowed after a fast spell carried
     /// the next frame in messages sized for the faster link, and the phone cut its own connection while one arrived.
@@ -353,7 +353,7 @@ import PhoneTestIdentity
         var level: Double { 0 }
     }
 
-    /// INF-17322: two traced iPhone calls lost 3.2 s and 1.3 s of the captain's words, each after exactly the 20 pieces of
+    /// Two traced iPhone calls lost 3.2 s and 1.3 s of the person's words, each after exactly the 20 pieces of
     /// speech a phone then sent unanswered. The computer ends a frame it began before anything else, so its answers to speech
     /// wait behind a long card list, while the speech itself arrives. The list of a megabyte takes about 8 s here.
     func testWordsSaidOnACallWhileALongCardListArrivesAreSent() async throws {
@@ -397,7 +397,7 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2832: a computer that answers the phone's pings but never a read, and sends nothing else, is stuck. Hearing
+    /// A computer that answers the phone's pings but never a read, and sends nothing else, is stuck. Hearing
     /// every part of a long answer changes nothing for it: the phone still cuts it `ReadOnlySession.answerWait` after
     /// the read, though its pings were answered all along, and dials again.
     func testAReadNeverAnsweredIsStillCut() async throws {
@@ -436,11 +436,11 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2666 measured a record standing in for the captain's, in reach on a good link, then weakened to 4 KB/s and
+    /// An earlier task measured a record standing in for the person's, in reach on a good link, then weakened to 4 KB/s and
     /// dropped: six dials, each cut 10 s in, for the whole weak spell, though the welcome replayed nothing missed. The
     /// home's own record is used here, since cards seeded into it would stay for the journeys sharing the home. The
     /// home counts the first reads it answers, so the redial is seen reading none of them again; its bytes stay under
-    /// the first dial's, whose own size follows how light the first reads are (INF-3764's board without closed rows).
+    /// the first dial's, whose own size follows how light the first reads are (an earlier task's board without closed rows).
     func testADropOnAWeakLinkComesBackFromTheReplay() async throws {
         let session = try await joined()
         let watch = Watch(session)
@@ -473,7 +473,7 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2666 measured a 3 s stall with a network change during it: the 2 s check cut the live connection, the line
+    /// An earlier task measured a 3 s stall with a network change during it: the 2 s check cut the live connection, the line
     /// said Reaching for a second, and the phone buzzed. The network change is `start()` on the running session.
     func testAStallWithANetworkChangeKeepsTheConnection() async throws {
         let session = try await joined()
@@ -527,8 +527,8 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-2666 measured a 50 s outage: 12 dials meanwhile, at most 5 s apart. Out of reach is named once the
-    /// computer was quiet for the captain's 20 s, and its return buzzes, since the line said Out of reach.
+    /// An earlier task measured a 50 s outage: 12 dials meanwhile, at most 5 s apart. Out of reach is named once the
+    /// computer was quiet for the person's 20 s, and its return buzzes, since the line said Out of reach.
     func testAnOutageDialsSeldomAndFindsTheReturn() async throws {
         let session = try await joined()
         let watch = Watch(session)
@@ -543,14 +543,14 @@ import PhoneTestIdentity
         let tries = during.dials.count - before.dials.count + during.refused - before.refused
         XCTAssertLessThanOrEqual(tries, 6, "At most 6 dials in 50 s")
         let named = try XCTUnwrap(watch.seen.first { $0.at > gone && $0.reach == "lost" }, "Out of reach was named")
-        XCTAssertEqual(named.at - quiet, 20, accuracy: 1.5, "Named once the computer was quiet for the captain's 20 s")
+        XCTAssertEqual(named.at - quiet, 20, accuracy: 1.5, "Named once the computer was quiet for the person's 20 s")
         _ = try await home("relay-online")
         try await inReach(session, watch, within: 15)
         XCTAssertEqual(session.returns, 1, "One buzz, for a return after Out of reach")
         try await finish(session)
     }
 
-    /// INF-2666 measured a drop that redials in 10 ms: too fast to read, yet the phone buzzed for it.
+    /// An earlier task measured a drop that redials in 10 ms: too fast to read, yet the phone buzzed for it.
     func testAnInstantRedialSaysAndBuzzesNothing() async throws {
         let session = try await joined()
         let watch = Watch(session)
@@ -577,7 +577,7 @@ import PhoneTestIdentity
         }
     }
 
-    /// A dead path is still noticed: a 32 s silence is cut after the captain's 20 s, named, and redialed. That 20 s is
+    /// A dead path is still noticed: a 32 s silence is cut after the person's 20 s, named, and redialed. That 20 s is
     /// for a connection with nothing out, so the silence starts once the phone has settled: a read still out, such as
     /// the board or drafts a busy Mac's home is still answering as In reach shows, gives the connection
     /// `ReadOnlySession.answerWait`, which outlasts the silence, so nothing is cut and the line never leaves In reach.
@@ -595,7 +595,7 @@ import PhoneTestIdentity
         }
         XCTAssertEqual(session.lastCut, .quiet, "Silence cut the connection")
         let left = try XCTUnwrap(watch.seen.first { $0.at > stalled && $0.contact != "in-reach" })
-        XCTAssertEqual(left.at - quiet, 20, accuracy: 1.5, "Cut once the computer was quiet for the captain's 20 s")
+        XCTAssertEqual(left.at - quiet, 20, accuracy: 1.5, "Cut once the computer was quiet for the person's 20 s")
         let named = try XCTUnwrap(watch.seen.first { $0.at > stalled && $0.reach != "in-reach" }, "The line named it")
         XCTAssertLessThan(named.at - stalled, 30, "within half a minute")
         let dials = try await readings().dials
@@ -603,9 +603,9 @@ import PhoneTestIdentity
         try await finish(session)
     }
 
-    /// INF-6476: join-away's phone stayed Out of reach after its removal. The close arrived while the phone was still
+    /// Join-away's phone stayed Out of reach after its removal. The close arrived while the phone was still
     /// answering an earlier frame with a read, and that read's send, after the close, lost it. A computer stops
-    /// listening once its last phone is removed, so the phone hears it on this connection or not at all. INF-7084: a
+    /// listening once its last phone is removed, so the phone hears it on this connection or not at all. A
     /// read still being sent as the close arrived lost it too, even with a read waiting, so the computer says
     /// `unpaired` in a frame first and the phone closes the connection itself.
     func testARemovalRightBehindAFrameThePhoneAnswersIsHeard() async throws {

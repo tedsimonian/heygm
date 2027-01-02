@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * INF-14150: an upright recording of a phone's screen filled the recording sheet, which left its Play no height and drew
+ * An upright recording of a phone's screen filled the recording sheet, which left its Play no height and drew
  * it under Done. Play is scrolled to and pressed there, and Done stays in view.
  */
 @RunWith(RobolectricTestRunner::class)

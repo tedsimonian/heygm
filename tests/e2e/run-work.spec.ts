@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import electronPath from "electron";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { readInstalled } from "../../src/core/helper/background";
-import { helperWords } from "../../src/core/helper/words";
-import { WorkingCopies } from "../../src/core/helper/workingCopies";
+import { readInstalled } from "../../src/core/workMode/background";
+import { workModeWords } from "../../src/core/workMode/words";
+import { WorkingCopies } from "../../src/core/workMode/workingCopies";
 import { HERE } from "../../src/shared/deviceNames";
 import { pauseMark } from "../helpers/pauseMark";
 import { processTable } from "../helpers/processTable";
@@ -15,8 +15,8 @@ import { MAC_ONLY_TAG } from "./tags";
 import { seedRetainedAccountDirectory } from "./workFixtures";
 
 /**
- * The app runs work for another Mac's Firstmate with no window
- * (docs/helper.md), as a person starts it from Terminal: the built app
+ * The app runs work for another Mac's GM with no window
+ * (docs/work-mode.md), as a person starts it from Terminal: the built app
  * itself, started as `<app> work ...` as its own process, joins a home with
  * a link and a typed yes, stays in reach of it, refuses a second run, stops
  * on a signal, and ends when the home removes it. The home here is the
@@ -73,7 +73,7 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
     const yes = work(["join", await at.link()], me.env, "yes\n");
     expect(await yes.exited).toBe(0);
     expect(yes.lines().slice(-2)).toEqual(
-      helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+      workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     );
     expect(at.pairing.list()).toEqual([
       expect.objectContaining({ kind: "work", user: ME.name, onThisMac: true }),
@@ -94,13 +94,13 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
   await test.step("it stays in reach as one process, and a second one is refused", async () => {
     await expect
       .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-      .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+      .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
     // Nothing is drawn and the connection is Node's own, so Chromium starts
-    // no graphics or network process beside it (docs/helper.md).
+    // no graphics or network process beside it (docs/work-mode.md).
     expect(chromiumProcesses(running.child.pid)).toEqual([]);
     const second = work(["run"], me.env);
     expect(await second.exited).toBe(1);
-    expect(second.lines()).toEqual(helperWords.busy);
+    expect(second.lines()).toEqual(workModeWords.busy);
   });
 
   await test.step("the home removes it, and it ends, forgets the grant and removes what was set up", async () => {
@@ -108,8 +108,8 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
     at.pairing.remove(device?.id ?? "");
     expect(await running.exited).toBe(0);
     expect(running.lines().slice(-3)).toEqual([
-      ...helperWords.removed(THIS_MAC, "MacBook Pro"),
-      ...helperWords.cleanedUp([]),
+      ...workModeWords.removed(THIS_MAC, "MacBook Pro"),
+      ...workModeWords.cleanedUp([]),
     ]);
     expect(new JoinedHome(me.dataDir).read()).toBeNull();
     expect(existsSync(me.background.file)).toBe(false);
@@ -117,7 +117,7 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
   });
 });
 
-// INF-17278's approved plan: "the server on a computer that runs work" withdraws its permission to
+// An approved plan: "the server on a computer that runs work" withdraws its permission to
 // be paused too, as the home's run does (run-command.spec.ts). Its notes go to its work.log.
 test("on a Mac, macOS may not pause the app running work when memory runs out, and its log says so", {
   tag: MAC_ONLY_TAG,
@@ -129,7 +129,7 @@ test("on a Mac, macOS may not pause the app running work when memory runs out, a
   const running = work(["run"], me.env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => pauseMark(running.child.pid ?? 0)).toBe(0);
   await expect
     .poll(() => readFileSync(join(me.dataDir, "work.log"), "utf8"))
@@ -153,19 +153,19 @@ test("the home's address changes: a new command finds it as the same computer, a
   const first = agent();
   await expect
     .poll(first.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
 
   await test.step("stranded where the home was, a new command finds it where it is now", async () => {
     await at.move();
     await expect
       .poll(() => first.lines().at(-1))
-      .toBe(helperWords.quit(THIS_MAC, "MacBook Pro")[0]);
+      .toBe(workModeWords.quit(THIS_MAC, "MacBook Pro")[0]);
     const asked = me.managerAsked().length;
     // It asks nothing: this user already runs that home's work.
     const again = work(["join", await at.link()], me.env);
     expect(await again.exited).toBe(0);
     expect(again.lines()).toEqual(
-      helperWords.foundAgain(THIS_MAC, "MacBook Pro", ME.name, "running"),
+      workModeWords.foundAgain(THIS_MAC, "MacBook Pro", ME.name, "running"),
     );
     expect(await first.exited).toBe(0);
     expect(me.managerAsked().slice(asked)).toEqual([
@@ -180,7 +180,7 @@ test("the home's address changes: a new command finds it as the same computer, a
     const back = agent();
     await expect
       .poll(back.lines, { timeout: RUN_START_TIMEOUT_MS })
-      .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+      .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   });
 
   await test.step("removed there while out of reach, a new command removes what was set up here and joins it anew", async () => {
@@ -189,11 +189,11 @@ test("the home's address changes: a new command finds it as the same computer, a
     const anew = work(["join", await at.link()], me.env, "yes\n");
     expect(await anew.exited).toBe(0);
     expect(anew.lines()).toEqual([
-      ...helperWords.removedEarlier(THIS_MAC, "MacBook Pro"),
-      ...helperWords.cleanedUp([]),
-      ...helperWords.ask(THIS_MAC, ME.name, process.platform),
-      `${helperWords.prompt}yes`,
-      ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+      ...workModeWords.removedEarlier(THIS_MAC, "MacBook Pro"),
+      ...workModeWords.cleanedUp([]),
+      ...workModeWords.ask(THIS_MAC, ME.name, process.platform),
+      `${workModeWords.prompt}yes`,
+      ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     ]);
     const [listed] = at.pairing.list();
     expect(listed?.id).not.toBe(device?.id);
@@ -222,21 +222,27 @@ test("its home gone for good, a new home's command asks to leave it, and on a ye
   const first = agent();
   await expect
     .poll(first.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await gone.gone();
-  await expect.poll(() => first.lines().at(-1)).toBe(helperWords.quit(THIS_MAC, "MacBook Pro")[0]);
+  await expect
+    .poll(() => first.lines().at(-1))
+    .toBe(workModeWords.quit(THIS_MAC, "MacBook Pro")[0]);
   const at = await home(ME.uid + 1);
-  // Both homes are on this Mac, so the one it leaves is an earlier Firstmate here.
-  const from = helperWords.earlierHome(THIS_MAC);
+  // Both homes are on this Mac, so the one it leaves is an earlier GM here.
+  const from = workModeWords.earlierHome(THIS_MAC);
   const question = [
-    ...helperWords.askLeave(from),
-    ...helperWords.ask(THIS_MAC, ME.name, process.platform),
+    ...workModeWords.askLeave(from),
+    ...workModeWords.ask(THIS_MAC, ME.name, process.platform),
   ];
 
   await test.step("without a yes nothing changes, and its run keeps trying", async () => {
     const no = work(["join", await at.link()], me.env, "no\n");
     expect(await no.exited).toBe(1);
-    expect(no.lines()).toEqual([...question, `${helperWords.prompt}no`, ...helperWords.declined]);
+    expect(no.lines()).toEqual([
+      ...question,
+      `${workModeWords.prompt}no`,
+      ...workModeWords.declined,
+    ]);
     expect(at.pairing.list()).toEqual([]);
     expect(new JoinedHome(me.dataDir).read()).toEqual(joined);
     expect(existsSync(join(me.dataDir, "accounts", "codex"))).toBe(true);
@@ -249,10 +255,10 @@ test("its home gone for good, a new home's command asks to leave it, and on a ye
     expect(await yes.exited).toBe(0);
     expect(yes.lines()).toEqual([
       ...question,
-      `${helperWords.prompt}yes`,
-      ...helperWords.leftHome(from),
-      ...helperWords.cleanedUp([dir], [], [], { triesAgain: false }),
-      ...helperWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
+      `${workModeWords.prompt}yes`,
+      ...workModeWords.leftHome(from),
+      ...workModeWords.cleanedUp([dir], [], [], { triesAgain: false }),
+      ...workModeWords.joined(THIS_MAC, "MacBook Pro", ME.name, "running"),
     ]);
     expect(await first.exited).toBe(0);
     expect(me.managerAsked().slice(asked)).toEqual([
@@ -270,22 +276,22 @@ test("its home gone for good, a new home's command asks to leave it, and on a ye
     const back = agent();
     await expect
       .poll(back.lines, { timeout: RUN_START_TIMEOUT_MS })
-      .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+      .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   });
 });
 
-test("the app will not run work as the user Firstmate itself runs as", async () => {
+test("the app will not run work as the user GM itself runs as", async () => {
   const at = await home(ME.uid);
   const me = user();
   const join = work(["join", await at.link()], me.env, "yes\n");
   expect(await join.exited).toBe(1);
-  expect(join.lines().slice(-2)).toEqual(helperWords.sameUser);
+  expect(join.lines().slice(-2)).toEqual(workModeWords.sameUser);
   expect(at.pairing.list()).toEqual([]);
   expect(new JoinedHome(me.dataDir).read()).toBeNull();
 });
 
 /**
- * INF-15825: a work command whose start throws ends with that error and a
+ * A work command whose start throws ends with that error and a
  * non-zero exit, so the person, the home's command or the service manager that
  * started it can start it again, rather than running on with nothing said.
  * Data: a person types the join into Terminal where their work folder is one
@@ -320,7 +326,7 @@ test("an installed build runs the work mode: it answers its version and that it 
   expect(version.lines()).toEqual([expect.stringMatching(/^HeyGM \S+ · contract \S+$/)]);
   const status = work(["status"], me.env, "", true);
   expect(await status.exited, status.error()).toBe(0);
-  expect(status.lines()).toEqual(helperWords.notJoined);
+  expect(status.lines()).toEqual(workModeWords.notJoined);
 });
 
 for (const removal of ["from-home", "reconnect"] as const) {
@@ -342,9 +348,11 @@ for (const removal of ["from-home", "reconnect"] as const) {
     expect(await removed.exited).toBe(0);
     if (removal === "from-home") {
       const outcome = JSON.parse(removed.lines().at(-1) ?? "{}");
-      expect(outcome).toMatchObject({ firstmate: "removed", kept: [dir], unreadable: [dir] });
+      expect(outcome).toMatchObject({ gm: "removed", kept: [dir], unreadable: [dir] });
     } else {
-      expect(removed.lines()).toEqual(expect.arrayContaining(helperWords.cleanedUp([dir], [dir])));
+      expect(removed.lines()).toEqual(
+        expect.arrayContaining(workModeWords.cleanedUp([dir], [dir])),
+      );
     }
     expect(new JoinedHome(me.dataDir).read()).toBeNull();
     expect(readFileSync(join(dir, "only-copy.txt"), "utf8")).toBe("unique uncommitted work\n");
@@ -385,7 +393,7 @@ for (const removal of ["from-home", "in-reach"] as const) {
           const removed = work(["remove", "--from-home", ...expectedHome(me.dataDir)], me.env);
           expect(await removed.exited).toBe(0);
           expect(JSON.parse(removed.lines().at(-1) ?? "{}")).toEqual({
-            firstmate: "removed",
+            gm: "removed",
             kept: [keep.dir],
             unremoved: [clean.dir],
           });
@@ -393,11 +401,11 @@ for (const removal of ["from-home", "in-reach"] as const) {
           const running = work(["run"], me.env);
           await expect
             .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-            .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+            .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
           at.pairing.remove(at.pairing.list()[0]?.id ?? "");
           expect(await running.exited).toBe(0);
           expect(running.lines().slice(-3)).toEqual(
-            helperWords.cleanedUp([keep.dir], [], [clean.dir]),
+            workModeWords.cleanedUp([keep.dir], [], [clean.dir]),
           );
         }
         expect(new JoinedHome(me.dataDir).read()).toBeNull();
@@ -405,7 +413,7 @@ for (const removal of ["from-home", "in-reach"] as const) {
         expect(existsSync(agent)).toBe(true);
         const status = work(["status"], me.env);
         expect(await status.exited, status.error()).toBe(0);
-        expect(status.lines()).toEqual(helperWords.left(`HeyGM on ${HERE.this}`, [clean.dir]));
+        expect(status.lines()).toEqual(workModeWords.left(`HeyGM on ${HERE.this}`, [clean.dir]));
       });
     } finally {
       chmodSync(copies.worktreesDir, 0o755);
@@ -414,14 +422,14 @@ for (const removal of ["from-home", "in-reach"] as const) {
     await test.step("its agent's next run, at the next login, finishes the removal and takes the agent away", async () => {
       const next = work(["run"], me.env);
       expect(await next.exited).toBe(0);
-      expect(next.lines()).toEqual(helperWords.cleanedUp([keep.dir]));
+      expect(next.lines()).toEqual(workModeWords.cleanedUp([keep.dir]));
       expect(existsSync(clean.dir)).toBe(false);
       expect(readFileSync(join(keep.dir, "notes.md"), "utf8")).toBe("unmerged\n");
       expect(existsSync(agent)).toBe(false);
       expect(me.managerAsked().slice(-me.background.removed.length)).toEqual(me.background.removed);
       const status = work(["status"], me.env);
       expect(await status.exited, status.error()).toBe(0);
-      expect(status.lines()).toEqual(helperWords.left(`HeyGM on ${HERE.this}`));
+      expect(status.lines()).toEqual(workModeWords.left(`HeyGM on ${HERE.this}`));
     });
   });
 }

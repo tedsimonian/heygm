@@ -43,7 +43,7 @@ const SETTLE_MS = 10_000;
  * How long after Chrome starts a move to another app the page goes to a
  * blank page and back: Chrome asks the computer which app claims the
  * address before it shows its question, and a page that went away before
- * the question came would still get it (INF-10590's lab waited this long).
+ * the question came would still get it (an earlier task's lab waited this long).
  */
 const RECOVER_AFTER_MS = 800;
 /**
@@ -258,7 +258,7 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
   };
   /**
    * Resolves when the page stops loading, with how the top frame's load
-   * ended; with a bound, no later than that. A load the crewmate asked for
+   * ended; with a bound, no later than that. A load the helper asked for
    * has none, as the built-in engine's has none.
    */
   const nextLoad = (bound?: number): Promise<HostLoadOutcome> =>

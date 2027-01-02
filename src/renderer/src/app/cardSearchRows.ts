@@ -1,5 +1,5 @@
 import type { CardPlaces, CardWait } from "@shared/cardPlace";
-import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
+import { type Card, gmOwnCard, onStage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
 import { shownEntry, visibleCards } from "./stack";
@@ -22,7 +22,7 @@ export type CardSearchRow = {
    */
   brings: string;
   /**
-   * The card waits off the stack for its crewmate's close-out or its
+   * The card waits off the stack for its helper's close-out or its
    * critique, which only the bring forward request releases early
    * (`CardRelease.shown`).
    */
@@ -83,16 +83,16 @@ export function typedWordsHeld(query: string, texts: readonly string[]): number 
 
 /** Why a waiting card cannot come forward from search, or null when it can. */
 function waitRefusal(card: Card, wait: CardWait | undefined, mac: ShellState["thisMac"]) {
-  // Bring forward releases only a crewmate's own card early; any other close-out
+  // Bring forward releases only a helper's own card early; any other close-out
   // waits for its writer's turn to end (docs/live-voice.md, "Moving through the cards").
-  if (wait?.for === "close-out" && card.author === "crewmate")
+  if (wait?.for === "close-out" && card.author === "helper")
     return isView(mac) && changesOff(mac) ? changesOffWords(mac) : null;
   if (wait?.for === "merge") return m.shellCardSearchWaitsForMerge();
   if (wait?.for === "close-out")
-    return wait.writer.kind === "firstmate"
-      ? m.shellCardSearchWaitsForFirstMate()
-      : wait.writer.kind === "crewmate"
-        ? m.shellCardSearchWaitsForCrewmate()
+    return wait.writer.kind === "gm"
+      ? m.shellCardSearchWaitsForGm()
+      : wait.writer.kind === "helper"
+        ? m.shellCardSearchWaitsForHelper()
         : m.shellCardSearchWaitsForAuthor();
   return m.shellCardSearchWaitsForAnswer();
 }
@@ -151,10 +151,10 @@ export function cardSearchRows(
   const add = (card: Card, holder: Card, state: State) => {
     const { project, key, taskTitle } = facts(card);
     const author =
-      card.author === "firstmate"
-        ? m.crewmateFirstmate()
-        : card.author === "crewmate"
-          ? m.shellConversationCrewmate()
+      card.author === "gm"
+        ? m.helperGm()
+        : card.author === "helper"
+          ? m.shellConversationHelper()
           : "";
     const holds = typedWordsHeld(query, [
       card.title,
@@ -164,7 +164,7 @@ export function cardSearchRows(
       author,
     ]);
     if (typed && holds === 0) return;
-    const place = firstmateOwnCard(card) ? author : project;
+    const place = gmOwnCard(card) ? author : project;
     const own = placeOf.get(holder.id);
     const wait = own?.place === "waiting" ? own.wait : undefined;
     listed.push({
@@ -180,7 +180,7 @@ export function cardSearchRows(
         brings: holder.id,
         release:
           state === "away" ||
-          (state === "waiting" && wait?.for === "close-out" && holder.author === "crewmate"),
+          (state === "waiting" && wait?.for === "close-out" && holder.author === "helper"),
       },
     });
   };

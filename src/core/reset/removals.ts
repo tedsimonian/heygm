@@ -8,10 +8,10 @@ import { hostKeySchema } from "../devices/hostTrust";
 /**
  * The removal record (docs/reset.md, "Computers out of reach"): a file beside
  * the data folder, never in it, so it outlives the wipe. It names each paired
- * computer the reset could not tell it was removed, and keeps the old first
- * mate's key, which the fresh first mate shows only to answer such a
+ * computer the reset could not tell it was removed, and keeps the old
+ * GM's key, which the fresh GM shows only to answer such a
  * computer's dial with a removal. This module is its one writer: the reset
- * writes it, the fresh first mate drops each computer once it is removed and
+ * writes it, the fresh GM drops each computer once it is removed and
  * the whole file once none is left or its time is up.
  */
 export const RESET_REMOVALS_SUFFIX = ".reset-removals.json";
@@ -24,7 +24,7 @@ const RESETS_KEPT = 8;
 
 export const resetRemovalComputerSchema = z.strictObject({
   id: z.string().min(1).max(64),
-  /** How the old first mate's list named it, for the feed. */
+  /** How the old GM's list named it, for the feed. */
   name: z.string().min(1).max(160),
   /** The pin of its own key, which its dial shows. */
   keyPin: z.string().regex(KEY_TEXT_PATTERN),
@@ -34,7 +34,7 @@ export const resetRemovalComputerSchema = z.strictObject({
    */
   told: z.number().int().min(0).max(1_000_000),
   toldAt: z.number().int().nonnegative().optional(),
-  /** Where the old first mate reached it over Remote Login, with the host key the captain checked. */
+  /** Where the old GM reached it over Remote Login, with the host key the person checked. */
   ssh: z
     .strictObject({
       address: remoteLoginAddressSchema,
@@ -47,7 +47,7 @@ export type ResetRemovalComputer = z.infer<typeof resetRemovalComputerSchema>;
 export const resetRemovalSchema = z.strictObject({
   /** When the person confirmed the reset, in milliseconds since the epoch. */
   at: z.number().int().nonnegative(),
-  /** The old first mate's key and certificate, PEM, and its pin. */
+  /** The old GM's key and certificate, PEM, and its pin. */
   home: z.strictObject({
     key: z.string().min(1).max(16_384),
     cert: z.string().min(1).max(16_384),

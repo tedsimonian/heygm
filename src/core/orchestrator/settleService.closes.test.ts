@@ -1,9 +1,9 @@
 /**
  * Guardrails for the settle service before it splits along its owners
- * (INF-2625's plan, the settle piece): how a task closes. The order a close
- * takes - the crewmate stops, the record and its approval close in one
+ * (a plan, the settle piece): how a task closes. The order a close
+ * takes - the helper stops, the record and its approval close in one
  * transaction, then the working copy - and
- * the rechecks the first mate's close as done makes after reading the
+ * the rechecks the GM's close as done makes after reading the
  * delivery.
  */
 import { describe, expect, it } from "vitest";
@@ -25,7 +25,7 @@ function approved(): SettleWorld {
 }
 
 describe("the order a close takes", () => {
-  it("spends the approval as the merge answers, then stops the crewmate and closes the record before the working copy goes", async () => {
+  it("spends the approval as the merge answers, then stops the helper and closes the record before the working copy goes", async () => {
     const world = approved();
     world.merge = async () => ({
       ok: true,
@@ -63,7 +63,7 @@ describe("the order a close takes", () => {
     ]);
   });
 
-  it("records the close before the crewmate stops when the first mate closes finished work", async () => {
+  it("records the close before the helper stops when the GM closes finished work", async () => {
     const world = settleWorld();
     seedDelivery(world.tasks, TASK, { prNumber: undefined, headSha: undefined });
     world.live.pull = undefined;
@@ -79,12 +79,12 @@ describe("the order a close takes", () => {
     ]);
   });
 
-  it("closes a cancelled turn's task with the first mate's sentence, its pull request and cards going", async () => {
+  it("closes a cancelled turn's task with the GM's sentence, its pull request and cards going", async () => {
     const world = settleWorld();
     world.cards.put({
       id: "card-question",
       taskId: TASK,
-      author: "crewmate",
+      author: "helper",
       priority: 1,
       title: "Which meter reads first?",
       meta: TASK,
@@ -96,7 +96,7 @@ describe("the order a close takes", () => {
     world.closing.expectClosingSentence(TASK, "The user stopped the meter work.");
     // The cancelled turn already ended: no runtime holds the task.
     world.live.runtime = undefined;
-    world.closing.closeRecord(TASK, "cancelled", undefined, "firstmate");
+    world.closing.closeRecord(TASK, "cancelled", undefined, "gm");
     await world.closing.finishWorkspaceRetirement(TASK);
     expect(world.tasks.get(TASK)).toMatchObject({ status: "dropped", closedReason: "cancelled" });
     expect(
@@ -109,7 +109,7 @@ describe("the order a close takes", () => {
 
   it.each([
     ["failed", "host"],
-    ["cancelled", "captain"],
+    ["cancelled", "person"],
   ] as const)(
     "revokes a standing approval and takes every approval out of line when a %s turn closes the task",
     async (status, actor) => {
@@ -161,7 +161,7 @@ describe("the order a close takes", () => {
     await world.closing.closeTask(TASK, {
       status: "dropped",
       reason: "discarded",
-      actor: "captain",
+      actor: "person",
     });
     expect(world.tasks.get("meter-review")).toMatchObject({
       status: "dropped",
@@ -187,7 +187,7 @@ describe("a release close rechecks after reading its delivery", () => {
     expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "released" });
   });
 
-  it("refuses when the crewmate started again while the working copy was read", async () => {
+  it("refuses when the helper started again while the working copy was read", async () => {
     const world = released();
     world.readWork = async () => {
       world.tasks.turns.setActivity(TASK, "running");
@@ -202,7 +202,7 @@ describe("a release close rechecks after reading its delivery", () => {
     const world = released();
     seedTask(world.tasks, { id: "gauge", title: "Mount the gauge", status: "idle" });
     world.readWork = async () => {
-      world.tasks.graph.link("gauge", TASK, "blocks", "crewmate", true);
+      world.tasks.graph.link("gauge", TASK, "blocks", "helper", true);
       return { dirty: false, unlandedCommits: 0 };
     };
     const answer = await world.done.close(TASK, { why: "released", evidence: "Shipped in 1.4." });
@@ -215,7 +215,7 @@ describe("a release close rechecks after reading its delivery", () => {
     const answer = await world.done.close(TASK, { why: "released", evidence: "Shipped in 1.4." });
     expect(answer.text).toContain(`its own pull request #${PR} is still open`);
     expect(answer.text).toContain("Soft hold proof");
-    // A pull request the app cannot read no longer stops the close (INF-3169's plan).
+    // A pull request the app cannot read no longer stops the close (a plan).
     world.live.pull = undefined;
     const unread = await world.done.close(TASK, { why: "released", evidence: "Shipped in 1.4." });
     expect(unread.text).toContain(`Its own pull request #${PR} could not be read.`);
@@ -273,7 +273,7 @@ describe("a carried-on close's refusals", () => {
     [
       "it is already closed",
       (world) =>
-        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "captain" }),
+        world.tasks.close(TASK, { status: "dropped", reason: "cancelled", actor: "person" }),
       "it is already cancelled.",
     ],
     [

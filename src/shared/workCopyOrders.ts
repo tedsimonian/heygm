@@ -27,7 +27,7 @@ import {
 import { staySchema } from "./workStay";
 
 /**
- * The most kept files one `inf:working-copy:check-files` order names; the
+ * The most kept files one `gm:working-copy:check-files` order names; the
  * home sends a read's files past it in the next order.
  */
 export const CHECKED_FILES_MAX_PER_ORDER = 64;
@@ -42,7 +42,7 @@ const taskBranchSchema = z.string().min(1).max(255);
  */
 const localProjectSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
 
-/** A file the home sent as a source file (`inf:session:source-file`), by its name there. */
+/** A file the home sent as a source file (`gm:session:source-file`), by its name there. */
 const sourceFileSchema = z.object({
   name: z
     .string()
@@ -53,7 +53,7 @@ const sourceFileSchema = z.object({
 });
 
 /**
- * What a move's rehearsal there refuses (`inf:working-copy:move-check`):
+ * What a move's rehearsal there refuses (`gm:working-copy:move-check`):
  * the folder its working copy goes in, its branch, its project's
  * repository, the disk space its work needs, or an earlier conversation of
  * the task there that is closed and not removed yet.
@@ -72,7 +72,7 @@ export const workingCopyOrders = {
    * answers where it is. With no project, it is one of the computer's own
    * local workspace, as a task with no project is here.
    */
-  "inf:working-copy:prepare": {
+  "gm:working-copy:prepare": {
     effect: "change",
     request: ordered({
       project: z
@@ -91,7 +91,7 @@ export const workingCopyOrders = {
       base: workingCopyBaseSchema.optional(),
       /**
        * With no project: the commit of the home's default workspace the
-       * working copy starts from, sent first (`inf:working-copy:seed`).
+       * working copy starts from, sent first (`gm:working-copy:seed`).
        * With `local`: that project's commit, sent the same way.
        */
       seed: commitSchema.optional(),
@@ -103,7 +103,7 @@ export const workingCopyOrders = {
       local: localProjectSchema.optional(),
       /**
        * The task's branch as the home names it (docs/architecture.md, "A task's branch");
-       * `fm/task-<task>` without one. The answer's `branch` is the one made.
+       * `heygm/task-<task>` without one. The answer's `branch` is the one made.
        */
       branch: taskBranchSchema.optional(),
       /**
@@ -155,7 +155,7 @@ export const workingCopyOrders = {
    * bundle may leave out. The bundle then crosses in pieces the way an
    * artifact does; `ready` once every byte is there and the commit is.
    */
-  "inf:working-copy:seed": {
+  "gm:working-copy:seed": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -186,7 +186,7 @@ export const workingCopyOrders = {
     }),
   },
   /** Installs the working copy's dependencies there, as a new one's are here. */
-  "inf:working-copy:install": {
+  "gm:working-copy:install": {
     effect: "change",
     request: ordered({}),
     response: z.union([
@@ -196,7 +196,7 @@ export const workingCopyOrders = {
     ]),
   },
   /** Reads a task's committed revision and complete changed-file list on this computer. */
-  "inf:working-copy:revision": {
+  "gm:working-copy:revision": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -288,8 +288,8 @@ export const workingCopyOrders = {
         })
         .optional(),
       /**
-       * The change reading at that commit (INF-148), measured from the
-       * nearest of `batchBases` it builds on (INF-8988). Absent from a
+       * The change reading at that commit, measured from the
+       * nearest of `batchBases` it builds on. Absent from a
        * computer on an older contract, whose versions the home reads where
        * they come home.
        */
@@ -298,7 +298,7 @@ export const workingCopyOrders = {
         .regex(/^[0-9a-f]{64}$/)
         .optional(),
       /**
-       * The git tree id at that commit (INF-7520). Absent from a computer on
+       * The git tree id at that commit. Absent from a computer on
        * an older contract, which then carries no review or proof by files.
        */
       filesTree: z
@@ -313,7 +313,7 @@ export const workingCopyOrders = {
    * Kept knowledge sources that name a file, each checked against the file
    * in the task's working copy there (`working-copy-shape.md`), in order.
    */
-  "inf:working-copy:check-files": {
+  "gm:working-copy:check-files": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -342,7 +342,7 @@ export const workingCopyOrders = {
     }),
   },
   /** Whether the working copy holds edits or commits that never merged. */
-  "inf:working-copy:status": {
+  "gm:working-copy:status": {
     effect: "read",
     /**
      * `pushed`: the version where the project lives, which the answer's
@@ -388,7 +388,7 @@ export const workingCopyOrders = {
    * says it has. `sha` is where the ref points, null when there is none;
    * with no `bundle` the home has that commit already.
    */
-  "inf:working-copy:bundle": {
+  "gm:working-copy:bundle": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -397,7 +397,7 @@ export const workingCopyOrders = {
         have: z.array(commitSchema).max(64),
         /**
          * With ref `branch`, another branch of the working copy's repository
-         * to bundle in place of the task's own (INF-2490): one the crewmate
+         * to bundle in place of the task's own: one the helper
          * checked out to deliver. Sent only to a computer that lists
          * `checked-out-branch`.
          */
@@ -407,7 +407,7 @@ export const workingCopyOrders = {
     response: z.object({ sha: commitSchema.nullable(), bundle: bundleSchema.optional() }),
   },
   /** The bundle (or move pack) made last for that ref, from `offset`: at most `PLACED_COPY_CHUNK_BYTES`. */
-  "inf:working-copy:read": {
+  "gm:working-copy:read": {
     effect: "read",
     request: z.tuple([
       z.object({
@@ -428,7 +428,7 @@ export const workingCopyOrders = {
    * is saved there as one commit on its kept ref, once, and answered the
    * same when asked again. Null when nothing is unmerged.
    */
-  "inf:working-copy:keep": {
+  "gm:working-copy:keep": {
     effect: "change",
     /**
      * `always`: save one commit even when nothing is unmerged, as a
@@ -445,7 +445,7 @@ export const workingCopyOrders = {
    * home did not record: `from` is the rebuilt branch still checked out.
    * Sent only to a computer that lists `working-copy-adopt-branch`.
    */
-  "inf:working-copy:adopt-branch": {
+  "gm:working-copy:adopt-branch": {
     effect: "change",
     request: ordered({
       from: z.string().min(1).max(255),
@@ -461,19 +461,19 @@ export const workingCopyOrders = {
    * own discard of a kept copy, removed with whatever it holds
    * (`working-copy-shape.md`).
    */
-  "inf:working-copy:retire": {
+  "gm:working-copy:retire": {
     effect: "change",
     request: ordered({ kept: commitSchema.nullable(), discard: z.literal(true).optional() }),
     response: doneSchema,
   },
   /**
-   * One piece of an artifact the home downloaded for the task's crewmate,
+   * One piece of an artifact the home downloaded for the task's helper,
    * written at `offset` into the working copy's
    * `.heygm-artifacts/run-<runId>/artifact-<artifactId>.zip` (a computer
-   * before 8.4: `.firstmate-artifacts/`) once every
+   * before 8.4: `.gm-artifacts/`) once every
    * piece is there and its digest matches; never over a file already there.
    */
-  "inf:working-copy:artifact": {
+  "gm:working-copy:artifact": {
     effect: "change",
     request: z.tuple([
       z.object({
@@ -496,13 +496,13 @@ export const workingCopyOrders = {
   },
   /**
    * Packs the task's work to move it to another computer
-   * (docs/helper.md, "Moving a started task"): its conversation must be idle
+   * (docs/work-mode.md, "Moving a started task"): its conversation must be idle
    * and is let go first, never closed, so the task can run here again if the
    * move does not finish. The pack - what is staged and not, untracked
    * files and the task's own folders - waits in `bundles/` for `read` with
    * `move`, and its branch's commits for `bundle` with `branch`.
    */
-  "inf:working-copy:move-out": {
+  "gm:working-copy:move-out": {
     effect: "change",
     request: ordered({
       /** Ignored files in the working copy that move too (`ComputerMove.keep`). */
@@ -518,7 +518,7 @@ export const workingCopyOrders = {
    * makes the working copy at `head` and unpacks the work, checked against
    * what left (`ready`). Asked again once ready, it answers the same.
    */
-  "inf:working-copy:move-in": {
+  "gm:working-copy:move-in": {
     effect: "change",
     request: ordered({
       /**
@@ -532,7 +532,7 @@ export const workingCopyOrders = {
           z.object({
             origin: z.string().min(1).max(4096),
             pushOrigin: z.string().min(1).max(4096).optional(),
-            /** The account the project uses, as `inf:working-copy:prepare` names it. */
+            /** The account the project uses, as `gm:working-copy:prepare` names it. */
             account: z.string().min(1).max(100).optional(),
           }),
           z.object({
@@ -546,7 +546,7 @@ export const workingCopyOrders = {
       head: commitSchema,
       bundle: sourceFileSchema.optional(),
       pack: sourceFileSchema.optional(),
-      /** The task's branch as the home names it, as `inf:working-copy:prepare` takes it. */
+      /** The task's branch as the home names it, as `gm:working-copy:prepare` takes it. */
       branch: taskBranchSchema.optional(),
     }),
     response: z.discriminatedUnion("outcome", [
@@ -555,20 +555,20 @@ export const workingCopyOrders = {
     ]),
   },
   /**
-   * A move's rehearsal (docs/helper.md, "A move's rehearsal"): the checks
-   * `inf:working-copy:move-in` runs to make the task's working copy here,
+   * A move's rehearsal (docs/work-mode.md, "A move's rehearsal"): the checks
+   * `gm:working-copy:move-in` runs to make the task's working copy here,
    * run before the computer it leaves lets anything go, changing nothing.
    * `takes` when none refuses; `refused` with its kind and words saying what
    * lets the move pass; `unread` with the tip of a branch of the task's
    * name here while `head` is not here or not named, for the home to read
    * against the commits it holds.
    */
-  "inf:working-copy:move-check": {
+  "gm:working-copy:move-check": {
     effect: "read",
     request: z.tuple([
       z.object({
         task: placedTaskIdSchema,
-        /** As `inf:working-copy:move-in` names it; a project the home keeps by its id alone. */
+        /** As `gm:working-copy:move-in` names it; a project the home keeps by its id alone. */
         project: z
           .union([
             z.object({
@@ -585,13 +585,13 @@ export const workingCopyOrders = {
         needBytes: z.number().int().nonnegative(),
         /**
          * The copy this task left here when it moved off this computer out of
-         * reach is removed before the landing (`inf:working-copy:retire`, then
-         * `inf:session:remove`): its closed conversation, folder and branch are
+         * reach is removed before the landing (`gm:working-copy:retire`, then
+         * `gm:session:remove`): its closed conversation, folder and branch are
          * not read.
          */
         leftGoes: z.literal(true).optional(),
         /**
-         * The stay the landing begins (docs/helper.md, "A task's stay"): what
+         * The stay the landing begins (docs/work-mode.md, "A task's stay"): what
          * an earlier stay left here, such as its closed conversation, is that
          * stay's to clear and refuses nothing.
          */

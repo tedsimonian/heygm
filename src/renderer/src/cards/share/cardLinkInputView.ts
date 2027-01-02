@@ -4,7 +4,7 @@ import { create } from "zustand";
 
 /**
  * How many votes and notes came in from each shared card's links (docs/card-links.md, "What came in from the link"),
- * read once a window first needs them and kept current by `inf:card-link-input`, which carries counts and never words.
+ * read once a window first needs them and kept current by `gm:card-link-input`, which carries counts and never words.
  * A card's own words from its links are read only when its counts or From the link view draw them (`useCardLinkInput`).
  */
 type Counts = Map<string, CardLinkInputCounts["cards"][number]>;

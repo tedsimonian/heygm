@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
+import { GM_PERSONA } from "../../src/core/pi/piResources";
 import {
   CUSTOM_EXCEPTION_WORDS,
   placeCustomApiFailure,
@@ -22,7 +22,7 @@ import {
 } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
 import {
-  chooseWhereFirstMateLives,
+  chooseWhereGmLives,
   committedStageGreeting,
   firstGameBox,
   justTalkFromStart,
@@ -51,7 +51,7 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { showCard } from "./stack";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
-/** Places a custom model at one crew level on the Models board, the one place crew use is set. */
+/** Places a custom model at one studio level on the Models board, the one place studio use is set. */
 async function placeOnBoard(page: Page, model: string, level: "medium") {
   const models = await openModelsBoard(page);
   const panel = await openModelPanel(page, levelLane(models, "off"), model);
@@ -65,7 +65,7 @@ async function placeOnBoard(page: Page, model: string, level: "medium") {
 }
 
 /** The subjects customApiCaFixture gives its synthetic CA and the gateway's own certificate. */
-const SYNTHETIC_CA_SUBJECT = "CN=Firstmate synthetic CA";
+const SYNTHETIC_CA_SUBJECT = "CN=GM synthetic CA";
 const SYNTHETIC_GATEWAY_SUBJECT = "CN=gateway.example.test";
 
 let launched: LaunchedApp | undefined;
@@ -133,7 +133,7 @@ test("first setup reads a named loopback site's models, takes its /v1 address in
       syncBuiltinESMExports();
     }, hostname);
     const page = launched.page;
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
     const f = customApiForm(page);
     // No network question: the name's answer is read as this Mac.
@@ -182,7 +182,7 @@ test("first setup reads a named loopback site's models, takes its /v1 address in
 });
 
 // A provider that refuses one model's check with HTTP 400 and its own reason,
-// as a provider asking for an account setting does (INF-6842's reproduction).
+// as a provider asking for an account setting does (an earlier task's reproduction).
 test("a provider's 400 refusal of a model's check is told beside Save with its reason, and the summary marks no field", async () => {
   const passes = "model-passes";
   const refused = "model-needs-global";
@@ -219,12 +219,8 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
       }
       if (raw.includes("data:image/png;base64,")) sendCustomStream(res, customChatText("unknown"));
       else if (raw.includes('"role":"tool"'))
-        sendCustomStream(res, customChatText("FIRSTMATE_CUSTOM_API_OK"));
-      else
-        sendCustomStream(
-          res,
-          customChatCall("firstmate_echo", '{"text":"FIRSTMATE_CUSTOM_API_OK"}'),
-        );
+        sendCustomStream(res, customChatText("GM_CUSTOM_API_OK"));
+      else sendCustomStream(res, customChatCall("gm_echo", '{"text":"GM_CUSTOM_API_OK"}'));
     });
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -258,7 +254,7 @@ test("a provider's 400 refusal of a model's check is told beside Save with its r
 });
 
 for (const protocol of ["openai-completions", "openai-responses"] as const) {
-  test(`${protocol}: paused first setup, restart, checked explicit roles, Firstmate card and crew reach only the chosen connection`, async () => {
+  test(`${protocol}: paused first setup, restart, checked explicit roles, GM card and studio reach only the chosen connection`, async () => {
     model = await startMockProvider();
     api = await startCustomApiFixture(model.port, undefined, undefined, undefined, true);
     launched = await launchApp({
@@ -268,7 +264,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     let page = launched.page;
     const label = `Synthetic ${protocol}`;
     await expect(promptInput(page)).toBeDisabled();
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
     let f = customApiForm(page);
     await fillCustomApi(page, {
@@ -332,9 +328,9 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     expect(await saveCustomApi(page)).toBe("saved");
     // A checked replacement keeps the connection paused until Resume.
     await block.resume.click();
-    await expect(block.firstmate("operator-model")).toBeEnabled();
+    await expect(block.gm("operator-model")).toBeEnabled();
     await placeOnBoard(page, "operator-model", "medium");
-    // INF-6581's plan, piece 1: a name and price edit saves without checking the model again;
+    // A plan, piece 1: a name and price edit saves without checking the model again;
     // so does the provider name the usage report gives the model, reached from the name by Tab.
     const sentBeforePrice = api.requests.length;
     await block.edit.click();
@@ -359,20 +355,20 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     });
     expect((await page.evaluate(() => window.heygm.app.firstRun())).gateOpen).toBe(true);
-    expect(await page.evaluate(() => window.heygm.settings.getFirstmateModel())).toBeNull();
-    await block.firstmate("operator-model").check();
+    expect(await page.evaluate(() => window.heygm.settings.getGmModel())).toBeNull();
+    await block.gm("operator-model").check();
     await expect
       .poll(async () => (await page.evaluate(() => window.heygm.app.firstRun())).gateOpen)
       .toBe(false);
     await openSettingsPlace(page, "ai");
-    await expect(page.locator('[data-setting="firstmate-model"] select')).toHaveValue(
+    await expect(page.locator('[data-setting="gm-model"] select')).toHaveValue(
       `${account.providerId}/operator-model`,
     );
     await page.screenshot({ path: test.info().outputPath(`custom-${protocol}-selected.png`) });
     await page.keyboard.press("Escape");
     const input = promptInput(page);
     // A profile set up here is still new: its once-only stage greeting is on
-    // the stage once the Firstmate can answer (docs/first-launch.md).
+    // the stage once the GM can answer (docs/first-launch.md).
     await committedStageGreeting(page);
     await page.screenshot({
       path: test.info().outputPath(`custom-${protocol}-welcome.png`),
@@ -403,7 +399,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       cardBody(page, MOCK_ANSWER_TITLE).getByText(MOCK_ANSWER_TEXT, { exact: true }),
     ).toBeVisible();
     await page.screenshot({
-      path: test.info().outputPath(`custom-${protocol}-firstmate.png`),
+      path: test.info().outputPath(`custom-${protocol}-gm.png`),
       animations: "disabled",
     });
     await input.fill(`${SPAWN_PROMPT_MARKER} custom API evidence task`);
@@ -419,8 +415,8 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
         { timeout: 30000 },
       )
       .toBe(MOCK_COMPLETION_TEXT);
-    // The Firstmate must finish its own spawn tool-result loop too, not just
-    // create a successful crew task and then fail replaying reused fixture IDs.
+    // The GM must finish its own spawn tool-result loop too, not just
+    // create a successful studio task and then fail replaying reused fixture IDs.
     await expect
       .poll(() =>
         api?.requests.some(({ body }) => {
@@ -428,14 +424,14 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
           const id =
             protocol === "openai-responses"
               ? messages.find(
-                  (item) => item.type === "function_call" && item.name === "spawn_crewmate",
+                  (item) => item.type === "function_call" && item.name === "spawn_helper",
                 )?.call_id
               : messages
                   .flatMap(
                     (item) =>
                       (item.tool_calls ?? []) as { id: string; function: { name: string } }[],
                   )
-                  .find((call) => call.function.name === "spawn_crewmate")?.id;
+                  .find((call) => call.function.name === "spawn_helper")?.id;
           return Boolean(
             id &&
               messages.some(
@@ -458,7 +454,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       .evaluate((summary) => (summary as HTMLElement).click());
     await expect(recordFrame(page).getByText(MOCK_COMPLETION_TEXT, { exact: true })).toBeVisible();
     await page.screenshot({
-      path: test.info().outputPath(`custom-${protocol}-crew.png`),
+      path: test.info().outputPath(`custom-${protocol}-studio.png`),
       animations: "disabled",
     });
     const work = api.requests.filter(
@@ -466,9 +462,7 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
         !JSON.stringify(request.body).includes("synthetic API connection check") &&
         request.body.stream,
     );
-    expect(work.some((request) => JSON.stringify(request.body).includes(FIRSTMATE_PERSONA))).toBe(
-      true,
-    );
+    expect(work.some((request) => JSON.stringify(request.body).includes(GM_PERSONA))).toBe(true);
     expect(work.some((request) => JSON.stringify(request.body).includes("You are a helper"))).toBe(
       true,
     );
@@ -553,7 +547,7 @@ test("the server's model list supplies model names and limits nobody typed", asy
     modelsJson: () => JSON.stringify({ providers: {} }),
   });
   const page = launched.page;
-  await chooseWhereFirstMateLives(page, "here");
+  await chooseWhereGmLives(page, "here");
   await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
   const f = customApiForm(page);
   await fillCustomApi(page, { name: "Synthetic listing", address: api.baseUrl, network: "local" });
@@ -631,7 +625,7 @@ test("the server's model list supplies model names and limits nobody typed", asy
   await expect(f.row("typed-model").getByLabel(/^Context tokens/)).toHaveValue("");
   expect(await saveCustomApi(page)).toBe("saved");
   await page.screenshot({ path: test.info().outputPath("custom-listed-checked.png") });
-  // First setup then asks which model Firstmate answers with.
+  // First setup then asks which model GM answers with.
   await expect(f.choose).toBeVisible();
   await f.choose.getByRole("button", { name: "Choose later" }).click();
   await expect(f.form).toHaveCount(0);
@@ -749,7 +743,7 @@ test("a connection from the connection file is approved with this computer's own
     m.accountsCustomApiFileChanged(),
   );
   await expect(block.block.getByRole("button", { name: "Approve again" })).toBeVisible();
-  await expect(block.firstmate("operator-model")).toHaveAttribute("aria-disabled", "true");
+  await expect(block.gm("operator-model")).toHaveAttribute("aria-disabled", "true");
   await page.screenshot({ path: test.info().outputPath("custom-file-held.png") });
   expect(api.requests).toHaveLength(checks);
   // The app read the file and never wrote it.
@@ -758,7 +752,7 @@ test("a connection from the connection file is approved with this computer's own
   );
 });
 
-// The captain's choice on the review of this file's approval: a size the file
+// The person's choice on the review of this file's approval: a size the file
 // leaves out, with no server list to fill it, is typed on this computer.
 test("a size the connection file leaves out is typed on this computer when it approves", async () => {
   model = await startMockProvider();
@@ -819,9 +813,9 @@ test("a size the connection file leaves out is typed on this computer when it ap
   });
 });
 
-// INF-3100's report: a proxy app answering a public API's name with a reserved
+// A report: a proxy app answering a public API's name with a reserved
 // stand-in address (198.18.0.0/15) left the form refusing with no reason. The
-// captain asked that the form say what DNS answered and let the person make
+// person asked that the form say what DNS answered and let the person make
 // an exception for that one address, shown on the connection afterwards.
 test("a name DNS answers with a reserved address is refused naming the answers, and saved with the person's exception for it", async () => {
   model = await startMockProvider();
@@ -946,7 +940,7 @@ for (const mode of [
   // An organization gateway that takes its own headers instead of a key.
   const headerCredential = "Basic synthetic-gateway-credential";
   const headers = mode === "public-headers";
-  test(`${mode}: Intelligence creation and explicit Firstmate/crew use under the guarded transport`, async () => {
+  test(`${mode}: Intelligence creation and explicit Gm/studio use under the guarded transport`, async () => {
     model = await startMockProvider();
     const ca =
       mode === "private" ? customApiCaFixture(scratchDir("custom-desktop-ca-")) : undefined;
@@ -1135,14 +1129,14 @@ for (const mode of [
     await page.screenshot({ path: test.info().outputPath(`custom-${mode}-selected.png`) });
     await placeOnBoard(page, "operator-model", "medium");
     expect((await page.evaluate(() => window.heygm.app.firstRun())).gateOpen).toBe(true);
-    await block.firstmate("operator-model").check();
+    await block.gm("operator-model").check();
     await expect
       .poll(async () => (await page.evaluate(() => window.heygm.app.firstRun())).gateOpen)
       .toBe(false);
     await page.keyboard.press("Escape");
     const prompt = promptInput(page);
     // A profile set up here is still new: its once-only stage greeting is on
-    // the stage once the Firstmate can answer (docs/first-launch.md).
+    // the stage once the GM can answer (docs/first-launch.md).
     await committedStageGreeting(page);
     await page.screenshot({
       path: test.info().outputPath(`custom-${mode}-welcome.png`),

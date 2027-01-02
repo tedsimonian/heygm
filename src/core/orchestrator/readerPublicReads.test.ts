@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { publicProjectRead } from "./readerPublicReads";
 
 describe("which of a reader's project reads anyone may see", () => {
-  // The captain's answer on INF-6432's review: anything not known to be
+  // The person's answer on a review: anything not known to be
   // public holds the reader. GitLab can make an issue confidential and
   // Bitbucket can make an area members-only on a public project.
   it("knows no GitLab or Bitbucket path as public, even issues and pull requests", () => {
@@ -19,7 +19,7 @@ describe("which of a reader's project reads anyone may see", () => {
     expect(publicProjectRead("github", "secret-scanning/alerts")).toBe(false);
   });
 
-  // INF-6530's F10: drafts, protection and an unsent review are read only by
+  // An earlier task's F10: drafts, protection and an unsent review are read only by
   // those with access, so only the published forms of each area count.
   it("counts published releases, branches and pull requests as public, but not drafts, protection or reviews", () => {
     expect(publicProjectRead("github", "releases/latest")).toBe(true);

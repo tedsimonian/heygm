@@ -33,7 +33,7 @@ import kotlinx.serialization.json.JsonElement
 
 /**
  * One of a card's parts, such as the architecture map, live and filling the screen: the iPhone's Card diagram cover
- * (`docs/ios.md`, "Cards", INF-3881). It is a second host of the same body, opened where the part stood in the card; a
+ * (`docs/ios.md`, "Cards"). It is a second host of the same body, opened where the part stood in the card; a
  * drag moves the part, a pinch zooms and a tap chooses, all the part's own. Done, Back or Escape closes it and hands
  * `onClose` where the part stands now, or null when it never said, so the card's part follows.
  */

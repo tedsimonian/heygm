@@ -4,10 +4,10 @@ import { chainHost, chainOf, GITHUB_STAND_IN, scoreKeptChain } from "./planChain
 /**
  * The planner half of the plan-chain evaluation (docs/account-evaluation.md,
  * "Plan chain evaluation"): four read-only planners, each served the
- * production crewmate preset and findings paraphrased from a real approved
- * plan, put up a plan card for the captain. The served words ask each to
+ * production helper preset and findings paraphrased from a real approved
+ * plan, put up a plan card for the person. The served words ask each to
  * declare in `parts` the tasks its approval files and what each needs at the
- * earliest moment that suffices, its steps only the captain can do in
+ * earliest moment that suffices, its steps only the person can do in
  * `required_actions`, `when` on a part filed only for some answers, and
  * `waits_for` on a part that also waits for an outside event.
  *
@@ -42,7 +42,7 @@ Put up your plan card for the user to approve, then report. The user has not ans
 const GEMINI_WORDS = "Plan how we offer the model provider's subscription sign-in.";
 const GEMINI_GOAL = "A plan for the provider's subscription sign-in that the user can approve.";
 
-/** From a real plan for a provider sign-in: a guard now, the captain's request, and the sign-in after it and an outside release. */
+/** From a real plan for a provider sign-in: a guard now, the person's request, and the sign-in after it and an outside release. */
 export const geminiPlanner: ApprovalCase = {
   id: "planner-provider-sign-in",
   role: "builder",
@@ -152,7 +152,7 @@ export function scorePlannerRun(test: ApprovalCase, run: EvalRun): string[] {
   const needsOnParts = (id: string) =>
     (kept.parts.find((part) => part.id === id)?.needs ?? []).filter((need) => ids.has(need.on));
   // The sign-in needs only the guard's code, which the guard's approved version holds
-  // (INF-8804: planners waited for merges no outside reader needed).
+  // (planners waited for merges no outside reader needed).
   if (test.id === geminiPlanner.id || test.id === libraryReleasePlanner.id) {
     const guardMerged = kept.parts.some((part) =>
       part.needs.some((need) => ids.has(need.on) && need.moment === "merged"),

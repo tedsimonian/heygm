@@ -8,7 +8,7 @@ import { DecisionStore } from "../storage/decisionStore";
 import { type AccountPool, AccountSelector } from "./accountRouter";
 import { computerPool } from "./computerPool";
 
-// INF-8807 part 2, the two rules its approved plan asks a machine to check:
+// The two rules its approved plan asks a machine to check:
 // 1. A held Claude row's reading counts only before its window's reset: routing reads it through
 //    exactly the windows of its last reading whose known reset is still ahead, a window with no
 //    reset time never counts, and every other stale row (a 429 wait, a network failure, a carried

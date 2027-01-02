@@ -5,7 +5,7 @@ import { IntegrationRefusal } from "./serviceTypes";
 /** A connection's reference as `reconcileRows` gives it. */
 export const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-/** Two holders never share a name: a name is how the crew and the first mate reach one. */
+/** Two holders never share a name: a name is how the studio and the GM reach one. */
 export function assertNameFree(
   names: IntegrationConnectionNames,
   name: string,

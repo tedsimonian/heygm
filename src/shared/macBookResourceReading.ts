@@ -1,7 +1,7 @@
 import type { ComputerResourcesView } from "./resources";
 
 /**
- * INF-396: the real 11:32:53 PM MacBook reading (16,384-byte pages, 25,769,803,776
+ * The real 11:32:53 PM MacBook reading (16,384-byte pages, 25,769,803,776
  * installed, 16,436,215,808 used at normal pressure). The panel projection and
  * the read executor share this view, so neither test invents a memory reading.
  * It lives here because the renderer project cannot import a file under tests/.

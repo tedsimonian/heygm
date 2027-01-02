@@ -33,7 +33,7 @@ import {
   speaksSince,
 } from "@shared/contractFeatures";
 import { ENDED_CLOSE_LABEL, endedLineOf } from "@shared/endedCard";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { englishOf, said } from "@shared/i18n/said";
 import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
 import { pastEndingWords } from "@shared/pastCard";
@@ -43,16 +43,16 @@ import { CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
 import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
-import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/crewScripts";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
-  FM_SEAT_HOLD_MARKER,
-  FM_SEAT_STEER_WORD,
-  MOCK_FM_CHAT_TEXT,
+  GM_SEAT_HOLD_MARKER,
+  GM_SEAT_STEER_WORD,
+  MOCK_GM_CHAT_TEXT,
   startMockProvider,
 } from "../e2e/mockProvider";
 import { encodePng } from "../e2e/pictureFixtures";
+import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/studioScripts";
 import { startStunStandIn } from "../e2e/stunStandIn";
 import { fillMapPart, MAP_DATA } from "./architectureMap";
 import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budgets";
@@ -72,7 +72,6 @@ import {
   controlBody,
   controlListener,
 } from "./phoneControlBody";
-import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
 import { setPhoneHomeEnv } from "./phoneHomeEnv";
@@ -97,7 +96,7 @@ import { CARD_RECORDINGS } from "./phoneRecordings";
 import { removeEveryDevice } from "./phoneRemove";
 import { raiseRevisedCard, reviseRevisedCard } from "./phoneRevisedCard";
 import { seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
-import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
+import { phoneRunCardControls, phoneRunCardStudio } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
 import { phoneSecondHome } from "./phoneSecondHome";
@@ -116,6 +115,11 @@ import {
 } from "./phoneSettings";
 import { phoneShareControls, startPhoneShare } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
+import {
+  clearPhoneCards,
+  phoneStudioCardCommand,
+  raiseGoogleQuestionCard,
+} from "./phoneStudioCards";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
@@ -124,7 +128,7 @@ import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyRe
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
-/** INF-3881: the map part as the Advanced architecture runbook ships it, which a card copies whole. */
+/** The map part as the Advanced architecture runbook ships it, which a card copies whole. */
 const MAP_PART = readFileSync(
   new URL(
     "../../resources/runbooks/architecture/skills/advanced-architecture/parts/map.html",
@@ -132,10 +136,10 @@ const MAP_PART = readFileSync(
   ),
   "utf8",
 );
-/** The crewmate's summary on the merge card that came back after the captain saw it (INF-5035). */
+/** The helper's summary on the merge card that came back after the person saw it. */
 const MERGE_SINCE_SEEN_SUMMARY =
   "I added the evening tide you asked about. The north entrance change is unchanged.";
-/** INF-64 piece 2: a disposable real home, never a replacement for the wire or stores. */
+/** A disposable real home, never a replacement for the wire or stores. */
 export async function startPhoneHome(
   root: string,
   controls?: {
@@ -148,46 +152,46 @@ export async function startPhoneHome(
     keyboardBeforeLaunch?(): Promise<{ generation: number }>;
     keyboardReady?(chord: PhoneChord): Promise<PhoneKeyWitness>;
     touchOutcome?(since: number): Promise<PhoneTouchOutcome>;
-    // INF-6074: whether the system's keyboard took back the caret a text field of the app took since `since`.
+    // Whether the system's keyboard took back the caret a text field of the app took since `since`.
     caretOutcome?(since: number): Promise<PhoneCaretOutcome>;
     pickerPreview?(since: number): Promise<PhonePickerPreview>;
-    // INF-4794: a push the stand-in relay hands the part's simulator, as Apple would deliver it.
+    // A push the stand-in relay hands the part's simulator, as Apple would deliver it.
     push?(payload: Record<string, unknown>): Promise<void>;
-    // INF-5265: the phone's own network going (false) or coming back (true), through the app's stand-in path monitor.
+    // The phone's own network going (false) or coming back (true), through the app's stand-in path monitor.
     phonePath?(usable: boolean): Promise<void>;
     biometry?(step: "enroll" | "face-in-view" | "face-away"): Promise<void>;
-    // INF-4241 piece 8: the Duo's hinge, read or moved once (scripts/phone-hinge.ts); absent on a device with none.
+    // The Duo's hinge, read or moved once (scripts/phone-hinge.ts); absent on a device with none.
     hinge?(to?: "open" | "closed"): Promise<{ hinge: "open" | "closed" | null }>;
-    // INF-4539: the open Duo turned once, like a book or on its side (scripts/phone-hinge.ts); absent with no hinge.
+    // The open Duo turned once, like a book or on its side (scripts/phone-hinge.ts); absent with no hinge.
     turn?(
       to: "book" | "side-left" | "side-right",
     ): Promise<{ turn: "book" | "side-left" | "side-right" }>;
-    // INF-5183: one key pressed as an attached keyboard presses it, and where the simulator sent it
+    // One key pressed as an attached keyboard presses it, and where the simulator sent it
     // (scripts/phone-hinge.ts): on the open Duo, and on any device for a part marked `keys`; absent otherwise.
     key?(
       key: "tab" | "return" | "escape",
     ): Promise<PhoneKeyOutcome & { key: "tab" | "return" | "escape" }>;
   },
-  // INF-3563: the Settings pages part's computer starts with accounts, projects, usage and automations to show.
-  // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
+  // The Settings pages part's computer starts with accounts, projects, usage and automations to show.
+  // A second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
   options: { settings?: boolean; name?: string; launch?: boolean; call?: boolean } = {},
 ) {
   const homeName = options.name ?? (options.launch ? LAUNCH_HOME_NAME : "Test Mac mini");
   // The move-reach part opens the connection again at another port (`reach-another-start`).
   let port = await claimedPort();
   setPhoneHomeEnv(port);
-  const provider = await startMockProvider({ scenarios: [phoneRunCardCrew] });
+  const provider = await startMockProvider({ scenarios: [phoneRunCardStudio] });
   const googleStandIn = await startPhoneGoogle();
-  // INF-4794: the home's phone sender posts to a stand-in relay, which pushes to the part's simulator.
+  // The home's phone sender posts to a stand-in relay, which pushes to the part's simulator.
   const pushRelay = await startPhonePushRelay(controls?.push?.bind(controls));
-  // INF-5265: the key the phone handed this home, as a short digest, so a part compares two homes' keys and one home's
+  // The key the phone handed this home, as a short digest, so a part compares two homes' keys and one home's
   // key across a relaunch without reading the key.
   const pushReading = () => {
     const targets = core.services.devices.pushTargets();
     return {
       ...pushRelay.state(),
       registered: targets.length > 0,
-      // INF-5275: whether the phone left each kept registration's computer a letter at this stand-in relay.
+      // Whether the phone left each kept registration's computer a letter at this stand-in relay.
       lettered:
         targets.length > 0 &&
         targets.every((target) => pushRelay.holds(letterBox(target.registration.key))),
@@ -211,16 +215,16 @@ export async function startPhoneHome(
   if (options.settings) seedPhoneSettings(root, userData);
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
-  /** INF-5265: the cards `homes-card` made on this home. */
+  /** The cards `homes-card` made on this home. */
   let homesCards = 0;
   // The invented token the stand-in calendar receives; no request leaves this process.
   const SECRET_TOKEN = ["ya29", "invented-phone-calendar-token"].join(".");
   const secretSends: string[] = [];
   let secretsReady = false;
-  // INF-3830 piece 2: the panel library this checkout builds, which the computer answers the phone as its own build's.
+  // The panel library this checkout builds, which the computer answers the phone as its own build's.
   // Only the panels part asks for it, so its controls build it there, before the computer first reads it.
   const frameLib = { dir: join(root, "frame-lib"), pins: {} as Record<string, string> };
-  // INF-5531 piece 2: the `sql` read's query process, the core's own entry built as the app builds it. Only the
+  // The `sql` read's query process, the core's own entry built as the app builds it. Only the
   // cards-reads part asks for it, so its controls build it there, before a card first reads the record.
   let sqlEntry: string | undefined;
   const core = await startCore({
@@ -250,9 +254,9 @@ export async function startPhoneHome(
     presence: { getStartAtLogin: () => false, setStartAtLogin: () => {}, setShowInDock: () => {} },
     voice: { modelReady: async () => false, ensureModel: async () => {} },
     keychain: absentKeychain,
-    // INF-9469: keep the phone test home off the host disk so a filling CI disk never raises a warning.
+    // Keep the phone test home off the host disk so a filling CI disk never raises a warning.
     diskDiscovery: async (paths) => new Map(paths.map((path) => [path, null])),
-    // INF-1109's phone approvals: real Secrets over disposable custody; this computer's confirmation counts each ask.
+    // An earlier task's phone approvals: real Secrets over disposable custody; this computer's confirmation counts each ask.
     secrets: {
       custody: disposableCustody(),
       authentication: {
@@ -281,7 +285,7 @@ export async function startPhoneHome(
     connections: 0,
     stalledConnections: 0,
     homeAttempts: 0,
-    // INF-2157: stalled connections the phone gave up on, and how many it had given up on when it last
+    // Stalled connections the phone gave up on, and how many it had given up on when it last
     // reached the home's port. A phone that dials every address together reaches the home before it cuts
     // the stalled attempt; one that waits out the stalled address first cuts it before. The two TCP accepts
     // of a joint dial land in either order, so neither reading asks which socket the home saw first.
@@ -290,15 +294,15 @@ export async function startPhoneHome(
     refusals: 0,
   };
   const observations: unknown[] = [];
-  let firstmateBusy = false;
-  // The first mate's turns that have ended, so a journey can wait for the turn an action wakes.
-  let firstmateTurnsEnded = 0;
+  let gmBusy = false;
+  // The GM's turns that have ended, so a journey can wait for the turn an action wakes.
+  let gmTurnsEnded = 0;
   const stopConversationReading = core.events.subscribe((channel, payload) => {
-    if (channel !== "inf:event") return;
-    const event = payload as FmEvent;
-    if (event.type === "firstmate_state") {
-      firstmateBusy = event.busy;
-      if (!event.busy) firstmateTurnsEnded += 1;
+    if (channel !== "gm:event") return;
+    const event = payload as GmEvent;
+    if (event.type === "gm_state") {
+      gmBusy = event.busy;
+      if (!event.busy) gmTurnsEnded += 1;
       observations.push({ check: "conversation-state", busy: event.busy });
     }
   });
@@ -338,7 +342,7 @@ export async function startPhoneHome(
   const views = new Set<string>();
   const cardRequests: { channel: string; args: unknown }[] = [];
   const newCards = phoneNewCards(core);
-  /** INF-5445 piece 2: each change the phone sent to a card's draft, as it arrived. */
+  /** Each change the phone sent to a card's draft, as it arrived. */
   const draftChanges: unknown[] = [];
   let draftCardId = "";
   let leaks = 0;
@@ -358,11 +362,11 @@ export async function startPhoneHome(
     carried: "",
     topBar: "",
   };
-  // INF-6136: the top bar card's task and story, which its revision reuses.
+  // The top bar card's task and story, which its revision reuses.
   let topBarRevision:
-    | { taskId: string; story: (extra: string) => Parameters<CardService["emitCrewmateCard"]>[1] }
+    | { taskId: string; story: (extra: string) => Parameters<CardService["emitHelperCard"]>[1] }
     | undefined;
-  // The captain's question on the flip card, which the first mate's revision answers by its id.
+  // The person's question on the flip card, which the GM's revision answers by its id.
   let flipQuestion: number | undefined;
   const cardBarrier = () => {
     let resolve!: () => void;
@@ -379,10 +383,10 @@ export async function startPhoneHome(
         released: ReturnType<typeof cardBarrier>;
       }
     | undefined;
-  // INF-2553: the next change on this channel is refused with these words, so the phone takes its prediction back.
+  // The next change on this channel is refused with these words, so the phone takes its prediction back.
   let refuseNext: { channel: string; words: string } | undefined;
   let turnsBeforeRelease = 0;
-  // INF-1059: the phone's next board read is held, so a card from its first cards read is drawn while it is still reaching.
+  // The phone's next board read is held, so a card from its first cards read is drawn while it is still reaching.
   let boardHold:
     | {
         taken: boolean;
@@ -410,7 +414,7 @@ export async function startPhoneHome(
   });
   await new Promise<void>((resolve) => stalledServer.listen(0, "127.0.0.1", resolve));
   const stalledPort = (stalledServer.address() as { port: number }).port;
-  // INF-1168: every TCP connection to the home's own port, whatever its handshake becomes. When the
+  // Every TCP connection to the home's own port, whatever its handshake becomes. When the
   // phone's own handshake deadline cuts a slow but genuine handshake here, no request arrives, so
   // only this count sees that attempt.
   const countAttempt = (message: unknown) => {
@@ -418,9 +422,9 @@ export async function startPhoneHome(
     readings.homeAttempts += 1;
     readings.stalledCutsAtHomeAttempt = readings.stalledCuts;
   };
-  // INF-2157: a route to the home that can go silent without closing, as a path that died under a kept
+  // A route to the home that can go silent without closing, as a path that died under a kept
   // connection while the app was in the background (Wi-Fi asleep, left the house).
-  // INF-2668: the same route also shapes the path as a weak cell does: a byte rate and a delay each way, a stall
+  // The same route also shapes the path as a weak cell does: a byte rate and a delay each way, a stall
   // that holds bytes and then delivers them, a drop of every open connection, and no path at all.
   let relayFrozen = false;
   let relayOffline = false;
@@ -539,7 +543,7 @@ export async function startPhoneHome(
   subscribe("net.server.socket", countAttempt);
   // A refusal is a connection request pairing admits no device for: the 401 a removed phone reads.
   const pairing = core.services.devices;
-  // INF-1156: only this disposable home can omit metadata or lose a pairing reply.
+  // Only this disposable home can omit metadata or lose a pairing reply.
   let routingAddresses: string[] | undefined;
   let legacyRouting = false;
   let losePairReply = false;
@@ -579,13 +583,13 @@ export async function startPhoneHome(
     },
   });
   // "after": the computer takes the message, then the connection drops before its answer; "before": the connection drops
-  // first, so it never takes it (INF-2553); a number: it takes it and holds the answer that many ms (INF-7418's stall).
+  // first, so it never takes it; a number: it takes it and holds the answer that many ms (an earlier task's stall).
   let loseNextReply: "after" | "before" | number | undefined;
   const homeUpdate = phoneHomeUpdateStandIn();
-  // The core's own id for the hero card (a first mate card's id is the core's, not the one asked for).
+  // The core's own id for the hero card (a GM card's id is the core's, not the one asked for).
   let heroId = "";
   let sceneObservationReads = 0;
-  // INF-1390: the core reaches each connection this home starts, as the app's shell attaches its
+  // The core reaches each connection this home starts, as the app's shell attaches its
   // own (src/main/shell.ts), so the core's door answers the phone's link once it listens.
   let unreach = () => {};
   const connect = (
@@ -596,33 +600,33 @@ export async function startPhoneHome(
   ) => {
     const connection = startConnection({
       dispatch: async (channel, args, actor, viewer) => {
-        if (channel === "inf:conversation:state" || channel === "inf:computers:presence") {
+        if (channel === "gm:conversation:state" || channel === "gm:computers:presence") {
           sceneObservationReads += 1;
           if (!sceneSupport) throw new Error("This older home has no scene observation reads");
         }
-        if (loseNextReply === "before" && channel === "inf:converse") {
+        if (loseNextReply === "before" && channel === "gm:converse") {
           loseNextReply = undefined;
           await connection.close();
           throw new Error("The connection dropped before the computer took the message");
         }
-        if (channel === "inf:cards:list") readings.cards += 1;
-        if (channel === "inf:feed:recent") readings.feed += 1;
-        if (channel === "inf:tasks:board") readings.boards += 1;
+        if (channel === "gm:cards:list") readings.cards += 1;
+        if (channel === "gm:feed:recent") readings.feed += 1;
+        if (channel === "gm:tasks:board") readings.boards += 1;
         if (
           [
-            "inf:cards:act",
-            "inf:cards:close",
-            "inf:cards:note-done",
-            "inf:cards:reply",
-            "inf:cards:seen",
-            "inf:cards:seen-update",
-            "inf:cards:media",
-            "inf:cards:minimize",
+            "gm:cards:act",
+            "gm:cards:close",
+            "gm:cards:note-done",
+            "gm:cards:reply",
+            "gm:cards:seen",
+            "gm:cards:seen-update",
+            "gm:cards:media",
+            "gm:cards:minimize",
           ].includes(channel)
         )
           cardRequests.push({ channel, args });
         newCards.refuse(channel, args);
-        if (channel === "inf:cards:draft")
+        if (channel === "gm:cards:draft")
           draftChanges.push(structuredClone((args as unknown[])[1]));
         if (TALK_WRITES.includes(channel)) {
           const safe = (Array.isArray(args) ? args : []).map((arg: unknown) =>
@@ -640,13 +644,13 @@ export async function startPhoneHome(
           );
           writes.push({ channel, actor, args: safe });
         }
-        if (channel === "inf:tasks:board" && boardHold && !boardHold.taken) {
+        if (channel === "gm:tasks:board" && boardHold && !boardHold.taken) {
           const held = boardHold;
           held.taken = true;
           held.entered.resolve();
           await held.released.promise;
         }
-        if (channel === "inf:cards:picture" && Array.isArray(args) && args[0] === latePicture?.name)
+        if (channel === "gm:cards:picture" && Array.isArray(args) && args[0] === latePicture?.name)
           latePicture?.asked.resolve();
         const held = [cardHold?.channel].flat().includes(channel) ? cardHold : undefined;
         if (held && !(Number((args as unknown[])[2]) < held.from)) {
@@ -663,7 +667,7 @@ export async function startPhoneHome(
         if (update) return update as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         moveReach.heard(channel, args, actor);
         const result = await core.dispatch(channel, args, actor, viewer);
-        const lost = channel === "inf:converse" ? loseNextReply : undefined;
+        const lost = channel === "gm:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
         if (lost === "after") await connection.close();
         if (typeof lost === "number") await new Promise((resolve) => setTimeout(resolve, lost));
@@ -723,14 +727,14 @@ export async function startPhoneHome(
   });
   const cardTitle = "Your phone is reading your Mac";
   const cardBody = "<p>This card belongs to the disposable test home.</p>";
-  // The first mate's note that the phone reads this Mac, which `stream` revises and `stream-reset` brings back.
-  // A note the captain closed stays closed (INF-2718): once `empty-cards` reads it, it comes back as a new note.
+  // The GM's note that the phone reads this Mac, which `stream` revises and `stream-reset` brings back.
+  // A note the person closed stays closed: once `empty-cards` reads it, it comes back as a new note.
   let readingNote = "";
   let readingNotes = 0;
   const showReadingNote = (title: string, body: string): void => {
     const open = core.services.supervisor.cards.get(readingNote) !== undefined;
     const id = open ? readingNote : `phone-first-${++readingNotes}`;
-    readingNote = core.services.supervisor.addFirstmateCard({ id, title, body, actions: [] });
+    readingNote = core.services.supervisor.addGmCard({ id, title, body, actions: [] });
   };
   showReadingNote(cardTitle, cardBody);
   const task = seedTask(core.services.tasks, {
@@ -753,7 +757,7 @@ export async function startPhoneHome(
     heldBoard: () => boardHold,
   });
   const ssh = phoneSshControls(root, userData);
-  // INF-14701: the STUN and TURN server the choice card's WebRTC probe names.
+  // The STUN and TURN server the choice card's WebRTC probe names.
   const stun = await startStunStandIn();
   const answer = async (request: ControlRequest): Promise<ControlAnswer> => {
     const [_, supplied, command] = (request.url ?? "").split("/");
@@ -838,7 +842,7 @@ export async function startPhoneHome(
         case "POST link":
         case "POST link-with-unreachable":
         case "POST wrong-link": {
-          const invite = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+          const invite = await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
           if (command === "wrong-link") {
             const wrong = new URL(invite.link);
             wrong.searchParams.set("key", createKeyIdentity("Different test Mac").pin);
@@ -860,7 +864,7 @@ export async function startPhoneHome(
             parentId: task.id,
             shape: { kind: "review", kind_source: "host:review", basis: task.id },
           });
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-review-finding",
             taskId: task.id,
             reviewTaskId: review.id,
@@ -878,7 +882,7 @@ export async function startPhoneHome(
           routingAddresses = [`100.101.7.3:${port}`, `localhost:${port}`];
           result = { addresses: routingAddresses, at: `127.0.0.1:${port}` };
           break;
-        // INF-2157: the welcome names an address that never answers ahead of the home's own.
+        // The welcome names an address that never answers ahead of the home's own.
         case "POST routing-stalled-first":
           routingAddresses = [`127.0.0.1:${stalledPort}`, `127.0.0.1:${port}`];
           result = { addresses: routingAddresses };
@@ -898,7 +902,7 @@ export async function startPhoneHome(
           relayFrozen = true;
           result = { held: relayPairs.size };
           break;
-        // INF-2668: the weak path's controls; each answers with the relay's readings so far.
+        // The weak path's controls; each answers with the relay's readings so far.
         case "POST relay-shape":
         case "POST relay-stall":
         case "POST relay-drop":
@@ -971,7 +975,7 @@ export async function startPhoneHome(
         case "GET routing-state":
           result = { pairCalls, devices: core.services.devices.list(), readings: { ...readings } };
           break;
-        // INF-1109's phone approvals (docs/secrets.md, "Remote decisions"): Secrets set up here with one entry, and a stand-in calendar that records the header it receives instead of reaching Google.
+        // An earlier task's phone approvals (docs/secrets.md, "Remote decisions"): Secrets set up here with one entry, and a stand-in calendar that records the header it receives instead of reaching Google.
         case "POST secrets-ready": {
           if (!secretsReady) {
             core.services.secrets.registerBroker(
@@ -1019,7 +1023,7 @@ export async function startPhoneHome(
         }
         // The user's click on this computer's own enrollment card, after comparing its code with the phone's.
         case "POST secrets-confirm": {
-          const cards = await core.dispatch("inf:cards:list", []);
+          const cards = await core.dispatch("gm:cards:list", []);
           const card = cards.find((one) => one.id.startsWith("card-secrets-enroll-"));
           const confirm = card?.actions.find(
             (action) => action.label === SECRET_DEVICE_WORDS.confirm,
@@ -1030,11 +1034,11 @@ export async function startPhoneHome(
           let stop = () => {};
           const decided = new Promise<void>((resolve) => {
             stop = core.events.subscribe((channel) => {
-              if (channel === "inf:secrets:changed") resolve();
+              if (channel === "gm:secrets:changed") resolve();
             });
           });
           try {
-            await core.dispatch("inf:cards:act", [card.id, confirm.id, "chrome"]);
+            await core.dispatch("gm:cards:act", [card.id, confirm.id, "chrome"]);
             await within(decided, "The enrollment decision did not end on this computer");
           } finally {
             stop();
@@ -1048,7 +1052,7 @@ export async function startPhoneHome(
           };
           break;
         }
-        // INF-4239 piece 4 (docs/secrets.md, "Asking to keep a secret"): the home's task asks to keep one secret, and the
+        // An earlier task (docs/secrets.md, "Asking to keep a secret"): the home's task asks to keep one secret, and the
         // real Secrets controller raises its own card, whose masked field the phone draws.
         case "POST secrets-ask-keep": {
           const answer = await core.services.secrets.askToKeep(task.id, {
@@ -1059,9 +1063,9 @@ export async function startPhoneHome(
           });
           result = {
             state: answer.state,
-            // The field's label says its place once, beside the name (INF-5516's plan).
+            // The field's label says its place once, beside the name (a plan).
             place: SECRET_ASK_CARD_WORDS.place("Test"),
-            ...secretAskShown(await core.dispatch("inf:cards:list", [])),
+            ...secretAskShown(await core.dispatch("gm:cards:list", [])),
           };
           break;
         }
@@ -1090,7 +1094,7 @@ export async function startPhoneHome(
           result = {
             state: answer.state,
             title:
-              (await core.dispatch("inf:cards:list", [])).find((card) =>
+              (await core.dispatch("gm:cards:list", [])).find((card) =>
                 card.id.startsWith("card-secrets-ask-"),
               )?.title ?? null,
             stale: SECRET_ASK_CARD_WORDS.stale,
@@ -1106,7 +1110,7 @@ export async function startPhoneHome(
               environment,
               version,
             })),
-            asks: (await core.dispatch("inf:cards:list", [])).filter((card) =>
+            asks: (await core.dispatch("gm:cards:list", [])).filter((card) =>
               card.id.startsWith("card-secrets-ask-"),
             ).length,
           };
@@ -1124,7 +1128,7 @@ export async function startPhoneHome(
               device: device ?? null,
             })),
             devices: view.devices,
-            cards: (await core.dispatch("inf:cards:list", []))
+            cards: (await core.dispatch("gm:cards:list", []))
               .filter((card) => card.id.startsWith("card-secrets-"))
               .map(({ id, title }) => ({ id, title })),
             // The stand-in calendar received the entry exactly when this is the bearer of the invented token.
@@ -1144,7 +1148,7 @@ export async function startPhoneHome(
           );
           result = { ok: true };
           break;
-        // INF-3563: what the computer holds after the phone's Settings pages asked it to change something.
+        // What the computer holds after the phone's Settings pages asked it to change something.
         case "GET settings-state":
           result = await phoneSettingsState(core, settingsRules);
           break;
@@ -1154,14 +1158,14 @@ export async function startPhoneHome(
           await readPhoneAllowanceAgain(core, root);
           result = { session: PHONE_SETTINGS_SESSION_LATER };
           break;
-        // INF-3830 piece 2's phone part: the fixture panel on the computer, its data, its stop and its library.
+        // An earlier task's phone part: the fixture panel on the computer, its data, its stop and its library.
         case "POST panel-seed":
           result = await panels.seed();
           break;
         case "POST panel-remove":
           result = await panels.remove();
           break;
-        // The phone's panels-files part: a panel of the captain's own and the report its server kept.
+        // The phone's panels-files part: a panel of the person's own and the report its server kept.
         case "POST panel-reports-seed":
         case "POST panel-reports-remove":
           result = await panels.reports(command === "panel-reports-seed");
@@ -1200,21 +1204,19 @@ export async function startPhoneHome(
         case "GET state":
           result = {
             devices: core.services.devices.list(),
-            cards: await core.dispatch("inf:cards:list", []),
-            feed: await core.dispatch("inf:feed:recent", []),
+            cards: await core.dispatch("gm:cards:list", []),
+            feed: await core.dispatch("gm:feed:recent", []),
             cardTitle,
             readings: { ...readings },
           };
           break;
-        // INF-1558: the held/released wire states observed in INF-1557, through the real
-        // card store, dispatcher and pinned connection. No crewmate timing or account is needed.
+        // The held/released wire states observed in an earlier task, through the real
+        // card store, dispatcher and pinned connection. No helper timing or account is needed.
         case "POST held-card-fixture": {
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
+          // A note leaves through its own Got it; the corner only puts a card aside.
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           core.services.supervisor.cards.hostCards.raiseHostCard({
@@ -1228,7 +1230,7 @@ export async function startPhoneHome(
             ],
             awaiting: "close-out",
           });
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-readiness-witness",
             title: "The tide reading is ready",
             body: "<p>This reading can already be used.</p>",
@@ -1239,7 +1241,7 @@ export async function startPhoneHome(
           break;
         }
         // A host revision keeps the card's hold (`CardService.put`), so the hold comes and goes as in the app: the
-        // captain's reply holds the card, written to its thread without waking the first mate, and the first mate's
+        // person's reply holds the card, written to its thread without waking the GM, and the GM's
         // answer to that reply and its turn's end release it (docs/card-threads.md, "When a card reaches the stage").
         case "POST release-held-card":
         case "POST replied-under-card": {
@@ -1251,22 +1253,22 @@ export async function startPhoneHome(
             ? "The surveyor is answering your harbour question."
             : "The harbour survey is ready for your choice.";
           cards.hostCards.raiseHostCard({ ...card, body: `<p>${body}</p>` });
-          const asked = cards.thread(card.id).messages.findLast((line) => line.who === "captain");
-          if (replied) cards.addMessage(card.id, "captain", "When is the harbour survey done?");
+          const asked = cards.thread(card.id).messages.findLast((line) => line.who === "person");
+          if (replied) cards.addMessage(card.id, "person", "When is the harbour survey done?");
           else if (asked) {
             const answer = cards.replyAs(
-              { actor: "firstmate" },
+              { actor: "gm" },
               { cardId: card.id, text: "It is done.", answersMessage: asked.id },
             );
             if (answer.answered !== asked.id) throw new Error(JSON.stringify(answer));
           }
-          if (!replied) cards.closeOut({ kind: "firstmate" }, "turn-end");
+          if (!replied) cards.closeOut({ kind: "gm" }, "turn-end");
           cards.flushBroadcast();
           result = { ok: true };
           break;
         }
         case "GET readiness-state": {
-          result = { card: await core.dispatch("inf:cards:past", ["card-phone-readiness"]) };
+          result = { card: await core.dispatch("gm:cards:past", ["card-phone-readiness"]) };
           break;
         }
         case "POST background-wait-fixture":
@@ -1281,9 +1283,9 @@ export async function startPhoneHome(
           });
           const cards = core.services.supervisor.cards;
           const answerText = "The review stays beside the launch checklist.";
-          // INF-7850 part 2: five files the crewmate kept for the captain, which the phone folds and opens.
+          // Five files the helper kept for the person, which the phone folds and opens.
           const files = keepHarbourCardFiles(paths, answer.id);
-          const id = cards.emitCrewmateCard(
+          const id = cards.emitHelperCard(
             answer.id,
             {
               id: "harbour-answer",
@@ -1293,9 +1295,9 @@ export async function startPhoneHome(
               answering: true,
               files,
             },
-            "crew",
+            "studio",
           );
-          cards.closeOut({ kind: "crewmate", taskId: answer.id }, "idle");
+          cards.closeOut({ kind: "helper", taskId: answer.id }, "idle");
           result = {
             taskId: answer.id,
             id,
@@ -1338,10 +1340,10 @@ export async function startPhoneHome(
           observations.push({ check: "saved-answer-state", taskId: id, result });
           break;
         }
-        // INF-1879: a real first-mate question record, filed through the task owner.
+        // A real gm question record, filed through the task owner.
         case "POST question-record-fixture": {
           const title = "Pick the harbour review day";
-          const cardId = core.services.supervisor.addFirstmateCard({
+          const cardId = core.services.supervisor.addGmCard({
             id: "harbour-review-day",
             title,
             body: "<p>The harbour review can run on Tuesday or Thursday next week.</p>",
@@ -1377,7 +1379,7 @@ export async function startPhoneHome(
             runs: writes
               .filter(
                 (write) =>
-                  write.channel === "inf:task:run" &&
+                  write.channel === "gm:task:run" &&
                   Array.isArray(write.args) &&
                   write.args[0] === taskId,
               )
@@ -1387,16 +1389,14 @@ export async function startPhoneHome(
           break;
         }
         case "POST cards-fixture": {
-          // INF-64 piece 4: actual stored cards, published requests and the existing view journey's promises.
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
+          // Actual stored cards, published requests and the existing view journey's promises.
+          // A note leaves through its own Got it; the corner only puts a card aside.
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
-          const directory = join(userData, "crewmates", task.id, "cards");
+          const directory = join(userData, "helpers", task.id, "cards");
           mkdirSync(directory, { recursive: true });
           const picture = `${task.id}-${"a".repeat(32)}.png`;
           const recording = `${task.id}-${"b".repeat(32)}.mp4`;
@@ -1418,7 +1418,7 @@ export async function startPhoneHome(
           clipHeader.writeUInt32LE(36 + clipSound.length, 4);
           clipHeader.writeUInt32LE(clipSound.length, 40);
           writeFileSync(join(directory, clip), Buffer.concat([clipHeader, clipSound]));
-          // INF-3887: exercise a half-megabyte kept log without borrowing a session transcript.
+          // Exercise a half-megabyte kept log without borrowing a session transcript.
           // Complete, numbered lines give the phone reader multiple blocks to render.
           const proofLine = "Measured the sample ferry arrival and matched the expected harbour.\n";
           const logBytes = Buffer.from(
@@ -1431,7 +1431,7 @@ export async function startPhoneHome(
           const log = `${task.id}-${createHash("sha256").update(logBytes).digest("hex")}.txt`;
           writeFileSync(join(directory, log), logBytes);
           const address = `http://127.0.0.1:${(control.address() as { port: number }).port}/${token}/leaked`;
-          cardIDs.choice = core.services.supervisor.addFirstmateCard({
+          cardIDs.choice = core.services.supervisor.addGmCard({
             id: "phone-choice",
             title: "Choose the harbour",
             holdsPlace: true,
@@ -1445,22 +1445,22 @@ export async function startPhoneHome(
               },
             ],
           });
-          cardIDs.conversation = core.services.supervisor.addFirstmateCard({
+          cardIDs.conversation = core.services.supervisor.addGmCard({
             id: "phone-conversation",
             title: "Read the harbour chart",
             holdsPlace: true,
             body: `<p>The survey is ready for your reply.</p><img src="app-frame://images/${picture}" alt="Blue harbour survey">
             <figure><svg viewBox="0 0 750 120" width="100%" role="img" aria-label="Harbour approach in three legs"><rect x="20" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="120" y="66" text-anchor="middle" fill="var(--fg-1)">Outer buoy</text><rect x="275" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="375" y="66" text-anchor="middle" fill="var(--fg-1)">North entrance</text><rect x="530" y="30" width="200" height="60" rx="8" fill="var(--accent-dim)" stroke="var(--accent)"/><text x="630" y="66" text-anchor="middle" fill="var(--fg-1)">Inner quay</text></svg><figcaption>The approach in three legs</figcaption></figure>
-            <figure data-inf-demo="app-frame://media/${recording}" data-inf-duration="5000"><img src="app-frame://images/${picture}" alt="The moving harbour marker"><figcaption>Move the harbour marker.</figcaption></figure>
-            <figure data-inf-sound="app-frame://media/${clip}" data-inf-sound-duration="20000"><figcaption>The harbour bell at the north entrance.</figcaption></figure>
-            <p><button type="button" data-inf-log="${cardLogUrl(log)}" data-inf-log-bytes="${logBytes.length}">The harbour survey log</button></p>
-            <button data-inf-action="body">Choose from the body</button>`,
+            <figure data-gm-demo="app-frame://media/${recording}" data-gm-duration="5000"><img src="app-frame://images/${picture}" alt="The moving harbour marker"><figcaption>Move the harbour marker.</figcaption></figure>
+            <figure data-gm-sound="app-frame://media/${clip}" data-gm-sound-duration="20000"><figcaption>The harbour bell at the north entrance.</figcaption></figure>
+            <p><button type="button" data-gm-log="${cardLogUrl(log)}" data-gm-log-bytes="${logBytes.length}">The harbour survey log</button></p>
+            <button data-gm-action="body">Choose from the body</button>`,
             actions: [
               { id: "body", label: "Keep this chart", default: true },
               { id: "browser", label: "Open browser", effect: { kind: "open", target: "browser" } },
             ],
           });
-          cardIDs.note = core.services.supervisor.addFirstmateCard({
+          cardIDs.note = core.services.supervisor.addGmCard({
             id: "phone-close",
             title: "The tide note",
             body: "<p>The next tide is in the morning.</p>",
@@ -1468,7 +1468,7 @@ export async function startPhoneHome(
           });
           core.services.supervisor.cards.addMessage(
             cardIDs.conversation,
-            "firstmate",
+            "gm",
             "The chart is ready.",
           );
           cardRequests.length = 0;
@@ -1477,11 +1477,11 @@ export async function startPhoneHome(
             conversation: "Read the harbour chart",
             note: "The tide note",
             log: "The harbour survey log",
-            replyAnswer: MOCK_FM_CHAT_TEXT,
+            replyAnswer: MOCK_GM_CHAT_TEXT,
           };
           break;
         }
-        // INF-1610: a card about a long message of the captain's, which the phone draws as its "You asked" line.
+        // A card about a long message of the person's, which the phone draws as its "You asked" line.
         case "POST move-card":
           result = await raiseMoveCard(core, ["ar", "ja", "en"]);
           break;
@@ -1492,12 +1492,12 @@ export async function startPhoneHome(
           result = raiseAskedCard(core);
           break;
         case "POST asked-origin-cards": {
-          const before = firstmateTurnsEnded;
+          const before = gmTurnsEnded;
           result = await raiseAskedOriginCards(core);
-          await until(() => !firstmateBusy && firstmateTurnsEnded > before);
+          await until(() => !gmBusy && gmTurnsEnded > before);
           break;
         }
-        // INF-1524: a crewmate's merge card as the Mac draws it - its task's key, model and place, its risk, the
+        // A helper's merge card as the Mac draws it - its task's key, model and place, its risk, the
         // host's fact strip, what to do after merging, a revision and a thread - for the phone's card head and foot.
         case "POST merge-card": {
           const merging = seedTask(core.services.tasks, {
@@ -1505,7 +1505,7 @@ export async function startPhoneHome(
             title: "Keep the harbour chart's north entrance clear",
             status: "idle",
           });
-          // The crew's own writer, as a crewmate's completion card reaches it; the supervisor's emit needs a live session.
+          // The studio's own writer, as a helper's completion card reaches it; the supervisor's emit needs a live session.
           const cards = core.services.supervisor.cards;
           const story = (extra: string, lead = "") => ({
             id: "harbour-merge",
@@ -1525,7 +1525,7 @@ export async function startPhoneHome(
                 completion: { kind: "manual" as const, label: "Posted" },
               },
             ],
-            // INF-3149: the crew's own step shows on the phone too, after the captain's.
+            // The studio's own step shows on the phone too, after the person's.
             afterMerge: [
               {
                 title: "Continue: Send the new chart to the pilot boats",
@@ -1556,27 +1556,27 @@ export async function startPhoneHome(
               },
             ],
           });
-          cardIDs.merge = cards.emitCrewmateCard(
+          cardIDs.merge = cards.emitHelperCard(
             merging.id,
             story(""),
             merging.title,
             "Sonnet 5.5",
             "on Mac mini",
           );
-          // The crewmate's turn ends, which brings its card to the stage.
-          cards.closeOut({ kind: "crewmate", taskId: merging.id }, "idle");
+          // The helper's turn ends, which brings its card to the stage.
+          cards.closeOut({ kind: "helper", taskId: merging.id }, "idle");
           const tideQuestion = core.services.supervisor.cards.addMessage(
             cardIDs.merge,
-            "captain",
+            "person",
             "Does it cover the evening tide too?",
           );
-          // The captain saw the first version, so the crewmate's revision adds one part the revised line and change bar name.
-          // INF-1623: a revision answering the captain carries its answer, which the thread shows as the crewmate's.
+          // The person saw the first version, so the helper's revision adds one part the revised line and change bar name.
+          // A revision answering the person carries its answer, which the thread shows as the helper's.
           cards.seen(cardIDs.merge, cards.shown(cardIDs.merge)?.offerId ?? "");
-          // INF-5035: the revision comes back to a captain who saw the first version, so it opens with the crewmate's
-          // summary under the label naming that sighting, as the crew's merge card door builds it.
+          // The revision comes back to a person who saw the first version, so it opens with the helper's
+          // summary under the label naming that sighting, as the studio's merge card door builds it.
           const sinceSeen = { at: Date.now() };
-          cards.emitCrewmateCard(
+          cards.emitHelperCard(
             merging.id,
             {
               ...story(
@@ -1584,16 +1584,16 @@ export async function startPhoneHome(
                 sinceSeenSection(MERGE_SINCE_SEEN_SUMMARY, sinceSeen),
               ),
               reply: "Yes: the chart keeps it clear at every tide.",
-              // Only a line that names the captain's message answers it.
+              // Only a line that names the person's message answers it.
               answersMessage: tideQuestion.id,
             },
             merging.title,
             "Sonnet 5.5",
             "on Mac mini",
           );
-          cards.closeOut({ kind: "crewmate", taskId: merging.id }, "idle");
-          // INF-2225 (the captain approved shared cards: "Any crewmate or first mate, without a per-card permission
-          // grant."): a crewmate on another task writes on this card's thread through the crew's shared-card writer,
+          cards.closeOut({ kind: "helper", taskId: merging.id }, "idle");
+          // An earlier task (the person approved shared cards: "Any helper or GM, without a per-card permission
+          // grant."): a helper on another task writes on this card's thread through the studio's shared-card writer,
           // and the phone names who really wrote it in the Mac's words.
           const surveying = seedTask(core.services.tasks, {
             id: "phone-survey",
@@ -1601,7 +1601,7 @@ export async function startPhoneHome(
             status: "idle",
           });
           const contributed = cards.contribute(
-            { actor: "crewmate", taskId: surveying.id },
+            { actor: "helper", taskId: surveying.id },
             {
               id: cardIDs.merge,
               title: "",
@@ -1628,8 +1628,8 @@ export async function startPhoneHome(
             sentLead: PAST_CARD_WORDS_LEAD,
             anythingElse: ANYTHING_ELSE_ANSWER,
             requiredLead: REQUIRED_ACTIONS_LEAD,
-            crewLead: AFTER_MERGE_LEAD,
-            threadCrew: THREAD_WHO_LABELS.crewmate,
+            studioLead: AFTER_MERGE_LEAD,
+            threadStudio: THREAD_WHO_LABELS.helper,
             threadContributor: contributorWords({
               host: false,
               label: contributed.contributor.label,
@@ -1637,17 +1637,15 @@ export async function startPhoneHome(
           };
           break;
         }
-        // INF-2565: a first mate card whose thread the captain is reading when the card is revised.
+        // A GM card whose thread the person is reading when the card is revised.
         case "POST flip-card": {
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
+          // A note leaves through its own Got it; the corner only puts a card aside.
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
-          cardIDs.flip = core.services.supervisor.addFirstmateCard({
+          cardIDs.flip = core.services.supervisor.addGmCard({
             id: "phone-flip",
             title: "Yes, helpers on the Mac mini are waiting in its test line",
             body: "<p>Four builds wait in the Mac mini's test line behind one long check.</p>",
@@ -1658,33 +1656,33 @@ export async function startPhoneHome(
           });
           flipQuestion = core.services.supervisor.cards.addMessage(
             cardIDs.flip,
-            "captain",
+            "person",
             "but is the mini indeed running out of ram?",
           ).id;
-          // INF-2225 (the captain: "Only a line that says it answers it; a handoff stays open"): this line hands
-          // off, so the captain's question still waits on the first mate's revision.
+          // An earlier task (the person: "Only a line that says it answers it; a handoff stays open"): this line hands
+          // off, so the person's question still waits on the GM's revision.
           core.services.supervisor.cards.addMessage(
             cardIDs.flip,
-            "firstmate",
+            "gm",
             "I can't see the mini's live memory from here, so I don't know yet. I'll update this card with the answer.",
           );
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           result = {
             offerId:
               core.services.supervisor.cards.snapshot().find((card) => card.id === cardIDs.flip)
                 ?.offerId ?? null,
             title: "Yes, helpers on the Mac mini are waiting in its test line",
-            mate: "I can't see the mini's live memory from here, so I don't know yet. I'll update this card with the answer.",
+            gm: "I can't see the mini's live memory from here, so I don't know yet. I'll update this card with the answer.",
           };
           break;
         }
-        // The first mate revises that card with the answer: same id, new body, so a new offer. The question
+        // The GM revises that card with the answer: same id, new body, so a new offer. The question
         // still waits, so the revision carries its answer naming it, which the thread shows after the revised line.
         case "POST flip-card-revise": {
           const title = "Yes, helpers on the Mac mini are waiting in its test line";
           const added = "The Mac mini has memory to spare: it is not running out.";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: cardIDs.flip,
             title,
             body: `<p>Four builds wait in the Mac mini's test line behind one long check.</p><p>${added}</p>`,
@@ -1695,7 +1693,7 @@ export async function startPhoneHome(
             reply: "No: it has memory to spare. I added that to the card.",
             answersMessage: flipQuestion,
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           const shown = core.services.supervisor.cards
             .snapshot()
@@ -1707,24 +1705,24 @@ export async function startPhoneHome(
           };
           break;
         }
-        // INF-7472: the next of the scene-drift part's cards, over twenty-four crewmates on this computer.
+        // The next of the scene-drift part's cards, over twenty-four helpers on this computer.
         case "POST scene-drift-card":
           result = await driftCard();
           break;
-        // INF-6865: a long decision, card 2 of 3, which the crewmate revises in place while the captain reads it.
+        // A long decision, card 2 of 3, which the helper revises in place while the person reads it.
         case "POST revised-scroll-card":
           result = await raiseRevisedCard(core);
           break;
         case "POST revised-scroll-card-revise":
           result = reviseRevisedCard(core, await controlBody(request));
           break;
-        // INF-6136: a crewmate's decision with the tallest head a card draws (its task's key, place and model, a
+        // A helper's decision with the tallest head a card draws (its task's key, place and model, a
         // four-line title and a revised line), a body several screens long with a required question, three choices
-        // and a thread; beside it a short first mate card, its neighbour in the row.
+        // and a thread; beside it a short GM card, its neighbour in the row.
         case "POST top-bar-card": {
           await clearPhoneCards(core);
           const shortTitle = "The tide table is up to date";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-top-bar-short",
             title: shortTitle,
             body: "<p>The harbour office posted this week's tide table.</p>",
@@ -1733,7 +1731,7 @@ export async function startPhoneHome(
               { id: "read", label: "Read it", default: true },
             ],
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           const surveying = seedTask(core.services.tasks, {
             id: "phone-top-bar",
             title: "Review what slowed the harbour survey",
@@ -1749,7 +1747,7 @@ export async function startPhoneHome(
             body: `<p>The north entrance chart waited on two things this week.</p>
               ${reading("The pilot boats took the survey launch's mornings, so the depth readings waited a day each time.")}
               <fieldset><legend>Which fix goes first?</legend>
-              <label><input type="radio" name="first" required value="boats" data-inf-recommended> Give the launch its own mornings</label>
+              <label><input type="radio" name="first" required value="boats" data-gm-recommended> Give the launch its own mornings</label>
               <label><input type="radio" name="first" required value="sounder"> Fit a second depth sounder</label></fieldset>
               ${reading("A second depth sounder lets the pilot boats take readings on their own runs past the entrance.")}${extra}`,
             actions: [
@@ -1758,22 +1756,22 @@ export async function startPhoneHome(
               { id: "later", label: "Not now" },
             ],
           });
-          cardIDs.topBar = cards.emitCrewmateCard(
+          cardIDs.topBar = cards.emitHelperCard(
             surveying.id,
             story(""),
             surveying.title,
             "Opus 5.5",
             "on Mac mini",
           );
-          cards.closeOut({ kind: "crewmate", taskId: surveying.id }, "idle");
+          cards.closeOut({ kind: "helper", taskId: surveying.id }, "idle");
           const question = cards.addMessage(
             cardIDs.topBar,
-            "captain",
+            "person",
             "Would a third boat help instead?",
           );
-          // The captain saw the first version, so the revision carries the revised line under the title.
+          // The person saw the first version, so the revision carries the revised line under the title.
           cards.seen(cardIDs.topBar, cards.shown(cardIDs.topBar)?.offerId ?? "");
-          cards.emitCrewmateCard(
+          cards.emitHelperCard(
             surveying.id,
             {
               ...story("<p>A third boat would wait on the same sounder, so it would not help.</p>"),
@@ -1784,18 +1782,18 @@ export async function startPhoneHome(
             "Opus 5.5",
             "on Mac mini",
           );
-          cards.closeOut({ kind: "crewmate", taskId: surveying.id }, "idle");
+          cards.closeOut({ kind: "helper", taskId: surveying.id }, "idle");
           cards.flushBroadcast();
           topBarRevision = { taskId: surveying.id, story };
           result = { title, shortTitle, key: core.services.tasks.get(surveying.id)?.key };
           break;
         }
-        // The crewmate revises that card again while the captain reads its thread.
+        // The helper revises that card again while the person reads its thread.
         case "POST top-bar-card-revise": {
           if (!topBarRevision) throw new Error("top-bar-card-revise before top-bar-card");
           const cards = core.services.supervisor.cards;
           const added = "The launch's own mornings start on Monday.";
-          cards.emitCrewmateCard(
+          cards.emitHelperCard(
             topBarRevision.taskId,
             {
               ...topBarRevision.story(`<p>${added}</p>`),
@@ -1805,16 +1803,16 @@ export async function startPhoneHome(
             "Opus 5.5",
             "on Mac mini",
           );
-          cards.closeOut({ kind: "crewmate", taskId: topBarRevision.taskId }, "idle");
+          cards.closeOut({ kind: "helper", taskId: topBarRevision.taskId }, "idle");
           cards.flushBroadcast();
           result = { added };
           break;
         }
-        // INF-3124: a first mate card whose thread is longer than the card's back, read from its start.
+        // A GM card whose thread is longer than the card's back, read from its start.
         case "POST place-card": {
           await clearPhoneCards(core);
           const title = "The release window moves to Thursday";
-          cardIDs.place = core.services.supervisor.addFirstmateCard({
+          cardIDs.place = core.services.supervisor.addGmCard({
             id: "phone-place",
             title,
             body: "<p>The release window moves to Thursday, after the long check finishes.</p>",
@@ -1826,36 +1824,36 @@ export async function startPhoneHome(
           const first =
             "Here is the whole plan for the move, from the first check to the release itself.";
           const said: [CardMessage["who"], string][] = [
-            ["firstmate", first],
-            ["captain", "walk me through it, step by step"],
+            ["gm", first],
+            ["person", "walk me through it, step by step"],
             ...Array.from({ length: 12 }, (_, step): [CardMessage["who"], string] => [
-              "firstmate",
+              "gm",
               `Step ${step + 1}: the long check runs again on the newest version, and the release waits for its result before anything moves on to the next part of the plan.`,
             ]),
           ];
           for (const [who, text] of said)
             core.services.supervisor.cards.addMessage(cardIDs.place, who, text);
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
-          // A reply from the phone wakes the stand-in first mate, whose answer joins this thread.
-          result = { title, first, count: said.length, replyAnswer: MOCK_FM_CHAT_TEXT };
+          // A reply from the phone wakes the stand-in GM, whose answer joins this thread.
+          result = { title, first, count: said.length, replyAnswer: MOCK_GM_CHAT_TEXT };
           break;
         }
-        // Two more lines from the first mate while the captain reads that thread from its start.
+        // Two more lines from the GM while the person reads that thread from its start.
         case "POST place-card-more": {
           const newest = "One more thing: the notes for the release are ready for you to read.";
           core.services.supervisor.cards.addMessage(
             cardIDs.place,
-            "firstmate",
+            "gm",
             "The long check passed on the newest version.",
           );
-          core.services.supervisor.cards.addMessage(cardIDs.place, "firstmate", newest);
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.addMessage(cardIDs.place, "gm", newest);
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           result = { added: "The long check passed on the newest version.", newest };
           break;
         }
-        // INF-4838: a card with a short line beside a long paragraph, the text iOS enlarged in a wide card unless the
+        // A card with a short line beside a long paragraph, the text iOS enlarged in a wide card unless the
         // card's page sets `text-size-adjust`; the short line fits on one line in the narrow card and the wide one.
         case "POST long-text-card": {
           await clearPhoneCards(core);
@@ -1863,33 +1861,31 @@ export async function startPhoneHome(
           const line = "Four builds wait.";
           const route =
             "The survey boat leaves the north basin at first light and follows the marked channel past the breakwater, the fuel dock and the old lighthouse, then turns east along the shoal where the depth readings changed after the winter storms. The helpers record each reading against last year's chart, notes every buoy that drifted, and photographs the harbour wall where the stones moved. Once the boat is back the readings go to the harbour office, which decides whether the channel needs dredging before the summer traffic starts.";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-long-text",
             title,
             body: `<p>${line}</p><p>${route}</p>`,
             actions: [],
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           result = { title, line };
           break;
         }
-        // INF-3296's phone piece: a first mate card whose body holds two paragraphs and a list, for notes on a whole
-        // part and on words selected in one, behind a card shown ahead of it (INF-4353).
+        // An earlier task's phone piece: a GM card whose body holds two paragraphs and a list, for notes on a whole
+        // part and on words selected in one, behind a card shown ahead of it.
         case "POST note-card": {
-          for (const card of await core.dispatch("inf:cards:list", []))
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
-          // INF-4353: a card shown before the notes card, so the notes card's body first draws beside it, kept loaded
+          // A card shown before the notes card, so the notes card's body first draws beside it, kept loaded
           // with no pane, and shows only once the pager moves to it. Like the notes card it asks a choice, so the
           // stack's order (priority, then oldest) puts it first.
           const lead = "The harbour survey is booked";
           const leadLine = "The survey boat leaves on Monday.";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-notes-lead",
             title: lead,
             body: `<p>${leadLine}</p>`,
@@ -1901,7 +1897,7 @@ export async function startPhoneHome(
           const title = "The release window moves to Thursday";
           const part = "The release window moves to Thursday, after the long check finishes.";
           const words = "Four builds wait in the test line behind one long check.";
-          cardIDs.notes = core.services.supervisor.addFirstmateCard({
+          cardIDs.notes = core.services.supervisor.addGmCard({
             id: "phone-notes",
             title,
             body: `<p>${part}</p><p>${words}</p><ul><li>The notes for the release are ready.</li><li>Nothing else waits.</li></ul>`,
@@ -1910,34 +1906,32 @@ export async function startPhoneHome(
               { id: "now", label: "Release today" },
             ],
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           result = { lead, leadLine, title, part, words };
           break;
         }
-        // INF-5608's plan, piece 2: a card whose choice carries the field's photo and note, behind no other card.
+        // A plan, piece 2: a card whose choice carries the field's photo and note, behind no other card.
         case "POST carried-card": {
-          for (const card of await core.dispatch("inf:cards:list", []))
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           const said = await controlBody(request);
           const { id } = (said ? JSON.parse(said) : {}) as { id?: string };
           const raised = raiseCarriedCard(core, id);
           cardIDs.carried = raised.id;
-          turnsBeforeRelease = firstmateTurnsEnded;
+          turnsBeforeRelease = gmTurnsEnded;
           result = raised;
           break;
         }
-        // The first mate's turn that read the phone's choice has ended, and what the card kept with it.
+        // The GM's turn that read the phone's choice has ended, and what the card kept with it.
         case "POST carried-heard":
           await until(
             () =>
-              !firstmateBusy &&
-              firstmateTurnsEnded > turnsBeforeRelease &&
+              !gmBusy &&
+              gmTurnsEnded > turnsBeforeRelease &&
               provider.requestBodies().some((body) => body.includes(`(${cardIDs.carried})`)),
           );
           result = await carriedHeard(core, cardIDs.carried, provider.requestBodies());
@@ -1955,40 +1949,40 @@ export async function startPhoneHome(
         case "GET note-thread":
           result = { messages: core.services.supervisor.cards.thread(cardIDs.notes).messages };
           break;
-        // INF-1524: a card that arrives while the merge card is read, which Home counts beside the pager.
+        // A card that arrives while the merge card is read, which Home counts beside the pager.
         case "POST merge-news":
-          cardIDs.news = core.services.supervisor.addFirstmateCard({
+          cardIDs.news = core.services.supervisor.addGmCard({
             id: "phone-news",
             title: "The survey boat is back",
             body: "<p>The survey boat is back in the harbour.</p>",
             actions: [],
           });
-          // The first mate's turn ends, as its own card reaches the stage.
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          // The GM's turn ends, as its own card reaches the stage.
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           result = { title: "The survey boat is back" };
           break;
         case "POST show-merge-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.merge]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.merge]);
           break;
         case "POST google-question-card": {
           await clearPhoneCards(core);
           result = raiseGoogleQuestionCard(core);
           break;
         }
-        // INF-5445 piece 2: a decision with two required questions, whose draft the phone shares with every other screen.
+        // A decision with two required questions, whose draft the phone shares with every other screen.
         case "POST draft-card": {
           await clearPhoneCards(core);
           const title = "Book the harbour survey";
           const part = "The harbour survey needs two answers before the helpers book the boat.";
-          // The core names the card itself (`card-fm-` before the id given), and every draft command reads it by that name.
-          draftCardId = core.services.supervisor.addFirstmateCard({
+          // The core names the card itself (`card-gm-` before the id given), and every draft command reads it by that name.
+          draftCardId = core.services.supervisor.addGmCard({
             id: "phone-draft-card",
             title,
             body: `<p>${part}</p>
-              <fieldset data-inf-options-only><legend>Which day should the survey run?</legend>
+              <fieldset data-gm-options-only><legend>Which day should the survey run?</legend>
               <label><input type="radio" name="day" required value="tuesday"> Tuesday</label>
               <label><input type="radio" name="day" required value="thursday"> Thursday</label></fieldset>
-              <fieldset data-inf-options-only><legend>Which boat goes out?</legend>
+              <fieldset data-gm-options-only><legend>Which boat goes out?</legend>
               <label><input type="radio" name="boat" required value="pilot"> The pilot boat</label>
               <label><input type="radio" name="boat" required value="launch"> The survey launch</label></fieldset>`,
             actions: [
@@ -1996,7 +1990,7 @@ export async function startPhoneHome(
               { id: "wait", label: "Not now" },
             ],
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           draftChanges.length = 0;
           result = { title, part, cardId: draftCardId };
@@ -2054,7 +2048,7 @@ export async function startPhoneHome(
             .snapshot()
             .find((one) => one.id === draftCardId)!;
           const now = core.services.cardDrafts.read().find((one) => one.cardId === card.id);
-          result = await core.dispatch("inf:cards:draft", [
+          result = await core.dispatch("gm:cards:draft", [
             card.id,
             {
               since: now?.revision ?? 0,
@@ -2066,7 +2060,7 @@ export async function startPhoneHome(
           ]);
           break;
         }
-        // INF-3427: a decision whose text box sits at the end of a body longer than the room the keyboard leaves.
+        // A decision whose text box sits at the end of a body longer than the room the keyboard leaves.
         case "POST field-card": {
           const title = "Pick the release window";
           const sections = [
@@ -2087,17 +2081,17 @@ export async function startPhoneHome(
               "The settings screen keeps its scroll place again. The message box no longer jumps when a photo is attached. The task list counts finished tasks the same way on every computer.",
             ],
           ];
-          cardIDs.field = core.services.supervisor.addFirstmateCard({
+          cardIDs.field = core.services.supervisor.addGmCard({
             id: "phone-field-card",
             title,
             body: `<p>Choose when the next release goes out. Each window trades speed against how closely the helpers can watch it.</p>
               ${sections.map(([head, text]) => `<h3>${head}</h3><p>${text}</p>`).join("\n")}
-              <fieldset data-inf-options-only><legend>Which window?</legend>
+              <fieldset data-gm-options-only><legend>Which window?</legend>
               <label><input type="radio" name="window" required value="tonight"> Tonight</label>
               <label><input type="radio" name="window" required value="morning"> Tomorrow morning</label>
               <label><input type="radio" name="window" required value="weekend"> After the weekend</label></fieldset>
-              <label for="crew-note">Anything the helpers should know</label>
-              <input id="crew-note" name="crew-note" style="display:block;width:100%;box-sizing:border-box">`,
+              <label for="studio-note">Anything the helpers should know</label>
+              <input id="studio-note" name="studio-note" style="display:block;width:100%;box-sizing:border-box">`,
             actions: [
               { id: "ship", label: "Use this window", default: true },
               { id: "wait", label: "Not now" },
@@ -2106,13 +2100,13 @@ export async function startPhoneHome(
           result = { title };
           break;
         }
-        // The captain passed on a person's report: a marked card arrived while they typed in a card's text box and
+        // The person passed on a person's report: a marked card arrived while they typed in a card's text box and
         // took the stage and the keyboard. The field card's thread gains a line in the same update, which the phone
         // shows on the field card's face only once it holds the stack with the marked card in it.
         case "POST marked-card": {
           const title = "The harbour master needs an answer";
           const line = "The harbour master asked about a berth too.";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-marked-card",
             title,
             holdsPlace: true,
@@ -2122,26 +2116,26 @@ export async function startPhoneHome(
               { id: "south", label: "South berth" },
             ],
           });
-          core.services.supervisor.cards.addMessage(cardIDs.field, "firstmate", line);
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.addMessage(cardIDs.field, "gm", line);
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           result = { title, line };
           break;
         }
         case "POST hero-card": {
-          // INF-1892: the earlier choice now stays put aside. Give this separate
+          // The earlier choice now stays put aside. Give this separate
           // entrance choice its own title so Tasks restores the card it names.
           const title = "Choose the harbour entrance";
-          heroId = core.services.supervisor.addFirstmateCard({
+          heroId = core.services.supervisor.addGmCard({
             id: "phone-hero",
             title,
             body: `<p>Choose which entrance to keep clear on the next chart.</p>
-              <fieldset data-inf-options-only><legend>Which entrance should stay clear?</legend>
+              <fieldset data-gm-options-only><legend>Which entrance should stay clear?</legend>
               <label><input type="radio" name="entrance" required value="north"> North Basin</label>
               <label><input type="radio" name="entrance" required value="south"> South Basin</label></fieldset>
               <p id="light"></p><script>
               const light = theme => document.getElementById("light").textContent = theme === "dark" ? "Chart for night sailing" : "Chart for daylight sailing";
-              light(inf.theme); inf.onTheme(light);
+              light(gm.theme); gm.onTheme(light);
               </script>`,
             actions: [
               { id: "keep", label: "Use this entrance", default: true },
@@ -2153,11 +2147,11 @@ export async function startPhoneHome(
         }
         case "POST conversation-card":
         case "POST conversation-waiting":
-        case "POST conversation-crew-card":
-        case "POST conversation-mate-card":
+        case "POST conversation-studio-card":
+        case "POST conversation-gm-card":
           result = raiseConversationCard(core, command);
           break;
-        // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
+        // A card holding the Advanced architecture map part, filled with this project's own map files, with words
         // under it so the card is taller than the screen and a finger on the diagram has a card to scroll.
         case "POST map-card": {
           // The map card is the one card on the stage, so it is the one shown.
@@ -2169,7 +2163,7 @@ export async function startPhoneHome(
             (_, line) =>
               `<p>Part ${line + 1} of the walk-through: each box is a part of the project, and each arrow says what one part uses another for.</p>`,
           ).join("");
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-map",
             title,
             body: `<p>The map of the project, at its top.</p>${fillMapPart(
@@ -2182,7 +2176,7 @@ export async function startPhoneHome(
             )}${words}`,
             actions: [{ id: "seen", label: "Got it", default: true }],
           });
-          core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+          core.services.supervisor.cards.closeOut({ kind: "gm" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
           // The box the journey chooses and goes into: the top shows its groups, so the first group's box.
           result = {
@@ -2198,22 +2192,22 @@ export async function startPhoneHome(
         case "POST long-activity":
           result = longActivity(core.services.tasks, task.id);
           break;
-        // INF-944 item 3: minimize the hero card on the computer, as the captain would there.
+        // Minimize the hero card on the computer, as the person would there.
         case "POST minimize-hero":
-          await core.dispatch("inf:cards:minimize", [heroId, true]);
+          await core.dispatch("gm:cards:minimize", [heroId, true]);
           result = { ok: true };
           break;
         case "GET hero-state":
           result = {
             card:
               (
-                (await core.dispatch("inf:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("gm:cards:list", [])) as { id: string; minimized?: boolean }[]
               ).find((card) => card.id === heroId) ?? null,
           };
           break;
-        // INF-1059: a picture card waits in the stack while the phone is away, and its next board read is held.
+        // A picture card waits in the stack while the phone is away, and its next board read is held.
         case "POST late-picture-card": {
-          const directory = join(userData, "crewmates", task.id, "cards");
+          const directory = join(userData, "helpers", task.id, "cards");
           mkdirSync(directory, { recursive: true });
           const name = `${task.id}-${"c".repeat(32)}.png`;
           writeFileSync(
@@ -2221,7 +2215,7 @@ export async function startPhoneHome(
             encodePng(240, 120, (x, y) => (y < 60 ? [190, 150, 30] : [110, 70, 40 + x / 4])),
           );
           const title = "The late harbour survey";
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: "phone-late-picture",
             title,
             body: `<p>The survey arrived while your phone was away.</p><img src="app-frame://images/${name}" alt="Late harbour survey">`,
@@ -2233,7 +2227,7 @@ export async function startPhoneHome(
           result = { title, words: "The survey arrived while your phone was away." };
           break;
         }
-        // INF-3750: the phone's next board read is held, so its In reach is read while the board's answer is out.
+        // The phone's next board read is held, so its In reach is read while the board's answer is out.
         // The task board's pushes are held with it. This home's board is small, so each push goes whole and gives the
         // phone a board before its read answers: a change made just before, such as `link`'s, pushes once its short
         // timer ends, which can be after the phone's welcome. A large record's pushes go as differences, which a phone
@@ -2266,13 +2260,13 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         }
-        // INF-499 #9: hold the real request before dispatch so a competing input has an observable window.
-        // INF-2553: any change channel may be held (a card choice by default), so the phone's prediction shows
+        // An earlier task #9: hold the real request before dispatch so a competing input has an observable window.
+        // Any change channel may be held (a card choice by default), so the phone's prediction shows
         // while its request is still out. A card file's hold may start `from` an offset, its third argument.
         case "POST hold-card-action": {
           const said = await controlBody(request);
           const asked = JSON.parse(said || "{}") as { channel?: string | string[]; from?: number };
-          const { channel = "inf:cards:act", from = 0 } = asked;
+          const { channel = "gm:cards:act", from = 0 } = asked;
           cardHold = { channel, from, entered: cardBarrier(), released: cardBarrier() };
           result = { ok: true };
           break;
@@ -2303,19 +2297,19 @@ export async function startPhoneHome(
           break;
         }
         case "POST release-card-action":
-          turnsBeforeRelease = firstmateTurnsEnded;
+          turnsBeforeRelease = gmTurnsEnded;
           cardHold?.released.resolve();
           cardHold = undefined;
           result = { ok: true };
           break;
-        // Main's card identity witness and INF-1643's completed-turn ordering share one waiter.
+        // Main's card identity witness and an earlier task's completed-turn ordering share one waiter.
         // The script choice has reached the model and its turn ended before the footer is read.
         case "POST card-choice-turn-ended":
         case "POST script-choice-heard": {
           await until(
             () =>
-              !firstmateBusy &&
-              firstmateTurnsEnded > turnsBeforeRelease &&
+              !gmBusy &&
+              gmTurnsEnded > turnsBeforeRelease &&
               provider
                 .requestBodies()
                 .some(
@@ -2325,14 +2319,14 @@ export async function startPhoneHome(
                     body.includes(cardIDs.conversation),
                 ),
           );
-          result = { busy: firstmateBusy, turns: firstmateTurnsEnded - turnsBeforeRelease };
+          result = { busy: gmBusy, turns: gmTurnsEnded - turnsBeforeRelease };
           observations.push({ check: "script-choice-heard", result });
           break;
         }
-        // INF-499 #1/#6: exercise the published saved-sign-in choice and a failed body's last reading.
+        // An earlier task #1/#6: exercise the published saved-sign-in choice and a failed body's last reading.
         // This disposable home has no saved website data; the test proves forwarding and the stored choice, not a sign-in.
         case "POST review-cards":
-          cardIDs.saved = core.services.supervisor.addFirstmateCard({
+          cardIDs.saved = core.services.supervisor.addGmCard({
             id: "phone-saved-sign-in",
             title: "Use the saved harbour sign-in",
             body: "<p>Let the computer use its saved sign-in without opening a page on this phone.</p>",
@@ -2346,7 +2340,7 @@ export async function startPhoneHome(
               { id: "leave", label: "Leave waiting" },
             ],
           });
-          cardIDs.fallback = core.services.supervisor.addFirstmateCard({
+          cardIDs.fallback = core.services.supervisor.addGmCard({
             id: "phone-last-reading",
             title: "Keep the harbour note",
             body: `<label for="note">Harbour note</label><input id="note" name="note" value="Morning tide">
@@ -2367,33 +2361,31 @@ export async function startPhoneHome(
           result = { saved: "Use the saved harbour sign-in", fallback: "Keep the harbour note" };
           break;
         case "POST show-saved-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.saved]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.saved]);
           break;
         case "POST show-fallback-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.fallback]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.fallback]);
           break;
         case "POST capture-review-start":
           await controls?.start("review-recovery");
           result = { ok: true };
           break;
-        // INF-2022: real owner, native sightings, exact same-offer answers and legacy fallback.
+        // Real owner, native sightings, exact same-offer answers and legacy fallback.
         case "POST shared-seen-fixture": {
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
+          // A note leaves through its own Got it; the corner only puts a card aside.
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           const cards = core.services.supervisor;
-          cards.addFirstmateCard({
+          cards.addGmCard({
             id: "shared-leader",
             title: "Sampler result",
             body: "<p>The sampler has finished.</p>",
             actions: [],
           });
-          cards.addFirstmateCard({
+          cards.addGmCard({
             id: "shared-target",
             title: "Latency findings",
             body: "<p>The latency findings remain available.</p>",
@@ -2403,17 +2395,15 @@ export async function startPhoneHome(
           break;
         }
         case "POST ended-card-fixture": {
-          // INF-3071: the first mate ends its own card after the captain saw it, so it stays, ended.
+          // The GM ends its own card after the person saw it, so it stays, ended.
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           const supervisor = core.services.supervisor;
           const reason = "The helper on this task answered it under its own card.";
-          const id = supervisor.addFirstmateCard({
+          const id = supervisor.addGmCard({
             id: "meter-plan",
             title: "The meter reads kWh",
             body: "<p>The meter reads kilowatt-hours.</p>",
@@ -2424,13 +2414,13 @@ export async function startPhoneHome(
           });
           const shown = supervisor.cards.shown(id)!;
           supervisor.cards.seen(id, shown.offerId!);
-          supervisor.closeCard(id, { kind: "firstmate" }, reason);
+          supervisor.closeCard(id, { kind: "gm" }, reason);
           result = {
             id,
             title: shown.title,
             chip: englishOf(said("uiCardKindEnded")),
             close: ENDED_CLOSE_LABEL,
-            line: endedLineOf("firstmate", reason).line,
+            line: endedLineOf("gm", reason).line,
           };
           break;
         }
@@ -2448,7 +2438,7 @@ export async function startPhoneHome(
           const { title = "Latency findings" } = JSON.parse((await controlBody(request)) || "{}");
           const cards = core.services.supervisor.cards;
           const card = cards.snapshot().find((card) => card.title === title)!;
-          await core.dispatch("inf:cards:seen-update", [
+          await core.dispatch("gm:cards:seen-update", [
             card.id,
             card.lifecycleId!,
             card.currentUpdateId!,
@@ -2459,12 +2449,8 @@ export async function startPhoneHome(
         case "POST shared-seen-answer": {
           const cards = core.services.supervisor.cards;
           const card = cards.snapshot().find((card) => card.title === "Latency findings")!;
-          cards.addMessage(
-            card.id,
-            "firstmate",
-            "The same findings also apply after reconnecting.",
-          );
-          cards.closeOut({ kind: "firstmate" }, "turn-end");
+          cards.addMessage(card.id, "gm", "The same findings also apply after reconnecting.");
+          cards.closeOut({ kind: "gm" }, "turn-end");
           result = { ok: true };
           break;
         }
@@ -2477,18 +2463,16 @@ export async function startPhoneHome(
           result = { card: read(), calls: structuredClone(cardRequests) };
           break;
         }
-        // INF-3155: four notes, every one read before one closes, so the card after it comes up.
+        // Four notes, every one read before one closes, so the card after it comes up.
         case "POST next-card-fixture": {
           for (const card of core.services.supervisor.cards.snapshot())
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           const titles = ["Morning tide", "Harbour pilot", "Evening tide", "Night watch"];
           for (const [index, title] of titles.entries())
-            core.services.supervisor.addFirstmateCard({
+            core.services.supervisor.addGmCard({
               id: `next-card-${index}`,
               title,
               body: `<p>${title} notes for the harbour.</p>`,
@@ -2497,7 +2481,7 @@ export async function startPhoneHome(
           result = { titles };
           break;
         }
-        // INF-3155: the card titled in the body leaves, as when it is answered on another device.
+        // The card titled in the body leaves, as when it is answered on another device.
         case "POST close-titled": {
           let title = "";
           for await (const chunk of request) {
@@ -2509,13 +2493,13 @@ export async function startPhoneHome(
             .find((card) => card.title === title);
           if (!card) throw new Error(`No card is titled ${title}`);
           await core.dispatch(
-            card.noteDone && !card.noteDone.closesTask ? "inf:cards:note-done" : "inf:cards:close",
+            card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
             [card.id],
           );
           result = { ok: true };
           break;
         }
-        // INF-4241: the card titled in the body comes back on the stack through the Mac's own show-card move, as a click
+        // The card titled in the body comes back on the stack through the Mac's own show-card move, as a click
         // on its row on the Mac does; a journey brings back a card it put aside this way where the phone's own row is
         // not what it checks.
         case "POST show-titled": {
@@ -2528,11 +2512,11 @@ export async function startPhoneHome(
             .snapshot()
             .find((card) => card.title === title);
           if (!card) throw new Error(`No card is titled ${title}`);
-          await core.dispatch("inf:cards:show", [card.id]);
+          await core.dispatch("gm:cards:show", [card.id]);
           result = { ok: true };
           break;
         }
-        // INF-2202 run 41590230179: the journey reads a card, then leaves; the home's own mark of that exact update,
+        // An earlier task run 41590230179: the journey reads a card, then leaves; the home's own mark of that exact update,
         // not the title on screen, proves the phone read it, so every later fresh stack opens on its first card.
         case "POST seen-wait": {
           let title = "";
@@ -2553,11 +2537,11 @@ export async function startPhoneHome(
             calls: structuredClone(cardRequests),
             leaks,
             webrtc: stun.requests(),
-            cards: await core.dispatch("inf:cards:list", []),
+            cards: await core.dispatch("gm:cards:list", []),
             choice: core.services.supervisor.cards.past(cardIDs.choice) ?? null,
             conversation: conversation ?? null,
             conversationEnding: conversation
-              ? pastEndingWords({ ...conversation.ending, by: "firstmate" })
+              ? pastEndingWords({ ...conversation.ending, by: "gm" })
               : null,
             saved: core.services.supervisor.cards.past(cardIDs.saved) ?? null,
             fallback: core.services.supervisor.cards.past(cardIDs.fallback) ?? null,
@@ -2565,7 +2549,7 @@ export async function startPhoneHome(
             merge: core.services.supervisor.cards.past(cardIDs.merge) ?? null,
             mergeCard:
               (
-                (await core.dispatch("inf:cards:list", [])) as { id: string; minimized?: boolean }[]
+                (await core.dispatch("gm:cards:list", [])) as { id: string; minimized?: boolean }[]
               ).find((card) => card.id === cardIDs.merge) ?? null,
             thread: core.services.supervisor.cards.thread(cardIDs.conversation),
           };
@@ -2578,15 +2562,15 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing
+          // The GM's answer names the person's reply; its closing
           // words before it left that reply open.
           const { cards } = core.services.supervisor;
           const harbourReply = cards
             .thread(cardIDs.conversation)
-            .messages.findLast((line) => line.who === "captain")?.id;
+            .messages.findLast((line) => line.who === "person")?.id;
           cards.addMessage(
             cardIDs.conversation,
-            "firstmate",
+            "gm",
             THREAD_WORDS.threadAnswer,
             undefined,
             undefined,
@@ -2594,17 +2578,17 @@ export async function startPhoneHome(
             false,
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
-          cards.closeOut({ kind: "firstmate" }, "turn-end");
+          cards.closeOut({ kind: "gm" }, "turn-end");
           result = { ok: true, ...THREAD_WORDS };
           break;
         }
         case "POST show-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.choice]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.choice]);
           break;
         case "POST show-body-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.conversation]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.conversation]);
           break;
-        // INF-209's real native appearance/reading-size checks, only on the launcher's owned simulator.
+        // An earlier task's real native appearance/reading-size checks, only on the launcher's owned simulator.
         case "POST display-light":
         case "POST display-dark":
         case "POST display-large":
@@ -2666,7 +2650,7 @@ export async function startPhoneHome(
           result = { ok: true };
           observations.push({ check: "damaged-record", result });
           break;
-        // INF-4794: the stand-in relay's asks and pushes, and whether this home keeps the phone's registration.
+        // The stand-in relay's asks and pushes, and whether this home keeps the phone's registration.
         case "GET push-state": {
           result = pushReading();
           break;
@@ -2679,7 +2663,7 @@ export async function startPhoneHome(
           result = pushReading();
           break;
         }
-        // INF-5275: waits up to half a minute for the phone's letter to this home to reach the stand-in relay.
+        // Waits up to half a minute for the phone's letter to this home to reach the stand-in relay.
         case "POST push-lettered": {
           const deadline = Date.now() + 30_000;
           while (!pushReading().lettered && Date.now() < deadline)
@@ -2687,7 +2671,7 @@ export async function startPhoneHome(
           result = pushReading();
           break;
         }
-        // INF-5265: waits up to half a minute for this home to have sent its stand-in relay more sealed cards than
+        // Waits up to half a minute for this home to have sent its stand-in relay more sealed cards than
         // `after`, the count a part read before (none when it names none).
         case "POST push-sent": {
           const text = await controlBody(request);
@@ -2698,11 +2682,11 @@ export async function startPhoneHome(
           result = pushReading();
           break;
         }
-        // INF-5265: a new card on this home each time, which its phone sender seals for the phone's registration.
+        // A new card on this home each time, which its phone sender seals for the phone's registration.
         case "POST homes-card": {
           homesCards += 1;
           const title = `A card from this computer, number ${homesCards}`;
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: `phone-homes-${homesCards}`,
             title,
             body: "<p>This computer has a new card for the phone.</p>",
@@ -2711,7 +2695,7 @@ export async function startPhoneHome(
           result = { title };
           break;
         }
-        // INF-4794: the home lets go of the phone's registration, as it does when the phone hands null, so the
+        // The home lets go of the phone's registration, as it does when the phone hands null, so the
         // phone's next welcome must hand its held grant again for the home to keep one.
         case "POST push-cleared": {
           for (const target of core.services.devices.pushTargets())
@@ -2719,7 +2703,7 @@ export async function startPhoneHome(
           result = pushReading();
           break;
         }
-        // INF-5265: the phone's own network goes or comes back while the app stays open (`{ "usable": boolean }`).
+        // The phone's own network goes or comes back while the app stays open (`{ "usable": boolean }`).
         case "POST phone-path": {
           if (!controls?.phonePath)
             throw new Error("Only the owned simulator launcher can change the phone's network");
@@ -2728,11 +2712,11 @@ export async function startPhoneHome(
           result = { usable };
           break;
         }
-        // INF-5265: a second computer beside this one, which the phone joins with a link of its own.
+        // A second computer beside this one, which the phone joins with a link of its own.
         case "POST second-home":
           result = await secondHome.start();
           break;
-        // INF-5265: a card push as the phone's notification part leaves it once it opened the sealed card, naming the
+        // A card push as the phone's notification part leaves it once it opened the sealed card, naming the
         // card and the computer it came from; a simulated push runs no notification part, so this stands in for it.
         case "POST push-opened": {
           if (!controls?.push)
@@ -2761,7 +2745,7 @@ export async function startPhoneHome(
         case "POST disconnected": {
           // Home's animation first makes the scene inactive. Wait for the real socket to go,
           // rather than removing a still-connected phone and accidentally testing close 4401.
-          // INF-1528: the phone keeps its connection for its background time (iOS gives about
+          // The phone keeps its connection for its background time (iOS gives about
           // 30 seconds; the journey sets its own end, HEYGM_TEST_BACKGROUND_TIME) and closes it then.
           const started = performance.now();
           if (views.size > 0)
@@ -2785,8 +2769,8 @@ export async function startPhoneHome(
           break;
         }
         case "POST idle": {
-          // INF-136 #2: expose the connection to both former URLSession deadlines, 10 s a request and 15 s a
-          // resource (PinnedTransport's pairing session); INF-4326 (INF-4241's speed-ups): 17 s outlasts both,
+          // An earlier task #2: expose the connection to both former URLSession deadlines, 10 s a request and 15 s a
+          // resource (PinnedTransport's pairing session); an earlier task (an earlier task's speed-ups): 17 s outlasts both,
           // where 22 s waited 5 s past them. This is an idle observation, not a latency assertion or a retry delay.
           const before = { ...readings };
           const started = performance.now();
@@ -2799,12 +2783,12 @@ export async function startPhoneHome(
           const before = { ...readings };
           // Real typed stream pushes, followed by a real stored card revision as an ordering witness.
           for (let i = 0; i < 100; i++) {
-            core.events.emit("inf:event", {
+            core.events.emit("gm:event", {
               type: "assistant_delta",
               taskId: task.id,
               text: "Reading the Mac. ",
             });
-            core.events.emit("inf:event", {
+            core.events.emit("gm:event", {
               type: "thinking_delta",
               taskId: task.id,
               text: "Checking its connection. ",
@@ -2816,7 +2800,7 @@ export async function startPhoneHome(
           break;
         }
         case "POST board-task": {
-          // INF-2764: a board update while the phone shows another tab; each call adds one queued task.
+          // A board update while the phone shows another tab; each call adds one queued task.
           boardTasks += 1;
           const added = seedTask(core.services.tasks, {
             id: `phone-board-${boardTasks}`,
@@ -2828,16 +2812,14 @@ export async function startPhoneHome(
           break;
         }
         case "POST emote":
-          core.events.emit("inf:event", { type: "firstmate_emote", emote: "ponder" });
+          core.events.emit("gm:event", { type: "gm_emote", emote: "ponder" });
           result = { ok: true };
           break;
         case "POST empty-cards":
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
+          // A note leaves through its own Got it; the corner only puts a card aside.
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
           result = { ok: true };
@@ -2850,7 +2832,7 @@ export async function startPhoneHome(
         case "POST change": {
           changed += 1;
           const title = `Your Mac kept working (${changed})`;
-          core.services.supervisor.addFirstmateCard({
+          core.services.supervisor.addGmCard({
             id: `phone-change-${changed}`,
             title,
             body: "<p>A change made while the phone could not see it.</p>",
@@ -2879,7 +2861,7 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         }
-        // INF-1649: a newer home whose major kept views, its floor at the phone's own major.
+        // A newer home whose major kept views, its floor at the phone's own major.
         case "POST within-floor":
           await connection.close();
           connection = connect(
@@ -2890,7 +2872,7 @@ export async function startPhoneHome(
           await connection.settled();
           result = { ok: true };
           break;
-        // INF-1649 review R8: an older home, which this phone's floor (its build's VIEW_FLOOR) does
+        // An earlier task review R8: an older home, which this phone's floor (its build's VIEW_FLOOR) does
         // not reach, so the line names the computer; and one at that floor, which it does.
         case "POST older-home":
         case "POST older-home-within": {
@@ -2916,29 +2898,29 @@ export async function startPhoneHome(
           break;
         }
         case "POST character-fixture": {
-          // INF-82: the actual first mate holds a turn; never emit a synthetic busy event.
-          await until(() => !firstmateBusy);
-          // The previous journey's crew note is obsolete for this fixture. Its author withdraws it:
-          // reading this ordinary note would wake that crew and produce another Rivet count card.
-          for (const card of await core.dispatch("inf:cards:list", [])) {
-            const crew = card.author === "crewmate" ? card.taskId : undefined;
-            if (card.author === "firstmate" || crew)
+          // The actual GM holds a turn; never emit a synthetic busy event.
+          await until(() => !gmBusy);
+          // The previous journey's studio note is obsolete for this fixture. Its author withdraws it:
+          // reading this ordinary note would wake that studio and produce another Rivet count card.
+          for (const card of await core.dispatch("gm:cards:list", [])) {
+            const studio = card.author === "helper" ? card.taskId : undefined;
+            if (card.author === "gm" || studio)
               core.services.supervisor.closeCard(
                 card.id,
-                crew ? { kind: "crewmate", taskId: crew } : { kind: "firstmate" },
+                studio ? { kind: "helper", taskId: studio } : { kind: "gm" },
                 "Character fixture",
               );
           }
-          // A card the phone saw stays ended on the stage (INF-3071); closing it tells nobody.
-          for (const card of await core.dispatch("inf:cards:list", []))
-            if (card.ended) await core.dispatch("inf:cards:close", [card.id]);
-          const remaining = (await core.dispatch("inf:cards:list", [])).map((card) => card.author);
+          // A card the phone saw stays ended on the stage; closing it tells nobody.
+          for (const card of await core.dispatch("gm:cards:list", []))
+            if (card.ended) await core.dispatch("gm:cards:close", [card.id]);
+          const remaining = (await core.dispatch("gm:cards:list", [])).map((card) => card.author);
           if (remaining.length) throw new Error(`The stage keeps cards by ${remaining.join(", ")}`);
-          result = { text: FM_SEAT_HOLD_MARKER, cards: remaining.length, busy: firstmateBusy };
+          result = { text: GM_SEAT_HOLD_MARKER, cards: remaining.length, busy: gmBusy };
           observations.push({ check: "character-fixture", result });
           break;
         }
-        // INF-1066: an older home, on the last major before the scene reads came without a name,
+        // An older home, on the last major before the scene reads came without a name,
         // advertises no named additions and refuses unsupported scene reads.
         case "POST scene-older-home":
         case "POST scene-current-home":
@@ -2952,28 +2934,26 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST scene-observations":
-          result = { reads: sceneObservationReads, busy: firstmateBusy };
+          result = { reads: sceneObservationReads, busy: gmBusy };
           break;
         case "POST character-finished": {
-          if (!firstmateBusy || provider.heldFirstmate() !== 1)
+          if (!gmBusy || provider.heldGm() !== 1)
             throw new Error("The character was not showing a real held conversational turn");
-          await core.dispatch("inf:converse", [FM_SEAT_STEER_WORD]);
-          provider.releaseHeldFirstmate();
-          await until(() => !firstmateBusy);
-          // A note leaves through its own Got it; the corner only puts a card aside (INF-2794).
-          for (const card of await core.dispatch("inf:cards:list", []))
+          await core.dispatch("gm:converse", [GM_SEAT_STEER_WORD]);
+          provider.releaseHeldGm();
+          await until(() => !gmBusy);
+          // A note leaves through its own Got it; the corner only puts a card aside.
+          for (const card of await core.dispatch("gm:cards:list", []))
             await core.dispatch(
-              card.noteDone && !card.noteDone.closesTask
-                ? "inf:cards:note-done"
-                : "inf:cards:close",
+              card.noteDone && !card.noteDone.closesTask ? "gm:cards:note-done" : "gm:cards:close",
               [card.id],
             );
-          result = { busy: firstmateBusy, held: provider.heldFirstmate() };
+          result = { busy: gmBusy, held: provider.heldGm() };
           observations.push({ check: "character-finished", result });
           break;
         }
         case "POST context-fixture":
-          cardIDs.context = core.services.supervisor.addFirstmateCard({
+          cardIDs.context = core.services.supervisor.addGmCard({
             id: "phone-context",
             title: "The harbour reference",
             holdsPlace: true,
@@ -2987,20 +2967,20 @@ export async function startPhoneHome(
             noteWords: "Keep the chart for the morning tide",
           };
           break;
-        // The captain's lines under the note once its Got it has read it.
+        // The person's lines under the note once its Got it has read it.
         case "POST context-read": {
           const context = cardIDs.context;
           await until(() => core.services.supervisor.cards.get(context) === undefined);
           result = {
-            captainLines: core.services.supervisor.cards
+            personLines: core.services.supervisor.cards
               .thread(context)
-              .messages.filter((message) => message.who === "captain")
+              .messages.filter((message) => message.who === "person")
               .map((message) => message.text),
           };
           break;
         }
         case "POST show-context-past":
-          result = await core.dispatch("inf:cards:show-past", [cardIDs.context]);
+          result = await core.dispatch("gm:cards:show-past", [cardIDs.context]);
           break;
         case "POST context-sent":
           result = await talk.contextSent();
@@ -3056,7 +3036,7 @@ export async function startPhoneHome(
           break;
         case "POST row-moves-fixture":
           result = await seedRowMoves(core.services.tasks, "phone-work", homeName, () =>
-            core.dispatch("inf:tasks:board", []),
+            core.dispatch("gm:tasks:board", []),
           );
           break;
         case "POST row-moves-dropped":
@@ -3066,8 +3046,8 @@ export async function startPhoneHome(
         case "GET talk-state":
           result = {
             writes,
-            lastTurn: await core.dispatch("inf:conversation:last-turn", []),
-            task: await core.dispatch("inf:tasks:detail", ["phone-work"]),
+            lastTurn: await core.dispatch("gm:conversation:last-turn", []),
+            task: await core.dispatch("gm:tasks:detail", ["phone-work"]),
             asks: core.services.tasks.capture.listAsks(),
             held: provider.heldRequests(),
           };
@@ -3082,7 +3062,7 @@ export async function startPhoneHome(
           await until(() =>
             core.services.supervisor.cards.snapshot().some((card) => card.taskId === "phone-work"),
           );
-          result = await core.dispatch("inf:tasks:detail", ["phone-work"]);
+          result = await core.dispatch("gm:tasks:detail", ["phone-work"]);
           observations.push({ check: "phone-start-ran-on-mac", result });
           break;
         case "POST talk-interrupted":
@@ -3091,13 +3071,13 @@ export async function startPhoneHome(
               core.services.tasks.get("phone-work")?.activity === "idle" &&
               core.services.tasks
                 .timeline("phone-work")
-                .some((event) => event.kind === "interrupted" && event.actor === "captain"),
+                .some((event) => event.kind === "interrupted" && event.actor === "person"),
           );
-          result = await core.dispatch("inf:tasks:detail", ["phone-work"]);
+          result = await core.dispatch("gm:tasks:detail", ["phone-work"]);
           observations.push({ check: "phone-interrupt", result });
           break;
         case "POST talk-resumable":
-          // Continue belongs to a recovered Interrupted record, not a normal captain-interrupted turn.
+          // Continue belongs to a recovered Interrupted record, not a normal person-interrupted turn.
           // Reuse this real task's workspace and session, in the persisted state recovery supplies.
           core.services.tasks.turns.setActivity("phone-work", "interrupted");
           result = { ok: true };
@@ -3109,15 +3089,15 @@ export async function startPhoneHome(
               .some(
                 (event) =>
                   event.kind === "steered" &&
-                  event.actor === "captain" &&
+                  event.actor === "person" &&
                   event.text.includes(CLAUDE_STEER_MARKER),
               ),
           );
-          provider.releaseHeldCrew();
+          provider.releaseHeldStudio();
           await until(
             () => core.services.tasks.get("phone-work")?.outcome === MOCK_CLAUDE_STEERED_REPORT,
           );
-          result = { writes, task: await core.dispatch("inf:tasks:detail", ["phone-work"]) };
+          result = { writes, task: await core.dispatch("gm:tasks:detail", ["phone-work"]) };
           observations.push({ check: "phone-continue-and-steer", result });
           break;
         case "POST capture-composer-start":
@@ -3149,7 +3129,7 @@ export async function startPhoneHome(
           break;
         // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
         default:
-          result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
+          result = await phoneStudioCardCommand(core, `${request.method} ${command}`);
           result ??= await moveReach.command(`${request.method} ${command}`);
           result ??= await heavyCards.command(`${request.method} ${command}`);
           result ??= await catchUp.command(`${request.method} ${command}`);
@@ -3162,7 +3142,7 @@ export async function startPhoneHome(
             (await secretUses.command(`${request.method} ${command}`));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
-          // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
+          // An earlier task's live card, and an earlier task's card to share, a vote and a note from its link, and its links.
           result ??=
             (await cardReads.command(`${request.method} ${command}`)) ??
             (await sharing.command(`${request.method} ${command}`));
@@ -3201,11 +3181,11 @@ export async function startPhoneHome(
         leaks,
       },
     ],
-    // INF-3563: reads as a paired phone does, over the published contract, then forgets that phone.
+    // Reads as a paired phone does, over the published contract, then forgets that phone.
     asPhone: async <Result>(
       work: (ask: Awaited<ReturnType<typeof startScriptedClient>>["ask"]) => Promise<Result>,
     ): Promise<Result> => {
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -3221,7 +3201,7 @@ export async function startPhoneHome(
       }
     },
     checkPublishedClient: async () => {
-      const invitation = await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+      const invitation = await core.dispatch("gm:devices:invite", [{ kind: "mac" }]);
       await connection.settled();
       const grant = await claimLink(invitation.link, {
         kind: "mac",
@@ -3230,15 +3210,15 @@ export async function startPhoneHome(
       });
       const client = await startScriptedClient(grant);
       try {
-        const answer = await client.ask("inf:cards:list", []);
+        const answer = await client.ask("gm:cards:list", []);
         if (
           answer.ok !== true ||
           !Array.isArray(answer.value) ||
           !answer.value.some((card) => card.title === cardTitle)
         )
           throw new Error("The published-contract client did not read the test home's card");
-        const conversation = await client.ask("inf:conversation:state", []);
-        const computers = await client.ask("inf:computers:presence", []);
+        const conversation = await client.ask("gm:conversation:state", []);
+        const computers = await client.ask("gm:computers:presence", []);
         if (conversation.ok !== true || computers.ok !== true)
           throw new Error("The published-contract phone could not read its scene observations");
         return {

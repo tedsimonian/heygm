@@ -10,7 +10,7 @@
   --fg-1: #f6f0ea; /* primary text */
   --fg-2: #c8bfc9; /* secondary text */
   --fg-3: #a297a6; /* tertiary / placeholder, lifted for the material */
-  /* accent — ice cyan, the Firstmate's light */
+  /* accent — ice cyan, the GM's light */
   --accent: #7fd8b5;
   --accent-strong: #5cc49c;
   --accent-hover: #9be3c7; /* an accent-filled control under the pointer; --on-accent reads at least 4.5:1 on it */
@@ -30,9 +30,9 @@
   --warn-dim: rgba(255, 200, 61, 0.14);
   --danger: #ffb0a3; /* lava — errors, exhausted quota (hot family, redder) */
   --danger-dim: rgba(255, 176, 163, 0.14);
-  --captain: #e0b8f0; /* violet — the captain's own activity */
-  --captain-dim: rgba(224, 184, 240, 0.14);
-  --idle: #8d8494; /* dormant crewmates, inactive */
+  --person: #e0b8f0; /* violet — the person's own activity */
+  --person-dim: rgba(224, 184, 240, 0.14);
+  --idle: #8d8494; /* dormant helpers, inactive */
   /* intelligence slots - celestial: supernova (lava) / sun / earth / moon.
      supernova sits above the sun and is the one slot the app never reaches
      for on its own. --bucket-* aliases keep older mocks working. */
@@ -49,7 +49,7 @@
   --wire-hot: #a3c2ff;
   --wire-dim: #5f5668; /* far side — same cyan family, darker */
   --wire-boost: 1; /* @kind other */ /* alpha multiplier — raised in light theme where thin lines wash out */
-  --halo-boost: 1.2; /* @kind other */ /* the Firstmate's halo, lifted so it reads over the material */
+  --halo-boost: 1.2; /* @kind other */ /* the GM's halo, lifted so it reads over the material */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -81,8 +81,8 @@
   --warn-dim: rgba(138, 90, 0, 0.12);
   --danger: #b3261a;
   --danger-dim: rgba(179, 38, 26, 0.1);
-  --captain: #7a3f96;
-  --captain-dim: rgba(122, 63, 150, 0.1);
+  --person: #7a3f96;
+  --person-dim: rgba(122, 63, 150, 0.1);
   --idle: #8f8492;
   --slot-premium: #b83a56;
   --slot-high: #9a6500;

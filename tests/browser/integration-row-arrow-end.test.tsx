@@ -66,11 +66,11 @@ function arrowPlace(id: string) {
 test("each integration row ends with its expand arrow, after the ⋯ menu, in both directions", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:integrations:list": {
-      ...(home["inf:integrations:list"] as InvokeResponse<"inf:integrations:list">),
+    "gm:integrations:list": {
+      ...(home["gm:integrations:list"] as InvokeResponse<"gm:integrations:list">),
       integrations: ROWS,
     },
   });
@@ -86,14 +86,14 @@ test("each integration row ends with its expand arrow, after the ⋯ menu, in bo
   const expanded = () =>
     document.querySelector('[data-integration-toggle="google"]')?.getAttribute("aria-expanded");
   const name = page.elementLocator(
-    document.querySelector('[data-integration-row="google"] .fm-forges-name') as HTMLElement,
+    document.querySelector('[data-integration-row="google"] .gm-forges-name') as HTMLElement,
   );
   await userEvent.click(name);
   await expect.poll(expanded).toBe("true");
   await userEvent.click(name);
   await expect.poll(expanded).toBe("false");
 
-  bridge.push("inf:shell:preferences", {
+  bridge.push("gm:shell:preferences", {
     ...prefs,
     appearance: { ...prefs.appearance, language: "ar" },
   });

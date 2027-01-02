@@ -24,15 +24,15 @@ import type { HostReading } from "./answerWatch";
  */
 
 /**
- * Who is calling: the first mate's seat, one task's crewmate, or one panel.
+ * Who is calling: the GM's seat, one task's helper, or one panel.
  * A task's call runs under that task's rules - a change it asks for is kept
- * on the task as an ask the captain's click sends (`docs/forge.md`, "A
+ * on the task as an ask the person's click sends (`docs/forge.md`, "A
  * write that asks"). A panel's call reaches only what its manifest names
  * (`PanelCaller.uses`) and runs under each action's own rule, the one every
  * caller follows (docs/integrations.md, "Panels").
  */
 export type IntegrationCaller =
-  | { kind: "firstmate"; clicked?: true }
+  | { kind: "gm"; clicked?: true }
   | { kind: "task"; taskId: string; clicked?: true }
   | { kind: "panel"; panel: PanelCaller };
 
@@ -50,7 +50,7 @@ export type PanelCaller = {
    * Hears whether each of its reads worked (docs/personal-panels.md, "Reads
    * that keep failing"): `failure` is the place's answer when the binding
    * refused or threw, null when it answered. An ask that waits on the
-   * captain, a paused or off integration and a refusal of the app's own are
+   * person, a paused or off integration and a refusal of the app's own are
    * neither. `everyMs` is an event's cadence.
    */
   reads?: (read: PanelReadOutcome, failure: string | null, everyMs?: number) => void;
@@ -67,7 +67,7 @@ export type IntegrationActionSpec = {
   label: string;
   /** What it does to the world: the binding's own word, never read off its name. */
   effect: IntegrationEffect;
-  /** What it does and how to call it, for the first mate and the crew. */
+  /** What it does and how to call it, for the GM and the studio. */
   description: string;
   /**
    * The place marks the action destructive (MCP's `destructiveHint`): a
@@ -90,7 +90,7 @@ export type IntegrationActionSpec = {
   startsOff?: true;
   /**
    * What the place offers for this action right now (an MCP server's
-   * resource addresses), read by the crew after `description`. No yes binds
+   * resource addresses), read by the studio after `description`. No yes binds
    * it (`actionSignature`), so a change in what is on offer keeps them.
    */
   offers?: string;
@@ -110,14 +110,14 @@ export type IntegrationActionSpec = {
   schema?: Record<string, unknown>;
   /**
    * The action answers a file the host saves into the calling task's
-   * hand-over folder (`IntegrationAnswer.file`), so only a crewmate may
-   * call it: the first mate has no folder to save into.
+   * hand-over folder (`IntegrationAnswer.file`), so only a helper may
+   * call it: the GM has no folder to save into.
    */
   delivers?: "file";
   /**
    * Words saying why the action cannot run on this connection now, from a
    * fact the binding holds (Google's sign-in granted no Drive): the service
-   * answers them as a refusal before it asks the captain anything.
+   * answers them as a refusal before it asks the person anything.
    */
   unavailable?: string;
   /**
@@ -127,7 +127,7 @@ export type IntegrationActionSpec = {
   mcpTool?: string;
   /**
    * What one Allow for the rest of this task covers, read from a checked
-   * input (INF-2993): calls whose keys are equal fall under one allowance.
+   * input: calls whose keys are equal fall under one allowance.
    * Without one, an allowance covers every call of the action on the
    * connection.
    */
@@ -137,7 +137,7 @@ export type IntegrationActionSpec = {
 /**
  * The input names an action's schema requires at its top level, for the
  * integrations list beside each action's rule: a caller that never opened
- * the integration still learns them before its first call (INF-10198,
+ * the integration still learns them before its first call (an earlier task,
  * finding 5). The full shape stays `show`'s. Read on the input side, so a
  * field with a default is not one a caller must give.
  */
@@ -157,7 +157,7 @@ export type IntegrationEventSpec = {
   name: string;
   /** A few plain words for the Settings row ("The count changed"). */
   label: string;
-  /** What it means and how to read what changed, for the first mate. */
+  /** What it means and how to read what changed, for the GM. */
   description: string;
   /** How often, in minutes, a listening rule looks. */
   every: number;
@@ -298,7 +298,7 @@ export type IntegrationConnection = {
    */
   mcpServer?: McpServerFacts;
   /**
-   * What the crew reads about this connection before its actions, in
+   * What the studio reads about this connection before its actions, in
    * `show`: how the place names what a person points at (a Slack link).
    */
   about?: string;
@@ -330,7 +330,7 @@ export type IntegrationMedia = { name: string; type: string; bytes: Buffer; said
 export type IntegrationAnswerPart = string | IntegrationMedia;
 
 /** A media item where it is not saved, as every caller read it before files were saved. */
-// i18n-exempt: words served to the crew, which stay English
+// i18n-exempt: words served to the studio, which stay English
 export function mediaWords(media: IntegrationMedia, why = "not shown"): string {
   return `[${media.said}, ${why}]`;
 }
@@ -338,10 +338,10 @@ export function mediaWords(media: IntegrationMedia, why = "not shown"): string {
 export type IntegrationAnswer = {
   text: string;
   refused?: "refused" | "invalid";
-  /** A task's call kept for the captain's approval card: the id of the ask that waits there. */
+  /** A task's call kept for the person's approval card: the id of the ask that waits there. */
   asking?: string;
   /**
-   * The first mate's call only, set by the service (INF-1108): the approval
+   * The GM's call only, set by the service: the approval
    * card the host raised for its held call, or that a change or send ran.
    * Its turn counts either as an action that took effect.
    */
@@ -359,15 +359,15 @@ export type IntegrationAnswer = {
    * content beside its words (an MCP tool's image or audio block, a
    * resource's blob): `text` is these joined by lines, each media item
    * read as `mediaWords`. The service saves each item into a calling
-   * crewmate's hand-over folder and answers its name, type, size and path in
+   * helper's hand-over folder and answers its name, type, size and path in
    * its place, so its bytes never reach an agent's words (#1957).
    */
   parts?: IntegrationAnswerPart[];
   /**
    * The place stopped the call to ask the person first (Google's
    * confirmation, docs/integrations.md, "Google"): its own words and
-   * choices, which the service puts to the captain on a card, and the state
-   * the same call takes back with the captain's pick (`IntegrationConfirmed`).
+   * choices, which the service puts to the person on a card, and the state
+   * the same call takes back with the person's pick (`IntegrationConfirmed`).
    * Nothing ran yet, and no agent reads it.
    */
   confirm?: IntegrationConfirm;
@@ -384,8 +384,8 @@ export type IntegrationAnswer = {
  * on a question kept before it was named. `unasked` marks a question
  * about a call that ran with no card of the app's own, under a standing
  * yes or inside an allowed job, so the app did not ask before it. `ran` is
- * words for the crew naming what the action already changed before the
- * place asked, which the crew hears with every outcome of the question.
+ * words for the studio naming what the action already changed before the
+ * place asked, which the studio hears with every outcome of the question.
  */
 export type IntegrationConfirm = {
   message: string;
@@ -399,14 +399,14 @@ export type IntegrationConfirm = {
   ran?: string;
 };
 
-/** The captain's pick for a place's question, with the state the question came with. */
+/** The person's pick for a place's question, with the state the question came with. */
 export type IntegrationConfirmed = { state: string; choice: string };
 
 /**
  * What a binding's `call` throws when it failed after the request left for
  * the place - a timeout, a dropped connection, a server error - so whether
  * the place acted on it is not known. A kept ask that meets one is never
- * run again, and its crewmate reads the place before going on.
+ * run again, and its helper reads the place before going on.
  */
 export class IntegrationOutcomeUnknown extends Error {}
 
@@ -622,16 +622,16 @@ export type IntegrationBinding = {
     confirmed?: IntegrationConfirmed,
   ) => Promise<IntegrationAnswer>;
   /**
-   * The place's calls run out and it keeps some for what the captain clicks
+   * The place's calls run out and it keeps some for what the person clicks
    * (`HostCallShare.admit`), so a call their click sends says so in its caller.
    */
   hearsClicks?: true;
   /**
-   * The answer a crewmate's call gets in place of an approval card or a
+   * The answer a helper's call gets in place of an approval card or a
    * reviewer's reading (`CallConsent.insteadOfAsking`): the call to make
    * when another of its own tools sends the same one at once, or why it
    * could never run. It runs nothing. Answering nothing, or absent, the call
-   * goes on to the crew's mode and the captain's yeses.
+   * goes on to the studio's mode and the person's yeses.
    */
   insteadOfAsking?: (
     id: string,

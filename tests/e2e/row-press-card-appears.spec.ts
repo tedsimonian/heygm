@@ -19,10 +19,10 @@ import { showCard, shownCard, shownEntry } from "./stack";
 import { focusedRegion, focusOn } from "./windowKeys";
 
 /**
- * INF-551: a click on a Tasks row opens its task even when the card the
- * captain pointed at a moment before appears while that click is under
+ * A click on a Tasks row opens its task even when the card the
+ * person pointed at a moment before appears while that click is under
  * way. Pointing at a card brings it forward, and it takes the window's
- * focus once its body has drawn (`focusCard`); a press the captain began
+ * focus once its body has drawn (`focusCard`); a press the person began
  * since then decides where focus is, so the card appears without taking
  * the Tasks panel's focus and the click on the next row still counts.
  *
@@ -59,7 +59,7 @@ function seeded(): string {
     cards.upsert({
       id: "card-press-decision",
       taskId: "press-waiting",
-      author: "crewmate",
+      author: "helper",
       meta: "",
       title: DECISION,
       priority: 30,
@@ -73,8 +73,8 @@ function seeded(): string {
     });
     cards.upsert({
       id: "card-press-note",
-      author: "firstmate",
-      meta: "firstmate",
+      author: "gm",
+      meta: "gm",
       title: NOTE,
       priority: 30,
       status: "ready",
@@ -128,7 +128,7 @@ test("a click on a Tasks row opens its task while the card pointed at just befor
     expect(await focusedRegion(page)).toBe("panel:now");
 
     // The press ends in its click, which opens the idle task's record.
-    // INF-2537 / run 41733606005: keep the focus assertion above intact;
+    // An earlier task / run 41733606005: keep the focus assertion above intact;
     // find and click the current row in one read, without refocusing it.
     expect(await pressDrawnRow(page, idle), `the Tasks row ${idle} is drawn to press`).toBe(true);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "press-idle");
@@ -138,7 +138,7 @@ test("a click on a Tasks row opens its task while the card pointed at just befor
 });
 
 /**
- * INF-1146 (row-press-card-appears.spec.ts:127 in run 40092988228: focus
+ * An earlier task (row-press-card-appears.spec.ts:127 in run 40092988228: focus
  * landed on the card instead of the Tasks panel): the panel says a press
  * began after it has asked for the task, and its process can send that late,
  * once the window has read the task and shown its card. The window here
@@ -270,7 +270,7 @@ test("a press the window hears of only after the card appeared keeps the Tasks p
     expect(await focusedRegion(page)).toBe("panel:now");
 
     // The press ends in its click, which opens the idle task's record.
-    // INF-2537 / run 41733606005: keep the focus assertion above intact;
+    // An earlier task / run 41733606005: keep the focus assertion above intact;
     // find and click the current row in one read, without refocusing it.
     expect(await pressDrawnRow(page, idle), `the Tasks row ${idle} is drawn to press`).toBe(true);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "press-idle");
@@ -280,7 +280,7 @@ test("a press the window hears of only after the card appeared keeps the Tasks p
 });
 
 /**
- * INF-8505: a press on a Tasks row that begins after the panel has answered
+ * A press on a Tasks row that begins after the panel has answered
  * for the pointing a moment earlier, and just before that card takes focus,
  * opens its task. The panel's notice of that press can reach the window a
  * few milliseconds late, after the card has appeared and taken focus, so the

@@ -9,11 +9,11 @@ const FIRST_SOURCES: readonly LiveVoiceSource[] = ["xai", "gemini"];
 
 /** The answers that carry the Live voice list. */
 export const LIVE_VOICE_VIEWS = new Set([
-  "inf:settings:live-voice",
-  "inf:settings:live-voice:set",
-  "inf:settings:live-voice:style",
-  "inf:live-voice:key:set",
-  "inf:live-voice:key:remove",
+  "gm:settings:live-voice",
+  "gm:settings:live-voice:set",
+  "gm:settings:live-voice:style",
+  "gm:live-voice:key:set",
+  "gm:live-voice:key:remove",
 ]);
 
 /**

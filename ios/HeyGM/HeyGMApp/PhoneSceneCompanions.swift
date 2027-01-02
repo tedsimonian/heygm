@@ -1,11 +1,11 @@
 import HeyGMKit
 import SwiftUI
 
-/// INF-1375, approved A: the desktop's eligible wait/review circles, at the phone/computer scale.
+/// Approved A: the desktop's eligible wait/review circles, at the phone/computer scale.
 /// Published task facts alone choose relationships; branches and bounds resolve actual placement.
 enum PhoneSceneCompanions {
     struct Cue: Sendable { var blocker: String; var index: Int; var count: Int; var circles: Bool }
-    /// `group` is where each crewmate sits (`PhoneSceneRoster.groupID`): a circle joins crew of one group only.
+    /// `group` is where each helper sits (`PhoneSceneRoster.groupID`): a circle joins studio of one group only.
     static func cues(_ tasks: [PhoneTask], parts: Set<String>, group: (PhoneTask) -> String = PhoneSceneRoster.computerID) -> [String: Cue] {
         let byKey = Dictionary(uniqueKeysWithValues: tasks.enumerated().map { ($0.element.key, $0.offset) })
         let byID = Dictionary(uniqueKeysWithValues: tasks.enumerated().map { ($0.element.id, $0.offset) })
@@ -57,7 +57,7 @@ enum PhoneSceneCompanions {
     }
 
     /// The full radius at the computer's share: no bound holds a circle in, so it may pass beyond the
-    /// scene's edge or over another computer's crew (INF-5726).
+    /// scene's edge or over another computer's studio.
     static func radius(share: Double) -> Double {
         CharacterCatalog.shared.dependency["radiusPx"]! * PhoneSceneRoster.ringScale * share
     }

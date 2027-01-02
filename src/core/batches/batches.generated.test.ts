@@ -6,7 +6,7 @@ import { failed, passed, running, setup } from "../../../tests/helpers/batchesHa
 
 const PARSER: BatchChange = {
   taskId: "t-parser",
-  branch: "fm/task-parser",
+  branch: "heygm/task-parser",
   head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
   title: "fix(parser): read dates with a time zone",
   body: "- Dates with a time zone are read as written.",
@@ -14,7 +14,7 @@ const PARSER: BatchChange = {
 };
 const EXPORT: BatchChange = {
   taskId: "t-export",
-  branch: "fm/task-export",
+  branch: "heygm/task-export",
   head: "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
   title: "feat(export): add a CSV export",
   body: "- A report exports as CSV.",
@@ -30,7 +30,7 @@ async function batchOfTwo() {
   return home;
 }
 
-// Intent: the captain's pick in the daily velocity review, "Have each batch regenerate the
+// Intent: the person's pick in the daily velocity review, "Have each batch regenerate the
 // phone's generated files itself, as its own commit, before its checks run ... every check
 // still runs on it": a commit of generated files the project's checks pushed on the batch
 // stands as its version once the app pushes it again, its checks decide the batch, and it
@@ -131,14 +131,14 @@ describe("a commit of generated files the project's checks pushed on the batch",
   });
 });
 
-// Intent: INF-10669's approved plan, from the captain's pick "a clash only in files a project
+// Intent: An approved plan, from the person's pick "a clash only in files a project
 // marks generated no longer leaves a change out": only a project whose batches took a generated
 // commit settles such a clash, so its batch record keeps when one last did, and from then on
 // every combine and every try of the line against the open batch settles it.
 describe("a project whose batch took a generated commit", () => {
   const LEGEND: BatchChange = {
     taskId: "t-legend",
-    branch: "fm/task-legend",
+    branch: "heygm/task-legend",
     head: "c0ffee0123456789abcdef0123456789abcdef01",
     title: "feat(chart): add a legend",
     body: "- A chart shows its legend.",

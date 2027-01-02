@@ -21,7 +21,7 @@ import { CardLinks } from "./cardLinks";
 import { ShareServiceClient } from "./shareService";
 
 /**
- * INF-17263, from the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?"
+ * From the person's ask "can we grandfather my own GM instance in, to have unlimited card shares?"
  * and docs/card-links.md, "The allowance". The rule: the app holds no count of open links exactly while the newest
  * answer about a new link said there is none and the first week is over; a number, an answer without the field or a
  * refusal for too many open links puts its own count back; any other refusal, an unreachable service or a restart
@@ -51,7 +51,7 @@ const EVENTS: readonly Event[] = [...ANSWERS, "end-a-link", "restart", "week-end
 const LONGEST = 3;
 
 const HOUR = 3_600_000;
-/** Where a first mate stands before the events: its open links, its first link's age and what the service last said. */
+/** Where a GM stands before the events: its open links, its first link's age and what the service last said. */
 const STARTS = {
   "the first week's last hour, one link under its number": {
     open: CARD_LINK_FIRST_WEEK.links - 1,
@@ -74,10 +74,10 @@ type Start = (typeof STARTS)[keyof typeof STARTS];
 const CARD: Card = cardSchema.parse({
   id: "card-webkit-packets",
   status: "ready",
-  author: "crewmate",
+  author: "helper",
   priority: 10,
   title: "WebKit lets a shared card's script send packets out",
-  meta: "crewmate",
+  meta: "helper",
   body: readFileSync(
     join(import.meta.dirname, "../../../tests/share-page/cards/decision.html"),
     "utf8",
@@ -104,7 +104,7 @@ beforeAll(async () => {
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  keys = mkdtempSync(join(tmpdir(), "inf-share-count-"));
+  keys = mkdtempSync(join(tmpdir(), "gm-share-count-"));
   db = openInMemoryDatabase();
 });
 

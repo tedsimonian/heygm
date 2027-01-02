@@ -37,8 +37,8 @@ import { closeAdvanced, openCardRest } from "./rails";
 import { readSavedData } from "./savedData";
 import {
   ANNOTATION_ACK,
-  ANNOTATION_CREW_PROMPT,
-  ANNOTATION_FIRSTMATE_PROMPT,
+  ANNOTATION_GM_PROMPT,
+  ANNOTATION_STUDIO_PROMPT,
   cardAnnotations,
 } from "./scenarios/cardAnnotations";
 import {
@@ -68,25 +68,25 @@ import {
 } from "./windowKeys";
 
 /**
- * Intent: the captain-approved desktop annotation plan, INF-3786's approved
+ * Intent: the person-approved desktop annotation plan, an earlier task's approved
  * plan (Annotate on selected words, keep a note on a press outside, open a note
- * from its mark, Remove in the editor, Send N notes), and the captain's "after
+ * from its mark, Remove in the editor, Send N notes), and the person's "after
  * the "point at" annotation selects an element, we should deactivate
  * annotation, not leaving it still activated". Real card text from its
  * queue-check example, the real frame bridge, reply, database and author turn.
  * Portable: no sign-in; native Copy/Paste uses only the disposable Linux desktop.
  * One disposable app per author case.
  */
-for (const author of ["crewmate", "firstmate"] as const) {
+for (const author of ["helper", "gm"] as const) {
   test(`${author} receives queued whole-part and exact-range notes as one reply`, async () => {
     const readings: string[] = [];
     const a = await launchApp({ withMockProvider: true, scenarios: [cardAnnotations(readings)] });
     try {
       const prompt = promptInput(a.page);
       await prompt.fill(
-        author === "crewmate"
-          ? `${SPAWN_PROMPT_MARKER} ${ANNOTATION_CREW_PROMPT}`
-          : ANNOTATION_FIRSTMATE_PROMPT,
+        author === "helper"
+          ? `${SPAWN_PROMPT_MARKER} ${ANNOTATION_STUDIO_PROMPT}`
+          : ANNOTATION_GM_PROMPT,
       );
       await pressKey(prompt, "Enter");
       await expect(shownCard(a.page, ANNOTATION_TITLE)).toBeVisible();
@@ -97,9 +97,9 @@ for (const author of ["crewmate", "firstmate"] as const) {
       const annotate = a.page.getByRole("button", { name: new RegExp(`^${ANNOTATE}`) });
       const pointAt = a.page.getByRole("button", { name: new RegExp(`^${POINT_AT}`) });
       const title = shownCard(a.page, ANNOTATION_TITLE).getByText(ANNOTATION_TITLE).first();
-      // Point at leads the card head's corner (the captain's ask, INF-9039: "the annotation button
+      // Point at leads the card head's corner (the person's ask, an earlier task: "the annotation button
       // should move to the top bar to the left of the search button"), before the ⋯ menu that holds
-      // find since INF-15064.
+      // find since an earlier task.
       const corner = shownCard(a.page, ANNOTATION_TITLE).locator(
         "[data-card-head] [data-card-corner]",
       );
@@ -268,12 +268,12 @@ for (const author of ["crewmate", "firstmate"] as const) {
         await pressKey(comment, "ControlOrMeta+v");
         await expect(comment).toHaveValue(ANNOTATION_RANGE);
       }
-      expect(await frame.locator("p").first().getAttribute("data-inf-point-lit")).toBeNull();
+      expect(await frame.locator("p").first().getAttribute("data-gm-point-lit")).toBeNull();
       expect(
         await frame
           .locator("body")
           .evaluate(() =>
-            Array.from(CSS.highlights.get("inf-point") ?? []).map((range) => range.toString()),
+            Array.from(CSS.highlights.get("gm-point") ?? []).map((range) => range.toString()),
           ),
       ).toEqual([ANNOTATION_RANGE]);
       await comment.click();
@@ -283,10 +283,10 @@ for (const author of ["crewmate", "firstmate"] as const) {
       await expect(comment).toHaveValue(ANNOTATION_COMMENT);
       await pressKey(comment, "Enter");
       await expect(a.page.getByText(queuedNotesWords(2), { exact: true })).toBeVisible();
-      expect(await frame.locator("p").first().getAttribute("data-inf-point-queued")).toBeNull();
+      expect(await frame.locator("p").first().getAttribute("data-gm-point-queued")).toBeNull();
       expect(
         await body.evaluate(() =>
-          Array.from(CSS.highlights.get("inf-point-queued") ?? []).map((range) => range.toString()),
+          Array.from(CSS.highlights.get("gm-point-queued") ?? []).map((range) => range.toString()),
         ),
       ).toEqual([ANNOTATION_RANGE]);
       await cardReply(a.page).field.fill(ANNOTATION_WORDS);
@@ -303,7 +303,7 @@ for (const author of ["crewmate", "firstmate"] as const) {
         (db) =>
           db
             .prepare(
-              "SELECT m.card_id, m.text, m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='captain' ORDER BY m.id",
+              "SELECT m.card_id, m.text, m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='person' ORDER BY m.id",
             )
             .all(ANNOTATION_TITLE) as { card_id: string; text: string; notes_json: string }[],
       );
@@ -320,14 +320,14 @@ for (const author of ["crewmate", "firstmate"] as const) {
         await cardBody(a.page, ANNOTATION_TITLE)
           .locator("p")
           .first()
-          .getAttribute("data-inf-revision-highlight"),
+          .getAttribute("data-gm-revision-highlight"),
       ).toBeNull();
       await expect
         .poll(() =>
           cardBody(a.page, ANNOTATION_TITLE)
             .locator("body")
             .evaluate(() =>
-              Array.from(CSS.highlights.get("inf-point-reveal") ?? []).map((range) =>
+              Array.from(CSS.highlights.get("gm-point-reveal") ?? []).map((range) =>
                 range.toString(),
               ),
             ),
@@ -366,7 +366,7 @@ function latestUserText(request: string): string {
   return providerMessages(request).findLast((message) => message.role === "user")?.text ?? "";
 }
 
-/** The first mate's thread digest can quote the marker before the card author reads the reply. */
+/** The GM's thread digest can quote the marker before the card author reads the reply. */
 function authorAnnotationRequests(requests: string[]): string[] {
   return requests.filter(
     (request) =>
@@ -396,14 +396,14 @@ const KEYS_COMMENT = "Name the viewer here";
 /**
  * Intent: the accepted Point at plan's place in a picture - "a journey that
  * marks by keys and by pointer and reads the author's side". Promised result:
- * the crewmate reads each numbered mark's place and gets one picture per
- * marked picture, and nothing leaves before the send. Data: the crewmate's
+ * the helper reads each numbered mark's place and gets one picture per
+ * marked picture, and nothing leaves before the send. Data: the helper's
  * real card of working-copy pictures and a drawing (`cardPictures`).
  * Completion signal: the provider request that carries the Pointed at lines.
  * Portable: no sign-in; the pointer is the window's own, on the viewer, which
  * is no frame. One disposable app.
  */
-test("the crewmate receives marks made by pointer and by keys, one marked picture per picture", async () => {
+test("the helper receives marks made by pointer and by keys, one marked picture per picture", async () => {
   const a = await launchApp({ withMockProvider: true, scenarios: [cardPictures] });
   try {
     const { page, app } = a;
@@ -502,7 +502,7 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
       (db) =>
         db
           .prepare(
-            "SELECT m.card_id, m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='captain' ORDER BY m.id",
+            "SELECT m.card_id, m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='person' ORDER BY m.id",
           )
           .all(title) as { card_id: string; notes_json: string }[],
     );
@@ -559,7 +559,7 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
 
     // The drawing stands in Advanced information, which the press opened in the thread's place.
     await closeAdvanced(page);
-    // INF-7148's approved plan: a press on a note about a picture opens the card's pictures at
+    // An approved plan: a press on a note about a picture opens the card's pictures at
     // the one its place names - the card's second of three - showing that note's mark.
     await thread
       .getByRole("button", { name: noteLabel(boxed as CardNote, 2), exact: true })
@@ -573,11 +573,11 @@ test("the crewmate receives marks made by pointer and by keys, one marked pictur
 });
 
 /**
- * Intent: INF-5608's approved plan, piece 1, from the captain's "attachments and queued
+ * Intent: An approved plan, piece 1, from the person's "attachments and queued
  * annotations cannot be sent along with an action button click ... can we allow sending these
  * queued stuff along with an action button click?". A queued text note, a marked picture and a
  * pasted picture wait in the card's field, the button stays lit, and one press by key sends them
- * all: the crewmate reads every note's place and gets both pictures in the same turn.
+ * all: the helper reads every note's place and gets both pictures in the same turn.
  */
 test("a button pressed by key carries the queued notes, the marked picture and a pasted one", async () => {
   const a = await launchApp({ withMockProvider: true, scenarios: [cardPictures] });
@@ -648,7 +648,7 @@ test("a button pressed by key carries the queued notes, the marked picture and a
       (db) =>
         db
           .prepare(
-            "SELECT m.notes_json, m.text FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='captain' ORDER BY m.id",
+            "SELECT m.notes_json, m.text FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='person' ORDER BY m.id",
           )
           .all(title) as { notes_json: string; text: string }[],
     );
@@ -665,14 +665,14 @@ test("a button pressed by key carries the queued notes, the marked picture and a
 });
 
 /**
- * Intent: INF-9001's approved plan, words picked in a card by keys as Vim's
+ * Intent: An approved plan, words picked in a card by keys as Vim's
  * visual mode picks them, which "should integrate well with annotations":
  * with the Vim keys, / finds the words, v selects the match, e grows it by a
  * word, y copies it, Enter opens the note popover, and the queued note reaches the
- * crewmate as the exact range. Real native presses through the window, the
+ * helper as the exact range. Real native presses through the window, the
  * real bridge, reply and author turn.
  */
-test("words picked by keys in visual mode reach the crewmate as an exact range", async () => {
+test("words picked by keys in visual mode reach the helper as an exact range", async () => {
   const readings: string[] = [];
   const a = await launchApp({
     withMockProvider: true,
@@ -681,7 +681,7 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
   });
   try {
     const prompt = promptInput(a.page);
-    await prompt.fill(`${SPAWN_PROMPT_MARKER} ${ANNOTATION_CREW_PROMPT}`);
+    await prompt.fill(`${SPAWN_PROMPT_MARKER} ${ANNOTATION_STUDIO_PROMPT}`);
     await pressKey(prompt, "Enter");
     const card = shownCard(a.page, ANNOTATION_TITLE);
     await expect(card).toBeVisible();
@@ -717,7 +717,7 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
         ),
       );
       await a.page.keyboard.press("y");
-      // INF-9440 (leave-visual=cursor): y copies and lands back on the cursor; Esc hides the cursor.
+      // An earlier task (leave-visual=cursor): y copies and lands back on the cursor; Esc hides the cursor.
       await expect(strip).toHaveAttribute("data-visual-keys", "cursor");
       await expect
         .poll(() => readInMain(() => a.app.evaluate(({ clipboard }) => clipboard.readText())))
@@ -740,9 +740,9 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
     await typeInto(comment, ANNOTATION_COMMENT);
     await pressKey(comment, "Enter");
     await expect(a.page.getByText(queuedNotesWords(1), { exact: true })).toBeVisible();
-    // The captain's after-queue answer (INF-9440): cursor lands at the end of those words with focus on the card.
+    // The person's after-queue answer: cursor lands at the end of those words with focus on the card.
     await untilFocused(shownEntry(a.page));
-    await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
+    await expect(frame.locator("[data-gm-cursor]")).toBeVisible();
 
     await cardReply(a.page).field.fill(ANNOTATION_WORDS);
     const send = a.page.getByRole("button", { name: new RegExp(`^${sendNotesLabel(1)}`) });
@@ -751,8 +751,8 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
     expect(readings[0]).toContain(`${POINTED_AT}:`);
     expect(readings[0]).toContain(ANNOTATION_RANGE);
     expect(readings[0]).toContain(ANNOTATION_COMMENT);
-    // INF-11399's approved plan: the line also names the line holding the picked words, as the
-    // card the captain answered draws it, so a word the card repeats still names one place.
+    // An approved plan: the line also names the line holding the picked words, as the
+    // card the person answered draws it, so a word the card repeats still names one place.
     expect(readings[0]).toContain(
       'body line 1, in "A change the queue sent back showed as a plain failed check."',
     );
@@ -761,7 +761,7 @@ test("words picked by keys in visual mode reach the crewmate as an exact range",
       (db) =>
         db
           .prepare(
-            "SELECT m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='captain' ORDER BY m.id",
+            "SELECT m.notes_json FROM card_messages m JOIN cards c ON c.id=m.card_id WHERE c.title=? AND m.who='person' ORDER BY m.id",
           )
           .all(ANNOTATION_TITLE) as { notes_json: string }[],
     );

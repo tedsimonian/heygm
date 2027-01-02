@@ -4,7 +4,7 @@ import {
   type OutboxOrder,
   type OutboxTransportFactory,
   outboxWriterCore,
-} from "../../src/core/helper/outboxWriter";
+} from "../../src/core/workMode/outboxWriter";
 
 /**
  * The outbox's writer as its thread runs it (`outboxWriterCore`, the same

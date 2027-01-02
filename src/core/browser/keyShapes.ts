@@ -4,14 +4,14 @@ import { hideCodesAmongWords, namesCodes, PageCodes } from "./recoveryCodes";
 
 /**
  * Words shaped like a key, which a signed-in task browser keeps from its
- * crewmate beside the known formats (docs/task-browser.md, "A signed-in
- * page"): a site may show a key it just made for the captain, such as a
+ * helper beside the known formats (docs/task-browser.md, "A signed-in
+ * page"): a site may show a key it just made for the person, such as a
  * developer console's new app keys, as plain text in no issuer's format.
  *
  * Only the words a page shows are judged here - text, names, values,
  * titles, a dialog's message. The addresses the browser reports, the
  * page's own and a link's, keep their own rule (bare, and a known format
- * hidden): they name pages the crewmate moves between and reports.
+ * hidden): they name pages the helper moves between and reports.
  *
  * A shape is a floor, never a claim: it tells no key from an identifier
  * shaped like one, so an id may read hidden, and a key that reads like
@@ -98,7 +98,7 @@ function hideRuns(text: string, labelled: boolean): string {
 }
 
 /**
- * Words a page shows, as a signed-in browser's crewmate reads them: a key
+ * Words a page shows, as a signed-in browser's helper reads them: a key
  * in a known format, a run shaped like a key, and a recovery code, read as
  * `[key hidden]` in place, so the rest of the line still reads. `labelled`
  * when the words come just after a key's label; words that name a key judge

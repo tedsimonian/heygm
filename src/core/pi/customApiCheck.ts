@@ -36,7 +36,7 @@ import {
 } from "./customApiTransport";
 import { piReasoningCapabilities } from "./reasoning";
 
-const CHECK_TOKEN = "FIRSTMATE_CUSTOM_API_OK";
+const CHECK_TOKEN = "GM_CUSTOM_API_OK";
 /** Each reasoning level's two requests, with their retry, and the picture request each get this long. */
 export const CUSTOM_CHECK_STEP_MS = 60_000;
 const DISCOVERY_PROBE_MS = 8_000;
@@ -141,7 +141,7 @@ export type CustomModelProof = {
    */
   reasonsOnItsOwn?: boolean;
   /**
-   * No check was sent from this computer: the first mate's computer's check
+   * No check was sent from this computer: the GM's computer's check
    * of the same line stands in, bound to this computer's own fingerprint
    * (`customHomeProof`). Absent on a check made here.
    */
@@ -215,7 +215,7 @@ export function customModelProofMatches(
 
 /**
  * A proof for a model this computer did not check itself, on Use or Approve
- * again from the first mate's computer's connection: that computer's check
+ * again from the GM's computer's connection: that computer's check
  * of the same line, with what it found, bound to this computer's own
  * fingerprint, so any later change here makes it stop counting as a check
  * made here would. The caller decides when the home's check may stand in.
@@ -313,7 +313,7 @@ export async function checkCustomApiModel(
     whole = deadline(wholeMs);
     const tools: Tool[] = [
       {
-        name: "firstmate_echo",
+        name: "gm_echo",
         description: "Echo the synthetic connection-check text. Does not read or write anything.",
         parameters: {
           type: "object",
@@ -324,7 +324,7 @@ export async function checkCustomApiModel(
       },
     ];
     const context = normalizeContext({
-      systemPrompt: `This is a synthetic API connection check. Call firstmate_echo once with text ${CHECK_TOKEN}. After its result, reply with only ${CHECK_TOKEN}. Do not call any other action.`,
+      systemPrompt: `This is a synthetic API connection check. Call gm_echo once with text ${CHECK_TOKEN}. After its result, reply with only ${CHECK_TOKEN}. Do not call any other action.`,
       tools,
       messages: [{ role: "user", content: "Run the connection check.", timestamp: 0 }],
     });
@@ -391,7 +391,7 @@ export async function checkCustomApiModel(
         if (
           calls.length !== 1 ||
           !call ||
-          call.name !== "firstmate_echo" ||
+          call.name !== "gm_echo" ||
           Object.keys(call.arguments).length !== 1 ||
           call.arguments.text !== CHECK_TOKEN
         )
@@ -478,7 +478,7 @@ export async function checkCustomApiModel(
               readsPictures: true,
               context: normalizeContext({
                 systemPrompt:
-                  "This is a synthetic API connection check. Read the two digits in the picture returned by firstmate_echo. Reply with only those digits, or unknown if you cannot read it.",
+                  "This is a synthetic API connection check. Read the two digits in the picture returned by gm_echo. Reply with only those digits, or unknown if you cannot read it.",
                 tools,
                 messages,
               }),
@@ -707,7 +707,7 @@ function listedLimit(entry: Record<string, unknown>, fields: readonly string[]) 
 /**
  * A model the server itself says takes no chat turn: typed as a decision or
  * embedding model, or stating it does not call tools (OpenCode's list). Every
- * first mate and crew turn calls tools, so such a model could never pass the
+ * GM and studio turn calls tools, so such a model could never pass the
  * check; any other shape, or none, leaves the entry pickable.
  */
 function listedNotChat(entry: Record<string, unknown>): boolean {

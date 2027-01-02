@@ -12,7 +12,7 @@ import { scratchDir } from "./scratchDirs";
 
 /**
  * A session spec with the backend's coding set, for the backends' own tests:
- * the crewmate preset's shape (`crewmateSessionSpec`) with the instruction,
+ * the helper preset's shape (`helperSessionSpec`) with the instruction,
  * the tools and the record a test chooses - a throwaway folder of its own
  * when it chooses none, since every backend now writes the record there.
  */

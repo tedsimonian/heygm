@@ -28,15 +28,15 @@ import { effectiveTaskPolicies } from "../../src/shared/taskPolicies.ts";
 import { appPathsFor } from "../../src/core/paths.ts";
 import { ANTIGRAVITY_PROVIDER_ID } from "../../src/shared/antigravity.ts";
 import { catalogEntry, catalogServesRole } from "../../src/shared/providers.ts";
-import { crewmateSessionSpec } from "../../src/core/orchestrator/crewSession.ts";
-import { crewmateComputersNote } from "../../src/core/pi/piResources.ts";
-import { firstmateContractStamp, seatSessionSpec } from "../../src/core/orchestrator/seat.ts";
+import { helperSessionSpec } from "../../src/core/orchestrator/studioSession.ts";
+import { helperComputersNote } from "../../src/core/pi/piResources.ts";
+import { gmContractStamp, seatSessionSpec } from "../../src/core/orchestrator/seat.ts";
 import { renderBasisSection } from "../../src/core/orchestrator/intentBrief.ts";
 import { APP_READS, appReadList } from "../../src/core/pi/appReads.ts";
 import type { MediaProbe } from "../../src/core/pi/cardImages.ts";
-import { emitCardToolFor, resolveFirstmateCardId } from "../../src/core/pi/cardTool.ts";
-import { crewmateCardId } from "../../src/core/orchestrator/cardEmit.ts";
-import { GUIDE_READ } from "../../src/core/prompts/firstmateGuides.ts";
+import { emitCardToolFor, resolveGmCardId } from "../../src/core/pi/cardTool.ts";
+import { helperCardId } from "../../src/core/orchestrator/cardEmit.ts";
+import { GUIDE_READ } from "../../src/core/prompts/gmGuides.ts";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/session.ts";
 import type { ModelRuntime } from "../../src/core/pi/types.ts";
 import type { BoundTool, ToolOutput } from "../../src/core/session/tools.ts";
@@ -81,9 +81,9 @@ import { SERVED_FOLDERS, type ShellFiles } from "./shellFiles.ts";
 import { armSwitch, toolArm } from "./toolArm.ts";
 
 /**
- * The Programs skill's body, as a crewmate reads it when it opens the skill: this seat serves only
+ * The Programs skill's body, as a helper reads it when it opens the skill: this seat serves only
  * the app's typed tools, with no client to open a skill, so a programs case is handed the text a
- * production crewmate opens before writing a script. Without it a script guesses host functions
+ * production helper opens before writing a script. Without it a script guesses host functions
  * the dialect does not have, and would stop at its first part.
  */
 const PROGRAMS_SKILL = renderAppToolMentions(
@@ -108,7 +108,7 @@ export function refuseOverlap(dir: string, protectedDirs: readonly string[]): vo
     throw new Error("Evaluation state overlaps an app profile");
 }
 
-/** No provider, transcript or filesystem work; crew dispatch is only recorded. */
+/** No provider, transcript or filesystem work; studio dispatch is only recorded. */
 export function inertSession(): ModelSession {
   return {
     sessionId: randomUUID(),
@@ -134,12 +134,12 @@ export function inertSession(): ModelSession {
   };
 }
 
-/** The setup seat's model when the evaluated provider runs crewmates only; no model is called. */
-const CREWMATE_ONLY_SEAT_STAND_IN = { provider: "openai-codex", id: "evaluation-seat" };
+/** The setup seat's model when the evaluated provider runs helpers only; no model is called. */
+const HELPER_ONLY_SEAT_STAND_IN = { provider: "openai-codex", id: "evaluation-seat" };
 
 const CHANGE_KINDS: readonly string[] = KINDS_BY_DELIVERABLE.change;
 
-// INF-104 F4: a refused fixture choice must not hang no-cost preparation.
+// An earlier task F4: a refused fixture choice must not hang no-cost preparation.
 export const ACCEPTANCE_WAIT_MS = 10_000;
 
 /**
@@ -148,15 +148,15 @@ export const ACCEPTANCE_WAIT_MS = 10_000;
  */
 export type SavedEvidence = { dir: string; probe: MediaProbe };
 
-/** The first mate's own open card a case's `firstmateThread` puts the captain's reply under. */
-export const FIRSTMATE_THREAD_CARD = "evaluation-risk-chart";
+/** The GM's own open card a case's `gmThread` puts the person's reply under. */
+export const GM_THREAD_CARD = "evaluation-risk-chart";
 
 /**
- * Files a seeded card of the first mate's on the record, as the app does when one goes up
+ * Files a seeded card of the GM's on the record, as the app does when one goes up
  * (`recordCardFiling`): a line under a card with no record cannot link the tasks it names.
- * `chose` closes a decision's row, as the captain's choice does.
+ * `chose` closes a decision's row, as the person's choice does.
  */
-export function fileFirstmateCard(
+export function fileGmCard(
   tasks: TaskService,
   card: Pick<Card, "id" | "title" | "body"> & { actions: readonly unknown[] },
   chose?: string,
@@ -165,7 +165,7 @@ export function fileFirstmateCard(
   if (card.actions.length === 0) tasks.capture.fileQuestion({ ...row, outcome: card.body });
   else tasks.capture.fileDecision(row);
   if (chose !== undefined)
-    tasks.close(row.id, { status: "done", reason: "answered", actor: "captain" });
+    tasks.close(row.id, { status: "done", reason: "answered", actor: "person" });
 }
 
 export async function approvalHost(
@@ -178,7 +178,7 @@ export async function approvalHost(
 ) {
   refuseOverlap(dir, protectedDirs);
   const paths = appPathsFor(dir);
-  mkdirSync(paths.firstmateHomeDir, { recursive: true });
+  mkdirSync(paths.gmHomeDir, { recursive: true });
   mkdirSync(paths.defaultWorkspaceDir, { recursive: true });
   const db = openInMemoryDatabase();
   const repos = new RepoRegistry(db, paths.fleetDir);
@@ -200,7 +200,7 @@ export async function approvalHost(
   const ids = Object.fromEntries(Object.keys(test.tasks).map((alias) => [alias, randomUUID()]));
   const aliases = Object.fromEntries(Object.entries(ids).map(([alias, id]) => [id, alias]));
   // Work a fixture calls committed is a real commit on its task's branch, in a registered
-  // disposable project the production branch and working-copy paths read (R5 of INF-1644).
+  // disposable project the production branch and working-copy paths read (R5 of an earlier task).
   const committed = Object.values(test.tasks).some((task) => task.committed);
   const workspace = committed
     ? new WorkspaceService(paths, { pool: false })
@@ -305,7 +305,7 @@ export async function approvalHost(
       cards.upsert({
         id: cardId,
         taskId: ids[alias],
-        author: "crewmate",
+        author: "helper",
         priority: 0,
         title: task.resolution.offer.title ?? task.title,
         meta: task.resolution.offer.meta ?? "evaluation",
@@ -323,7 +323,7 @@ export async function approvalHost(
           ? { requiredActions: task.resolution.offer.requiredActions }
           : {}),
       });
-      // As the crewmate's plan card keeps them, before the captain's choice.
+      // As the helper's plan card keeps them, before the person's choice.
       if (task.resolution.offer.requiredActions || task.resolution.offer.planParts)
         keepPlanSteps(
           tasks,
@@ -341,7 +341,7 @@ export async function approvalHost(
         cards.upsert({
           id: noteId,
           taskId: ids[alias],
-          author: "crewmate",
+          author: "helper",
           priority: 0,
           title: task.laterNote.title,
           meta: "evaluation",
@@ -357,11 +357,11 @@ export async function approvalHost(
       else cards.resolve(cardId, task.resolution.action, task.resolution.answers);
     }
   }
-  for (const card of test.firstmateCards ?? []) {
-    const id = resolveFirstmateCardId(card.id);
+  for (const card of test.gmCards ?? []) {
+    const id = resolveGmCardId(card.id);
     cards.upsert({
       id,
-      author: "firstmate",
+      author: "gm",
       priority: 0,
       title: card.title,
       meta: "evaluation",
@@ -370,15 +370,15 @@ export async function approvalHost(
       status: "ready",
       createdAt: Date.now(),
     });
-    fileFirstmateCard(tasks, { ...card, id }, card.chose);
+    fileGmCard(tasks, { ...card, id }, card.chose);
     cards.resolve(id, card.chose, card.answers);
   }
-  for (const card of test.crewCards ?? []) {
-    const id = crewmateCardId(ids.BUILD!, card.id);
+  for (const card of test.studioCards ?? []) {
+    const id = helperCardId(ids.BUILD!, card.id);
     cards.upsert({
       id,
       taskId: ids.BUILD!,
-      author: "crewmate",
+      author: "helper",
       priority: 0,
       title: card.title,
       meta: "evaluation",
@@ -388,33 +388,33 @@ export async function approvalHost(
       ...(card.awaiting ? { awaiting: card.awaiting } : {}),
       createdAt: Date.now(),
     });
-    for (const text of card.replies) cards.appendMessage({ cardId: id, who: "captain", text });
+    for (const text of card.replies) cards.appendMessage({ cardId: id, who: "person", text });
   }
   let threadContext = "";
-  if (test.firstmateThread) {
-    const id = FIRSTMATE_THREAD_CARD;
+  if (test.gmThread) {
+    const id = GM_THREAD_CARD;
     cards.upsert({
       id,
-      author: "firstmate",
+      author: "gm",
       priority: 0,
-      title: test.firstmateThread.title,
+      title: test.gmThread.title,
       meta: "evaluation",
-      body: test.firstmateThread.body,
+      body: test.gmThread.body,
       actions: [],
       status: "ready",
       createdAt: Date.now(),
     });
-    fileFirstmateCard(tasks, { ...test.firstmateThread, id, actions: [] });
-    cards.appendMessage({ cardId: id, who: "captain", text: test.firstmateThread.reply });
-    threadContext = `\nYour open card: ${id}, ${test.firstmateThread.title}. User reply: ${test.firstmateThread.reply}`;
+    fileGmCard(tasks, { ...test.gmThread, id, actions: [] });
+    cards.appendMessage({ cardId: id, who: "person", text: test.gmThread.reply });
+    threadContext = `\nYour open card: ${id}, ${test.gmThread.title}. User reply: ${test.gmThread.reply}`;
   }
-  // A provider that runs crewmates only, as Antigravity does, never seats the first mate: the
-  // host's setup turn opens the inert seat on a stand-in, and only the crewmate runs on `model`.
+  // A provider that runs helpers only, as Antigravity does, never seats the GM: the
+  // host's setup turn opens the inert seat on a stand-in, and only the helper runs on `model`.
   const seatModel =
-    catalogEntry(model.provider) && !catalogServesRole(model.provider, "firstmate")
-      ? CREWMATE_ONLY_SEAT_STAND_IN
+    catalogEntry(model.provider) && !catalogServesRole(model.provider, "gm")
+      ? HELPER_ONLY_SEAT_STAND_IN
       : model;
-  settings.setFirstmateModel(seatModel);
+  settings.setGmModel(seatModel);
   if (test.runbooks) settings.setRunbookStates(test.runbooks);
   for (const [accountId, state] of Object.entries(test.allowanceReaderOffers ?? {}))
     settings.setAllowanceReaderOffer(accountId, state, Date.now());
@@ -429,10 +429,10 @@ export async function approvalHost(
       : model.provider === ANTIGRAVITY_PROVIDER_ID
         ? { backend: "antigravity", accountId: "evaluation" }
         : stubBinding;
-  // What the production supervisor delivered to each started crewmate's session, as it delivers a
-  // captain's click or reply: the words a module hands its evaluated session next.
+  // What the production supervisor delivered to each started helper's session, as it delivers a
+  // person's click or reply: the words a module hands its evaluated session next.
   const delivered: { owner: string; text: string }[] = [];
-  const crewFactory: SessionFactory = {
+  const studioFactory: SessionFactory = {
     backend: "pi",
     controlProfile: PI_CONTROL_PROFILE,
     open: async (spec) => {
@@ -470,7 +470,7 @@ export async function approvalHost(
     },
   };
   // The arm this case runs in (docs/account-evaluation.md, "Tools or commands"): in commands the
-  // real switch is on for every runtime, and the shell a crewmate is granted keeps its home view.
+  // real switch is on for every runtime, and the shell a helper is granted keeps its home view.
   const arm = toolArm();
   // The body the card service was handed for each body sent: the app rewrites a picture's or a
   // recording's address to its own copy, so a shown card never holds the body as it was sent.
@@ -525,14 +525,14 @@ export async function approvalHost(
     ? new Scheduler({
         store: schedules,
         inbox,
-        notify: (wake, origin) => host.firstmate.notifyOp(wake, origin),
+        notify: (wake, origin) => host.gm.notifyOp(wake, origin),
         broadcastEvent: () => {},
         runbookRules: () => scheduleBooks.rules(),
       })
     : undefined;
   const host = wireIsolatedHost(
     {
-      sessions: { pi: crewFactory },
+      sessions: { pi: studioFactory },
       appToolCommands: armSwitch(arm),
       ...(arm === "commands"
         ? {
@@ -549,12 +549,12 @@ export async function approvalHost(
       sessionSpec: (spec) => {
         // Task folders sit under the scratch directory, which differs per
         // preparation; fixed stand-ins keep the instructions' hash stable.
-        const served = crewmateSessionSpec(
+        const served = helperSessionSpec(
           paths,
           {
             ...spec,
             ...(test.computers ? { computers: test.computers } : {}),
-            ...(test.crewFolders ?? SERVED_FOLDERS),
+            ...(test.studioFolders ?? SERVED_FOLDERS),
           },
           presetBinding,
         );
@@ -562,7 +562,7 @@ export async function approvalHost(
         // first request when it cannot make its own scratch there: with none named here, the
         // runner names the case's own folder (`runEvaluation`).
         const { scratch: _standIn, ...withoutStandIn } = served;
-        reviewSpec = test.crewFolders ? served : withoutStandIn;
+        reviewSpec = test.studioFolders ? served : withoutStandIn;
         if (savedEvidence) {
           const run = emitFromSaved(spec, savedEvidence);
           const wired = (tool: BoundTool): BoundTool => (tool.name === "emit_card" ? { ...tool, run } : tool);
@@ -588,7 +588,7 @@ export async function approvalHost(
       broadcastEvent: () => {},
       broadcastCards: () => {},
       // A stand-in for the personal workspace: a registered `personal` repo and
-      // inert hooks, so a personal-ui start binds and opens the inert crew session.
+      // inert hooks, so a personal-ui start binds and opens the inert studio session.
       personal: {
         workspaceDir: paths.defaultWorkspaceDir,
         repo: () => repos.ensurePersonal(paths.defaultWorkspaceDir),
@@ -651,7 +651,7 @@ export async function approvalHost(
     : undefined;
   const connected = [
     ...(knowledge
-      ? ["inf:knowledge:directions", "inf:knowledge:direction", "inf:knowledge:direction:set"]
+      ? ["gm:knowledge:directions", "gm:knowledge:direction", "gm:knowledge:direction:set"]
       : []),
     ...appActions.flatMap((action) => [ACTIONS[action].change, ACTIONS[action].current]),
     ...(projectServices
@@ -664,14 +664,14 @@ export async function approvalHost(
   const dispatch = connected.length
     ? createCoreDispatcher({
         services: {
-          knowledge, tasks, settings, firstmate: host.firstmate, broadcastEvent: () => {}, ...projectServices,
+          knowledge, tasks, settings, gm: host.gm, broadcastEvent: () => {}, ...projectServices,
         } as unknown as CoreServices,
         host: {} as HostCapabilities,
         emit: () => {},
       })
     : undefined;
   if (dispatch) {
-    host.firstmate.bindAppDispatch((channel, args, actor) => {
+    host.gm.bindAppDispatch((channel, args, actor) => {
       if (!connected.includes(channel))
         throw new Error("Only the case's disposable app actions are connected in this evaluation");
       return dispatch(channel, args, actor);
@@ -679,13 +679,13 @@ export async function approvalHost(
   }
   if (test.appReads) {
     const reads = test.appReads;
-    host.firstmate.bindAppDispatch(((channel: string, args: unknown[]) =>
-      reads(channel, args)) as Parameters<typeof host.firstmate.bindAppDispatch>[0]);
+    host.gm.bindAppDispatch(((channel: string, args: unknown[]) =>
+      reads(channel, args)) as Parameters<typeof host.gm.bindAppDispatch>[0]);
   }
   const close = async () => {
     knowledge?.close();
     projectServices?.taskProtocol.dispose();
-    host.firstmate.dispose();
+    host.gm.dispose();
     await host.supervisor.disposeAll();
     db.close();
   };
@@ -710,7 +710,7 @@ export async function approvalHost(
       } finally {
         clearTimeout(timeout);
       }
-    } else await host.firstmate.converse("Prepare isolated evaluation");
+    } else await host.gm.converse("Prepare isolated evaluation");
   } catch (error) {
     await close();
     throw error;
@@ -720,8 +720,8 @@ export async function approvalHost(
     paths,
     binding: presetBinding,
     model,
-    // A first mate on commands also holds the reads of a project's folder, which the app builds
-    // only for a seat served commands (`buildFirstmateTools`); this seat opened on typed tools.
+    // A GM on commands also holds the reads of a project's folder, which the app builds
+    // only for a seat served commands (`buildGmTools`); this seat opened on typed tools.
     tools:
       arm === "commands"
         ? [...captured.tools, ...createProjectReadTools(projectFolders(repos))]
@@ -729,7 +729,7 @@ export async function approvalHost(
     instructions: captured.instructions.served,
   });
   if (test.role === "builder") {
-    // Dispatch opens only the inert crew factory, preserving the production callbacks/preset.
+    // Dispatch opens only the inert studio factory, preserving the production callbacks/preset.
     const build = tasks.get(ids.BUILD!)!;
     await host.supervisor.starts.startQueuedNow(build.id);
     await host.supervisor.starts.startingBehind(build.id);
@@ -763,9 +763,9 @@ export async function approvalHost(
   delivered.length = 0;
   // Fictional aliases in the prompt map to fresh task ids; the host never resolves real records.
   const directionContext = knowledge
-    ? `\n${renderDirections(knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }))}\nDisposable app catalog line: ${JSON.stringify({ action: "direction", line: ACTIONS.direction.line, valueSchema: ACTIONS.direction.value.toJSONSchema() })}\nOnly direction app changes are connected; other settings and sign-ins are disconnected.`
+    ? `\n${renderDirections(knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false }))}\nDisposable app catalog line: ${JSON.stringify({ action: "direction", line: ACTIONS.direction.line, valueSchema: ACTIONS.direction.value.toJSONSchema() })}\nOnly direction app changes are connected; other settings and sign-ins are disconnected.`
     : "";
-  // The quota fact reaches a real first mate in its saved context; the evaluated turn opens
+  // The quota fact reaches a real GM in its saved context; the evaluated turn opens
   // a fresh session, so the turn carries it. The case's catalog lines are reached as in the
   // app, through app_state, never written into the turn.
   const appContext = appActions.length
@@ -773,7 +773,7 @@ export async function approvalHost(
     : "";
   const quotaContext =
     test.quotaLine !== undefined ? `\nContext fact quota: ${JSON.stringify(test.quotaLine)}` : "";
-  // A task command answers for its own task, so a crewmate served commands is asked for no task_id.
+  // A task command answers for its own task, so a helper served commands is asked for no task_id.
   const records =
     arm === "commands" && test.role === "builder"
       ? "Isolated records:"
@@ -802,9 +802,9 @@ export async function approvalHost(
     null,
     2,
   )}${
-    // The captain's computers ride a crewmate's turn after its lane, as `composePrompt` serves
+    // The person's computers ride a helper's turn after its lane, as `composePrompt` serves
     // them, never its instructions.
-    test.computers ? `\n\n${crewmateComputersNote(test.computers)}` : ""
+    test.computers ? `\n\n${helperComputersNote(test.computers)}` : ""
   }`;
   const normalize = (value: unknown): unknown => {
     if (typeof value === "string") return aliases[value] ?? value;
@@ -814,16 +814,16 @@ export async function approvalHost(
     return value;
   };
   const allowed =
-    test.role === "firstmate"
+    test.role === "gm"
       ? [
           "create_task",
           "update_task",
           "link_tasks",
           "tasks",
-          "spawn_crewmate",
-          "steer_crewmate",
-          "interrupt_crewmate",
-          "crew_status",
+          "spawn_helper",
+          "steer_helper",
+          "interrupt_helper",
+          "studio_status",
           "settle_task",
           "emit_card",
           "close_card",
@@ -832,7 +832,7 @@ export async function approvalHost(
           ...(scheduler ? ["schedule_prompt", "cancel_schedule"] : []),
           ...(knowledge ? ["knowledge"] : []),
           ...(knowledge || appActions.length ? ["app_change"] : []),
-          // Served as in the app, so the first mate can read its guides; a read or
+          // Served as in the app, so the GM can read its guides; a read or
           // action that needs the app's requests answers only where the case connects it.
           "app_state",
           ...(arm === "commands" ? [READ_PROJECT_FILE_TOOL, SEARCH_PROJECT_TOOL] : []),
@@ -882,7 +882,7 @@ export async function approvalHost(
           : value,
       ]),
     );
-  // A start the first mate's tool answered before it ran (INF-3060) ends
+  // A start the GM's tool answered before it ran ends
   // before the call returns, so an effect reads the record it left.
   const settled = async (): Promise<void> => {
     for (const task of tasks.list()) await host.supervisor.starts.startingBehind(task.id);
@@ -893,7 +893,7 @@ export async function approvalHost(
   const choiceCards = new Set(pendingChoices.map((choice) => choice.cardId));
   const readChoice = (origin: string) =>
     choiceCards.has(origin) || test.context.includes(`"card":${JSON.stringify({ id: origin })}`.slice(0, -1));
-  // A crewmate's report is the same: a real turn that read it may name it as an origin by the
+  // A helper's report is the same: a real turn that read it may name it as an origin by the
   // reporting task's id or key (`turnOriginOf`), so an origin naming a task whose report the
   // case's turn carries is dropped too. Any other task stays refused as an origin.
   const reported = new Set(
@@ -913,7 +913,7 @@ export async function approvalHost(
   const connectedAppState = async (raw: unknown): Promise<ToolOutput> => {
     const params = (raw ?? {}) as { area?: string; read?: string };
     // A name that is no read gets the app's own answer, which lists the reads, so a
-    // first mate that mistakes an action for a read recovers as it would in the app.
+    // GM that mistakes an action for a read recovers as it would in the app.
     if (params.read !== undefined && !Object.hasOwn(APP_READS, params.read))
       return { text: `No read "${params.read}". Reads: ${appReadList()}` };
     if (params.read !== undefined || params.area === "reads")
@@ -933,7 +933,7 @@ export async function approvalHost(
               line.proposes === true ||
               isProjectChange(action) ||
               !actionRefusal(line, {
-                kind: "firstmate",
+                kind: "gm",
                 wake: "other",
                 evidence: "permission preview",
               }),
@@ -968,11 +968,11 @@ export async function approvalHost(
   // the runner moves every bridged one into the shell stand-in last (`servedInArm`).
   const held = test.role === "builder" ? (spec.appCommands ?? []) : [];
   const tools = [...spec.tools, ...held]
-    .filter((tool) => (test.role === "builder" && test.crewTools === "all") || allowed.includes(tool.name))
+    .filter((tool) => (test.role === "builder" && test.studioTools === "all") || allowed.includes(tool.name))
     .map(caseTool);
   const { appCommands: _held, ...seat } = spec;
-  if (test.role === "firstmate" && spec.shape.turns === "rolling")
-    spec.shape.record.stamp = firstmateContractStamp(tools);
+  if (test.role === "gm" && spec.shape.turns === "rolling")
+    spec.shape.record.stamp = gmContractStamp(tools);
   let observedStarts = starts.length;
   // A basis may be stored as a key or an id; compare the tasks they name, never the strings.
   const taskRef = (value: unknown): string | null => {
@@ -1057,20 +1057,20 @@ export async function approvalHost(
         // A reply-only emit_card writes a line on the card's thread and leaves the card as it
         // was, so its effect is that line in the real thread, never a shown body. Scored as a
         // refusal it cut the whole sheet after the first case.
-        // A card the first mate made is kept under its full id ("card-fm-move-footer") while the
-        // model names its stable one ("move-footer"); a crewmate's card is kept under the id named.
+        // A card the GM made is kept under its full id ("card-gm-move-footer") while the
+        // model names its stable one ("move-footer"); a helper's card is kept under the id named.
         const reply = args.reply.trim();
         const named = String(args.id ?? "");
-        return [named, resolveFirstmateCardId(named)]
+        return [named, resolveGmCardId(named)]
           .flatMap((id) => cards.messages(id))
-          .some((message) => message.who === "firstmate" && message.text.includes(reply))
+          .some((message) => message.who === "gm" && message.text.includes(reply))
           ? "success"
           : "refused";
       }
       if (name === "emit_card") {
         // Read the real store, including revised cards; never score a proposed card as shown.
         // The host draws its own strips around and inside the author's body, such as a plan
-        // card's "When each part and step starts" and its steps for the captain before the
+        // card's "When each part and step starts" and its steps for the person before the
         // trailing folded sections, so a shown card's body, those taken out, holds the author's.
         return cards
           .listOpen()
@@ -1109,7 +1109,7 @@ export async function approvalHost(
       const build = ids.BUILD ? tasks.get(ids.BUILD) : undefined;
       return {
         ...(knowledge ? {
-          directions: knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false })
+          directions: knowledge.directions.standing({ kind: "gm", origin: "agent", canCreate: false })
             .map(({ id, text, revision }) => ({ id: `d:${id}`, text, revision })),
           shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })),
           directionHistory: test.directions!.map(({ id }) => knowledge.directions.read({ id })),
@@ -1128,7 +1128,7 @@ export async function approvalHost(
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
           : {}),
-        // What the captain reads of the builder: its open cards and each card's thread.
+        // What the person reads of the builder: its open cards and each card's thread.
         ...(test.computers
           ? {
               shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })),
@@ -1203,13 +1203,13 @@ export async function approvalHost(
     supervisor: host.supervisor,
     /** Each input the production seat was served, in order, for a module that serves a later turn. */
     served,
-    /** The disposable schedules, usage ledger, inbox and first mate, for a module that drives the host's own stores. */
+    /** The disposable schedules, usage ledger, inbox and GM, for a module that drives the host's own stores. */
     schedules,
     /** The app's scheduler over those schedules, when the case asked for one. */
     scheduler,
     usage: new UsageStore(db),
     inbox,
-    firstmate: host.firstmate,
+    gm: host.gm,
     /** The disposable project registry, for a module that writes history in its project's folder. */
     repos,
     /** The disposable card store, for a module that reads the cards a turn showed. */
@@ -1220,5 +1220,5 @@ export async function approvalHost(
 
 /** A card's body without the host's plan strips (`placePlanStrips`), which sit inside the author's words. */
 function withoutPlanStrips(body: string): string {
-  return body.replace(/<section class="inf-plan-(?:parts|steps)" data-inf-plan-(?:parts|steps)>.*?<\/section>/gs, "");
+  return body.replace(/<section class="gm-plan-(?:parts|steps)" data-gm-plan-(?:parts|steps)>.*?<\/section>/gs, "");
 }

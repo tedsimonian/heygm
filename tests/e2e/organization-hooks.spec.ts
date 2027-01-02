@@ -19,12 +19,12 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { pressWindowKey } from "./windowKeys";
 
 /**
- * INF-11292's approved plan, part organization-hooks: "an administrator's
+ * An approved plan, part organization-hooks: "an administrator's
  * hooks run before the person's on every model on a managed computer, and
  * allowManagedHooksOnly leaves only those", "whether or not Hooks is on,
  * shown read-only in the Hooks list with their source". The administrator's
  * policy is a stand-in policy folder whose `managed-policy.json` names a
- * guard script at an absolute path; a Pi crewmate on the stand-in model runs
+ * guard script at an absolute path; a Pi helper on the stand-in model runs
  * one shell command per task under Full access.
  */
 
@@ -73,7 +73,7 @@ function lines(file: string): string[] {
   return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean) : [];
 }
 
-test("an organization's hook stops a Pi crewmate with Hooks off and runs before the person's, lists read-only, and allowManagedHooksOnly leaves only it", async () => {
+test("an organization's hook stops a Pi helper with Hooks off and runs before the person's, lists read-only, and allowManagedHooksOnly leaves only it", async () => {
   test.setTimeout(240_000);
   const scratch = scratchDir("heygm-organization-hooks-");
   const proof = join(scratch, "ran.txt");

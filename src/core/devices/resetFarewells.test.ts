@@ -20,14 +20,14 @@ import { type ResetFarewellOutcome, ResetFarewells } from "./resetFarewells";
  * A reset's computers out of reach (docs/reset.md, "Computers out of
  * reach"), against the real connection, the real pairing over scratch
  * folders and the real device side of the connection: a computer the old
- * first mate could not reach at the reset dials the fresh one on the same
+ * GM could not reach at the reset dials the fresh one on the same
  * port and hears it was removed, whether or not the fresh one paired
  * anything since; and one that never comes back is said to have stayed once
  * its 30 days are up.
  */
 
 const dispatch = (async (channel) => {
-  if (channel === "inf:app:healthcheck")
+  if (channel === "gm:app:healthcheck")
     return {
       ok: true,
       version: "9.9.9",
@@ -43,8 +43,8 @@ afterEach(async () => {
   for (const stop of stops.splice(0).reverse()) await stop();
 });
 
-/** A first mate listening on `port` with a pairing in `dir`, answering through `wrap`. */
-async function firstMate(
+/** A GM listening on `port` with a pairing in `dir`, answering through `wrap`. */
+async function gm(
   dir: string,
   port: number,
   wrap: (pairing: DevicePairing) => PairedDevices = (pairing) => pairing,
@@ -94,15 +94,15 @@ const until = async (check: () => boolean) => {
 };
 
 /**
- * The old first mate, with one computer paired and connected, reset while
+ * The old GM, with one computer paired and connected, reset while
  * that computer is out of reach: its record is kept beside the data folder,
- * and the old first mate stops listening, as the wipe ends it.
+ * and the old GM stops listening, as the wipe ends it.
  */
 async function resetWhileAway() {
   const dataDir = join(scratchDir("heygm-reset-farewell-"), "HeyGM");
   mkdirSync(dataDir);
   const port = await claimedPort();
-  const old = await firstMate(join(scratchDir("heygm-old-home-"), "devices"), port);
+  const old = await gm(join(scratchDir("heygm-old-home-"), "devices"), port);
   const grant = await old.join("Mac Studio");
   const studio = follow(grant);
   await until(() => studio.state().contact === "in-reach");
@@ -114,7 +114,7 @@ async function resetWhileAway() {
   return { dataDir, port, grant, studio, oldPin: old.pairing.identity().pin };
 }
 
-/** The fresh first mate's side, with the quiet a removed computer keeps cut to 300 ms. */
+/** The fresh GM's side, with the quiet a removed computer keeps cut to 300 ms. */
 function farewells(dataDir: string, now?: () => number) {
   const said: { name: string; outcome: ResetFarewellOutcome }[] = [];
   const answered = new ResetFarewells({
@@ -126,7 +126,7 @@ function farewells(dataDir: string, now?: () => number) {
   return { answered, said };
 }
 
-/** A TLS dial to the first mate on loopback that shows no key of its own, once its handshake finished. */
+/** A TLS dial to the GM on loopback that shows no key of its own, once its handshake finished. */
 function handshake(port: number): Promise<TLSSocket> {
   return new Promise((resolve, reject) => {
     const socket: TLSSocket = connect(
@@ -140,11 +140,11 @@ function handshake(port: number): Promise<TLSSocket> {
   });
 }
 
-/** The pin of the key the first mate shows a dial from loopback that shows no key of its own. */
+/** The pin of the key the GM shows a dial from loopback that shows no key of its own. */
 async function shownTo(port: number): Promise<string | null> {
   const socket = await handshake(port);
   const shown = peerPin(socket);
-  // Ended, not cut, so the first mate reads the whole handshake first.
+  // Ended, not cut, so the GM reads the whole handshake first.
   const closed = new Promise((resolve) => socket.once("close", resolve));
   socket.end();
   await closed;
@@ -161,25 +161,25 @@ function giveUp(port: number): Promise<void> {
 }
 
 describe("a reset's computers out of reach", () => {
-  it("a computer that comes back to a fresh first mate that paired nothing hears it was removed, and the record and its key go", async () => {
+  it("a computer that comes back to a fresh GM that paired nothing hears it was removed, and the record and its key go", async () => {
     const away = await resetWhileAway();
     const fresh = farewells(away.dataDir);
     const freshDevices = join(away.dataDir, "devices");
-    await firstMate(freshDevices, away.port, (pairing) => fresh.answered.answering(pairing));
+    await gm(freshDevices, away.port, (pairing) => fresh.answered.answering(pairing));
 
     await until(() => away.studio.state().removed);
     await until(() => fresh.said.length > 0);
     expect(fresh.said).toEqual([{ name: "Mac Studio", outcome: "removed" }]);
     expect(existsSync(resetRemovalsPath(away.dataDir))).toBe(false);
-    // The fresh first mate made no key of its own to answer it.
+    // The fresh GM made no key of its own to answer it.
     expect(existsSync(freshDevices) ? readdirSync(freshDevices) : []).toEqual([]);
   });
 
-  it("a fresh first mate that paired a computer of its own keeps it, while the old one hears it was removed", async () => {
+  it("a fresh GM that paired a computer of its own keeps it, while the old one hears it was removed", async () => {
     const away = await resetWhileAway();
     away.studio.close();
     const fresh = farewells(away.dataDir);
-    const home = await firstMate(join(away.dataDir, "devices"), away.port, (pairing) =>
+    const home = await gm(join(away.dataDir, "devices"), away.port, (pairing) =>
       fresh.answered.answering(pairing),
     );
     const air = follow(await home.join("MacBook Air"));
@@ -220,10 +220,7 @@ describe("a reset's computers out of reach", () => {
     const away = await resetWhileAway();
     away.studio.close();
     const fresh = farewells(away.dataDir);
-    const second = await firstMate(
-      join(scratchDir("heygm-second-home-"), "devices"),
-      await claimedPort(),
-    );
+    const second = await gm(join(scratchDir("heygm-second-home-"), "devices"), await claimedPort());
     const mini = await second.join("Mac mini");
     fresh.answered.add(second.pairing.resetRemoval([mini.deviceId], Date.now()));
     const [first] = readResetRemovals(away.dataDir);
@@ -234,14 +231,14 @@ describe("a reset's computers out of reach", () => {
     ).toEqual([["Mac Studio"], ["Mac mini"]]);
   });
 
-  it("a dial from an address that showed no key of its own is shown the fresh first mate's own key from the next one", async () => {
+  it("a dial from an address that showed no key of its own is shown the fresh GM's own key from the next one", async () => {
     const away = await resetWhileAway();
     away.studio.close();
     const fresh = farewells(away.dataDir);
-    const home = await firstMate(join(away.dataDir, "devices"), away.port, (pairing) =>
+    const home = await gm(join(away.dataDir, "devices"), away.port, (pairing) =>
       fresh.answered.answering(pairing),
     );
-    // A computer of its own makes the fresh first mate show its own key.
+    // A computer of its own makes the fresh GM show its own key.
     const air = follow(await home.join("MacBook Air"));
     await until(() => air.state().contact === "in-reach");
     const ownPin = home.pairing.identity().pin;
@@ -258,7 +255,7 @@ describe("a reset's computers out of reach", () => {
     const away = await resetWhileAway();
     away.studio.close();
     const fresh = farewells(away.dataDir);
-    await firstMate(join(away.dataDir, "devices"), away.port, (pairing) =>
+    await gm(join(away.dataDir, "devices"), away.port, (pairing) =>
       fresh.answered.answering(pairing),
     );
     const socket = await handshake(away.port);

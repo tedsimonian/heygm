@@ -1,4 +1,4 @@
-import { Empty, MicroLabel, Row } from "@firstmate/ui";
+import { Empty, MicroLabel, Row } from "@gm/ui";
 
 type Check = { name: string; state: "ok" | "warn" | "danger" };
 

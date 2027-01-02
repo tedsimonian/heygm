@@ -99,5 +99,5 @@ public struct PhoneSecretBring: Equatable, Sendable {
     }
 }
 
-/// The home's answer to a Bring (`inf:secrets:bring`): brought, or the words saying why not.
+/// The home's answer to a Bring (`gm:secrets:bring`): brought, or the words saying why not.
 struct PhoneSecretBrought: Decodable, Sendable { let brought: Bool; let words: String? }

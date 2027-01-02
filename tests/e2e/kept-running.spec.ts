@@ -10,8 +10,8 @@ import { settingsSection } from "./settings";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * Kept running (docs/leftover-programs.md, "Kept running"), the captain's
- * approved plan on INF-4381, piece 2: "Settings → Automation and the
+ * Kept running (docs/leftover-programs.md, "Kept running"), the person's
+ * approved plan on an earlier task: "Settings → Automation and the
  * Automation panel list kept jobs under Kept running, by label, computer,
  * account and task. Check runs the check; Remove asks once, then runs the
  * remove on that computer and keeps a failure. ... Every control is reached
@@ -24,7 +24,7 @@ import { focusOn, pressKey } from "./windowKeys";
  *   takes its file and kept folder and takes it off the list. A job whose
  *   remove fails stays listed with how it went; Remove there asks once,
  *   hiding Forget, and Escape or leaving it runs nothing; Forget beside it
- *   (the captain's choice on the review) takes it off the list, running
+ *   (the person's choice on the review) takes it off the list, running
  *   nothing; and with no job left and no automation saved, the section and
  *   the panel go.
  * - Data: two jobs recorded through the core's own `KeptJobs` before the
@@ -69,10 +69,10 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
         check: `test -f "${marker}"`,
         remove: `rm "${marker}"`,
         folder: backup,
-        account: "captain",
+        account: "person",
       },
     ],
-    { computer: null, task: "task-1", key: "INF-7" },
+    { computer: null, task: "task-1", key: "HGM-7" },
   );
   jobs.record(
     [
@@ -82,10 +82,10 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
         check: "true",
         remove: "exit 3",
         folder: stuck,
-        account: "captain",
+        account: "person",
       },
     ],
-    { computer: null, task: "task-2", key: "INF-8" },
+    { computer: null, task: "task-2", key: "HGM-8" },
   );
   // A `KeptJobs` answers from memory once it has read its file, so reading
   // back what the app wrote takes a reader of its own each time.
@@ -123,8 +123,8 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
       await pressKey(row("task-1-s1"), "Enter");
       await expect(job("task-1-s1")).toContainText(BACKUP);
       await expect(job("task-1-s1")).toContainText(COMPUTER);
-      await expect(job("task-1-s1")).toContainText("captain");
-      await expect(job("task-1-s1")).toContainText("INF-7");
+      await expect(job("task-1-s1")).toContainText("person");
+      await expect(job("task-1-s1")).toContainText("HGM-7");
       await expect(job("task-1-s1").locator("[data-kept-check]")).toBeFocused();
     });
 

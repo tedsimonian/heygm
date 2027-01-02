@@ -1,7 +1,6 @@
 import { TIERED_STORY_HEADINGS } from "../../../src/shared/cardHeadings";
 import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { shellJobsRunning } from "../browserScript";
-import { writeChangePicturesCalls, writeFilesCalls } from "../crewCards";
 import type { Scenario } from "../mockProvider";
 import {
   bytesOf,
@@ -17,9 +16,10 @@ import {
   WORKING_COPY_PICTURES,
 } from "../pictureFixtures";
 import { calledTool } from "../providerRequest";
+import { writeChangePicturesCalls, writeFilesCalls } from "../studioCards";
 
 /**
- * Marker prompt: the mock crewmate writes real picture files into its
+ * Marker prompt: the mock helper writes real picture files into its
  * working copy with bash, then names them in its card bodies - the real card
  * path since card pictures phase 2 (`card-picture-fit.spec.ts`,
  * `card-pictures.spec.ts`): one wide and one tall picture alone, a card
@@ -37,7 +37,7 @@ const PICTURE_GROUP_CAPTION = "Before and after, at 640 px";
 
 /**
  * A diagram a card draws inline, 750 units wide as docs/card-authoring.md
- * asks, in the design system's tokens: the press that opens it (INF-3107).
+ * asks, in the design system's tokens: the press that opens it.
  */
 export const CARD_DIAGRAM = {
   caption: "A picture travels from the card to the viewer on your own press",
@@ -99,28 +99,27 @@ function pictureCardToolCalls(): ScriptedCall[] {
         title: PICTURE_CARD_TITLES.groups,
         body:
           "<p>The row no longer wraps at 640 px.</p>" +
-          `<figure class="inf-pictures">${FIRST_GROUP.map(img).join("")}<figcaption>${PICTURE_GROUP_CAPTION}</figcaption></figure>` +
+          `<figure class="gm-pictures">${FIRST_GROUP.map(img).join("")}<figcaption>${PICTURE_GROUP_CAPTION}</figcaption></figure>` +
           "<p>The checks passed on the change, in both themes.</p>" +
-          `<figure class="inf-pictures">${SECOND_GROUP.map(img).join("")}</figure>`,
+          `<figure class="gm-pictures">${SECOND_GROUP.map(img).join("")}</figure>`,
       },
     },
   ];
 }
 
 /**
- * The pictures crewmate: write the files, then attach them; after the cards
+ * The pictures helper: write the files, then attach them; after the cards
  * it passes on to the default close-out. It reads the whole conversation, not
  * only its latest turn, because a write can resume it from a wake.
  */
 export const cardPictures: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(CARD_PICTURES_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(CARD_PICTURES_PROMPT_MARKER)) return undefined;
     if (!calledTool(body, "bash")) return { calls: writePicturesCalls() };
-    // INF-1128: on a busy computer a write can outlast the shell's limit and
+    // On a busy computer a write can outlast the shell's limit and
     // come back as a background job's receipt while its file is still being
-    // written. A card naming that file would be refused, so the crewmate ends
+    // written. A card naming that file would be refused, so the helper ends
     // its turn and attaches the pictures once every write's job has exited.
     if (shellJobsRunning(body)) return { text: PICTURES_STILL_WRITING };
     if (!calledTool(body, "emit_card")) return { calls: pictureCardToolCalls() };
@@ -128,11 +127,11 @@ export const cardPictures: Scenario =
   };
 
 /**
- * Marker prompt: the mock crewmate writes a change's Before and After pictures
+ * Marker prompt: the mock helper writes a change's Before and After pictures
  * and shows them the way a merge card's saved story does
  * (`tieredPresentationCardBody`): one boxed table per view, Before and After
  * only in its header, one picture per cell, and a new view under one New
- * header, after the crewmate's own picture-first What changed. INF-7148's approved plan pages a press through every picture of
+ * header, after the helper's own picture-first What changed. An approved plan pages a press through every picture of
  * such a card in reading order, so each view's Before and After are neighbours.
  */
 export const STORY_PICTURES_PROMPT_MARKER = "show a change story's pictures";
@@ -171,12 +170,11 @@ function storyCardBody(): string {
   ].join("\n");
 }
 
-/** The story crewmate: write the change's pictures, then show its story card. */
+/** The story helper: write the change's pictures, then show its story card. */
 export const storyPictures: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream }) => {
-    if (isFirstmate || !wantsStream || !body.includes(STORY_PICTURES_PROMPT_MARKER))
-      return undefined;
+  ({ body, isGm, wantsStream }) => {
+    if (isGm || !wantsStream || !body.includes(STORY_PICTURES_PROMPT_MARKER)) return undefined;
     if (!calledTool(body, "bash")) return { calls: writeChangePicturesCalls() };
     if (shellJobsRunning(body)) return { text: PICTURES_STILL_WRITING };
     if (!calledTool(body, "emit_card"))

@@ -15,7 +15,7 @@ import {
 } from "../scripts/unit-repeats-pass.ts";
 
 /**
- * INF-11899 part d-incremental-repeats: a full `pnpm test:repeats` pass is kept, and a later run runs only what the
+ * An earlier task part d-incremental-repeats: a full `pnpm test:repeats` pass is kept, and a later run runs only what the
  * difference since it reaches (docs/testing.md, "This project's rulings on tests"): "A pass at an earlier version counts
  * only for the tests that nothing changed since reaches", an edited test reruns its three rounds when its content
  * changed or it was not among the three-round files, and a failed, stopped, interrupted or sharded run keeps nothing.
@@ -258,7 +258,7 @@ describe("the difference since a kept pass", () => {
   });
 });
 
-// INF-17739: INF-17128's hosted rounds failed in tests/task-restart-run.test.ts, which copies the project from its
+// An earlier task's hosted rounds failed in tests/task-restart-run.test.ts, which copies the project from its
 // checkout, because the branch check's checkout leaves out the files of earlier commits.
 describe("a branch check's checkout without its earlier files", () => {
   it("serves a copy of its version only once its history ends there", () => {

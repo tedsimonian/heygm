@@ -10,7 +10,7 @@ export type WordPattern = { source: string; ids: string[] };
  * own words say what the press does.
  */
 export const WORDS_SKIPPED =
-  "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.inf-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
+  "script,style,noscript,template,textarea,input,select,svg,code,pre,kbd,.gm-mono,a,button,summary,label:has(input,select,textarea),[contenteditable],[inert],[aria-hidden=true],[role=button],[role=link],[role=tab],[role=option],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[role=tooltip],[data-no-words]";
 
 /** A word in a text: where it stands, and which it is. */
 export type FoundWord = { id: string; start: number; end: number };

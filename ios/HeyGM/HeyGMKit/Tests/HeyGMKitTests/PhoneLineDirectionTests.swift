@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-17593's goal: "On an iPhone in Arabic, the app's own Arabic sentences read right to left even when they open with
+/// An earlier task's goal: "On an iPhone in Arabic, the app's own Arabic sentences read right to left even when they open with
 /// a Latin word such as HeyGM, with their full stop at the left end." iOS gives a text the direction of its first
 /// letter, so each line is read as Core Text, which draws the phone's text, lays it out with no direction named.
 /// Fixture: the Arabic string files the phone ships, every message of them, filled with names a person's computers,

@@ -4,8 +4,8 @@ import { box, draft, HALF_TYPED, openOverlay, TITLES } from "./overlayMessage";
 import { stageAtRest } from "./stack";
 
 /**
- * The first mate's message box in the card overlay (docs/card-overlay.md,
- * "The message box"). The captain: "also, we should bring first mate chat
+ * The GM's message box in the card overlay (docs/card-overlay.md,
+ * "The message box"). The person: "also, we should bring GM chat
  * input there as well", and on the plan, "Message box stays: the key opens
  * it even when no card waits".
  * The last card closing leaves the overlay up as the box alone while the box
@@ -26,7 +26,7 @@ test("the last card closing with words in the box leaves the box alone up, its c
   await userEvent.click(page.getByRole("button", { name: "Approve", exact: true }));
   await expect.poll(() => document.querySelector("[data-overlay-message-alone]")).not.toBeNull();
   await stageAtRest();
-  expect(bridge.requests("inf:overlay:hide")).toEqual([]);
+  expect(bridge.requests("gm:overlay:hide")).toEqual([]);
   expect(box()?.value).toBe(HALF_TYPED);
   expect(document.activeElement).toBe(box());
   expect([box()?.selectionStart, box()?.selectionEnd]).toEqual([

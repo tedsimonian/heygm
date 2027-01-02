@@ -1,8 +1,8 @@
 import Foundation
 
-/// The captain's Approve and build on a theme of the phone's own: HeyGM on iPhone and iPad keeps its Theme on the
-/// device, apart from the computer's, and offers to match the device, Dark, Light or a built-in color theme (INF-6888's
-/// part 3, the captain's "each client can choose its own theme"). The choice is saved in this app's own defaults, never
+/// The person's Approve and build on a theme of the phone's own: HeyGM on iPhone and iPad keeps its Theme on the
+/// device, apart from the computer's, and offers to match the device, Dark, Light or a built-in color theme (an earlier task's
+/// part 3, the person's "each client can choose its own theme"). The choice is saved in this app's own defaults, never
 /// in the connection file, so Leave, Forget, Removed and joining another computer keep it, and it never reaches the
 /// computer. Nothing saved, or a value this version does not know, reads as matching the device. One of the person's own
 /// themes, from the lists the kept computers last sent (`PhoneOwnThemes`), is saved by its `own-` id too.
@@ -65,7 +65,7 @@ public enum PhoneLook: Hashable, Sendable, CaseIterable, RawRepresentable {
     }
 }
 
-/// The captain, on an iPhone Duo open like a book: "is there a way for the user to not split the view, but instead see
+/// The person, on an iPhone Duo open like a book: "is there a way for the user to not split the view, but instead see
 /// what an ipad would see?" Split at the fold, under Settings → Appearance, is this device's own switch, saved beside
 /// its Theme and never sent to the computer. On, the default, the open Duo keeps Tasks and Activity on one side of the
 /// fold and Home on the other; off, it lays out as an iPad does. Whether this device has shown a fold is saved too, so
@@ -91,7 +91,7 @@ public enum PhoneFoldSplit {
     }
 }
 
-/// The captain's pick "Direction 1: Maximize card, as on the Mac": wherever a side panel shares the window with Home's
+/// The person's pick "Direction 1: Maximize card, as on the Mac": wherever a side panel shares the window with Home's
 /// card, an open iPhone Duo or an iPad on its side, the card's Maximize gives it the window and Restore brings the split
 /// back. The choice is this device's own, saved beside its Theme and never sent to the computer, so the card stays
 /// maximized from card to card and after a relaunch until Restore. Nothing saved reads as the usual split.

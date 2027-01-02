@@ -1,5 +1,5 @@
 /**
- * The command in every crewmate's shell that declares a heavy run in its
+ * The command in every helper's shell that declares a heavy run in its
  * computer's load line (docs/heavy-runs.md). It stands apart from `load.ts`,
  * which imports the whole message catalog: the journey config reads this name
  * through `scripts/heavy-run-place.ts`, Playwright compiles everything the

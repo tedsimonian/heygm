@@ -9,7 +9,7 @@ internal object PhoneFeedStamp {
      * a computer from before then. Frozen: a later kind of Activity line comes with the stamp.
      */
     internal val FEED_EVENTS_BEFORE_STAMP = setOf(
-        "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
+        "task_event", "gm_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
         "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
         "device_left", "device_ability", "device_scheduler", "device_reset_removal", "device_signed_in", "device_signed_out",
         "turn_failed",
@@ -21,7 +21,7 @@ internal object PhoneFeedStamp {
      */
     internal fun changesFeed(frame: JsonObject, stamped: Boolean): Boolean {
         if (stamped) return frame["changesFeed"].flag
-        if (frame["channel"].text != "inf:event") return false
+        if (frame["channel"].text != "gm:event") return false
         val event = frame["payload"]
         val type = event["type"].text ?: return false
         return type in FEED_EVENTS_BEFORE_STAMP && (type != "task_event" || event["feed"].flag)

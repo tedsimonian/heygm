@@ -18,10 +18,10 @@ vi.setConfig({ testTimeout: 10_000 });
 const PHONE_CHECKOUT = "Check out the request with main, the batches and the practice versions";
 
 /**
- * INF-5379's plan, piece 2 (the captain chose to file it: "each round saves 30
+ * A plan, piece 2 (the person chose to file it: "each round saves 30
  * to 40 minutes, and a bad repair is caught one rerun later"): a held batch's
  * repair is built on the batch's version, so its own check measures it from
- * that version, never the whole batch from main. The captain's later ask
+ * that version, never the whole batch from main. The person's later ask
  * ("we simply rely on them being covered by the batch's checks run") has the
  * step name that version as its `batch` output, which every later step skips
  * on. The real step's script runs in a scratch checkout that a
@@ -310,7 +310,7 @@ describe("the change's base", () => {
     return { git, commit, changeBase, checkout, checkedGit, gitStandIn, dir, env };
   }
 
-  // A daily velocity review's fix, the captain's pick "Fetch only main, batch
+  // A daily velocity review's fix, the person's pick "Fetch only main, batch
   // branches, stable tags and the pushed commit in branch-check and docs site
   // jobs, instead of all 969 branches": a pushed branch's checkout holds its
   // own and main's whole history, each batch branch and every release tag,
@@ -409,10 +409,10 @@ describe("the change's base", () => {
     expect(api.asked[0]?.authorization).toBe("Bearer token-of-this-run");
   });
 
-  // INF-7820's audit, addition 5, the captain's pick: "Recognize a branch
+  // An earlier task's audit, addition 5, the person's pick: "Recognize a branch
   // built on an earlier version of a batch, so it is not blamed for its
-  // batch-mates' changes." Six branch checks on five branches failed on their
-  // batch-mates' changes after the batch they were built on moved on.
+  // batch-gms' changes." Six branch checks on five branches failed on their
+  // batch-gms' changes after the batch they were built on moved on.
   it("starts at an earlier batch version after the batch is combined again onto a newer main", async () => {
     const { git, commit, changeBase } = scratch();
     commit("main.txt");
@@ -562,7 +562,7 @@ describe("the change's base", () => {
     return version;
   }
 
-  // INF-8389: a change told to rebuild on a practice version was measured
+  // A change told to rebuild on a practice version was measured
   // from main, so its branch check failed the size headroom on a file only
   // the changes it carried grew, and listed every one of their release notes.
   it("starts a branch rebuilt on a practice version at that version, and keeps it there on a later push", async () => {
@@ -617,7 +617,7 @@ describe("the change's base", () => {
     head_repository: { full_name: repository },
   });
 
-  // INF-11264, the captain's "why this merge card showed up before checks
+  // The person's "why this merge card showed up before checks
   // passed? bug?": a new change started on a held batch's approved fix sat on
   // the practice version under that fix, so its check skipped every step and
   // its merge card went up with no check of its own. Only a fix or a told
@@ -702,7 +702,7 @@ describe("the change's base", () => {
   });
 
   /**
-   * INF-17455: "A change stacked on another change's approved version is
+   * "A change stacked on another change's approved version is
    * measured for file growth from that version, so only its own lines count,
    * and a base change that passes the size check does not fail the change
    * above it." The step and the job are named as GitHub's record names them.
@@ -758,7 +758,7 @@ describe("the change's base", () => {
     }
 
     /**
-     * INF-17330 as GitHub ran it (runs 51570692524 and 51573674200): a file
+     * An earlier task as GitHub ran it (runs 51570692524 and 51573674200): a file
      * at the 1,800-line warning line in a batch's version, a change over that
      * version whose own check skipped the headroom and passed, two lines
      * longer, and a new change started on it.
@@ -776,7 +776,7 @@ describe("the change's base", () => {
       git("checkout", "-q", "-b", other);
       const below = commit(migrations, lines(1802));
       git("checkout", "-q", "-b", "heygm/docs-facts");
-      commit("docs/helper/own.md");
+      commit("docs/work-mode/own.md");
       return { ...repo, repo, batch, below };
     }
 
@@ -937,7 +937,7 @@ describe("the change's base", () => {
     });
   });
 
-  // Fix 7 of a daily velocity review, the captain's "Give the practice-version
+  // Fix 7 of a daily velocity review, the person's "Give the practice-version
   // list the token and three tries": one refused unsigned list made a branch
   // on a practice version test every change it carried, 11.7 minutes.
   it("lists the practice versions with the run's token, trying again after a refused list", async () => {
@@ -956,7 +956,7 @@ describe("the change's base", () => {
     expect(github.asked).toEqual([`basic ${signIn}`, `basic ${signIn}`, `basic ${signIn}`]);
   });
 
-  // The captain's trade for that fix: "a list still refused after three tries
+  // The person's trade for that fix: "a list still refused after three tries
   // fails the job for a rerun instead of testing everything".
   it("fails the step for a rerun when the practice versions cannot be listed after three tries", async () => {
     const repo = scratch();
@@ -977,7 +977,7 @@ describe("the change's base", () => {
     expect(github.asked).toHaveLength(3);
   });
 
-  // Fix 7 of a daily velocity review, the captain's "let phone requests read
+  // Fix 7 of a daily velocity review, the person's "let phone requests read
   // practice versions, and fetch only main, batches and practice versions
   // there": phone.yml's request checkout fetched every branch and no practice
   // ref, so a request on a practice version counted every change it carried.
@@ -1086,7 +1086,7 @@ describe("the change's base", () => {
     expect(result.log).toContain("::warning title=Batch versions unread::");
   });
 
-  // INF-7820's addition 5 adds no time, and every job of the check waits on
+  // An earlier task's addition 5 adds no time, and every job of the check waits on
   // this step, so a read still arriving at the deadline is abandoned.
   it("runs every step when GitHub's answer outlasts the deadline", async () => {
     const { git, commit, changeBase } = scratch();

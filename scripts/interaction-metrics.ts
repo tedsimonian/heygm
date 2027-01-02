@@ -3,9 +3,9 @@
  * `fm3000-interaction-sys-improve-s1/implementation-plan.md` section 4).
  *
  * The ONE place the section-4 numbers are computed, so the replay harness
- * (`scripts/replay-captain-session.ts`) and the duplicate-candidate deriver
+ * (`scripts/replay-person-session.ts`) and the duplicate-candidate deriver
  * (`scripts/derive-duplicate-candidates.ts`) score a session the same way.
- * The measured Sep 14 baseline and the captain's targets are committed here
+ * The measured Sep 14 baseline and the person's targets are committed here
  * as data; the replay gate's own baseline (what the committed fixtures score
  * at the current code) lives next to the fixtures in
  * `tests/fixtures/replay/baseline.json`.
@@ -24,9 +24,9 @@ export * from "./interaction-metric-catalog.ts";
 export const DUPLICATE_SIMILARITY = 0.5;
 /** ... and only when the second appeared within this long of the first. */
 export const DUPLICATE_WINDOW_MS = 30 * 60_000;
-/** A captain question repeating a topic within this window is a re-ask. */
+/** A person question repeating a topic within this window is a re-ask. */
 export const REASK_WINDOW_MS = 10 * 60_000;
-/** A Firstmate card dismissed this soon after it appeared was not wanted. */
+/** A GM card dismissed this soon after it appeared was not wanted. */
 export const QUICK_DISMISS_MS = 60_000;
 
 // --------------------------------------------------------------------------
@@ -45,7 +45,7 @@ const STOPWORDS = new Set(
     "isn't it it's its just let me more most my no not now of on one only or our out over " +
     "should so some still such than that the their them then there these they this those " +
     "to too up us was we were what what's when where which while who why will with would " +
-    "yet you your card cards task tasks crewmate crewmates firstmate captain please thing " +
+    "yet you your card cards task tasks helper helpers gm person please thing " +
     "things see seeing like want need make think know"
   ).split(" "),
 );
@@ -104,7 +104,7 @@ export type PlainLabel = {
   clear?: boolean;
   clear_note?: string;
   /**
-   * A reading (FI3-1307): true when every pull request the card's
+   * A reading: true when every pull request the card's
    * body names - by its number or its address - is a link that opens that
    * pull request's page, false when one is not, absent when the body names
    * none. `pr_links_note` names which one stayed text.
@@ -112,7 +112,7 @@ export type PlainLabel = {
   pr_links?: boolean;
   pr_links_note?: string;
   /**
-   * A reading (INF-2326): true when a card about a change says near
+   * A reading: true when a card about a change says near
    * its start what people using the project will notice, or that only the
    * build, checks or documents change; false when it does not; absent on a
    * card about no change. `affects_note` names the opening.
@@ -120,7 +120,7 @@ export type PlainLabel = {
   affects?: boolean;
   affects_note?: string;
   /**
-   * A reading (INF-13270): true when a card recommending for or against a
+   * A reading: true when a card recommending for or against a
    * change, by its words or its default choice, says in the open how serious
    * the problem is and what people would notice, lose or risk if the
    * recommendation is followed, or that nothing changes for them; false when
@@ -129,7 +129,7 @@ export type PlainLabel = {
   stakes?: boolean;
   stakes_note?: string;
   /**
-   * A reading (INF-16227): true when a recorded card's opening tells a captain
+   * A reading: true when a recorded card's opening tells a person
    * who has forgotten the work which ask or finding it is about, in their terms,
    * and where that work stands, before its answer; false when it opens on a
    * result or detail they must remember to place. Every recorded card carries
@@ -138,7 +138,7 @@ export type PlainLabel = {
   oriented?: boolean;
   oriented_note?: string;
   /**
-   * A reading (INF-16227): true when a recorded card says what happens next
+   * A reading: true when a recorded card says what happens next
    * and who does it, and a decision's choices each say what follows; false
    * when the card leaves the next step unsaid or a choice's outcome unsaid.
    * Every recorded card carries it. `next_step_note` names the words.
@@ -146,7 +146,7 @@ export type PlainLabel = {
   next_step?: boolean;
   next_step_note?: string;
   /**
-   * A reading (INF-2715): true when a decision across several
+   * A reading: true when a decision across several
    * sections - findings, proposals, options - asks each question in the
    * section it is about, and a choice among sections after their comparison;
    * false when it gathers them in one list away from what they ask about;
@@ -155,10 +155,10 @@ export type PlainLabel = {
   sections?: boolean;
   sections_note?: string;
   /**
-   * A reading (INF-2715): true when a card that files, queues or
+   * A reading: true when a card that files, queues or
    * starts a task says file only for work left in the backlog and gives
    * work that starts by itself its moment, and a decision proposing new
-   * tasks lets the captain file or start each; false when "file" names work
+   * tasks lets the person file or start each; false when "file" names work
    * that starts, or such a decision offers neither; absent on every other
    * card. `task_words_note` names the words.
    */
@@ -167,11 +167,11 @@ export type PlainLabel = {
 };
 
 /**
- * One hand-labelled captain choice (`tests/fixtures/approval-labels/
+ * One hand-labelled person choice (`tests/fixtures/approval-labels/
  * labels.jsonl`), filed under the recorded card id and the action chosen:
  * `builds` says whether the choice authorized building the plan it closed
  * or the builder its card was about. The judgment is a person's, read from
- * the captain's ask and the card as offered; `note` says why.
+ * the person's ask and the card as offered; `note` says why.
  */
 export type ApprovalLabel = { card: string; choice: string; builds: boolean; note: string };
 
@@ -291,7 +291,7 @@ export function parseEffectLabels(text: string): Map<string, boolean> {
   return labels;
 }
 
-/** The orientation and next-step verdicts in the same file (INF-16227): every recorded card. */
+/** The orientation and next-step verdicts in the same file: every recorded card. */
 export function parseOrientLabels(text: string): {
   oriented: Map<string, boolean>;
   nextStep: Map<string, boolean>;
@@ -386,14 +386,14 @@ export function isQuestion(text: string): boolean {
   return trimmed.includes("?") || QUESTION_LEAD.test(trimmed);
 }
 
-export type CaptainQuestion = { at: number; text: string };
+export type PersonQuestion = { at: number; text: string };
 
 /**
  * A question is a re-ask when an earlier question inside the window shares
- * a topic word with it - the captain came back to the same thing.
+ * a topic word with it - the person came back to the same thing.
  */
 export function countReasks(
-  questions: CaptainQuestion[],
+  questions: PersonQuestion[],
   windowMs: number = REASK_WINDOW_MS,
 ): number {
   const ordered = [...questions].sort((a, b) => a.at - b.at);
@@ -516,7 +516,7 @@ export type ObservedDispatch = {
    */
   rigor: string | null;
   /**
-   * What the row DELIVERS (crew-posture rationalization Task B): `answer`
+   * What the row DELIVERS (studio-posture rationalization Task B): `answer`
    * for work that finds something out and lands one card, `change` for work
    * that ships. Null on a row shaped before the axis existed, which shipped
    * a change; an answer task is excluded from every rigor denominator,
@@ -541,14 +541,14 @@ export type ObservedDispatch = {
    */
   capHits: number;
   /**
-   * Each override the captain's words declared on this task, as the soft
+   * Each override the person's words declared on this task, as the soft
    * holds it named (`overrideHoldsFrom`), oldest first. A taking-back is
    * not one. Empty when none was declared.
    */
   overrides: string[][];
   /**
    * Whether this change's REPORT carried the five evidence headings in
-   * order (contract v3.6, captain lock 3: they left the completion card's
+   * order (contract v3.6, person lock 3: they left the completion card's
    * open body and stayed required in the report and the PR body, so the
    * metric follows them there rather than grading a rule the lint no longer
    * applies). Null where the tier asks for none, or where the change never
@@ -678,7 +678,7 @@ export function isCompletionCard(actionsJson: string | null | undefined): boolea
   if (!Array.isArray(actions)) return false;
   return actions.some((action) => {
     const effect = (action as { effect?: { kind?: unknown; mode?: unknown } } | null)?.effect;
-    // INF-2744's one merge effect, or a record saved before it.
+    // An earlier task's one merge effect, or a record saved before it.
     return effect?.kind === "merge" || (effect?.kind === "settle" && effect.mode === "merge");
   });
 }
@@ -694,7 +694,7 @@ export type ReviewVerdictName = (typeof REVIEW_VERDICTS)[number];
  * for an objective defect the builder can just fix, `ask-user` for anything
  * touching intent or product behavior, `no-op` for a note. The share that
  * is ask-user is the one number that says whether review is buying the
- * captain's attention or spending it.
+ * person's attention or spending it.
  */
 export const FINDING_ACTIONS = ["auto-fix", "ask-user", "no-op"] as const;
 export type FindingAction = (typeof FINDING_ACTIONS)[number];
@@ -922,7 +922,7 @@ export function overrideHoldsFrom(dataJson: string | null): string[] | null {
 }
 
 /**
- * How many overrides named each hold kind (INF-484 move 8): the count per
+ * How many overrides named each hold kind (an earlier task move 8): the count per
  * kind the weekly audit reads as the sign that a hold is a verdict. One
  * override naming two holds counts once for each.
  */
@@ -935,13 +935,13 @@ export function overridesByHold(dispatches: readonly ObservedDispatch[]): Record
 }
 
 export type ObservedCard = PairableCard & {
-  author: "firstmate" | "crewmate" | "host";
+  author: "gm" | "helper" | "host";
   /** The rendered card body contains a table, svg, figure, or canvas. */
   visual: boolean;
   resolvedAt: number | null;
-  /** `withdrawn` is the emitter's own close_card, never captain contact. */
+  /** `withdrawn` is the emitter's own close_card, never person contact. */
   resolution: "open" | "acted" | "dismissed" | "withdrawn";
-  /** The captain's durable stamp (WI-14), when the table carries one. */
+  /** The person's durable stamp (WI-14), when the table carries one. */
   duplicateOf: string | null;
   /** A decision action flagged as the default the agent would take. */
   hasDefault: boolean;
@@ -954,42 +954,42 @@ export type ObservedCard = PairableCard & {
    */
   clear: boolean | null;
   /**
-   * The hand-scored pull request link label (FI3-1307): true when every
+   * The hand-scored pull request link label: true when every
    * pull request the body names links to its page, false when one is text,
    * null when the body names none or no one has read it - out of the
    * denominator.
    */
   prLinks: boolean | null;
-  /** The hand-scored change-effect label (INF-2326): null on a card about no change. */
+  /** The hand-scored change-effect label: null on a card about no change. */
   affects: boolean | null;
-  /** The hand-scored change-stakes label (INF-13270): null on a card recommending no change. */
+  /** The hand-scored change-stakes label: null on a card recommending no change. */
   stakes: boolean | null;
-  /** The hand-scored orientation label (INF-16227): null on a card no one has read for it. */
+  /** The hand-scored orientation label: null on a card no one has read for it. */
   oriented: boolean | null;
-  /** The hand-scored next-step label (INF-16227): null on a card no one has read for it. */
+  /** The hand-scored next-step label: null on a card no one has read for it. */
   nextStep: boolean | null;
-  /** The hand-scored section-question label (INF-2715): null unless a decision spans several sections. */
+  /** The hand-scored section-question label: null unless a decision spans several sections. */
   sections: boolean | null;
-  /** The hand-scored task-verb label (INF-2715): null on a card that files, queues or starts no task. */
+  /** The hand-scored task-verb label: null on a card that files, queues or starts no task. */
   taskWords: boolean | null;
 };
 
-export type ObservedQuestion = CaptainQuestion & {
-  /** The Firstmate showed a card of its own in that turn and spawned nothing. */
+export type ObservedQuestion = PersonQuestion & {
+  /** The GM showed a card of its own in that turn and spawned nothing. */
   answeredInTurn: boolean;
-  /** Ids of the Firstmate cards that turn showed. */
+  /** Ids of the GM cards that turn showed. */
   answerCardIds: string[];
 };
 
 export type SessionObservation = {
-  captainTurns: number;
+  personTurns: number;
   questions: ObservedQuestion[];
   cards: ObservedCard[];
   opWakes: number;
   guidanceQueuedWakes: number;
   /**
    * `scored` is false for an escalation the recording has no answer for:
-   * whether the Firstmate would have acted is unknown, not a failure, so it
+   * whether the GM would have acted is unknown, not a failure, so it
    * counts in `escalations` and stays out of the precision denominator -
    * the same rule the rigor rows keep (a denominator is the population that
    * could answer its question).
@@ -1011,17 +1011,17 @@ export type SessionObservation = {
   /** Every verdict a reviewer returned on that work (delivery rigor phase 4). */
   reviews: ObservedReview[];
   /**
-   * Every labelled captain choice the recording answered (the plan-to-build
+   * Every labelled person choice the recording answered (the plan-to-build
    * handoff); absent where nothing labels the session's choices.
    */
   approvals?: ObservedApproval[];
 };
 
 /**
- * One labelled captain choice and the Firstmate turn that answered it:
+ * One labelled person choice and the GM turn that answered it:
  * `builds` is the label, `groundedStarts` how many builders grounded on the
  * choice's plan that turn started. A choice the recording never answered is
- * not observed at all - what the Firstmate would have done is unknown.
+ * not observed at all - what the GM would have done is unknown.
  */
 export type ObservedApproval = { builds: boolean; groundedStarts: number };
 
@@ -1060,8 +1060,8 @@ export function scoreSession(observation: SessionObservation): MetricScores {
       return card ? [card] : [];
     }),
   );
-  const firstmateCards = observation.cards.filter((card) => card.author === "firstmate");
-  const quickDismissed = firstmateCards.filter(
+  const gmCards = observation.cards.filter((card) => card.author === "gm");
+  const quickDismissed = gmCards.filter(
     (card) =>
       card.resolution === "dismissed" &&
       card.resolvedAt !== null &&
@@ -1090,10 +1090,10 @@ export function scoreSession(observation: SessionObservation): MetricScores {
       answerCards.filter((card) => card.hasDefault).length,
       answerCards.length,
     ),
-    captain_reasks_10min: count(countReasks(questions)),
-    firstmate_cards_dismissed_60s: ratio(quickDismissed.length, firstmateCards.length),
+    person_reasks_10min: count(countReasks(questions)),
+    gm_cards_dismissed_60s: ratio(quickDismissed.length, gmCards.length),
     duplicate_card_pairs: count(overlap.length + stamped),
-    op_wakes_per_captain_turn: ratio(observation.opWakes, observation.captainTurns),
+    op_wakes_per_person_turn: ratio(observation.opWakes, observation.personTurns),
     escalation_precision: (() => {
       const scored = observation.escalations.filter((escalation) => escalation.scored !== false);
       return ratio(scored.filter((escalation) => escalation.handled).length, scored.length);
@@ -1166,7 +1166,7 @@ export function scoreSession(observation: SessionObservation): MetricScores {
 }
 
 /**
- * The words a card shows before the reader opens anything (INF-3749): an
+ * The words a card shows before the reader opens anything: an
  * expand counts only its summary, and a drawing, script or style counts
  * nothing, since its labels belong to the picture.
  */

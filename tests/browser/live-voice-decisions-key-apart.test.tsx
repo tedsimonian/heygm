@@ -18,7 +18,7 @@ import { shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
- * INF-16350's approved plan: "The Gemini keys for Decisions and Live voice
+ * An approved plan: "The Gemini keys for Decisions and Live voice
  * stay two keys, because each is spent only through its own broker in
  * Secrets. Google's row says so when the other is kept." Here the other is
  * the Decisions key, drawn through the Models board, which hands Live voice
@@ -151,7 +151,7 @@ test.each([
 ] as const)(
   "Decisions keeping %s: Google's row in Live voice says the keys stay apart only while locked",
   async (_case, slots, kept: KeyKept, google, says) => {
-    bridge.answer("inf:settings:live-voice", liveVoiceWith(google));
+    bridge.answer("gm:settings:live-voice", liveVoiceWith(google));
     flushSync(() =>
       root.render(
         <LiveVoiceGroup

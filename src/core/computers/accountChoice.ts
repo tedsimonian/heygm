@@ -4,7 +4,7 @@ import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING, CLIENT_OUTDATED } from "@sh
 import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
-import type { AccountAttachment, SignInHold } from "../orchestrator/crewSupervisorOptions";
+import type { AccountAttachment, SignInHold } from "../orchestrator/studioSupervisorOptions";
 import { accountKey, accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 import {
   type AccountPool,
@@ -16,7 +16,7 @@ import { type AccountFacts, readingNow } from "./accountFacts";
 
 /**
  * Account choice for every computer by one rule (docs/quota.md, "Which
- * account serves"; docs/helper.md, "A task's model"): the home's own
+ * account serves"; docs/work-mode.md, "A task's model"): the home's own
  * accounts and each computer that runs work's are chosen by the same
  * `AccountSelector` over the same shape of facts (`AccountFacts`), read
  * through one pool (`reportedAccountPool`): the home's built in process
@@ -177,7 +177,7 @@ export type AccountSelectorsOptions = {
   marks: SelectionMarks;
   /** The work running on each account, from the home's record, for every computer's picks. */
   placedWork?: AccountSelectorOptions["placedWork"];
-  /** The first mate's account to protect, which lives only on the home. */
+  /** The GM's account to protect, which lives only on the home. */
   flagshipAccountId?: () => string | null;
   now: () => number;
   /**
@@ -248,7 +248,7 @@ export class AccountSelectors {
       // The work running there charges this computer's own reading, which the
       // home observes as each computer says its sign-ins.
       ...(placedWork && deviceId !== null ? { placedSource: deviceId } : {}),
-      // The first mate never runs on a computer that runs work.
+      // The GM never runs on a computer that runs work.
       flagshipAccountId:
         deviceId === null ? (this.options.flagshipAccountId ?? (() => null)) : () => null,
       decisions: this.options.decisions,
@@ -268,7 +268,7 @@ export class AccountSelectors {
 }
 
 /**
- * The crew's account attachment as every computer's selectors answer it
+ * The studio's account attachment as every computer's selectors answer it
  * (`AccountAttachment`): each pick, resume, label and serving state on the
  * computer the task runs on, null for the home; whether one of this Mac's
  * accounts serves a model now stays the home's selector's.
@@ -292,10 +292,10 @@ export function selectorsAttachment(
 > {
   const home = selectors.at(null);
   return {
-    selectForSpawn: (taskId, provider, crew, deviceId) =>
-      selectors.at(deviceId ?? null).selectForSpawn(taskId, provider, crew),
-    pickForSpawn: (taskId, provider, crew, deviceId) =>
-      selectors.at(deviceId ?? null).pickForSpawn(taskId, provider, crew),
+    selectForSpawn: (taskId, provider, studio, deviceId) =>
+      selectors.at(deviceId ?? null).selectForSpawn(taskId, provider, studio),
+    pickForSpawn: (taskId, provider, studio, deviceId) =>
+      selectors.at(deviceId ?? null).pickForSpawn(taskId, provider, studio),
     reselectForResume: (taskId, accountId, model, deviceId) =>
       selectors.at(deviceId ?? null).reselectForResume(taskId, accountId, model),
     labelOf: (accountId, deviceId) => selectors.at(deviceId ?? null).labelOf(accountId),
@@ -323,7 +323,7 @@ export function selectorsAttachment(
  * selector: an account serves while the selector offers it to the task
  * (`AccountSelector.offers`), a standing spent allowance alone holds one
  * (`AccountSelector.heldOnlySpent`), and each provider and model takes the
- * account a crewmate's pick there would bind now (`crewAccount`), passing
+ * account a helper's pick there would bind now (`studioAccount`), passing
  * over the accounts `passing` names for that model.
  */
 export function choiceThere(
@@ -343,7 +343,7 @@ export function choiceThere(
     serves: (account) => selector.offers(account.id, taskId),
     heldSpent: (account) => selector.heldOnlySpent(account.id, taskId),
     account: (provider, model) =>
-      selector.crewAccount(provider, model, undefined, taskId, passed(provider, model)),
+      selector.studioAccount(provider, model, undefined, taskId, passed(provider, model)),
   };
 }
 

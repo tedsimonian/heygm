@@ -12,15 +12,15 @@ import { seedProject } from "../workspace/seedProject";
 import { createChangeDelivery } from "./changeDelivery";
 import type { TypedWake } from "./wakes";
 
-// Intent: INF-4445's approved plan with the captain's answers - while the
+// Intent: An approved plan with the person's answers - while the
 // Pull request comments runbook is on, new comments by others on a task's
-// pull request wake its crewmate once per reading, naming who wrote each and
+// pull request wake its helper once per reading, naming who wrote each and
 // where, never its words; its own replies, the app's story comment and a
 // wordless review wake nobody; nothing is read while it is off, while the pull
 // request has not changed, or once it merged; a batch's comment goes to the
-// change it is about. Review INF-4479 (F1 and the captain's answer to F3): a
-// reply the crewmate sends during a reading is still its own, and only a
-// crewmate whose conversation was served the guidance is woken.
+// change it is about. Review an earlier task (F1 and the person's answer to F3): a
+// reply the helper sends during a reading is still its own, and only a
+// helper whose conversation was served the guidance is woken.
 
 const TEAMMATE: ForgePullComment = {
   id: 2101,
@@ -47,7 +47,7 @@ function fixture() {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);
-  const dir = scratchDir("inf-pull-comments-");
+  const dir = scratchDir("gm-pull-comments-");
   seedProject(db, {
     id: "project",
     name: "Invites",
@@ -55,7 +55,7 @@ function fixture() {
     origin: "https://github.com/octo/invites.git",
     delivery: "direct-pr",
   });
-  const repos = new RepoRegistry(db, scratchDir("inf-pull-comments-fleet-"));
+  const repos = new RepoRegistry(db, scratchDir("gm-pull-comments-fleet-"));
   seedTask(tasks, {
     id: "invite",
     title: "Expire old invites",
@@ -120,7 +120,7 @@ function fixture() {
 }
 
 describe("comments on a pull request", () => {
-  it("wakes the crewmate once for a round of others' comments, naming who and where without their words", async () => {
+  it("wakes the helper once for a round of others' comments, naming who and where without their words", async () => {
     const h = fixture();
     h.state.comments = [TEAMMATE, PASSERBY, BOT];
     await h.delivery().comments.readTask("invite");
@@ -152,39 +152,39 @@ describe("comments on a pull request", () => {
     expect(h.wakes()).toHaveLength(1);
   });
 
-  it("wakes nobody for the crewmate's own replies, the app's story comment or a review with no words", async () => {
+  it("wakes nobody for the helper's own replies, the app's story comment or a review with no words", async () => {
     const h = fixture();
     seedDelivery(h.tasks, "invite", { sentComments: [3001, 3002] });
     h.state.comments = [
-      { id: 3001, kind: "line", author: "captain", relation: "you", path: "src/invite.ts" },
-      // A line comment sent inside a review the crewmate sent.
-      { id: 3005, kind: "line", author: "captain", relation: "you", reviewId: 3002 },
-      { id: 3003, kind: "comment", author: "captain", relation: "you", story: true },
+      { id: 3001, kind: "line", author: "person", relation: "you", path: "src/invite.ts" },
+      // A line comment sent inside a review the helper sent.
+      { id: 3005, kind: "line", author: "person", relation: "you", reviewId: 3002 },
+      { id: 3003, kind: "comment", author: "person", relation: "you", story: true },
       { id: 3004, kind: "review", author: "maria-dev", relation: "can-write", empty: true },
     ];
     await h.delivery().comments.readTask("invite");
     expect(h.wakes()).toEqual([]);
-    // The captain's own comment on GitHub is theirs, not the crewmate's: it wakes.
-    h.state.comments.push({ id: 3006, kind: "comment", author: "captain", relation: "you" });
+    // The person's own comment on GitHub is theirs, not the helper's: it wakes.
+    h.state.comments.push({ id: 3006, kind: "comment", author: "person", relation: "you" });
     h.state.pull = { ...h.state.pull, updatedAt: "2026-11-15T17:10:00Z" };
     await h.delivery().comments.readTask("invite");
     expect(h.wakes().map((wake) => wake.comments)).toEqual([
-      [{ id: 3006, kind: "comment", author: "captain", relation: "you" }],
+      [{ id: 3006, kind: "comment", author: "person", relation: "you" }],
     ]);
   });
 
-  it("counts a reply the crewmate sent while the comments were being read as its own", async () => {
+  it("counts a reply the helper sent while the comments were being read as its own", async () => {
     const h = fixture();
     h.reads.mockImplementationOnce(async () => {
       // The gateway keeps the reply's id while GitHub is still answering the reading.
       seedDelivery(h.tasks, "invite", { sentComments: [3101] });
-      return [{ id: 3101, kind: "comment", author: "captain", relation: "you" }, PASSERBY];
+      return [{ id: 3101, kind: "comment", author: "person", relation: "you" }, PASSERBY];
     });
     await h.delivery().comments.readTask("invite");
     expect(h.wakes().map((wake) => wake.comments.map((comment) => comment.id))).toEqual([[2102]]);
   });
 
-  it("reads nothing for a crewmate whose conversation opened without the guidance", async () => {
+  it("reads nothing for a helper whose conversation opened without the guidance", async () => {
     const h = fixture();
     h.state.comments = [TEAMMATE];
     // Its conversation opened before the switch was turned on.

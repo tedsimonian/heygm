@@ -53,7 +53,7 @@ export const FRAME_TITLE_MAX = 120;
 
 /**
  * The title as a mount may carry it: a longer one is shortened, ending in an
- * ellipsis, so a card with a long title still opens (INF-3887).
+ * ellipsis, so a card with a long title still opens.
  */
 export function frameTitle(title: string): string {
   if (title.length <= FRAME_TITLE_MAX) return title;
@@ -121,8 +121,8 @@ export const cardFrameMountRequestSchema = frameMountBaseSchema.extend({
 
 /**
  * The panel module a panel mount draws (one plugin vehicle, Phase A items 4
- * and 6; INF-2205 piece C): one of the app's own panels, compiled into the
- * lib with the bundle, or the compiled version of one of the captain's own
+ * and 6): one of the app's own panels, compiled into the
+ * lib with the bundle, or the compiled version of one of the person's own
  * panels or of a panel he added, which the shell reads out of its compile
  * cache - never a path the renderer names. Either way `view` names one of the panel's card views
  * (`cards/<view>.tsx`) instead of its panel: the document draws that card
@@ -148,11 +148,11 @@ export const panelModuleSchema = z.discriminatedUnion("source", [
   }),
   z.strictObject({
     /**
-     * One of the captain's own panels (INF-2205 piece C): drawn here like
+     * One of the person's own panels: drawn here like
      * any other, never in the app's own window. The shell reads its compiled
      * graph out of the personal compile cache, asked of the core for exactly
      * this version - the panel on its rail, or its draft (`draft`) while a
-     * crewmate builds it.
+     * helper builds it.
      */
     source: z.literal("personal"),
     id: personalIdSchema,
@@ -184,19 +184,19 @@ export const panelFrameConfigSchema = z.strictObject({
    */
   card: z.strictObject({ id: panelCardIdSchema }).optional(),
   /**
-   * The captain agreed it may move his tasks: the runtime hands it
+   * The person agreed it may move his tasks: the runtime hands it
    * `tasks`, whose one action the host declared for this mount alone.
    */
   moves: z.boolean().optional(),
   /**
-   * The captain agreed it may change named settings (`actions`): the
+   * The person agreed it may change named settings (`actions`): the
    * runtime hands it `settings`, whose one action the host declared for this
    * mount alone; the window and the core check each change.
    */
   settings: z.boolean().optional(),
   /**
    * The panel may have background work of its own (`server.ts`, the
-   * captain's own panels only): the runtime hands it an `invoke` that asks
+   * person's own panels only): the runtime hands it an `invoke` that asks
    * the host's `server.invoke` action, which the host declared for this
    * mount alone. Absent, `invoke` rejects at once.
    */
@@ -237,8 +237,8 @@ export type FrameMount = z.infer<typeof frameMountSchema>;
  * Why the host would not draw a panel, from a closed set the window words
  * from its catalog: the host's own English never reaches the panel's place.
  * - `other-version`: the panel's files were built for another version's panel library.
- * - `first-mate-out-of-reach`: asking the first mate for the panel's files failed.
- * - `not-served-now`: the first mate serves no such panel at that version.
+ * - `gm-out-of-reach`: asking the GM for the panel's files failed.
+ * - `not-served-now`: the GM serves no such panel at that version.
  * - `too-large`: the panel's files pass the bounds a panel's code keeps.
  * - `no-entry`: the panel's files lack the module the mount starts from.
  * - `too-many-open`: the window already holds its cap of panel mounts, or of card mounts, the one
@@ -246,7 +246,7 @@ export type FrameMount = z.infer<typeof frameMountSchema>;
  */
 export const PANEL_MOUNT_REFUSALS = [
   "other-version",
-  "first-mate-out-of-reach",
+  "gm-out-of-reach",
   "not-served-now",
   "too-large",
   "no-entry",
@@ -311,7 +311,7 @@ export type FrameDocumentParts = {
   html: string;
   script?: string;
   /**
-   * A card's page (FI3-871): born held, so its own scripts and animations
+   * A card's page: born held, so its own scripts and animations
    * wait for the host's `activate` (bridge.ts). A panel's never is.
    */
   held?: boolean;
@@ -372,7 +372,7 @@ export function buildFrameDocument(parts: FrameDocumentParts): string {
   const theme = escapeAttribute(parts.theme);
   return [
     "<!doctype html>",
-    `<html ${languageAttributes(parts.language)} ${compareWordsAttribute(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
+    `<html ${languageAttributes(parts.language)} ${compareWordsAttribute(parts.language)} data-theme="${theme}"${parts.held ? " data-gm-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
     "<head>",
     `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(parts.csp)}">`,
     '<meta charset="utf-8">',
@@ -389,9 +389,9 @@ export function buildFrameDocument(parts: FrameDocumentParts): string {
 }
 
 /** The id of the element a panel document's runtime renders into. */
-export const PANEL_ROOT_ID = "inf-panel-root";
+export const PANEL_ROOT_ID = "gm-panel-root";
 /** The id of the JSON block a panel document carries its runtime's config in. */
-export const PANEL_CONFIG_ID = "inf-panel-config";
+export const PANEL_CONFIG_ID = "gm-panel-config";
 
 /** What the runtime reads out of a panel document: the config plus its panel module's URL. */
 export type PanelDocumentConfig = PanelFrameConfig & { module: string };
@@ -456,7 +456,7 @@ export function buildPanelDocument(parts: PanelDocumentParts): string {
  * calls its `invoke` through: `{ action, input }`, answered with what the
  * action returned or refused with its error's words. The host declares it
  * only on such a page, and runs it through the panel's own background work,
- * never in the window (INF-2205 piece C).
+ * never in the window.
  */
 export const PANEL_SERVER_ACTION = "server.invoke";
 

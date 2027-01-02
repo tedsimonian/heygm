@@ -1,7 +1,7 @@
 import type { TaskService } from "../../src/core/tasks/taskService";
 
 /**
- * The held set as the pass read it before INF-3641: outward from the live
+ * The held set as the pass read it before an earlier task: outward from the live
  * set, one composed record and its links at a time. The one-statement read
  * must answer exactly as this walk does.
  */

@@ -2,18 +2,18 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { COMMAND_WAIT_MS, isStillRunning } from "../session/stillRunning";
 import type { BoundTool, ToolOutput } from "../session/tools";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { CommandWaits, commandStore } from "./commandWaits";
 
-// Fix C of the investigation of the captain's report that the first mate
+// Fix C of the investigation of the person's report that the GM
 // "never finished its turn", and the rule it was built under: "a command that
 // is still running is never run twice because its first answer was late". Two
 // rules, checked in every order of what can happen around one slow command, on
 // the real waits, inbox and settings:
 // - a command runs once until a turn has read its answer or its loss;
-// - each run's answer or loss reaches the first mate exactly once.
-// INF-18694 adds a third, for the captain's Purge task data: nothing about a
+// - each run's answer or loss reaches the GM exactly once.
+// An earlier task adds a third, for the person's Purge task data: nothing about a
 // run made before a purge is told after it, now or at a start, and the
 // conversation that starts next may make the same call as its own.
 
@@ -27,7 +27,7 @@ afterEach(() => {
 /**
  * What can happen around a command: the same call is made (again), its two
  * minutes pass, its turn is cut, it answers, it refuses, a turn reads the
- * lane, the app closes and opens again, the captain purges.
+ * lane, the app closes and opens again, the person purges.
  */
 const EVENTS = ["call", "wait", "cut", "answer", "refuse", "read", "restart", "purge"] as const;
 type Event = (typeof EVENTS)[number];
@@ -52,7 +52,7 @@ async function play(events: readonly Event[]): Promise<string[]> {
     purgedAt?: number;
   };
   const runs: Run[] = [];
-  /** The runs whose answer or loss the first mate is still owed. */
+  /** The runs whose answer or loss the GM is still owed. */
   const open = () =>
     runs.filter((run) => run.told === 0 && run.purgedAt === undefined && (!run.closed || run.left));
 
@@ -87,8 +87,8 @@ async function play(events: readonly Event[]): Promise<string[]> {
       tool,
       purge: () => {
         waits.forgetAll();
-        // The purge empties the lane beside the commands (`FirstmateAgent.reset`).
-        inbox.deleteFor(FIRSTMATE_RECIPIENT);
+        // The purge empties the lane beside the commands (`GmAgent.reset`).
+        inbox.deleteFor(GM_RECIPIENT);
       },
       close: () => {
         closed = true;
@@ -125,7 +125,7 @@ async function play(events: readonly Event[]): Promise<string[]> {
     if (!owed && runs.length === before) faults.push("a call with nothing owed did not run");
   };
   const read = () => {
-    for (const row of inbox.pending(FIRSTMATE_RECIPIENT)) {
+    for (const row of inbox.pending(GM_RECIPIENT)) {
       const facts = row.facts;
       if (facts?.kind !== "command-answered") continue;
       inbox.markDelivered([row.id]);
@@ -177,8 +177,7 @@ async function play(events: readonly Event[]): Promise<string[]> {
     const owed = run.purgedAt ?? (run.closed && !run.left ? 0 : 1);
     if (run.told !== owed) faults.push(`run ${at} was told ${run.told} times, not ${owed}`);
   }
-  if (settings.getFirstmateLeftCommands().length > 0)
-    faults.push("a finished command stayed saved");
+  if (settings.getGmLeftCommands().length > 0) faults.push("a finished command stayed saved");
   return faults;
 }
 

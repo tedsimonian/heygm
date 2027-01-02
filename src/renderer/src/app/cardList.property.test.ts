@@ -17,7 +17,7 @@ import {
 import { useShellStore } from "./store";
 import { card, DECIDE, LISTS_OPEN, resetShell, settle } from "./storeTestKit";
 
-// The card list view (the captain's ask on INF-8704: "switch between the
+// The card list view (the person's ask on an earlier task: "switch between the
 // stack view and the list view ... jump straight to a card i want to handle
 // - once i dealt with that card, it comes back to the list view"), and the
 // approved plan's two rules: the list draws the stack's entries in the
@@ -42,14 +42,14 @@ const pickFrom = <T>(next: () => number, items: readonly T[]): T =>
 const T0 = Date.UTC(2026, 10, 2, 9, 0);
 const CASES = 400;
 
-/** A stack as people meet it: decisions and notes from the crew and the first mate, some put aside. */
+/** A stack as people meet it: decisions and notes from the studio and the GM, some put aside. */
 function stackCards(next: () => number, count: number): Card[] {
   return Array.from({ length: count }, (_, index) =>
     card({
       id: `card-${index}`,
       status: "ready",
       title: `Card ${index}`,
-      author: pickFrom(next, ["crewmate", "firstmate", "host"] as const),
+      author: pickFrom(next, ["helper", "gm", "host"] as const),
       priority: pickFrom(next, [10, 20, 30]),
       actions: next() < 0.6 ? DECIDE : [],
       createdAt: T0 + Math.floor(next() * 86_400_000),
@@ -85,7 +85,7 @@ function lookSaves() {
 beforeEach(resetShell);
 afterEach(resetShell);
 
-// The approved first mate switch: a changed look lands where pressing the switch would.
+// The approved GM switch: a changed look lands where pressing the switch would.
 it("follows a changed card view like the switch, without writing it back", async () => {
   const next = seededRandom(16229);
   const write = lookSaves();

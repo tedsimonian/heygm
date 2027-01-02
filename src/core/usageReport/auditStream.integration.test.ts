@@ -16,19 +16,19 @@ import {
 } from "../../../tests/helpers/otlpCollector";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
-import { ComputerBrowsers } from "../helper/browsers";
 import type { IntegrationBinding } from "../integrations/binding";
 import { IntegrationsService } from "../integrations/service";
 import { IntegrationSettingsStore } from "../integrations/store";
 import { PlacedBrowsers } from "../placed/placedBrowsers";
+import { ComputerBrowsers } from "../workMode/browsers";
 import { createOrgTelemetry } from "./createOrgTelemetry";
 import type { OrgTelemetry } from "./orgTelemetry";
 
 /**
- * The audit stream (docs/audit-stream.md): each top-level page the crew's
+ * The audit stream (docs/audit-stream.md): each top-level page the studio's
  * browser opens or is refused, each download's start and end, and each
  * integration call reach the organization's managed collector as log
- * records in Claude Code's event shape, never while the captain holds the
+ * records in Claude Code's event shape, never while the person holds the
  * browser, with whole addresses and inputs only where the managed setup
  * turns on a tool's details. The collectors are real local HTTP servers and
  * the managed settings stand-in files the Claude SDK's own resolver reads;
@@ -76,7 +76,7 @@ async function telemetryOn(computer: "home" | "work", settings: string) {
     computer,
     lastRunEndedUnexpectedly: false,
     policy: () => ({ sources: [], effective: {} }) as never,
-    roleOf: (owner) => (owner === "firstmate" ? "firstmate" : "crewmate"),
+    roleOf: (owner) => (owner === "gm" ? "gm" : "helper"),
     workKindOf: () => null,
     taskKeyOf: (owner) =>
       owner === "t1" ? "ACME-12" : computer === "home" && owner === "t2" ? "ACME-20" : null,
@@ -122,8 +122,8 @@ const STATEMENT = "%PDF-1.7\nStatement for October 2026\n";
 const STATEMENT_URL = `https://bank.example.com/statements/2026-10.pdf?access_token=${["ya29", "a0AfH6SMBx3kq9ZpQ7rT2vW8yN4mL1cD5eF6gH7jK"].join(".")}`;
 const sha256Of = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
-describe("the crew's browser on the audit stream", () => {
-  it("sends each page and download the crewmate's browser opens, keys hidden, and nothing while the captain holds it", async () => {
+describe("the studio's browser on the audit stream", () => {
+  it("sends each page and download the helper's browser opens, keys hidden, and nothing while the person holds it", async () => {
     const org = await collector();
     const telemetry = await telemetryOn(
       "home",
@@ -137,7 +137,7 @@ describe("the crew's browser on the audit stream", () => {
     // A link the page follows, and an address the browser refuses, both top-level.
     await page.load("https://bank.example.com/statements?month=10");
     await page.load("http://169.254.169.254/latest/meta-data/");
-    // An address the crewmate's command may not open is refused before any page loads.
+    // An address the helper's command may not open is refused before any page loads.
     await browser.navigate({ url: "file:///etc/passwd" });
     const statement = hostSaves(page, STATEMENT_URL, "2026-10.pdf", STATEMENT);
 
@@ -183,13 +183,13 @@ describe("the crew's browser on the audit stream", () => {
       "download.outcome": "completed",
       "heygm.task.id": "t1",
       "heygm.task.key": "ACME-12",
-      "heygm.role": "crewmate",
+      "heygm.role": "helper",
       "heygm.harness": "claude",
       "heygm.computer": "home",
       "host.name": "design-mac",
       "user.name": "ada",
     });
-    // Nothing the captain opened or downloaded while holding the browser, and
+    // Nothing the person opened or downloaded while holding the browser, and
     // no key. The payload's audit IDs, hashes and timestamps are hex or decimal
     // digits, so each marker holds a letter none of them can, or a random ID
     // or clock reading would match it by chance.
@@ -314,7 +314,7 @@ describe("integration calls on the audit stream", () => {
         managedSettings(org.url, details ? { OTEL_LOG_TOOL_DETAILS: "1" } : {}),
       );
       const { service, latest } = notesService((caller, call) =>
-        telemetry.audit(caller.kind === "task" ? caller.taskId : "firstmate", call),
+        telemetry.audit(caller.kind === "task" ? caller.taskId : "gm", call),
       );
       const task = service.forTask("t1");
       const input = {
@@ -322,7 +322,7 @@ describe("integration calls on the audit stream", () => {
         api_key: ["sk-live", "4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c"].join("-"),
       };
       const why = "The user asked for a reminder";
-      // Asks first: the captain's Only this time runs it.
+      // Asks first: the person's Only this time runs it.
       await task.call("Notes", "add_note", input, undefined, why);
       await service.sendAsk("t1", latest().id, "once");
       // Allow for this task runs it and lets the task's next call run with no card.
@@ -348,12 +348,12 @@ describe("integration calls on the audit stream", () => {
         ]),
       ).toEqual([
         ["add_note", "none", "asked"],
-        ["add_note", "captain-once", "ran"],
+        ["add_note", "person-once", "ran"],
         ["add_note", "none", "asked"],
-        ["add_note", "captain-task", "ran"],
+        ["add_note", "person-task", "ran"],
         ["add_note", "task", "ran"],
         ["file_note", "none", "asked"],
-        ["file_note", "captain-always", "ran"],
+        ["file_note", "person-always", "ran"],
         ["file_note", "place", "ran"],
         ["share_note", "place-asks", "ran"],
         ["list_notes", "always", "ran"],
@@ -427,14 +427,14 @@ describe("a computer that runs work", () => {
       taskFolder: (task) => join(folders, task),
       heldTasks: () => ["t1"],
       tell: async (channel, args) => {
-        if (channel !== "inf:work:browser") return;
+        if (channel !== "gm:work:browser") return;
         const [{ task, fact, unstarted }] = args as [
           { task: string; fact: TaskBrowserFact | null; unstarted?: true },
         ];
         home.heardFact("work", task, fact, unstarted);
       },
       ask: async (channel, args) => {
-        if (channel !== "inf:work:browser-event") return;
+        if (channel !== "gm:work:browser-event") return;
         const [{ task, event }] = args as [
           { task: string; event: Parameters<PlacedBrowsers["heardEvent"]>[2] },
         ];

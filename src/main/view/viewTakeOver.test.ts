@@ -68,7 +68,7 @@ describe("the window's Take over", () => {
       own: async () => ({ deviceId: "studio", name: "Mac Studio" }),
       homeNumber: () => 1,
       inReach: () => true,
-      firstMateHere: async () => false,
+      gmHere: async () => false,
       arrive: async () => ({ addresses: [] }),
       filesOf: (move) => join(scratchDir("heygm-view-take-over-files-"), move),
       started: () => {},
@@ -97,7 +97,7 @@ describe("the window's Take over", () => {
 
 /**
  * A computer whose Can control is off still takes over while the computer
- * that runs the first mate is out of reach (#341's plan, part 3: "Take over
+ * that runs the GM is out of reach (#341's plan, part 3: "Take over
  * stays where it is ... This holds also when that computer cannot
  * control."). Its window is cut, so its own contact says nothing; it offers
  * Take over only once its work says the home is out of its reach.
@@ -130,8 +130,8 @@ describe("the window's Take over while Can control is off", () => {
 });
 
 /**
- * Take over on a Windows PC that keeps a copy (INF-4260's plan, piece 11),
- * from the captain's answer: "With Windows Hello on that PC, or your Windows
+ * Take over on a Windows PC that keeps a copy (a plan, piece 11),
+ * from the person's answer: "With Windows Hello on that PC, or your Windows
  * password when Hello is off." The PC's own confirmation, with Windows'
  * calls stood in: no test asks the real Windows Hello or password.
  */

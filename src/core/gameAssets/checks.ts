@@ -47,7 +47,7 @@ export async function readInside(
   roots: readonly string[] = [root],
   from: string = root,
 ): Promise<{ bytes: Buffer } | { problem: string }> {
-  // i18n-exempt: the assets command's answers are read by a crewmate, in English
+  // i18n-exempt: the assets command's answers are read by a helper, in English
   const place = await placeOf(file, from, roots);
   if ("problem" in place) return { problem: "is outside the game's folder" };
   try {
@@ -79,7 +79,7 @@ export async function checkAssets(
   rules: AssetRules,
   release: boolean,
 ): Promise<CheckResult> {
-  // i18n-exempt: every sentence below is read by a crewmate, in English
+  // i18n-exempt: every sentence below is read by a helper, in English
   const errors: Finding[] = records.bad.map(({ id, problem }) => ({
     asset: id,
     problem: `its record cannot be read: ${problem}`,

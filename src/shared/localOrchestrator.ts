@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 
 /**
- * The dev-only local-model orchestrator seat (roadmap 1.7; captain
+ * The dev-only local-model orchestrator seat (roadmap 1.7; person
  * decisions 2026-09-21; `docs/local-orchestrator.md` is the one home): the
  * Settings-side shape of the same choice the environment variables make.
  * The core resolves the seat and refuses every write on a packaged build,
@@ -12,7 +12,7 @@ import { z } from "zod";
  */
 
 export const localOrchestratorSettingSchema = z.strictObject({
-  /** On: the Firstmate seat moves to the endpoint below; helpers route as usual. */
+  /** On: the GM seat moves to the endpoint below; helpers route as usual. */
   enabled: z.boolean(),
   /** An OpenAI-compatible base URL, e.g. Ollama's `http://localhost:11434/v1`. */
   baseUrl: z.string(),
@@ -35,7 +35,7 @@ export const localOrchestratorViewSchema = z.strictObject({
   /** False on a packaged build: the section does not render and a write is refused. */
   available: z.boolean(),
   setting: localOrchestratorSettingSchema,
-  /** The seat the core resolved and built, or null when the Firstmate is on its usual model. */
+  /** The seat the core resolved and built, or null when the GM is on its usual model. */
   active: z
     .strictObject({
       model: z.string(),

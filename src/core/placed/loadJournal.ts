@@ -18,7 +18,7 @@ const writing = new Map<string, { waiting: string[]; ended: Promise<void> }>();
 /**
  * Adds an entry behind every entry given before it, and returns before the
  * disk is asked: one append on the main thread held the app for 2.3 seconds
- * while the disk was busy (INF-17611). The entry is read now, so a later
+ * while the disk was busy. The entry is read now, so a later
  * change to it changes nothing written.
  * Diagnostic only: a failed journal write never changes admission.
  */

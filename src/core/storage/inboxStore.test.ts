@@ -22,7 +22,7 @@ import {
   type TypedWake,
 } from "../orchestrator/wakes";
 import {
-  FIRSTMATE_RECIPIENT,
+  GM_RECIPIENT,
   INBOX_ATTEMPT_MAX,
   INBOX_DEDUPE_WINDOW_MS,
   INBOX_GRACE_MS,
@@ -42,24 +42,19 @@ function setup(start = Date.now()) {
 describe("InboxStore", () => {
   it("retires only obsolete typed requests on the specified lane, preserving prose and unrelated queued work", () => {
     const { db, inbox } = setup();
-    inbox.enqueue(FIRSTMATE_RECIPIENT, { facts: { kind: "welcome" } }, "first-run", "scheduled");
-    const prose = inbox.enqueue(
-      FIRSTMATE_RECIPIENT,
-      "a legacy welcome request",
-      "first-run",
-      "scheduled",
-    );
+    inbox.enqueue(GM_RECIPIENT, { facts: { kind: "welcome" } }, "first-run", "scheduled");
+    const prose = inbox.enqueue(GM_RECIPIENT, "a legacy welcome request", "first-run", "scheduled");
     const other = inbox.enqueue(
-      FIRSTMATE_RECIPIENT,
-      { facts: { kind: "captain-turn", words: "start a task", imagesDropped: false } },
+      GM_RECIPIENT,
+      { facts: { kind: "person-turn", words: "start a task", imagesDropped: false } },
       "ask",
-      "captain",
+      "person",
     );
-    const crew = inbox.enqueue("task-1", { facts: { kind: "welcome" } });
-    expect(inbox.retireTypedWakes(FIRSTMATE_RECIPIENT, ["welcome"])).toBe(1);
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id)).toEqual([prose, other]);
-    expect(inbox.allFor("task-1").map((row) => row.id)).toEqual([crew]);
-    expect(inbox.retireTypedWakes(FIRSTMATE_RECIPIENT, ["welcome"])).toBe(0);
+    const studio = inbox.enqueue("task-1", { facts: { kind: "welcome" } });
+    expect(inbox.retireTypedWakes(GM_RECIPIENT, ["welcome"])).toBe(1);
+    expect(inbox.allFor(GM_RECIPIENT).map((row) => row.id)).toEqual([prose, other]);
+    expect(inbox.allFor("task-1").map((row) => row.id)).toEqual([studio]);
+    expect(inbox.retireTypedWakes(GM_RECIPIENT, ["welcome"])).toBe(0);
     db.close();
   });
 
@@ -110,27 +105,27 @@ describe("InboxStore", () => {
 
   it("ack deletes; the row is gone for good", () => {
     const { inbox } = setup();
-    const id = inbox.enqueue(FIRSTMATE_RECIPIENT, "op");
+    const id = inbox.enqueue(GM_RECIPIENT, "op");
     inbox.markDelivered([id]);
     inbox.ack([id]);
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(0);
+    expect(inbox.allFor(GM_RECIPIENT)).toHaveLength(0);
   });
 
   it("lists the rows a session holds, typed as they were queued, until each is acked", () => {
     const { inbox } = setup();
-    const held = inbox.enqueue(FIRSTMATE_RECIPIENT, {
+    const held = inbox.enqueue(GM_RECIPIENT, {
       facts: { kind: "queued-started", task: { id: "t1", title: "Fix" } },
     });
-    const waiting = inbox.enqueue(FIRSTMATE_RECIPIENT, "op");
+    const waiting = inbox.enqueue(GM_RECIPIENT, "op");
     inbox.enqueue("task-1", "guidance");
-    expect(inbox.inFlight(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(inbox.inFlight(GM_RECIPIENT)).toEqual([]);
     inbox.markDelivered([held]);
-    expect(inbox.inFlight(FIRSTMATE_RECIPIENT).map((row) => [row.id, row.facts?.kind])).toEqual([
+    expect(inbox.inFlight(GM_RECIPIENT).map((row) => [row.id, row.facts?.kind])).toEqual([
       [held, "queued-started"],
     ]);
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id)).toEqual([waiting]);
+    expect(inbox.allFor(GM_RECIPIENT).map((row) => row.id)).toEqual([waiting]);
     inbox.ack([held]);
-    expect(inbox.inFlight(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(inbox.inFlight(GM_RECIPIENT)).toEqual([]);
   });
 
   it("gives a turn a quit or crash cut its attempt back at boot, so repeated quits never spend the ladder", () => {
@@ -195,8 +190,8 @@ describe("InboxStore", () => {
     inbox.markDelivered([id]);
     const fresh = new InboxStore(db);
     fresh.resetInFlight();
-    expect(fresh.reassign([id], FIRSTMATE_RECIPIENT)).toBe(1);
-    expect(fresh.allFor(FIRSTMATE_RECIPIENT)[0]).toMatchObject({ attempts: 0, cuts: 0 });
+    expect(fresh.reassign([id], GM_RECIPIENT)).toBe(1);
+    expect(fresh.allFor(GM_RECIPIENT)[0]).toMatchObject({ attempts: 0, cuts: 0 });
   });
 
   it("excludes spent rows from task-lane retries and surfaces them once for escalation", () => {
@@ -209,7 +204,7 @@ describe("InboxStore", () => {
     const later = Date.now() + INBOX_GRACE_MS + 1000;
     // The task lane's budget is spent: no more delivery attempts.
     expect(inbox.pending("task-1", later, { maxAttempts: INBOX_ATTEMPT_MAX })).toHaveLength(0);
-    // The firstmate lane has no budget: it keeps waiting at the grace cadence.
+    // The gm lane has no budget: it keeps waiting at the grace cadence.
     expect(inbox.pending("task-1", later)).toHaveLength(1);
     const spent = inbox.spent("task-1", INBOX_ATTEMPT_MAX);
     expect(spent.map((row) => row.id)).toEqual([id]);
@@ -290,18 +285,18 @@ describe("InboxStore", () => {
 
   it("says whether a wake about a task still waits on a lane, handed to no turn", () => {
     const { inbox } = setup();
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t1")).toBe(false);
-    const id = inbox.enqueue(FIRSTMATE_RECIPIENT, "idle wake", "t1");
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t1")).toBe(true);
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t2")).toBe(false);
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t1")).toBe(false);
+    const id = inbox.enqueue(GM_RECIPIENT, "idle wake", "t1");
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t1")).toBe(true);
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t2")).toBe(false);
     expect(inbox.holdsUndelivered("t1", "t1")).toBe(false);
     inbox.markDelivered([id]);
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t1")).toBe(false);
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t1")).toBe(false);
     inbox.releaseAfterProviderFailure([id]);
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t1")).toBe(true);
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t1")).toBe(true);
     inbox.markDelivered([id]);
     inbox.ack([id]);
-    expect(inbox.holdsUndelivered(FIRSTMATE_RECIPIENT, "t1")).toBe(false);
+    expect(inbox.holdsUndelivered(GM_RECIPIENT, "t1")).toBe(false);
   });
 
   it("a refusal still spends the ladder, due one grace after its attempt began", () => {
@@ -349,36 +344,41 @@ describe("InboxStore", () => {
 
   it("keeps lanes separate and lists recipients holding rows", () => {
     const { inbox } = setup();
-    inbox.enqueue(FIRSTMATE_RECIPIENT, "op");
+    inbox.enqueue(GM_RECIPIENT, "op");
     inbox.enqueue("task-1", "a");
     inbox.enqueue("task-1", "b");
-    expect(inbox.recipientsWithRows().sort()).toEqual([FIRSTMATE_RECIPIENT, "task-1"]);
+    expect(inbox.recipientsWithRows().sort()).toEqual([GM_RECIPIENT, "task-1"]);
     expect(inbox.pending("task-1").map((row) => row.text)).toEqual(["a", "b"]);
     inbox.deleteFor("task-1");
-    expect(inbox.recipientsWithRows()).toEqual([FIRSTMATE_RECIPIENT]);
+    expect(inbox.recipientsWithRows()).toEqual([GM_RECIPIENT]);
   });
 });
 
 describe("InboxStore wake dedupe by content (WI-3)", () => {
   it("two identical wakes yield one row; a changed payload yields a second", () => {
     const { inbox } = setup();
-    const first = inbox.enqueueWake(SUPERVISION_RECIPIENT, "crew-1 reported: plan", "agent", "t1");
+    const first = inbox.enqueueWake(
+      SUPERVISION_RECIPIENT,
+      "studio-1 reported: plan",
+      "agent",
+      "t1",
+    );
     expect(first).not.toBeNull();
     expect(
-      inbox.enqueueWake(SUPERVISION_RECIPIENT, "crew-1 reported: plan", "agent", "t1"),
+      inbox.enqueueWake(SUPERVISION_RECIPIENT, "studio-1 reported: plan", "agent", "t1"),
     ).toBeNull();
     expect(inbox.allFor(SUPERVISION_RECIPIENT).map((row) => row.id)).toEqual([first]);
 
     const second = inbox.enqueueWake(
       SUPERVISION_RECIPIENT,
-      "crew-1 reported: fixed",
+      "studio-1 reported: fixed",
       "agent",
       "t1",
     );
     expect(second).not.toBeNull();
     expect(inbox.allFor(SUPERVISION_RECIPIENT).map((row) => row.text)).toEqual([
-      "crew-1 reported: plan",
-      "crew-1 reported: fixed",
+      "studio-1 reported: plan",
+      "studio-1 reported: fixed",
     ]);
   });
 
@@ -387,8 +387,8 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
     inbox.enqueueWake(SUPERVISION_RECIPIENT, "same", "agent", "t1");
     // Another task, another lane, no ref: each is its own last wake.
     expect(inbox.enqueueWake(SUPERVISION_RECIPIENT, "same", "agent", "t2")).not.toBeNull();
-    expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, "same", "agent", "t1")).not.toBeNull();
-    expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, "same", "agent")).not.toBeNull();
+    expect(inbox.enqueueWake(GM_RECIPIENT, "same", "agent", "t1")).not.toBeNull();
+    expect(inbox.enqueueWake(GM_RECIPIENT, "same", "agent")).not.toBeNull();
     // A different wake in between makes the repeat new information again.
     inbox.enqueueWake(SUPERVISION_RECIPIENT, "other", "agent", "t1");
     expect(inbox.enqueueWake(SUPERVISION_RECIPIENT, "same", "agent", "t1")).not.toBeNull();
@@ -431,10 +431,10 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
 
   it("dedupes content, never delivery: resetInFlight still redelivers a never-acked row", () => {
     const { db, inbox } = setup();
-    const id = inbox.enqueueWake(SUPERVISION_RECIPIENT, "crew-1 reported", "agent", "t1") ?? 0;
+    const id = inbox.enqueueWake(SUPERVISION_RECIPIENT, "studio-1 reported", "agent", "t1") ?? 0;
     inbox.markDelivered([id]);
     // The same wake while its row is in flight is not a second event.
-    expect(inbox.enqueueWake(SUPERVISION_RECIPIENT, "crew-1 reported", "agent", "t1")).toBeNull();
+    expect(inbox.enqueueWake(SUPERVISION_RECIPIENT, "studio-1 reported", "agent", "t1")).toBeNull();
     // The process dies before the ack: the boot sweep re-presents that row.
     const fresh = new InboxStore(db);
     expect(fresh.resetInFlight()).toBe(1);
@@ -455,8 +455,8 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
   });
 
   /**
-   * Replay (Sep 14, crewmate ba13eadd). Before WI-1 every prompt end woke
-   * supervision with the crewmate's last non-empty text, so the session
+   * Replay (Sep 14, helper ba13eadd). Before WI-1 every prompt end woke
+   * supervision with the helper's last non-empty text, so the session
    * fixture's twelve prompt ends produced twelve wakes: the self-brief five
    * times over (its own turn plus four empty-text job-result turns), then
    * the garbage text seven times. WI-1 already stops the empty-text wakes at
@@ -464,7 +464,7 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
    * both while the wakes pile up and when supervision acks each before the
    * next arrives, as it did that night.
    */
-  describe("replay: crewmate ba13eadd's wake storm", () => {
+  describe("replay: helper ba13eadd's wake storm", () => {
     type Line =
       | { type: "session" }
       | { type: "replay_control"; timestamp: string }
@@ -476,7 +476,7 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
 
     function preWi1Wakes(): { at: number; payload: string }[] {
       const url = new URL(
-        "../../../tests/fixtures/replay/sep14/crewmates/ba13eadd/sessions/2026-09-14T02-18-13-396Z_ba13eadd.jsonl",
+        "../../../tests/fixtures/replay/sep14/helpers/ba13eadd/sessions/2026-09-14T02-18-13-396Z_ba13eadd.jsonl",
         import.meta.url,
       );
       const lines = readFileSync(url, "utf8")
@@ -500,7 +500,7 @@ describe("InboxStore wake dedupe by content (WI-3)", () => {
         turnText = "";
         wakes.push({
           at: Date.parse(line.timestamp),
-          payload: `[fm-op] crew-1 reported on task ba13eadd "Replay": ${lastCompleteText}`,
+          payload: `[gm-op] studio-1 reported on task ba13eadd "Replay": ${lastCompleteText}`,
         });
       }
       return wakes;
@@ -533,8 +533,8 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
     facts: {
       kind: "idle-stall",
       task: { id: "t1", title: "Job" },
-      crewmate: "helper 1",
-      key: "FI3-1",
+      helper: "helper 1",
+      key: "PI3-1",
       idleMs,
       thread: false,
       nudged: true,
@@ -545,11 +545,11 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
 
   it("a typed wake reads back as its facts and ways, prose as its text, each with its columns", () => {
     const { inbox } = setup();
-    inbox.enqueue(FIRSTMATE_RECIPIENT, stall(20 * 60_000), "t1", "agent");
-    inbox.enqueue(FIRSTMATE_RECIPIENT, "[fm-op] a background job finished", undefined, "agent");
+    inbox.enqueue(GM_RECIPIENT, stall(20 * 60_000), "t1", "agent");
+    inbox.enqueue(GM_RECIPIENT, "[gm-op] a background job finished", undefined, "agent");
     inbox.enqueue("t1", idleNudge());
     expect(
-      [...inbox.allFor(FIRSTMATE_RECIPIENT), ...inbox.allFor("t1")].map(
+      [...inbox.allFor(GM_RECIPIENT), ...inbox.allFor("t1")].map(
         ({ v, origin, ref, facts, ways, text }) => ({ v, origin, ref, facts, ways, text }),
       ),
     ).toEqual([
@@ -560,31 +560,27 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
         ref: null,
         facts: undefined,
         ways: undefined,
-        text: "[fm-op] a background job finished",
+        text: "[gm-op] a background job finished",
       },
       { v: 1, origin: null, ref: null, ...idleNudge(), ways: undefined, text: undefined },
     ]);
     // What the drain serves from the row is what the body renders to.
-    const [typed] = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [typed] = inbox.allFor(GM_RECIPIENT);
     expect(typed && renderWake(typed)).toBe(renderWake(stall(20 * 60_000)));
     expect(inbox.allFor("t1").map(renderWake)).toEqual([IDLE_NUDGE_TEXT]);
   });
 
   it("a typed wake dedupes by its origin, ref and facts, never by how they were built", () => {
     const { inbox } = setup();
-    const first = inbox.enqueueWake(FIRSTMATE_RECIPIENT, stall(60_000), "agent", "t1");
+    const first = inbox.enqueueWake(GM_RECIPIENT, stall(60_000), "agent", "t1");
     expect(first).not.toBeNull();
     const { facts, ways } = stall(60_000);
     const reordered = Object.fromEntries(Object.entries(facts).reverse()) as typeof facts;
-    expect(
-      inbox.enqueueWake(FIRSTMATE_RECIPIENT, { facts: reordered, ways }, "agent", "t1"),
-    ).toBeNull();
-    expect(
-      inbox.enqueueWake(FIRSTMATE_RECIPIENT, stall(60_000), "supervision", "t1"),
-    ).not.toBeNull();
-    expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, stall(60_000), "agent", "t2")).not.toBeNull();
-    expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, stall(120_000), "agent", "t2")).not.toBeNull();
-    expect(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => [row.origin, row.ref])).toEqual([
+    expect(inbox.enqueueWake(GM_RECIPIENT, { facts: reordered, ways }, "agent", "t1")).toBeNull();
+    expect(inbox.enqueueWake(GM_RECIPIENT, stall(60_000), "supervision", "t1")).not.toBeNull();
+    expect(inbox.enqueueWake(GM_RECIPIENT, stall(60_000), "agent", "t2")).not.toBeNull();
+    expect(inbox.enqueueWake(GM_RECIPIENT, stall(120_000), "agent", "t2")).not.toBeNull();
+    expect(inbox.allFor(GM_RECIPIENT).map((row) => [row.origin, row.ref])).toEqual([
       ["agent", "t1"],
       ["supervision", "t1"],
       ["agent", "t2"],
@@ -593,37 +589,33 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
   });
 
   describe("a wake that goes out once per fact (migration 49)", () => {
-    const task = { id: "t1", title: "Fix", key: "SCR-1", crewmate: "helper 1" };
+    const task = { id: "t1", title: "Fix", key: "SCR-1", helper: "helper 1" };
     /** The still-down wake of the outage that began at `since`, `downMs` in. */
     const stillDown = (since: number, downMs: number) =>
       stillDownWake(task, { since, failures: 4 }, since + downMs);
 
     it("is queued once for its name, whatever else happens on the lane", () => {
       const { db, inbox, clock, now } = setup(1_000_000);
-      const id = inbox.enqueueWake(FIRSTMATE_RECIPIENT, stillDown(0, 900_000), "agent", "t1");
+      const id = inbox.enqueueWake(GM_RECIPIENT, stillDown(0, 900_000), "agent", "t1");
       expect(id).not.toBeNull();
       expect(inbox.woken("t1", stillDownOnce(0))).toBe(true);
       // Later measurements of the same outage are the same once.
-      expect(
-        inbox.enqueueWake(FIRSTMATE_RECIPIENT, stillDown(0, 960_000), "agent", "t1"),
-      ).toBeNull();
-      inbox.enqueueWake(FIRSTMATE_RECIPIENT, "[fm-op] t1 reported.", "agent", "t1");
+      expect(inbox.enqueueWake(GM_RECIPIENT, stillDown(0, 960_000), "agent", "t1")).toBeNull();
+      inbox.enqueueWake(GM_RECIPIENT, "[gm-op] t1 reported.", "agent", "t1");
       inbox.markDelivered([id ?? 0]);
-      inbox.ack(inbox.allFor(FIRSTMATE_RECIPIENT).map((row) => row.id));
+      inbox.ack(inbox.allFor(GM_RECIPIENT).map((row) => row.id));
       clock.now = 1_000_000 + INBOX_DEDUPE_WINDOW_MS * 12;
-      expect(
-        inbox.enqueueWake(FIRSTMATE_RECIPIENT, stillDown(0, 3_600_000), "agent", "t1"),
-      ).toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, stillDown(0, 3_600_000), "agent", "t1")).toBeNull();
       // A new store over the same database (a restart) reads the same record.
       const restarted = new InboxStore(db, { now });
       expect(restarted.woken("t1", stillDownOnce(0))).toBe(true);
       expect(
-        restarted.enqueueWake(FIRSTMATE_RECIPIENT, stillDown(0, 4_000_000), "agent", "t1"),
+        restarted.enqueueWake(GM_RECIPIENT, stillDown(0, 4_000_000), "agent", "t1"),
       ).toBeNull();
-      expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+      expect(inbox.allFor(GM_RECIPIENT)).toEqual([]);
     });
 
-    it("allows one alpha freeze summary per installed version after ack, dismissal and restart (INF-2205)", () => {
+    it("allows one alpha freeze summary per installed version after ack, dismissal and restart", () => {
       const { db, inbox, clock, now } = setup();
       const project = { id: "heygm", name: "HeyGM" };
       const interrupted = {
@@ -631,7 +623,7 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
         status: "interrupted" as const,
         at: "2026-10-31T07:12:04.512Z",
       };
-      // A version's summary as the next version's first start sends it (INF-3044).
+      // A version's summary as the next version's first start sends it.
       const summary = (version: string, example: FreezeIncident): VersionSummary => ({
         version,
         runs: 1,
@@ -644,13 +636,13 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
         example,
       });
       const wake = freezeWake(summary("0.6.2-alpha.44", interrupted), project);
-      const id = inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled");
+      const id = inbox.enqueueWake(GM_RECIPIENT, wake, "scheduled");
       expect(id).not.toBeNull();
       inbox.markDelivered([id ?? 0]);
       inbox.ack([id ?? 0]);
-      // Closing an offer has no authority over inbox_once. Intervening captain
+      // Closing an offer has no authority over inbox_once. Intervening person
       // activity and time beyond content dedupe likewise cannot reset it.
-      inbox.enqueue(FIRSTMATE_RECIPIENT, "User dismissed the freeze offer", "agent");
+      inbox.enqueue(GM_RECIPIENT, "User dismissed the freeze offer", "agent");
       clock.now += INBOX_DEDUPE_WINDOW_MS * 12;
       const restarted = new InboxStore(db, { now });
       const another = {
@@ -661,14 +653,14 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
       };
       expect(
         restarted.enqueueWake(
-          FIRSTMATE_RECIPIENT,
+          GM_RECIPIENT,
           freezeWake(summary("0.6.2-alpha.44", another), project),
           "scheduled",
         ),
       ).toBeNull();
       expect(
         restarted.enqueueWake(
-          FIRSTMATE_RECIPIENT,
+          GM_RECIPIENT,
           freezeWake(summary("0.6.2-alpha.45", another), project),
           "scheduled",
         ),
@@ -686,10 +678,10 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
         [jobBoundWake(task, { ...job, jobId: "poll-2" }, 7_200_005), "t1"],
       ];
       for (const [wake, ref] of wakes) {
-        expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "agent", ref)).not.toBeNull();
+        expect(inbox.enqueueWake(GM_RECIPIENT, wake, "agent", ref)).not.toBeNull();
       }
       expect(
-        inbox.enqueueWake(FIRSTMATE_RECIPIENT, jobBoundWake(task, job, 9e6), "agent", "t1"),
+        inbox.enqueueWake(GM_RECIPIENT, jobBoundWake(task, job, 9e6), "agent", "t1"),
       ).toBeNull();
       expect(inbox.woken("t1", jobBoundOnce(job))).toBe(true);
       expect(inbox.woken("t2", jobBoundOnce(job))).toBe(false);
@@ -701,12 +693,12 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
       const tasks = [{ id: "t1", title: "Fix" }];
       const cutOff = (since: number) =>
         providerCutOffWake(account, { class: "refused", since }, tasks);
-      expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, cutOff(5), "agent")).not.toBeNull();
-      expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, cutOff(5), "agent")).toBeNull();
-      expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, cutOff(9), "agent")).not.toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, cutOff(5), "agent")).not.toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, cutOff(5), "agent")).toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, cutOff(9), "agent")).not.toBeNull();
       const back = providerBackWake(account, 9, tasks);
-      expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, back, "agent")).not.toBeNull();
-      expect(inbox.enqueueWake(FIRSTMATE_RECIPIENT, back, "agent")).toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, back, "agent")).not.toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, back, "agent")).toBeNull();
       // A task closing does not forget an account's facts.
       inbox.purgeTask("t1");
       const restarted = new InboxStore(db, { now });
@@ -738,18 +730,16 @@ describe("the typed wake envelope (the primitives review, P3)", () => {
 
     it("plain enqueue never reads or records it, and a task purge forgets it", () => {
       const { inbox } = setup();
-      inbox.enqueue(FIRSTMATE_RECIPIENT, stillDown(0, 900_000), "t1", "agent");
+      inbox.enqueue(GM_RECIPIENT, stillDown(0, 900_000), "t1", "agent");
       expect(inbox.woken("t1", stillDownOnce(0))).toBe(false);
-      expect(
-        inbox.enqueueWake(FIRSTMATE_RECIPIENT, stillDown(0, 960_000), "agent", "t1"),
-      ).not.toBeNull();
+      expect(inbox.enqueueWake(GM_RECIPIENT, stillDown(0, 960_000), "agent", "t1")).not.toBeNull();
       expect(inbox.woken("t1", stillDownOnce(0))).toBe(true);
       inbox.purgeTask("t1");
       expect(inbox.woken("t1", stillDownOnce(0))).toBe(false);
     });
   });
 
-  // INF-9428's captain pick: changeSeq() bumps synchronously on every inbox write, and
+  // An earlier task's person pick: changeSeq() bumps synchronously on every inbox write, and
   // allFor / recipientsWithRows return accurate undelivered rows via cached statements.
   it("bumps changeSeq synchronously on inbox writes and reads undelivered rows with cached statements", () => {
     const { db, inbox } = setup();

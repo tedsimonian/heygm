@@ -8,7 +8,7 @@ import {
 import { type DeviceView, deviceLabel, deviceLabelSaid, deviceRunsWork } from "@shared/devices";
 import { englishOf, type Said, said, wordSaid } from "@shared/i18n/said";
 import { REMOTE_ACCESS_DISABLED_REASON } from "@shared/managedPolicy";
-import { runsForAnotherFirstmate } from "@shared/sshConnection";
+import { runsForAnotherGm } from "@shared/sshConnection";
 import {
   RESTART_SAVE_MS,
   restartOrders,
@@ -41,7 +41,7 @@ export type RestartHost = {
   unfollow: (deviceId: string) => void;
   /** Heard from it: its quiet wait starts again. */
   heard: (deviceId: string) => void;
-  /** Saves its crew's work for at most `limitMs`; false once Restart later let it go. */
+  /** Saves its studio's work for at most `limitMs`; false once Restart later let it go. */
   saveWork: (device: DeviceView, limitMs: number) => Promise<boolean>;
   resumeTasks?: (deviceId: string) => void;
   restartOverSsh?: (device: DeviceView) => Promise<RestartOverSsh>;
@@ -53,7 +53,7 @@ export type RestartHost = {
 
 /**
  * Restart (docs/devices.md, "Restarting"): starts HeyGM on a computer
- * that runs work again. Its crew's work is saved first, for at most
+ * that runs work again. Its studio's work is saved first, for at most
  * `RESTART_SAVE_MS`, while it answers. A Mac or Linux computer added by its
  * address restarts over this computer's SSH, which works even when its
  * program is stuck; any other restarts by the order over its connection,
@@ -89,7 +89,7 @@ export class ComputerRestarts {
     };
     if (!deviceRunsWork(device.kind))
       throw new Error(`${label} controls your GM, and runs no work to restart.`);
-    if (runsForAnotherFirstmate(view.ssh)) return refuse("other-firstmate");
+    if (runsForAnotherGm(view.ssh)) return refuse("other-gm");
     if (this.restarting.has(deviceId) || host.settling(deviceId)) return refuse("busy");
     const route = restartRoute(view);
     if (!route) return refuse("out-of-reach");
@@ -162,7 +162,7 @@ export class ComputerRestarts {
       return caught instanceof DeviceOutOfReachError ? "out-of-reach" : "failed";
     }
     if ("busy" in answer) return "busy";
-    // Its run goes on there with nothing to start it again (docs/helper.md, "Restarted by its home").
+    // Its run goes on there with nothing to start it again (docs/work-mode.md, "Restarted by its home").
     return answer.restarts ? null : "failed";
   }
 

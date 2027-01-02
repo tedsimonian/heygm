@@ -28,7 +28,7 @@ export type SettingSearchFacts = {
   thisMac: ThisMac | null;
   /** The installed keys are the tmux preset's. */
   tmux: boolean;
-  /** Settings draws Group crew animation (`useCrewGroupingShown`). */
+  /** Settings draws Group studio animation (`useStudioGroupingShown`). */
   grouping: boolean;
   /** This computer watches whether you are away (`usePresence().watched`). */
   presence: boolean;

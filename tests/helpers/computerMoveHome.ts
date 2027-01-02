@@ -1,6 +1,6 @@
 /**
  * The real-Git home and stand-in work computers for started-task moves
- * (docs/helper.md, “Moving a started task”). Each suite keeps its own teardown
+ * (docs/work-mode.md, “Moving a started task”). Each suite keeps its own teardown
  * queue so a stopped supervisor drains its move and workspace before cleanup.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -8,11 +8,11 @@ import { rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { afterEach, beforeEach, expect, vi } from "vitest";
-import type { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor";
-import type { CrewSupervisorOptions } from "../../src/core/orchestrator/crewSupervisorOptions";
-import { crewmateEvidenceDir } from "../../src/core/paths";
+import type { StudioSupervisor } from "../../src/core/orchestrator/studioSupervisor";
+import type { StudioSupervisorOptions } from "../../src/core/orchestrator/studioSupervisorOptions";
+import { helperEvidenceDir } from "../../src/core/paths";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
-import type { CrewMachines } from "../../src/core/placed/crewMachines";
+import type { StudioMachines } from "../../src/core/placed/studioMachines";
 import type { SessionSpec } from "../../src/core/session/session";
 import type { TaskService } from "../../src/core/tasks/taskService";
 import { git } from "../../src/core/workspace/git";
@@ -22,9 +22,9 @@ import type {
   DependencyInstall,
   WorkspaceService as RealWorkspaceService,
 } from "../../src/core/workspace/workspaceService";
-import { type FakeCrewmate, fakeCrewmate, intentOf, reboot, setup } from "./crewHarness";
 import { deferred } from "./deferred";
 import { scratchDir } from "./scratchDirs";
+import { type FakeHelper, fakeHelper, intentOf, reboot, setup } from "./studioHarness";
 
 export const REAL_GIT_WAIT = { timeout: 8_000, interval: 25 };
 export const MINI = "mini-device";
@@ -35,7 +35,7 @@ const NAMES: Record<string, string> = { [MINI]: "Kun's Mac mini", [AIR]: "Kun's 
 
 export function computerMoveHome() {
   const movingFixtures: {
-    supervisor: CrewSupervisor;
+    supervisor: StudioSupervisor;
     workspace: RealWorkspaceService;
     tasks: TaskService;
   }[] = [];
@@ -49,7 +49,7 @@ export function computerMoveHome() {
       await workspace.deletionsSettled();
     }
   });
-  function movesFinished(tasks: TaskService, supervisor: CrewSupervisor): Promise<void> {
+  function movesFinished(tasks: TaskService, supervisor: StudioSupervisor): Promise<void> {
     return vi.waitFor(() => {
       const unfinished = tasks.list().filter((task) => {
         const move = task.shape?.computer_move;
@@ -87,17 +87,17 @@ export function computerMoveHome() {
       opening?: () => void;
       install?: () => Promise<DependencyInstall>;
       retire?: () => Promise<void>;
-      browser?: { current: TaskBrowserFact | undefined; withCaptain?: boolean };
-      crewmates?: FakeCrewmate[];
+      browser?: { current: TaskBrowserFact | undefined; withPerson?: boolean };
+      helpers?: FakeHelper[];
       /** Whether a command the task started still runs, as the home's job list and lines read it. */
       jobs?: { running: boolean };
       /** The home telling a computer's line its moving list changed. */
-      moveChangedLine?: CrewSupervisorOptions["moveChangedLine"];
-      /** The home's account choice for a crewmate's start and each reopen. */
-      accounts?: CrewSupervisorOptions["accounts"];
+      moveChangedLine?: StudioSupervisorOptions["moveChangedLine"];
+      /** The home's account choice for a helper's start and each reopen. */
+      accounts?: StudioSupervisorOptions["accounts"];
       /**
        * What the computer a move goes to answers of its rehearsal now
-       * (`CrewMachines.rehearseMoveIn`), an error when it does not answer;
+       * (`StudioMachines.rehearseMoveIn`), an error when it does not answer;
        * absent, it is on a build without one.
        */
       rehearsal?: { current: LandingCheck | Error };
@@ -105,14 +105,14 @@ export function computerMoveHome() {
       servedFresh?: { fails?: Error };
     } = {},
   ) {
-    const crewmate = fakeCrewmate();
+    const helper = fakeHelper();
     const boots = [MINI, AIR, MINI].map((machine, n) =>
-      fakeCrewmate({
+      fakeHelper({
         sessionId: `s-${machine}-${n}`,
         resume: { backend: "pi", sessionFile: `/${machine}/s-${n}.jsonl` },
       }),
     );
-    const boot = boots[0] as FakeCrewmate;
+    const boot = boots[0] as FakeHelper;
     const root = scratchDir("heygm-move-there-");
     const thereOf = (machine: string) => join(root, machine);
     const there = thereOf(MINI);
@@ -127,7 +127,7 @@ export function computerMoveHome() {
           throw new Error("Kun's Mac mini did not answer in time");
         }
         opened.push(spec);
-        const boot = boots[opened.length - 1] as FakeCrewmate;
+        const boot = boots[opened.length - 1] as FakeHelper;
         options.opening?.();
         return boot;
       },
@@ -243,12 +243,12 @@ export function computerMoveHome() {
             }
           : undefined;
       },
-    } as unknown as CrewMachines;
+    } as unknown as StudioMachines;
     const browser = options.browser;
-    const h0 = setup(crewmate, {
+    const h0 = setup(helper, {
       realWorkspace: true,
       machines,
-      ...(options.crewmates ? { crewmates: options.crewmates } : {}),
+      ...(options.helpers ? { helpers: options.helpers } : {}),
       ...(options.jobs ? { hasRunningJobs: () => options.jobs?.running === true } : {}),
       ...(options.moveChangedLine ? { moveChangedLine: options.moveChangedLine } : {}),
       ...(options.accounts ? { accounts: options.accounts } : {}),
@@ -257,10 +257,10 @@ export function computerMoveHome() {
             browsers: {
               forTask: () => undefined,
               fact: () => browser.current,
-              withCaptain: () => browser.withCaptain === true,
+              withPerson: () => browser.withPerson === true,
               requestHelp: async () => ({ ok: false, text: "no browser" }),
               takeControl: async () => ({ ok: false, text: "no browser" }),
-            } as unknown as CrewSupervisorOptions["browsers"],
+            } as unknown as StudioSupervisorOptions["browsers"],
           }
         : {}),
     });
@@ -278,7 +278,7 @@ export function computerMoveHome() {
     h0.repos.configure(repo.id, { origin: remote, delivery: "direct-pr" });
     const h = {
       ...h0,
-      crewmate,
+      helper,
       boot,
       boots,
       opened,
@@ -304,7 +304,7 @@ export function computerMoveHome() {
       repoId: repo.id,
     });
     h.taskId = taskId;
-    await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(helper.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
     const cwd = h.tasks.get(taskId)?.worktreeDir ?? "";
     h.branch = h.tasks.get(taskId)?.branch ?? "";
     writeFileSync(join(cwd, "meter.ts"), "export const unit = 'Wh';\n");
@@ -313,17 +313,17 @@ export function computerMoveHome() {
     await git(cwd, ["add", "staged.ts"]);
     writeFileSync(join(cwd, "meter.ts"), "export const unit = 'mWh';\n");
     writeFileSync(join(cwd, "notes.md"), "untracked notes\n");
-    mkdirSync(crewmateEvidenceDir(h.paths, taskId), { recursive: true });
-    writeFileSync(join(crewmateEvidenceDir(h.paths, taskId), "before.txt"), "evidence\n");
+    mkdirSync(helperEvidenceDir(h.paths, taskId), { recursive: true });
+    writeFileSync(join(helperEvidenceDir(h.paths, taskId), "before.txt"), "evidence\n");
     return { ...h, taskId, cwd };
   }
 
   /** The next launch: a new supervisor over the same record, inbox and computers. */
   function relaunched(
     h: Awaited<ReturnType<typeof startedHere>>,
-    extra: Partial<CrewSupervisorOptions> = {},
+    extra: Partial<StudioSupervisorOptions> = {},
   ) {
-    const reopened = fakeCrewmate();
+    const reopened = fakeHelper();
     const fresh = reboot(
       h,
       vi.fn(async () => reopened),
@@ -333,7 +333,7 @@ export function computerMoveHome() {
         ...extra,
       },
     );
-    fresh.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+    fresh.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
     return { fresh, reopened };
   }
 

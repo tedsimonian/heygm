@@ -18,7 +18,7 @@ import kotlinx.serialization.json.JsonPrimitive
 data class PhoneStandby(val deviceId: String, val name: String, val pin: String, val listens: List<String>) {
     companion object {
         /**
-         * The list a welcome or `inf:home:routes` carries; null when it carries none, as a home from before. An entry
+         * The list a welcome or `gm:home:routes` carries; null when it carries none, as a home from before. An entry
          * that is not whole is left out, never guessed.
          */
         fun list(value: JsonElement?): List<PhoneStandby>? {
@@ -42,7 +42,7 @@ data class PhoneStandby(val deviceId: String, val name: String, val pin: String,
     }
 }
 
-/** What one computer that keeps a copy says Take over rests on there (`inf:standby:offer`), as its own window shows it. */
+/** What one computer that keeps a copy says Take over rests on there (`gm:standby:offer`), as its own window shows it. */
 data class PhoneTakeOverOffer(
     /** When its copy is from, in milliseconds since 1970; null while it holds no whole copy. */
     val copyAt: Long?,
@@ -135,7 +135,7 @@ object PhoneTakeOver {
     }
 
     /**
-     * The joined record after `inf:home:routes`: the computers that keep a copy as the home now lists them. Its addresses
+     * The joined record after `gm:home:routes`: the computers that keep a copy as the home now lists them. Its addresses
      * are the welcome's own, refreshed the same way.
      */
     fun routed(mac: JoinedMac, payload: JsonElement?): JoinedMac? {
@@ -227,7 +227,7 @@ class StandbyLink(private val dialer: StandbyDialer, private val dialLimitMs: Lo
 
     /**
      * The person's Take over, confirmed on this phone. `id` names the ask, so one asked again after a dropped link is the
-     * same takeover. Answers once the work there started the first mate or refused.
+     * same takeover. Answers once the work there started the GM or refused.
      */
     suspend fun takeOver(standby: PhoneStandby, id: String): PhoneTakeOverOffer.Answer {
         val value = ask(standby, PhoneStandbyContract.takeOver, listOf(PhoneJson.obj("id" to JsonPrimitive(id.lowercase()))))

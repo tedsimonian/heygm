@@ -3,7 +3,7 @@ import XCTest
 @testable import HeyGM
 @testable import HeyGMKit
 
-/// INF-3307's audit, row 13: cancelling a first join by address could save that computer's key as trusted under the
+/// An earlier task's audit, row 13: cancelling a first join by address could save that computer's key as trusted under the
 /// next address typed, and that computer's own join was then refused until the app's data was erased. The cancelled
 /// sign-in still answered after the next address began, and its answer landed on the next address's sheet.
 /// The home is a stand-in for `SSHJoin.link` whose answers the test releases in the order the race needs.

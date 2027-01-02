@@ -12,11 +12,11 @@ import { carryNamed } from "./handOverObjects";
 import { DATABASE_SIDECARS } from "./record";
 
 /**
- * A task's working copy on a computer's work service, handed to the first
- * mate arriving on the same computer (docs/devices.md, "The work already
+ * A task's working copy on a computer's work service, handed to the
+ * GM arriving on the same computer (docs/devices.md, "The work already
  * there"). The copy stays where it is, at the path its conversation ran in;
  * only whose repository it belongs to changes: from the service's clone in
- * `work/repos/` to the project's folder at the same path the first mate's
+ * `work/repos/` to the project's folder at the same path the GM's
  * other tasks use. What it holds is checked to read the same before and
  * after: its commit, the index's tree and the whole working tree's.
  */
@@ -289,7 +289,7 @@ export async function handOverCopy(
   }
 }
 
-/** The task folders a conversation keeps that the first mate keeps under `crewmates/<task>/` too. */
+/** The task folders a conversation keeps that the GM keeps under `helpers/<task>/` too. */
 export const TASK_FOLDERS = [
   "sessions",
   "cards",
@@ -300,10 +300,10 @@ export const TASK_FOLDERS = [
 ] as const;
 
 /**
- * Brings a task's folders on the service into the first mate's own for it.
+ * Brings a task's folders on the service into the GM's own for it.
  * A file only one side holds lands where it is; where both hold one, the
- * service's, where the conversation ran, takes the place and the first
- * mate's copy goes aside under `aside`. Nothing is written over. The walk
+ * service's, where the conversation ran, takes the place and the
+ * GM's copy goes aside under `aside`. Nothing is written over. The walk
  * never follows a link (`walk`): a staged skill is a link (a junction on
  * Windows) into a working copy or a person's own skill folder, so a link
  * moves as a link and only two real folders are walked.

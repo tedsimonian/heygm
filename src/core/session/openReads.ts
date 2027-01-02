@@ -2,7 +2,7 @@ import { workRequests } from "@shared/work";
 import { APP_TOOL_REQUESTS } from "./toolCrossing";
 import type { BoundTool, ToolOutput } from "./tools";
 
-/** Whether a tool is the app's own and declared a read: one the app may answer for (INF-2603). */
+/** Whether a tool is the app's own and declared a read: one the app may answer for. */
 export function isAppRead(toolName: string): boolean {
   if (!Object.hasOwn(APP_TOOL_REQUESTS, toolName)) return false;
   const channels = APP_TOOL_REQUESTS[toolName as keyof typeof APP_TOOL_REQUESTS];
@@ -27,10 +27,10 @@ type Open = {
 
 /**
  * The app's own reads a conversation has open, on the computer that runs
- * it (INF-2603). A read the quiet watchdog finds still open after its
+ * it. A read the quiet watchdog finds still open after its
  * quiet stretch is answered "ask again" here, so the turn goes on and
  * reads any steer queued behind it. Only a declared read is ever answered
- * this way: a change the app was making, and every call the crewmate
+ * this way: a change the app was making, and every call the helper
  * started itself, run on until they return.
  *
  * Each read is marked when it begins: on this Mac with the time, and on a

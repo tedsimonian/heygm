@@ -1,13 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
+import { appPathsFor, helperSessionsDir } from "../../src/core/paths";
 
 /**
- * INF-2394 measure 4: session serialization and placement follow the real transcript readers.
+ * An earlier task measure 4: session serialization and placement follow the real transcript readers.
  * The journey still authors every message, timestamp and tool call it needs.
  * @journey-area src/core/storage/sessionReader.ts
- * @journey-area src/core/tasks/crewActions.ts
- * @journey-area src/core/tasks/crewTranscript.ts
+ * @journey-area src/core/tasks/studioActions.ts
+ * @journey-area src/core/tasks/studioTranscript.ts
  * @journey-area src/core/observe/
  */
 
@@ -24,14 +24,14 @@ export function seedTranscript(
   return file;
 }
 
-export function seedCrewTranscript(
+export function seedStudioTranscript(
   userDataDir: string,
   taskId: string,
   filename: string,
   entries: readonly unknown[],
 ): string {
   return seedTranscript(
-    join(crewmateSessionsDir(appPathsFor(userDataDir), taskId), filename),
+    join(helperSessionsDir(appPathsFor(userDataDir), taskId), filename),
     entries,
     entries.length > 0,
   );

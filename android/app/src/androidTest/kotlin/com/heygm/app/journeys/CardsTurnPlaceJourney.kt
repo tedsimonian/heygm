@@ -14,13 +14,13 @@ import kotlin.math.abs
 /**
  * The `cards-turn-place` part (scripts/android-test-plan.ts): a Home card keeps its place through a turn of the phone and a
  * new look (`docs/android.md`, "Home"). A new look makes the app's window again; a turn keeps the window and lays it out
- * again (`android:configChanges`, docs/android.md, "Tablets and foldables"). INF-13708, from INF-13689's emulator
+ * again (`android:configChanges`, docs/android.md, "Tablets and foldables"). From an earlier task's emulator
  * reading on main: with a card read at its Send, `cmd uimode night yes` moved the queued notes' count from 197 to 295 px
  * and left Send off the screen, and a turn and back did the same. The iPhone keeps its window through both, so this part
  * is Android's alone.
  *
- * Data: a crewmate's decision with a body several screens long holding a question part way down, a reply and three
- * choices, beside a short first mate card (`top-bar-card`). Completion: read in the body with the question's legend in
+ * Data: a helper's decision with a body several screens long holding a question part way down, a reply and three
+ * choices, beside a short GM card (`top-bar-card`). Completion: read in the body with the question's legend in
  * view, and read again at the card's end with Send in view, the card shows the legend, then Send, at the same height
  * after the look turns dark, after it turns light again, and after a turn onto its side and back upright; on its side
  * the body stands at the view's top while the card is read in the body, and the card rests at its end while it is read

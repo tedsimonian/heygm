@@ -111,7 +111,7 @@ export function resolveLanguage(
  * (src/shared/platform.ts), and marks on the document as `lang` and
  * `dir`.
  */
-export const LANGUAGE_ARG = "--fm-language=";
+export const LANGUAGE_ARG = "--gm-language=";
 
 export function languageArgument(tag: string): string {
   return `${LANGUAGE_ARG}${tag}`;
@@ -129,7 +129,7 @@ export function languageFromArgv(argv: readonly string[]): string {
  * language's, which the preload marks on the document under
  * `COMPUTER_LOCALE_ATTRIBUTE`.
  */
-export const LOCALE_ARG = "--fm-locale=";
+export const LOCALE_ARG = "--gm-locale=";
 export const COMPUTER_LOCALE_ATTRIBUTE = "data-computer-locale";
 
 export function localeArgument(tag: string): string {
@@ -164,8 +164,8 @@ export function languageFormatTag(tag: string): string {
 }
 
 /**
- * The language the crew writes to the captain in (docs/i18n.md, "The
- * crew's language"): the language the app speaks, except that a
+ * The language the studio writes to the person in (docs/i18n.md, "The
+ * studio's language"): the language the app speaks, except that a
  * pseudo-language, which only a test reads the window in, is written as
  * English.
  */

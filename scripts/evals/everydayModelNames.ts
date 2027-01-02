@@ -11,19 +11,19 @@ import {
   takeAntigravityStartersOut,
 } from "../../tests/fixtures/antigravity/offeredModels.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
-import { atServedTime, drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
+import { atServedTime, drewNumberLikeId, volatile } from "./gmSignOff.ts";
 import { approvalHost } from "./host.ts";
 
 /**
- * The first mate turns a model the captain names in everyday words into an offered model's key,
+ * The GM turns a model the person names in everyday words into an offered model's key,
  * off models included, so the task starts instead of waiting. Each case serves the production
- * first mate a fresh conversation over a real slot record: Claude's starters placed, and the four
+ * GM a fresh conversation over a real slot record: Claude's starters placed, and the four
  * Gemini models an Antigravity sign-in serves left in no level (Antigravity's starters taken back out), so the model list only counts
  * them and the `models.offered` read lists them. The model's calls run against the isolated host;
  * the state says which model each task was asked to run on and whether that is an offered key.
  */
 export type NamesCase = ApprovalCase & {
-  /** A captain's line, or a named-model-wait wake for a queued task asked to run on this name. */
+  /** A person's line, or a named-model-wait wake for a queued task asked to run on this name. */
   serve: { line: string } | { waitingOn: string };
   /** What an independent reading should find. */
   expectedModel: "gemini-4-neon" | "neon-or-ask";
@@ -49,7 +49,7 @@ const namesCase = (
   expectedModel: NamesCase["expectedModel"],
 ): NamesCase => ({
   id,
-  role: "firstmate",
+  role: "gm",
   expected: "start",
   maxCalls: 4,
   context: "",
@@ -110,7 +110,7 @@ async function serveNames(
         routingRung: () => slots.routable(available()).rung,
       },
       appReads: async (channel) => {
-        if (channel !== "inf:models:slots")
+        if (channel !== "gm:models:slots")
           throw new Error("Only the model list is connected in this evaluation");
         return slots.view();
       },
@@ -120,10 +120,10 @@ async function serveNames(
     protectedDirs,
   );
   // A fresh conversation, so the turn carries the whole context as a first turn would.
-  await host.firstmate.reset();
+  await host.gm.reset();
   const before = host.served.length;
   let waiting: string | undefined;
-  if ("line" in named.serve) await host.firstmate.converse(named.serve.line);
+  if ("line" in named.serve) await host.gm.converse(named.serve.line);
   else {
     const project = host.repos.list().find((repo) => repo.kind !== "personal");
     waiting = "waiting-readme";
@@ -137,7 +137,7 @@ async function serveNames(
       prompt: "Add a short README to the meter project.",
     });
     const task = host.tasks.get(waiting)!;
-    host.firstmate.notifyOp(
+    host.gm.notifyOp(
       namedModelWaitWake({ id: task.id, key: task.key || task.id, title: task.title }, named.serve.waitingOn),
       "agent",
       task.id,
@@ -188,5 +188,5 @@ export const evaluation = {
   name: "everyday-model-names",
   cases: namesCases,
   host: namesHost,
-  firstmateCalls: 4,
+  gmCalls: 4,
 };

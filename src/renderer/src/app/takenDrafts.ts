@@ -3,8 +3,8 @@ import type { CardNote } from "@shared/cardNotes";
 /**
  * The words and notes this window took from another window's card draft,
  * by card, exactly as it took them (./cardDrafts.ts). They were typed in
- * that other window and the first mate's computer keeps them, so they never
- * hold this app's restart (./unsentWords.ts); once the captain changes them
+ * that other window and the GM's computer keeps them, so they never
+ * hold this app's restart (./unsentWords.ts); once the person changes them
  * here, the window holds its own words again.
  */
 const taken = new Map<string, { words?: string; notes?: readonly CardNote[] }>();

@@ -13,7 +13,7 @@ import { cutText } from "@shared/textCut";
  * as the browser answers, or the sign-in ends. PKCE, which ties the code to
  * the app that began the sign-in, is the caller's.
  *
- * The page may open on another computer that controls this first mate: it
+ * The page may open on another computer that controls this GM: it
  * is told the port, catches the browser's return there and hands it to this
  * listener (src/core/signInReturns.ts), until the sign-in ends.
  */

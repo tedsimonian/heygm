@@ -16,18 +16,18 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { changesWithout } from "../connection/contractChanges";
-import { PlacedTasks } from "../helper/placedTasks";
-import { crewmatePlacedDir } from "../paths";
+import { helperPlacedDir } from "../paths";
 import { seedTask } from "../tasks/seedTask";
+import { PlacedTasks } from "../workMode/placedTasks";
 import { PlacedLedger } from "./placedLedger";
 
-// Intent: the stay number (INF-15979, part "stay-number" of INF-15289's approved plan;
-// docs/helper.md, "A task's stay"). What an earlier stay left behind is never read as the
+// Intent: the stay number (part "stay-number" of an approved plan;
+// docs/work-mode.md, "A task's stay"). What an earlier stay left behind is never read as the
 // task's current state: an order, event or report naming a stay that is not current is
 // refused or dropped with a reason that says which stay passes, and what a computer holds
 // of an ended stay is that stay's to clear, never a reason to refuse the next. It replays
-// INF-14980 (the home kept an earlier conversation's place in a computer's events) and
-// INF-14936 (a leftover of the task's own on that computer stopped its move back) against
+// an earlier task (the home kept an earlier conversation's place in a computer's events) and
+// an earlier task (a leftover of the task's own on that computer stopped its move back) against
 // the number. Real home, computer, connection, git and Pi over the stub model.
 
 // Integration budget (docs/test-cohorts.md): moves with real git on both sides.
@@ -60,7 +60,7 @@ async function startedHere(
 
 /** Moves the task and waits until the move's record is gone. */
 async function moveTo(home: PlacedHome, to: string): Promise<void> {
-  expect(await home.supervisor.moves.requestComputerMove(TASK, to, "captain")).toMatchObject({
+  expect(await home.supervisor.moves.requestComputerMove(TASK, to, "person")).toMatchObject({
     ok: true,
   });
   await expect
@@ -86,11 +86,11 @@ function answering(request: StubRequest): Step {
 
 /** Says `text` to the task and waits for its turn's outcome. */
 async function turn(home: PlacedHome, text: string, outcome: string): Promise<void> {
-  await home.supervisor.steer.steerCrewmate(TASK, text);
+  await home.supervisor.steer.steerHelper(TASK, text);
   await expect.poll(() => home.tasks.get(TASK)?.outcome, { timeout: 20_000 }).toBe(outcome);
 }
 
-describe("a task's stay (INF-15979)", () => {
+describe("a task's stay", () => {
   it("refuses a report and an order of the stay that ended, and drops its events, on both sides", async () => {
     const { at, home, repo } = await startedHere();
     model(answering);
@@ -107,7 +107,7 @@ describe("a task's stay (INF-15979)", () => {
 
     // A report from the conversation of the stay that ended is refused, saying which passes.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:report", {
+      home.placed.answer(at.deviceId, "gm:work:report", {
         task: TASK,
         callId: "stale-report",
         stay: 1,
@@ -119,7 +119,7 @@ describe("a task's stay (INF-15979)", () => {
     // Its events are taken and dropped: answered as kept, so that computer lets them go,
     // and the home's place in the current stay's events does not move.
     await expect(
-      home.placed.answer(at.deviceId, "inf:work:events", {
+      home.placed.answer(at.deviceId, "gm:work:events", {
         task: TASK,
         stay: 1,
         events: [{ seq: 98_371, at: Date.now(), event: { type: "background_work_changed" } }],
@@ -129,13 +129,13 @@ describe("a task's stay (INF-15979)", () => {
 
     // The computer refuses an order of the stay that ended before doing anything.
     await expect(
-      home.devices.ask(at.deviceId, "inf:session:close", [
+      home.devices.ask(at.deviceId, "gm:session:close", [
         { orderId: "stale-close", task: TASK, stay: 1 },
       ]),
     ).rejects.toThrow(
       `Refused: this is stay 1 of task ${TASK}, which ended; the task is in stay 2 now.`,
     );
-    const roster = (await home.devices.ask(at.deviceId, "inf:session:roster", [])) as {
+    const roster = (await home.devices.ask(at.deviceId, "gm:session:roster", [])) as {
       tasks: { task: string; open: boolean; closed: boolean; stay?: number }[];
     };
     expect(roster.tasks.find((row) => row.task === TASK)).toMatchObject({
@@ -145,7 +145,7 @@ describe("a task's stay (INF-15979)", () => {
     });
   });
 
-  it("moves back to a computer still holding what an earlier stay left there, clears it, and hears the new stay from its first event (INF-14980, INF-14936)", async () => {
+  it("moves back to a computer still holding what an earlier stay left there, clears it, and hears the new stay from its first event", async () => {
     const computerLines: string[] = [];
     const { at, home, repo } = await startedHere({
       computerLog: (line) => computerLines.push(line),
@@ -163,8 +163,8 @@ describe("a task's stay (INF-15979)", () => {
     // folder leaves: its state, closed, counted past anything the new stay will send.
     const there = new PlacedTasks(at.dataDir);
     there.writeState(TASK, { turn: 7, seq: 98_371, kept: 98_371, closed: true, stay: 2 });
-    // And the home's place of stay 2 there, past every event the new stay sends (INF-14980).
-    const earlier = new PlacedLedger(crewmatePlacedDir(home.paths, TASK));
+    // And the home's place of stay 2 there, past every event the new stay sends.
+    const earlier = new PlacedLedger(helperPlacedDir(home.paths, TASK));
     earlier.keepStay(2);
     await earlier.keepPlace(98_371, 98_371);
 
@@ -179,7 +179,7 @@ describe("a task's stay (INF-15979)", () => {
     expect(state.stay).toBe(4);
     expect(state.closed).toBe(false);
     expect(state.seq).toBeLessThan(1_000);
-    const place = new PlacedLedger(crewmatePlacedDir(home.paths, TASK));
+    const place = new PlacedLedger(helperPlacedDir(home.paths, TASK));
     expect(place.stay()).toBe(4);
     // Both sides are read on every try: that computer saves its state off its main
     // thread, so a count read once can trail the place the home then reaches.
@@ -238,7 +238,7 @@ describe("a task's stay (INF-15979)", () => {
       .mockRejectedValue(Object.assign(new Error("no space left"), { code: "ENOSPC" }));
     await turn(home, "Make the footer blue there.", "Made the footer blue there.");
     const ask = () =>
-      home.placed.answer(at.deviceId, "inf:work:events", {
+      home.placed.answer(at.deviceId, "gm:work:events", {
         task: TASK,
         events: [{ seq: 1, at: Date.now(), event: { type: "background_work_changed" } }],
       });

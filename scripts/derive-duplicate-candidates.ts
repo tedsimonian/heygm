@@ -10,17 +10,17 @@
  *
  * Offline, tables-only, zero UI - the same shape as the C2 miss deriver.
  * Reads the `cards` table (and `tasks` for titles); writes an OUTPUT
- * ARTIFACT (JSONL), never the captain's `duplicate_of` / `duplicate_note` /
+ * ARTIFACT (JSONL), never the person's `duplicate_of` / `duplicate_note` /
  * `duplicate_at` stamp (WI-14). Every record is weak and unconfirmed, and a
  * pair this deriver did NOT emit is no confirmed negative either: similar
  * wording is not the same card, and different wording can be.
  *
  * Run it (Node 24 strips the types):
- *   pnpm derive:duplicates --db /path/to/firstmate.db --out candidates.jsonl
+ *   pnpm derive:duplicates --db /path/to/gm.db --out candidates.jsonl
  *   pnpm derive:duplicates --user-data /path/to/exported/userData --out candidates.jsonl
  *   pnpm derive:duplicates --db tests/fixtures/replay/sep14/tables.json
  *
- * The live firstmate.db lives on whichever machine the captain dogfoods on,
+ * The live gm.db lives on whichever machine the person dogfoods on,
  * so every input is a parameter: point `--db` (or `--user-data`) at an
  * exported copy, or at a scrubbed `tables.json` dump, and the run is the same.
  */
@@ -57,8 +57,8 @@ export type CandidateCard = {
    */
   resolved_how: string | null;
   resolved_by: string | null;
-  /** Firstmate cards carry the `card-fm-` prefix; everything else a crewmate or the host emitted. */
-  author: "firstmate" | "other";
+  /** GM cards carry the `card-gm-` prefix; everything else a helper or the host emitted. */
+  author: "gm" | "other";
 };
 
 export type DuplicateCandidate = {
@@ -72,11 +72,11 @@ export type DuplicateCandidate = {
   window_ms: number;
   threshold: number;
   /**
-   * Observation only: the captain may already have stamped the later card
+   * Observation only: the person may already have stamped the later card
    * (WI-14). This deriver never writes that column, and a stamp does not
-   * make this candidate confirmed - it is a different, captain-gated path.
+   * make this candidate confirmed - it is a different, person-gated path.
    */
-  captain_stamped: boolean;
+  person_stamped: boolean;
   label: {
     kind: "duplicate_card";
     weak: true;
@@ -141,7 +141,7 @@ export function pairableCards(tables: RecordedTables): Map<string, PairableCard 
       chosen_action: stringColumn(row, "chosen_action"),
       resolved_how: stringColumn(row, "resolved_how"),
       resolved_by: stringColumn(row, "resolved_by"),
-      author: id.startsWith("card-fm-") ? "firstmate" : "other",
+      author: id.startsWith("card-gm-") ? "gm" : "other",
     });
   }
   return cards;
@@ -179,7 +179,7 @@ export function deriveFromTables(
       gap_ms: pair.gapMs,
       window_ms: windowMs,
       threshold,
-      captain_stamped: stamps.get(pair.second) === pair.first,
+      person_stamped: stamps.get(pair.second) === pair.first,
       label: { kind: "duplicate_card", weak: true, confirmed: false, confidence: "unconfirmed" },
     };
   });
@@ -264,7 +264,7 @@ export function parseArgs(argv: string[]): CliArgs {
   }
   return {
     userData,
-    dbPath: dbPath ?? join(userData, "firstmate.db"),
+    dbPath: dbPath ?? join(userData, "gm.db"),
     out,
     windowMinutes,
     threshold,
@@ -272,31 +272,31 @@ export function parseArgs(argv: string[]): CliArgs {
   };
 }
 
-const USAGE = `Derive weak duplicate-card candidates (interaction P3, WI-20) from firstmate.db.
+const USAGE = `Derive weak duplicate-card candidates (interaction P3, WI-20) from gm.db.
 
   pnpm derive:duplicates [options]      (or: node scripts/derive-duplicate-candidates.ts)
 
   --user-data <dir>       app userData dir (default: the platform userData path,
                           or HEYGM_USER_DATA_DIR); an exported copy works too
-  --db <path>             firstmate.db, or a scrubbed tables.json dump
-                          (default: <user-data>/firstmate.db)
+  --db <path>             gm.db, or a scrubbed tables.json dump
+                          (default: <user-data>/gm.db)
   --window-minutes <n>    a later card pairs with earlier ones this recent (default: 30)
   --threshold <0-1>       minimum title or whole-card similarity (default: 0.5)
   --out, -o <path>        write JSONL here (default: stdout)
   --help, -h
 
 Reads the cards and tasks tables only. Never writes duplicate_of /
-duplicate_note / duplicate_at (the captain's stamp). Every candidate is weak
+duplicate_note / duplicate_at (the person's stamp). Every candidate is weak
 and unconfirmed, and an unpaired card is no confirmed negative. Nothing
 leaves this machine.`;
 
 export function summarize(result: DeriveResult): string {
-  const stamped = result.candidates.filter((candidate) => candidate.captain_stamped).length;
+  const stamped = result.candidates.filter((candidate) => candidate.person_stamped).length;
   return [
     `db: ${result.dbPath}`,
     `window: ${result.windowMs / 60_000}m, threshold: ${result.threshold}`,
     `cards: ${result.cardCount}`,
-    `candidates: ${result.candidates.length} (weak, unconfirmed; ${stamped} already captain-stamped)`,
+    `candidates: ${result.candidates.length} (weak, unconfirmed; ${stamped} already person-stamped)`,
   ].join("\n");
 }
 

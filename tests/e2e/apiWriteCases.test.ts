@@ -6,7 +6,7 @@ import type { ForgeWriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { savedWriteAsks, writeAskCall } from "./apiWriteCases";
 
-// INF-1392's nightly failure: the shared journey reader must follow saved
+// An earlier task's nightly failure: the shared journey reader must follow saved
 // write permissions after delivery records moved out of tasks.delivery_json.
 it("reads pending, sent and answered write asks through the saved task without changing it", () => {
   const userDataDir = scratchDir("heygm-saved-write-asks-");

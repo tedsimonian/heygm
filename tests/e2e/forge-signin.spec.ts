@@ -70,12 +70,12 @@ import { focusOn, pressKey } from "./windowKeys";
  * `insteadOf`.
  *
  * Settings -> Integrations offers the sign-in as optional, and Settings ->
- * Projects points there (INF-775, the captain's q2); a code the person
+ * Projects points there (the person's q2); a code the person
  * cancels, refuses on GitHub, or lets run out ends quietly or with a fresh
  * code on request; an approved code signs in and the row says who; the
- * Firstmate lists the projects there; a crewmate sends its branch up, opens
+ * GM lists the projects there; a helper sends its branch up, opens
  * the proposed change and reads its checks with its own two tools, and the
- * captain's click puts it in on GitHub; when GitHub stops accepting the
+ * person's click puts it in on GitHub; when GitHub stops accepting the
  * sign-in, the one host card appears, its "Sign in again" lands on the code
  * in Settings and approving it takes the card down; a project kept on this
  * Mac never names a host; and signing out leaves the one quiet line.
@@ -136,13 +136,13 @@ test("Settings -> Games and tools offers the GitHub sign-in as optional, and eac
   await forges.getByRole("button", { name: "Copy code and open GitHub" }).click();
   await expect
     .poll(() =>
-      launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+      launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
     )
     .toEqual([`${github.url}/login/device`]);
 
   await forges.getByRole("button", { name: "Cancel" }).click();
   await expect(page.locator("[data-code-step]")).toHaveCount(0);
-  // With nothing signed in, a box holds its name and its buttons alone (INF-17677, candidate 19).
+  // With nothing signed in, a box holds its name and its buttons alone (candidate 19).
   await expect(page.locator("[data-forge-row]")).toHaveCount(0);
   await expect(forges).not.toContainText(m.settingsIntegrationsPlacesLead());
 
@@ -193,10 +193,10 @@ test("Settings -> Games and tools offers the GitHub sign-in as optional, and eac
 /** A private clipboard stand-in: no test reads or changes the person's clipboard. */
 type CopyProbe = { writes: string[]; finish?: (success: boolean) => void };
 const copyProbe = (page: Page) =>
-  page.evaluate(() => (window as unknown as { __fmCopy: CopyProbe }).__fmCopy.writes);
+  page.evaluate(() => (window as unknown as { __gmCopy: CopyProbe }).__gmCopy.writes);
 const finishCopy = (page: Page, success: boolean) =>
   page.evaluate(
-    (ok) => (window as unknown as { __fmCopy: CopyProbe }).__fmCopy.finish?.(ok),
+    (ok) => (window as unknown as { __gmCopy: CopyProbe }).__gmCopy.finish?.(ok),
     success,
   );
 
@@ -206,7 +206,7 @@ test("the GitHub code can be copied by keyboard, with honest feedback scoped to 
   await openIntegrations(page);
   await page.evaluate(() => {
     const probe: CopyProbe = { writes: [] };
-    (window as unknown as { __fmCopy: CopyProbe }).__fmCopy = probe;
+    (window as unknown as { __gmCopy: CopyProbe }).__gmCopy = probe;
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: {
@@ -291,11 +291,11 @@ test("the GitHub code can be copied by keyboard, with honest feedback scoped to 
   await assertSettingsFits(page);
 
   expect(
-    await launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened),
+    await launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened),
   ).toEqual([]);
   await open.click();
   expect(
-    await launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened),
+    await launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened),
   ).toEqual([`${github.url}/login/device`]);
   await forges.getByRole("button", { name: "Cancel" }).click();
   await expect(page.locator("[data-code-step]")).toHaveCount(0);
@@ -317,7 +317,7 @@ test("a refused native clipboard write leaves the GitHub sign-in code available"
   const { page } = launched;
   await launched.app.evaluate(({ BrowserWindow }) => {
     const requested: string[] = [];
-    (globalThis as { __fmPermissions?: string[] }).__fmPermissions = requested;
+    (globalThis as { __gmPermissions?: string[] }).__gmPermissions = requested;
     const session = BrowserWindow.getAllWindows()[0]?.webContents.session;
     session?.setPermissionCheckHandler(() => false);
     session?.setPermissionRequestHandler((_contents, permission, callback) => {
@@ -338,7 +338,7 @@ test("a refused native clipboard write leaves the GitHub sign-in code available"
   );
   expect(
     await launched.app.evaluate(
-      () => (globalThis as { __fmPermissions?: string[] }).__fmPermissions,
+      () => (globalThis as { __gmPermissions?: string[] }).__gmPermissions,
     ),
   ).toEqual(["clipboard-sanitized-write"]);
   await expect(codeOf(page)).toHaveText(STUB_USER_CODE);
@@ -346,7 +346,7 @@ test("a refused native clipboard write leaves the GitHub sign-in code available"
   expect(github.exchanges()).toBe(0);
 });
 
-test("the Firstmate lists the projects there with the app's own sign-in", async () => {
+test("the GM lists the projects there with the app's own sign-in", async () => {
   await arrange({ signedIn: true });
   const { page } = launched;
   await send(page, `${LOCATE_PROJECTS_PROMPT_MARKER}website`);
@@ -356,13 +356,13 @@ test("the Firstmate lists the projects there with the app's own sign-in", async 
   await noteDone(page).click();
 });
 
-test("a crewmate opens its change on GitHub with its own tools, and the captain's click puts it in", async () => {
+test("a helper opens its change on GitHub with its own tools, and the person's click puts it in", async () => {
   await arrange({ signedIn: true });
   const { page } = launched;
   const title = `meterlab ${GITHUB_CHANGE_PROMPT_MARKER}`;
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
 
-  // The completion card cleared the checks gate: the change the crewmate
+  // The completion card cleared the checks gate: the change the helper
   // opened was found on GitHub and its checks read passed.
   await expect(shownCard(page, MOCK_GITHUB_CHANGE_CARD_TITLE)).toBeVisible({ timeout: 45_000 });
   const board = await page.evaluate(() => window.heygm.tasks.board());
@@ -386,10 +386,10 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
   await clickInBody(link);
   await expect
     .poll(() =>
-      launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+      launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened ?? []),
     )
     .toEqual(["https://github.com/octo/meterlab/pull/100"]);
-  // INF-467: the real publication path reads one short story in two tiers.
+  // The real publication path reads one short story in two tiers.
   const presentation = readSavedData(
     launched.userDataDir,
     (db) => new TaskStore(db).get(task?.id as string)?.delivery?.presentation,
@@ -437,8 +437,8 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
 
   await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
   await expect(putInLine(page, task?.key as string)).toBeVisible({ timeout: 30_000 });
-  // A squash of exactly the change the crewmate opened, at the version it
-  // sent up, with the typed story's plain summary (captain's INF-228 F2).
+  // A squash of exactly the change the helper opened, at the version it
+  // sent up, with the typed story's plain summary (person's an earlier task F2).
   expect(github.merges()).toEqual([
     {
       number: 100,
@@ -473,8 +473,8 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
   };
 }
 
-test("an organization that blocks the app: GitHub CLI's sign-in, chosen under the code, carries a crewmate's change", async () => {
-  // INF-1775, the captain: "provide an alternative way for them to connect
+test("an organization that blocks the app: GitHub CLI's sign-in, chosen under the code, carries a helper's change", async () => {
+  // The person: "provide an alternative way for them to connect
   // heygm with their github, which is through gh cli which they have
   // already setup on their machine".
   const cli = standInGitHubCli();
@@ -523,7 +523,7 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
   ).toBe("1");
 });
 
-test("a crewmate cannot merge or move the default branch through raw GitHub writes", async () => {
+test("a helper cannot merge or move the default branch through raw GitHub writes", async () => {
   await arrange({ signedIn: true });
   git("-C", bare, "branch", "topic", "main");
   const title = `meterlab ${API_WRITE_GUARD_MARKER}`;
@@ -545,7 +545,7 @@ test("a crewmate cannot merge or move the default branch through raw GitHub writ
   const outcome = detail?.outcome ?? "";
   const calls = mergeWriteCases("github", "/repos/octo/meterlab");
   expect(outcome.split("(refused)").length - 1).toBe(calls.length);
-  // INF-2744: the refusal points at the merge card, in its owner's words.
+  // The refusal points at the merge card, in its owner's words.
   expect(outcome).toContain(MERGE_WRITE_REFUSAL.split(";")[0]);
   expect(
     github.requests().filter((request) => /^(POST|PUT|PATCH|DELETE) \/repos\//.test(request)),
@@ -564,9 +564,9 @@ test("the first change goes in and its continuation starts from the landed proje
   browserName: _browserName,
 }, testInfo) => {
   await arrange({ signedIn: true });
-  // INF-1099: the host takes a second longer than the crewmate's shell
+  // The host takes a second longer than the helper's shell
   // waits, as a busy Mac does, so the push always finishes as a background
-  // job and the crewmate carries on from that job's exit.
+  // job and the helper carries on from that job's exit.
   const hook = join(bare, "hooks", "pre-receive");
   writeFileSync(hook, `#!/bin/sh\nsleep ${SYNC_CAP_MS / 1000 + 1}\n`);
   chmodSync(hook, 0o755);
@@ -585,8 +585,8 @@ test("the first change goes in and its continuation starts from the landed proje
     (await page.evaluate(() => window.heygm.tasks.board())).tasks.find(
       (row) => row.title === CONTINUE_CHANGE_TITLE,
     );
-  // The report turn had no card, so Firstmate linked the origin before
-  // making the filing ready and steering the crewmate to show this card.
+  // The report turn had no card, so GM linked the origin before
+  // making the filing ready and steering the helper to show this card.
   await expect.poll(continuation, { timeout: 30_000 }).toMatchObject({
     status: "open",
     startPolicy: "when-ready",

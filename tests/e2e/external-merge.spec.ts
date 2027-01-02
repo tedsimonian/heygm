@@ -16,7 +16,7 @@ import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { readSavedData } from "./savedData";
 import { shownCard } from "./stack";
 
-// INF-458 and the captain's safety correction: a merge is not necessarily task completion.
+// An earlier task and the person's safety correction: a merge is not necessarily task completion.
 for (const complete of [true, false]) {
   const title = complete
     ? "a declared final external merge closes the task and preserves unpublished work"
@@ -26,7 +26,7 @@ for (const complete of [true, false]) {
     const repoDir = join(root, "repo");
     const worktreeDir = join(root, "worktree");
     const taskId = "externalmerge";
-    const branch = `fm/task-${taskId}`;
+    const branch = `heygm/task-${taskId}`;
     const git = (...args: string[]) =>
       execFileSync("git", args, { stdio: "pipe" }).toString().trim();
     git("init", "--initial-branch=main", repoDir);
@@ -71,8 +71,8 @@ for (const complete of [true, false]) {
       ciWatch: { head, since: 0, nextAt: 0, tries: 0 },
     });
     if (complete) {
-      // The crewmate's merge card declares that merging finishes this task
-      // (INF-2744): the offer the host kept for it names the pull request
+      // The helper's merge card declares that merging finishes this task:
+      // the offer the host kept for it names the pull request
       // and version it was shown for.
       seedDelivery(tasks, taskId, {
         completionOffers: [
@@ -104,7 +104,7 @@ for (const complete of [true, false]) {
     new CardStore(db).upsert({
       id: `card-${taskId}-ready`,
       taskId,
-      author: "crewmate",
+      author: "helper",
       priority: 30,
       title: "The meter fix is ready",
       meta: "helper 1",
@@ -117,7 +117,7 @@ for (const complete of [true, false]) {
           label: "Merge",
           default: true,
           variant: "primary",
-          // INF-2744: the merge card's own declaration of what follows.
+          // The merge card's own declaration of what follows.
           effect: { kind: "merge", after: complete ? "close" : "continue" },
         },
       ],
@@ -128,10 +128,10 @@ for (const complete of [true, false]) {
     choices.upsert({
       id: manualCard,
       taskId,
-      author: "firstmate",
+      author: "gm",
       priority: 30,
       title: "Merge the meter fix on GitHub",
-      meta: "first mate",
+      meta: "GM",
       body: "<p>The pull request is ready on GitHub.</p>",
       status: "ready",
       createdAt: Date.now(),

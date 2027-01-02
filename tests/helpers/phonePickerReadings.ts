@@ -1,6 +1,6 @@
 import { phoneLogMilliseconds } from "./phoneKeyboard";
 
-// INF-1477: the iPhone's second photo tap, from a real phone run's compact log. Its lift reached the photo picker late,
+// The iPhone's second photo tap, from a real phone run's compact log. Its lift reached the photo picker late,
 // and the picker logged its context menu line as it handled the lift.
 export const photosPicker =
   "/System/Library/ExtensionKit/Extensions/PhotosPicker.appex/PhotosPicker";

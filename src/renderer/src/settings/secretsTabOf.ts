@@ -7,9 +7,9 @@ import { ReadRound } from "../plugins/reads/oneTime";
  * What Settings → Secrets holds on this window (docs/secrets.md, "A build
  * without protected storage"; docs/task-browser.md, "Signed-in sites"):
  *
- * - `secrets`: the first mate's computer keeps protected storage, so the
+ * - `secrets`: the GM's computer keeps protected storage, so the
  *   whole page, Signed-in sites last.
- * - `update-there`: a window on another computer whose first mate predates
+ * - `update-there`: a window on another computer whose GM predates
  *   `secrets-from-a-view`, so one line saying to update it there, then
  *   Signed-in sites.
  * - `sites-only`: no protected storage, but that computer keeps task
@@ -23,9 +23,9 @@ import { ReadRound } from "../plugins/reads/oneTime";
 export type SecretsTabPage = "secrets" | "update-there" | "sites-only";
 
 export function secretsTabOf(facts: {
-  /** `inf:secrets:shown`, which a window on an older first mate answers true by itself. */
+  /** `gm:secrets:shown`, which a window on an older GM answers true by itself. */
   protectedStorage: boolean;
-  /** The first mate's computer keeps task browsers (`inf:browser:sign-ins`' `available`). */
+  /** The GM's computer keeps task browsers (`gm:browser:sign-ins`' `available`). */
   sitesKept: boolean;
   thisMac: ThisMac | null;
 }): SecretsTabPage | null {
@@ -38,28 +38,28 @@ export function secretsTabOf(facts: {
 
 /**
  * Whether this window offers Settings → Secrets, and what for: `shown` and
- * `crewOff` as `inf:secrets:shown` answers them, and `sitesOnly` where it
+ * `studioOff` as `gm:secrets:shown` answers them, and `sitesOnly` where it
  * keeps no protected storage but keeps task browsers. The sign-ins are read
  * only when protected storage is absent: with it, the tab is offered anyway
  * and the section draws itself only where task browsers are kept.
  */
 export async function readSecretsOffer(round = new ReadRound()): Promise<{
   shown: boolean;
-  crewOff: boolean;
+  studioOff: boolean;
   sitesOnly: boolean;
   restartLock?: RestartLock;
 }> {
   const shownHere = () => window.heygm.secrets.shown();
-  const { shown, crewOff, restartLock } = await round.ask("inf:secrets:shown", [], shownHere);
+  const { shown, studioOff, restartLock } = await round.ask("gm:secrets:shown", [], shownHere);
   if (shown)
     return {
       shown,
-      crewOff: crewOff ?? false,
+      studioOff: studioOff ?? false,
       sitesOnly: false,
       ...(restartLock ? { restartLock } : {}),
     };
   const sites = await Promise.resolve()
-    .then(() => round.ask("inf:browser:sign-ins", [], () => window.heygm.browser.signIns()))
+    .then(() => round.ask("gm:browser:sign-ins", [], () => window.heygm.browser.signIns()))
     .catch(() => null);
-  return { shown, crewOff: false, sitesOnly: sites?.available === true };
+  return { shown, studioOff: false, sitesOnly: sites?.available === true };
 }

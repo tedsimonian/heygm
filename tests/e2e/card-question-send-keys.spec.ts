@@ -8,7 +8,7 @@ import { cardReply, cardThread, shownCard, shownEntry, stageAtRest } from "./sta
 import { focusOn, frameHoldsWindowFocus, pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * The send key from a card's question (INF-11167's approved plan, the reply
+ * The send key from a card's question (an approved plan, the reply
  * option, answering outside request #429): ⌘Enter, or Ctrl+Enter on Linux
  * and Windows, pressed in a question of the shown card's body sends what
  * Chat sends as a reply that never closes the card. With nothing picked
@@ -33,9 +33,9 @@ const FIRST_DONE = "Charts are aboard";
 const BODY = `
   <fieldset><legend>Which harbour?</legend>
     <label><input type="radio" name="harbour" value="north"> North Basin</label>
-    <label><input type="radio" name="harbour" value="south" data-inf-recommended> South Basin</label>
+    <label><input type="radio" name="harbour" value="south" data-gm-recommended> South Basin</label>
   </fieldset>
-  <label>Notes for the helpers <textarea id="notes" name="crew_notes"></textarea></label>
+  <label>Notes for the helpers <textarea id="notes" name="studio_notes"></textarea></label>
   <label>One line for the log <input id="line" type="text" name="log_line"></label>
   <label>Call sign <input id="sign" type="text" name="call_sign"></label>
   <script>
@@ -66,8 +66,8 @@ test("the send key in a card's question sends a reply, and only the person's own
     const store = new CardStore(db);
     store.upsert({
       id: "card-charts",
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 90,
       title: FIRST_TITLE,
       body: "<p>The survey needs the harbour charts on board.</p>",
@@ -77,8 +77,8 @@ test("the send key in a card's question sends a reply, and only the person's own
     });
     store.upsert({
       id: CARD_ID,
-      author: "firstmate",
-      meta: "first mate",
+      author: "gm",
+      meta: "GM",
       priority: 30,
       title: TITLE,
       body: BODY,
@@ -104,7 +104,7 @@ test("the send key in a card's question sends a reply, and only the person's own
     const body = cardBody(page, TITLE);
     const reply = cardReply(page);
     const thread = cardThread(page, CARD_ID);
-    const captainRows = thread.locator('[data-thread-message="captain"]');
+    const personRows = thread.locator('[data-thread-message="person"]');
     const inQuestion = async (selector: string) => {
       await focusOn(cardBodyElement(page, TITLE));
       await focusOn(body.locator(selector));
@@ -127,7 +127,7 @@ test("the send key in a card's question sends a reply, and only the person's own
       await expect(reply.send).not.toHaveText(chatAtRest);
       await sendKey("#line");
       await expect(reply.field).toBeFocused();
-      await expect(captainRows).toHaveCount(0);
+      await expect(personRows).toHaveCount(0);
       await expect(reply.send).toHaveText(chatAtRest);
     });
 
@@ -137,7 +137,7 @@ test("the send key in a card's question sends a reply, and only the person's own
       await page.keyboard.press("Enter");
       await typeInto(body.locator("#notes"), "and the log");
       await expect(body.locator("#notes")).toHaveValue("Bring the chart\nand the log");
-      await expect(captainRows).toHaveCount(0);
+      await expect(personRows).toHaveCount(0);
     });
 
     await test.step("a key the body made or kept, or an offer no press stands behind, sends nothing", async () => {
@@ -175,7 +175,7 @@ test("the send key in a card's question sends a reply, and only the person's own
         frameName,
       );
       expect(offered).toEqual([{ sent: false }, { sent: false }]);
-      await expect(captainRows).toHaveCount(0);
+      await expect(personRows).toHaveCount(0);
       await expect(reply.field).toHaveValue(REPLY_WORDS);
     });
 
@@ -183,8 +183,8 @@ test("the send key in a card's question sends a reply, and only the person's own
       await inQuestion("#line");
       await typeInto(body.locator("#line"), "Fair winds");
       await sendKey("#line");
-      await expect(captainRows).toHaveCount(1);
-      await expect(captainRows.first()).toContainText(REPLY_WORDS);
+      await expect(personRows).toHaveCount(1);
+      await expect(personRows.first()).toContainText(REPLY_WORDS);
       await expect(reply.field).toHaveValue("");
       await expect(reply.field).toBeFocused();
       await expect(shownEntry(page)).toBeVisible();
@@ -195,7 +195,7 @@ test("the send key in a card's question sends a reply, and only the person's own
       await page.keyboard.press("Space");
       await expect(body.locator('input[value="south"]')).toBeChecked();
       await sendKey('input[value="south"]');
-      await expect(captainRows).toHaveCount(2);
+      await expect(personRows).toHaveCount(2);
       // The card stays: the send key never chooses.
       await expect(shownEntry(page)).toBeVisible();
       await expect(page.getByRole("button", { name: "Start the survey" })).toBeVisible();

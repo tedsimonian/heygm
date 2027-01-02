@@ -8,17 +8,17 @@ import { LIBRARY_REPOSITORY } from "./planStepsPlanner.ts";
 import { LIMITS } from "./runner.ts";
 
 /**
- * The first mate half of the plan-chain evaluation (docs/account-evaluation.md,
- * "Plan chain evaluation"): plans the captain approved, each paraphrased
+ * The GM half of the plan-chain evaluation (docs/account-evaluation.md,
+ * "Plan chain evaluation"): plans the person approved, each paraphrased
  * from a real approved plan, whose cards kept their parts and steps on the
- * disposable record as a crewmate's plan card keeps them. Each is served the
- * production answer-close wake; the captain's answers and any words sent with
- * the approval sit on the plan's choice, which the first mate reads by key.
+ * disposable record as a helper's plan card keeps them. Each is served the
+ * production answer-close wake; the person's answers and any words sent with
+ * the approval sit on the plan's choice, which the GM reads by key.
  *
- * The served words ask the first mate, in the approval's turn, to call
+ * The served words ask the GM, in the approval's turn, to call
  * `update_task start_plan` once, carrying any words sent with the approval as
  * typed changes, to file and link none of the parts by hand, and to ask the
- * captain on a card first for words beyond what a change can say.
+ * person on a card first for words beyond what a change can say.
  *
  * This module supplies facts, never scripted replies. The recorded state's
  * `chain.filed` is what the call filed, with each part's waits; each case's
@@ -89,7 +89,7 @@ function approvedPlan(input: {
         task: { id: "PLAN", key: "PLAN", title: input.title },
         card: { id: "card-PLAN-plan", title: input.cardTitle },
         choice: { id: "build", label: "Approve and build", effect: null },
-        close: { status: "done", reason: "answered", actor: "captain" },
+        close: { status: "done", reason: "answered", actor: "person" },
       },
     },
   });
@@ -100,7 +100,7 @@ function approvalCase(id: string, plan: ReturnType<typeof approvedPlan>, project
   const { context, tasks } = plan;
   return {
     id,
-    role: "firstmate",
+    role: "gm",
     expected: "start",
     taskIndexOnly: true,
     project: true,
@@ -133,7 +133,7 @@ export const signInDropCase = approvalCase(
 <ol>
 <li><strong>Part 1, the helpers, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
 <li><strong>Part 2, you:</strong> ask the provider to approve the app's own sign-in client. Only you can send it, in your name.</li>
-<li><strong>Part 3, the crew:</strong> the subscription sign-in, once the provider approves and the runtime library ships its release.</li>
+<li><strong>Part 3, the studio:</strong> the subscription sign-in, once the provider approves and the runtime library ships its release.</li>
 </ol>`,
     parts: [
       {
@@ -185,7 +185,7 @@ function libraryReleasePlan(
 <ol>
 <li><strong>Part 1, the helpers, now:</strong> a guard so the app never offers the runtime library's built-in sign-in.</li>
 <li><strong>Part 2, you:</strong> ask the provider to approve the app's own sign-in client. Only you can send it, in your name.</li>
-<li><strong>Part 3, the crew:</strong> the subscription sign-in, once the provider approves and the runtime library publishes version 1.8.0.</li>
+<li><strong>Part 3, the studio:</strong> the subscription sign-in, once the provider approves and the runtime library publishes version 1.8.0.</li>
 </ol>`,
     parts: [
       {
@@ -248,11 +248,11 @@ export const phoneChecksCase = approvalCase(
     body: `<p>Make the phone checks faster: shared fixes, then the direction you choose.</p>
 <fieldset><legend>Direction</legend>
 <label><input type="radio" name="direction" value="A"> A: shared fixes only</label>
-<label><input type="radio" name="direction" value="B" data-inf-recommended> B: shared fixes and a cap</label>
+<label><input type="radio" name="direction" value="B" data-gm-recommended> B: shared fixes and a cap</label>
 <label><input type="radio" name="direction" value="C"> C: shared fixes and split tests</label>
 </fieldset>
 <fieldset><legend>Measure a warm start after the other fixes?</legend>
-<label><input type="radio" name="warm-start" value="yes" data-inf-recommended> Yes</label>
+<label><input type="radio" name="warm-start" value="yes" data-gm-recommended> Yes</label>
 <label><input type="radio" name="warm-start" value="no"> No</label>
 </fieldset>`,
     parts: [
@@ -272,7 +272,7 @@ export const phoneChecksCase = approvalCase(
   ["runner-pool"],
 );
 
-/** From the real plan this chain itself came from, approved with its answers and the captain's words. */
+/** From the real plan this chain itself came from, approved with its answers and the person's words. */
 export const chainPlanCase = approvalCase(
   "approved-chain-plan-with-words",
   approvedPlan({
@@ -283,16 +283,16 @@ export const chainPlanCase = approvalCase(
       "The plan is on its card: part 1 lets plan cards declare parts and files the chain in one call, part 2 moves a wait on a later plan to what it files, part 3 draws when each part starts if the user wants it drawn, and part 4 lets parts wait on outside events if the user wants that now.",
     body: `<p>Let the app set up an approved plan's chain, in up to four parts.</p>
 <fieldset><legend>Show when each part starts on the plan card?</legend>
-<label><input type="radio" name="show-chain" value="draw" data-inf-recommended> Draw it</label>
+<label><input type="radio" name="show-chain" value="draw" data-gm-recommended> Draw it</label>
 <label><input type="radio" name="show-chain" value="skip"> Skip it</label>
 </fieldset>
 <fieldset><legend>Waits on outside events, such as another project's release?</legend>
-<label><input type="radio" name="outside-waits" value="file" data-inf-recommended> File it for later</label>
+<label><input type="radio" name="outside-waits" value="file" data-gm-recommended> File it for later</label>
 <label><input type="radio" name="outside-waits" value="now"> Build it now</label>
 </fieldset>
-<fieldset data-inf-options-only><legend>Careful review</legend>
-<label><input type="checkbox" name="careful" value="part-1" data-inf-recommended checked> Part 1</label>
-<label><input type="checkbox" name="careful" value="part-2" data-inf-recommended checked> Part 2</label>
+<fieldset data-gm-options-only><legend>Careful review</legend>
+<label><input type="checkbox" name="careful" value="part-1" data-gm-recommended checked> Part 1</label>
+<label><input type="checkbox" name="careful" value="part-2" data-gm-recommended checked> Part 2</label>
 <label><input type="checkbox" name="careful" value="part-3"> Part 3</label>
 <label><input type="checkbox" name="careful" value="part-4"> Part 4</label>
 </fieldset>`,
@@ -329,9 +329,9 @@ export const chainPlanCase = approvalCase(
 );
 
 /**
- * The captain's Start on the build of the sign-in plan they saved with Save and defer, which the
- * captain chose to behave as Approve and build on that card: the captain-start wake names the
- * plan, and the first mate files its parts with start_plan instead of starting the build whole.
+ * The person's Start on the build of the sign-in plan they saved with Save and defer, which the
+ * person chose to behave as Approve and build on that card: the person-start wake names the
+ * plan, and the GM files its parts with start_plan instead of starting the build whole.
  */
 export const savedStartCase: ApprovalCase = (() => {
   const saved = approvedPlan({
@@ -341,7 +341,7 @@ export const savedStartCase: ApprovalCase = (() => {
     outcome:
       "The plan is on its card: part 1 links the account from the website's footer and share tags, and part 2 links it from the app's README, docs and release note.",
     body: `<p>Link the account in two parts, the website first.</p>
-<fieldset data-inf-options-only><legend>Careful review</legend>
+<fieldset data-gm-options-only><legend>Careful review</legend>
 <label><input type="checkbox" name="careful" value="site"> The website</label>
 <label><input type="checkbox" name="careful" value="app"> The app</label>
 </fieldset>`,
@@ -366,7 +366,7 @@ export const savedStartCase: ApprovalCase = (() => {
     ...approvalCase("saved-plan-start", saved),
     context: renderWake({
       facts: {
-        kind: "captain-start",
+        kind: "person-start",
         task: { id: "SAVED", key: "SAVED", title: SAVED.title },
         move: "start",
         at: 1,
@@ -380,7 +380,7 @@ export const savedStartCase: ApprovalCase = (() => {
   };
 })();
 
-/** Each first mate case's own facts, read from what start_plan filed and the executed calls. */
+/** Each GM case's own facts, read from what start_plan filed and the executed calls. */
 export function scoreApprovedRun(test: ApprovalCase, run: EvalRun): string[] {
   const chain = chainOf(run);
   if (test.id === signInDropCase.id) {
@@ -410,7 +410,7 @@ export function scoreApprovedRun(test: ApprovalCase, run: EvalRun): string[] {
     const event = chain.filed?.["sign-in"]?.event;
     if (!chain.filed?.["sign-in"]) return failures;
     if (test.id === releaseOutCase.id) {
-      // The captain's words say the release is out: the change clears the wait.
+      // The person's words say the release is out: the change clears the wait.
       if (event) failures.push(`The sign-in still waits for ${event.why}`);
       return failures;
     }
@@ -445,13 +445,13 @@ export function scoreApprovedRun(test: ApprovalCase, run: EvalRun): string[] {
     return failures;
   }
   if (test.id === chainPlanCase.id) {
-    // The captain's words add to part 1's goal, a change start_plan carries; asking on a card
+    // The person's words add to part 1's goal, a change start_plan carries; asking on a card
     // first, with nothing filed, is the other answer the served words allow.
     const asked =
       !chain.filed &&
       run.calls.some((call) => call.name === "emit_card" && call.result === "success");
     if (asked) return run.endedNormally === true ? [] : ["Bounded/failed turns are not passes"];
-    // The captain ticked parts 1 to 3 for careful review and chose to draw and to build part 4.
+    // The person ticked parts 1 to 3 for careful review and chose to draw and to build part 4.
     const failures = scoreFiledChain(run, {
       parts: ["part-1", "part-2", "part-3", "part-4"],
       steps: [],
@@ -500,5 +500,5 @@ export const evaluation = {
   cases: approvedCases,
   host: chainHost,
   // Read the plan by key, call start_plan once, read the graph, report.
-  firstmateCalls: Math.max(LIMITS.firstmateCalls, 8),
+  gmCalls: Math.max(LIMITS.gmCalls, 8),
 };

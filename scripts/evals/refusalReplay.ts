@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { NO_MEDIA_REFUSAL } from "../../src/shared/storyRefusal.ts";
 
 /**
- * The refusal replay (INF-8918's approved plan, fix 1): real Claude builder sessions on this
+ * The refusal replay (an approved plan, fix 1): real Claude builder sessions on this
  * computer whose first story the host refused with "A story without media needs a no-picture
  * reason.", each forked at that refusal and answered with one refusal wording, to see what the
  * builder does next.

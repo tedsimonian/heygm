@@ -62,7 +62,7 @@ import {
   readPhonePlan,
 } from "../scripts/phone-test-plan";
 
-// INF-827 (the captain's approved INF-828 plan: "Run only the parts a change reaches; skip
+// An earlier task (the person's approved in an earlier task plan: "Run only the parts a change reaches; skip
 // changes to unused setup" and "A journeys-style budget, with the rest checked later on main",
 // read the change, 6 minutes, edited parts always even past the budget, setup runs rest).
 // The changes are real ones merged to main, read by git; the times are each part's per-device
@@ -74,7 +74,7 @@ const TIMES = JSON.stringify({
   rest: { ipad: 3.1 * 60_000, iphone: 3.1 * 60_000 },
 });
 // The part table these changes were chosen with: scripts/phone-test-plan.ts's PHONE_PARTS before
-// INF-2125 split join, talk, relaunch and cards into short parts. Each change replays against it.
+// an earlier task split join, talk, relaunch and cards into short parts. Each change replays against it.
 const BEFORE_SPLIT = [
   { name: "join", test: "testJoinAndRecover" },
   { name: "talk", test: "testTalkAndTasks" },
@@ -173,7 +173,7 @@ describe("the phone check's parts on a pull request", () => {
   });
 });
 
-// Captain's INF-1258 selection: requested phone checks run touched parts, uncertainty runs all.
+// Person's an earlier task selection: requested phone checks run touched parts, uncertainty runs all.
 describe("affected phone requests", () => {
   function request(commit: string, unreadable = false, uiOnly = false) {
     const { paths, testDiff, testFiles } = change(commit);
@@ -197,7 +197,7 @@ describe("affected phone requests", () => {
   it("runs every reached part, not just the closest or one fitting a time budget", () => {
     // Replay only the real UI-test hunks: its other product edits include shared style.
     expect(request("2dbbedc52", false, true)).toEqual(["join", "talk"]);
-    // INF-4241 removed the relaunch parts, so the table's relaunch part owns no file today and nothing reaches it.
+    // An earlier task removed the relaunch parts, so the table's relaunch part owns no file today and nothing reaches it.
     // The fixture names the computer sheet by its name today, PhoneComputerPage.swift: under its old name no part
     // owns it, and an unowned file reaches every part, relaunch included.
     expect(request("2dbbedc52")).toEqual(
@@ -211,8 +211,8 @@ describe("affected phone requests", () => {
   });
 });
 
-// INF-2259's accepted route: ordinary proof plus two edited-test passes on the iPhone (INF-2732),
-// using the existing real change fixtures and the live table. INF-2811: a proper subset takes them
+// An earlier task's accepted route: ordinary proof plus two edited-test passes on the iPhone,
+// using the existing real change fixtures and the live table. A proper subset takes them
 // in the same request too, since a computer in CI mode cannot run a local phone check.
 describe("phone selection repeat accounting", () => {
   const all = PHONE_PARTS.map(({ name }) => name);
@@ -265,9 +265,9 @@ describe("phone selection repeat accounting", () => {
     expect(phoneRepeatPlan(all, reached("e3be41f53"))).toEqual({ full: true, repeatParts: [] });
   });
 
-  // INF-2582 (the captain's "iPhone only; iPad waits for the release check"): the gate the chooser's
-  // outputs start, on the same real changes. An edited part runs three times on the iPhone and once on the iPad (INF-2732); a part
-  // the change only reaches runs once, on the iPhone. INF-4241 piece 6: the iPad runs only the parts whose row names it.
+  // An earlier task (the person's "iPhone only; iPad waits for the release check"): the gate the chooser's
+  // outputs start, on the same real changes. An edited part runs three times on the iPhone and once on the iPad; a part
+  // the change only reaches runs once, on the iPhone. The iPad runs only the parts whose row names it.
   const onIpad = (part: string) => partDevices(part).includes("ipad");
   const runs = (reach: ReturnType<typeof reached>) => {
     const iphoneOnly = iphoneOnlyParts(all, reach);
@@ -298,7 +298,7 @@ describe("phone selection repeat accounting", () => {
         onIpad(part) ? 1 : 0,
       ]);
     }
-    // INF-2970's fix 1: phone.yml's iPad job reads these parts and ends before its gate with none.
+    // phone.yml's iPad job reads these parts and ends before its gate with none.
     expect(ipadParts(all, iphoneOnlyParts(all, reached("e3be41f53")))).toEqual([]);
     expect(ipadParts(all, iphoneOnlyParts(all, reached("2dbbedc52", true)))).toEqual(
       devicePartNames("ipad"),
@@ -306,9 +306,9 @@ describe("phone selection repeat accounting", () => {
   });
 });
 
-// DOP-535 (the captain's "Nearby parts, plus every part once a day on main"): a change to a hand-written Swift file in the
+// DOP-535 (the person's "Nearby parts, plus every part once a day on main"): a change to a hand-written Swift file in the
 // phone app's folder runs the parts near it on the iPad and the Duo too, each on the devices its row names, in place of
-// INF-4241's every part those devices' rows name. The changes are real ones merged to main: the four in
+// an earlier task's every part those devices' rows name. The changes are real ones merged to main: the four in
 // app-screens.json by their paths, read by git, and the recorded fixtures above with their test edits.
 describe("the Duo and iPad passes of a branch request", () => {
   const recorded = (
@@ -385,7 +385,7 @@ describe("the Duo and iPad passes of a branch request", () => {
   });
 });
 
-// INF-2125's direction C (the captain chose "Shared fixes, then short parts", within 10 minutes):
+// An earlier task (the person chose "Shared fixes, then short parts", within 10 minutes):
 // an edit to one short test runs that test alone. The change is cd98a3e86, a real edit to the
 // talk-drafts test; the times are the passing parts' per-device milliseconds in this branch's
 // phone run 41271123700 on the Mac mini, Nov 1, before the parking cancelled its last parts.
@@ -412,8 +412,8 @@ describe("the short phone parts", () => {
     );
     expect(requestedParts(reasons, reach).map((part) => part.part)).toEqual(["talk-drafts"]);
   });
-  // INF-2811: the affected request for that edit runs the part three times on the iPhone in its one gate, so no
-  // local phone check or second request is needed. INF-4241 piece 6: talk-drafts shows the iPad nothing of its own,
+  // The affected request for that edit runs the part three times on the iPhone in its one gate, so no
+  // local phone check or second request is needed. Talk-drafts shows the iPad nothing of its own,
   // so its row names no iPad and the iPad runs none of it.
   it("runs the edited short part three times on the iPhone, and not on the iPad its row leaves out", () => {
     const parts = requestedParts(reasons, reach).map(({ part }) => part);
@@ -493,7 +493,7 @@ function editedReach(
   return { paths, reach };
 }
 
-// INF-2257: approved “Narrower selection only; retain local repeats”. These mutations
+// Approved “Narrower selection only; retain local repeats”. These mutations
 // replay declarations and consumers captured from the real UI tests, not invented call graphs.
 describe("declaration-aware phone selection", () => {
   const fixture = JSON.parse(
@@ -521,7 +521,7 @@ describe("declaration-aware phone selection", () => {
     line.startsWith("let phoneAnsweredFormPattern"),
   )!;
 
-  it("keeps INF-1973 broad because the real photo-readiness change also edits common waits", () => {
+  it("keeps HGM-1973 broad because the real photo-readiness change also edits common waits", () => {
     const recorded = change("declaration-consumers");
     const reach = partReach(
       recorded.paths,
@@ -699,13 +699,13 @@ describe("declaration-aware phone selection", () => {
     const picker = files[path]!.split("\n").find((line) =>
       line.includes("func pickPhoneJourneyPhoto("),
     )!;
-    // Rest calls recoverPhonePhoto directly; only composing, a card's field (INF-5608) and the Crewmate tab's steer
+    // Rest calls recoverPhonePhoto directly; only composing, a card's field and the Helper tab's steer
     // box (the plan to hand a whole set of pictures to a running task, part 4) call the picker helper.
     expect(live([{ path, old: picker, next: `${picker} ` }])).toEqual(
       named("testTasksAndSteer", "testCardChoiceCarries", "testComposeAndSend"),
     );
     // A declaration every journey test reaches selects every part that runs UI test code; the weak-link part
-    // runs only its app-hosted class (INF-2989).
+    // runs only its app-hosted class.
     expect(
       live([{ path: waits, old: "    let drawn: Data?", next: "    let drawn: Data? " }]),
     ).toEqual(PHONE_PARTS.filter((part) => "test" in part).map((part) => part.name));
@@ -718,9 +718,9 @@ describe("declaration-aware phone selection", () => {
   });
 });
 
-// INF-2989 (the captain's "find what doubled the rest part and shorten it without weakening a test"): the weak
+// An earlier task (the person's "find what doubled the rest part and shorten it without weakening a test"): the weak
 // link checks run as a part of their own, so a change to one app-hosted test class repeats only the part that
-// runs it. Each path list is a real change merged to main, as git names its files; INF-4326 moved the weak link
+// runs it. Each path list is a real change merged to main, as git names its files; an earlier task moved the weak link
 // checks into a test target of the phone's package, run on the Mac, so a change to them names that file now.
 describe("app-hosted test changes", () => {
   const distanceZero = (paths: string[]) =>
@@ -758,18 +758,18 @@ describe("app-hosted test changes", () => {
     expect(distanceZero(paths)).toEqual(["rest"]);
   });
 
-  // INF-4326: the weak link checks no longer build with the app-hosted tests, so a shared app-hosted helper reaches
+  // The weak link checks no longer build with the app-hosted tests, so a shared app-hosted helper reaches
   // only the rest part.
   it("repeats every part that runs app-hosted tests for a change to a shared app-hosted helper", () => {
-    // 0fb8df67c: draw the crew scene on its own render thread, which edited the shared SceneCanvas.swift.
+    // 0fb8df67c: draw the studio scene on its own render thread, which edited the shared SceneCanvas.swift.
     const paths = [
       "docs/ios.md",
       "ios/HeyGM/HeyGMApp/CharacterGarnish.swift",
       "ios/HeyGM/HeyGMApp/CharacterSky.swift",
       "ios/HeyGM/HeyGMApp/CharacterWarp.swift",
       "ios/HeyGM/HeyGMApp/PhoneCharacter.swift",
-      "ios/HeyGM/HeyGMApp/PhoneCrewPainter.swift",
-      "ios/HeyGM/HeyGMApp/PhoneCrewScene.swift",
+      "ios/HeyGM/HeyGMApp/PhoneStudioPainter.swift",
+      "ios/HeyGM/HeyGMApp/PhoneStudioScene.swift",
       "ios/HeyGM/HeyGMApp/PhoneSceneRenderer.swift",
       "ios/HeyGM/HeyGMApp/PhoneSceneRoster.swift",
       "ios/HeyGM/HeyGMApp/PhoneSceneTouches.swift",
@@ -818,7 +818,7 @@ describe("the approved phone-check cuts", () => {
     expect(file.length).toBeGreaterThan(0);
     const reach = partReach([shared], "", [], () => undefined);
     expect(phoneFileOwners(shared)).toEqual(PHONE_PARTS.map(({ name }) => name));
-    // The captain's approved set on DOP-535.
+    // The person's approved set on DOP-535.
     expect(
       requestedParts([shared], reach)
         .map(({ part }) => part)
@@ -895,7 +895,7 @@ describe("the approved phone-check cuts", () => {
       expect(phonePasses([device], { parts: [part] })).toEqual([{ part, device, round: 1 }]);
     }
   });
-  // INF-4241 piece 6: a part whose row names no iPad, such as the screenless weak-link suite, runs on the iPhone
+  // A part whose row names no iPad, such as the screenless weak-link suite, runs on the iPhone
   // alone, for a request and the release alike, and a request for it on the iPad starts no job.
   it("runs a part the iPad's list leaves out on the iPhone alone, for requests and the release", () => {
     for (const part of ["weak-link", "cards-form"]) {
@@ -914,7 +914,7 @@ describe("the approved phone-check cuts", () => {
     }
     expect(requestDevicePlan([], [])).toEqual({ iphoneOnly: [], devices: [] });
   });
-  // INF-4241 piece 8 (the brief's "an every-part request passes on three devices", and the plan's full check of every
+  // An earlier task (the brief's "an every-part request passes on three devices", and the plan's full check of every
   // device as lanes from one build): a request of every part names one job of every device; a narrower one, or one
   // that names a device, keeps a job a device, the Duo's among them when a Duo part is kept.
   it("runs a request of every part as one job of every device, and a narrower one a job a device", () => {
@@ -1075,11 +1075,11 @@ describe("an edited tool test of the phone check", () => {
   });
 });
 
-// INF-3379 (the captain's "File the checked cuts" and "start the checked ones now in a single change"): the reach
+// An earlier task (the person's "File the checked cuts" and "start the checked ones now in a single change"): the reach
 // reader places a header, import, new file or overloaded helper on its own parts, a request reads the change from
 // its branch's merge point with main, and the generated contract and card words reach only the parts whose files
-// read the changed entries. The requests are the two on the captain's Mac CI panel, read by git: INF-1109's phone
-// requests at f42c082a6 with base 9629ca0d1, 51 main commits behind their merge point ddbb01430, and INF-3137's at
+// read the changed entries. The requests are the two on the person's Mac CI panel, read by git: An earlier task's phone
+// requests at f42c082a6 with base 9629ca0d1, 51 main commits behind their merge point ddbb01430, and an earlier task's at
 // 46696b19b. The generated changes are main's commits that changed a generated file and no other every-part file,
 // with every Swift file outside the UI tests that names a type the generated files declare; parts are today's.
 type Recorded = {
@@ -1091,7 +1091,7 @@ type Recorded = {
   generated?: Record<string, { diff: string; after: string }>;
   sources?: Record<string, string>;
 };
-function recorded(file: string, task = "inf-3379") {
+function recorded(file: string, task = "hgm-3379") {
   const { texts, cases } = JSON.parse(
     readFileSync(`tests/fixtures/phone-changes/${task}-${file}.json`, "utf8"),
   ) as { texts: Record<string, string>; cases: Record<string, Recorded> };
@@ -1099,7 +1099,7 @@ function recorded(file: string, task = "inf-3379") {
     new Map(Object.entries(files).map(([path, id]) => [path, texts[id]!]));
   return { texts, cases, text };
 }
-function requested(name: string, task = "inf-3379") {
+function requested(name: string, task = "hgm-3379") {
   const { cases, text } = recorded("requests", task);
   const each = cases[name]!;
   const files = text(each.testFiles);
@@ -1122,9 +1122,9 @@ function requested(name: string, task = "inf-3379") {
 }
 const EVERY_PART = PHONE_PARTS.map(({ name }) => name);
 
-describe("INF-3379's recorded phone requests", () => {
-  it("places INF-1109's new part files, their imports and extension lines on their own parts", () => {
-    const { reach, parts, repeats } = requested("inf-1109-requested-base");
+describe("HGM-3379's recorded phone requests", () => {
+  it("places HGM-1109's new part files, their imports and extension lines on their own parts", () => {
+    const { reach, parts, repeats } = requested("hgm-1109-requested-base");
     // Before, the import, `extension PhoneJourney {` and closing lines of the two new files charged every part.
     expect(reach.some(({ why }) => /outside any/.test(why))).toBe(false);
     expect(repeats).not.toEqual(EVERY_PART);
@@ -1163,10 +1163,10 @@ describe("INF-3379's recorded phone requests", () => {
     ]);
   });
 
-  it("reads INF-1109's request from its merge point with main, not its older base", () => {
+  it("reads HGM-1109's request from its merge point with main, not its older base", () => {
     const { cases } = recorded("requests");
-    const stale = cases["inf-1109-requested-base"]!;
-    const point = cases["inf-1109-merge-point"]!.base;
+    const stale = cases["hgm-1109-requested-base"]!;
+    const point = cases["hgm-1109-merge-point"]!.base;
     // git's own answers for these commits: the base is an ancestor of the merge point.
     const answers: Record<string, string> = {
       [`merge-base origin/main ${stale.head}`]: point,
@@ -1188,18 +1188,18 @@ describe("INF-3379's recorded phone requests", () => {
       }),
     ).toEqual({ base: "origin/main" });
     // From the merge point, main's own phone files no longer count as the branch's edits.
-    const fromPoint = requested("inf-1109-merge-point");
+    const fromPoint = requested("hgm-1109-merge-point");
     expect(fromPoint.repeats).toEqual(["cards-media", "talk-compose", "rest"]);
-    expect(requested("inf-1109-requested-base").repeats).toEqual(
+    expect(requested("hgm-1109-requested-base").repeats).toEqual(
       expect.arrayContaining(fromPoint.repeats),
     );
   });
 
-  // INF-6223: a request that named its base main dealt 19 jobs, every part on every device, because the check's clone
+  // A request that named its base main dealt 19 jobs, every part on every device, because the check's clone
   // holds main only as origin/main and the unreadable comparison counted every part.
   it("reads a base named main from the clone's origin/main and refuses a base it cannot read", () => {
     const { cases } = recorded("requests");
-    const point = cases["inf-1109-merge-point"]!.base;
+    const point = cases["hgm-1109-merge-point"]!.base;
     // git's answers in the check's clone: branches exist only as their origin/ copies.
     const commits: Record<string, string> = {
       [`origin/main^{commit}`]: point,
@@ -1218,8 +1218,8 @@ describe("INF-3379's recorded phone requests", () => {
     expect(refused).toEqual({ refused: expect.stringContaining("no-such-base") });
   });
 
-  // The captain's fix 3 from a daily velocity review: "When a crewmate rebuilds a branch on top of an open batch, its
-  // phone check compares with the batch's version, as its branch check already does." INF-7046's branch, rebuilt on
+  // The person's fix 3 from a daily velocity review: "When a helper rebuilds a branch on top of an open batch, its
+  // phone check compares with the batch's version, as its branch check already does." an earlier task's branch, rebuilt on
   // batch 5fe7754d, dealt 15 jobs compared with main and 2 compared with the batch.
   it("reads a branch rebuilt on an open batch from the batch's version, as its branch check does", () => {
     const head = "7f77c98f86deccd47eb51361412087b420175c3a";
@@ -1249,11 +1249,11 @@ describe("INF-3379's recorded phone requests", () => {
     ).toEqual({ base: "origin/main" });
   });
 
-  it("places INF-3137's edit to the overloaded verifyPhoneReadingColumn on its callers", () => {
+  it("places HGM-3137's edit to the overloaded verifyPhoneReadingColumn on its callers", () => {
     const { texts, cases } = recorded("requests");
     const journey = `${UI_TESTS}PhoneComposerJourney.swift`;
     // The branch removed one of main's two overloads, so the file it started from declared the name twice.
-    const each = cases["inf-3137"]!;
+    const each = cases["hgm-3137"]!;
     const started = before(
       texts[each.testFiles![journey]!],
       diffHunks(each.testDiff!).get(journey)!,
@@ -1262,7 +1262,7 @@ describe("INF-3379's recorded phone requests", () => {
       ({ name }) => name === "verifyPhoneReadingColumn",
     );
     expect(declared).toHaveLength(2);
-    const { reach, repeats } = requested("inf-3137");
+    const { reach, repeats } = requested("hgm-3137");
     expect(reach.some(({ why }) => /ambiguous/.test(why))).toBe(false);
     expect(
       reach.filter(({ why }) => why.includes("verifyPhoneReadingColumn")).map(({ part }) => part),
@@ -1271,14 +1271,14 @@ describe("INF-3379's recorded phone requests", () => {
   });
 });
 
-describe("INF-10719's recorded phone requests", () => {
-  // INF-10719 fix 4: an edited name declared twice, or one only a common word on an edited line names, kept every
+describe("HGM-10719's recorded phone requests", () => {
+  // An edited name declared twice, or one only a common word on an edited line names, kept every
   // part's coverage and also repeated every part three times; only the parts whose tests hold the edit repeat now.
   it("repeats only the swipe part for two lines added inside its test since the last pass", () => {
     // Run 47865357782: the new file is one hunk, so all its lines count, and its nested struct's `let openIds:
     // [String]` names every declaration saying String, among them `field`, `control`, `home` and `body`, each
     // declared twice.
-    const { reach, parts, repeats } = requested("inf-10719-since-pass", "inf-10719");
+    const { reach, parts, repeats } = requested("hgm-10719-since-pass", "hgm-10719");
     expect(reach.some(({ why }) => /field: ambiguous name/.test(why))).toBe(true);
     expect(parts.map(({ part }) => part)).toEqual(EVERY_PART);
     expect(repeats).toEqual(["cards-swipe"]);
@@ -1291,7 +1291,7 @@ describe("INF-10719's recorded phone requests", () => {
   it("repeats only the join and swipe parts for the whole change's test edits", () => {
     // Run 47779281713: the new swipe journey file, new lines in phoneFoldSplit, which only testJoinAndRead runs, and
     // comment lines in PhoneKeys.swift.
-    const { parts, repeats } = requested("inf-10719-whole-change", "inf-10719");
+    const { parts, repeats } = requested("hgm-10719-whole-change", "hgm-10719");
     expect(parts.map(({ part }) => part)).toEqual(EVERY_PART);
     expect(repeats).toEqual(["join-read", "cards-swipe"]);
   });
@@ -1352,12 +1352,12 @@ describe("the generated contract and card words", () => {
   });
 });
 
-// INF-6223's answer (the captain's "Run only the phone parts that read a changed word"). Each case is a real change
+// An answer (the person's "Run only the phone parts that read a changed word"). Each case is a real change
 // to main, its generated files kept only on the lines the reader looks at (blank runs squeezed, positions moved) and
 // its sources the Swift files that call a changed message, beside two that call others.
 describe("the phone's generated words", () => {
   function words(name: string) {
-    const { cases, text, texts } = recorded("words", "inf-6223");
+    const { cases, text, texts } = recorded("words", "hgm-6223");
     const each = cases[name]!;
     const sources = text(each.sources);
     const reaches = new Map(
@@ -1369,7 +1369,7 @@ describe("the phone's generated words", () => {
     return { each, reaches };
   }
 
-  // INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+  // An earlier task (the person's "a change to the words fixture runs the Swift word test alone, with no app build or
   // simulator part"): the words fixture is the package word test's input, never a part's, and with words no part
   // calls, that test runs alone.
   it("runs only the Swift word test for desktop words the phone never calls", () => {
@@ -1429,19 +1429,19 @@ describe("the phone's generated words", () => {
     const { each, reaches } = words("6b3f5ff11");
     const host = "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js";
     expect(reaches.has(host) && reaches.get(host)).toBeUndefined();
-    const { texts } = recorded("words", "inf-6223");
+    const { texts } = recorded("words", "hgm-6223");
     expect(
       wordsReach(undefined, texts[each.generated![host]!.after], new Map(), host),
     ).toBeUndefined();
   });
 });
 
-// INF-16773's fix 1 (the captain's pick: "the card bundle reaches the card and panel parts only when card code
+// An earlier task (the person's pick: "the card bundle reaches the card and panel parts only when card code
 // changed"). Each case is a real change to main, its edited files read by git, beside the modules each host carried
 // as scripts/generate-phone-cards.ts recorded them.
 describe("a card or panel host's own code", () => {
   const { modules, cases } = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-16773-host-modules.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-16773-host-modules.json", "utf8"),
   ) as { modules: Record<string, string[]>; cases: Record<string, { paths: string[] }> };
   const card = "ios/HeyGM/HeyGMApp/CardAssets/CardHost.generated.js";
   const panel = "ios/HeyGM/HeyGMApp/CardAssets/PanelHost.generated.js";
@@ -1471,7 +1471,7 @@ describe("a card or panel host's own code", () => {
   it("places a host's lines outside the catalog by what the change edited, and its words as before", () => {
     // One hunk of 6b3f5ff11, which added the build identity's schema (src/shared/buildIdentity.ts, devices.ts and
     // connection.ts, none of them card code) to the card host: the hunk names no message the host's own code calls.
-    const { cases: words, texts, text } = recorded("words", "inf-6223");
+    const { cases: words, texts, text } = recorded("words", "hgm-6223");
     const each = words["6b3f5ff11"]!;
     const { diff, after } = each.generated![card]!;
     const codeReach = hostCodeReach(card, cases["6b3f5ff11"]!.paths, modules);
@@ -1483,15 +1483,15 @@ describe("a card or panel host's own code", () => {
   });
 });
 
-// INF-4071 (the captain's "Only the change's own edits"): a phone re-run after a pass reads only the change's own edits
+// An earlier task (the person's "Only the change's own edits"): a phone re-run after a pass reads only the change's own edits
 // since its last passing version. The versions are real ones, read by git: PR #1598's eight affected requests after its
-// first pass on Nov 12 and 13, each passing, and fm/task-282b2e67's request after only being brought up to date. Each
+// first pass on Nov 12 and 13, each passing, and heygm/task-282b2e67's request after only being brought up to date. Each
 // keeps its merge point with main and its zero-context `ios/` diff from there (`git diff -U0 --full-index --no-renames
 // <merge point>...<version> -- ios/`); the expected files are the replay's own reading of the same requests.
 describe("a phone re-run after a pass", () => {
   type Version = { commit: string; mergePoint: string; ios: string; run?: number };
   const { texts, pullRequest1598, rebaseOnly } = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-4071-reruns.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-4071-reruns.json", "utf8"),
   ) as { texts: Record<string, string>; pullRequest1598: Version[]; rebaseOnly: Version[] };
   const since = (last: Version, now: Version) => ownEdits(texts[last.ios]!, texts[now.ios]!);
   // The parts the own edits reach; none of these edits a UI test, so no test file is read.
@@ -1570,7 +1570,7 @@ describe("a phone re-run after a pass", () => {
   });
 });
 
-// INF-7643: phone request 46328437383 named the last pass 04fee47, built on batch version 09a805e, after the branch
+// Phone request 46328437383 named the last pass 04fee47, built on batch version 09a805e, after the branch
 // was rebuilt with identical commits on batch version 1a23fe0. No batch branch pointed at 09a805e any more, so the
 // chooser read the last pass's edit from main, counted 823 of the old batch's files as the change's own edits and dealt
 // 16 phone jobs, where docs/testing.md promises none after only bringing the branch up to date. GitHub's record of the
@@ -1578,7 +1578,7 @@ describe("a phone re-run after a pass", () => {
 describe("a last pass built on an earlier batch version", () => {
   type Recorded = { run: { id: number; head_sha: string }; jobs: { name: string }[] };
   const fixture = JSON.parse(
-    readFileSync("tests/fixtures/phone-changes/inf-7643-earlier-batch.json", "utf8"),
+    readFileSync("tests/fixtures/phone-changes/hgm-7643-earlier-batch.json", "utf8"),
   ) as {
     lastPass: string;
     lastPassBatch: string;
@@ -1640,7 +1640,7 @@ describe("a last pass built on an earlier batch version", () => {
     });
   });
 
-  // The captain's fix 3 from a daily velocity review: "When a crewmate rebuilds a branch on top of an open batch, its
+  // The person's fix 3 from a daily velocity review: "When a helper rebuilds a branch on top of an open batch, its
   // phone check compares with the batch's version, as its branch check already does." The branch check also finds an
   // earlier version, so a head whose batch was combined again before the request reads from it too.
   it("reads the head from its earlier batch version once its batch branch moved on", async () => {
@@ -1654,7 +1654,7 @@ describe("a last pass built on an earlier batch version", () => {
   });
 });
 
-// INF-5387's plan, piece 2 (the captain's "how can we make them last <30m at max", and the approved plan's "A unit
+// A plan, piece 2 (the person's "how can we make them last <30m at max", and the approved plan's "A unit
 // test holds that the dealt jobs equal today's pass list exactly"): a manual request's passes are dealt into jobs of at
 // most the job budget's recorded minutes. Today's pass list is what phone.yml's job of each device ran before: its gate
 // step built arguments from the chooser's outputs, and scripts/test-phone.ts built the passes from them. Both are

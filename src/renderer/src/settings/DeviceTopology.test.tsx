@@ -55,7 +55,7 @@ function lineWords(language: string): string[] {
       tailnets={TAILNETS}
     />,
   );
-  return [...markup.matchAll(/class="fm-topology-hidden">([^<]*)</g)].map(
+  return [...markup.matchAll(/class="gm-topology-hidden">([^<]*)</g)].map(
     (found) => found[1] ?? "",
   );
 }

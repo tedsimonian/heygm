@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader.
+ * Fixture ownership follows the product reader.
  * @journey-area src/core/claude/
  */
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ import { claudeOwnFolderHome, signedInClaudeHome } from "./mockClaudeClient";
  */
 export type ClaudeLoginChoice = { claudeLogin?: "own-folder" | "terminal" };
 
-/** INF-2394: seed through the owner and prove the connected-account prerequisite on every launch. */
+/** Seed through the owner and prove the connected-account prerequisite on every launch. */
 export async function launchSignedInClaude(
   accountId: string,
   { claudeLogin = "own-folder", ...options }: LaunchOptions & ClaudeLoginChoice,
@@ -44,7 +44,7 @@ export async function launchSignedInClaude(
   }
 }
 
-/** INF-2384: connected-Claude journeys must reach the real account health path. */
+/** Connected-Claude journeys must reach the real account health path. */
 export async function expectClaudeConnected(page: Page, accountId: string): Promise<void> {
   const reading = await page.evaluate(async (id) => {
     const account = (await window.heygm.accounts.list()).find((each) => each.id === id);

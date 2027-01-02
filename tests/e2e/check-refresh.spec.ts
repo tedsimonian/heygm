@@ -54,19 +54,19 @@ import { pressKey } from "./windowKeys";
 
 /**
  * GitHub changes after completion: the quiet reader forwards changed facts,
- * while its existing merge offer supplies the crew's judgment; no second verdict is recorded.
+ * while its existing merge offer supplies the studio's judgment; no second verdict is recorded.
  * The quiet refresh reads finished checks once they are
  * `CHECK_REFRESH_MS` old, on the host's tick, which this journey shortens to
  * seconds (`SHORT_TICK`). The host also reads them on the first tick after
- * the crewmate's turn ends; the spec waits for that reading first, so no read
+ * the helper's turn ends; the spec waits for that reading first, so no read
  * is out while the checks change. It then records the green reading as one
  * refresh interval old - an overdue clock, as idle-ladder.spec.ts seeds - and
  * waits for the read, never for five minutes of wall clock or the rest of a
  * minute's tick.
  */
-// INF-1555 F12/F14: the offer means ready; checks alone hold it, including a known read refusal.
+// an earlier task F12/F14: the offer means ready; checks alone hold it, including a known read refusal.
 for (const kind of ["failed", "empty", "unreadable"] as const) {
-  test(`${kind} check facts and their hold stay truthful without a separate crew verdict (INF-1555 F12/F14)`, async () => {
+  test(`${kind} check facts and their hold stay truthful without a separate studio verdict (HGM-1555 F12/F14)`, async () => {
     const empty = kind === "empty";
     const unreadable = kind === "unreadable";
     const refusal = STALE_CHECKS_REFUSAL;
@@ -133,13 +133,13 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await openRecordDetails(app.page);
       await expect(factsStrip(frame).checks).toContainText(CHECK_WORDS.green);
       await closeAdvanced(app.page);
-      // The merge names what a click does (INF-23): on passed checks it merges.
+      // The merge names what a click does: on passed checks it merges.
       const merge = (words: string) =>
         app.page.locator("[data-card-layer]").getByRole("button", { name: words, exact: true });
       await expect(merge(MERGE_WORDS["merge-pr"])).toBeVisible();
       await app.page.screenshot({ path: test.info().outputPath("card-green.png") });
 
-      // The crewmate reported and waits on the captain: its work is complete.
+      // The helper reported and waits on the person: its work is complete.
       await expect.poll(() => ledger()?.activity, { timeout: 30_000 }).toBe("idle");
       // The host reads the pull request on the first tick after that turn ends,
       // since the turn may have pushed: wait until that reading is recorded, so
@@ -162,7 +162,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
                 name: "linux-checks",
                 status: "completed",
                 conclusion: unreadable ? "success" : "failure",
-                // INF-1555 F21: a completed check's known start must not become an unreadable reading's running clock.
+                // An earlier task F21: a completed check's known start must not become an unreadable reading's running clock.
                 ...(unreadable
                   ? {
                       started_at: new Date(Date.now() - CHECK_REFRESH_MS).toISOString(),
@@ -175,14 +175,14 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       if (unreadable) github.setWorkflowReadFailure({ status: 403, message: refusal });
       const readsBefore = checkReads();
       // Record the green reading as one refresh interval old: the host's next
-      // tick then reads the checks again on its own, with no captain prompt.
+      // tick then reads the checks again on its own, with no person prompt.
       // e2e-writer-ok: the journey ages the green reading by a refresh interval, the way waiting would
       seedDelivery(tasks, taskId, { ciAt: Date.now() - CHECK_REFRESH_MS });
       // Wait for work, not a fixed sleep: a few ticks bound a busy host.
       await expect
         .poll(() => ledger()?.delivery?.ci, { timeout: 180_000 })
         .toBe(empty || unreadable ? "pending" : "red");
-      expect(ledger()?.delivery).not.toHaveProperty("crewVerdict");
+      expect(ledger()?.delivery).not.toHaveProperty("studioVerdict");
       expect(
         ledger()?.delivery?.ciRepair?.declarations?.some(
           (row) => "verdict" in row && (row.verdict === "ready" || row.verdict === "red"),
@@ -191,12 +191,12 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       expect(checkReads()).toBeGreaterThan(readsBefore);
       const reading = ledger()!.delivery!.checks!;
       const expectedWords = checkSnapshotSummary(reading).words;
-      // The merge card says the checks' one state in the open (INF-3709's
+      // The merge card says the checks' one state in the open (an earlier task's
       // plan); the task record keeps the whole summary.
       const stripWords = checkSnapshotState(reading);
       await expect(factsStrip(frame).checks).toHaveText(stripWords);
-      expect(await factsStrip(frame).facts()).not.toContain("crew-verdict");
-      // Captain INF-1555 F20 preserves his distinct failed-check wording.
+      expect(await factsStrip(frame).facts()).not.toContain("studio-verdict");
+      // Person an earlier task F20 preserves his distinct failed-check wording.
       await expect(
         merge(empty || unreadable ? MERGE_WORDS.whenChecksPass : MERGE_WORDS.afterFixing),
       ).toBeVisible();
@@ -215,7 +215,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       if (process.env.HEYGM_CAPTURE_CHECK_HERO === "1" && kind === "failed") {
         // The release picture shows every merge control, without the hover summary covering them.
         await heroShot(app.app, app.page, {
-          name: "crew-check-judgments",
+          name: "studio-check-judgments",
           region: cardSurface(app.page),
         });
       }
@@ -229,8 +229,10 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
         "data-dot",
         unreadable ? "warn" : empty ? "running" : "failed",
       );
-      await expect(rowSummary(app.page).locator('[data-task-fact="crew-verdict"]')).toHaveCount(0);
-      // INF-2528, the captain's direction B: the preview says the checks as
+      await expect(rowSummary(app.page).locator('[data-task-fact="studio-verdict"]')).toHaveCount(
+        0,
+      );
+      // The person's direction B: the preview says the checks as
       // one state; the counts and a refusal's reason are the task card's, read below.
       await expect(taskCheckWords(rowSummary(app.page))).toHaveText(checkSnapshotState(reading));
       if (unreadable) {
@@ -275,7 +277,9 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
         }),
         contentType: "application/json",
       });
-      await expect(recordCard(app.page).locator('[data-task-fact="crew-verdict"]')).toHaveCount(0);
+      await expect(recordCard(app.page).locator('[data-task-fact="studio-verdict"]')).toHaveCount(
+        0,
+      );
       await regionShot(recordCard(app.page), test.info().outputPath("record-after.png"));
       await showRecordTab(app.page, "activity");
       await recordFrame(app.page)
@@ -285,7 +289,7 @@ for (const kind of ["failed", "empty", "unreadable"] as const) {
       await regionShot(recordCard(app.page), test.info().outputPath("activity-after.png"));
       await hideRecord(app.page).click();
       await expect(factsStrip(frame).checks).toHaveText(stripWords);
-      // Captain F27: the kept approval's Activity line names a fix only for actual failed checks.
+      // Person F27: the kept approval's Activity line names a fix only for actual failed checks.
       await (await completionAction(app.page, STALE_CHECKS_CARD)).click();
       await expect.poll(() => ledger()?.delivery?.mergeAuthorization?.waiting?.on).toBe("checks");
       await expandDock(app.page, "activity");

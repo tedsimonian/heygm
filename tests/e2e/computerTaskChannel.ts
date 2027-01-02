@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { freemem, platform, totalmem } from "node:os";
 import { resolve } from "node:path";
-import type { ComputerBrowserParts } from "../../src/core/helper/conversations";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
+import type { ComputerBrowserParts } from "../../src/core/workMode/conversations";
 import {
   linuxFiguresFromMeminfo,
   memoryPressureStandIn,
@@ -14,8 +14,8 @@ import { bundleAxiProcess } from "../helpers/axiProcessBundle";
 
 /**
  * A joined computer's task channel, as its work mode opens it over the
- * bundled command process, so a crewmate's shell there has the task commands
- * (Secrets, the load line); no page opens. Without it, `startHelper` keeps no
+ * bundled command process, so a helper's shell there has the task commands
+ * (Secrets, the load line); no page opens. Without it, `startWorkMode` keeps no
  * channel and those commands are not on the shell's path.
  */
 export async function computerTaskChannel(): Promise<
@@ -35,7 +35,7 @@ export async function computerTaskChannel(): Promise<
 /**
  * This computer's memory, read with the app's own Linux and Mac reads around
  * Node's total and free figures, as a work computer reads its system's. A
- * computer `startHelper` starts with no reading keeps every heavy run in its
+ * computer `startWorkMode` starts with no reading keeps every heavy run in its
  * line waiting, as one whose reading failed (`ResourceSampler`). Node reads no
  * purgeable memory, so a Mac reading counts none of it as free. A Mac's
  * pressure is the run's stand-in (`HEYGM_MEMORY_PRESSURE`, set normal in

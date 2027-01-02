@@ -63,7 +63,7 @@ export type CallFace = {
   muted: boolean;
   /** The dictation key is held while muted, so the microphone is open. */
   heldOpen: boolean;
-  /** The first mate works on something the captain asked. */
+  /** The GM works on something the person asked. */
   working: boolean;
   onEnd: () => void;
   onMute: () => void;
@@ -75,7 +75,7 @@ const CALL_BUTTON = 26;
 const CHIP_BUTTON = 22;
 
 /**
- * The voice mark before words the captain said on a call. `hearing`, before
+ * The voice mark before words the person said on a call. `hearing`, before
  * the first word arrives, its bars follow the microphone; under reduced
  * motion, and in a page that holds no microphone, they rest.
  */
@@ -92,14 +92,14 @@ export function SpokenMark({ hearing = false }: { hearing?: boolean }) {
   );
 }
 
-/** The mark's six bars, each a stroke of its own, as tall as the captain is loud. */
+/** The mark's six bars, each a stroke of its own, as tall as the person is loud. */
 function HearingBars() {
   const ref = useRef<SVGSVGElement>(null);
   const level = useRef(0);
   useAnimationLoop(() => {
     const bars = ref.current?.children;
     if (!bars || prefersReducedMotion()) return;
-    level.current = ease(level.current, readCallLevels().captain);
+    level.current = ease(level.current, readCallLevels().person);
     const now = performance.now();
     for (const [i, bar] of [...bars].entries()) {
       const swing = Math.sin(now / 140 + i * 1.7) * 0.5 + 0.5;
@@ -129,7 +129,7 @@ function HearingBars() {
   );
 }
 
-/** Calls the first mate, from the end of the message box. */
+/** Calls the GM, from the end of the message box. */
 export function CallButton({
   onCall,
   keys,
@@ -235,7 +235,7 @@ const ease = (from: number, to: number) => from + (to - from) * (to > from ? RIS
 
 type Ink = { accent: string; hot: string };
 
-/** The captain's voice, as dictation draws it: bars that taper at both ends. */
+/** The person's voice, as dictation draws it: bars that taper at both ends. */
 function drawBars(ctx: CanvasRenderingContext2D, w: number, now: number, level: number, ink: Ink) {
   ctx.fillStyle = ink.accent;
   const n = Math.floor(w / 5);
@@ -248,7 +248,7 @@ function drawBars(ctx: CanvasRenderingContext2D, w: number, now: number, level: 
   }
 }
 
-/** The first mate's voice: one smooth line. */
+/** The GM's voice: one smooth line. */
 function drawVoice(ctx: CanvasRenderingContext2D, w: number, now: number, level: number, ink: Ink) {
   ctx.globalAlpha = 1;
   ctx.strokeStyle = ink.accent;
@@ -284,13 +284,13 @@ function drawWork(ctx: CanvasRenderingContext2D, w: number, now: number, ink: In
   ctx.fill();
 }
 
-/** Who speaks now: the first mate's line, the captain's bars, or the line of work under way. */
+/** Who speaks now: the GM's line, the person's bars, or the line of work under way. */
 function CallWave({ working }: { working: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const size = useRef(0);
   const ink = useRef<Ink & { readAt: number }>({ accent: "", hot: "", readAt: 0 });
-  const captain = useRef(0);
-  const firstMate = useRef(0);
+  const person = useRef(0);
+  const gm = useRef(0);
   useAnimationLoop((now) => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
@@ -311,15 +311,15 @@ function CallWave({ working }: { working: boolean }) {
       canvas.height = WAVE_HEIGHT * dpr;
     }
     const heard = readCallLevels();
-    captain.current = ease(captain.current, heard.captain);
-    firstMate.current = ease(firstMate.current, heard.firstMate);
+    person.current = ease(person.current, heard.person);
+    gm.current = ease(gm.current, heard.gm);
     const still = prefersReducedMotion();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, WAVE_HEIGHT);
-    if (heard.speaking && !still) drawVoice(ctx, w, now, firstMate.current, ink.current);
-    else if (working && (still || captain.current < HEARD))
+    if (heard.speaking && !still) drawVoice(ctx, w, now, gm.current, ink.current);
+    else if (working && (still || person.current < HEARD))
       drawWork(ctx, w, now, ink.current, still);
-    else drawBars(ctx, w, still ? 0 : now, still ? 0 : captain.current, ink.current);
+    else drawBars(ctx, w, still ? 0 : now, still ? 0 : person.current, ink.current);
   }, working);
   return (
     <canvas
@@ -393,7 +393,7 @@ function ChipBars() {
     const bars = ref.current?.children;
     if (!bars) return;
     const heard = readCallLevels();
-    level.current = ease(level.current, Math.max(heard.captain, heard.firstMate));
+    level.current = ease(level.current, Math.max(heard.person, heard.gm));
     const still = prefersReducedMotion();
     for (const [i, weight] of BARS.entries()) {
       const bar = bars[i] as HTMLElement | undefined;

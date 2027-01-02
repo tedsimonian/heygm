@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { AccountRecord } from "../../src/core/pi/accountVault";
 
 /**
- * INF-2394 measure 4: the vault layout and Pi credential envelope have one fixture owner.
+ * An earlier task measure 4: the vault layout and Pi credential envelope have one fixture owner.
  * Values, enabled states, labels and deliberately retired providers remain the journey's input.
  * @journey-area src/core/pi/accountVault.ts
  * @journey-area src/core/pi/piAccountBackend.ts

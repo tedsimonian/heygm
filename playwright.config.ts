@@ -8,7 +8,7 @@ import { ciModeRefusal } from "./scripts/checks-mode.ts";
 // compiler, so none of them reaches the message catalog (src/shared/loadCommand.ts).
 import { ciJourneyWorkers, LOCAL_JOURNEY_WORKERS } from "./scripts/heavy-run-place.ts";
 import { jobCores, jobMemory } from "./scripts/job-cores.ts";
-// Each worker reloads this config, so each starts the load clock its waits run on (INF-1083).
+// Each worker reloads this config, so each starts the load clock its waits run on.
 import "./tests/helpers/budgets";
 import { E2E_MAX_WORKERS, E2E_PROJECTS } from "./tests/e2e/lanes";
 import { runDir } from "./tests/e2e/runEvidence";
@@ -62,7 +62,7 @@ if (process.argv[2] === "test" && !process.env.CI) {
         "(add --no-deps for renderer/application specs).",
     );
   }
-  // INF-800: with CI mode on, a committed journey runs only through CI
+  // With CI mode on, a committed journey runs only through CI
   // (docs/testing.md, "Where the heavy checks run"). A throwaway picture or
   // demo script, which is never committed, still runs here.
   const refusal = process.argv.includes("--list")
@@ -101,7 +101,7 @@ process.env.PLAYWRIGHT_LAST_RUN_OUTPUT_FILE ??= join(
 export default defineConfig({
   testDir: "tests/e2e",
   // A journey is a *.spec.ts; a *.test.ts beside one is vitest's (vitest.config.ts),
-  // and loading it here fails the whole listing (INF-1134). A lane's own testMatch wins.
+  // and loading it here fails the whole listing. A lane's own testMatch wins.
   testMatch: "**/*.spec.ts",
   tsconfig: "./tsconfig.node.json",
   timeout: 60_000,
@@ -112,7 +112,7 @@ export default defineConfig({
   globalSetup: "./tests/e2e/globalSetup.ts",
   outputDir: run,
   // Local journeys use the approved default; CI keeps its job-sized allowance,
-  // as many as the job's cores and its memory hold (INF-5216).
+  // as many as the job's cores and its memory hold.
   // Native work stays serial, and Playwright resolves explicit CLI overrides.
   workers: process.env.CI
     ? ciJourneyWorkers({ cores: jobCores(), memoryBytes: jobMemory(), most: E2E_MAX_WORKERS })

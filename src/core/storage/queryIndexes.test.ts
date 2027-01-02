@@ -14,23 +14,23 @@ import {
 } from "./queryIndexes";
 import { TaskEventStore } from "./taskEventStore";
 
-// INF-9443 / INF-9464: build new or changed optional query indexes after the
+// Build new or changed optional query indexes after the
 // core starts running instead of inside database open, while keeping every
 // INDEXED BY read working during the brief window before the build finishes.
 
 describe("deferred query indexes", () => {
   it("skips building missing or outdated indexes during deferred open and keeps reads working", () => {
-    const dir = scratchDir("inf-defer-indexes-");
+    const dir = scratchDir("gm-defer-indexes-");
     const setup = openDatabase(dir);
     let now = 1_000;
     const tasks = new TaskService({ db: setup, strict: true, now: () => ++now });
     const cards = new CardStore(setup);
     cards.upsert({
       id: "card-1",
-      author: "firstmate",
+      author: "gm",
       priority: 0,
       title: "Origin card",
-      meta: "firstmate",
+      meta: "gm",
       body: "<p>Body.</p>",
       actions: [],
       status: "ready",
@@ -38,7 +38,7 @@ describe("deferred query indexes", () => {
     });
     const reply = cards.appendMessage({
       cardId: "card-1",
-      who: "captain",
+      who: "person",
       text: "start from card reply",
       at: ++now,
     });
@@ -81,7 +81,7 @@ describe("deferred query indexes", () => {
   });
 
   it("warms tables, builds pending indexes after start, drops obsolete ones, and logs completion", async () => {
-    const dir = scratchDir("inf-defer-schedule-");
+    const dir = scratchDir("gm-defer-schedule-");
     const setup = openDatabase(dir);
     const tasks = new TaskService({ db: setup, strict: true, now: () => 2_000 });
     seedTask(tasks, { id: "t-warm", title: "Warm task", status: "idle" });
@@ -137,7 +137,7 @@ describe("deferred query indexes", () => {
   });
 
   it("cancels scheduled index builds cleanly on dispose", async () => {
-    const dir = scratchDir("inf-defer-cancel-");
+    const dir = scratchDir("gm-defer-cancel-");
     const setup = openDatabase(dir);
     setup.exec("DROP INDEX task_events_stop_line");
     setup.close();
@@ -159,7 +159,7 @@ describe("deferred query indexes", () => {
   });
 
   it("reports nothing pending once createQueryIndexes has run", () => {
-    const dir = scratchDir("inf-defer-current-");
+    const dir = scratchDir("gm-defer-current-");
     const db = openDatabase(dir);
     try {
       createQueryIndexes(db);

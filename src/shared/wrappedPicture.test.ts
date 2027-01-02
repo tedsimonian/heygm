@@ -129,8 +129,8 @@ const read: UsageWrapped = {
   decisions: { made: 140, kept: 101, changed: 39 },
   bestDay: 2,
   models: [],
-  crewMs: 3_600_000 * 41,
-  peakCrew: 6,
+  studioMs: 3_600_000 * 41,
+  peakStudio: 6,
   days: Array.from({ length: 338 }, (_, i) => {
     const date = new Date(2026, 0, 1 + i);
     const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -152,7 +152,7 @@ describe("a Wrapped read", () => {
   });
 });
 
-// The approved Wrapped plan (INF-8916): "The app remembers" the options. A
+// The approved Wrapped plan: "The app remembers" the options. A
 // saved look, colors or number this build does not know falls back to the
 // plan's own, and the order always holds every number once.
 describe("Wrapped's saved options", () => {

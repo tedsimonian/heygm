@@ -4,15 +4,15 @@ import { descendsFrom, type ProcessReading, readProcesses } from "./processResou
 import { type WindowsJobs, windowsJobs } from "./windowsProcesses";
 
 /**
- * A crewmate shell's own process group (docs/axi-commands.md, "Never the
- * crew's"): whose task it is, whether the shell that leads it has ended, and
+ * A helper shell's own process group (docs/axi-commands.md, "Never the
+ * studio's"): whose task it is, whether the shell that leads it has ended, and
  * the leader's birth stamp when the app read it (`claimShellGroup`), which a
  * program that later took the group's number does not share.
  */
 export type ShellGroup = { owner: string; shellEnded: boolean; started?: string };
 
 /**
- * The process groups crewmate shells started in, each kept after its shell
+ * The process groups helper shells started in, each kept after its shell
  * ends until its task closes (`forgetClosed`, `forget`): a program the shell left
  * running, with `&` or nohup, is still in its group. A program that starts a
  * group of its own, as setsid and tmux do, is not.
@@ -61,7 +61,7 @@ export class ShellGroups {
 }
 
 /**
- * The home's shell groups, each the crew's while its task is open and
+ * The home's shell groups, each the studio's while its task is open and
  * forgotten once it closes or is removed.
  */
 export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): ShellGroups {
@@ -74,8 +74,8 @@ export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): She
 }
 
 /**
- * A crewmate's shell told the task channel its process number
- * (`resources/axi-bin/heygm-crew-shell`, which Claude's client and the
+ * A helper's shell told the task channel its process number
+ * (`resources/axi-bin/heygm-studio-shell`, which Claude's client and the
  * Windows `.cmd` task command launchers run through): keep its shell's group
  * for `owner`. The client starts
  * each command's shell leading a process group of its own, and the shell
@@ -110,7 +110,7 @@ export async function claimShellGroup(
   if (!row || row.exited) return false;
   if ((options.platform ?? hostPlatform()) === "win32") {
     if (descendsFrom(pid, options.appPid ?? process.pid, byPid) !== true) return false;
-    // Inside the crew job, under the crew's memory ceiling (./windowsCrew.ts).
+    // Inside the studio job, under the studio's memory ceiling (./windowsStudio.ts).
     const started = (options.jobs ?? windowsJobs).lead(pid, row.started, { owner });
     if (!started) return false;
     groups.add(pid, owner, started);

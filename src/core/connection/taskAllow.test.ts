@@ -8,22 +8,17 @@ import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { eventScreenOfferCard } from "../decisions/eventScreenOffer";
 import type { CoreDispatch } from "../dispatcher";
-import {
-  creditsOfferCard,
-  firstmateMoveBackCard,
-  firstmatePauseCard,
-  hostCard,
-} from "../orchestrator/hostCards";
+import { creditsOfferCard, gmMoveBackCard, gmPauseCard, hostCard } from "../orchestrator/hostCards";
 import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard";
 import { SettingPressCards } from "../orchestrator/settingPressCards";
 import { bringCardBody } from "../secrets/bringCard";
 import { secretGiveBody } from "../secrets/giveCard";
 import { frameWithoutTaskAllow, readsTaskAllow } from "./taskAllow";
 
-// INF-2993: a view that does not list `integration-task-allow` reads a
+// A view that does not list `integration-task-allow` reads a
 // request_write's choices strictly, so the home leaves Allow for the rest of
 // this task off every card it sends that view, which shows the other three.
-describe("a card frame for a view without Allow for the rest of this task (INF-2993)", () => {
+describe("a card frame for a view without Allow for the rest of this task", () => {
   const ask: IntegrationAsk = {
     id: "pulls",
     kind: "integration",
@@ -49,7 +44,7 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
       id: "task-1",
       title: "Open the proof pull request",
     });
-    const frame = JSON.stringify({ channel: "inf:cards:changed", payload: { cards: [card] } });
+    const frame = JSON.stringify({ channel: "gm:cards:changed", payload: { cards: [card] } });
     const sent = JSON.parse(frameWithoutTaskAllow(frame));
     expect(
       sent.payload.cards[0].actions.map(
@@ -59,21 +54,21 @@ describe("a card frame for a view without Allow for the rest of this task (INF-2
     expect(sent.payload.cards[0].title).toBe(card.title);
     const { scope: _none, ...unscoped } = ask;
     const other = JSON.stringify({
-      channel: "inf:cards:changed",
+      channel: "gm:cards:changed",
       payload: { cards: [integrationApprovalCard(unscoped, { id: "task-1", title: "t" })] },
     });
     expect(frameWithoutTaskAllow(other)).toBe(other);
   });
 });
 
-// INF-3042: the major absorbs the named addition; older views still negotiate it.
+// The major absorbs the named addition; older views still negotiate it.
 it("recognizes task-wide Allow by major or the older advertised name", () => {
   expect(readsTaskAllow("15.0.0", [])).toBe(true);
   expect(readsTaskAllow("14.0.0", ["integration-task-allow"])).toBe(true);
   expect(readsTaskAllow("14.0.0", [])).toBe(false);
 });
 
-// INF-4104 piece 2, the captain's ruling on its review: an older desktop
+// The person's ruling on its review: an older desktop
 // reads a host effect's operation strictly, so the home leaves the Keep
 // going on credits button off every card it sends a view on major 15 that
 // does not list the change, in pushes and in the list and show answers; a
@@ -82,7 +77,7 @@ it("recognizes task-wide Allow by major or the older advertised name", () => {
 // hello, so it still changes things on a home one major on.
 it("sends the Keep going on credits button only to views that read it", async () => {
   const card = cardSchema.parse({
-    ...firstmatePauseCard("card-firstmate-paused", {
+    ...gmPauseCard("card-gm-paused", {
       pause: "no_headroom",
       body: "<p>Claude has used up its allowance until 9:00 PM.</p>",
       accountId: "claude-personal",
@@ -93,8 +88,8 @@ it("sends the Keep going on credits button only to views that read it", async ()
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
-      if (channel === "inf:cards:show") return card;
+      if (channel === "gm:cards:list") return [card];
+      if (channel === "gm:cards:show") return card;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -114,26 +109,26 @@ it("sends the Keep going on credits button only to views that read it", async ()
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   const without = ["recheck-allowance", "open-settings"];
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect(ids(await old.invoke("inf:cards:show", [card.id]))).toEqual(without);
-  expect((await named.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect(await named.invoke("inf:cards:show", [card.id])).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect(await current.invoke("inf:cards:show", [card.id])).toEqual(card);
-  expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect(ids((await old.invoke("gm:cards:list", []))[0])).toEqual(without);
+  expect(ids(await old.invoke("gm:cards:show", [card.id]))).toEqual(without);
+  expect((await named.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect(await named.invoke("gm:cards:show", [card.id])).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect(await current.invoke("gm:cards:show", [card.id])).toEqual(card);
+  expect((await phone.invoke("gm:cards:list", []))[0]).toEqual(card);
+  at.events.emit("gm:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "gm:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(without);
-  expect((await named.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
-  expect((await phone.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await named.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
+  expect((await phone.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
   await old.close();
   await named.close();
   await current.close();
   await phone.close();
 });
 
-// INF-4239: an ask to keep a secret is answered with a Keep that sends the
+// An ask to keep a secret is answered with a Keep that sends the
 // typed values in their own request, which an older window or phone does not
 // make. The home leaves Keep in Secrets off every card it sends a view whose
 // hello does not list `secrets-ask`, so that view shows the card's line
@@ -168,8 +163,8 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
-      if (channel === "inf:cards:show") return card;
+      if (channel === "gm:cards:list") return [card];
+      if (channel === "gm:cards:show") return card;
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -187,21 +182,21 @@ it("sends Keep in Secrets only to views that list the ask", async () => {
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   for (const view of [old, oldPhone]) {
-    expect(ids((await view.invoke("inf:cards:list", []))[0])).toEqual(["pass-dont"]);
-    expect(ids(await view.invoke("inf:cards:show", [card.id]))).toEqual(["pass-dont"]);
+    expect(ids((await view.invoke("gm:cards:list", []))[0])).toEqual(["pass-dont"]);
+    expect(ids(await view.invoke("gm:cards:show", [card.id]))).toEqual(["pass-dont"]);
   }
   for (const view of [current, phone]) {
-    expect((await view.invoke("inf:cards:list", []))[0]).toEqual(card);
-    expect(await view.invoke("inf:cards:show", [card.id])).toEqual(card);
+    expect((await view.invoke("gm:cards:list", []))[0]).toEqual(card);
+    expect(await view.invoke("gm:cards:show", [card.id])).toEqual(card);
   }
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  at.events.emit("gm:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "gm:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["pass-dont"]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
   for (const view of [old, oldPhone, current, phone]) await view.close();
 });
 
-// INF-4667 finding 1: the event screen's offer card turns the screen on with
+// The event screen's offer card turns the screen on with
 // a host operation an older window reads strictly. The home leaves Turn on
 // off every card it sends a desktop view whose hello does not list
 // `event-screen-offer`, so it shows Not now and the line naming Settings; the
@@ -220,7 +215,7 @@ it("sends the event screen's Turn on only to views that read it", async () => {
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -233,17 +228,17 @@ it("sends the event screen's Turn on only to views that read it", async () => {
   });
   const ids = (value: unknown) =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect(ids((await old.invoke("gm:cards:list", []))[0])).toEqual(["not-now"]);
+  expect((await oldPhone.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
   expect(card.body).toContain("Settings → AI and spending → Decisions");
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  at.events.emit("gm:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "gm:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["not-now"]);
   for (const view of [old, oldPhone, current]) await view.close();
 });
 
-// Intent: INF-4718's plan, piece 1, and the captain's choice on its review:
+// Intent: A plan, piece 1, and the person's choice on its review:
 // the line saying where to pick shows "only where the card cannot be
 // answered". A view without the tick boxes gets no Bring into Secrets and
 // sees that line; the home window and a current view keep it hidden.
@@ -290,7 +285,7 @@ it("sends Bring into Secrets only to views that list the bring, and shows the ot
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -309,15 +304,15 @@ it("sends Bring into Secrets only to views that list the bring, and shows the ot
     return !/\bhidden\b/.test(line);
   };
   expect(shows(card.body)).toBe(false);
-  const [toPhone] = (await phone.invoke("inf:cards:list", [])) as (typeof card)[];
+  const [toPhone] = (await phone.invoke("gm:cards:list", [])) as (typeof card)[];
   expect(toPhone?.actions.map((action) => action.id)).toEqual(["pass-dont"]);
   expect(shows(toPhone?.body ?? "")).toBe(true);
   expect(toPhone?.body).toContain(SECRET_BRING_CARD_WORDS.elsewhere);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
   for (const view of [phone, current]) await view.close();
 });
 
-// INF-17632, "an older app says where to press": a desktop window from before
+// "an older app says where to press": a desktop window from before
 // the give's Allow draws no such button, so its card has words in place of
 // what Allow asks for. A phone says it itself and is sent the card as it is.
 it("sends a give card's Allow only to windows that draw it, and shows the others where to press", async () => {
@@ -359,7 +354,7 @@ it("sends a give card's Allow only to windows that draw it, and shows the others
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -375,22 +370,22 @@ it("sends a give card's Allow only to windows that draw it, and shows the others
   const where = SECRET_GIVE_WORDS.noAllow(true);
   expect(shown(card.body)).toContain(asks);
   expect(shown(card.body)).not.toContain(where);
-  const [there] = (await older.invoke("inf:cards:list", [])) as (typeof card)[];
+  const [there] = (await older.invoke("gm:cards:list", [])) as (typeof card)[];
   expect(there?.actions.map((action) => action.id)).toEqual(["deny:1"]);
   expect(shown(there?.body ?? "")).toContain(where);
   expect(shown(there?.body ?? "")).not.toContain(asks);
   for (const view of [phone, current])
-    expect((await view.invoke("inf:cards:list", []))[0]).toEqual(card);
+    expect((await view.invoke("gm:cards:list", []))[0]).toEqual(card);
   for (const view of [older, phone, current]) await view.close();
 });
 
-// INF-5478's plan, piece 1: a card's Use a saved reset lands an older view
+// A plan, piece 1: a card's Use a saved reset lands an older view
 // on the account's row, which does not start the use there, so the home
 // sends the button only to a view that lists `use-saved-reset`; every other
 // button on the card still goes.
 it("sends a card's Use a saved reset only to views that list its change", async () => {
   const card = cardSchema.parse({
-    ...firstmatePauseCard("card-firstmate-paused", {
+    ...gmPauseCard("card-gm-paused", {
       pause: "no_headroom",
       body: "<p>Codex has used up its allowance until 9:00 PM.</p>",
       accountId: "codex-work",
@@ -404,7 +399,7 @@ it("sends a card's Use a saved reset only to views that list its change", async 
   expect(ids(card)).toContain("use-saved-reset");
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -416,18 +411,18 @@ it("sends a card's Use a saved reset only to views that list its change", async 
     changes: ["use-saved-reset"],
   });
   const without = ids(card).filter((id) => id !== "use-saved-reset");
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(without);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
+  expect(ids((await old.invoke("gm:cards:list", []))[0])).toEqual(without);
+  expect(ids((await phone.invoke("gm:cards:list", []))[0])).toEqual(without);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+  at.events.emit("gm:cards", [card]);
   expect(
-    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+    ids(((await old.push((push) => push.channel === "gm:cards")).payload as unknown[])[0]),
   ).toEqual(without);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
   for (const view of [old, phone, current]) await view.close();
 });
 
-// INF-5478's plan, piece 2: an older view's host does not know the
+// A plan, piece 2: an older view's host does not know the
 // use-saved-resets operation, so the home sends that button only to a view
 // that lists `auto-saved-resets`; the card's other buttons still go.
 it("sends a run-out card's Use saved resets on their own only to views that list its change", async () => {
@@ -448,7 +443,7 @@ it("sends a run-out card's Use saved resets on their own only to views that list
   expect(ids(card)).toEqual(["use-saved-reset", "use-saved-resets", "keep-waiting"]);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -461,22 +456,22 @@ it("sends a run-out card's Use saved resets on their own only to views that list
     protocolVersion: PROTOCOL_VERSION,
     changes: ["use-saved-reset", "auto-saved-resets", "offer-answers"],
   });
-  const oldCard = (await old.invoke("inf:cards:list", []))[0] as {
+  const oldCard = (await old.invoke("gm:cards:list", []))[0] as {
     actions: { id: string; effect?: unknown }[];
   };
   expect(ids(oldCard)).toEqual(["use-saved-reset", "keep-waiting"]);
   expect(oldCard.actions.find((action) => action.id === "keep-waiting")?.effect).toBeUndefined();
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
   for (const view of [old, current]) await view.close();
 });
 
-// INF-9541's plan, part 1 (`card-open-wrapped.md`): a view or phone that does
+// A plan, part 1 (`card-open-wrapped.md`): a view or phone that does
 // not list the change reads an open effect's target as a closed set without
-// `wrapped`, so the home sends the first mate's note without Open Wrapped.
+// `wrapped`, so the home sends the GM's note without Open Wrapped.
 it("sends a card's Open Wrapped only to views that list its change", async () => {
   const card = cardSchema.parse({
-    id: "card-fm-wrapped",
-    author: "firstmate",
+    id: "card-gm-wrapped",
+    author: "gm",
     priority: 30,
     title: "Your Wrapped for 2026",
     meta: "now",
@@ -497,7 +492,7 @@ it("sends a card's Open Wrapped only to views that list its change", async () =>
     (value as { actions: { id: string }[] }).actions.map((action) => action.id);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -508,23 +503,23 @@ it("sends a card's Open Wrapped only to views that list its change", async () =>
     protocolVersion: PROTOCOL_VERSION,
     changes: ["card-open-wrapped"],
   });
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(["not-now"]);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
+  expect(ids((await old.invoke("gm:cards:list", []))[0])).toEqual(["not-now"]);
+  expect(ids((await phone.invoke("gm:cards:list", []))[0])).toEqual(["not-now"]);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+  at.events.emit("gm:cards", [card]);
   expect(
-    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+    ids(((await old.push((push) => push.channel === "gm:cards")).payload as unknown[])[0]),
   ).toEqual(["not-now"]);
-  expect((await current.push((push) => push.channel === "inf:cards")).payload).toEqual([card]);
+  expect((await current.push((push) => push.channel === "gm:cards")).payload).toEqual([card]);
   for (const view of [old, phone, current]) await view.close();
 });
 
-// Intent: INF-9313 part 1 (`move-back-stay.md`) — an older desktop view reads
-// host operations strictly, so the home leaves Stay off `card-fm-move-back`
+// Intent: An earlier task (`move-back-stay.md`) — an older desktop view reads
+// host operations strictly, so the home leaves Stay off `card-gm-move-back`
 // until the view lists `move-back-stay`; the phone reads host ops as text.
 it("sends the move-back card's Stay button only to views that read it", async () => {
   const card = cardSchema.parse({
-    ...firstmateMoveBackCard({
+    ...gmMoveBackCard({
       providerId: "openai-codex",
       providerName: "Codex",
       currentProviderName: "Claude",
@@ -537,7 +532,7 @@ it("sends the move-back card's Stay button only to views that read it", async ()
   expect(ids(card)).toEqual(["move-flagship", "decline-move-back"]);
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -548,16 +543,16 @@ it("sends the move-back card's Stay button only to views that read it", async ()
     protocolVersion: PROTOCOL_VERSION,
     changes: ["move-back-stay"],
   });
-  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["move-flagship"]);
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect(ids((await old.invoke("gm:cards:list", []))[0])).toEqual(["move-flagship"]);
+  expect((await oldPhone.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+  at.events.emit("gm:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "gm:cards");
   expect(ids((oldPush.payload as unknown[])[0])).toEqual(["move-flagship"]);
   for (const view of [old, oldPhone, current]) await view.close();
 });
 
-// Intent: INF-9313 part 2 (`offer-answers.md`) — an older desktop view reads
+// Intent: An earlier task (`offer-answers.md`) — an older desktop view reads
 // host operations strictly, so the home strips the `decline-offer` effect from
 // Keep waiting / Not now until the view lists `offer-answers`; the button stays
 // and the phone reads host ops as text.
@@ -575,7 +570,7 @@ it("strips decline-offer effects for desktop views without offer-answers while k
   });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -586,7 +581,7 @@ it("strips decline-offer effects for desktop views without offer-answers while k
     protocolVersion: PROTOCOL_VERSION,
     changes: ["offer-answers"],
   });
-  const oldCard = (await old.invoke("inf:cards:list", []))[0] as {
+  const oldCard = (await old.invoke("gm:cards:list", []))[0] as {
     actions: { id: string; declines?: boolean; effect?: unknown }[];
   };
   expect(oldCard.actions.map((action) => action.id)).toEqual([
@@ -595,10 +590,10 @@ it("strips decline-offer effects for desktop views without offer-answers while k
   ]);
   expect(oldCard.actions[1]?.declines).toBe(true);
   expect(oldCard.actions[1]?.effect).toBeUndefined();
-  expect((await oldPhone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
-  at.events.emit("inf:cards", [card]);
-  const oldPush = await old.push((push) => push.channel === "inf:cards");
+  expect((await oldPhone.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
+  at.events.emit("gm:cards", [card]);
+  const oldPush = await old.push((push) => push.channel === "gm:cards");
   expect(
     ((oldPush.payload as { actions: { id: string; effect?: unknown }[] }[])[0]?.actions ?? [])[1]
       ?.effect,
@@ -627,7 +622,7 @@ it("sends a setting's card to an older desktop view without its press, saying wh
   press.propose("device-scheduler", { deviceId: null, on: true });
   const at = await home({
     dispatch: (async (channel) => {
-      if (channel === "inf:cards:list") return [card];
+      if (channel === "gm:cards:list") return [card];
       throw new Error("Unexpected request");
     }) as CoreDispatch,
   });
@@ -638,17 +633,17 @@ it("sends a setting's card to an older desktop view without its press, saying wh
     protocolVersion: PROTOCOL_VERSION,
     changes: ["setting-press"],
   });
-  at.events.emit("inf:cards", [card]);
-  const pushed = await old.push((push) => push.channel === "inf:cards");
+  at.events.emit("gm:cards", [card]);
+  const pushed = await old.push((push) => push.channel === "gm:cards");
   for (const shown of [
-    (await old.invoke("inf:cards:list", []))[0],
+    (await old.invoke("gm:cards:list", []))[0],
     (pushed.payload as Card[])[0],
   ] as Card[]) {
     expect(shown.actions.map((action) => action.id)).toEqual(["not-now"]);
     expect(shown.body.startsWith(card.body)).toBe(true);
     expect(shown.body.slice(card.body.length)).toContain("devicesPressElsewhere");
   }
-  expect((await phone.invoke("inf:cards:list", []))[0]).toEqual(card);
-  expect((await current.invoke("inf:cards:list", []))[0]).toEqual(card);
+  expect((await phone.invoke("gm:cards:list", []))[0]).toEqual(card);
+  expect((await current.invoke("gm:cards:list", []))[0]).toEqual(card);
   for (const view of [old, phone, current]) await view.close();
 });

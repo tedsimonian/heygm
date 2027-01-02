@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import { skipRulesStrip, writeAskStrip } from "./requestStrips";
 
 /**
- * Intent: the approved /feedback plan's review strip - the captain reads the
+ * Intent: the approved /feedback plan's review strip - the person reads the
  * issue's exact title and body as text before the click, with where and
- * under which account it is published (the captain: "the report should be
+ * under which account it is published (the person: "the report should be
  * reviewed by the user before getting published"). The ask is the one
  * `keepFeedback` keeps for a draft.
  */
@@ -52,7 +52,7 @@ describe("a feedback write's strip", () => {
     expect(strip).toContain("<strong>Reply box loses focus while checks run</strong>");
     // The body as written, escaped once, never as JSON.
     expect(strip).toContain(
-      "<pre data-inf-call-body>The reply box lost focus after the first word while the checks ran.\n\n&lt;details&gt;",
+      "<pre data-gm-call-body>The reply box lost focus after the first word while the checks ran.\n\n&lt;details&gt;",
     );
     expect(strip).not.toContain('\\"body\\"');
     expect(strip).toContain("&lt;!-- heygm-feedback v1 kind=bug version=0.8.6-alpha.23 --&gt;");
@@ -69,7 +69,7 @@ describe("a feedback write's strip", () => {
       ),
     );
     expect(strip).toContain("A comment on issue #412");
-    expect(strip).not.toContain("data-inf-call-title");
+    expect(strip).not.toContain("data-gm-call-title");
     expect(strip).toContain("It goes under your GitHub account.");
   });
 });
@@ -105,11 +105,11 @@ describe("a merge past the branch rules' strip", () => {
       "GitHub",
     );
     expect(strip).toContain(
-      '<li data-inf-skip="check">failed check <span class="inf-mono">critical-path</span></li>',
+      '<li data-gm-skip="check">failed check <span class="gm-mono">critical-path</span></li>',
     );
-    expect(strip).not.toContain('data-inf-skip="rule"');
+    expect(strip).not.toContain('data-gm-skip="rule"');
     expect(strip).toContain(
-      '<p class="inf-muted">GitHub says your sign-in is exempt from the rule set main, so it applies none of its rules to this merge. Nothing merges before your click, and a changed pull request merges nothing.</p>',
+      '<p class="gm-muted">GitHub says your sign-in is exempt from the rule set main, so it applies none of its rules to this merge. Nothing merges before your click, and a changed pull request merges nothing.</p>',
     );
   });
 
@@ -133,15 +133,15 @@ describe("a merge past the branch rules' strip", () => {
       "GitHub",
     );
     expect(strip).toContain(
-      '<li data-inf-skip="rule">required checks <span class="inf-muted">· rule set main checks</span></li>',
+      '<li data-gm-skip="rule">required checks <span class="gm-muted">· rule set main checks</span></li>',
     );
-    expect(strip).not.toContain('data-inf-skip="check"');
+    expect(strip).not.toContain('data-gm-skip="check"');
     expect(strip).toContain(
-      '<p class="inf-muted">GitHub says your sign-in may skip each rule. GitHub says your sign-in is exempt from the rule set reviews, so it applies none of its rules to this merge. Nothing merges before your click, and a changed pull request merges nothing.</p>',
+      '<p class="gm-muted">GitHub says your sign-in may skip each rule. GitHub says your sign-in is exempt from the rule set reviews, so it applies none of its rules to this merge. Nothing merges before your click, and a changed pull request merges nothing.</p>',
     );
   });
 
-  // Intent (INF-14031, limit 1 of INF-4883's report): the strip names each
+  // Intent (limit 1 of a report): the strip names each
   // rule it skips and says its call line in the reader's language, not in
   // English in every language. The rules are as the review saves them.
   it("words each rule it skips and its call line in the reader's language", () => {
@@ -154,13 +154,13 @@ describe("a merge past the branch rules' strip", () => {
     });
     const strip = inLanguage("de", () => skipRulesStrip(review, "GitHub"));
     expect(strip).toContain(
-      '<div class="inf-call-line" data-inf-call-line>#500 bei 31b7187 · Squash · überspringt</div>',
+      '<div class="gm-call-line" data-gm-call-line>#500 bei 31b7187 · Squash · überspringt</div>',
     );
     expect(strip).toContain(
-      '<li data-inf-skip="rule">ein Review vor dem Zusammenführen <span class="inf-muted">· Regelsatz main</span></li>',
+      '<li data-gm-skip="rule">ein Review vor dem Zusammenführen <span class="gm-muted">· Regelsatz main</span></li>',
     );
     expect(strip).toContain(
-      '<li data-inf-skip="rule">erforderliche Überprüfungen <span class="inf-muted">· Regelsatz main</span></li>',
+      '<li data-gm-skip="rule">erforderliche Überprüfungen <span class="gm-muted">· Regelsatz main</span></li>',
     );
   });
 
@@ -175,7 +175,7 @@ describe("a merge past the branch rules' strip", () => {
       ),
     );
     expect(strip).toContain(
-      '<li data-inf-skip="rule">required checks <span class="inf-muted">· Regelsatz main</span></li>',
+      '<li data-gm-skip="rule">required checks <span class="gm-muted">· Regelsatz main</span></li>',
     );
   });
 });

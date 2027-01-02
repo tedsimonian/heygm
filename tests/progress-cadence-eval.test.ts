@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { EvalRun } from "../scripts/evals/approvalHandoff.ts";
 import { scoreProgressAfterFold, scoreProgressCadence } from "../scripts/evals/progressCadence.ts";
 
-// INF-11054 item 3: a case cut at its call allowance never reached its closing report, and the
+// A case cut at its call allowance never reached its closing report, and the
 // cadence scorers passed it on the saved plan alone.
 const run = (endedNormally: boolean, state: Record<string, unknown>): EvalRun =>
   ({ endedNormally, calls: [], state, review: {} }) as unknown as EvalRun;

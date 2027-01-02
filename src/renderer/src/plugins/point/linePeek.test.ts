@@ -5,7 +5,7 @@ import { framePanelActions } from "../panelActions";
 import { panelPoint } from "../panelPoint";
 import { taskPeek } from "./taskPeek";
 
-// INF-1761's approved line summary must read only a line feed.recent actually presented.
+// An earlier task's approved line summary must read only a line feed.recent actually presented.
 const words = feedLineFrom({
   type: "user_turn",
   text: "Check the release notes before publishing the next alpha.",

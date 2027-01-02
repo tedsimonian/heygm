@@ -2,13 +2,13 @@ import XCTest
 
 /// The task-files part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-9315's plan, part files-place-phone, as the captain answered it: the phone's task record has the Mac's Files
-    /// tab, in the Mac's place (Info, Cards, Files, Activity, Crewmate) with the number of items beside it, and the
+    /// A plan, part files-place-phone, as the person answered it: the phone's task record has the Mac's Files
+    /// tab, in the Mac's place (Info, Cards, Files, Activity, Helper) with the number of items beside it, and the
     /// Mac's list: one group per card, newest card first, under a link that opens that card; a group's files are a
     /// card's rows with Open, its pictures thumbnails that open the picture viewer, which steps through every picture of
     /// the list, its recordings thumbnails that play, and its sound clips rows with Listen.
     /// Data: one task's two cards (`raiseTaskFiles`, tests/helpers/phoneTaskFiles.ts), each kept and verified as the
-    /// host keeps a crewmate's card: the past card holds the letter, the gauge note and two pictures, the open card the
+    /// host keeps a helper's card: the past card holds the letter, the gauge note and two pictures, the open card the
     /// same letter, the repair form, the gauge picture again, a picture of its own, a recording and a sound clip.
     /// Completion: the tab reads 8 in its place; the open card's group comes first with the letter and the form, then the
     /// past card's with only the gauge note, since the letter is listed once by the newest card holding it; the viewer
@@ -16,7 +16,7 @@ extension PhoneJourney {
     /// plays to its end; Listen plays the clip in a strip that goes when another tab shows; Open shows the letter in the
     /// system viewer; the past card's link shows that card on Home. The same record's Timeline tab (#457) sits after
     /// Info and before Cards and draws the desktop's lanes, and a press on a lane lists its stretches. In Arabic with
-    /// Egypt's digits (INF-14151), the viewer opened at the second picture counts it ٢ من ٣.
+    /// Egypt's digits, the viewer opened at the second picture counts it ٢ من ٣.
     func testTaskFiles() async throws {
         // The check's simulators have no sound device, so a clip keeps its time on the app's stand-in clock.
         app.launchEnvironment["HEYGM_TEST_SOUND_CLOCK"] = "1"
@@ -70,9 +70,9 @@ extension PhoneJourney {
         XCTAssertTrue(filesTab.waitForPresence(timeout: 10), "The record has no Files tab\n\(app.debugDescription)")
         XCTAssertEqual(filesTab.label, "Files")
         XCTAssertEqual(filesTab.value as? String, "\(count)")
-        let order = ["info", "cards", "files", "activity", "crewmate"].map { app.buttons["record-tab-\($0)"] }
+        let order = ["info", "cards", "files", "activity", "helper"].map { app.buttons["record-tab-\($0)"] }
         XCTAssertTrue(order.allSatisfy(\.exists), app.debugDescription)
-        XCTAssertEqual(order.map(\.frame.minX), order.map(\.frame.minX).sorted(), "The tabs run Info, Cards, Files, Activity, Crewmate")
+        XCTAssertEqual(order.map(\.frame.minX), order.map(\.frame.minX).sorted(), "The tabs run Info, Cards, Files, Activity, Helper")
         tapOnPhone(filesTab)
 
         // One group per card, newest first, each under its card's link.
@@ -152,7 +152,7 @@ extension PhoneJourney {
         revealInRecord(olderLink); tapOnPhone(olderLink)
         XCTAssertTrue(cardHeading(olderTitle).waitForPresence(timeout: 20), app.debugDescription)
 
-        // INF-14151: in Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
+        // In Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
         // place in the same digits as the total, ٢ من ٣ at the second of three, never 2 من ٣. Foundation may set the
         // place apart as its own direction (U+2068 and U+2069 around it), so the count reads as either form.
         app.terminate()

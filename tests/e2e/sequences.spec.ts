@@ -119,14 +119,14 @@ const DISCARD_WORDS = [DISCARDED_LINE, settlingText("discard", undefined, false)
  * than one step becomes an ordinary parent task with child steps (a
  * one-step ask is one task with no parent), and every hand-off between the
  * steps runs through primitives the host already has - a planned child
- * naming its basis, `update_task start_policy: when-ready` on the wake the Firstmate
+ * naming its basis, `update_task start_policy: when-ready` on the wake the GM
  * already gets, the basis section in the next step's brief, and a parent no
- * crewmate holds closing with its last child.
+ * helper holds closing with its last child.
  *
- * The mock Firstmate follows the served instructions by script (the point
+ * The mock GM follows the served instructions by script (the point
  * is the host's record, the hand-off, the brief and the parent's close,
  * not the model's judgment); everything else is the real app: the real
- * Firstmate turn and tools, real crewmate sessions, the real card chrome
+ * GM turn and tools, real helper sessions, the real card chrome
  * and click, the real settle, the real now panel.
  */
 
@@ -135,7 +135,7 @@ let userDataDir: string;
 
 test.beforeAll(async () => {
   userDataDir = scratchDir("heygm-sequences-");
-  // Two bugs a reader's offer rows filed for later, as the captain's Keep for
+  // Two bugs a reader's offer rows filed for later, as the person's Keep for
   // later files them: a reproduce step on the open issue, waiting until
   // someone starts it.
   const db = openDatabase(userDataDir);
@@ -154,7 +154,7 @@ test.beforeAll(async () => {
       shape: buildRowShape(offer),
       repoId: null,
       startPolicy: "on-request",
-      actor: "captain",
+      actor: "person",
     });
   }
   db.close();
@@ -204,8 +204,8 @@ async function servedBrief(needle: string): Promise<string> {
 }
 
 /**
- * The card a served brief hands over as a file (FI3-700), read the way the
- * crewmate opens it. The brief is the served request's JSON text, so its
+ * The card a served brief hands over as a file, read the way the
+ * helper opens it. The brief is the served request's JSON text, so its
  * line breaks and a Windows path's backslashes are escaped.
  */
 function handedCard(brief: string): { file: string; body: string } {
@@ -231,7 +231,7 @@ async function cardShown(page: Page, title: string): Promise<void> {
 }
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
-test("a feature ask: plan, the captain's choice, the grounded implement step, and the parent's close", async ({}, testInfo) => {
+test("a feature ask: plan, the person's choice, the grounded implement step, and the parent's close", async ({}, testInfo) => {
   const { page } = launched;
   await ask(page, SEQ_FEATURE_ASK);
 
@@ -257,8 +257,8 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
     startPolicy: "on-request",
   });
 
-  // The planner's proposal card; the captain says a word under it, then
-  // chooses. The choice is what tells the Firstmate the next step's turn
+  // The planner's proposal card; the person says a word under it, then
+  // chooses. The choice is what tells the GM the next step's turn
   // has come.
   await cardShown(page, SEQ_PLAN_CARD_TITLE);
   const reply = cardReply(page).field;
@@ -288,7 +288,7 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
     closedReason: "answered",
   });
 
-  // The Firstmate started the implement step on that wake, grounded: its
+  // The GM started the implement step on that wake, grounded: its
   // basis answered, so the served brief carries what the plan established.
   await expect.poll(implementDetail, { timeout: 30_000 }).toMatchObject({ status: "active" });
   const brief = await servedBrief(SEQ_IMPLEMENT_GOAL);
@@ -327,15 +327,15 @@ test("a feature ask: plan, the captain's choice, the grounded implement step, an
       2,
     ),
   );
-  // The plan step recorded the final agreed spec - the captain's tweak
+  // The plan step recorded the final agreed spec - the person's tweak
   // included - and that record, with his choice, is what the implementer
   // starts from.
   expect(brief).toContain(SEQ_PLAN_FINAL_SPEC);
   expect(brief).toContain(`The user closed it by choosing \\"${SEQ_PLAN_CHOICE}\\".`);
   expect(brief).toContain(`- user: ${SEQ_THREAD_REPLY}`);
   expect(brief).toContain(JSON.stringify('sample-count: "4", changed').slice(1, -1));
-  // The document's implement line reached the crewmate word for word, as a
-  // constraint under the captain's words, which outrank it.
+  // The document's implement line reached the helper word for word, as a
+  // constraint under the person's words, which outrank it.
   const words = brief.indexOf(
     `outrank every elaboration below, including your own:\\n${SEQ_FEATURE_ASK}`,
   );
@@ -424,7 +424,7 @@ test("a plan saved for later: Save and defer files its build on request, and Sta
   await expect.poll(buildDetail, { timeout: 30_000 }).toMatchObject({ status: "active" });
 
   // The builder starts from the saved plan: its recorded spec, the card
-  // whole, the answer picked and the choice, under the captain's words.
+  // whole, the answer picked and the choice, under the person's words.
   const brief = await servedBrief(SEQ_SAVED_BUILD_GOAL);
   writeFileSync(testInfo.outputPath("saved-build-brief.json"), brief);
   expect(brief).toContain(`grounded in ${plan.key}`);
@@ -446,8 +446,8 @@ test("an ask for a prototype is a plan whose card is a playable preview, and App
   const { page } = launched;
   await ask(page, SEQ_PROTOTYPE_ASK);
 
-  // The plan line of the sequences guide the Firstmate read sends the ask to one read-only
-  // plan step, no parent, and reaches its crewmate word for word.
+  // The plan line of the sequences guide the GM read sends the ask to one read-only
+  // plan step, no parent, and reaches its helper word for word.
   const plan = await rowTitled(page, SEQ_PROTOTYPE.plan);
   const planDetail = detailOf(page, plan.id);
   await expect.poll(planDetail, { timeout: 30_000 }).toMatchObject({
@@ -481,7 +481,7 @@ test("an ask for a prototype is a plan whose card is a playable preview, and App
   });
   expect((await planDetail()).events.filter((event) => event.kind === "steered")).toHaveLength(0);
 
-  // The Firstmate starts one builder grounded on the plan; its brief carries
+  // The GM starts one builder grounded on the plan; its brief carries
   // the card whole as a file, the choice and the staged setting.
   const build = await rowTitled(page, SEQ_PROTOTYPE.build);
   await expect.poll(detailOf(page, build.id), { timeout: 30_000 }).toMatchObject({
@@ -537,12 +537,12 @@ test("a bug that reproduces: the fix starts on the reproduction, and the reprodu
   const fix = await rowTitled(page, SEQ_BUG_YES.fix);
   const fixDetail = detailOf(page, fix.id);
   const reproduceDetail = detailOf(page, reproduce.id);
-  // The reproduce step is an answer: the Firstmate declares it read-only, as its guide says.
+  // The reproduce step is an answer: the GM declares it read-only, as its guide says.
   await expect.poll(reproduceDetail, { timeout: 30_000 }).toMatchObject({
     deliverable: "answer",
   });
 
-  // "reproduced: yes" is the Firstmate's cue: the fix starts grounded on
+  // "reproduced: yes" is the GM's cue: the fix starts grounded on
   // the reproduction...
   await expect.poll(fixDetail, { timeout: 30_000 }).toMatchObject({
     status: "active",
@@ -554,7 +554,7 @@ test("a bug that reproduces: the fix starts on the reproduction, and the reprodu
   // An answer's scratch copy holds nothing of its answer: no branch is named.
   for (const words of START_FROM_WORDS) expect(brief).not.toContain(words);
 
-  // ...and the reproduce step, a step the Firstmate ran, closes as answered:
+  // ...and the reproduce step, a step the GM ran, closes as answered:
   // its answer was used, never thrown away.
   await expect.poll(reproduceDetail, { timeout: 30_000 }).toMatchObject({
     status: "done",
@@ -570,7 +570,7 @@ test("a bug that reproduces: the fix starts on the reproduction, and the reprodu
   }
   // Closing state above proves the answer was retained; a pinned brief may
   // legitimately explain that the answer task's scratch copy is discarded.
-  // A step the Firstmate runs was told its report is the answer handed on.
+  // A step the GM runs was told its report is the answer handed on.
   expect(await servedBrief(seqGoal(SEQ_BUG_YES.reproduce))).toContain(
     "Your report is that answer and is handed to the next step verbatim",
   );
@@ -585,14 +585,14 @@ test("a check the build waits on closes answered into the build, and the build i
   const check = await rowTitled(page, SEQ_CHECKED.check);
   const buildDetail = detailOf(page, build.id);
   const checkDetail = detailOf(page, check.id);
-  // The build is under way, and the check is a step of the Firstmate's own
+  // The build is under way, and the check is a step of the GM's own
   // that the build waits on: while it is live it holds the build's merge.
   await expect.poll(checkDetail, { timeout: 30_000 }).toMatchObject({
     deliverable: "answer",
     blocks: [build.key],
   });
 
-  // The check passes, and the Firstmate closes it as answered: nothing names
+  // The check passes, and the GM closes it as answered: nothing names
   // it as a basis, but the build that waited on it is where its answer went.
   await expect.poll(checkDetail, { timeout: 30_000 }).toMatchObject({
     status: "done",
@@ -612,7 +612,7 @@ test("a check the build waits on closes answered into the build, and the build i
   });
 });
 
-test("a repro the captain asked to see is his: the Firstmate leaves it, and his click closes it", async () => {
+test("a repro the person asked to see is his: the GM leaves it, and his click closes it", async () => {
   const { page } = launched;
   await ask(page, SEQ_BUG_SHOWN_ASK);
   const reproduce = await rowTitled(page, SEQ_BUG_SHOWN.reproduce);
@@ -623,7 +623,7 @@ test("a repro the captain asked to see is his: the Firstmate leaves it, and his 
   await cardShown(page, SEQ_SHOWN_REPRO_TITLE);
 
   // He says to start the fix before choosing: the fix starts, and the
-  // Firstmate leaves the repro alone - it is his, not a step of its own.
+  // GM leaves the repro alone - it is his, not a step of its own.
   await ask(page, SEQ_START_SHOWN_FIX);
   await expect.poll(detailOf(page, fix.id), { timeout: 30_000 }).toMatchObject({
     status: "active",
@@ -640,7 +640,7 @@ test("a repro the captain asked to see is his: the Firstmate leaves it, and his 
   const close = (await reproduceDetail()).events.find(
     (event) => (event.data as { reason?: string } | null)?.reason === "answered",
   );
-  expect(close).toMatchObject({ actor: "captain", text: `chose "${SEQ_SHOWN_FIX_LABEL}"` });
+  expect(close).toMatchObject({ actor: "person", text: `chose "${SEQ_SHOWN_FIX_LABEL}"` });
 });
 
 test("a bug that does not reproduce: the owner shows the decision and no fix starts", async () => {
@@ -656,15 +656,13 @@ test("a bug that does not reproduce: the owner shows the decision and no fix sta
   expect(cards.filter((card) => card.title === SEQ_NOT_REPRODUCED_TITLE)).toHaveLength(1);
   expect(cards.find((card) => card.title === SEQ_NOT_REPRODUCED_TITLE)).toMatchObject({
     taskId: reproduce.id,
-    author: "crewmate",
+    author: "helper",
   });
-  expect(cards.some((card) => card.taskId === reproduce.id && card.author === "firstmate")).toBe(
-    false,
-  );
+  expect(cards.some((card) => card.taskId === reproduce.id && card.author === "gm")).toBe(false);
   expect(await detailOf(page, fix.id)()).toMatchObject({ status: "open" });
 });
 
-/** The captain's Start on a task waiting in the backlog, from its record. */
+/** The person's Start on a task waiting in the backlog, from its record. */
 async function startFromRecord(page: Page, key: string): Promise<void> {
   await expandDock(page, "now");
   await openGroup(page, "backlog");
@@ -686,7 +684,7 @@ test("a Build row's bug that reproduces: the fix starts built on the reproductio
     deliverable: "answer",
   });
   await startFromRecord(page, reproduce.key);
-  // Its crewmate starts from the row's goal and why and where they came
+  // Its helper starts from the row's goal and why and where they came
   // from, never the issue's number or link.
   const started = await servedBrief(CLICKED_ROW_PROVENANCE);
   expect(started).toContain(SEQ_ROW_YES.goal);
@@ -707,7 +705,7 @@ test("a Build row's bug that reproduces: the fix starts built on the reproductio
   });
 });
 
-test("a Build row's bug that does not reproduce: its crewmate's card offers asking the reporter, keeping it or closing it", async () => {
+test("a Build row's bug that does not reproduce: its helper's card offers asking the reporter, keeping it or closing it", async () => {
   const { page } = launched;
   const reproduce = await rowTitled(page, SEQ_ROW_NO.reproduce);
   await startFromRecord(page, reproduce.key);
@@ -717,7 +715,7 @@ test("a Build row's bug that does not reproduce: its crewmate's card offers aski
   const cards = await page.evaluate(() => window.heygm.cards.list());
   expect(cards.find((card) => card.title === SEQ_ROW_NOT_REPRODUCED_TITLE)).toMatchObject({
     taskId: reproduce.id,
-    author: "crewmate",
+    author: "helper",
   });
   await expect
     .poll(async () => (await detailOf(page, reproduce.id)()).outcome ?? "", { timeout: 30_000 })

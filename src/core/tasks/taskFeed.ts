@@ -12,9 +12,9 @@ import {
 } from "@shared/i18n/said";
 import { slotSchema } from "@shared/modelSlots";
 import {
-  crewProblemSaid,
   failureRetryOf,
   retriedProblemLine,
+  studioProblemSaid,
   typedFailureOf,
   unretriedProblemSaid,
 } from "@shared/plainProblem";
@@ -28,10 +28,10 @@ import type { TaskService } from "./taskService";
  * The feed as a view over the task record (task-system design section 11,
  * P3). A feed-worthy timeline event (`task_events.feed = 1`) becomes one
  * feed line authored HERE from the event and its record, in one place for
- * both carriers: the live `task_event` FmEvent the core emits after the
- * commit, and `inf:feed:recent`, which reads the same rows back. The few
- * task-less lines (the captain's own turn, a note, a fleet operation, the
- * Firstmate's failed turn) still persist through `activity_events`; the
+ * both carriers: the live `task_event` GmEvent the core emits after the
+ * commit, and `gm:feed:recent`, which reads the same rows back. The few
+ * task-less lines (the person's own turn, a note, a fleet operation, the
+ * GM's failed turn) still persist through `activity_events`; the
  * two are merged by time.
  *
  * Task lines carry only the update ("Started", "Reported: summary") and
@@ -42,7 +42,7 @@ import type { TaskService } from "./taskService";
  */
 
 /**
- * The fold every settle line of a task shares (INF-1845): the captain's
+ * The fold every settle line of a task shares: the person's
  * click ("Merging #709"), what became of it ("Cannot merge: ...", a kept
  * merge's wait), and the close that merged or discarded it. Activity shows
  * only the newest, so one merge is one line; the timeline keeps each.
@@ -90,7 +90,7 @@ export function savedSaid(value: unknown): Said | undefined {
  */
 const NOTED_MERGE_ENDS: Partial<Record<string, MessageName>> = {
   recordNoteMergeKeptEndedApp: "feedNotedMergeKeptEndedApp",
-  recordNoteMergeKeptEndedCaptain: "feedNotedMergeKeptEndedCaptain",
+  recordNoteMergeKeptEndedPerson: "feedNotedMergeKeptEndedPerson",
   recordNoteMergeKeptEndedDirection: "feedNotedMergeKeptEndedDirection",
   recordNoteMergeQueuedEndedToo: "feedNotedMergeQueuedEndedToo",
   keptEndedChanged: "feedNotedMergeEndedChanged",
@@ -143,7 +143,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       break;
     case "report": {
       // A finished report is followed by its task's own Finished line, so
-      // it writes none of its own (INF-1845).
+      // it writes none of its own.
       if (data.finished === true) return null;
       const summary = text(data.summary) ?? reportSummary(event.text);
       fact = summary ? said("feedReported", { summary }) : said("feedReportedBare");
@@ -160,10 +160,10 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       const retry = failureRetryOf(data.retry);
       // Only the honest retry tries again, and its line says so; any other
       // failure, fatal or not, in words no rule names says who hears it.
-      // Only a crewmate's turn or merge leaves its task alive after a failure,
+      // Only a helper's turn or merge leaves its task alive after a failure,
       // and a later return to the queue clears the assignee, never who heard it.
       const problem = retry
-        ? crewProblemSaid(error, typed)
+        ? studioProblemSaid(error, typed)
         : unretriedProblemSaid(error, typed, !fatal || Boolean(record.assignee));
       const words = typeof problem === "string" ? problem : englishOf(problem);
       // A custom connection's refused request keeps the server's own reason
@@ -185,7 +185,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
     }
     case "landed":
     case "merged":
-      // The close carries the change and where it went in (INF-1845).
+      // The close carries the change and where it went in.
       fact = savedSaid(data.lineSaid);
       written = fact ? undefined : text(data.line);
       if (!fact && !written) fact = said("feedMerged");
@@ -196,21 +196,21 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       const carriedBy = text(data.carriedBy);
       const choice = text(data.choice);
       if (status === "done" && reason === "superseded" && carriedBy) {
-        // Work another task carries on (INF-1825): one line, no note.
+        // Work another task carries on: one line, no note.
         fact = said("feedCarriedOnBy", { key: carriedBy });
       } else if (status === "dropped" && sentence) {
-        // A drop the first mate made carries its own sentence (INF-547):
+        // A drop the GM made carries its own sentence:
         // the line says what the drop was, the same words as its note.
         fact = droppedSaid(sentence);
       } else if (data.container === true) {
-        // A parent that carried no crewmate closed with its children (the
+        // A parent that carried no helper closed with its children (the
         // container rule): its line says what became of the work under it.
         fact = reason === "finished" ? said("feedContainerFinished") : said("feedContainerStopped");
       } else if (reason === "answered" && choice) {
-        // The captain's own choice on the answer's card (INF-1845).
+        // The person's own choice on the answer's card.
         fact = said("feedYouChose", { choice });
       } else if (reason === "answered" && data.signedOff === true) {
-        // Its crewmate's sign-off under the captain's reply, never their click (INF-5563).
+        // Its helper's sign-off under the person's reply, never their click.
         fact = said("feedSignedOff");
       } else if (
         reason === "answered" &&
@@ -219,7 +219,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
           data.reported === true)
       ) {
         // An answer the next task took as its basis, a step a live task
-        // waited on, or a step whose reported answer the first mate passed
+        // waited on, or a step whose reported answer the GM passed
         // on itself (settle_task done, why answered): it was used, not thrown away.
         fact = said("feedAnsweredWith", { answer: event.text.replace(/^answered - /, "") });
       } else if (reason === "answered") {
@@ -262,7 +262,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       // a row on its task (`data.feedLine`), is said as it was written,
       // with the fact its writer saved beside it, if any.
       const why = text(data.why);
-      if (text(data.ledger) === "verdict") fact = said("feedFirstMateSaid", { text: event.text });
+      if (text(data.ledger) === "verdict") fact = said("feedGmSaid", { text: event.text });
       else if (typeof data.undelivered === "number" && why) fact = said("feedUndelivered", { why });
       else if (text(data.servedModel) || data.feedLine === true) {
         fact = savedSaid(data.said);
@@ -318,7 +318,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
     taskKey: record.key,
     event: event.kind,
     // Every line but a report's is the host's own words; a report's is the
-    // crewmate's summary, whose "this computer" is wherever it ran.
+    // helper's summary, whose "this computer" is wherever it ran.
     ...(event.kind === "report" ? {} : { saidHere: true as const }),
   };
 }
@@ -328,10 +328,10 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
  * merged with the task-less activity lines, cut to `limit`. Programs and
  * their direct parts occupy one progress row; their full events stay on
  * each record. The event store folds before limiting, so a program's many
- * parts cannot crowd unrelated work out of the retained view (INF-1137).
+ * parts cannot crowd unrelated work out of the retained view.
  * A line its writer marked to show once per task (`data.feedOnce`, such
  * as queued guidance going out, or a settle's `SETTLE_FOLD`) appears only
- * at its newest; the timeline keeps every one. Each line in the first mate's
+ * at its newest; the timeline keeps every one. Each line in the GM's
  * computer's own words says so (`saidHere`), for a computer that controls
  * it to name that computer where the line says this computer.
  */
@@ -386,7 +386,7 @@ export function recentFeed(tasks: TaskService, activity: ActivityStore, limit: n
     const line = taskFeedLine(record, event);
     return line ? [line] : [];
   });
-  // Every task-less line but the captain's own turn is the first mate's
+  // Every task-less line but the person's own turn is the GM's
   // computer's words (`saidHere`).
   const ownLines = activity
     .recent(limit)

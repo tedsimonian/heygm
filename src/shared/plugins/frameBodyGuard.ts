@@ -78,8 +78,8 @@ function eachScript(nodes: Nodes, visit: (script: ScriptNode) => void): void {
 /**
  * The kept files a card body's own `<script>` elements name: the only
  * libraries its frame runs, the only binary files its frame may ask the
- * bridge for (`inf.bytes`), and the files a computer that runs work sends
- * its home before the card (docs/helper.md). Read by the parser that guards
+ * bridge for (`gm.bytes`), and the files a computer that runs work sends
+ * its home before the card (docs/work-mode.md). Read by the parser that guards
  * the body, so an address in words, a comment or an attribute names nothing.
  */
 export function cardLibraryNames(body: string): CardLibraryNames {

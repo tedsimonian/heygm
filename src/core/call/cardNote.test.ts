@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { cardNote } from "./cardNote";
 
 /**
- * INF-15539: on a call the voice gets the card in front's title, words and
+ * On a call the voice gets the card in front's title, words and
  * choices (docs/live-voice.md, "The card in front"), but a long card's note
- * was cut through a word ("...those crews k…") and lost every choice. The
+ * was cut through a word ("...those studios k…") and lost every choice. The
  * title and choices are to go whole, the words to end at a sentence or a
  * word, and the note to say in plain words that the card goes on.
  *
- * INF-15545: the voice answers the card in front as the captain's hand would,
+ * The voice answers the card in front as the person's hand would,
  * so the note names what `heygm-axi card show` prints - the version, each
  * button's id and words, and each question's name, kind, options, required
  * and recommended marks - and what the card's draft holds now.
@@ -20,7 +20,7 @@ const card = (fields: { title: string; body: string; labels: string[] }) =>
     id: "card-export-review",
     title: fields.title,
     body: fields.body,
-    author: "crewmate",
+    author: "helper",
     meta: "Export reports as one spreadsheet",
     priority: 1,
     status: "ready",
@@ -90,7 +90,7 @@ describe("the card note a call gives the voice", () => {
         '<label><input type="radio" name="day" value="thu" checked> Thursday</label></fieldset>',
         '<p><label>Version <input name="version" value="2.4" required></label></p>',
       ].join(""),
-      author: "crewmate",
+      author: "helper",
       meta: "Release",
       priority: 1,
       status: "ready",
@@ -110,12 +110,12 @@ describe("the card note a call gives the voice", () => {
       body: [
         "<p>The release is ready.</p>",
         "<fieldset><legend>Release day</legend>",
-        '<label><input type="radio" name="day" value="tue" required data-inf-recommended> Tuesday</label>',
+        '<label><input type="radio" name="day" value="tue" required data-gm-recommended> Tuesday</label>',
         '<label><input type="radio" name="day" value="thu" required> Thursday</label>',
-        '<label><input type="radio" name="day" value="other" data-inf-write-in> Something else</label></fieldset>',
+        '<label><input type="radio" name="day" value="other" data-gm-write-in> Something else</label></fieldset>',
         '<label for="release-name">Release name</label><input id="release-name" name="release_name">',
       ].join(""),
-      author: "crewmate",
+      author: "helper",
       meta: "Release",
       priority: 1,
       status: "ready",

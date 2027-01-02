@@ -7,7 +7,7 @@ import {
 } from "../scripts/generate-review-fingerprints.ts";
 import { generatedJson, parseRecords, recordLine, reviewed } from "../scripts/review-records.ts";
 
-// INF-17300's part batch-fingerprints: "the batch only recomputes values for
+// An earlier task's part batch-fingerprints: "the batch only recomputes values for
 // text whose changes each passed that check" - on a change's own branch, a
 // text edited without a recorded re-read still fails, and a batch writes a
 // fingerprint only when every change to the text recorded it.

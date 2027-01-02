@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { replaySession } from "../scripts/replay/engine";
-import { discoverSources } from "../scripts/replay-captain-session";
+import { discoverSources } from "../scripts/replay-person-session";
 
-// INF-1430 piece 2: reconstruct the first mate's nine operation declarations,
+// Reconstruct the GM's nine operation declarations,
 // not a live-model score. Real host owners must keep code chores as changes.
 it("replays the nine operations as effects and keeps chores as changes", async () => {
   const root = "tests/fixtures/operations-deliverable";
@@ -15,8 +15,8 @@ it("replays the nine operations as effects and keeps chores as changes", async (
   }[];
   const result = await replaySession(discoverSources({ name: "operations-deliverable", root }));
   expect(result.fidelity).toMatchObject({
-    recorded_captain_turns: cases.length,
-    replayed_captain_turns: cases.length,
+    recorded_person_turns: cases.length,
+    replayed_person_turns: cases.length,
     missing_tools: [],
     settle_timeouts: 0,
   });

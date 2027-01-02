@@ -730,7 +730,7 @@ class PhoneHome(
 
     /**
      * Writes the widget's record of `session`, the computer shown, each time what Home shows of it changes: its board,
-     * its cards, its name or the app's colors. The sample writes nothing. The board changes at every push while the crew
+     * its cards, its name or the app's colors. The sample writes nothing. The board changes at every push while the studio
      * works, and the record is worked out over every task, so it is worked out and compared off the main thread, which
      * `scope` runs on (docs/android.md, "The home screen widget").
      */
@@ -788,7 +788,7 @@ class PhoneHome(
     }
 
     /**
-     * Message your first mate's one send, through the message box's own send: words alone, as one plain string while the
+     * Message your GM's one send, through the message box's own send: words alone, as one plain string while the
      * computer lets this phone only read. It runs in the app's scope, so a send the shortcut stopped waiting for still
      * settles what the app shows.
      */

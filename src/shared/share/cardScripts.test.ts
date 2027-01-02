@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cardCarriesScripts } from "./cardScripts";
 
-// The captain's pick on the shared card page: "Show the warning page for cards with scripts". The rule: a card body
+// The person's pick on the shared card page: "Show the warning page for cards with scripts". The rule: a card body
 // carrying a script in any form - a script element, an on-attribute, a javascript: address, or any of those inside
 // an inline frame's srcdoc - is told apart from one that carries none, whatever else the card holds.
 
@@ -18,7 +18,7 @@ const PLAIN = [
   "<details open><summary>More</summary><p>Only <code>onclick=</code> in words, and javascript: as a word.</p></details>",
   '<a href="https://example.com/javascript:/docs">a page about javascript:</a>',
   '<img src="data:image/png;base64,iVBORw0KGgo=" alt="A diagram">',
-  '<p data-inf-target="12" data-online="yes">Data attributes that start with on are not handlers.</p>',
+  '<p data-gm-target="12" data-online="yes">Data attributes that start with on are not handlers.</p>',
   "<pre>&lt;script&gt;alert(1)&lt;/script&gt;</pre>",
   '<iframe srcdoc="&lt;p&gt;A quiet frame&lt;/p&gt;" title="Note"></iframe>',
 ];

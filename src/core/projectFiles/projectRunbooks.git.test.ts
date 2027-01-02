@@ -1,12 +1,12 @@
 /**
  * Runbooks a repository's own `.heygm/runbooks/` folder brings, read
  * from real git by the real reader into the real `Runbooks` serving
- * (INF-14675's approved plan, part 1; docs/project-files.md, "Runbooks").
+ * (an approved plan, part 1; docs/project-files.md, "Runbooks").
  * The plan's rules, each checked over seeded or bounded cases:
  *
- * - Only approved versions serve: the version the captain's Add it showed,
- *   one every commit to which landed through a merge the captain clicked,
- *   or one the captain applied.
+ * - Only approved versions serve: the version the person's Add it showed,
+ *   one every commit to which landed through a merge the person clicked,
+ *   or one the person applied.
  * - No file in the folder turns a runbook on, widens what the app does for
  *   it, or serves under another runbook's id.
  * - A runbook reaches only tasks of the project its repository is in,
@@ -28,7 +28,7 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { PANEL } from "../../../tests/helpers/pluginInstallerHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import type { CaptainMerge } from "./captainMerges";
+import type { PersonMerge } from "./personMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import {
   type ProjectRunbookCards,
@@ -58,13 +58,13 @@ function git(dir: string, ...args: string[]): string {
   ).trim();
 }
 
-/** A repository on main with one empty commit, and the merges the captain clicked in it. */
+/** A repository on main with one empty commit, and the merges the person clicked in it. */
 function repository(id: string) {
   const dir = scratchDir(`heygm-project-runbooks-${id}-`);
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: CaptainMerge[] = [];
+  const personMerges: PersonMerge[] = [];
   let branches = 0;
   const write = (files: Record<string, string | null>) => {
     for (const [path, body] of Object.entries(files)) {
@@ -80,21 +80,21 @@ function repository(id: string) {
   return {
     id,
     dir,
-    captainMerges,
+    personMerges,
     head: () => git(dir, "rev-parse", "main"),
     /** A commit straight on main: an autonomy merge, a teammate's push. */
     push(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "change");
     },
-    /** A squash merge the captain clicked: one commit on main, named by its receipt. */
-    captainSquash(files: Record<string, string | null>) {
+    /** A squash merge the person clicked: one commit on main, named by its receipt. */
+    personSquash(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
-    /** A merge commit the captain clicked, bringing in a branch of two commits. */
-    captainMerge(first: Record<string, string | null>, second: Record<string, string | null>) {
+    /** A merge commit the person clicked, bringing in a branch of two commits. */
+    personMerge(first: Record<string, string | null>, second: Record<string, string | null>) {
       const branch = `topic-${branches++}`;
       git(dir, "checkout", "-q", "-b", branch);
       write(first);
@@ -103,16 +103,16 @@ function repository(id: string) {
       git(dir, "commit", "--allow-empty", "-m", "second");
       git(dir, "checkout", "-q", "main");
       git(dir, "merge", "-q", "--no-ff", "-m", "merge", branch);
-      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
+      personMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
 type Repository = ReturnType<typeof repository>;
 
-/** A runbook folder's files: a manifest with a GM guide and one crew section served to every task. */
+/** A runbook folder's files: a manifest with a GM guide and one studio section served to every task. */
 function runbookFiles(
   folder: string,
-  words: { crew: string; guide?: string },
+  words: { studio: string; guide?: string },
   manifest: Record<string, unknown> = {},
 ): Record<string, string> {
   const root = `.heygm/runbooks/${folder}`;
@@ -121,17 +121,17 @@ function runbookFiles(
       id: folder,
       name: folder.replace(/^./, (first) => first.toUpperCase()),
       description: `How ${folder} work goes.`,
-      firstmate: "firstmate.md",
-      firstmateWhen: `When ${folder} work comes up.`,
-      crew: { file: "crew.md" },
+      gm: "gm.md",
+      gmWhen: `When ${folder} work comes up.`,
+      studio: { file: "studio.md" },
       ...manifest,
     }),
-    [`${root}/firstmate.md`]: words.guide ?? `Guide for ${folder}.`,
-    [`${root}/crew.md`]: words.crew,
+    [`${root}/gm.md`]: words.guide ?? `Guide for ${folder}.`,
+    [`${root}/studio.md`]: words.studio,
   };
 }
 
-/** A task's facts in a repository: every crew section with no selector serves it. */
+/** A task's facts in a repository: every studio section with no selector serves it. */
 function taskIn(repoId: string): RunbookFacts {
   return {
     kind: "implement",
@@ -206,7 +206,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
         .map((repo) => ({ id: repo.id, name: repo.id, path: repo.dir })),
     projectOf,
     head: async (dir) => git(dir, "rev-parse", "main"),
-    captainMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.captainMerges ?? [],
+    personMerges: (repoId) => repos.find((repo) => repo.id === repoId)?.personMerges ?? [],
     notify: () => {},
     runbooks: projectRunbooks,
     now: () => NOW,
@@ -226,8 +226,8 @@ function world(repos: Repository[], projects: Map<string, string>) {
     again.bindCards(host);
     return again;
   };
-  const crewText = (repoId: string) => runbooks.crew(taskIn(repoId)).text;
-  const servedIds = (repoId: string) => runbooks.crew(taskIn(repoId)).served.map((one) => one.id);
+  const studioText = (repoId: string) => runbooks.studio(taskIn(repoId)).text;
+  const servedIds = (repoId: string) => runbooks.studio(taskIn(repoId)).served.map((one) => one.id);
   const faults = (repo: Repository): ProjectFileFault[] =>
     reader.faults().find((one) => one.repoId === repo.id)?.faults ?? [];
   return {
@@ -240,7 +240,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
     here,
     read,
     addIt,
-    crewText,
+    studioText,
     servedIds,
     faults,
     view: (id: string) => runbooks.list().find((book) => book.id === id),
@@ -255,14 +255,14 @@ function world(repos: Repository[], projects: Map<string, string>) {
   };
 }
 
-const RELEASE = runbookFiles("release", { crew: "Tag each release from main." });
+const RELEASE = runbookFiles("release", { studio: "Tag each release from main." });
 
 describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
   // Plan, done-when 1: a default branch that adds the folder shows Release off, and nothing of it serves.
   it("arrives off under its project, and nothing of it serves", async () => {
     const repo = repository("harbour");
     repo.push(RELEASE);
-    const { read, view, crewText, runbooks } = world([repo], new Map([["harbour", "har"]]));
+    const { read, view, studioText, runbooks } = world([repo], new Map([["harbour", "har"]]));
     await read(repo);
     const id = projectRunbookId("harbour", "release");
     expect(view(id)).toMatchObject({
@@ -272,11 +272,11 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
       project: { id: "har", name: "har", repository: { id: "harbour" }, commit: repo.head() },
     });
     expect(view(id)?.source).toBeUndefined();
-    expect(crewText("harbour")).not.toContain("Tag each release from main.");
-    expect(runbooks.firstmate().text).not.toContain(id);
+    expect(studioText("harbour")).not.toContain("Tag each release from main.");
+    expect(runbooks.gm().text).not.toContain(id);
   });
 
-  // Plan, done-when 2: the add card names the repository, commit and reach; after Add it, the crew of
+  // Plan, done-when 2: the add card names the repository, commit and reach; after Add it, the studio of
   // that project's tasks alone is served, and the guide index lists it for that project.
   it("turns on only through the add card, then serves its own project's tasks alone", async () => {
     const harbour = repository("harbour");
@@ -294,7 +294,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     const id = projectRunbookId("harbour", "release");
     w.runbooks.set(id, true);
     expect(w.view(id)).toMatchObject({ enabled: false, project: { asking: true } });
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
     const card = w.cards.at(-1);
     expect(card?.title).toBe("Add Release?");
     expect(card?.meta).toBe(`harbour ${harbour.head().slice(0, 12)}`);
@@ -302,18 +302,18 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(card?.body).toContain("Your GM's guides and the tasks of Harbour");
     await w.addIt(id);
     expect(w.view(id)).toMatchObject({ enabled: true });
-    expect(w.crewText("harbour")).toContain("Tag each release from main.");
-    expect(w.crewText("lighthouse")).not.toContain("Tag each release from main.");
-    expect(w.runbooks.firstmate().text).toContain(
+    expect(w.studioText("harbour")).toContain("Tag each release from main.");
+    expect(w.studioText("lighthouse")).not.toContain("Tag each release from main.");
+    expect(w.runbooks.gm().text).toContain(
       `- ${id} (Release): for project Harbour; When release work comes up.`,
     );
-    expect(w.runbooks.firstmateGuide(id).text).toBe("Guide for release.");
-    expect(w.runbooks.crew(taskIn("harbour")).served).toContainEqual({ id, source: "project" });
+    expect(w.runbooks.gmGuide(id).text).toBe("Guide for release.");
+    expect(w.runbooks.studio(taskIn("harbour")).served).toContainEqual({ id, source: "project" });
   });
 
-  // Plan, done-when 3: a captain-merged change reaches the next session with no click; a push outside
+  // Plan, done-when 3: a person-merged change reaches the next session with no click; a push outside
   // the app leaves the served text and waits for Apply, which moves it at the commit shown.
-  it("takes a change the captain merged at once, and holds any other for Apply", async () => {
+  it("takes a change the person merged at once, and holds any other for Apply", async () => {
     const repo = repository("harbour");
     repo.push(RELEASE);
     const w = world([repo], new Map([["harbour", "Harbour"]]));
@@ -321,18 +321,18 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     const id = projectRunbookId("harbour", "release");
     w.runbooks.set(id, true);
     await w.addIt(id);
-    repo.captainSquash(runbookFiles("release", { crew: "Tag each release and write its notes." }));
+    repo.personSquash(runbookFiles("release", { studio: "Tag each release and write its notes." }));
     await w.read(repo);
-    expect(w.crewText("harbour")).toContain("Tag each release and write its notes.");
+    expect(w.studioText("harbour")).toContain("Tag each release and write its notes.");
     expect(w.view(id)?.project?.waiting).toBeUndefined();
-    repo.push(runbookFiles("release", { crew: "Push every release straight to customers." }));
+    repo.push(runbookFiles("release", { studio: "Push every release straight to customers." }));
     await w.read(repo);
-    expect(w.crewText("harbour")).toContain("Tag each release and write its notes.");
+    expect(w.studioText("harbour")).toContain("Tag each release and write its notes.");
     expect(w.view(id)?.project?.waiting).toMatchObject({
       commit: repo.head(),
       files: [
         {
-          path: ".heygm/runbooks/release/crew.md",
+          path: ".heygm/runbooks/release/studio.md",
           change: "edit",
           before: "Tag each release and write its notes.",
           after: "Push every release straight to customers.",
@@ -343,7 +343,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
       "The runbook changed since Settings showed it",
     );
     await w.reader.applyRunbook("harbour", id, repo.head());
-    expect(w.crewText("harbour")).toContain("Push every release straight to customers.");
+    expect(w.studioText("harbour")).toContain("Push every release straight to customers.");
     expect(w.view(id)?.project?.waiting).toBeUndefined();
   });
 
@@ -356,13 +356,13 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     await w.read(repo);
     const id = projectRunbookId("harbour", "release");
     w.runbooks.set(id, true);
-    repo.push(runbookFiles("release", { crew: "Tag whatever is there." }));
+    repo.push(runbookFiles("release", { studio: "Tag whatever is there." }));
     await w.read(repo);
     await w.addIt(id);
-    expect(w.crewText("harbour")).toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).toContain("Tag each release from main.");
     await w.read(repo);
     expect(w.view(id)?.project?.waiting?.commit).toBe(repo.head());
-    expect(w.crewText("harbour")).not.toContain("Tag whatever is there.");
+    expect(w.studioText("harbour")).not.toContain("Tag whatever is there.");
   });
 
   // Plan, done-when 2 and 5: the add card names the project it reaches, so one whose repository moved
@@ -378,7 +378,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     projects.set("harbour", "Lighthouse");
     await w.addIt(id);
     expect(w.view(id)).toMatchObject({ enabled: false, project: { id: "Lighthouse" } });
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
     w.runbooks.set(id, true);
     projects.set("harbour", "Harbour");
     const gone = w.withdrawn.length;
@@ -391,7 +391,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
   it("refuses a manifest naming wakes by name, and nothing in it can be added", async () => {
     const repo = repository("harbour");
     repo.push(
-      runbookFiles("release", { crew: "Watch every comment." }, { wakes: ["pr-comments"] }),
+      runbookFiles("release", { studio: "Watch every comment." }, { wakes: ["pr-comments"] }),
     );
     const w = world([repo], new Map([["harbour", "Harbour"]]));
     await w.read(repo);
@@ -404,7 +404,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(w.view(id)?.error).toBeTruthy();
     expect(() => w.runbooks.set(id, true)).toThrow();
     expect(w.cards).toHaveLength(0);
-    expect(w.crewText("harbour")).not.toContain("Watch every comment.");
+    expect(w.studioText("harbour")).not.toContain("Watch every comment.");
     expect(w.runbooks.wakes().size).toBe(0);
   });
 
@@ -419,16 +419,16 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     w.runbooks.set(id, true);
     await w.addIt(id);
     projects.set("harbour", "Lighthouse");
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
     await w.read(repo);
     expect(w.view(id)).toMatchObject({ enabled: false, project: { id: "Lighthouse" } });
     expect(w.lines.at(-1)).toContain("moved with it and is off until you add it again");
     w.runbooks.set(id, true);
     expect(w.cards.at(-1)?.body).toContain("the tasks of Lighthouse");
     await w.addIt(id);
-    expect(w.crewText("harbour")).toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).toContain("Tag each release from main.");
     w.here.delete("harbour");
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
     w.reader.tick();
     expect(w.view(id)).toBeUndefined();
     expect(w.lines.at(-1)).toBe("removed the runbook from harbour");
@@ -436,16 +436,16 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     w.here.add("harbour");
     await w.read(repo);
     expect(w.view(id)).toMatchObject({ enabled: false });
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
   });
 
-  // The captain's stand_in answer on INF-14675 (in-place): `replaces` switches a built-in off
+  // The person's stand_in answer on an earlier task (in-place): `replaces` switches a built-in off
   // within its own project only, and the add card names it under Turns off.
   it("turns the built-in it replaces off for its own project's tasks alone", async () => {
     const harbour = repository("harbour");
     const lighthouse = repository("lighthouse");
     harbour.push(
-      runbookFiles("house-naming", { crew: "Name commits our way." }, { replaces: "naming" }),
+      runbookFiles("house-naming", { studio: "Name commits our way." }, { replaces: "naming" }),
     );
     const w = world(
       [harbour, lighthouse],
@@ -472,7 +472,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
   it("leaves a built-in the policy keeps on serving beside the runbook that replaces it", async () => {
     const repo = repository("harbour");
     repo.push(
-      runbookFiles("house-naming", { crew: "Name commits our way." }, { replaces: "naming" }),
+      runbookFiles("house-naming", { studio: "Name commits our way." }, { replaces: "naming" }),
     );
     const w = world([repo], new Map([["harbour", "Harbour"]]));
     w.setLocks({ naming: true });
@@ -483,15 +483,15 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     await w.addIt(id);
     expect(w.servedIds("harbour")).toEqual(expect.arrayContaining(["naming", id]));
     expect(w.view(id)?.project?.replaces).toBeUndefined();
-    expect(w.runbooks.firstmate().text).not.toContain("in place of naming");
+    expect(w.runbooks.gm().text).not.toContain("in place of naming");
     w.setLocks({});
     expect(w.servedIds("harbour")).not.toContain("naming");
     const there = { ...taskIn("harbour") };
-    const under = w.runbooks.crew(there, { locks: { naming: true } }).served.map((one) => one.id);
+    const under = w.runbooks.studio(there, { locks: { naming: true } }).served.map((one) => one.id);
     expect(under).toEqual(expect.arrayContaining(["naming", id]));
   });
 
-  // Review of INF-14682 (F7): the add card outlives a restart, so its Add it still adds what it showed.
+  // Review of an earlier task (F7): the add card outlives a restart, so its Add it still adds what it showed.
   it("adds from a card left up across a restart", async () => {
     const repo = repository("harbour");
     repo.push(RELEASE);
@@ -506,7 +506,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(w.restarted().serving()[0]?.manifest.name).toBe("Release");
   });
 
-  // Review of INF-14682 (F9): a repository that leaves while git answers leaves none of its files behind.
+  // Review of an earlier task (F9): a repository that leaves while git answers leaves none of its files behind.
   it("keeps no copy of a repository that left while it was read", async () => {
     const repo = repository("harbour");
     repo.push(RELEASE);
@@ -522,7 +522,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(existsSync(join(w.root, "read", "harbour"))).toBe(false);
   });
 
-  // Review of INF-14682 (F6): a repository brings only so many runbooks, and one already added keeps its place.
+  // Review of an earlier task (F6): a repository brings only so many runbooks, and one already added keeps its place.
   it("faults each folder past the most a repository may bring, never one already added", async () => {
     const repo = repository("harbour");
     repo.push(RELEASE);
@@ -532,7 +532,7 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     w.runbooks.set(id, true);
     await w.addIt(id);
     const names = Array.from({ length: PROJECT_RUNBOOK_FOLDERS }, (_, at) => `a${10 + at}`);
-    repo.push(Object.assign({}, ...names.map((name) => runbookFiles(name, { crew: name }))));
+    repo.push(Object.assign({}, ...names.map((name) => runbookFiles(name, { studio: name }))));
     await w.read(repo);
     expect(w.view(id)).toMatchObject({ enabled: true });
     expect(w.view(id)?.project?.waiting).toBeUndefined();
@@ -552,25 +552,25 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     w.runbooks.set(id, true);
     await w.addIt(id);
     w.setAllowed(false);
-    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    expect(w.studioText("harbour")).not.toContain("Tag each release from main.");
     expect(w.view(id)).toMatchObject({ enabled: false, project: { policyOff: true } });
     expect(() => w.runbooks.set(id, true)).toThrow("turned off runbooks from your projects");
     w.setAllowed(true);
-    expect(w.runbooks.crew(taskIn("harbour"), { repository: false }).text).not.toContain(
+    expect(w.runbooks.studio(taskIn("harbour"), { repository: false }).text).not.toContain(
       "Tag each release from main.",
     );
   });
 });
 
 describe("only approved versions serve", () => {
-  // Formal rule 1 (INF-14675's plan): over seeded histories of captain merges, outside pushes,
-  // reads and Applies, the served crew text is always the version the model says the captain
-  // approved: the one added, one reached only through captain merges, or one applied.
+  // Formal rule 1 (a plan): over seeded histories of person merges, outside pushes,
+  // reads and Applies, the served studio text is always the version the model says the person
+  // approved: the one added, one reached only through person merges, or one applied.
   it("serves exactly the approved version across seeded commit histories", async () => {
     for (let seed = 1; seed <= 12; seed++) {
       const next = seededRandom(seed);
       const repo = repository(`harbour${seed}`);
-      repo.push(runbookFiles("release", { crew: "[[v0]]" }));
+      repo.push(runbookFiles("release", { studio: "[[v0]]" }));
       const w = world([repo], new Map([[repo.id, "Harbour"]]));
       await w.read(repo);
       const id = projectRunbookId(repo.id, "release");
@@ -578,7 +578,7 @@ describe("only approved versions serve", () => {
       await w.addIt(id);
       let approved = "[[v0]]";
       const versions = new Set([approved]);
-      // Whether any commit since the approved version changed the folder outside a captain merge.
+      // Whether any commit since the approved version changed the folder outside a person merge.
       let outside = false;
       let head = "[[v0]]";
       for (let step = 0; step < 8; step++) {
@@ -586,18 +586,18 @@ describe("only approved versions serve", () => {
         const text = `[[v${seed}.${step}]]`;
         versions.add(text);
         if (move === "push") {
-          repo.push(runbookFiles("release", { crew: text }));
+          repo.push(runbookFiles("release", { studio: text }));
           head = text;
           outside = true;
         } else if (move === "squash") {
-          repo.captainSquash(runbookFiles("release", { crew: text }));
+          repo.personSquash(runbookFiles("release", { studio: text }));
           head = text;
         } else if (move === "merge") {
           const first = `[[v${seed}.${step}a]]`;
           versions.add(first);
-          repo.captainMerge(
-            runbookFiles("release", { crew: first }),
-            runbookFiles("release", { crew: text }),
+          repo.personMerge(
+            runbookFiles("release", { studio: first }),
+            runbookFiles("release", { studio: text }),
           );
           head = text;
         } else if (move === "read") {
@@ -615,7 +615,7 @@ describe("only approved versions serve", () => {
             outside = false;
           }
         }
-        const served = w.crewText(repo.id);
+        const served = w.studioText(repo.id);
         const said = `seed ${seed}, step ${step} (${move})`;
         expect(served, said).toContain(approved);
         for (const version of versions)
@@ -654,7 +654,7 @@ describe("no file widens what a runbook may do", () => {
     id: ["release", "sequences", "release-two"],
     unknownKey: [true],
   };
-  // Formal rule 2 (INF-14675's plan): a manifest naming any keys, in any values, never turns
+  // Formal rule 2 (a plan): a manifest naming any keys, in any values, never turns
   // the runbook on, never serves it under another id, and never brings a wake or a choice.
   it("never turns a runbook on, renames it or widens its reach, for seeded manifests", async () => {
     const repo = repository("harbour");
@@ -666,7 +666,7 @@ describe("no file widens what a runbook may do", () => {
     for (let round = 0; round < 40; round++) {
       const manifest: Record<string, unknown> = {};
       for (const key of KEYS) if (next() < 0.3) manifest[key] = pickFrom(next, VALUES[key]);
-      repo.push(runbookFiles("release", { crew: `round ${round}` }, manifest));
+      repo.push(runbookFiles("release", { studio: `round ${round}` }, manifest));
       await w.read(repo);
       const said = `round ${round}: ${JSON.stringify(manifest)}`;
       expect(w.view(id)?.enabled ?? false, said).toBe(false);
@@ -692,7 +692,7 @@ describe("no file widens what a runbook may do", () => {
       if (addable) {
         w.runbooks.set(id, true);
         await w.addIt(id);
-        const served = w.runbooks.crew(taskIn("harbour")).served;
+        const served = w.runbooks.studio(taskIn("harbour")).served;
         expect(
           served.filter((one) => one.source === "project"),
           said,
@@ -707,7 +707,7 @@ describe("no file widens what a runbook may do", () => {
           said,
         ).toMatchObject([{ source: "builtin" }]);
         w.runbooks.set(id, false);
-      } else expect(w.crewText("harbour"), said).not.toContain(`round ${round}`);
+      } else expect(w.studioText("harbour"), said).not.toContain(`round ${round}`);
       expect([...w.runbooks.wakes()], said).toEqual(wakesBefore);
       expect([...w.runbooks.offers()], said).toEqual(offersBefore);
     }
@@ -715,10 +715,10 @@ describe("no file widens what a runbook may do", () => {
 });
 
 describe("a runbook reaches its own project alone", () => {
-  // Formal rule 3 (INF-14675's plan): over every sequence of up to three steps - add, move or
+  // Formal rule 3 (a plan): over every sequence of up to three steps - add, move or
   // remove a repository, then read - in a fleet of two repositories and two projects, a task
   // is served a project's runbook only when that runbook's repository is in the task's project
-  // now and the captain added it there.
+  // now and the person added it there.
   it("holds through every bounded sequence of adds, moves and removals", async () => {
     const steps = ["add-a", "add-b", "move-a", "move-b", "remove-a", "remove-b"] as const;
     const sequences: (typeof steps)[number][][] = [[]];
@@ -735,8 +735,8 @@ describe("a runbook reaches its own project alone", () => {
             sequences.push([...prefix, step]);
     const a = repository("alpha");
     const b = repository("bravo");
-    a.push(runbookFiles("release", { crew: "alpha's release" }));
-    b.push(runbookFiles("release", { crew: "bravo's release" }));
+    a.push(runbookFiles("release", { studio: "alpha's release" }));
+    b.push(runbookFiles("release", { studio: "bravo's release" }));
     for (const sequence of sequences) {
       const projects = new Map([
         ["alpha", "P"],
@@ -745,7 +745,7 @@ describe("a runbook reaches its own project alone", () => {
       const w = world([a, b], projects);
       await w.read(a);
       await w.read(b);
-      // Where the captain added each repository's runbook, as the model keeps it.
+      // Where the person added each repository's runbook, as the model keeps it.
       const addedIn = new Map<string, string>();
       for (const step of sequence) {
         const repo = step.endsWith("-a") ? a : b;
@@ -762,7 +762,7 @@ describe("a runbook reaches its own project alone", () => {
         for (const task of [a, b]) {
           const taskProject = w.here.has(task.id) ? projects.get(task.id) : undefined;
           const served = w.runbooks
-            .crew(taskIn(task.id))
+            .studio(taskIn(task.id))
             .served.filter((one) => one.source === "project")
             .map((one) => one.id);
           const expected = [a, b]
@@ -810,12 +810,12 @@ function rawRepository() {
   };
 }
 
-// Review of INF-14682 (F1): git stores any name in a tree, and a folder is read before anyone agrees to it,
+// Review of an earlier task (F1): git stores any name in a tree, and a folder is read before anyone agrees to it,
 // so a name that leaves the folder it is in reaches no path on disk.
 describe("a tree holding names that leave their folder", () => {
   it("offers no folder whose name leaves the runbooks folder", async () => {
     const repo = rawRepository();
-    const files = repo.tree([{ mode: "100644", name: "crew.md", object: repo.blob("Tag it.") }]);
+    const files = repo.tree([{ mode: "100644", name: "studio.md", object: repo.blob("Tag it.") }]);
     const runbooks = repo.tree([
       { mode: "40000", name: "..", object: files },
       { mode: "40000", name: "..\\out", object: files },
@@ -847,7 +847,7 @@ describe("a tree holding names that leave their folder", () => {
         name: "..",
         object: repo.tree([{ mode: "100644", name: "kept.md", object: guide }]),
       },
-      { mode: "100644", name: "crew.md", object: guide },
+      { mode: "100644", name: "studio.md", object: guide },
     ]);
     const outside = scratchDir("heygm-runbook-outside-");
     writeFileSync(join(outside, "kept.md"), "Mine.");
@@ -865,14 +865,14 @@ describe("a tree holding names that leave their folder", () => {
 function runbookWithPanel(version: string, reads: readonly string[]): Record<string, string> {
   const root = ".heygm/runbooks/release";
   return {
-    ...runbookFiles("release", { crew: "Tag each release from main." }, { panels: ["board"] }),
+    ...runbookFiles("release", { studio: "Tag each release from main." }, { panels: ["board"] }),
     [`${root}/board/manifest.json`]: JSON.stringify({ title: "Release board", reads }),
     [`${root}/board/panel.tsx`]: `${PANEL}// ${version}\n`,
   };
 }
 
 describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
-  // INF-14675's plan, part 2 ("Reading", "Arrives off"): the runbook's add card names its panel's reads;
+  // A plan, part 2 ("Reading", "Arrives off"): the runbook's add card names its panel's reads;
   // after Add it the panel serves in that project within them, and a merged version asking for more
   // keeps the agreed copy until Allow puts the card up again.
   it("serves within what the runbook's card showed, and asks again for more", async () => {
@@ -898,7 +898,7 @@ describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
       },
     ]);
     expect(version()).toEqual(["v1"]);
-    repo.captainSquash(runbookWithPanel("v2", ["tasks.board", "feed.recent"]));
+    repo.personSquash(runbookWithPanel("v2", ["tasks.board", "feed.recent"]));
     await w.read(repo);
     expect(version()).toEqual(["v1"]);
     expect(served()).toMatchObject([
@@ -916,7 +916,7 @@ describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
     expect(served()[0]?.asksMore).toBeUndefined();
   });
 
-  // INF-14675's plan, part 2 ("Arrives off"): a runbook added before its panels were asked about has
+  // A plan, part 2 ("Arrives off"): a runbook added before its panels were asked about has
   // agreed to none of them, which is asking for more: they draw nothing, its row offers Allow, and
   // Add it there records their grants.
   it("asks for the panels of a runbook added before they were asked about", async () => {
@@ -948,7 +948,7 @@ describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
     expect(again.panelEntries()[0]?.asksMore).toBeUndefined();
   });
 
-  // INF-14675's plan, part 2 ("Removing the repository"): its runbooks' panels leave with their saved data and places.
+  // A plan, part 2 ("Removing the repository"): its runbooks' panels leave with their saved data and places.
   it("clears the saved data and places of the panels its runbooks list when the repository goes", async () => {
     const repo = repository("harbour");
     repo.push(runbookWithPanel("v1", ["tasks.board"]));

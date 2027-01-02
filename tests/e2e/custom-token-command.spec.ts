@@ -6,7 +6,7 @@ import { CUSTOM_TOKEN_FAILURE } from "@shared/customApi";
 import { scratchDir } from "../helpers/scratchDirs";
 import { customApiBlock, customApiForm, fillCustomApi, saveCustomApi } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
-import { chooseWhereFirstMateLives, justTalkFromStart } from "./firstLaunch";
+import { chooseWhereGmLives, justTalkFromStart } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import {
@@ -33,7 +33,7 @@ import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 // Intent: the accepted enterprise access plan's Custom connection piece.
 // Disposable gateway and real shell helper; keyboard setup, checked Save,
-// one 401 renewal, first mate and crew replies, then safe command failure.
+// one 401 renewal, GM and studio replies, then safe command failure.
 // Portable: no native credential store, subscription or external service.
 test("a shell token command checks, serves both roles after refusal, and reports renewal failure without revealing a token", async () => {
   const dir = scratchDir("token-command-journey-");
@@ -88,7 +88,7 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
   });
   try {
     const page = run.page;
-    await chooseWhereFirstMateLives(page, "here");
+    await chooseWhereGmLives(page, "here");
     await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
     await fillCustomApi(page, {
       name: "Company gateway",
@@ -128,12 +128,12 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
     expect(refusals).toBe(1);
     expect(Number(readFileSync(calls, "utf8"))).toBeGreaterThan(1);
     const input = promptInput(page);
-    await input.fill(`${SPAWN_PROMPT_MARKER} token command crew proof`);
+    await input.fill(`${SPAWN_PROMPT_MARKER} token command studio proof`);
     await pressKey(input, "Enter");
     await expect
       .poll(async () => {
         const board = await page.evaluate(() => window.heygm.tasks.board());
-        const task = board.tasks.find((row) => row.title === "token command crew proof");
+        const task = board.tasks.find((row) => row.title === "token command studio proof");
         return task
           ? (await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).outcome
           : null;
@@ -173,8 +173,8 @@ fs.writeFileSync(${JSON.stringify(calls)},String(++n)); process.stdout.write('jo
       JSON.stringify(
         {
           savedWithCommand: true,
-          firstmateAnswered: true,
-          crewReported: true,
+          gmAnswered: true,
+          studioReported: true,
           refusals,
           helperRuns: Number(readFileSync(calls, "utf8")),
           settingsReportedFailure: true,

@@ -146,7 +146,7 @@ it("lists a model only pi.dev's catalog holds, fetched with no key for the conne
   expect(asked).toHaveLength(1);
 });
 
-// Intent: INF-9929's approved plan, part 7 - a profile offers its catalog entry's
+// Intent: An approved plan, part 7 - a profile offers its catalog entry's
 // sizes only when the entry states a context window and an output limit, and
 // an output that leaves no room for input is no usable size, as on a server's list.
 it("offers a profile's catalog sizes only when its entry states a usable context and output", () => {

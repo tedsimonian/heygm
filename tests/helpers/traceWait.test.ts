@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { LOAD_CLOCK_TICK_MS, type LoadClock, tickedLoadClock } from "./loadClock";
 import { untilHolds } from "./traceWait";
 
-// INF-10234: other pages' seeded homes booting in the browser command process
+// Other pages' seeded homes booting in the browser command process
 // blocked it for 1.2 s inside placedWorld's 1 s in-reach wait, polled every
 // 50 ms, and the Ubuntu update test failed "Timed out waiting for none in
 // reach" though the computer came in reach within tens of milliseconds.

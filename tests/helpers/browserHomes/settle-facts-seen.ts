@@ -14,7 +14,7 @@ const CARD_ID = "card-settle-facts-seen";
 const TASK_ID = "settle-facts-seen";
 
 /** The card's thread, which the window reads when the card shows. */
-export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
+export const asked: HomeRead[] = [["gm:cards:thread", [CARD_ID]]];
 
 type Input = {
   title: string;
@@ -23,7 +23,7 @@ type Input = {
 };
 
 /**
- * A crewmate's completion decision on its idle task, whose checks passed,
+ * A helper's completion decision on its idle task, whose checks passed,
  * put up through the card service as the host puts a card up, so it has the
  * offer and released update a window reports seen. With `lines`, the host
  * has also read what the change adds and deletes, which its fact strip shows
@@ -35,7 +35,7 @@ export default function seed(userDataDir: string, { title, merge, lines }: Input
     const tasks = new TaskService({ db, strict: true });
     // A real idle task has a working copy; without one, boot starts it again
     // and a start that fails drops its cards' records.
-    const worktreeDir = join(userDataDir, "crew", TASK_ID);
+    const worktreeDir = join(userDataDir, "studio", TASK_ID);
     mkdirSync(worktreeDir, { recursive: true });
     seedTask(tasks, {
       id: TASK_ID,
@@ -63,11 +63,11 @@ export default function seed(userDataDir: string, { title, merge, lines }: Input
       now: () => Date.now(),
       tasks,
       cardStore: new CardStore(db),
-      syncCaptainGate: () => {},
+      syncPersonGate: () => {},
       closeAnsweredTask: () => false,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
-      broadcastCrewCounts: () => {},
+      broadcastStudioCounts: () => {},
       broadcastEvent: () => {},
       broadcastCards: () => {},
     });
@@ -75,8 +75,8 @@ export default function seed(userDataDir: string, { title, merge, lines }: Input
       service.put({
         id: CARD_ID,
         taskId: TASK_ID,
-        author: "crewmate",
-        meta: "crewmate",
+        author: "helper",
+        meta: "helper",
         priority: 30,
         title,
         body: `${completionCardBody(

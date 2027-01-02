@@ -7,7 +7,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 import { lintMacTag, macTests, needsMac } from "./lint/e2eMacTag";
 
 /**
- * The captain's principle of 2026-10-28 (INF-1763, docs/principles.md): a
+ * The person's principle of 2026-10-28 (docs/principles.md): a
  * test runs on the Mac only when it needs a Mac, Linux runs every test it
  * can, and the Mac runs only tests tagged MAC_ONLY_TAG outside the nightly
  * check and every alpha. Two checks hold the tag to what a test needs: the

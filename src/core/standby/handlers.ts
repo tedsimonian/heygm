@@ -5,7 +5,7 @@ import type { Standbys } from "./wiring";
 import { STANDBY_WORDS } from "./words";
 
 type StandbyHandlers = {
-  [C in Extract<CoreInvokeChannel, `inf:standby:${string}`>]: (
+  [C in Extract<CoreInvokeChannel, `gm:standby:${string}`>]: (
     ...args: InvokeRequest<C>
   ) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
@@ -22,8 +22,8 @@ export function standbyHandlers(
     text: remoteRefused() ?? STANDBY_WORDS.noCopies,
   });
   return {
-    "inf:standby:list": () => read?.()?.views() ?? { standbys: [] },
-    "inf:standby:saved-addresses": (id) =>
+    "gm:standby:list": () => read?.()?.views() ?? { standbys: [] },
+    "gm:standby:saved-addresses": (id) =>
       (
         read?.()
           ?.stream.kept()
@@ -32,19 +32,19 @@ export function standbyHandlers(
         address,
         network: reachedNetwork(splitDialAddress(address)?.host ?? ""),
       })),
-    "inf:standby:name": (deviceId, on) =>
+    "gm:standby:name": (deviceId, on) =>
       remoteOff() ? refuse() : (read?.()?.name(deviceId, on) ?? refuse()),
-    "inf:standby:keep-secrets": (deviceId) =>
+    "gm:standby:keep-secrets": (deviceId) =>
       remoteOff() ? refuse() : (read?.()?.keepSecrets(deviceId) ?? refuse()),
-    "inf:standby:ready": (deviceId) => {
+    "gm:standby:ready": (deviceId) => {
       const standbys = read?.();
       if (!standbys || remoteOff()) throw new Error(refuse().text);
       return standbys.ready(deviceId);
     },
-    "inf:standby:other-home": (other) => ({
+    "gm:standby:other-home": (other) => ({
       ok: !remoteOff() && (read?.()?.otherHome(other).ok ?? false),
     }),
-    "inf:standby:keep-home": (choice) =>
+    "gm:standby:keep-home": (choice) =>
       remoteOff() && choice !== "here" ? refuse() : (read?.()?.keepHome(choice) ?? refuse()),
   };
 }

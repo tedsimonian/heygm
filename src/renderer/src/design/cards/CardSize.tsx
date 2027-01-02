@@ -27,7 +27,7 @@ export type CardSize = {
     "data-key-command"?: AnyCommandId | undefined;
   };
   /**
-   * Put every card aside (INF-4002): what a click on the minus does with ⌥
+   * Put every card aside: what a click on the minus does with ⌥
    * (Alt) held, as ⌥ on a Mac window's own minimize does to every window.
    */
   minimizeAll?: {
@@ -142,7 +142,7 @@ function useOptionHeld(): [boolean, (event: { altKey: boolean }) => void] {
  * The only card corner: Point at on a card whose field shows (`lead`), the
  * card's ⋯ menu where it holds Find in this card or a row of the card's own,
  * maximize, then a minus that never ends work. With ⌥ held the minus puts
- * every card aside, and its label says so (INF-4002).
+ * every card aside, and its label says so.
  */
 export function CardCorner({
   buttonRef,
@@ -150,7 +150,7 @@ export function CardCorner({
   style,
 }: {
   buttonRef?: React.Ref<HTMLButtonElement> | undefined;
-  /** What comes first, before the menu: the card's Point at (INF-9039). */
+  /** What comes first, before the menu: the card's Point at. */
   lead?: React.ReactNode;
   style?: React.CSSProperties;
 }) {

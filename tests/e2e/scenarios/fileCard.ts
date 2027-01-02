@@ -11,14 +11,14 @@ export const FILE_CARD_REVISED =
   '<figure aria-label="Revised answer drawing"><svg viewBox="0 0 750 40" width="100%" role="img" aria-label="Revised answer drawing"><rect x="1" y="1" width="748" height="38" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/><text x="12" y="25">The revised file uses the wide card</text></svg></figure>';
 
 /**
- * File-body journey: the crewmate writes its card body into the folder the
+ * File-body journey: the helper writes its card body into the folder the
  * host's brief names, never a project file, then shows the card from that
  * file and, asked again, revises it from the edited file.
  */
 export const fileCard: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (isGm || !wantsStream) return undefined;
     if (
       !latestUserTail.includes(FILE_CARD_PROMPT_MARKER) &&
       !latestUserTail.includes(FILE_CARD_REVISE_MARKER)

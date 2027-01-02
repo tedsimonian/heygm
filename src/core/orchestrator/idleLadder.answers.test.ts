@@ -1,17 +1,17 @@
 import type { Card } from "@shared/cards";
 import { describe, expect, it, vi } from "vitest";
 import {
-  askedOn,
-  endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-} from "../../../tests/helpers/crewHarness";
-import {
   idleLadderHarness,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import {
+  askedOn,
+  endTurn,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+} from "../../../tests/helpers/studioHarness";
 
 // What the product spawns runs at this run's own priority, as in the idle
 // ladder's other files (tests/helpers/unclampedQos.ts).
@@ -19,19 +19,19 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// A finished answer's report wakes the first mate once per task, not once
-// per reply (INF-731), and an open decision keeps it on the captain's turn
+// A finished answer's report wakes the GM once per task, not once
+// per reply, and an open decision keeps it on the person's turn
 // (docs/report-sort.md rows 1f and 1).
-describe("a finished answer's one wake (INF-8358)", () => {
+describe("a finished answer's one wake", () => {
   const { clockedSetup } = idleLadderHarness();
 
-  // INF-8358's review: an open decision keeps a finished report on row 1
-  // with no wake, so its receipt promises no read by the first mate.
-  it("a finished report beside its own open decision wakes nobody and its receipt promises no read (INF-731, INF-8358)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, ops, sorts, specs } = wakesThroughInbox(clockedSetup(crewmate));
+  // A review: an open decision keeps a finished report on row 1
+  // with no wake, so its receipt promises no read by the GM.
+  it("a finished report beside its own open decision wakes nobody and its receipt promises no read", async () => {
+    const helper = fakeHelper();
+    const { supervisor, ops, sorts, specs } = wakesThroughInbox(clockedSetup(helper));
     const { taskId } = await supervisor.intake.commission({
       title: "Release",
       intent: intentOf("cut the release"),
@@ -52,17 +52,17 @@ describe("a finished answer's one wake (INF-8358)", () => {
     });
     expect(receipt).toContain("finished does not close your task while it is up");
     expect(receipt).not.toContain("the GM reads a finish once");
-    await endTurn(crewmate, taskId);
-    expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
+    await endTurn(helper, taskId);
+    expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "person-card" });
     expect(ops.slice(opsBefore)).toEqual([]);
   });
 
-  // INF-8358's review: a saved answer waits for Done on every report, so
-  // its once-per-task wake (INF-731) must hold for later reports that do
+  // A review: a saved answer waits for Done on every report, so
+  // its once-per-task wake must hold for later reports that do
   // not repeat finished, too.
-  it("a saved answer wakes the first mate once, and later reports under it wake nobody (INF-731, INF-8358)", async () => {
-    const crewmate = fakeCrewmate();
-    const { supervisor, ops, sorts, specs, tasks } = wakesThroughInbox(clockedSetup(crewmate));
+  it("a saved answer wakes the GM once, and later reports under it wake nobody", async () => {
+    const helper = fakeHelper();
+    const { supervisor, ops, sorts, specs, tasks } = wakesThroughInbox(clockedSetup(helper));
     const { taskId } = await supervisor.intake.commission({
       title: "Release check",
       intent: { ...intentOf("check the release page"), constraints: [{ kind: "read-only" }] },
@@ -77,10 +77,10 @@ describe("a finished answer's one wake (INF-8358)", () => {
     });
     await settle();
     specs[0]?.onReport?.("The release page lists 1.2.", undefined, { finished: true });
-    await endTurn(crewmate, taskId);
+    await endTurn(helper, taskId);
     const note = supervisor.cards.answerNoteForTask(taskId) as Card;
     expect(note).toBeDefined();
-    expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "answer-up" });
+    expect(sorts.at(-1)).toEqual({ taskId, verdict: "person", rule: "answer-up" });
     const answerWakes = () =>
       ops.filter((line) => line.includes("saved answer waits for the user's Done"));
     expect(answerWakes()).toHaveLength(1);
@@ -97,8 +97,8 @@ describe("a finished answer's one wake (INF-8358)", () => {
         answersMessage: askedOn(supervisor, note.id),
       });
       specs[0]?.onReport?.(answer as string);
-      await endTurn(crewmate, taskId);
-      expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
+      await endTurn(helper, taskId);
+      expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "person-card" });
     }
     expect(answerWakes()).toHaveLength(1);
   });

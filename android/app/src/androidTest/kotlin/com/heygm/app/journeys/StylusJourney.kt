@@ -80,12 +80,12 @@ class StylusJourney {
         compose.onNodeWithTag("message-input").tapWhenStill(compose)
         waitFor("a finger puts the message box back under the card") { boxTop() > cardTop() }
 
-        // The steer box of the sample's started task, in its record's Crewmate tab.
+        // The steer box of the sample's started task, in its record's Helper tab.
         key(KeyEvent.KEYCODE_2, KeyEvent.META_CTRL_ON)
         waitFor("Tasks with the newsletter task") { exists(hasTestTag("task-sample-3")) }
         compose.onNodeWithTag("task-sample-3").tapWhenStill(compose)
-        waitFor("the newsletter task's record") { exists(hasTestTag("record-tab-crewmate")) }
-        compose.onNodeWithTag("record-tab-crewmate").tapWhenStill(compose)
+        waitFor("the newsletter task's record") { exists(hasTestTag("record-tab-helper")) }
+        compose.onNodeWithTag("record-tab-helper").tapWhenStill(compose)
         waitFor("the steer box") { exists(hasTestTag("steer-box")) }
         stroke(bounds(hasTestTag("steer-box")))
         waitFor("a stylus stroke takes the steer box") { focused(hasTestTag("steer-box")) }
@@ -111,7 +111,7 @@ class StylusJourney {
     private fun openAppearance() {
         windowHoldsFocus()
         key(KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON)
-        // Settings opens on its First mate side; Appearance is on the This phone side (INF-14041).
+        // Settings opens on its GM side; Appearance is on the This phone side.
         waitFor("Settings' side switch") { exists(hasTestTag("settings-side-phone")) }
         compose.onNodeWithTag("settings-side-phone").tapWhenStill(compose)
         waitFor("Settings' Appearance row") { exists(hasTestTag("settings-appearance")) }

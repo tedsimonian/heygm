@@ -10,7 +10,7 @@ import { WindowsJobs } from "./windowsProcesses";
 vi.setConfig({ testTimeout: 30_000 });
 
 /**
- * INF-15012: after the app restarts on Windows, the heavy-run line finds
+ * After the app restarts on Windows, the heavy-run line finds
  * each saved run's job again by its name (`WindowsJobs.adopt`) and reads a
  * job it cannot open as ended (docs/heavy-runs.md, "On Windows"). Windows
  * drops a job's name once the last handle to the job closes, while programs

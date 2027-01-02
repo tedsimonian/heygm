@@ -7,8 +7,8 @@ import { useCardReadingPlace } from "../../src/renderer/src/cards/cardReadingPla
 import { ResponseCard } from "../../src/renderer/src/design/cards/ResponseCard";
 
 /**
- * A live card's reading place across the stage's copies of it (INF-513,
- * INF-2043), measured by Chromium's own scrolling: a scroller cuts its
+ * A live card's reading place across the stage's copies of it (an earlier task,
+ * an earlier task), measured by Chromium's own scrolling: a scroller cuts its
  * offset short when its room shrinks, and says so with a scroll event.
  *
  * Paging from card A to card B retires A's drawing and prepares a fresh,
@@ -23,7 +23,7 @@ import { ResponseCard } from "../../src/renderer/src/design/cards/ResponseCard";
 const WORDS = 804;
 const SHOWN = 259;
 const PREPARED = 454;
-/** Where the captain left the card: the shown card holds it, the prepared copy cannot. */
+/** Where the person left the card: the shown card holds it, the prepared copy cannot. */
 const PLACE = 400;
 
 /**
@@ -143,7 +143,7 @@ test("a prepared copy whose frame first reports a taller body keeps the place it
   expect(await nextVisit(id)).toBe(PLACE);
 });
 
-test("the captain's own scroll on the promoted card becomes its reading place", async () => {
+test("the person's own scroll on the promoted card becomes its reading place", async () => {
   const id = "read-promoted-scroll";
   await readAndPageAway(id, PLACE);
   const prepared = copy({ id, shown: false, bare: true }).draw({ words: WORDS });
@@ -160,7 +160,7 @@ test("the captain's own scroll on the promoted card becomes its reading place", 
 });
 
 /**
- * INF-11003: the captain could not scroll a decision card's body to its top.
+ * The person could not scroll a decision card's body to its top.
  * A body that comes back shorter than the place its last visit saved, as
  * when a fold read deep into reloads closed, stands at its end with the
  * restore still waiting; a scroll that reached the top dropped the card's

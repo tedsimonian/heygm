@@ -1,15 +1,15 @@
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { GM_SESSION_ID } from "@shared/observe";
 import { describe, expect, it } from "vitest";
 import { startHomeAwake } from "./homeAwake";
 import type { AwakePort } from "./stayAwake";
 
 /**
- * Formal verification, bounded check (INF-14680; the captain chose to "also
+ * Formal verification, bounded check (the person chose to "also
  * hold while background runs continue"): on the home, plugged in and with no
- * standing direction, this computer holds exactly while a crewmate works on
+ * standing direction, this computer holds exactly while a helper works on
  * it - in a turn, in a command its shell left running, or in a background
  * task its client runs. Another computer's work never holds this one, nor
- * does a command the first mate left running.
+ * does a command the GM left running.
  *
  * Every sequence of `BOUND` starts and ends of those kinds of work runs on
  * the real `startHomeAwake`, compared after every step with what is still
@@ -61,13 +61,12 @@ function home() {
     jobs: {
       runningByOwner: () =>
         new Map(
-          [
-            ...when("shell run here", "task-hull"),
-            ...when("GM's run here", FIRSTMATE_SESSION_ID),
-          ].map((owner) => [owner, 1]),
+          [...when("shell run here", "task-hull"), ...when("GM's run here", GM_SESSION_ID)].map(
+            (owner) => [owner, 1],
+          ),
         ),
     },
-    crew: {
+    studio: {
       clientWorkDevices: () => [
         ...when("client run here", null),
         ...when("client run there", MINI),
@@ -100,7 +99,7 @@ function home() {
   };
 }
 
-describe("the home holds exactly while a crewmate works on it", () => {
+describe("the home holds exactly while a helper works on it", () => {
   it(`in every order of ${BOUND} starts and ends of turns and background runs`, () => {
     let cases = 0;
     let broken: string | undefined;

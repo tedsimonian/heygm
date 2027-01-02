@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { GateAction, GateVerdict } from "@shared/actionGate";
 import { afterAll, describe, expect, it } from "vitest";
-import { CrewGate } from "../antigravity/crewHooks";
+import { StudioGate } from "../antigravity/studioHooks";
 import { claudeActionGate } from "../claude/claudeActionGate";
 import { gatePiCalls } from "../pi/piGate";
 import { actionKey } from "./actionOrder";
@@ -12,14 +12,14 @@ import { actionKey } from "./actionOrder";
  * Outside issue #1111: with two panel builds running at once, each task's
  * turn commit took the other task's unfinished files; the reporter expected
  * "each turn commit to hold only its own task's files". The personal
- * workspace learns which live task wrote each folder from the crewmate's own
+ * workspace learns which live task wrote each folder from the helper's own
  * write and edit tools, told at each runtime's gate (`SessionSpec.edits`):
  * Claude's PreToolUse hook, Pi's beforeToolCall and Antigravity's
  * permission ask. A command's writes are never told, nor an edit that
  * leaves the working copy.
  */
 
-const work = mkdtempSync(join(tmpdir(), "inf-runtime-edits-"));
+const work = mkdtempSync(join(tmpdir(), "gm-runtime-edits-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 /** The home's gate under Full access. */
@@ -119,9 +119,9 @@ describe("Antigravity", () => {
     { kind: "allow_once", optionId: "yes" },
     { kind: "reject_once", optionId: "no" },
   ];
-  function crew() {
+  function studio() {
     const told: string[] = [];
-    const gate = new CrewGate(() => ({
+    const gate = new StudioGate(() => ({
       cwd: work,
       approval: () => ({ mode: "full" }),
       actionGate: ask,
@@ -133,7 +133,7 @@ describe("Antigravity", () => {
   }
 
   it("tells each location of an edit it lets run", async () => {
-    const { told, gate } = crew();
+    const { told, gate } = studio();
     const edit = {
       name: "write_to_file",
       kind: "edit",
@@ -147,7 +147,7 @@ describe("Antigravity", () => {
   });
 
   it("tells no command", async () => {
-    const { told, gate } = crew();
+    const { told, gate } = studio();
     const command = {
       name: "run_command",
       kind: "execute",

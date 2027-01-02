@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TICK_PERIOD_MS, Ticker } from "../orchestrator/ticker";
 import { PassSteps, type PassTiming, type RunEnded, type StepMark } from "./passSteps";
 
-// The captain's pick on INF-4076: "Start timing each minute-pass step" - time
+// The person's pick on an earlier task: "Start timing each minute-pass step" - time
 // each step of the once-a-minute pass, including the work each step sets off,
 // and tag each stall with the step that was running.
 
@@ -84,7 +84,7 @@ describe("the minute pass's steps", () => {
     ]);
   });
 
-  // INF-7202's diagnosis plan, which the captain started: time the work no
+  // An earlier task's diagnosis plan, which the person started: time the work no
   // step timed, such as messages on the app's connections and timers, which
   // run many times a minute, and say which steps filled each stall.
   it("adds up a tallied step's runs in the pass and hands over each run's own time, less the steps inside it", () => {
@@ -171,7 +171,7 @@ describe("the minute pass's steps", () => {
     expect(marks.at(-1)).toEqual({ running: null, unsettled: [] });
   });
 
-  // INF-9428's captain pick ("Measure, and also fix the resuming-tasks inbox read now"):
+  // An earlier task's person pick ("Measure, and also fix the resuming-tasks inbox read now"):
   // name what triggered each presentation-refresh and board-push run in the pass record
   // and in each stall's timed steps, and expose the currently running step.
   it("records deduplicated triggers on step timings, marks and run-ended events, and reports current()", () => {

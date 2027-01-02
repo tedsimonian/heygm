@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { joinHome } from "@core/helper/join";
 import { createClientTailscaleDialer } from "@core/tailscale/clientDialer";
+import { joinHome } from "@core/workMode/join";
 import { expect, test } from "@playwright/test";
 import { parsePairingLink } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
@@ -18,24 +18,24 @@ import {
   openDevicesPage,
   selectDevice,
 } from "./deviceFixtures";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { thisUser } from "./thisUser";
 import { pressKey } from "./windowKeys";
 
 /**
- * Built-in Tailscale in Settings -> Devices (INF-9620 part 1):
+ * Built-in Tailscale in Settings -> Devices:
  * - Off by default.
  * - Keyboard-accessible switch turns it on, shows Tailscale sign-in, then
  *   account, device name, key expiry, and MagicDNS/HTTPS console warning.
  * - Pairing links carry its Tailscale address while on and drop it when off.
  * - A paired device arriving over the built-in Tailscale channel reads
  *   "reached over Tailscale as <name>".
- * - First mate app_change for device-tailscale raises the consent card.
+ * - GM app_change for device-tailscale raises the consent card.
  */
-test("built-in Tailscale switch, sign-in, link address, caller label, and first-mate consent card", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-"));
+test("built-in Tailscale switch, sign-in, link address, caller label, and gm consent card", async () => {
+  const scratch = mkdtempSync(join(tmpdir(), "gm-e2e-ts-"));
   const triggerFile = join(scratch, "signed-in.flag");
   const peerListenFile = join(scratch, "peer-listen.txt");
   const standIn = writeTailscaleStandIn(scratch, {
@@ -124,7 +124,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
     const offOffered = [offParsed.at, ...(offParsed.also ?? [])];
     expect(offOffered.some((addr) => addr.startsWith("100.64.0.42:"))).toBe(false);
 
-    // First mate app_change for device-tailscale raises the consent card (never mutates directly),
+    // GM app_change for device-tailscale raises the consent card (never mutates directly),
     // and pressing Turn on Tailscale opens Devices and turns the switch on.
     await page
       .getByRole("button", { name: "Back", exact: true })
@@ -144,7 +144,7 @@ test("built-in Tailscale switch, sign-in, link address, caller label, and first-
 });
 
 test("controlling computer shows this computer's Tailscale on its own row and signs in separately from the home", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-view-"));
+  const scratch = mkdtempSync(join(tmpdir(), "gm-e2e-ts-view-"));
   const triggerFile = join(scratch, "air-signed-in.flag");
   const airStandIn = writeTailscaleStandIn(scratch, {
     initialState: "NeedsLogin",
@@ -184,7 +184,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
     await openDevices(page);
 
     // This computer's Tailscale sits on its own row in Your devices, never under Controlling
-    // (the captain's ask: "the tailscale section doesn't feel belong under the 'controlling' one").
+    // (the person's ask: "the tailscale section doesn't feel belong under the 'controlling' one").
     await expect(page.locator("[data-controlling-row]")).toBeVisible();
     const ownRow = await selectDevice(page, grant.deviceId);
 
@@ -226,7 +226,7 @@ test("controlling computer shows this computer's Tailscale on its own row and si
 });
 
 test("home and controlling apps set built-in Tailscale for every connected desktop computer", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-remote-"));
+  const scratch = mkdtempSync(join(tmpdir(), "gm-e2e-ts-remote-"));
   const workTrigger = join(scratch, "work-signed-in.flag");
   const airTrigger = join(scratch, "air-signed-in.flag");
   const workStandInDir = join(scratch, "work-bin");
@@ -268,7 +268,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     },
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
-  let workRun: HelperRun | null = null;
+  let workRun: WorkModeRun | null = null;
   const workTailscale = createClientTailscaleDialer({
     userDataDir: workUserData,
     binaryPath: workStandIn,
@@ -292,7 +292,7 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
     });
     if (!workJoined.ok) throw new Error(workJoined.reason);
     const workId = workJoined.grant.deviceId;
-    const startedWork = startHelper({
+    const startedWork = startWorkMode({
       dataDir: workDataDir,
       say: () => {},
       retryMs: [50],
@@ -412,11 +412,11 @@ test("home and controlling apps set built-in Tailscale for every connected deskt
  * marks; docs/devices.md, "Who is on Tailscale"): each map line says its
  * contact and turns the warning color with "No Tailscale" when either end is
  * off; the bar counts devices on Tailscale; a row that is off says who cannot
- * reach the first mate's computer; a computer on the Tailscale app counts as
+ * reach the GM's computer; a computer on the Tailscale app counts as
  * on; a phone, which cannot say yet, never warns.
  */
 test("Your devices marks which devices are on Tailscale on the map, the bar and each row", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-marks-"));
+  const scratch = mkdtempSync(join(tmpdir(), "gm-e2e-ts-marks-"));
   const workTrigger = join(scratch, "box-signed-in.flag");
   const bin = (name: string) => {
     const dir = join(scratch, name);
@@ -459,7 +459,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     },
   });
   let air: Awaited<ReturnType<typeof launchApp>> | null = null;
-  let workRun: HelperRun | null = null;
+  let workRun: WorkModeRun | null = null;
   let phone: Awaited<ReturnType<typeof connectClient>> | null = null;
   const workTailscale = createClientTailscaleDialer({
     userDataDir: workUserData,
@@ -482,7 +482,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
     });
     if (!workJoined.ok) throw new Error(workJoined.reason);
     const boxId = workJoined.grant.deviceId;
-    const startedWork = startHelper({
+    const startedWork = startWorkMode({
       dataDir: workDataDir,
       say: () => {},
       retryMs: [50],
@@ -632,7 +632,7 @@ test("Your devices marks which devices are on Tailscale on the map, the bar and 
  * app it reads on; a phone that never says, as one on an older app, never warns.
  */
 test("a phone's own Tailscale marks its line, the count and its row", async () => {
-  const scratch = mkdtempSync(join(tmpdir(), "inf-e2e-ts-phone-"));
+  const scratch = mkdtempSync(join(tmpdir(), "gm-e2e-ts-phone-"));
   const proStandIn = writeTailscaleStandIn(join(scratch, "pro-bin"), {
     initialState: "Running",
     account: "alex@example.com",
@@ -674,7 +674,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
 
     // 1. The iPhone says it is off: its line, the count and its row read a gap, with no switch.
     expect(
-      await iphone.client.invoke("inf:devices:phone-tailscale", [
+      await iphone.client.invoke("gm:devices:phone-tailscale", [
         { inApp: false, privateNetwork: false },
       ]),
     ).toEqual({ ok: true });
@@ -696,7 +696,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     await expect(ipadRow.locator("[data-phone-tailscale]")).toHaveCount(0);
 
     // 2. Tailscale in its app turns on: Connected, counted, and its row says so.
-    await iphone.client.invoke("inf:devices:phone-tailscale", [
+    await iphone.client.invoke("gm:devices:phone-tailscale", [
       { inApp: true, privateNetwork: false },
     ]);
     await openDevicesPage(pro.page, "network");
@@ -710,7 +710,7 @@ test("a phone's own Tailscale marks its line, the count and its row", async () =
     );
 
     // 3. Only the Tailscale app's address: still on.
-    await iphone.client.invoke("inf:devices:phone-tailscale", [
+    await iphone.client.invoke("gm:devices:phone-tailscale", [
       { inApp: false, privateNetwork: true },
     ]);
     await expect(way.locator('[data-tailscale-standing="on"]')).toHaveText(

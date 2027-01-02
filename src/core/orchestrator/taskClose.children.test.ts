@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   reportTurn,
   reviewTurn,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -16,7 +16,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 const BUILDER_REPORT =
   "Intent: the meter test passes ten runs in a row. What changed: the test awaits the queue flush. Verified: pnpm test on the final commit; PR is green. Risk: low. Not done: nothing.";
@@ -37,11 +37,11 @@ describe("a builder's close and its review", () => {
   it("closes the review while the builder's working copy is still being removed", async () => {
     const repo = gitRepo();
     try {
-      const builder = fakeCrewmate();
-      const reviewer = fakeCrewmate();
+      const builder = fakeHelper();
+      const reviewer = fakeHelper();
       const { supervisor, tasks, repos, workspace, specs } = setup(builder, {
         routedModel: { provider: "openai-codex", id: "gpt-5.5" },
-        crewmates: [reviewer],
+        helpers: [reviewer],
       });
       const { repo: view } = await repos.setup({ kind: "adopt", path: repo.dir, name: repo.name });
       repos.configure(view.id, { delivery: "direct-pr" });
@@ -85,7 +85,7 @@ describe("a builder's close and its review", () => {
       expect(tasks.get(builderId)).toMatchObject({ status: "dropped", closedReason: "discarded" });
       expect(tasks.get(reviewId)).toMatchObject({ status: "dropped", closedReason: "superseded" });
       expect(removedCopies()).toContain(reviewId);
-      expect(supervisor.facts.crewStatus(reviewId)).toEqual([]);
+      expect(supervisor.facts.studioStatus(reviewId)).toEqual([]);
 
       releaseBuilderCopy();
       expect(await settling).toContain("Discarded");

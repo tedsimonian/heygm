@@ -2,16 +2,16 @@ import XCTest
 
 /// The panels-files part (scripts/phone-test-plan.ts): its test and the steps only it takes.
 extension PhoneJourney {
-    /// INF-9687's plan, part panel-files-phone, as the captain approved it: on the iPhone and iPad a panel's `files.show`
+    /// A plan, part panel-files-phone, as the person approved it: on the iPhone and iPad a panel's `files.show`
     /// opens the file its server kept in the system viewer, as a card's file opens, read a piece of 1 MB at a time with
     /// progress and Cancel, checked against its size and sha256; the copy is kept only while the viewer shows it, Share
     /// works as for a card's file, and the panel's own card on Home does the same.
     /// Data: the test home's real core serves the panel-files fixture (tests/fixtures/panel-files/reports) as a panel of
-    /// the captain's own, whose server kept a harbour tide report, a PDF of two pieces (`harbourTidesPdf`,
+    /// the person's own, whose server kept a harbour tide report, a PDF of two pieces (`harbourTidesPdf`,
     /// tests/helpers/phonePanels.ts), through the real `context.files.keep`; the phone reads it through the real core's
-    /// `inf:plugins:kept-file`.
+    /// `gm:plugins:kept-file`.
     /// Completion: with the first piece held, the strip shows from the press waiting for the computer with Cancel, and
-    /// Cancel takes it away (the captain's answer to this part's review); with the second piece held, the strip under the panel names the file with how much arrived, a progress
+    /// Cancel takes it away (the person's answer to this part's review); with the second piece held, the strip under the panel names the file with how much arrived, a progress
     /// bar and Cancel, and Cancel removes the part file while the computer still holds the piece; a piece the computer
     /// refuses leaves the name and size with the computer's words and opens nothing; a file the panel never kept leaves
     /// the computer's words under the strip, opens nothing and the page hears no; Show opens the PDF's title page in the viewer, its copy whole by its sha256, Share
@@ -35,7 +35,7 @@ extension PhoneJourney {
         // The computer holds the first piece: from the press the strip waits for it with Cancel, naming no file yet, and
         // Cancel takes the strip away while the piece is still held and the page hears no. "Show later" is the button
         // whose answer the page prints; on the phone its show still counts as the tap's.
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:plugins:kept-file","from":0}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:plugins:kept-file","from":0}"#)
         tapOnPhone(app.webViews.buttons["Show later"], repeatDiscarded: false)
         _ = try await home("card-action-held")
         let waitingLine = strip.staticTexts["panel-file-waiting"]
@@ -52,7 +52,7 @@ extension PhoneJourney {
 
         // The computer holds the second piece: the strip shows what arrived, a progress bar and Cancel, and the first
         // piece waits in its part file; Cancel removes it while the piece is still held.
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:plugins:kept-file","from":1048576}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:plugins:kept-file","from":1048576}"#)
         tapOnPhone(show, repeatDiscarded: false)
         _ = try await home("card-action-held")
         XCTAssertTrue(cancel.waitForPresence(timeout: 20), app.debugDescription)
@@ -70,10 +70,10 @@ extension PhoneJourney {
         // The computer refuses the second piece: the strip keeps the name and size with the computer's words, and
         // nothing opens.
         let refusal = "The app no longer keeps harbour-tides.pdf: the panel's kept files were removed."
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:plugins:kept-file","from":1048576}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:plugins:kept-file","from":1048576}"#)
         tapOnPhone(show, repeatDiscarded: false)
         _ = try await home("card-action-held")
-        _ = try await home("refuse-next-change", body: #"{"channel":"inf:plugins:kept-file","words":"\#(refusal)"}"#)
+        _ = try await home("refuse-next-change", body: #"{"channel":"gm:plugins:kept-file","words":"\#(refusal)"}"#)
         _ = try await home("release-card-action")
         let failure = strip.staticTexts["panel-file-failure"]
         XCTAssertTrue(failure.waitForPresence(timeout: 20), app.debugDescription)
@@ -112,7 +112,7 @@ extension PhoneJourney {
         XCTAssertTrue(shelf.waitForPresence(timeout: 20), app.debugDescription)
         let cardShow = app.webViews.buttons["Show \(name)"]
         XCTAssertTrue(cardShow.waitForPresence(timeout: 60), app.debugDescription)
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:plugins:kept-file","from":1048576}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:plugins:kept-file","from":1048576}"#)
         tapOnPhone(cardShow, repeatDiscarded: false)
         _ = try await home("card-action-held")
         XCTAssertTrue(cancel.waitForPresence(timeout: 20), app.debugDescription)

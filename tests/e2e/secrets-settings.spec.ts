@@ -19,7 +19,7 @@ import { minimumWindowSize, overflows, resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { LABEL, programTitle, TOKEN, TRUE } from "./secretsFixtures";
-import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
+import { launchSecrets, type SecretsJourneyGlobal, secretsArea, studioUse } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { shownCard } from "./stack";
@@ -33,7 +33,7 @@ import {
   typeInto,
 } from "./windowKeys";
 
-// Intent: the captain's ask (INF-4090): "clicking "Forget" for a secret in the
+// Intent: the person's ask: "clicking "Forget" for a secret in the
 // settings page would take me back to the main screen and pop up a card just to
 // confirm the forget.. let's plan for the confirmation flow to happen in the
 // settings page right where the forget flow already is". Data: two disposable
@@ -62,7 +62,7 @@ test("Forget asks on the secret's own row and the window stays on Settings", asy
       async () =>
         (
           await (globalThis as SecretsJourneyGlobal).secretsJourney.core.dispatch(
-            "inf:cards:list",
+            "gm:cards:list",
             [],
           )
         ).filter((card) => card.id.startsWith("card-secrets-")).length,
@@ -154,9 +154,9 @@ test("Forget asks on the secret's own row and the window stays on Settings", asy
   }
 });
 
-// Captain's INF-1109 UX request: everyday entry needs only a name and value;
+// Person's an earlier task UX request: everyday entry needs only a name and value;
 // references remain stable through replacement, and Cancel never saves a value.
-// INF-1690 piece 1: the form asks for a name, the masked value and an optional
+// The form asks for a name, the masked value and an optional
 // place, and never for a reference.
 // The actual renderer, IPC and sealed owner run in launchSecrets' disposable
 // home; custody/confirmation stand in. No native store, account or network.
@@ -238,13 +238,13 @@ test("simple entry generates a stable reference and returns keyboard focus", asy
   }
 });
 
-// Intent: INF-17677's candidate 21, which the captain took: "Both choices show, and the
+// Intent: An earlier task's candidate 21, which the person took: "Both choices show, and the
 // warning appears only for Always allowed", on a secret's row and in Add secret alike, with
 // its cost named there, "You read the risk of Always allowed after pressing it, in the
 // confirmation". Data: one disposable secret at Asks you, and one added at Always allowed.
 // Completion: the saved list after each answer, and what the row and the form show.
 // Prerequisites: Electron and the built renderer; custody and confirmation stand in.
-test("Crew use shows both choices and warns only for Always allowed, on a row and in Add secret", async () => {
+test("Studio use shows both choices and warns only for Always allowed, on a row and in Add secret", async () => {
   const launched = await launchSecrets();
   const { app, page } = launched;
   const section = settingsSection(page, "secrets");
@@ -256,9 +256,9 @@ test("Crew use shows both choices and warns only for Always allowed, on a row an
       return { always: alwaysAllowed ?? [], confirmations: fixture.confirmations };
     });
   const bothShown = async (where: Locator, chosen: "ask" | "allow") => {
-    await expect(crewUse(where, "ask")).toBeVisible();
-    await expect(crewUse(where, "allow")).toBeVisible();
-    await expect(crewUse(where, chosen)).toBeChecked();
+    await expect(studioUse(where, "ask")).toBeVisible();
+    await expect(studioUse(where, "allow")).toBeVisible();
+    await expect(studioUse(where, chosen)).toBeChecked();
     await expect(where.getByText(warning, { exact: true })).toHaveCount(chosen === "allow" ? 1 : 0);
   };
   try {
@@ -285,28 +285,28 @@ test("Crew use shows both choices and warns only for Always allowed, on a row an
     // An arrow chooses, as in any such pair; the row then states the risk with nothing saved.
     const question = row.locator("[data-secret-question]");
     const notNow = question.getByRole("button", { name: SECRETS_WORDS.deny, exact: true });
-    await pressKey(crewUse(row, "ask"), "ArrowRight");
+    await pressKey(studioUse(row, "ask"), "ArrowRight");
     await expect(question).toContainText(warning);
     await expect(notNow).toBeFocused();
     expect(await kept()).toEqual(before);
     await page.keyboard.press("Enter");
-    await expect(crewUse(row, "ask")).toBeFocused();
+    await expect(studioUse(row, "ask")).toBeFocused();
     await bothShown(row, "ask");
     expect(await kept()).toEqual(before);
 
-    await pressKey(crewUse(row, "allow"), "Space");
+    await pressKey(studioUse(row, "allow"), "Space");
     await pressKey(
       question.getByRole("button", { name: SECRETS_WORDS.always, exact: true }),
       "Enter",
     );
-    await expect(crewUse(row, "allow")).toBeFocused();
+    await expect(studioUse(row, "allow")).toBeFocused();
     await bothShown(row, "allow");
     expect(await kept()).toEqual({
       always: ["map-tiles"],
       confirmations: before.confirmations + 1,
     });
 
-    await pressKey(crewUse(row, "allow"), "ArrowLeft");
+    await pressKey(studioUse(row, "allow"), "ArrowLeft");
     await pressKey(
       question.getByRole("button", { name: m.settingsSecretsAlwaysOffAnswer(), exact: true }),
       "Enter",
@@ -319,7 +319,7 @@ test("Crew use shows both choices and warns only for Always allowed, on a row an
     await form.getByLabel(SECRETS_WORDS.name, { exact: true }).fill("Weather reports");
     await form.getByLabel(SECRETS_WORDS.value, { exact: true }).fill("invented-weather-proof");
     await bothShown(form, "ask");
-    await pressKey(crewUse(form, "ask"), "ArrowRight");
+    await pressKey(studioUse(form, "ask"), "ArrowRight");
     await bothShown(form, "allow");
     await page.keyboard.press("ArrowLeft");
     await bothShown(form, "ask");
@@ -336,8 +336,8 @@ test("Crew use shows both choices and warns only for Always allowed, on a row an
   }
 });
 
-// Intent: INF-4718's approved plan, piece 2 - a row in Settings → Secrets and a command
-// search entry start the ask to move secrets from another tool, and the captain names the tool.
+// Intent: An approved plan, piece 2 - a row in Settings → Secrets and a command
+// search entry start the ask to move secrets from another tool, and the person names the tool.
 // Data: a fresh profile. Completion: home, the message box holds the ask with the caret after it,
 // and words already typed are kept. Prerequisites: Electron and the built renderer; no network.
 test("Move from another tool starts the ask in the message box, from Secrets and from command search", async () => {
@@ -368,8 +368,8 @@ test("Move from another tool starts the ask in the message box, from Secrets and
   }
 });
 
-// Captain's INF-1109 UX request: every actual requested identity is readable,
-// including duplicate and long names at the desktop's minimum width; INF-1690's
+// Person's an earlier task UX request: every actual requested identity is readable,
+// including duplicate and long names at the desktop's minimum width; an earlier task's
 // plan names each by name and place, and by reference only where two read alike.
 // The genuine sealed owner prepares a real executable; Always allow runs it once
 // and sets each secret to Always allowed, which its row says and turns off.
@@ -429,7 +429,7 @@ for (const theme of ["dark", "light"] as const) {
       );
       const title = programTitle(entries, TRUE);
       const body = cardBody(page, title);
-      // e2e-typed-words: this list names the exact identities the captain is approving.
+      // e2e-typed-words: this list names the exact identities the person is approving.
       const requested = body.getByRole("list", { name: "Secrets requested", exact: true });
       await expect(requested).toBeVisible();
       for (const entry of entries) {
@@ -444,7 +444,7 @@ for (const theme of ["dark", "light"] as const) {
       await regionShot(card, test.info().outputPath(`named-approval-${theme}.png`));
       await runFromSearch(app, page, "focus.card-actions");
       // Always allow runs the shown use and sets every secret it names to
-      // Always allowed after the computer's one confirmation (INF-15946's
+      // Always allowed after the computer's one confirmation (an earlier task's
       // plan, part 1), saving no exact-run decision.
       await pressKey(
         card.getByRole("button", { name: SECRETS_WORDS.always, exact: true }),
@@ -476,7 +476,7 @@ for (const theme of ["dark", "light"] as const) {
         .toEqual(entries.map((entry) => entry.ref).sort());
       expect((await kept()).rules).toEqual([]);
       // Each row names exactly its secret and says it is Always allowed; its
-      // switch turns it off after asking on the row itself (INF-4090's place).
+      // switch turns it off after asking on the row itself (an earlier task's place).
       await runFromSearch(app, page, "settings.secrets");
       const list = section.locator("[data-secrets-keys]");
       for (const entry of entries)
@@ -488,9 +488,9 @@ for (const theme of ["dark", "light"] as const) {
       const mirror = section.locator('[data-secret-row="website-production-mirror"]');
       await focusOn(mirror.locator("summary"));
       await pressKey(mirror.locator("summary"), "Enter");
-      await expect(crewUse(mirror, "allow")).toBeChecked();
-      await focusOn(crewUse(mirror, "ask"));
-      await pressKey(crewUse(mirror, "ask"), "Space");
+      await expect(studioUse(mirror, "allow")).toBeChecked();
+      await focusOn(studioUse(mirror, "ask"));
+      await pressKey(studioUse(mirror, "ask"), "Space");
       await expect(mirror).toContainText(
         m.settingsSecretsAlwaysOffTitle({ name: secretName(entries, "website-production-mirror") }),
       );
@@ -517,14 +517,14 @@ for (const theme of ["dark", "light"] as const) {
             .filter((ref) => ref !== "website-production-mirror")
             .sort(),
         );
-      await expect(crewUse(mirror, "ask")).toBeChecked();
+      await expect(studioUse(mirror, "ask")).toBeChecked();
     } finally {
       await launched.close();
     }
   });
 }
 
-// INF-1690 kept the Secrets tab hidden until storage was enabled; INF-15602's
+// An earlier task kept the Secrets tab hidden until storage was enabled; an earlier task's
 // accepted answer for a computer without protected storage ("sites-tab") gives
 // it a Secrets tab holding only Signed-in sites, under one line saying it keeps
 // no protected secrets, and Open Secrets follows the tab. The shipped
@@ -553,7 +553,7 @@ test("a build without protected storage offers Secrets for signed-in sites alone
   }
 });
 
-// INF-3042: enabled actions carry no disabled reason; actual refused actions
+// Enabled actions carry no disabled reason; actual refused actions
 // retain their explanation. Disposable custody; no confirmation or recipient action.
 test("Secrets controls explain only their current refusal", async () => {
   const launched = await launchSecrets();
@@ -635,7 +635,7 @@ test("Secrets controls explain only their current refusal", async () => {
   }
 });
 
-// INF-4867, approved layout A: search belongs to secrets, and Back gives it back unchanged.
+// Approved layout A: search belongs to secrets, and Back gives it back unchanged.
 // Real controller, browser metadata and IPC in an isolated home; no site or Keychain access.
 test("Secrets keeps site rules visible and returns keyboard focus from recovery", async () => {
   const launched = await launchSecrets();

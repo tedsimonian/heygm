@@ -12,13 +12,13 @@ import { openSettingsPlace } from "./settingsPlaces";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * The captain's ask on a fork review's story comment: "have a setting
+ * The person's ask on a fork review's story comment: "have a setting
  * somewhere that allows this to be set per project. default disclosure on,
  * but user can either turn it off or edit the disclosure line", reached from
  * the keyboard like every control.
  *
  * A project on GitHub, served by a disposable GitHub with the app's real
- * sign-in. The captain opens its page by keys, finds Disclose AI assistance
+ * sign-in. The person opens its page by keys, finds Disclose AI assistance
  * on with the default line, writes the project's own line and saves it with
  * Enter, turns it off with Space, then on again, which goes back to the
  * default line. The completion signal is the saved project record
@@ -26,7 +26,7 @@ import { focusOn, pressKey } from "./windowKeys";
  * `changePresentations.contributor.test.ts`'s. Requires desktop Electron and
  * local git; no real sign-in or shared pull request.
  */
-test("a project's line saying a crewmate wrote it is edited, turned off and back on by keys", async () => {
+test("a project's line saying a helper wrote it is edited, turned off and back on by keys", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("heygm-contributor-disclosure-");
   const { repoDir } = seedRepo(userDataDir);
@@ -91,9 +91,9 @@ test("a project's line saying a crewmate wrote it is edited, turned off and back
     await focusOn(toggle);
     await pressKey(toggle, "Tab");
     await expect(field).toBeFocused();
-    await field.fill("Posted by the meterlab maintainers' AI crew.");
+    await field.fill("Posted by the meterlab maintainers' AI studio.");
     await pressKey(field, "Enter");
-    await expect.poll(saved).toBe("Posted by the meterlab maintainers' AI crew.");
+    await expect.poll(saved).toBe("Posted by the meterlab maintainers' AI studio.");
 
     // Off: nothing opens the comment, and the field leaves.
     await focusOn(toggle);

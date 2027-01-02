@@ -36,10 +36,10 @@ export type DeviceTailscaleHubOptions = {
  *
  * Routing order for a connected computer:
  * 1. Connected controlling window that lists `computer-tailnet`, via
- *    `ViewWindows` (`inf:devices:local-tailscale:*`), since an open window owns
+ *    `ViewWindows` (`gm:devices:local-tailscale:*`), since an open window owns
  *    `<userData>/tailscale` via `owner.json`.
  * 2. Connected work helper that lists `computer-tailnet`, via `WorkDevices.ask`
- *    (`inf:tailscale:*`), used for headless work computers or Macs whose window
+ *    (`gm:tailscale:*`), used for headless work computers or Macs whose window
  *    is closed.
  */
 export class DeviceTailscaleHub {
@@ -151,9 +151,9 @@ export class DeviceTailscaleHub {
     }
     return this.runOnDevice(
       target,
-      "inf:devices:local-tailscale:set",
+      "gm:devices:local-tailscale:set",
       [{ enabled }],
-      "inf:tailscale:set",
+      "gm:tailscale:set",
       [{ enabled }],
     );
   }
@@ -165,16 +165,16 @@ export class DeviceTailscaleHub {
     }
     return this.runOnDevice(
       target,
-      "inf:devices:local-tailscale:logout",
+      "gm:devices:local-tailscale:logout",
       [],
-      "inf:tailscale:logout",
+      "gm:tailscale:logout",
       [],
     );
   }
 
   private async refreshWorkStatus(deviceId: string): Promise<void> {
     try {
-      const raw = await this.options.work.ask(deviceId, "inf:tailscale:status", []);
+      const raw = await this.options.work.ask(deviceId, "gm:tailscale:status", []);
       if (this.options.hasView(deviceId)) return;
       this.record(deviceId, raw);
     } catch {
@@ -184,9 +184,9 @@ export class DeviceTailscaleHub {
 
   private async runOnDevice(
     deviceId: string,
-    windowChannel: "inf:devices:local-tailscale:set" | "inf:devices:local-tailscale:logout",
+    windowChannel: "gm:devices:local-tailscale:set" | "gm:devices:local-tailscale:logout",
     windowArgs: readonly unknown[],
-    workChannel: "inf:tailscale:set" | "inf:tailscale:logout",
+    workChannel: "gm:tailscale:set" | "gm:tailscale:logout",
     workArgs: readonly unknown[],
   ): Promise<TailscaleStatus> {
     const device = this.options.devices().find((d) => d.id === deviceId);
@@ -238,6 +238,6 @@ export class DeviceTailscaleHub {
     const serialized = JSON.stringify(next);
     if (serialized === this.lastEmitted) return;
     this.lastEmitted = serialized;
-    this.options.emit("inf:devices:tailscale:devices", next);
+    this.options.emit("gm:devices:tailscale:devices", next);
   }
 }

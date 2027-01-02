@@ -3,7 +3,7 @@ import type { Scenario } from "../mockProvider";
 import { calledTool, providerMessages } from "../providerRequest";
 
 /**
- * A crewmate on a Mac opened from the Dock (host-env e2e): a brief carrying
+ * A helper on a Mac opened from the Dock (host-env e2e): a brief carrying
  * this marker runs `node --version` in its shell, then reports what came
  * back, verbatim, so the spec reads the answer off the feed.
  */
@@ -13,11 +13,11 @@ export const MOCK_NODE_REPORT_PREFIX = "This Mac's node answers";
 
 export const nodeVersion: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-    if (isFirstmate || !wantsStream) return undefined;
+  ({ body, isGm, wantsStream, latestUserTail }) => {
+    if (isGm || !wantsStream) return undefined;
     // The assignment starts at the brief that asked; the host's ask while a
     // job runs and the job's exit wake are later user messages, never a new
-    // assignment (INF-1436).
+    // assignment.
     const messages = providerMessages(body);
     const assignment = messages.findLastIndex(
       (message) => message.role === "user" && message.text.includes(NODE_VERSION_PROMPT_MARKER),
@@ -28,7 +28,7 @@ export const nodeVersion: Scenario =
     }
     // A node past the Pi shell's limit answers with its job's receipt, and its
     // output comes later as the job's exit wake. The receipt is no answer:
-    // end the turn without words while the job runs (INF-1141's rule, INF-1529).
+    // end the turn without words while the job runs (an earlier task's rule).
     const { readings, pending } = browserShellMessages(messages);
     if (pending) return { text: "" };
     // Only what came back from the shell, never the request's tools section.

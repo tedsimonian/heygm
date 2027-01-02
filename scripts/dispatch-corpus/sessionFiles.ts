@@ -8,7 +8,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { readSession, sessionFilesIn } from "../../src/core/storage/sessionReader.ts";
 import { timestampOf } from "./dispatchTurns.ts";
-import { readFirstmateSessionFile } from "./userData.ts";
+import { readGmSessionFile } from "./userData.ts";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -16,7 +16,7 @@ export type SessionSources = {
   /** Explicit transcript files, of either dialect; override the directories when non-empty. */
   sessionFiles?: string[];
   sessionsDir?: string;
-  /** The Claude-served sessions' copies (`firstmate/claude/`, W1 S11). */
+  /** The Claude-served sessions' copies (`gm/claude/`, W1 S11). */
   claudeSessionsDir?: string;
 };
 
@@ -101,7 +101,7 @@ export function resolveSessionFiles(options: SessionSources, dbPath: string | nu
   }
   // The settings row names the rolling session even when it sits elsewhere.
   if (dbPath) {
-    const recorded = readFirstmateSessionFile(dbPath);
+    const recorded = readGmSessionFile(dbPath);
     if (recorded && existsSync(recorded)) found.add(resolve(recorded));
   }
   return [...found].sort();

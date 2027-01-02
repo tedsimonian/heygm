@@ -125,7 +125,7 @@ test("a project's tags are added, renamed and removed by keys, and Edit tags tic
       await page.keyboard.press("Escape");
       expect(
         (await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).tags,
-      ).toMatchObject([{ name: "defect", by: "captain" }]);
+      ).toMatchObject([{ name: "defect", by: "person" }]);
     });
 
     await test.step("Remove asks once naming the task count, then takes the tag off the task", async () => {

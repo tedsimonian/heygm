@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { afterEach, describe, expect, it } from "vitest";
 import { openExternalOnLinux } from "./linuxOpenExternal";
 
-// Intent: issue #616 (INF-9630) - on Linux, Electron's shell.openExternal
+// Intent: issue #616 - on Linux, Electron's shell.openExternal
 // resolves even when xdg-open exits 3 ("no method available") or is missing.
 // openExternalOnLinux runs xdg-open via hostEnv() and rejects with a catalog
 // message on missing binary or early non-zero exit while resolving on exit 0
@@ -14,7 +14,7 @@ import { openExternalOnLinux } from "./linuxOpenExternal";
 const dirs: string[] = [];
 
 function scratchDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), "inf-linux-open-"));
+  const dir = mkdtempSync(join(tmpdir(), "gm-linux-open-"));
   dirs.push(dir);
   return dir;
 }

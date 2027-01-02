@@ -31,10 +31,10 @@ import { SettleLocks } from "./settleLocks";
 import { TICK_PERIOD_MS } from "./ticker";
 import { renderWake } from "./wakes";
 
-// Intent: the captain's approved plan for batches of their own, piece 1: "The merge
+// Intent: the person's approved plan for batches of their own, piece 1: "The merge
 // click, or autonomy, keeps the approval at that version and puts the change in line";
-// a change sent back goes back "with a reason" to its own crewmate; "A batch of one
-// wakes its own crewmate. For a batch of several the first mate is told once"; and "A
+// a change sent back goes back "with a reason" to its own helper; "A batch of one
+// wakes its own helper. For a batch of several the GM is told once"; and "A
 // restart reconciles open batches from the host."
 //
 // The wiring runs over a fresh task record and project list; the stand-ins are the host
@@ -67,12 +67,12 @@ describe("the batches of a person's own, wired to the task record", () => {
       }),
     );
     at.approve(EXPORT);
-    at.tasks.close(EXPORT.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    at.tasks.close(EXPORT.id, { status: "dropped", reason: "cancelled", actor: "person" });
     await at.pass();
     expect(at.members()).toEqual([PARSER.id]);
   });
 
-  // INF-17161: a start reads ahead what the merge question reads for every kept approval, off the
+  // A start reads ahead what the merge question reads for every kept approval, off the
   // main thread; a pass that asked it for all of them first would read them all from disk itself.
   it("asks no approved change's merge question while a start still reads their answers ahead", async () => {
     let read = () => {};
@@ -126,7 +126,7 @@ describe("the batches of a person's own, wired to the task record", () => {
       at: 1,
       batch: true,
     } satisfies MergeReview;
-    insertTask(at.tasks, { id: "review01", repoId: REPO, branch: "fm/task-review01" });
+    insertTask(at.tasks, { id: "review01", repoId: REPO, branch: "heygm/task-review01" });
     seedDelivery(at.tasks, "review01", {
       checkTarget: review,
       mergeAuthorization: standingApproval({
@@ -157,7 +157,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     return head;
   }
 
-  // Intent: INF-7279's approved plan, "The click on a reviewed fork pull request's merge card puts
+  // Intent: An approved plan, "The click on a reviewed fork pull request's merge card puts
   // the reviewed version in line" - the saved-story merge card included, whose kept approval names
   // the review only by its pull request's number and the contributor's branch.
   it("carries an outside pull request approved on its saved-story card, whose approval names its review only by number", async () => {
@@ -167,9 +167,9 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.members()).toEqual(["review01"]);
   });
 
-  // Intent: INF-7279's approved plan, "If a batch is held because of the outside change's own
+  // Intent: An approved plan, "If a batch is held because of the outside change's own
   // code, the change goes back to its review task. That task shows a changes-requested reply on a
-  // card and sends it only on the captain's click."
+  // card and sends it only on the person's click."
   it("tells an outside pull request's review task, once its batch sends it back, to ask its author for changes and never to repair it on the batch", async () => {
     const at = home();
     at.approve(PARSER);
@@ -203,7 +203,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.forge.batch?.body).toContain(`<!-- the story of ${EXPORT.id} -->`);
   });
 
-  it("tells the first mate once about a held batch of several, naming each change by its task's key", async () => {
+  it("tells the GM once about a held batch of several, naming each change by its task's key", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -233,14 +233,14 @@ describe("the batches of a person's own, wired to the task record", () => {
         },
       },
     ]);
-    // Its members' own crewmates are not woken: the first mate starts one repair.
+    // Its members' own helpers are not woken: the GM starts one repair.
     expect(at.heard.ran).toEqual([]);
     expect(at.heard.steered).toEqual([]);
   });
 
-  // Intent: the captain's ask that a held batch show who repairs it: once a repair is
+  // Intent: the person's ask that a held batch show who repairs it: once a repair is
   // recorded, a later hold of the same batch names that repair by its task's key, so the
-  // first mate steers it rather than starting another.
+  // GM steers it rather than starting another.
   it("names the recorded repair by its task's key when the same batch holds again", async () => {
     const at = home();
     at.approve(PARSER);
@@ -263,10 +263,10 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.tasks.get(EXPORT.id)?.key).toMatch(/^[A-Z]+-\d+$/);
   });
 
-  // Intent: INF-9564's plan, part stuck-batch-wakes-first-mate, with the captain's stuck_wake
-  // answer "Show it in red and tell your first mate once": a held version that nothing moves
-  // reaches the first mate once, naming the hold's checks and the repair's key and state.
-  it("tells the first mate once when a held batch's repair stops and nothing else moves it", async () => {
+  // Intent: A plan, part stuck-batch-wakes-gm, with the person's stuck_wake
+  // answer "Show it in red and tell your GM once": a held version that nothing moves
+  // reaches the GM once, naming the hold's checks and the repair's key and state.
+  it("tells the GM once when a held batch's repair stops and nothing else moves it", async () => {
     const at = home(undefined, { stalled: true });
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -287,7 +287,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     look();
     look();
     expect(stalled()).toEqual([]);
-    // Its crewmate ends its turn with no wait: the next look sees it stopped, the one after tells.
+    // Its helper ends its turn with no wait: the next look sees it stopped, the one after tells.
     at.board.splice(0, 1, { ...row, activity: "idle" });
     look();
     expect(stalled()).toEqual([]);
@@ -315,11 +315,11 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(stalled()).toHaveLength(1);
   });
 
-  // Intent: outside issue #355, INF-10303's plan spec 3: a batch version no check started on two
-  // hours after its push wakes the first mate once, beside batch-stalled, so a project whose
+  // Intent: outside issue #355, a plan spec 3: a batch version no check started on two
+  // hours after its push wakes the GM once, beside batch-stalled, so a project whose
   // pull requests run no checks, or a pull request the host never started runs for, never waits
   // in silence.
-  it("tells the first mate once when no check has started on a batch version two hours after its push", async () => {
+  it("tells the GM once when no check has started on a batch version two hours after its push", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -357,9 +357,9 @@ describe("the batches of a person's own, wired to the task record", () => {
 
   // Intent: outside issue #1941: a batch whose checks all passed sat unmerged for hours while
   // GitHub answered each merge with its server error, and nobody heard. Half an hour after its
-  // checks passed, the first mate hears it once for that version, with the tries and the host's
+  // checks passed, the GM hears it once for that version, with the tries and the host's
   // words, through the inbox's once rule.
-  it("tells the first mate once when a batch whose checks passed has not merged half an hour later", async () => {
+  it("tells the GM once when a batch whose checks passed has not merged half an hour later", async () => {
     const said = "GitHub answered 502 to PUT /repos/acme/meter/pulls/31/merge-async: Server Error";
     const at = home();
     at.approve(PARSER);
@@ -409,9 +409,9 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(told()).toHaveLength(1);
   });
 
-  // Intent: INF-17435: "A start that fails says so on the panel and in Activity, and wakes the
-  // first mate if it asked."
-  it("tells the first mate once why the start-now it asked for started no batch, and nobody when the captain pressed it", async () => {
+  // Intent: "A start that fails says so on the panel and in Activity, and wakes the
+  // GM if it asked."
+  it("tells the GM once why the start-now it asked for started no batch, and nobody when the person pressed it", async () => {
     const at = home((forge) => standInGit(forge, new Set([PARSER.id, EXPORT.id])));
     // Paused, so only a Start now takes the line into a batch.
     await at.batches().control(REPO, { control: "pause" });
@@ -440,7 +440,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     ]);
   });
 
-  it("wakes the one change's own task when a batch of one fails, and tells the first mate nothing", async () => {
+  it("wakes the one change's own task when a batch of one fails, and tells the GM nothing", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
@@ -450,16 +450,16 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.heard.told).toEqual([]);
   });
 
-  // Intent: INF-12070's fix 1, "A change sent back from a batch stops counting as resting until
-  // its crewmate declares the repair": its batch carried an older version than the one the
-  // approval had moved to, as for INF-10838, which rested in line for nine hours.
-  it("keeps a change sent back at a version its approval already moved past from resting, and tells its crewmate how to answer it", async () => {
+  // Intent: "A change sent back from a batch stops counting as resting until
+  // its helper declares the repair": its batch carried an older version than the one the
+  // approval had moved to, as for an earlier task, which rested in line for nine hours.
+  it("keeps a change sent back at a version its approval already moved past from resting, and tells its helper how to answer it", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
     at.forge.report([{ name: "unit-tests", state: "failure" }]);
     await at.pass();
-    // While the batch holds, its crewmate declares a repair the approval accepts.
+    // While the batch holds, its helper declares a repair the approval accepts.
     const repaired = commitId("the parser's rebuild");
     const step = {
       fromHead: PARSER.head,
@@ -497,7 +497,7 @@ describe("the batches of a person's own, wired to the task record", () => {
       kind: "batch-sent-back",
       head: PARSER.head,
       past: true,
-      approval: BATCH_SENT_BACK_WORDS.past(repaired, "captain"),
+      approval: BATCH_SENT_BACK_WORDS.past(repaired, "person"),
     });
     const words = facts ? renderWake({ facts }) : "";
     expect(words).toContain(
@@ -506,10 +506,10 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(words).not.toContain("put up a new merge card for the new version");
   });
 
-  // Intent: INF-5097 piece 1 with the captain's answer Keep: "a sent-back change's approval
-  // is kept, as for a batch of one", and its crewmate and the batch's repair "see how many
+  // Intent: An earlier task with the person's answer Keep: "a sent-back change's approval
+  // is kept, as for a batch of one", and its helper and the batch's repair "see how many
   // times a change was sent back, why, and which checks never ran on it".
-  it("keeps a sent-back change's approval and tells its crewmate why, how often it went back and what never ran, and the next held batch's repair hears it", async () => {
+  it("keeps a sent-back change's approval and tells its helper why, how often it went back and what never ran, and the next held batch's repair hears it", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -569,7 +569,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect([...(at.members() ?? [])].sort()).toEqual([LEGEND.id, PARSER.id]);
     at.forge.report([{ name: "unit-tests", state: "failure" }]);
     await at.pass();
-    // The first mate's held-batch wake carries the parser's earlier send-back for the repair's brief.
+    // The GM's held-batch wake carries the parser's earlier send-back for the repair's brief.
     expect(at.heard.told.at(-1)?.wake.facts).toMatchObject({
       kind: "batch-held",
       members: expect.arrayContaining([
@@ -651,7 +651,7 @@ describe("the batches of a person's own, wired to the task record", () => {
       expect(at.tasks.get(change.id)?.delivery?.mergeAuthorization?.status).toBe("invalidated");
     expect(at.batches().sentBack(REPO, EXPORT.id)).toEqual([]);
     expect(at.batches().sentBack(REPO, LEGEND.id)).toEqual([]);
-    // The captain's answer: the parser's send-back still stands at its version, which its
+    // The person's answer: the parser's send-back still stands at its version, which its
     // merge reads and does not put in line, even approved again at the new address.
     const moved = (change: Change): MergeAuthorization => {
       const fresh = approvalOf(change, { id: `approval-${change.id}-moved` });
@@ -684,9 +684,9 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.batches().sentBack(REPO, PARSER.id)).toHaveLength(1);
   });
 
-  // Intent: the captain's approved plan for a held batch's declared fix: a red early run with the
-  // fix "keeps the hold and the repair hears it before any approval", as does the fix's crewmate.
-  it("tells the fix's crewmate and the batch's repair once when the batch's early run with the fix fails", async () => {
+  // Intent: the person's approved plan for a held batch's declared fix: a red early run with the
+  // fix "keeps the hold and the repair hears it before any approval", as does the fix's helper.
+  it("tells the fix's helper and the batch's repair once when the batch's early run with the fix fails", async () => {
     const forge = { at: new BatchHostForge() };
     const plain = standInGit(forge.at);
     const git: ReturnType<typeof standInGit> = {
@@ -713,10 +713,10 @@ describe("the batches of a person's own, wired to the task record", () => {
     at.forge.report([{ name: "unit-tests", state: "failure" }]);
     await at.pass();
     const held = at.forge.batchHead;
-    insertTask(at.tasks, { id: "repair04", repoId: REPO, branch: "fm/task-repair04" });
+    insertTask(at.tasks, { id: "repair04", repoId: REPO, branch: "heygm/task-repair04" });
     insertTask(at.tasks, { id: LEGEND.id, repoId: REPO, branch: branchOf(LEGEND) });
     expect(await at.batches().declareFix(REPO, LEGEND.id, LEGEND.head)).toBeUndefined();
-    // The first mate started another task as the hold's repair.
+    // The GM started another task as the hold's repair.
     expect(await at.batches().markRepair(REPO, "repair04")).toBeUndefined();
     const steered = at.heard.steered.length;
 
@@ -750,9 +750,9 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.record().open).toMatchObject({ head: held, hold: { head: held } });
   });
 
-  // Intent: INF-9970. A confirmed fix whose early run cannot start, though its combine left
-  // nothing out, tells its crewmate and the batch's repair why, once, instead of returning silently.
-  it("tells the fix's crewmate and the batch's repair once why the fix's early run did not start", async () => {
+  // Intent: A confirmed fix whose early run cannot start, though its combine left
+  // nothing out, tells its helper and the batch's repair why, once, instead of returning silently.
+  it("tells the fix's helper and the batch's repair once why the fix's early run did not start", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
@@ -760,7 +760,7 @@ describe("the batches of a person's own, wired to the task record", () => {
     at.forge.report([{ name: "unit-tests", state: "failure" }]);
     await at.pass();
     const held = at.forge.batchHead;
-    insertTask(at.tasks, { id: "repair04", repoId: REPO, branch: "fm/task-repair04" });
+    insertTask(at.tasks, { id: "repair04", repoId: REPO, branch: "heygm/task-repair04" });
     insertTask(at.tasks, { id: LEGEND.id, repoId: REPO, branch: branchOf(LEGEND) });
     expect(await at.batches().declareFix(REPO, LEGEND.id, LEGEND.head)).toBeUndefined();
     expect(await at.batches().markRepair(REPO, "repair04")).toBeUndefined();
@@ -874,9 +874,9 @@ describe("the batches of a person's own, wired to the task record", () => {
     ]);
   });
 
-  // Intent: outside request #1514, as INF-13559 reproduced it: a task that becomes the held
+  // Intent: outside request #1514, as an earlier task reproduced it: a task that becomes the held
   // batch's repair after a member's approval ended hears that refusal once, naming the member,
-  // and the member's own crewmate, which heard it when the approval ended, is not told again.
+  // and the member's own helper, which heard it when the approval ended, is not told again.
   it("tells a repair recorded after a held member's approval ended, once and only it", async () => {
     const at = home();
     at.approve(PARSER);
@@ -971,14 +971,14 @@ describe("the batches of a person's own, wired to the task record", () => {
     }
   });
 
-  // Intent: INF-4574's change 3 - a crewmate whose run watch reads a batch run it is not a
+  // Intent: An earlier task's change 3 - a helper whose run watch reads a batch run it is not a
   // member of learns that the batch's repair owns its failure, and a replaced run says so.
   it("tells a run's watcher which batch it checks, unless the watcher's change is in it", async () => {
     const at = home();
     at.approve(PARSER);
     at.approve(EXPORT);
     await at.pass();
-    insertTask(at.tasks, { id: "watcher9", repoId: REPO, branch: "fm/task-watcher9" });
+    insertTask(at.tasks, { id: "watcher9", repoId: REPO, branch: "heygm/task-watcher9" });
     const open = at.record().open;
     if (!open) throw new Error("no open batch");
     const owners = {
@@ -1002,20 +1002,20 @@ describe("the batches of a person's own, wired to the task record", () => {
       runBatchFacts(owners, "watcher9", { ...run, headSha: commitId("an earlier batch version") })
         ?.current,
     ).toBe(false);
-    // A member's own crewmate hears of its batch through the batch, not its run watch.
+    // A member's own helper hears of its batch through the batch, not its run watch.
     expect(runBatchFacts(owners, PARSER.id, run)).toBeUndefined();
     expect(
-      runBatchFacts(owners, "watcher9", { branch: "fm/task-watcher9", headSha: open.head }),
+      runBatchFacts(owners, "watcher9", { branch: "heygm/task-watcher9", headSha: open.head }),
     ).toBeUndefined();
   });
 });
 
-// Intent: INF-7484's approved plan, from the captain's ask to use the time approved changes wait
-// for a batch to resolve their clashes: a crewmate told while its change waits in line hears
+// Intent: An approved plan, from the person's ask to use the time approved changes wait
+// for a batch to resolve their clashes: a helper told while its change waits in line hears
 // the practice version or the default branch it rebuilds on, under its kept approval, and no
 // pull request, since a practice version is no batch's.
 describe("a change told to rebuild while it waits, wired to the task record", () => {
-  it("wakes its crewmate with the practice version or the default branch, naming no batch's pull request", async () => {
+  it("wakes its helper with the practice version or the default branch, naming no batch's pull request", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
@@ -1100,11 +1100,11 @@ describe("a change told to rebuild while it waits, wired to the task record", ()
   });
 });
 
-// Intent: INF-7706's approved plan, piece A (INF-6854): a change still at the version a merged
-// batch told it to rebuild has its crewmate told even when no approval covers that version,
+// Intent: An approved plan, piece A: a change still at the version a merged
+// batch told it to rebuild has its helper told even when no approval covers that version,
 // saying a new merge card is needed; any other tell still needs the kept approval.
 describe("a change whose batch merged before its rebuild, wired to the task record", () => {
-  it("wakes its crewmate with no approval and names the new merge card, only for that tell", async () => {
+  it("wakes its helper with no approval and names the new merge card, only for that tell", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
@@ -1142,8 +1142,8 @@ describe("a change whose batch merged before its rebuild, wired to the task reco
   });
 });
 
-// Intent: INF-4517 piece 3 with the captain's choice on the review's question ("Follow the next
-// part's commits; tell its crewmate to rebuild without it"): the wiring answers the batch, from
+// Intent: An earlier task with the person's choice on the review's question ("Follow the next
+// part's commits; tell its helper to rebuild without it"): the wiring answers the batch, from
 // the task record, which earlier part merged and which closed without merging.
 describe("a later part built on an earlier part's approved version, wired to the task record", () => {
   it("names the version an earlier part merged at, and the version a later part was built on once its earlier part closed unmerged", async () => {
@@ -1171,7 +1171,7 @@ describe("a later part built on an earlier part's approved version, wired to the
       insertTask(at.tasks, {
         id,
         repoId: REPO,
-        branch: `fm/task-${id}`,
+        branch: `heygm/task-${id}`,
         shape: {
           kind: "implement",
           built_on: { task: base.id, branch: branchOf(base), head: base.head },
@@ -1181,7 +1181,7 @@ describe("a later part built on an earlier part's approved version, wired to the
       seedDelivery(at.tasks, id, { mergeAuthorization: approvalOf(change) });
       return at.enqueue({
         taskId: id,
-        branch: `fm/task-${id}`,
+        branch: `heygm/task-${id}`,
         head: commitId(id),
         title: `feat(panel): ${id}`,
         body: "",
@@ -1213,7 +1213,7 @@ describe("a later part built on an earlier part's approved version, wired to the
         ],
       }),
     });
-    at.tasks.close(EXPORT.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    at.tasks.close(EXPORT.id, { status: "dropped", reason: "cancelled", actor: "person" });
     insertTask(at.tasks, { id: PARSER.id, repoId: REPO, branch: branchOf(PARSER) });
     seedDelivery(at.tasks, PARSER.id, {
       mergeAuthorization: approvalOf(PARSER, { status: "consumed" }),
@@ -1227,7 +1227,7 @@ describe("a later part built on an earlier part's approved version, wired to the
       new Set([
         JSON.stringify({ unmergedBase: [EXPORT.head, repaired] }),
         // The version it was built on merged: no other version of it may be carried, and the
-        // combine is told the title that version's own commit landed under (INF-18540).
+        // combine is told the title that version's own commit landed under.
         JSON.stringify({
           merged: PARSER.head,
           mergedBase: {
@@ -1240,11 +1240,11 @@ describe("a later part built on an earlier part's approved version, wired to the
   });
 });
 
-// Intent: INF-7706's approved plan, piece B: "When an approval ends while its change is in line,
-// left out or in a batch, the crewmate and the first mate get one typed notice: the change left
+// Intent: An approved plan, piece B: "When an approval ends while its change is in line,
+// left out or in a batch, the helper and the GM get one typed notice: the change left
 // the line, and a new merge card puts it back", and "A clash that ends at a merge wakes the
-// crewmate to rebuild even with no approval". Done when INF-7453's stop and merge replay with the
-// crewmate hearing both.
+// helper to rebuild even with no approval". Done when an earlier task's stop and merge replay with the
+// helper hearing both.
 describe("an approval that ends while its change waits, wired to the task record", () => {
   const STOP = "the GM interrupted the helper";
 
@@ -1273,26 +1273,26 @@ describe("an approval that ends while its change waits, wired to the task record
     );
   }
 
-  /** A stop of the task's crewmate, as `recordInterrupt` ends its approval, once the removal ran. */
+  /** A stop of the task's helper, as `recordInterrupt` ends its approval, once the removal ran. */
   async function stop(approvals: KeptApproval, taskId: string) {
     expect(approvals.revokeMergeAuthorization(taskId, STOP)).toBe(true);
     await approvals.queueMarksSettled(taskId);
   }
 
-  /** The kinds a task's own lane heard, and the first mate's, of the notices this piece adds. */
+  /** The kinds a task's own lane heard, and the GM's, of the notices this piece adds. */
   function notices(at: ReturnType<typeof home>, taskId: string) {
     const ours = new Set(["approval-left-line", "batch-clash-merged"]);
     return {
-      crewmate: at.heard.steered
+      helper: at.heard.steered
         .filter((entry) => entry.taskId === taskId && ours.has(entry.wake.facts.kind))
         .map((entry) => entry.wake.facts),
-      firstmate: at.heard.told
+      gm: at.heard.told
         .filter((entry) => ours.has(entry.wake.facts.kind))
         .map((entry) => entry.wake.facts),
     };
   }
 
-  it("tells the crewmate and the first mate once when a stop ends the approval of a change in its batch", async () => {
+  it("tells the helper and the GM once when a stop ends the approval of a change in its batch", async () => {
     const at = home();
     at.approve(PARSER);
     await at.pass();
@@ -1317,8 +1317,8 @@ describe("an approval that ends while its change waits, wired to the task record
       ended: `approval-${PARSER.id}:${at.tasks.get(PARSER.id)?.delivery?.mergeAuthorization?.generation}`,
     };
     expect(notices(at, PARSER.id)).toEqual({
-      crewmate: [{ ...facts, lane: "crewmate" }],
-      firstmate: [{ ...facts, lane: "firstmate" }],
+      helper: [{ ...facts, lane: "helper" }],
+      gm: [{ ...facts, lane: "gm" }],
     });
   });
 
@@ -1330,16 +1330,16 @@ describe("an approval that ends while its change waits, wired to the task record
     at.approve(LEGEND, approvalOf(LEGEND, { status: "superseded", reason: "a new card" }));
     await at.pass();
     expect(at.record().line).toEqual([]);
-    expect(notices(at, EXPORT.id).crewmate).toMatchObject([
-      { kind: "approval-left-line", lane: "crewmate", place: "line", head: EXPORT.head },
+    expect(notices(at, EXPORT.id).helper).toMatchObject([
+      { kind: "approval-left-line", lane: "helper", place: "line", head: EXPORT.head },
     ]);
-    expect(notices(at, LEGEND.id).crewmate).toEqual([]);
+    expect(notices(at, LEGEND.id).helper).toEqual([]);
     expect(at.heard.told.map((entry) => entry.wake.facts)).toMatchObject([
-      { kind: "approval-left-line", lane: "firstmate", task: { id: EXPORT.id } },
+      { kind: "approval-left-line", lane: "gm", task: { id: EXPORT.id } },
     ]);
   });
 
-  it("tells no one when the change had no place, or when the captain's guidance only holds the approval", async () => {
+  it("tells no one when the change had no place, or when the person's guidance only holds the approval", async () => {
     const at = home();
     insertTask(at.tasks, { id: EXPORT.id, repoId: REPO, branch: branchOf(EXPORT) });
     seedDelivery(at.tasks, EXPORT.id, { mergeAuthorization: approvalOf(EXPORT) });
@@ -1350,11 +1350,11 @@ describe("an approval that ends while its change waits, wired to the task record
     approvals.holdForGuidance(PARSER.id);
     await approvals.queueMarksSettled(PARSER.id);
     await at.pass();
-    expect(notices(at, EXPORT.id)).toEqual({ crewmate: [], firstmate: [] });
-    expect(notices(at, PARSER.id)).toEqual({ crewmate: [], firstmate: [] });
+    expect(notices(at, EXPORT.id)).toEqual({ helper: [], gm: [] });
+    expect(notices(at, PARSER.id)).toEqual({ helper: [], gm: [] });
   });
 
-  /** EXPORT clashes only with PARSER ahead of it in the batch, as INF-7453 did with INF-7307. */
+  /** EXPORT clashes only with PARSER ahead of it in the batch, as an earlier task did with an earlier task. */
   const clashAhead = (forge: BatchHostForge) => {
     const git = standInGit(forge);
     return {
@@ -1385,7 +1385,7 @@ describe("an approval that ends while its change waits, wired to the task record
     await stop(approvals, PARSER.id);
     const first = endedOf();
     await at.pass();
-    // The captain clicks a new merge card at the same version, and it goes back in its batch.
+    // The person clicks a new merge card at the same version, and it goes back in its batch.
     seedDelivery(at.tasks, PARSER.id, {
       mergeAuthorization: approvalOf(PARSER, { id: "approval-parser01-again" }),
     });
@@ -1402,20 +1402,20 @@ describe("an approval that ends while its change waits, wired to the task record
     await stop(approvals, PARSER.id);
     const second = endedOf();
     await at.pass();
-    const ends = (lane: "crewmate" | "firstmate") =>
+    const ends = (lane: "helper" | "gm") =>
       notices(at, PARSER.id)[lane].map((facts) => [facts.kind, "ended" in facts && facts.ended]);
     expect(first).not.toBe(second);
     const expected = [
       ["approval-left-line", first],
       ["approval-left-line", second],
     ];
-    expect(ends("crewmate")).toEqual(expected);
-    expect(ends("firstmate")).toEqual(expected);
+    expect(ends("helper")).toEqual(expected);
+    expect(ends("gm")).toEqual(expected);
   });
 
   // Review finding on this piece: an outside pull request in line is its author's branch, so the
-  // merge's removal finds it by its version, and its review crewmate hears it as an outside one.
-  it("tells an outside pull request's review crewmate, by the version the removal finds", async () => {
+  // merge's removal finds it by its version, and its review helper hears it as an outside one.
+  it("tells an outside pull request's review helper, by the version the removal finds", async () => {
     const at = home();
     const review = {
       id: "review-23",
@@ -1439,13 +1439,13 @@ describe("an approval that ends while its change waits, wired to the task record
     expect(at.members()).toEqual([EXPORT.id]);
     await stop(removing(at), EXPORT.id);
     await at.pass();
-    expect(notices(at, EXPORT.id).crewmate).toMatchObject([
+    expect(notices(at, EXPORT.id).helper).toMatchObject([
       { kind: "approval-left-line", place: "batch", head: EXPORT.head, outside: true },
     ]);
   });
 
   /**
-   * INF-7453's state when the first mate stopped it: left out of the open batch for a clash with
+   * An earlier task's state when the GM stopped it: left out of the open batch for a clash with
    * PARSER ahead of it and told to rebuild on that batch's version; its rebuilt version accepted
    * under the kept approval, as a repair declared with impact none keeps it, while its checks
    * still read, so the kept merge has not yet put it in line.
@@ -1469,10 +1469,10 @@ describe("an approval that ends while its change waits, wired to the task record
     return rebuilt;
   }
 
-  it("replays INF-7453: the stop tells the left-out change's crewmate, and the merge of the change ahead wakes it to rebuild with no approval", async () => {
+  it("replays HGM-7453: the stop tells the left-out change's helper, and the merge of the change ahead wakes it to rebuild with no approval", async () => {
     const at = home(clashAhead);
     const rebuilt = await rebuiltAfterClash(at);
-    // 4:36 PM: the first mate's stop ends the approval of the rebuilt version through the
+    // 4:36 PM: the GM's stop ends the approval of the rebuilt version through the
     // merge's own removal; the change it took out was left out at its earlier version.
     await stop(removing(at), EXPORT.id);
     expect(at.tasks.get(EXPORT.id)?.delivery?.mergeAuthorization).toMatchObject({
@@ -1480,8 +1480,8 @@ describe("an approval that ends while its change waits, wired to the task record
       approvedHead: rebuilt,
     });
     await at.pass();
-    expect(notices(at, EXPORT.id).crewmate).toMatchObject([
-      { kind: "approval-left-line", lane: "crewmate", place: "left-out", head: EXPORT.head },
+    expect(notices(at, EXPORT.id).helper).toMatchObject([
+      { kind: "approval-left-line", lane: "helper", place: "left-out", head: EXPORT.head },
     ]);
     // A change in the batch moves to a new card, so the batch EXPORT was told to rebuild on
     // merges without it: that rebuild ask no longer stands, as one of #162's members changed.
@@ -1495,7 +1495,7 @@ describe("an approval that ends while its change waits, wired to the task record
     await at.pass();
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([PARSER.id]);
     await at.pass();
-    expect(notices(at, EXPORT.id).crewmate).toEqual([
+    expect(notices(at, EXPORT.id).helper).toEqual([
       expect.objectContaining({ kind: "approval-left-line", place: "left-out", head: EXPORT.head }),
       {
         kind: "batch-clash-merged",
@@ -1503,8 +1503,8 @@ describe("an approval that ends while its change waits, wired to the task record
         ahead: { task: at.tasks.get(PARSER.id)?.key, title: at.tasks.get(PARSER.id)?.title },
       },
     ]);
-    expect(notices(at, EXPORT.id).firstmate).toMatchObject([
-      { kind: "approval-left-line", lane: "firstmate", place: "left-out", head: EXPORT.head },
+    expect(notices(at, EXPORT.id).gm).toMatchObject([
+      { kind: "approval-left-line", lane: "gm", place: "left-out", head: EXPORT.head },
     ]);
   });
 
@@ -1550,7 +1550,7 @@ describe("an approval that ends while its change waits, wired to the task record
     await at.pass();
     await at.pass();
     expect(at.record().receipts.map((receipt) => receipt.taskId)).toEqual([PARSER.id]);
-    expect(notices(at, EXPORT.id)).toEqual({ crewmate: [], firstmate: [] });
+    expect(notices(at, EXPORT.id)).toEqual({ helper: [], gm: [] });
     await vi.waitFor(() => expect(at.heard.ran).toContain(EXPORT.id));
   });
 });

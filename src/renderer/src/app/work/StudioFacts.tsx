@@ -65,7 +65,7 @@ export function StudioFacts({ facts }: { facts: ReturnType<typeof useStudioFacts
       ref={opens && tray === opens ? opener : undefined}
       onClick={press}
     >
-      {tone !== "game" && <i className="fm-lamp" data-tone={tone} aria-hidden="true" />}
+      {tone !== "game" && <i className="gm-lamp" data-tone={tone} aria-hidden="true" />}
       {words}
     </button>
   );

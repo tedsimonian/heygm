@@ -7,14 +7,14 @@ import type { MovedFolder } from "../workspace/workMove";
 /**
  * What a move of a started task to another computer does with each thing
  * the task holds on the computer it leaves, and with each record the home
- * keeps about its stay there (docs/helper.md, "Moving a started task",
+ * keeps about its stay there (docs/work-mode.md, "Moving a started task",
  * whose table `node scripts/move-crossing.ts --write` draws from this map).
  *
  * Each row names one outcome for each way a task leaves a computer: off a
- * computer that runs work in reach (`computer`), off the first mate's own
- * computer (`home`), and off a computer out of reach (`away`, docs/helper.md,
+ * computer that runs work in reach (`computer`), off the GM's own
+ * computer (`home`), and off a computer out of reach (`away`, docs/work-mode.md,
  * "Moving a task off a computer that is out of reach"). A move hands the
- * task's first mate's own move (`joined`, docs/devices.md, "The work already
+ * task's GM's own move (`joined`, docs/devices.md, "The work already
  * there") none of these: that one takes the work over where it already is.
  *
  * The build fails on a store no row names: the typecheck for a record field
@@ -23,7 +23,7 @@ import type { MovedFolder } from "../workspace/workMove";
  * that holds per-task entries, and a docs table that no longer matches.
  * The move's pause (`ComputerMoveEligibility.pauseBlockers`), the old copy's retire
  * (`ComputerMoves.retireMovedSource`) and the new conversation's first
- * message (`crewmateRestartText`) read their behavior here.
+ * message (`helperRestartText`) read their behavior here.
  */
 
 /** How a task leaves the computer it ran on. */
@@ -34,7 +34,7 @@ export const MOVE_PATHS = ["computer", "home", "away"] as const satisfies readon
 /**
  * One outcome for a move. `told` is what the new conversation's first
  * message lists of it, where "there" is the computer the task left; a store
- * the crewmate never reads, such as the home's own bookkeeping, has none.
+ * the helper never reads, such as the home's own bookkeeping, has none.
  */
 export type Outcome =
   /** The move waits until it is over; the fact is what the record's footer says it waits for. */
@@ -45,7 +45,7 @@ export type Outcome =
   | { readonly madeAgain: string }
   /** It stays on the computer the task left, for the reason given. */
   | { readonly staysBehind: string; readonly told?: string }
-  /** It ends on the computer the task left; the crewmate is told what ended. */
+  /** It ends on the computer the task left; the helper is told what ended. */
   | { readonly ends: string; readonly told: string };
 
 export type OutcomeKind = "waits" | "crosses" | "madeAgain" | "staysBehind" | "ends";
@@ -55,9 +55,9 @@ export type StayField = (typeof PLACEMENT_FIELDS)[number] | keyof TaskExecution;
 
 /** Where a store lives, by the names the build check finds. */
 export type StoreWhere = {
-  /** Names in a task's own folder: `tasks/<task>/` on a computer that runs work, `crewmates/<task>/` on the first mate's. */
+  /** Names in a task's own folder: `tasks/<task>/` on a computer that runs work, `helpers/<task>/` on the GM's. */
   readonly taskFolder?: readonly string[];
-  /** Folders of a computer that hold one entry per task (`cleanUp`'s list, `src/core/helper/cleanUp.ts`). */
+  /** Folders of a computer that hold one entry per task (`cleanUp`'s list, `src/core/workMode/cleanUp.ts`). */
   readonly computerFolders?: readonly string[];
   /** Fields of the task's record about its stay. */
   readonly record?: readonly StayField[];
@@ -73,18 +73,18 @@ export type CrossingRow = {
 
 /**
  * What a move waits for, as the task's record says it ("Moves to Mac mini
- * once its crewmate's current turn ends"). Written out rather than built with
+ * once its helper's current turn ends"). Written out rather than built with
  * `said`, since `scripts/move-crossing.ts` loads this file in plain Node,
  * which resolves no `@shared` import.
  */
 const WAITS = {
-  turn: { m: "crewmateMoveTurnEnds" },
-  commands: { m: "crewmateMoveCommandsFinish" },
-  page: { m: "crewmateMovePageCloses" },
-  modelSwitch: { m: "crewmateMoveModelSwitchEnds" },
+  turn: { m: "helperMoveTurnEnds" },
+  commands: { m: "helperMoveCommandsFinish" },
+  page: { m: "helperMovePageCloses" },
+  modelSwitch: { m: "helperMoveModelSwitchEnds" },
 } as const satisfies Record<string, { m: MessageName }>;
 
-// i18n-exempt: the outcomes other than WAITS are the build's and the crewmate's words, never shown to a person
+// i18n-exempt: the outcomes other than WAITS are the build's and the helper's words, never shown to a person
 export const MOVE_CROSSING = {
   workingCopy: {
     store: "Working copy: commits, staged and unstaged edits, files git does not ignore",
@@ -266,7 +266,7 @@ export const MOVE_CROSSING = {
     home: { madeAgain: "bound to an account of the destination that serves the task's model" },
     away: { madeAgain: "bound to an account of the destination that serves the task's model" },
   },
-  crewTurn: {
+  studioTurn: {
     store: "The helper's turn under way",
     where: { held: "the task's runtime" },
     computer: { waits: WAITS.turn },

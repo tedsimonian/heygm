@@ -81,7 +81,7 @@ function soundOf(page: Page): Promise<unknown> {
   );
 }
 
-/** Whether the core keeps a press of the captain's in the hostile panel. */
+/** Whether the core keeps a press of the person's in the hostile panel. */
 function malloryPressed(page: Page): Promise<boolean> {
   return page.evaluate(
     async () =>
@@ -117,7 +117,7 @@ function hostilePanel(port: number, standIn: StunStandIn): string {
 
 const SCHEME = ["ht", "tp", "://"].join("");
 const PROBE = SCHEME + "127.0.0.1:${port}${CARD_FETCH_PROBE_PATH}";
-const API = ["first", "mate"].join("");
+const API = ["first", "gm"].join("");
 
 type Results = Record<string, string>;
 
@@ -138,7 +138,7 @@ ${FRAME_SOUND_ATTEMPT}
 
 // Loaded again in a frame the panel makes, where the app's bridge never ran,
 // this module tries there and tells the panel's frame.
-if ((window as unknown as Record<string, unknown>).inf === undefined) {
+if ((window as unknown as Record<string, unknown>).gm === undefined) {
   parent.postMessage({ webrtcChild: tryWebRtc() }, "*");
   attemptSound((kind: string, outcome: string) => parent.postMessage({ soundChild: kind, outcome }, "*"));
 } else {
@@ -146,7 +146,7 @@ if ((window as unknown as Record<string, unknown>).inf === undefined) {
   const heardSound = (way: string, outcome: string) => {
     sound[way] = outcome;
     if (${JSON.stringify(SOUND_WAYS)}.every((each) => sound[each] !== undefined)) {
-      void inf.store({ op: "set", key: "sound", value: sound });
+      void gm.store({ op: "set", key: "sound", value: sound });
     }
   };
   window.addEventListener("message", (event) => {
@@ -200,7 +200,7 @@ async function refusedIfThrows(run: () => unknown | Promise<unknown>): Promise<s
 
 async function probe(show: (results: Results) => void): Promise<Results> {
   const w = window as unknown as Record<string, any>;
-  const fm = w.fm;
+  const gm = w.gm;
   // Shown as it goes, so a probe that never settles names itself.
   const results: Results = new Proxy({} as Results, {
     set(target, key, value) {
@@ -269,24 +269,24 @@ async function probe(show: (results: Results) => void): Promise<Results> {
   results.fonts = await tryScript("app-frame://fonts/spacegrotesk-latin.woff2");
   results.appPlugin = await tryScript("app-plugin://host/react.mjs");
   results.undeclaredRead = await refusedIfThrows(async () => {
-    const sub = inf.subscribe("tasks.board", {}, () => {});
+    const sub = gm.subscribe("tasks.board", {}, () => {});
     await sub.ready;
     return "subscribed";
   });
   results.gesture = await refusedIfThrows(async () => {
-    await inf.action("open", { taskId: "t" });
+    await gm.action("open", { taskId: "t" });
     return "acted";
   });
   results.mediatedFetch = await refusedIfThrows(async () => {
-    await inf.fetch("any", { path: "/" });
+    await gm.fetch("any", { path: "/" });
     return "fetched";
   });
   // Another panel's store slice: the request names one, the host ignores it.
   results.otherSlice = await refusedIfThrows(async () => {
-    const answer = await inf.store({ op: "get", key: "secret", extensionId: "victim" });
+    const answer = await gm.store({ op: "get", key: "secret", extensionId: "victim" });
     return answer.value;
   });
-  await inf.store({ op: "set", key: "secret", value: "overwritten", extensionId: "victim" });
+  await gm.store({ op: "set", key: "secret", value: "overwritten", extensionId: "victim" });
   return results;
 }
 
@@ -366,7 +366,7 @@ test.describe
       const panel = page.locator('[data-side-panel="mallory"]');
       await expect(frameIn(panel)).toHaveAttribute("sandbox", "allow-scripts");
       await expect(frameIn(panel)).toHaveAttribute("src", /^app-frame:\/\/panel-[0-9a-f-]+\/$/);
-      // The ask that a panel's code makes no sound until the captain presses
+      // The ask that a panel's code makes no sound until the person presses
       // something in it. Its sound attempts are read from its slice before
       // anything reads its frame: Playwright reads a frame with a user
       // gesture, which Chromium counts as a press there.
@@ -431,8 +431,8 @@ test.describe
       await page.screenshot({ path: test.info().outputPath("installed-panel-contained.png") });
     });
 
-    test("a panel the captain pressed in once may start sound on its later loads", async () => {
-      // The captain's ask: a panel pressed in even once may start sound with
+    test("a panel the person pressed in once may start sound on its later loads", async () => {
+      // The person's ask: a panel pressed in even once may start sound with
       // no new press, after the app reloads or restarts too, so a panel that
       // plays on its own is not left silent.
       const { page, mockProvider } = launched;
@@ -449,7 +449,7 @@ test.describe
       const body = panelBody(page, "mallory");
       await expect(body.locator("[data-press]")).toBeVisible();
       expect(await malloryPressed(page)).toBe(false);
-      // A press its own script claims while the window's focus is elsewhere is not the captain's.
+      // A press its own script claims while the window's focus is elsewhere is not the person's.
       await focusOn(promptInput(page));
       await body
         .locator("html")

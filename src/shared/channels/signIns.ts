@@ -64,49 +64,49 @@ import { type ChannelDeclaration, okSchema } from "./common";
 const DEVICE = z.string().min(1).max(64).optional();
 /** The computer whose installs are read, named as `DEVICE` is. */
 const SETUP_PLACE = z.object({ deviceId: DEVICE });
-/** Returned when starting a sign-in on a computer that runs work; steps arrive as `inf:devices:sign-in`. */
+/** Returned when starting a sign-in on a computer that runs work; steps arrive as `gm:devices:sign-in`. */
 const signInStartedSchema = z.object({ signInId: signInIdSchema });
 
 /** A host, or one of its sign-ins by its key (`@shared/forgeAccounts`, `forge-accounts.md`). */
 const FORGE_SIGN_IN_KEY = z.string().min(1).max(300);
 
 export const signInChannels = {
-  "inf:auth:missing-clients": {
+  "gm:auth:missing-clients": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([DEVICE]),
     response: missingClientsSchema,
   },
-  "inf:auth:has-wsl": {
+  "gm:auth:has-wsl": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([SETUP_PLACE]),
     response: z.boolean(),
   },
-  "inf:auth:client-setups": {
+  "gm:auth:client-setups": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([SETUP_PLACE]),
     response: clientSetupStatesSchema,
   },
-  "inf:auth:install-client": {
+  "gm:auth:install-client": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([setupClient, DEVICE]),
     response: z.boolean(),
   },
-  "inf:auth:providers": {
+  "gm:auth:providers": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(providerViewSchema),
   },
-  "inf:auth:prompt-reply": {
+  "gm:auth:prompt-reply": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -116,7 +116,7 @@ export const signInChannels = {
   // Stops every sign-in this Mac's window started and is still waiting on,
   // wherever it waits: a prompt, a browser, or a code being polled. With
   // `signInId`, stops that running sign-in on a computer that runs work.
-  "inf:auth:cancel": {
+  "gm:auth:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -126,14 +126,14 @@ export const signInChannels = {
   // The account broker: N accounts per provider, each an isolated store.
   // Built-in sign-in runs the provider's own flow. Custom preparation sends
   // an opaque key once to its owner; no response schema returns credentials.
-  "inf:accounts:custom:profiles": {
+  "gm:accounts:custom:profiles": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([DEVICE]),
     response: z.array(customCapabilityProfileSchema),
   },
-  "inf:accounts:custom:review": {
+  "gm:accounts:custom:review": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -146,7 +146,7 @@ export const signInChannels = {
     response: customApiReviewSchema,
   },
   // The address's canonical form and the network its name points to now; DNS only.
-  "inf:accounts:custom:address": {
+  "gm:accounts:custom:address": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -155,42 +155,42 @@ export const signInChannels = {
   },
   // Save's and Fetch's one step: the network read, a draft and the server's
   // model list, with each failure as a category rather than thrown text.
-  "inf:accounts:custom:connect": {
+  "gm:accounts:custom:connect": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([customApiConnectInputSchema, DEVICE]),
     response: customApiConnectResultSchema,
   },
-  "inf:accounts:custom:prepare": {
+  "gm:accounts:custom:prepare": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([customApiInputSchema]),
     response: customApiViewSchema,
   },
-  "inf:accounts:custom:check": {
+  "gm:accounts:custom:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.string(), DEVICE]),
     response: customApiViewSchema,
   },
-  "inf:accounts:custom:discover": {
+  "gm:accounts:custom:discover": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), DEVICE]),
     response: z.array(customListedModelSchema),
   },
-  "inf:accounts:custom:cancel": {
+  "gm:accounts:custom:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), DEVICE]),
     response: okSchema,
   },
-  "inf:accounts:custom:save": {
+  "gm:accounts:custom:save": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -199,7 +199,7 @@ export const signInChannels = {
   },
   // A saved connection's one fresh check, once its saved checks no longer
   // count (an earlier version's): the first-launch gate asks for it in place.
-  "inf:accounts:custom:recheck": {
+  "gm:accounts:custom:recheck": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -207,7 +207,7 @@ export const signInChannels = {
     response: customApiViewSchema,
   },
   // The connection file this computer reads custom connections from, as last read.
-  "inf:accounts:custom:file": {
+  "gm:accounts:custom:file": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -215,21 +215,21 @@ export const signInChannels = {
     response: customApiFileViewSchema,
   },
   // Chooses that file by its full path, or none, and reads it at once. The app never writes it.
-  "inf:accounts:custom:file:set": {
+  "gm:accounts:custom:file:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().trim().min(1).max(4096).nullable()]),
     response: customApiFileViewSchema,
   },
-  "inf:accounts:custom:list": {
+  "gm:accounts:custom:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: z.array(customApiViewSchema),
   },
-  "inf:accounts:list": {
+  "gm:accounts:list": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -237,9 +237,9 @@ export const signInChannels = {
     response: z.array(accountViewSchema),
   },
   // The third part carries the GitHub Enterprise host a Copilot sign-in goes
-  // to (absent is github.com, INF-838) and/or `deviceId` for a computer that
+  // to (absent is github.com) and/or `deviceId` for a computer that
   // runs work (`computer-sign-in-channels`).
-  "inf:accounts:add": {
+  "gm:accounts:add": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -258,7 +258,7 @@ export const signInChannels = {
   // The second part asks for another account of the provider's (`another`,
   // `antigravity-another-sign-in`) and/or `deviceId` for a computer that runs
   // work (`computer-sign-in-channels`).
-  "inf:accounts:sign-in": {
+  "gm:accounts:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -275,21 +275,21 @@ export const signInChannels = {
   },
   // A last element names the computer that runs work whose own account it
   // is (`computer-account-settings`): the change is made and saved there.
-  "inf:accounts:remove": {
+  "gm:accounts:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), DEVICE]),
     response: okSchema,
   },
-  "inf:accounts:rename": {
+  "gm:accounts:rename": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.string().min(1).max(ACCOUNT_LABEL_MAX), DEVICE]),
     response: okSchema,
   },
-  "inf:accounts:set-enabled": {
+  "gm:accounts:set-enabled": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -299,7 +299,7 @@ export const signInChannels = {
   // Keep going on credits (docs/quota.md): the account's switch, on or off.
   // A third element names the computer that runs work whose own account it
   // is (`computer-keep-going`), where the switch is saved.
-  "inf:accounts:keep-going": {
+  "gm:accounts:keep-going": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -310,7 +310,7 @@ export const signInChannels = {
   // the command the person's Save approves, or null for Remove. A third
   // element names the computer that runs work whose own account it is
   // (`allowance-reader`), where it is saved and runs.
-  "inf:accounts:allowance-reader": {
+  "gm:accounts:allowance-reader": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -318,9 +318,9 @@ export const signInChannels = {
     response: okSchema,
   },
   // An account's spending budget (docs/quota.md, "A spending budget"): US
-  // dollars per day, week or month on one of the first mate's computer's
+  // dollars per day, week or month on one of the GM's computer's
   // own pay-per-use accounts, or null for Remove.
-  "inf:accounts:budget": {
+  "gm:accounts:budget": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -329,7 +329,7 @@ export const signInChannels = {
   },
   // Check now in the reader's sheet: runs the command once on the computer
   // the account is on and answers what it read. It saves nothing.
-  "inf:accounts:allowance-reader-check": {
+  "gm:accounts:allowance-reader-check": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -340,41 +340,41 @@ export const signInChannels = {
   // projects the account may serve, null for All projects. A third element
   // names the computer that runs work whose own account it is, where it is
   // saved.
-  "inf:accounts:use-on": {
+  "gm:accounts:use-on": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), useOnSchema.nullable(), DEVICE]),
     response: okSchema,
   },
-  // The first mate's offers to have a crewmate write an account's allowance
+  // The GM's offers to have a helper write an account's allowance
   // reader (docs/quota.md, "Offering a reader"), by account id, kept at the
-  // home: the first mate's own record of what it offered and the answer.
-  "inf:accounts:allowance-reader-offers": {
+  // home: the GM's own record of what it offered and the answer.
+  "gm:accounts:allowance-reader-offers": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: allowanceReaderOffersSchema,
   },
-  "inf:accounts:allowance-reader-offer": {
+  "gm:accounts:allowance-reader-offer": {
     effect: "change",
     surface: "core",
     reach: "home",
     request: z.tuple([z.string().min(1).max(256), allowanceReaderOfferStateSchema]),
     response: okSchema,
   },
-  // The app's spent-start cards that are up, and the first mate's answer on
-  // one from the captain's words (docs/routing.md, "A start a spent
+  // The app's spent-start cards that are up, and the GM's answer on
+  // one from the person's words (docs/routing.md, "A start a spent
   // allowance stops"): kept in the home's memory until the reset.
-  "inf:spent-starts": {
+  "gm:spent-starts": {
     effect: "read",
     surface: "core",
     reach: "home",
     request: z.tuple([]),
     response: spentStartsViewSchema,
   },
-  "inf:spent-starts:answer": {
+  "gm:spent-starts:answer": {
     effect: "change",
     surface: "core",
     reach: "home",
@@ -386,7 +386,7 @@ export const signInChannels = {
   // `signIn`, Codex may sign in to the account, its link and paste-back
   // prompt shown as a sign-in's; with `deviceId`, the account is that
   // computer that runs work's own and is used there.
-  "inf:accounts:use-saved-reset": {
+  "gm:accounts:use-saved-reset": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -398,14 +398,14 @@ export const signInChannels = {
   // Codex sign in to the account first, its link and paste-back prompt
   // shown as a sign-in's; with `deviceId`, the account is that computer
   // that runs work's own and its switch is saved there.
-  "inf:accounts:use-saved-resets": {
+  "gm:accounts:use-saved-resets": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), z.boolean(), useSavedResetOptionsSchema.optional()]),
     response: okSchema,
   },
-  "inf:accounts:pin": {
+  "gm:accounts:pin": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -414,16 +414,16 @@ export const signInChannels = {
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,
   // docs/forge.md): optional, one per host. Sign-in starts the host's
-  // device flow and answers with the code; how it ends rides `inf:forges`.
+  // device flow and answers with the code; how it ends rides `gm:forges`.
   // No schema here carries a secret.
-  "inf:forges:list": {
+  "gm:forges:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: forgesViewSchema,
   },
-  "inf:forges:projects": {
+  "gm:forges:projects": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -431,14 +431,14 @@ export const signInChannels = {
     response: z.array(forgeProjectSchema),
   },
   // The same listing, saying whether it read every project.
-  "inf:forges:projects-listed": {
+  "gm:forges:projects-listed": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([FORGE_SIGN_IN_KEY]),
     response: forgeProjectListingSchema,
   },
-  "inf:forges:sign-in": {
+  "gm:forges:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -446,7 +446,7 @@ export const signInChannels = {
     response: z.union([forgeSignInFlowSchema, signInStartedSchema]),
   },
   // A public application registered on the chosen host; no application secret.
-  "inf:forges:sign-in-browser": {
+  "gm:forges:sign-in-browser": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -457,7 +457,7 @@ export const signInChannels = {
   // key the person made there: this request hands it to the core once,
   // which checks it with the host before keeping it. The one request here
   // that carries a secret; nothing hands it back.
-  "inf:forges:sign-in-key": {
+  "gm:forges:sign-in-key": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -468,21 +468,21 @@ export const signInChannels = {
   // asks GitHub CLI for its sign-in and the host who that is, and keeps
   // only the way and the program's path (docs/forge.md, "GitHub CLI's
   // sign-in"). The address is github.com or a GitHub Enterprise host's.
-  "inf:forges:sign-in-cli": {
+  "gm:forges:sign-in-cli": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(2000), DEVICE]),
     response: forgeCliSignInResultSchema,
   },
-  "inf:forges:cancel": {
+  "gm:forges:cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([DEVICE]),
     response: forgesViewSchema,
   },
-  "inf:forges:commit-identity": {
+  "gm:forges:commit-identity": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -496,7 +496,7 @@ export const signInChannels = {
   },
   // A second element signs a computer that runs work out of its own sign-in
   // there (`computer-account-settings`); the answer is still this Mac's view.
-  "inf:forges:sign-out": {
+  "gm:forges:sign-out": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -505,7 +505,7 @@ export const signInChannels = {
   },
   // The person's open proposed changes where their projects live, read
   // with the app's sign-in: the `forge.changes` panel read.
-  "inf:forges:changes": {
+  "gm:forges:changes": {
     effect: "read",
     surface: "core",
     reach: "views",
@@ -513,27 +513,27 @@ export const signInChannels = {
     response: forgeChangesViewSchema,
   },
   // Integrations (docs/integrations.md): connections outside the person's
-  // projects the first mate and the crew reach. A connection is made by
-  // its kind's own sign-in (GitHub's is `inf:forges:sign-in`, Google's
-  // `inf:integrations:sign-in`), or added from the person's words (an MCP
-  // server, `inf:integrations:add`); these
+  // projects the GM and the studio reach. A connection is made by
+  // its kind's own sign-in (GitHub's is `gm:forges:sign-in`, Google's
+  // `gm:integrations:sign-in`), or added from the person's words (an MCP
+  // server, `gm:integrations:add`); these
   // change its settings, forget it, or check it. Only `secret` carries a
-  // value, the captain's own entry, and nothing hands it back.
-  "inf:integrations:list": {
+  // value, the person's own entry, and nothing hands it back.
+  "gm:integrations:list": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: integrationsViewSchema,
   },
-  "inf:integrations:configure": {
+  "gm:integrations:configure": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema, integrationConfigureSchema]),
     response: integrationsViewSchema,
   },
-  "inf:integrations:rule": {
+  "gm:integrations:rule": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -549,7 +549,7 @@ export const signInChannels = {
   // rules"): every action of the effect the place does not mark
   // destructive, and the standing rule a tool added later takes. A send's
   // group takes Asks you only.
-  "inf:integrations:group-rule": {
+  "gm:integrations:group-rule": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -561,17 +561,17 @@ export const signInChannels = {
     ]),
     response: integrationsViewSchema,
   },
-  // Always allow here's saved places and open tasks' yeses (INF-7339 piece
-  // 2), read apart from the integrations view, and the captain's Remove on
+  // Always allow here's saved places and open tasks' yeses (an earlier task piece
+  // 2), read apart from the integrations view, and the person's Remove on
   // one place, which answers the list without it.
-  "inf:integrations:places": {
+  "gm:integrations:places": {
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
     response: integrationPlacesViewSchema,
   },
-  "inf:integrations:forget-place": {
+  "gm:integrations:forget-place": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -582,23 +582,23 @@ export const signInChannels = {
     ]),
     response: integrationPlacesViewSchema,
   },
-  "inf:integrations:remove": {
+  "gm:integrations:remove": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema]),
     response: integrationsViewSchema,
   },
-  "inf:integrations:check": {
+  "gm:integrations:check": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([integrationIdSchema]),
     response: integrationsViewSchema,
   },
-  // A key the captain enters for one slot (docs/integrations.md, "Keys"),
+  // A key the person enters for one slot (docs/integrations.md, "Keys"),
   // or null to forget it. The answer says only whether each slot is kept.
-  "inf:integrations:secret": {
+  "gm:integrations:secret": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -613,7 +613,7 @@ export const signInChannels = {
   // client file, docs/integrations.md "Google"), dropped or
   // pasted: its secret goes into Secrets, and the answer says only whether a
   // client is kept.
-  "inf:integrations:client": {
+  "gm:integrations:client": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -627,7 +627,7 @@ export const signInChannels = {
   // The person's answer to a sign-in that came back as another account than
   // its row (`IntegrationsView.otherAccount`): add it as a row of its own,
   // answering its id, or let it go.
-  "inf:integrations:other-account": {
+  "gm:integrations:other-account": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -639,7 +639,7 @@ export const signInChannels = {
   // A Discord bot from its token, a new token for its row, or which team
   // member is the person (docs/integrations.md, "Discord"). The token goes
   // into Secrets, and the answer never carries it.
-  "inf:integrations:discord": {
+  "gm:integrations:discord": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -648,7 +648,7 @@ export const signInChannels = {
       .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
       .strict(),
   },
-  "inf:integrations:add": {
+  "gm:integrations:add": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -657,7 +657,7 @@ export const signInChannels = {
   },
   // Sign one row in again in the person's browser (an MCP server whose
   // sign-in ended); the cancel below ends its wait too.
-  "inf:integrations:sign-in-again": {
+  "gm:integrations:sign-in-again": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -666,7 +666,7 @@ export const signInChannels = {
   },
   // Open the waiting sign-in's page once more (`IntegrationsView.signingIn`);
   // with an attempt, only that attempt's page.
-  "inf:integrations:sign-in-page": {
+  "gm:integrations:sign-in-page": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -675,8 +675,8 @@ export const signInChannels = {
   },
   // Sign in to a kind that signs in in the person's browser (Google): the
   // answer comes once the browser is back, and the cancel ends the wait.
-  // A kind with a notice needs its accept (INF-949), or nothing opens.
-  "inf:integrations:sign-in": {
+  // A kind with a notice needs its accept, or nothing opens.
+  "gm:integrations:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -691,7 +691,7 @@ export const signInChannels = {
   // person is at, as its path, or the address it ended on, pasted: handed to
   // the port that sign-in listens on, once, with the page it answered
   // (`SIGN_IN_RETURN`, src/core/signInReturns.ts).
-  "inf:integrations:sign-in-return": {
+  "gm:integrations:sign-in-return": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -704,7 +704,7 @@ export const signInChannels = {
   },
   // With an attempt, only that attempt ends: a refilled MCP form ends its
   // own server's attempt, never one another window or a retry started since.
-  "inf:integrations:sign-in-cancel": {
+  "gm:integrations:sign-in-cancel": {
     effect: "change",
     surface: "core",
     reach: "views",
@@ -714,7 +714,7 @@ export const signInChannels = {
   // The inbox's one-click link of its command into /usr/local/bin
   // (docs/integrations.md, "The inbox"), only where that path is free and
   // the folder writable without an administrator.
-  "inf:integrations:inbox-link": {
+  "gm:integrations:inbox-link": {
     effect: "change",
     surface: "core",
     reach: "views",

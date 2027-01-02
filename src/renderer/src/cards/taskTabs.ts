@@ -13,13 +13,13 @@ import { useShellStore } from "../app/store";
 export { ACTIVITY_TAB_LABEL, CARDS_TAB_LABEL };
 
 /**
- * The tabs of a task's card (docs/task-card-tabs.md; INF-2261, the
- * captain's tab order, with Files after Cards on INF-9315 and Timeline next
+ * The tabs of a task's card (docs/task-card-tabs.md; an earlier task, the
+ * person's tab order, with Files after Cards on an earlier task and Timeline next
  * to Info on the plan for outside request #457): Info first, Timeline once
  * the record has a line, then
  * Cards with how many once the task showed one, Files with how many once a
  * card held a file, picture, recording or sound clip, Activity once it has a
- * line, Crewmate once a crewmate has run it, then one Browser tab per page
+ * line, Helper once a helper has run it, then one Browser tab per page
  * the task's browser holds, each reading Browser and the page's title. A task
  * with nothing but Info has no tabs to switch between.
  */
@@ -29,7 +29,7 @@ export type TaskTab =
   | { kind: "cards"; label: string; count: number }
   | { kind: "files"; label: string; count: number }
   | { kind: "activity"; label: string }
-  | { kind: "crewmate"; label: string }
+  | { kind: "helper"; label: string }
   | { kind: "browser"; label: string; page: number };
 
 export type ShownTab = TaskTab["kind"];
@@ -63,21 +63,20 @@ export const ACTIVITY_TAB: TaskTab = {
     return m.taskTabActivity();
   },
 };
-export const CREWMATE_TAB: TaskTab = {
-  kind: "crewmate",
+export const HELPER_TAB: TaskTab = {
+  kind: "helper",
   get label() {
-    return m.taskTabCrewmate();
+    return m.taskTabHelper();
   },
 };
 
-/** Whether a task has a Crewmate tab: a crewmate has started on it, so it has a session to read. */
-export const hasCrewmateTab = (task: Pick<TaskView, "startedAt">): boolean =>
-  task.startedAt !== null;
+/** Whether a task has a Helper tab: a helper has started on it, so it has a session to read. */
+export const hasHelperTab = (task: Pick<TaskView, "startedAt">): boolean => task.startedAt !== null;
 
 /** What decides a task's tabs besides its browser: each tab appears once it has something to show. */
 export type TaskTabFacts = {
-  /** A crewmate has run the task (`hasCrewmateTab`). */
-  crewmate: boolean;
+  /** A helper has run the task (`hasHelperTab`). */
+  helper: boolean;
   /** How many cards the task showed, open and past. */
   cards: number;
   /** How many items the task's Files tab lists (`taskFilesOf`). */
@@ -89,7 +88,7 @@ export type TaskTabFacts = {
 };
 
 export const NO_TAB_FACTS: TaskTabFacts = {
-  crewmate: false,
+  helper: false,
   cards: 0,
   files: 0,
   activity: false,
@@ -101,7 +100,7 @@ export function taskTabFactsOf(
 ): TaskTabFacts {
   const activity = detail.activityLog.length > 0 || (detail.timeline?.length ?? 0) > 0;
   return {
-    crewmate: hasCrewmateTab(detail),
+    helper: hasHelperTab(detail),
     cards: detail.cards.length,
     files: taskFilesOf(detail.cards).count,
     activity,
@@ -120,7 +119,7 @@ export function taskTabsOf(
   if (facts.cards > 0) head.push({ kind: "cards", label: m.taskTabCards(), count: facts.cards });
   if (facts.files > 0) head.push({ kind: "files", label: m.taskTabFiles(), count: facts.files });
   if (facts.activity) head.push(ACTIVITY_TAB);
-  if (facts.crewmate) head.push(CREWMATE_TAB);
+  if (facts.helper) head.push(HELPER_TAB);
   if (!browser) return head.length > 1 ? head : [];
   if (browser.state === "stopped")
     return [...head, { kind: "browser", label: m.cardBrowserWord(), page: 1 }];
@@ -264,7 +263,7 @@ export function goToTab(taskId: string, tab: TaskTab, shown: ShownTab, byKey: bo
   if (tab.kind === "browser") {
     if (shown !== "browser") shell.openBrowserView(taskId, from);
     else void window.heygm.browser.input(taskId, { kind: "page", page: tab.page });
-  } else if (tab.kind === "crewmate") shell.openCrewmateView(taskId, from);
+  } else if (tab.kind === "helper") shell.openHelperView(taskId, from);
   else shell.openRecord(taskId, from, tab.kind);
 }
 
@@ -286,7 +285,7 @@ export type TabCommand =
   | "cards.show-cards"
   | "cards.show-files"
   | "cards.show-activity"
-  | "cards.show-crewmate"
+  | "cards.show-helper"
   | "cards.show-browser"
   | "cards.next-tab"
   | "cards.previous-tab";
@@ -297,7 +296,7 @@ export function tabKindOf(command: TabCommand): ShownTab | null {
   if (command === "cards.show-cards") return "cards";
   if (command === "cards.show-files") return "files";
   if (command === "cards.show-activity") return "activity";
-  if (command === "cards.show-crewmate") return "crewmate";
+  if (command === "cards.show-helper") return "helper";
   if (command === "cards.show-browser") return "browser";
   return null;
 }
@@ -316,19 +315,19 @@ export function tabTargetOf(command: TabCommand, handle: TaskTabsHandle): number
 export const tabTaskOf = (entry: {
   recordTaskId?: string | undefined;
   browserTaskId?: string | undefined;
-  crewmateTaskId?: string | undefined;
-}): string | undefined => entry.recordTaskId ?? entry.browserTaskId ?? entry.crewmateTaskId;
+  helperTaskId?: string | undefined;
+}): string | undefined => entry.recordTaskId ?? entry.browserTaskId ?? entry.helperTaskId;
 
 export const tabShownOf = (entry: {
   recordTaskId?: string | undefined;
   recordView?: RecordView | undefined;
   browserTaskId?: string | undefined;
-  crewmateTaskId?: string | undefined;
+  helperTaskId?: string | undefined;
 }): ShownTab | undefined =>
   entry.recordTaskId
     ? (entry.recordView ?? "info")
     : entry.browserTaskId
       ? "browser"
-      : entry.crewmateTaskId
-        ? "crewmate"
+      : entry.helperTaskId
+        ? "helper"
         : undefined;

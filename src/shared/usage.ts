@@ -16,10 +16,10 @@ export type UsagePeriod = z.infer<typeof usagePeriodSchema>;
 
 /**
  * Which work: everything, task work (a task's own turns and the supporting
- * model calls made for it), the Firstmate's own conversation, or other
+ * model calls made for it), the GM's own conversation, or other
  * work - model calls tied to no task, or to a task the record no longer has.
  */
-export const USAGE_SCOPES = ["all", "task", "firstmate", "other"] as const;
+export const USAGE_SCOPES = ["all", "task", "gm", "other"] as const;
 export const usageScopeSchema = z.enum(USAGE_SCOPES);
 export type UsageScope = z.infer<typeof usageScopeSchema>;
 
@@ -32,11 +32,11 @@ export type UsageQuery = z.infer<typeof usageQuerySchema>;
 /** What Usage opens on: all work, the last 30 days. */
 export const DEFAULT_USAGE_QUERY: UsageQuery = { period: "30d", scope: "all" };
 
-/** How Usage shows every amount; estimated dollars until the captain picks tokens. */
+/** How Usage shows every amount; estimated dollars until the person picks tokens. */
 export const usageUnitSchema = z.enum(["tokens", "usd"]);
 export type UsageUnit = z.infer<typeof usageUnitSchema>;
 
-/** What Usage opens on before the captain picks a unit. */
+/** What Usage opens on before the person picks a unit. */
 export const DEFAULT_USAGE_UNIT: UsageUnit = "usd";
 
 const categoriesSchema = <T extends z.ZodType>(value: T) =>
@@ -78,12 +78,12 @@ export const EMPTY_USAGE_AMOUNT: UsageAmount = {
 };
 
 /**
- * Where usage went: one task, the Firstmate, or other work. The tab reads
+ * Where usage went: one task, the GM, or other work. The tab reads
  * `UsageWhere`; the largest tasks stay in the published summary for its clients.
  */
 export const usagePlaceSchema = z.object({
-  kind: z.enum(["task", "firstmate", "other"]),
-  /** The task's key, title and project; null for the Firstmate and other work. */
+  kind: z.enum(["task", "gm", "other"]),
+  /** The task's key, title and project; null for the GM and other work. */
   task: z.object({ key: z.string(), title: z.string(), project: z.string().nullable() }).nullable(),
   amount: usageAmountSchema,
 });
@@ -118,12 +118,12 @@ export const usageProjectSchema = z.object({
 export type UsageProject = z.infer<typeof usageProjectSchema>;
 
 /**
- * Where usage went (docs/usage.md): the Firstmate's own conversation, each
- * project's task work by kind, and other work. The Firstmate, the project
+ * Where usage went (docs/usage.md): the GM's own conversation, each
+ * project's task work by kind, and other work. The GM, the project
  * subtotals and other work add up to the whole.
  */
 export const usageWhereSchema = z.object({
-  firstmate: usageAmountSchema,
+  gm: usageAmountSchema,
   projects: z.array(usageProjectSchema),
   other: usageAmountSchema,
 });
@@ -152,7 +152,7 @@ export const usageModelSchema = z.object({
   attribution: usageAttributionSchema,
   priceSources: z.array(usagePriceSourceSchema),
   amount: usageAmountSchema,
-  /** The work it served: the Firstmate, other work, and its largest tasks. */
+  /** The work it served: the GM, other work, and its largest tasks. */
   places: z.array(usagePlaceSchema),
   /** Its work, by project and kind, over this model's records alone. */
   where: usageWhereSchema,
@@ -177,7 +177,7 @@ export const usageSummarySchema = z.object({
   days: z.array(usageDaySchema),
   models: z.array(usageModelSchema),
   /**
-   * The Firstmate, other work, and the largest tasks by tokens and by
+   * The GM, other work, and the largest tasks by tokens and by
    * estimate, so either unit can name its own three largest.
    */
   places: z.array(usagePlaceSchema),
@@ -225,7 +225,7 @@ export const usageReportingSchema = z.object({
 });
 export type UsageReporting = z.infer<typeof usageReportingSchema>;
 
-/** Recent tasks: ten at first, ten more each time the captain asks. */
+/** Recent tasks: ten at first, ten more each time the person asks. */
 export const USAGE_TASK_PAGE = 10;
 /** The most tasks one read lists. */
 export const USAGE_TASKS_MAX = 5000;
@@ -451,7 +451,7 @@ export function costValues(
 }
 
 /**
- * The sliding median over the period (INF-6217's plan): `COST_POINTS`
+ * The sliding median over the period (a plan): `COST_POINTS`
  * evenly spaced points from the period's first moment to now, each the
  * median of the selected tasks that closed in the `COST_WINDOW_DAYS`
  * before it, with the middle half around it. A window with fewer than

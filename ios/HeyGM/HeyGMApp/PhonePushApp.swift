@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-/// INF-4794: the app's side of card pushes (docs/ios.md, "Card pushes"). iOS hands the push address, the relay's
+/// The app's side of card pushes (docs/ios.md, "Card pushes"). iOS hands the push address, the relay's
 /// grant and each notification's tap to this delegate, which passes them to `PhonePushes` on the model it owns.
 @MainActor final class PhoneAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     let model = PhoneModel()
@@ -12,7 +12,7 @@ import UserNotifications
     override init() {
         super.init()
         model.pushes = PhonePushes.live(record: model.glance)
-        // INF-7418: the Shortcuts actions reach the one model, so an action run in the background uses the app's session.
+        // The Shortcuts actions reach the one model, so an action run in the background uses the app's session.
         let model = model
         AppDependencyManager.shared.add(dependency: model)
     }
@@ -58,7 +58,7 @@ import UserNotifications
         let info = notification.request.content.userInfo
         let card = info[PhonePush.cardKey] as? String
         let computer = info[PhonePushSeal.computerKey] as? String
-        // INF-5265: a card from a kept computer that is not shown always shows, since no stage shows it. Its computer is
+        // A card from a kept computer that is not shown always shows, since no stage shows it. Its computer is
         // the one its tap goes by (`PhoneModel.keptOwner`): a card from a computer no longer kept, or from none known,
         // shows nothing in front, as its tap opens nothing.
         let shows = await MainActor.run {
@@ -69,7 +69,7 @@ import UserNotifications
         return shows ? [.banner, .list, .sound] : []
     }
 
-    /// A tap opens HeyGM on that card, as the in-app pill's tap does, showing its computer first (INF-5265).
+    /// A tap opens HeyGM on that card, as the in-app pill's tap does, showing its computer first.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                             withCompletionHandler completionHandler: @escaping () -> Void) {
         let info = response.notification.request.content.userInfo
@@ -108,7 +108,7 @@ extension PhonePushes {
             unregisterForPushes: { UIApplication.shared.unregisterForRemoteNotifications() },
             post: { [relay] url, body in
                 guard let relay else { return await PhonePushRelay.post(url, body).status }
-                // A letter goes to the stand-in's own letter request beside its register request (INF-5275).
+                // A letter goes to the stand-in's own letter request beside its register request.
                 guard url == PhonePush.register else {
                     return await PhonePushRelay.post(relay.deletingLastPathComponent().appendingPathComponent(url.lastPathComponent), body).status
                 }
@@ -133,7 +133,7 @@ extension PhonePushes {
             },
             remove: { center.removeDeliveredNotifications(withIdentifiers: $0) },
             now: { Date() },
-            // INF-7419: a withdrawal arrives here, not in the notification part, so the app writes its facts to the
+            // A withdrawal arrives here, not in the notification part, so the app writes its facts to the
             // widget's push slot; a write the Keychain refuses, such as before the first unlock, waits for the next push.
             glance: { record.pushed($0) })
         let profile = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision").flatMap { try? Data(contentsOf: $0) }

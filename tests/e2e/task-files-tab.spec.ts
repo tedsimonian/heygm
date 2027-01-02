@@ -45,8 +45,8 @@ const opens = (launched: LaunchedApp) =>
   launched.app.evaluate((): string[] => Reflect.get(globalThis, "taskFileOpens"));
 
 /**
- * INF-9315's plan, part files-place-mac, with the captain's picks: a Files
- * tab placed "Info, Cards, Files, Activity, Crewmate, Browser" lists every
+ * A plan, part files-place-mac, with the person's picks: a Files
+ * tab placed "Info, Cards, Files, Activity, Helper, Browser" lists every
  * file, picture, demo recording and sound clip the task's cards hold now,
  * open and past, newest card first, the same content once, each under a
  * link to its card; files Save, Open and Save all; pictures and the

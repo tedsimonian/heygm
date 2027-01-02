@@ -7,7 +7,7 @@ import { hostPlatform } from "../core/platform";
  * desktop"): the window has no system frame, and the top bar's Minimize,
  * Maximize or Restore and Close window ask the main process to do what the system's
  * buttons would. Closing is the window's ordinary close, so it takes the
- * same path the desktop's own close takes (./app.ts keeps Firstmate working).
+ * same path the desktop's own close takes (./app.ts keeps GM working).
  */
 
 export function windowState(win: BrowserWindow): WindowState {
@@ -36,7 +36,7 @@ export function controlWindow(win: BrowserWindow, control: WindowControl): Windo
 export function followWindowState(win: BrowserWindow): void {
   const tell = () => {
     if (!win.isDestroyed() && !win.webContents.isDestroyed())
-      win.webContents.send("inf:window:state", windowState(win));
+      win.webContents.send("gm:window:state", windowState(win));
   };
   win.on("maximize", tell);
   win.on("unmaximize", tell);

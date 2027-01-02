@@ -80,7 +80,7 @@ function bandedPng(width: number, height: number, tint: number): Buffer {
 export type PictureFormat = "png" | "jpeg" | "webp";
 
 export type PictureFixture = {
-  /** Where the crewmate writes it, relative to its working copy. */
+  /** Where the helper writes it, relative to its working copy. */
   path: string;
   alt: string;
   width: number;
@@ -89,7 +89,7 @@ export type PictureFixture = {
   tint: number;
   /**
    * The file's bytes. A PNG is encoded here; a JPEG or a WebP comes from
-   * the browser's own encoder, in the app, before the crewmate writes it
+   * the browser's own encoder, in the app, before the helper writes it
    * (`encodeInBrowser`), so no binary fixture is checked in.
    */
   bytes?: Buffer;
@@ -164,7 +164,7 @@ export const CHANGE_AFTER_PICTURES: PictureFixture[] = [
   fixture("shots/history-after.png", "The history list, new", 1200, 600, { tint: 5 }),
 ];
 
-/** Every file a crewmate writes into its working copy for the picture cards. */
+/** Every file a helper writes into its working copy for the picture cards. */
 export const WORKING_COPY_PICTURES: PictureFixture[] = [
   ...new Map([...FIRST_GROUP, ...SECOND_GROUP].map((p) => [p.path, p])).values(),
 ];

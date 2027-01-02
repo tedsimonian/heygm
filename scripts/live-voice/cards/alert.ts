@@ -1,6 +1,6 @@
 import type { ReplayCard } from "../calls.ts";
 
-// Past CARD_NOTE_CHARS, with what Close does only in the section the note leaves out (INF-17106).
+// Past CARD_NOTE_CHARS, with what Close does only in the section the note leaves out.
 export default {
   title: "A test key in the repository tripped a secret alert",
   body: [

@@ -2,12 +2,12 @@ import type { DeviceSsh, DeviceView } from "@shared/devices";
 import type { RunningDeviceVersion } from "../connection/connectionTypes";
 
 /**
- * How the first mate's own computer reaches a computer over the captain's
- * own SSH (docs/devices.md, "What the first mate knows of SSH"): the address
- * the captain added it at, and this computer's SSH connection to it now.
+ * How the GM's own computer reaches a computer over the person's
+ * own SSH (docs/devices.md, "What the GM knows of SSH"): the address
+ * the person added it at, and this computer's SSH connection to it now.
  * `state` is absent while this computer keeps no such connection, such as
  * before its connections start. `key: "heygm"` marks a computer that
- * refused the captain's key at setup, where HeyGM let its own key in
+ * refused the person's key at setup, where HeyGM let its own key in
  * with the password (docs/devices.md, "The password, once"): only that key
  * reaches it, and no task's shell ever holds it.
  */
@@ -39,17 +39,17 @@ function sshFact(
     address: device.remoteLogin,
     ...(device.ssh ? { state: device.ssh.state } : {}),
     ...(device.ssh?.reason ? { reason: device.ssh.reason } : {}),
-    ...(reachedByCaptainKey(device, ownKeyAt) ? {} : { key: "heygm" as const }),
+    ...(reachedByPersonKey(device, ownKeyAt) ? {} : { key: "heygm" as const }),
   };
 }
 
 /**
- * Whether a task's own SSH, with the captain's key, reaches this computer:
+ * Whether a task's own SSH, with the person's key, reaches this computer:
  * it was added by its address and HeyGM did not have to let its own key
- * in there. The fact's `key` mark and the crewmate computers note both read
+ * in there. The fact's `key` mark and the helper computers note both read
  * this, so the two never disagree.
  */
-export function reachedByCaptainKey(
+export function reachedByPersonKey(
   device: DeviceView,
   ownKeyAt: (address: string) => boolean,
 ): boolean {
@@ -57,9 +57,9 @@ export function reachedByCaptainKey(
 }
 
 /**
- * The first mate's per-turn `computer_versions` facts: this computer, then
+ * The GM's per-turn `computer_versions` facts: this computer, then
  * each device on the list with every live hello it said, or one line
- * reading not connected with its version unknown (INF-1607).
+ * reading not connected with its version unknown.
  */
 export function runningComputerVersions(input: {
   home: { name: string; ownName?: string; version: string };

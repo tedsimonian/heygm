@@ -4,12 +4,12 @@ import { waitingForMaintainers } from "@shared/contributions";
 import { reviewWho } from "@shared/pullReview";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
 import type { TaskRecord } from "../storage/taskRecords";
-import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import type { IdleLadder } from "./idleLadder";
 import { heldPullReview } from "./pullReviews";
 import type { Witnesses } from "./reportSort";
 import { placeOf } from "./settleWords";
+import type { TaskRuntime } from "./studioRuntime";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 
 /** The live facts a posture reads; gathering them reads the database and the card stack. */
 export type PostureFacts = Witnesses & {
@@ -26,7 +26,7 @@ export type PostureFacts = Witnesses & {
   crashHeld?: true;
   /** What its put-off cards wait for, nearest first (`PutOffs.postureOf`). */
   putOffWait?: PutOffWait;
-  /** The owner its crewmate's standing report declared outside the captain and crew. */
+  /** The owner its helper's standing report declared outside the person and studio. */
   outsideOwner?: string;
   /** A kept merge waits for a review its host requires (`reviewWaitOf`). */
   reviewWait?: ReviewWait;
@@ -38,7 +38,7 @@ export type ReviewWait = { changes: boolean; who: string; place: string };
 /**
  * A task's put-offs as its posture reads them: the one nearest to bringing
  * a card back by itself - another task's close, then a time, then an event
- * something connected tells (`source` names it) - and the captain's word
+ * something connected tells (`source` names it) - and the person's word
  * only when every one waits for it.
  */
 export type PutOffWait = { kind: "close" | "date" | "word" } | { kind: "event"; source: string };
@@ -69,13 +69,13 @@ export function deriveWorkPosture(record: TaskRecord, gather: () => PostureFacts
       reason: "access",
       ...(facts.hold ? { hold: facts.hold } : {}),
     };
-  // Stuck at its provider: nothing moves until the first mate answers.
+  // Stuck at its provider: nothing moves until the GM answers.
   if (facts.atProvider === "stuck")
     return facts.crashHeld
       ? { state: "idle", reason: "inactive", crashHeld: true }
       : { state: "idle", reason: "inactive", atProvider: "stuck" };
   // A contribution with the other project's maintainers moves only while a
-  // check still runs on its version, or the crew has guidance to act on.
+  // check still runs on its version, or the studio has guidance to act on.
   const maintainers = facts.checksWatched && waitingForMaintainers(record.delivery);
   if (maintainers && checksRunning(record))
     return { state: "active", reason: "checks", maintainers: true };
@@ -90,17 +90,17 @@ export function deriveWorkPosture(record: TaskRecord, gather: () => PostureFacts
         ? { atProvider: "retrying" as const }
         : {}),
     };
-  // The clock and the captain's own turn outrank anyone outside: a check-back
-  // still counts as moving work (the captain: "waits on a clock should count").
+  // The clock and the person's own turn outrank anyone outside: a check-back
+  // still counts as moving work (the person: "waits on a clock should count").
   if (facts.timedWait && Number.isFinite(record.gate?.until))
     return { state: "active", reason: "timed-wait" };
-  if ((facts.decisionCardOpen && !facts.mergeHeldOnly) || facts.captainGateOwed)
-    return { state: "idle", reason: "captain" };
+  if ((facts.decisionCardOpen && !facts.mergeHeldOnly) || facts.personGateOwed)
+    return { state: "idle", reason: "person" };
   if (maintainers) return { state: "idle", reason: "checks", maintainers: true };
   const putOff = facts.putOffWait;
-  if (putOff?.kind === "word") return { state: "idle", reason: "captain", putOff: "word" };
-  // A blocks edge holding its close, a wait it declared on other work
-  // (FI3-671, FI3-250), or a put-off until another task's close (INF-3846
+  if (putOff?.kind === "word") return { state: "idle", reason: "person", putOff: "word" };
+  // A blocks edge holding its close, a wait it declared on other work,
+  // or a put-off until another task's close (an earlier task
   // piece 3): each waits on another task.
   if (facts.blocked || facts.waitsOnUnderway || facts.waitsOnUnstarted || putOff?.kind === "close")
     return { state: "idle", reason: "dependency" };
@@ -108,7 +108,7 @@ export function deriveWorkPosture(record: TaskRecord, gather: () => PostureFacts
   if (putOff?.kind === "date") return { state: "idle", reason: "timed-wait", putOff: "date" };
   if (putOff?.kind === "event")
     return { state: "idle", reason: "inactive", putOff: "event", outside: putOff.source };
-  // A kept merge held by a review rests with the reviewers, not the crew.
+  // A kept merge held by a review rests with the reviewers, not the studio.
   if (facts.reviewWait) {
     const { changes, who, place } = facts.reviewWait;
     return {
@@ -125,7 +125,7 @@ export function deriveWorkPosture(record: TaskRecord, gather: () => PostureFacts
 }
 
 /**
- * A check still runs for the offered version: a run the crew watches, no
+ * A check still runs for the offered version: a run the studio watches, no
  * whole reading of that version yet, or a reading with a check pending that
  * no person has to start first. Only a finished reading lets the maintainers
  * hold it, so moving work never rests behind them.
@@ -180,11 +180,11 @@ export type WorkPostureHost = {
   witnesses: IdleLadder["witnesses"];
   /** The account and cut-off a task's lane is held on (`IdleLadder.heldBy`). */
   heldBy: IdleLadder["heldBy"];
-  /** A task's crewmate running here, when one runs. */
+  /** A task's helper running here, when one runs. */
   runtime(taskId: string): TaskRuntime | undefined;
   /** What the task's put-off cards wait for (`PutOffs.postureOf`); absent = none is kept. */
   putOffWait?(taskId: string): PutOffWait | undefined;
-  /** The owner outside the fleet its crewmate's standing report declared (`IdleLadder.declaredOutside`). */
+  /** The owner outside the fleet its helper's standing report declared (`IdleLadder.declaredOutside`). */
   outsideOwner?(record: TaskRecord): string | undefined;
 };
 
@@ -197,7 +197,7 @@ export class WorkPostures {
   private readonly postureInputs = Symbol("work posture inputs");
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: WorkPostureHost,
   ) {}
 
@@ -217,7 +217,7 @@ export class WorkPostures {
     if (record.status !== "active") return { job: false, timerOwned: false };
     const facts = this.workPostureInputs(record);
     const job = facts.liveJobs || (facts.clientJobs ?? 0) > 0;
-    // The first mate's "running since" line reads the same two starts.
+    // The GM's "running since" line reads the same two starts.
     const starts = [
       facts.liveJobs ? this.options.oldestRunningJob?.(record.id)?.startedAt : undefined,
       (facts.clientJobs ?? 0) > 0 ? this.host.runtime(record.id)?.clientJobsSince : undefined,
@@ -271,7 +271,7 @@ export class WorkPostures {
     if (!held) return undefined;
     const { account, cutOff } = held;
     // A task on another computer waits on that computer's own sign-in, and
-    // the line says where (docs/helper.md, "Its own sign-ins").
+    // the line says where (docs/work-mode.md, "Its own sign-ins").
     const place = this.options.machines?.accountPlace(account);
     return {
       class: cutOff.class,

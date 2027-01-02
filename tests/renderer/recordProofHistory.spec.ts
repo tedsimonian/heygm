@@ -4,7 +4,7 @@ import { LIVE_VALIDATION_WORDS } from "../../src/shared/liveValidation";
 import { launchApp } from "../e2e/launch";
 import { pressKey } from "../e2e/windowKeys";
 
-// INF-100 captain reply: live proof belongs primarily in the merge completion
+// An earlier task person reply: live proof belongs primarily in the merge completion
 // card; the record keeps supporting history, behind its existing Details row.
 // This component check exercises the production template's native disclosure,
 // not a copied layout or a source-text assertion.

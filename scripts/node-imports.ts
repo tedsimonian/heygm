@@ -1,5 +1,5 @@
 /**
- * Imports plain Node can load (INF-4500's weekly audit, addition 5;
+ * Imports plain Node can load (an earlier task's weekly audit, addition 5;
  * docs/testing.md, "The weekly audit of the pull request check"). The
  * project's scripts run under plain Node's type stripping, which resolves a
  * relative import only by its exact file name: `./catalog` fails where the

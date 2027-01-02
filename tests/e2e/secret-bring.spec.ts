@@ -23,12 +23,12 @@ const DB = { name: "DB_PASSWORD", value: "av_invented_bring_4718_database" };
 const KEPT_BEFORE = "av_invented_bring_4718_kept_before";
 const REASON = "Move the staging keys out of Automic Vault";
 
-// Intent: INF-4718's plan, piece 1, approved by the captain: "a way for users
+// Intent: A plan, piece 1, approved by the person: "a way for users
 // who have secrets stored in automic vault to easily migrate secrets into
 // heygm... we need to handle secrets safely not leaking it in plain text
-// into unintended places". A crewmate asks to bring two secrets from a tool's
+// into unintended places". A helper asks to bring two secrets from a tool's
 // command; HeyGM's own card shows the exact command and one tick box
-// each, a name Secrets already keeps arriving unticked; the captain brings
+// each, a name Secrets already keeps arriving unticked; the person brings
 // the other by keys alone.
 // Data: a stand-in tool that prints invented values as `/usr/bin/env -0`
 // does, and the real app, renderer, IPC, task command, inbox, journal and
@@ -52,7 +52,7 @@ test("a bring from another tool keeps only the ticked secret, by keys alone", as
       async (_electron, { task, kept }) => {
         const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
         if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-        // As the captain kept it in Settings → Secrets earlier.
+        // As the person kept it in Settings → Secrets earlier.
         await services.secrets.put({
           label: kept.label,
           environment: "",
@@ -125,7 +125,7 @@ test("a bring from another tool keeps only the ticked secret, by keys alone", as
     await pressKey(advanced, "Shift+Tab");
     await expect(replyField).toBeFocused();
     // Add files sits inside the field at its left end, and Point at in the card's
-    // head (INF-9039): after Add files, Shift+Tab steps back to the rows.
+    // head: after Add files, Shift+Tab steps back to the rows.
     await pressKey(replyField, "Shift+Tab");
     await expect(addFiles).toBeFocused();
     await pressKey(addFiles, "Shift+Tab");
@@ -176,7 +176,7 @@ test("a bring from another tool keeps only the ticked secret, by keys alone", as
   }
 });
 
-// INF-4718 piece 3: named JSON and a kept key, through the real task command,
+// Named JSON and a kept key, through the real task command,
 // the keyboard approval and sealed store. Disposable custody and system
 // confirmation stand in for the native store, with no account or network.
 test("brings named JSON fields with one confirmed unlock key", async () => {

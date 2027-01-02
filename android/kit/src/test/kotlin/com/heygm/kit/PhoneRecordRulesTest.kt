@@ -12,10 +12,10 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-2935 (INF-2928 piece 2, the captain's direction A): the phone's task record follows the Mac's. These replay the
+ * An earlier task (the person's direction A): the phone's task record follows the Mac's. These replay the
  * desktop record's own reading of one task in each state it draws (`recordBarOf`, `recordPillToneOf`, the record's status
  * reason and why a start could not begin from `recordStartOf`, `taskTabsOf`, `recordAttentionOf`, `recordClosedLineOf`,
- * the fold under the goal, Drop task's question and `crewStateOf`), which scripts/generate-phone-scene.ts records, so the
+ * the fold under the goal, Drop task's question and `studioStateOf`), which scripts/generate-phone-scene.ts records, so the
  * phone's record says and offers what the Mac's does for the same task. The iPhone's `PhoneRecordRulesTests`, on the
  * same recording.
  */
@@ -31,7 +31,7 @@ class PhoneRecordRulesTest {
         for (reading in cases) {
             val task = PhoneTask.read(reading["row"]!!)
             val name = reading["name"].text!!
-            val live = reading["live"]?.takeUnless { it.isNull }?.let(PhoneCrewLive::read)
+            val live = reading["live"]?.takeUnless { it.isNull }?.let(PhoneStudioLive::read)
             val bar = PhoneRecord.bar(task)
             val wantBar = reading["bar"]?.takeUnless { it.isNull }
             assertEquals("$name: the bar's end", wantBar["end"].text, bar?.end?.raw)
@@ -51,7 +51,7 @@ class PhoneRecordRulesTest {
                 val count = want["count"].numeric?.toInt() ?: continue
                 assertEquals("$name: the ${want["label"].text} tab's count", count, tab.count)
             }
-            // INF-9315's plan, part files-place-phone: the Files tab lists what the Mac's does, in its order, each item
+            // A plan, part files-place-phone: the Files tab lists what the Mac's does, in its order, each item
             // named by the card the Mac names, and groups it by card newest first.
             val want = reading["files"]
             fun items(kind: String, identity: String) = want[kind].list.map { it[identity].text to it["card"].text }
@@ -65,7 +65,7 @@ class PhoneRecordRulesTest {
             assertEquals("$name: its groups, newest card first",
                 task.cards.orEmpty().map { it.id }.filter { it in named }, groups.map { it.card.id })
             assertViewerPlaces(listing, groups, name)
-            assertEquals("$name: the crewmate's state", reading["crew"].text, PhoneRecord.crewState(task, live).raw)
+            assertEquals("$name: the helper's state", reading["studio"].text, PhoneRecord.studioState(task, live).raw)
             val attention = PhoneRecord.attention(task, now)
             val wantAttention = reading["attention"]?.takeUnless { it.isNull }
             assertEquals("$name: what needs attention", wantAttention["title"].text, attention?.title)
@@ -74,7 +74,7 @@ class PhoneRecordRulesTest {
                 wantAttention["urgent"].bool to wantAttention["danger"].bool, attention?.urgent to attention?.danger)
             assertEquals("$name: how it closed", reading["closed"].text, PhoneRecord.closedLine(task)?.words(now))
             assertEquals("$name: the fold under the goal", reading["fold"].text, PhoneRecord.wordsFoldName(task))
-            assertEquals("$name: the captain's later messages", reading["asks"].list.map { it.text }, PhoneRecord.asks(task).map { it.id })
+            assertEquals("$name: the person's later messages", reading["asks"].list.map { it.text }, PhoneRecord.asks(task).map { it.id })
             val end = bar?.end
             val drop = reading["drop"]?.takeUnless { it.isNull }
             if (end != null && end != PhoneRecord.End.dismissQuestion) {
@@ -113,19 +113,19 @@ class PhoneRecordRulesTest {
     }
 
     /**
-     * INF-14767: why a start could not begin is the computer's own words, as its Activity line for the same failure is,
+     * Why a start could not begin is the computer's own words, as its Activity line for the same failure is,
      * so the record's bar names the computer the phone shows where the reason says this computer. The board's row and
      * the record's own read both read it with that computer's name (`PhoneTask.read`'s `home`).
      */
     @Test fun theBarNamesTheComputerWhereWhyItCouldNotStartSaysThisComputer() {
         val row = recorded["cases"].list.first { it["name"].text == "could not start" }["row"] as JsonObject
-        fun missing(on: String) = "Mac Studio cannot get INF-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on $on."
+        fun missing(on: String) = "Mac Studio cannot get HGM-10918's work: its starting ref refs/heygm/kept/525d77ca is missing on $on."
         val sent = JsonObject(row + (json(mapOf("startNotice" to mapOf("reason" to missing("this computer")))) as JsonObject))
         assertEquals("Could not start. ${missing("MacBook Pro")}", PhoneRecord.startNotice(PhoneTask.read(sent, "MacBook Pro")))
     }
 
     /**
-     * INF-14793: a failed or interrupted task's newest problem is the computer's own words, so where it says this
+     * A failed or interrupted task's newest problem is the computer's own words, so where it says this
      * computer the record's attention names the computer the phone shows, as a window on another computer does.
      */
     @Test fun theAttentionNamesTheComputerWhereTheNewestProblemSaysThisComputer() {
@@ -140,7 +140,7 @@ class PhoneRecordRulesTest {
         fun task(patch: Map<String, Any?>): PhoneTask = PhoneTask.read(JsonObject(row + (json(patch) as JsonObject)))
         val unreadable = task(mapOf("time" to mapOf("from" to "yesterday")))
         assertNull(unreadable.timeRead)
-        assertEquals(listOf("info", "cards", "activity", "crewmate"), PhoneRecord.tabs(unreadable, files = 0).map { it.id })
+        assertEquals(listOf("info", "cards", "activity", "helper"), PhoneRecord.tabs(unreadable, files = 0).map { it.id })
         val time = row["time"] as JsonObject
         val lanes = time["lanes"].list + json(mapOf("lane" to "a-lane-from-a-newer-app", "spans" to emptyList<Any>(), "totalMs" to 0))
         val newer = task(mapOf("time" to JsonObject(time + ("lanes" to JsonArray(lanes))))).timeRead!!
@@ -148,7 +148,7 @@ class PhoneRecordRulesTest {
     }
 
     /**
-     * INF-9315's plan, part files-place-phone: the Files tab lists the same items as the Mac's in every case up to its
+     * A plan, part files-place-phone: the Files tab lists the same items as the Mac's in every case up to its
      * bound, which scripts/generate-phone-scene.ts enumerates from the Mac's `taskFilesOf`: a newer and an older card, each
      * holding at most two items of a pool where items share content in each way the list folds them. Each case is one
      * line, "newer/older|files|pictures|recordings|sounds|count".
@@ -200,21 +200,21 @@ class PhoneRecordRulesTest {
     }
 
     /**
-     * INF-4578 piece 2: a request card stays up while the captain holds its page on the computer, so its strip on the
-     * phone reads who is driving again when the Mac notes the take, though the crewmate's turn has not moved. Before, it
-     * followed the turn alone and kept saying the browser was paused for the captain's help while he held it.
+     * A request card stays up while the person holds its page on the computer, so its strip on the
+     * phone reads who is driving again when the Mac notes the take, though the helper's turn has not moved. Before, it
+     * followed the turn alone and kept saying the browser was paused for the person's help while he held it.
      */
-    @Test fun aCardsBrowserStripReadsTheRecordAgainAsTheCaptainTakesItsPage() {
+    @Test fun aCardsBrowserStripReadsTheRecordAgainAsThePersonTakesItsPage() {
         val held = recorded["cases"].list.first { it["name"].text == "its browser in your hands" }
         val row = held["row"] as JsonObject
         fun task(patch: Map<String, Any?>): PhoneTask = PhoneTask.read(JsonObject(row + (json(patch) as JsonObject)))
         val updated = row["updatedAt"].numeric!!
-        // Before the take: the crewmate idle, paused for the captain; the computer's note moves only `updatedAt`.
+        // Before the take: the helper idle, paused for the person; the computer's note moves only `updatedAt`.
         val paused = task(mapOf("browser" to mapOf("state" to "open", "site" to "localhost:5173", "control" to "waiting")))
         val taken = task(mapOf("updatedAt" to JsonPrimitive(updated + 60_000)))
-        assertEquals("the take leaves the crewmate's turn as it was", paused.activity, taken.activity)
+        assertEquals("the take leaves the helper's turn as it was", paused.activity, taken.activity)
         assertNotEquals("the take reads the strip again", PhoneRecord.browserLineRead(paused), PhoneRecord.browserLineRead(taken))
-        // The crewmate answering a reply typed beside the page moves its turn, which reads it again too.
+        // The helper answering a reply typed beside the page moves its turn, which reads it again too.
         val answering = task(mapOf("updatedAt" to JsonPrimitive(updated + 60_000), "activity" to "running"))
         assertNotEquals(PhoneRecord.browserLineRead(taken), PhoneRecord.browserLineRead(answering))
         assertEquals(PhoneRecord.browserLineRead(taken), PhoneRecord.browserLineRead(task(mapOf("updatedAt" to JsonPrimitive(updated + 60_000)))))

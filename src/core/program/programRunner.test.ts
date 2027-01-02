@@ -17,11 +17,11 @@ import {
 } from "./programRunner";
 import { callDigest } from "./programScript";
 
-// INF-799 piece 2, the captain's Approve and build on "Plan task-graph
+// The person's Approve and build on "Plan task-graph
 // programs, typed results first": the runner evaluates the script in its own
 // process, each part's result resolves the script's await, a quit replays
 // the script from the task record, and a call past the proposed bound waits
-// for the captain (answer "bounds", written in).
+// for the person (answer "bounds", written in).
 
 const ENTRY = fileURLToPath(new URL("./programProcess.ts", import.meta.url));
 const WAIT = { timeout: 4_000, interval: 10 };
@@ -84,7 +84,7 @@ function harness(script: string, bound: number, partsAtOnce = 4) {
     expect(runner.run(program.id)).toBeUndefined();
     return runner;
   };
-  /** A part's crewmate reports and the part closes, as the supervisor does. */
+  /** A part's helper reports and the part closes, as the supervisor does. */
   const answer = (call: number, text: string, result?: Record<string, unknown>) => {
     const part = tasks.graph
       .children(program.id)
@@ -99,7 +99,7 @@ function harness(script: string, bound: number, partsAtOnce = 4) {
 }
 
 describe("the program runner", () => {
-  // INF-974: scripts choose intelligence per part, and the journal must distinguish choices.
+  // Scripts choose intelligence per part, and the journal must distinguish choices.
   it("carries each level, includes it in replay identity, and preserves old calls", async () => {
     const h = harness(
       `
@@ -126,7 +126,7 @@ describe("the program runner", () => {
     expect(new Set(h.filed.map((part) => part.hash)).size).toBe(5);
   });
 
-  // INF-7694 piece 2: a part may name the captain's model, and the journal tells models apart.
+  // A part may name the person's model, and the journal tells models apart.
   it("carries a named model, includes it in replay identity, and preserves old calls", async () => {
     const h = harness(
       `
@@ -256,10 +256,8 @@ describe("the program runner", () => {
     h.answer(1, "Capped gauge.ts.");
     await vi.waitFor(() => expect(h.bounded).toContain(2), WAIT);
     expect(h.tasks.graph.children(h.program.id)).toHaveLength(2);
-    // The captain agreed to one more; the first mate raises the bound on the captain's words.
-    expect(h.tasks.updateFields(h.program.id, { programBound: 3 }, "firstmate")).toEqual([
-      "bound 3",
-    ]);
+    // The person agreed to one more; the GM raises the bound on the person's words.
+    expect(h.tasks.updateFields(h.program.id, { programBound: 3 }, "gm")).toEqual(["bound 3"]);
     await vi.waitFor(() => expect(h.filed).toHaveLength(3), WAIT);
     h.answer(2, "Capped dial.ts.");
     expect(await h.end).toEqual({ value: 3 });
@@ -292,7 +290,7 @@ describe("the program runner", () => {
     const children = vi.spyOn(h.tasks.graph, "children");
     const live = vi.spyOn(h.tasks.graph, "openChildren");
     const other = seedTask(h.tasks, { id: "other001", title: "Read the gauge", status: "running" });
-    h.tasks.noteProgress(other.id, "Read the gauge's scale.", "crewmate");
+    h.tasks.noteProgress(other.id, "Read the gauge's scale.", "helper");
     await vi.waitFor(() => expect(counted).toHaveBeenCalledWith(h.program.id), WAIT);
     expect(children).not.toHaveBeenCalled();
     expect(live).not.toHaveBeenCalled();
@@ -324,7 +322,7 @@ describe("the program runner", () => {
     h.start();
     await vi.waitFor(() => expect(h.filed).toHaveLength(1), WAIT);
     const part = h.tasks.graph.children(h.program.id)[0] as TaskRecord;
-    h.tasks.close(part.id, { status: "dropped", reason: "superseded", actor: "firstmate" });
+    h.tasks.close(part.id, { status: "dropped", reason: "superseded", actor: "gm" });
     expect(await h.end).toEqual({
       value: {
         refused: 'task() names "nope", which no earlier task() call of this program is labelled.',
@@ -333,7 +331,7 @@ describe("the program runner", () => {
     });
   });
 
-  // The captain's ask to eval the served shapes (INF-799 piece 3): Haiku 5.5
+  // The person's ask to eval the served shapes: Haiku 5.5
   // wrote this migrate script, starting its chain at from: null, and the
   // runner refused its first call.
   it("reads from: null as no earlier part, so a chain's first call starts at the default branch", async () => {
@@ -358,7 +356,7 @@ describe("the program runner", () => {
     expect(await h.end).toEqual({ value: { branch: "checkout" } });
   });
 
-  // INF-10622 part combine-parts, the captain's Approve and build: from takes
+  // An earlier task part combine-parts, the person's Approve and build: from takes
   // a label or a list; two or more labels file a part that combines their
   // work, a list of one equals its label, and an empty list is no from.
   it("reads from as a label or a list, filing two or more labels to combine and replaying from the record", async () => {
@@ -479,9 +477,7 @@ describe("the program runner", () => {
     h.start();
     await vi.waitFor(() => expect(h.bounded).toContain(1), WAIT);
     expect(h.filed).toHaveLength(1);
-    expect(h.tasks.updateFields(h.program.id, { programBound: 3 }, "firstmate")).toEqual([
-      "bound 3",
-    ]);
+    expect(h.tasks.updateFields(h.program.id, { programBound: 3 }, "gm")).toEqual(["bound 3"]);
     await vi.waitFor(() => expect(h.filed).toHaveLength(3), WAIT);
     expect(h.filed[2]).toMatchObject({
       prompt: "Ship the meter.",
@@ -521,7 +517,7 @@ describe("the program runner", () => {
 
   it("closes on replay a text part that reported before the quit (F7)", async () => {
     const h = harness(`return await task("Cap the meter.");`, 1);
-    // Its crewmate is working on it, as a part the supervisor started.
+    // Its helper is working on it, as a part the supervisor started.
     h.host.filePart = (parent, part) => {
       h.filed.push(part);
       return seedTask(h.tasks, {
@@ -537,7 +533,7 @@ describe("the program runner", () => {
     };
     const first = h.start();
     await vi.waitFor(() => expect(h.filed).toHaveLength(1), WAIT);
-    // The part's crewmate reports and the app quits before the report closed it.
+    // The part's helper reports and the app quits before the report closed it.
     first.dispose();
     const part = h.tasks.graph.children(h.program.id)[0] as TaskRecord;
     h.tasks.turns.recordReport(part.id, { text: "Capped the meter." });
@@ -546,7 +542,7 @@ describe("the program runner", () => {
     expect(h.tasks.get(part.id)?.status).toBe("done");
   });
 
-  it("writes no folded phase or log line again when other events fold the program's last lines (INF-866 K2, K3)", async () => {
+  it("writes no folded phase or log line again when other events fold the program's last lines (HGM-866 K2, K3)", async () => {
     const h = harness(
       `
       phase("check");
@@ -568,7 +564,7 @@ describe("the program runner", () => {
     expect([h.lines("Phase: check"), h.lines("checked file 0")]).toEqual([0, 0]);
   });
 
-  it("keeps a long program's journal and start through timeline compaction, so its replay asks and writes nothing again (INF-866 J1, K1)", async () => {
+  it("keeps a long program's journal and start through timeline compaction, so its replay asks and writes nothing again (HGM-866 J1, K1)", async () => {
     const lines = TIMELINE_CAP + 100;
     const h = harness(
       `

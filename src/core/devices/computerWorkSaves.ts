@@ -1,14 +1,14 @@
 import { type DeviceView, deviceLabel, wordedDeviceLabel } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
-import { QUIT_SETTLE_MS } from "../orchestrator/crewRuntime";
+import { QUIT_SETTLE_MS } from "../orchestrator/studioRuntime";
 import type { ComputersOptions, DeviceUpdateEvent } from "./computersOptions";
 
-/** How saving a computer's crew's work before its update ended (`save`): `later` when Update later let it go. */
+/** How saving a computer's studio's work before its update ended (`save`): `later` when Update later let it go. */
 export type WorkSave = "saved" | "later";
 
 /**
- * Nothing there was replaced once its crew's work was saved: Update later
+ * Nothing there was replaced once its studio's work was saved: Update later
  * let it go, or it already ran this Mac's version (`caught-up`).
  */
 export class UpdateLetGo extends Error {
@@ -32,13 +32,13 @@ export type WorkSavesHost = Pick<ComputersOptions, "pauseTasks" | "now" | "sched
 };
 
 /**
- * Each computer's crew's work saved before its update (docs/devices.md,
+ * Each computer's studio's work saved before its update (docs/devices.md,
  * "Saving work before an update"), with Update later while it saves. Kept
  * only in memory.
  */
 export class ComputerWorkSaves {
   /**
-   * Computers whose crew's work is being saved before their update, each
+   * Computers whose studio's work is being saved before their update, each
    * with Update later's control, the tasks it waits for and when its limit passes.
    */
   private readonly saving = new Map<
@@ -49,7 +49,7 @@ export class ComputerWorkSaves {
   constructor(private readonly host: WorkSavesHost) {}
 
   /**
-   * Its crew's work is saved before anything there stops: once the
+   * Its studio's work is saved before anything there stops: once the
    * computer's own save says what it waits for, its row says Saving work,
    * naming those tasks and when the limit passes, and offers Update later.
    * One whose turns are cut instead says nothing of it. `later` once Update
@@ -142,7 +142,7 @@ export class ComputerWorkSaves {
   }
 
   /**
-   * Update later: lets a computer's update go while its crew's work is
+   * Update later: lets a computer's update go while its studio's work is
    * being saved, so nothing there is replaced and its work carries on.
    * False when none is being saved.
    */
@@ -169,7 +169,7 @@ export class ComputerWorkSaves {
   }
 
   /**
-   * What the crew's work is doing around the computer's update, for its row:
+   * What the studio's work is doing around the computer's update, for its row:
    * saving before it, naming the tasks it waits for, or resuming after it
    * until each turn it stopped has started again.
    */

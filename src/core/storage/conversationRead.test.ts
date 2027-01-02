@@ -12,8 +12,8 @@ import { CardStore } from "./cardStore";
 import { readConversation } from "./conversationRead";
 
 /**
- * Intent: INF-6337's approved plan, "a thread that has everything the user
- * directly interacted with - their own prompts, first mate's response,
+ * Intent: An approved plan, "a thread that has everything the user
+ * directly interacted with - their own prompts, GM's response,
  * cards they interacted". The rounds are written by their real owners -
  * the capture side for messages, the card service for presses and lines -
  * into one migrated database, and read back through the conversation's read.
@@ -31,11 +31,11 @@ function fixture() {
     now: () => clock,
     tasks,
     cardStore: new CardStore(db),
-    syncCaptainGate: () => {},
+    syncPersonGate: () => {},
     closeAnsweredTask: () => false,
     settleFacts: () => undefined,
     followupNotice: () => undefined,
-    broadcastCrewCounts: () => {},
+    broadcastStudioCounts: () => {},
     broadcastEvent: () => {},
     broadcastCards: () => {},
     broadcastThread: () => {},
@@ -45,9 +45,9 @@ function fixture() {
     tasks.capture.openAsk({ id, text, at: tick() });
     if (reply) tasks.capture.setAskReply(id, { text: reply });
   };
-  const crewCard = (id: string, title: string, taskId = "panel"): Card => {
+  const studioCard = (id: string, title: string, taskId = "panel"): Card => {
     tick();
-    const emitted = cards.emitCrewmateCard(
+    const emitted = cards.emitHelperCard(
       taskId,
       {
         id,
@@ -60,10 +60,10 @@ function fixture() {
       },
       "model",
     );
-    cards.closeOut({ kind: "crewmate", taskId }, "report");
+    cards.closeOut({ kind: "helper", taskId }, "report");
     return cards.shown(emitted) as Card;
   };
-  return { db, cards, tasks, message, crewCard, tick };
+  return { db, cards, tasks, message, studioCard, tick };
 }
 
 const summary = (round: ConversationRound) =>
@@ -81,9 +81,9 @@ describe("the conversation's read", () => {
     vi.useRealTimers();
   });
 
-  it("names what the captain picked before the button that sent it", () => {
-    const { db, cards, crewCard, tick } = fixture();
-    const send = crewCard("rain", "How should rain work?");
+  it("names what the person picked before the button that sent it", () => {
+    const { db, cards, studioCard, tick } = fixture();
+    const send = studioCard("rain", "How should rain work?");
     tick();
     cards.resolve(send, "build", "build", [
       { name: "rain", values: ["hard"], labels: ["Hard rain"], changed: true },
@@ -95,24 +95,24 @@ describe("the conversation's read", () => {
     ]);
   });
 
-  it("merges messages, the captain's own presses and lines under cards, newest first", () => {
-    const { db, cards, message, crewCard, tick } = fixture();
+  it("merges messages, the person's own presses and lines under cards, newest first", () => {
+    const { db, cards, message, studioCard, tick } = fixture();
     message("ask-1", "can a panel track my backlog?", "Yes. I started a plan for it.");
-    const plan = crewCard("plan", "A panel that charts your backlog");
+    const plan = studioCard("plan", "A panel that charts your backlog");
     tick();
     cards.resolve(plan, "build", "build");
-    // A card's own script choosing is not the captain's act.
-    const scripted = crewCard("scripted", "A choice the card made itself");
+    // A card's own script choosing is not the person's act.
+    const scripted = studioCard("scripted", "A choice the card made itself");
     tick();
-    cards.resolve(scripted, "defer", "defer", undefined, "crewmate");
-    const asked = crewCard("asked", "Which chart reads best?");
+    cards.resolve(scripted, "defer", "defer", undefined, "helper");
+    const asked = studioCard("asked", "Which chart reads best?");
     tick();
-    cards.addMessage(asked.id, "captain", "use bars, not lines");
+    cards.addMessage(asked.id, "person", "use bars, not lines");
     tick();
-    cards.addMessage(asked.id, "crewmate", "Bars it is.");
+    cards.addMessage(asked.id, "helper", "Bars it is.");
     // Got it on a note is a press of the note's own button.
     tick();
-    const noteId = cards.addFirstmateCard({
+    const noteId = cards.addGmCard({
       title: "Reminder set",
       body: "<p>Friday.</p>",
       actions: [],
@@ -133,14 +133,14 @@ describe("the conversation's read", () => {
     expect(page.rounds[0]).toMatchObject({ card: { presentation: "note" } });
   });
 
-  // INF-15545: what a call's voice pressed or said under a card draws with the voice mark, like a message said on a call.
+  // What a call's voice pressed or said under a card draws with the voice mark, like a message said on a call.
   it("marks a press and a line under a card that a call's voice made as spoken", () => {
-    const { db, cards, crewCard, tick } = fixture();
-    const asked = crewCard("asked", "Which chart reads best?");
+    const { db, cards, studioCard, tick } = fixture();
+    const asked = studioCard("asked", "Which chart reads best?");
     tick();
-    asTheVoice(() => cards.addMessage(asked.id, "captain", "use bars, not lines"));
+    asTheVoice(() => cards.addMessage(asked.id, "person", "use bars, not lines"));
     tick();
-    const noteId = cards.addFirstmateCard({
+    const noteId = cards.addGmCard({
       title: "Reminder set",
       body: "<p>Friday.</p>",
       actions: [],
@@ -153,7 +153,7 @@ describe("the conversation's read", () => {
       input: { kind: "voice" },
     });
     tick();
-    cards.addMessage(asked.id, "captain", "and label the axes");
+    cards.addMessage(asked.id, "person", "and label the axes");
 
     expect(
       readConversation(db).rounds.map((round) => [
@@ -167,16 +167,16 @@ describe("the conversation's read", () => {
     ]);
   });
 
-  it("draws a line typed under the first mate's own card once, with its card and answer", () => {
+  it("draws a line typed under the GM's own card once, with its card and answer", () => {
     const { db, cards, tasks, tick } = fixture();
     tick();
-    const id = cards.addFirstmateCard({
+    const id = cards.addGmCard({
       title: "Your reminders",
       body: "<p>One reminder on Friday.</p>",
       actions: [],
     });
     tick();
-    const line = cards.addMessage(id, "captain", "move it to Monday");
+    const line = cards.addMessage(id, "person", "move it to Monday");
     tasks.capture.openAsk({
       id: "under-card",
       text: "move it to Monday",
@@ -185,7 +185,7 @@ describe("the conversation's read", () => {
     });
     tasks.capture.setAskReply("under-card", { text: "Moved to Monday." });
     tick();
-    cards.addMessage(id, "firstmate", "Moved to Monday at 9:00 AM.");
+    cards.addMessage(id, "gm", "Moved to Monday at 9:00 AM.");
 
     const { rounds } = readConversation(db);
     expect(rounds).toHaveLength(1);
@@ -193,20 +193,20 @@ describe("the conversation's read", () => {
       kind: "reply",
       card: { id, title: "Your reminders", presentation: "note" },
       you: "move it to Monday",
-      answer: { who: "firstmate", text: "Moved to Monday at 9:00 AM." },
+      answer: { who: "gm", text: "Moved to Monday at 9:00 AM." },
       reply: { text: "Moved to Monday." },
     });
   });
 
   it("gives two lines in a row under one card only the answer that followed each", () => {
-    const { db, cards, crewCard, tick } = fixture();
-    const asked = crewCard("asked", "Which chart reads best?");
+    const { db, cards, studioCard, tick } = fixture();
+    const asked = studioCard("asked", "Which chart reads best?");
     tick();
-    cards.addMessage(asked.id, "captain", "use bars");
+    cards.addMessage(asked.id, "person", "use bars");
     tick();
-    cards.addMessage(asked.id, "captain", "and a weekly scale");
+    cards.addMessage(asked.id, "person", "and a weekly scale");
     tick();
-    cards.addMessage(asked.id, "crewmate", "Bars, weekly.");
+    cards.addMessage(asked.id, "helper", "Bars, weekly.");
 
     expect(readConversation(db).rounds.map(summary)).toEqual([
       "reply Which chart reads best?: and a weekly scale -> Bars, weekly.",
@@ -230,10 +230,10 @@ describe("the conversation's read", () => {
     expect(said).toEqual(Array.from({ length: 35 }, (_, i) => `message ${35 - i}`));
   });
 
-  // The captain's ask that a project focus scope the conversation history,
+  // The person's ask that a project focus scope the conversation history,
   // pending decisions and answered cards (docs/project-focus.md).
   it("reads a page for one project with its rounds and those about no project, reading on past the rest", () => {
-    const { db, cards, tasks, message, crewCard, tick } = fixture();
+    const { db, cards, tasks, message, studioCard, tick } = fixture();
     seedProject(db, { id: "repo-app", name: "app", path: "/projects/app", key: "APP" });
     seedProject(db, { id: "repo-site", name: "site", path: "/projects/site", key: "SITE" });
     seedTask(tasks, {
@@ -254,17 +254,17 @@ describe("the conversation's read", () => {
       title: "When does the beta ship?",
       status: "running",
     });
-    const signIn = crewCard("sign-in", "Keep the old sign-in page?", "app");
-    const pricing = crewCard("pricing", "Merge the new pricing page?", "site");
+    const signIn = studioCard("sign-in", "Keep the old sign-in page?", "app");
+    const pricing = studioCard("pricing", "Merge the new pricing page?", "site");
     tick();
-    cards.addMessage(signIn.id, "captain", "keep it for a week");
+    cards.addMessage(signIn.id, "person", "keep it for a week");
     message("about-site", "how far along is the pricing page?");
-    tasks.capture.attachAsk("about-site", "site", "tool:send_to_crewmate");
+    tasks.capture.attachAsk("about-site", "site", "tool:send_to_helper");
     // The host files a message no tool tied as a question in Scratch.
     message("about-nothing", "when does the beta ship?");
     tasks.capture.attachAsk("about-nothing", "beta", "host:fallback");
     tick();
-    cards.addMessage(pricing.id, "captain", "use the blue banner");
+    cards.addMessage(pricing.id, "person", "use the blue banner");
     tick();
     cards.resolve(pricing, "defer", "defer");
     tick();
@@ -299,7 +299,7 @@ describe("the conversation's read", () => {
     ]);
   });
 
-  // INF-6763's approved plan, part 2: the conversation shows a taken-back
+  // An approved plan, part 2: the conversation shows a taken-back
   // message marked, and a replacement as edited with the earlier words.
   it("marks a taken-back message and gives a replacement the words it replaced", () => {
     const { db, tasks, message, tick } = fixture();
@@ -321,7 +321,7 @@ describe("the conversation's read", () => {
     expect(withdrawn).toMatchObject({ you: "delete the old logs", takenBack: true });
   });
 
-  // The captain's choice on the review of a call's finished request
+  // The person's choice on the review of a call's finished request
   // (docs/live-voice.md, "The bridge"): words that finish a spoken request
   // replace its message, and only the whole request shows.
   it("shows a spoken request that finished the one before alone, in the conversation and the last turn", () => {
@@ -350,7 +350,7 @@ describe("the conversation's read", () => {
     });
   });
 
-  // Part call-turns-core of INF-15922's approved plan: "each spoken request's
+  // Part call-turns-core of an approved plan: "each spoken request's
   // message carries its turn as an optional field; saved conversations and
   // older apps keep reading".
   it("keeps the call's turn a spoken message was said in, and reads a message saved without one", () => {

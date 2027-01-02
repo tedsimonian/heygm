@@ -225,7 +225,7 @@ describe("reading a folder's access list", () => {
 });
 
 describe("a folder the app made inside its private data folder", () => {
-  // The review of INF-5409: a word's profile and its temporary folder are used only where their
+  // The review of an earlier task: a word's profile and its temporary folder are used only where their
   // own lists keep to this account and hand that down to what is made in them.
   it("keeps to this account only where it lets no one else in and hands that down at every depth", () => {
     const inherited = `O:${USER}G:${GROUP}D:(A;OICIID;FA;;;SY)(A;OICIID;FA;;;${USER})`;
@@ -252,7 +252,7 @@ describe("a folder the app made inside its private data folder", () => {
 
 describe("keeping folders owner-only", () => {
   it("makes a folder outside the profile owner-only, and leaves it alone the next time", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const pc = windows({ [folder]: AT_DRIVE_TOP });
     const first = await keepOwnerOnly([folder], pc.run);
     expect(first.kept).toEqual([{ kind: "owner-only", path: folder, changed: true }]);
@@ -269,7 +269,7 @@ describe("keeping folders owner-only", () => {
   const AS_BUILT_IN_ADMIN = `O:LAG:${GROUP}D:(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)`;
 
   it("keeps a folder of the PC's built-in Administrator, which Windows writes by its own name", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGMWork");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGMWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       user: ADMIN,
       local: { LA: ADMIN, LG: "S-1-5-21-1004336348-1177238915-682003330-501" },
@@ -284,7 +284,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder the built-in Administrator owns to another account", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGMWork");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGMWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       local: { LA: "S-1-5-21-1004336348-1177238915-682003330-500" },
     });
@@ -294,7 +294,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder written by the PC's own name when Windows did not say whose it is", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGMWork");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGMWork");
     const pc = windows({ [folder]: AS_BUILT_IN_ADMIN }, [], {
       user: "S-1-5-21-1004336348-1177238915-682003330-500",
     });
@@ -303,7 +303,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder another account owns, without changing it", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const pc = windows({ [folder]: OTHERS_FOLDER });
     const { kept } = await keepOwnerOnly([folder], pc.run);
     expect(kept).toEqual([{ kind: "unsafe", path: folder, why: "other-owner" }]);
@@ -311,7 +311,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder on a drive that takes no access list", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const pc = windows({ [folder]: NO_LIST }, [folder]);
     const { kept } = await keepOwnerOnly([folder], pc.run);
     expect(kept[0]).toMatchObject({ kind: "unsafe", why: "no-list" });
@@ -320,7 +320,7 @@ describe("keeping folders owner-only", () => {
   it("keeps a folder whose path has letters outside English, however the path is printed back", async () => {
     // Windows PowerShell 5.1 prints in the console's old code page, so a
     // profile such as C:\Users\José came back with its letters replaced.
-    const folder = join(scratchDir("fm-owner-only-"), "José", "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "José", "HeyGM");
     const pc = windows({ [folder]: AT_DRIVE_TOP }, [], {
       printed: (path) => path.replace(/é/g, "\uFFFD"),
     });
@@ -329,7 +329,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses a folder whose new list Windows handed down to only some of its files, and sets it again next time", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const failing = windows({ [folder]: AT_DRIVE_TOP }, [], { failsPartWay: [folder] });
     const { kept } = await keepOwnerOnly([folder], failing.run);
     expect(kept[0]).toMatchObject({ kind: "unsafe", why: "unfinished" });
@@ -345,7 +345,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("sets the list again when an earlier launch ended before the hand-down finished", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const pc = windows({ [folder]: AT_DRIVE_TOP });
     const ended = async () => {
       throw new Error("PowerShell ended with null");
@@ -361,7 +361,7 @@ describe("keeping folders owner-only", () => {
   });
 
   it("refuses every folder when Windows cannot be asked", async () => {
-    const folder = join(scratchDir("fm-owner-only-"), "HeyGM");
+    const folder = join(scratchDir("gm-owner-only-"), "HeyGM");
     const { kept } = await keepOwnerOnly([folder], async () => {
       throw new Error("PowerShell ended with 1");
     });
@@ -371,8 +371,8 @@ describe("keeping folders owner-only", () => {
 
 describe("the data folder on Windows", () => {
   it("is refused as an unsafe place when it cannot be made owner-only", async () => {
-    const dataDir = join(scratchDir("fm-owner-only-"), "heygm");
-    const temp = join(scratchDir("fm-owner-only-"), "Temp");
+    const dataDir = join(scratchDir("gm-owner-only-"), "heygm");
+    const temp = join(scratchDir("gm-owner-only-"), "Temp");
     const privacy = await keepDataFolderPrivate({
       platform: "win32",
       dataDir,
@@ -404,8 +404,8 @@ describe("the data folder on Windows", () => {
       // No list, under another account: its folder, whatever list it has.
       `O:${OTHER}G:${GROUP}D:NO_ACCESS_CONTROL`,
     ]) {
-      const dataDir = join(scratchDir("fm-owner-only-"), "heygm");
-      const temp = join(scratchDir("fm-owner-only-"), "Temp");
+      const dataDir = join(scratchDir("gm-owner-only-"), "heygm");
+      const temp = join(scratchDir("gm-owner-only-"), "Temp");
       await mkdir(dataDir, { recursive: true });
       const pc = windows({ [dataDir]: partial, [temp]: IN_PROFILE });
       const privacy = await keepDataFolderPrivate({
@@ -425,8 +425,8 @@ describe("the data folder on Windows", () => {
   });
 
   it("says Windows could not check the folder when it cannot be asked, or could not finish", async () => {
-    const dataDir = join(scratchDir("fm-owner-only-"), "heygm");
-    const temp = join(scratchDir("fm-owner-only-"), "Temp");
+    const dataDir = join(scratchDir("gm-owner-only-"), "heygm");
+    const temp = join(scratchDir("gm-owner-only-"), "Temp");
     const unchecked = await keepDataFolderPrivate({
       platform: "win32",
       dataDir,
@@ -450,7 +450,7 @@ describe("the data folder on Windows", () => {
   });
 
   it("clears what earlier launches left in its own temporary folder, keeping the folder", async () => {
-    const temp = join(scratchDir("fm-owner-only-"), "heygm", PRIVATE_TEMP_DIR);
+    const temp = join(scratchDir("gm-owner-only-"), "heygm", PRIVATE_TEMP_DIR);
     await mkdir(join(temp, "helper-1"), { recursive: true });
     await writeFile(join(temp, "helper-1", "out.txt"), "left");
     await writeFile(join(temp, "attachment.png"), "left");
@@ -459,8 +459,8 @@ describe("the data folder on Windows", () => {
   });
 
   it("moves temporary files into it when the system's temporary folder lets others in", async () => {
-    const dataDir = join(scratchDir("fm-owner-only-"), "heygm");
-    const temp = join(scratchDir("fm-owner-only-"), "Temp");
+    const dataDir = join(scratchDir("gm-owner-only-"), "heygm");
+    const temp = join(scratchDir("gm-owner-only-"), "Temp");
     const env: NodeJS.ProcessEnv = { TEMP: temp, TMP: temp };
     const privacy = await keepDataFolderPrivate({
       platform: "win32",
@@ -476,8 +476,8 @@ describe("the data folder on Windows", () => {
   });
 
   it("keeps the profile's temporary folder, which no other account reaches", async () => {
-    const dataDir = join(scratchDir("fm-owner-only-"), "heygm");
-    const temp = join(scratchDir("fm-owner-only-"), "Temp");
+    const dataDir = join(scratchDir("gm-owner-only-"), "heygm");
+    const temp = join(scratchDir("gm-owner-only-"), "Temp");
     const env: NodeJS.ProcessEnv = { TEMP: temp };
     const privacy = await keepDataFolderPrivate({
       platform: "win32",

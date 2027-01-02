@@ -54,7 +54,7 @@ function debBuild(version: string) {
  * the updater installs the version it is given. Every call is logged.
  */
 function rootCommands() {
-  const dir = scratchDir("fm-password-free-root-");
+  const dir = scratchDir("gm-password-free-root-");
   const rule = join(dir, "rule");
   const log = join(dir, "calls.log");
   const script = (body: string) =>
@@ -80,7 +80,7 @@ esac`),
   };
 }
 
-// INF-12012 (INF-12006's approved allowed-once route, part C): a deb copy
+// An earlier task (an earlier task's approved allowed-once route, part C): a deb copy
 // offers the one yes beside Install's password and as one line to run at the
 // computer; once given, Settings says so with Turn off, and a far window's
 // row offers Update from here instead of the line.
@@ -111,7 +111,7 @@ test("a deb copy's updates with no password: the yes, Turn off, and a far window
   const opened: LaunchedApp[] = [];
   try {
     const home = await launchApp({
-      userDataDir: scratchDir("fm-password-free-home-"),
+      userDataDir: scratchDir("gm-password-free-home-"),
       env: { ...env, HEYGM_DEVICE_NAME: "Ubuntu server" },
     });
     opened.push(home);

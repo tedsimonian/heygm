@@ -1,5 +1,5 @@
 /**
- * INF-2394: fixture ownership follows the product reader. A stand-in `agy`
+ * Fixture ownership follows the product reader. A stand-in `agy`
  * where the program installs itself (`agyExecutable.ts` looks in the home's
  * `~/.local/bin` first), playing `tests/helpers/agyCommandStandIn.ts`.
  * @journey-area src/core/antigravity/

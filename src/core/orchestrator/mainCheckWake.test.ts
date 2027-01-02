@@ -11,8 +11,8 @@ import { type MainBranchReading, MainCheckWatcher } from "./mainCheckWake";
 import { renderWake, type TypedWake } from "./wakes";
 
 /**
- * Captain F5: each default-branch commit's final checks are relayed once;
- * the crew decides whether those facts clear its baseline wait.
+ * Person F5: each default-branch commit's final checks are relayed once;
+ * the studio decides whether those facts clear its baseline wait.
  * Empty, incomplete and running readings are not final observations.
  */
 
@@ -105,8 +105,8 @@ function setup() {
   };
 }
 
-describe("a main failure's wake (INF-833 Fix 4)", () => {
-  // INF-2149: on a spent hourly allowance the read waits for GitHub's reset, not the usual pause.
+describe("a main failure's wake (HGM-833 Fix 4)", () => {
+  // On a spent hourly allowance the read waits for GitHub's reset, not the usual pause.
   it("reads the default branch again only at the reset GitHub named for a spent allowance", async () => {
     const { db, answer, poll, reads } = setup();
     try {
@@ -129,7 +129,7 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
     }
   });
 
-  // The captain's ask after #1784, "check other hasNoteWith guards for the
+  // The person's ask after #1784, "check other hasNoteWith guards for the
   // same fault": past the cap the reason folded as it was written, so each
   // later read put it on the timeline again.
   it("records a refusal reason once on a timeline past the compaction cap", async () => {
@@ -151,7 +151,7 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
     }
   });
 
-  // INF-1555 F14 and captain F5: explain a refused list on each task, never invent a final wake.
+  // An earlier task F14 and person F5: explain a refused list on each task, never invent a final wake.
   it.each(["read", "failed"] as const)(
     "records a %s refusal reason once per waiting task without a non-final wake",
     async (kind) => {
@@ -200,7 +200,7 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
     },
   );
 
-  // Captain F5: one final-state wake per main commit, not each check transition.
+  // Person F5: one final-state wake per main commit, not each check transition.
   it("relays final checks once per commit across transitions and restart", async () => {
     const { db, tasks, waiters, reads, steers, answer, poll, restart } = setup();
     try {

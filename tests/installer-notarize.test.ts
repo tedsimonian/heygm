@@ -9,7 +9,7 @@ import {
 import { notarizeArtifact, recordNotarizationNetwork } from "../scripts/notarize.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-816's approved repair: notarize once, keep the assigned submission after a
+// An earlier task's approved repair: notarize once, keep the assigned submission after a
 // drop, diagnose failures, and never use the physical Mac. Status/ID and transport
 // readings below come from the failed signed runs, not from a local Apple account.
 const id = "a198b486-b94c-46aa-b0c7-e15127ea5578";
@@ -24,7 +24,7 @@ const status = (value: string) => ok({ id, status: value });
 type CommandResult = Awaited<ReturnType<Parameters<typeof notarizeArtifact>[1]["run"]>>;
 
 function fixture(results: CommandResult[], uploads?: number) {
-  const dir = scratchDir("inf-notary-recovery-");
+  const dir = scratchDir("gm-notary-recovery-");
   const upload = join(dir, "app.zip");
   // The archive's actual bytes are immaterial to the status protocol; hash a
   // real project file so the journal can detect replacement, not just its path.
@@ -167,7 +167,7 @@ describe("installer notarization recovery", () => {
     );
   });
 
-  // INF-643 run 39874845604: JSON output withheld the ID until completion;
+  // An earlier task run 39874845604: JSON output withheld the ID until completion;
   // the local deadline killed submit with empty output. The normal-output ID
   // arrives before upload completion (run 39712112107, job 119605613318).
   it("persists a streamed submission ID before the upload command finishes", async () => {
@@ -276,7 +276,7 @@ describe("release notarization", () => {
     expect(f.pause.mock.calls.flat()).toEqual([15]);
   });
 
-  // INF-17887's plan: the app's own checks run beside Apple's wait, before
+  // A plan: the app's own checks run beside Apple's wait, before
   // anything is written into the app, so the wait and the ticket are two calls.
   it("leaves the app untouched once Apple accepted, then staples from the same submission", async () => {
     const f = fixture([ok({ id }), status("Accepted"), status("Accepted"), ok(), ok()], 3);
@@ -337,11 +337,11 @@ it("retains each failed request and every network probe result even when a readi
 });
 
 describe("disposable installer environment", () => {
-  // INF-643's fixture-only repair: the fused Node reader needs the system
+  // A fixture-only repair: the fused Node reader needs the system
   // store opt-in on first launch and restart. Node accepts exactly "1";
   // this tests environment wiring, not macOS trust or a signed installation.
   it("uses the same isolated system-trust opt-in for launch and restart without inheriting TLS bypasses", () => {
-    const home = join(scratchDir("inf-installer-app-env-"), "home");
+    const home = join(scratchDir("gm-installer-app-env-"), "home");
     const parent = {
       LANG: "en_US.UTF-8",
       HOME: "/ci/runner",
@@ -377,12 +377,12 @@ describe("disposable installer environment", () => {
     expect(parent).toEqual(before);
   });
 
-  // INF-643 run 39907647383: both real Mac jobs passed admission, but their
+  // An earlier task run 39907647383: both real Mac jobs passed admission, but their
   // fixture server inherited an app environment with the Actions facts removed.
   it.each(["github-hosted", "self-hosted"])(
     "passes actual %s runner facts only to the guarded fixture server",
     (runner) => {
-      const home = join(scratchDir("inf-installer-server-env-"), "home");
+      const home = join(scratchDir("gm-installer-server-env-"), "home");
       const appEnv = {
         HOME: home,
         CFFIXED_USER_HOME: home,

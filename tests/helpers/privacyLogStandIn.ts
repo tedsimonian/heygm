@@ -7,7 +7,7 @@ import { captureAttribution, captureContext, captureResult } from "./captureLogL
 import { scratchDir } from "./scratchDirs";
 
 /**
- * This Mac's own privacy log from INF-1169's whole-disk search on
+ * This Mac's own privacy log from an earlier task's whole-disk search on
  * 2026-10-24 (`tests/fixtures/privacy-log/`, docs/macos-privacy.md): the
  * app-data request whose lines a stand-in prints.
  */
@@ -20,7 +20,7 @@ const REQUEST = readFileSync(
 
 /** The pids that log names, which the stand-in replaces with its own. */
 const LOGGED_APP = "pid=58701";
-const LOGGED_CREWMATE = "pid=35236";
+const LOGGED_HELPER = "pid=35236";
 
 function line(kind: string): string {
   const found = REQUEST.find((text) => text.includes(`"AUTHREQ_${kind}:`));
@@ -32,7 +32,7 @@ function line(kind: string): string {
  * A stand-in for macOS's log reader (`HEYGM_PRIVACY_LOG`,
  * docs/macos-privacy.md), so a journey never reads this Mac's own privacy
  * log. It prints nothing until `ask(dir)`: then it moves into `dir`, as a
- * crewmate's command works in its working copy, and prints the request's
+ * helper's command works in its working copy, and prints the request's
  * context and attribution lines with the app as responsible (its parent)
  * and itself as the process that reached the data, as tccd does while a
  * dialog is up. `answer` prints the result line macOS writes once a person
@@ -49,7 +49,7 @@ export function standInPrivacyLog(): {
   const answered = join(dir, "answer");
   execFileSync("/usr/bin/mkfifo", [asked, answered]);
   const [before, after] = line("ATTRIBUTION").split(LOGGED_APP);
-  const [middle, rest] = (after ?? "").split(LOGGED_CREWMATE);
+  const [middle, rest] = (after ?? "").split(LOGGED_HELPER);
   if (!before || !middle || !rest) throw new Error("The attribution line names no pids");
   const result = line("RESULT");
   writeFileSync(
@@ -76,7 +76,7 @@ export function standInPrivacyLog(): {
 
 /**
  * A stand-in for macOS's log reader that starts a program in `dir` on
- * `record(dir)`, as a crewmate's command would, and prints the lines macOS
+ * `record(dir)`, as a helper's command would, and prints the lines macOS
  * logs when a program opens the microphone on the app's permission. Nothing
  * opens a real device. `ended` answers the program's exit status once it is
  * gone, 137 when it was killed.

@@ -1,6 +1,6 @@
 import XCTest
 
-/// The cards-swipe part (scripts/phone-test-plan.ts): INF-9611 Swipe to decide on iPhone and iPad.
+/// The cards-swipe part (scripts/phone-test-plan.ts): An earlier task Swipe to decide on iPhone and iPad.
 /// Result: Settings -> Appearance shows Swipe to decide off by default (keeping row paging when off), persists
 /// locally across relaunch, and with it on Home draws a deck where throwing right presses the main choice with
 /// 4-second Undo, throwing left presses one non-danger other button or opens the popover menu for 2+ other buttons
@@ -8,9 +8,9 @@ import XCTest
 /// without sending, and a note thrown left is put aside — verified against the real test home's received actions. The
 /// card that comes up after a throw is the card drawn under it, going round past the last, and a diagram opened during the
 /// hold stays open past its end; a card arriving while a throw's menu is parked waits, and a held card changed on the
-/// computer comes back with a not-sent line and sends nothing (INF-11143). A plan card's Critique tap reaches the
-/// computer as a critique and takes the card off the deck unanswered until the critique ends (#426, INF-16580). A note whose body has not drawn takes neither
-/// a tap nor a throw toward its button until the body draws, and one whose body stopped keeps both (INF-14163).
+/// computer comes back with a not-sent line and sends nothing. A plan card's Critique tap reaches the
+/// computer as a critique and takes the card off the deck unanswered until the critique ends (#426). A note whose body has not drawn takes neither
+/// a tap nor a throw toward its button until the body draws, and one whose body stopped keeps both.
 extension PhoneJourney {
     func testCardsSwipeToDecide() async throws {
         try await launchJoined()
@@ -214,10 +214,10 @@ extension PhoneJourney {
         try await waitForHomeAction("buoy-merge", expectedActionID: "discard")
     }
 
-    /// INF-11143, the captain: "after i actually release the first card, it's not the previously revealed card that shows
+    /// The person: "after i actually release the first card, it's not the previously revealed card that shows
     /// up underneath", and "i click on the diagram, instead of opening the diagram it would jump to another card". The
     /// card that comes up after a throw is the card drawn under it, the next in stack order going round, never an unread
-    /// card elsewhere (the captain's answer to the plan's next-card question), and nothing changes it when a hold ends.
+    /// card elsewhere (the person's answer to the plan's next-card question), and nothing changes it when a hold ends.
     private func verifySwipeDeckOrder() async throws {
         let fixture = try await home("swipe-deck-order-fixture")
         let first = try XCTUnwrap(fixture["first"] as? String)
@@ -283,10 +283,10 @@ extension PhoneJourney {
         XCTAssertNil(afterTap.pastActions["order-fourth"], "The card that came up must stay unanswered")
     }
 
-    /// INF-11143's two moments while the deck is held: a card arriving while a throw's menu is parked leaves the card drawn
-    /// underneath to come up (the captain: "it's sometimes another card that would appear on top of that previously
+    /// An earlier task's two moments while the deck is held: a card arriving while a throw's menu is parked leaves the card drawn
+    /// underneath to come up (the person: "it's sometimes another card that would appear on top of that previously
     /// revealed card"), and a card changed on the computer during the 4-second hold comes back with words saying why and
-    /// sends nothing (the captain: "the 4s rollback timer etc interfering with the card logic").
+    /// sends nothing (the person: "the 4s rollback timer etc interfering with the card logic").
     private func verifySwipeHeldDeck() async throws {
         let fixture = try await home("swipe-held-deck-fixture")
         let first = try XCTUnwrap(fixture["first"] as? String)
@@ -346,7 +346,7 @@ extension PhoneJourney {
     }
 
     /// #426, "Critique on plan cards": a ready plan card shows Critique beside its default; a tap sends the critique
-    /// to the computer and takes the card off the deck, unanswered, so the card behind it comes up (INF-16580: "dismiss
+    /// to the computer and takes the card off the deck, unanswered, so the card behind it comes up ("dismiss
     /// the plan card and let it come back when critique is done"); once the critique ends the plan is back, and a throw
     /// right still presses Approve and build.
     private func verifyPlanCritiqueTap() async throws {
@@ -399,8 +399,8 @@ extension PhoneJourney {
                       "The phone must show the plan card's last version, whose Critique line reads \"\(line)\": \(app.debugDescription)")
     }
 
-    /// INF-14163: "a live note's Done or Got it takes no press until the card's body is revealed at its drawn height". A
-    /// throw sends only what a tap could (INF-9611), so it waits as the button does; a body that stopped has nothing left
+    /// "a live note's Done or Got it takes no press until the card's body is revealed at its drawn height". A
+    /// throw sends only what a tap could, so it waits as the button does; a body that stopped has nothing left
     /// to wait for, so its note can still be closed.
     private func verifyNoteWaitsForItsBody() async throws {
         let undo = app.buttons["swipe-undo"].firstMatch
@@ -409,7 +409,7 @@ extension PhoneJourney {
 
         // 18. Both bodies wait for their typeface, which the home holds: the note's button takes no tap and a throw right
         //     comes back, while the minus, which reads nothing from the body, stays live.
-        _ = try await home("hold-card-action", body: #"{"channel":"inf:cards:typeface"}"#)
+        _ = try await home("hold-card-action", body: #"{"channel":"gm:cards:typeface"}"#)
         let fixture = try await home("late-font-cards")
         let decision = try XCTUnwrap(fixture["decision"] as? String)
         let note = try XCTUnwrap(fixture["note"] as? String)
@@ -516,7 +516,7 @@ extension PhoneJourney {
     }
 
     /// Drags the shown card past the 40% / 160 pt decide line toward right (`right: true`) or left (`right: false`).
-    /// Uses 150 pt/s and a brief hold before lift so SpringBoard's gesture-decision delay (INF-6231) never trims the drag
+    /// Uses 150 pt/s and a brief hold before lift so SpringBoard's gesture-decision delay never trims the drag
     /// short of the decide line on a busy simulator.
     private func throwCard(right: Bool, from title: XCUIElement) {
         let startX: CGFloat = right ? 0.15 : 0.85

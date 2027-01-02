@@ -58,14 +58,14 @@ const opens = (launched: LaunchedApp) =>
   launched.app.evaluate((): string[] => Reflect.get(globalThis, "cardFileOpens"));
 
 /**
- * INF-3757, direction C, under the captain's condition: "the file content
+ * Under the person's condition: "the file content
  * should not physically get attached to the card. data transfer should only
- * happen when user click". A crewmate puts a letter on its card's files; the
+ * happen when user click". A helper puts a letter on its card's files; the
  * card shows a row with Save, and nothing reaches Downloads until the
- * captain presses Save by keys, when the letter lands whole in Downloads on
+ * person presses Save by keys, when the letter lands whole in Downloads on
  * this computer.
  */
-test("saves a crewmate's card file into this computer's Downloads by keys, only on Save", async () => {
+test("saves a helper's card file into this computer's Downloads by keys, only on Save", async () => {
   const launched = await launchApp({
     scenarios: [cardFiles, cardFilesPack],
     withMockProvider: true,
@@ -89,8 +89,8 @@ test("saves a crewmate's card file into this computer's Downloads by keys, only 
     await expect(row).toContainText(fileSizeWords(CARD_FILE_LETTER.bytes.length));
     // The card holds the reference; the copy is kept with the task's card copies, and nothing moved yet.
     const fileId = await row.getAttribute("data-card-file");
-    const kept = readdirSync(join(userDataDir, "crewmates")).map((task) =>
-      join(userDataDir, "crewmates", task, "cards", `${fileId}.file`),
+    const kept = readdirSync(join(userDataDir, "helpers")).map((task) =>
+      join(userDataDir, "helpers", task, "cards", `${fileId}.file`),
     );
     expect(kept.filter((path) => existsSync(path))).toHaveLength(1);
     expect(existsSync(join(downloads, CARD_FILE_LETTER.name))).toBe(false);
@@ -107,7 +107,7 @@ test("saves a crewmate's card file into this computer's Downloads by keys, only 
     expect(readdirSync(downloads).filter((name) => name.includes(CARD_FILE_LETTER.name))).toEqual([
       CARD_FILE_LETTER.name,
     ]);
-    // e2e-fixture: mutation -- the captain edits the file downloaded through the real Save button.
+    // e2e-fixture: mutation -- the person edits the file downloaded through the real Save button.
     writeFileSync(saved, "Updated wording for the landlord.");
     const target = realpathSync(saved);
     await pressKey(save, "Enter");
@@ -134,7 +134,7 @@ test("saves a crewmate's card file into this computer's Downloads by keys, only 
     await expect(restored).toContainText(cardFileRevealedWords(CARD_FILE_LETTER.name));
     await expect.poll(() => opens(again)).toEqual([target, `reveal:${target}`]);
 
-    // e2e-fixture: mutation -- the captain deletes the downloaded file outside the app.
+    // e2e-fixture: mutation -- the person deletes the downloaded file outside the app.
     unlinkSync(saved);
     await pressKey(open, "Enter");
     await expect(restored.getByRole("button")).toHaveText(CARD_FILE_WORDS.save);
@@ -147,10 +147,10 @@ test("saves a crewmate's card file into this computer's Downloads by keys, only 
 });
 
 /**
- * INF-4427, the captain under a card whose file rows squeezed its words:
+ * The person under a card whose file rows squeezed its words:
  * "we need to cap how many rows these saved files can have", with the
  * picks three rows then a row for the rest, and Save all "in one new folder
- * in Downloads, named for the task". A crewmate hands five files; the card
+ * in Downloads, named for the task". A helper hands five files; the card
  * shows the first three and a counting row, and Save all by keys lands all
  * five whole in one new folder named for the task's title.
  */
@@ -211,9 +211,9 @@ test("saves every file of a folded card into one new Downloads folder named for 
 });
 
 /**
- * INF-9315 part 1: after closing a card with files, opening it again as a past
+ * After closing a card with files, opening it again as a past
  * card still draws its file rows (folding at five with Show all and Save all),
- * and bytes move to Downloads only on Save / Save all through `inf:cards:file`.
+ * and bytes move to Downloads only on Save / Save all through `gm:cards:file`.
  */
 test("saves and opens files from a closed past card by keys", async () => {
   const launched = await launchApp({ scenarios: [cardFilesPack], withMockProvider: true });

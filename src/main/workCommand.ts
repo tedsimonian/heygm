@@ -1,6 +1,6 @@
 /**
- * Whether the app was started to run work for another computer's Firstmate
- * (docs/helper.md): `<app> work <command> ...`, and the words after `work`
+ * Whether the app was started to run work for another computer's GM
+ * (docs/work-mode.md): `<app> work <command> ...`, and the words after `work`
  * when it was. `defaultApp` is Electron's `process.defaultApp`: an
  * unpackaged run is `electron <entry> work ...`, a packaged one
  * `<executable> work ...`. Chromium's own switches may stand before

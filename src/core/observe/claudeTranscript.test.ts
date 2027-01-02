@@ -137,7 +137,7 @@ describe("parseClaudeTranscript", () => {
 
   it("never badges a firewall's 403 block page as a sign-in problem", () => {
     // The shape the client wrote when a network block page answered a
-    // crewmate's request: the sign-in label, but status 403.
+    // helper's request: the sign-in label, but status 403.
     const parsed = parseClaudeTranscript(
       jsonl([
         assistant(

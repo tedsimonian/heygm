@@ -19,17 +19,17 @@ describe("CardService", () => {
     vi.useRealTimers();
   });
 
-  it("records an author's thread answer as a row on the card's task, and never the captain's words", () => {
+  it("records an author's thread answer as a row on the card's task, and never the person's words", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
-    cards.addMessage(id, "captain", "which way is faster?");
-    cards.replyFromCrewmate("t1", { cardId: id, text: "Left is faster. It skips the queue." });
+    const id = cards.emitHelperCard("t1", decision, "m");
+    cards.addMessage(id, "person", "which way is faster?");
+    cards.replyFromHelper("t1", { cardId: id, text: "Left is faster. It skips the queue." });
     const replies = tasks.timeline("t1").filter((event) => event.kind === "replied");
     expect(replies).toEqual([
       expect.objectContaining({
-        actor: "crewmate",
+        actor: "helper",
         text: "Left is faster. It skips the queue.",
         data: { cardId: id, title: "Which way?" },
       }),
@@ -39,57 +39,57 @@ describe("CardService", () => {
     );
   });
 
-  // The captain's choice on handoff-ends-question: "Only a line that says it
+  // The person's choice on handoff-ends-question: "Only a line that says it
   // answers it; a handoff stays open".
-  it("takes the Firstmate's closing words under a note its closed task kept as a line that leaves the wait, and its named reply clears it", () => {
+  it("takes the GM's closing words under a note its closed task kept as a line that leaves the wait, and its named reply clears it", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Ship it", status: "idle" });
     const cards = make();
-    const note = cards.emitCrewmateCard(
+    const note = cards.emitHelperCard(
       "t1",
       { title: "Released", body: "<p>Shipped.</p>", actions: [] },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
 
-    // While its crewmate lives, the Firstmate has no business in its thread.
-    cards.addMessage(note, "captain", "what changed?");
-    expect(cards.recordFirstmateThreadAnswer(note, "Not yours to answer.")).toBe(false);
-    expect(cards.thread(note).messages.map((message) => message.who)).toEqual(["captain"]);
+    // While its helper lives, the GM has no business in its thread.
+    cards.addMessage(note, "person", "what changed?");
+    expect(cards.recordGmThreadAnswer(note, "Not yours to answer.")).toBe(false);
+    expect(cards.thread(note).messages.map((message) => message.who)).toEqual(["person"]);
 
     tasks.close("t1", { status: "done", reason: "merged", actor: "host" });
-    const version = cards.addMessage(note, "captain", "and the version?");
+    const version = cards.addMessage(note, "person", "and the version?");
     expect(cards.snapshot().find((card) => card.id === note)?.awaiting).toBe("answer");
-    expect(cards.recordFirstmateThreadAnswer(note, "I asked a helper to check.")).toBe(true);
+    expect(cards.recordGmThreadAnswer(note, "I asked a helper to check.")).toBe(true);
     expect(cards.thread(note).messages.map((message) => message.who)).toEqual([
-      "captain",
-      "captain",
-      "firstmate",
+      "person",
+      "person",
+      "gm",
     ]);
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot().find((card) => card.id === note)?.awaiting).toBe("answer");
     // Its next turn's closing words add nothing beside its own line.
-    expect(cards.recordFirstmateThreadAnswer(note, "Still checking.")).toBe(false);
+    expect(cards.recordGmThreadAnswer(note, "Still checking.")).toBe(false);
     cards.replyAs(
-      { actor: "firstmate" },
+      { actor: "gm" },
       { cardId: note, text: "It is in 0.2.", answersMessage: version.id },
     );
-    cards.closeOut({ kind: "firstmate" }, "turn-end");
+    cards.closeOut({ kind: "gm" }, "turn-end");
     expect(cards.snapshot().find((card) => card.id === note)?.awaiting).toBeUndefined();
     expect(cards.thread(note).messages.at(-1)).toMatchObject({
-      who: "firstmate",
+      who: "gm",
       answersMessage: version.id,
     });
   });
 
-  // INF-990 friction 4, replayed from INF-908: the crewmate answered the
-  // captain's reply with a card under a new id, the reply on it was lost,
+  // Replayed from an earlier task: the helper answered the
+  // person's reply with a card under a new id, the reply on it was lost,
   // and the first card waited on an answer while it closed the second.
-  it("keeps a reply on the card the captain wrote under, and names that card while it waits", () => {
+  it("keeps a reply on the card the person wrote under, and names that card while it waits", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Why the chips differ", status: "idle" });
     const cards = make();
-    const first = cards.emitCrewmateCard(
+    const first = cards.emitHelperCard(
       "t1",
       {
         title: "The chip colors distinguish prefixes",
@@ -98,8 +98,8 @@ describe("CardService", () => {
       },
       "m",
     );
-    cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
-    const inconsistent = cards.addMessage(first, "captain", "that seems inconsistent");
+    cards.closeOut({ kind: "helper", taskId: "t1" }, "report");
+    const inconsistent = cards.addMessage(first, "person", "that seems inconsistent");
     const answer = {
       id: "models-chip-color",
       title: "The chip uses separate colors",
@@ -107,7 +107,7 @@ describe("CardService", () => {
       actions: [],
       reply: "Yes, the same name is bright in a label and muted as a prefix.",
     };
-    expect(() => cards.emitCrewmateCard("t1", answer, "m")).toThrow(
+    expect(() => cards.emitHelperCard("t1", answer, "m")).toThrow(
       `Card refused: reply answers the user's reply under card "The chip colors distinguish prefixes" (${first}), and id "models-chip-color" names a new card, so that answer would be lost.`,
     );
     expect(cards.threadsAwaitingAuthor("t1")).toEqual([
@@ -116,26 +116,26 @@ describe("CardService", () => {
 
     // A new card without the reply is taken, held off the stack until t1's
     // close-out; an answer under it says the first card still waits and that
-    // the captain cannot see the line yet, and closing it leaves that card named.
-    const second = cards.emitCrewmateCard("t1", { ...answer, reply: undefined }, "m");
-    expect(cards.replyFromCrewmate("t1", { cardId: second, text: "Muted means a prefix." })).toBe(
+    // the person cannot see the line yet, and closing it leaves that card named.
+    const second = cards.emitHelperCard("t1", { ...answer, reply: undefined }, "m");
+    expect(cards.replyFromHelper("t1", { cardId: second, text: "Muted means a prefix." })).toBe(
       `Replied in the thread on "The chip uses separate colors" (${second}). The user's reply under card "The chip colors distinguish prefixes" (${first}) still waits on your answer: answer it there with reply, or in that card's emit_card revision, naming their message in answers_message. The user cannot see your line until the card shows on their stack.`,
     );
-    cards.close(second, { kind: "crewmate", taskId: "t1" }, "relayed");
+    cards.close(second, { kind: "helper", taskId: "t1" }, "relayed");
     expect(cards.threadsAwaitingAuthor("t1").map((card) => card.id)).toEqual([first]);
 
-    // The revision of the card the captain wrote under answers them.
-    cards.emitCrewmateCard("t1", { ...answer, id: first, answersMessage: inconsistent.id }, "m");
+    // The revision of the card the person wrote under answers them.
+    cards.emitHelperCard("t1", { ...answer, id: first, answersMessage: inconsistent.id }, "m");
     expect(cardStore.awaitingAuthor(first)).toBe(false);
     expect(cards.threadAwaitingAuthor("t1")).toBe(false);
     expect(cardStore.messages(first).map((message) => message.who)).toEqual([
-      "captain",
+      "person",
       "host",
-      "crewmate",
+      "helper",
     ]);
   });
 
-  // INF-2255: batching the captain's roster threadStat path keeps each task's
+  // Batching the person's roster threadStat path keeps each task's
   // open-card counts, the last written message per card, ties and card-only changes.
   it("groups current open thread metadata without mixing tasks or retaining closed cards", () => {
     const { tasks, cardStore, make } = setup();
@@ -143,7 +143,7 @@ describe("CardService", () => {
       seedTask(tasks, { id, title: `Review ${id}`, status: "idle" });
     const cards = make();
     const add = (taskId: string, id: string) =>
-      cards.emitCrewmateCard(taskId, { ...decision, id, title: `Review ${id}` }, "model");
+      cards.emitHelperCard(taskId, { ...decision, id, title: `Review ${id}` }, "model");
     const first = add("t1", "first");
     const second = add("t1", "second");
     const otherTask = add("t2", "other-task");
@@ -152,11 +152,11 @@ describe("CardService", () => {
     add("empty", "empty");
     cardStore.appendMessage({
       cardId: first,
-      who: "crewmate",
+      who: "helper",
       text: "The checks passed.",
       at: 1001,
     });
-    cardStore.appendMessage({ cardId: second, who: "captain", text: "Which checks?", at: 1001 });
+    cardStore.appendMessage({ cardId: second, who: "person", text: "Which checks?", at: 1001 });
     cardStore.appendMessage({
       cardId: otherTask,
       who: "host",
@@ -165,17 +165,17 @@ describe("CardService", () => {
     });
     cardStore.appendMessage({
       cardId: unrelated,
-      who: "captain",
+      who: "person",
       text: "Keep this separate.",
       at: 1200,
     });
     cardStore.appendMessage({
       cardId: closed,
-      who: "captain",
+      who: "person",
       text: "This is answered.",
       at: 1300,
     });
-    cards.close(closed, { kind: "crewmate", taskId: "t1" }, "answered elsewhere");
+    cards.close(closed, { kind: "helper", taskId: "t1" }, "answered elsewhere");
     tasks.readProjection(() => {
       expect(cards.threadFacts(["t1", "t2", "empty"])).toEqual(
         new Map([
@@ -192,51 +192,51 @@ describe("CardService", () => {
         at: 1000,
       });
       expect(cards.threadFact("t1")).toBe("thread: 3 messages, last from helper");
-      cards.close(first, { kind: "crewmate", taskId: "t1" }, "answered elsewhere");
+      cards.close(first, { kind: "helper", taskId: "t1" }, "answered elsewhere");
       expect(cards.threadFact("t1")).toBe("thread: 2 messages, last from host");
     });
     expect(cards.threadFacts([]).size).toBe(0);
   });
 
-  // INF-2214's approved shared cards: another task's crewmate writes on the
+  // An earlier task's approved shared cards: another task's helper writes on the
   // card with no grant, recorded as itself; the card's own answerer is unchanged.
-  it("takes another task's crewmate's line with its true writer, and pushes the thread whole", () => {
+  it("takes another task's helper's line with its true writer, and pushes the thread whole", () => {
     const { tasks, threads, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
     seedTask(tasks, { id: "t2", title: "Other", status: "idle" });
     const cards = make();
-    const id = cards.emitCrewmateCard("t1", decision, "m");
+    const id = cards.emitHelperCard("t1", decision, "m");
     const other = tasks.get("t2")?.key;
 
-    // t1 has not closed out, so its card is still off the captain's stack.
-    expect(cards.replyFromCrewmate("t2", { cardId: id, text: "Right is cheaper." })).toBe(
+    // t1 has not closed out, so its card is still off the person's stack.
+    expect(cards.replyFromHelper("t2", { cardId: id, text: "Right is cheaper." })).toBe(
       `Wrote on the thread of card "${decision.title}" (${id}) as the helper on ${other}. Your line is message 1, a comment; it ends no question. The user cannot see your line until the card shows on their stack. The card itself is unchanged (title, body, choices).`,
     );
-    expect(cards.replyFromCrewmate("t1", { cardId: id, text: "Left is safer." })).toMatch(
+    expect(cards.replyFromHelper("t1", { cardId: id, text: "Left is safer." })).toMatch(
       /^Replied in the thread/,
     );
     expect(
       threads.at(-1)?.messages.map((message) => [message.who, message.text, message.contributor]),
     ).toEqual([
       [
-        "crewmate",
+        "helper",
         "Right is cheaper.",
-        { actor: "crewmate", taskId: "t2", label: `the helper on ${other}` },
+        { actor: "helper", taskId: "t2", label: `the helper on ${other}` },
       ],
-      ["crewmate", "Left is safer.", undefined],
+      ["helper", "Left is safer.", undefined],
     ]);
     expect(cards.get(id)?.taskId).toBe("t1");
     expect(cards.threadFact("t1")).toBe("thread: 2 messages, last from helper");
   });
 
-  // INF-1273: an answer the first mate asks its task's crewmate for lands in
-  // the thread the captain asked under, at once, not on a card of its own.
-  it("takes a crewmate's answer under a first mate card on its task while the crewmate works on", () => {
+  // An answer the GM asks its task's helper for lands in
+  // the thread the person asked under, at once, not on a card of its own.
+  it("takes a helper's answer under a GM card on its task while the helper works on", () => {
     const { tasks, cardStore, threads, make } = setup();
     seedTask(tasks, { id: "build", title: "Build the Linux AppImage", status: "running" });
     seedTask(tasks, { id: "other", title: "Fix the footer", status: "running" });
     const cards = make();
-    const id = cards.addFirstmateCard({
+    const id = cards.addGmCard({
       title: "Review the AppImage before release",
       body: "<p>The AppImage builds on the Linux lane; review it before the alpha.</p>",
       actions: [
@@ -245,19 +245,19 @@ describe("CardService", () => {
       ],
       taskId: "build",
     });
-    cards.addMessage(id, "captain", "Does it start on a machine without FUSE?");
-    cards.addMessage(id, "firstmate", "I asked helper 3 to answer here.");
+    cards.addMessage(id, "person", "Does it start on a machine without FUSE?");
+    cards.addMessage(id, "gm", "I asked helper 3 to answer here.");
     const pushed = threads.length;
     const before = cards.get(id);
     const taskBefore = tasks.get("build");
 
-    // INF-2214: another task's crewmate may write here too, as itself, and
+    // Another task's helper may write here too, as itself, and
     // ends no question it does not name.
-    expect(cards.replyFromCrewmate("other", { cardId: id, text: "I have not tried it." })).toMatch(
+    expect(cards.replyFromHelper("other", { cardId: id, text: "I have not tried it." })).toMatch(
       /^Wrote on the thread of card .* as the helper on .*a comment; it ends no question\./,
     );
     expect(
-      cards.replyFromCrewmate("build", {
+      cards.replyFromHelper("build", {
         cardId: id,
         text: "Yes: without FUSE it extracts itself and starts, which I checked in a clean container.",
       }),
@@ -267,13 +267,13 @@ describe("CardService", () => {
     expect(
       threads.at(-1)?.messages.map((message) => [message.who, message.contributor?.taskId]),
     ).toEqual([
-      ["captain", undefined],
-      ["firstmate", undefined],
-      ["crewmate", "other"],
-      ["crewmate", undefined],
+      ["person", undefined],
+      ["gm", undefined],
+      ["helper", "other"],
+      ["helper", undefined],
     ]);
     expect(cardStore.messages(id).at(-1)?.text).toMatch(/^Yes: without FUSE/);
-    expect([...cards.values()].map((card) => [card.id, card.author])).toEqual([[id, "firstmate"]]);
+    expect([...cards.values()].map((card) => [card.id, card.author])).toEqual([[id, "gm"]]);
     expect(cards.get(id)?.actions).toEqual(before?.actions);
     expect(tasks.get("build")).toEqual(taskBefore);
     expect(taskBefore?.status).toBe("active");
@@ -287,11 +287,11 @@ describe("revision link publication", () => {
     const cards = make();
     const base =
       "<h2>Context</h2><p>A</p><p>B</p><p>C</p><h2>Sign-in</h2><p>Old account</p><h2>Checks</h2><p>Old checks</p>";
-    const id = cards.emitCrewmateCard("revisions", { ...decision, body: base }, "Review", "model");
-    cards.closeOut({ kind: "crewmate", taskId: "revisions" }, "report");
+    const id = cards.emitHelperCard("revisions", { ...decision, body: base }, "Review", "model");
+    cards.closeOut({ kind: "helper", taskId: "revisions" }, "report");
     const first = cards.get(id)?.offerId;
-    const check = cards.addMessage(id, "captain", "Check these");
-    cards.emitCrewmateCard(
+    const check = cards.addMessage(id, "person", "Check these");
+    cards.emitHelperCard(
       "revisions",
       {
         ...decision,
@@ -304,7 +304,7 @@ describe("revision link publication", () => {
       "model",
     );
     const second = cards.get(id)?.offerId;
-    cards.emitCrewmateCard(
+    cards.emitHelperCard(
       "revisions",
       {
         ...decision,
@@ -322,7 +322,7 @@ describe("revision link publication", () => {
       ["Sign-in"],
       ["Checks"],
     ]);
-    cards.closeOut({ kind: "crewmate", taskId: "revisions" }, "idle");
+    cards.closeOut({ kind: "helper", taskId: "revisions" }, "idle");
     const released = cards.thread(id).messages.filter((m) => m.revision);
     expect(released.map((m) => m.revision?.released)).toEqual([true, true]);
     expect(released.every((m) => m.revisionShown?.offerId === cards.get(id)?.offerId)).toBe(true);
@@ -341,9 +341,9 @@ describe("revision link publication", () => {
   it("releases lists at a restart close-out and never invents links for legacy messages", () => {
     const { make, cardStore } = setup();
     const cards = make();
-    const id = cards.addFirstmateCard({ ...decision, id: "revision-restart" });
+    const id = cards.addGmCard({ ...decision, id: "revision-restart" });
     cards.addMessage(id, "host", "Legacy line");
-    cards.addFirstmateCard({ ...decision, id, body: "<p>Changed</p>" });
+    cards.addGmCard({ ...decision, id, body: "<p>Changed</p>" });
     expect(cards.thread(id).messages.at(-1)?.revision?.released).toBe(false);
     cards.dispose();
     const restarted = make();

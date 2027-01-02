@@ -1,5 +1,5 @@
 import { WORK_AREA_IDS } from "@shared/workAreas";
-import { HOME_COMPUTER } from "../crew/roster";
+import { HOME_COMPUTER } from "../studio/roster";
 import { type Seen, see } from "./camera";
 import { type Plan, type Stand, slotStand, TRAY, trayStand } from "./layout";
 import { nameLean, sideways } from "./peers";
@@ -7,7 +7,7 @@ import type { BoardFrame, TableFrame } from "./table";
 
 // Where the words on the table go and what of it can be pressed: each area
 // with its slots and name, each computer with its name, and the tray. The
-// stage lays buttons and names there (../crew/CrewPlaces.tsx), so letters stay
+// stage lays buttons and names there (../studio/StudioPlaces.tsx), so letters stay
 // crisp and keep their size however small the table is drawn.
 
 /** A box in px from the scene's middle, and its name's middle. `wide`: the px its name may take. */

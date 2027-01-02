@@ -1,9 +1,9 @@
 /**
- * The captain's presses, counted (docs/keyboard.md, "Cards and frames"). A
+ * The person's presses, counted (docs/keyboard.md, "Cards and frames"). A
  * card he pointed at takes the window's focus once it appears (`focusCard`),
  * unless he began another click or key since: that press decides where
  * focus goes, and a card that took focus in the middle of it would turn
- * away the click it ends in, such as one on the next Tasks row (INF-551).
+ * away the click it ends in, such as one on the next Tasks row.
  *
  * A press counts as it begins - a pointer going down, or a key that is not
  * a held key repeating - on the window's own page and inside every frame.
@@ -24,10 +24,10 @@ export function pressesSoFar(): number {
 
 /**
  * A frame's `pressed` reaches the page in the order the frame sent it, but
- * apart from everything else the page does: the captain points from a
+ * apart from everything else the page does: the person points from a
  * frame and presses there at once, and the page can read the task
  * pointed at and show its card before the press is heard, when the frame's
- * process sends it late (INF-1146). So a pointing from a frame asks the
+ * process sends it late. So a pointing from a frame asks the
  * frame to answer (`FrameController.heard`), and the card it brings forward
  * decides on focus once every frame asked has answered: each has said by
  * then every press it began before it answered.
@@ -61,7 +61,7 @@ export function pressNotice(event: MessageEvent): boolean {
 }
 
 /**
- * Counts every press the captain begins. Started before the window's first
+ * Counts every press the person begins. Started before the window's first
  * render, so it is the first of the window's own listeners and counts a
  * press before any handler that press runs points at a card.
  */

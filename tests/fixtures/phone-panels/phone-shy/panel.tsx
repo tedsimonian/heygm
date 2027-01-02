@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 /**
  * The phone's panel that decides for itself whether it shows (ios/HeyGM/HeyGMUITests/PhoneJourney+Panels.swift,
- * INF-3830 piece 2, the captain's answer W3 (c)): it is on its rail only while its own store's "show" is true, so the
+ * HGM-3830 piece 2, the person's answer W3 (c)): it is on its rail only while its own store's "show" is true, so the
  * phone's Panels tab appears only once it says it shows, and leaves when it says it does not. It writes what it said to
  * its store, so the computer hears that its page ran on the phone.
  * Its frame also tries what the panel's frame must never reach (docs/android.md, "Panels"): Android's message bridge,

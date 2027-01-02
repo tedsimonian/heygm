@@ -1,6 +1,6 @@
 import { type ElectronApplication, expect, type Locator, type Page } from "@playwright/test";
-import { nextFrame } from "./crew";
 import { readInMain } from "./mainProcess";
+import { nextFrame } from "./studio";
 
 /**
  * Layout as invariants (docs/testing.md, "The e2e assertion contract"): a
@@ -142,7 +142,7 @@ export function pseudoBox(target: Locator, pseudo: "::before" | "::after"): Prom
  * true when read. What moves a box waits for a frame too - a ResizeObserver
  * reports, a transition steps - so two reads with no frame between them
  * agree even mid-move, and a machine whose frames come late would read that
- * as still (INF-746, multiline-composer's tall draft).
+ * as still (multiline-composer's tall draft).
  */
 export async function settled<T>(page: Page, read: () => Promise<T>): Promise<T> {
   let last: string | undefined;
@@ -352,7 +352,7 @@ async function pressPoint(target: Locator): Promise<Point> {
 }
 
 /**
- * The captain's own press on `target`, at its centre (`playPointer`): inside
+ * The person's own press on `target`, at its centre (`playPointer`): inside
  * a card's frame it focuses the frame and clicks there, as a real mouse
  * does, which no click a script dispatches does.
  */
@@ -366,7 +366,7 @@ export async function pressPointer(page: Page, target: Locator): Promise<void> {
 }
 
 /**
- * The captain's own press on `target` (`pressPointer`), held: the button
+ * The person's own press on `target` (`pressPointer`), held: the button
  * stays down until the returned release lets it go at the same point, so a
  * test changes what is under a held press in order, never by timing a hold.
  * Chromium's synthetic mouse starts each play at the window's corner with no

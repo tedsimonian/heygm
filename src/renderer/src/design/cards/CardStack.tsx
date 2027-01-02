@@ -68,7 +68,7 @@ const SWITCH_ICON = 16;
 
 // 1 px lines on half-unit coordinates of a SWITCH_ICON-unit grid, so at one
 // device pixel per px each line fills whole pixels instead of blurring
-// across two (INF-10906's plan). Scaling a 24-unit drawing down cannot.
+// across two (a plan). Scaling a 24-unit drawing down cannot.
 const SWITCH_ICONS: Record<CardStageView, React.ReactNode> = {
   list: (
     <>
@@ -205,11 +205,11 @@ export type CardStackProps = {
   unreadCurrent?: boolean;
   onPrev?: () => void;
   onNext?: () => void;
-  /** A press on "N new": shows the next new card besides the shown one (INF-4541). */
+  /** A press on "N new": shows the next new card besides the shown one. */
   onNew?: () => void;
   /**
    * A press on "1 new" when the shown card is the only new one: sends that
-   * card's sighting at once, the press itself being someone there (INF-13019).
+   * card's sighting at once, the press itself being someone there.
    */
   onSeeShown?: (() => void) | undefined;
   /** A new card besides the shown one that "N new" has not yet shown (`newCardIndex`). */
@@ -262,7 +262,7 @@ export function CardStack({
   const showCardCount = pagerView !== "stack";
   const unread = unreadBefore + unreadAfter + Number(unreadCurrent);
   // Once "N new" has shown each new card besides the shown one it goes away,
-  // as on the phone, rather than going round (INF-7399); the arrows' dots
+  // as on the phone, rather than going round; the arrows' dots
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
   return (

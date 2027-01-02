@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { hostEnv } from "../../src/core/hostEnv";
 import { scratchDir } from "../helpers/scratchDirs";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { launchApp } from "./launch";
 
 import { addFromSetupCard, projectLine } from "./projects";
@@ -50,7 +50,7 @@ for (const initialized of [true, false]) {
           untracked: readFileSync(join(dir, "untracked.txt"), "utf8"),
         };
 
-        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
+        await askGm(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
         await addFromSetupCard(page, basename(dir));
         await expect
           .poll(
@@ -82,7 +82,7 @@ for (const initialized of [true, false]) {
 
         // A repeated add must not consume the index or create more history.
         const head = git("rev-parse", "HEAD");
-        await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
+        await askGm(page, `${ADOPT_REPO_PROMPT_MARKER}${askedPath(dir)}`);
         expect(git("rev-parse", "HEAD")).toBe(head);
         expect(git("ls-files", "--stage")).toBe(before.staged);
         expect(

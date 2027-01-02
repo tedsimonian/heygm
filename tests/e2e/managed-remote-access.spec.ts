@@ -19,8 +19,8 @@ import { thisUser } from "./thisUser";
 
 const OFF = '{"disableRemoteAccess":true}';
 
-// The approved enterprise plan lets a managed computer run its own first
-// mate, but no other computer may join, control it or run its work.
+// The approved enterprise plan lets a managed computer run its own
+// GM, but no other computer may join, control it or run its work.
 test("a managed startup keeps the local window and refuses remote commands and transports", async () => {
   const folder = scratchDir("remote-startup-policy-");
   writeFileSync(join(folder, "managed-policy.json"), OFF);

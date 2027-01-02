@@ -2,15 +2,15 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { internalUploadAsked, noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { internalUploadAsked, noSurfaceProof } from "../../../tests/helpers/liveValidation";
+} from "../../../tests/helpers/studioHarness";
+import { gitRepo } from "../../../tests/helpers/studioHarnessGit";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { readChangeReading } from "../workspace/changeReading";
 
@@ -19,21 +19,21 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-// Real git and a crew harness per case: 1.2 s at the fastest (docs/test-cohorts.md).
+// Real git and a studio harness per case: 1.2 s at the fastest (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
 
-// INF-8988's approved part 1, point 4: the first mate's review_of on a
+// Point 4: the GM's review_of on a
 // version a passed review already covers answers with that pass and starts
-// no review (INF-8076, INF-7882 and INF-3797 started one anyway); a version
+// no review (earlier tasks started one anyway); a version
 // whose neighbor lines moved still gets one.
 describe("a review asked for on a version a pass covers", () => {
   async function passedBuilder(options: { proof?: "unread" | "accepted" } = {}) {
     const repo = gitRepo();
-    const builder = fakeCrewmate();
-    const reviewer = fakeCrewmate();
-    const harness = setup(builder, { realWorkspace: true, crewmates: [reviewer] });
+    const builder = fakeHelper();
+    const reviewer = fakeHelper();
+    const harness = setup(builder, { realWorkspace: true, helpers: [reviewer] });
     const { repo: view } = await harness.repos.setup({
       kind: "adopt",
       path: repo.dir,
@@ -175,9 +175,9 @@ describe("a review asked for on a version a pass covers", () => {
     }
   });
 
-  // INF-15068: INF-13705's builder asked an exact effect at a version its pass
+  // An earlier task's builder asked an exact effect at a version its pass
   // carried to, and the review it asked for was answered with that pass, which
-  // clears no effect; the captain's card was then refused for want of one.
+  // clears no effect; the person's card was then refused for want of one.
   it("starts a review when an exact effect asked at the rebuilt version waits for it", async () => {
     const built = await passedBuilder();
     try {
@@ -186,7 +186,7 @@ describe("a review asked for on a version a pass covers", () => {
 
       const { taskId: reviewId } = await built.askReview();
       expect(built.reviews().map((record) => record.id)).toEqual([reviewId]);
-      // Asked again while it reads, the first mate is pointed at that review, never the pass.
+      // Asked again while it reads, the GM is pointed at that review, never the pass.
       const open = built.tasks.get(reviewId);
       await expect(built.askReview()).rejects.toThrow(
         `already has a review open: ${open?.key || reviewId}`,
@@ -196,7 +196,7 @@ describe("a review asked for on a version a pass covers", () => {
     }
   });
 
-  // INF-9076's review (F1): a Careful task's proof accepted at the passed
+  // A review (F1): a Careful task's proof accepted at the passed
   // version is accepted at a rebuild only by a review there that judges the
   // earlier run still reaches it.
   it("starts a review when the proof was accepted at the passed version only", async () => {

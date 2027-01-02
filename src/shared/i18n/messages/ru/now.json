@@ -190,8 +190,8 @@
     "many": "{count} сбоев запуска",
     "other": "{count} сбоя запуска"
   },
-  "nowPanelRowFirstmate": "GM",
   "nowPanelRowFoundOn": "найдена в задаче {key}",
+  "nowPanelRowGm": "GM",
   "nowPanelRowHeld": "задержана",
   "nowPanelRowMaintainers": "сопровождающие",
   "nowPanelRowNewCount": {

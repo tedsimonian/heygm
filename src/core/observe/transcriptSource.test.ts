@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { encodeClaudeProjectDir, locateClaudeTranscriptAsync } from "../claude/claudeTranscript";
 import type { TaskRecord } from "../storage/taskRecords";
-import { createCrewmateTranscriptResolver } from "./transcriptSource";
+import { createHelperTranscriptResolver } from "./transcriptSource";
 
 // The walk runs as shipped; the spy only counts its starts and hands the test
 // each one to await.
@@ -16,7 +16,7 @@ vi.mock("../claude/claudeTranscript", async (importOriginal) => {
 const walks = vi.mocked(locateClaudeTranscriptAsync);
 afterEach(() => walks.mockClear());
 
-/** A Claude account's store beside other crewmates' sessions, and a worktree reached through a link. */
+/** A Claude account's store beside other helpers' sessions, and a worktree reached through a link. */
 function claudeStore() {
   const root = scratchDir("heygm-transcript-source-");
   const worktree = join(root, "worktrees", "e4f169f6");
@@ -33,10 +33,10 @@ function claudeStore() {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, `${session}.jsonl`), "");
   }
-  const resolve = createCrewmateTranscriptResolver({
+  const resolve = createHelperTranscriptResolver({
     backendOf: () => "claude",
     configDirOf: () => configDir,
-    recordDirOf: (taskId) => join(root, "crewmates", taskId, "sessions"),
+    recordDirOf: (taskId) => join(root, "helpers", taskId, "sessions"),
   });
   const task = (id: string, sessionFile: string) =>
     ({
@@ -58,9 +58,9 @@ function write(folder: string, sessionId: string): string {
   return file;
 }
 
-// INF-14044: a crew task read whose Claude session file is not under its
+// A studio task read whose Claude session file is not under its
 // expected project folder walks no project folders on the main thread.
-describe("a Claude crewmate's session file in its account's store", () => {
+describe("a Claude helper's session file in its account's store", () => {
   it("is read from the worktree's own folders at once, and from any other folder only after a walk that runs after the read", async () => {
     const { projects, resolve, task, clientFolder } = claudeStore();
     const own = write(clientFolder, "9c1c2a4e-0000-4000-8000-000000000001");

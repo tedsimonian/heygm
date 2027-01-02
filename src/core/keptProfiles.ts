@@ -4,7 +4,7 @@ import type { InstalledBrowser } from "./host";
 
 /**
  * The kept browser profiles' folders under a computer's app data, which keep
- * the captain's website sign-ins (docs/task-browser.md, "Signed-in sites"):
+ * the person's website sign-ins (docs/task-browser.md, "Signed-in sites"):
  * the built-in engine's partition and each installed browser's own profile.
  * The browser host makes them, a hand-over moves them, and the files command
  * refuses them.

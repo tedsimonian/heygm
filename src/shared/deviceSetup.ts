@@ -117,7 +117,7 @@ function subscriptionNames(signIns: ComputerSignIns): string[] {
 
 /**
  * The card's rows, from the facts alone. A subscription row is done once
- * the computer reports any account there (the captain's pick: an allowance
+ * the computer reports any account there (the person's pick: an allowance
  * that cannot be read there still counts). The GitHub row is done once it
  * reports a sign-in for GitHub, whatever its health. The project row is
  * last and optional in its words: a computer with no project runs nothing.
@@ -190,7 +190,7 @@ export function deviceSetupBody(facts: DeviceSetupFacts): string {
       (facts.reach === "connecting"
         ? "Its work is connecting to this computer."
         : "It is not connected for work yet.");
-    return `<p>${escapeHtml(foundSentence(facts))}</p><p data-setup-wait="work">${escapeHtml(reason)}</p><p class="inf-muted">You can set up its sign-ins here once its work connects.</p>`;
+    return `<p>${escapeHtml(foundSentence(facts))}</p><p data-setup-wait="work">${escapeHtml(reason)}</p><p class="gm-muted">You can set up its sign-ins here once its work connects.</p>`;
   }
   if (!facts.signIns) {
     const reason = facts.signInsUnanswered
@@ -205,7 +205,7 @@ export function deviceSetupBody(facts: DeviceSetupFacts): string {
         `<li data-setup-row="${row.id}" data-done="${row.done}"><strong>${escapeHtml(row.need)}</strong> · ${row.done ? `<mark>${escapeHtml(row.state)}</mark>` : escapeHtml(row.state)}</li>`,
     )
     .join("");
-  return `<p>${escapeHtml(foundSentence(facts))} It runs work once it has:</p><ul>${items}</ul><p class="inf-muted">Nothing from ${HERE.this}'s sign-ins goes there.</p>`;
+  return `<p>${escapeHtml(foundSentence(facts))} It runs work once it has:</p><ul>${items}</ul><p class="gm-muted">Nothing from ${HERE.this}'s sign-ins goes there.</p>`;
 }
 
 /**
@@ -286,7 +286,7 @@ export function noSignInsStartRefusal(handle: string, who: string): string {
 
 /**
  * The feed's line when a task with no project waits for a computer that
- * runs an older Firstmate (docs/helper.md, "Runs on"); `subject` is who waits.
+ * runs an older GM (docs/work-mode.md, "Runs on"); `subject` is who waits.
  */
 export function updateWaitLine(label: string, subject: string): string {
   return `${label} needs an update to run ${subject}. Update it in Settings → Devices.`;

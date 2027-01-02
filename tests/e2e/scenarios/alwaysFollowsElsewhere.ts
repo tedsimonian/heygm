@@ -11,7 +11,7 @@ export const DEPLOYED = "The staging deploy completed; its output stayed private
 const quote = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
 
 /**
- * INF-10598's part 2: a crewmate on a computer that runs work asks Secrets to
+ * A helper on a computer that runs work asks Secrets to
  * run the project's `deploy.sh --staging` in its own working copy there, and
  * reports once the run's end reaches it as a wake. Two tasks of the project
  * each run it once. Only the model's choices stand in: the command, the
@@ -20,8 +20,8 @@ const quote = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
 export function alwaysFollowsElsewhere(reference: string): Scenario {
   return () => {
     const asked = new Set<string>();
-    return ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-      if (isFirstmate || !wantsStream) return undefined;
+    return ({ body, isGm, wantsStream, latestUserTail }) => {
+      if (isGm || !wantsStream) return undefined;
       const goal = [MONDAY_GOAL, TUESDAY_GOAL].find((one) => body.includes(one));
       if (!goal) return undefined;
       if (!asked.has(goal)) {

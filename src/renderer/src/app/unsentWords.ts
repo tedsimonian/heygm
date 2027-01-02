@@ -7,7 +7,7 @@ import { notesTaken, wordsTaken } from "./takenDrafts";
  * pictures, pastes or files, or a reply under a card with its words, notes,
  * pastes, files or pictures typed here, while the card is still in this window's
  * stack: a card's words and notes this window took
- * from another window were typed there and are kept at the first mate's
+ * from another window were typed there and are kept at the GM's
  * computer (./takenDrafts.ts). An app following its home's version waits to start
  * again while any of its windows holds some (docs/view.md, "Following the
  * home's version"), so a restart never takes what someone is writing.

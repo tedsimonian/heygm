@@ -175,7 +175,7 @@ async function accountMeter(
     },
   );
   // Isolate the two reasons not to prompt: a paired window while someone is
-  // at the Mac, or the first mate's own request while nobody is there.
+  // at the Mac, or the GM's own request while nobody is there.
   const atHome = () => remote;
   const allowance = ownAllowance(store, {
     access: async () => undefined,

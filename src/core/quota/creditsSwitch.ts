@@ -10,7 +10,7 @@ import {
 import { effectiveFromProvider, limitingResetOf } from "./catalog";
 
 /**
- * Keep going on credits (INF-4104 piece 2, docs/quota.md "Keep going on
+ * Keep going on credits (docs/quota.md "Keep going on
  * credits"): the account's switch laid over its quota row, and what a new
  * snapshot says about an account that keeps going - it started spending
  * credits, its credits ran out, or they answer again.
@@ -100,7 +100,7 @@ export class CreditsWatch {
   }
 }
 
-/** One crew run-out card to raise: the account and what its credits are. */
+/** One studio run-out card to raise: the account and what its credits are. */
 export type CreditsOffer = {
   accountId: string;
   name: string;
@@ -112,7 +112,7 @@ export type CreditsOffer = {
 };
 
 /**
- * The crew's run-out cards a decision earns (docs/quota.md "Keep going on
+ * The studio's run-out cards a decision earns (docs/quota.md "Keep going on
  * credits"): each account of the named providers whose allowance is spent,
  * whose provider says its credits are available or a saved reset would
  * refill it (docs/codex-client.md), and whose switch is off

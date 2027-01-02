@@ -29,16 +29,16 @@ test("Move from another tool names the key a person gave Move secrets from anoth
   const home = subscribed(freshHome());
   const bridge = fakeBridge({
     ...home,
-    "inf:secrets:shown": { shown: true },
-    "inf:secrets:view": {
-      ...(home["inf:secrets:view"] as SecretsView),
+    "gm:secrets:shown": { shown: true },
+    "gm:secrets:view": {
+      ...(home["gm:secrets:view"] as SecretsView),
       availability: "available",
       allows: "here",
       install: "other",
     },
   });
-  bridge.answer("inf:keyboard:keymap", () => keymap.current());
-  bridge.answer("inf:keyboard:panels", (panels) => keymap.setPanels(panels));
+  bridge.answer("gm:keyboard:keymap", () => keymap.current());
+  bridge.answer("gm:keyboard:panels", (panels) => keymap.setPanels(panels));
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));

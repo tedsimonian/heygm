@@ -18,21 +18,21 @@ import * as m from "@shared/i18n/messages.generated";
 export const PANEL_STOPPED_LINE = m.panelStoppedLine();
 /**
  * What the details of a panel's status mark say when the app stopped its
- * background work (INF-2205 piece B, docs/personal-panels.md "A stopped
+ * background work (docs/personal-panels.md "A stopped
  * panel"), beside a Retry: the panel may still draw, but what it fetches or
- * computes in the background has stopped until the captain retries it.
+ * computes in the background has stopped until the person retries it.
  */
 export const BACKGROUND_STOPPED_LINE = m.panelBackgroundStopped();
 export const BACKGROUND_RETRY = m.panelRetry();
 /**
  * A panel whose background work the app refused before it ran, because it
- * is written for an earlier panel API (INF-2470): the panel still draws, and
- * Update panel asks the first mate to update its code.
+ * is written for an earlier panel API: the panel still draws, and
+ * Update panel asks the GM to update its code.
  */
 export const BACKGROUND_PAUSED_LINE = m.panelBackgroundPaused();
 export const BACKGROUND_UPDATE = m.panelBackgroundUpdate();
 /**
- * A panel's integration call that waits on the captain's approval card, or
+ * A panel's integration call that waits on the person's approval card, or
  * that they turned down (docs/integrations.md, "Panels"): one line each in the
  * details of its status mark, beside Ask again, which shows the card again
  * or raises it anew.

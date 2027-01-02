@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { DecisionState } from "@shared/decisions";
 import type { DecisionStore } from "../storage/decisionStore";
-import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, type InboxStore } from "../storage/inboxStore";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import {
   type CorrectionInput,
@@ -57,7 +57,7 @@ export class CorrectionConsumer {
     });
     const ids = new Set(discarded.map((row) => row.id));
     const reviews = this.options.inbox
-      .allFor(FIRSTMATE_RECIPIENT)
+      .allFor(GM_RECIPIENT)
       .filter((row) => row.facts?.kind === "correction-review" && ids.has(row.facts.inputId));
     this.options.inbox.ack([...rows, ...discarded, ...reviews].map((row) => row.id));
   }
@@ -121,7 +121,7 @@ export class CorrectionConsumer {
               // Keep the bounded source packet only while this case is being handled.
               this.options.inbox.reassign([row.id], CORRECTION_CASES);
               this.options.inbox.enqueueWake(
-                FIRSTMATE_RECIPIENT,
+                GM_RECIPIENT,
                 {
                   facts: { kind: "correction-review", inputId: row.id, source: input.source },
                   once: "correction-review",

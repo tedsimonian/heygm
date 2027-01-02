@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { FseventsdCards } from "./fseventsdCards";
 import { fseventsdRestartCommand } from "./fseventsdRestart";
 
-// INF-8106's read-only incident: top reported 75 GB, including 63 GB compressed.
+// An earlier task's read-only incident: top reported 75 GB, including 63 GB compressed.
 const before: FseventsdReading = {
   pid: 4487,
   started: Date.parse("2026-11-23T20:00:00Z"),
@@ -132,7 +132,7 @@ describe("file change service restart card", () => {
     expect(cards.at(-1)?.body).toContain("from 80 GB to 3.4 MB");
   });
 
-  // The captain's ruling: with Computer cleanup off, HeyGM does not watch the service at all.
+  // The person's ruling: with Computer cleanup off, HeyGM does not watch the service at all.
   it("withdraws its cards once the watch goes off, keeping a press until its prompt's deadline", async () => {
     const withdrawn: string[] = [];
     let watched = true;
@@ -328,7 +328,7 @@ describe("file change service restart card", () => {
     expect(cards.at(-1)?.actions.at(0)?.id).toBe("restart");
   });
 
-  // INF-8106's plan, part fseventsd-auto-restart, and the captain's words on its card: "the ask
+  // A plan, part fseventsd-auto-restart, and the person's words on its card: "the ask
   // for user to click is an opportunity to delight the user, and to ask for the opt-in as well".
   describe("automatic restart", () => {
     type Raised = Parameters<ConstructorParameters<typeof FseventsdCards>[0]["raise"]>[0];

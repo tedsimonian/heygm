@@ -22,9 +22,9 @@ import { noteDone, shownEntry } from "./stack";
  * read catalog, so every locator below lives inside `iframe[title="Observe"]`.
  *
  * The second test drives a real fleet moment on the mock provider - a
- * commission and the crewmate's report - so both session kinds hold real transcripts, then
+ * commission and the helper's report - so both session kinds hold real transcripts, then
  * checks the pane tells them apart and never renders an empty pane, and
- * that the crewmate's session stays readable once its task is settled.
+ * that the helper's session stays readable once its task is settled.
  */
 
 const TITLE = "write a short status note";
@@ -41,7 +41,7 @@ test.afterAll(async () => {
 
 const observeFrame = () => observeBody(launched.page);
 
-test("exposes the Observe tab in unpackaged settings with the Firstmate row", async () => {
+test("exposes the Observe tab in unpackaged settings with the GM row", async () => {
   const { page } = launched;
   await expect
     .poll(() => page.evaluate(() => window.heygm.observe.enabled()))
@@ -55,28 +55,28 @@ test("exposes the Observe tab in unpackaged settings with the Firstmate row", as
   const frame = observeFrame();
   await expect(frame.locator("[data-observe-root]")).toBeVisible();
   await expect(frame.locator("[data-observe-banner]")).toBeVisible();
-  await expect(frame.locator('[data-observe-session="firstmate"]')).toBeVisible();
+  await expect(frame.locator('[data-observe-session="gm"]')).toBeVisible();
   await expect(frame.locator("[data-observe-detail]")).toContainText("GM");
   await expect(frame.locator("[data-observe-transcript-note]")).toContainText(NO_SESSION_YET);
   await page.keyboard.press("Escape");
 });
 
-test("tells the main session and every crewmate apart, then opens the settled task's kept session", async () => {
+test("tells the main session and every helper apart, then opens the settled task's kept session", async () => {
   const { page } = launched;
   const input = promptInput(page);
-  let crewSessionId: string | null = null;
-  await test.step("tells the main session and every crewmate apart, and shows each one's content", async () => {
+  let studioSessionId: string | null = null;
+  await test.step("tells the main session and every helper apart, and shows each one's content", async () => {
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
     await input.press("Enter");
     const key = await taskKey(page, TITLE);
     await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
-    crewSessionId = await page.evaluate(
+    studioSessionId = await page.evaluate(
       async (key) =>
         (await window.heygm.tasks.board()).tasks.find((task) => task.key === key)?.id ?? null,
       key,
     );
-    expect(crewSessionId).not.toBeNull();
+    expect(studioSessionId).not.toBeNull();
 
     await page.getByRole("button", { name: "Settings" }).click();
     await openSettingsPlace(page, "observe");
@@ -84,7 +84,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     const list = frame.locator("[data-observe-session-list]");
     const main = list.locator('[data-observe-group="orchestrator"]');
     const supervision = list.locator('[data-observe-group="supervision"]');
-    const crew = list.locator('[data-observe-group="crewmate"]');
+    const studio = list.locator('[data-observe-group="helper"]');
 
     // Two groups, each saying in words what it is - never two look-alike
     // rows. S7c retired the supervision session, so this install writes no
@@ -94,11 +94,11 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(main).toContainText("The session you talk to");
     await expect(supervision).toHaveCount(0);
-    await expect(crew).toContainText("Helpers");
-    await expect(crew).toContainText(TITLE);
+    await expect(studio).toContainText("Helpers");
+    await expect(studio).toContainText(TITLE);
 
     // Main is selected by default: the header names the kind, the transcript
-    // holds the captain's own turn and the spawn.
+    // holds the person's own turn and the spawn.
     const detail = frame.locator("[data-observe-detail]");
     // e2e-typed-words: the role line is typed in observe.frame.js, a frame script served as text that exports nothing to import
     await expect(detail.locator("[data-observe-role]")).toContainText("The GM you talk to");
@@ -106,13 +106,13 @@ test("tells the main session and every crewmate apart, then opens the settled ta
       SPAWN_PROMPT_MARKER,
     );
     await expect(
-      detail.locator('[data-observe-turn="tool"]').filter({ hasText: "spawn_crewmate" }).first(),
+      detail.locator('[data-observe-turn="tool"]').filter({ hasText: "spawn_helper" }).first(),
     ).toBeVisible();
 
-    // The crewmate: brief, report, and a backend badge - never a blank pane.
+    // The helper: brief, report, and a backend badge - never a blank pane.
     // Chromium drops native clicks into a sandboxed out-of-process frame
     // while the window is hidden, so the click is dispatched in-frame.
-    const row = crew.locator(`[data-observe-session="${crewSessionId}"]`);
+    const row = studio.locator(`[data-observe-session="${studioSessionId}"]`);
     await expect(row).toHaveCount(1);
     await row.dispatchEvent("click");
     await expect(detail.locator("[data-observe-detail-header]")).toContainText("helper");
@@ -132,18 +132,18 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     await input.press("Enter");
     const key = await taskKey(page, TITLE);
     await expect(putInLine(page, key)).toBeVisible({ timeout: 30_000 });
-    // WI-11 retired `delivered`/`finish`: an idle crewmate is settled by
+    // WI-11 retired `delivered`/`finish`: an idle helper is settled by
     // landing it. Its clean branch fast-forwards, the record closes done, its
     // worktree goes, and its session file stays in place.
     const record = await page.evaluate(async (key) => {
       const board = await window.heygm.tasks.board();
       return board.tasks.find((task) => task.key === key) ?? null;
     }, key);
-    expect(record).toMatchObject({ id: crewSessionId, status: "done", closedReason: "landed" });
+    expect(record).toMatchObject({ id: studioSessionId, status: "done", closedReason: "landed" });
 
     // The failed batch selected a newer, sessionless question whose title
     // contained TITLE, not this task. Exercise that state through the real
-    // ask capture: a reaction answers the message without starting a crew.
+    // ask capture: a reaction answers the message without starting a studio.
     // The promise remains D2/P5 above: read the same task's kept session.
     // A message beside the merge note belongs to that note's task. Read
     // and close it first so this unrelated ask becomes its own question.
@@ -157,11 +157,11 @@ test("tells the main session and every crewmate apart, then opens the settled ta
     await page.getByRole("button", { name: "Settings" }).click();
     await openSettingsPlace(page, "observe");
     const frame = observeFrame();
-    const crew = frame
+    const studio = frame
       .locator("[data-observe-session-list]")
-      .locator('[data-observe-group="crewmate"]');
-    await expect(crew.getByText(question, { exact: true })).toBeVisible();
-    const row = crew.locator(`[data-observe-session="${crewSessionId}"]`);
+      .locator('[data-observe-group="helper"]');
+    await expect(studio.getByText(question, { exact: true })).toBeVisible();
+    const row = studio.locator(`[data-observe-session="${studioSessionId}"]`);
     await expect(row).toContainText(TITLE);
     await expect(row).toContainText("done");
     await row.dispatchEvent("click");
@@ -178,7 +178,7 @@ test("tells the main session and every crewmate apart, then opens the settled ta
         status: record?.status,
         selectedSession: await row.getAttribute("data-observe-session"),
         transcript: await detail.locator('[data-observe-turn="assistant"]').first().innerText(),
-        newerQuestion: await crew.getByText(question, { exact: true }).innerText(),
+        newerQuestion: await studio.getByText(question, { exact: true }).innerText(),
       }),
     });
     await page.keyboard.press("Escape");

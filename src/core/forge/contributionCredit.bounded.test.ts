@@ -12,7 +12,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /**
  * Formal verification, bounded check (docs/forge.md, "Contributing through an owned fork"; the
- * captain's approved plan for the commits of an outside pull request that went out as
+ * person's approved plan for the commits of an outside pull request that went out as
  * `HeyGM <heygm@localhost>`): the count a contribution's card shows is exactly the
  * number of the branch's own commits, those its target lacks, whose author or committer address
  * credits nobody, and the addresses named are those commits' failing addresses, oldest first.

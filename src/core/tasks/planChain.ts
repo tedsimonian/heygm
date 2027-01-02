@@ -26,10 +26,10 @@ import type { TaskService } from "./taskService";
 
 /**
  * An approved plan's chain (docs/task-graph.md, "An approved plan's
- * chain"): the parts a plan card declares beside its steps for the captain,
+ * chain"): the parts a plan card declares beside its steps for the person,
  * each with what it needs, checked when the card goes up and filed by the
- * first mate's one start_plan call in one write. The planner judges each
- * need and the first mate reads the approval and any words sent with it;
+ * GM's one start_plan call in one write. The planner judges each
+ * need and the GM reads the approval and any words sent with it;
  * the host only checks references, applies the typed changes and files.
  */
 
@@ -112,7 +112,7 @@ export function mergedNeedRefusal(
 /**
  * Why a new card's part names no kind, or undefined: the planner says what
  * each part delivers, so a part that finds something out is never filed as a
- * change by omission (#401, INF-10746; the captain's answer on INF-10751's
+ * change by omission (#401, an earlier task; the person's answer on an earlier task's
  * plan, "Refuse the card until the planner names a kind"). A chain saved
  * before kinds were asked for files as it was, so emit_card checks it, never
  * the saved chain.
@@ -334,8 +334,8 @@ export function splitPlanDeclaration(
 /**
  * Whether a plan card's strip draws careful review ticks: on every card
  * with a part that ships a change, one included, since a plan of one part
- * is the captain's only place to ask for a careful build of it (INF-9056,
- * the captain: "one part still needs to offer that option"). Each change
+ * is the person's only place to ask for a careful build of it (an earlier task,
+ * the person: "one part still needs to offer that option"). Each change
  * part's row takes a tick; an answer part ships nothing to review, so a plan
  * of answers alone draws none (`isAnswerPart`).
  */
@@ -357,8 +357,8 @@ export type ResolvedPlan = {
 };
 
 /**
- * The declaration as approved: the captain's answers decide each part and
- * step with a `when`, then the first mate's changes apply. A dropped part or step
+ * The declaration as approved: the person's answers decide each part and
+ * step with a `when`, then the GM's changes apply. A dropped part or step
  * hands its own needs to whatever needed it, so the chain keeps its order
  * and no wait on it is left behind. A dropped part's outside event is not
  * handed on, since a part waits for one event at most and the event was the
@@ -518,9 +518,9 @@ export const CAREFUL_TICKS_NAME = "careful";
 /**
  * The careful-review answer: on a chain whose card drew the app's ticks on
  * its part rows (`rowTicks`) it is their answer alone, empty when the
- * captain cleared every tick, so no technical answer is ever read as careful
- * review (INF-7994). A chain without ticks, such as one of one part kept
- * before such a card drew its tick (INF-9056), has none: chains saved before
+ * person cleared every tick, so no technical answer is ever read as careful
+ * review. A chain without ticks, such as one of one part kept
+ * before such a card drew its tick, has none: chains saved before
  * the ticks took the tick reading once (`stampPlanChainTicks`).
  */
 export function carefulFromAnswers(
@@ -567,8 +567,8 @@ export type StartedPlan = {
   left: { id: string; why: string }[];
   /**
    * Each filed step no filed part needs, on a plan that declared parts, so
-   * the first mate reads whether the approval still wants it, as when the
-   * part it was for was left out (INF-10718, finding 1).
+   * the GM reads whether the approval still wants it, as when the
+   * part it was for was left out.
    */
   unneeded: string[];
   careful: string[];
@@ -776,7 +776,7 @@ export function startPlan(
         for (const id of careful) {
           const part = filed.get(id);
           if (part && !answered.has(id))
-            tasks.updateFields(part.id, { policies: { rigor: "reviewed" } }, "firstmate");
+            tasks.updateFields(part.id, { policies: { rigor: "reviewed" } }, "gm");
         }
         for (const [id, task] of filed) record.tasks[id] = task.id;
         for (const [id, task] of stepTasks) record.tasks[id] = task.id;
@@ -841,7 +841,7 @@ function stepTasksOf(
 ): Map<string, TaskRecord> {
   const out = new Map<string, TaskRecord>();
   for (const row of tasks.listWithRequirementFrom(planId, []))
-    for (const requirement of row.delivery?.captainAction?.requirements ?? [])
+    for (const requirement of row.delivery?.personAction?.requirements ?? [])
       if (
         requirement.source === planId &&
         requirement.offer === offerId &&
@@ -867,7 +867,7 @@ function summary(
     const waits = tasks.graph.waitingOn(task.id).map((row) => row.key || row.id);
     const event =
       parts.get(id)?.waits_for ??
-      task.delivery?.captainAction?.requirements.find((requirement) => requirement.action.id === id)
+      task.delivery?.personAction?.requirements.find((requirement) => requirement.action.id === id)
         ?.action.waits_for;
     return [
       {

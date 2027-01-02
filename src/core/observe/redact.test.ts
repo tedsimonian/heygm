@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { FIRSTMATE_PERSONA } from "../pi/piResources";
+import { GM_PERSONA } from "../pi/piResources";
 import { redactDeep, redactObserveText } from "./redact";
 
 const GITLAB_KEY = ["glpat", "abc_123-def"].join("-");
@@ -200,7 +200,7 @@ describe("redactObserveText", () => {
   });
 
   it("never returns the GM's or a helper's system prompt", () => {
-    expect(redactObserveText(`${FIRSTMATE_PERSONA}, the user's calm desktop. Extra.`)).toBe(
+    expect(redactObserveText(`${GM_PERSONA}, the user's calm desktop. Extra.`)).toBe(
       "[system prompt redacted]",
     );
     expect(
@@ -210,20 +210,18 @@ describe("redactObserveText", () => {
 
   it("never returns a system prompt saved under the older words", () => {
     expect(
-      redactObserveText("You are Firstmate 3000, the user's calm desktop first officer. Extra."),
+      redactObserveText("You are GM 3000, the user's calm desktop first officer. Extra."),
     ).toBe("[system prompt redacted]");
-    expect(
-      redactObserveText("You are a crewmate: a background worker aboard Firstmate 3000."),
-    ).toBe("[system prompt redacted]");
+    expect(redactObserveText("You are a helper: a background worker aboard GM 3000.")).toBe(
+      "[system prompt redacted]",
+    );
     expect(
       redactObserveText(
-        "You are the first mate aboard HeyGM, the user's calm desktop first officer. Extra.",
+        "You are the GM aboard HeyGM, the user's calm desktop first officer. Extra.",
       ),
     ).toBe("[system prompt redacted]");
     expect(
-      redactObserveText(
-        "You are a crewmate: a background worker aboard HeyGM, working for the first mate.",
-      ),
+      redactObserveText("You are a helper: a background worker aboard HeyGM, working for the GM."),
     ).toBe("[system prompt redacted]");
   });
 });

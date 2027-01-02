@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   CANCEL_PROMPT_MARKER,
@@ -13,13 +12,14 @@ import { promptInput } from "./prompt";
 import { latestContext } from "./providerRequest";
 import { putInLine, reportLine, statusLine, taskKey } from "./rails";
 import { readSavedData } from "./savedData";
+import { waitForGmIdle } from "./studio";
 import { SPAWNED_TASK_START } from "./taskTimeline";
 
 /**
  * The task record (task-system P0): a task is a record, not a runtime
- * handle. A crewmate's report lands on its row, so after a quit and relaunch
+ * handle. A helper's report lands on its row, so after a quit and relaunch
  * the record remains idle and steerable by resume with the same report
- * (crew_status reads the record), the Firstmate's context block names
+ * (studio_status reads the record), the GM's context block names
  * it, and settling it works on the durable row.
  */
 
@@ -82,7 +82,7 @@ async function commissionReportedTask(app: LaunchedApp, title: string): Promise<
   await input.press("Enter");
   const key = await taskKey(page, title);
   await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
-  await waitForFirstmateIdle(page, 20_000);
+  await waitForGmIdle(page, 20_000);
   await expect
     .poll(() => readTasks(userDataDir).find((task) => task.key === key), { timeout: 10_000 })
     .toMatchObject({ outcome: MOCK_COMPLETION_TEXT, activity: "idle" });
@@ -98,7 +98,7 @@ async function recordEvidence(app: LaunchedApp, taskId: string, name: string): P
         task: readTasks(app.userDataDir).find((task) => task.id === taskId),
         timeline: allTimelineKinds(app.userDataDir, taskId),
         worktreeExists: existsSync(join(app.userDataDir, "worktrees", taskId)),
-        sessionsExist: existsSync(join(app.userDataDir, "crewmates", taskId, "sessions")),
+        sessionsExist: existsSync(join(app.userDataDir, "helpers", taskId, "sessions")),
       },
       null,
       2,
@@ -127,7 +127,7 @@ test("after a restart the record retains its report, and settling works", async 
   });
   await recordEvidence(launched, taskId, "restored-idle-task");
 
-  // Firstmate's context block lists it from crew_status, which is how the
+  // GM's context block lists it from studio_status, which is how the
   // mock finds the task id to settle; landing closes the durable row.
   const input = promptInput(page);
   await input.click();
@@ -137,11 +137,11 @@ test("after a restart the record retains its report, and settling works", async 
     timeout: 30_000,
   });
   const body = mockProvider?.requestBodies().at(-1) ?? "";
-  expect(latestContext(body)?.crew).toEqual(
+  expect(latestContext(body)?.studio).toEqual(
     expect.arrayContaining([expect.objectContaining({ task_id: taskId, status: "idle" })]),
   );
 
-  // WI-11 retired `delivered`/`finish`: an idle crewmate is settled by
+  // WI-11 retired `delivered`/`finish`: an idle helper is settled by
   // landing it. The clean branch fast-forwards, so the row closes done; its
   // worktree goes while the row, its report and its session stay (D2).
   await expect
@@ -166,7 +166,7 @@ test("after a restart the record retains its report, and settling works", async 
     "landed",
     "note",
   ]);
-  expect(existsSync(join(userDataDir, "crewmates", taskId, "sessions"))).toBe(true);
+  expect(existsSync(join(userDataDir, "helpers", taskId, "sessions"))).toBe(true);
   await recordEvidence(launched, taskId, "settled-after-restart");
 });
 
@@ -202,6 +202,6 @@ test("a task cancelled while idle closes as dropped with no worktree", async () 
     workspace_state: "removed",
   });
   expect(closed?.closed_at).toBeGreaterThan(0);
-  expect(existsSync(join(userDataDir, "crewmates", taskId, "sessions"))).toBe(true);
+  expect(existsSync(join(userDataDir, "helpers", taskId, "sessions"))).toBe(true);
   await recordEvidence(launched, taskId, "cancelled-task");
 });

@@ -4,10 +4,10 @@ import { makeLock } from "../standby/sealedSecrets";
 import type { ApprovalDevice } from "./authority";
 import { openApprovers, sealApprovers } from "./carriedApprovers";
 
-// Intent: part 2 of INF-7294's approved plan, from the captain's "can we truly
+// Intent: part 2 of an approved plan, from the person's "can we truly
 // not move secrets? that's a huge pain if the user needs to manually move
-// them": the approving devices a move carries reach only the first mate that
-// opened that move's archive with the lock the captain confirmed at Move now
+// them": the approving devices a move carries reach only the GM that
+// opened that move's archive with the lock the person confirmed at Move now
 // (docs/devices.md, "Approving devices in a move"). A copy's lock, another
 // archive or a changed byte opens none.
 describe("the approving devices a move carries", () => {

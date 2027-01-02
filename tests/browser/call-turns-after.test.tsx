@@ -36,11 +36,11 @@ const small = (key: string, said: string) =>
 test("a press on an exchange no request took opens the conversation at it, and after the call only its words dissolve", async () => {
   let rounds = [typed(2), typed(1)];
   const bridge = await openFollowing((window) =>
-    window.answer("inf:conversation:thread", () => ({ rounds, more: false })),
+    window.answer("gm:conversation:thread", () => ({ rounds, more: false })),
   );
 
   // Section: the older of two exchanges opens the conversation at itself.
-  bridge.push("inf:call:shared", sharedTurns(small("c.1", "Hello there"), small("c.2", "Thanks")));
+  bridge.push("gm:call:shared", sharedTurns(small("c.1", "Hello there"), small("c.2", "Thanks")));
   const older = '[data-round="call:c.1"] [data-last-turn-bubble="you"]';
   await expect.poll(() => find(older)?.textContent).toBe("Hello there");
   await userEvent.click(find(older) as HTMLElement);
@@ -59,15 +59,15 @@ test("a press on an exchange no request took opens the conversation at it, and a
     words: [words("Ship it, please.", { sent: true })],
     presses: [{ id: "p1", move: "card.press" }],
   });
-  bridge.push("inf:call:shared", sharedTurns(drawnTurn(asking, "", 10)));
-  bridge.push("inf:cards", []);
+  bridge.push("gm:call:shared", sharedTurns(drawnTurn(asking, "", 10)));
+  bridge.push("gm:cards", []);
   const row = () => find("[data-last-turn] [data-last-turn-press]");
   await expect.poll(row).not.toBeNull();
 
   // Section: the call ends; after a round's reading time the words go and the row stays.
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   try {
-    bridge.push("inf:call:shared", null);
+    bridge.push("gm:call:shared", null);
     vi.advanceTimersByTime(READING_MS);
   } finally {
     vi.useRealTimers();

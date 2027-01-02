@@ -24,8 +24,8 @@ internal class PhoneSessionWaitingReads(
 
     /**
      * A card's own file: a picture, a typeface, a proof log or a piece of a recording or sound clip. It waits for In reach
-     * rather than failing for good, and one a reconnect fails is asked again on the next reach, as the iPhone's are
-     * (INF-1059): Home draws a card from the first cards read while the other first reads are still out, and a reconnect
+     * rather than failing for good, and one a reconnect fails is asked again on the next reach, as the iPhone's are:
+     * Home draws a card from the first cards read while the other first reads are still out, and a reconnect
      * fails every read in flight. Only a removed phone or the caller's cancellation ends the wait.
      */
     suspend fun cardFile(channel: PhoneCardRequest, args: List<JsonElement>): JsonElement = read(channel.raw, args)
@@ -41,7 +41,7 @@ internal class PhoneSessionWaitingReads(
     }
 
     /**
-     * One picture the captain sent, by its record and number from 1 (`inf:pictures:sent`), waiting like a card's file:
+     * One picture the person sent, by its record and number from 1 (`gm:pictures:sent`), waiting like a card's file:
      * a reconnect inside `PATIENCE_MS` fails the read while the words never leave In reach, so a row waiting on the words
      * would never read again. Null when the computer refused it or its answer cannot be read.
      */

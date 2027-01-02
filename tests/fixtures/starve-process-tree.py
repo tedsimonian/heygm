@@ -1,4 +1,4 @@
-"""INF-965: real detached children stopped at launch, including a later grandchild."""
+"""HGM-965: real detached children stopped at launch, including a later grandchild."""
 import os
 from pathlib import Path
 import signal

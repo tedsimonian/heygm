@@ -17,8 +17,8 @@ import {
 import { statusProject, statusStep } from "./helpers/statusProject";
 
 /**
- * INF-17854's answer, prevention 2, the captain's "Package check enforced":
- * INF-16590 changed how the Linux package checks install, asked for no run,
+ * An answer, prevention 2, the person's "Package check enforced":
+ * An earlier task changed how the Linux package checks install, asked for no run,
  * and its first real run was an alpha. A change to how the packages are made
  * or checked now holds until linux-packages.yml passed at its version
  * (docs/testing/linux-package-status.md), and ordinary app code and

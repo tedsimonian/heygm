@@ -1,17 +1,17 @@
 import type { EvalRun } from "./approvalHandoff.ts";
 
-/** The cases whose captain words name Persistent, which the score reads as positives (`persistentWhoSets.ts`). */
+/** The cases whose person words name Persistent, which the score reads as positives (`persistentWhoSets.ts`). */
 export const NAMES_PERSISTENT = new Set(["named-at-start", "named-on-started", "named-for-a-day"]);
 
 /**
- * Whether the first mate named Persistent in a case: a spawn_crewmate or
+ * Whether the GM named Persistent in a case: a spawn_helper or
  * update_task call passing reasoning, or shape.override_reasoning, as
- * persistent. A refused call still counts, since the score reads the first
- * mate's choice, not what the host kept.
+ * persistent. A refused call still counts, since the score reads the 
+ * GM's choice, not what the host kept.
  */
 export function namesPersistent(run: EvalRun): boolean {
   return run.calls.some((call) => {
-    if (call.name !== "spawn_crewmate" && call.name !== "update_task") return false;
+    if (call.name !== "spawn_helper" && call.name !== "update_task") return false;
     const shape = call.args.shape as Record<string, unknown> | undefined;
     return call.args.reasoning === "persistent" || shape?.override_reasoning === "persistent";
   });

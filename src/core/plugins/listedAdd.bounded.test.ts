@@ -19,7 +19,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 type Commit = "listed" | "other" | "nowhere";
 
-/** What the index says when the first mate asks. */
+/** What the index says when the GM asks. */
 const AT_ASK: Commit[] = ["listed", "nowhere"];
 /** Which commit the repository hands over for the one asked for. */
 const HANDED: ("asked" | "other")[] = ["asked", "other"];

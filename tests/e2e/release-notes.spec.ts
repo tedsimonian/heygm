@@ -168,11 +168,11 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     keepStudioOpen: true,
   });
   new CardStore(db).upsert({
-    id: "card-fm-open-decision",
+    id: "card-gm-open-decision",
     title: projectQuestion,
-    author: "firstmate",
+    author: "gm",
     priority: 30,
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>Two projects are waiting.</p>",
     actions: [
       { id: "first", label: firstProject, variant: "secondary" },
@@ -190,8 +190,8 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
       const cards = await stack(launched.page);
       const [top, below] = cards;
       expect(cards).toHaveLength(2);
-      expect(top).toMatchObject({ author: "firstmate", actions: [] });
-      expect(below?.id).toBe("card-fm-open-decision");
+      expect(top).toMatchObject({ author: "gm", actions: [] });
+      expect(below?.id).toBe("card-gm-open-decision");
       noteId = top?.id ?? "";
       await expect(shownCard(launched.page, top?.title ?? "")).toBeVisible();
       await expect(pagerAt(launched.page, 1, 2)).toBeVisible();
@@ -220,8 +220,8 @@ test("an upgrade puts one release note on top of the stack, a restart keeps it, 
     const launched = await launchApp({ userDataDir, withMockProvider: true, env });
     try {
       const cards = await stack(launched.page);
-      expect(cards.map((card) => card.id)).toEqual([noteId, "card-fm-open-decision"]);
-      // INF-1879: minus preserves a decision. Explicitly answer this fixture's
+      expect(cards.map((card) => card.id)).toEqual([noteId, "card-gm-open-decision"]);
+      // Minus preserves a decision. Explicitly answer this fixture's
       // unrelated question; putting away the release note must still persist.
       await showCard(launched.page, projectQuestion);
       await shownEntry(launched.page)
@@ -294,7 +294,7 @@ test("a profile whose earlier version kept no record gets every change written f
   try {
     const [top, ...rest] = await stack(launched.page);
     expect(rest).toEqual([]);
-    expect(top).toMatchObject({ author: "firstmate", actions: [] });
+    expect(top).toMatchObject({ author: "gm", actions: [] });
     noteId = top?.id ?? "";
     const body = cardBody(launched.page, top?.title ?? "");
     for (const change of ENTRIES)
@@ -358,7 +358,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
       noteId = top?.id ?? "";
       expect(top?.pictures?.map((picture) => picture.alt)).toEqual([HERO_ALT, HERO_ALT]);
       const picture = await shownPicture(page, top?.title ?? "");
-      await expect(picture).toHaveAttribute("data-inf-theme", "dark");
+      await expect(picture).toHaveAttribute("data-gm-theme", "dark");
       await clickInBody(picture);
       const viewer = page.getByRole("dialog", { name: /^Pictures from / });
       await expect(viewer).toBeVisible();
@@ -366,7 +366,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
         "src",
         (await picture.getAttribute("src")) ?? "",
       );
-      // INF-7148: the viewer pages a card's pictures, never the other theme's hidden copy, so
+      // The viewer pages a card's pictures, never the other theme's hidden copy, so
       // the lead's pair opens as one picture with no thumbnails.
       await expect(viewer.locator("[data-picture-thumbs] button")).toHaveCount(0);
       await expect(viewer.getByRole("button", { name: "Next picture" })).toHaveCount(0);
@@ -376,7 +376,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
 
       await setThemeViaSettings(page, "light");
       await expect(await shownPicture(page, top?.title ?? "")).toHaveAttribute(
-        "data-inf-theme",
+        "data-gm-theme",
         "light",
       );
       await page.screenshot({ path: test.info().outputPath("release-note-picture-light.png") });
@@ -393,7 +393,7 @@ test("the lead highlight shows its picture in your theme, opens it whole, and ke
       const [top] = await stack(page);
       expect(top?.id).toBe(noteId);
       await expect(await shownPicture(page, top?.title ?? "")).toHaveAttribute(
-        "data-inf-theme",
+        "data-gm-theme",
         "light",
       );
     } finally {

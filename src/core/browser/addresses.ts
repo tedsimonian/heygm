@@ -3,7 +3,7 @@ import { isIP } from "node:net";
 /**
  * Which addresses a task browser may connect to on the internet
  * (docs/task-browser.md, "Where a page may go"): a public one, and nothing
- * on this Mac, a private network (unless the captain listed its name, and
+ * on this Mac, a private network (unless the person listed its name, and
  * then never what `neverReachable` names), a shared carrier network, a link, a
  * multicast group, or a range kept for documentation, benchmarks or later
  * use. The connection guard (`connectionGuard.ts`) asks this of every

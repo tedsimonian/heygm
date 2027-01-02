@@ -92,7 +92,7 @@ export function queuedSince(
   return times.length === 0 ? undefined : Math.min(...times);
 }
 
-/** What a check waiting in its CI's queue says, for the crew and in a person's language. */
+/** What a check waiting in its CI's queue says, for the studio and in a person's language. */
 export function checkQueuedWords(): string {
   return m.taskChecksWaitingInQueue();
 }
@@ -112,7 +112,7 @@ export function checksWaitingToStart(items: readonly CheckItem[]): string[] {
 /**
  * Whether a reading still has a check queued or running, or is incomplete:
  * the only reading whose finish the check watch waits for and wakes the
- * crewmate on (`./changeChecks.ts`). A held reading with nothing running -
+ * helper on (`./changeChecks.ts`). A held reading with nothing running -
  * a job waiting for a person, say - sends no wake.
  */
 export function checksStillRunning(reading: {
@@ -122,11 +122,11 @@ export function checksStillRunning(reading: {
   return reading.complete === false || reading.items.some((item) => item.state === "pending");
 }
 
-/** One current reading, not the crew's judgment or a second history. */
+/** One current reading, not the studio's judgment or a second history. */
 export const checkSnapshotSchema = z.object({
   headSha: z.string(),
   /**
-   * The pull request the reading was of, as the reader named it (INF-1873):
+   * The pull request the reading was of, as the reader named it:
    * the task's own, or one it selected to read. The change record binds the
    * reading to that pull request by this number, never by its head alone.
    */
@@ -147,10 +147,10 @@ export const checkSnapshotSchema = z.object({
 export type CheckSnapshot = z.infer<typeof checkSnapshotSchema>;
 
 /**
- * The default branch's newest run of each check that failed in a reading
- * (INF-1915 fix 1): the version of that branch it was read on, when, and the
+ * The default branch's newest run of each check that failed in a reading:
+ * the version of that branch it was read on, when, and the
  * state there of each check the reading found red, where that branch ran it.
- * Evidence about the failure's cause for the crew's diagnosis and the card,
+ * Evidence about the failure's cause for the studio's diagnosis and the card,
  * never a merge input: the merge boundary does not read it. The completion
  * card's checks hold does (`checksFailingOnMain`): a failure that branch
  * fails too lets the card up at once, stated from this fact.
@@ -177,8 +177,8 @@ const STATE_WORDS: Record<ForgeCheckState, string> = {
 
 export const CHECK_WAITING_TO_START_WORDS = "waiting to be started";
 
-/** A required check that has not reported, in the crew's words; a person reads the catalog's. */
-// i18n-exempt: served to the crew; a person reads `m.taskChecksRequiredNotReported`
+/** A required check that has not reported, in the studio's words; a person reads the catalog's. */
+// i18n-exempt: served to the studio; a person reads `m.taskChecksRequiredNotReported`
 export const CHECK_REQUIRED_NOT_REPORTED_WORDS = "required, not reported";
 
 export const CHECK_FAILURE_ALLOWED_WORDS = "allowed to fail";
@@ -207,14 +207,14 @@ export const CHECKS_UNREADABLE_WORDS = "cannot read all checks";
 /** What the checks say when the reading came back incomplete with no reason. */
 export const CHECKS_INCOMPLETE_WORDS = "reading incomplete";
 /** What the checks say of a pull request its host reads as conflicting with its base. */
-// i18n-exempt: the crew's words for a reading; a person reads taskChecksConflict
+// i18n-exempt: the studio's words for a reading; a person reads taskChecksConflict
 export const CHECKS_CONFLICT_WORDS = "conflicts with newer work";
 
 /**
- * Whether a reading shows no check that ran (INF-3915): no check at all, or
+ * Whether a reading shows no check that ran: no check at all, or
  * only skipped ones. Right after a pull request opens, the host may list a
  * job that skips on that event before the jobs that run have registered, so
- * such a reading is still pending until the crew declares the absence of
+ * such a reading is still pending until the studio declares the absence of
  * checks at that version, exactly as an empty one is.
  */
 export function noCheckRan(items: readonly { state: ForgeCheckState }[]): boolean {
@@ -287,7 +287,7 @@ export function checkSnapshotSummary(reading: CheckSnapshot): {
 }
 
 /**
- * The tally a reading's words list, in order, each item as the crew reads it
+ * The tally a reading's words list, in order, each item as the studio reads it
  * (`words`) and as a fact a person's window words in its own language
  * (`said`): the batch check's marker, a count of each state, and what kept
  * the reading from being whole; a reading with no checks says why instead.
@@ -312,7 +312,7 @@ function tallyOf(reading: CheckSnapshot): { words: string; said: SaidPart }[] {
     return [{ words: CHECKS_NOT_REPORTED_WORDS, said: saidPart("taskChecksNoneReported") }];
   }
   // The batch check waiting in line is counted apart, ahead of the change's
-  // own checks, so its marker never reads as a check running (INF-11418).
+  // own checks, so its marker never reads as a check running.
   const waiting = reading.items.some(
     (check) => check.name === BATCH_CHECK && check.state === "pending",
   );
@@ -441,8 +441,8 @@ function itemSaid(check: Parameters<typeof itemWords>[0]): StateSaid {
 }
 
 /**
- * The checks as one state, as the hover preview says them (INF-2528, the
- * captain's direction B): `running`, `passed`, `failed`. The counts and a
+ * The checks as one state, as the hover preview says them (the
+ * person's direction B): `running`, `passed`, `failed`. The counts and a
  * refusal's reason are the task card's (`checkSnapshotSummary`).
  */
 export function checkSnapshotState(reading: CheckSnapshot): string {
@@ -473,7 +473,7 @@ function stateOf(reading: CheckSnapshot): { words: string; said: SaidPart } {
     const [why] = tallyOf(reading);
     if (why) return why;
   }
-  // Only skipped checks never read passed, even once declared (INF-3915).
+  // Only skipped checks never read passed, even once declared.
   if (noCheckRan(reading.items) && reading.complete !== false) return of("skipped");
   if (overall === "green") return of("success");
   if (reading.complete !== false && waitsOnlyForBatch(reading.items))
@@ -488,7 +488,7 @@ function stateOf(reading: CheckSnapshot): { words: string; said: SaidPart } {
 }
 
 /**
- * A reading of the change's own checks (INF-3208): every check but the
+ * A reading of the change's own checks: every check but the
  * batch check, which says where the change stands in its batch, not how its
  * own checks ran. The merge card counts these in its Checks cell and shows
  * the batch check in its Batch check cell.
@@ -500,7 +500,7 @@ export function ownChecks(reading: CheckSnapshot): CheckSnapshot {
 
 /**
  * How the batch check stands in the reading of `head`, beside the change's
- * own checks (INF-3208): `failed` when the batch failed the version or left
+ * own checks: `failed` when the batch failed the version or left
  * it out, and `alone` when that is the reading's only failure, every own
  * check passed, skipped or finished neutral. Undefined when the reading of that
  * version carries no failed batch check.
@@ -558,7 +558,7 @@ export function currentCheckTally(delivery: {
 /**
  * The checks as one state for the change's current version
  * (`checkSnapshotState`): a reading of another version says so, as
- * `currentCheckSummary` does, never that version's result (INF-2538).
+ * `currentCheckSummary` does, never that version's result.
  */
 export function currentCheckState(delivery: {
   checks?: CheckSnapshot;
@@ -589,9 +589,9 @@ export function currentCheckStatus(
 
 /**
  * The checks the current reading found red whose newest run on the default
- * branch failed too (INF-1915 fix 1): read from the recorded evidence, only
+ * branch failed too: read from the recorded evidence, only
  * while the reading and the evidence are both of the current version. Names,
- * never a judgment: the card states the fact and the captain decides.
+ * never a judgment: the card states the fact and the person decides.
  */
 export function checksFailingOnMain(delivery: {
   headSha?: string;
@@ -615,7 +615,7 @@ export function checksFailingOnMain(delivery: {
 /**
  * Whether every check the current reading found red fails on the default
  * branch too: the one fact that lets a merge card up at once on failed checks
- * without the crew's diagnosis (INF-1915 fix 1). False with no failure.
+ * without the studio's diagnosis. False with no failure.
  */
 export function everyFailureOnMain(delivery: {
   headSha?: string;

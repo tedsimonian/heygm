@@ -91,7 +91,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonElement
 
 /**
- * Ctrl+backslash turns the shown card over, as Command-backslash does on the iPhone (INF-1919). The workspace hears every
+ * Ctrl+backslash turns the shown card over, as Command-backslash does on the iPhone. The workspace hears every
  * key first, while the shown card holds what turning it means; the card registers itself while it is shown and has a back.
  */
 internal object CardTurnKeys {
@@ -112,18 +112,18 @@ internal object CardTurnKeys {
     }
 }
 
-/** The color a thread line's writer is named in, as the iPhone's `PhoneCardThread.color`: the captain's own, the app's quiet one, the author's accent. */
+/** The color a thread line's writer is named in, as the iPhone's `PhoneCardThread.color`: the person's own, the app's quiet one, the author's accent. */
 @Composable
 private fun whoColor(who: String) = LocalPalette.current.let {
     when (who) {
-        "captain" -> it.captain
+        "person" -> it.person
         "host" -> it.secondary
         else -> it.accent
     }
 }
 
 /**
- * INF-1919, the latest line at the card face's foot, as the iPhone's: who wrote last in their color and the newest words on
+ * The latest line at the card face's foot, as the iPhone's: who wrote last in their color and the newest words on
  * one line, then working while the author is at work, the lines new since the back last showed, with a dot on the chevron,
  * or how many lines there are. A press, or Ctrl+backslash, turns the card over to its thread.
  */
@@ -164,9 +164,9 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
 }
 
 /**
- * INF-16612, the captain: a card nobody replied under has no latest line, so its crewmate looked idle while it worked. While
- * that crewmate's turn runs this row stands where [ThreadCue] would - working, the app's spinner and a chevron, as the
- * iPhone's `workingRow` - and [onOpen] opens the task record's Crewmate tab.
+ * The person: a card nobody replied under has no latest line, so its helper looked idle while it worked. While
+ * that helper's turn runs this row stands where [ThreadCue] would - working, the app's spinner and a chevron, as the
+ * iPhone's `workingRow` - and [onOpen] opens the task record's Helper tab.
  */
 @Composable
 internal fun WorkingCue(onOpen: () -> Unit) {
@@ -189,14 +189,14 @@ internal fun WorkingCue(onOpen: () -> Unit) {
 }
 
 /**
- * INF-1919, the card's back: Card turns it over again, then the thread's count and the face's own minus, the card's title in
+ * The card's back: Card turns it over again, then the thread's count and the face's own minus, the card's title in
  * one muted line, the thread, and the same field and choices at its foot ([foot]). When the room left between the head and
  * the foot is shorter than [threadFloor], as on a small phone under its last turn, the foot, with the field, stays in view
- * and the head goes above the card's top edge, as INF-2568 keeps it on the iPhone; here the back then scrolls as a whole, so
+ * and the head goes above the card's top edge, as an earlier task keeps it on the iPhone; here the back then scrolls as a whole, so
  * the head comes back down.
  *
  * While the back's own reply holds the keyboard ([typing]), the head instead stays at the back's top, as the face's bar
- * does, and the thread and foot scroll under it: INF-3106 direction B puts the keyboard down at a tap on the head, as the
+ * does, and the thread and foot scroll under it: An earlier task puts the keyboard down at a tap on the head, as the
  * iPhone's thread head does, and a head above the edge could take no tap. Like the face's bar, it stays only while the back
  * holds it and as much again, so the field keeps its room.
  */
@@ -270,7 +270,7 @@ internal fun CardBack(
         modifier
             // A press on the back never reaches the face turned away under it.
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
-            // A flick or pull down anywhere on the back puts the keyboard down, as on the face (INF-3106 direction B).
+            // A flick or pull down anywhere on the back puts the keyboard down, as on the face.
             .dragPutsKeyboardDown(keyboardNow, keyboardDown)
             .onSizeChanged { backHeight = it.height }
             .testTag("card-back"),
@@ -355,7 +355,7 @@ private fun ThreadScroller(
     val latest by rememberUpdatedState(messages)
     // The lines are taken in as the composition that brings them is applied, before the layout they make is read below.
     SideEffect {
-        place.took(messages.size) { latest.getOrNull(it)?.get("who").text == "captain" }
+        place.took(messages.size) { latest.getOrNull(it)?.get("who").text == "person" }
         refresh()
     }
     LaunchedEffect(scroll) {
@@ -431,16 +431,16 @@ private fun ThreadScroller(
  * One line of the thread, as the iPhone's `PhoneThreadMessage`: who wrote it in their color and when, then the words, the
  * app's own in the quiet color, the notes a reply carried, each of which shows its part on the card's face when pressed
  * (`onNote`), and what the person sent drawn apart. A reply the computer has not carried yet is marked Sending where its
- * time will be (INF-2553).
+ * time will be.
  */
 @Composable
 private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
     val palette = LocalPalette.current
     if (message["text"].text == null) return
     val who = message["who"].text ?: "host"
-    // A captain's line shows their own words, with what they sent drawn apart (`sent-pictures`, `sent-files`).
-    val sent = if (who == "captain") PhoneSentPictures.of(message["sent"]) else null
-    val files = if (who == "captain") PhoneSentFile.list(message["files"]) else emptyList()
+    // A person's line shows their own words, with what they sent drawn apart (`sent-pictures`, `sent-files`).
+    val sent = if (who == "person") PhoneSentPictures.of(message["sent"]) else null
+    val files = if (who == "person") PhoneSentFile.list(message["files"]) else emptyList()
     val text = PhoneSentLine.words(message)
     val notes = message["notes"].list
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -466,7 +466,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
         if (contributor.isNotEmpty()) {
             Text(contributor, style = PhoneFonts.micro.ownDirectionFromLeading(), color = palette.muted, modifier = Modifier.testTag("thread-contributor"))
         }
-        val rows = if (who == "captain") PhoneThreadSettings.rows(message["answers"].list) else emptyList()
+        val rows = if (who == "person") PhoneThreadSettings.rows(message["answers"].list) else emptyList()
         if (rows.isNotEmpty()) ThreadSettings(rows)
     }
 }

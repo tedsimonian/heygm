@@ -6,14 +6,14 @@ import type { OwnListRemoval } from "@shared/ownList";
 import {
   type Appearance,
   type CardView,
-  type CrewGrouping,
-  type CrewLabels,
-  crewLabelsOf,
   DEFAULT_AMBIENT_STYLE,
   DEFAULT_AMBIENT_VOLUME,
   DEFAULT_APPEARANCE,
-  DEFAULT_CREW_LABELS,
+  DEFAULT_STUDIO_LABELS,
   type DefaultCardSize,
+  type StudioGrouping,
+  type StudioLabels,
+  studioLabelsOf,
   type Theme,
   type UiSize,
 } from "@shared/preferences";
@@ -45,7 +45,7 @@ export type AppearanceSlice = {
   colorTheme: string | null;
   /** Picks a built-in or own color theme with its base; Dark and Light go through `setTheme`. */
   setColorTheme: (id: string) => void;
-  /** The person's own color themes, which the first mate makes (docs/themes.md, "Your own themes"). */
+  /** The person's own color themes, which the GM makes (docs/themes.md, "Your own themes"). */
   ownColorThemes: SavedOwnTheme[];
   /** Removes one of the person's own themes; a window wearing it keeps its base. */
   removeOwnColorTheme: (id: string) => void;
@@ -60,10 +60,10 @@ export type AppearanceSlice = {
   size: UiSize;
   setSize: (size: UiSize) => void;
   washStrength: number;
-  /** What each crewmate's label shows (docs/crew-stage.md, "Crew labels"). */
-  crewLabels: CrewLabels;
-  /** How the crew animation groups the crew (docs/crew-stage.md, "Grouping the crew"). */
-  crewGrouping: CrewGrouping;
+  /** What each helper's label shows (docs/studio-stage.md, "Studio labels"). */
+  studioLabels: StudioLabels;
+  /** How the studio animation groups the studio (docs/studio-stage.md, "Grouping the studio"). */
+  studioGrouping: StudioGrouping;
   /** Whether the main stage shows the stack or the list of its cards (docs/renderer.md, "The list view"). */
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
@@ -85,7 +85,7 @@ export type AppearanceSlice = {
    * plays the default (`ambientStyleOf`).
    */
   ambientStyle: string;
-  /** The person's own styles, which the first mate writes (docs/ambient-music.md, "Your own styles"). */
+  /** The person's own styles, which the GM writes (docs/ambient-music.md, "Your own styles"). */
   ambientOwnStyles: SavedOwnStyle[];
   /** How Settings → Usage shows every amount, remembered by the core (docs/usage.md). */
   usageUnit: UsageUnit;
@@ -94,13 +94,13 @@ export type AppearanceSlice = {
   /** The local day Wrapped last opened, or null before any (docs/usage.md, "The December door"). */
   usageWrappedOpened: string | null;
   /**
-   * The language the captain chose in Settings → Appearance, or null to
+   * The language the person chose in Settings → Appearance, or null to
    * follow the computer (docs/i18n.md, "The language choice").
    */
   language: string | null;
   setLanguage: (language: string | null) => void;
   /**
-   * The fonts the captain chose for the app, reading and code; a slot left
+   * The fonts the person chose for the app, reading and code; a slot left
    * out is HeyGM's own (docs/fonts.md).
    */
   fonts: FontChoices;
@@ -117,8 +117,8 @@ export type AppearanceSlice = {
   refreshAppearance: () => void;
   setTheme: (theme: Theme) => void;
   setWashStrength: (strength: number) => void;
-  setCrewLabels: (labels: CrewLabels) => void;
-  setCrewGrouping: (grouping: CrewGrouping) => void;
+  setStudioLabels: (labels: StudioLabels) => void;
+  setStudioGrouping: (grouping: StudioGrouping) => void;
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
@@ -146,8 +146,8 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     cardsMaximized: appearance.cardsMaximized ?? false,
     size: appearance.size ?? 100,
     washStrength: appearance.washStrength ?? DEFAULT_APPEARANCE.washStrength ?? 0,
-    crewLabels: crewLabelsOf(appearance),
-    crewGrouping: appearance.crewGrouping ?? "computer",
+    studioLabels: studioLabelsOf(appearance),
+    studioGrouping: appearance.studioGrouping ?? "computer",
     // The card overlay always shows the stack, one card alone, whatever view
     // the window keeps (docs/card-overlay.md). A save starts from the look on
     // disk, never from these, so the overlay leaves the window's look as it is.
@@ -261,7 +261,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       appearanceChoice = choice;
       // Remove takes the item off the one list before this window's pick that
       // gave way is saved, so the save's answer never brings it back. A window
-      // facing a first mate from before the one list keeps its own, which the
+      // facing a GM from before the one list keeps its own, which the
       // save then carries.
       if (removal) await window.heygm.settings.removeOwn(removal);
       const s = get();
@@ -274,9 +274,9 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         cardsMaximized: s.cardsMaximized,
         size: s.size,
         washStrength: s.washStrength,
-        showCrewModelNames: s.crewLabels !== "off",
-        crewLabels: s.crewLabels,
-        crewGrouping: s.crewGrouping,
+        showStudioModelNames: s.studioLabels !== "off",
+        studioLabels: s.studioLabels,
+        studioGrouping: s.studioGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
@@ -306,8 +306,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     cardsMaximized: false,
     size: 100,
     washStrength: DEFAULT_APPEARANCE.washStrength ?? 0,
-    crewLabels: DEFAULT_CREW_LABELS,
-    crewGrouping: "computer",
+    studioLabels: DEFAULT_STUDIO_LABELS,
+    studioGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
     privateDetailsShown: false,
@@ -373,14 +373,17 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       document.documentElement.style.setProperty("--wash-strength", `${washStrength}%`);
       saveAppearance("washStrength", { washStrength });
     },
-    // Off is the look an older build reads as the switch off (`crewLabelsOf`).
-    setCrewLabels: (crewLabels) => {
-      set({ crewLabels });
-      saveAppearance("crewLabels", { crewLabels, showCrewModelNames: crewLabels !== "off" });
+    // Off is the look an older build reads as the switch off (`studioLabelsOf`).
+    setStudioLabels: (studioLabels) => {
+      set({ studioLabels });
+      saveAppearance("studioLabels", {
+        studioLabels,
+        showStudioModelNames: studioLabels !== "off",
+      });
     },
-    setCrewGrouping: (crewGrouping) => {
-      set({ crewGrouping });
-      saveAppearance("crewGrouping", { crewGrouping });
+    setStudioGrouping: (studioGrouping) => {
+      set({ studioGrouping });
+      saveAppearance("studioGrouping", { studioGrouping });
     },
     setCardView: (cardView) => {
       set(switchCardView(get(), cardView));

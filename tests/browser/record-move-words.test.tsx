@@ -7,7 +7,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * A task's Move to a computer, in a German window (INF-17464): "The record's
+ * A task's Move to a computer, in a German window: "The record's
  * Move to a computer, Move to, Move, Cancel, Cancel move and Move without it
  * buttons, and the lines beside them (out of reach, how long ago, what stays
  * behind), read in the person's language from the catalog". Its picker opens
@@ -37,7 +37,7 @@ const picker = () => ({
 });
 
 /** What `ComputerMoves.moveOptions` answers for a task whose computer, the Mac mini, went out of reach. */
-const OPTIONS: InvokeResponse<"inf:task:move-options"> = {
+const OPTIONS: InvokeResponse<"gm:task:move-options"> = {
   ok: true,
   from: "Mac mini",
   destinations: [
@@ -78,18 +78,18 @@ const CONTROLLING: ThisMac = {
 test("Move to a computer and its picker read in the window's language", async () => {
   await openSize();
   const home = subscribed(await seededHome());
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": {
+    "gm:shell:preferences": {
       ...prefs,
       appearance: { ...prefs.appearance, language: "de" },
     },
-    "inf:task:move-options": OPTIONS,
+    "gm:task:move-options": OPTIONS,
   });
-  const detailOf = home["inf:tasks:detail"];
+  const detailOf = home["gm:tasks:detail"];
   if (typeof detailOf !== "function") throw new Error("the seeded home answers its task's record");
-  bridge.answer("inf:tasks:detail", (...request) => ({ ...detailOf(...request), movable: true }));
+  bridge.answer("gm:tasks:detail", (...request) => ({ ...detailOf(...request), movable: true }));
   await openWindow(bridge);
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openRecord(TASK);
@@ -109,9 +109,9 @@ test("Move to a computer and its picker read in the window's language", async ()
     "MacBook Air ist außer Reichweite.",
   );
 
-  // docs/view.md, "The first mate's own words": a window that controls the
-  // first mate from another computer names its computer, never this one.
-  bridge.push("inf:devices:this-mac", CONTROLLING);
+  // docs/view.md, "The GM's own words": a window that controls the
+  // GM from another computer names its computer, never this one.
+  bridge.push("gm:devices:this-mac", CONTROLLING);
   await expect.poll(() => picker().computers).toEqual(["Studio", "MacBook Air"]);
   expect(picker().leftBehind).toBe(
     `Sie macht mit dem Commit 9f3c2ab weiter, der vor 1 Minute von Studio geholt wurde. ${STAYS}`,

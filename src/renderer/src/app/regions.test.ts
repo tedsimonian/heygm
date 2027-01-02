@@ -19,7 +19,7 @@ function nearest(from: keyof typeof parts, direction: RegionDirection): string |
   return ranked[0]?.name ?? null;
 }
 
-// INF-3547's accepted plan, piece 2: "directional part commands" beside F6.
+// An accepted plan, piece 2: "directional part commands" beside F6.
 describe("the directional part commands", () => {
   it("go to the part drawn that way, straight ahead before one off to the side", () => {
     expect(nearest("card", "left")).toBe("leftPanel");

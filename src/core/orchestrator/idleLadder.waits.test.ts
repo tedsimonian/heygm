@@ -1,8 +1,8 @@
 /**
  * The idle ladder's witnesses (`IdleLadder`; docs/report-sort.md): a
  * wait on work underway and the gate as a witness.
- * Each case drives a real CrewSupervisor through the crew harness
- * (tests/helpers/crewHarness.ts) and reads what it answers, the cards and the record.
+ * Each case drives a real StudioSupervisor through the studio harness
+ * (tests/helpers/studioHarness.ts) and reads what it answers, the cards and the record.
  * One case drives real git, so the file is an integration test.
  */
 
@@ -11,21 +11,21 @@ import { type Card, withAnythingElse } from "@shared/cards";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { describe, expect, it, vi } from "vitest";
 import {
-  askedOn,
-  endTurn,
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
-  intentOf,
-  reboot,
-  syncCardId,
-} from "../../../tests/helpers/crewHarness";
-import {
   idleLadderHarness,
   idleWakes,
   minutes,
   settle,
   wakesThroughInbox,
 } from "../../../tests/helpers/idleLadderHarness";
+import {
+  askedOn,
+  endTurn,
+  fakeHelper,
+  fakeStudioTimersEachTest,
+  intentOf,
+  reboot,
+  syncCardId,
+} from "../../../tests/helpers/studioHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ForgeCheckState } from "../forge";
 import { createTaskTools } from "../pi/taskTools";
@@ -37,12 +37,12 @@ import { startPlan } from "../tasks/planChain";
 import { seedTask } from "../tasks/seedTask";
 import type { TaskService } from "../tasks/taskService";
 import { BASELINE_OBSERVATIONS_NEXT, declareCheckAction, observeCheckRepair } from "./checkRepair";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { baseApprovalEndedWake, baseClosedUnmergedWake, baseMovedWake } from "./deliveryWakes";
-import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { type GmTaskToolsHost, gmTaskTools } from "./gmTaskTools";
 import { JOB_BOUND_MS, STALL_WAKE_MS } from "./idleLadder";
 import { IDLE_NUDGE_TEXT } from "./idleWakes";
 import { FINISHED_REPORT_WORDS } from "./reportWakes";
+import type { StudioSupervisor } from "./studioSupervisor";
 import { renderWake } from "./wakes";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -51,16 +51,16 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
-describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
+describe("the idle ladder (idle studio recovery, docs/report-sort.md)", () => {
   const { clock, hostClock, clockedSetup, stopped } = idleLadderHarness();
 
-  // FI3-250: a wait on work another crewmate is doing is not idleness. The
-  // ladder reads it as moving, and the sweep resumes the waiting crewmate
+  // A wait on work another helper is doing is not idleness. The
+  // ladder reads it as moving, and the sweep resumes the waiting helper
   // when that work closes - the timed wait's pattern, with the work's close
   // in place of the time.
-  describe("a wait on work underway (FI3-250)", () => {
+  describe("a wait on work underway", () => {
     const resumes = (tasks: TaskService, taskId: string) =>
       tasks
         .timeline(taskId)
@@ -75,9 +75,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         status: "running",
       });
       if (wait === "blocks") {
-        tasks.graph.link(owner.id, taskId, "blocks", "firstmate");
+        tasks.graph.link(owner.id, taskId, "blocks", "gm");
       } else {
-        // The real producers: a failed reading, then the crewmate's declaration.
+        // The real producers: a failed reading, then the helper's declaration.
         const failed = [{ name: "linux-checks", state: "failure" as const }];
         seedDelivery(tasks, taskId, {
           headSha: "head-1",
@@ -107,17 +107,16 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     it.each(["blocks", "baseline"] as const)(
       "a %s wait is moving: no nudge, wake or card past every rung, and the task reads as waiting",
       async (wait) => {
-        const { supervisor, crewmate, ops, sorts, cards, tasks, taskId, at } =
-          await waitingOn(wait);
-        const prompts = crewmate.promptCalls.length;
+        const { supervisor, helper, ops, sorts, cards, tasks, taskId, at } = await waitingOn(wait);
+        const prompts = helper.promptCalls.length;
         for (const at_ of [10, 20, 50, 80, 600]) await at(minutes(at_));
-        expect(crewmate.promptCalls).toHaveLength(prompts);
+        expect(helper.promptCalls).toHaveLength(prompts);
         expect(idleWakes(ops)).toEqual([]);
         expect(cards().filter((card) => card.taskId === taskId)).toEqual([]);
         expect(sorts.filter((row) => row.taskId === taskId).map((row) => row.rule)).toEqual([
           "stopped",
         ]);
-        expect(supervisor.facts.crewStatus(taskId)[0]?.stalled).toBeUndefined();
+        expect(supervisor.facts.studioStatus(taskId)[0]?.stalled).toBeUndefined();
         const record = tasks.get(taskId);
         expect(record && supervisor.postures.workPosture(record)).toEqual({
           state: "idle",
@@ -126,14 +125,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       },
     );
 
-    it("the shared tick wakes a waiting pull request when the default branch's run of its check passes (INF-833 Fix 4)", async () => {
+    it("the shared tick wakes a waiting pull request when the default branch's run of its check passes (HGM-833 Fix 4)", async () => {
       let main = "a".repeat(40);
       let items: { name: string; state: ForgeCheckState }[] = [
         { name: "linux-checks", state: "failure" },
       ];
-      const crewmate = fakeCrewmate();
+      const helper = fakeHelper();
       const harness = wakesThroughInbox(
-        clockedSetup(crewmate, {
+        clockedSetup(helper, {
           readMainChecks: async () => ({ kind: "read", sha: main, items }),
         }),
       );
@@ -144,7 +143,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         repoId: repo.id,
       });
       await settle();
-      await endTurn(crewmate, taskId, "Waiting on the phone failure.");
+      await endTurn(helper, taskId, "Waiting on the phone failure.");
       const owner = seedTask(harness.tasks, {
         id: "main-owner",
         title: "Fix the phone failure",
@@ -178,32 +177,32 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           clock.now,
         ).text,
       ).toContain("Diagnosis recorded");
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       await harness.supervisor.watch.pollCheckWatches(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      await endTurn(crewmate, taskId, "Still waiting for the named baseline work.");
-      // Captain F5: a final reading wakes once per commit; the baseline fix is a new commit.
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      await endTurn(helper, taskId, "Still waiting for the named baseline work.");
+      // Person F5: a final reading wakes once per commit; the baseline fix is a new commit.
       main = "b".repeat(40);
       items = [{ name: "linux-checks", state: "success" }];
       await harness.supervisor.watch.pollCheckWatches(clock.now);
       await settle();
-      expect(crewmate.promptCalls.at(-1)).toContain(
+      expect(helper.promptCalls.at(-1)).toContain(
         "The branch work goes into reports finished checks",
       );
-      expect(crewmate.promptCalls.at(-1)).toContain("Judge whether this clears your declared wait");
-      expect(crewmate.promptCalls.at(-1)).toContain(JSON.stringify(items));
+      expect(helper.promptCalls.at(-1)).toContain("Judge whether this clears your declared wait");
+      expect(helper.promptCalls.at(-1)).toContain(JSON.stringify(items));
       expect(harness.tasks.get(taskId)?.idleSince).toBeNull();
       await harness.supervisor.watch.pollCheckWatches(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 2);
+      expect(helper.promptCalls).toHaveLength(prompts + 2);
     });
 
-    it("a report on a Pi crewmate waiting on work underway wakes nobody", async () => {
-      const { crewmate, ops, sorts, supervisor, taskId } = await waitingOn("baseline");
-      await supervisor.steer.steerCrewmate(taskId, "how is it going?");
+    it("a report on a Pi helper waiting on work underway wakes nobody", async () => {
+      const { helper, ops, sorts, supervisor, taskId } = await waitingOn("baseline");
+      await supervisor.steer.steerHelper(taskId, "how is it going?");
       await settle();
-      await endTurn(crewmate, taskId, "Still waiting on the shared fixture fix.");
+      await endTurn(helper, taskId, "Still waiting on the shared fixture fix.");
       expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "still-moving" });
       expect(ops.filter((line) => line.includes("Still waiting on the shared fixture"))).toEqual(
         [],
@@ -234,21 +233,21 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     ] as const)(
       "a %s wait whose work closed %s is one steer on the task's own lane, once",
       async (wait, closed, words) => {
-        const { supervisor, crewmate, sorts, tasks, taskId, owner, at } = await waitingOn(wait);
+        const { supervisor, helper, sorts, tasks, taskId, owner, at } = await waitingOn(wait);
         await at(minutes(30));
         tasks.close(
           owner.id,
           closed === "done"
-            ? { status: "done", reason: "merged", actor: "captain" }
-            : { status: "dropped", reason: "cancelled", actor: "captain" },
+            ? { status: "done", reason: "merged", actor: "person" }
+            : { status: "dropped", reason: "cancelled", actor: "person" },
         );
         await supervisor.watch.sweepGates(clock.now);
         await settle();
-        expect(crewmate.promptCalls.at(-1)).toBe(words);
+        expect(helper.promptCalls.at(-1)).toBe(words);
         expect(resumes(tasks, taskId)).toHaveLength(1);
         // The wait's end opened a new episode: the turn it starts is the
         // task's own, and its report is sorted like any other.
-        await endTurn(crewmate, taskId, "Carried on from the wait.");
+        await endTurn(helper, taskId, "Carried on from the wait.");
         expect(sorts.at(-1)?.rule).toBe("stopped");
         await supervisor.watch.sweepGates(clock.now);
         await settle();
@@ -256,10 +255,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       },
     );
 
-    // INF-1137 friction 1: a dropped baseline owner must not mask the
-    // other work this crewmate is legitimately waiting on.
+    // A dropped baseline owner must not mask the
+    // other work this helper is legitimately waiting on.
     it("ignores a dropped baseline wait beside live work through every idle rung", async () => {
-      const { supervisor, crewmate, ops, tasks, taskId, owner, at, sorts } =
+      const { supervisor, helper, ops, tasks, taskId, owner, at, sorts } =
         await waitingOn("baseline");
       const live = seedTask(tasks, {
         id: "live-owner",
@@ -294,18 +293,18 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           clock.now,
         ).text,
       ).toContain("Diagnosis recorded");
-      tasks.close(owner.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close(owner.id, { status: "dropped", reason: "cancelled", actor: "person" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      await endTurn(crewmate, taskId, "Still waiting on the remaining fix.");
+      await endTurn(helper, taskId, "Still waiting on the remaining fix.");
       expect(sorts.at(-1)?.rule).toBe("still-moving");
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       const wakes = ops.length;
       for (const step of [10, 20, 50, 80, 600]) await at(minutes(step));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(ops).toHaveLength(wakes);
       expect(resumes(tasks, taskId)).toHaveLength(1);
-      expect(supervisor.facts.crewStatus(taskId)[0]?.stalled).toBeUndefined();
+      expect(supervisor.facts.studioStatus(taskId)[0]?.stalled).toBeUndefined();
       const before = tasks.get(taskId)?.delivery?.ciRepair;
       expect(
         supervisor.intake.unlinkTasks(owner.key, tasks.get(taskId)?.key ?? "", "blocks"),
@@ -324,11 +323,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       "removes a baseline wait by task keys with graph edge %s without erasing check evidence",
       async (graph) => {
         const { supervisor, tasks, taskId, owner } = await waitingOn("baseline");
-        if (graph) tasks.graph.link(owner.id, taskId, "blocks", "firstmate", true);
+        if (graph) tasks.graph.link(owner.id, taskId, "blocks", "gm", true);
         const before = tasks.get(taskId)?.delivery;
         const key = tasks.get(taskId)?.key;
         if (!key) throw new Error("missing waiting task");
-        tasks.close(owner.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+        tasks.close(owner.id, { status: "dropped", reason: "cancelled", actor: "person" });
         expect(supervisor.intake.unlinkTasks(owner.key, key, "related")).toMatch(/^No such link/);
         expect(supervisor.intake.unlinkTasks(owner.key, key, "blocks")).toMatch(/^Removed:/);
         const after = tasks.get(taskId)?.delivery;
@@ -338,122 +337,122 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         const { dependencyTask: _dependency, ...diagnosis } = before?.ciRepair?.diagnoses[0] ?? {};
         expect(after?.ciRepair?.diagnoses).toEqual([diagnosis]);
         expect(tasks.timeline(taskId).filter((event) => event.kind === "unlinked")).toMatchObject([
-          { actor: "firstmate", data: { fromId: owner.id, type: "blocks" } },
+          { actor: "gm", data: { fromId: owner.id, type: "blocks" } },
         ]);
         expect(supervisor.intake.unlinkTasks(owner.key, key, "blocks")).toMatch(/^No such link/);
       },
     );
 
-    // INF-1826, replaying INF-1641's case: INF-1688 waited on INF-1550, whose
-    // work moved to INF-1641. The wait follows the replaced-by link, and the
-    // waiter hears one steer at the carrier's close (the captain's q3: at the
+    // Replaying an earlier task's case: An earlier task waited on an earlier task, whose
+    // work moved to an earlier task. The wait follows the replaced-by link, and the
+    // waiter hears one steer at the carrier's close (the person's q3: at the
     // close only) naming it, its pull request and whose work it took over.
     it("follows a wait to the task carrying the moved work and wakes once at its close", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = clockedSetup(helper);
       const waiting = seedTask(tasks, {
-        id: "inf-1688",
+        id: "hgm-1688",
         title: "Finish self-resolving stalls",
         status: "completed",
         worktreeDir: "/work/waiting",
         sessionFile: "/tmp/waiting.jsonl",
       });
-      const old = seedTask(tasks, { id: "inf-1550", title: "Runbooks piece 0", status: "running" });
+      const old = seedTask(tasks, { id: "hgm-1550", title: "Runbooks piece 0", status: "running" });
       const carrier = seedTask(tasks, {
-        id: "inf-1641",
+        id: "hgm-1641",
         title: "Publish Runbooks piece 0",
         status: "running",
       });
       const loader = seedTask(tasks, {
-        id: "inf-1479",
+        id: "hgm-1479",
         title: "Runbook loader",
         status: "running",
       });
-      tasks.graph.link(loader.id, carrier.id, "related", "firstmate");
-      tasks.graph.link(old.id, waiting.id, "blocks", "crewmate");
+      tasks.graph.link(loader.id, carrier.id, "related", "gm");
+      tasks.graph.link(old.id, waiting.id, "blocks", "helper");
       supervisor.watch.reconcileIdle(clock.now);
       clock.now += minutes(30);
-      const before = crewmate.promptCalls.length;
+      const before = helper.promptCalls.length;
       tasks.dropWithChildren(old.id, {
         reason: "its branch moved to a fresh task",
-        actor: "firstmate",
+        actor: "gm",
         replacedBy: carrier.id,
       });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
       // No premature "dropped, carry on": the wait is on the carrier now.
-      expect(crewmate.promptCalls).toHaveLength(before);
+      expect(helper.promptCalls).toHaveLength(before);
       expect(tasks.graph.blockers(waiting.id).map((row) => row.id)).toEqual([carrier.id]);
 
       clock.now += minutes(60);
       seedDelivery(tasks, carrier.id, { prNumber: 412 });
-      tasks.close(carrier.id, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(carrier.id, { status: "done", reason: "merged", actor: "person" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls.slice(before)).toHaveLength(1);
-      expect(crewmate.promptCalls.at(-1)).toContain(
+      expect(helper.promptCalls.slice(before)).toHaveLength(1);
+      expect(helper.promptCalls.at(-1)).toContain(
         `${carrier.key} "Publish Runbooks piece 0" (PR #412), which took over the work of ${old.key} that your task could not merge before, is done.`,
       );
       await supervisor.watch.sweepGates(clock.now + minutes(5));
       await settle();
-      expect(crewmate.promptCalls.slice(before)).toHaveLength(1);
+      expect(helper.promptCalls.slice(before)).toHaveLength(1);
     });
 
-    // INF-1826 (the captain's q4): a replaced-by link written after the
+    // An earlier task (the person's q4): a replaced-by link written after the
     // waiter heard the old task was dropped is one steer naming the new task.
     it("tells a waiter already told of the drop once that the work goes on in another task", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = clockedSetup(helper);
       const waiting = seedTask(tasks, {
-        id: "inf-1688",
+        id: "hgm-1688",
         title: "Finish self-resolving stalls",
         status: "completed",
         worktreeDir: "/work/waiting",
         sessionFile: "/tmp/waiting.jsonl",
       });
-      const old = seedTask(tasks, { id: "inf-1550", title: "Runbooks piece 0", status: "running" });
+      const old = seedTask(tasks, { id: "hgm-1550", title: "Runbooks piece 0", status: "running" });
       const carrier = seedTask(tasks, {
-        id: "inf-1641",
+        id: "hgm-1641",
         title: "Publish Runbooks piece 0",
         status: "running",
       });
-      tasks.graph.link(old.id, waiting.id, "blocks", "crewmate");
+      tasks.graph.link(old.id, waiting.id, "blocks", "helper");
       supervisor.watch.reconcileIdle(clock.now);
       clock.now += minutes(30);
-      tasks.close(old.id, { status: "dropped", reason: "cancelled", actor: "firstmate" });
+      tasks.close(old.id, { status: "dropped", reason: "cancelled", actor: "gm" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls.at(-1)).toContain("was dropped and no longer holds it");
-      await endTurn(crewmate, waiting.id, "Carrying on.");
-      const told = crewmate.promptCalls.length;
+      expect(helper.promptCalls.at(-1)).toContain("was dropped and no longer holds it");
+      await endTurn(helper, waiting.id, "Carrying on.");
+      const told = helper.promptCalls.length;
 
       clock.now += minutes(10);
-      tasks.graph.link(old.id, carrier.id, "replaced-by", "firstmate");
+      tasks.graph.link(old.id, carrier.id, "replaced-by", "gm");
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls.slice(told)).toEqual([
+      expect(helper.promptCalls.slice(told)).toEqual([
         expect.stringContaining(
           `${old.key} "Runbooks piece 0", which you heard was dropped, goes on in ${carrier.key} "Publish Runbooks piece 0", so your task waits on ${carrier.key} now`,
         ),
       ]);
-      await endTurn(crewmate, waiting.id, "Waiting on the carrier.");
+      await endTurn(helper, waiting.id, "Waiting on the carrier.");
       await supervisor.watch.sweepGates(clock.now + minutes(5));
       await settle();
-      expect(crewmate.promptCalls.slice(told)).toHaveLength(1);
+      expect(helper.promptCalls.slice(told)).toHaveLength(1);
 
       clock.now += minutes(60);
-      tasks.close(carrier.id, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(carrier.id, { status: "done", reason: "merged", actor: "person" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls.slice(told)).toHaveLength(2);
-      expect(crewmate.promptCalls.at(-1)).toContain(
+      expect(helper.promptCalls.slice(told)).toHaveLength(2);
+      expect(helper.promptCalls.at(-1)).toContain(
         `which took over the work of ${old.key} that your task could not merge before, is done.`,
       );
     });
 
     it("goes out once across a restart: the inbox remembers the resume, not the process", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks, db, paths, workspace } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks, db, paths, workspace } = clockedSetup(helper);
       const waiting = seedTask(tasks, {
         id: "waiting",
         title: "Ship the gauge",
@@ -467,37 +466,37 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         title: "Fix the shared fixture",
         status: "running",
       });
-      tasks.graph.link(owner.id, waiting.id, "blocks", "firstmate");
+      tasks.graph.link(owner.id, waiting.id, "blocks", "gm");
       supervisor.watch.reconcileIdle(clock.now);
       clock.now += minutes(30);
-      tasks.close(owner.id, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(owner.id, { status: "done", reason: "merged", actor: "person" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls.at(-1)).toContain('"Fix the shared fixture", which your task');
+      expect(helper.promptCalls.at(-1)).toContain('"Fix the shared fixture", which your task');
       const resumeRows = (inbox: InboxStore) =>
         [...inbox.allFor(waiting.id), ...inbox.inFlight(waiting.id)].filter(
           (row) => row.facts?.kind === "dependency-closed",
         );
       // The app stops mid-turn; a fresh process reads the same database.
-      const again = fakeCrewmate();
+      const again = fakeHelper();
       const inbox = new InboxStore(db, { now: hostClock });
       const restarted = reboot(
         { paths, db, workspace },
         vi.fn(async () => again),
         { now: hostClock, inbox },
       );
-      restarted.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
+      restarted.setGmHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
       expect(resumeRows(inbox)).toHaveLength(1);
       await restarted.watch.sweepGates(clock.now);
       await settle();
       expect(resumeRows(inbox)).toHaveLength(1);
     });
 
-    // INF-4517 piece 3, done item 4: a part started on its base's approved version hears once
+    // Done item 4: a part started on its base's approved version hears once
     // when the base loses its approval, and its merge waits.
     it("tells a part built on an approved version once each time an approval of its base ends", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = clockedSetup(helper);
       const head = "4c2e8a1f6b3d9e7a5c1f8b2d4e6a9c3f7b1d5e8a";
       const base = seedTask(tasks, {
         id: "base",
@@ -518,14 +517,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           built_on: { task: base.key, branch: "heygm/csv-export-a1b2", head },
         },
       });
-      tasks.graph.link(base.id, later.id, "blocks", "firstmate");
+      tasks.graph.link(base.id, later.id, "blocks", "gm");
       const approval = (status: "standing" | "revoked", id = "approval-base") =>
         seedDelivery(tasks, base.id, {
           mergeAuthorization: {
             version: 1,
             id,
             generation: 1,
-            issuer: "captain",
+            issuer: "person",
             at: 1,
             card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
             target: {
@@ -544,24 +543,24 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           },
         });
       approval("standing");
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
 
       approval("revoked");
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toContain(
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toContain(
         renderWake(baseApprovalEndedWake({ id: base.id, key: base.key, title: base.title, head })),
       );
       clock.now += minutes(30);
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
 
-      await endTurn(crewmate, later.id, "Waiting for the export to be approved again.");
+      await endTurn(helper, later.id, "Waiting for the export to be approved again.");
       approval("standing", "approval-base-again");
       await supervisor.watch.sweepGates(clock.now);
       await settle();
@@ -569,15 +568,15 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       clock.now += minutes(30);
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 2);
+      expect(helper.promptCalls).toHaveLength(prompts + 2);
 
       // The base closes without merging while approved: it is never approved again, so no
-      // ended-approval steer; the part hears once that its base will not merge (INF-5269 part 3).
-      await endTurn(crewmate, later.id, "Waiting for the export to be approved again.");
+      // ended-approval steer; the part hears once that its base will not merge.
+      await endTurn(helper, later.id, "Waiting for the export to be approved again.");
       approval("standing", "approval-base-third");
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      tasks.close(base.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      tasks.close(base.id, { status: "dropped", reason: "cancelled", actor: "person" });
       approval("revoked", "approval-base-third");
       clock.now += minutes(30);
       await supervisor.watch.sweepGates(clock.now);
@@ -597,11 +596,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         }),
       );
       const heard = () => [
-        ...crewmate.promptCalls,
-        ...vi.mocked(crewmate.steer).mock.calls.map(([text]) => String(text)),
+        ...helper.promptCalls,
+        ...vi.mocked(helper.steer).mock.calls.map(([text]) => String(text)),
       ];
       expect(heard().filter((text) => text.includes(ended))).toHaveLength(2);
-      expect(crewmate.promptCalls.at(-1)).toContain(closed);
+      expect(helper.promptCalls.at(-1)).toContain(closed);
       expect(heard().some((text) => text.includes("was dropped and no longer holds it"))).toBe(
         false,
       );
@@ -610,15 +609,15 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await settle();
       expect(heard().filter((text) => text.includes(closed))).toHaveLength(1);
 
-      // INF-5297's review: that steer stands for the drop, so a replacement linked later is
-      // named once (INF-1826's wait-moved), as for a waiter told of the drop the usual way.
-      await endTurn(crewmate, later.id, "Reported to the GM.");
+      // A review: that steer stands for the drop, so a replacement linked later is
+      // named once (an earlier task's wait-moved), as for a waiter told of the drop the usual way.
+      await endTurn(helper, later.id, "Reported to the GM.");
       const carrier = seedTask(tasks, {
         id: "carrier",
         title: "Add the CSV export again",
         status: "running",
       });
-      tasks.graph.link(base.id, carrier.id, "replaced-by", "firstmate");
+      tasks.graph.link(base.id, carrier.id, "replaced-by", "gm");
       clock.now += minutes(10);
       await supervisor.watch.sweepGates(clock.now);
       await settle();
@@ -631,11 +630,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ).toHaveLength(1);
     });
 
-    // INF-5269 part 3: a part hears once for each newer version its base is approved at,
+    // A part hears once for each newer version its base is approved at,
     // whether by a new approval or a kept approval's repair, naming both versions.
     it("tells a part built on an approved version once for each newer approved version of its base", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = clockedSetup(helper);
       const head = "4c2e8a1f6b3d9e7a5c1f8b2d4e6a9c3f7b1d5e8a";
       const newer = "7d1b3f5a9c2e4d6f8a1b3c5e7f9a2b4d6c8e1f3a";
       const repaired = "2e4f6a8c1d3b5e7f9a2c4e6b8d1f3a5c7e9b2d4f";
@@ -657,14 +656,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           built_on: { task: base.key, branch: "heygm/csv-export-a1b2", head },
         },
       });
-      tasks.graph.link(base.id, later.id, "blocks", "firstmate");
+      tasks.graph.link(base.id, later.id, "blocks", "gm");
       const approval = (approvedHead: string, lineage: string[] = []) =>
         seedDelivery(tasks, base.id, {
           mergeAuthorization: {
             version: 1,
             id: `approval-${approvedHead}`,
             generation: 1,
-            issuer: "captain",
+            issuer: "person",
             at: 1,
             card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
             target: {
@@ -704,8 +703,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           }),
         );
       const heard = () => [
-        ...crewmate.promptCalls,
-        ...vi.mocked(crewmate.steer).mock.calls.map(([text]) => String(text)),
+        ...helper.promptCalls,
+        ...vi.mocked(helper.steer).mock.calls.map(([text]) => String(text)),
       ];
       const sweep = async () => {
         clock.now += minutes(30);
@@ -714,22 +713,22 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       };
 
       approval(head);
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       await sweep();
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
 
       approval(newer);
       await sweep();
       await sweep();
       expect(heard().filter((text) => text.includes(moved(newer)))).toHaveLength(1);
 
-      await endTurn(crewmate, later.id, "Moved onto the newer export.");
+      await endTurn(helper, later.id, "Moved onto the newer export.");
       approval(newer, [repaired]);
       await sweep();
       await sweep();
       expect(heard().filter((text) => text.includes(moved(repaired)))).toHaveLength(1);
 
-      await endTurn(crewmate, later.id, "Moved onto the repaired export.");
+      await endTurn(helper, later.id, "Moved onto the repaired export.");
       tasks.placement.setBuiltOn(later.id, {
         task: base.key,
         branch: "heygm/csv-export-a1b2",
@@ -740,12 +739,12 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(heard()).toHaveLength(told);
     });
 
-    // INF-6854's reviews: a part told to rebuild on an open batch version that carries its base's
+    // A reviews: a part told to rebuild on an open batch version that carries its base's
     // newer approved version reaches that version there, so it is not also told to follow the
     // base; once that batch is combined again without it, the old tell reaches nothing.
     it("tells a part told to rebuild on an open batch carrying its base's newer version nothing about that version, until that batch no longer carries it", async () => {
-      const crewmate = fakeCrewmate();
-      const harness = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const harness = clockedSetup(helper);
       const { supervisor, tasks } = harness;
       const { repo } = await harness.repos.setup({ kind: "init", name: "meter" });
       const head = "4c2e8a1f6b3d9e7a5c1f8b2d4e6a9c3f7b1d5e8a";
@@ -770,13 +769,13 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           built_on: { task: base.key, branch: "heygm/csv-export-a1b2", head },
         },
       });
-      tasks.graph.link(base.id, later.id, "blocks", "firstmate");
+      tasks.graph.link(base.id, later.id, "blocks", "gm");
       seedDelivery(tasks, base.id, {
         mergeAuthorization: {
           version: 1,
           id: "approval-newer",
           generation: 1,
-          issuer: "captain",
+          issuer: "person",
           at: 1,
           card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
           target: {
@@ -805,8 +804,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         }),
       );
       const heard = () => [
-        ...crewmate.promptCalls,
-        ...vi.mocked(crewmate.steer).mock.calls.map(([text]) => String(text)),
+        ...helper.promptCalls,
+        ...vi.mocked(helper.steer).mock.calls.map(([text]) => String(text)),
       ];
       const sweep = async () => {
         clock.now += minutes(30);
@@ -866,11 +865,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(heard().filter((text) => text.includes(moved))).toHaveLength(1);
     });
 
-    // INF-5297's review: the steer about a closed base names the newest version its ended
+    // A review: the steer about a closed base names the newest version its ended
     // approval covered, which the part may have been brought onto.
     it("names the repaired version too when a base closes after its kept repair, before the part followed it", async () => {
-      const crewmate = fakeCrewmate();
-      const { supervisor, tasks } = clockedSetup(crewmate);
+      const helper = fakeHelper();
+      const { supervisor, tasks } = clockedSetup(helper);
       const head = "4c2e8a1f6b3d9e7a5c1f8b2d4e6a9c3f7b1d5e8a";
       const repaired = "2e4f6a8c1d3b5e7f9a2c4e6b8d1f3a5c7e9b2d4f";
       const base = seedTask(tasks, {
@@ -891,14 +890,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           built_on: { task: base.key, branch: "heygm/csv-export-a1b2", head },
         },
       });
-      tasks.graph.link(base.id, later.id, "blocks", "firstmate");
+      tasks.graph.link(base.id, later.id, "blocks", "gm");
       const approval = (approvedHead: string, lineage: string[] = []) =>
         seedDelivery(tasks, base.id, {
           mergeAuthorization: {
             version: 1,
             id: `approval-${approvedHead}`,
             generation: 1,
-            issuer: "captain",
+            issuer: "person",
             at: 1,
             card: { id: "merge-card", offerId: "offer-1", actionId: "merge" },
             target: {
@@ -927,8 +926,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           },
         });
       const heard = () => [
-        ...crewmate.promptCalls,
-        ...vi.mocked(crewmate.steer).mock.calls.map(([text]) => String(text)),
+        ...helper.promptCalls,
+        ...vi.mocked(helper.steer).mock.calls.map(([text]) => String(text)),
       ];
       const sweep = async () => {
         clock.now += minutes(30);
@@ -936,12 +935,12 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         await settle();
       };
 
-      // INF-5297's review: the base is repaired and then dropped before anything moved the
+      // A review: the base is repaired and then dropped before anything moved the
       // part's recorded base, so the part may hold either version; the steer names both.
       approval(head, [repaired]);
       await sweep();
-      await endTurn(crewmate, later.id, "Brought my branch onto the repaired export.");
-      tasks.close(base.id, { status: "dropped", reason: "cancelled", actor: "captain" });
+      await endTurn(helper, later.id, "Brought my branch onto the repaired export.");
+      tasks.close(base.id, { status: "dropped", reason: "cancelled", actor: "person" });
       await sweep();
       await sweep();
       const closed = renderWake(
@@ -959,16 +958,16 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     });
 
     it("after the resume the ladder reads the task on its own clock again", async () => {
-      const { supervisor, crewmate, tasks, taskId, owner, at } = await waitingOn("blocks");
-      tasks.close(owner.id, { status: "done", reason: "merged", actor: "captain" });
+      const { supervisor, helper, tasks, taskId, owner, at } = await waitingOn("blocks");
+      tasks.close(owner.id, { status: "done", reason: "merged", actor: "person" });
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      await endTurn(crewmate, taskId, "Nothing left but the merge.");
+      await endTurn(helper, taskId, "Nothing left but the merge.");
       const resumedIdle = tasks.get(taskId)?.idleSince ?? 0;
       clock.now = resumedIdle + minutes(10);
       supervisor.watch.reconcileIdle(clock.now);
       await settle();
-      expect(crewmate.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
+      expect(helper.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
       // The sweep never resumes it twice, however long it then sits.
       await at(minutes(600));
       await supervisor.watch.sweepGates(clock.now);
@@ -979,8 +978,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     });
 
     it("is no resume for a continuation its origin's close started, or a wait declared on work already done", async () => {
-      const crewmate = fakeCrewmate();
-      const harness = wakesThroughInbox(clockedSetup(crewmate));
+      const helper = fakeHelper();
+      const harness = wakesThroughInbox(clockedSetup(helper));
       const { supervisor, tasks } = harness;
       const origin = seedTask(tasks, { id: "origin", title: "Land the API", status: "running" });
       const { taskId } = await supervisor.intake.commission({
@@ -990,16 +989,16 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
       expect(tasks.get(taskId)?.status).toBe("open");
       clock.now += minutes(5);
-      tasks.close(origin.id, { status: "done", reason: "merged", actor: "captain" });
+      tasks.close(origin.id, { status: "done", reason: "merged", actor: "person" });
       clock.now += 1;
       await supervisor.watch.sweepGates(clock.now);
       await settle();
       expect(tasks.get(taskId)?.status).toBe("active");
-      await endTurn(crewmate, taskId, "Shown in Settings.");
-      const prompts = crewmate.promptCalls.length;
+      await endTurn(helper, taskId, "Shown in Settings.");
+      const prompts = helper.promptCalls.length;
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(resumes(tasks, taskId)).toEqual([]);
 
       // A baseline wait named work that was already done: the declaration's
@@ -1028,41 +1027,41 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(declared.text).toContain("is already done: bring your change up to date");
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(resumes(tasks, taskId)).toEqual([]);
     });
 
-    it("a wait on unstarted work beside it climbs as before: that work is the Firstmate's to start", async () => {
-      const { crewmate, tasks, taskId, at } = await waitingOn("blocks");
+    it("a wait on unstarted work beside it climbs as before: that work is the GM's to start", async () => {
+      const { helper, tasks, taskId, at } = await waitingOn("blocks");
       const planned = seedTask(tasks, {
         id: "dep-planned",
         title: "Rotate the signing key",
         status: "queued",
         startPolicy: "on-request",
       });
-      tasks.graph.link(planned.id, taskId, "blocks", "firstmate");
+      tasks.graph.link(planned.id, taskId, "blocks", "gm");
       await at(minutes(10));
-      expect(crewmate.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
+      expect(helper.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
     });
 
-    // INF-6853's no-hold choice: a link alone models a wait on work the
-    // captain stopped, with no hold beside it to keep the ladder quiet.
-    it("a wait only on work the captain stopped is theirs: no nudge, wake or card past every rung, and the task still reads as waiting on that work", async () => {
-      const { supervisor, crewmate, ops, cards, tasks, taskId, at } = await stopped();
+    // An earlier task's no-hold choice: a link alone models a wait on work the
+    // person stopped, with no hold beside it to keep the ladder quiet.
+    it("a wait only on work the person stopped is theirs: no nudge, wake or card past every rung, and the task still reads as waiting on that work", async () => {
+      const { supervisor, helper, ops, cards, tasks, taskId, at } = await stopped();
       const release = seedTask(tasks, {
         id: "stable-release",
         title: "Promote a stable that lists Windows",
         status: "queued",
         startPolicy: "on-request",
       });
-      expect(tasks.starts.declareCaptainStop(release.id, "firstmate").ok).toBe(true);
-      tasks.graph.link(release.id, taskId, "blocks", "firstmate");
-      const prompts = crewmate.promptCalls.length;
+      expect(tasks.starts.declarePersonStop(release.id, "gm").ok).toBe(true);
+      tasks.graph.link(release.id, taskId, "blocks", "gm");
+      const prompts = helper.promptCalls.length;
       for (const at_ of [10, 20, 50, 80, 600]) await at(minutes(at_));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(idleWakes(ops)).toEqual([]);
       expect(cards().filter((card) => card.taskId === taskId)).toEqual([]);
-      expect(supervisor.facts.crewStatus(taskId)[0]?.stalled).toBeUndefined();
+      expect(supervisor.facts.studioStatus(taskId)[0]?.stalled).toBeUndefined();
       const record = tasks.get(taskId);
       expect(record && supervisor.postures.workPosture(record)).toEqual({
         state: "idle",
@@ -1070,11 +1069,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
     });
 
-    // INF-7250 finding 3, which the captain chose to start: a plan's step only
-    // the captain can do is its own task with its own card, and a part waiting
-    // on it waits on them, not on a start the first mate owes.
-    it("a wait only on a step only the captain can do is theirs: no nudge or wake past every rung", async () => {
-      const { crewmate, ops, tasks, taskId, at } = await stopped();
+    // Which the person chose to start: a plan's step only
+    // the person can do is its own task with its own card, and a part waiting
+    // on it waits on them, not on a start the GM owes.
+    it("a wait only on a step only the person can do is theirs: no nudge or wake past every rung", async () => {
+      const { helper, ops, tasks, taskId, at } = await stopped();
       seedTask(tasks, {
         id: "gemini-plan",
         title: "Plan the Gemini sign-in",
@@ -1097,7 +1096,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           },
         ],
       });
-      tasks.close("gemini-plan", { status: "done", reason: "answered", actor: "captain" });
+      tasks.close("gemini-plan", { status: "done", reason: "answered", actor: "person" });
       // A plan of steps alone files no part, so its filing is never called.
       const started = startPlan(
         {
@@ -1113,10 +1112,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const step =
         "filed" in started ? started.filed.find((entry) => entry.kind === "step")?.task : undefined;
       if (!step) throw new Error("the plan's step filed no task");
-      tasks.graph.link(step.id, taskId, "blocks", "firstmate");
-      const prompts = crewmate.promptCalls.length;
+      tasks.graph.link(step.id, taskId, "blocks", "gm");
+      const prompts = helper.promptCalls.length;
       for (const at_ of [10, 20, 50, 80, 600]) await at(minutes(at_));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(idleWakes(ops)).toEqual([]);
     });
   });
@@ -1129,33 +1128,33 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     const heldWakes = (ops: string[]) =>
       ops.filter((line) => line.includes("is held for the user"));
 
-    it("a captain gate on the active record is read while it stands, and the sweep heals one nothing holds", async () => {
-      const { supervisor, crewmate, ops, taskId, tasks, at } = await stopped();
-      tasks.placement.setGate(taskId, { kind: "captain", ref: HEAD, reason: "the CI cap" });
-      const prompts = crewmate.promptCalls.length;
+    it("a person gate on the active record is read while it stands, and the sweep heals one nothing holds", async () => {
+      const { supervisor, helper, ops, taskId, tasks, at } = await stopped();
+      tasks.placement.setGate(taskId, { kind: "person", ref: HEAD, reason: "the CI cap" });
+      const prompts = helper.promptCalls.length;
       await at(minutes(10));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       await at(minutes(20));
       expect(idleWakes(ops)).toEqual([]);
       expect(heldWakes(ops)).toHaveLength(1);
-      expect(heldWakes(ops)[0]).toContain('"held": "captain-gate"');
+      expect(heldWakes(ops)[0]).toContain('"held": "person-gate"');
       // No card and no cap holds it, so the tick's sweep clears it, and the
       // clear restarts the clock: the nudge is ten minutes out, not now.
       const healedAt = clock.now;
       await supervisor.watch.sweepGates(healedAt);
       expect(tasks.get(taskId)?.gate).toBeNull();
       expect(tasks.get(taskId)?.idleSince).toBe(healedAt);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
     });
 
     it("a timed wait on the active record holds the ladder, and the sweep ends it with one steer", async () => {
-      const { supervisor, crewmate, ops, taskId, tasks, idleSince, at } = await stopped();
+      const { supervisor, helper, ops, taskId, tasks, idleSince, at } = await stopped();
       const until = idleSince + minutes(30);
       tasks.placement.setGate(taskId, { kind: "at-time", until, reason: "checks settle" });
       expect(tasks.graph.flagsOf(tasks.get(taskId) as TaskRecord).held).toBe(true);
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       await at(minutes(29));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       await supervisor.watch.sweepGates(clock.now);
       expect(tasks.get(taskId)?.gate).toMatchObject({ kind: "at-time", until });
 
@@ -1164,9 +1163,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await settle();
       const steeredAt = clock.now;
       // One steer on the task's own lane, the supervisor's, never a dispatch.
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      // The wake's whole words are the crewmate words table's.
-      expect(crewmate.promptCalls.at(-1)).toContain("was waiting for has come (checks settle).");
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      // The wake's whole words are the helper words table's.
+      expect(helper.promptCalls.at(-1)).toContain("was waiting for has come (checks settle).");
       expect(tasks.get(taskId)).toMatchObject({ status: "active", gate: null });
       const steered = tasks
         .timeline(taskId)
@@ -1175,25 +1174,25 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(steered).toMatchObject({ actor: "supervisor" });
       expect(tasks.timeline(taskId).filter((event) => event.kind === "dispatched")).toHaveLength(1);
       // Its turn is the task's own: a fresh episode, not a ladder turn.
-      await endTurn(crewmate, taskId, "Checks are green.");
+      await endTurn(helper, taskId, "Checks are green.");
       expect(tasks.get(taskId)?.idleSince).toBeGreaterThanOrEqual(steeredAt);
       expect(idleWakes(ops)).toEqual([]);
     });
 
-    // INF-5145 part 1: the first mate holds a started task that only waits on
+    // The GM holds a started task that only waits on
     // something no message speeds, past every rung's time, with no card.
-    it("the first mate's hold keeps a started task quiet past every rung, then ends it with one steer", async () => {
-      const { supervisor, crewmate, ops, cards, taskId, tasks, idleSince, at } = await stopped();
+    it("the GM's hold keeps a started task quiet past every rung, then ends it with one steer", async () => {
+      const { supervisor, helper, ops, cards, taskId, tasks, idleSince, at } = await stopped();
       const until = idleSince + minutes(6 * 60);
       const reason = "the Windows run installing the alpha";
       expect(tasks.turns.hold(taskId, { until, reason })).toMatchObject({ ok: true });
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       for (const rung of [10, 20, 50, 80, 6 * 60 - 1]) {
         await at(minutes(rung));
         await supervisor.watch.sweepGates(clock.now);
         await settle();
       }
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(idleWakes(ops)).toEqual([]);
       expect(cards().filter((card) => card.taskId === taskId)).toEqual([]);
       expect(tasks.get(taskId)?.gate).toMatchObject({ kind: "at-time", until, reason });
@@ -1201,18 +1200,18 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await at(minutes(6 * 60 + 1));
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
       expect(tasks.get(taskId)?.gate).toBeNull();
     });
 
-    function firstmateUpdateTask(harness: { supervisor: CrewSupervisor; tasks: TaskService }) {
-      const delegate = firstmateTaskTools({
+    function gmUpdateTask(harness: { supervisor: StudioSupervisor; tasks: TaskService }) {
+      const delegate = gmTaskTools({
         options: { supervisor: harness.supervisor, tasks: harness.tasks },
-        turn: { replyFacts: {}, origin: "captain-turn" },
+        turn: { replyFacts: {}, origin: "person-turn" },
         asks: { attach: () => {} },
         noteDelivery: () => {},
-      } as unknown as FirstmateTaskToolsHost);
+      } as unknown as GmTaskToolsHost);
       const tool = piToolsOf(createTaskTools(delegate)).find(
         (entry) => entry.name === "update_task",
       ) as unknown as {
@@ -1221,17 +1220,17 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       return async (params: unknown) => (await tool.execute("hold", params)).content[0]?.text;
     }
 
-    // INF-5145 part 1: the stall wake's own way, taken through update_task,
+    // The stall wake's own way, taken through update_task,
     // ends the stall: the task no longer reads stalled, no rung follows, and
     // its time brings one steer.
     it("the hold the stall wake offers, taken through update_task, ends the stall until its time", async () => {
       const harness = await stopped();
-      const { supervisor, crewmate, ops, cards, taskId, idleSince, at } = harness;
+      const { supervisor, helper, ops, cards, taskId, idleSince, at } = harness;
       await at(minutes(10));
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
       await at(minutes(20));
       expect(idleWakes(ops)).toHaveLength(1);
-      expect(supervisor.facts.crewStatus(taskId)[0]?.stalled).toBe("stalled 20m · 1 wake");
+      expect(supervisor.facts.studioStatus(taskId)[0]?.stalled).toBe("stalled 20m · 1 wake");
       const wake = idleWakes(ops)[0] ?? "";
       const block = JSON.parse(wake.slice(wake.indexOf("```json") + 7, wake.lastIndexOf("```")));
       const way = block.ways.find(
@@ -1239,13 +1238,13 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       );
       const until = idleSince + minutes(6 * 60);
       const reason = "the Windows run installing the alpha";
-      const text = await firstmateUpdateTask(harness)({
+      const text = await gmUpdateTask(harness)({
         ...way.args,
         hold: { until: new Date(until).toISOString(), reason },
       });
       expect(text).toContain("Held");
-      expect(supervisor.facts.crewStatus(taskId)[0]?.stalled).toBeUndefined();
-      const prompts = crewmate.promptCalls.length;
+      expect(supervisor.facts.studioStatus(taskId)[0]?.stalled).toBeUndefined();
+      const prompts = helper.promptCalls.length;
       for (const rung of [50, 80, 3 * 60, 6 * 60 - 1]) {
         await at(minutes(rung));
         await supervisor.watch.sweepGates(clock.now);
@@ -1253,61 +1252,61 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       }
       expect(idleWakes(ops)).toHaveLength(1);
       expect(cards().filter((card) => card.taskId === taskId)).toEqual([]);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
 
       await at(minutes(6 * 60 + 1));
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
     });
 
-    // INF-5145 part 1: a hold replaces a check-back the crewmate set, even one
+    // A hold replaces a check-back the helper set, even one
     // ending at the same moment, so its end is never read as an unowned timer.
     it("a hold at the time of an earlier check-back still ends with its steer", async () => {
       const harness = await stopped();
-      const { supervisor, crewmate, taskId, tasks } = harness;
+      const { supervisor, helper, taskId, tasks } = harness;
       tasks.turns.recordReport(taskId, {
         text: "Waiting on the Windows run.",
         declared: { checkBack: { minutes: 6 * 60, waitingFor: "the Windows run" } },
       });
       const until = tasks.get(taskId)?.delivery?.checkBack?.until ?? 0;
       const reason = "the Windows run installing the alpha";
-      const text = await firstmateUpdateTask(harness)({
+      const text = await gmUpdateTask(harness)({
         task: taskId,
         hold: { until: new Date(until).toISOString(), reason },
       });
       expect(text).toContain("Held");
       expect(tasks.get(taskId)?.delivery?.checkBack).toBeUndefined();
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       clock.now = until + minutes(1);
       await supervisor.watch.sweepGates(clock.now);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toContain(`was waiting for has come (${reason}).`);
     });
 
-    // INF-5145 part 1: any turn ends a hold, so it never hides a task that is
+    // Any turn ends a hold, so it never hides a task that is
     // working again; the reminders count from that turn.
     it("a turn in the middle of a hold ends it, and the nudge counts from that turn", async () => {
-      const { supervisor, crewmate, taskId, tasks, idleSince, at } = await stopped();
+      const { supervisor, helper, taskId, tasks, idleSince, at } = await stopped();
       tasks.turns.hold(taskId, { until: idleSince + minutes(6 * 60), reason: "the alpha" });
       await at(minutes(30));
-      await supervisor.steer.steerCrewmate(taskId, "the run printed a warning; look at it");
+      await supervisor.steer.steerHelper(taskId, "the run printed a warning; look at it");
       await settle();
       expect(tasks.get(taskId)?.gate).toBeNull();
-      await endTurn(crewmate, taskId, "The warning is harmless.");
+      await endTurn(helper, taskId, "The warning is harmless.");
       const turnIdle = tasks.get(taskId)?.idleSince ?? 0;
       expect(turnIdle).toBeGreaterThanOrEqual(idleSince + minutes(30));
       clock.now = turnIdle + STALL_WAKE_MS;
       supervisor.watch.reconcileIdle(clock.now);
       await settle();
-      expect(crewmate.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
+      expect(helper.promptCalls.at(-1)).toBe(IDLE_NUDGE_TEXT);
     });
 
-    // INF-1244: INF-1191's crewmate ended its turn with a test run waiting
+    // An earlier task's helper ended its turn with a test run waiting
     // silently on a lock, and nothing read it until the job's bound.
-    describe("a check-back on a running job (INF-1244)", () => {
+    describe("a check-back on a running job", () => {
       const TEST_RUN = "pnpm test:unit && pnpm test:phone";
       const checkBackAsks = (prompts: string[]) =>
         prompts.filter((prompt) => prompt.includes("Report again with check_back"));
@@ -1323,19 +1322,19 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       }
 
       it("a turn that ends with a job running and names no time is asked once for one", async () => {
-        const { supervisor, crewmate, taskId } = await withJob();
+        const { supervisor, helper, taskId } = await withJob();
         // `stopped` ended the first turn with the job running: one ask went out.
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
-        expect(checkBackAsks(crewmate.promptCalls)[0]).toContain(`"${TEST_RUN}"`);
-        await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
+        expect(checkBackAsks(helper.promptCalls)).toHaveLength(1);
+        expect(checkBackAsks(helper.promptCalls)[0]).toContain(`"${TEST_RUN}"`);
+        await supervisor.steer.steerHelper(taskId, "rebase onto main");
         await settle();
-        await endTurn(crewmate, taskId, "Rebased; the tests still run.");
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
+        await endTurn(helper, taskId, "Rebased; the tests still run.");
+        expect(checkBackAsks(helper.promptCalls)).toHaveLength(1);
       });
 
-      it("holds the task until its time, then wakes the crewmate naming the job and its age", async () => {
-        const { supervisor, crewmate, specs, tasks, taskId, idleSince, at } = await withJob();
-        await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
+      it("holds the task until its time, then wakes the helper naming the job and its age", async () => {
+        const { supervisor, helper, specs, tasks, taskId, idleSince, at } = await withJob();
+        await supervisor.steer.steerHelper(taskId, "rebase onto main");
         await settle();
         expect(() =>
           specs[0]?.onReport?.("Waiting on the tests.", undefined, {
@@ -1351,30 +1350,30 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           },
         );
         expect(receipt).toContain("wakes you in 20m");
-        await endTurn(crewmate, taskId);
+        await endTurn(helper, taskId);
         const reportedAt = clock.now;
         expect(tasks.get(taskId)?.gate).toEqual({
           kind: "at-time",
           until: reportedAt + minutes(20),
           reason: "the unit tests, then the native gate",
         });
-        // The crew line reads the durations it would otherwise guess.
+        // The studio line reads the durations it would otherwise guess.
         clock.now = reportedAt + minutes(5);
-        expect(supervisor.facts.crewStatus(taskId)[0]).toMatchObject({
+        expect(supervisor.facts.studioStatus(taskId)[0]).toMatchObject({
           job: `running ${formatDurationShort(clock.now - idleSince)}: ${TEST_RUN}`,
           reported: "5m ago",
           checkBack: "in 15m: the unit tests, then the native gate",
         });
-        const prompts = crewmate.promptCalls.length;
+        const prompts = helper.promptCalls.length;
         await at(reportedAt - idleSince + minutes(19));
         await supervisor.watch.sweepGates(clock.now);
-        expect(crewmate.promptCalls).toHaveLength(prompts);
+        expect(helper.promptCalls).toHaveLength(prompts);
 
         clock.now = reportedAt + minutes(20);
         await supervisor.watch.sweepGates(clock.now);
         await settle();
-        expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-        const wake = crewmate.promptCalls.at(-1);
+        expect(helper.promptCalls).toHaveLength(prompts + 1);
+        const wake = helper.promptCalls.at(-1);
         expect(wake).toContain("(the unit tests, then the native gate)");
         expect(wake).toContain(
           `still running after ${formatDurationShort(clock.now - idleSince)}: "${TEST_RUN}"`,
@@ -1383,13 +1382,13 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
 
       it("a check-back past the job's bound leaves the bound as the backstop", async () => {
-        const { supervisor, crewmate, specs, ops, taskId, idleSince, at } = await withJob();
-        await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
+        const { supervisor, helper, specs, ops, taskId, idleSince, at } = await withJob();
+        await supervisor.steer.steerHelper(taskId, "rebase onto main");
         await settle();
         specs[0]?.onReport?.("The tests run in the background.", undefined, {
           checkBack: { minutes: 300, waitingFor: "the tests" },
         });
-        await endTurn(crewmate, taskId);
+        await endTurn(helper, taskId);
         const sinceIdle = clock.now - idleSince;
         await at(JOB_BOUND_MS - minutes(1));
         expect(ops.filter((line) => line.includes("background job running"))).toHaveLength(0);
@@ -1398,8 +1397,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
     });
 
-    it("INF-1879: putting a decision away preserves its gate and idle witness", async () => {
-      const { supervisor, crewmate, ops, specs, taskId, tasks, cards, idleSince, at } =
+    it("putting a decision away preserves its gate and idle witness", async () => {
+      const { supervisor, helper, ops, specs, taskId, tasks, cards, idleSince, at } =
         await stopped();
       specs[0]?.onCard?.({
         title: "Pick a course",
@@ -1411,31 +1410,31 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
       await settle();
       const card = cards().find((entry) => entry.title === "Pick a course") as Card;
-      expect(tasks.get(taskId)?.gate).toEqual({ kind: "captain", ref: card.id });
-      const prompts = crewmate.promptCalls.length;
+      expect(tasks.get(taskId)?.gate).toEqual({ kind: "person", ref: card.id });
+      const prompts = helper.promptCalls.length;
       await at(minutes(30));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
 
       const opsBefore = ops.length;
       clock.now = idleSince + minutes(30);
       supervisor.close(card.id);
       await settle();
       expect(tasks.timeline(taskId).some((event) => event.kind === "card_resolved")).toBe(false);
-      expect(tasks.get(taskId)?.gate).toEqual({ kind: "captain", ref: card.id });
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(tasks.get(taskId)?.gate).toEqual({ kind: "person", ref: card.id });
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(ops.slice(opsBefore)).toEqual([]);
       expect(cards().find((entry) => entry.id === card.id)?.minimized).toBe(true);
       await at(minutes(40));
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
     });
 
     /**
-     * A crewmate mid-turn on a fresh task, its outcome note up and not yet
+     * A helper mid-turn on a fresh task, its outcome note up and not yet
      * reported, under the id it gives emit_card when it gives one.
      */
     async function withOutcomeNote(id?: string) {
-      const crewmate = fakeCrewmate();
-      const harness = wakesThroughInbox(clockedSetup(crewmate));
+      const helper = fakeHelper();
+      const harness = wakesThroughInbox(clockedSetup(helper));
       const { taskId } = await harness.supervisor.intake.commission({
         title: "Release",
         intent: intentOf("cut the release"),
@@ -1449,11 +1448,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
       await settle();
       const note = harness.cards().find((entry) => entry.taskId === taskId) as Card;
-      return { ...harness, crewmate, taskId, note };
+      return { ...harness, helper, taskId, note };
     }
 
     async function idleFor(
-      harness: { supervisor: CrewSupervisor; tasks: TaskService },
+      harness: { supervisor: StudioSupervisor; tasks: TaskService },
       taskId: string,
       at: number[],
     ) {
@@ -1465,47 +1464,47 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       }
     }
 
-    it("a wait on the captain the report declares holds the turn until his close; a finished report wakes the Firstmate (FI3-435)", async () => {
-      const { supervisor, crewmate, ops, sorts, specs, tasks, taskId, note } =
+    it("a wait on the person the report declares holds the turn until his close; a finished report wakes the GM", async () => {
+      const { supervisor, helper, ops, sorts, specs, tasks, taskId, note } =
         await withOutcomeNote();
       expect(
         specs[0]?.onReport?.("Version 1.2 is released and the note says so.", undefined, {
           wait: { reason: "read the release note", cardId: note.id },
         }),
       ).toContain("waits on the user");
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
       // A note alone never holds the turn; the declared wait does, through
-      // the task's captain gate, naming the note.
-      expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
+      // the task's person gate, naming the note.
+      expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "person-card" });
       expect(tasks.get(taskId)?.gate).toEqual({
-        kind: "captain",
+        kind: "person",
         ref: note.id,
         reason: "read the release note",
       });
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       const opsBefore = ops.length;
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20), minutes(90)]);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(ops.slice(opsBefore)).toEqual([]);
 
       // Reading the note itself reaches its author and releases
       // the declared wait; no injected steer repairs the production path.
       supervisor.pressNote(note.id);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.promptCalls.at(-1)).toContain(
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.promptCalls.at(-1)).toContain(
         renderWake({
           facts: { kind: "card-closed", card: { id: note.id, title: note.title }, read: true },
         }),
       );
       expect(tasks.get(taskId)?.status).not.toBe("done");
       expect(tasks.get(taskId)?.gate).toBeNull();
-      expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
+      expect(tasks.get(taskId)?.delivery?.personWait).toBeUndefined();
       specs[0]?.onReport?.("The user read the release note and nothing is left.", undefined, {
         finished: true,
       });
-      await endTurn(crewmate, taskId);
-      expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "finished" });
+      await endTurn(helper, taskId);
+      expect(sorts.at(-1)).toEqual({ taskId, verdict: "person", rule: "finished" });
       expect(ops.at(-1)).toContain(FINISHED_REPORT_WORDS);
       expect(tasks.get(taskId)?.delivery?.finishedAt).toBe(clock.now);
       expect(tasks.timeline(taskId).at(-1)).toMatchObject({
@@ -1514,14 +1513,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       });
     });
 
-    // INF-731, from the captain's words "Send the 'crewmate finished' wake
-    // once per task, not once per reply" (INF-721 friction 5): INF-694's
-    // crewmate declared its answer finished after each of eleven replies
-    // under its note, and each report woke the first mate for a close the
-    // note still held. INF-8358's chosen fix wakes the first mate once, on
+    // From the person's words "Send the 'helper finished' wake
+    // once per task, not once per reply": An earlier task's
+    // helper declared its answer finished after each of eleven replies
+    // under its note, and each report woke the GM for a close the
+    // note still held. An earlier task's chosen fix wakes the GM once, on
     // the first finish, to read what it found.
-    it("a finished report with its own card still up wakes the first mate once to read it, however often the captain replies; his close wakes the first mate once and restarts no turn (INF-731, INF-2718, INF-8358)", async () => {
-      const { supervisor, crewmate, ops, sorts, specs, tasks, taskId, note } =
+    it("a finished report with its own card still up wakes the GM once to read it, however often the person replies; his close wakes the GM once and restarts no turn", async () => {
+      const { supervisor, helper, ops, sorts, specs, tasks, taskId, note } =
         await withOutcomeNote();
       const receipt = specs[0]?.onReport?.(
         "Version 1.2 is released and the note says so.",
@@ -1530,8 +1529,8 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       );
       expect(receipt).toContain("finished does not close your task while it is up");
       expect(receipt).toContain(ORDINARY_NOTE_READ_ACK);
-      await endTurn(crewmate, taskId);
-      expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "answer-up" });
+      await endTurn(helper, taskId);
+      expect(sorts.at(-1)).toEqual({ taskId, verdict: "person", rule: "answer-up" });
       const readWakes = () =>
         ops.filter((line) => line.includes("note is still on the user's screen"));
       expect(readWakes()).toHaveLength(1);
@@ -1552,27 +1551,27 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         specs[0]?.onReport?.(`${answer} The note is the final answer.`, undefined, {
           finished: true,
         });
-        await endTurn(crewmate, taskId);
-        expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "captain-card" });
+        await endTurn(helper, taskId);
+        expect(sorts.at(-1)).toEqual({ taskId, verdict: "routine", rule: "person-card" });
       }
       expect(readWakes()).toHaveLength(1);
 
       // Reading this ordinary note is the next move: while it stays up,
-      // nothing nudges the crewmate or wakes the first mate.
-      const prompts = crewmate.promptCalls.length;
+      // nothing nudges the helper or wakes the GM.
+      const prompts = helper.promptCalls.length;
       const opsBefore = ops.length;
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20), minutes(90)]);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(ops.slice(opsBefore)).toEqual([]);
 
-      // INF-2718, from the captain's pick "skip restarting a finished
-      // task": reading the note of a crewmate that declared its work
+      // From the person's pick "skip restarting a finished
+      // task": reading the note of a helper that declared its work
       // finished starts no turn for it - after an update, that turn ran in
-      // a fresh conversation that raised the closed note again (INF-2662).
-      // The first mate is woken once, now, for the close only it makes.
+      // a fresh conversation that raised the closed note again.
+      // The GM is woken once, now, for the close only it makes.
       supervisor.pressNote(note.id);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(tasks.get(taskId)?.status).not.toBe("done");
       const closeAsks = ops
         .slice(opsBefore)
@@ -1581,17 +1580,17 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(closeAsks[0]).toContain("Close the task if the record bears that out");
     });
 
-    // INF-4439's review, settled by the captain's report that typed words must
-    // reach their reader: words left in the field of a finished crewmate's
-    // note ride its Got it, so the read and the words reach the crewmate in one
-    // turn, and the first mate is asked to close only once that turn ends.
-    it("a finished crewmate's note read with words starts its turn first, then the close is asked (INF-4439)", async () => {
-      const { supervisor, crewmate, ops, specs, tasks, taskId, note } = await withOutcomeNote();
+    // A review, settled by the person's report that typed words must
+    // reach their reader: words left in the field of a finished helper's
+    // note ride its Got it, so the read and the words reach the helper in one
+    // turn, and the GM is asked to close only once that turn ends.
+    it("a finished helper's note read with words starts its turn first, then the close is asked", async () => {
+      const { supervisor, helper, ops, specs, tasks, taskId, note } = await withOutcomeNote();
       specs[0]?.onReport?.("Version 1.2 is released and the note says so.", undefined, {
         finished: true,
       });
-      await endTurn(crewmate, taskId);
-      const prompts = crewmate.promptCalls.length;
+      await endTurn(helper, taskId);
+      const prompts = helper.promptCalls.length;
       const opsBefore = ops.length;
       const closeAsks = () =>
         ops.slice(opsBefore).filter((line) => line.includes("declared its work finished"));
@@ -1599,65 +1598,65 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
       supervisor.pressNote(note.id, undefined, { answers: withAnythingElse([], words) });
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(prompts + 1);
-      expect(crewmate.steers.map((steer) => steer.text).join("\n")).toContain(words);
+      expect(helper.promptCalls).toHaveLength(prompts + 1);
+      expect(helper.steers.map((steer) => steer.text).join("\n")).toContain(words);
       expect(closeAsks()).toEqual([]);
 
       specs[0]?.onReport?.("I added the link to the changelog.", undefined, { finished: true });
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20)]);
       expect(closeAsks().length).toBeGreaterThan(0);
     });
 
-    // INF-11, from the captain's words "make this missed escalation
-    // structurally impossible" (2026-10-18): a wait on the captain with no
-    // card on his screen is a question he cannot see, so the first mate owes
-    // it - the report wakes it, and the ladder reminds it, never the crewmate.
-    it("a declared wait with no card up is the first mate's to put to the captain, and a steer releases it (INF-11)", async () => {
-      const { supervisor, crewmate, ops, sorts, specs, tasks, taskId, note, cards } =
+    // From the person's words "make this missed escalation
+    // structurally impossible" (2026-10-18): a wait on the person with no
+    // card on his screen is a question he cannot see, so the GM owes
+    // it - the report wakes it, and the ladder reminds it, never the helper.
+    it("a declared wait with no card up is the GM's to put to the person, and a steer releases it", async () => {
+      const { supervisor, helper, ops, sorts, specs, tasks, taskId, note, cards } =
         await withOutcomeNote();
       // A note still owed its author's turn stays open when put away.
       // Once complete, reading it itself gives its author the next turn.
-      await endTurn(crewmate, taskId);
-      const promptsBeforeRead = crewmate.promptCalls.length;
+      await endTurn(helper, taskId);
+      const promptsBeforeRead = helper.promptCalls.length;
       supervisor.pressNote(note.id);
       await settle();
-      expect(crewmate.promptCalls).toHaveLength(promptsBeforeRead + 1);
+      expect(helper.promptCalls).toHaveLength(promptsBeforeRead + 1);
       const words = "The release is out; the user may still want the old build.";
       const receipt = specs[0]?.onReport?.(words, undefined, {
         wait: { reason: "decide whether to keep the old build" },
       });
       const opsBefore = ops.length;
-      await endTurn(crewmate, taskId);
-      expect(sorts.at(-1)).toEqual({ taskId, verdict: "captain", rule: "captain-gate" });
+      await endTurn(helper, taskId);
+      expect(sorts.at(-1)).toEqual({ taskId, verdict: "person", rule: "person-gate" });
       expect(receipt).toContain("No card of yours is up, so the GM is woken to ask them");
       expect(tasks.get(taskId)?.gate).toEqual({
-        kind: "captain",
+        kind: "person",
         reason: "decide whether to keep the old build",
       });
       expect(ops.slice(opsBefore)).toEqual([
-        `[fm-op] helper 1 reported on task ${taskId} "Release": ${words} It waits on the user to decide whether to keep the old build, and no card of its is on their screen.`,
+        `[gm-op] helper 1 reported on task ${taskId} "Release": ${words} It waits on the user to decide whether to keep the old build, and no card of its is on their screen.`,
       ]);
-      const prompts = crewmate.promptCalls.length;
+      const prompts = helper.promptCalls.length;
       await idleFor({ supervisor, tasks }, taskId, [minutes(10), minutes(20)]);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       expect(ops.at(-1)).toContain(
-        `[fm-op] task ${taskId} "Release" is held for the user (its helper waits on them to decide whether to keep the old build) and has had no card up for 20m`,
+        `[gm-op] task ${taskId} "Release" is held for the user (its helper waits on them to decide whether to keep the old build) and has had no card up for 20m`,
       );
       await idleFor({ supervisor, tasks }, taskId, [minutes(50), minutes(80)]);
-      expect(crewmate.promptCalls).toHaveLength(prompts);
+      expect(helper.promptCalls).toHaveLength(prompts);
       const stall = cards().find((entry) => entry.id === `card-stall-${taskId}`);
       expect(stall?.body).toContain(
         "<p>It waits on you to decide whether to keep the old build, and no card has asked you. Your GM was told twice, and nothing has moved since.</p>",
       );
 
-      await supervisor.steer.steerCrewmate(taskId, "The user keeps the old build.");
+      await supervisor.steer.steerHelper(taskId, "The user keeps the old build.");
       await settle();
       expect(tasks.get(taskId)?.gate).toBeNull();
-      expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
+      expect(tasks.get(taskId)?.delivery?.personWait).toBeUndefined();
     });
 
-    it("refuses a report that declares both a wait and finished, or names a card that is not its own (FI3-435)", async () => {
+    it("refuses a report that declares both a wait and finished, or names a card that is not its own", async () => {
       const { specs, tasks, taskId, note } = await withOutcomeNote();
       expect(() =>
         specs[0]?.onReport?.("The release is out and the note is up.", undefined, {
@@ -1667,7 +1666,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       ).toThrow(/not both/);
       expect(() =>
         specs[0]?.onReport?.("The release is out and the note is up.", undefined, {
-          wait: { reason: "read the note", cardId: "card-fm-elsewhere" },
+          wait: { reason: "read the note", cardId: "card-gm-elsewhere" },
         }),
       ).toThrow(/not an open card of yours/);
       expect(() =>
@@ -1675,14 +1674,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           wait: { reason: "  ", cardId: note.id },
         }),
       ).toThrow(/needs a reason/);
-      expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
+      expect(tasks.get(taskId)?.delivery?.personWait).toBeUndefined();
     });
 
-    // INF-2835: four reports in a day were refused for naming the crewmate's
-    // own card by the id it gave emit_card ("inf-2755-completion"), or by a
+    // Four reports in a day were refused for naming the helper's
+    // own card by the id it gave emit_card ("hgm-2755-completion"), or by a
     // guess at the full one, and the refusal never said which id it wanted.
-    it("takes a wait naming its card by the id it gave emit_card, and refuses another name with its open card's full id (INF-2835)", async () => {
-      const { crewmate, specs, tasks, taskId, note } = await withOutcomeNote("release-note");
+    it("takes a wait naming its card by the id it gave emit_card, and refuses another name with its open card's full id", async () => {
+      const { helper, specs, tasks, taskId, note } = await withOutcomeNote("release-note");
       const report = (cardId: string) =>
         specs[0]?.onReport?.("Version 1.2 is released and the note says so.", undefined, {
           wait: { reason: "read the release note", cardId },
@@ -1691,20 +1690,20 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         new RegExp(`not an open card of yours.*"${note.id}"`),
       );
       expect(report("release-note")).toContain("waits on the user");
-      await endTurn(crewmate, taskId);
+      await endTurn(helper, taskId);
       expect(tasks.get(taskId)?.gate).toEqual({
-        kind: "captain",
+        kind: "person",
         ref: note.id,
         reason: "read the release note",
       });
     });
 
-    // INF-3060: five reports in a day named a card of the crewmate's own that
+    // Five reports in a day named a card of the helper's own that
     // the app had already closed, and each was refused with "omit card_id".
-    it("takes a wait naming its own closed card, dropping the card, and says so (INF-3060)", async () => {
-      const { supervisor, crewmate, specs, tasks, taskId, note } =
+    it("takes a wait naming its own closed card, dropping the card, and says so", async () => {
+      const { supervisor, helper, specs, tasks, taskId, note } =
         await withOutcomeNote("release-note");
-      supervisor.closeCard(note.id, { kind: "crewmate", taskId }, "superseded by the release page");
+      supervisor.closeCard(note.id, { kind: "helper", taskId }, "superseded by the release page");
       await settle();
       const receipt = specs[0]?.onReport?.(
         "Version 1.2 is released and the release page says so.",
@@ -1715,14 +1714,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(receipt).toContain(
         `Your card "release-note" is already closed, so the wait names no card.`,
       );
-      await endTurn(crewmate, taskId);
-      expect(tasks.get(taskId)?.gate).toEqual({ kind: "captain", reason: "read the release page" });
+      await endTurn(helper, taskId);
+      expect(tasks.get(taskId)?.gate).toEqual({ kind: "person", reason: "read the release page" });
     });
 
-    // INF-3060, the captain's "we should not take any guesses here": with a
+    // The person's "we should not take any guesses here": with a
     // card of its own still open, the wait may have meant that card, so a
     // closed card's name is refused with the open card's full id.
-    it("refuses a wait naming its own closed card while another card of its is open, naming the open one (INF-3060)", async () => {
+    it("refuses a wait naming its own closed card while another card of its is open, naming the open one", async () => {
       const { supervisor, specs, tasks, taskId, note } = await withOutcomeNote("release-note");
       const page = syncCardId(
         specs[0]?.onCard?.({
@@ -1733,14 +1732,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         }),
       );
       await settle();
-      supervisor.closeCard(note.id, { kind: "crewmate", taskId }, "superseded by the release page");
+      supervisor.closeCard(note.id, { kind: "helper", taskId }, "superseded by the release page");
       await settle();
       expect(() =>
         specs[0]?.onReport?.("Version 1.2 is released and the release page says so.", undefined, {
           wait: { reason: "read the release page", cardId: "release-note" },
         }),
       ).toThrow(`Your open card is "${page}"`);
-      expect(tasks.get(taskId)?.delivery?.captainWait).toBeUndefined();
+      expect(tasks.get(taskId)?.delivery?.personWait).toBeUndefined();
     });
   });
 });

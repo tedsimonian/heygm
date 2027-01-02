@@ -103,7 +103,7 @@ function run(
 }
 
 /**
- * INF-1621 piece 2: only admission waits; running work keeps its streams and exits itself.
+ * Only admission waits; running work keeps its streams and exits itself.
  * Fixture: real native wrappers, task channel and command processes; the recorded ordinary-use
  * Mac reading above, with explicitly supplied pressure states (no real memory pressure).
  * Failure: an early grant, group leak, lost stdin/environment/argv, changed exit code or a
@@ -119,7 +119,7 @@ describe("the declared heavy-run line through its native command", () => {
       wallClock: stillClock,
     });
     lines.push(line);
-    // INF-1685 direction A: replay the recorded fully busy CPU state from placementCpu.ts.
+    // Replay the recorded fully busy CPU state from placementCpu.ts.
     line.observe({ ...reading, cpu: { ...reading.cpu, idleFraction: 0 } }, null);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
@@ -157,7 +157,7 @@ describe("the declared heavy-run line through its native command", () => {
           ["second", "waiting", 0],
         ]);
       expect(second.output()).toBe("");
-      // INF-6381: the first in line tells its crewmate the room it waits for.
+      // The first in line tells its helper the room it waits for.
       await expect.poll(second.errors).toMatch(/free:\n {2}processors: [\d.]+\n {2}memoryMiB: \d+/);
       // A busy computer has none free; the home still reads the run (loadSnapshotSchema).
       expect(loadSnapshotSchema.parse(line.snapshot())).toEqual(line.snapshot());
@@ -194,7 +194,7 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-1978: a transient unreadable process table must not end a queued check.
+  // A transient unreadable process table must not end a queued check.
   // Keep the real wrapper and its live identity; fault only the OS reader's null result.
   it("keeps a queued command waiting through an unreadable identity check, then starts it once", async () => {
     const dir = scratchDir("heygm-load-unreadable-");
@@ -247,10 +247,10 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-2004: one timed-out claim must not end the waiting group or lose its place.
+  // One timed-out claim must not end the waiting group or lose its place.
   // Use the real wrapper/channel/process table; delay only one OS-reading completion,
   // and advance the channel's own deadline rather than waiting a minute under load.
-  // A claim starts no command process since INF-8835, so a process that cannot
+  // A claim starts no command process since an earlier task, so a process that cannot
   // start or exits early no longer interrupts one; the deadline still can.
   it("keeps the same queued group after a claim deadline interruption and starts only on a fresh answer", async () => {
     const dir = scratchDir("heygm-load-claim-timeout-");
@@ -411,7 +411,7 @@ describe("the declared heavy-run line through its native command", () => {
         "-e",
         "console.log('following admitted')",
       ]);
-      // INF-2570 direction 1: its program has exited, so the surviving group keeps its
+      // Its program has exited, so the surviving group keeps its
       // hold and attribution but reserves only what it measurably uses; the next run starts.
       expect(await second.ended).toBe(0);
       expect(second.output()).toContain("following admitted");
@@ -468,7 +468,7 @@ describe("the declared heavy-run line through its native command", () => {
       await expect.poll(() => line.snapshot().runs.length).toBe(2);
       expect(line.snapshot().runs.every((run) => run.reason === "unavailable")).toBe(true);
       expect(blocked.output() + following.output()).toBe("");
-      // Re-typed for INF-6381 (captain approved): a front declaring more memory than the
+      // Re-typed for an earlier task (person approved): a front declaring more memory than the
       // computer has is now refused, so a memory warning holds the front here instead.
       line.observe({ ...reading, memory: { ...reading.memory, memoryPressure: "warning" } }, null);
       expect(line.snapshot().runs.map((run) => run.state)).toEqual(["waiting", "waiting"]);
@@ -493,7 +493,7 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // The captain's approved plan for long heavy-run line waits, part 3: a move ends a
+  // The person's approved plan for long heavy-run line waits, part 3: a move ends a
   // run still waiting in the line it leaves, before its program starts, and a cancel
   // lets the task's runs in again.
   it("ends a moving task's waiting command with the words that it keeps its place and starts nothing", async () => {
@@ -648,7 +648,7 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-9271, the captain's 5 minutes: behind a first in line that does not fit, a
+  // The person's 5 minutes: behind a first in line that does not fit, a
   // run that fits the measured room starts during that run's first 5 minutes there,
   // and after them a fitting run waits until the first in line starts.
   it("lets a fitting run pass a blocked first in line only during its 5-minute window", async () => {
@@ -742,7 +742,7 @@ describe("the declared heavy-run line through its native command", () => {
       expect(await c.ended).toBe(0);
       await expect.poll(b.output).toContain("started");
       await expect.poll(d.output).toContain("started");
-      // B's room changed while it waited; its crewmate was shown the wait once.
+      // B's room changed while it waited; its helper was shown the wait once.
       expect(b.errors().match(/state: waiting/g)).toHaveLength(1);
     } finally {
       for (const each of started) each.child.stdin.end();
@@ -751,9 +751,9 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-10591, the captain's plan and passing answer: waiting runs start by their task's
+  // The person's plan and passing answer: waiting runs start by their task's
   // priority, then join time; only runs of the first run's own priority pass it.
-  it("starts a more urgent waiting run first, names its priority to its crewmate, and lets no less urgent run pass", async () => {
+  it("starts a more urgent waiting run first, names its priority to its helper, and lets no less urgent run pass", async () => {
     const dir = scratchDir("heygm-load-priority-");
     const priorities = new Map([
       ["C", 0],
@@ -797,7 +797,7 @@ describe("the declared heavy-run line through its native command", () => {
         ["A", "running", 0],
         ["B", "waiting", 0],
       ]);
-      // C is urgent and joins later: it waits first in line, and its crewmate is told its priority.
+      // C is urgent and joins later: it waits first in line, and its helper is told its priority.
       const c = start("C", "4");
       started.push(c);
       await expect.poll(states).toEqual([
@@ -840,9 +840,9 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-7916 part 1: the waiting wrapper says how long its run has waited, counted on
+  // The waiting wrapper says how long its run has waited, counted on
   // the line's own clock, again at each five minutes, without repeating the whole answer.
-  it("tells a waiting crewmate how many minutes its run has waited, every five minutes", async () => {
+  it("tells a waiting helper how many minutes its run has waited, every five minutes", async () => {
     const dir = scratchDir("heygm-load-waited-");
     const wall = { now: Date.parse("2026-11-30T05:59:00Z") };
     const line = new LoadLine({
@@ -903,9 +903,9 @@ describe("the declared heavy-run line through its native command", () => {
       a.child.stdin.end();
       expect(await a.ended).toBe(0);
       await expect.poll(b.output).toContain("started");
-      // INF-8949 fix 5: a run that waited says it started and how long it waited;
+      // A run that waited says it started and how long it waited;
       // a run that never waited prints no start line. Its only line is the end line
-      // (INF-10486, run-peak-line), unmeasured since this file gives no process readings.
+      // (run-peak-line), unmeasured since this file gives no process readings.
       expect(b.errors().slice(told.length)).toBe(
         "waitedMinutes: 76\nstate: running after 76 minutes in line; the program starts now\n",
       );
@@ -919,11 +919,11 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // The captain's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
+  // The person's pick on the Dec 17 session audit, "Hold them only under 10 GiB, the pause
   // floor you chose", with one heavy run at a time on such a disk. A real sampler reads the
   // real volume of a real task folder, with the development stand-in for its free space
   // (`HEYGM_DISK_FREE_GIB`): the first run starts, and the wrapper tells the second's
-  // crewmate it waits for disk space until a reading above the floor starts it.
+  // helper it waits for disk space until a reading above the floor starts it.
   it("holds a second run while its task's disk reads under 10 GiB and starts it once the disk reads more", async () => {
     const dir = scratchDir("heygm-load-disk-");
     const work = join(dir, "work");
@@ -1010,8 +1010,8 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-10863, the captain's pick: "the line warns a run whose ask fits only a nearly
-  // empty computer, so its crewmate can ask less". On the recorded 10-processor reading an
+  // The person's pick: "the line warns a run whose ask fits only a nearly
+  // empty computer, so its helper can ask less". On the recorded 10-processor reading an
   // empty computer gives one run 8 processors, so an ask of 6 is warned and one of 4 is not.
   it("prints a warning to a waiting run whose ask only a nearly empty computer gives", async () => {
     const dir = scratchDir("heygm-load-large-");
@@ -1047,7 +1047,7 @@ describe("the declared heavy-run line through its native command", () => {
       await expect.poll(c.errors).toContain("reason: line");
       const hold = line.snapshot().runs.find((row) => row.taskId === "B")?.id;
       expect(hold).toBeDefined();
-      // The words are loadLineOrder.test.ts's; here the wrapper prints them to its crewmate.
+      // The words are loadLineOrder.test.ts's; here the wrapper prints them to its helper.
       await expect.poll(b.errors).toMatch(/\nwarning: .*6 of the 8 processors.*\n/);
       expect(b.errors()).toContain(`heygm-load-axi cancel ${hold}`);
       expect(c.errors()).not.toContain("warning");
@@ -1064,7 +1064,7 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-6381: a run asking more memory than the computer can ever give could never
+  // A run asking more memory than the computer can ever give could never
   // start and held every run behind it; its wrapper now ends at once, naming the most.
   it("refuses at once a run too big for its computer, and the run behind it starts", async () => {
     const dir = scratchDir("heygm-load-too-big-");
@@ -1167,7 +1167,7 @@ describe("the declared heavy-run line through its native command", () => {
     }
   });
 
-  // INF-2228 approved plan: a lost receipt acknowledgment never re-enters
+  // An earlier task approved plan: a lost receipt acknowledgment never re-enters
   // admission/launch. Real native children and event barriers own the ordering.
   it("retries only a saved receipt, starts once, and admits later work after a covering interval", async () => {
     const dir = scratchDir("heygm-load-receipt-");
@@ -1451,7 +1451,7 @@ describe("the declared heavy-run line through its native command", () => {
       const result = JSON.parse(first.output().trim());
       expect(result.same).toEqual({ status: 0, stdout: "nested admitted\n" });
       expect(result.larger.status).not.toBe(0);
-      // INF-8949 fix 5: the refusal names both declarations and what the outer run must declare.
+      // The refusal names both declarations and what the outer run must declare.
       expect(result.larger.stderr).toContain(
         "The outer run declared less than this run needs: it declared 4 processors and 4096 MiB, and this run declares 5 processors and 4096 MiB. Declare at least 5 processors and 4096 MiB on the outer heygm-load-axi run",
       );
@@ -1469,7 +1469,7 @@ describe("the declared heavy-run line through its native command", () => {
   });
 
   /**
-   * INF-12524: the app's sampler reads its process table, then working folders and memory, and
+   * The app's sampler reads its process table, then working folders and memory, and
    * only then gives the line that reading, so its table can predate a wrapper admitted meanwhile.
    * Fixture: real native wrappers through the task channel and real process tables; the late
    * reading is a table read before the outer run started, given after its admission.

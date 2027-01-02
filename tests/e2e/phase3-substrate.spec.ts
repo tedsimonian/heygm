@@ -4,8 +4,7 @@ import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { PROJECT_ROW_WORDS } from "../../src/renderer/src/settings/projectsWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { askFirstmate } from "./lastTurn";
+import { askGm } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { DISCARD_PROMPT_MARKER, LAND_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
@@ -26,6 +25,7 @@ import {
   projectSetup,
 } from "./scenarios/projectSetup";
 import { openSettingsPlace } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 
 /**
  * Phase 3 acceptance under the orchestrator loop, agent-first fleet: the
@@ -35,7 +35,7 @@ import { openSettingsPlace } from "./settingsPlaces";
  * commissioned tasks on an adopted repo run in parallel in separate
  * worktrees, with the repo inferred from the request (no picker anywhere);
  * settling a task - discard or land - removes its worktree and branch while
- * the task record and its session JSONL survive (task-system P0, captain
+ * the task record and its session JSONL survive (task-system P0, person
  * decision D2: sessions are never removed wholesale).
  */
 
@@ -98,10 +98,10 @@ test("adopts a local repo by asking the agent and refuses a missing folder", asy
 
   // A folder that does not exist is refused by the app_change project-setup tool: the
   // turn completes with no repo and no scraped close-out feed line.
-  await askFirstmate(page, `${ADOPT_REPO_PROMPT_MARKER}/no/such/heygm/folder`);
+  await askGm(page, `${ADOPT_REPO_PROMPT_MARKER}/no/such/heygm/folder`);
   expect(await addedProjects(page)).toHaveLength(0);
 
-  // The real setup is one conversational ask and the captain's Add project
+  // The real setup is one conversational ask and the person's Add project
   // on the setup card it puts up - no settings step anywhere. Adoption is a
   // linked reference: the folder stays in place and the app-owned fleet
   // root gains a symlink to it.
@@ -139,7 +139,7 @@ test("creates and clones projects inside the app-owned fleet root", async () => 
 
   // A brand-new project: a real git repo in the fleet root, seeded with a
   // first commit so task worktrees can branch immediately.
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await input.click();
   await input.fill(`${INIT_REPO_PROMPT_MARKER}zephyr`);
   await input.press("Enter");
@@ -153,7 +153,7 @@ test("creates and clones projects inside the app-owned fleet root", async () => 
   expect(head).toMatch(/^[0-9a-f]{40}$/);
 
   const origin = initGitRepo();
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await input.click();
   await input.fill(`${CLONE_REPO_PROMPT_MARKER}${askedPath(origin)}`);
   await input.press("Enter");
@@ -183,7 +183,7 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
 
   await test.step("two commissioned tasks on the project get separate worktrees", async () => {
     // No picker exists anywhere: the repo is inferred because the request
-    // names it, through the Firstmate agent's context block.
+    // names it, through the GM agent's context block.
     await expect(page.getByRole("button", { name: /Task repository/ })).toHaveCount(0);
 
     const input = promptInput(page);
@@ -218,7 +218,7 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
     expect(before).toHaveLength(2);
 
     // Both tasks are idle. Discard via conversation.
-    await waitForFirstmateIdle(page, 20_000);
+    await waitForGmIdle(page, 20_000);
     const input = promptInput(page);
     await input.click();
     await input.fill(`${DISCARD_PROMPT_MARKER}first parallel task in ${repoName}`);
@@ -235,9 +235,9 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
     // workspace removed. Wait for both the branch and the final record write.
     await expect.poll(() => branchListed(repo, removedBranch), { timeout: 15_000 }).toBe(false);
     expect(existsSync(join(userDataDir, "worktrees", removed))).toBe(false);
-    // The session JSONL survives the discard (captain decision D2), and so
+    // The session JSONL survives the discard (person decision D2), and so
     // does the record: closed as discarded, its worktree noted as removed.
-    expect(existsSync(join(userDataDir, "crewmates", removed, "sessions"))).toBe(true);
+    expect(existsSync(join(userDataDir, "helpers", removed, "sessions"))).toBe(true);
     await expect
       .poll(() => taskRow(userDataDir, removed)?.workspace_state, { timeout: 15_000 })
       .toBe("removed");
@@ -248,7 +248,7 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
     });
     expect(taskRow(userDataDir, removed)?.closed_at).toBeGreaterThan(0);
     const survivor = after[0] as string;
-    expect(existsSync(join(userDataDir, "crewmates", survivor, "sessions"))).toBe(true);
+    expect(existsSync(join(userDataDir, "helpers", survivor, "sessions"))).toBe(true);
     expect(taskRow(userDataDir, survivor)).toMatchObject({ status: "active", closed_reason: null });
   });
 
@@ -256,8 +256,8 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
     const [survivor] = readdirSync(join(userDataDir, "worktrees")) as [string];
     const survivorBranch = taskRow(userDataDir, survivor)?.branch ?? "";
     expect(survivorBranch).not.toBe("");
-    await waitForFirstmateIdle(page, 20_000);
-    // A Firstmate land is held where autonomy is off (contract v3.8), and a
+    await waitForGmIdle(page, 20_000);
+    // A GM land is held where autonomy is off (contract v3.8), and a
     // repository is set up ask-first. This test is about the RECORD a land
     // leaves, so the repository grants the autonomy that lets the fleet land.
     await expect
@@ -295,6 +295,6 @@ test("two commissioned tasks get separate worktrees; discarding one and landing 
       workspace_state: "removed",
     });
     expect(row?.project_id).not.toBe("scratch");
-    expect(existsSync(join(userDataDir, "crewmates", survivor, "sessions"))).toBe(true);
+    expect(existsSync(join(userDataDir, "helpers", survivor, "sessions"))).toBe(true);
   });
 });

@@ -10,18 +10,18 @@ export const GIVE_REPORT = "The notes connection has its key.";
 const quote = (word: string) => `'${word.replaceAll("'", "'\\''")}'`;
 
 /**
- * INF-17632's "every crewmate": one on a computer that runs work asks by
+ * An earlier task's "every helper": one on a computer that runs work asks by
  * command to hand a kept secret to a connection of the home's, and reports
  * once the wake says it was given. Only the model's choices stand in: the
  * command, the way home, the card and the wake are the app's own.
- * `give` is read when the crewmate starts, since the secret's reference
+ * `give` is read when the helper starts, since the secret's reference
  * exists only once the home is up.
  */
 export function giveElsewhere(give: () => SecretGiveRequest): Scenario {
   return () => {
     let asked = false;
-    return ({ body, isFirstmate, wantsStream, latestUserTail }) => {
-      if (isFirstmate || !wantsStream || !body.includes(GIVE_GOAL)) return undefined;
+    return ({ body, isGm, wantsStream, latestUserTail }) => {
+      if (isGm || !wantsStream || !body.includes(GIVE_GOAL)) return undefined;
       if (!asked) {
         asked = true;
         const { id, reason, secret, to } = give();

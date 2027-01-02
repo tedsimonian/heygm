@@ -339,7 +339,7 @@ async function keepListsOpen(page: Page, userDataDir: string): Promise<void> {
     newsAsCards: true as const,
     keepStudioOpen: true as const,
   };
-  const file = join(userDataDir, "firstmate.db");
+  const file = join(userDataDir, "gm.db");
   if (existsSync(file)) {
     const db = new Database(file);
     try {
@@ -585,15 +585,15 @@ export function hermeticEnv(input: {
     // fence), is closed by the one owner (tests/helpers/closedRun.ts); a spec that
     // serves an answer names its own setting in `env`, which wins.
     ...closedRunEnv({ dir: userDataDir }),
-    // A journey's call waits on the window and the first mate, so a quiet
+    // A journey's call waits on the window and the GM, so a quiet
     // close at the real 30 s could land between its steps; an hour never does.
     HEYGM_LIVE_VOICE_QUIET_MS: "3600000",
     // Only an explicit Chrome trial may use an installed browser.
     HEYGM_TASK_BROWSER_ENGINE:
       process.env.HEYGM_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",
-    // Every runtime's crewmates and first mate are served the app's tools, not
+    // Every runtime's helpers and GM are served the app's tools, not
     // commands, unless the spec names another setting (docs/axi-commands.md,
-    // "The switch"): a journey runs at a release version, where Claude crewmates
+    // "The switch"): a journey runs at a release version, where Claude helpers
     // are served commands, and the stand-in models script tool calls. A spec
     // that reads the shipped switch names an empty setting.
     HEYGM_APP_TOOL_COMMANDS: "none",

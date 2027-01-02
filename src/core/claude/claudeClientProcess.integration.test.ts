@@ -24,14 +24,14 @@ async function printed(owner: string | undefined): Promise<string> {
 }
 
 // #480: on Linux a coding Claude client, which runs a task's commands, is a task's program
-// that the kernel's out-of-memory killer stops before the app; the first mate's own client
+// that the kernel's out-of-memory killer stops before the app; the GM's own client
 // has no task owner and keeps the app's score.
 describe.runIf(process.platform === "linux")(
   "a Claude client's out-of-memory score on Linux",
   () => {
     beforeAll(belowTaskScore);
 
-    it("starts a task's client at the task score, and the first mate's at the app's own", async () => {
+    it("starts a task's client at the task score, and the GM's at the app's own", async () => {
       expect(await printed("task-1")).toBe(String(TASK_OOM_SCORE_ADJ));
       expect(await printed(undefined)).toBe(
         readFileSync("/proc/self/oom_score_adj", "utf8").trim(),

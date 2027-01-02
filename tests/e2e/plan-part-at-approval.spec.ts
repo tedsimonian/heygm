@@ -24,13 +24,13 @@ const RUNNING = [{ name: "unit-tests", status: "in_progress", conclusion: null }
 const ORIGIN = "https://github.com/o/meterlab.git";
 
 /**
- * INF-4517 piece 3, the captain's "Approve and build" with a part starting
- * "When the part before it is approved to merge", and INF-5269's plan,
- * part 2, the captain's "Every dependency starts the later task at
+ * The person's "Approve and build" with a part starting
+ * "When the part before it is approved to merge", and a plan,
+ * part 2, the person's "Every dependency starts the later task at
  * approval, unless the filer says it needs the merge" and "When you
  * approve the part before it, down the whole chain": in a project on
  * batched pull requests, a chain of three parts filed with no start mark
- * starts each part once the captain approves the part under it, on that
+ * starts each part once the person approves the part under it, on that
  * approved version, before anything merges, even the third part, which
  * waits on both earlier parts; each merge card goes up and is approved
  * while the batch under it is checking, waits in line with no left-out
@@ -38,11 +38,11 @@ const ORIGIN = "https://github.com/o/meterlab.git";
  * difference. A release filed as needing the first part merged waits for
  * that merge.
  *
- * Real git supplies the crewmates' commits and the app's own combine and
+ * Real git supplies the helpers' commits and the app's own combine and
  * push; a disposable GitHub serves a project on batched pull requests, each
  * pushed branch's passing check and the batch pull requests the app opens,
  * and records each merge, moving the project's default branch as GitHub
- * does. The crewmates' moves are scripted (`scenarios/partAtApproval.ts`):
+ * does. The helpers' moves are scripted (`scenarios/partAtApproval.ts`):
  * a later part's shell needs every earlier part's file, so its change
  * exists only if it started on the approved version under it. One journey:
  * each section needs the one before it. Completion signals are the host's
@@ -55,7 +55,7 @@ test("a chain of parts starts each part at the approval of the part under it and
   const userDataDir = scratchDir("heygm-part-at-approval-");
   const { repoDir } = seedRepo(userDataDir);
   const github = await startGitHubStub();
-  // GitHub's merge moves the default branch of its own repository, which each crewmate pushes to.
+  // GitHub's merge moves the default branch of its own repository, which each helper pushes to.
   const hosted = hostRepo(github, repoDir, ORIGIN);
   github.setChecks(PASSED);
   github.setOpenedChecks(RUNNING);
@@ -119,7 +119,7 @@ test("a chain of parts starts each part at the approval of the part under it and
         key: underKey,
         title: partTask("meterlab", under),
       });
-      // The task starts before its crewmate's first request goes out: wait for that request.
+      // The task starts before its helper's first request goes out: wait for that request.
       await expect
         .poll(
           () =>
@@ -132,7 +132,7 @@ test("a chain of parts starts each part at the approval of the part under it and
       expect(github.merges(), `${part} starts before anything merges`).toEqual([]);
     };
 
-    // The first mate starts the first part and files the rest behind it, with no start mark.
+    // The GM starts the first part and files the rest behind it, with no start mark.
     const input = promptInput(page);
     await input.fill(partAtApprovalPrompt("meterlab"));
     await input.press("Enter");
@@ -150,7 +150,7 @@ test("a chain of parts starts each part at the approval of the part under it and
     // A merge card is not an approval: the later parts wait.
     expect(saved(second)?.status).toBe("open");
 
-    // The captain approves the first part: its batch opens, and its checks are still running.
+    // The person approves the first part: its batch opens, and its checks are still running.
     await approve("first");
     await expect.poll(() => github.pulls().length, { timeout: 30_000 }).toBe(1);
     expect(github.merges()).toEqual([]);

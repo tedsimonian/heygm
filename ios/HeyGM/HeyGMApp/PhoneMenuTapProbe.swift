@@ -4,12 +4,12 @@ import SwiftUI
 import UIKit
 import UIKit.UIGestureRecognizerSubclass
 
-/// INF-2095: a tap on a card-pager menu item was lost, with the menu left open, when a reply notice cleared inside the
+/// A tap on a card-pager menu item was lost, with the menu left open, when a reply notice cleared inside the
 /// tap's 80 ms. The clear redrew the workspace, the redraw re-ran the pager's menu content, and UIKit then sometimes
-/// rebuilt the open menu under the finger. INF-4536: SwiftUI's menu also rebuilt the open menu without running its
+/// rebuilt the open menu under the finger. SwiftUI's menu also rebuilt the open menu without running its
 /// content again, after the notice of a card that had just arrived cleared inside the tap; the pager is now a UIKit
 /// button that sets its menu only when the stack's cards change. The isolated phone gate's stand-in for that ordering,
-/// from INF-2095's lab hook: each touch that begins on a menu item redraws the workspace a moment later (clearing a
+/// from an earlier task's lab hook: each touch that begins on a menu item redraws the workspace a moment later (clearing a
 /// reply notice when one shows), and every menu the pager sets between that redraw and the item's pick counts as a
 /// rebuild inside the tap, which the journey reads from `menu-tap-probe`. Simulator builds with the gate's switch only.
 @MainActor @Observable final class PhoneMenuTapProbe {
@@ -49,7 +49,7 @@ import UIKit.UIGestureRecognizerSubclass
 
     fileprivate func itemTouched() {
         Task { @MainActor in
-            // INF-2095's lab cleared the notice 10 ms into the tap; its lost picks saw the menu rebuilt 2 to 17 ms later.
+            // An earlier task's lab cleared the notice 10 ms into the tap; its lost picks saw the menu rebuilt 2 to 17 ms later.
             try? await Task.sleep(for: .milliseconds(10))
             taps += 1; armed = true
             if session?.notice != nil { session?.notice = nil; clears += 1 } else { redraws += 1 }

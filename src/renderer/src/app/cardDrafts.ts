@@ -67,7 +67,7 @@ export function startCardDrafts(
   if (!read || !send || !cards.onDraft) return null;
   // Another window's words that arrived while the card's field was being
   // typed in, with the words they arrived over; they show once typing stops,
-  // unless the captain typed on since.
+  // unless the person typed on since.
   const waitingWords = new Map<string, { words: string; over: string | undefined }>();
   const sync = new DraftSync({
     local: (cardId) => localOf(get(), cardId),
@@ -143,8 +143,8 @@ export function startCardDrafts(
     later: (run, ms) => setTimeout(run, ms),
     cancel: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
   });
-  // A view knows from its home's welcome (docs/view.md, "What the cards there read"); the first
-  // mate's own computer asks its own first mate, which a command an earlier version started may run.
+  // A view knows from its home's welcome (docs/view.md, "What the cards there read"); the
+  // GM's own computer asks its own GM, which a command an earlier version started may run.
   const homeKeepsDrafts = async (): Promise<boolean> => {
     const mac = get().thisMac;
     if (isView(mac)) return mac.cardDrafts === true;
@@ -155,7 +155,7 @@ export function startCardDrafts(
     if (!get().cardsSnapshotLoaded) return;
     try {
       if (!(await homeKeepsDrafts())) return;
-      const drafts = await round.ask("inf:cards:drafts", [], read);
+      const drafts = await round.ask("gm:cards:drafts", [], read);
       const s = get();
       sync.welcome(drafts, [
         ...s.cards.map((card) => card.id),

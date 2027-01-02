@@ -12,8 +12,8 @@ import type { AuthInteractionBridge } from "../pi/piAuth";
 import { AntigravityHome, OFFERS_FRESH_MS } from "./antigravityHome";
 
 /**
- * Intent: INF-8664's approved plan, part 1 - "check Antigravity's offered
- * models without a conversation", run on its own (the captain's answer:
+ * Intent: An approved plan, part 1 - "check Antigravity's offered
+ * models without a conversation", run on its own (the person's answer:
  * "Both: on its own, plus that menu item"): after the startup sweep, on each
  * catalog pass, and when Settings opens with offers over 10 minutes old. Its
  * acceptance: "with tests/helpers/agyStandIn.ts offering Gemini A, then A
@@ -170,7 +170,7 @@ describe("Antigravity's background offer check", () => {
 
     // Each check opened one session with no tool servers, sent no prompt and closed it,
     // in a folder inside the account's own, which it removed. The check offering
-    // A and B switched to B to read its thinking levels (INF-11388 part 2).
+    // A and B switched to B to read its thinking levels.
     const log = app.agy.log();
     expect(methods(log)).toEqual([
       ...["initialize", "session/new", "session/close"],
@@ -188,7 +188,7 @@ describe("Antigravity's background offer check", () => {
   });
 
   /**
-   * Intent: outside issue #997 and #982's thinking-level ask (INF-11388
+   * Intent: outside issue #997 and #982's thinking-level ask (an earlier task
    * part 2): each Antigravity model's thinking menu lists the levels the
    * program offers that model, read at the offer check by switching through
    * the offered models with no prompt; Extra high and Max are separate rungs;
@@ -403,7 +403,7 @@ describe("Antigravity's background offer check", () => {
  * once, on agy's own sign-in (the shipped one-account path) and in an
  * account's own folder; and a check that failed before the sign-in no longer
  * holds the next opening of Settings for ten minutes. The program offers
- * what INF-12662's lab heard from it: Neon, Carbon and Hydrogen.
+ * what an earlier task's lab heard from it: Neon, Carbon and Hydrogen.
  */
 describe("An Antigravity sign-in", () => {
   const OFFERED = [
@@ -475,7 +475,7 @@ describe("An Antigravity sign-in", () => {
       expect(
         starts(log).filter((entry) => (entry.args as string[]).includes("--login")),
       ).toHaveLength(1);
-      // The read switched to Carbon and Hydrogen to read their thinking levels (INF-11388 part 2).
+      // The read switched to Carbon and Hydrogen to read their thinking levels.
       const signedIn = log.findIndex((entry) => entry.code === "4/0Abc-code");
       expect(methods(log.slice(signedIn))).toEqual([
         "initialize",
@@ -511,7 +511,7 @@ describe("An Antigravity sign-in", () => {
 });
 
 /**
- * INF-8664's approved plan, part 3: Check for new models on an Antigravity
+ * An approved plan, part 3: Check for new models on an Antigravity
  * account's row runs the offer check now and says "Checked just now" or why
  * it failed.
  */
@@ -523,7 +523,7 @@ describe("Check for new models on an Antigravity account", () => {
 
     expect(await app.home.checkAccount(ACCOUNT_ID)).toBe("checked");
     expect(app.listed()).toEqual([A.id, B.id]);
-    // The second check switched to B to read its thinking levels (INF-11388 part 2).
+    // The second check switched to B to read its thinking levels.
     expect(methods(app.agy.log())).toEqual([
       ...["initialize", "session/new", "session/close"],
       ...["initialize", "session/new", "session/set_config_option", "session/close"],
@@ -578,7 +578,7 @@ describe("Check for new models on an Antigravity account", () => {
     expect(starts(app.agy.log())).toHaveLength(2);
   });
 
-  // INF-9071 part 3: background offer check runs for the active Antigravity
+  // Background offer check runs for the active Antigravity
   // account only; inactive rows check only on their own Check for new models.
   it("runs background offer checks for the active account only, while Check for new models checks an inactive row", async () => {
     const agy = standIn({ models: [A], turns: [] });

@@ -115,15 +115,15 @@ export function BoardAsksView({
         <button
           key={entry.id}
           type="button"
-          className="fm-board-ask-fold"
+          className="gm-board-ask-fold"
           aria-expanded={entry.open ? "true" : "false"}
           {...common}
           onClick={() => onFold(entry.askId)}
         >
-          <span className="fm-board-ask-fold-count">
+          <span className="gm-board-ask-fold-count">
             {m.nowPanelBoardAskFold({ count: entry.count })}
           </span>
-          {!entry.open && <span className="fm-board-ask-fold-keys">{entry.keys}</span>}
+          {!entry.open && <span className="gm-board-ask-fold-keys">{entry.keys}</span>}
         </button>
       );
     }
@@ -134,7 +134,7 @@ export function BoardAsksView({
       <button
         key={entry.id}
         type="button"
-        className="fm-board-tile fm-board-ask-task"
+        className="gm-board-tile gm-board-ask-task"
         data-board-row=""
         data-board-ask-key={entry.task.key}
         data-board-ask-folded={entry.folded ? "" : undefined}
@@ -146,7 +146,7 @@ export function BoardAsksView({
       >
         {face(entry.task, entry.word)}
         {notes && (
-          <span className="fm-board-ask-note" data-board-ask-note="">
+          <span className="gm-board-ask-note" data-board-ask-note="">
             {notes}
           </span>
         )}
@@ -161,14 +161,14 @@ export function BoardAsksView({
   return (
     <section
       ref={rootRef}
-      className="fm-board-list fm-board-asks"
+      className="gm-board-list gm-board-asks"
       data-board-list="asks"
       aria-label={m.nowPanelBoardAsksLabel({ count: page.total })}
     >
-      <div className="fm-board-list-head">
-        <div className="fm-board-lane-head" data-board-lane-head="asks">
-          <span className="fm-board-lane-label">{lane}</span>
-          <span className="fm-board-n" data-board-count="asks">
+      <div className="gm-board-list-head">
+        <div className="gm-board-lane-head" data-board-lane-head="asks">
+          <span className="gm-board-lane-label">{lane}</span>
+          <span className="gm-board-n" data-board-count="asks">
             {page.total}
           </span>
           {pager}
@@ -177,39 +177,39 @@ export function BoardAsksView({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between the lines inside */}
       <div
         key={`asks:${page.page}`}
-        className="fm-board-list-rows fm-board-asks-rows"
+        className="gm-board-list-rows gm-board-asks-rows"
         data-board-list-rows=""
         onKeyDown={onKey}
       >
         {page.rows.length === 0 ? (
-          <div className="fm-board-empty" data-board-empty="asks">
+          <div className="gm-board-empty" data-board-empty="asks">
             {m.nowPanelBoardEmptyAsks()}
           </div>
         ) : (
           page.rows.map((row) => (
-            <article key={row.ask.id} className="fm-board-ask" data-board-ask={row.ask.id}>
-              <header className="fm-board-ask-head">
-                <span className="fm-board-ask-when" data-board-ask-when="">
+            <article key={row.ask.id} className="gm-board-ask" data-board-ask={row.ask.id}>
+              <header className="gm-board-ask-head">
+                <span className="gm-board-ask-when" data-board-ask-when="">
                   {m.nowPanelBoardAskedAt({ when: waitRecordedTime(row.ask.at, now) })}
                 </span>
-                <span className="fm-board-n" data-board-ask-done="">
+                <span className="gm-board-n" data-board-ask-done="">
                   {m.nowPanelBoardAskDone({
                     done: countWords(row.done),
                     total: countWords(row.tasks.length),
                   })}
                 </span>
               </header>
-              <p className="fm-board-ask-words" data-board-ask-words="">
+              <p className="gm-board-ask-words" data-board-ask-words="">
                 {row.words}
               </p>
-              <div className="fm-board-rows fm-board-ask-lines">{row.lines.map(line)}</div>
+              <div className="gm-board-rows gm-board-ask-lines">{row.lines.map(line)}</div>
             </article>
           ))
         )}
       </div>
       {page.total > 0 && (
-        <div className="fm-board-list-foot">
-          <span className="fm-board-n" data-board-range="asks">
+        <div className="gm-board-list-foot">
+          <span className="gm-board-n" data-board-range="asks">
             {range}
           </span>
           {pager}

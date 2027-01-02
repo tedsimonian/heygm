@@ -1,4 +1,4 @@
-import type { SqlAnswer, SqlValue } from "@firstmate/contracts";
+import type { SqlAnswer, SqlValue } from "@gm/contracts";
 
 /**
  * The `usage` skill's query: the tokens each task spent since `?`, busiest
@@ -56,7 +56,7 @@ function trim(value: number): string {
   return value >= 100 ? String(Math.round(value)) : value.toFixed(1).replace(/\.0$/, "");
 }
 
-/** What the dot says: what the task's crewmate is doing right now. */
+/** What the dot says: what the task's helper is doing right now. */
 export function toneOf(activity: string | null): "busy" | "ok" | "danger" | "idle" {
   if (activity === "running") return "busy";
   if (activity === "idle") return "ok";

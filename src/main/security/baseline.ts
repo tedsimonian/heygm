@@ -10,7 +10,7 @@ import { isAppRendererSource, type RendererSourceOptions } from "./rendererSourc
  * `autoplayPolicy`: a frame starts sound only after a press inside it, or
  * in an ancestor its `autoplay` feature allows. FRAME_ALLOW refuses it to
  * every card and panel frame; FRAME_ALLOW_WITH_SOUND, for the file viewer and
- * a panel the captain has pressed in, allows it. The window's own page is
+ * a panel the person has pressed in, allows it. The window's own page is
  * given its press before its first script (src/preload/index.ts), so the
  * app's own sound starts with no press.
  */

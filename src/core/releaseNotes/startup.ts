@@ -24,9 +24,9 @@ import { starAskDue, withStarAskShown } from "./starAsk";
  * The startup release note (docs/release-notes.md "The startup note"). After
  * saved-data compatibility, migrations, restored cards and first-run
  * eligibility, and before the window's first card snapshot: one ordinary
- * Firstmate note per forward upgrade, placed on top of the stack and
+ * GM note per forward upgrade, placed on top of the stack and
  * committed with its baseline and delivery stamp in one transaction. The
- * captain's FI3-608 choices, as revised on FI3-706 and FI3-1164: a legacy
+ * person's an earlier task choices, as revised on earlier tasks: a legacy
  * profile with no recorded history gets every recorded change once; a first
  * installation gets no note, and records its version quietly once setup and
  * the welcome are finished or skipped. Nothing here reads the network or
@@ -76,7 +76,7 @@ export type ReleaseNotesDeps = {
   isOpen: (cardId: string) => boolean;
   catalog: () => CatalogLoad;
   /**
-   * `CardService.addRecordedFirstmateNote`, on top of the stack: commits the
+   * `CardService.addRecordedGmNote`, on top of the stack: commits the
    * note, its answer and whatever `record` writes together, then publishes.
    */
   createNote: (
@@ -216,7 +216,7 @@ export class ReleaseNotesService {
   }
 
   /**
-   * A clean new installation shows no note (FI3-1164, the captain's call
+   * A clean new installation shows no note (the person's call
    * for a clean first launch): nothing interrupts the stage greeting (or a
    * saved welcome card from an earlier install). Once the first turn lands
    * (or the saved welcome card is put away), this version is recorded quietly
@@ -282,7 +282,7 @@ export class ReleaseNotesService {
     const now = this.deps.now();
     const starAsk = starAskDue({
       listsChanges: selection.coverage !== "unavailable" && listedEntries(selection).length > 0,
-      thirdCrewmateDoneAt: this.deps.settings.getFirstRun().thirdCrewmateDoneAt,
+      thirdHelperDoneAt: this.deps.settings.getFirstRun().thirdHelperDoneAt,
       githubSignedIn: this.deps.githubSignedIn(),
       ask: starAskOf(tracking),
       now,

@@ -9,11 +9,11 @@ import { taskPeek } from "../plugins/point/taskPeek";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 
 /**
- * The tasks a body or a line names (FI3-594, FI3-1271; the design skill's
+ * The tasks a body or a line names (the design skill's
  * core rule "Task keys"): `keys` are the keys the words write that are
  * exactly a recorded task's key - on a task's record, other than that
  * task's own - and `task` reads that task as it is now. `lit` is the one
- * of those keys a rest elsewhere in the window lights (INF-237), or null.
+ * of those keys a rest elsewhere in the window lights, or null.
  */
 export type TaskLinks = {
   keys: readonly string[];
@@ -30,7 +30,7 @@ const NO_KEYS: readonly string[] = [];
  * task current; every key the board does not list is looked up once by its
  * exact key, all of a turn's keys in one read (`tasks.keys`). Nothing is guessed:
  * `F13-572` links nothing where no project F13 exists, however close
- * FI3-572 is.
+ * an earlier task is.
  */
 let boardRows = new Map<string, TaskView>();
 /** The same rows by id, and the row waiting on each card (`waitingCardId`). */
@@ -58,8 +58,8 @@ let flushQueued = false;
 /**
  * A key the board does not list, looked up once: every such key the window
  * asks for in one turn goes in one exact-key read (`tasks.keys`), which
- * finds live work and work closed at any age, this week's included
- * (INF-3896). A key that names no task stays text.
+ * finds live work and work closed at any age, this week's included.
+ * A key that names no task stays text.
  */
 function lookUp(key: string): void {
   if (asked.has(key) || boardRows.has(key)) return;
@@ -184,7 +184,7 @@ export const taskKeyIndex = {
  * Which of `wanted` link: each that is exactly a recorded task's key, other
  * than `own`'s, the task whose record the words are on - a task's own key
  * on its own record stays text, since opening it would only bring that
- * record forward (FI3-1271). A card names no `own`: every recorded key on a
+ * record forward. A card names no `own`: every recorded key on a
  * card links, its own task's included, so a card never links some keys and
  * leaves others as text.
  */
@@ -237,7 +237,7 @@ const CARD_SURFACE = "[data-card-presentation]";
  * the project the window read for that task (#311) - the frame names only
  * the key and the part, never a project; a leave lets it go; an open on
  * either part lets it go and opens the task’s record in front of the card.
- * A body the captain cannot act on now (`admitted` false) opens nothing.
+ * A body the person cannot act on now (`admitted` false) opens nothing.
  */
 export function taskKeyGesture(
   { gesture, key, part, box }: FrameTaskPoint,

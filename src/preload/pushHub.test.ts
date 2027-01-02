@@ -41,18 +41,18 @@ function hub(validate: (channel: string, raw: unknown) => boolean = () => true) 
 describe("createPushHub", () => {
   it("attaches one IPC listener per channel however many subscribe", () => {
     const { ipc, pushes } = hub();
-    for (let i = 0; i < 4; i += 1) pushes.subscribe("inf:tasks", () => {});
-    pushes.subscribe("inf:event", () => {});
-    expect(ipc.attached("inf:tasks")).toBe(1);
-    expect(ipc.attached("inf:event")).toBe(1);
+    for (let i = 0; i < 4; i += 1) pushes.subscribe("gm:tasks", () => {});
+    pushes.subscribe("gm:event", () => {});
+    expect(ipc.attached("gm:tasks")).toBe(1);
+    expect(ipc.attached("gm:event")).toBe(1);
   });
 
   it("validates each push once and hands every subscriber the same value", () => {
     const { ipc, pushes, validations } = hub();
     const seen: unknown[][] = [[], [], []];
-    for (const list of seen) pushes.subscribe("inf:tasks", (value) => list.push(value));
-    ipc.push("inf:tasks", { seq: 1 });
-    ipc.push("inf:tasks", { seq: 2 });
+    for (const list of seen) pushes.subscribe("gm:tasks", (value) => list.push(value));
+    ipc.push("gm:tasks", { seq: 1 });
+    ipc.push("gm:tasks", { seq: 2 });
     expect(validations).toHaveLength(2);
     expect(seen.map((list) => list.length)).toEqual([2, 2, 2]);
     expect(seen[1]?.[0]).toBe(seen[0]?.[0]);
@@ -62,21 +62,21 @@ describe("createPushHub", () => {
   it("drops a payload the contract refuses, for every subscriber", () => {
     const { ipc, pushes } = hub((_channel, raw) => (raw as { seq: number }).seq > 0);
     const seen: unknown[] = [];
-    pushes.subscribe("inf:tasks", (value) => seen.push(value));
-    pushes.subscribe("inf:tasks", (value) => seen.push(value));
-    ipc.push("inf:tasks", { seq: 0 });
-    ipc.push("inf:tasks", { seq: 3 });
+    pushes.subscribe("gm:tasks", (value) => seen.push(value));
+    pushes.subscribe("gm:tasks", (value) => seen.push(value));
+    ipc.push("gm:tasks", { seq: 0 });
+    ipc.push("gm:tasks", { seq: 3 });
     expect(seen).toEqual([{ seq: 3 }, { seq: 3 }]);
   });
 
   it("keeps delivering to the others when one subscriber throws, and reports the error", () => {
     const { ipc, pushes, reported } = hub();
     const seen: unknown[] = [];
-    pushes.subscribe("inf:tasks", () => {
+    pushes.subscribe("gm:tasks", () => {
       throw new Error("boom");
     });
-    pushes.subscribe("inf:tasks", (value) => seen.push(value));
-    ipc.push("inf:tasks", { seq: 1 });
+    pushes.subscribe("gm:tasks", (value) => seen.push(value));
+    ipc.push("gm:tasks", { seq: 1 });
     expect(seen).toEqual([{ seq: 1 }]);
     expect(reported).toEqual([new Error("boom")]);
   });
@@ -84,18 +84,18 @@ describe("createPushHub", () => {
   it("detaches the IPC listener when the last subscriber leaves, and re-attaches for a new one", () => {
     const { ipc, pushes } = hub();
     const seen: unknown[] = [];
-    const first = pushes.subscribe("inf:tasks", (value) => seen.push(value));
-    const second = pushes.subscribe("inf:tasks", (value) => seen.push(value));
+    const first = pushes.subscribe("gm:tasks", (value) => seen.push(value));
+    const second = pushes.subscribe("gm:tasks", (value) => seen.push(value));
     first();
     first();
-    expect(ipc.attached("inf:tasks")).toBe(1);
-    ipc.push("inf:tasks", { seq: 1 });
+    expect(ipc.attached("gm:tasks")).toBe(1);
+    ipc.push("gm:tasks", { seq: 1 });
     expect(seen).toHaveLength(1);
     second();
-    expect(ipc.attached("inf:tasks")).toBe(0);
-    pushes.subscribe("inf:tasks", (value) => seen.push(value));
-    expect(ipc.attached("inf:tasks")).toBe(1);
-    ipc.push("inf:tasks", { seq: 2 });
+    expect(ipc.attached("gm:tasks")).toBe(0);
+    pushes.subscribe("gm:tasks", (value) => seen.push(value));
+    expect(ipc.attached("gm:tasks")).toBe(1);
+    ipc.push("gm:tasks", { seq: 2 });
     expect(seen).toHaveLength(2);
   });
 
@@ -103,12 +103,12 @@ describe("createPushHub", () => {
     const { ipc, pushes } = hub();
     const seen: unknown[] = [];
     const listener = (value: unknown) => seen.push(value);
-    const stop = pushes.subscribe("inf:tasks", listener);
-    pushes.subscribe("inf:tasks", listener);
-    ipc.push("inf:tasks", { seq: 1 });
+    const stop = pushes.subscribe("gm:tasks", listener);
+    pushes.subscribe("gm:tasks", listener);
+    ipc.push("gm:tasks", { seq: 1 });
     expect(seen).toHaveLength(2);
     stop();
-    ipc.push("inf:tasks", { seq: 2 });
+    ipc.push("gm:tasks", { seq: 2 });
     expect(seen).toHaveLength(3);
   });
 });

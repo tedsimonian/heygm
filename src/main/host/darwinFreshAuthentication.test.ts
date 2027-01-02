@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDarwinFreshAuthentication } from "./darwinFreshAuthentication";
 
-// Intent: INF-1105 - fresh system authentication for a human Allow: the macOS
+// Intent: Fresh system authentication for a human Allow: the macOS
 // binding reaches LocalAuthentication, and a confirmation the system could not
 // ask the person for approves nothing (docs/secrets.md, "Trusted approvals").
 // No prompt appears: interaction is refused, so the system answers at once.
@@ -71,7 +71,7 @@ describe("macOS fresh authentication after a failed confirmation", () => {
     vi.resetModules();
   });
 
-  // INF-3307 audit: one confirmation that failed before reaching the person
+  // An earlier task audit: one confirmation that failed before reaching the person
   // left the binding's queue rejected, so every later confirmation answered
   // no without asking until the app restarted.
   it("asks the person again for the next confirmation after one fails", async () => {
@@ -91,7 +91,7 @@ describe("macOS fresh authentication after a failed confirmation", () => {
     expect(state.evaluated).toEqual(["Allow reading GITHUB_TOKEN for this task"]);
   });
 
-  // Intent: INF-16010's plan, part words-outside: Touch ID's reason carries no email, network address or key while
+  // Intent: A plan, part words-outside: Touch ID's reason carries no email, network address or key while
   // the window hides them, and the real words once it shows them (docs/private-details.md, "Words the system draws").
   it("asks with stand-ins for the details the window hides", async () => {
     const { koffi, state } = fakeObjectiveC();

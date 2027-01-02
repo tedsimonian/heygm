@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { phoneDecision } from "../scripts/affected-phone";
 import { phoneWebContentStartup } from "./helpers/phoneWebContent";
 
-// INF-1888: real readings from phone run 40952227386, attempt 2, iPhone cards.
+// Real readings from phone run 40952227386, attempt 2, iPhone cards.
 // WebKit's own launch duration exceeded the failed body wait's 200-second cap.
 // Keep only the startup records needed by this reader, not the run's private paths.
 const request =
@@ -20,7 +20,7 @@ const report = (...lines: string[]) => {
   return startup.report();
 };
 
-describe("phone failures name the simulator's WebContent startup evidence (INF-1888)", () => {
+describe("phone failures name the simulator's WebContent startup evidence", () => {
   it("selects the phone gate when its startup reader changes", () => {
     expect(phoneDecision(["tests/helpers/phoneWebContent.ts"]).run).toBe(true);
   });

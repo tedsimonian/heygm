@@ -6,12 +6,12 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
-// INF-16412: with a hundred or more heavy runs waiting and every waiting run's
+// With a hundred or more heavy runs waiting and every waiting run's
 // claim held, a pass of the line reads each task's facts a fixed number of
 // times, never once per held claim or per run. Each read is a task-record read
 // on the home, and reading once per held claim held the core's main thread for
-// tens of milliseconds a pass (INF-16226's alpha.241 stalls).
-// INF-17248: the list of tasks moving off the computer is read once a pass, not
+// tens of milliseconds a pass (an earlier task's alpha.241 stalls).
+// The list of tasks moving off the computer is read once a pass, not
 // once per waiting task, which held the thread for up to 618 ms on alpha.255
 // when every held claim asked again together.
 
@@ -57,7 +57,7 @@ afterEach(() => {
   }
 });
 
-/** Each run's group as the Mac lists it: its wrapper (the caller) under a crewmate shell, and the leader under the wrapper. */
+/** Each run's group as the Mac lists it: its wrapper (the caller) under a helper shell, and the leader under the wrapper. */
 function groupRows(pid: number, residentKib: number): string {
   return `  ${pid - 1}  4210  4210 0:00.02  2800 ${STARTED}
 ${pid}  ${pid - 1}  ${pid} 0:00.03  ${residentKib} ${STARTED}

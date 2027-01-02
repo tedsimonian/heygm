@@ -10,18 +10,18 @@ import { type AskEnding, askEndingOf } from "./askEnding";
 import type { CardService } from "./cardService";
 
 /**
- * A decision the captain's reply settled ends its choices (#454: on 0.8.14
+ * A decision the person's reply settled ends its choices (#454: on 0.8.14
  * the author answered a decision card with a reply in its thread, and its
- * choices stayed pressable afterwards; the captain's pick on INF-11646:
+ * choices stayed pressable afterwards; the person's pick on an earlier task:
  * "Marked settled by your reply, your words kept as its answer"). The
- * fixture is INF-11646's lab: a real task record, card store and message
- * ending with one clock, a crewmate's decision on an answer task offering
- * Use CSV and Use JSON, and the captain's answer typed in its thread.
+ * fixture is an earlier task's lab: a real task record, card store and message
+ * ending with one clock, a helper's decision on an answer task offering
+ * Use CSV and Use JSON, and the person's answer typed in its thread.
  */
 
 const QUESTION =
-  '<fieldset data-inf-options-only><legend>Which format?</legend><label><input type="radio" name="format" value="csv"> CSV</label><label><input type="radio" name="format" value="json"> JSON</label></fieldset>';
-const CAPTAIN_LINE = "go with JSON, and include the timestamps";
+  '<fieldset data-gm-options-only><legend>Which format?</legend><label><input type="radio" name="format" value="csv"> CSV</label><label><input type="radio" name="format" value="json"> JSON</label></fieldset>';
+const PERSON_LINE = "go with JSON, and include the timestamps";
 const ANSWER = "JSON with timestamps it is.";
 const REASON = "the report exports JSON with timestamps";
 const MERGE = {
@@ -34,7 +34,7 @@ const MERGE = {
 function fixture(
   options: {
     continues?: boolean;
-    actions?: Parameters<CardService["emitCrewmateCard"]>[1]["actions"];
+    actions?: Parameters<CardService["emitHelperCard"]>[1]["actions"];
     allows?: boolean;
     validationRequest?: boolean;
   } = {},
@@ -47,7 +47,7 @@ function fixture(
   let ending: AskEnding | undefined;
   const cards: CardService = f.make(
     undefined,
-    (card, response, action) => ending?.captainResponded(card, response, action),
+    (card, response, action) => ending?.personResponded(card, response, action),
     { closeAnsweredTask: closesAnswerTask(f.tasks) },
   );
   ending = askEndingOf(f.tasks, cards);
@@ -59,7 +59,7 @@ function fixture(
   });
   seedTask(f.tasks, { id: "other", title: "Another task", status: "running" });
   later();
-  const id = cards.emitCrewmateCard(
+  const id = cards.emitHelperCard(
     "plan",
     {
       title: "Which export format should the report use?",
@@ -81,7 +81,7 @@ function fixture(
   }
   if (options.validationRequest) {
     // A live validation question the card asks, as the task record keeps it
-    // once the crewmate's emit_card names validation_request.
+    // once the helper's emit_card names validation_request.
     const offer = cards.get(id)?.offerId as string;
     seedDelivery(f.tasks, "plan", {
       liveValidation: {
@@ -97,7 +97,7 @@ function fixture(
       } as unknown as TaskDelivery["liveValidation"],
     });
   }
-  cards.closeOut({ kind: "crewmate", taskId: "plan" }, "idle");
+  cards.closeOut({ kind: "helper", taskId: "plan" }, "idle");
   later();
   const card = cards.get(id) as Card;
   const shown = cards.snapshot().find((entry) => entry.id === id);
@@ -105,7 +105,7 @@ function fixture(
     cards.seenUpdate(id, shown.lifecycleId, shown.currentUpdateId);
   }
   later();
-  const asked = cards.addMessage(id, "captain", CAPTAIN_LINE).id;
+  const asked = cards.addMessage(id, "person", PERSON_LINE).id;
   later();
   /** What the window was last pushed: the stack the views draw. */
   const pushed = () => {
@@ -116,7 +116,7 @@ function fixture(
   return { ...f, cards, card, asked, drawn };
 }
 
-describe("a decision the captain's reply settled", () => {
+describe("a decision the person's reply settled", () => {
   it("loses its choices and stays ended with the settled line, while the task that continues goes on", () => {
     const f = fixture();
     expect(f.drawn()?.actions.map((action) => action.label)).toEqual([
@@ -124,7 +124,7 @@ describe("a decision the captain's reply settled", () => {
       "Use CSV",
       "Other choices",
     ]);
-    const receipt = f.cards.replyFromCrewmate("plan", {
+    const receipt = f.cards.replyFromHelper("plan", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -135,27 +135,27 @@ describe("a decision the captain's reply settled", () => {
     expect(f.drawn()).toMatchObject({
       actions: [],
       noteDone: { label: ENDED_CLOSE_LABEL },
-      ended: { by: "crewmate", reason: REASON },
+      ended: { by: "helper", reason: REASON },
     });
     expect(f.drawn()?.ended?.line).toBe(
       "Settled by your reply: the report exports JSON with timestamps. Nothing on it waits on you.",
     );
     expect(f.tasks.get("plan")?.status).toBe("active");
-    // The ended record keeps the captain's message as the answer.
+    // The ended record keeps the person's message as the answer.
     const past = f.cardStore.past(f.card.id);
     expect(past?.ending).toMatchObject({ how: "chose", actionId: "settled-by-reply" });
     expect(past?.answers).toEqual([
-      { name: "anything_else", values: [], changed: true, written: CAPTAIN_LINE },
+      { name: "anything_else", values: [], changed: true, written: PERSON_LINE },
     ]);
     expect(f.cards.thread(f.card.id).messages.map((m) => [m.who, m.text])).toEqual([
-      ["captain", CAPTAIN_LINE],
-      ["crewmate", ANSWER],
+      ["person", PERSON_LINE],
+      ["helper", ANSWER],
     ]);
   });
 
   it("closes an answer task as answered when the card does not continue", () => {
     const f = fixture({ continues: false });
-    const receipt = f.cards.replyFromCrewmate("plan", {
+    const receipt = f.cards.replyFromHelper("plan", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
@@ -163,19 +163,19 @@ describe("a decision the captain's reply settled", () => {
     });
     expect(receipt).toContain("Your task closes as answered");
     expect(f.tasks.get("plan")).toMatchObject({ status: "done", closedReason: "answered" });
-    expect(f.drawn()).toMatchObject({ actions: [], ended: { by: "crewmate" } });
+    expect(f.drawn()).toMatchObject({ actions: [], ended: { by: "helper" } });
   });
 
-  it("counts as the captain's answer: the same question asked again is refused with their words", () => {
+  it("counts as the person's answer: the same question asked again is refused with their words", () => {
     const f = fixture();
-    f.cards.replyFromCrewmate("plan", {
+    f.cards.replyFromHelper("plan", {
       cardId: f.card.id,
       text: ANSWER,
       answersMessage: f.asked,
       settles: REASON,
     });
     expect(() =>
-      f.cards.emitCrewmateCard(
+      f.cards.emitHelperCard(
         "plan",
         {
           title: "Which format should the export use?",
@@ -204,7 +204,7 @@ describe("a decision the captain's reply settled", () => {
     ];
     for (const { name, f, taskId, interim } of tries) {
       const before = f.drawn()?.actions.map((action) => action.id);
-      const receipt = f.cards.replyFromCrewmate(taskId, {
+      const receipt = f.cards.replyFromHelper(taskId, {
         cardId: f.card.id,
         text: ANSWER,
         answersMessage: f.asked,
@@ -215,7 +215,7 @@ describe("a decision the captain's reply settled", () => {
       expect(
         f.cards.thread(f.card.id).messages.map((m) => m.who),
         name,
-      ).toEqual(["captain"]);
+      ).toEqual(["person"]);
       expect(
         f.drawn()?.actions.map((action) => action.id),
         name,
@@ -225,9 +225,9 @@ describe("a decision the captain's reply settled", () => {
     }
   });
 
-  it("ends the first mate's own decision the same way, from its emit_card reply", () => {
+  it("ends the GM's own decision the same way, from its emit_card reply", () => {
     const f = fixture();
-    const id = f.cards.addFirstmateCard({
+    const id = f.cards.addGmCard({
       title: "Which project should the report live in?",
       body: "<p>Harbor or Lighthouse.</p>",
       actions: [
@@ -236,8 +236,8 @@ describe("a decision the captain's reply settled", () => {
       ],
       asking: true,
     });
-    const asked = f.cards.addMessage(id, "captain", "put it in Lighthouse").id;
-    const settled = f.cards.threads.settleFromFirstmate({
+    const asked = f.cards.addMessage(id, "person", "put it in Lighthouse").id;
+    const settled = f.cards.threads.settleFromGm({
       cardId: id,
       text: "Lighthouse it is.",
       answersMessage: asked,

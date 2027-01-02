@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { DAY, taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
-import { captainTurn, renderWake } from "../orchestrator/wakes";
+import { personTurn, renderWake } from "../orchestrator/wakes";
 import { TagWork } from "../storage/tagWork";
 import { TaskTagger } from "./taskTagger";
 
 /**
  * Suggest tags, from the approved plan (docs/task-tags.md, "Suggesting
- * tags"): the press tells the first mate the project, how many tasks each
+ * tags"): the press tells the GM the project, how many tasks each
  * check reach holds, whether Tag tasks automatically asks and who answers,
  * and sends nothing for a project that already has a tag. The record is
  * real; the decision models are a stand-in that is never asked.
@@ -97,13 +97,13 @@ describe("Suggest tags", () => {
       const facts = tagger.suggestion(projectId);
       if (typeof facts === "string") throw new Error(`refused: ${facts}`);
       const words = "Suggest tags for nimbus-api";
-      const pressed = renderWake(captainTurn(words, false, undefined, undefined, undefined, facts));
+      const pressed = renderWake(personTurn(words, false, undefined, undefined, undefined, facts));
       expect(pressed).toContain(`[user]\n\u2064${words}\u2064\n\n[tag suggestion request]`);
       expect(pressed).toContain(`project nimbus-api (key ${facts.key}, id ${projectId})`);
       // With the use off, the card leaves the check question out.
       expect(pressed).toContain("Tag tasks automatically is off");
       expect(pressed).not.toContain("open tasks 2");
-      expect(renderWake(captainTurn(words, false))).not.toContain("[tag suggestion request]");
+      expect(renderWake(personTurn(words, false))).not.toContain("[tag suggestion request]");
     } finally {
       done();
     }

@@ -3,8 +3,8 @@ import { expect, test } from "vitest";
 import { arrive, US, waitingOnEu } from "./mcpRefill";
 
 /**
- * This window controls a first mate on a home too old to know a sign-in's
- * attempt (INF-8844's review): such a home refuses a cancel that names one,
+ * This window controls a GM on a home too old to know a sign-in's
+ * attempt (a review): such a home refuses a cancel that names one,
  * and one naming nothing would end whatever sign-in waits there. A card
  * refilling the MCP form sends no cancel, and the new form offers Connect;
  * the earlier server's sign-in goes on waiting for its browser.
@@ -31,5 +31,5 @@ test("a card refilling the MCP form for an older home sends no cancel", async ()
   ];
   expect(fields.map((field) => field.value)).toEqual([US.name, US.runs]);
   expect(document.querySelector("[data-integration-mcp-signing-in]")).toBeNull();
-  expect(bridge.requests("inf:integrations:sign-in-cancel")).toEqual([]);
+  expect(bridge.requests("gm:integrations:sign-in-cancel")).toEqual([]);
 });

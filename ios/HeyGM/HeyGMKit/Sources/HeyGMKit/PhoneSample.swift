@@ -77,8 +77,8 @@ final class PhoneSampleHome: @unchecked Sendable {
         case PhoneRequest.detail.rawValue:
             guard let task = tasks.first(where: { $0["id"] as? String == card }) else { break }
             return [result(task)]
-        // A started task's Crewmate tab reads both; an empty transcript keeps it from saying the session is unreadable.
-        case PhoneRequest.crew.rawValue: return [result(["taskId": card ?? "", "earlier": 0, "lines": [Any]()])]
+        // A started task's Helper tab reads both; an empty transcript keeps it from saying the session is unreadable.
+        case PhoneRequest.studio.rawValue: return [result(["taskId": card ?? "", "earlier": 0, "lines": [Any]()])]
         case PhoneRequest.live.rawValue: return [result(["text": "", "since": NSNull()])]
         case PhoneCardRequest.thread.rawValue:
             return [result(["cardId": card ?? "", "messages": threads[card ?? ""] ?? []])]
@@ -87,20 +87,20 @@ final class PhoneSampleHome: @unchecked Sendable {
         case PhoneCardRequest.act.rawValue, PhoneCardRequest.close.rawValue, PhoneCardRequest.noteDone.rawValue:
             guard let card, let index = cards.firstIndex(where: { $0["id"] as? String == card }) else { break }
             let answered = cards.remove(at: index)
-            var pushes = [push("inf:cards", cards)]
-            if let task = answered["taskId"] as? String, finish(task) { pushes.append(push("inf:tasks", board)) }
+            var pushes = [push("gm:cards", cards)]
+            if let task = answered["taskId"] as? String, finish(task) { pushes.append(push("gm:tasks", board)) }
             return [result([String: Any]())] + pushes
         case PhoneCardRequest.minimize.rawValue:
             guard let card, let index = cards.firstIndex(where: { $0["id"] as? String == card }) else { break }
             cards[index]["minimized"] = args.count > 1 ? (args[1] as? Bool ?? true) : true
-            return [result([String: Any]()), push("inf:cards", cards)]
+            return [result([String: Any]()), push("gm:cards", cards)]
         case PhoneCardRequest.reply.rawValue:
             guard let card, cards.contains(where: { $0["id"] as? String == card }) else { break }
             let words = ((args.count > 1 ? args[1] : nil) as? [String: Any])?["text"] as? String ?? ""
             let at = Date().timeIntervalSince1970 * 1000
-            threads[card, default: []] += [["who": "captain", "text": words, "at": at],
-                                           ["who": "firstmate", "text": PhoneMessages.phoneSampleReply(), "at": at]]
-            return [result([String: Any]()), push("inf:cards:thread", ["cardId": card, "messages": threads[card] ?? []])]
+            threads[card, default: []] += [["who": "person", "text": words, "at": at],
+                                           ["who": "gm", "text": PhoneMessages.phoneSampleReply(), "at": at]]
+            return [result([String: Any]()), push("gm:cards:thread", ["cardId": card, "messages": threads[card] ?? []])]
         case PhoneRequest.converse.rawValue:
             let words = (args.first as? String) ?? ((args.first as? [String: Any])?["text"] as? String) ?? ""
             let at = Date().timeIntervalSince1970 * 1000
@@ -108,7 +108,7 @@ final class PhoneSampleHome: @unchecked Sendable {
             if let turn { previous = ["you": turn["you"] ?? "", "reply": turn["reply"] ?? NSNull()] }
             turn = ["you": words.trimmingCharacters(in: .whitespacesAndNewlines), "previous": previous, "sentAt": at,
                     "reply": ["text": PhoneMessages.phoneSampleReply()]]
-            return [result(["ok": true]), push("inf:event", ["type": "firstmate_reply"])]
+            return [result(["ok": true]), push("gm:event", ["type": "gm_reply"])]
         default: break
         }
         return [["t": "result", "id": id, "ok": false, "error": ["message": PhoneMessages.phoneSampleRefused()]]]
@@ -119,7 +119,7 @@ final class PhoneSampleHome: @unchecked Sendable {
         return ["t": "push", "seq": sequence, "channel": channel, "payload": payload]
     }
 
-    /// The task a card was about is done once the card is answered, as the crew would finish it.
+    /// The task a card was about is done once the card is answered, as the studio would finish it.
     private func finish(_ id: String) -> Bool {
         guard let index = tasks.firstIndex(where: { $0["id"] as? String == id }) else { return false }
         tasks[index]["status"] = "done"; tasks[index]["activity"] = "idle"; tasks[index]["closedReason"] = "completed"
@@ -137,15 +137,15 @@ final class PhoneSampleHome: @unchecked Sendable {
 
     private static func cards(at now: Double, minute: Double) -> [[String: Any]] {
         [
-            ["id": "sample-photo", "author": "firstmate", "taskId": "sample-1", "createdAt": now - 12 * minute,
+            ["id": "sample-photo", "author": "gm", "taskId": "sample-1", "createdAt": now - 12 * minute,
              "title": PhoneMessages.phoneSampleCardPhotoTitle(), "body": paragraph(PhoneMessages.phoneSampleCardPhotoBody()),
              "actions": [["id": "sunflowers", "label": PhoneMessages.phoneSampleCardPhotoSunflowers(), "default": true],
                          ["id": "beds", "label": PhoneMessages.phoneSampleCardPhotoBeds()]]],
-            ["id": "sample-friday", "author": "firstmate", "createdAt": now - 30 * minute,
+            ["id": "sample-friday", "author": "gm", "createdAt": now - 30 * minute,
              "title": PhoneMessages.phoneSampleCardFridayTitle(), "body": paragraph(PhoneMessages.phoneSampleCardFridayBody()),
              "actions": [["id": "friday", "label": PhoneMessages.phoneSampleCardFridayYes(), "default": true],
                          ["id": "monday", "label": PhoneMessages.phoneSampleCardFridayNo()]]],
-            ["id": "sample-swap", "author": "crewmate", "taskId": "sample-2", "createdAt": now - 55 * minute,
+            ["id": "sample-swap", "author": "helper", "taskId": "sample-2", "createdAt": now - 55 * minute,
              "title": PhoneMessages.phoneSampleCardSwapTitle(), "body": paragraph(PhoneMessages.phoneSampleCardSwapBody()),
              "actions": [Any]()],
         ]
@@ -158,7 +158,7 @@ final class PhoneSampleHome: @unchecked Sendable {
              "title": title, "goal": title, "priority": 2, "status": status, "activity": activity,
              "closedReason": status == "done" ? "completed" : NSNull(), "startPolicy": policy,
              "flags": ["blocked": false, "held": false, "needsYou": waiting != nil], "blockedBy": [String](),
-             "children": ["total": 0, "closed": 0], "assignee": "crewmate", "waitingCardId": waiting ?? NSNull(),
+             "children": ["total": 0, "closed": 0], "assignee": "helper", "waitingCardId": waiting ?? NSNull(),
              "createdAt": now - minutes * minute, "updatedAt": now - minutes / 2 * minute,
              "startedAt": status == "open" ? NSNull() : now - minutes / 2 * minute,
              "closedAt": status == "done" ? now - minutes / 3 * minute : NSNull()]
@@ -175,7 +175,7 @@ final class PhoneSampleHome: @unchecked Sendable {
         [
             ["kind": "task_event", "taskKey": "GDN-4", "text": PhoneMessages.phoneSampleLineContact(), "at": now - 20 * minute],
             ["kind": "task_event", "taskKey": "GDN-3", "text": PhoneMessages.phoneSampleLineNewsletter(), "at": now - 25 * minute],
-            ["kind": "firstmate_note", "text": PhoneMessages.phoneSampleLinePhoto(), "at": now - 12 * minute],
+            ["kind": "gm_note", "text": PhoneMessages.phoneSampleLinePhoto(), "at": now - 12 * minute],
             ["kind": "task_event", "taskKey": "GDN-2", "text": PhoneMessages.phoneSampleLineSwap(), "at": now - 60 * minute],
         ].sorted { ($0["at"] as? Double ?? 0) > ($1["at"] as? Double ?? 0) }
     }

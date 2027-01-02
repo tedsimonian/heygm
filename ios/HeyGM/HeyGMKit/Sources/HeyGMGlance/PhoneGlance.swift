@@ -1,8 +1,8 @@
 import Foundation
 import Security
 
-/// INF-7417, piece 1 of INF-7404's approved plan (docs/ios.md, "The Home Screen widget"): what the Home Screen widget
-/// draws, kept apart from the rest of the phone's code so the notification part (INF-7404 piece 3) can write it while
+/// Piece 1 of an approved plan (docs/ios.md, "The Home Screen widget"): what the Home Screen widget
+/// draws, kept apart from the rest of the phone's code so the notification part can write it while
 /// linking this alone, as it links HeyGMPush alone; the widget part links all of HeyGMKit for its words. It
 /// holds only what Home already shows: the computer shown, when its facts were true, the two totals the project
 /// filter gives, how many cards Home holds open, up to four of them and up to three working tasks, and the colors the
@@ -23,7 +23,7 @@ public struct PhoneGlance: Codable, Equatable, Sendable {
     public var waiting: Int
     public var working: Int
     /// How many cards Home holds open, minimized ones left out: the widget's "+N more" counts from it, since a task can
-    /// wait with more than one card and the first mate's notes wait with no task.
+    /// wait with more than one card and the GM's notes wait with no task.
     public var open: Int
     /// The open stack's newest first, at most `cardLimit`.
     public var cards: [Card]
@@ -96,7 +96,7 @@ public struct PhoneGlance: Codable, Equatable, Sendable {
     public enum Slot: String, CaseIterable, Sendable {
         /// Written only by the app, on each change of the board or the cards while it shows a computer.
         case app
-        /// Written only from the computer's pushes (INF-7419): the notification part from each card push, and the app
+        /// Written only from the computer's pushes: the notification part from each card push, and the app
         /// from each withdrawal it takes in the background, each only for the computer the app slot names and with
         /// facts newer than the slot holds of it (`PhoneGlanceStore.keepPushed`); emptied when no computer shows.
         case push
@@ -114,7 +114,7 @@ public struct PhoneGlance: Codable, Equatable, Sendable {
     }
 }
 
-/// INF-7419, piece 3 of INF-7404's approved plan: what the computer adds to each sealed card push and withdrawal
+/// Piece 3 of an approved plan: what the computer adds to each sealed card push and withdrawal
 /// (`phonePushGlanceSchema`, docs/phone-push.md, "What the widget is told"), read from the same board and cards the app
 /// reads, as they were when the push went.
 extension PhoneGlance {
@@ -135,7 +135,7 @@ extension PhoneGlance {
     }
 }
 
-/// INF-7417: where the widget's taps lead. Each link carries ids only, never a title, and the app opens it.
+/// Where the widget's taps lead. Each link carries ids only, never a title, and the app opens it.
 public enum PhoneGlanceLink: Equatable, Sendable {
     /// A waiting card on the computer named, opened on Home as a notification's tap opens it.
     case card(id: String, computer: String)
@@ -192,7 +192,7 @@ public enum PhoneGlanceLink: Equatable, Sendable {
     }
 }
 
-/// INF-7417: the record's two slots in the glance keychain group the app shares with its widget part, and INF-7419 with
+/// The record's two slots in the glance keychain group the app shares with its widget part, and an earlier task with
 /// its notification part, apart from the app's own group and the push group, so the widget reaches this record alone. It stays on this device, never
 /// synchronizes, and opens after the first unlock, so the widget draws while the phone is locked after that.
 public enum PhoneGlanceStore {
@@ -227,7 +227,7 @@ public enum PhoneGlanceStore {
         PhoneGlance.shown(app: (try? read(.app)) ?? nil, push: (try? read(.push)) ?? nil)
     }
 
-    /// INF-7419: writes a push's `glance` to the push slot only when it names the computer the app slot names, since
+    /// Writes a push's `glance` to the push slot only when it names the computer the app slot names, since
     /// the widget follows the computer the app shows, and its facts are newer than the push slot holds of that computer,
     /// since Apple may deliver an older push after a newer one; times are compared only within one computer's clock.
     /// True when it wrote. A slot the Keychain cannot read now is not written.
@@ -245,7 +245,7 @@ public enum PhoneGlanceStore {
         return true
     }
 
-    /// INF-7419: no computer shows, as after leaving or forgetting one and at a first launch: the push slot is emptied
+    /// No computer shows, as after leaving or forgetting one and at a first launch: the push slot is emptied
     /// so no card or task title of a computer the phone let go of stays in the Keychain, then `none` is written as the
     /// app's record. A push slot the Keychain cannot empty now is emptied at the next call; the app's write still throws.
     public static func showNone(_ none: PhoneGlance, saveApp: (PhoneGlance) throws -> Void,
@@ -254,7 +254,7 @@ public enum PhoneGlanceStore {
         try saveApp(none)
     }
 
-    /// INF-7419: a computer the app does not show was forgotten. While the app slot still names it, as when the phone
+    /// A computer the app does not show was forgotten. While the app slot still names it, as when the phone
     /// switched to a computer whose board is not read yet, no computer shows (`showNone`); otherwise the push slot is
     /// emptied when it names that computer and kept when it names another. Either way its titles leave the Keychain.
     public static func forgot(_ pin: String, shown: () throws -> PhoneGlance?, kept: () throws -> PhoneGlance?,

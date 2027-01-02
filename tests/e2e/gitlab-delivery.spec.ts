@@ -47,19 +47,19 @@ import { factsStrip, shownCard } from "./stack";
 
 /**
  * GitLab delivery (`docs/forge.md`, "GitLab merge requests"), the way a
- * person meets it on gitlab.com and on a self-hosted server: a crewmate
+ * person meets it on gitlab.com and on a self-hosted server: a helper
  * pushes its branch and opens a merge request with its own tools, the
- * pipeline GitLab ran reads as the card's checks, and the captain's click
+ * pipeline GitLab ran reads as the card's checks, and the person's click
  * squash-merges exactly the version the checks read - while a head that
  * moved, a conflict, a failed pipeline, a running job, a manual job nobody
  * started and a failed merged-results pipeline each stop the click with
  * nothing merged.
  *
  * On gitlab.com the merge request and its completion card tell one saved
- * story (INF-132): the description is the story's generated region and the
- * squash carries its plain summary, including self-hosted servers (INF-1965).
+ * story: the description is the story's generated region and the
+ * squash carries its plain summary, including self-hosted servers.
  *
- * A crewmate diagnosing a failed pipeline there lists the version's
+ * A helper diagnosing a failed pipeline there lists the version's
  * pipelines and jobs with its API tool, reads the failed job's log and
  * saves its artifacts archive with its evidence tools, and cannot write to
  * any project but its own.
@@ -119,7 +119,7 @@ async function send(page: Page, text: string) {
 }
 
 for (const host of HOSTS) {
-  test(`a crewmate cannot merge or move the default branch through raw writes on ${host}`, async () => {
+  test(`a helper cannot merge or move the default branch through raw writes on ${host}`, async () => {
     const userDataDir = scratchDir("heygm-gitlab-guard-");
     const { bare } = seedNotesProject(userDataDir, host);
     git("-C", bare, "branch", "topic", "main");
@@ -157,7 +157,7 @@ for (const host of HOSTS) {
         `/projects/${encodeURIComponent(GITLAB_STUB_PROJECT)}`,
       );
       expect(outcome.split("(refused)").length - 1).toBe(calls.length);
-      // INF-2744: the refusal points at the merge card, in its owner's words.
+      // The refusal points at the merge card, in its owner's words.
       expect(outcome).toContain(MERGE_WRITE_REFUSAL.split(";")[0]);
       expect(
         gitlab
@@ -181,7 +181,7 @@ for (const host of HOSTS) {
     }
   });
 
-  test(`a crewmate opens a merge request on ${host}, its pipeline reads as the checks, and the captain's click squash-merges that version`, async () => {
+  test(`a helper opens a merge request on ${host}, its pipeline reads as the checks, and the person's click squash-merges that version`, async () => {
     const userDataDir = scratchDir("heygm-gitlab-delivery-");
     const { bare } = seedNotesProject(userDataDir, host);
     seedGitLabSignIn(userDataDir, host);
@@ -226,7 +226,7 @@ for (const host of HOSTS) {
       const facts = factsStrip(cardBody(page, cardTitle));
       await expect(facts.change.locator(`a[href="${webUrl}"]`)).toHaveText("!1");
       // In the open the checks say their one state; the counts of the
-      // pipeline's reading are the state's words on rest (INF-3709's plan).
+      // pipeline's reading are the state's words on rest (a plan).
       const reading = task.delivery?.checks;
       await expect(facts.checks).toHaveText(
         reading ? checkSnapshotState(reading) : "missing check reading",
@@ -234,9 +234,9 @@ for (const host of HOSTS) {
       await expect
         .poll(() => facts.cell("checks").getAttribute("title"))
         .toContain(currentCheckSummary(task.delivery ?? {})?.words ?? "missing check reading");
-      await expect(cardBody(page, cardTitle).locator('[data-inf-fact="crew-verdict"]')).toHaveCount(
-        0,
-      );
+      await expect(
+        cardBody(page, cardTitle).locator('[data-gm-fact="studio-verdict"]'),
+      ).toHaveCount(0);
       expect(await page.evaluate((id) => window.heygm.tasks.detail(id), task.id)).toMatchObject({
         delivery: { changeLabel: "!1", prNumber: 1, prUrl: webUrl, ci: "green", headSha: sentUp },
       });
@@ -251,18 +251,18 @@ for (const host of HOSTS) {
         }
       }
 
-      // INF-1965: both hosts carry the same generated story.
+      // Both hosts carry the same generated story.
       const description = gitlab.descriptions().get(1) ?? "";
-      // INF-7476: with no hidden lines, the description is the story alone.
+      // With no hidden lines, the description is the story alone.
       expect(description.startsWith("## Why")).toBe(true);
       expect(description).not.toContain("<!--");
       expect(description).toContain(presentationMarkdownText(MOCK_GITHUB_STORY.noPicture ?? ""));
       if (pictures)
         writeFileSync(join(pictures, `${host}-merge-request-description.md`), description);
 
-      // The captain's click: one squash of that merge request at the version
-      // the crewmate pushed, under its title and the story's plain summary
-      // (INF-228 F2), including a server's own host (INF-1965).
+      // The person's click: one squash of that merge request at the version
+      // the helper pushed, under its title and the story's plain summary
+      // (an earlier task F2), including a server's own host.
       await page.getByRole("button", { name: MERGE_WORDS["merge-pr"], exact: true }).click();
       await expect(putInLine(page, task.key)).toBeVisible({ timeout: 30_000 });
       expect(gitlab.merges()).toEqual([
@@ -293,7 +293,7 @@ const FAILED_TRACE = [
 ].join("\n");
 
 for (const host of HOSTS) {
-  test(`a crewmate on ${host} reads a failed job's log, saves its artifacts archive, and writes only to its own project`, async ({
+  test(`a helper on ${host} reads a failed job's log, saves its artifacts archive, and writes only to its own project`, async ({
     browserName: _browserName,
   }, testInfo) => {
     const userDataDir = scratchDir("heygm-gitlab-evidence-");
@@ -347,7 +347,7 @@ for (const host of HOSTS) {
       expect(outcome).toContain("Missing measurement input");
       expect(outcome).not.toMatch(/\\u001b|section_start/);
       expect(outcome).toContain('"controlSeconds":88.41,"candidateSeconds":86.41,"pairs":5');
-      // A write to another project is kept for the captain's click on the
+      // A write to another project is kept for the person's click on the
       // GitLab sign-in's approval card and never reached GitLab.
       const asks = savedWriteAsks(userDataDir, id);
       expect(asks).toEqual([expect.objectContaining({ kind: "integration", action: "write" })]);
@@ -393,7 +393,7 @@ for (const host of HOSTS) {
       const evidence = process.env.HEYGM_GITLAB_PICTURES;
       if (evidence) {
         writeFileSync(
-          join(evidence, `${host}-crewmate-evidence.txt`),
+          join(evidence, `${host}-helper-evidence.txt`),
           `${outcome}\n\nRequests:\n${gitlab.requests().join("\n")}\n`,
         );
       }
@@ -429,7 +429,7 @@ const REFUSALS: {
   change: string;
   arrange: (gitlab: GitLabStub, repo: Repo) => string;
   asksGitLab: boolean;
-  crewVerdict?: "ready" | "red";
+  studioVerdict?: "ready" | "red";
   stoppedBy: (stop: ReturnType<typeof stopOf>, fact: string) => boolean;
 }[] = [
   {
@@ -439,7 +439,7 @@ const REFUSALS: {
       return "answered 409";
     },
     asksGitLab: true,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, answer) => stop.problem.includes(answer),
   },
   {
@@ -449,7 +449,7 @@ const REFUSALS: {
       return "Branch cannot be merged";
     },
     asksGitLab: true,
-    crewVerdict: "ready",
+    studioVerdict: "ready",
     stoppedBy: (stop, answer) => stop.problem.includes(answer),
   },
   {
@@ -459,7 +459,7 @@ const REFUSALS: {
       return "red";
     },
     asksGitLab: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
   {
@@ -506,7 +506,7 @@ const REFUSALS: {
       return "red";
     },
     asksGitLab: false,
-    crewVerdict: "red",
+    studioVerdict: "red",
     stoppedBy: (stop, reading) => stop.ci === reading,
   },
 ];
@@ -518,7 +518,7 @@ for (const host of ["gitlab.com"] as const) {
       const taskId = "notestask";
       const repoDir = join(userDataDir, "repo");
       const worktreeDir = join(userDataDir, "worktree");
-      const branch = `fm/task-${taskId}`;
+      const branch = `heygm/task-${taskId}`;
       git("init", "--initial-branch=main", repoDir);
       git("-C", repoDir, "config", "user.name", "Test");
       git("-C", repoDir, "config", "user.email", "test@localhost");
@@ -558,9 +558,9 @@ for (const host of ["gitlab.com"] as const) {
         worktreeDir,
         branch,
       });
-      // This saved crew judgment lets the structural refusers reach their own
+      // This saved studio judgment lets the structural refusers reach their own
       // merge boundary; red/pending cases retain their distinct readiness facts.
-      if (refusal.crewVerdict) {
+      if (refusal.studioVerdict) {
         const tasks = new TaskService({ db, strict: true });
         const headSha = git("-C", repoDir, "rev-parse", `refs/heads/${branch}`);
         seedDelivery(tasks, taskId, {
@@ -571,8 +571,9 @@ for (const host of ["gitlab.com"] as const) {
             declarations: [
               {
                 headSha,
-                verdict: refusal.crewVerdict,
-                evidence: "The scripted crew judged the arranged pipeline before the user's click.",
+                verdict: refusal.studioVerdict,
+                evidence:
+                  "The scripted studio judged the arranged pipeline before the user's click.",
                 at: Date.now(),
               },
             ],
@@ -582,7 +583,7 @@ for (const host of ["gitlab.com"] as const) {
       new CardStore(db).upsert({
         id: `card-${taskId}-1`,
         taskId,
-        author: "crewmate",
+        author: "helper",
         priority: 30,
         title: READY_CARD_TITLE,
         meta: "helper 1",
@@ -620,7 +621,7 @@ for (const host of ["gitlab.com"] as const) {
         expect(gitlab.requests().filter((request) => request.endsWith("/merge"))).toHaveLength(
           refusal.asksGitLab ? 1 : 0,
         );
-        // The task's one settle line is the refusal now (INF-1845), and no put-in line.
+        // The task's one settle line is the refusal now, and no put-in line.
         await expect(noteLines(page, key)).toHaveCount(1);
         await expect(noteLines(page, key)).toContainText(/Cannot merge|Your merge/);
         await expect(putInLine(page, key)).toHaveCount(0);

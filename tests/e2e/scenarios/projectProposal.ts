@@ -1,11 +1,11 @@
 import type { Scenario } from "../mockProvider";
 
 /**
- * A project proposed after a crewmate's report (the setup card, docs/fleet.md
- * "Asking the first mate to add a project"): a crewmate briefed with "report that
+ * A project proposed after a helper's report (the setup card, docs/fleet.md
+ * "Asking the GM to add a project"): a helper briefed with "report that
  * the runner fixes need the folder at <path>" ends its turn with a report
  * saying that folder must be set up as a project first, which reaches the
- * Firstmate as an [fm-op]; the mock Firstmate then proposes it with
+ * GM as an [gm-op]; the mock GM then proposes it with
  * app_change project-setup, naming the work it starts once it is added.
  */
 export const PROPOSE_PROJECT_PROMPT_MARKER = "report that the runner fixes need the folder at ";
@@ -18,9 +18,9 @@ export const MOCK_BATCH_PROPOSED_WORK = "bring over the queued tasks";
 
 export const projectProposal: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
     if (!wantsStream || hasToolResults) return undefined;
-    if (isFirstmate && latestUserTail.includes(PROPOSE_BATCH_PROMPT_MARKER)) {
+    if (isGm && latestUserTail.includes(PROPOSE_BATCH_PROMPT_MARKER)) {
       const raw = latestUserTail
         .slice(
           latestUserTail.indexOf(PROPOSE_BATCH_PROMPT_MARKER) + PROPOSE_BATCH_PROMPT_MARKER.length,
@@ -28,7 +28,7 @@ export const projectProposal: Scenario =
         .split(/["\\\s]/)[0];
       const paths = (raw ?? "").split("|").filter(Boolean);
       const notes = [
-        "Suggested Careful from kunchenguid/firstmate",
+        "Suggested Careful from kunchenguid/gm",
         "Optional companion tool",
         "Needs folder on disk",
       ];
@@ -54,7 +54,7 @@ export const projectProposal: Scenario =
         ],
       };
     }
-    if (isFirstmate && latestUserTail.includes(PROPOSE_NEW_WORK_PROMPT_MARKER)) {
+    if (isGm && latestUserTail.includes(PROPOSE_NEW_WORK_PROMPT_MARKER)) {
       const name =
         latestUserTail
           .slice(
@@ -75,7 +75,7 @@ export const projectProposal: Scenario =
         ],
       };
     }
-    if (isFirstmate && latestUserTail.includes(PROPOSE_PROJECT_REPORT_NEEDLE)) {
+    if (isGm && latestUserTail.includes(PROPOSE_PROJECT_REPORT_NEEDLE)) {
       const path = latestUserTail.match(
         new RegExp(`folder at (\\S+) ${PROPOSE_PROJECT_REPORT_NEEDLE}`),
       )?.[1] as string;
@@ -92,7 +92,7 @@ export const projectProposal: Scenario =
         ],
       };
     }
-    if (!isFirstmate && latestUserTail.includes(PROPOSE_PROJECT_PROMPT_MARKER)) {
+    if (!isGm && latestUserTail.includes(PROPOSE_PROJECT_PROMPT_MARKER)) {
       const path = latestUserTail.match(
         new RegExp(`${PROPOSE_PROJECT_PROMPT_MARKER}([^"\\\\\\s]+)`),
       )?.[1];

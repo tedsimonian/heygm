@@ -28,7 +28,7 @@ import { setAsideWordsOnWork } from "./outsideWordsSetAside";
 import { homeSetAsideWords } from "./outsideWordsSetAsideHome";
 
 /**
- * INF-17476: "Google content past its 30 days, content the person deletes
+ * "Google content past its 30 days, content the person deletes
  * at once, and closed tasks' Antigravity sign-in files also go from the task
  * folders a move or join set aside under moved-away". Every folder here is
  * made up; the pass is the one the app composes, over a clock a test moves.
@@ -64,7 +64,7 @@ function answer(words: string, at: number): string {
 const REPLY = `${JSON.stringify({ type: "message", message: { role: "assistant", content: [{ type: "text", text: "I answered Lena." }] } })}\n`;
 
 /** Each place a move's folder holds a task's, with where that task's conversation is saved. */
-const PLACES = ["crewmates", "made-since/crewmates", "handed-over/crewmates", "work/tasks"];
+const PLACES = ["helpers", "made-since/helpers", "handed-over/helpers", "work/tasks"];
 
 /** One conversation of `task` in each place of `move` under the main data folder, holding Google's words. */
 function setAside(homeData: string, words = answer(WORDS, READ_AT) + REPLY, task = TASK): string[] {
@@ -114,8 +114,8 @@ function home(computers: ReturnType<typeof computer>[] = []) {
         legacyCalls: () => [],
       },
       claudeLoginFolders: () => [],
-      settings: { getFirstmateClaudeSession: () => null },
-      firstmate: {
+      settings: { getGmClaudeSession: () => null },
+      gm: {
         conversationBusy: () => false,
         releaseConversation: async () => true,
         conversationHeld: () => false,
@@ -171,7 +171,7 @@ function home(computers: ReturnType<typeof computer>[] = []) {
   };
 }
 
-describe("Google content in the task folders a move set aside on the first mate's computer", () => {
+describe("Google content in the task folders a move set aside on the GM's computer", () => {
   it("goes from every place 30 days after it was read, and what was read later stays until its own 30 days", async () => {
     const at = home();
     const files = setAside(
@@ -212,7 +212,7 @@ describe("Google content in the task folders a move set aside on the first mate'
   it("goes from the answers kept for a task that ran on another computer", async () => {
     const at = home();
     const calls = put(
-      join(at.homeData, "moved-away/joined-1/crewmates", TASK, "placed/calls.jsonl"),
+      join(at.homeData, "moved-away/joined-1/helpers", TASK, "placed/calls.jsonl"),
       answer(WORDS, READ_AT),
     );
     await at.saved.deleteNow();
@@ -220,7 +220,7 @@ describe("Google content in the task folders a move set aside on the first mate'
     expect(holding([calls], NOTE)).toEqual([true]);
   });
 
-  it("goes from the outputs and steers kept beside the conversation, and leaves a file the crewmate made", async () => {
+  it("goes from the outputs and steers kept beside the conversation, and leaves a file the helper made", async () => {
     const at = home();
     const text = `Reading the mail.\n${fenced(WORDS, READ_AT)}`;
     const unread = { type: "turn_ended", turn: 1, outcome: "interrupted", undelivered: [text] };
@@ -292,7 +292,7 @@ describe("Google content in the task folders a move set aside on the first mate'
     await at.tick();
     put(first ?? "", REPLY + answer(WORDS, READ_AT));
     const second = put(
-      join(at.homeData, "moved-away/move-2/crewmates", TASK, "sessions/s1.jsonl"),
+      join(at.homeData, "moved-away/move-2/helpers", TASK, "sessions/s1.jsonl"),
       answer(WORDS, READ_AT),
     );
     at.clock.now = READ_AT + 30 * DAY;
@@ -348,9 +348,9 @@ describe("Google content in the task folders a move set aside on the first mate'
     const at = home();
     const kept = "0123456789abcdef-invoice-2214.pdf";
     const other = "fedcba9876543210-shoot.pdf";
-    const live = join(at.homeData, "crewmates", TASK);
+    const live = join(at.homeData, "helpers", TASK);
     const conversation = put(join(live, "sessions/s1.jsonl"), answer(WORDS, READ_AT) + REPLY);
-    const aside = join(at.homeData, "moved-away/joined-1/crewmates", TASK, "temp/handover");
+    const aside = join(at.homeData, "moved-away/joined-1/helpers", TASK, "temp/handover");
     for (const file of [kept, other]) {
       put(join(live, "temp/handover", file), "made-up bytes");
       at.outsideReads.saved(TASK, file, GOOGLE_DATA_FENCE, READ_AT);
@@ -386,7 +386,7 @@ describe("Google content in the task folders a move set aside on the first mate'
   });
 });
 
-describe("Google content in the task folders set aside on a computer the first mate left", () => {
+describe("Google content in the task folders set aside on a computer the GM left", () => {
   it("goes there 30 days after it was read", async () => {
     const left = computer("macbook");
     const files = setAside(left.homeData);
@@ -434,10 +434,10 @@ describe("Google content in the task folders set aside on a computer the first m
     expect(older.asked).toBe(0);
   });
 
-  it("is left to the first mate that lives there now", async () => {
+  it("is left to the GM that lives there now", async () => {
     const left = computer("macbook");
     const files = setAside(left.homeData);
-    put(join(left.homeData, "firstmate.db"), "");
+    put(join(left.homeData, "gm.db"), "");
     const at = home([left]);
     expect(await at.saved.deleteNow()).toEqual({ conversations: 0, waiting: 0 });
     expect(holding(files, WORDS)).toEqual(ALL);
@@ -456,19 +456,19 @@ describe("the Antigravity sign-in in a set-aside task folder", () => {
     return () => programs.map((program) => readdirSync(program));
   }
 
-  it("goes as the first mate's app starts, and the rest of the record stays", async () => {
+  it("goes as the GM's app starts, and the rest of the record stays", async () => {
     const at = home();
     const left = signIns(at.homeData);
     at.restart();
     await expect.poll(left).toEqual(PLACES.map(() => ["conversations"]));
   });
 
-  it("goes as the work run starts on a computer the first mate left, unless a first mate lives there", async () => {
+  it("goes as the work run starts on a computer the GM left, unless a GM lives there", async () => {
     const away = join(scratchDir("heygm-set-aside-computer-"), "userData");
     const left = signIns(away);
     const lived = join(scratchDir("heygm-set-aside-computer-"), "userData");
     const stays = signIns(lived);
-    put(join(lived, "firstmate.db"), "");
+    put(join(lived, "gm.db"), "");
     setAsideWordsOnWork(join(lived, "work"), () => {}, NO_CLIENT);
     setAsideWordsOnWork(join(away, "work"), () => {}, NO_CLIENT);
     await expect.poll(left).toEqual(PLACES.map(() => ["conversations"]));
@@ -483,7 +483,7 @@ describe("the Antigravity sign-in in a set-aside task folder", () => {
       "made-up token",
     );
     const left = signIns(at.homeData);
-    symlinkSync(account, join(at.homeData, "moved-away/joined-1/crewmates/linked"), "dir");
+    symlinkSync(account, join(at.homeData, "moved-away/joined-1/helpers/linked"), "dir");
     at.restart();
     await expect.poll(left).toEqual(PLACES.map(() => ["conversations"]));
     expect(existsSync(token)).toBe(true);

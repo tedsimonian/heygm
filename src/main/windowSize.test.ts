@@ -50,7 +50,7 @@ describe("the size keys, View menu and command search", () => {
     size["size.larger"]();
     await settled();
     expect(at.writes).toEqual([
-      ["inf:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
+      ["gm:settings:appearance:set", { theme: "light", washStrength: 37, size: 110 }],
     ]);
   });
 

@@ -19,7 +19,7 @@ import { scanKnowledgeThreat } from "./threatScan";
  * same where the reader works.
  *
  * Evidence from a working copy is what an older build kept: the host read a
- * cited file inside the crewmate's own working copy and kept the excerpt,
+ * cited file inside the helper's own working copy and kept the excerpt,
  * its digest and where it came from. It reads text and nothing else - it
  * follows no link out of the working copy, executes nothing and fetches
  * nothing - and it never writes the file. A new write cannot cite a file.
@@ -262,7 +262,7 @@ function captureArticle(
   actor: KnowledgeActor,
   input: Extract<SourceInput, { kind: "article" }>,
 ): { text: string; origin: ArticleOrigin } {
-  if (actor.kind !== "crewmate") {
+  if (actor.kind !== "helper") {
     refuse("An article import is a helper's write, on the user's request.");
   }
   const url = clean(input.url, "url", MAX.url, true);
@@ -305,16 +305,16 @@ export function checkSource(
 ): SourceCheck {
   const origin = row.origin;
   if (origin.kind === "file") {
-    if (actor.kind === "crewmate" && actor.repoId === origin.project && actor.fileCheck)
+    if (actor.kind === "helper" && actor.repoId === origin.project && actor.fileCheck)
       return (
         actor.fileCheck(origin) ?? {
           state: "unknown",
-          // i18n-exempt: served to the crewmate's model, which reads English
+          // i18n-exempt: served to the helper's model, which reads English
           detail: `${origin.path} could not be read in the working copy on the computer this task runs on`,
         }
       );
     const root =
-      actor.kind === "crewmate" && actor.repoId === origin.project && actor.cwd
+      actor.kind === "helper" && actor.repoId === origin.project && actor.cwd
         ? actor.cwd
         : deps.projects.get(origin.project)?.path;
     return checkFile(origin, root);

@@ -43,7 +43,7 @@ function plural(message: (input: { count: number }) => string): RecordWord {
  * The frame is plain script served as text and cannot import the catalog,
  * so the window words it at draw time and stamps the result on the
  * template (`recordTemplate`); a language change mounts the frame anew.
- * `home` names the computer where the first mate lives, from a view of it;
+ * `home` names the computer where the GM lives, from a view of it;
  * absent, it is this computer.
  */
 export function recordWords(home?: string): RecordWords {
@@ -79,8 +79,8 @@ export function recordWords(home?: string): RecordWords {
       recordUndated: m.recordUndated({ summary: "{summary}" }),
       recordFactResult: m.recordFactResult(),
       recordFactOperation: m.recordFactOperation(),
-      recordFactCrewmate: m.recordFactCrewmate(),
-      recordCrewmateOnModel: m.recordCrewmateOnModel({ crewmate: "{crewmate}", model: "{model}" }),
+      recordFactHelper: m.recordFactHelper(),
+      recordHelperOnModel: m.recordHelperOnModel({ helper: "{helper}", model: "{model}" }),
       recordFactBranch: m.recordFactBranch(),
       recordFactGoesInto: m.recordFactGoesInto(),
       recordModeDirectPr: m.recordModeDirectPr(),
@@ -114,14 +114,14 @@ export function recordWords(home?: string): RecordWords {
         computer: "{computer}",
       }),
       recordPersonalNone: m.recordPersonalNone({ computer: "{computer}" }),
-      // The computer where the first mate lives, as a version it read there
+      // The computer where the GM lives, as a version it read there
       // names it: this computer, or by its name from a view of it.
       recordPersonalHome: home ?? m.placeThisComputer(),
       recordFactComputerChoice: m.recordFactComputerChoice(),
       recordComparedComputers: m.recordComparedComputers(),
       recordHelperLocalCare: m.recordHelperLocalCare(),
       recordHelperClosed: m.recordHelperClosed(),
-      recordHelperAskFirstMate: m.recordHelperAskFirstMate(),
+      recordHelperAskGm: m.recordHelperAskGm(),
       recordMoreKnowledge: plural(m.recordMoreKnowledge),
       recordMoreValidation: m.recordMoreValidation(),
       recordMoreBranch: m.recordMoreBranch(),

@@ -3,11 +3,11 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import {
-  buildCrewmateSystemPrompt,
-  crewmateProcedureFor,
-  FIRSTMATE_PERSONA,
+  buildHelperSystemPrompt,
+  GM_PERSONA,
+  helperProcedureFor,
 } from "../../src/core/pi/piResources";
-import { crewRunbookText, Runbooks } from "../../src/core/runbooks/runbooks";
+import { Runbooks, studioRunbookText } from "../../src/core/runbooks/runbooks";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { TaskStore } from "../../src/core/storage/taskRecords";
@@ -16,13 +16,6 @@ import { COMPLETION_CARD_HEADINGS } from "../../src/shared/cardHeadings";
 import { reportSummary } from "../../src/shared/feed";
 import { CHECK_WORDS, DEFAULT_WORKSPACE_WORD, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import {
-  MOCK_STANDARD_AFTER,
-  MOCK_STANDARD_CARD_BODY,
-  MOCK_STANDARD_INVENTED_LABEL,
-  MOCK_STANDARD_REPORT,
-} from "./crewCards";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -49,6 +42,13 @@ import {
   standardTier,
 } from "./scenarios/standardTier";
 import { authoredFirst, factsStrip, shownCard } from "./stack";
+import { waitForGmIdle } from "./studio";
+import {
+  MOCK_STANDARD_AFTER,
+  MOCK_STANDARD_CARD_BODY,
+  MOCK_STANDARD_INVENTED_LABEL,
+  MOCK_STANDARD_REPORT,
+} from "./studioCards";
 
 /**
  * The report keeps its five evidence headings; the completion card uses the
@@ -103,14 +103,14 @@ test.afterEach(async () => {
   await github.close();
 });
 
-test("a standard-tier crewmate's completion card renders the completion outline in order and its report is one feed line", async () => {
+test("a standard-tier helper's completion card renders the completion outline in order and its report is one feed line", async () => {
   const { page, mockProvider } = launched;
   const input = promptInput(page);
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${STANDARD_TIER_PROMPT_MARKER}`);
   await input.press("Enter");
 
-  // The completion card, up through the real crewmate tool and lint. It is
+  // The completion card, up through the real helper tool and lint. It is
   // the only card, so the stack shows it with no pager to page through.
   await expect(shownCard(page, MOCK_STANDARD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
 
@@ -136,8 +136,8 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   ).toContainText(MOCK_STANDARD_AFTER);
   // The host's facts strip stands above the buttons (ruling D4, the fact
   // strip at v2.7): the body never repeats the project's care, and the
-  // strip names a rigor level only when it is not Default (INF-3709's plan,
-  // the captain's answer 3).
+  // strip names a rigor level only when it is not Default (a plan,
+  // the person's answer 3).
   await openAdvancedTab(page, "ai");
   const facts = factsStrip(frame);
   await expect(facts.project).toHaveText(DEFAULT_WORKSPACE_WORD);
@@ -152,13 +152,13 @@ test("a standard-tier crewmate's completion card renders the completion outline 
   await expect(report).toBeVisible({ timeout: 30_000 });
   await expect(report).toContainText(reportSummary(MOCK_STANDARD_REPORT));
   await page.screenshot({ path: test.info().outputPath("rigor-standard-activity.png") });
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   // Still one card: the report did not become a second one.
   await expect(page.locator("[data-card-pager]")).toHaveCount(0);
 
-  // The crewmate was served the prompt that names its tier: the request
+  // The helper was served the prompt that names its tier: the request
   // the real Pi session sent carries the standard-tier paragraph, and the
-  // Firstmate's does not. The prompt is the one for the task's own
+  // GM's does not. The prompt is the one for the task's own
   // delivery and care, read from its record: this local task's omits the
   // pull-request passages its standard tier does not need.
   const taskView = await page.evaluate(async (title) => {
@@ -169,8 +169,8 @@ test("a standard-tier crewmate's completion card renders the completion outline 
       policies: (await window.heygm.tasks.detail(row.id)).policies ?? null,
     };
   }, STANDARD_TIER_PROMPT_MARKER);
-  const procedure = crewmateProcedureFor(taskView.policies);
-  // INF-1177: prove the entire selected prompt, not the legacy unknown-selection
+  const procedure = helperProcedureFor(taskView.policies);
+  // Prove the entire selected prompt, not the legacy unknown-selection
   // fallback. Read actual task, repository and switch facts through their owners.
   const runbookText = readSavedData(launched.userDataDir, (db) => {
     const task = new TaskStore(db).get(taskView.id);
@@ -179,8 +179,8 @@ test("a standard-tier crewmate's completion card renders the completion outline 
       ? new RepoRegistry(db, launched.userDataDir).get(task.repoId)
       : undefined;
     const books = new Runbooks(join(process.cwd(), "resources/runbooks"), new SettingsStore(db));
-    return crewRunbookText(
-      books.crew({
+    return studioRunbookText(
+      books.studio({
         kind: task.shape?.kind ?? "unclear",
         place: repo?.kind === "personal" ? "personal" : "project",
         delivery: procedure.delivery,
@@ -190,7 +190,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
       }),
     );
   });
-  const prompt = buildCrewmateSystemPrompt(
+  const prompt = buildHelperSystemPrompt(
     "pi",
     undefined,
     undefined,
@@ -203,11 +203,11 @@ test("a standard-tier crewmate's completion card renders the completion outline 
     runbookText,
   );
   const bodies = mockProvider?.requestBodies() ?? [];
-  const crewmate = bodies.filter(
-    (body) => !body.includes(FIRSTMATE_PERSONA) && body.includes("You are a helper"),
+  const helper = bodies.filter(
+    (body) => !body.includes(GM_PERSONA) && body.includes("You are a helper"),
   );
-  expect(crewmate.length).toBeGreaterThan(0);
-  for (const body of crewmate) {
+  expect(helper.length).toBeGreaterThan(0);
+  for (const body of helper) {
     // The focused prompt test owns the wording; this journey proves the
     // task's guidance reaches the provider whole, not that a model follows it.
     const request = JSON.parse(body) as { messages: { content: unknown }[] };
@@ -216,7 +216,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
         typeof message.content === "string" && message.content.includes("You are a helper"),
     )?.content;
     expect(served).toContain(prompt);
-    await test.info().attach("served-crewmate-prompt", {
+    await test.info().attach("served-helper-prompt", {
       body: String(served),
       contentType: "text/plain",
     });
@@ -260,7 +260,7 @@ test("the host attaches completion buttons and facts after the outline", async (
 
   // The buttons are the HOST's, from the task's posture: the direct-pr
   // repository makes the merge "Merge the pull request", the discard sits beside it, and
-  // the label the crewmate invented for its one declared action is gone.
+  // the label the helper invented for its one declared action is gone.
   await expect(page.getByRole("button", { name: MERGE_WORDS["merge-pr"] })).toBeVisible();
   await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
   await expect(page.getByRole("button", { name: MOCK_STANDARD_INVENTED_LABEL })).toHaveCount(0);

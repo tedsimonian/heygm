@@ -20,8 +20,8 @@ import type { CatalogAccount, CatalogReader } from "./servedModels";
  *
  * Claude: the installed client's own account-aware catalog
  * (`supportedModels()`), read in the account's own folder - never another
- * login's, which may serve another plan's models. It runs beside the first
- * mate's and crewmates' clients on that folder as one more client
+ * login's, which may serve another plan's models. It runs beside the
+ * GM's and helpers' clients on that folder as one more client
  * (`tryClientLease`), and defers only while a sign-in, sign-out or renewal
  * rewrites the store; a sign-in or sign-out that starts during the read ends
  * it, which defers it too. A deferred read keeps what is in hand and starts

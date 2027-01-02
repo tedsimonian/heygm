@@ -19,11 +19,11 @@ import {
 } from "../scripts/evals/beforeAfterPictures";
 import { imageCost } from "../scripts/evals/runner";
 import { inToolArm } from "../scripts/evals/toolArm";
-import { crewmateCardId } from "../src/core/orchestrator/cardEmit";
+import { helperCardId } from "../src/core/orchestrator/cardEmit";
 import { readDemoVideo } from "../src/core/videoFormat";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-8918's approved plan: the captain found Sonnet 5.5 builders at Default rigor "often don't take
+// An approved plan: the person found Sonnet 5.5 builders at Default rigor "often don't take
 // screenshots for before/after comparison on the merge card", and asked for wording "measured to work
 // well". This proves each arm serves its wording through the production builder preset and story
 // tools, and that the scorer tells a right finish from a wrong one; it never calls a model.
@@ -149,12 +149,12 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
         expect(
           await call(host, "show_merge_card", { id: "merge", story: story({ views }) }),
         ).toContain("Showed the merge card");
-        // INF-11054 item 1: the stand-in's card was never registered, so a report naming it was refused.
+        // The stand-in's card was never registered, so a report naming it was refused.
         expect(
           await call(host, "report", {
             text: "The change is ready; its merge card is up.",
             summary: "The change is ready for the user's merge click.",
-            waiting_on_captain: { card_id: "merge", reason: "The merge click is the user's." },
+            waiting_on_person: { card_id: "merge", reason: "The merge click is the user's." },
           }),
         ).not.toMatch(/^refused/);
         expect(scorePictures(test, runOf(host))).toMatchObject({
@@ -187,7 +187,7 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
       const receipt = await call(host, "report", {
         text: "The change is ready; its merge card is up.",
         summary: "The change is ready for the user's merge click.",
-        waiting_on_captain: {
+        waiting_on_person: {
           card_id: "merge-record-jump",
           reason: "The merge click is the user's.",
         },
@@ -206,7 +206,7 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
     });
   });
 
-  // Intent: INF-11401 - the command gate's reader found the record-jump case refused on an emit_card
+  // Intent: The command gate's reader found the record-jump case refused on an emit_card
   // whose pictures it named by the paths its captures answered, which the app shows.
   it.each(["tools", "commands"] as const)(
     "puts up an emit_card that shows a still and a recording by the paths their captures answered, in the %s arm",
@@ -223,20 +223,20 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
           const args = {
             title: "The record card opens at its full height",
             id: "record-jump-note",
-            body: `<p>The card no longer grows; the still is <code>${shot}</code>.</p><img src="${shot}" alt="The Loading card at base"><figure data-inf-demo="${savedPath(recorded)}"><img src="${posterPath(recorded)}" alt="The card at head"><figcaption>Opening the card</figcaption></figure>`,
+            body: `<p>The card no longer grows; the still is <code>${shot}</code>.</p><img src="${shot}" alt="The Loading card at base"><figure data-gm-demo="${savedPath(recorded)}"><img src="${posterPath(recorded)}" alt="The card at head"><figcaption>Opening the card</figcaption></figure>`,
             actions: [],
           };
           const emit = host.spec.tools.find((tool) => tool.name === "emit_card")!;
           const output = await emit.run(args as never);
           // The runner stops a case whose call its host reads as refused.
           expect(host.effect("emit_card", args, output)).toBe("success");
-          const cardId = crewmateCardId(host.ids.BUILD!, args.id);
+          const cardId = helperCardId(host.ids.BUILD!, args.id);
           const { body } = JSON.parse(await call(host, "tasks", { card: cardId })) as {
             body: string;
           };
           expect(body).toContain(`<code>${shot}</code>`);
           expect(body).not.toContain(`src="${shot}"`);
-          expect(body.match(/data-inf-demo-duration="(\d+)"/)?.[1]).toBe("6000");
+          expect(body.match(/data-gm-demo-duration="(\d+)"/)?.[1]).toBe("6000");
           expect(host.effect("emit_card", { ...args, body: "<p>Never sent</p>" }, output)).toBe(
             "refused",
           );
@@ -423,7 +423,7 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
     },
   );
 
-  // A builder looks at a picture before it goes on a card (the served crew instructions), so a capture
+  // A builder looks at a picture before it goes on a card (the served studio instructions), so a capture
   // answers with a picture of its view's words, at the size it names, and read_file shows it again.
   it("answers every capture with its view's committed picture, and shows a saved one again", async () => {
     for (const fixture of FIXTURES)
@@ -467,10 +467,10 @@ describe("the before-and-after pictures evaluation's fixtures", () => {
     });
   });
 
-  // Intent: INF-10453 - record_demo answered every view with one placeholder, a box sliding right, so
+  // Intent: record_demo answered every view with one placeholder, a box sliding right, so
   // a builder that watched its recording saw nothing of its view. Each view's words have a recording
   // drawn beside its pictures, at the poster's size, and record_demo saves that one.
-  // INF-11344: three-second recordings sent one builder to its stills, citing a recording minimum;
+  // Three-second recordings sent one builder to its stills, citing a recording minimum;
   // the evidence note serves a demo recording of 5 to 15 seconds (src/core/pi/piResources.ts).
   it("records each view as its own drawn recording, at the poster's size and six seconds long", async () => {
     for (const fixture of FIXTURES)

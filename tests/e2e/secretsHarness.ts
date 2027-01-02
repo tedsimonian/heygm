@@ -76,15 +76,15 @@ export type SecretsJourney = {
 };
 export type SecretsJourneyGlobal = typeof globalThis & { secretsJourney: SecretsJourney };
 
-/** One answer of a secret's Crew use, by its words, in its opened row or in the Add secret form. */
-export function crewUse(where: Locator, rule: "ask" | "allow"): Locator {
+/** One answer of a secret's Studio use, by its words, in its opened row or in the Add secret form. */
+export function studioUse(where: Locator, rule: "ask" | "allow"): Locator {
   return where
     .getByRole("radiogroup", { name: m.settingsSecretsAlwaysLabel(), exact: true })
     .getByRole("radio", { name: INTEGRATION_RULE_WORDS[rule], exact: true });
 }
 
 /**
- * INF-1109: inject disposable custody, private fixture file choices and a declared human-confirmation stand-in
+ * Inject disposable custody, private fixture file choices and a declared human-confirmation stand-in
  * through the app's host seam. No production setting, native store, credential
  * or extra IPC is involved. The ordinary hermetic launcher still owns HOME,
  * userData, provider isolation, the hidden window and cleanup.
@@ -106,7 +106,7 @@ export async function launchSecrets({
    * This computer's own lock for the secrets kept with a copy, every item as
    * its custody holds it (docs/devices.md, "Secrets on a computer that keeps
    * a copy" and "The post-quantum half"): the X25519 lock a work mode here
-   * made when the captain confirmed, and the ML-KEM half beside it where it
+   * made when the person confirmed, and the ML-KEM half beside it where it
    * made one, without which a hybrid entry never opens.
    */
   standbyLock?: ReadonlyMap<CustodySlot, Buffer>;

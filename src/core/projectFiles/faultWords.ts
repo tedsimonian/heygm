@@ -9,7 +9,7 @@ import {
 
 type Of<K extends ProjectFileFault["kind"]> = Extract<ProjectFileFault, { kind: K }>;
 
-// i18n-exempt: a wake served to the first mate, never shown to a person
+// i18n-exempt: a wake served to the GM, never shown to a person
 const WHAT: { [K in ProjectFileFault["kind"]]: (fault: Of<K>) => string } = {
   "too-large": (fault) => `is larger than ${fault.limit} bytes`,
   "not-text": () => "is not a text file",
@@ -31,7 +31,7 @@ const WHAT: { [K in ProjectFileFault["kind"]]: (fault: Of<K>) => string } = {
 };
 
 /**
- * One fault as the first mate reads it (the `project-files-faulty` wake):
+ * One fault as the GM reads it (the `project-files-faulty` wake):
  * the file, what is wrong, and what it holds back. Served to a model, so
  * English; the window words the same facts from the catalog.
  */
@@ -42,7 +42,7 @@ export function projectFaultWords(fault: ProjectFileFault): string {
 }
 
 /**
- * Whether the first mate hears of a fault, and so the person does: a file the
+ * Whether the GM hears of a fault, and so the person does: a file the
  * app only does not read holds nothing back, so Settings names it and nobody
  * is interrupted.
  */
@@ -51,15 +51,15 @@ export const isWorthTelling = (fault: ProjectFileFault): boolean =>
 
 function heldBack(path: string): string | undefined {
   const key = ruleKeyOf(path);
-  // i18n-exempt: a wake served to the first mate, never shown to a person
+  // i18n-exempt: a wake served to the GM, never shown to a person
   if (key) return `the rule "${key}" is held back`;
-  // i18n-exempt: a wake served to the first mate, never shown to a person
+  // i18n-exempt: a wake served to the GM, never shown to a person
   if (path === ".heygm/settings.json") return "the settings are held back";
   const folder = runbookFolderOf(path);
-  // i18n-exempt: a wake served to the first mate, never shown to a person
+  // i18n-exempt: a wake served to the GM, never shown to a person
   if (folder) return `the runbook "${folder}" is held back`;
   const panel = panelFolderOf(path);
-  // i18n-exempt: a wake served to the first mate, never shown to a person
+  // i18n-exempt: a wake served to the GM, never shown to a person
   if (panel) return `the panel "${panel}" is held back`;
   return undefined;
 }

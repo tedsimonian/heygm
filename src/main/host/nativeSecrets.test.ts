@@ -12,9 +12,9 @@ import {
   SECRETS_CUSTODY_NAMES,
 } from "./nativeSecrets";
 
-// Intent: INF-1659, the captain's "Turn it on" - the person's own app builds
+// Intent: The person's "Turn it on" - the person's own app builds
 // protected Secrets on macOS and Linux with the platform's native custody, and
-// INF-4260's "Add Secrets on Windows first" - on Windows too,
+// an earlier task's "Add Secrets on Windows first" - on Windows too,
 // each flavor under its own custody name so a development run never reads the
 // release's root, and a run on a throwaway or chosen folder opens no native
 // store (docs/secrets.md, "Native custody").
@@ -74,7 +74,7 @@ describe("nativeSecrets", () => {
     expect(hosts).toEqual([{ keychainFile: noFile }, { keychainFile: noFile }]);
   });
 
-  // Intent: INF-10221's review: Linux custody asks the session's screen at each
+  // Intent: A review: Linux custody asks the session's screen at each
   // Unlock and ask card, so the reading itself, not one value, reaches it.
   it("hands Linux custody the desktop session's screen reading", () => {
     const { stand } = platforms();
@@ -106,7 +106,7 @@ describe("nativeSecrets", () => {
   });
 });
 
-// Intent: INF-7345 - after a release signed by another team, the Keychain's
+// Intent: After a release signed by another team, the Keychain's
 // default Allow hands an item's value once and keeps no trust, so Save read
 // locked again after an Unlock that answered yes. Unlock answers yes only when
 // Secrets' own silent reads then work.
@@ -164,7 +164,7 @@ describe("interactiveUnlock", () => {
   });
 });
 
-// Intent: INF-3869's review of INF-1659, the captain's choice and the review's
+// Intent: A review of an earlier task, the person's choice and the review's
 // second round - the app's own process touched the store silently first, so
 // only a fresh Keychain process may show macOS's unlock dialog
 // (docs/architecture.md, "The latch"), and it unlocks the custody's own file

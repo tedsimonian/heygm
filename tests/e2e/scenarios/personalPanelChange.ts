@@ -4,8 +4,8 @@ export const PERSONAL_CHANGE_PROMPT_MARKER = "change my panel ";
 
 export const personalPanelChange: Scenario =
   () =>
-  ({ isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
-    if (!isFirstmate || !wantsStream) return undefined;
+  ({ isGm, wantsStream, latestUserTail, hasToolResults }) => {
+    if (!isGm || !wantsStream) return undefined;
     if (!hasToolResults && latestUserTail.includes(PERSONAL_CHANGE_PROMPT_MARKER)) {
       const match = latestUserTail.match(/change my panel ([a-z0-9-]+): ([^"\\]+)/);
       const surface = match?.[1] ?? "unknown";
@@ -13,7 +13,7 @@ export const personalPanelChange: Scenario =
       return {
         calls: [
           {
-            name: "spawn_crewmate",
+            name: "spawn_helper",
             args: {
               title: `Change the ${surface} panel`,
               goal: `Change the ${surface} panel: ${ask}`,

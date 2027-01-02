@@ -12,7 +12,7 @@ import {
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
- * INF-13679: OpenAI's voices take speech at 24 kHz and the window sends it
+ * OpenAI's voices take speech at 24 kHz and the window sends it
  * at 16, in pieces of any size.
  * The rule: the voice hears the same speech however it was cut into pieces.
  * Every way to cut twelve samples runs on the real code.
@@ -45,7 +45,7 @@ it("turns 16 kHz speech into the same 24 kHz speech however it is cut", () => {
 });
 
 /**
- * INF-14723: Google ends a Gemini Live audio session at 15 minutes unless it
+ * Google ends a Gemini Live audio session at 15 minutes unless it
  * was opened with context window compression, so a call stopped there. The
  * stand-in keeps that limit, shortened to a third of a second.
  */
@@ -89,7 +89,7 @@ it("keeps a Gemini call going past the length Google ends an uncompressed audio 
   }
 });
 
-// INF-15560: the captain chose a typed flag on the work tool saying a request finishes the last one.
+// The person chose a typed flag on the work tool saying a request finishes the last one.
 it("declares a Gemini voice's flag that a request finishes the last one, and passes it on with the request", async () => {
   const standIn = new GeminiVoiceStandIn();
   const url = await standIn.start();
@@ -137,7 +137,7 @@ it("declares a Gemini voice's flag that a request finishes the last one, and pas
   }
 });
 
-// INF-16688's approved plan: a lasting "talk slower on calls" must reach work, which Gemini needs its own words for.
+// An approved plan: a lasting "talk slower on calls" must reach work, which Gemini needs its own words for.
 it("gives a Gemini voice its own description of the work tool, and GPT-Realtime the shared one", async () => {
   const gemini = new GeminiVoiceStandIn();
   const realtime = new VoiceStandIn();

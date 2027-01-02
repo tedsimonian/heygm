@@ -26,7 +26,7 @@ const ROW_WORDS: Record<
 };
 
 /**
- * The Image generation list (docs/image-generation.md): what crewmates make
+ * The Image generation list (docs/image-generation.md): what helpers make
  * pictures with, each with a switch. The Codex row shows only while a Codex
  * account on a paid plan is connected here or on a computer that runs work,
  * and the Grok row while a Grok subscription that is on is, so the list is

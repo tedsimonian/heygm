@@ -47,7 +47,7 @@ describe("the home's connection", () => {
     expect(view.welcome.takesWork).toBeUndefined();
   });
 
-  // INF-463, the captain's pick on INF-460: "Carry the separate-Mac fact from
+  // The person's pick on an earlier task: "Carry the separate-Mac fact from
   // your Mac on the work grant as a typed field". The home's list knows where
   // a computer joined from; its welcome says it to that computer's work.
   it("tells a computer that runs work whether it runs on the home's own Mac, and tells a view nothing", async () => {
@@ -66,7 +66,7 @@ describe("the home's connection", () => {
     expect((await connectClient(mini, { as: "view" })).welcome.onHomeMac).toBeUndefined();
   });
 
-  // INF-5142: six replacement tasks each sent a piece of their starting work
+  // Six replacement tasks each sent a piece of their starting work
   // at once, together past `maxBufferedBytes`, and the home cut a computer
   // that was answering. Scaled down: pieces of 16 KiB against a 64 KiB limit.
   it("sends many orders that each carry a piece of a file in turn, never cutting a computer that answers", async () => {
@@ -78,7 +78,7 @@ describe("the home's connection", () => {
     });
     const data = Buffer.alloc(piece, 7).toString("base64");
     const sent = Array.from({ length: 6 }, (_, index) =>
-      at.connection.ask(grant.deviceId, "inf:session:source-file", [
+      at.connection.ask(grant.deviceId, "gm:session:source-file", [
         {
           task: `t-${index}`,
           name: "old.bundle",
@@ -95,7 +95,7 @@ describe("the home's connection", () => {
       Array.from({ length: 6 }, (_, index) => `t-${index}`),
     );
     expect(
-      await at.connection.ask(grant.deviceId, "inf:session:source-file", [
+      await at.connection.ask(grant.deviceId, "gm:session:source-file", [
         {
           task: "t-6",
           name: "old.bundle",
@@ -109,7 +109,7 @@ describe("the home's connection", () => {
     await mini.close();
   });
 
-  // INF-7604: a home's personal set of about 31 MiB went to a computer as one
+  // A home's personal set of about 31 MiB went to a computer as one
   // order of 42 MiB, past the 32 MiB `behind` limit, and the home cut that
   // computer as behind the moment it answered one of the computer's own
   // requests, again on every contact. Scaled down: an order of about 96 KiB
@@ -146,12 +146,12 @@ describe("the home's connection", () => {
     };
     expect(Buffer.byteLength(JSON.stringify(order))).toBeGreaterThan(limit);
     socket?.pause();
-    const kept = at.connection.ask(grant.deviceId, "inf:session:personal", [order]);
-    const progress = mini.invoke("inf:work:progress", [
+    const kept = at.connection.ask(grant.deviceId, "gm:session:personal", [order]);
+    const progress = mini.invoke("gm:work:progress", [
       { task: "t1", callId: "c1", text: "Still working." },
     ]);
     await vi.waitFor(() =>
-      expect(at.asked.map(({ channel }) => channel)).toContain("inf:work:progress"),
+      expect(at.asked.map(({ channel }) => channel)).toContain("gm:work:progress"),
     );
     socket?.resume();
     const heard = await Promise.race([
@@ -186,14 +186,12 @@ describe("the home's connection", () => {
       files: [{ path: ".agents/skills/big/assets/a.bin", data: "A".repeat(bytes) }],
     });
     await expect(
-      at.connection.ask(grant.deviceId, "inf:session:personal", [
-        order(CONNECTION_MAX_FRAME_BYTES),
-      ]),
+      at.connection.ask(grant.deviceId, "gm:session:personal", [order(CONNECTION_MAX_FRAME_BYTES)]),
     ).rejects.toThrow(/longer than any frame the connection takes/);
     await expect(
-      at.connection.ask(grant.deviceId, "inf:session:personal", [order(1024)]),
+      at.connection.ask(grant.deviceId, "gm:session:personal", [order(1024)]),
     ).resolves.toEqual({ personal: { version: "b".repeat(64), since: 1, files: 1 } });
-    expect(heard).toEqual(["inf:session:personal"]);
+    expect(heard).toEqual(["gm:session:personal"]);
     await mini.close();
   });
 
@@ -217,7 +215,7 @@ describe("the home's connection", () => {
       files: [{ path: ".agents/skills/big/assets/a.bin", data: "A".repeat(bytes) }],
     });
     const ask = (bytes: number) =>
-      at.connection.ask(grant.deviceId, "inf:session:personal", [order(bytes)]);
+      at.connection.ask(grant.deviceId, "gm:session:personal", [order(bytes)]);
     while (mini.orders.length < 10) await ask(1);
     const small = mini.orders.at(-1)!;
     expect(small.id).toBe(10);
@@ -233,7 +231,7 @@ describe("the home's connection", () => {
   });
 
   // How the connection would frame the next order (`HomeConnection.framing`) is what the lane
-  // weighs a refused row by before any conversation opens (`CrewMachines.frameRoom`): its next
+  // weighs a refused row by before any conversation opens (`StudioMachines.frameRoom`): its next
   // request id and that computer's spelling of the channel. Weighed in the shortest spelling at the
   // first id with that room added, an order comes to exactly the frame the computer receives, on a
   // link in either spelling and two digits into its count.
@@ -246,22 +244,22 @@ describe("the home's connection", () => {
         answer: () => ({ personal: { files: 1 } }),
       });
       const args = [{ version: "b".repeat(64), since: 1, files: [] }];
-      const ask = () => at.connection.ask(grant.deviceId, "inf:session:personal", args);
+      const ask = () => at.connection.ask(grant.deviceId, "gm:session:personal", args);
       while (mini.orders.length < 10) await ask();
-      const framing = at.connection.framing?.(grant.deviceId, "inf:session:personal");
+      const framing = at.connection.framing?.(grant.deviceId, "gm:session:personal");
       expect(framing).toEqual({
         id: 11,
         spelled: channelIn(
-          "inf:session:personal",
+          "gm:session:personal",
           spellings === null ? FIRST_SPELLING : OWN_SPELLING,
         ),
       });
       await ask();
       expect(
-        orderFrameBytes(shortestChannel("inf:session:personal"), args, FIRST_REQUEST_ID) +
-          frameRoom("inf:session:personal", framing!),
+        orderFrameBytes(shortestChannel("gm:session:personal"), args, FIRST_REQUEST_ID) +
+          frameRoom("gm:session:personal", framing!),
       ).toBe(mini.orders.at(-1)?.bytes);
-      expect(at.connection.framing?.("no-such-device", "inf:session:personal")).toBeUndefined();
+      expect(at.connection.framing?.("no-such-device", "gm:session:personal")).toBeUndefined();
       await mini.close();
     }
   });
@@ -271,7 +269,7 @@ describe("the home's connection", () => {
   // a long-running home refused frames no shorter for the reconnect alone; only a new home
   // connection counts from the first id again.
   it("keeps one count of orders across a computer's reconnect, and a new home counts from the first", async () => {
-    const channel = "inf:session:personal";
+    const channel = "gm:session:personal";
     const args = [{ version: "b".repeat(64), since: 1, files: [] }];
     const answer = () => ({ personal: { files: 1 } });
     const at = await home();
@@ -301,17 +299,17 @@ describe("the home's connection", () => {
     const older = await connectClient(grant, { protocolVersion: beforePlacedWork() });
     expect(older.welcome).toMatchObject({ access: "read", takesWork: false });
     // It stays in reach, and is asked nothing and answered no work.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "gm:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
     await expect(
-      older.invoke("inf:work:progress", [{ task: "t1", callId: "c1", text: "Hi." }]),
+      older.invoke("gm:work:progress", [{ task: "t1", callId: "c1", text: "Hi." }]),
     ).rejects.toThrow("takes no work from a home");
-    // INF-1109: first-release reporting and pagination are now part of the
+    // First-release reporting and pagination are now part of the
     // work major, not minor-name waits. Older peers still send neither.
     // The subsequent required main update also absorbs check declarations.
     await expect(
-      older.invoke("inf:work:check-change", [
+      older.invoke("gm:work:check-change", [
         {
           task: "t1",
           input: {
@@ -326,10 +324,10 @@ describe("the home's connection", () => {
       ]),
     ).rejects.toThrow("takes no work from a home");
     await expect(
-      older.invoke("inf:work:tasks", [{ task: "t1", input: { status: "done", skip: 100 } }]),
+      older.invoke("gm:work:tasks", [{ task: "t1", input: { status: "done", skip: 100 } }]),
     ).rejects.toThrow("takes no work from a home");
     await expect(
-      older.invoke("inf:work:report", [
+      older.invoke("gm:work:report", [
         {
           task: "t1",
           callId: "older-report",
@@ -361,12 +359,12 @@ describe("the home's connection", () => {
           version: { contract: beforePlacedWork(), app: "0.1.12", takesWork: false },
         },
       ]);
-    await expect(at.connection.ask(grant.deviceId, "fm:firstmate:update", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "gm:gm:update", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
     expect(
-      await at.connection.ask(grant.deviceId, "fm:firstmate:update", [], { anyVersion: true }),
-    ).toEqual({ asked: "fm:firstmate:update" });
+      await at.connection.ask(grant.deviceId, "gm:gm:update", [], { anyVersion: true }),
+    ).toEqual({ asked: "gm:gm:update" });
     await older.close();
     await expect.poll(() => heard.at(-1)).toEqual({ deviceId: grant.deviceId, version: null });
 
@@ -389,7 +387,7 @@ describe("the home's connection", () => {
     expect(heard).toHaveLength(5);
   });
 
-  it("exposes running versions for views and work without confusing a name lookup or a disconnect with a running app (INF-1607)", async () => {
+  it("exposes running versions for views and work without confusing a name lookup or a disconnect with a running app", async () => {
     const at = await home();
     const grant = await at.join("work", "Mini");
     const viewGrant = await at.join("view", "Laptop");
@@ -476,11 +474,11 @@ describe("the home's connection", () => {
     const join = await connectClient(grant, { appVersion: "0.1.30", nameOnly: true });
     expect(join.welcome).toMatchObject({ name: "MacBook Pro", takesWork: true });
     // Never that computer in reach, its version, or asked anything, while open or once gone.
-    await expect(at.connection.ask(grant.deviceId, "inf:session:roster", [])).rejects.toThrow(
+    await expect(at.connection.ask(grant.deviceId, "gm:session:roster", [])).rejects.toThrow(
       DeviceOutOfReachError,
     );
     await expect(
-      at.connection.ask(grant.deviceId, "fm:firstmate:update", [], { anyVersion: true }),
+      at.connection.ask(grant.deviceId, "gm:gm:update", [], { anyVersion: true }),
     ).rejects.toThrow(DeviceOutOfReachError);
     await join.close();
     // Its work's own connection is that computer in reach, as ever.
@@ -509,14 +507,14 @@ describe("the home's connection", () => {
       JSON.stringify({ t: "hello", protocolVersion: PROTOCOL_VERSION, later: { field: 1 } }),
     );
     device.sendRaw(
-      JSON.stringify({ t: "invoke", id: 1, channel: "inf:app:healthcheck", args: [], later: 2 }),
+      JSON.stringify({ t: "invoke", id: 1, channel: "gm:app:healthcheck", args: [], later: 2 }),
     );
     await expect.poll(() => at.asked.length).toBe(1);
     expect(at.asked).toEqual([
       {
-        channel: "inf:app:healthcheck",
+        channel: "gm:app:healthcheck",
         args: [],
-        actor: { kind: "captain", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
+        actor: { kind: "person", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
       },
     ]);
     await device.close();
@@ -528,9 +526,9 @@ describe("the home's connection", () => {
     const work = await connectClient(await at.join("work", "Mini"));
 
     changed(at.events);
-    await view.push((push) => push.channel === "inf:models:changed");
+    await view.push((push) => push.channel === "gm:models:changed");
     // A request's answer follows any push already sent on the same socket.
-    await expect(work.invoke("inf:app:healthcheck", [])).rejects.toThrow(
+    await expect(work.invoke("gm:app:healthcheck", [])).rejects.toThrow(
       `answered only on ${HOME.the}`,
     );
     expect(work.pushes).toEqual([]);
@@ -553,26 +551,26 @@ describe("the home's connection", () => {
     await expect.poll(() => works).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
     await expect.poll(() => views).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
 
-    // The view is sent pushes and asks as the captain; the work is sent none
+    // The view is sent pushes and asks as the person; the work is sent none
     // and asks only the work requests, as the computer it is.
     changed(at.events);
-    await view.push((push) => push.channel === "inf:models:changed");
-    expect(await view.invoke("inf:app:healthcheck", [])).toMatchObject({ ok: true });
-    await expect(work.invoke("inf:app:healthcheck", [])).rejects.toThrow(
+    await view.push((push) => push.channel === "gm:models:changed");
+    expect(await view.invoke("gm:app:healthcheck", [])).toMatchObject({ ok: true });
+    await expect(work.invoke("gm:app:healthcheck", [])).rejects.toThrow(
       `answered only on ${HOME.the}`,
     );
     const request = [{ task: "t1", callId: "c1", text: "Started." }];
-    expect(await work.invoke("inf:work:progress", request)).toEqual({ text: "Noted." });
-    await expect(view.invoke("inf:work:progress", request)).rejects.toThrow(
+    expect(await work.invoke("gm:work:progress", request)).toEqual({ text: "Noted." });
+    await expect(view.invoke("gm:work:progress", request)).rejects.toThrow(
       "asked only by a computer that runs work",
     );
     expect(work.pushes).toEqual([]);
     expect(at.asked.map(({ channel, actor }) => ({ channel, actor }))).toEqual([
       {
-        channel: "inf:app:healthcheck",
-        actor: { kind: "captain", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
+        channel: "gm:app:healthcheck",
+        actor: { kind: "person", view: grant.deviceId, viewVersion: PROTOCOL_VERSION },
       },
-      { channel: "inf:work:progress", actor: { kind: "device", deviceId: grant.deviceId } },
+      { channel: "gm:work:progress", actor: { kind: "device", deviceId: grant.deviceId } },
     ]);
 
     // Closing its window leaves its work in reach, and the other way round.
@@ -606,13 +604,13 @@ describe("the home's connection", () => {
     const view = await connectClient(await at.join("view"));
     const request = [{ task: "t1", callId: "c1", text: "Started." }];
 
-    expect(await work.invoke("inf:work:progress", request)).toEqual({ text: "Noted." });
-    await expect(view.invoke("inf:work:progress", request)).rejects.toThrow(
+    expect(await work.invoke("gm:work:progress", request)).toEqual({ text: "Noted." });
+    await expect(view.invoke("gm:work:progress", request)).rejects.toThrow(
       "asked only by a computer that runs work",
     );
     expect(at.asked).toEqual([
       {
-        channel: "inf:work:progress",
+        channel: "gm:work:progress",
         args: request,
         actor: { kind: "device", deviceId: grant.deviceId },
       },

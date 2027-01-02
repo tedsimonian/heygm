@@ -15,8 +15,8 @@ import org.junit.runner.RunWith
  * task's ask to keep a secret reaches the phone as HeyGM's own card with one masked field; the value typed there is
  * kept in Secrets under the asked name and place, and the card goes. A Keep that cannot finish because what the card
  * replaces changed on the computer leaves the card up with new passes, and the phone says why. The card takes a reply
- * for the crewmate that asked only on its back, which Chat turns it to with the caret in the back's field, never in a
- * plain field beside the masked one, and the reply shows in the back's thread (INF-6265 piece 1, as the iPhone's).
+ * for the helper that asked only on its back, which Chat turns it to with the caret in the back's field, never in a
+ * plain field beside the masked one, and the reply shows in the back's thread (as the iPhone's).
  *
  * Data: the real Secrets controller over disposable custody (`secrets-ready`), its kept calendar sign-in and an invented
  * key. Completion: the computer's Secrets lists the replaced sign-in at version 3 and the asked secret at version 1, and
@@ -62,11 +62,11 @@ class CardsSecretJourney : SecretsJourney() {
         waitUntilEnabled(By.res("card-send"), "Send")
         requireVisible(By.res("card-send"), "Send").tapWhenStill()
         requireVisible(By.res("card-thread").hasDescendant(By.text(question)), "the reply in the back's thread")
-        // The reply goes to the crewmate that asked, as a reply on this card, never into the masked field.
+        // The reply goes to the helper that asked, as a reply on this card, never into the masked field.
         eventually("The reply never reached the computer as this card's reply", 20_000) {
             home("card-state", method = "GET").list("calls").any { call ->
                 val args = call.optJSONArray("args")
-                call.optString("channel") == "inf:cards:reply" && args?.optString(0)?.startsWith("card-secrets-ask-") == true &&
+                call.optString("channel") == "gm:cards:reply" && args?.optString(0)?.startsWith("card-secrets-ask-") == true &&
                     args.optJSONObject(1)?.optString("text") == question
             }
         }

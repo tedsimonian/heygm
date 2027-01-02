@@ -7,13 +7,13 @@ import { waitCap } from "./helpers/budgets";
 import { scratchDir } from "./helpers/scratchDirs";
 import { waitWindow } from "./helpers/waitWindow";
 
-// INF-857, the captain: "we should fix the tests instead and make them robust
+// The person: "we should fix the tests instead and make them robust
 // even during heavy load", and his choice: "Grade durations only on a quiet
 // run, as journeys already do. Elsewhere a test waits for its event with no
 // clock, and the job's own time limit stops a stuck one". A busy Mac freezes
-// a test's processes for seconds at a time (INF-719 measured stalls of up to
+// a test's processes for seconds at a time (an earlier task measured stalls of up to
 // 11.5 s); these hold a test, and a wait inside it, to its work there.
-// INF-1083, the captain's choice for unit tests: "Yes, as a third piece after
+// The person's choice for unit tests: "Yes, as a third piece after
 // these two: today a stuck unit test waits with no clock until GitHub's
 // six-hour limit". So the limit and the wait count only the time the run got
 // to run, and end by their wall cap (tests/helpers/budgets.ts).
@@ -257,7 +257,7 @@ describe("a test's time limit and its waits, on the load clock", () => {
     // window: the wall cap ended it. Each claim is an order of events or the
     // run's own work, never a wall-clock window, since the run reports its
     // failure only in its 20 ms slivers, and a busy runner gives it less of
-    // each one (INF-857: "make them robust even during heavy load").
+    // each one ("make them robust even during heavy load").
     expect(starvedMissing.status).toBe("failed");
     expect(starvedMissing.error).toContain("expected false to be true");
     expect(starvedMissing.waitedMs).toBeGreaterThanOrEqual(waitCap(window));

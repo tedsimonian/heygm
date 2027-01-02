@@ -1,20 +1,20 @@
-/* What the captain sent beside their words (`SentRows.tsx`): small pictures and file rows. */
-.fm-sent-pictures,
-.fm-sent-files {
+/* What the person sent beside their words (`SentRows.tsx`): small pictures and file rows. */
+.gm-sent-pictures,
+.gm-sent-files {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-block-start: var(--space-1);
 }
-.fm-sent-picture,
-.fm-sent-gone {
+.gm-sent-picture,
+.gm-sent-gone {
   box-sizing: border-box;
   height: 60px;
   min-width: 60px;
   border-radius: var(--radius-s);
   overflow: hidden;
 }
-.fm-sent-picture {
+.gm-sent-picture {
   appearance: none;
   display: block;
   padding: 0;
@@ -22,20 +22,20 @@
   background: var(--bg-2);
   cursor: zoom-in;
 }
-.fm-sent-picture:disabled {
+.gm-sent-picture:disabled {
   cursor: default;
 }
-.fm-sent-picture img {
+.gm-sent-picture img {
   display: block;
   height: 58px;
   max-width: 160px;
   object-fit: cover;
 }
-.fm-sent-picture:focus-visible {
+.gm-sent-picture:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
-.fm-sent-gone {
+.gm-sent-gone {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -48,14 +48,14 @@
   color: var(--fg-3);
   font-size: var(--text-xs);
 }
-.fm-sent-gone-name,
-.fm-sent-file-name {
+.gm-sent-gone-name,
+.gm-sent-file-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--fg-2);
 }
-.fm-sent-file {
+.gm-sent-file {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -67,7 +67,7 @@
   background: var(--bg-2);
   font-size: var(--text-xs);
 }
-.fm-sent-file-mark {
+.gm-sent-file-mark {
   flex: 0 0 auto;
   width: var(--space-6);
   height: var(--space-6);
@@ -80,16 +80,16 @@
   background-repeat: no-repeat;
   clip-path: polygon(0 0, 75% 0, 100% 25%, 100% 100%, 0 100%);
 }
-.fm-sent-file-words {
+.gm-sent-file-words {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.fm-sent-file-name {
+.gm-sent-file-name {
   max-width: calc(2 * var(--space-9));
   color: var(--fg-1);
 }
-.fm-sent-file-size {
+.gm-sent-file-size {
   color: var(--fg-3);
   white-space: nowrap;
 }

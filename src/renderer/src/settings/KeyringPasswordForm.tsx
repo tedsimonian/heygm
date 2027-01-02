@@ -20,8 +20,8 @@ export function sealNotice(seal: SecretsView["seal"]): string | undefined {
 }
 
 /**
- * Unlock and Set up keyring in a window on another computer, for a first
- * mate's computer whose secret store is GNOME Keyring (docs/secrets.md, "From
+ * Unlock and Set up keyring in a window on another computer, for a
+ * GM's computer whose secret store is GNOME Keyring (docs/secrets.md, "From
  * a window on another computer"): the keyring password is typed here in
  * SecretField, twice for a new keyring, and sent once inside the Unlock
  * request. The fields empty as it is sent.
@@ -34,7 +34,7 @@ export function KeyringPasswordForm({
   busy,
   onSend,
 }: {
-  /** The first mate's computer, which keeps the keyring. */
+  /** The GM's computer, which keeps the keyring. */
   there?: string;
   /** No keyring yet: the password makes one, so it is asked twice. */
   create: boolean;
@@ -67,7 +67,7 @@ export function KeyringPasswordForm({
   };
   return (
     <form
-      className="fm-secrets-keyring"
+      className="gm-secrets-keyring"
       onSubmit={(event) => void send(event)}
       autoComplete="off"
       aria-label={label}
@@ -91,11 +91,11 @@ export function KeyringPasswordForm({
         </label>
       )}
       {differ && (
-        <p className="fm-secrets-muted" data-secrets-keyring-differ="">
+        <p className="gm-secrets-muted" data-secrets-keyring-differ="">
           {SECRETS_KEYRING_WORDS.differ}
         </p>
       )}
-      <div className="fm-secrets-actions">
+      <div className="gm-secrets-actions">
         <Button
           type="submit"
           variant="secondary"
@@ -129,7 +129,7 @@ export function KeyringNotice({
   const password = there !== null && view.keyringPassword;
   return (
     <div
-      className="fm-secrets-notice"
+      className="gm-secrets-notice"
       data-secrets-setup={setup}
       data-secrets-locked-copy={copyLocked ? "" : undefined}
     >
@@ -137,8 +137,8 @@ export function KeyringNotice({
       {copyLocked ? (
         <p>{m.secretsSealCopyLocked()}</p>
       ) : setupWords ? (
-        <div className="fm-secrets-setup">
-          <p className="fm-secrets-setup-title">{setupWords.title}</p>
+        <div className="gm-secrets-setup">
+          <p className="gm-secrets-setup-title">{setupWords.title}</p>
           {!password && <p>{setupWords.how}</p>}
         </div>
       ) : (
@@ -171,7 +171,7 @@ export function KeyringNotice({
         </Button>
       )}
       {view.message && (
-        <p role="status" className="fm-secrets-locked-said">
+        <p role="status" className="gm-secrets-locked-said">
           {view.message}
         </p>
       )}
@@ -189,14 +189,14 @@ export function SealRecoveryNotice({
   onSend: ComponentProps<typeof KeyringPasswordForm>["onSend"];
 }) {
   return (
-    <div className="fm-secrets-notice">
+    <div className="gm-secrets-notice">
       {view.seal === "recover" ? (
         <KeyringPasswordForm create={false} recover busy={busy} onSend={onSend} />
       ) : (
         <p>{sealNotice(view.seal)}</p>
       )}
       {view.message && (
-        <p role="status" className="fm-secrets-locked-said">
+        <p role="status" className="gm-secrets-locked-said">
           {view.message}
         </p>
       )}

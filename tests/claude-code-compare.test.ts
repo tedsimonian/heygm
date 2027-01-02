@@ -27,7 +27,7 @@ import {
   type ComparisonTrial,
   scoreComparison,
 } from "../scripts/evals/claudeCodeCompareScore.ts";
-import { drewNumberLikeId } from "../scripts/evals/firstmateSignOff.ts";
+import { drewNumberLikeId } from "../scripts/evals/gmSignOff.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
 import {
   approvalEvaluation,
@@ -175,7 +175,7 @@ it("sends the project instructions and exact plain task through the native Claud
 }, 35_000);
 
 /**
- * The entries real Claude account folders hold under Claude Code 2.1.346 and 2.1.356, the crew's and
+ * The entries real Claude account folders hold under Claude Code 2.1.346 and 2.1.356, the studio's and
  * a person's own `~/.claude`, with account ids and personal names replaced. `refusedAt` is the path a
  * refusal names; the client's own entries and what claude.ai synced have none.
  */
@@ -257,8 +257,8 @@ function accountFolder(at: string, entries: AccountEntry[]): void {
   }
 }
 
-// A live comparison runs in the Claude crewmate's own account folder, where the client keeps its plugin
-// catalog, its AGENTS.md loader's record and what claude.ai syncs (INF-17490) by itself; the plain
+// A live comparison runs in the Claude helper's own account folder, where the client keeps its plugin
+// catalog, its AGENTS.md loader's record and what claude.ai syncs by itself; the plain
 // side still refuses everything the client would load as the person's own. Bounded check: every
 // layout of up to three of these entries, alone and beside every one of the client's own.
 it("passes an account folder holding only the client's own and synced entries and refuses every personal one", () => {
@@ -296,7 +296,7 @@ it("passes an account folder holding only the client's own and synced entries an
   expect(index).toBe(2 * (1 + 26 + 325 + 2600));
 });
 
-// INF-17490: only what the client itself keeps in these folders passes; a link or a file in a
+// Only what the client itself keeps in these folders passes; a link or a file in a
 // folder's place may lead to the person's own.
 it("refuses a link or a file in place of an account folder the plain side accepts", () => {
   const root = scratchDir("plain-account-place-");
@@ -366,7 +366,7 @@ const ROW_CHANGES: {
   budget: { to: { usd: 40, period: "week" }, signIn: false },
 };
 
-// INF-17490: a paired run is voided only by a change to its own account's sign-in, never by another
+// A paired run is voided only by a change to its own account's sign-in, never by another
 // account's row or by the marks the running app keeps on either. Bounded check: every combination of
 // up to three of these changes to a registry of two accounts.
 it("reads the same sign-in until the compared account's own sign-in changes", () => {
@@ -496,7 +496,7 @@ function recordedPair(task: string, slower: boolean): ComparisonTrial[] {
       wallMs,
       modelMs: 1200,
       toolMs: 300,
-      firstmateMs: 0,
+      gmMs: 0,
     };
   });
 }
@@ -546,7 +546,7 @@ describe("the approved comparison's paired score", () => {
   });
 });
 
-/** The Claude Code version the first shakedown of the comparison found installed (INF-16662). */
+/** The Claude Code version the first shakedown of the comparison found installed. */
 const NAMED_VERSION = "2.1.356";
 
 /**
@@ -587,7 +587,7 @@ function rewriteRegistry(root: string, change: (accounts: AccountRecord[]) => Ac
  * One boxed pair of the handbook case through the run sheet, the live run and the scorer CLI, every
  * seat's client the one its manifest names. `opening` runs as the runner opens each seat, before
  * that seat's client starts. With `waiting`, each builder starts its journeys in the background and
- * ends its turn, as INF-17728's did; they end once the file `finished` names exists, and `waiting`
+ * ends its turn, as an earlier task's did; they end once the file `finished` names exists, and `waiting`
  * runs once that builder's session is between turns with them still going.
  */
 async function runBoxedPair(
@@ -795,8 +795,8 @@ async function runBoxedPair(
       boxedComparison: { upstream },
       // The box stands for the person's home, where the account's folder and its sign-in live.
       clientBase: () => ({ HOME: home, PATH: process.env.PATH }),
-      crewClient: () => true,
-      crewFolder: disposableClaudeFolder(root),
+      studioClient: () => true,
+      studioFolder: disposableClaudeFolder(root),
       scratch: () => scratchDir("boxed-pair-seat-"),
       factory: async (
         ...[role, , clock, folder, phase]: Parameters<NonNullable<Deps["factory"]>>
@@ -848,7 +848,7 @@ async function runBoxedPair(
     };
     const { sheetHash } = await runEvaluation(opts, deps);
     await runEvaluation(
-      { ...opts, live: true, claudeCrewTurn: true, approvedHash: sheetHash },
+      { ...opts, live: true, claudeStudioTurn: true, approvedHash: sheetHash },
       deps,
     );
     const score = JSON.parse(
@@ -858,7 +858,7 @@ async function runBoxedPair(
         { env: hostEnv(), encoding: "utf8" },
       ),
     );
-    const seatResults = ["firstmate", "heygm", "plain"].map((seat) => {
+    const seatResults = ["gm", "heygm", "plain"].map((seat) => {
       const id = `t01-1-${seat}`;
       const raw = JSON.parse(readFileSync(join(opts.out, `${id}.json`), "utf8"));
       const retained = (file: string) => {
@@ -917,7 +917,7 @@ async function runBoxedPair(
 // The approved comparison ends with grading committed candidates, not a model's account of its work.
 it("runs one boxed pair through the run sheet, committed grading and the scorer CLI", async () => {
   const root = scratchDir("boxed-pair-");
-  // INF-17490: the account's folder holds what claude.ai synced there, and while the pair runs the
+  // The account's folder holds what claude.ai synced there, and while the pair runs the
   // app marks another account spent and this one last picked. Neither stops nor voids the pair.
   accountFolder(disposableClaudeFolder(root), SYNCED_ENTRIES);
   const { named, score, seatResults, diagnostics, opened, started, sheet } = await runBoxedPair(
@@ -957,10 +957,10 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   expect(seatResults.find(({ seat }) => seat === "heygm")?.shell ?? "").toMatch(
     /git commit -qm [^\n]*Clarify journey testing/,
   );
-  // INF-16662: every seat runs the manifest's client, with Claude Code's advisor tool off, and the
-  // sheet names that client. INF-17490: every seat also runs with claude.ai syncing off, which leaves
+  // Every seat runs the manifest's client, with Claude Code's advisor tool off, and the
+  // sheet names that client. Every seat also runs with claude.ai syncing off, which leaves
   // an HeyGM seat's own settings standing.
-  expect(opened).toEqual(["firstmate", "heygm", "plain"]);
+  expect(opened).toEqual(["gm", "heygm", "plain"]);
   const syncOff = { syncClaudeAiSkills: false, syncClaudeAiPlugins: false };
   expect(started.map(({ advisorOff }) => advisorOff)).toEqual(["1", "1", "1"]);
   expect(started.map(({ settings }) => settings)).toEqual([
@@ -971,7 +971,7 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
   expect(sheet.comparison).toMatchObject({ clientExecutable: named, clientVersion: NAMED_VERSION });
 }, 120_000);
 
-// INF-17728: a builder told that its background command wakes it ends its turn, and the harness used to
+// A builder told that its background command wakes it ends its turn, and the harness used to
 // end its trial there. Both sides go on in the client's own turn, every request of which is counted, and
 // the HeyGM story is graded at its own commit, here on no branch.
 it("keeps both sides of a boxed pair going while a builder's journeys run in the background", async () => {
@@ -1007,7 +1007,7 @@ it("keeps both sides of a boxed pair going while a builder's journeys run in the
   expect(stopped).toEqual([]);
 }, 120_000);
 
-// INF-17728: work that never ends, such as a server, ends neither side's trial before its limit, which
+// Work that never ends, such as a server, ends neither side's trial before its limit, which
 // counts as unsolved on both; the client is stopped there, or it would answer that work's end later.
 it("ends both sides of a boxed pair at the time limit when their background work never ends", async () => {
   const start = globalThis.setTimeout;
@@ -1046,7 +1046,7 @@ it("ends both sides of a boxed pair at the time limit when their background work
   }
 }, 120_000);
 
-// INF-17490: the pair's own account signing in elsewhere while it runs still voids it.
+// The pair's own account signing in elsewhere while it runs still voids it.
 it("voids a boxed pair whose own account changes its sign-in while it runs", async () => {
   const root = scratchDir("boxed-pair-sign-in-");
   await expect(
@@ -1062,7 +1062,7 @@ it("voids a boxed pair whose own account changes its sign-in while it runs", asy
   );
 }, 120_000);
 
-// INF-17490: only a paired run reads its own account's sign-in alone; every other evaluation is still
+// Only a paired run reads its own account's sign-in alone; every other evaluation is still
 // voided by any change to the registry.
 it("voids an evaluation that is not paired when another account's row changes while it runs", async () => {
   const root = scratchDir("unpaired-registry-");
@@ -1070,8 +1070,8 @@ it("voids an evaluation that is not paired when another account's row changes wh
   const deps = {
     module: { ...approvalEvaluation, cases: approvalCases.slice(0, 1) },
     scratch: () => scratchDir("unpaired-registry-case-"),
-    crewClient: () => true,
-    crewFolder: disposableClaudeFolder(root),
+    studioClient: () => true,
+    studioFolder: disposableClaudeFolder(root),
     factory: async () => {
       rewriteRegistry(root, (accounts) => [...accounts, { ...OTHER_ROW, cutOff: SPENT }]);
       throw new Error("No client opens in this check");
@@ -1079,11 +1079,11 @@ it("voids an evaluation that is not paired when another account's row changes wh
   };
   const { sheetHash } = await runEvaluation(opts, deps);
   await expect(
-    runEvaluation({ ...opts, live: true, claudeCrewTurn: true, approvedHash: sheetHash }, deps),
+    runEvaluation({ ...opts, live: true, claudeStudioTurn: true, approvedHash: sheetHash }, deps),
   ).rejects.toThrow("Account registry changed during evaluation");
 });
 
-// INF-16662: the client updates itself during a run, and a seat on another version is not the same client.
+// The client updates itself during a run, and a seat on another version is not the same client.
 it("opens no seat once the named client reports another version, and the pair reads interrupted", async () => {
   const { score, seatResults, opened, usage } = await runBoxedPair(
     scratchDir("boxed-pair-update-"),
@@ -1091,7 +1091,7 @@ it("opens no seat once the named client reports another version, and the pair re
       if (seat === "heygm") writeNamedClient(named.path, "2.1.358", named.client, named.sessions);
     },
   );
-  expect(opened).toEqual(["firstmate", "heygm"]);
+  expect(opened).toEqual(["gm", "heygm"]);
   expect(seatResults.find(({ seat }) => seat === "plain")?.reason).toBe(COMPARE_CLIENT_CHANGED);
   expect(usage.stop).toBe(COMPARE_CLIENT_CHANGED);
   expect(score).toMatchObject({
@@ -1104,7 +1104,7 @@ it("opens no seat once the named client reports another version, and the pair re
   });
 }, 120_000);
 
-// INF-16662: a later shard runs only on the client the round's first shard ran.
+// A later shard runs only on the client the round's first shard ran.
 it("refuses a comparison sheet whose named client is gone or reports another version", async () => {
   const root = scratchDir("compare-named-client-");
   const patch = join(root, "acceptance.patch");
@@ -1165,9 +1165,9 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
 const SHAKEDOWN_WORDS =
   'our intake round card should default all new tasks to "start now" not "file it for later"';
 
-/** The comparison's first mate seat for one HeyGM case with `words`, as the runner prepares it. */
-async function firstmateSeatFor(words: string) {
-  const root = scratchDir("compare-firstmate-");
+/** The comparison's GM seat for one HeyGM case with `words`, as the runner prepares it. */
+async function gmSeatFor(words: string) {
+  const root = scratchDir("compare-gm-");
   const mirror = join(root, "mirror");
   mkdirSync(mirror, { recursive: true });
   const git = (...args: string[]) =>
@@ -1218,13 +1218,13 @@ async function firstmateSeatFor(words: string) {
     },
     join(root, "comparison.json"),
   );
-  const index = module.cases.findIndex(({ role }) => role === "firstmate");
-  const firstmate = module.cases[index];
-  if (!firstmate) throw new Error("The comparison scheduled no GM seat");
+  const index = module.cases.findIndex(({ role }) => role === "gm");
+  const gm = module.cases[index];
+  if (!gm) throw new Error("The comparison scheduled no GM seat");
   const seat = await prepareHost(
     module,
-    firstmate,
-    scratchDir("compare-firstmate-seat-"),
+    gm,
+    scratchDir("compare-gm-seat-"),
     { ...options(root, "claude"), arm: "commands" as const },
     [],
     module.comparison?.cases[index],
@@ -1235,24 +1235,24 @@ async function firstmateSeatFor(words: string) {
     await seat.close();
     throw new Error("The seat registered no heygm project or holds no command tool");
   }
-  const [context, captain] = parseServedInput(seat.prompt) ?? [];
+  const [context, person] = parseServedInput(seat.prompt) ?? [];
   const body = context?.kind === "context" ? context.body : "";
   const table = body.slice(body.indexOf("\n") + 1);
   const block = decode(table) as {
     repos?: { repo_id: string }[];
     open_asks?: { ask_id: string }[];
   };
-  return { seat, project, command, table, block, captain };
+  return { seat, project, command, table, block, person };
 }
 
-// INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
-// comparison's first mate seat gets that block too, and words naming no project still file in the case's.
-it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
-  const { seat, project, command, block, captain } = await firstmateSeatFor(SHAKEDOWN_WORDS);
+// The app's GM finds where new work goes in its context block's repos table, so the
+// comparison's GM seat gets that block too, and words naming no project still file in the case's.
+it("serves the GM seat its case project's repos row and projects read, so words naming no project file there", async () => {
+  const { seat, project, command, block, person } = await gmSeatFor(SHAKEDOWN_WORDS);
   try {
     expect(block.repos).toEqual([expect.objectContaining({ name: "heygm", repo_id: project.id })]);
-    expect(captain?.kind).toBe("user");
-    expect(withoutWordsMarks(captain?.body ?? "")).toContain(SHAKEDOWN_WORDS);
+    expect(person?.kind).toBe("user");
+    expect(withoutWordsMarks(person?.body ?? "")).toContain(SHAKEDOWN_WORDS);
     const projects = await command.run({ command: "heygm-app-axi state --area projects" });
     const lines = JSON.parse(projects.text.slice(projects.text.indexOf("\n") + 1)) as {
       action: string;
@@ -1270,11 +1270,11 @@ it("serves the first mate seat its case project's repos row and projects read, s
   }
 });
 
-// INF-17064: the app's first mate may name the captain's message its running turn read on the work it
+// The app's GM may name the person's message its running turn read on the work it
 // files, so the comparison's seat holds its served turn as that turn and pays no refused filing call; a
 // message no step has read still waits for its own step, as in the app.
-it("lets the first mate seat name the message its served turn carries, and still refuses one no step read", async () => {
-  const { seat, project, command, block } = await firstmateSeatFor(SHAKEDOWN_WORDS);
+it("lets the GM seat name the message its served turn carries, and still refuses one no step read", async () => {
+  const { seat, project, command, block } = await gmSeatFor(SHAKEDOWN_WORDS);
   try {
     const served = block.open_asks?.map(({ ask_id }) => ask_id) ?? [];
     expect(served).toHaveLength(1);
@@ -1303,9 +1303,9 @@ it("lets the first mate seat name the message its served turn carries, and still
   }
 });
 
-// INF-17068: the full comparison's toml-rs case (t11) quotes its issue's Cargo.toml, edition = "2021",
+// The full comparison's toml-rs case (t11) quotes its issue's Cargo.toml, edition = "2021",
 // and the seat refused every attempt as a drawn number-like id. Only a drawn id the frame quotes counts.
-it("builds the first mate seat for words that quote a number, and still counts a drawn id the frame quotes", async () => {
+it("builds the GM seat for words that quote a number, and still counts a drawn id the frame quotes", async () => {
   // The reproducing steps of toml-rs's issue, as the case serves them.
   const words = [
     "# `toml-rs` produces unquoted and invalid table headers for struct fields renamed with special characters",
@@ -1325,9 +1325,9 @@ it("builds the first mate seat for words that quote a number, and still counts a
     'toml = "1.1.7"',
     "```",
   ].join("\n");
-  const { seat, table, block, captain } = await firstmateSeatFor(words);
+  const { seat, table, block, person } = await gmSeatFor(words);
   try {
-    expect(withoutWordsMarks(captain?.body ?? "")).toContain('edition = "2021"');
+    expect(withoutWordsMarks(person?.body ?? "")).toContain('edition = "2021"');
     expect(drewNumberLikeId(seat.prompt, words)).toBe(false);
     // The encoder quotes a repo id drawn as digits, as the frame would serve it.
     expect(encode(block)).toBe(table);

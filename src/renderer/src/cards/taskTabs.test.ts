@@ -1,7 +1,7 @@
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { describe, expect, it } from "vitest";
 import {
-  hasCrewmateTab,
+  hasHelperTab,
   NO_TAB_FACTS,
   shownTabIndex,
   steppedTab,
@@ -13,7 +13,7 @@ import {
   taskTabsOf,
 } from "./taskTabs";
 
-const crewmate = { ...NO_TAB_FACTS, crewmate: true };
+const helper = { ...NO_TAB_FACTS, helper: true };
 
 const identity = { session: "run-1", generation: 1 };
 const open = (
@@ -30,7 +30,7 @@ const stopped: TaskBrowserFact = {
   state: "stopped",
   site: "localhost:5173",
   url: "http://localhost:5173/",
-  stopped: "captain",
+  stopped: "person",
   at: 1,
   ...identity,
 };
@@ -63,29 +63,29 @@ describe("the task card's tabs", () => {
     expect(shownTabIndex(tabs, "info", fact)).toBe(0);
   });
 
-  it("adds Crewmate after Info once a crewmate has run the task, with or without a browser", () => {
-    expect(taskTabsOf(undefined, crewmate).map((tab) => tab.label)).toEqual(["Info", "Helper"]);
-    const tabs = taskTabsOf(open(), crewmate);
+  it("adds Helper after Info once a helper has run the task, with or without a browser", () => {
+    expect(taskTabsOf(undefined, helper).map((tab) => tab.label)).toEqual(["Info", "Helper"]);
+    const tabs = taskTabsOf(open(), helper);
     expect(tabs.map((tab) => tab.label)).toEqual(["Info", "Helper", "Browser · Settings"]);
-    expect(shownTabIndex(tabs, "crewmate", open())).toBe(1);
+    expect(shownTabIndex(tabs, "helper", open())).toBe(1);
     expect(shownTabIndex(tabs, "browser", open())).toBe(2);
-    expect(hasCrewmateTab({ startedAt: null })).toBe(false);
-    expect(hasCrewmateTab({ startedAt: 1 })).toBe(true);
+    expect(hasHelperTab({ startedAt: null })).toBe(false);
+    expect(hasHelperTab({ startedAt: 1 })).toBe(true);
   });
 
-  // INF-2261, the captain's picks: "Info, Cards, Activity, Crewmate, then
-  // Browser" and "Cards shows how many, Activity none"; INF-9315's plan, the
-  // captain's tab_order: "Info, Cards, Files, Activity, Crewmate, Browser",
+  // The person's picks: "Info, Cards, Activity, Helper, then
+  // Browser" and "Cards shows how many, Activity none"; a plan, the
+  // person's tab_order: "Info, Cards, Files, Activity, Helper, Browser",
   // Files with its count once a card carried something.
-  it("orders Info, Cards and Files with their counts, Activity, Crewmate, then Browser, each once it has something", () => {
-    const all = { crewmate: true, cards: 2, files: 3, activity: true, timeline: false };
+  it("orders Info, Cards and Files with their counts, Activity, Helper, then Browser, each once it has something", () => {
+    const all = { helper: true, cards: 2, files: 3, activity: true, timeline: false };
     const tabs = taskTabsOf(open(), all);
     expect(tabs.map((tab) => tab.kind)).toEqual([
       "info",
       "cards",
       "files",
       "activity",
-      "crewmate",
+      "helper",
       "browser",
     ]);
     expect(tabs[1]).toEqual({ kind: "cards", label: "Cards", count: 2 });
@@ -101,18 +101,18 @@ describe("the task card's tabs", () => {
     ).toEqual(NO_TAB_FACTS);
   });
 
-  // The plan for outside request #457, the captain's words on approval:
+  // The plan for outside request #457, the person's words on approval:
   // "rather than putting it in the info tab, i think we should create a
   // \"timeline\" tab next to info instead".
   it("puts Timeline next to Info once the task's read carries its time beside its Activity", () => {
-    const facts = { crewmate: true, cards: 2, files: 1, activity: true, timeline: true };
+    const facts = { helper: true, cards: 2, files: 1, activity: true, timeline: true };
     expect(taskTabsOf(open(), facts).map((tab) => tab.kind)).toEqual([
       "info",
       "timeline",
       "cards",
       "files",
       "activity",
-      "crewmate",
+      "helper",
       "browser",
     ]);
     expect(taskTabsOf(undefined, facts)[1]).toEqual({ kind: "timeline", label: "Timeline" });
@@ -162,20 +162,20 @@ describe("the tab commands", () => {
     expect(tabTargetOf("cards.show-info", handle(0))).toBeNull();
   });
 
-  it("show the Crewmate tab, and refuse one the card does not have", () => {
-    const three = taskTabsOf(open(), crewmate);
+  it("show the Helper tab, and refuse one the card does not have", () => {
+    const three = taskTabsOf(open(), helper);
     const on = (selected: number): TaskTabsHandle => ({ ...handle(selected), tabs: three });
-    expect(tabTargetOf("cards.show-crewmate", on(0))).toBe(1);
-    expect(tabTargetOf("cards.show-crewmate", on(1))).toBeNull();
+    expect(tabTargetOf("cards.show-helper", on(0))).toBe(1);
+    expect(tabTargetOf("cards.show-helper", on(1))).toBeNull();
     expect(tabTargetOf("cards.next-tab", on(1))).toBe(2);
-    expect(tabTargetOf("cards.show-crewmate", handle(0))).toBeNull();
-    expect(tabKindOf("cards.show-crewmate")).toBe("crewmate");
+    expect(tabTargetOf("cards.show-helper", handle(0))).toBeNull();
+    expect(tabKindOf("cards.show-helper")).toBe("helper");
     expect(tabKindOf("cards.next-tab")).toBeNull();
   });
 
   it("show the Cards and Activity tabs, and refuse them where the card has none", () => {
     const all = taskTabsOf(open(), {
-      crewmate: true,
+      helper: true,
       cards: 1,
       files: 0,
       activity: true,
@@ -190,10 +190,10 @@ describe("the tab commands", () => {
     expect(tabKindOf("cards.show-activity")).toBe("activity");
   });
 
-  // INF-9315's plan: a Show Files command reaches the Files tab.
+  // A plan: a Show Files command reaches the Files tab.
   it("show the Files tab, and refuse it where the task's cards carried nothing", () => {
     const filed = taskTabsOf(open(), {
-      crewmate: false,
+      helper: false,
       cards: 2,
       files: 1,
       activity: false,
@@ -209,7 +209,7 @@ describe("the tab commands", () => {
   // The plan for outside request #457: a Show Timeline command reaches the Timeline tab.
   it("show the Timeline tab, and refuse it where the card has none", () => {
     const timed = taskTabsOf(open(), {
-      crewmate: false,
+      helper: false,
       cards: 0,
       files: 0,
       activity: true,
@@ -226,13 +226,13 @@ describe("the tab commands", () => {
   // whose cards hold nothing; Info then must not read as shown.
   it("reads no tab as shown when the shown view has none, so every tab is a place to go", () => {
     const plain = taskTabsOf(undefined, {
-      crewmate: true,
+      helper: true,
       cards: 1,
       files: 0,
       activity: true,
       timeline: false,
     });
-    expect(plain.map((tab) => tab.kind)).toEqual(["info", "cards", "activity", "crewmate"]);
+    expect(plain.map((tab) => tab.kind)).toEqual(["info", "cards", "activity", "helper"]);
     expect(shownTabIndex(plain, "files", undefined)).toBe(-1);
     const none: TaskTabsHandle = { ...handle(-1), shown: "files", tabs: plain };
     expect(tabTargetOf("cards.show-info", none)).toBe(0);

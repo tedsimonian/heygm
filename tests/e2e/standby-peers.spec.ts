@@ -5,31 +5,31 @@ import { WebSocket } from "ws";
 import { homeSocketUrl, pinnedSocket } from "../../src/core/devices/dial";
 import { createKeyIdentity, keyPin } from "../../src/core/devices/identity";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
-import { joinHome } from "../../src/core/helper/join";
-import { helperStatus } from "../../src/core/helper/run";
-import { helperWords } from "../../src/core/helper/words";
 import { readStandbyState } from "../../src/core/standby/keeper";
 import { STANDBY_WORDS } from "../../src/core/standby/words";
+import { joinHome } from "../../src/core/workMode/join";
+import { workModeStatus } from "../../src/core/workMode/run";
+import { workModeWords } from "../../src/core/workMode/words";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { COPY_LINK_PATH, COPY_WHERE_ORDER } from "../../src/shared/standbyPeers";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
 import { pressKey } from "./windowKeys";
 
 /**
  * Copies that reach each other (docs/devices.md, "Copies that reach each
- * other"), from the captain's ask that every computer keeping a copy of the
- * first mate can reach the others, since a takeover is not possible
+ * other"), from the person's ask that every computer keeping a copy of the
+ * GM can reach the others, since a takeover is not possible
  * otherwise. The home is the built app on a scratch data folder; Mac mini
  * and Mac Studio are two work modes in this process, each joined to it as
- * another Mac and listening for the other copy on loopback. The captain
+ * another Mac and listening for the other copy on loopback. The person
  * keeps a copy on both by keys and opens each one's Ready to take over list.
- * A key that is not on the first mate's list dials Mac mini and is refused.
+ * A key that is not on the GM's list dials Mac mini and is refused.
  * Then the home is killed, and Mac mini still asks Mac Studio where its copy
  * stands, and its status still says it reaches Mac Studio's copy.
  *
@@ -48,7 +48,7 @@ import { pressKey } from "./windowKeys";
 const MACBOOK = { HEYGM_DEVICE_NAME: "MacBook Pro", HEYGM_JOINS_FROM_ANOTHER_MAC: "1" };
 
 const apps: LaunchedApp[] = [];
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 test.afterEach(async () => {
   for (const run of runs.splice(0)) await run.stop();
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
@@ -58,7 +58,7 @@ type Computer = {
   name: string;
   dataDir: string;
   deviceId: string;
-  run: HelperRun;
+  run: WorkModeRun;
   /** Where it listens for the other copy, and the pin of the key it joined with. */
   listens: string;
   pin: string;
@@ -77,7 +77,7 @@ async function computer(home: LaunchedApp, name: string): Promise<Computer> {
   });
   if (!joined.ok) throw new Error(joined.reason);
   const port = await claimedPort();
-  const started = startHelper({
+  const started = startWorkMode({
     dataDir,
     say: () => {},
     retryMs: [50],
@@ -152,12 +152,12 @@ test("computers that keep a copy reach each other, refuse a stranger, and still 
     }
   });
 
-  await test.step("a key not on the first mate's list dials Mac mini's copy and is refused before any order", async () => {
+  await test.step("a key not on the GM's list dials Mac mini's copy and is refused before any order", async () => {
     // Pinned to Mac mini's own key, as another copy dials it, but showing a stranger's.
     const socket = await pinnedSocket(
       { address: mini.listens },
       mini.pin,
-      createKeyIdentity("Firstmate device"),
+      createKeyIdentity("GM device"),
       { relay: null },
     );
     const ws = new WebSocket(homeSocketUrl(mini.listens, COPY_LINK_PATH), {
@@ -189,7 +189,7 @@ test("computers that keep a copy reach each other, refuse a stranger, and still 
       homeNumber: new JoinedHome(studio.dataDir, () => {}).homeNumber(),
     });
     expect((answer as { stream: string }).stream).toBe(readStandbyState(mini.dataDir).stream);
-    expect(helperStatus(mini.dataDir)).toContain(helperWords.copyPeer(studio.name, "in-reach"));
-    expect(helperStatus(studio.dataDir)).toContain(helperWords.copyPeer(mini.name, "in-reach"));
+    expect(workModeStatus(mini.dataDir)).toContain(workModeWords.copyPeer(studio.name, "in-reach"));
+    expect(workModeStatus(studio.dataDir)).toContain(workModeWords.copyPeer(mini.name, "in-reach"));
   });
 });

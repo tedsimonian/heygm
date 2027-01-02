@@ -22,10 +22,10 @@ import { type OpenedWith, STYLE_VOICES, StyleStandIns } from "./liveVoiceStyleSe
 import type { VoiceEvents } from "./voiceSession";
 
 /**
- * INF-16688's approved plan, from the captain's ask that people "configure a
+ * An approved plan, from the person's ask that people "configure a
  * lot of the live voice models parameters, like how fast it talks and which
  * voice it uses": How it sounds sets a voice, a pace and a wait, and each
- * adapter puts each in its provider's own field. The captain's ruling on
+ * adapter puts each in its provider's own field. The person's ruling on
  * pace: "by default don't ask anything. ask only if the user set a
  * non-default preference". Every listed voice opens against its provider's
  * stand-in, so these read what the app sends, never how a real voice sounds.
@@ -407,10 +407,10 @@ describe("a change to how calls sound", () => {
 
 /**
  * The plan's catalog line: a lasting "talk slower on calls from now on" is the
- * first mate's to set, as Settings would, and its current value names what
+ * GM's to set, as Settings would, and its current value names what
  * the picked model takes.
  */
-describe("the first mate's live-voice-style line", () => {
+describe("the GM's live-voice-style line", () => {
   it("sets the pace a person asked for and reads back the picked model's speakers and settings", async () => {
     const pick: LiveVoicePick = { source: "bedrock", model: "amazon.nova-2-5-sonic" };
     standIns.choose(pick);
@@ -418,14 +418,14 @@ describe("the first mate's live-voice-style line", () => {
     const asked: string[] = [];
     const dispatch = (async (channel: string, args: unknown[]) => {
       asked.push(channel);
-      if (channel === "inf:settings:live-voice") return models.view();
-      if (channel === "inf:settings:live-voice:style")
+      if (channel === "gm:settings:live-voice") return models.view();
+      if (channel === "gm:settings:live-voice:style")
         return models.setStyle(liveVoiceStyleSetSchema.parse(args[0]));
       throw new Error(`no ${channel} here`);
     }) as CoreDispatch;
     const tools = createAppTools({
       dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
+      actor: () => ({ kind: "gm", wake: "person" }),
     });
     const change = tools.find((tool) => tool.name === "app_change");
     if (!change) throw new Error("Missing app_change");
@@ -434,7 +434,7 @@ describe("the first mate's live-voice-style line", () => {
       value: { pace: "slower" },
       evidence: "From now on, talk a bit slower on calls.",
     });
-    expect(asked).toContain("inf:settings:live-voice:style");
+    expect(asked).toContain("gm:settings:live-voice:style");
     expect(standIns.settings.getLiveVoiceStyle()).toMatchObject({
       pace: "slower",
       wait: "standard",

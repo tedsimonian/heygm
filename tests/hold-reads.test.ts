@@ -4,10 +4,10 @@ import { holdReadsIn } from "../scripts/hold-reads";
 // The approved hold-owner plan counts aliases, including the idle ladder's saved gate and a destructured kind.
 it("counts direct and aliased task-gate reads, not the record's own kind or quoted examples", () => {
   const reads = holdReadsIn(`const have = record.gate;
-if (!want && have?.kind !== "captain") return;
+if (!want && have?.kind !== "person") return;
 const {gate: parked} = record;
 const {kind: saved} = parked;
-if (record.kind === "work" && record.gate?.kind === "captain") return;
+if (record.kind === "work" && record.gate?.kind === "person") return;
 if (record.gate) return;
 if (!parked) return;
 if (gateFacts(record.gate).allowance) return;

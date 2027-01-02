@@ -34,21 +34,21 @@ function readRun(folders: string) {
       const stall = id.replace(/^(today|next)-/, "");
       if (!existsSync(file) || !responses[id]) throw new Error(`${folder} has no finished turn for ${id}`);
       const trace = json(file) as Trace;
-      if (trace.servedModel && trace.servedModel.id !== sheet.roles.firstmate.model)
+      if (trace.servedModel && trace.servedModel.id !== sheet.roles.gm.model)
         throw new Error(`${id} was served by another model than its sheet names`);
       turns[stall] = { trace, calls: responses[id]!.calls };
     }
   }
   return turns;
 }
-/** What the first mate wrote, and the answer to each call that did more than read or was refused. */
+/** What the GM wrote, and the answer to each call that did more than read or was refused. */
 const said = ({ native }: Trace) =>
   native.flatMap(({ role, content }) =>
     role === "assistant" && Array.isArray(content)
       ? content.flatMap((part) => (part.type === "text" && part.text ? [part.text] : []))
       : [],
   );
-const READS = new Set(["tasks", "app_state", "app_command", "open_work", "crew_status", "check_change"]);
+const READS = new Set(["tasks", "app_state", "app_command", "open_work", "studio_status", "check_change"]);
 const answers = ({ results }: Trace) =>
   results
     .filter(({ name, result }) => !READS.has(name) || result !== "success")

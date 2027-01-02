@@ -1,6 +1,6 @@
 # Known light runs
 
-INF-9122's approved assessment keeps known light work out of the load line without exempting checks that can choose a heavy path. The one served home remains `CREWMATE_LOAD_LINE` in `src/core/pi/piResources.ts`. This adds about 67 tokens by the app's characters-per-four estimate on a load-enabled crewmate; the first mate's fixed prompt is unchanged.
+An earlier task's approved assessment keeps known light work out of the load line without exempting checks that can choose a heavy path. The one served home remains `HELPER_LOAD_LINE` in `src/core/pi/piResources.ts`. This adds about 67 tokens by the app's characters-per-four estimate on a load-enabled helper; the GM's fixed prompt is unchanged.
 
 ## Served sentence ledger
 

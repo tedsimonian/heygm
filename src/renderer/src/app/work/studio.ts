@@ -2,7 +2,7 @@ import type { TaskBoard, TaskView } from "@shared/tasks";
 import { useEffect, useMemo, useState } from "react";
 import { create } from "zustand";
 import type { JobPlace } from "../../character/cartridge/places";
-import { useBoardTasks } from "../../character/crew/useCrewBoard";
+import { useBoardTasks } from "../../character/studio/useStudioBoard";
 import { useRailLayout } from "../../plugins/railStore";
 import { appReadExecutor } from "../../plugins/reads/appExecutor";
 import { focusHoldsBack, useProjectFocus } from "../projectFocus";

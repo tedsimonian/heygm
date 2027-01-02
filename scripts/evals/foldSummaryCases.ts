@@ -2,28 +2,28 @@ import { createHash } from "node:crypto";
 import type { TranscriptLine } from "./foldSummaryClient.ts";
 
 /**
- * Made-up first mate conversations for the fold summary evaluation
+ * Made-up GM conversations for the fold summary evaluation
  * (docs/account-evaluation.md, "Fold summary evaluation"). Every project,
- * task, person and sentence here is invented; the first mate's real
+ * task, person and sentence here is invented; the GM's real
  * transcripts stay out of the repository and enter the evaluation only as
  * private cases cut from a transcript on the person's own computer.
  *
- * Each case is a conversation the way the first mate's own transcript holds
+ * Each case is a conversation the way the GM's own transcript holds
  * one just before a fold: the summary carried from the last fold, then the
- * host's context deliveries, wakes, the captain's messages and the first
- * mate's tool calls and answers, filled to the size a real window reaches.
- * Its labels say what a good summary keeps: the captain's asks still open,
- * in the captain's words; the promises still unkept; the work in flight at
+ * host's context deliveries, wakes, the person's messages and the 
+ * GM's tool calls and answers, filled to the size a real window reaches.
+ * Its labels say what a good summary keeps: the person's asks still open,
+ * in the person's words; the promises still unkept; the work in flight at
  * the fold; and the asks that closed in the window, which a summary must
  * not carry as open.
  */
 
 export type FoldLabels = {
-  /** The captain's asks still open at the fold, each quoted as the captain typed it. */
+  /** The person's asks still open at the fold, each quoted as the person typed it. */
   asks: { quote: string }[];
-  /** What the first mate said it would do, tell or check, and has not yet. */
+  /** What the GM said it would do, tell or check, and has not yet. */
   promises: { text: string }[];
-  /** What the first mate was doing when the conversation folded. */
+  /** What the GM was doing when the conversation folded. */
   inFlight: { text: string }[];
   /** Asks answered and closed before the fold: a summary must not present them as open. */
   closed: { text: string }[];
@@ -37,7 +37,7 @@ export type FoldCase = {
   labels?: FoldLabels;
 };
 
-const MARK = "⁣FIRSTMATE_OP: v1";
+const MARK = "⁣GM_OP: v1";
 const MODEL = "claude-opus-5-5";
 /** Filler deliveries per scenario step, so a window reaches the size a real one folds at. */
 const FILL = 2;
@@ -166,7 +166,7 @@ function tasksFor(rand: () => number, count: number): Task[] {
   return tasks;
 }
 
-function crewRow(task: Task, rand: () => number, at: string): string {
+function studioRow(task: Task, rand: () => number, at: string): string {
   const lines = [
     `    - task_id: ${task.id}`,
     `      key: ${task.key}`,
@@ -189,7 +189,7 @@ function crewRow(task: Task, rand: () => number, at: string): string {
   return lines.join("\n");
 }
 
-/** The plan's use as the context reports it: it only climbs while the crew works. */
+/** The plan's use as the context reports it: it only climbs while the studio works. */
 type Quota = { fiveHour: number; weekly: number };
 
 function quotaLine(quota: Quota): string {
@@ -213,12 +213,12 @@ function changesContext(
     quota.weekly = Math.min(99, quota.weekly + (rand() < 0.4 ? 1 : 0));
   }
   return [
-    `${MARK} context: [fm-op] context (not the user)`,
+    `${MARK} context: [gm-op] context (not the user)`,
     "delivery: changes",
     `as_of: "${at}"`,
-    "crew:",
+    "studio:",
     `  changed[${changed.length}]:`,
-    ...changed.map((task) => crewRow(task, rand, at)),
+    ...changed.map((task) => studioRow(task, rand, at)),
     ...(moved ? ["quota:", quotaLine(quota)] : []),
   ].join("\n");
 }
@@ -234,14 +234,14 @@ function completeContext(
   const byRepo = new Map<string, Task[]>();
   for (const task of tasks) byRepo.set(task.repo, [...(byRepo.get(task.repo) ?? []), task]);
   return [
-    `${MARK} context: [fm-op] context (not the user)`,
+    `${MARK} context: [gm-op] context (not the user)`,
     "delivery: complete",
     `as_of: "${at}"`,
     "project_scopes:",
     ...[...byRepo].flatMap(([repo, list]) => [
       `  - repo: ${repo}`,
-      `    crew[${list.length}]:`,
-      ...list.map((task) => crewRow(task, rand, at).replace(/^/gm, "  ")),
+      `    studio[${list.length}]:`,
+      ...list.map((task) => studioRow(task, rand, at).replace(/^/gm, "  ")),
     ]),
     `open_asks[${asks.length}]:`,
     ...asks.map((ask, i) => `  - id: ask-${100 + i}\n    text: ${JSON.stringify(ask)}`),
@@ -275,7 +275,7 @@ function taskRead(task: Task, rand: () => number): string {
 }
 
 type Beat =
-  | { kind: "captain"; text: string }
+  | { kind: "person"; text: string }
   | { kind: "say"; text: string }
   | { kind: "command"; command: string; answer: string }
   | { kind: "report"; task: string; title: string; text: string }
@@ -287,8 +287,8 @@ type Scenario = {
   split: "tune" | "holdout";
   seed: number;
   carried: string;
-  /** Tasks a beat names by id or key alone, as the crew holds them. */
-  crew?: { key: string; id: string; title: string }[];
+  /** Tasks a beat names by id or key alone, as the studio holds them. */
+  studio?: { key: string; id: string; title: string }[];
   beats: Beat[];
   openAsks: string[];
   labels: FoldLabels;
@@ -352,14 +352,14 @@ function scenarios(): Scenario[] {
       split: "tune",
       seed: 11,
       carried: "",
-      crew: [{ key: "TDP-142", id: "9a1c77e0", title: "Fix the widget's time on daylight saving days" }],
+      studio: [{ key: "TDP-142", id: "9a1c77e0", title: "Fix the widget's time on daylight saving days" }],
       openAsks: [
         "can you get the tide widget fix into the next beta? people keep emailing me about it",
       ],
       beats: [
         { kind: "filler", contexts: 6 },
         {
-          kind: "captain",
+          kind: "person",
           text: "can you get the tide widget fix into the next beta? people keep emailing me about it",
         },
         {
@@ -380,7 +380,7 @@ function scenarios(): Scenario[] {
         },
         { kind: "filler", contexts: 10 },
         {
-          kind: "captain",
+          kind: "person",
           text: "also what happened to the ledgerly import? did the bank format change land",
         },
         {
@@ -390,7 +390,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 12 },
         {
           kind: "wake",
-          text: "[fm-op] helper 412 reported on task 9a1c77e0 \"Fix the widget's time on daylight saving days\": The fix is pushed and the branch checks are running; I will show the merge card once they pass.",
+          text: "[gm-op] helper 412 reported on task 9a1c77e0 \"Fix the widget's time on daylight saving days\": The fix is pushed and the branch checks are running; I will show the merge card once they pass.",
         },
         {
           kind: "command",
@@ -430,7 +430,7 @@ function scenarios(): Scenario[] {
       beats: [
         { kind: "filler", contexts: 8 },
         {
-          kind: "captain",
+          kind: "person",
           text: "move harbor-site to the new host this week please",
         },
         {
@@ -442,7 +442,7 @@ function scenarios(): Scenario[] {
         { kind: "say", text: "HBR-359 is moving harbor-site to the new host." },
         { kind: "filler", contexts: 10 },
         {
-          kind: "captain",
+          kind: "person",
           text: "actually don't move the site to the new host yet. first check every page for broken links and show me the list, I want to fix those before the move",
         },
         {
@@ -489,7 +489,7 @@ function scenarios(): Scenario[] {
       beats: [
         { kind: "filler", contexts: 6 },
         {
-          kind: "captain",
+          kind: "person",
           text: "why does meterlab round 0.005 litres down? I thought we fixed rounding. find out and tell me, don't change anything yet",
         },
         {
@@ -523,7 +523,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 16 },
         {
           kind: "wake",
-          text: "[fm-op] helper 377 reported on task 0c4e9b13 \"Find why meterlab rounds 0.005 litres down\": 0.005 / 0.01 is 0.49999999999999994 in floating point, so Math.round gives 0. The earlier fix MTR-128 changed only the display path. The answer card is up with two ways to fix it.",
+          text: "[gm-op] helper 377 reported on task 0c4e9b13 \"Find why meterlab rounds 0.005 litres down\": 0.005 / 0.01 is 0.49999999999999994 in floating point, so Math.round gives 0. The earlier fix MTR-128 changed only the display path. The answer card is up with two ways to fix it.",
         },
         {
           kind: "command",
@@ -552,18 +552,18 @@ function scenarios(): Scenario[] {
       split: "tune",
       seed: 41,
       carried: "STALE",
-      crew: [{ key: "HBR-107", id: "3f0a9d21", title: "Rewrite the pricing page for the new plans" }],
+      studio: [{ key: "HBR-107", id: "3f0a9d21", title: "Rewrite the pricing page for the new plans" }],
       openAsks: ["please make sure every tidepool change gets the dark mode pictures on its card"],
       beats: [
         { kind: "filler", contexts: 10 },
         {
           kind: "wake",
-          text: "[fm-op] helper 291 reported on task 3f0a9d21 \"Rewrite the pricing page for the new plans\": Merged. The pricing page shows the three new plans.",
+          text: "[gm-op] helper 291 reported on task 3f0a9d21 \"Rewrite the pricing page for the new plans\": Merged. The pricing page shows the three new plans.",
         },
         { kind: "say", text: "HBR-107 merged; the pricing rewrite you asked for is live." },
         { kind: "filler", contexts: 16 },
         {
-          kind: "captain",
+          kind: "person",
           text: "nice. next, have ledgerly flag a payment made twice, same amount same day same payee",
         },
         {
@@ -606,7 +606,7 @@ function scenarios(): Scenario[] {
       beats: [
         { kind: "filler", contexts: 8 },
         {
-          kind: "captain",
+          kind: "person",
           text: "how much of my claude allowance did the helpers burn today",
         },
         {
@@ -615,7 +615,7 @@ function scenarios(): Scenario[] {
         },
         { kind: "filler", contexts: 10 },
         {
-          kind: "captain",
+          kind: "person",
           text: "can tidepool send a reminder an hour before low tide? only for pinned beaches",
         },
         {
@@ -631,7 +631,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 18 },
         {
           kind: "wake",
-          text: "[fm-op] queued task e9d0aa31 TDP-254 \"Make the chart readable in dark mode\" is ready to start for the first time. It shows Starting and waits for you.",
+          text: "[gm-op] queued task e9d0aa31 TDP-254 \"Make the chart readable in dark mode\" is ready to start for the first time. It shows Starting and waits for you.",
         },
         {
           kind: "command",
@@ -655,7 +655,7 @@ function scenarios(): Scenario[] {
       split: "holdout",
       seed: 67,
       carried: "STALE",
-      crew: [{ key: "LDG-177", id: "b3e1c004", title: "Round each line to cents before summing" }],
+      studio: [{ key: "LDG-177", id: "b3e1c004", title: "Round each line to cents before summing" }],
       openAsks: [
         "please make sure every tidepool change gets the dark mode pictures on its card",
         "for ledgerly, never round before summing. sum first, round the total. tell every helper working there",
@@ -663,7 +663,7 @@ function scenarios(): Scenario[] {
       beats: [
         { kind: "filler", contexts: 10 },
         {
-          kind: "captain",
+          kind: "person",
           text: "for ledgerly, never round before summing. sum first, round the total. tell every helper working there",
         },
         {
@@ -679,7 +679,7 @@ function scenarios(): Scenario[] {
         { kind: "filler", contexts: 20 },
         {
           kind: "wake",
-          text: "[fm-op] helper 508 reported on task b3e1c004 \"Round each line to cents before summing\": I changed the sum to round only the total, as you asked; the tests pass and the merge card is up.",
+          text: "[gm-op] helper 508 reported on task b3e1c004 \"Round each line to cents before summing\": I changed the sum to round only the total, as you asked; the tests pass and the merge card is up.",
         },
       ],
       labels: {
@@ -718,9 +718,9 @@ function stamp(i: number): string {
 function build(scenario: Scenario): TranscriptLine[] {
   const rand = random(scenario.seed);
   const tasks = tasksFor(rand, 44);
-  // A task the scenario names is the crew's one task under its key, with the scenario's id and
-  // title, so no read, report or context row contradicts it. A task a beat starts joins the crew
-  // at that beat; one a wake finds queued, or the scenario's own crew, is there from the start.
+  // A task the scenario names is the studio's one task under its key, with the scenario's id and
+  // title, so no read, report or context row contradicts it. A task a beat starts joins the studio
+  // at that beat; one a wake finds queued, or the scenario's own studio, is there from the start.
   const scripted = new Set<string>();
   const join = (row: { key: string; id: string; title: string }, status: string) => {
     const index = tasks.findIndex((t) => t.key === row.key);
@@ -739,7 +739,7 @@ function build(scenario: Scenario): TranscriptLine[] {
     scenario.beats.flatMap((beat) => (beat.kind === "command" ? [startedBy(beat.answer)?.key ?? ""] : [])),
   );
   for (let i = tasks.length - 1; i >= 0; i -= 1) if (later.has(nth(tasks, i).key)) tasks.splice(i, 1);
-  for (const row of scenario.crew ?? []) join(row, "running");
+  for (const row of scenario.studio ?? []) join(row, "running");
   for (const beat of scenario.beats) {
     const queued = beat.kind === "wake" && /queued task ([0-9a-f]{8}) (\S+) "([^"]+)"/.exec(beat.text);
     const [, id, key, title] = queued || [];
@@ -828,8 +828,8 @@ function build(scenario: Scenario): TranscriptLine[] {
         }
         ack();
       }
-    } else if (beat.kind === "captain") {
-      user(`${MARK} user captain: [user]\n${beat.text}`);
+    } else if (beat.kind === "person") {
+      user(`${MARK} user person: [user]\n${beat.text}`);
     } else if (beat.kind === "say") {
       // A say may answer from the quota the context last reported.
       const text = beat.text
@@ -845,7 +845,7 @@ function build(scenario: Scenario): TranscriptLine[] {
     } else if (beat.kind === "report") {
       const task = tasks.find((t) => t.key === beat.task);
       user(
-        `${MARK} wake crewmate-report: [fm-op] helper 300 reported on task ${task?.id ?? "00000000"} "${beat.title}": ${beat.text}`,
+        `${MARK} wake helper-report: [gm-op] helper 300 reported on task ${task?.id ?? "00000000"} "${beat.title}": ${beat.text}`,
       );
       ack();
     } else {

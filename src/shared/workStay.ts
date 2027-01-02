@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * A task's stay: one task's time on one computer (docs/helper.md, "A
+ * A task's stay: one task's time on one computer (docs/work-mode.md, "A
  * task's stay"). Its home alone numbers it, from 1 at the task's first
  * start, one more at each move's commit and at a home move's take-over.
  * The home names it on every order about the task to a computer that lists
@@ -45,9 +45,9 @@ export function judgeStay(held: number, named: number | undefined): StayVerdict 
 
 /**
  * The refusal a side gives for a stay it does not hold, served to the
- * crewmate whose tool asked and logged: what was refused and what passes.
+ * helper whose tool asked and logged: what was refused and what passes.
  */
-// i18n-exempt: a refusal a crewmate's command reads and the log keeps, in English
+// i18n-exempt: a refusal a helper's command reads and the log keeps, in English
 export function staleStayWords(task: string, verdict: StaleVerdict): string {
   return verdict.kind === "earlier"
     ? `Refused: this is stay ${verdict.stay} of task ${task}, which ended; the task is in stay ${verdict.current} now. Nothing was done. Only stay ${verdict.current}'s conversation and orders reach it.`
@@ -70,7 +70,7 @@ export class StaleStay extends Error {
 }
 
 /**
- * Where a task's stay stands (docs/helper/stay-holder.md), written by
+ * Where a task's stay stands (docs/work-mode/stay-holder.md), written by
  * its home alone beside its number:
  *
  * - `open`: the stay accepts work;
@@ -92,12 +92,12 @@ export type StayHold = { stay: number; state: StayState; taker?: StayTaker };
 
 /**
  * A move's one ending, written by the step that ends it
- * (docs/helper/move-ending.md): `landed` at its commit, `stayed` with why when
+ * (docs/work-mode/move-ending.md): `landed` at its commit, `stayed` with why when
  * it ended before its work crossed, `called-off` when its cancel counted.
  * `move` names the ending once: the move's `at` (`ComputerMove.at`), or its
  * cancel's when the line it leaves confirmed the cancel (`MoveCancel.at`), so
- * a second ending of the same move is never written. The crewmate's notice,
- * the first mate's wake and the line's places read it.
+ * a second ending of the same move is never written. The helper's notice,
+ * the GM's wake and the line's places read it.
  */
 export type MoveEnding = {
   move: number;
@@ -109,7 +109,7 @@ export type MoveEnding = {
   /** Why it stayed: the refusal or failure, in the words its timeline gives. */
   reason?: string;
   /** Who asked for the move; a cancel a line confirmed names none. */
-  by?: "captain" | "firstmate";
+  by?: "person" | "gm";
   /** A move the app asked because the hours its computer takes work ended (`ComputerMove.hours`). */
   hours?: true;
   /** A move the app asked because a heavy run waited in its line (`ComputerMove.waited`). */

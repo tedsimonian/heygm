@@ -4,7 +4,7 @@ import { decode, encode } from "@toon-format/toon";
 
 /**
  * AXI output shaping for the bridged app-tool commands
- * (INF-9584 part 2, `answer-shapes`). Runs in the isolated command process
+ * (`answer-shapes`). Runs in the isolated command process
  * (`axiProcess.ts`) with zero imports from core tool implementations.
  *
  * Direct app tools keep today's exact answers; only command outputs pass
@@ -22,7 +22,7 @@ export type ShapedAppAnswer = {
 };
 
 /**
- * The command answer a crewmate's shell hands its model whole: Claude Code's
+ * The command answer a helper's shell hands its model whole: Claude Code's
  * Bash tool cuts output past 30,000 characters (its BASH_MAX_OUTPUT_LENGTH
  * default, which the app does not raise), below Pi's shell, which keeps
  * 32,768 (`OUTPUT_CAP` in src/core/jobs/jobManager.ts).
@@ -46,10 +46,10 @@ const TASK_LIST_ONLY_KEYS = new Set<string>(TASK_LIST_ROW_KEYS);
 
 function cardFieldRole(field: "card" | "card_words", offerInCard: boolean): string {
   if (field === "card_words") {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     return offerInCard ? "the closing offer's body as words" : "the newest card's words";
   }
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   return offerInCard ? "the closing offer's body as markup" : "the newest card's markup";
 }
 
@@ -228,18 +228,18 @@ function shapeTasksKeyOverview(
     const help =
       omittedList.length > 0
         ? [
-            // i18n-exempt: served to the crew in English
+            // i18n-exempt: served to the studio in English
             `Run \`${commandName} tasks --key ${taskKey} --field <name>\` to read an omitted field (e.g. ${sample})`,
           ]
         : [
-            // i18n-exempt: served to the crew in English
+            // i18n-exempt: served to the studio in English
             `Run \`${commandName} tasks --key ${taskKey} --field timeline\` for full timeline`,
           ];
     return { data, help };
   };
 
   // The typed overview has already chosen what a key read keeps; a field read
-  // costs a crewmate a request, so this answer keeps all of it and names more
+  // costs a helper a request, so this answer keeps all of it and names more
   // only past what the shell hands its model whole, longest first as the
   // typed overview names fields past its own page.
   const sizes = Object.keys(kept)
@@ -283,7 +283,7 @@ function shapeTasksList(commandName: string, rawText: string): ShapedAppAnswer |
 
   if (rows.length === 0) {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       data: { shown: 0, total: totalCount, tasks: "0 matching tasks" },
       help: [],
     };
@@ -301,11 +301,11 @@ function shapeTasksList(commandName: string, rawText: string): ShapedAppAnswer |
   };
 
   const help: string[] = [
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     `Run \`${commandName} tasks --key <KEY>\` for a task's overview`,
   ];
   if (nextCursor) {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     help.push(`Run \`${commandName} tasks --next ${nextCursor}\` for the next page`);
   }
   return { data, help };
@@ -316,7 +316,7 @@ function shapeTaskEntries(commandName: string, rawText: string): ShapedAppAnswer
   const heading = TASKS_ENTRIES_HEADING.exec(rawText);
   const field = heading?.[1];
   if (!heading || !field) return undefined;
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   if (!heading[2]) return { data: { field, count: 0, entries: "0 entries" }, help: [] };
   const more = TASKS_ENTRIES_MORE.exec(rawText);
   const body = tryParseJson(rawText.slice(heading[0].length, more ? more.index : undefined));
@@ -325,14 +325,14 @@ function shapeTaskEntries(commandName: string, rawText: string): ShapedAppAnswer
     data: {
       field,
       count: Number(heading[4]),
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       shown: `${heading[2]} to ${heading[3]}, newest first`,
       length: Number(heading[5]),
       ...(more?.[1] ? { next: more[1] } : {}),
       entries: body.value,
     },
     help: more?.[1]
-      ? // i18n-exempt: served to the crew in English
+      ? // i18n-exempt: served to the studio in English
         [`Run \`${commandName} tasks --next ${more[1]}\` for the older entries`]
       : [],
   };
@@ -346,16 +346,16 @@ function shapeTasksAnswer(
   // i18n-exempt: matches TASKS_QUERY_TOOL's English empty-list marker
   if (rawText === "No tasks match.") {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       data: { matching: 0, tasks: "0 matching tasks" },
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       help: [`Run \`${commandName} tasks --status live\` to list open and active tasks`],
     };
   }
   // i18n-exempt: matches TASKS_QUERY_TOOL's English empty-projects marker
   if (rawText === "No projects.") {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       data: { count: 0, projects: "0 projects" },
       help: [],
     };
@@ -370,10 +370,10 @@ function shapeTasksAnswer(
           data: {
             count: parsed.value.length,
             host,
-            // i18n-exempt: served to the crew in English
+            // i18n-exempt: served to the studio in English
             projects: parsed.value.length === 0 ? "0 projects" : parsed.value,
           },
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           help: [`Run \`${commandName} tasks --project <KEY>\` to list a project's tasks`],
         };
       }
@@ -394,11 +394,11 @@ function shapeTasksAnswer(
       const help =
         nextOffset !== null
           ? [
-              // i18n-exempt: served to the crew in English
+              // i18n-exempt: served to the studio in English
               `Run \`${commandName} tasks --key ${taskKey} --field ${field} --offset ${nextOffset}\` for the next page`,
             ]
           : [
-              // i18n-exempt: served to the crew in English
+              // i18n-exempt: served to the studio in English
               `Run \`${commandName} tasks --key ${taskKey}\` for the task overview`,
             ];
       if (as === "json" && offset === 1 && nextOffset === null) {
@@ -411,7 +411,7 @@ function shapeTasksAnswer(
               as,
               length,
               ...(Array.isArray(val) ? { count: val.length } : {}),
-              // i18n-exempt: served to the crew in English
+              // i18n-exempt: served to the studio in English
               value: Array.isArray(val) && val.length === 0 ? "0 items" : val,
             },
             help,
@@ -445,7 +445,7 @@ function shapeTasksAnswer(
           ...(thread !== undefined ? { thread_count: thread } : {}),
           ...card,
         },
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         help: [`Run \`${commandName} tasks --key <KEY>\` for the owning task`],
       };
     }
@@ -519,14 +519,14 @@ function shapeWindowAnswer(
     ...(parts.summary !== undefined ? { summary: parts.summary } : {}),
     [tasks ? "tasks" : "rounds"]:
       parts.rows.length === 0
-        ? // i18n-exempt: served to the crew in English
+        ? // i18n-exempt: served to the studio in English
           tasks
           ? "0 matching tasks"
           : "0 rounds"
         : parts.rows,
   };
   const help = parts.next
-    ? // i18n-exempt: served to the crew in English
+    ? // i18n-exempt: served to the studio in English
       [`Run \`${commandName} ${verb} --next ${parts.next}\` for the next page`]
     : [];
   return { data, help };
@@ -623,33 +623,33 @@ function shapeReadWorkflowAnswer(
     if (typeof o.path === "string") {
       return {
         data: { ...read, path: o.path, totalLines, bytes: o.bytes },
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         help: ["Search the file at path in your shell; it holds the whole log"],
       };
     }
     const data: Record<string, unknown> = {
       ...read,
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       window:
         lines.length === 0 ? `0 lines of ${totalLines}` : `${offset}-${endLine} of ${totalLines}`,
       offset,
       ...(nextOffset !== null ? { nextOffset } : {}),
       totalLines,
       ...(o.longLinesClipped === true ? { longLinesClipped: true } : {}),
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       lines: lines.length === 0 ? "0 lines" : lines,
     };
 
     const help: string[] = [];
     if (nextOffset !== null) {
       help.push(
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} workflow --run-id ${runId} --job-id ${jobId} --save\` to save the whole log and search it, rather than paging`,
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} workflow --run-id ${runId} --job-id ${jobId} --offset ${nextOffset}\` for the next log page`,
       );
     } else {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       help.push(`Run \`${commandName} workflow --run-id ${runId}\` for the run's job list`);
     }
     return { data, help };
@@ -701,19 +701,19 @@ function shapeReadWorkflowAnswer(
       ...(link ? { link } : {}),
       jobs_header: jobsHeaderLine.replace(/^jobs:\s*/, ""),
       ...(jobsByState ? { jobs_by_state: jobsByState } : {}),
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       jobs: jobs.length === 0 ? "0 jobs" : jobs,
       ...(trailing.length > 0 ? { watch: trailing.join(" ") } : {}),
     };
     const help: string[] = [];
     if (failedJob && runId !== undefined) {
       help.push(
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} workflow --run-id ${runId} --job-id ${failedJob.id} --save\` to save the failed job's whole log and search it; without --save it answers a page`,
       );
     } else if (jobs.length > 0 && runId !== undefined) {
       help.push(
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} workflow --run-id ${runId} --job-id <id> --save\` to save a job's whole log and search it; without --save it answers a page`,
       );
     }
@@ -803,7 +803,7 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
     ...(facts.problem !== null && facts.problem !== undefined ? { problem: facts.problem } : {}),
     checks_total: compactChecks.length,
     ...(checksByState ? { checks_by_state: checksByState } : {}),
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     checks: compactChecks.length === 0 ? "0 checks" : compactChecks,
     ...(repairMissing.length > 0 ? { repairChecksNotInReading: repairMissing } : {}),
     ...(facts.main !== null && facts.main !== undefined ? { main: facts.main } : {}),
@@ -819,7 +819,7 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
   const help: string[] = [];
   if (failedWithRun) {
     help.push(
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       `Run \`heygm-forge-axi workflow --run-id ${failedWithRun.run}\` to inspect the failed check's run`,
     );
   }
@@ -863,7 +863,7 @@ function shapeGithubReadAnswer(
   const body = o.body;
   if (Array.isArray(body)) {
     data.count = body.length;
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     data.items = body.length === 0 ? "0 items" : body;
   } else if (isRecord(body)) {
     const primaryListKey = GITHUB_LIST_KEYS.find((k) => Array.isArray(body[k]));
@@ -871,7 +871,7 @@ function shapeGithubReadAnswer(
       const list = body[primaryListKey] as unknown[];
       data.count = list.length;
       if (list.length === 0) {
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         data.body = { ...body, [primaryListKey]: `0 ${primaryListKey}` };
       } else {
         data.body = body;
@@ -885,11 +885,11 @@ function shapeGithubReadAnswer(
 
   const help: string[] = [];
   if (nextPath) {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     help.push(`Run \`${commandName} read --path ${JSON.stringify(nextPath)}\` for the next page`);
   }
   if (!params.fields && rawText.length > GITHUB_FIELDS_HINT_CHARS) {
-    // i18n-exempt: served to the crew in English
+    // i18n-exempt: served to the studio in English
     help.push("Pass `--fields <dot.path>` to narrow future reads");
   }
   return { data, help };
@@ -958,9 +958,9 @@ function shapeDownloadArtifactAnswer(
       ...(o.selected ? { selected: o.selected } : {}),
     };
     const help = o.extracted
-      ? // i18n-exempt: served to the crew in English
+      ? // i18n-exempt: served to the studio in English
         [`Read ${o.path} directly`]
-      : // i18n-exempt: served to the crew in English
+      : // i18n-exempt: served to the studio in English
         [`Unpack ${o.path} into your temporary folder, or use --list / --file`];
     return { data, help };
   }
@@ -991,19 +991,19 @@ function shapeDownloadArtifactAnswer(
       packed_bytes: Number(archiveMatch[3]),
       showing,
       ...(nextOffset !== undefined ? { nextOffset } : {}),
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       files: files.length === 0 ? "0 files" : files,
     };
     const help: string[] = [];
     if (nextOffset !== undefined && runId !== undefined && artifactId !== undefined) {
       help.push(
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} artifact --run-id ${runId} --artifact-id ${artifactId} --list --offset ${nextOffset}\` for more files`,
       );
     }
     if (files.length > 0 && runId !== undefined && artifactId !== undefined) {
       help.push(
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} artifact --run-id ${runId} --artifact-id ${artifactId} --file <path>\` to unpack one file into evidence`,
       );
     }
@@ -1025,10 +1025,10 @@ function shapeKnowledgeAnswer(commandName: string, rawText: string): ShapedAppAn
   // i18n-exempt: matches knowledge tool's English empty-search marker
   if (rawText.startsWith("No knowledge matched ")) {
     return {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       data: { matches: 0, entries: "0 matching entries", message: rawText },
       help: [
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         `Run \`${commandName} search --action search --query <words>\` with other words or an alias`,
       ],
     };
@@ -1047,11 +1047,11 @@ function shapeKnowledgeAnswer(commandName: string, rawText: string): ShapedAppAn
       }
     }
     const help: string[] = [
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       `Run \`${commandName} search --action get --ids <id>\` before relying on a finding`,
     ];
     if (nextCursor) {
-      // i18n-exempt: served to the crew in English
+      // i18n-exempt: served to the studio in English
       help.push(`Pass \`--cursor ${nextCursor}\` for the next page`);
     }
     return {
@@ -1059,7 +1059,7 @@ function shapeKnowledgeAnswer(commandName: string, rawText: string): ShapedAppAn
         total,
         shown: hits.length,
         ...(nextCursor ? { next_cursor: nextCursor } : {}),
-        // i18n-exempt: served to the crew in English
+        // i18n-exempt: served to the studio in English
         hits: hits.length === 0 ? "0 matching entries" : hits,
       },
       help,
@@ -1076,7 +1076,7 @@ const PROGRESS_PLAN_PATTERN =
   /^Noted on your task's timeline; your saved plan, sent ([^,]+), reads ([^:]+): (\[[\s\S]*\])\./;
 
 function shapeNoteProgressAnswer(rawText: string): ShapedAppAnswer | undefined {
-  // i18n-exempt: served to the crew in English
+  // i18n-exempt: served to the studio in English
   if (rawText === "Noted on your task's timeline.") {
     return { data: { noted: true }, help: [] };
   }
@@ -1154,7 +1154,7 @@ export function shapeAppToolAnswer(
       return {
         data: {
           count: parsed.value.length,
-          // i18n-exempt: served to the crew in English
+          // i18n-exempt: served to the studio in English
           items: parsed.value.length === 0 ? "0 items" : parsed.value,
         },
         help,

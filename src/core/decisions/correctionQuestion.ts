@@ -19,7 +19,7 @@ export const CORRECTION_QUESTION: DecisionQuestion = {
   ].join("\n"),
   criteria: {
     review:
-      "A possible reusable correction or ongoing working instruction merits first-mate consideration.",
+      "A possible reusable correction or ongoing working instruction merits gm consideration.",
     ordinary:
       "The reply is ordinary conversation, current-task work, or a product requirement, without a reusable working instruction.",
     unclear:
@@ -30,7 +30,7 @@ export const CORRECTION_QUESTION: DecisionQuestion = {
 
 export type CorrectionContext = {
   latestReply: string;
-  preceding: { who: "captain" | "author" | "host"; text: string }[];
+  preceding: { who: "person" | "author" | "host"; text: string }[];
   /** Chronological proximity does not establish that composer messages share a task. */
   precedingSource?: "same-thread" | "recent-conversation";
   /** Only the offer shown before this reply, never the card's later revised body. */
@@ -58,7 +58,7 @@ export function correctionState(
   let omitted = context.unavailableContext;
   const render = (): DecisionState => ({
     facts: {
-      latest_captain_reply: context.latestReply,
+      latest_person_reply: context.latestReply,
       preceding_exchange: JSON.stringify(preceding),
       preceding_relationship: context.precedingSource ?? "unknown",
       addressed_card: card ? JSON.stringify(card) : null,
@@ -83,6 +83,6 @@ export function correctionState(
     omitted = true;
     state = render();
   }
-  // Never silently clip the captain's correction, a project or a condition.
+  // Never silently clip the person's correction, a project or a condition.
   return fits() ? state : undefined;
 }

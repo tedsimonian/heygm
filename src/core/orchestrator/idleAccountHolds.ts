@@ -18,7 +18,7 @@ import type { TypedWake, WakeTask } from "./wakes";
 export type TaskAccount = Pick<TaskRecord, "id" | "accountId" | "deviceId">;
 
 /**
- * What crew delivery reads of an account's serveability (the cut-off
+ * What studio delivery reads of an account's serveability (the cut-off
  * contract, docs/quota.md "Typed cut-offs"): the typed cut-off standing on
  * it - the one predicate the hold and the wakes read - from the vault.
  */
@@ -34,7 +34,7 @@ export type AccountServeability = {
     accountId: string,
     model: string,
   ): { since: number; resetsAt: number; limit?: string } | undefined;
-  /** The account's provider as the captain names it. */
+  /** The account's provider as the person names it. */
   providerName(accountId: string): string;
   /**
    * Whether what stands on the account can be read now; absent, always. A
@@ -71,9 +71,9 @@ export type AccountHoldsHost = Pick<
 >;
 
 /**
- * The account holds on crew lanes (docs/inbox.md, "A lane on a withheld
+ * The account holds on studio lanes (docs/inbox.md, "A lane on a withheld
  * account"): the one hold predicate every reader asks through the ladder,
- * and the wakes that tell the first mate once when a cut-off starts and once
+ * and the wakes that tell the GM once when a cut-off starts and once
  * when it ends. The ladder (`idleLadder.ts`) composes it and runs
  * `checkCutOffs` on each pass.
  */
@@ -97,7 +97,7 @@ export class AccountHolds {
    * Every other reason an account serves nothing (no client, a read that
    * says not connected) holds nothing: the turn is attempted and fails the
    * way it always has, so someone hears it. A task on another computer is
-   * served there by that computer's own sign-in (docs/helper.md, "Its own
+   * served there by that computer's own sign-in (docs/work-mode.md, "Its own
    * sign-ins"), so a cut-off, or a hold on the task's model, that computer
    * says stands on it holds the task, and none on this Mac's accounts does.
    */
@@ -155,14 +155,14 @@ export class AccountHolds {
   }
 
   /**
-   * The cut-off on crew lanes (docs/inbox.md, "A lane on a withheld
-   * account"): the Firstmate hears one typed fact when a cut-off on an
-   * account pauses the crewmates on it, and one when it ends. Each goes out
+   * The cut-off on studio lanes (docs/inbox.md, "A lane on a withheld
+   * account"): the GM hears one typed fact when a cut-off on an
+   * account pauses the helpers on it, and one when it ends. Each goes out
    * once, under a name the inbox keeps durably (`cutOffOnce`,
    * `providerBackOnce`), so a restart neither repeats the first nor loses
    * the second: a cut-off heard about and not yet over is read back from
    * those names. The end makes the lanes' kept rows due at once and
-   * delivers them. Nothing here changes a crewmate's model - the Firstmate
+   * delivers them. Nothing here changes a helper's model - the GM
    * decides that with its own tools, and a spent allowance's fact names for
    * each task the move it can make, so that one waits for the routing that
    * reads it (`movesRead`).
@@ -237,8 +237,8 @@ export class AccountHolds {
   }
 
   /**
-   * The crewmates on one held model of an account that serves its others:
-   * the Firstmate hears the hold once per model, as for an account's cut-off,
+   * The helpers on one held model of an account that serves its others:
+   * the GM hears the hold once per model, as for an account's cut-off,
    * and its end through the same back wake (`checkCutOffs`).
    */
   private checkModelHolds(accountId: string, tasks: readonly WakeTask[]): void {
@@ -307,7 +307,7 @@ export class AccountHolds {
         try {
           return [task.id, await plan(task.id)] as const;
         } catch (caught) {
-          console.warn("[crew] a paused task's move could not be read:", caught);
+          console.warn("[studio] a paused task's move could not be read:", caught);
           return [task.id, { key: this.host.tasks.get(task.id)?.key || task.id }] as const;
         }
       }),
@@ -321,7 +321,7 @@ export class AccountHolds {
         // The wake took them; a cut-off that ended meanwhile sends none.
         if (!this.reading.has(once)) this.spentMoves.delete(once);
       })
-      .catch((caught) => console.warn("[crew] a cut-off's wake could not be sent:", caught));
+      .catch((caught) => console.warn("[studio] a cut-off's wake could not be sent:", caught));
     return undefined;
   }
 
@@ -353,7 +353,7 @@ export class AccountHolds {
   }
 
   /**
-   * The newest hold the Firstmate heard about under each hold key (an
+   * The newest hold the GM heard about under each hold key (an
    * account id, or a `modelHoldKey`), read back from the names its wakes
    * went out once under.
    */
@@ -385,11 +385,11 @@ export class AccountHolds {
       this.host.notifyOp(wake, "agent");
       return;
     }
-    this.host.recordSort(first.id, first.title, wake, "captain", reason, rule, () =>
+    this.host.recordSort(first.id, first.title, wake, "person", reason, rule, () =>
       this.host.notifyOp(wake, "agent"),
     );
     for (const task of rest) {
-      this.host.recordSort(task.id, task.title, wake, "captain", reason, rule, () => {});
+      this.host.recordSort(task.id, task.title, wake, "person", reason, rule, () => {});
     }
   }
 }

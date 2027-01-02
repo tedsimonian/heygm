@@ -1,6 +1,6 @@
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 
-// INF-443 acceptance, using INF-438's recorded 19%/84% readings, reset instants,
+// An earlier task acceptance, using an earlier task's recorded 19%/84% readings, reset instants,
 // $289.61 + $0.60 usage and the 24 finished-task costs reconstructed from its
 // published scatter plot (0.1 pixel precision, not claimed as original ledger rows).
 export const AT = Date.parse("2026-10-18T18:07:00Z");

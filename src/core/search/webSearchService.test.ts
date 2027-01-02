@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { type RowSearchOutcome, WebSearchService } from "./webSearchService";
 
 /**
- * INF-10079's approved plan, part 3: a crewmate searches with its own
+ * An approved plan, part 3: a helper searches with its own
  * provider's row when that row is on, otherwise with the first row on in the
  * list; results come back between reader-data marks naming the row; a
  * rate-limited Exa Free reads as limited for now, never the browser; and a
@@ -38,7 +38,7 @@ function service(
 }
 
 describe("the routed web search", () => {
-  it("asks a Codex crewmate's own row first and names it in the answer", async () => {
+  it("asks a Codex helper's own row first and names it in the answer", async () => {
     const { search, asked } = service(
       {},
       { codex: { searched: true, sources: [PAGE] } },
@@ -52,7 +52,7 @@ describe("the routed web search", () => {
     expect(answer.source).toBe("codex");
   });
 
-  it("goes to the first row on in the list for a crewmate on another provider", async () => {
+  it("goes to the first row on in the list for a helper on another provider", async () => {
     const { search, asked } = service(
       { codex: false },
       { claude: { searched: true, sources: [PAGE] } },

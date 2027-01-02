@@ -14,8 +14,8 @@ import { IntegrationsService } from "./service";
 import { IntegrationSettingsStore } from "./store";
 
 /**
- * Several accounts of one service (INF-14501's approved plan, part 1; the
- * captain's "in general any integration how can they all be multi-accounts
+ * Several accounts of one service (an approved plan, part 1; the
+ * person's "in general any integration how can they all be multi-accounts
  * by default"): each account is a connection of its own, its automatic name
  * carries its account once its service has two, and a call never picks one
  * by the service's own name or old fixed id (docs/integrations.md,
@@ -64,7 +64,7 @@ function accountsFixture(accounts: string[]) {
       keep: (_taskId, ask) => {
         kept.push(ask);
       },
-      keepForFirstmate: (ask) => {
+      keepForGm: (ask) => {
         kept.push(ask);
         return `card-${ask.id}`;
       },
@@ -103,7 +103,7 @@ describe("two accounts of one service", () => {
       .flatMap((entry) => (typeof entry.connection === "string" ? [entry.connection] : []));
     expect(refs).toHaveLength(2);
     const answers = [
-      await f.service.call({ kind: "firstmate" }, "Google", "send_message", message, "Asked to"),
+      await f.service.call({ kind: "gm" }, "Google", "send_message", message, "Asked to"),
       await f.service.call(task, "google", "send_message", message, "Asked to"),
       await f.service.forReader("task-1").call("Google", "send_message", message),
       await f.service
@@ -150,10 +150,10 @@ describe("two accounts of one service", () => {
     expect(f.service.rosterLine()).toBe("Google (signed in as sam@acme.example)");
   });
 
-  it("tells the first mate and the crew each shared row's reference and to name the one they use", () => {
+  it("tells the GM and the studio each shared row's reference and to name the one they use", () => {
     const f = accountsFixture(["sam@acme.example", "sam@gmail.example"]);
     const [work, personal] = f.service.roster();
-    // The words the crew is told, typed out so a change to what they say fails here.
+    // The words the studio is told, typed out so a change to what they say fails here.
     expect(work?.several).toBe(
       "Another connection reaches the same service under another account. Name this one by its connection, say which account you used, and ask the user before anything is sent or changed when their words leave which account open.",
     );
@@ -359,8 +359,8 @@ describe("the lookup rule over every case up to its bound", () => {
 });
 
 /**
- * A panel grant stays on its exact connection (the captain's pick on
- * INF-14551's review, "Tie each panel grant to its exact connection, saved
+ * A panel grant stays on its exact connection (the person's pick on
+ * a review, "Tie each panel grant to its exact connection, saved
  * ones included"): a grant naming Slack keeps reaching the workspace it
  * reached, saved grants included, when a second workspace arrives, while an
  * agent's call by Slack is refused.

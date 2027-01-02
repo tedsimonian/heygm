@@ -35,10 +35,10 @@ import type { SavedSpecification } from "../storage/taskSpecificationStore";
 /**
  * The task record as JSONL (task-system P5, design section 12): one line
  * per row of the five record tables - projects, tasks, timeline events,
- * links, captain asks - behind one header line, in the stores' own field
+ * links, person asks - behind one header line, in the stores' own field
  * vocabulary. The export is the record itself, verbatim: nothing derived
  * (flags, views, feed lines) and nothing from outside the record (session
- * JSONL stays in place under `crewmates/<id>/sessions`, durable by D2;
+ * JSONL stays in place under `helpers/<id>/sessions`, durable by D2;
  * worktree and session paths are exported as the machine-local strings
  * they are). Timeline event ids are storage-local and left out; order is
  * the timeline's.
@@ -51,7 +51,7 @@ import type { SavedSpecification } from "../storage/taskSpecificationStore";
  */
 
 export const TASK_EXPORT_FORMAT = "heygm-tasks/1";
-/** The same lines as Firstmate 3000 named them before the HeyGM rename: still imported. */
+/** The same lines as GM 3000 named them before the HeyGM rename: still imported. */
 const OLDER_TASK_EXPORT_FORMAT = "fm3000-tasks/1";
 
 const nullableNumber = z.number().nullable();
@@ -67,12 +67,12 @@ const projectLineSchema = z.object({
   nextSeq: z.number().int().min(1),
   createdAt: z.number(),
   archivedAt: nullableNumber,
-  // Since INF-5005; an older export has none.
+  // Since an earlier task; an older export has none.
   combinedInto: nullableString.optional(),
 });
 
 const gateSchema = z.object({
-  kind: z.enum(["quota-reset", "at-time", "captain"]),
+  kind: z.enum(["quota-reset", "at-time", "person"]),
   ref: z.string().optional(),
   until: z.number().optional(),
   reason: z.string().optional(),
@@ -118,13 +118,13 @@ const taskLineSchema = z.object({
     .array(z.object({ goal: nullableString, prompt: z.string(), intentJson: nullableString }))
     .optional(),
   /**
-   * Its basis, branch source and earlier attempt as recorded (INF-1296 piece
+   * Its basis, branch source and earlier attempt as recorded (an earlier task piece
    * 2): who named each and when. The shape still carries each name under its
    * older field, so an export reads the same to a build before them.
    */
   references: z.array(taskReferenceSchema).optional(),
   /**
-   * The recorded conversation its resume binding names (INF-1296 piece 3),
+   * The recorded conversation its resume binding names,
    * null when its token names none. An older export has none, and its
    * import names the conversation the token belongs to, as the upgrade does.
    */
@@ -150,7 +150,7 @@ const taskLineSchema = z.object({
   startedAt: nullableNumber,
   closedAt: nullableNumber,
   testPath: z.string().nullable().optional(),
-  captainOpenedAt: z.number().nullable().optional(),
+  personOpenedAt: z.number().nullable().optional(),
   verdict: z.string().nullable().optional(),
   pinnedAt: z.number().nullable().optional(),
   shortTitle: z.string().nullable().optional(),
@@ -357,7 +357,7 @@ export function exportTaskRecords(source: TaskExportSource, now = Date.now()): s
         answerCardId: _answerCard,
         acceptedAt: _accepted,
         answeredAt: _answered,
-        crewmateAskedAt: _crewmateAsked,
+        helperAskedAt: _helperAsked,
         ...ask
       }): TaskExportLine => ({
         kind: "ask",
@@ -469,7 +469,7 @@ export function parseTaskExport(input: string | Iterable<string>): TaskExportBun
           answerCardId: null,
           acceptedAt: null,
           answeredAt: null,
-          crewmateAskedAt: null,
+          helperAskedAt: null,
         });
         break;
       }

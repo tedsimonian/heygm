@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""INF-886: scheduling starvation on the command's owned process tree.
+"""HGM-886: scheduling starvation on the command's owned process tree.
 
 Detached sessions (including Playwright's Electron) stay descendants. Simulator
 services started by launchd do not. Never signal a shared service or a lease.
@@ -20,7 +20,7 @@ import time
 
 def positive(text):
     value = float(text)
-    if not 0 < value < float("inf"):
+    if not 0 < value < float("gm"):
         raise argparse.ArgumentTypeError("give a finite positive number of seconds")
     return value
 
@@ -53,7 +53,7 @@ class DarwinProcesses:
     def info(self, pid):
         value = BsdInfo()
         # PROC_PIDTBSDINFO = 3; unlike sysctl kern.proc, this does not iterate
-        # unrelated processes and wait for each one's exec transit (INF-982).
+        # unrelated processes and wait for each one's exec transit.
         size = self.lib.proc_pidinfo(pid, 3, 0, ctypes.byref(value), ctypes.sizeof(value))
         if size <= 0 and ctypes.get_errno() in (errno.ESRCH, errno.ENOENT):
             return None
@@ -90,7 +90,7 @@ class LinuxProcesses:
         except (FileNotFoundError, ProcessLookupError):
             return None
         state = "T" if fields[0] in ("T", "t") else fields[0]
-        # INF-1145: a parent in vfork waits uninterruptibly (D) until its child
+        # A parent in vfork waits uninterruptibly (D) until its child
         # execs, so it never reaches T while that child is stopped before exec.
         # With SIGSTOP pending it stops before it runs again: count it stopped.
         if state == "D" and self.stop_pending(pid):
@@ -184,7 +184,7 @@ class OwnedTree:
     def freeze(self, stopping):
         # Stop observed parents, then rescan until every descendant is stopped.
         # Individual signals cannot strand a child changing its process group
-        # between a group SIGSTOP and SIGCONT (INF-965).
+        # between a group SIGSTOP and SIGCONT.
         while not stopping():
             rows = self.live()
             # Remember the exact owned pause set before sending STOP, including
@@ -259,7 +259,7 @@ def main():
     signal.signal(signal.SIGALRM, expire)
 
     started = time.monotonic()
-    # INF-4366: the limit's alarm; a SIGALRM sent from outside ends it the same way.
+    # The limit's alarm; a SIGALRM sent from outside ends it the same way.
     signal.setitimer(signal.ITIMER_REAL, args.timeout)
     print(f"Starvation: run {args.run_seconds}s, pause {args.pause_seconds}s, "
           f"stall {args.stall_seconds}s after each {args.stall_every}s of throttled execution; "

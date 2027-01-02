@@ -423,7 +423,7 @@ describe("an MCP server that asks for a sign-in", () => {
   });
 
   // #1929: the refusal names the call that offers the form, with its values.
-  it("refuses the first mate's addition naming the offer that passes, opening no browser", async () => {
+  it("refuses the GM's addition naming the offer that passes, opening no browser", async () => {
     const world = await signInWorld("modern");
     await expect(
       world.service.add("mcp", { name: "Notes", runs: world.standIn.url }),

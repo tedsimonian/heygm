@@ -1,6 +1,6 @@
 import type { BatchHoldRow } from "@shared/batches";
 import type { PresentationFile } from "@shared/changePresentation";
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import { englishOf, saidLine } from "@shared/i18n/said";
 import { PULL_REQUEST_COMMENTS_WAKE } from "@shared/pullComments";
 import { fileSettingsSaid, noChecksSaid, repoConfiguredEvent } from "@shared/repos";
@@ -8,12 +8,7 @@ import { pushBatch } from "../batches/combine";
 import { batchesViewOf } from "../batches/viewSources";
 import type { StepRunner } from "../freeze/passSteps";
 import type { StandingDirections } from "../knowledge/directions";
-import {
-  type AppPaths,
-  crewmateCardPicturesDir,
-  crewmateEvidenceDir,
-  crewmateTempDir,
-} from "../paths";
+import { type AppPaths, helperCardPicturesDir, helperEvidenceDir, helperTempDir } from "../paths";
 import { retakeStoryFiles } from "../pi/cardFiles";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { Runbooks } from "../runbooks/runbooks";
@@ -24,17 +19,17 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { ChangeDeliveryOptions } from "./changeContext";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
-import type { CrewSupervisor } from "./crewSupervisor";
-import type { FirstmateAgent } from "./firstmateAgent";
 import { GithubGatewayService } from "./githubGateway";
+import type { GmAgent } from "./gmAgent";
 import { createOwnBatches } from "./ownBatches";
+import type { StudioSupervisor } from "./studioSupervisor";
 import type { Ticker } from "./ticker";
 import { WorkflowEvidenceService } from "./workflowEvidence";
 
 /**
  * Home wiring for delivering a change (docs/forge.md): the evidence reader, the
  * saved stories, the project's own batches, the delivery tools and the GitHub
- * gateway a crewmate's tools reach, built together because each reads the others.
+ * gateway a helper's tools reach, built together because each reads the others.
  */
 export function startHomeChangeDelivery({
   tasks,
@@ -68,7 +63,7 @@ export function startHomeChangeDelivery({
   forgeFor: ConstructorParameters<typeof WorkflowEvidenceService>[0]["forgeFor"];
   accountForge: ConstructorParameters<typeof GithubGatewayService>[0]["accountForge"];
   accountOfSignIn?: ConstructorParameters<typeof GithubGatewayService>[0]["accountOfSignIn"];
-  /** The standing directions, whose heard captain-origin rows a kept write may name as its yes. */
+  /** The standing directions, whose heard person-origin rows a kept write may name as its yes. */
   directions: Pick<StandingDirections, "standing">;
   placed: Pick<
     PlacedSessions,
@@ -83,14 +78,14 @@ export function startHomeChangeDelivery({
   step: StepRunner;
   /** One board push and presentation refresh for writes spread over turns (`ChangeDeliveryOptions.holdUpdates`). */
   holdUpdates: () => () => void;
-  broadcastEvent: (event: FmEvent) => void;
+  broadcastEvent: (event: GmEvent) => void;
   beforeAct: () => Promise<void>;
   /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`); null before the board is built. */
   boardRows: () => readonly BatchHoldRow[] | null;
   /** Owners built after this one, read when a callback runs. */
   later: {
-    supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake" | "mergeDirections">;
-    firstmate: () => FirstmateAgent | undefined;
+    supervisor: () => Pick<StudioSupervisor, "settling" | "reportIntake" | "mergeDirections">;
+    gm: () => GmAgent | undefined;
     projectContributions: () => Pick<ProjectContributions, "prepareTask">;
   };
 }) {
@@ -101,21 +96,21 @@ export function startHomeChangeDelivery({
     writeElsewhere: (taskId, deviceId, artifact) =>
       placed.copies.writeArtifact(taskId, deviceId, artifact),
     partsElsewhere: (deviceId) => placed.copies.writesArtifactParts(deviceId),
-    evidenceDir: (taskId) => crewmateEvidenceDir(paths, taskId),
-    tempDir: (taskId) => crewmateTempDir(paths, taskId),
+    evidenceDir: (taskId) => helperEvidenceDir(paths, taskId),
+    tempDir: (taskId) => helperTempDir(paths, taskId),
     filesElsewhere: (deviceId) => placed.copies.writesEvidenceFiles(deviceId),
     fileElsewhere: (taskId, deviceId, name, file) =>
       placed.copies.writeEvidenceFile(taskId, deviceId, name, file),
   });
   const presentations: ChangePresentations = new ChangePresentations({
     tasks,
-    mediaDir: (taskId) => crewmateCardPicturesDir(paths, taskId),
+    mediaDir: (taskId) => helperCardPicturesDir(paths, taskId),
     head: (taskId) => changeDelivery.publication.presentationHead(taskId),
     branch: (taskId) => changeDelivery.publication.presentationBranch(taskId),
     mapPart: () => runbooks.mapPart(),
     cardSection: (taskId, id) => runbooks.cardSection(id, tasks.get(taskId)?.repoId ?? undefined),
     retakeFiles: homeStoryFileRetake(tasks, placed, (taskId) =>
-      crewmateCardPicturesDir(paths, taskId),
+      helperCardPicturesDir(paths, taskId),
     ),
   });
   const prepareContribution = (taskId: string) =>
@@ -134,8 +129,8 @@ export function startHomeChangeDelivery({
     mergeDecision: (record, review, head) =>
       later.supervisor().mergeDirections?.current(record, review, head),
     approvalsRead: () => later.supervisor().mergeDirections?.approvalsRead(),
-    firstmate: () => later.firstmate(),
-    note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
+    gm: () => later.gm(),
+    note: (fact) => broadcastEvent({ type: "gm_note", ...saidLine(fact) }),
     // The Batches panel reads the project again (docs/forge.md, "The Batches panel").
     checksRead: (repoId) => broadcastEvent({ type: "batch_checks", repoId }),
     stalled: {
@@ -168,7 +163,7 @@ export function startHomeChangeDelivery({
     guidanceChangedWork: (taskId) =>
       later.supervisor().settling.approvals.guidanceChangedWork(taskId),
     mergeQuestionOn: () => later.supervisor().mergeDirections?.enabled() === true,
-    onNote: (text, taskId) => broadcastEvent({ type: "firstmate_note", text, taskId }),
+    onNote: (text, taskId) => broadcastEvent({ type: "gm_note", text, taskId }),
     steer: (taskId, wake) => {
       if (wake.once === undefined) inbox.enqueue(taskId, wake);
       else if (!inbox.woken(taskId, wake.once))
@@ -181,7 +176,7 @@ export function startHomeChangeDelivery({
     adoptBranch: (taskId, from, to, restore) => placed.adoptBranch(taskId, from, to, restore),
     verifyValidationEvidence: (taskId) =>
       later.supervisor().reportIntake.verifyValidationEvidence(taskId),
-    proofDir: (taskId) => crewmateCardPicturesDir(paths, taskId),
+    proofDir: (taskId) => helperCardPicturesDir(paths, taskId),
     now: ticker.now,
   });
   // A project's batch changed (docs/forge.md, "Batches of your own"): Settings reads it again.
@@ -211,7 +206,7 @@ export function startHomeChangeDelivery({
     forgeFor,
     accountForge: accountForge,
     ...(accountOfSignIn ? { accountOfSignIn } : {}),
-    readChecks: (taskId) => changeDelivery.checkTool.checkForCrew(taskId),
+    readChecks: (taskId) => changeDelivery.checkTool.checkForStudio(taskId),
     beforeValidationWrite: (taskId, request, write): Promise<void> =>
       later.supervisor().reportIntake.consumeValidationEffect(taskId, request, write),
     watchRun: (taskId, runId) => workflowEvidence.watchStarted(taskId, runId),

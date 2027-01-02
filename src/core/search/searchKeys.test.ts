@@ -7,7 +7,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { searchKeys } from "./searchKeys";
 
 /**
- * INF-10079's approved plan, part 4: a search service the person adds with
+ * An approved plan, part 4: a search service the person adds with
  * their own key keeps that key in Secrets as a key the app keeps for its own
  * service, never in a settings file; each search uses it through Secrets
  * with no question, a refused key says so on its row, and Remove forgets it.

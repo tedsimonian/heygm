@@ -2,7 +2,7 @@ import { loadYamlFile, workflowString, workflowValue } from "./releaseWorkflows"
 
 /**
  * The jobs one workflow run shows, by GitHub's full names, evaluated from the
- * workflow files themselves (INF-2413; docs/testing.md, "CI job names"): each
+ * workflow files themselves (docs/testing.md, "CI job names"): each
  * job whose condition holds, once per matrix entry, and a called workflow's
  * jobs under their caller's name, with the inputs the caller passes. A
  * condition that reads something the scenario does not give counts as held.
@@ -51,7 +51,7 @@ function matrixEntries(job: Job, contexts: Record<string, unknown>): Record<stri
   if (typeof matrix === "string") matrix = workflowValue(matrix, contexts);
   const { include: listed, exclude, ...axes } = matrix as Record<string, unknown>;
   if (exclude !== undefined) throw new Error("A matrix exclude is not read here");
-  // A list the workflow computes, as source-journeys.yml's groups (INF-2987).
+  // A list the workflow computes, as source-journeys.yml's groups.
   const include = typeof listed === "string" ? workflowValue(listed, contexts) : listed;
   let entries: Record<string, unknown>[] = [{}];
   for (const [key, raw] of Object.entries(axes)) {

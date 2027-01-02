@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
 <!-- Simulator-only metadata for unsigned tests; no identity, provisioning or signing key. -->
 <key>application-identifier</key><string>TEAMID0000.com.heygm.app</string>
-<!-- INF-4794: lets the simulator give the push part a push address and deliver its stand-in pushes. -->
+<!-- HGM-4794: lets the simulator give the push part a push address and deliver its stand-in pushes. -->
 <key>aps-environment</key><string>development</string>
 <key>keychain-access-groups</key><array><string>TEAMID0000.com.heygm.app</string><string>TEAMID0000.com.heygm.app.push</string><string>TEAMID0000.com.heygm.app.glance</string></array>
 </dict></plist>

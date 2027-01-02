@@ -7,24 +7,24 @@ import { heldOriginal } from "../browser/downloadKeys";
 import { isProtectedFile, type ProtectedPlaces, protectedFileMessage } from "../files/fileReach";
 import { HANDOVER_FILE_BYTES, sha256OfFile } from "../tasks/handoverFiles";
 import { git, writeGitBlob } from "../workspace/git";
-import { type FirstmateCardFolders, firstmateEvidenceFile, resolvedTasks } from "./cardImages";
+import { type GmCardFolders, gmEvidenceFile, resolvedTasks } from "./cardImages";
 
 /**
- * Files for the captain on a card (docs/card-authoring.md, "Files for the
- * captain"): a crewmate names each by path in `files`, and the host keeps
+ * Files for the person on a card (docs/card-authoring.md, "Files for the
+ * person"): a helper names each by path in `files`, and the host keeps
  * one checked copy of it in the task's `cards` folder on the computer the
- * crewmate runs on, so it outlives the temporary folder it came from. The
+ * helper runs on, so it outlives the temporary folder it came from. The
  * card carries only the reference this answers - name, size, sha256 and
- * where the copy is - never the bytes; they move only when the captain
+ * where the copy is - never the bytes; they move only when the person
  * clicks Save on a computer or presses Open on a phone. A file may hold secrets: nothing here reads its content
  * into words, logs it or names more than its name, size and sha256.
  */
 
-/** Where a crewmate's card files are kept: its task's card copies, beside its pictures. */
+/** Where a helper's card files are kept: its task's card copies, beside its pictures. */
 export type CardFileRoot = {
   /** The working copy a relative path is read against. */
   worktree: string;
-  /** `crewmates/<taskId>/cards` here, the task's `cards` folder on a computer that runs work. */
+  /** `helpers/<taskId>/cards` here, the task's `cards` folder on a computer that runs work. */
   dir: string;
   taskId: string;
   /**
@@ -34,7 +34,7 @@ export type CardFileRoot = {
   protectedPlaces: ProtectedPlaces;
 };
 
-/** Where a crewmate's card files are kept, from its tools' delegate; absent, none can be. */
+/** Where a helper's card files are kept, from its tools' delegate; absent, none can be. */
 export function cardFileRoot(delegate: {
   picturesDir?: string;
   cwd?: string;
@@ -73,13 +73,13 @@ export async function keepCardFiles(
 }
 
 /**
- * Keeps the files a first mate card names, each by its absolute path in the
- * evidence folder of a task the card names (`firstmateEvidenceFile`), under
- * that task's id and in its `cards` folder, as its crewmate's card would.
+ * Keeps the files a GM card names, each by its absolute path in the
+ * evidence folder of a task the card names (`gmEvidenceFile`), under
+ * that task's id and in its `cards` folder, as its helper's card would.
  */
-export async function keepFirstmateCardFiles(
+export async function keepGmCardFiles(
   paths: readonly string[],
-  folders: Pick<FirstmateCardFolders, "tasks" | "protectedPlaces">,
+  folders: Pick<GmCardFolders, "tasks" | "protectedPlaces">,
 ): Promise<CardFile[]> {
   if (paths.length === 0) return [];
   const tasks = await resolvedTasks(folders);
@@ -90,7 +90,7 @@ export async function keepFirstmateCardFiles(
       // i18n-exempt: a refusal served only to the model that emits the card
       throw new Error("Card refused: a file in files is empty; name each file by its path.");
     // i18n-exempt: a refusal served only to the model that emits the card
-    const { owner } = await firstmateEvidenceFile(path, tasks, "Card refused");
+    const { owner } = await gmEvidenceFile(path, tasks, "Card refused");
     await mkdir(owner.dir, { recursive: true, mode: 0o700 });
     const root: CardFileRoot = {
       worktree: owner.realEvidence ?? owner.dir,
@@ -99,7 +99,7 @@ export async function keepFirstmateCardFiles(
       protectedPlaces: folders.protectedPlaces ?? [],
     };
     // The path as written: keepNamedFile resolves it again for its own checks,
-    // and its refusals and the file's name then say what the first mate wrote.
+    // and its refusals and the file's name then say what the GM wrote.
     kept.push(await keepNamedFile(path, root, kept, CARD_REFUSED));
   }
   return kept;
@@ -111,7 +111,7 @@ const CARD_REFUSED = {
   again: "emit the card again",
   same: "this card",
 } as const;
-// i18n-exempt: refusal words served only to the crewmate's model
+// i18n-exempt: refusal words served only to the helper's model
 const STORY_REFUSED = {
   prefix: "Story refused:",
   again: "prepare the story again",
@@ -135,7 +135,7 @@ async function keepNamedFile(
   });
   if (await isProtectedFile(real, root.protectedPlaces))
     throw new Error(`${prefix} ${protectedFileMessage(path)}`);
-  // A download whose key the crewmate was not given reaches the captain whole.
+  // A download whose key the helper was not given reaches the person whole.
   // A story's file never does: a story is read where the project lives.
   const source = (refused === CARD_REFUSED ? await heldOriginal(real) : undefined) ?? real;
   const info = await stat(source);
@@ -226,7 +226,7 @@ const LFS_POINTER = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\n/;
  * copy, which may hold other bytes; it must be a regular file the change
  * touches since `base`. A file made from a version, such as a render, is
  * named by its path with `madeFrom`, a commit in the project, and kept as a
- * card's file is. Run where the crewmate runs, with its working copy.
+ * card's file is. Run where the helper runs, with its working copy.
  */
 export async function keepStoryFiles(
   files: readonly PresentationFileDraft[],

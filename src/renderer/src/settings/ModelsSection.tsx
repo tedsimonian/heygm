@@ -1,4 +1,3 @@
-import type { CrewSpeed } from "@shared/crewSpeed";
 import type { DecisionModelId, DecisionsSettings, DecisionsView } from "@shared/decisions";
 import type { DecisionUseRequest } from "@shared/decisionUses";
 import * as m from "@shared/i18n/messages.generated";
@@ -7,6 +6,7 @@ import type { ModelSlotsView, ReasoningPick, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
 import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
+import type { StudioSpeed } from "@shared/studioSpeed";
 import { useRef, useState } from "react";
 import { Button } from "../design";
 import { DecisionsGroup } from "./DecisionsGroup";
@@ -18,7 +18,7 @@ import { SECTION_GAP, SettingError } from "./settingRows";
 import { useFocusThroughSave } from "./useFocusThroughSave";
 
 /**
- * "Which of my models may Firstmate use, and as what." Level-first: four
+ * "Which of my models may GM use, and as what." Level-first: four
  * levels plus Not in use, each model a pill in every level it is used at
  * (`ModelLevels`). A model may sit in more than one level at once; not in
  * use means in none. A model pin (✱) takes precedence over levels, and so
@@ -37,7 +37,7 @@ import { useFocusThroughSave } from "./useFocusThroughSave";
  * for one bounded call, and the adapted path's own walk is the slot ladder
  * already. Its rules are different from a level's in every way that
  * matters: it never runs work, routing cannot see it, and the one native
- * option reaches its own endpoint only after the captain pastes their own
+ * option reaches its own endpoint only after the person pastes their own
  * key and turns it on. Its Uses list, one switch per way HeyGM asks a
  * decision model, and its consent dialog are `DecisionsGroup`.
  */
@@ -76,7 +76,7 @@ export function ModelsSection({
    * more than one. Resolves false when the write was refused.
    */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
-  onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  onSetSpeed?: (key: string, speed: StudioSpeed) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningPick | null) => Promise<boolean>;
   onResetSlots: () => void;
   /** The row, never a key. */
@@ -157,16 +157,16 @@ export function ModelsSection({
 
   const board = (
     <section
-      id="fm-subs-models-panel"
+      id="gm-subs-models-panel"
       aria-label={m.settingsModelsHeading()}
       style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}
     >
-      <div data-crew-model-choice="" style={{ display: "grid", gap: "var(--space-2)" }}>
+      <div data-studio-model-choice="" style={{ display: "grid", gap: "var(--space-2)" }}>
         <p data-models-summary="" style={{ margin: 0, color: "var(--fg-1)", fontWeight: 500 }}>
           {summary}
         </p>
         <p>{m.settingsModelsAutomaticChoice()}</p>
-        {/* The board is disabled while a write is out, so it says why (INF-10279). */}
+        {/* The board is disabled while a write is out, so it says why. */}
         <p
           role="status"
           data-models-saving=""
@@ -184,7 +184,7 @@ export function ModelsSection({
             <p>{m.settingsModelsDormantPins()}</p>
             <ol>
               {dormant.map((pin) => (
-                <li className="fm-models-mono" key={servedModelKey(pin)}>
+                <li className="gm-models-mono" key={servedModelKey(pin)}>
                   {models.find((model) => servedModelKey(model) === servedModelKey(pin))?.label ??
                     servedModelKey(pin)}
                 </li>

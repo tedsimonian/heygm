@@ -13,8 +13,8 @@ import {
 } from "./eventScreenOffer";
 
 /**
- * INF-4667 finding 1, which the captain chose to build ("Start a task now to
- * build it"): a watch with an Only if condition woke the first mate for every
+ * Which the person chose to build ("Start a task now to
+ * build it"): a watch with an Only if condition woke the GM for every
  * email because Screen automation events was off and nothing offered it. A
  * rule with an Only if condition that is saved or turned on while the screen
  * is off now raises one card that explains it, with Turn on beside Not now.

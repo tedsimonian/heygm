@@ -14,7 +14,6 @@ import { PANEL_WORDS } from "../../src/renderer/src/settings/devicesWords";
 import { aDevice, chipWords } from "../../src/shared/deviceNames";
 import { connectClient } from "../helpers/connectionClient";
 import { standInDnsSd } from "../helpers/dnsSdStandIn";
-import { waitForFirstmateIdle } from "./crew";
 import {
   addDevice,
   ask,
@@ -29,19 +28,20 @@ import { launchApp } from "./launch";
 import { feedLineOf } from "./rails";
 import { savedText } from "./savedText";
 import { settingsTab } from "./settingsPlaces";
+import { waitForGmIdle } from "./studio";
 import { thisUser } from "./thisUser";
 import { pressKey } from "./windowKeys";
 
 /**
- * Settings -> Devices and Firstmate's cards for it (docs/devices.md): the
- * captain asks Firstmate to connect a Mac, clicks the card's button, and the
+ * Settings -> Devices and GM's cards for it (docs/devices.md): the
+ * person asks GM to connect a Mac, clicks the card's button, and the
  * link stands in the tab alone; a device that knows only the wire joins
  * with it, Stop it closes a link, and Remove - in place or from a card -
  * cuts a device off. No card, feed line, record or saved file holds a link.
  */
 
 /**
- * Firstmate at another app's first launch, as a device that knows only the
+ * GM at another app's first launch, as a device that knows only the
  * wire uses a link for a Mac: from this Mac itself it joins as a second app,
  * which only controls (docs/devices.md, "Joining").
  */
@@ -61,7 +61,7 @@ async function addMacByLink(page: Page) {
   );
 }
 
-test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off", async () => {
+test("a Mac joins with a link made from GM's card, and Remove cuts it off", async () => {
   const app = await launchApp({ withMockProvider: true });
   const codes: string[] = [];
   try {
@@ -72,7 +72,7 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await expect(make).toBeVisible();
     const offered = await page.evaluate(() => window.heygm.cards.list());
     expect(JSON.stringify(offered)).not.toContain(PAIRING_LINK_PREFIX);
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await make.click();
     await expect(settingsTab(page, "devices")).toHaveAttribute("aria-selected", "true");
     const link = (await linkInTab(page).textContent()) ?? "";
@@ -137,13 +137,13 @@ test("a Mac joins with a link made from Firstmate's card, and Remove cuts it off
     await ask(page, "device-remove", { deviceId: mini.deviceId });
     const removeMini = page.getByRole("button", { name: "Remove Mac mini", exact: true });
     await expect(removeMini).toBeVisible();
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await removeMini.click();
     expect(await miniConnection.closed).toBe(CONNECTION_CLOSE.unpaired);
     await expect(page.locator(`[data-devices-open="${mini.deviceId}"]`)).toHaveCount(0);
     expect(await page.evaluate(() => window.heygm.devices.list())).toEqual([]);
 
-    // Nothing the captain can read back, and nothing saved, holds a link.
+    // Nothing the person can read back, and nothing saved, holds a link.
     const readable = JSON.stringify([
       await page.evaluate(() => window.heygm.cards.list()),
       await page.evaluate(() => window.heygm.tasks.board()),
@@ -196,7 +196,7 @@ test("a device says what it is when it connects, and Devices names a phone a pho
     await expect(await row(studio.deviceId)).toContainText(aDevice({ system: "linux" }));
     await expect(await row(quiet.deviceId)).toContainText(aDevice({}));
     await expect(await row(studio.deviceId)).not.toContainText(aDevice({ system: "ios" }));
-    // INF-1456: a computer's row names its chip, as it said it at pairing.
+    // A computer's row names its chip, as it said it at pairing.
     await expect(await row(studio.deviceId)).toContainText(
       `${aDevice({ system: "linux" })} · ${chipWords("x64", "linux")} · `,
     );
@@ -232,7 +232,7 @@ test("an Android phone that joins is listed as a phone that does not run work", 
 });
 
 /**
- * INF-64 piece 1 (docs/devices.md, "Joining" and "Announcing to devices"):
+ * An earlier task (docs/devices.md, "Joining" and "Announcing to devices"):
  * a stand-in phone joins with a link for a Mac and is a view, not a
  * computer that runs work; this Mac announces itself over Bonjour while a phone
  * can join or is listed, and stops once neither holds. Never macOS's dns-sd.
@@ -251,7 +251,7 @@ test("a phone joins as a view whichever link it used, and this Mac announces whi
     // Nothing is announced with no phone on the list.
     expect(asked().filter((line) => line.startsWith("-R"))).toEqual([]);
     const { link } = await page.evaluate(() => window.heygm.devices.invite({ kind: "mac" }));
-    // INF-64 piece 2: the first phone can find the Mac before it is on the list.
+    // The first phone can find the Mac before it is on the list.
     await expect.poll(() => asked().filter((line) => line.startsWith("-R"))).toHaveLength(1);
     // A phone says no macOS user and no window: only that it runs iOS.
     const phone = await claimLink(link, { kind: "mac", name: "Kun's iPhone", system: "ios" });
@@ -315,7 +315,7 @@ async function joinFirstPhone(app: Awaited<ReturnType<typeof launchApp>>) {
   await expect(page.locator('[data-device-add="phone"]')).toBeVisible();
 }
 
-/** INF-64's accepted piece-2 scan-code choice: the phone panel works by keyboard and joins a view. */
+/** An earlier task's accepted piece-2 scan-code choice: the phone panel works by keyboard and joins a view. */
 test("A phone opens its code by keyboard, joins read-only and can stop an unused link", async () => {
   const app = await launchApp();
   try {
@@ -351,7 +351,7 @@ test("A phone opens its code by keyboard, joins read-only and can stop an unused
   }
 });
 
-/** INF-1156 accepted option A: keyboard opening explains the detected route without promising reachability. */
+/** Keyboard opening explains the detected route without promising reachability. */
 test("phone links explain private preference and local-only fallback", async () => {
   for (const addresses of ["192.168.1.20,100.101.7.3", "192.168.1.20"]) {
     const app = await launchApp({ env: { HEYGM_STAND_IN_ADDRESSES: addresses } });

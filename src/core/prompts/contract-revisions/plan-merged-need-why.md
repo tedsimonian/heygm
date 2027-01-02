@@ -1,6 +1,6 @@
 # A plan part's merged need says why
 
-INF-8804's plan, which the captain approved with Approve and build, after asking whether parts truly needed to wait for merges: they did not.
+A plan, which the person approved with Approve and build, after asking whether parts truly needed to wait for merges: they did not.
 Planners marked a part's need on another part merged whenever the part used that part's code, because the served rule said "merged only when it needs the merged code" and never said that an approved start puts the part on the approved version, which already holds that code.
 On batched pull requests such parts then waited for a merge nothing outside their working copy needed.
 
@@ -12,8 +12,8 @@ What a planner is now told:
 The host judges no reason: emit_card and start_plan's `changes` refuse a merged need without a `why`, in words that say what approved gives, and a chain saved before the field files as it was.
 The refusal is the reach the planner meets only after the mistake; the rule's one home is the card contract sentence, and the parts shape names the field.
 
-The first mate's served text is unchanged.
-The answer task's card contract grows by about 70 tokens, and emit_card's `parts` description by about 35, both served to crewmates.
+The GM's served text is unchanged.
+The answer task's card contract grows by about 70 tokens, and emit_card's `parts` description by about 35, both served to helpers.
 
 ## Served sentences removed or altered
 

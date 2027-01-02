@@ -1,6 +1,6 @@
 # Migration steps
 
-Every new migration of the saved database (`userData/firstmate.db`) adds one file to this folder, and the change that adds it edits neither `../migrations.ts` nor another step.
+Every new migration of the saved database (`userData/gm.db`) adds one file to this folder, and the change that adds it edits neither `../migrations.ts` nor another step.
 This README is not a step.
 
 ## Adding a step

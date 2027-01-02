@@ -164,17 +164,17 @@
   transform: scaleY(-1);
 }
 /* A page that holds one list shows it straight on the page. */
-:is([data-settings-inner="art"], [data-settings-inner="sites"]) .fm-forges-box {
+:is([data-settings-inner="art"], [data-settings-inner="sites"]) .gm-forges-box {
   background: none;
   border: none;
   border-radius: 0;
   overflow: visible;
 }
-:is([data-settings-inner="art"], [data-settings-inner="sites"]) .fm-forges-box > * {
+:is([data-settings-inner="art"], [data-settings-inner="sites"]) .gm-forges-box > * {
   padding-inline: 0;
 }
 /* The page's own name already heads it; a screen reader still lands here. */
-[data-settings-inner="keys-kept"] .fm-secrets-heading h2 {
+[data-settings-inner="keys-kept"] .gm-secrets-heading h2 {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -268,7 +268,7 @@
 }
 
 /* What to do when a model is not listed (modelGroups.tsx), under a list of models. */
-.fm-missing-model {
+.gm-missing-model {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -276,7 +276,7 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
 }
-[data-setting-row] > .fm-missing-model {
+[data-setting-row] > .gm-missing-model {
   flex: 0 0 100%;
 }
 

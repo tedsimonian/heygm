@@ -76,7 +76,7 @@ const SAVED_RULE = automationRuleSchema.parse({
   prompt: "List the packages with a newer version. It is {{scheduled time}}.",
   nextFire: null,
   lastFired: null,
-  captainRequested: true,
+  personRequested: true,
 });
 
 const drawn = (titles: Record<Panel, string>) =>
@@ -85,25 +85,25 @@ const drawn = (titles: Record<Panel, string>) =>
 test("the app's own panels' titles read in the window's language, and follow a language change", async () => {
   await openSize();
   const home = freshHome();
-  const prefs = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
-  const runbooks = home["inf:settings:runbooks:get"] as InvokeResponse<"inf:settings:runbooks:get">;
+  const prefs = home["gm:shell:preferences"] as InvokeResponse<"gm:shell:preferences">;
+  const runbooks = home["gm:settings:runbooks:get"] as InvokeResponse<"gm:settings:runbooks:get">;
   const language = (tag: string) => ({
     ...prefs,
     appearance: { ...prefs.appearance, language: tag },
   });
   const bridge = fakeBridge({
     ...home,
-    "inf:shell:preferences": language("de"),
-    "inf:knowledge:enabled": { enabled: true, held: true },
-    "inf:settings:runbooks:get": runbooks.map((book) =>
+    "gm:shell:preferences": language("de"),
+    "gm:knowledge:enabled": { enabled: true, held: true },
+    "gm:settings:runbooks:get": runbooks.map((book) =>
       book.id === "batches" ? { ...book, enabled: true } : book,
     ),
-    "inf:automation:list": { state: "ready", rules: [SAVED_RULE] },
+    "gm:automation:list": { state: "ready", rules: [SAVED_RULE] },
   });
-  bridge.answer("inf:settings:layout:set", (request) => request);
+  bridge.answer("gm:settings:layout:set", (request) => request);
   // A panel frame's watchdog asks on each one-second tick whether the main
   // process runs, so a frame that outlives a tick asks; here it runs.
-  bridge.answer("inf:frames:alive", { ok: true });
+  bridge.answer("gm:frames:alive", { ok: true });
   await openWindow(bridge);
   const showAll = async () => {
     for (const id of PANELS) {
@@ -118,7 +118,7 @@ test("the app's own panels' titles read in the window's language, and follow a l
   await showAll();
   await expect.poll(railTitles).toEqual(drawn(TITLES.de));
 
-  bridge.push("inf:shell:preferences", language("ja"));
+  bridge.push("gm:shell:preferences", language("ja"));
   await expect.poll(() => document.documentElement.lang).toBe("ja");
   await showAll();
   await expect.poll(railTitles).toEqual(drawn(TITLES.ja));
@@ -134,7 +134,7 @@ test("the app's own panels' titles read in the window's language, and follow a l
     expect((panelsTab.element() as HTMLElement).innerText).not.toContain(TITLES.en[id]);
   await userEvent.keyboard("{Escape}");
 
-  bridge.push("inf:shell:preferences", language("en"));
+  bridge.push("gm:shell:preferences", language("en"));
   await expect.poll(() => document.documentElement.lang).toBe("en");
   await showAll();
   await expect.poll(railTitles).toEqual(drawn(TITLES.en));

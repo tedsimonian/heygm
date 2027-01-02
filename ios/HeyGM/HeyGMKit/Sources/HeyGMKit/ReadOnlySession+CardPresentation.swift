@@ -1,7 +1,7 @@
 import Foundation
 
 extension ReadOnlySession {
-    /// INF-4794: a card push's tap opens that card on Home, as the in-app pill's tap does: from the stack, or from Past
+    /// A card push's tap opens that card on Home, as the in-app pill's tap does: from the stack, or from Past
     /// once it left the stage. Before the cards are read it waits for In reach.
     public func openCard(_ id: String) {
         switch Self.pushOpening(id, contact: contact, stack: cards.map(\.id)) {
@@ -60,7 +60,7 @@ extension ReadOnlySession {
         }
     }
 
-    /// INF-4541: the sighting reads at once, so N new walks on before the home's mark comes back; one the home did not
+    /// The sighting reads at once, so N new walks on before the home's mark comes back; one the home did not
     /// take leaves the card new and is owed until the computer is back in reach.
     private func sendSighting(_ sighting: OwedSighting) async {
         let newest = cards.first { $0.id == sighting.card }
@@ -91,7 +91,7 @@ extension ReadOnlySession {
     func observeCards(_ snapshot: [PhoneCard]) {
         let live = snapshot.filter { $0.awaiting == nil || $0.sentBackAt != nil }
         let news = live.filter { !$0.minimized && primed && (notified[$0.id] == nil || (notified[$0.id] == true && $0.awaiting == nil)) }
-        // A card that waited on its author after the captain's reply returns as a reply: one the stage
+        // A card that waited on its author after the person's reply returns as a reply: one the stage
         // kept while it waited, or one that left the stage and was awaiting the answer.
         let reply = news.last.map { notified[$0.id] == true || awaited.contains($0.id) } ?? false
         notified = Dictionary(uniqueKeysWithValues: live.map { ($0.id, $0.awaiting != nil) })

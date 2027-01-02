@@ -1,7 +1,7 @@
 import { modelChoiceLine } from "@shared/modelChoice";
 import { modelReasonLine } from "@shared/modelReason";
 import { STARTER_SLOTS } from "@shared/modelSlots";
-import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { STUDIO_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import { choiceOver } from "../../../tests/helpers/accountSelectors";
@@ -20,7 +20,7 @@ import { Router } from "./router";
 
 const UNCLEAR: WorkShape = { kind: "unclear", kind_source: "none" };
 
-/** The captain named a model (R0). */
+/** The person named a model (R0). */
 function override(id: string): WorkShape {
   return { ...UNCLEAR, override_model_id: id };
 }
@@ -71,7 +71,7 @@ describe("Router", () => {
     expect(JSON.parse(row.reasons_json).join(" ")).toContain("picked codex/gpt-5.5");
   });
 
-  it("names one offering for the settle card's crewmate fact: catalog label first, raw id as fallback (review F1)", () => {
+  it("names one offering for the settle card's helper fact: catalog label first, raw id as fallback (review F1)", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const slots = new ModelSlots({
@@ -104,7 +104,7 @@ describe("Router", () => {
       slots,
     });
     expect(labeled.modelLabel({ provider: "openai-codex", id: "gpt-5.5" })).toBe("GPT-5.5");
-    expect(labeled.modelLabel({ provider: "fm-mock", id: "mock-1" })).toBe("mock-1");
+    expect(labeled.modelLabel({ provider: "gm-mock", id: "mock-1" })).toBe("mock-1");
     const unlabeled = new Router({
       decisions: new DecisionStore(db),
       settings,
@@ -187,7 +187,7 @@ describe("Router", () => {
     });
   });
 
-  it("names the withheld account that kept a task from the slot it asked for (FI3-1375)", () => {
+  it("names the withheld account that kept a task from the slot it asked for", () => {
     // A sign-out mark keeps Claude's high model out of the pool, so a high
     // ask falls to Codex's medium model while Claude's allowance is fine.
     // Only when signing in would bring the slot back is the account why.
@@ -250,7 +250,7 @@ describe("Router", () => {
     expect(spent?.withheld).toBeUndefined();
   });
 
-  // INF-11370 (INF-11366's plan, part 1, gap 8): a withheld account on a
+  // An earlier task (a plan, part 1, gap 8): a withheld account on a
   // computer that runs work gives the downgrade the same words as this Mac's.
   it("names a computer's signed-out account and that computer when its pool serves a lower level", () => {
     const db = openInMemoryDatabase();
@@ -573,9 +573,9 @@ describe("Router", () => {
     );
   });
 
-  // INF-1389: Automatic places a task the captain named a model for only on
+  // Automatic places a task the person named a model for only on
   // a computer whose routing serves it, so each preview says whether it does.
-  // INF-5438 finding 5: once every account here said what it serves - the
+  // Once every account here said what it serves - the
   // last sign-in removed - an empty pool holds no model but a pin or level;
   // a pool not read yet still holds every model.
   it("holds a model on no level once this Mac's pool is read and empty, and cannot say while it is unread", () => {
@@ -598,7 +598,7 @@ describe("Router", () => {
     expect(router.holdsAtALevel(sol)).toBe(false);
   });
 
-  // INF-5438 round 7 finding 10: with no placements of the person's own, the
+  // An earlier task round 7 finding 10: with no placements of the person's own, the
   // defaults standing in leave a model out only once every account here said
   // what it serves: one account answering first is no exclusion of the rest.
   it("cannot say a model is off the defaults while an account here has not said what it serves", () => {
@@ -627,7 +627,7 @@ describe("Router", () => {
     expect(router.holdsAtALevel(sol)).toBe(false);
   });
 
-  // INF-5438 finding 11: a routing row an older app wrote before `facts.named`
+  // A routing row an older app wrote before `facts.named`
   // still says whether its model was named - by its selection, then its rule.
   it("reads whether an older routing row named its model, by its selection and then its rule", () => {
     const db = openInMemoryDatabase();
@@ -658,7 +658,7 @@ describe("Router", () => {
             }
           : {}),
       });
-    // A move to a model the captain named recorded its selection, not its rule.
+    // A move to a model the person named recorded its selection, not its rule.
     row("moved-named", "R8", "named");
     // A routed start recorded its order.
     row("routed", "R8", "runway-order");
@@ -669,7 +669,7 @@ describe("Router", () => {
     expect(router.servedChoice("named-start")?.named).toBe(true);
   });
 
-  it("says whether a preview serves the model the captain named", () => {
+  it("says whether a preview serves the model the person named", () => {
     const db = openInMemoryDatabase();
     const router = new Router({
       decisions: new DecisionStore(db),
@@ -708,20 +708,20 @@ describe("Router", () => {
       settings: new SettingsStore(db),
       quota: fakeQuota({ generatedAt: "now", models: [] }),
       availableModels: () => [
-        { provider: "fm-custom-0123456789abcdef", id: "claude/claude-haiku-5-5" },
+        { provider: "gm-custom-0123456789abcdef", id: "claude/claude-haiku-5-5" },
         { provider: "anthropic-claude", id: "claude-fable-5" },
       ],
     });
     const placed = { placed: { work: [], samples: [], charges: {} } };
     for (const name of [
       "claude/claude-haiku-5-5",
-      "fm-custom-0123456789abcdef/claude/claude-haiku-5-5",
+      "gm-custom-0123456789abcdef/claude/claude-haiku-5-5",
     ]) {
       const preview = router.preview("build it", override(name), placed);
       // Only the whole key is served exactly; the own id is served as that model's own id.
-      expect(preview?.named).toEqual({ model: name, served: true, exact: name.startsWith("fm-") });
+      expect(preview?.named).toEqual({ model: name, served: true, exact: name.startsWith("gm-") });
       expect(preview?.result.choice).toMatchObject({
-        provider: "fm-custom-0123456789abcdef",
+        provider: "gm-custom-0123456789abcdef",
         id: "claude/claude-haiku-5-5",
       });
     }
@@ -732,8 +732,8 @@ describe("Router", () => {
   // the name, whatever order the available models come in. Bounded check: every ordered list
   // of up to three distinct offerings drawn from six, against every name below.
   it("resolves a named model whole key first, then own id, for every list of up to three offerings", () => {
-    const A = "fm-custom-aaaaaaaaaaaaaaaa";
-    const B = "fm-custom-bbbbbbbbbbbbbbbb";
+    const A = "gm-custom-aaaaaaaaaaaaaaaa";
+    const B = "gm-custom-bbbbbbbbbbbbbbbb";
     const ids = ["m", `${A}/m`, `${B}/m`];
     const offerings = [A, B].flatMap((provider) => ids.map((id) => ({ provider, id })));
     const names = ["m", `${A}/m`, `${B}/m`, `${A}/${A}/m`, `${B}/${A}/m`, "absent"];
@@ -778,7 +778,7 @@ describe("Router", () => {
       settings: new SettingsStore(db),
       quota: fakeQuota({ generatedAt: "now", models: [] }),
       availableModels: () => [
-        { provider: "fm-custom-0123456789abcdef", id: "anthropic-claude/claude-fable-5" },
+        { provider: "gm-custom-0123456789abcdef", id: "anthropic-claude/claude-fable-5" },
         { provider: "anthropic-claude", id: "claude-fable-5" },
       ],
     });
@@ -836,7 +836,7 @@ describe("Router", () => {
     );
   });
 
-  it("places a Claude-only install's chore on Claude's low model before any allowance is read (INF-2654)", () => {
+  it("places a Claude-only install's chore on Claude's low model before any allowance is read", () => {
     // No reading has landed: the quota service has no catalog yet, and the
     // starter map is the only slot record.
     const db = openInMemoryDatabase();
@@ -881,7 +881,7 @@ describe("Router", () => {
     expect(result?.unserveable).toBeUndefined();
   });
 
-  // INF-8950 finding 2: a high task whose Claude allowance at high and
+  // A high task whose Claude allowance at high and
   // medium is spent found no model, while Claude Haiku at low had room. The
   // failed start names that cause, read from the same routing decision.
   it("names the spent allowance and the signed-in models with room when a level finds nothing", () => {
@@ -950,7 +950,7 @@ describe("Router", () => {
       withRoom: ["anthropic-claude/claude-haiku-5-5"],
     });
   });
-  // INF-10658: the failed start named older Codex generations kept by name
+  // The failed start named older Codex generations kept by name
   // only. It names models on the person's list, by their placements.
   it("names only listed models with room, the person's level nearest the spent one first", () => {
     const db = openInMemoryDatabase();
@@ -1024,13 +1024,13 @@ describe("Router", () => {
       "openai-codex/gpt-6-luna",
     ]);
   });
-  // INF-9287 F33: a custom connection with an allowance reader can be the
+  // An earlier task F33: a custom connection with an allowance reader can be the
   // spent one, and its provider id is an internal one, so the failed start
   // names it by the label the person gave the connection.
   it("names a spent custom connection by its own label, never its internal id", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    const gateway = "fm-custom-0123456789abcdef";
+    const gateway = "gm-custom-0123456789abcdef";
     const models = [{ provider: gateway, id: "big-model" }];
     const slots = new ModelSlots({
       settings,
@@ -1148,9 +1148,9 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     );
   });
 
-  // INF-17099's finding: a review started on a named model passes the
+  // An earlier task's finding: a review started on a named model passes the
   // builder's provider beside the name, and the named model's rule R0 still
-  // answers, so Why this model says the captain asked for it.
+  // answers, so Why this model says the person asked for it.
   it("keeps R0 for a review started on a named model, and still places away from the builder when that model is not available", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
@@ -1176,7 +1176,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     const reasonOf = (id: string, shape: WorkShape, model: string) =>
       modelReasonOf(
         { id, model, shape, parentId: "builder" },
-        { decisions, pins: () => [], keyOf: (ref) => (ref === "builder" ? "INF-1" : undefined) },
+        { decisions, pins: () => [], keyOf: (ref) => (ref === "builder" ? "HGM-1" : undefined) },
       );
 
     const named: WorkShape = {
@@ -1213,7 +1213,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     expect(fell && modelReasonLine(fell)).toBe("The model you named was not available");
   });
 
-  // INF-849: a started task moves off the provider that failed it, never
+  // A started task moves off the provider that failed it, never
   // back onto it, where R9's preference would fall back.
   it("leaves a provider out entirely for a move, and finds nothing when only it serves", () => {
     const db = openInMemoryDatabase();
@@ -1251,7 +1251,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
   });
 
   it("routes work to a restored Antigravity account, but never an unsafe data reader", () => {
-    // INF-7957's approved plan restores Antigravity crewmates; a reader's
+    // An approved plan restores Antigravity helpers; a reader's
     // session must be fenced (docs/agents-reach.md), which the program's own
     // tools cannot be, so a reader finds nothing when only Antigravity serves.
     const db = openInMemoryDatabase();
@@ -1345,7 +1345,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     });
   });
 
-  // INF-4275: a computer's spent allowance offers its own run-out card, naming that computer.
+  // A computer's spent allowance offers its own run-out card, naming that computer.
   it("names the spent providers of a computer's own sign-ins, and that computer, once the decision is committed", () => {
     const db = openInMemoryDatabase();
     const spent: [string[], string | undefined][] = [];
@@ -1370,7 +1370,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
       deviceId: "mini",
     };
     const prepared = { pool, placed: { work: [], samples: [], charges: {} } };
-    // The first mate asked for medium, the only level that model sits at.
+    // The GM asked for medium, the only level that model sits at.
     const shape: WorkShape = { ...UNCLEAR, intelligence: "medium" };
     expect(router.preview("add a settings row", shape, prepared)?.result.choice).toBeUndefined();
     expect(spent).toEqual([]);
@@ -1378,7 +1378,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     expect(spent).toEqual([[["openai-codex"], "mini"]]);
   });
 
-  // INF-5478's plan, piece 2: a crew task kept going on credits is work that
+  // A plan, piece 2: a studio task kept going on credits is work that
   // waits on a spent allowance, so a saved reset is weighed then; credits serve it until the reset lands.
   it("names the provider a committed decision keeps going on credits, only once committed", () => {
     const db = openInMemoryDatabase();
@@ -1412,7 +1412,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
     expect(credits).toEqual([[["openai-codex"], undefined]]);
   });
 
-  // INF-443 piece 2: the captain asked why so many tasks went to one
+  // The person asked why so many tasks went to one
   // provider whose allowance was tight; the record must show every
   // candidate's score and reading, the 0% ones the router skips included.
   it("saves every candidate's score and reading with the decision, skipped ones too", () => {
@@ -1465,7 +1465,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
           spendPriority: 3.5,
           band: "conserve",
           status: "picked at medium",
-          // INF-11730: the levels it is placed at and what became of it.
+          // The levels it is placed at and what became of it.
           levels: ["medium"],
           outcome: "chosen",
         },
@@ -1477,7 +1477,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
           spendPriority: 0.4,
           band: "conserve",
           status: "eligible at medium",
-          // INF-11730: the levels it is placed at and what became of it.
+          // The levels it is placed at and what became of it.
           levels: ["medium"],
           outcome: "could-take",
         },
@@ -1487,27 +1487,27 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
           percentRemaining: 0,
           band: "near_floor",
           status: "skipped: exhausted at medium",
-          // INF-11730: the levels it is placed at and what became of it.
+          // The levels it is placed at and what became of it.
           levels: ["medium"],
           outcome: "used-up",
         },
       ],
-      // INF-1714: how the choice was made, under which near-floor, for which computer.
+      // How the choice was made, under which near-floor, for which computer.
       selection: {
         version: 1,
         decidedBy: "spend-priority",
-        floorPercent: CREW_NEAR_FLOOR_PERCENT,
+        floorPercent: STUDIO_NEAR_FLOOR_PERCENT,
         computer: "home",
       },
     });
   });
 
-  // INF-3782: a person placed two custom connection models in high and the
+  // A person placed two custom connection models in high and the
   // first listed one won every start. They take turns, read from the saved
   // routing record, so a restart continues the turn and a preview, which
   // writes nothing, never advances it.
-  describe("models no allowance is read for take turns (INF-3782)", () => {
-    const custom = "fm-custom-0123456789abcdef";
+  describe("models no allowance is read for take turns", () => {
+    const custom = "gm-custom-0123456789abcdef";
     const opus = { provider: custom, id: "opus-5.5" };
     const sol = { provider: custom, id: "gpt-sol-6.1" };
     const placed = { placed: { work: [], samples: [], charges: {} } };
@@ -1602,7 +1602,7 @@ describe("Router - reviewer placement (R9, delivery rigor phase 3)", () => {
   });
 });
 
-// The captain's account Use on ask (docs/subscriptions-tab.md, "Use on"): a
+// The person's account Use on ask (docs/subscriptions-tab.md, "Use on"): a
 // task's wait names Use on only when Use on alone keeps from it the model it
 // names, matched as its pin is matched, or every model where it runs.
 describe("Use on alone keeping a task's models", () => {

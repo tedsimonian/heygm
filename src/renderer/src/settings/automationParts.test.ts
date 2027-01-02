@@ -77,7 +77,7 @@ describe("the When choice's workflow run events", () => {
 });
 
 // Slack's events as the core lists them on a Slack row, which has the id of the MCP server it
-// is (src/core/integrations/providers/mcp/slackEvents.ts; INF-8274 part slack-events).
+// is (src/core/integrations/providers/mcp/slackEvents.ts; an earlier task part slack-events).
 const SLACK_EVENTS = [
   {
     name: "thread_replied",

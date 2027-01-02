@@ -16,7 +16,7 @@ import {
 import { freshHome } from "./freshHome";
 import { openWindow } from "./window";
 
-// The captain's ask (INF-6166's plan): a work computer the home is updating
+// The person's ask (a plan): a work computer the home is updating
 // reads Updating on the Devices map, on a trying edge, never Out of reach in
 // warn; a computer truly out of reach still does.
 test("the map reads a computer being updated as updating, and one out of reach as away", async () => {
@@ -27,16 +27,16 @@ test("the map reads a computer being updated as updating, and one out of reach a
     { ...STUDIO, ...away, remoteLogin: undefined },
   ];
   const bridge = fakeBridge(await freshHome());
-  bridge.answer("inf:devices:list", () => peers);
-  bridge.answer("inf:devices:addresses", ADDRESSES);
-  bridge.answer("inf:devices:sign-ins", []);
-  bridge.answer("inf:devices:nearby", () => ({ state: "off", user: null, macs: [] }));
+  bridge.answer("gm:devices:list", () => peers);
+  bridge.answer("gm:devices:addresses", ADDRESSES);
+  bridge.answer("gm:devices:sign-ins", []);
+  bridge.answer("gm:devices:nearby", () => ({ state: "off", user: null, macs: [] }));
   await page.viewport(1330, 940);
   await openWindow(bridge);
   await openDevices();
   await openDevicesPage("network");
   const map = await shown('[data-layout="map"]');
-  const mini = await shown(`[data-device-select="${MINI.id}"] .fm-topology-state`);
+  const mini = await shown(`[data-device-select="${MINI.id}"] .gm-topology-state`);
   expect(mini.getAttribute("data-contact")).toBe("trying");
   expect(mini.textContent).toBe(m.settingsDevicesMapUpdating());
   // Out of reach stands on its line, which says it, not again under the name.

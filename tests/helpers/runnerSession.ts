@@ -1,15 +1,15 @@
 /**
  * The variables a test run inherits from the session that started it, and
- * that a run in CI never has. A Claude crewmate's shell hands every command
+ * that a run in CI never has. A Claude helper's shell hands every command
  * it runs `CLAUDECODE`, `AI_AGENT` and its own `CLAUDE_*` (its messaging
  * socket and token, its session id, effort, pid and entrypoint); a person's
  * shell may carry `ANTHROPIC_*` for their own client. Through `hostEnv()`
  * they would reach the e2e app and every boxed Claude client, ahead of the
- * SDK's own entrypoint and version (FI3-741). Every crewmate's shell also
+ * SDK's own entrypoint and version. Every helper's shell also
  * carries its commit name in `GIT_AUTHOR_*` and `GIT_COMMITTER_*`
  * (`src/core/workspace/commitName.ts`), which git ranks above the names a
  * test's own commits pass or save. And every child the app starts, a
- * crewmate's shell among them, carries the app's git half
+ * helper's shell among them, carries the app's git half
  * (`gitRouteEnv` in `src/core/hostEnv.ts`): its route to the real app's git
  * endpoint and the task's key would send a test's git through the real
  * app, and an inherited `GIT_CONFIG_PARAMETERS` stays ahead of the app's

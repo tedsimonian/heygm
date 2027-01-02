@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GitHubChecks } from "./checkReads";
 
 // Bounded check of which checks a branch's own reading counts beside the pull
-// requests at its version (INF-11140). The rule, written from the task's goal
+// requests at its version. The rule, written from the task's goal
 // before the code: a branch read with no pull request number never counts a
 // check that a closed, unmerged pull request's run made at that version, and
 // counts every other check exactly as it reads. A run is a closed request's

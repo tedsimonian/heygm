@@ -18,7 +18,7 @@ import { KnowledgeStore } from "./knowledgeStore";
 import { FOLDS_IN_A_ROW, foldLogOffThread, LOG_FOLD_FRAMES, LOG_LIMIT_FRAMES } from "./logFold";
 import { type FoldedLog, type LogFolding, sqliteThread } from "./sqliteThread";
 
-// INF-17195: "no single task-record write holds the main thread 50 ms or more
+// "no single task-record write holds the main thread 50 ms or more
 // because its commit also folds SQLite's write-ahead log back into the main
 // file". Its rules, over every order of writes, looks, folds and answers up to
 // BOUND steps:
@@ -240,7 +240,7 @@ it("a log a reader holds is folded at the next look, not asked for again at once
   await stop();
 });
 
-// INF-12795: SQLite kept the record's log file at the longest it ever was, through restarts too.
+// SQLite kept the record's log file at the longest it ever was, through restarts too.
 it.each([
   ["the record's", () => openDatabase(scratchDir("heygm-log-file-record-"))],
   ["knowledge's", () => KnowledgeStore.open(scratchDir("heygm-log-file-knowledge-")).connection()],
@@ -268,8 +268,8 @@ it("keeps every note of a record written while its real thread folds", async () 
   const db = openDatabase(scratchDir("heygm-log-fold-record-"));
   open.push(db);
   const tasks = new TaskService({ db, now: () => 1_798_000_000_000 });
-  // A task's timeline keeps its newest few hundred events, so the notes go round a crew's tasks.
-  const crew = Array.from({ length: 12 }, (_, i) =>
+  // A task's timeline keeps its newest few hundred events, so the notes go round a studio's tasks.
+  const studio = Array.from({ length: 12 }, (_, i) =>
     seedTask(tasks, { id: `release-${i}`, title: `Ship part ${i}`, status: "running" }),
   );
   const clock = heldClock();
@@ -293,7 +293,7 @@ it("keeps every note of a record written while its real thread folds", async () 
   const lengths: number[] = [];
   for (let n = 1; n <= 1_200; n++) {
     if (n % 40 === 1) clock.look();
-    const { id } = crew[n % crew.length] as (typeof crew)[number];
+    const { id } = studio[n % studio.length] as (typeof studio)[number];
     tasks.note(id, `Ran the release checks, pass ${n}: every suite passed.`, { news: false });
     lengths.push(logOf(db).frames);
     await promisesRun();

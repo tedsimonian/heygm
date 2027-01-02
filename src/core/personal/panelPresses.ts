@@ -1,9 +1,9 @@
 import type { SettingsStore } from "../storage/settingsStore";
 
 /**
- * The panels the captain has pressed in (docs/live-prototype-security.md,
- * "Sound"). A panel's page starts no sound until the captain presses
- * something in it; once the captain has pressed in a panel, its pages may
+ * The panels the person has pressed in (docs/live-prototype-security.md,
+ * "Sound"). A panel's page starts no sound until the person presses
+ * something in it; once the person has pressed in a panel, its pages may
  * start sound on every later load, after a reload or a restart, so a panel that
  * plays on its own, such as a timer's alarm, is not left silent. A press
  * is kept by the panel's key (`source:id`, or `source:slice` for a

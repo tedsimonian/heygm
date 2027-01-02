@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import HeyGMKit
 
-/// INF-2631, the captain's "Approve and build" on routing the phone's usage events through its computer: the phone holds
+/// The person's "Approve and build" on routing the phone's usage events through its computer: the phone holds
 /// its events in memory and hands each to the computer once, in the shape the computer's request reads.
 struct PhoneDiagnosticsTests {
     let usage = PhoneUsage(device: .ipad, version: "0.1.0")

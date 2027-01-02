@@ -80,8 +80,8 @@ function pageAt(kept: string, page: string, words: string): string {
 }
 
 /**
- * The task's timeline line once its crewmate said a signed-in site did not
- * sign its page in: the kept sign-in the captain chose, and the page it
+ * The task's timeline line once its helper said a signed-in site did not
+ * sign its page in: the kept sign-in the person chose, and the page it
  * opened on when that is another name, such as a shared sign-in page. A
  * fact, which the record words in the reader's language.
  */
@@ -101,15 +101,15 @@ export function failedSignInNote(kept: string, page: string): string {
  * (docs/task-browser.md, "Signed-in sites"). The sign-ins themselves stay
  * in the computer's kept profile, one per engine, and nothing of them is
  * copied anywhere. A browser starts in its own empty context; it opens in
- * the kept profile when the captain takes it to sign in, when the captain
- * lets it use a site on its request card, or when its crewmate opens a site whose
+ * the kept profile when the person takes it to sign in, when the person
+ * lets it use a site on its request card, or when its helper opens a site whose
  * rule lets tasks use it without asking. There its pages open only the
  * sites it may use and the sign-in pages passed through on the way; any
  * other site opens in an empty context again. Remove signs the site out
  * of the kept profile.
  */
 export class SavedSignInGrants {
-  /** Browsers held by the captain when Remove ran, reconciled once Return control finishes. */
+  /** Browsers held by the person when Remove ran, reconciled once Return control finishes. */
   private readonly pendingReturn = new WeakSet<Browser>();
 
   constructor(private readonly core: BrowsersCore) {}
@@ -121,12 +121,12 @@ export class SavedSignInGrants {
 
   /**
    * The signed-in site a request card may offer, as the browser's fact
-   * carries it while its crewmate holds it: the one kept for the page's site,
+   * carries it while its helper holds it: the one kept for the page's site,
    * unless the browser may use it already - then the kept sign-in has ended
-   * and the captain signs in - or the captain's own click opened it.
+   * and the person signs in - or the person's own click opened it.
    */
   offerOf(browser: Browser): { offer?: OfferedSignIn } {
-    if (browser.captains) return {};
+    if (browser.people) return {};
     const address = addressOf(browser, browser.current);
     if (!isWebAddress(address)) return {};
     const record = this.find(browser, siteOf(address));
@@ -141,15 +141,15 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain's rule for the page's site, as the browser's fact carries it
-   * while the captain holds it in the kept profile: the entry this computer
+   * The person's rule for the page's site, as the browser's fact carries it
+   * while the person holds it in the kept profile: the entry this computer
    * keeps, so the Return control question starts from the rule chosen on the
    * computer the browser runs on. Absent while this computer lists none.
    * With it, the wider site the question names when the page's cookies
    * cover a name above the page's (`keepAs`, read by `readKeepAs`).
    */
   ruleOf(browser: Browser): { rule?: "ask" | "automatic"; keepAs?: string } {
-    if (!browser.kept || browser.control !== "captain") return {};
+    if (!browser.kept || browser.control !== "person") return {};
     const address = addressOf(browser, browser.current);
     if (!isWebAddress(address)) return {};
     const site = signInSite(siteOf(address));
@@ -165,12 +165,12 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The site the captain's page would keep its sign-in under, read from the
+   * The site the person's page would keep its sign-in under, read from the
    * cookies it sends now, for the Return control question to name; the
    * browser's fact moves when it changes.
    */
   async readKeepAs(taskId: string, browser: Browser): Promise<void> {
-    if (!browser.kept || browser.control !== "captain") return;
+    if (!browser.kept || browser.control !== "person") return;
     const address = addressOf(browser, browser.current);
     if (!isWebAddress(address)) return;
     const pageSite = signInSite(siteOf(address));
@@ -215,7 +215,7 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The crewmate said on its request card that the signed-in site its
+   * The helper said on its request card that the signed-in site its
    * browser was given did not sign the page in: that entry keeps the mark,
    * and the task's timeline says so. The entry is found as the offer finds
    * it - by its own site or by the sign-in pages it passed through - among
@@ -255,7 +255,7 @@ export class SavedSignInGrants {
 
   /** Whether the browser may open this address in the kept profile. */
   allows(browser: Browser, url: string): boolean {
-    if (browser.control === "captain" || browser.control === "taking") return true;
+    if (browser.control === "person" || browser.control === "taking") return true;
     if (!isWebAddress(url)) return true;
     const site = siteOf(url);
     return [...browser.saved.keys(), ...(browser.passed ?? [])].some((allowed) =>
@@ -274,7 +274,7 @@ export class SavedSignInGrants {
     return false;
   }
 
-  /** The captain went to a page while signing in, in the kept profile: the task may open its site too. */
+  /** The person went to a page while signing in, in the kept profile: the task may open its site too. */
   passedThrough(browser: Browser, url: string): void {
     if (!isWebAddress(url)) return;
     browser.passed ??= new Set();
@@ -282,9 +282,9 @@ export class SavedSignInGrants {
   }
 
   /**
-   * A page the crewmate's browser opened in the kept profile: a name under
+   * A page the helper's browser opened in the kept profile: a name under
    * a signed-in site it may use joins that entry's opened names, so the
-   * captain's Remove clears its page storage too.
+   * person's Remove clears its page storage too.
    */
   openedKept(browser: Browser, url: string): void {
     const store = this.core.options.signIns;
@@ -300,7 +300,7 @@ export class SavedSignInGrants {
   }
 
   /**
-   * Where the crewmate's own open of `url` loads (docs/task-browser.md,
+   * Where the helper's own open of `url` loads (docs/task-browser.md,
    * "Signed-in sites"): out of the kept profile for a site its task may not
    * use there, into it for one it may - one it was given, or one whose rule
    * lets tasks use it without asking - and otherwise where it is. The
@@ -311,12 +311,12 @@ export class SavedSignInGrants {
     browser: Browser,
     url: string,
   ): Promise<HostLoadOutcome | undefined> {
-    if (browser.control !== "crewmate") return undefined;
+    if (browser.control !== "helper") return undefined;
     if (browser.kept) {
       if (this.allows(browser, url)) return undefined;
       return this.move(taskId, browser, false, url);
     }
-    if (!isWebAddress(url) || browser.captains) return undefined;
+    if (!isWebAddress(url) || browser.people) return undefined;
     const site = signInSite(siteOf(url));
     if ([...browser.saved.keys()].some((allowed) => sameSignInSite(allowed, site))) {
       browser.passed = new Set([...(browser.passed ?? []), ...this.viaOf(browser)]);
@@ -358,7 +358,7 @@ export class SavedSignInGrants {
     return records.filter((record) => ids.has(record.id)).flatMap((record) => record.via ?? []);
   }
 
-  /** The captain's rule for a signed-in site, bound to the entry Settings showed. */
+  /** The person's rule for a signed-in site, bound to the entry Settings showed. */
   allowAutomatic(site: string, id: string, automatic: boolean): TaskBrowserCommandResult {
     return this.core.options.signIns?.allowAutomatic(site, id, automatic)
       ? { ok: true }
@@ -366,13 +366,13 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain took a browser whose crewmate asked for a sign-in: its
+   * The person took a browser whose helper asked for a sign-in: its
    * page reopens in the kept profile, at the same address, so what the
-   * captain signs in to stays (docs/task-browser.md, "Signed-in sites").
+   * person signs in to stays (docs/task-browser.md, "Signed-in sites").
    */
   async openForSignIn(taskId: string, browser: Browser): Promise<void> {
     const url = addressOf(browser, browser.current);
-    if (!isWebAddress(url) || browser.captains || !this.core.options.signIns) return;
+    if (!isWebAddress(url) || browser.people || !this.core.options.signIns) return;
     const moved = await this.move(taskId, browser, true, url);
     // A stop ends the move too, and says nothing of the kept profile.
     if (!moved && this.core.browsers.get(taskId) === browser) {
@@ -381,8 +381,8 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain's Return control from the kept profile: the site signed in
-   * to stays on the list, with the captain's rule, and this browser may use it.
+   * The person's Return control from the kept profile: the site signed in
+   * to stays on the list, with the person's rule, and this browser may use it.
    * A site whose cookies and page storage hold nothing keeps no entry.
    */
   async keep(browser: Browser, shownSite: string, automatic: boolean): Promise<string | undefined> {
@@ -400,7 +400,7 @@ export class SavedSignInGrants {
         return "Control returned. This site holds no sign-in, so nothing was added for later tasks.";
       }
       // Kept for the whole site its cookies cover, but never wider than the
-      // name the captain's question showed: a session cookie set after the
+      // name the person's question showed: a session cookie set after the
       // question last read them keeps the page's own name, as he agreed to.
       // The page's own name stays among the pages passed through, so Remove
       // clears its page storage too.
@@ -416,11 +416,11 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain's click on a request card's signed-in site: the browser the
+   * The person's click on a request card's signed-in site: the browser the
    * card names opens its page in the kept profile, signed in, and goes back
-   * to its crewmate, woken once to take a fresh look. It grants the task
+   * to its helper, woken once to take a fresh look. It grants the task
    * that site, never authority to spend. Refused in words unless that
-   * browser still waits for the captain on a site the computer keeps.
+   * browser still waits for the person on a site the computer keeps.
    * `offered` is the entry the card's button named: a page that moved or a
    * sign-in kept since never puts another in its place. A home without
    * `saved-sign-in-offered` names none, and gets the page's own.
@@ -452,7 +452,7 @@ export class SavedSignInGrants {
       const after = request?.after;
       browser.saved.set(record.site, record.id);
       browser.passed = new Set([...(browser.passed ?? []), ...(record.via ?? [])]);
-      browser.control = "crewmate";
+      browser.control = "helper";
       browser.request = undefined;
       // The site reads its sign-in on the next load: in the kept profile, or
       // a reload there, unless the page answers a form a reload would resend.
@@ -470,7 +470,7 @@ export class SavedSignInGrants {
       }
       const resent = outcome?.ok === false && outcome.code === FORM_RESEND;
       this.core.handBack(taskId, browser, {
-        // i18n-exempt: the notice is served to the crewmate's model, never shown to a person
+        // i18n-exempt: the notice is served to the helper's model, never shown to a person
         notice: resent
           ? `The user let this task use the sign-in kept for ${record.site} on ${HERE.this}${pageAt(record.site, site, " for its page at ")}. The page answers a form that was sent, so it was not reloaded and may not show the sign-in yet: open the site's address with ${browserCommand("open <url>")} to see it signed in. Refs from before are gone.`
           : `The user let this task use the sign-in kept for ${record.site} on ${HERE.this}, and the page${pageAt(record.site, site, " at ")} opened with it: this is a fresh look at the page as it is now, and refs from before are gone. ${SAVED_SIGN_IN_FAILED_WORDS}`,
@@ -496,17 +496,17 @@ export class SavedSignInGrants {
   }
 
   /**
-   * Return control from the kept profile, once its crewmate holds the
+   * Return control from the kept profile, once its helper holds the
    * browser again (docs/task-browser.md, "What a task may open there"): the
    * pages it may open there beside its entries become the sign-in pages those
    * entries name, so a sign-in that kept nothing leaves none of the pages the
-   * captain passed through. Its open pages stay where they are, never
+   * person passed through. Its open pages stay where they are, never
    * reloaded, since the page it was left on may be a sign-in's one-time
-   * return address. A browser Remove reached while the captain held it is
+   * return address. A browser Remove reached while the person held it is
    * reconciled as Remove would have done.
    */
   reconcileReturned(taskId: string, browser: Browser): Promise<string | undefined> {
-    // Run once the crewmate holds it, so no navigation of the captain's time adds a page after.
+    // Run once the helper holds it, so no navigation of the person's time adds a page after.
     this.recomputePassed(browser);
     if (!this.pendingReturn.delete(browser)) return Promise.resolve(undefined);
     return this.reconcileKept(taskId, browser);
@@ -515,14 +515,14 @@ export class SavedSignInGrants {
   /**
    * Ensure a kept-profile browser holds only pages its remaining grants allow
    * (docs/task-browser.md, "Signed-in sites"): recompute `passed` from the
-   * entries left, leave a browser the captain holds until Return control, and
+   * entries left, leave a browser the person holds until Return control, and
    * reopen out of the kept profile unless remaining grants allow the current
    * page (or reopen in the kept profile if only another open page was
    * disallowed, closing that page).
    */
   async reconcileKept(taskId: string, browser: Browser): Promise<string | undefined> {
     if (this.core.browsers.get(taskId) !== browser) return undefined;
-    if (browser.control === "captain" || browser.control === "taking") return undefined;
+    if (browser.control === "person" || browser.control === "taking") return undefined;
     this.recomputePassed(browser);
     if (!browser.kept) return undefined;
     const currentUrl = addressOf(browser, browser.current);
@@ -537,14 +537,14 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain's Remove in Settings: the site's entry goes from this
+   * The person's Remove in Settings: the site's entry goes from this
    * computer, every browser that used it loses the grant and the sign-in pages
    * it passed through for it and reopens its open page out of the kept profile
-   * unless its remaining grants allow the address (a browser the captain holds
+   * unless its remaining grants allow the address (a browser the person holds
    * waits for Return control), and the kept profile signs out of it - its
    * cookies, and its own origins' page storage, with those of the sign-in pages
    * it passed through and the names under it task browsers opened, where no
-   * other entry names them; each affected crewmate is told on its next command.
+   * other entry names them; each affected helper is told on its next command.
    */
   async remove(site: string): Promise<TaskBrowserCommandResult> {
     const key = signInSite(site);
@@ -573,7 +573,7 @@ export class SavedSignInGrants {
         }
         if (browser.automaticTried.size === 0) browser.automaticTried = undefined;
       }
-      if (browser.control === "captain" || browser.control === "taking") {
+      if (browser.control === "person" || browser.control === "taking") {
         this.pendingReturn.add(browser);
         if (browser.passed) {
           for (const passed of browser.passed) {
@@ -627,10 +627,10 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The captain's Remove all in Settings: every entry goes from this
+   * The person's Remove all in Settings: every entry goes from this
    * computer, every browser in the kept profile reopens its page out of it,
    * signed out, and the kept profile signs out of every site - those on the
-   * list and any it holds that never reached it. Each crewmate whose browser
+   * list and any it holds that never reached it. Each helper whose browser
    * could use a sign-in is told on its next command.
    */
   async removeAll(): Promise<TaskBrowserCommandResult> {
@@ -677,7 +677,7 @@ export class SavedSignInGrants {
   }
 
   /**
-   * The crewmate's browser leaves the kept profile for a site it may not
+   * The helper's browser leaves the kept profile for a site it may not
    * use there: the site opens in an empty context of its own, signed out,
    * and its next answer says so.
    */
@@ -689,7 +689,7 @@ export class SavedSignInGrants {
 
   /**
    * The browser's pages reopen at `url` in the kept profile or out of it,
-   * and its crewmate's next answer says which. The load's outcome, or
+   * and its helper's next answer says which. The load's outcome, or
    * nothing when they could not.
    */
   private async move(

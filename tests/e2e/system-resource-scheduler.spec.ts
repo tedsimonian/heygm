@@ -7,9 +7,9 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { pressKey } from "./windowKeys";
 
 /**
- * INF-16396, from INF-16387's approved plan and the captain's words "make that
+ * From an approved plan and the person's words "make that
  * off by default, and give a per-machine setting to turn it on. call it
- * "system resource scheduler"": the first mate's computer's row in Settings ->
+ * "system resource scheduler"": the GM's computer's row in Settings ->
  * Devices holds the switch in its While it works group, off on a fresh
  * install; Space turns it on, Activity says so, and it stays on after a restart.
  */

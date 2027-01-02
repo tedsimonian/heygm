@@ -66,10 +66,10 @@ export const allowanceReaderCheckSchema = z.union([
 export type AllowanceReaderCheck = z.infer<typeof allowanceReaderCheckSchema>;
 
 /**
- * The first mate's offer to have a crewmate write an account's reader
+ * The GM's offer to have a helper write an account's reader
  * (docs/quota.md, "Offering a reader"), kept at the home by account id:
  * `offered` while its card is up, `started` once the person chose Start,
- * `declined` once they chose Not now. The first mate reads it on its
+ * `declined` once they chose Not now. The GM reads it on its
  * allowance line and offers again only when asked.
  */
 export const ALLOWANCE_READER_OFFER_STATES = ["offered", "started", "declined"] as const;
@@ -84,8 +84,8 @@ export const allowanceReaderOffersSchema = z.record(z.string(), allowanceReaderO
 export type AllowanceReaderOffers = z.infer<typeof allowanceReaderOffersSchema>;
 
 /**
- * The Intelligence item that opens an account's reader sheet, as the first
- * mate's show-settings and a card's open effect name it: `reader:<account id>`.
+ * The Intelligence item that opens an account's reader sheet, as the
+ * GM's show-settings and a card's open effect name it: `reader:<account id>`.
  */
 export const READER_ITEM_PREFIX = "reader:";
 

@@ -5,8 +5,8 @@ import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
 import { TaskService } from "./taskService";
 
-// Intent: one holder of a task's stay that every door checks (INF-15980, part
-// "stay-holder" of INF-15289's approved plan; docs/helper/stay-holder.md). The rule, in one sentence: only an open stay accepts work; a move,
+// Intent: one holder of a task's stay that every door checks (part
+// "stay-holder" of an approved plan; docs/work-mode/stay-holder.md). The rule, in one sentence: only an open stay accepts work; a move,
 // a close or a discard takes the open stay and nothing else can, a move gives
 // back the same stay or a new open one at its commit, a close ends it, and
 // every actor asking while it is taken waits until it is open again or is
@@ -57,7 +57,7 @@ function* sequences(length: number): Generator<Step[]> {
 const WORKSPACE = { repoDir: "/work/gauge", worktreeDir: "", branch: "heygm/gauge-scale" };
 
 function start(tasks: TaskService, id: string): void {
-  tasks.starts.dispatch(id, { workspace: WORKSPACE, accountId: null, assignee: "crewmate" });
+  tasks.starts.dispatch(id, { workspace: WORKSPACE, accountId: null, assignee: "helper" });
 }
 
 /** Runs `step` on the real record; the steps a holder alone takes run only while it holds the stay. */
@@ -71,13 +71,13 @@ function run(db: AppDatabase, tasks: TaskService, id: string, step: Step): TaskS
     tasks.placement.commitComputerMove(id, {
       deviceId: to,
       ...WORKSPACE,
-      move: { from: "home", to, by: "captain", at: 1, phase: "retiring" },
-      actor: "captain",
+      move: { from: "home", to, by: "person", at: 1, phase: "retiring" },
+      actor: "person",
       text: "moved",
     });
   } else if (step.kind === "close") {
     if (hold.state !== "ending" || hold.taker === "move") return tasks;
-    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "captain" });
+    tasks.close(id, { status: "dropped", reason: "cancelled", actor: "person" });
   } else if (step.kind === "start") start(tasks, id);
   else return new TaskService({ db, strict: true, now: () => 1 });
   return tasks;
@@ -117,7 +117,7 @@ async function drain(): Promise<void> {
   for (let i = 0; i < 20; i += 1) await Promise.resolve();
 }
 
-describe("a task's stay holder (INF-15980)", () => {
+describe("a task's stay holder", () => {
   it(`opens, takes, gives back, renews and ends the stay, and every door answers by it, for every sequence of up to ${BOUND} steps (bounded check)`, async () => {
     const db = openInMemoryDatabase();
     let tasks = new TaskService({ db, strict: true, now: () => 1 });
@@ -184,7 +184,7 @@ describe("a task's stay holder (INF-15980)", () => {
     );
   });
 
-  // What a landed move starts, such as the crewmate's first turn there, keeps the move's async
+  // What a landed move starts, such as the helper's first turn there, keeps the move's async
   // context: its failure closes the task only once the move retired the copy it left.
   it("makes a close wait for a landed move's last step, asked from inside that move too", async () => {
     const db = openInMemoryDatabase();

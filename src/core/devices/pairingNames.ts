@@ -11,7 +11,7 @@ import { NAMES_FILE, type NamesFile, namesFileSchema } from "./pairingRecords";
  * own write in, as it does for `PairingPushRecords`.
  */
 
-/** A rename's target that is not a device on the list: the first mate's own computer. */
+/** A rename's target that is not a device on the list: the GM's own computer. */
 export const OWN_COMPUTER = "this";
 
 /** A device as the list keeps it: its id and its own name. */
@@ -23,7 +23,7 @@ const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
 /**
  * The file after one rename, or why it is refused. `entries` are the devices
- * on the list by their own names and `homeName` the first mate's computer's
+ * on the list by their own names and `homeName` the GM's computer's
  * own name. A name another device shows or answers to - its own or the one
  * chosen for it, in any case - is refused, so a rename never makes two
  * names collide. It counts names only: a user word or `home`, which the files
@@ -69,7 +69,7 @@ export function renamed(
 }
 
 /**
- * The file a new home reads once the first mate moved or a copy took over
+ * The file a new home reads once the GM moved or a copy took over
  * (docs/devices.md, "A name the person chooses"): the name chosen for the
  * new home's entry becomes its own, and the old home's own name goes to the
  * entry the old home keeps on the list, when there is one.
@@ -115,7 +115,7 @@ export class PairingNames {
     }
   }
 
-  /** The name chosen for the first mate's own computer; undefined while none is. */
+  /** The name chosen for the GM's own computer; undefined while none is. */
   own(): string | undefined {
     return this.file.own;
   }

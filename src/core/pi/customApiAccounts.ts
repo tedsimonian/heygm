@@ -104,7 +104,7 @@ type Draft = Stored & {
    */
   setAside?: Pick<Stored, "credentialRevision" | "storageRevision" | "proofs">;
   /**
-   * Use or Approve again from the first mate's computer's connection: the
+   * Use or Approve again from the GM's computer's connection: the
    * lines whose check counts there, by model, and the models this
    * computer's own list named when this draft read it (`borrowHomeChecks`).
    */
@@ -133,7 +133,7 @@ type Live = {
   rechecking?: AbortController;
   /**
    * Whether what it follows - the connection file's newest reading, or what
-   * the first mate's computer last sent - still says what was approved here.
+   * the GM's computer last sent - still says what was approved here.
    * Unread yet, or with no file chosen, it stays unset and holds nothing;
    * `changed` and `missing` hold it until approved again.
    */
@@ -302,7 +302,7 @@ export class CustomApiAccountOwner {
   }
 
   /**
-   * `homeChecks`, only with `home`, are the first mate's computer's checks
+   * `homeChecks`, only with `home`, are the GM's computer's checks
    * of its lines; `connect` reads the server's list after this, which alone
    * lets one stand in here.
    */
@@ -517,7 +517,7 @@ export class CustomApiAccountOwner {
   }
 
   /**
-   * Once the first model the first mate's computer checked passed its own
+   * Once the first model the GM's computer checked passed its own
    * check here, with this computer's key, every other model whose check
    * counts there, whose line here is the one checked there and that this
    * computer's list named takes that check, bound to this computer's
@@ -809,7 +809,7 @@ export class CustomApiAccountOwner {
 
   /**
    * What it was approved from, if anything: the connection file's key for
-   * it, or the first mate's computer's account id for its own connection.
+   * it, or the GM's computer's account id for its own connection.
    */
   source(accountId: string): { kind: "file" | "home"; name: string } | undefined {
     const live = this.live.get(accountId);
@@ -831,7 +831,7 @@ export class CustomApiAccountOwner {
 
   /**
    * The newest reading of this connection from what it follows (`source`):
-   * absent when it left the connection file, or the first mate's computer
+   * absent when it left the connection file, or the GM's computer
    * no longer has it. A changed address, protocol or header holds it until it
    * is approved again here, and never inherits a key. Otherwise the file's
    * names, prices, limits, pictures, reasoning, cache and compaction apply
@@ -988,7 +988,7 @@ export class CustomApiAccountOwner {
       const provider = typeof requested === "string" ? requested : requested.provider;
       if (provider !== live.ref.providerId || live.closed) throw new CustomApiError("closed");
       return {
-        auth: { apiKey: "firstmate-custom-availability-only" },
+        auth: { apiKey: "gm-custom-availability-only" },
         source: "connection availability",
       };
     };
@@ -1013,7 +1013,7 @@ export class CustomApiAccountOwner {
     runtime.registerProvider(live.ref.providerId, {
       api: input.protocol,
       baseUrl: input.baseUrl,
-      apiKey: "firstmate-custom-availability-only",
+      apiKey: "gm-custom-availability-only",
       streamSimple: customApiStream(
         async (modelId, signal) => {
           live.active++;
@@ -1280,7 +1280,7 @@ function checkedLine(
   ]);
 }
 /**
- * What a line from the first mate's computer's connection sends in its check
+ * What a line from the GM's computer's connection sends in its check
  * on a computer that runs work: its line as `checkedLine` reads it, but for
  * the reasoning choice, since a connection from the home never looks for
  * reasoning there, whatever choice the home saved.

@@ -2,7 +2,6 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
-import { firstmateTools as typedTools } from "../../../tests/helpers/firstmateTools";
 import {
   bashQuote,
   generateForSchema,
@@ -10,10 +9,11 @@ import {
   pick,
   serializeAppToolCall,
 } from "../../../tests/helpers/generatedCalls";
+import { gmTools as typedTools } from "../../../tests/helpers/gmTools";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { dropLine, SEAT_TEMPLATES_FILE, seatTemplates } from "../../../tests/helpers/seatTemplates";
 import { createProjectReadTools } from "../pi/projectReadTools";
-import { createFirstmateSqlTool } from "../pi/sqlTool";
+import { createGmSqlTool } from "../pi/sqlTool";
 import { CARD_PARAMS } from "../prompts/cardContract";
 import { COMMAND_WAIT_MS, STILL_RUNNING_DETAILS } from "../session/stillRunning";
 import { validateToolArgs } from "../session/toolArgs";
@@ -30,10 +30,10 @@ import {
 } from "./seatCommands";
 import { SEAT_COMMANDS } from "./seatRegistry";
 
-// Intent: INF-10069's approved plan, part `firstmate-commands`: the first mate's tools become a few
+// Intent: An approved plan, part `gm-commands`: the GM's tools become a few
 // commands behind one tool, "nobody should notice", and "every call still runs the tool's own code,
 // argument checks and consent". Its rules, each checked across cases on the real code:
-// - every tool the first mate holds has one command, and only read_more stays a tool;
+// - every tool the GM holds has one command, and only read_more stays a tool;
 // - a call written as a command line runs the same tool with the same arguments;
 // - a line with any part that is no plain, known and well-formed command runs nothing, and no
 //   command reads a file.
@@ -41,11 +41,11 @@ import { SEAT_COMMANDS } from "./seatRegistry";
 vi.setConfig({ testTimeout: 60_000 });
 
 /**
- * Every tool a first mate on commands holds: its typed tools, and the reads of a project's folder
+ * Every tool a GM on commands holds: its typed tools, and the reads of a project's folder
  * and the record query, which it holds only on commands (`projectReadTools.ts`, `sqlTool.ts`).
  */
-async function firstmateTools(): Promise<BoundTool[]> {
-  const sql = createFirstmateSqlTool({
+async function gmTools(): Promise<BoundTool[]> {
+  const sql = createGmSqlTool({
     query: async () => ({ columns: ["n"], rows: [{ n: 1 }], truncated: false, elapsedMs: 1 }),
   });
   return [...(await typedTools()), ...createProjectReadTools(() => undefined), sql];
@@ -53,10 +53,10 @@ async function firstmateTools(): Promise<BoundTool[]> {
 
 type Ran = { tool: string; params: unknown };
 
-/** The command tool over the first mate's real tools, each recording its call in place of its work. */
+/** The command tool over the GM's real tools, each recording its call in place of its work. */
 async function recording(refuses: (tool: string) => boolean = () => false) {
   const ran: Ran[] = [];
-  const held = await firstmateTools();
+  const held = await gmTools();
   const tools = held.map(
     (tool): BoundTool => ({
       ...tool,
@@ -75,26 +75,26 @@ const VERBS = SEAT_COMMANDS.flatMap((def) =>
   def.verbs.map(({ verb, tool }) => ({ words: `${def.command} ${verb}`, tool: tool as string })),
 );
 
-describe("the first mate's commands", () => {
+describe("the GM's commands", () => {
   it("give each tool it holds one verb, and leave only read_more a tool", async () => {
-    const held = (await firstmateTools()).map((tool) => tool.name);
+    const held = (await gmTools()).map((tool) => tool.name);
     const verbsOf = (name: string) => VERBS.filter(({ tool }) => tool === name).length;
     expect(held.filter((name) => verbsOf(name) !== 1)).toEqual(["read_more"]);
     expect(VERBS.filter(({ tool }) => !held.includes(tool))).toEqual([]);
     expect(new Set(VERBS.map(({ words }) => words)).size).toBe(VERBS.length);
   });
 
-  // Intent: the captain's ask, after four rounds of rules written for commands alone, for a fix
+  // Intent: the person's ask, after four rounds of rules written for commands alone, for a fix
   // "in a robust and fundamental way": what a tool is for and when to call it is written once, in
-  // the tool's own description, so a first mate on commands decides from the words one on typed
+  // the tool's own description, so a GM on commands decides from the words one on typed
   // tools reads. A line worded here a second time would be heard in one mode only. The one sentence
-  // a command adds is the captain's later ruling, after a round where a first mate on commands
+  // a command adds is the person's later ruling, after a round where a GM on commands
   // closed a finished answer's task with its note still up: that sentence goes back.
   const ADDED: Record<string, string> = {
     settle_task: " While a task's note is still on the user's screen, leave the task open.",
   };
 
-  it("say of each tool, in the list a first mate is served, that tool's own description whole", async () => {
+  it("say of each tool, in the list a GM is served, that tool's own description whole", async () => {
     const { held, run } = await recording();
     const names = held.map((tool) => tool.name);
     const listed = seatCommandsNote(held)
@@ -122,34 +122,34 @@ describe("the first mate's commands", () => {
     expect(wordForWord).toBeGreaterThan(10);
   });
 
-  // Intent: a first mate keeps the integrations template it had before an unsafe data reader's
-  // verbs joined the crew's table (INF-15538's approved plan, part 6, names no first mate change),
-  // and the crew's entry for the same verb is merged into the first mate's (`seatVerb`).
-  it("keep the first mate's use-integration template as it was before the reader's verbs joined", async () => {
-    const note = seatCommandsNote(await firstmateTools());
+  // Intent: a GM keeps the integrations template it had before an unsafe data reader's
+  // verbs joined the studio's table (an approved plan, part 6, names no GM change),
+  // and the studio's entry for the same verb is merged into the GM's (`seatVerb`).
+  it("keep the GM's use-integration template as it was before the reader's verbs joined", async () => {
+    const note = seatCommandsNote(await gmTools());
     const line = note.split("\n").find((candidate) => candidate.startsWith("- use_integration: `"));
     expect(line?.slice(0, line.indexOf("` - ") + 1)).toBe(
       '- use_integration: `heygm-app-axi use-integration --name "<name>" --action "<action>"`',
     );
   });
 
-  // Intent: a first mate on commands reads the reply alone's rules on body and title, which its
+  // Intent: a GM on commands reads the reply alone's rules on body and title, which its
   // prompt gives only as emit's placeholders, since it carries no field descriptions. Worded past a
   // placeholder's limit, body's rule showed as `--body "<body>"`, and a Claude GM on
-  // commands sent the card's body with every sign-off and settle reply (INF-16635).
+  // commands sent the card's body with every sign-off and settle reply.
   it("show emit's body and title rules as their placeholders in its template", async () => {
-    const note = seatCommandsNote(await firstmateTools());
+    const note = seatCommandsNote(await gmTools());
     const line = note.split("\n").find((candidate) => candidate.startsWith("- emit_card: `")) ?? "";
     const template = line.slice(0, line.indexOf("` - "));
-    expect(template).toContain(`--title "<${CARD_PARAMS.firstmateTitle}>"`);
-    expect(template).toContain(`--body "<${CARD_PARAMS.firstmateBody}>"`);
+    expect(template).toContain(`--title "<${CARD_PARAMS.gmTitle}>"`);
+    expect(template).toContain(`--body "<${CARD_PARAMS.gmBody}>"`);
   });
 
-  // Intent: INF-16711's Pi first mate round, where a first mate on commands shown only
-  // `--origin "<origin>"` named the card the captain had replied under and was refused. Each work
+  // Intent: An earlier task's Pi GM round, where a GM on commands shown only
+  // `--origin "<origin>"` named the card the person had replied under and was refused. Each work
   // template that offers origin names the ids it takes, origin's title in create_task's schema.
   it("show which ids origin takes in each template that offers it", async () => {
-    const held = await firstmateTools();
+    const held = await gmTools();
     const create = held.find((tool) => tool.name === "create_task");
     const properties = (
       create?.parameters as { properties?: Record<string, { title?: string }> } | undefined
@@ -158,8 +158,8 @@ describe("the first mate's commands", () => {
     expect(title).toMatch(/card/);
     const note = seatCommandsNote(held);
     for (const name of [
-      "steer_crewmate",
-      "spawn_crewmate",
+      "steer_helper",
+      "spawn_helper",
       "create_task",
       "settle_task",
       "update_task",
@@ -169,8 +169,8 @@ describe("the first mate's commands", () => {
     }
   });
 
-  // Intent: INF-16308's approved plan, part `template-words-check`: a description past
-  // TEMPLATE_PLACEHOLDER_MAX showed as its bare name with no warning, and INF-16278's body words
+  // Intent: An approved plan, part `template-words-check`: a description past
+  // TEMPLATE_PLACEHOLDER_MAX showed as its bare name with no warning, and an earlier task's body words
   // reached no check on their way there. Every seat's served templates are listed in a generated
   // file, so a template change shows in review and fails here until the list is regenerated.
   it("match the generated list of every seat's served call templates", async () => {
@@ -188,7 +188,7 @@ describe("the first mate's commands", () => {
     expect(built.text).toBe(listed);
   });
 
-  // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call
+  // Intent: An earlier task's card, where the person chose to give the GM the studio's call
   // templates so that a command's first use in a conversation no longer costs a help read. A line
   // copied from a verb's template, each placeholder filled with a value its field takes, must run
   // that verb's tool with those fields; a seat with no file access is offered no file form.
@@ -241,14 +241,14 @@ describe("the first mate's commands", () => {
     }
   });
 
-  // Intent: INF-15553's approved plan, part templates-show-fields: on a day of the captain's first
-  // mate on commands, 20 lines named a field the verb lacks (update given repo_id, create given
+  // Intent: An approved plan, part templates-show-fields: on a day of the person's
+  // GM on commands, 20 lines named a field the verb lacks (update given repo_id, create given
   // repository, project search given pattern or glob, spawn given shape's review_of or
   // runs_on_ask at its top) and 30 calls left out origin or ask_id where the turn read several
   // sources. Each verb's template shows the fields its tool takes for these, under their own
   // names, with no alias.
-  it("show in templates the fields a day of first mate calls guessed or left out", async () => {
-    const lines = seatCommandsNote(await firstmateTools()).split("\n");
+  it("show in templates the fields a day of GM calls guessed or left out", async () => {
+    const lines = seatCommandsNote(await gmTools()).split("\n");
     const template = (tool: string) => {
       const line = lines.find((candidate) => candidate.startsWith(`- ${tool}: \``)) ?? "";
       return line.slice(`- ${tool}: \``.length, line.indexOf("` - "));
@@ -261,18 +261,18 @@ describe("the first mate's commands", () => {
       expect.arrayContaining(["--repo-id", "--origin", "--ask-id"]),
     );
     expect(bracketed("search_project")).toEqual(["--names", "--text", "--under"]);
-    for (const tool of ["spawn_crewmate", "steer_crewmate", "settle_task"])
+    for (const tool of ["spawn_helper", "steer_helper", "settle_task"])
       expect(bracketed(tool), tool).toEqual(expect.arrayContaining(["--origin", "--ask-id"]));
-    expect(template("spawn_crewmate")).toContain(
+    expect(template("spawn_helper")).toContain(
       "--shape-json <{runs_on_ask?: string; review_of?: string; ...}>",
     );
     // The guessed names stay refused, running nothing: no verb takes a second name for a field.
     const { ran, run } = await recording();
     for (const [guessed, flag] of [
-      ["heygm-task-axi update --task INF-12 --repo-id r1", "--repo-id"],
+      ["heygm-task-axi update --task HGM-12 --repo-id r1", "--repo-id"],
       ["heygm-project-axi search --project meterlab --pattern litres", "--pattern"],
       [
-        `heygm-crew-axi spawn --title "Review the meter fix" --goal "Review it." --review-of INF-12`,
+        `heygm-studio-axi spawn --title "Review the meter fix" --goal "Review it." --review-of HGM-12`,
         "--review-of",
       ],
     ] as const)
@@ -280,13 +280,13 @@ describe("the first mate's commands", () => {
     expect(ran).toEqual([]);
   });
 
-  // Intent: the same card's answer. A first mate copying templates with no help read had calls
+  // Intent: the same card's answer. A GM copying templates with no help read had calls
   // refused for an action without an id, a title or short title past its limit, a free constraint
   // with no text and queued work with no blocked_by, rules each field's own description gives; the
   // verb names them to sit under its line, after the flag they are for, since "Required for
   // when-ready" alone did not say whose.
   it("serve each field rule a verb names whole, after its flag, on its own line under that verb's template", async () => {
-    const held = await firstmateTools();
+    const held = await gmTools();
     const lines = seatCommandsNote(held).split("\n");
     const named = SEAT_COMMANDS.flatMap((def) =>
       def.verbs.flatMap((entry: AppToolVerbDef) =>
@@ -299,13 +299,13 @@ describe("the first mate's commands", () => {
     );
     const flags: Record<string, string> = {
       "emit_card.actions": "--actions",
-      "spawn_crewmate.title": "--title",
-      "spawn_crewmate.short_title": "--short-title",
+      "spawn_helper.title": "--title",
+      "spawn_helper.short_title": "--short-title",
       "create_task.title": "--title",
       "create_task.short_title": "--short-title",
       // A list's whole value, such as the rule's [], goes in its JSON form.
       "create_task.blocked_by": "--blocked-by-json",
-      "spawn_crewmate.constraints": "--constraints-json",
+      "spawn_helper.constraints": "--constraints-json",
       "create_task.constraints": "--constraints-json",
       "update_task.title": "--title",
       "update_task.short_title": "--short-title",
@@ -347,15 +347,15 @@ describe("the first mate's commands", () => {
     }
   });
 
-  // A typed tool's field may point at another tool's, which the first mate reads beside it; a
+  // A typed tool's field may point at another tool's, which the GM reads beside it; a
   // command's help is read alone.
   it("give a field's whole rule in their help, not a pointer to another command's", async () => {
     const { run } = await recording();
     const helps = new Map<string, string>();
     for (const { words } of VERBS)
       helps.set(words, (await run(`${words} --help --full`)).text.replaceAll("\\n", "\n"));
-    expect(helps.get("heygm-crew-axi spawn")).toMatch(/--short-title".*at most 3 words and 24/);
-    expect(helps.get("heygm-crew-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
+    expect(helps.get("heygm-studio-axi spawn")).toMatch(/--short-title".*at most 3 words and 24/);
+    expect(helps.get("heygm-studio-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
     expect(helps.get("heygm-task-axi update")).toMatch(
       /--short-title".*A new title without one drops the old.*at most 3 words and 24/,
     );
@@ -371,8 +371,8 @@ describe("the first mate's commands", () => {
     expect(pointers).toEqual([]);
   });
 
-  // Intent: the live evaluations of these commands, where first mates copied a steer example's
-  // --response-context with a made-up message id and the host refused it; the first mate's optional
+  // Intent: the live evaluations of these commands, where GMs copied a steer example's
+  // --response-context with a made-up message id and the host refused it; the GM's optional
   // fields are routing facts it holds only sometimes.
   it("give examples that send only required fields wherever a verb has one", async () => {
     const { held, ran, run } = await recording();
@@ -400,7 +400,7 @@ describe("the first mate's commands", () => {
     expect(checked).toBeGreaterThan(40);
   });
 
-  // --input's keys by field name or as a flag spells them: a first mate that has read a verb's
+  // --input's keys by field name or as a flag spells them: a GM that has read a verb's
   // flags writes a whole call in their spelling.
   it("run the call a line was written from, as flags, --<flag>-json, --input in either spelling and both", async () => {
     const { held, ran, run } = await recording();
@@ -500,7 +500,7 @@ describe("the first mate's commands", () => {
     throw new Error(`no call fits ${tool.name}'s template ${slots.map(({ flag }) => flag)}`);
   }
 
-  /** The line a first mate writes by putting `call`'s values in the template's places. */
+  /** The line a GM writes by putting `call`'s values in the template's places. */
   function writeFromTemplate(
     words: string,
     slots: readonly Named[],
@@ -527,9 +527,9 @@ describe("the first mate's commands", () => {
     return pick(rng, forms);
   }
 
-  // Intent: a defect the live evaluations of these commands showed. A first mate wrote this call,
+  // Intent: a defect the live evaluations of these commands showed. A GM wrote this call,
   // with three fields in their flags' spelling, and the lesson's task started without the
-  // captain's words or its personal workspace mark: the argument check drops a key it does not
+  // person's words or its personal workspace mark: the argument check drops a key it does not
   // know. The call below is the one it wrote.
   const WRITTEN = {
     title: "Teach how the rook moves in chess",
@@ -542,10 +542,10 @@ describe("the first mate's commands", () => {
 
   it("read a field written in --input as its flag spells it as that field", async () => {
     const { ran, run } = await recording();
-    await run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(WRITTEN))}`);
+    await run(`heygm-studio-axi spawn --input ${bashQuote(JSON.stringify(WRITTEN))}`);
     expect(ran).toEqual([
       {
-        tool: "spawn_crewmate",
+        tool: "spawn_helper",
         params: {
           title: "Teach how the rook moves in chess",
           short_title: "Chess rook lesson",
@@ -560,21 +560,21 @@ describe("the first mate's commands", () => {
 
   it("run nothing for an --input that names no field of the verb, or one field twice", async () => {
     const { ran, run } = await recording();
-    const unknown = { ...WRITTEN, "captains-words": "Teach me how the rook moves in chess." };
+    const unknown = { ...WRITTEN, "people-words": "Teach me how the rook moves in chess." };
     await expect(
-      run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(unknown))}`),
+      run(`heygm-studio-axi spawn --input ${bashQuote(JSON.stringify(unknown))}`),
     ).rejects.toThrow(
-      /--input names "captains-words", which is no field of spawn\n.*\n--user-words string/s,
+      /--input names "people-words", which is no field of spawn\n.*\n--user-words string/s,
     );
     const twice = { ...WRITTEN, short_title: "Rook lesson" };
     await expect(
-      run(`heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(twice))}`),
+      run(`heygm-studio-axi spawn --input ${bashQuote(JSON.stringify(twice))}`),
     ).rejects.toThrow('--input gives short_title twice, as "short-title" and "short_title"');
     expect(ran).toEqual([]);
   });
 
-  // Intent: INF-17722's goal: "A first mate's first use-integration call with the action's input
-  // runs, without a refused line and a retry". In INF-17702's checks a Claude GM sent the
+  // Intent: An earlier task's goal: "A GM's first use-integration call with the action's input
+  // runs, without a refused line and a retry". In an earlier task's checks a Claude GM sent the
   // action's input under --input in 5 of 6 fresh turns, and the line was refused.
   it("take an --input naming no field of use-integration as the action's input", async () => {
     const { ran, run } = await recording();
@@ -601,14 +601,14 @@ describe("the first mate's commands", () => {
     expect(ran).toHaveLength(3);
   });
 
-  // Intent: INF-15552, from INF-15538's reading of the captain's first mate on commands: the
+  // Intent: From an earlier task's reading of the person's GM on commands: the
   // misses most often named a field of shape at the top of spawn's --input, and the refusal should
-  // name where that field goes. The key is the one the first mate wrote.
+  // name where that field goes. The key is the one the GM wrote.
   it("name the field and flag an --input key belongs in when it is a field inside one", async () => {
     const { ran, run } = await recording();
     const misplaced = { ...WRITTEN, runs_on_ask: "this-mac" };
     const refusal = await run(
-      `heygm-crew-axi spawn --input ${bashQuote(JSON.stringify(misplaced))}`,
+      `heygm-studio-axi spawn --input ${bashQuote(JSON.stringify(misplaced))}`,
     ).catch((error: Error) => error.message);
     expect(refusal).toContain(
       '--input names "runs_on_ask" at its top, but spawn takes it inside shape, as shape.runs_on_ask',
@@ -620,8 +620,8 @@ describe("the first mate's commands", () => {
     expect(ran).toEqual([]);
   });
 
-  // Intent: the same reading's other way round: create takes shape's fields at its top, and a first
-  // mate wrote them inside a "shape" object, as spawn takes them. The object is the one it wrote.
+  // Intent: the same reading's other way round: create takes shape's fields at its top, and a
+  // GM wrote them inside a "shape" object, as spawn takes them. The object is the one it wrote.
   it("say a verb takes an object's fields at its top when --input wraps them in one", async () => {
     const { ran, run } = await recording();
     const call = {
@@ -640,18 +640,18 @@ describe("the first mate's commands", () => {
 });
 
 describe("a line with a quote that never closes", () => {
-  // Intent: INF-15552, from INF-15538's reading of the captain's first mate on commands: each
+  // Intent: From an earlier task's reading of the person's GM on commands: each
   // unterminated quote was an apostrophe inside single-quoted prose, and the refusal should say
   // where the quote opened and which forms pass.
   it("runs nothing, names where the quote opened and the apostrophe, and the forms that pass", async () => {
     const { ran, run } = await recording();
     const line =
-      "heygm-crew-axi steer --task-id INF-12 --message 'The user's alpha is out, so start the fix'";
+      "heygm-studio-axi steer --task-id HGM-12 --message 'The user's alpha is out, so start the fix'";
     const refusal = await run(line).catch((error: Error) => error.message);
     expect(refusal).toBe(
       [
         `This line has an unterminated quote, so nothing ran: the ' at character ${line.length} opens text that never closes, in …alpha is out, so start the fix'`,
-        "Single-quoted text ends at the next ', so the apostrophe in user's ended it early, in …-id INF-12 --message 'The user's alpha is out, so start the …",
+        "Single-quoted text ends at the next ', so the apostrophe in user's ended it early, in …-id HGM-12 --message 'The user's alpha is out, so start the …",
         `Put text that holds ' in double quotes, "like user's", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
       ].join("\n"),
     );
@@ -661,13 +661,13 @@ describe("a line with a quote that never closes", () => {
   it("runs the line once its text is in either form the refusal names", async () => {
     const { ran, run } = await recording();
     const message = "The user's alpha is out, so start the fix";
-    await run(`heygm-crew-axi steer --task-id INF-12 --message "${message}"`);
+    await run(`heygm-studio-axi steer --task-id HGM-12 --message "${message}"`);
     await run(
-      `heygm-crew-axi steer --task-id INF-12 --message "$(cat <<'EOF'\n${message}\nEOF\n)"`,
+      `heygm-studio-axi steer --task-id HGM-12 --message "$(cat <<'EOF'\n${message}\nEOF\n)"`,
     );
     expect(ran).toEqual([
-      { tool: "steer_crewmate", params: { task_id: "INF-12", message } },
-      { tool: "steer_crewmate", params: { task_id: "INF-12", message } },
+      { tool: "steer_helper", params: { task_id: "HGM-12", message } },
+      { tool: "steer_helper", params: { task_id: "HGM-12", message } },
     ]);
   });
 
@@ -675,8 +675,8 @@ describe("a line with a quote that never closes", () => {
   // so the quote left open is the double quote after it.
   it("names the apostrophe when the quote left open is a double quote after it", async () => {
     const { ran, run } = await recording();
-    const call = { task_id: "INF-12", message: "The user's alpha is out, so start the fix" };
-    const refusal = await run(`heygm-crew-axi steer --input '${JSON.stringify(call)}'`).catch(
+    const call = { task_id: "HGM-12", message: "The user's alpha is out, so start the fix" };
+    const refusal = await run(`heygm-studio-axi steer --input '${JSON.stringify(call)}'`).catch(
       (error: Error) => error.message,
     );
     expect(refusal).toMatch(
@@ -700,7 +700,7 @@ describe("a line with a quote that never closes", () => {
   it("blames no apostrophe that sits inside double-quoted text", async () => {
     const { run } = await recording();
     const refusal = await run(
-      `heygm-crew-axi steer --task-id INF-12 --message "The user's alpha" --why 'open`,
+      `heygm-studio-axi steer --task-id HGM-12 --message "The user's alpha" --why 'open`,
     ).catch((error: Error) => error.message);
     expect(refusal).toMatch(/^This line has an unterminated quote, so nothing ran: the ' at /);
     expect(refusal).not.toContain("apostrophe");
@@ -713,7 +713,7 @@ describe("a line", () => {
   /** A command of each kind, and whether a shell would see it succeed; none is one no line may hold. */
   const KINDS: Record<string, { text: string; ran?: string; ok?: boolean }> = {
     call: { text: "heygm-card-axi close --card-id c1", ran: "close_card", ok: true },
-    refused: { text: "heygm-crew-axi log", ran: "supervision_log", ok: false },
+    refused: { text: "heygm-studio-axi log", ran: "supervision_log", ok: false },
     help: { text: "heygm-card-axi close --help", ok: true },
     unknownFlag: { text: "heygm-card-axi close --card-id c1 --now" },
     missingField: { text: "heygm-card-axi close" },
@@ -779,7 +779,7 @@ describe("a line", () => {
   // and what follows a command with no answer yet may need that answer.
   it("stops after a command that is still running, and names what it did not run", async () => {
     const ran: string[] = [];
-    const tools = (await firstmateTools()).map(
+    const tools = (await gmTools()).map(
       (tool): BoundTool => ({
         ...tool,
         run: async () => {
@@ -790,12 +790,12 @@ describe("a line", () => {
         },
       }),
     );
-    const line = "heygm-card-axi close --card-id c1; heygm-crew-axi log && heygm-crew-axi log";
+    const line = "heygm-card-axi close --card-id c1; heygm-studio-axi log && heygm-studio-axi log";
     const { text } = await seatCommandTool(tools).run({ command: line });
     expect(ran).toEqual(["close_card"]);
     expect(text).toContain("Still running.");
     expect(text).toContain(
-      "Not run, since this line has taken long enough: heygm-crew-axi log, heygm-crew-axi log.",
+      "Not run, since this line has taken long enough: heygm-studio-axi log, heygm-studio-axi log.",
     );
   });
 
@@ -803,7 +803,7 @@ describe("a line", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
       const ran: string[] = [];
-      const tools = (await firstmateTools()).map(
+      const tools = (await gmTools()).map(
         (tool): BoundTool => ({
           ...tool,
           run: async () => {
@@ -813,7 +813,7 @@ describe("a line", () => {
           },
         }),
       );
-      const log = "heygm-crew-axi log";
+      const log = "heygm-studio-axi log";
       await seatCommandTool(tools).run({ command: [log, log, log].join("; ") });
       expect(ran).toHaveLength(2);
     } finally {

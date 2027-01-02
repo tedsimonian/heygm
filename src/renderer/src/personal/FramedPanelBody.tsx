@@ -41,12 +41,12 @@ import { PanelStoppedLine } from "./panelBoundary";
 
 /**
  * The body of every panel, drawn in the FRAME REALM (one plugin vehicle,
- * Phase A item 4; captain's A1a; INF-2205 piece C): a sandboxed frame at a
+ * Phase A item 4; person's A1a): a sandboxed frame at a
  * host of its own - so a renderer process of its own - loading React and
  * the app's components from the shell's pinned lib, and the panel's own
  * compiled code - the app's own panels' from the lib, built with the bundle
  * (docs/ui-plugins.md, "The app's own panels are ordinary folders"); the
- * captain's own, and one he added from elsewhere, from the files the shell
+ * person's own, and one he added from elsewhere, from the files the shell
  * read and hashed at mount - with everything it reads host-mediated. One
  * body for every source: whoever made a panel decides only where its code
  * comes from and what it was granted, never how it is drawn. No panel's
@@ -54,7 +54,7 @@ import { PanelStoppedLine } from "./panelBoundary";
  *
  * What the frame is served is exactly what the panel was granted, as the
  * host holds it: the reads and the views it declared (for one added from
- * elsewhere, the ones the captain agreed to), and its own store slice,
+ * elsewhere, the ones the person agreed to), and its own store slice,
  * which the host binds by id - the frame names a key, never whose slice.
  * Its gestures are declared from what it asked for (`framePanelActions`):
  * the card actions every panel has, pointing for one that reads the board,
@@ -67,14 +67,14 @@ import { PanelStoppedLine } from "./panelBoundary";
  * rail, or any frame while the window is hidden is not stopped for missed
  * pings, so it keeps refreshing when it can run again.
  *
- * A panel of the captain's own may have background work (`server`), which
+ * A panel of the person's own may have background work (`server`), which
  * its `invoke` reaches through the host; what the host knows about it and
  * its code cannot say - that work stopped or paused, reads that keep
- * failing, an integration call waiting on the captain - is one mark beside
+ * failing, an integration call waiting on the person - is one mark beside
  * its title in the header (`FramedPanelStatus`), never a line above the
  * frame. Its page on the rail says how its body
  * fared (`panel.body`), for the window's answer about its panels. The
- * version a crewmate is building (`draft`) is drawn by the same body bound
+ * version a helper is building (`draft`) is drawn by the same body bound
  * apart: its own store and background work, the rail of its out-of-sight
  * copy, and cards, asks, pointing and moves that reach nothing.
  */
@@ -84,7 +84,7 @@ export type FramedPanelContent = {
   pluginId: string;
   title: string;
   size: SidePanelSize;
-  /** Where its compiled code comes from: the app's own lib, or the version of one of the captain's or one added from elsewhere. */
+  /** Where its compiled code comes from: the app's own lib, or the version of one of the person's or one added from elsewhere. */
   code:
     | { source: "builtin" }
     | { source: "installed"; version: string }
@@ -93,7 +93,7 @@ export type FramedPanelContent = {
   reads: string[];
   /** The views of the record it was granted (`sql`); its queries reach these and no other. */
   sql: string[];
-  /** It may move the captain's tasks (`moves`): its manifest asks, and for an added one he agreed. */
+  /** It may move the person's tasks (`moves`): its manifest asks, and for an added one he agreed. */
   moves: boolean;
   /** The settings it may change (`actions`): its manifest names them, and for an added one he agreed. */
   actions?: string[];
@@ -101,21 +101,21 @@ export type FramedPanelContent = {
   decides: boolean;
   /** It has background work of its own (`server.ts`), which its `invoke` reaches. */
   server?: boolean;
-  /** The app stopped its background work (INF-2205 piece B): the window draws why, and Retry. */
+  /** The app stopped its background work: the window draws why, and Retry. */
   stopped?: "unresponsive" | "exited";
   /**
-   * The app refused its background work for an earlier panel API (INF-2470):
+   * The app refused its background work for an earlier panel API:
    * the window draws why, and Update panel; `asked` once the update was asked.
    */
   paused?: { asked: boolean };
-  /** Its integration calls waiting on the captain or turned down: the window draws each, and Ask again. */
+  /** Its integration calls waiting on the person or turned down: the window draws each, and Ask again. */
   integrationAsks?: NonNullable<PersonalExtensionView["integrationAsks"]>;
   /** Its reads that keep failing (docs/personal-panels.md, "Reads that keep failing"). */
   failing?: NonNullable<PersonalExtensionView["failing"]>;
-  /** The version a crewmate is building, drawn out of sight ("Built apart"). */
+  /** The version a helper is building, drawn out of sight ("Built apart"). */
   draft?: true;
   /**
-   * The captain has pressed in its page before: its pages may start sound
+   * The person has pressed in its page before: its pages may start sound
    * with no press of their own (docs/live-prototype-security.md, "Sound").
    */
   pressed?: true;
@@ -129,7 +129,7 @@ export type FramedPanelContent = {
 /**
  * The mark beside a framed panel's title (`SidePanelBinding.Status`): its
  * stopped or paused background work, its reads that keep failing and its
- * integration calls waiting on the captain or turned down.
+ * integration calls waiting on the person or turned down.
  */
 export function FramedPanelStatus({
   content,
@@ -222,7 +222,7 @@ function usePage(
   const reads = content.reads.join(",");
   const changes = useChanges(content).join(",");
   return useMemo(() => {
-    // Only the captain's own panel on its rail answers how its body fared.
+    // Only the person's own panel on its rail answers how its body fared.
     const onBody =
       personal && !draft && card === undefined
         ? (said: PanelBodySaid) => panelBodies.note(id, { version, ...said })
@@ -236,7 +236,7 @@ function usePage(
       ...(changes ? { settings: changes.split(",") } : {}),
       decides,
       ...(server ? { server: serverCall(id, draft) } : {}),
-      // The captain's own panel shows a kept file from its rail page and its cards;
+      // The person's own panel shows a kept file from its rail page and its cards;
       // a draft is never pressed.
       ...(server && personal && !draft
         ? { showFile: (fileId: string) => showPanelFile(id, fileId, frame()) }
@@ -264,10 +264,10 @@ function usePage(
 
 /**
  * The settings a page may change (docs/ui-plugins.md, "Changing settings"):
- * its whole grant in the window of the first mate's computer; in a window of
- * another computer, the granted settings that live with the first mate and
+ * its whole grant in the window of the GM's computer; in a window of
+ * another computer, the granted settings that live with the GM and
  * the window's own look, layout and update, which change there, once the
- * first mate's computer takes the change from a view and this one may do
+ * GM's computer takes the change from a view and this one may do
  * more than read, kept through a contact drop (`viewPanelChanges`).
  */
 function useChanges(content: FramedPanelContent): readonly string[] {
@@ -394,7 +394,7 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   }, [born, frame]);
   const pressed = usePressed(content, frame);
   const view = usePanelView(content.reads.includes("tasks.board"));
-  // A draft is never collapsed: there is nothing of the captain's to fold.
+  // A draft is never collapsed: there is nothing of the person's to fold.
   const collapsed = usePanelCollapsed(id) && !draft;
   // The keys its commands have now; a draft's commands reach nothing, so it has none.
   const keys = usePanelKeys(draft ? null : id);
@@ -458,7 +458,7 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
 }
 
 /**
- * The captain's press in a panel's page on its rail, kept by the core so
+ * The person's press in a panel's page on its rail, kept by the core so
  * the panel's later pages, after a reload or a restart, may start sound
  * with no press of their own (docs/live-prototype-security.md, "Sound").
  * A press counts only while the frame holds the window's focus, as every

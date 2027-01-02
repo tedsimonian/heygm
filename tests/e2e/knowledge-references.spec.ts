@@ -36,13 +36,13 @@ import {
 import { focusOn, typeInto, untilFocused } from "./windowKeys";
 
 /**
- * Knowledge where the captain already reads (docs/knowledge.md, "References
+ * Knowledge where the person already reads (docs/knowledge.md, "References
  * in an answer", "Knowledge used on a task" and "Ask about this"; the rest of
- * FI3-1110's approved design), in a development build over a collection two
- * crewmates recorded through the real owner: an answer's finding references
+ * an earlier task's approved design), in a development build over a collection two
+ * helpers recorded through the real owner: an answer's finding references
  * open the Knowledge browser's inspector on that finding, a task record's
  * Knowledge used row opens the exact revision its work used beside the
- * current one, and Ask about this starts the captain's next message - while
+ * current one, and Ask about this starts the person's next message - while
  * reading writes no knowledge, declares no use, files no task and sends
  * nothing. The stable side is tests/e2e/knowledge-gate.spec.ts.
  */
@@ -79,22 +79,22 @@ async function hideBrowser(page: Page): Promise<void> {
 test("an answer's finding opens the inspector, a task's Knowledge used opens the revision it used beside the current one, and Ask about this starts a message that nothing sends", async () => {
   const userDataDir = scratchDir("heygm-knowledge-references-");
   const k = await seedKnowledge(userDataDir);
-  // Firstmate's answer cites the two findings it relies on by their ids,
+  // GM's answer cites the two findings it relies on by their ids,
   // beside an id-shaped word that names no entry.
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
-    id: "card-fm-retries",
-    author: "firstmate",
+    id: "card-gm-retries",
+    author: "gm",
     priority: 30,
     title: ANSWER,
-    meta: "firstmate",
+    meta: "gm",
     body:
       "<p>The retry path hands the original message back for another attempt, so it keeps its identity.</p>" +
       "<p>That does not make every failed request safe to send again.</p>" +
       "<h4>Based on these findings</h4>" +
-      `<ul><li>A retry keeps the original message identity <span class="inf-mono">${k.keeps}</span></li>` +
-      `<li>Every failed request is safe to send again <span class="inf-mono">${k.returns}</span></li></ul>` +
-      '<p class="inf-muted">f-zzzzzz names nothing, so it stays text.</p>',
+      `<ul><li>A retry keeps the original message identity <span class="gm-mono">${k.keeps}</span></li>` +
+      `<li>Every failed request is safe to send again <span class="gm-mono">${k.returns}</span></li></ul>` +
+      '<p class="gm-muted">f-zzzzzz names nothing, so it stays text.</p>',
     actions: [],
     status: "ready",
     createdAt: Date.now(),
@@ -113,8 +113,8 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       await expect(linkedReferences(body)).toHaveCount(2);
       await expect(linkedReferences(body)).toHaveText([k.keeps, k.returns]);
       // Checked with evidence, and contradicted by a check with evidence.
-      await expect(reference(body, k.keeps)).toHaveAttribute("data-inf-standing", "ok");
-      await expect(reference(body, k.returns)).toHaveAttribute("data-inf-standing", "warn");
+      await expect(reference(body, k.keeps)).toHaveAttribute("data-gm-standing", "ok");
+      await expect(reference(body, k.returns)).toHaveAttribute("data-gm-standing", "warn");
       // A reference is read by what it says, not only by its id.
       await expect(reference(body, k.keeps)).toHaveAttribute(
         "aria-label",
@@ -126,7 +126,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
     await test.step("a reference brings the browser forward with its inspector on that finding, and Hide returns to the answer", async () => {
       await clickInBody(reference(shownCardFrame(page), k.keeps));
       await expect(browserCard(page)).toBeVisible();
-      await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "captain");
+      await expect(browser(page)).toHaveAttribute("data-knowledge-scope", "person");
       await expect(inspector(page)).toHaveAttribute("data-knowledge-inspector", k.keeps);
       expect(await revisionRead(page)).toBe(1);
       await expect(browser(page).locator("[data-knowledge-earlier]")).toHaveCount(0);
@@ -140,7 +140,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       await expect(recordCard(page)).toBeVisible();
       const record = recordFrame(page);
       await expect(record.locator("[data-record]")).toHaveAttribute("data-knowledge", "on");
-      // Knowledge used sits in the Info tab's More row (INF-2261).
+      // Knowledge used sits in the Info tab's More row.
       await openRecordMore(page);
       const knowledge = record.locator('[data-record-section="knowledge"]');
       await expect(knowledge).toBeVisible();
@@ -149,7 +149,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       await pressIn(knowledge.locator(":scope > summary"));
       await expect(knowledge).toHaveAttribute("open", "");
       await expect(record.locator("[data-record-knowledge-count]")).toHaveText("1");
-      // The seed's crewmate used revision 1 of the finding, which was revised since.
+      // The seed's helper used revision 1 of the finding, which was revised since.
       await expect(recordUse(record, k.retains, 1)).toBeVisible();
     });
 
@@ -173,7 +173,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       await expect(browser(page).locator("[data-knowledge-compare]")).toBeVisible();
     });
 
-    await test.step("Ask about this starts the captain's message about exactly that revision, and sends nothing", async () => {
+    await test.step("Ask about this starts the person's message about exactly that revision, and sends nothing", async () => {
       // A page born while the keyboard is in another page has not been told
       // where focus is: the browser's, born while it was in the record's, and
       // the card a Hide would bring up, which the stage prepares behind the
@@ -197,7 +197,7 @@ test("an answer's finding opens the inspector, a task's Knowledge used opens the
       expect(words).toMatch(new RegExp(`${k.retains}\\b[^)]*\\b1\\)`));
       await typeInto(promptInput(page), "Is it still true?");
       await expect(promptInput(page)).toHaveValue(`${words}Is it still true?`);
-      // Held, not sent: the core's newest captain message is not the
+      // Held, not sent: the core's newest person message is not the
       // question, read over the window's channel after anything the press or
       // the typing could have sent along it; no request ever carried the
       // question, and it is still in the field.

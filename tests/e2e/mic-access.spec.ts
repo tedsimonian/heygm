@@ -87,7 +87,7 @@ async function tabTo(page: Page, target: Locator): Promise<void> {
     .toBe(true);
 }
 
-test("while macOS asks, a line under the input explains, no card covers the Firstmate, and allowing takes it down", {
+test("while macOS asks, a line under the input explains, no card covers the GM, and allowing takes it down", {
   tag: MAC_ONLY_TAG,
 }, async () => {
   const launched = await launchApp({
@@ -134,7 +134,7 @@ test("Don't Allow leaves a line that leads to System Settings, and access turned
     await expect(page.getByPlaceholder(hintOnThisComputer(m.shellPromptVoice))).toBeVisible();
     await launched.app.evaluate(({ shell }) => {
       const opened: string[] = [];
-      (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+      (globalThis as { __gmOpened?: string[] }).__gmOpened = opened;
       shell.openExternal = async (url: string) => {
         opened.push(url);
       };
@@ -154,7 +154,7 @@ test("Don't Allow leaves a line that leads to System Settings, and access turned
     await tabTo(page, openSettings);
     await page.keyboard.press("Enter");
     await expect
-      .poll(() => launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened))
+      .poll(() => launched.app.evaluate(() => (globalThis as { __gmOpened?: string[] }).__gmOpened))
       .toEqual(["x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"]);
     await tabTo(page, close);
     await page.keyboard.press("Enter");
@@ -200,7 +200,7 @@ test("Don't Allow leaves a line that leads to System Settings, and access turned
   }
 });
 
-// INF-420: the run's own microphone check (tests/e2e/micPreflight.ts) asked
+// The run's own microphone check (tests/e2e/micPreflight.ts) asked
 // for __dirname, which Playwright's loader does not define, and its probe's
 // data: page had no navigator.mediaDevices, so in a virtual Mac every run
 // failed before its first journey, granted or not. It runs here under the

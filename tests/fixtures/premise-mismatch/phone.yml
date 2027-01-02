@@ -1,8 +1,8 @@
 name: phone
 
-# INF-79 / INF-136: the captain's Mac mini checks native changes and their shared contract.
+# HGM-79 / HGM-136: the person's Mac mini checks native changes and their shared contract.
 # Keep an explicit skipped job on unrelated PRs instead of a path-filtered missing check.
-# INF-663 (captain: "add a nightly phone check"): a request on a branch, such as the
+# HGM-663 (person: "add a nightly phone check"): a request on a branch, such as the
 # nightly check of main, runs both device gates whatever changed, with no release step.
 on:
   pull_request:
@@ -30,11 +30,11 @@ on:
 permissions:
   contents: read
 
-# INF-487: no run-level group for the pull request. A run that counts as running
+# HGM-487: no run-level group for the pull request. A run that counts as running
 # while its native job waits for the Mac mini would hold the newer version behind
 # it for hours. cancel-replaced cancels the older runs of this pull request whose
 # native job has not started its device gate, and a replaced version ends its own
-# run before that gate, a manual rerun of an older version included. INF-895: so
+# run before that gate, a manual rerun of an older version included. HGM-895: so
 # does a run whose pull request merged or closed while it waited in the phone line.
 # A started gate is never cancelled: it deletes its own simulator.
 
@@ -62,7 +62,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
   choose-phone:
     runs-on: ubuntu-latest
-    # INF-827: reading the newest passing check of main's part times.
+    # HGM-827: reading the newest passing check of main's part times.
     permissions:
       actions: read
       contents: read
@@ -71,17 +71,17 @@ jobs:
       parts: ${{ steps.select.outputs.parts }}
     defaults:
       run:
-        working-directory: Application Support/firstmate
+        working-directory: Application Support/gm
     steps:
       - uses: actions/checkout@v4
         with:
-          path: Application Support/firstmate
+          path: Application Support/gm
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # INF-827 (the captain's approved INF-828 plan): each part's minutes come from the newest
+      # HGM-827 (the person's approved HGM-828 plan): each part's minutes come from the newest
       # passing check of main run on request, such as the nightly one. With none readable, the
       # chooser runs every part the change reaches and says why.
       - id: timing-run
@@ -126,11 +126,11 @@ jobs:
     needs: choose-phone
     if: github.event_name != 'pull_request' || needs.choose-phone.outputs.run == 'true'
     # No paid hosted-Mac fallback. MAC_RUNNER currently names this Mac mini's label.
-    # INF-524: the repository variable PHONE_VIRTUAL_MAC moves the device gates into
+    # HGM-524: the repository variable PHONE_VIRTUAL_MAC moves the device gates into
     # a fresh virtual Mac, through the phone check's own runner, which takes no
     # Mac mini slot (docs/ios.md, "The phone check in a virtual Mac"). Unset, the
     # job runs exactly as before.
-    # INF-897: VIRTUAL_MAC_RUNNER names the placement service's virtual-Mac label.
+    # HGM-897: VIRTUAL_MAC_RUNNER names the placement service's virtual-Mac label.
     # No journey or full check shares that scale set, so the runner the service
     # starts for it takes it, and the service gives it the next free virtual place
     # (docs/ios.md, "A phone check the placement service puts in a virtual Mac").
@@ -141,7 +141,7 @@ jobs:
       contents: read
       pull-requests: read
     # Only phone jobs queue here. Desktop jobs from other PRs remain parallel.
-    # INF-989 (captain: "let both virtual Macs run phone checks at once by ending
+    # HGM-989 (person: "let both virtual Macs run phone checks at once by ending
     # the one-at-a-time line"): a job on the placement service's virtual-Mac label
     # gets its own fresh virtual Mac, so it gets a group of its
     # own and waits only for a free virtual place. The real Mac never takes that
@@ -158,7 +158,7 @@ jobs:
       PHONE_VIRTUAL_MAC: ${{ vars.PHONE_VIRTUAL_MAC }}
     defaults:
       run:
-        working-directory: Application Support/firstmate
+        working-directory: Application Support/gm
     steps:
       - name: Checkout the keep-awake action
         uses: actions/checkout@v4
@@ -170,7 +170,7 @@ jobs:
         uses: ./.github/actions/keep-mac-awake
       - uses: actions/checkout@v4
         with:
-          path: Application Support/firstmate
+          path: Application Support/gm
           persist-credentials: false
       # In the virtual Mac the packages install inside the clone, so this Mac
       # needs only Node for the replacement checks.
@@ -178,8 +178,8 @@ jobs:
         if: ${{ !vars.PHONE_VIRTUAL_MAC }}
         with:
           dest: ${{ runner.temp }}/setup-pnpm
-          package_json_file: Application Support/firstmate/package.json
-      # No package cache on a Mac (journeys.yml says why, INF-724).
+          package_json_file: Application Support/gm/package.json
+      # No package cache on a Mac (journeys.yml says why, HGM-724).
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -209,7 +209,7 @@ jobs:
           WAITS: ${{ inputs.waits }}
       # No simulator exists before a device gate. A rerun of a replaced version, and the
       # run of a pull request that merged or closed, has no newer run to cancel it, so it
-      # stops here (INF-895). A failed reading runs the gate.
+      # stops here (HGM-895). A failed reading runs the gate.
       - id: start
         name: Stop before the gates if a newer push replaced this version or the pull request closed
         continue-on-error: true
@@ -218,11 +218,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       # test-phone owns a fresh HOME, real fixture and simulators, and disables signing.
       # It checks generated files, Swift trust, native recovery and the published client.
-      # INF-662: one gate checks and builds once, then runs the iPhone and the iPad side by
+      # HGM-662: one gate checks and builds once, then runs the iPhone and the iPad side by
       # side, each on its own simulator and test home; either failing fails it.
       # A placed virtual Mac uses two simulators for its 6 cores and 16 GB.
       # Real and virtual Mac checks may run concurrently without a command lease.
-      # INF-827: on a pull request the Mac mini's and a placed virtual Mac's gate run only the
+      # HGM-827: on a pull request the Mac mini's and a placed virtual Mac's gate run only the
       # parts the chooser kept; a run on request, and the virtual Mac switch, run every part.
       - id: both
         name: Read and recover on iPhone and iPad at once
@@ -243,7 +243,7 @@ jobs:
         run: scripts/virtual-mac/phone.sh delete
       # Keep diagnostics independently of screenshot-heavy xcresult bundles,
       # so a failed gate can be diagnosed within the workflow reader's limits.
-      # A full gate's part times ride along for the pull requests' chooser (INF-827).
+      # A full gate's part times ride along for the pull requests' chooser (HGM-827).
       - name: Keep the small native command logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -254,8 +254,8 @@ jobs:
             ${{ runner.temp }}/phone/part-times.json
           if-no-files-found: ignore
           retention-days: 14
-      # INF-1062: the pictures alone, exported from each result bundle with the names the
-      # journeys gave them, so a crewmate reads the gate's pictures within the app's artifact
+      # HGM-1062: the pictures alone, exported from each result bundle with the names the
+      # journeys gave them, so a helper reads the gate's pictures within the app's artifact
       # limit; phone-results, with every bundle whole, has outgrown it.
       - name: Keep the pictures
         if: always()

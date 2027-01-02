@@ -4,7 +4,6 @@ import { expect, type Page, test } from "@playwright/test";
 import type { CustomModelCost } from "../../src/shared/customApi";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { AccountSpend } from "../../src/shared/quota";
-import { waitForFirstmateIdle } from "./crew";
 import { customApiForm } from "./customApi";
 import { startCustomApiFixture } from "./customApiFixture";
 import { launchApp } from "./launch";
@@ -15,10 +14,11 @@ import { promptInput } from "./prompt";
 import { settingsSection } from "./settings";
 import { openSettingsPlace } from "./settingsPlaces";
 import { starterFor } from "./starters";
+import { waitForGmIdle } from "./studio";
 import { openUsageNumbers, usageSummary, usageTab } from "./usage";
 import { pressKey, runFromSearch } from "./windowKeys";
 
-/** Saves a checked no-key connection, makes it the first mate's, and has it answer one prompt. */
+/** Saves a checked no-key connection, makes it the GM's, and has it answer one prompt. */
 async function answerThrough(
   page: Page,
   baseUrl: string,
@@ -49,8 +49,8 @@ async function answerThrough(
         (entry) => entry.id === saved.accountId,
       );
       if (!account) throw new Error("Fixture account missing");
-      await window.heygm.settings.setFirstmateModel({ provider: account.providerId, id });
-      await window.heygm.settings.setFirstmateAccount(account.id);
+      await window.heygm.settings.setGmModel({ provider: account.providerId, id });
+      await window.heygm.settings.setGmAccount(account.id);
     },
     { baseUrl, label, id, cost },
   );
@@ -69,7 +69,7 @@ async function answerThrough(
         ).length,
     )
     .toBeGreaterThan(cardsBefore);
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 }
 
 test("custom turns remain in Usage without counts and exact catalog ids receive estimates", async () => {
@@ -77,7 +77,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
   const requested = await startCustomApiFixture(mock.port, undefined, undefined, "requested");
   const silent = await startCustomApiFixture(mock.port, undefined, undefined, "silent");
   const launched = await launchApp({ reuseMockProvider: mock });
-  const evidence = process.env.FM_USAGE_EVIDENCE;
+  const evidence = process.env.GM_USAGE_EVIDENCE;
   try {
     const { page, app } = launched;
     await resizeWindow(app, page, { width: 1200, height: 1000 });
@@ -87,7 +87,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
       [silent.baseUrl, "Lab server", starterFor("openai-codex", "medium")],
     ] as const)
       await answerThrough(page, baseUrl, label, id);
-    const summary = await usageSummary(page, { period: "all", scope: "firstmate" });
+    const summary = await usageSummary(page, { period: "all", scope: "gm" });
     if (evidence) {
       mkdirSync(evidence, { recursive: true });
       writeFileSync(
@@ -146,7 +146,7 @@ test("custom turns remain in Usage without counts and exact catalog ids receive 
   }
 });
 
-// INF-6581's plan, piece 1: a stated price prices a model the catalog does not know, and Free prices it at nothing.
+// A plan, piece 1: a stated price prices a model the catalog does not know, and Free prices it at nothing.
 test("a custom model's stated prices estimate its turns, and Free counts them at nothing", async () => {
   const mock = await startMockProvider();
   const requested = await startCustomApiFixture(mock.port, undefined, undefined, "requested");
@@ -164,7 +164,7 @@ test("a custom model's stated prices estimate its turns, and Free counts them at
       cacheRead: 0,
       cacheWrite: 0,
     });
-    const summary = await usageSummary(page, { period: "all", scope: "firstmate" });
+    const summary = await usageSummary(page, { period: "all", scope: "gm" });
     const stated = summary.models.find((model) => model.providerName === "Priced model");
     const free = summary.models.find((model) => model.providerName === "Free model");
     if (!stated || !free) throw new Error("A custom connection disappeared from Usage");
@@ -179,7 +179,7 @@ test("a custom model's stated prices estimate its turns, and Free counts them at
   }
 });
 
-// INF-9941's plan, part 1: a connection with no allowance reader says what it
+// A plan, part 1: a connection with no allowance reader says what it
 // spent this month on its block in Intelligence, counts replies with no price
 // or no counts, and its Add prices opens Edit at the model's Name and price.
 test("a connection's block says its month and Add prices opens the model's Name and price", async () => {

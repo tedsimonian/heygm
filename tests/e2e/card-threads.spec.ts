@@ -18,22 +18,6 @@ import { reportSummary } from "../../src/shared/feed";
 import { applyTaskBoardDelta, type TaskBoard, type TaskBoardDelta } from "../../src/shared/tasks";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
-import { waitForFirstmateIdle } from "./crew";
-import { FM_THREAD_CARD_TITLE, FM_THREAD_DEFAULT_LABEL, THREAD_IMAGE_PNG } from "./crewCards";
-import {
-  THREAD_ACK_ANSWER,
-  THREAD_ACK_REPLY,
-  THREAD_ACK_REVISED_TITLE,
-  THREAD_ACK_TEXT,
-  THREAD_CARD_DEFAULT_LABEL,
-  THREAD_CARD_REVISED_TITLE,
-  THREAD_CARD_TITLE,
-  THREAD_PROMPT_MARKER,
-  THREAD_PROSE_ANSWER,
-  THREAD_PROSE_REPLY,
-  THREAD_REVISE_ANSWER,
-  THREAD_REVISE_REPLY,
-} from "./crewScripts";
 import { hintOf } from "./desktop";
 import { cardBody, cardBodyElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -58,12 +42,12 @@ import {
   taskKey,
 } from "./rails";
 import {
-  FM_THREAD_CARD_REVISED_TITLE,
-  FM_THREAD_PROMPT_MARKER,
-  FM_THREAD_PROSE_ANSWER,
-  FM_THREAD_REVISE_ANSWER,
-  firstmateThread,
-} from "./scenarios/firstmateThread";
+  GM_THREAD_CARD_REVISED_TITLE,
+  GM_THREAD_PROMPT_MARKER,
+  GM_THREAD_PROSE_ANSWER,
+  GM_THREAD_REVISE_ANSWER,
+  gmThread,
+} from "./scenarios/gmThread";
 import {
   MOCK_THREAD_HANDOFF_REPORT,
   THREAD_SETTLE_CARD_TITLE,
@@ -85,41 +69,57 @@ import {
   shownCard,
   shownEntry,
 } from "./stack";
+import { waitForGmIdle } from "./studio";
+import { GM_THREAD_CARD_TITLE, GM_THREAD_DEFAULT_LABEL, THREAD_IMAGE_PNG } from "./studioCards";
+import {
+  THREAD_ACK_ANSWER,
+  THREAD_ACK_REPLY,
+  THREAD_ACK_REVISED_TITLE,
+  THREAD_ACK_TEXT,
+  THREAD_CARD_DEFAULT_LABEL,
+  THREAD_CARD_REVISED_TITLE,
+  THREAD_CARD_TITLE,
+  THREAD_PROMPT_MARKER,
+  THREAD_PROSE_ANSWER,
+  THREAD_PROSE_REPLY,
+  THREAD_REVISE_ANSWER,
+  THREAD_REVISE_REPLY,
+} from "./studioScripts";
 import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
- * Cards as threads (captain-approved 2026-09-20; the design is R4 of
+ * Cards as threads (person-approved 2026-09-20; the design is R4 of
  * `fm3000-card-close-decision-model-s1`). Binding evidence through the real
- * path: a real Firstmate turn, a real crewmate session on the mock
+ * path: a real GM turn, a real helper session on the mock
  * provider, the real `reply` tool and the real card chrome.
  *
  * Phase 1:
- *  1. A captain reply that changes what the card should say revises it IN
+ *  1. A person reply that changes what the card should say revises it IN
  *     PLACE - same id, new head - and the thread says so in one host line.
  *  2. A reply that changes nothing on the card is answered in the thread.
  *     Either way the reply hands the turn to the author: the card stays
- *     shown beside its thread while the captain waits (INF-770).
- *  3. A settle-shaped reply under a completion card is not the crewmate's
- *     to run: it closes its card and reports the captain's words verbatim,
- *     which wakes the Firstmate by the whose-turn rule and lands as the
+ *     shown beside its thread while the person waits.
+ *  3. A settle-shaped reply under a completion card is not the helper's
+ *     to run: it closes its card and reports the person's words verbatim,
+ *     which wakes the GM by the whose-turn rule and lands as the
  *     settle. Nothing in the host reads those words.
  *
  * Phase 2:
- *  4. A captain reply on the Firstmate's own card is a captain turn: the
+ *  4. A person reply on the GM's own card is a person turn: the
  *     card revises in place, or the answer lands as prose in the thread.
  *  5. An image rides a thread reply on a transport that supports it.
  *
- * A reply never moves a card (INF-770 direction A):
+ * A reply never moves a card:
  *  6. The card stays shown with its thread while another card waits: an
  *     acknowledgement in the thread moves nothing, a reload of the window
  *     keeps it in its place (the hold lives in the core), and the report
  *     after the real answer redraws it in place, answered.
  *
- * Collapsing a thread (FI3-1130):
+ * Collapsing a thread:
  *  7. The thread folds back into its card and opens again from its own
  *     collapse, the latest line at the card's foot, ⌘\ and command search;
- *     the author's next line, or the captain's own reply, opens it again.
+ *     the author's next line, or the person's own reply, opens it again.
  */
 
 let launched: LaunchedApp;
@@ -127,7 +127,7 @@ let launched: LaunchedApp;
 test.beforeAll(async () => {
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [threadSettle, firstmateThread],
+    scenarios: [threadSettle, gmThread],
     userDataDir: scratchDir("heygm-card-threads-"),
   });
 });
@@ -140,7 +140,7 @@ const MULTILINE_REPLY_TAIL = "only if it passes on the second try";
 
 /**
  * The feed's note for a reply under the card titled `title`, whichever
- * crewmate it went to: the note's own words around the crewmate's handle.
+ * helper it went to: the note's own words around the helper's handle.
  */
 function askedUnder(title: string): RegExp {
   const hole = "\u0000";
@@ -160,7 +160,7 @@ async function sendReply(page: LaunchedApp["page"], text: string): Promise<void>
 
 /**
  * Watch the stage for the shown card leaving it. A lone card stays when the
- * captain replies under it, and a poll could miss a brief leave - so the
+ * person replies under it, and a poll could miss a brief leave - so the
  * watch records the moment the card layer leaves the DOM, and the returned
  * reader says whether it did since the watch began.
  */
@@ -188,7 +188,7 @@ async function sendPrompt(page: LaunchedApp["page"], text: string): Promise<void
   await page.getByRole("button", { name: "Submit" }).click();
 }
 
-test("a captain reply revises the card in place, or is answered in the thread", async () => {
+test("a person reply revises the card in place, or is answered in the thread", async () => {
   const { page } = launched;
   const input = promptInput(page);
   await input.click();
@@ -262,9 +262,9 @@ test("a captain reply revises the card in place, or is answered in the thread", 
   await expect(thread.getByText(THREAD_REVISE_REPLY)).toBeVisible();
   await expect(thread.getByText(THREAD_PROSE_REPLY)).toBeVisible();
 
-  // The crewmate's own prose - the revision's answer and the real reply
+  // The helper's own prose - the revision's answer and the real reply
   // tool's - rendered as messages, never as a second card.
-  await expect(page.locator('[data-thread-message="crewmate"]')).toHaveCount(2);
+  await expect(page.locator('[data-thread-message="helper"]')).toHaveCount(2);
   await expect(shownCard(page, THREAD_CARD_REVISED_TITLE)).toBeVisible();
 
   await launched.app.evaluate(({ BrowserWindow }) => {
@@ -274,7 +274,7 @@ test("a captain reply revises the card in place, or is answered in the thread", 
 
 test("the thread collapses into its card and opens again, by keys, its controls and a new line", async () => {
   const { app, page, mockProvider } = launched;
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await closeOpenCards(page);
   await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_PROMPT_MARKER}`);
   await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
@@ -286,7 +286,7 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   const cue = shownEntry(page).locator("[data-thread-cue]");
   const reply = replyBox(page);
 
-  // The crewmate acknowledges and holds its answer, so nothing new lands
+  // The helper acknowledges and holds its answer, so nothing new lands
   // until this journey lets it.
   await sendReply(page, THREAD_ACK_REPLY);
   await expect(thread.getByText(THREAD_ACK_TEXT)).toBeVisible({ timeout: 30_000 });
@@ -313,7 +313,7 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   await expect(cue).toHaveCount(0);
   await expect(reply).toHaveValue("a draft that waits");
   await expect(reply).toBeFocused();
-  // The captain's INF-1919 note: with the thread open, the card's choices
+  // The person's an earlier task note: with the thread open, the card's choices
   // stand under the field at its foot, so a choice plainly takes the draft.
   const choice = slot.locator("[data-card-actions] button").first();
   await expect(choice).toBeVisible();
@@ -321,7 +321,7 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   const field = await reply.boundingBox();
   const under = await choice.boundingBox();
   expect(under && field && under.y >= field.y + field.height).toBe(true);
-  // The captain, on a user's picture of Chat above Close: "i wonder why the chat button is
+  // The person, on a user's picture of Chat above Close: "i wonder why the chat button is
   // not on the right side of the close button?" Chat ends the choices under the field, right
   // of the default on the same line, and the field's own row holds no Chat.
   const buttons = slot.locator("[data-card-actions] button");
@@ -369,7 +369,7 @@ test("the thread collapses into its card and opens again, by keys, its controls 
     timeout: 30_000,
   });
   await expect(shownCard(page, THREAD_ACK_REVISED_TITLE)).toBeVisible();
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 
   await pressWindowKey(app, "\\", ["meta"]);
   await expect(cue).toBeVisible();
@@ -381,7 +381,7 @@ test("the thread collapses into its card and opens again, by keys, its controls 
   await closeOpenCards(page);
 });
 
-test('"merge it" typed under a completion card closes it and lands as the Firstmate\'s settle', async () => {
+test('"merge it" typed under a completion card closes it and lands as the GM\'s settle', async () => {
   const { page } = launched;
   // Clear whatever the previous test left on the stage, so the completion
   // card is the one the reply row belongs to.
@@ -400,14 +400,13 @@ test('"merge it" typed under a completion card closes it and lands as the Firstm
   await expectCardSeen(page, THREAD_SETTLE_CARD_TITLE);
   await sendReply(page, THREAD_SETTLE_REPLY);
 
-  // The crewmate ends its own card - the captain never closed it - and the
-  // Firstmate, woken by that report, runs the settle. The captain had seen
-  // it, so it stays marked ended, its merge gone, until they close it
-  // (INF-3071).
+  // The helper ends its own card - the person never closed it - and the
+  // GM, woken by that report, runs the settle. The person had seen
+  // it, so it stays marked ended, its merge gone, until they close it.
   await expectEndedCard(page, THREAD_SETTLE_CARD_TITLE, { timeout: 45_000 });
   await expect(shownEntry(page).getByRole("button", { name: MERGE_WORDS.land })).toHaveCount(0);
-  // His words reached the Firstmate through the crewmate's report, and the
-  // settle is the Firstmate's own - the same one he would have got by
+  // His words reached the GM through the helper's report, and the
+  // settle is the GM's own - the same one he would have got by
   // typing "merge it" in the main input.
   await expect(
     reportLine(page, await taskKey(page, THREAD_SETTLE_PROMPT_MARKER)).filter({
@@ -418,7 +417,7 @@ test('"merge it" typed under a completion card closes it and lands as the Firstm
     timeout: 45_000,
   });
 
-  // The ended card by keys (INF-3071): Tab reaches its thread line's Close
+  // The ended card by keys: Tab reaches its thread line's Close
   // card, and ⌘1 presses its one Close, which takes it off the stack.
   await showCard(page, THREAD_SETTLE_CARD_TITLE);
   await pressKey(endedCloseCard(page), "Shift+Tab");
@@ -429,14 +428,14 @@ test('"merge it" typed under a completion card closes it and lands as the Firstm
   await expectNoCard(page, THREAD_SETTLE_CARD_TITLE);
 });
 
-test("a captain reply on a Firstmate card revises it or lands as prose in the thread", async () => {
-  // The captain's own two settings on the card's Tone field, one with each reply.
+test("a person reply on a GM card revises it or lands as prose in the thread", async () => {
+  // The person's own two settings on the card's Tone field, one with each reply.
   const TONES = ["plain", "brief"] as const;
   const { page } = launched;
   await closeOpenCards(page);
-  await sendPrompt(page, FM_THREAD_PROMPT_MARKER);
+  await sendPrompt(page, GM_THREAD_PROMPT_MARKER);
 
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   const cardId = (await cardReply(page).row.getAttribute("data-card-reply")) ?? "";
   expect(cardId).toBeTruthy();
 
@@ -454,7 +453,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await box.fill("");
   await expect(limit).toHaveCount(0);
 
-  await cardBody(page, FM_THREAD_CARD_TITLE).locator("#tone").fill(TONES[0]);
+  await cardBody(page, GM_THREAD_CARD_TITLE).locator("#tone").fill(TONES[0]);
   const cardLeft = await watchCardLeaves(page);
   await sendReply(page, THREAD_REVISE_REPLY);
 
@@ -462,31 +461,31 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await expect(thread).toBeVisible({ timeout: 30_000 });
   expect(await cardLeft()).toBe(false);
   await expect(thread.getByText(THREAD_REVISE_REPLY)).toBeVisible();
-  await expect(shownCard(page, FM_THREAD_CARD_REVISED_TITLE)).toBeVisible({ timeout: 30_000 });
+  await expect(shownCard(page, GM_THREAD_CARD_REVISED_TITLE)).toBeVisible({ timeout: 30_000 });
   // The revision swaps the body of a frame the thread's opening just
   // remounted; it still draws, at a real height.
-  await expect(cardBodyElement(page, FM_THREAD_CARD_REVISED_TITLE)).toHaveAttribute(
+  await expect(cardBodyElement(page, GM_THREAD_CARD_REVISED_TITLE)).toHaveAttribute(
     "data-frame-drawn",
     "",
   );
   await expect(thread.getByText("Changed the title, the text and the choices")).toBeVisible();
-  await expect(thread.getByText(FM_THREAD_REVISE_ANSWER)).toBeVisible({ timeout: 30_000 });
+  await expect(thread.getByText(GM_THREAD_REVISE_ANSWER)).toBeVisible({ timeout: 30_000 });
   expect(
     (await page.evaluate((id) => window.heygm.cards.thread(id), cardId)).messages
       .slice(0, 3)
       .map((message) => message.who),
-  ).toEqual(["captain", "host", "firstmate"]);
+  ).toEqual(["person", "host", "gm"]);
   await expect(
     shownEntry(page).getByRole("button", {
-      name: FM_THREAD_DEFAULT_LABEL,
+      name: GM_THREAD_DEFAULT_LABEL,
       exact: true,
     }),
   ).toBeEnabled();
 
-  // The Firstmate's prose answer lands in the thread this time.
+  // The GM's prose answer lands in the thread this time.
   // The reply is typed as keystrokes over two lines: Shift+Enter adds the
   // line, Enter sends, and the thread keeps the line break.
-  await cardBody(page, FM_THREAD_CARD_REVISED_TITLE).locator("#tone").fill(TONES[1]);
+  await cardBody(page, GM_THREAD_CARD_REVISED_TITLE).locator("#tone").fill(TONES[1]);
   const cardLeftAgain = await watchCardLeaves(page);
   const threadBox = cardReply(page).field;
   await threadBox.click();
@@ -495,18 +494,18 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await threadBox.pressSequentially(MULTILINE_REPLY_TAIL);
   await expect(threadBox).toHaveValue(`${THREAD_PROSE_REPLY}\n${MULTILINE_REPLY_TAIL}`);
   await threadBox.press("Enter");
-  await expect(thread.getByText(FM_THREAD_PROSE_ANSWER)).toBeVisible({ timeout: 30_000 });
+  await expect(thread.getByText(GM_THREAD_PROSE_ANSWER)).toBeVisible({ timeout: 30_000 });
   expect(await cardLeftAgain()).toBe(false);
   const sent = (await page.evaluate((id) => window.heygm.cards.thread(id), cardId)).messages;
   // The thread keeps his words apart from the settings the card sent with
-  // them (FI3-617), and the author still reads the two together.
-  const captainMessages = sent.filter((message) => message.who === "captain");
-  expect(captainMessages.map((message) => message.text)).toEqual([
+  // them, and the author still reads the two together.
+  const personMessages = sent.filter((message) => message.who === "person");
+  expect(personMessages.map((message) => message.text)).toEqual([
     THREAD_REVISE_REPLY,
     `${THREAD_PROSE_REPLY}\n${MULTILINE_REPLY_TAIL}`,
   ]);
   expect(
-    captainMessages.map(
+    personMessages.map(
       (message) => message.answers?.find((answer) => answer.name === "tone")?.values,
     ),
   ).toEqual(TONES.map((tone) => [tone]));
@@ -520,7 +519,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
       ),
   ).toBe(true);
   const multiLine = thread
-    .locator('[data-thread-message="captain"]')
+    .locator('[data-thread-message="person"]')
     .filter({ hasText: MULTILINE_REPLY_TAIL });
   expect(await multiLine.innerText()).toContain(`${THREAD_PROSE_REPLY}\n${MULTILINE_REPLY_TAIL}`);
   const settings = multiLine.locator("[data-thread-settings-toggle]");
@@ -529,7 +528,7 @@ test("a captain reply on a Firstmate card revises it or lands as prose in the th
   await settings.click();
   await expect(settings).toHaveAttribute("aria-expanded", "true");
   await expect(multiLine.locator("[data-thread-settings]")).toContainText(TONES[1]);
-  // INF-1879: putting the revised decision away keeps its sent settings and open choices.
+  // Putting the revised decision away keeps its sent settings and open choices.
   await cardLeave(page, shownEntry(page)).click();
   await expect(closeQuestion(page)).toHaveCount(0);
   await expect
@@ -548,8 +547,8 @@ test("a card reply takes the shell keys and undoes typing by the run, but never 
   test.skip(process.platform !== "darwin", "the shell keys' default keys are the Mac's");
   const { page } = launched;
   await closeOpenCards(page);
-  await sendPrompt(page, FM_THREAD_PROMPT_MARKER);
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  await sendPrompt(page, GM_THREAD_PROMPT_MARKER);
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
 
   const reply = cardReply(page);
   await reply.field.click();
@@ -575,11 +574,11 @@ test("a card reply takes the shell keys and undoes typing by the run, but never 
 test("an image rides a thread reply on a transport that supports it", async () => {
   const { page, mockProvider } = launched;
   await closeOpenCards(page);
-  await sendPrompt(page, FM_THREAD_PROMPT_MARKER);
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  await sendPrompt(page, GM_THREAD_PROMPT_MARKER);
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   // The turn that wrote the card has ended, so every request after this one
   // is the reply's own.
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
 
   const cardId = await cardReply(page).row.getAttribute("data-card-reply");
   expect(cardId).toBeTruthy();
@@ -591,7 +590,7 @@ test("an image rides a thread reply on a transport that supports it", async () =
         images: [{ mimeType: "image/png", data: png }],
       });
     },
-    // INF-1879: minus preserves unanswered replies. Give the existing scenario
+    // Minus preserves unanswered replies. Give the existing scenario
     // its real question as well as the caption, so it answers before the next case.
     {
       id: cardId as string,
@@ -633,17 +632,17 @@ async function windowCaughtUp(page: LaunchedApp["page"], cardId: string): Promis
   }, cardId);
 }
 
-// INF-770 direction A: a reply never moves a card, whatever waits behind it.
-test("a reply keeps the card shown with its thread while another card waits; an acknowledgement and a reload leave it there; its crewmate's turn end redraws it in place", async () => {
+// A reply never moves a card, whatever waits behind it.
+test("a reply keeps the card shown with its thread while another card waits; an acknowledgement and a reload leave it there; its helper's turn end redraws it in place", async () => {
   const { page, mockProvider } = launched;
   // The preceding image reply can still be finishing when its request is
   // observed; close its card only once its author has ended that turn.
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await closeOpenCards(page);
   // A second card waiting behind the one replied under.
-  await sendPrompt(page, FM_THREAD_PROMPT_MARKER);
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
-  await waitForFirstmateIdle(page);
+  await sendPrompt(page, GM_THREAD_PROMPT_MARKER);
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
+  await waitForGmIdle(page);
   await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_PROMPT_MARKER}`);
   await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
   await showCard(page, THREAD_CARD_TITLE);
@@ -670,8 +669,8 @@ test("a reply keeps the card shown with its thread while another card waits; an 
     cardId,
   );
   expect(said).toEqual([
-    ["captain", THREAD_ACK_REPLY],
-    ["crewmate", THREAD_ACK_TEXT],
+    ["person", THREAD_ACK_REPLY],
+    ["helper", THREAD_ACK_TEXT],
   ]);
   await windowCaughtUp(page, cardId);
   await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible();
@@ -686,8 +685,8 @@ test("a reply keeps the card shown with its thread while another card waits; an 
   await showCard(page, THREAD_CARD_TITLE);
   await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible();
 
-  // The work lands - a revision, then the report - and the crewmate's turn
-  // end after it is what redraws it with the answer (INF-926), in place,
+  // The work lands - a revision, then the report - and the helper's turn
+  // end after it is what redraws it with the answer, in place,
   // beside its thread.
   mockProvider?.releaseThreadAnswer();
   await expect(shownCard(page, THREAD_ACK_REVISED_TITLE)).toBeVisible({ timeout: 30_000 });
@@ -695,7 +694,7 @@ test("a reply keeps the card shown with its thread while another card waits; an 
   await expect(pager(page, 2)).toBeVisible();
   await expect(thread.getByText(THREAD_ACK_TEXT)).toBeVisible();
   await expect(thread.getByText("Changed the title and the text")).toBeVisible();
-  // INF-1623: the revision's own answer lands after its revised line; it
+  // The revision's own answer lands after its revised line; it
   // names the reply, which the acknowledgement left waiting.
   await expect(thread.getByText(THREAD_ACK_ANSWER)).toBeVisible();
   await expect(newBadge).toHaveCount(0);
@@ -703,9 +702,9 @@ test("a reply keeps the card shown with its thread while another card waits; an 
   await closeOpenCards(page);
 });
 
-test("INF-1879: a lone replied-under card stays open while put away and returns with its crewmate's answer", async () => {
+test("a lone replied-under card stays open while put away and returns with its helper's answer", async () => {
   const { page, mockProvider } = launched;
-  await waitForFirstmateIdle(page);
+  await waitForGmIdle(page);
   await closeOpenCards(page);
   await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_PROMPT_MARKER}`);
   await expect(shownCard(page, THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
@@ -768,10 +767,10 @@ test("ready waiting follows reachable choices through a reply, reload and return
   expect(parent.key).toBe(THREAD_TREE_PARENT_KEY);
   new CardStore(db).upsert({
     id: "other-ready-note",
-    author: "firstmate",
+    author: "gm",
     priority: 80,
     title: "Another card remains in front",
-    meta: "firstmate",
+    meta: "gm",
     body: "<p>This note is not a task decision.</p>",
     actions: [],
     status: "ready",
@@ -780,7 +779,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
   db.close();
   const own = await launchApp({
     withMockProvider: true,
-    scenarios: [threadSettle, firstmateThread],
+    scenarios: [threadSettle, gmThread],
     userDataDir,
   });
   try {
@@ -817,7 +816,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
     }, key);
     if (!ready?.waitingCardId) throw new Error("The ready task has no reachable decision.");
     const cardId = ready.waitingCardId;
-    await waitForFirstmateIdle(page);
+    await waitForGmIdle(page);
     await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_WORKING_SIBLING_MARKER}`);
     const siblingKey = await taskKey(page, THREAD_WORKING_SIBLING_MARKER);
     await expect
@@ -965,8 +964,8 @@ function pastePointer(paste: string): { before: string; after: string } {
 
 test("a large paste in a card reply becomes a file and reaches the author with its pointer", async () => {
   const { page } = launched;
-  await sendPrompt(page, `${FM_THREAD_PROMPT_MARKER}`);
-  await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30000 });
+  await sendPrompt(page, `${GM_THREAD_PROMPT_MARKER}`);
+  await expect(shownCard(page, GM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30000 });
   const box = replyBox(page);
   const text = `reply transcript\r\n${"z".repeat(78438)}`;
   await box.evaluate((field, text) => {
@@ -980,7 +979,7 @@ test("a large paste in a card reply becomes a file and reaches the author with i
   await expect(cardReply(page).row.locator("[data-voice-input-paste]")).toContainText(
     PASTED_TEXT_WORDS.meta(lineCount(normalizeLineEndings(text)), Buffer.byteLength(text)),
   );
-  const evidence = process.env.FM_PASTE_EVIDENCE;
+  const evidence = process.env.GM_PASTE_EVIDENCE;
   if (evidence) await page.screenshot({ path: join(evidence, "reply-file.png") });
   const cardId = (await cardReply(page).row.getAttribute("data-card-reply")) ?? "";
   await box.press("Enter");
@@ -989,14 +988,14 @@ test("a large paste in a card reply becomes a file and reaches the author with i
     .poll(async () => {
       const thread = await page.evaluate((id) => window.heygm.cards.thread(id), cardId);
       return thread.messages.some(
-        (message) => message.who === "captain" && message.text.includes(pointer.before),
+        (message) => message.who === "person" && message.text.includes(pointer.before),
       );
     })
     .toBe(true);
   const thread = await page.evaluate((id) => window.heygm.cards.thread(id), cardId);
   const words =
     thread.messages.find(
-      (message) => message.who === "captain" && message.text.includes(pointer.before),
+      (message) => message.who === "person" && message.text.includes(pointer.before),
     )?.text ?? "";
   const from = words.indexOf(pointer.before) + pointer.before.length;
   const file = words.slice(from, words.indexOf(pointer.after, from));
@@ -1011,7 +1010,7 @@ test("command search follows the chosen revision list and a row expands its own 
   const fixture = seedRevisionCard({ many: true });
   const local = await launchApp({
     withMockProvider: true,
-    scenarios: [threadSettle, firstmateThread],
+    scenarios: [threadSettle, gmThread],
     userDataDir: fixture.userDataDir,
   });
   try {

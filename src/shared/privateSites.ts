@@ -2,7 +2,7 @@ import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * The private sites the captain lets task browsers reach (docs/task-browser.md,
+ * The private sites the person lets task browsers reach (docs/task-browser.md,
  * "Private sites"): one list for every computer, kept at the home and lent to
  * each computer that runs work. An entry is a name (`wiki.corp.example`), or a
  * suffix of two or more parts (`.corp.example.com`) that covers every name
@@ -72,7 +72,7 @@ export function normalizePrivateSite(
   return { ok: true, site: text };
 }
 
-/** Whether a host a page or the crewmate named is on the list: its name, or a name under a suffix. */
+/** Whether a host a page or the helper named is on the list: its name, or a name under a suffix. */
 export function listsPrivateSite(sites: readonly string[], hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/\.$/, "");
   if (host.length === 0) return false;

@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-1066: the native renderer consumes actual published task/computer observations,
+// The native renderer consumes actual published task/computer observations,
 // including a running program's graph, all model tiers and an unreachable helper.
 // Budget: one local TLS home and client, measured below one second; the default five seconds suffices.
 // This integration owns only that projection; native tests own drawing and interaction.
@@ -36,7 +36,7 @@ test("a disposable home publishes the scene facts without device-management data
     expect(scene.board.links).toContainEqual(
       expect.objectContaining({ fromId: scene.first, toId: scene.second, type: "blocks" }),
     );
-    // INF-1777: the scene's background waits are the host's own postures, not invented on the phone.
+    // The scene's background waits are the host's own postures, not invented on the phone.
     const posture = (id: string) =>
       scene.board.tasks.find((task: { id: string }) => task.id === id)?.workPosture;
     expect(posture(scene.job)).toEqual({ state: "active", reason: "job" });

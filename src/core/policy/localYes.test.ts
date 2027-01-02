@@ -7,7 +7,7 @@ import { createLocalYes, type LocalYesOrder, readLocalYes } from "./localYes";
 import { localYesNotices } from "./localYesNotices";
 
 /**
- * The yes at a computer (INF-10846's approved plan; docs/managed-policy.md,
+ * The yes at a computer (an approved plan; docs/managed-policy.md,
  * "A yes on this computer"): where its own policy sets
  * `requireLocalApproval`, another device drives nothing there until the
  * person there says yes; a yes names the device and lasts 8 hours unless

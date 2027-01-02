@@ -4,8 +4,8 @@ import { readDataCenterOpenChanges } from "./dataCenterChanges";
 import { DataCenterForge } from "./dataCenterForge";
 
 /**
- * The crew's reach on Bitbucket Data Center (`docs/forge.md`, "On Bitbucket
- * Data Center"), the task's intent being the captain's "adding bitbucket as
+ * The studio's reach on Bitbucket Data Center (`docs/forge.md`, "On Bitbucket
+ * Data Center"), the task's intent being the person's "adding bitbucket as
  * another forge integration just like github and gitlab, reaching parity as
  * much as possible": the comment wake reads who wrote each comment and
  * where, never its words; a batch's own story comments are written and

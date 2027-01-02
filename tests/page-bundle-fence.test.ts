@@ -23,7 +23,7 @@ function page(files: Record<string, string>): string {
       "",
     ].join("\n"),
     "shared/channels/cards.ts":
-      "export const cardChannels = { 'inf:cards:list': { reach: 'views' } };\n",
+      "export const cardChannels = { 'gm:cards:list': { reach: 'views' } };\n",
     "shared/protocolVersion.ts": "export const VIEW_FLOOR = 15;\n",
     ...files,
   };
@@ -80,7 +80,7 @@ test("a page that reads the contract's types and its version file alone builds",
     "main.ts": [
       'import type { InvokeChannel } from "./shared/ipc";',
       'import { VIEW_FLOOR } from "./shared/protocolVersion";',
-      "const channel: InvokeChannel = 'inf:cards:list';",
+      "const channel: InvokeChannel = 'gm:cards:list';",
       "console.log(channel, VIEW_FLOOR);",
       "",
     ].join("\n"),

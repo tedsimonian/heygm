@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 /**
  * The look fixture (tests/e2e/panel-settings-change.spec.ts): a panel granted two
  * settings, the theme and the window's size, that changes them on the
- * captain's press - and tries to on its own as it opens, and once for a
+ * person's press - and tries to on its own as it opens, and once for a
  * setting its manifest does not name.
  */
 type ChangeResult = { ok: true } | { ok: false; text: string };
@@ -20,7 +20,7 @@ export default function Panel({ settings }: PanelProps) {
     void request.then((result) => setFeedback({ press, text: say(result) }));
   };
   const [unasked, setUnasked] = useState("");
-  // A change from no press of the captain's: refused, nothing changed.
+  // A change from no press of the person's: refused, nothing changed.
   useEffect(() => {
     if (!settings) return;
     void settings.change("theme", { theme: "light" }).then((result) => setUnasked(say(result)));
@@ -48,7 +48,9 @@ export default function Panel({ settings }: PanelProps) {
       </Button>
       <Button
         data-look-unlisted=""
-        onClick={() => report("unlisted", settings.change("crew-model-names", { visible: false }))}
+        onClick={() =>
+          report("unlisted", settings.change("studio-model-names", { visible: false }))
+        }
       >
         Hide model names
       </Button>

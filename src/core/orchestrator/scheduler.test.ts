@@ -1,9 +1,9 @@
-import type { FmEvent } from "@shared/events";
+import type { GmEvent } from "@shared/events";
 import type { DecisionRecord } from "@shared/provenance";
 import { describe, expect, it } from "vitest";
 import { playerCardId } from "../game/playerMailCard";
 import { openInMemoryDatabase } from "../storage/db";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { GM_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { type ScheduleSpec, ScheduleStore } from "../storage/scheduleStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -11,11 +11,11 @@ import { computeNextFire, missedOccurrences, Scheduler, scheduleText } from "./s
 import { TICK_PERIOD_MS, Ticker } from "./ticker";
 import { renderWake, type TypedWake } from "./wakes";
 
-/** What the Firstmate's drain serves for a fired schedule: the wake, through the inbox. */
+/** What the GM's drain serves for a fired schedule: the wake, through the inbox. */
 function served(wake: TypedWake): string {
   const inbox = new InboxStore(openInMemoryDatabase());
-  inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, "scheduled");
-  const [row] = inbox.allFor(FIRSTMATE_RECIPIENT);
+  inbox.enqueue(GM_RECIPIENT, wake, undefined, "scheduled");
+  const [row] = inbox.allFor(GM_RECIPIENT);
   if (!row) throw new Error("the wake was not recorded");
   return renderWake(row);
 }
@@ -27,8 +27,8 @@ function handledTurn(startedAt: number, inboxIds: number[], tasks: string[]): De
     startedAt,
     endedAt: startedAt + 1,
     producer: {
-      actor: "firstmate",
-      role: "firstmate",
+      actor: "gm",
+      role: "gm",
       model: null,
       accountId: null,
       thinkingLevel: null,
@@ -71,7 +71,7 @@ function setup() {
   const store = new ScheduleStore(openInMemoryDatabase());
   const fired: string[] = [];
   const origins: string[] = [];
-  const events: FmEvent[] = [];
+  const events: GmEvent[] = [];
   const scheduler = new Scheduler({
     store,
     notify: (wake, origin) => {
@@ -83,11 +83,11 @@ function setup() {
   return { store, scheduler, fired, origins, events };
 }
 
-it("persists captain authority across a scheduler restart and carries it in typed wakes", () => {
+it("persists person authority across a scheduler restart and carries it in typed wakes", () => {
   const store = new ScheduleStore(openInMemoryDatabase());
   const scheduler = new Scheduler({ store, notify: () => {}, broadcastEvent: () => {} });
   const requested = scheduler.create({ kind: "every", minutes: 30 }, "a user request", true);
-  // A reminder Firstmate set for itself: a one-time one, since a recurring
+  // A reminder GM set for itself: a one-time one, since a recurring
   // rule nobody directed waits as a draft.
   const autonomous = scheduler.create(
     { kind: "once", at: Date.now() + 30 * 60_000 },
@@ -105,7 +105,7 @@ it("persists captain authority across a scheduler restart and carries it in type
       kind: "scheduled",
       prompt: "a user request",
       catchUp: false,
-      captainRequested: true,
+      personRequested: true,
       run: expect.any(Number),
       rule: { id: requested.id },
     },
@@ -113,7 +113,7 @@ it("persists captain authority across a scheduler restart and carries it in type
       kind: "scheduled",
       prompt: "an autonomous reminder",
       catchUp: false,
-      captainRequested: false,
+      personRequested: false,
       run: expect.any(Number),
       rule: { id: autonomous.id },
     },
@@ -138,7 +138,7 @@ describe("computeNextFire", () => {
   });
 });
 
-// INF-7712 part 4: one rule runs a job several times a day, so outside
+// One rule runs a job several times a day, so outside
 // intake's 9 AM, 2 PM and 8 PM rounds are one rule with one page of notes.
 describe("several times a day", () => {
   const zone = "America/Los_Angeles";
@@ -308,14 +308,14 @@ describe("Scheduler (R3)", () => {
       "check the release dashboard",
       true,
     );
-    const note = events.find((event) => event.type === "firstmate_note");
+    const note = events.find((event) => event.type === "gm_note");
     expect(note && "text" in note ? note.text : "").toContain("Scheduled - every 30 minutes");
 
     scheduler.tick(record.nextFire - 1000);
     expect(fired).toEqual([]);
     scheduler.tick(record.nextFire + 1000);
     expect(fired).toEqual([
-      `[fm-op] scheduled by automation ${record.id}: check the release dashboard`,
+      `[gm-op] scheduled by automation ${record.id}: check the release dashboard`,
     ]);
     // The fire is stamped scheduled - the stamp is what gates note creation.
     expect(origins).toEqual(["scheduled"]);
@@ -328,7 +328,7 @@ describe("Scheduler (R3)", () => {
     const later = record.nextFire + 3 * 30 * 60_000;
     scheduler.tick(later, { catchUp: true });
     expect(fired).toEqual([
-      `[fm-op] scheduled by automation ${record.id} (catch-up - missed while HeyGM was closed; 3 more occurrences folded in): recurring check`,
+      `[gm-op] scheduled by automation ${record.id} (catch-up - missed while HeyGM was closed; 3 more occurrences folded in): recurring check`,
     ]);
     // The next fire is a full interval from now, not from the missed past.
     expect(store.get(record.id)?.nextFire).toBe(later + 30 * 60_000);
@@ -362,25 +362,25 @@ describe("Scheduler (R3)", () => {
     expect(store.get(record.id)?.state).toBe("completed");
   });
 
-  it("removes a one-time rule from Automation once Firstmate's turn handled it", () => {
+  it("removes a one-time rule from Automation once GM's turn handled it", () => {
     const db = openInMemoryDatabase();
     const store = new ScheduleStore(db);
     const inbox = new InboxStore(db);
-    const events: FmEvent[] = [];
+    const events: GmEvent[] = [];
     const scheduler = new Scheduler({
       store,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       inbox,
       broadcastEvent: (event) => events.push(event),
     });
     const at = Date.now() + 60_000;
     const once = scheduler.create({ kind: "once", at }, "remind me about the cert", true, "Cert");
     scheduler.tick(at + 1);
-    // Fired, its prompt still waiting for Firstmate: it stays listed, as done.
+    // Fired, its prompt still waiting for GM: it stays listed, as done.
     expect(scheduler.rules().map((rule) => [rule.id, rule.state])).toEqual([
       [once.id, "completed"],
     ]);
-    const [row] = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const [row] = inbox.allFor(GM_RECIPIENT);
     if (!row) throw new Error("the fire was not delivered");
 
     scheduler.noteDecision({
@@ -389,8 +389,8 @@ describe("Scheduler (R3)", () => {
       startedAt: at + 2,
       endedAt: at + 3,
       producer: {
-        actor: "firstmate",
-        role: "firstmate",
+        actor: "gm",
+        role: "gm",
         model: null,
         accountId: null,
         thinkingLevel: null,
@@ -426,14 +426,14 @@ describe("Scheduler (R3)", () => {
     expect(scheduler.rules()).toEqual([]);
     expect(scheduler.history(once.id)).toEqual([]);
     expect(events.at(-1)).toEqual({
-      type: "firstmate_note",
+      type: "gm_note",
       text: "Automation finished and removed - Cert",
     });
   });
 
-  // The captain's ask: "An automation's history lists each run's own tasks
+  // The person's ask: "An automation's history lists each run's own tasks
   // once" - two rules due at 3 AM, handled in one turn, each listed both
-  // runs' tasks (INF-1582's audit).
+  // runs' tasks (an earlier task's audit).
   it("links each run a turn handled to the tasks its own rule started, not the other's", () => {
     const db = openInMemoryDatabase();
     const store = new ScheduleStore(db);
@@ -441,7 +441,7 @@ describe("Scheduler (R3)", () => {
     const tasks = new TaskService({ db, strict: true });
     const scheduler = new Scheduler({
       store,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       inbox,
       broadcastEvent: () => {},
       startedBy: (taskId) => tasks.capture.automationStart(taskId),
@@ -460,7 +460,7 @@ describe("Scheduler (R3)", () => {
       "Nightly development velocity audit",
     );
     scheduler.tick(Math.max(audit.nextFire, velocity.nextFire) + 1);
-    const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const rows = inbox.allFor(GM_RECIPIENT);
     expect(rows).toHaveLength(2);
 
     // One turn reads both runs, starts one task for each and steers an
@@ -474,7 +474,7 @@ describe("Scheduler (R3)", () => {
       ruleId: audit.id,
       run: auditRun?.id,
     });
-    // INF-7712 part 1: work filed from the audit's report keeps its run, and
+    // Work filed from the audit's report keeps its run, and
     // a task an older run of the same rule led to is not this run's.
     seedTask(tasks, { id: "fix-task", title: "Fix the stale session reader", status: "running" });
     tasks.capture.saveOrigin("fix-task", { kind: "report", taskId: "audit-task" });
@@ -507,7 +507,7 @@ describe("Scheduler (R3)", () => {
     ]);
   });
 
-  // INF-7712 part 1: a turn that served one run lists what it touched, but a
+  // A turn that served one run lists what it touched, but a
   // task kept with another run of the rule is that run's alone.
   it("leaves a task kept with another run out of a turn that served one run", () => {
     const db = openInMemoryDatabase();
@@ -516,7 +516,7 @@ describe("Scheduler (R3)", () => {
     const tasks = new TaskService({ db, strict: true });
     const scheduler = new Scheduler({
       store,
-      notify: (wake, origin) => inbox.enqueue(FIRSTMATE_RECIPIENT, wake, undefined, origin),
+      notify: (wake, origin) => inbox.enqueue(GM_RECIPIENT, wake, undefined, origin),
       inbox,
       broadcastEvent: () => {},
       startedBy: (taskId) => tasks.capture.automationStart(taskId),
@@ -528,7 +528,7 @@ describe("Scheduler (R3)", () => {
       "Nightly session audit",
     );
     scheduler.tick(audit.nextFire + 1);
-    const rows = inbox.allFor(FIRSTMATE_RECIPIENT);
+    const rows = inbox.allFor(GM_RECIPIENT);
     const run = store.runByInbox(rows[0]?.id ?? 0);
     const startedAt = Date.now();
     seedTask(tasks, { id: "this-run", title: "Audit last day's sessions", status: "running" });
@@ -569,16 +569,14 @@ describe("Scheduler (R3)", () => {
     expect(scheduler.cancel(record.id)).toBe(true);
     expect(scheduler.cancel(record.id)).toBe(false);
     const cancelNote = events.filter(
-      (event) => event.type === "firstmate_note" && event.text.includes("cancelled"),
+      (event) => event.type === "gm_note" && event.text.includes("cancelled"),
     );
-    expect(cancelNote).toEqual([
-      { type: "firstmate_note", text: "Schedule cancelled - hourly check" },
-    ]);
+    expect(cancelNote).toEqual([{ type: "gm_note", text: "Schedule cancelled - hourly check" }]);
     expect(scheduler.list()).toEqual([]);
   });
 
-  // INF-752: a change the dispatcher runs (Settings → Automation, or the
-  // first mate's catalog line) says its words as the dispatcher's trail, so
+  // A change the dispatcher runs (Settings → Automation, or the
+  // GM's catalog line) says its words as the dispatcher's trail, so
   // Activity shows one line naming who made it, never a second of its own.
   it("gives a change's words to a caller that keeps its trail, and adds no line of its own", () => {
     const { scheduler, events } = setup();
@@ -610,7 +608,7 @@ describe("Scheduler (R3)", () => {
     expect(events).toEqual([]);
   });
 
-  // INF-7712's approved plan, part 3: a typed standing answer per rule and
+  // An approved plan, part 3: a typed standing answer per rule and
   // kind, the one new saved setting; leaving it out of a save keeps it.
   it("keeps a rule's standing answers to offers to start work across a restart and an edit that leaves them out, and clears them on {}", () => {
     const store = new ScheduleStore(openInMemoryDatabase());
@@ -654,13 +652,13 @@ describe("Scheduler (R3)", () => {
     scheduler.start(ticker);
     scheduler.start(ticker);
     expect(fired).toEqual([
-      `[fm-op] scheduled by automation ${record.id} (catch-up - missed while HeyGM was closed): ticker check`,
+      `[gm-op] scheduled by automation ${record.id} (catch-up - missed while HeyGM was closed): ticker check`,
     ]);
 
     clock += 30 * 60_000;
     ticker.tick();
     expect(fired).toHaveLength(2);
-    expect(fired[1]).toBe(`[fm-op] scheduled by automation ${record.id}: ticker check`);
+    expect(fired[1]).toBe(`[gm-op] scheduled by automation ${record.id}: ticker check`);
 
     // Stopped, the schedule leaves the ticker; the name is free again.
     scheduler.stop();
@@ -678,7 +676,7 @@ it("runs a game's player messages again each day, and a put-off card's rule once
   const scheduler = new Scheduler({
     store,
     notify: () => {
-      throw new Error("no first mate turn");
+      throw new Error("no GM turn");
     },
     broadcastEvent: () => {},
     raise: (card) => raised.push(card),

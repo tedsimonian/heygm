@@ -1,13 +1,13 @@
 import Foundation
 
 extension PhoneSceneRoster {
-    /// Each crewmate's remembered orbit and seat on one computer, and each program ring's seat on the first orbit,
+    /// Each helper's remembered orbit and seat on one computer, and each program ring's seat on the first orbit,
     /// chosen as the desktop chooses them (orbit.ts: spawn, fillPlaneVacancies, respacePlanes, openPlaneSlot).
     /// A seat is an angle at the scene's start; the plane's own turn is added when it is drawn.
     struct SeatBook {
         struct Seat { var plane: Int; var slot: Double; let order: Int }
-        private enum Occupant { case crew(String), mark(String) }
-        private(set) var crew: [String: Seat] = [:]
+        private enum Occupant { case studio(String), mark(String) }
+        private(set) var studio: [String: Seat] = [:]
         private(set) var marks: [String: Double] = [:]
         private var hidden = Set<String>()
         private var next = 0
@@ -16,21 +16,21 @@ extension PhoneSceneRoster {
 
         init() {}
         /// A new scene, as the desktop's boot roster: everyone seated in creation order, then evenly spaced.
-        init(crew ids: [String], marks roots: [String]) {
-            for id in ids { crew[id] = Seat(plane: arrivalPlane(), slot: 0, order: next); next += 1 }
+        init(studio ids: [String], marks roots: [String]) {
+            for id in ids { studio[id] = Seat(plane: arrivalPlane(), slot: 0, order: next); next += 1 }
             for id in roots { marks[id] = 0 }
             space()
         }
 
-        var isEmpty: Bool { crew.isEmpty && marks.isEmpty }
-        /// Crew on each orbit: what sizes the growing ring.
-        var counts: [Int] { planes.indices.map { plane in crew.values.filter { $0.plane == plane }.count } }
+        var isEmpty: Bool { studio.isEmpty && marks.isEmpty }
+        /// Studio on each orbit: what sizes the growing ring.
+        var counts: [Int] { planes.indices.map { plane in studio.values.filter { $0.plane == plane }.count } }
 
         /// One read of the board: departures leave first, then each arrival takes its seat in creation order, then new program rings.
-        mutating func update(crew ids: [String], marks roots: [String]) {
+        mutating func update(studio ids: [String], marks roots: [String]) {
             let present = Set(ids), rooted = Set(roots)
             for (id, _) in roster() where !present.contains(id) {
-                crew[id] = nil
+                studio[id] = nil
                 fillVacancies(); respace()
             }
             let ended = marks.keys.filter { !rooted.contains($0) }
@@ -38,9 +38,9 @@ extension PhoneSceneRoster {
                 for id in ended { marks[id] = nil }
                 respace()
             }
-            for id in ids where crew[id] == nil {
+            for id in ids where studio[id] == nil {
                 let empty = isEmpty, plane = arrivalPlane()
-                crew[id] = Seat(plane: plane, slot: openSlot(plane), order: next); next += 1
+                studio[id] = Seat(plane: plane, slot: openSlot(plane), order: next); next += 1
                 respace()
                 // An empty stage spaces its first arrival from the orbit's own phase.
                 if empty { space() }
@@ -57,10 +57,10 @@ extension PhoneSceneRoster {
         /// Drawing seats remember visible order independently of the logical book's allocation and growth.
         mutating func synchronize(_ logical: Self) {
             var changed = false
-            for id in Array(crew.keys) where logical.crew[id] == nil { crew[id] = nil; hidden.remove(id); changed = true }
+            for id in Array(studio.keys) where logical.studio[id] == nil { studio[id] = nil; hidden.remove(id); changed = true }
             for item in logical.roster() {
-                if crew[item.id]?.plane != item.seat.plane {
-                    crew[item.id] = Seat(plane: item.seat.plane, slot: openSlot(item.seat.plane), order: item.seat.order)
+                if studio[item.id]?.plane != item.seat.plane {
+                    studio[item.id] = Seat(plane: item.seat.plane, slot: openSlot(item.seat.plane), order: item.seat.order)
                     changed = true
                 }
             }
@@ -68,12 +68,12 @@ extension PhoneSceneRoster {
             for id in logical.marks.keys.sorted() where marks[id] == nil { marks[id] = openSlot(0); changed = true }
             if changed { respace() }
         }
-        /// Only occupants actually drawn here take angular space. Returning crew enter the widest visible gap.
+        /// Only occupants actually drawn here take angular space. Returning studio enter the widest visible gap.
         mutating func show(excluding next: Set<String>) {
             guard hidden != next else { return }
             for item in roster() where hidden.contains(item.id) && !next.contains(item.id) {
                 let slot = openSlot(item.seat.plane)
-                crew[item.id]?.slot = slot
+                studio[item.id]?.slot = slot
                 hidden.remove(item.id)
             }
             hidden = next
@@ -81,36 +81,36 @@ extension PhoneSceneRoster {
         }
 
         private func roster() -> [(id: String, seat: Seat)] {
-            crew.map { (id: $0.key, seat: $0.value) }.sorted { $0.seat.order < $1.seat.order }
+            studio.map { (id: $0.key, seat: $0.value) }.sorted { $0.seat.order < $1.seat.order }
         }
-        /// Fill each orbit's seats before opening the next; past both, the orbit with fewer crew, the first on a tie.
+        /// Fill each orbit's seats before opening the next; past both, the orbit with fewer studio, the first on a tie.
         private func arrivalPlane() -> Int {
             let counts = counts
             return counts.indices.first { counts[$0] < planes[$0].capacity } ?? counts.indices.min { counts[$0] < counts[$1] } ?? 0
         }
-        /// Every occupant of a plane: its crew in arrival order, and on the first orbit the program rings too.
+        /// Every occupant of a plane: its studio in arrival order, and on the first orbit the program rings too.
         private func occupants(_ plane: Int) -> [(who: Occupant, slot: Double)] {
-            let crew = roster().filter { $0.seat.plane == plane && !hidden.contains($0.id) }.map { (who: Occupant.crew($0.id), slot: $0.seat.slot) }
-            return plane == 0 ? crew + marks.keys.sorted().map { (who: Occupant.mark($0), slot: marks[$0]!) } : crew
+            let studio = roster().filter { $0.seat.plane == plane && !hidden.contains($0.id) }.map { (who: Occupant.studio($0.id), slot: $0.seat.slot) }
+            return plane == 0 ? studio + marks.keys.sorted().map { (who: Occupant.mark($0), slot: marks[$0]!) } : studio
         }
         private mutating func set(_ who: Occupant, _ slot: Double) {
             switch who {
-            case .crew(let id): crew[id]?.slot = slot
+            case .studio(let id): studio[id]?.slot = slot
             case .mark(let id): marks[id] = slot
             }
         }
         private static func wrapped(_ angle: Double) -> Double {
             (angle.truncatingRemainder(dividingBy: tau) + tau).truncatingRemainder(dividingBy: tau)
         }
-        /// A crewmate leaving an earlier orbit is replaced by the oldest on a later one.
+        /// A helper leaving an earlier orbit is replaced by the oldest on a later one.
         private mutating func fillVacancies() {
             for plane in 0..<(planes.count - 1) {
-                var count = crew.values.filter { $0.plane == plane }.count
+                var count = studio.values.filter { $0.plane == plane }.count
                 while count < planes[plane].capacity {
                     let roster = roster()
                     guard let mover = (plane + 1..<planes.count).compactMap({ source in roster.first { $0.seat.plane == source } }).first else { break }
                     let slot = openSlot(plane)
-                    crew[mover.id]?.slot = slot; crew[mover.id]?.plane = plane
+                    studio[mover.id]?.slot = slot; studio[mover.id]?.plane = plane
                     count += 1
                 }
             }
@@ -145,17 +145,17 @@ extension PhoneSceneRoster {
             }
             return best
         }
-        /// Each orbit evenly from its phase, the program rings spread among the crew, never bunched.
+        /// Each orbit evenly from its phase, the program rings spread among the studio, never bunched.
         private mutating func space() {
             for plane in planes.indices {
-                let crew = roster().filter { $0.seat.plane == plane }.map { Occupant.crew($0.id) }
+                let studio = roster().filter { $0.seat.plane == plane }.map { Occupant.studio($0.id) }
                 let rings = plane == 0 ? marks.keys.sorted().map { Occupant.mark($0) } : []
-                let total = crew.count + rings.count
+                let total = studio.count + rings.count
                 var c = 0, m = 0
                 for i in 0..<total {
                     let due = m < rings.count && i >= Int((Double(m) + 0.5) * Double(total) / Double(rings.count))
                     let who: Occupant
-                    if (due || c >= crew.count) && m < rings.count { who = rings[m]; m += 1 } else { who = crew[c]; c += 1 }
+                    if (due || c >= studio.count) && m < rings.count { who = rings[m]; m += 1 } else { who = studio[c]; c += 1 }
                     set(who, Double(i) / Double(total) * Self.tau + planes[plane].phase)
                 }
             }

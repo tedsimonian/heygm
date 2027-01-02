@@ -1,8 +1,8 @@
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { afterEach, expect, it } from "vitest";
-import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { fakeHelper, setup } from "../../../tests/helpers/studioHarness";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
@@ -20,7 +20,7 @@ const lowMerges: MergeDirection = {
   id: "d-meter-low",
   text: "In meter, a change rated low on every risk dimension merges on its own once all checks pass.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -28,7 +28,7 @@ const undoAsks: MergeDirection = {
   id: "d-meter-undo",
   text: "In meter, a change rated high on Undo asks me before it merges.",
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
@@ -36,14 +36,14 @@ const sweep: MergeDirection = {
   id: "d-meter-sweep",
   text: 'In meter, a fix started by the daily 2 AM backlog fix sweep merges on its own once all checks pass, "unless any risk assessment dimension is high".',
   revision: 1,
-  origin: "captain-turn",
+  origin: "person-turn",
   heard: { from: "turn" },
   scope: "meter",
 };
 
 /** A merge-directions owner whose model answers every reading merge-all-low and records what it was asked. */
 function owner(directions: MergeDirection[], on = { use: true }) {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   const project = seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -108,8 +108,8 @@ const readsOf = (asked: { questions: Record<string, DecisionQuestion>; state: De
     .filter((a) => a.questions.reading)
     .map((a) => JSON.parse(String(a.state.facts.direction)).id);
 
-// The captain chose "Read each direction once, when its words are added or
-// change, and keep the reading" (INF-14691): a read ahead reads each direction
+// The person chose "Read each direction once, when its words are added or
+// change, and keep the reading": a read ahead reads each direction
 // with no kept reading, so the merge offer that follows asks only its own question.
 it("reads ahead each direction without a kept reading, and skips one already kept", async () => {
   const { merge, asked } = owner([lowMerges]);
@@ -153,7 +153,7 @@ it("asks only the merge question at an offer once every reading was read ahead",
   expect(asked.map((a) => Object.keys(a.questions))).toEqual([["merge"]]);
 });
 
-// A direction naming an automation, such as the captain's backlog sweep
+// A direction naming an automation, such as the person's backlog sweep
 // direction, is matched by the run's rule name and schedule, served in
 // English whatever the app's language, since the run's id alone is random.
 it("serves an automation run's rule name and schedule in English to the merge question", async () => {
@@ -188,7 +188,7 @@ it("serves an automation run's rule name and schedule in English to the merge qu
   });
 });
 
-// INF-15759: a backlog task the 2 AM sweep starts was filed by something
+// A backlog task the 2 AM sweep starts was filed by something
 // else, so the merge question was served no sweep run and the sweep
 // direction never applied. The run that started the work is served.
 it("serves the run that started a backlog task, not only the one that filed it", async () => {

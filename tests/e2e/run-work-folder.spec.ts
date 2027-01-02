@@ -5,9 +5,9 @@ import { expect, test } from "@playwright/test";
 import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import { deviceFolders } from "../../src/core/computers/folders";
 import { DevicePairing } from "../../src/core/devices/pairing";
-import { joinHome } from "../../src/core/helper/join";
-import { helperWords } from "../../src/core/helper/words";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/controlProfile";
+import { joinHome } from "../../src/core/workMode/join";
+import { workModeWords } from "../../src/core/workMode/words";
 import { git } from "../../src/core/workspace/git";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { claimedPort } from "../helpers/claimedPort";
@@ -15,7 +15,7 @@ import { folderDigest } from "../helpers/folderDigest";
 import { startPlacedHome } from "../helpers/placedHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
-import { type HelperRun, startHelper } from "./helperRun";
+import { startWorkMode, type WorkModeRun } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
 import { openAddProject } from "./projects";
@@ -32,7 +32,7 @@ import {
 import { openSettingsPlace } from "./settingsPlaces";
 
 /**
- * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
+ * The outside request's ask (an approved plan, part folder-elsewhere):
  * a folder that exists only on a computer that runs work, with no remote,
  * added as a project at the home (docs/fleet.md, "A folder on another
  * computer"). The home is this process; the computer that runs work is the
@@ -40,7 +40,7 @@ import { openSettingsPlace } from "./settingsPlaces";
  * throwaway one.
  */
 
-const runs: HelperRun[] = [];
+const runs: WorkModeRun[] = [];
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
   await Promise.all(runs.splice(0).map((run) => run.stop()));
@@ -130,7 +130,7 @@ test("a folder on a computer that runs work is copied into the home's projects f
   const running = work(["run"], me.env);
   await expect
     .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
-    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+    .toContain(workModeWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.devices.inReach(deviceId)).toBe(true);
   // The home's port answers this computer's folders with these orders over the link (`folderComputersOf`).
   const files = home.files;
@@ -207,7 +207,7 @@ test("Settings' Add project offers Folder on each computer that runs work, check
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const started = startHelper({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
+  const started = startWorkMode({ dataDir, say: () => {}, retryMs: [50], log: () => {} });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
   await expect

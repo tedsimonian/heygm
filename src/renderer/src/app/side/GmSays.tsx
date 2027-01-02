@@ -22,8 +22,8 @@ export function GmSays() {
   const quiet = useQuietStudio();
   const cardUp = useCardUp();
   const chat = useChatShown();
-  const busy = useShellStore((s) => s.firstmateBusy);
-  const writing = useShellStore((s) => s.firstmateWriting !== null);
+  const busy = useShellStore((s) => s.gmBusy);
+  const writing = useShellStore((s) => s.gmWriting !== null);
   const waits = useShellStore((s) => s.lastTurn !== null && !s.lastTurn.reply);
   const unread = useUnreadAnswer();
   const words = !busy
@@ -39,11 +39,11 @@ export function GmSays() {
   return (
     <button
       type="button"
-      className="fm-gm-says"
+      className="gm-gm-says"
       data-gm-says=""
       onClick={() => useShellStore.getState().focusMainMessage()}
     >
-      <i className="fm-lamp" data-tone={busy ? "work" : "done"} aria-hidden="true" />
+      <i className="gm-lamp" data-tone={busy ? "work" : "done"} aria-hidden="true" />
       <span role="status">{words}</span>
     </button>
   );

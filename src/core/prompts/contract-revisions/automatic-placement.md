@@ -1,6 +1,6 @@
 # Automatic placement declarations
 
-FI3-1694 implements the captain's choice to select a computer for each new task and keep it there, preserving explicit task choices and requested model quality.
+An earlier task implements the person's choice to select a computer for each new task and keep it there, preserving explicit task choices and requested model quality.
 The task tools accept declared systems, architectures, exact program names and advisory demand profiles; `automatic` is a start-only Runs on choice.
 `create_task.placement_requirements` owns the requirements guidance; the top-level spawn and update parameters refer to it from descriptions the Claude client actually serves.
 Spawn keeps its two existing groups one level deep; its thirteenth top-level parameter carries the requirements into the stored work shape.

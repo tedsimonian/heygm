@@ -8,7 +8,7 @@ import type { LaunchRecord } from "../storage/settingsStore";
  * boundary catches a throw; it does not catch a render loop that wedges
  * the window, and it does not catch a server module that takes the process
  * down. The honest recovery for both is the same: notice that the app is
- * not surviving its own launch, and come up with the captain's own panels
+ * not surviving its own launch, and come up with the person's own panels
  * off, where the switch in Settings puts them back.
  *
  * The signal is a marker, not a stack trace, because the app cannot write
@@ -28,7 +28,7 @@ import type { LaunchRecord } from "../storage/settingsStore";
  *
  * It owns no policy beyond that. What the app DOES with `safeMode` - write
  * the switch off with reason `safe-mode`, say so in the feed and in the
- * Firstmate's context - is `createServices`'s, so this stays one testable
+ * GM's context - is `createServices`'s, so this stays one testable
  * decision over one row.
  */
 
@@ -52,7 +52,7 @@ export type LaunchWatchOptions = {
 export type LaunchVerdict = {
   /** Consecutive launches that ended before settling, this one excluded. */
   earlyCrashes: number;
-  /** Whether this launch comes up with the captain's own panels off. */
+  /** Whether this launch comes up with the person's own panels off. */
   safeMode: boolean;
 };
 

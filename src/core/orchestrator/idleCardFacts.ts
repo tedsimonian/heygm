@@ -1,9 +1,9 @@
-import { type CardPlace, keepsCaptainTurn, shownToCaptain } from "@shared/cardPlace";
+import { type CardPlace, keepsPersonTurn, shownToPerson } from "@shared/cardPlace";
 import { type Card, cardWord, mergeHeldOn } from "@shared/cards";
 import { cardEmitter } from "./cardIds";
 import { asksAbout } from "./reviewCard";
 
-/** Open is a lifecycle fact, not a witness that the captain has something to answer. */
+/** Open is a lifecycle fact, not a witness that the person has something to answer. */
 export function idleCardFacts(
   cards: Iterable<Card>,
   placeOf: (id: string) => CardPlace | undefined,
@@ -12,7 +12,7 @@ export function idleCardFacts(
   decisionRef: string | undefined,
   waiting: boolean,
   finished: boolean,
-  /** The plan card its Critique press sent away, which keeps the captain's turn as a card up does. */
+  /** The plan card its Critique press sent away, which keeps the person's turn as a card up does. */
   away?: string,
 ) {
   let decision = false;
@@ -26,17 +26,17 @@ export function idleCardFacts(
     const about = asksAbout(card, taskId, tasks);
     if (!named && !about) continue;
     const holdsDecision = named || cardWord(card) === "decision";
-    const crew = about && cardEmitter(card.id, card.taskId ?? taskId) === "crewmate";
+    const studio = about && cardEmitter(card.id, card.taskId ?? taskId) === "helper";
     const place = placeOf(card.id);
     const sentAway = card.id === away;
-    if (!keepsCaptainTurn(place) && !sentAway) continue;
+    if (!keepsPersonTurn(place) && !sentAway) continue;
     any = true;
     decision ||= holdsDecision;
     asks ||= holdsDecision && !mergeHeldOn(card);
-    own ||= crew;
-    if (holdsDecision || waiting || (finished && crew)) {
+    own ||= studio;
+    if (holdsDecision || waiting || (finished && studio)) {
       // A card away for its critique comes back by itself, never one he put aside.
-      if (sentAway || shownToCaptain(place)) shown = true;
+      if (sentAway || shownToPerson(place)) shown = true;
       else aside = true;
     }
   }

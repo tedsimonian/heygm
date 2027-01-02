@@ -13,7 +13,7 @@ const OPENAI_KEY = ["sk", "pasted-by-the-person"].join("-");
 
 /**
  * OpenCode Go refuses a generation request that carries no
- * x-opencode-session (INF-6873). The decision walk's one-shot question
+ * x-opencode-session. The decision walk's one-shot question
  * session is the session most easily opened without one, so this opens
  * it on an OpenCode Go model, through the account's own runtime with only
  * the provider's address moved to a local stand-in, and reads what arrived.

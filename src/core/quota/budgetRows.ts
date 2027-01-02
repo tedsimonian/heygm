@@ -110,7 +110,7 @@ export function budgetCopiesOf(signIns: ComputerSignIns | null | undefined): Bud
  * home's standing no_headroom hold on the copy's account until the period
  * ends, since placed work reads the copy's cut-off, not the home's
  * (docs/quota.md, "A spending budget"). The home's hold keeps the moment it
- * began across readings, and the first mate hears of a hold once per that
+ * began across readings, and the GM hears of a hold once per that
  * moment, so the copy's must keep it too.
  */
 export function withBudgetRows(

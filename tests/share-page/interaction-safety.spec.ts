@@ -4,7 +4,7 @@ import { SHARE_TEST } from "./server";
 
 const words = catalog("en");
 
-// The shared-card live probe (INF-14511) exercises the confirmation boundary from inside a drawn card.
+// The shared-card live probe exercises the confirmation boundary from inside a drawn card.
 for (const [kind, link] of [
   ["loopback hostname", () => `${SHARE_TEST.collector}/office-hours`],
   ["loopback IP", () => `http://127.0.0.1:${SHARE_TEST.collectorPort}/office-hours`],
@@ -69,8 +69,8 @@ test("typing cannot change any text field inside a shared card", async ({ page }
     ...envelope(1),
     html: `<fieldset><legend>When should we meet?</legend>
 <label><input type="radio" name="time" value="tuesday"> Tuesday</label>
-<label><input type="radio" name="time" value="other" data-inf-write-in> Something else</label>
-<label>Another time <input type="text" name="time" data-inf-write-in></label>
+<label><input type="radio" name="time" value="other" data-gm-write-in> Something else</label>
+<label>Another time <input type="text" name="time" data-gm-write-in></label>
 </fieldset>
 <label>Session title <input type="text" value="Design review"></label>
 <label>Agenda <textarea>Review card layouts</textarea></label>

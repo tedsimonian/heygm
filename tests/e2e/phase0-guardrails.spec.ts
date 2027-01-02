@@ -32,7 +32,7 @@ test("carries the exact section 4 CSP and enforces it against injected scripts",
   // evaluation, which is CSP-exempt): with script-src 'self' and no
   // 'unsafe-inline' in the built app, the payload must never run.
   const inlineExecuted = await page.evaluate(() => {
-    const marker = "__fm_csp_probe__";
+    const marker = "__gm_csp_probe__";
     const script = document.createElement("script");
     script.textContent = `window["${marker}"] = true;`;
     document.body.appendChild(script);
@@ -72,10 +72,10 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
   const { page } = launched;
   const probe = await page.evaluate(() => {
     const win = window as unknown as Record<string, unknown>;
-    // The bridge under HeyGM's name, and under Firstmate 3000's beside
+    // The bridge under HeyGM's name, and under GM 3000's beside
     // it: the same keys, and neither can be swapped out.
     let reassigned = false;
-    for (const name of ["heygm", "firstmate"]) {
+    for (const name of ["heygm", "gm"]) {
       try {
         win[name] = null;
         reassigned ||= win[name] === null;
@@ -87,7 +87,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
       processAbsent: typeof win.process === "undefined",
       requireAbsent: typeof win.require === "undefined",
       apiKeys: Object.keys(window.heygm ?? {}),
-      olderKeys: Object.keys(window.firstmate ?? {}),
+      olderKeys: Object.keys(window.gm ?? {}),
       repoKeys: Object.keys(window.heygm.repos),
       deviceKeys: Object.keys(window.heygm.devices),
       forgeKeys: Object.keys(window.heygm.forges),
@@ -118,7 +118,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "changeAddress",
     "controlFromHere",
     "directions",
-    "firstMates",
+    "gms",
     "fixWork",
     "followAdded",
     "homeAt",
@@ -137,7 +137,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "nearby",
     "onAddresses",
     "onDevices",
-    "onFirstMates",
+    "onGms",
     "onLocalTailscale",
     "onNearby",
     "onResources",
@@ -165,7 +165,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "setTailscale",
     "setUpHere",
     "setUpWork",
-    "showFirstMate",
+    "showGm",
     "shown",
     "signIns",
     "standby",
@@ -206,7 +206,7 @@ test("keeps node globals out of the page and exposes a tamper-proof bridge", asy
     "cards",
     "claudePolicy",
     "conversation",
-    "crew",
+    "studio",
     "devices",
     "events",
     "feed",
@@ -275,7 +275,7 @@ test("accepts no device while nothing is paired", async () => {
   // (docs/devices.md); a fresh launch has neither. The probe dials this
   // app's own port, never the one an installed app on this Mac holds, and
   // the launch claimed it for this worker, so no other process in the run
-  // can be listening there (INF-267).
+  // can be listening there.
   const { page, connectionPort } = launched;
   const health = await page.evaluate(() => window.heygm.app.healthcheck());
   expect(health.capabilities).toContain("connection");

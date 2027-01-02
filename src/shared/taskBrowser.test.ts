@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  CAPTAIN_CAPTION,
   heldHttpOffer,
   OWN_CAPTION,
+  PERSON_CAPTION,
   RETURNED_CAPTION,
   SIGN_IN_CAPTION,
   savedSignInLabel,
@@ -12,7 +12,7 @@ import {
   type TaskBrowserFact,
 } from "./taskBrowser";
 
-/** What a task's browser says it holds of the captain's own (docs/task-browser.md, "Signed-in sites"). */
+/** What a task's browser says it holds of the person's own (docs/task-browser.md, "Signed-in sites"). */
 
 const OPEN: Extract<TaskBrowserFact, { state: "open" }> = {
   state: "open",
@@ -22,7 +22,7 @@ const OPEN: Extract<TaskBrowserFact, { state: "open" }> = {
 };
 
 describe("the browser view's foot line", () => {
-  it("names a kept sign-in in use, after the captain's own control and before a page the captain handed back", () => {
+  it("names a kept sign-in in use, after the person's own control and before a page the person handed back", () => {
     expect(signInCaption(OPEN, false)).toBe(SIGN_IN_CAPTION);
     expect(signInCaption({ ...OPEN, returned: true }, false)).toBe(RETURNED_CAPTION);
     expect(signInCaption({ ...OPEN, returned: true, saved: ["aurora.example"] }, false)).toBe(
@@ -31,11 +31,11 @@ describe("the browser view's foot line", () => {
     expect(signInCaption({ ...OPEN, saved: ["aurora.example", "bank.example"] }, false)).toBe(
       "signed in on aurora.example and bank.example · kept on this computer",
     );
-    expect(signInCaption({ ...OPEN, saved: ["aurora.example"] }, true)).toBe(CAPTAIN_CAPTION);
+    expect(signInCaption({ ...OPEN, saved: ["aurora.example"] }, true)).toBe(PERSON_CAPTION);
   });
 
-  // The captain's answer on INF-4597's review: "Say the sign-in stays."
-  it("says what the captain signs in to in the kept profile stays, while they hold it and once handed back", () => {
+  // The person's answer on a review: "Say the sign-in stays."
+  it("says what the person signs in to in the kept profile stays, while they hold it and once handed back", () => {
     expect(signInCaption({ ...OPEN, kept: true }, true)).toBe(
       "what you sign in to here stays on this computer",
     );
@@ -55,9 +55,9 @@ describe("the browser view's foot line", () => {
     expect(savedSignInLabel("aurora.example")).toBe("Use my aurora.example sign-in");
   });
 
-  // The captain's answer on INF-1358's review: "Name the first mate's
+  // The person's answer on a review: "Name the GM's
   // computer, as other words on a second computer already do."
-  it("names the first mate's computer where a sign-in is kept, on a computer that controls it", () => {
+  it("names the GM's computer where a sign-in is kept, on a computer that controls it", () => {
     const place = { this: "Mac mini" };
     expect(signInRuleLegend("aurora.example", place)).toBe(
       "Your aurora.example sign-in stays on Mac mini. Later tasks:",

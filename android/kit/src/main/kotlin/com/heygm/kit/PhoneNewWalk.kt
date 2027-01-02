@@ -1,7 +1,7 @@
 package com.heygm.kit
 
 /**
- * "N new" on Home's pager (docs/android.md, "Home"), the walk the iPhone's `showNew` takes (INF-7399): each press shows
+ * "N new" on Home's pager (docs/android.md, "Home"), the walk the iPhone's `showNew` takes: each press shows
  * the first new card in the stack's order besides the shown one that the walk has not yet left or shown, and once it has
  * shown them all it goes away, whether or not their sightings reached the computer, rather than going round again. A card
  * the computer refused to mark stays new, so going round showed the same cards without end. Before it goes, it comes back

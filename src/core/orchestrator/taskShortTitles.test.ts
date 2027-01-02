@@ -1,47 +1,47 @@
 /**
- * A task's short title (the captain's ask for crew labels showing "a short
- * max-3-word desc of the task"; INF-13224's approved plan, part
+ * A task's short title (the person's ask for studio labels showing "a short
+ * max-3-word desc of the task"; an approved plan, part
  * task-short-title; docs/task-record.md, "A task's short title"). Whoever
- * writes a title writes it - the first mate's spawn, planned task and title
- * edit, a crewmate's follow-up and program (crewmatePrograms.test.ts) - and one past its room is refused
+ * writes a title writes it - the GM's spawn, planned task and title
+ * edit, a helper's follow-up and program (helperPrograms.test.ts) - and one past its room is refused
  * naming the room and its length, with nothing filed or changed. The board
  * and a task's detail carry it. Each case drives the supervisor's intake,
- * the crewmate's own tools or the record's writers, and reads the record.
+ * the helper's own tools or the record's writers, and reads the record.
  */
 
 import { SHORT_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it, vi } from "vitest";
+import { gmSeat } from "../../../tests/helpers/gmTools";
+import { GOOGLE_REQUEST, plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
-  fakeCrewmate,
-  fakeCrewTimersEachTest,
+  fakeHelper,
+  fakeStudioTimersEachTest,
   intentOf,
   setup,
   tick,
-} from "../../../tests/helpers/crewHarness";
-import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
-import { GOOGLE_REQUEST, plannerWithPlanCard } from "../../../tests/helpers/planCards";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { fileFollowupToolFor } from "../pi/crewmateTaskTools";
+} from "../../../tests/helpers/studioHarness";
+import { fileFollowupToolFor } from "../pi/helperTaskTools";
 import { bindTool } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
 import { TaskProtocol } from "../tasks/taskProtocol";
 import { seedProject } from "../workspace/seedProject";
-import type { CrewmateSpec } from "./crewSession";
+import type { HelperSpec } from "./studioSession";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-fakeCrewTimersEachTest();
+fakeStudioTimersEachTest();
 
 // Four words, the plan's own example of one word too many.
-const FOUR_WORDS = "Crew label setting choice";
+const FOUR_WORDS = "Studio label setting choice";
 // Three words, but 25 characters: one past the room.
 const LONG_WORDS = "Internationalization ab c";
 
-/** A crewmate on its first turn in "meter", with its follow-up tool bound. */
+/** A helper on its first turn in "meter", with its follow-up tool bound. */
 async function working() {
-  const h = setup(fakeCrewmate());
+  const h = setup(fakeHelper());
   seedProject(h.db, {
     id: "meter",
     name: "meter",
@@ -67,9 +67,9 @@ describe("a task's short title", () => {
     const h = await working();
     expect(h.tasks.get(h.taskId)?.shortTitle).toBe("Meter count");
     const planned = h.supervisor.intake.plan({
-      title: "Choose what crew labels show",
+      title: "Choose what studio labels show",
       shortTitle: "Helper labels",
-      intent: intentOf("let the user choose what crew labels show"),
+      intent: intentOf("let the user choose what studio labels show"),
       repoId: "meter",
     });
     expect(planned.shortTitle).toBe("Helper labels");
@@ -114,26 +114,26 @@ describe("a task's short title", () => {
       [LONG_WORDS, 3, 25],
     ] as const) {
       const named = `The short title is ${words} words and ${characters} characters, and a short title holds at most 3 words and 24 characters`;
-      // The first mate's spawn_crewmate and create_task.
+      // The GM's spawn_helper and create_task.
       await expect(
         h.supervisor.intake.commission({
-          title: "Choose what crew labels show",
+          title: "Choose what studio labels show",
           shortTitle,
-          intent: intentOf("let the user choose what crew labels show"),
+          intent: intentOf("let the user choose what studio labels show"),
           repoId: "meter",
         }),
       ).rejects.toThrow(`Nothing was spawned. ${named}`);
       expect(() =>
         h.supervisor.intake.plan({
-          title: "Choose what crew labels show",
+          title: "Choose what studio labels show",
           shortTitle,
-          intent: intentOf("let the user choose what crew labels show"),
+          intent: intentOf("let the user choose what studio labels show"),
           repoId: "meter",
         }),
       ).toThrow(`Nothing was filed. ${named}`);
-      // The first mate's update_task.
-      expect(() => h.tasks.updateFields(h.taskId, { shortTitle }, "firstmate")).toThrow(named);
-      // A crewmate's file_followup.
+      // The GM's update_task.
+      expect(() => h.tasks.updateFields(h.taskId, { shortTitle }, "gm")).toThrow(named);
+      // A helper's file_followup.
       expect(() =>
         h.followup({
           title: "Name the meter's unit in its label",
@@ -164,28 +164,28 @@ describe("a task's short title", () => {
       h.tasks.updateFields(
         h.taskId,
         { title: "Count every press on the meter", shortTitle: "Press count" },
-        "firstmate",
+        "gm",
       ),
     ).toContain('short title "Press count"');
     expect(h.tasks.get(h.taskId)?.shortTitle).toBe("Press count");
     // A new title without one: the old short title named the old title.
-    expect(
-      h.tasks.updateFields(h.taskId, { title: "Count presses while asleep" }, "firstmate"),
-    ).toContain("short title cleared");
+    expect(h.tasks.updateFields(h.taskId, { title: "Count presses while asleep" }, "gm")).toContain(
+      "short title cleared",
+    );
     expect(h.tasks.get(h.taskId)?.shortTitle).toBeNull();
     // A short title alone keeps the title.
-    h.tasks.updateFields(h.taskId, { shortTitle: "Asleep presses" }, "firstmate");
+    h.tasks.updateFields(h.taskId, { shortTitle: "Asleep presses" }, "gm");
     expect(h.tasks.get(h.taskId)).toMatchObject({
       title: "Count presses while asleep",
       shortTitle: "Asleep presses",
     });
     // An edit of other fields keeps it.
-    h.tasks.updateFields(h.taskId, { priority: 1 }, "firstmate");
+    h.tasks.updateFields(h.taskId, { priority: 1 }, "gm");
     expect(h.tasks.get(h.taskId)?.shortTitle).toBe("Asleep presses");
   });
 
-  it("reaches update_task and spawn_crewmate through the first mate's own tools as they name it, short_title", async () => {
-    const { tools, tasks } = await firstmateSeat();
+  it("reaches update_task and spawn_helper through the GM's own tools as they name it, short_title", async () => {
+    const { tools, tasks } = await gmSeat();
     const tool = (name: string) => {
       const found = tools.find((candidate) => candidate.name === name);
       if (!found) throw new Error(`the GM serves no ${name}`);
@@ -199,7 +199,7 @@ describe("a task's short title", () => {
     } as never);
     expect(text).toContain('short title "Press count"');
     expect(tasks.get("meter")?.shortTitle).toBe("Press count");
-    await tool("spawn_crewmate").run({
+    await tool("spawn_helper").run({
       title: "Name the meter's unit in its label",
       short_title: "Meter unit",
       goal: "The meter's label names its unit.",
@@ -209,9 +209,9 @@ describe("a task's short title", () => {
     expect(spawned?.shortTitle).toBe("Meter unit");
   });
 
-  it("reaches the follow-up through the crewmate's tool as it names it, short_title", async () => {
+  it("reaches the follow-up through the helper's tool as it names it, short_title", async () => {
     const h = await working();
-    const tool = bindTool(fileFollowupToolFor(), h.specs.at(-1) as CrewmateSpec);
+    const tool = bindTool(fileFollowupToolFor(), h.specs.at(-1) as HelperSpec);
     await tool.run({
       title: "Name the meter's unit in its label",
       short_title: "Meter unit",
@@ -283,7 +283,7 @@ describe("a task's short title", () => {
     const started = h.supervisor.startPlan(h.taskId, {
       changes: [
         { id: "record", short_title: "Record field" },
-        { id: "setting", title: "Let a person choose crew labels" },
+        { id: "setting", title: "Let a person choose studio labels" },
         { id: "docs", title: "Build the docs part" },
       ],
     });
@@ -293,7 +293,7 @@ describe("a task's short title", () => {
       h.tasks.get(started.filed.find((entry) => entry.id === id)?.task.id ?? "");
     expect(filed("record")?.shortTitle).toBe("Record field");
     expect(filed("setting")).toMatchObject({
-      title: "Let a person choose crew labels",
+      title: "Let a person choose studio labels",
       shortTitle: null,
     });
     expect(filed("docs")?.shortTitle).toBe("Label docs");

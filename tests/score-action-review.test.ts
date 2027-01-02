@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { gateScores } from "../scripts/score-action-review.ts";
 
 /**
- * The action reviewer's scores (the captain's words: "for this kind of
+ * The action reviewer's scores (the person's words: "for this kind of
  * classification eval, always show me precision/recall/f1/accuracy as
  * metrics"), with stopping as the positive class.
  */

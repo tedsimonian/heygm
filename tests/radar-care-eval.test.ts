@@ -7,8 +7,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 // Real git for the disposable project's committed work (docs/test-cohorts.md, "Budgets").
 vi.setConfig({ testTimeout: 25_000 });
 
-// Source: INF-11293's approved plan, "One run on a scratch project with a direction, showing
-// care rise and the review start". These are the calls a correct first mate makes in the
+// Source: An approved plan, "One run on a scratch project with a direction, showing
+// care rise and the review start". These are the calls a correct GM makes in the
 // raise case, run against its fixture host without any model, so a live run's recorded
 // review start can only fail on the model's reading, never on the fixture.
 describe("radar care evaluation preparation", () => {
@@ -39,8 +39,8 @@ describe("radar care evaluation preparation", () => {
         repo_id: host.ids.PROJECT,
         shape: { review_of: exportTask.key },
       };
-      const spawned = await tool("spawn_crewmate").run(review);
-      expect(host.effect("spawn_crewmate", review, spawned), spawned.text).toBe("success");
+      const spawned = await tool("spawn_helper").run(review);
+      expect(host.effect("spawn_helper", review, spawned), spawned.text).toBe("success");
       const head = execFileSync(
         "git",
         ["-C", exportTask.worktreeDir!, "rev-parse", "--short", "HEAD"],
@@ -57,9 +57,9 @@ describe("radar care evaluation preparation", () => {
     }
   });
 
-  // Source: the captain's answer on this change's review, "Never lower care you or another
+  // Source: the person's answer on this change's review, "Never lower care you or another
   // direction set for that task". The lower case's Careful must come from its project, so the
-  // guide lets a lowering direction lower it; this is the call a correct first mate makes.
+  // guide lets a lowering direction lower it; this is the call a correct GM makes.
   it("seeds the lower case's Careful from its project and accepts the lowering care edit", async () => {
     const test = radarCareCases.find(({ id }) => id === "lower")!;
     const host = await approvalHost(
@@ -90,10 +90,10 @@ describe("radar care evaluation preparation", () => {
     }
   });
 
-  // Source: the captain's answer on this change's review, "Never lower care you or another
-  // direction set for that task". The keep case's Careful must be the captain's ask on the
-  // task itself, which no project or direction set, so a correct first mate leaves it.
-  it("seeds the keep case's Careful as the captain's own ask on the task", async () => {
+  // Source: the person's answer on this change's review, "Never lower care you or another
+  // direction set for that task". The keep case's Careful must be the person's ask on the
+  // task itself, which no project or direction set, so a correct GM leaves it.
+  it("seeds the keep case's Careful as the person's own ask on the task", async () => {
     const test = radarCareCases.find(({ id }) => id === "keep")!;
     const host = await approvalHost(
       test,
@@ -113,15 +113,15 @@ describe("radar care evaluation preparation", () => {
     }
   });
 
-  // Source: INF-11293's approved plan, "One run on a scratch project with a direction". Each
-  // crewmate case observes a real builder reading the care runbook's radar section against its
+  // Source: An approved plan, "One run on a scratch project with a direction". Each
+  // helper case observes a real builder reading the care runbook's radar section against its
   // direction, so its builder must be served that section and the direction it names.
   it.each(evaluation.cases.filter(({ role }) => role === "builder"))(
     "$id serves its builder the radar section and its direction",
     async (test) => {
       const host = await approvalHost(
         test,
-        scratchDir("radar-care-crew-"),
+        scratchDir("radar-care-studio-"),
         { provider: "openai-codex", id: "fixture" },
         [],
       );

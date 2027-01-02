@@ -17,16 +17,16 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { runQueuedTaskAccountSwitch, type SwitchMove, switchTaskAccount } from "./accountSwitch";
 import { type ComputerMoveEligibility, moveHoldsLane } from "./computerMoveEligibility";
 import { type AppMoveCheck, ComputerMoves, type ReadMoveOptions } from "./computerMoves";
-import { briefCarriesPictures } from "./crewBrief";
-import type { MoveAsk, MoveTarget, TaskRuntime } from "./crewRuntime";
-import type { CrewmateSpec } from "./crewSession";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { EffortSwitches } from "./effortSwitches";
 import { ModelReroutes, type ModelWaitCause } from "./modelReroutes";
 import { moveAccount } from "./moveAccount";
 import { ModelWaitError, NotAcceptedError, notAccepted, OpenedNothingError } from "./moveErrors";
 import { repairShape } from "./repairLane";
 import { describeStatus } from "./settleService";
+import { briefCarriesPictures } from "./studioBrief";
+import type { MoveAsk, MoveTarget, TaskRuntime } from "./studioRuntime";
+import type { HelperSpec } from "./studioSession";
+import type { StudioSupervisorOptions } from "./studioSupervisorOptions";
 import {
   askOf,
   carryOnAskedLine,
@@ -93,44 +93,44 @@ export type TaskMovesHost = {
   forgetRuntime(taskId: string): void;
   /** Opens the task's conversation, as `actor` passes its door (`StayActor`). */
   resumeTask(taskId: string, actor: StayActor, move?: MoveTarget): Promise<TaskRuntime>;
-  /** Hand an idle crewmate what waits on its lane. */
+  /** Hand an idle helper what waits on its lane. */
   deliverPendingToTask(task: TaskRuntime): void;
   /** A lane's due rows go now, resuming the task if need be. */
   deliverLane(taskId: string): void;
-  /** Where a task's crewmate runs: the computer that runs work its record names, or this Mac. */
+  /** Where a task's helper runs: the computer that runs work its record names, or this Mac. */
   machineOf(taskId: string): string;
-  /** The task's computer refused an order for it until it is updated (`CrewUpdates.waitsForUpdateThere`). */
+  /** The task's computer refused an order for it until it is updated (`StudioUpdates.waitsForUpdateThere`). */
   waitsForUpdate(taskId: string): boolean;
   isPersonalTask(taskId: string): boolean;
   /** The work shape a task is routed by. */
   queuedShape(record: TaskRecord): WorkShape;
-  /** When work the crewmate's client started on its own began running, if it still runs. */
+  /** When work the helper's client started on its own began running, if it still runs. */
   clientJobStart(taskId: string): number | undefined;
   /** The background tasks the task's Claude client runs on this Mac now. */
   clientTaskCount(taskId: string): number;
   /** A model by its Settings name. */
   modelName(model: { provider: string; id: string }): string;
   beingUpdated(deviceId: string): boolean;
-  /** Something holds the task's lane now (`CrewFacts.laneHeld`), so it takes no new turn. */
+  /** Something holds the task's lane now (`StudioFacts.laneHeld`), so it takes no new turn. */
   laneHeld(taskId: string): boolean;
-  /** The spent allowance holding the task's lane now (`CrewFacts.spentHold`). */
+  /** The spent allowance holding the task's lane now (`StudioFacts.spentHold`). */
   spentHold(taskId: string): SpentHold | undefined;
   /** The account the started task is bound to on its computer, by `accountKeyOn`. */
   boundAccount(taskId: string): string | undefined;
   clearSignInCard(taskId: string): void;
   /** The app is quitting: no move starts now. */
   disposed(): boolean;
-  broadcastCrewCounts(): void;
-  /** The record's Switch now: the Crewmate tab's Stop, keeping a kept merge approval. */
+  broadcastStudioCounts(): void;
+  /** The record's Switch now: the Helper tab's Stop, keeping a kept merge approval. */
   stopForSwitch(taskId: string): Promise<{ ok: boolean; text?: string }>;
-  /** Hand a reopened crewmate what waits on its lane, or else a turn that carries on its work. */
+  /** Hand a reopened helper what waits on its lane, or else a turn that carries on its work. */
   carryOn(task: TaskRuntime): void;
-  /** Wakes the first mate with a typed fact about the task (`FirstmateHooks.notifyOp`). */
-  tellFirstmate(taskId: string, wake: TypedWake): void;
+  /** Wakes the GM with a typed fact about the task (`GmHooks.notifyOp`). */
+  tellGm(taskId: string, wake: TypedWake): void;
 };
 
 /**
- * A started task's moves (docs/helper.md, "Moving a started task"; INF-849):
+ * A started task's moves (docs/work-mode.md, "Moving a started task"):
  * to another provider between turns, and to another computer at a safe
  * pause, with its key, branch, working copy and record kept, and each
  * standing move driven one step further on the shared tick.
@@ -139,7 +139,7 @@ export type TaskMovesHost = {
  * callers reach them through the public methods it keeps.
  */
 export class TaskMoves {
-  /** Tasks moving to another provider now (INF-849). */
+  /** Tasks moving to another provider now. */
   private readonly moving = new Set<string>();
   /**
    * Each switch to another model running now, by task (`runMove`): a second
@@ -158,7 +158,7 @@ export class TaskMoves {
   readonly efforts: EffortSwitches;
 
   constructor(
-    private readonly options: CrewSupervisorOptions,
+    private readonly options: StudioSupervisorOptions,
     private readonly host: TaskMovesHost,
   ) {
     this.computers = new ComputerMoves(options, host, {
@@ -194,7 +194,7 @@ export class TaskMoves {
 
   /**
    * What a task routes among where it runs: on a computer that runs work,
-   * that computer's own sign-ins, never this Mac's (docs/helper.md, "Its own
+   * that computer's own sign-ins, never this Mac's (docs/work-mode.md, "Its own
    * sign-ins"), where one that has said nothing of them serves an empty pool.
    */
   private async poolWhere(taskId: string) {
@@ -235,14 +235,14 @@ export class TaskMoves {
 
   /**
    * The effort a move or a reopen asks for on `model` at `level`: the
-   * captain's word on the task, else the model's Settings choice, else the
+   * person's word on the task, else the model's Settings choice, else the
    * level's default.
    */
   private effortFor(
     record: TaskRecord,
     model: { provider: string; id: string },
     level: Slot,
-  ): NonNullable<CrewmateSpec["thinkingLevel"]> {
+  ): NonNullable<HelperSpec["thinkingLevel"]> {
     return (
       record.shape?.override_reasoning ??
       this.options.router?.reasoningChoice(model, level) ??
@@ -250,7 +250,7 @@ export class TaskMoves {
     );
   }
 
-  /** A provider as the captain names it, for words outside the move. */
+  /** A provider as the person names it, for words outside the move. */
   providerLabel(provider: string): string {
     return this.providerName(provider);
   }
@@ -276,11 +276,11 @@ export class TaskMoves {
   }
 
   /**
-   * Where a move would take a started task now (INF-849): the router's
+   * Where a move would take a started task now: the router's
    * evaluation for its own shape, with its current provider left out - or
    * the model named, as R0 pins one - never recorded. A task on a computer
    * that runs work is routed among that computer's own sign-ins. A task
-   * whose brief carries the captain's pictures moves only to a model that
+   * whose brief carries the person's pictures moves only to a model that
    * reads them (docs/routing.md, "Pictures"). A refusal is text: a task not
    * started or closed, one whose computer is out of reach, none that serves.
    */
@@ -342,9 +342,9 @@ export class TaskMoves {
   }
 
   /**
-   * Where a repair of an approved change opens (INF-10951 part 2,
+   * Where a repair of an approved change opens (an earlier task,
    * `repairLane.ts`): the router's choice for the task's shape as a grounded
-   * fix (rule R6), the captain's named model, premium ask and escalation
+   * fix (rule R6), the person's named model, premium ask and escalation
    * floor still winning, among the sign-ins where the task runs. The choice
    * is recorded as the task's newest routing row, and the record names its
    * model and account, before the fresh conversation opens on it. Undefined
@@ -395,11 +395,11 @@ export class TaskMoves {
     taskId: string,
     to: { model?: string; level?: Slot } | "now" | null,
   ): Promise<Answer> {
-    if (to === null) return this.keepModel(taskId, "captain");
+    if (to === null) return this.keepModel(taskId, "person");
     if (to === "now") return this.switchNowAsked(taskId);
     const { model, level } = to;
     return this.requestMove(taskId, {
-      by: "captain",
+      by: "person",
       ...(model ? { model } : {}),
       ...(level ? { level } : {}),
     });
@@ -407,12 +407,12 @@ export class TaskMoves {
 
   /** The record's Change now for a waiting change of effort, or with null its Keep (`EffortSwitches`). */
   switchEffort(taskId: string, to: "now" | null): Promise<Answer> | Answer {
-    return to === "now" ? this.efforts.now(taskId) : this.efforts.keep(taskId, "captain");
+    return to === "now" ? this.efforts.now(taskId) : this.efforts.keep(taskId, "person");
   }
 
   /**
-   * The record's Switch now, the captain's choice: the running turn ends as
-   * the Crewmate tab's Stop ends it, keeping a kept merge approval, the
+   * The record's Switch now, the person's choice: the running turn ends as
+   * the Helper tab's Stop ends it, keeping a kept merge approval, the
    * waiting switch runs at that turn's end, and the work carries on on the
    * new model (`carrying`). With no turn running, the switch runs at once.
    */
@@ -453,13 +453,13 @@ export class TaskMoves {
    */
   private carryOnAfterTurn(taskId: string, ask: MoveAsk): Answer {
     const record = this.options.tasks.get(taskId);
-    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
+    // i18n-exempt: a carry-on move's answer, served only to the GM as a tool answer (docs/i18n.md, "What stays English")
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
-    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
+    // i18n-exempt: a carry-on move's answer, served only to the GM as a tool answer (docs/i18n.md, "What stays English")
     if (this.alreadyMoving(taskId)) return { ok: false, text: `${handle} is already moving.` };
     this.waitForTurn(taskId, ask, undefined);
-    // i18n-exempt: a carry-on move's answer, served only to the first mate as a tool answer (docs/i18n.md, "What stays English")
+    // i18n-exempt: a carry-on move's answer, served only to the GM as a tool answer (docs/i18n.md, "What stays English")
     return { ok: true, text: `${handle} carries on at its level once its helper's turn ends.` };
   }
 
@@ -602,9 +602,9 @@ export class TaskMoves {
       this.options.accounts?.onlyHeld?.(taskId, model.provider, model.id, record.deviceId) !== true;
     if (carryOn && router && !kept)
       return {
-        // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+        // i18n-exempt: the GM's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
         refused: `${handle} has no level on its record to carry on at.`,
-        said: said("crewmateCarryOnNoLevel", { task: handle }),
+        said: said("helperCarryOnNoLevel", { task: handle }),
       };
     const routes = model !== undefined || level !== undefined || carryOn === true;
     if (!routes && !from)
@@ -649,31 +649,31 @@ export class TaskMoves {
     level: Slot,
   ): { refused: string; said: Said } {
     const reset = this.host.spentHold(taskId)?.resetsAt;
-    // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+    // i18n-exempt: the GM's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
     const when =
       reset !== undefined
         ? `its allowance resets at ${formatServedLocalTime(reset)}`
         : "its allowance's reset is not known";
     const task = handle;
     return {
-      // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
+      // i18n-exempt: the GM's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
       refused: `No model for ${level} work can take ${handle} now, so it stays where it runs and ${when}.`,
       said:
         reset !== undefined
-          ? said("crewmateCarryOnWaitsReset", {
+          ? said("helperCarryOnWaitsReset", {
               level: slotPart(level),
               task,
               // A weekly or monthly reset names its day, so it never reads as today's.
               time: resetWhen(reset, this.host.now()),
             })
-          : said("crewmateCarryOnWaitsResetUnknown", { level: slotPart(level), task }),
+          : said("helperCarryOnWaitsResetUnknown", { level: slotPart(level), task }),
     };
   }
 
   /**
-   * Move a started task to another provider (INF-849): the sign-in card's
+   * Move a started task to another provider: the sign-in card's
    * Move, update_task's model on started work, or the record's switch. It
-   * keeps its key, branch, working copy and record. A crewmate mid-turn
+   * keeps its key, branch, working copy and record. A helper mid-turn
    * switches once that turn ends, and is never cut short: the switch waits
    * on the record (`model_switch`), so a quit keeps it, and a new ask
    * replaces it. An ask for the model it already runs on ends a switch
@@ -685,7 +685,7 @@ export class TaskMoves {
     plan: Awaited<ReturnType<TaskMoves["planMove"]>>,
   ): Answer {
     if ("refused" in plan) {
-      const kept = "already" in plan && ask.by === "captain" && this.keepChoice(taskId, ask);
+      const kept = "already" in plan && ask.by === "person" && this.keepChoice(taskId, ask);
       if (kept) return kept;
       if ("already" in plan && this.options.tasks.get(taskId)?.shape?.model_switch)
         return this.keepModel(taskId, ask.by);
@@ -715,7 +715,7 @@ export class TaskMoves {
    * A move or switch under way, or a move to another computer. One that holds
    * the stay carries the conversation between computers, and one that landed
    * opens its new conversation first, so a switch waits for no turn there and
-   * is refused (the `model-switch` door, docs/helper/stay-holder.md).
+   * is refused (the `model-switch` door, docs/work-mode/stay-holder.md).
    */
   private alreadyMoving(taskId: string): boolean {
     return (
@@ -727,7 +727,7 @@ export class TaskMoves {
   }
 
   /**
-   * Saves a switch asked while the crewmate's turn runs, replacing one that
+   * Saves a switch asked while the helper's turn runs, replacing one that
    * waited, with one Activity line naming who asked and where it goes.
    */
   private waitForTurn(taskId: string, ask: MoveAsk, to: string | undefined): void {
@@ -749,7 +749,7 @@ export class TaskMoves {
     this.options.tasks.placement.setModelSwitch(taskId, next, {
       actor: ask.by,
       ...spentMoveLine(
-        ask.carryOn && !to && ask.by === "firstmate"
+        ask.carryOn && !to && ask.by === "gm"
           ? carryOnAskedLine()
           : switchAskedLine(ask.by, this.switchTarget(to)),
         ask.ranOut,
@@ -760,11 +760,11 @@ export class TaskMoves {
 
   /**
    * Keep: ends the switch waiting for the turn's end, so the task goes on
-   * on the model it runs on (the record's Keep, or the first mate's
+   * on the model it runs on (the record's Keep, or the GM's
    * update_task with an empty model). A switch already under way is past
    * keeping.
    */
-  keepModel(taskId: string, by: "captain" | "firstmate"): Answer {
+  keepModel(taskId: string, by: "person" | "gm"): Answer {
     const record = this.options.tasks.get(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
@@ -778,7 +778,7 @@ export class TaskMoves {
   }
 
   /**
-   * The captain's choice whose route lands on the model the task runs on
+   * The person's choice whose route lands on the model the task runs on
    * (the menu's Running model, or a level whose pick it is): kept on the
    * shape with no switch, ending one that waits, so the menu checks it and
    * a later reopen routes by it. Nothing when the shape already keeps it, or
@@ -796,18 +796,13 @@ export class TaskMoves {
       : levelPart(choice);
     this.carrying.delete(taskId);
     const line = choiceKeptLine(chose, running, waiting && this.switchTarget(waiting.to));
-    this.options.tasks.placement.setModelSwitch(
-      taskId,
-      null,
-      { actor: "captain", ...line },
-      choice,
-    );
+    this.options.tasks.placement.setModelSwitch(taskId, null, { actor: "person", ...line }, choice);
     return { ok: true as const, text: line.text };
   }
 
   /** A switch's target as its lines name it, or as another model when the ask named none. */
   private switchTarget(key: string | undefined): string | SaidPart {
-    return key ? this.offeringName(key) : saidPart("crewmateModelSwitchAnother");
+    return key ? this.offeringName(key) : saidPart("helperModelSwitchAnother");
   }
 
   /** A model as the record names it (`provider/id`), by its Settings name. */
@@ -849,7 +844,7 @@ export class TaskMoves {
   }
 
   /**
-   * The switch to run before a task with no crewmate opens again: one under
+   * The switch to run before a task with no helper opens again: one under
    * way, which the open joins, or one saved that a quit kept from its turn's
    * end. None while the task moves otherwise or the app quits, so an open
    * that asks again after it reaches its own open.
@@ -865,8 +860,8 @@ export class TaskMoves {
 
   /**
    * The switch waiting on the record runs now: at its turn's end, or before
-   * a task with no crewmate here opens again, as after a restart. `deliver`
-   * hands the reopened crewmate what waits on its lane; an open that
+   * a task with no helper here opens again, as after a restart. `deliver`
+   * hands the reopened helper what waits on its lane; an open that
    * delivers its own rows passes false. A run already under way is joined.
    */
   runWaitingSwitch(taskId: string, deliver = true): Promise<void> {
@@ -905,10 +900,10 @@ export class TaskMoves {
     this.switches.set(taskId, { run, view });
     const ended = () => {
       if (this.switches.get(taskId)?.run === run) this.switches.delete(taskId);
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
     };
     run.then(ended, ended);
-    this.host.broadcastCrewCounts();
+    this.host.broadcastStudioCounts();
     return run;
   }
 
@@ -937,7 +932,7 @@ export class TaskMoves {
         if (refused || "refused" in plan) {
           const words = "refused" in plan ? plan.said : undefined;
           this.options.broadcastEvent({
-            type: "firstmate_note",
+            type: "gm_note",
             text: refused ?? "",
             taskId,
             ...(words ? { said: words } : {}),
@@ -949,7 +944,7 @@ export class TaskMoves {
         // The footer names the pick once planning has it, not the ask's words.
         const live = this.switches.get(taskId);
         if (live) live.view = { ...live.view, to: this.host.modelName(choice) };
-        this.host.broadcastCrewCounts();
+        this.host.broadcastStudioCounts();
         const who = whoAsked(ask.by);
         preview.reasons.push(
           // i18n-exempt: a routing ledger reason, which no view shows (docs/routing.md, "Why this model")
@@ -1027,14 +1022,14 @@ export class TaskMoves {
       else if (deliver) this.host.deliverPendingToTask(resumed);
     } catch (caught) {
       // Its computer must be updated before it reopens: the task waits for
-      // that, and the wait already said so (`CrewUpdates.waitForUpdate`).
+      // that, and the wait already said so (`StudioUpdates.waitForUpdate`).
       if (computerBehind(caught) && this.host.waitsForUpdate(taskId)) return;
       const message = caught instanceof Error ? caught.message : String(caught);
-      this.options.tasks.note(taskId, said("recordNoteCrewMoveNotReopened", { message }), {
+      this.options.tasks.note(taskId, said("recordNoteStudioMoveNotReopened", { message }), {
         news: true,
       });
       this.options.broadcastEvent({
-        type: "firstmate_note",
+        type: "gm_note",
         text: `Task ${this.options.tasks.get(taskId)?.title ?? taskId} could not move: ${message}`,
         taskId,
       });
@@ -1047,7 +1042,7 @@ export class TaskMoves {
         if (now?.at === waitingAt) this.options.tasks.placement.setModelSwitch(taskId, null);
       }
       this.moving.delete(taskId);
-      this.host.broadcastCrewCounts();
+      this.host.broadcastStudioCounts();
     }
   }
 
@@ -1142,10 +1137,7 @@ export class TaskMoves {
     return this.computers.awayFact(record);
   }
 
-  cancelComputerMove(
-    taskId: string,
-    by: "captain" | "firstmate",
-  ): Promise<{ ok: boolean; text: string }> {
+  cancelComputerMove(taskId: string, by: "person" | "gm"): Promise<{ ok: boolean; text: string }> {
     return this.computers.cancelComputerMove(taskId, by);
   }
 
@@ -1170,7 +1162,7 @@ export class TaskMoves {
     return this.computers.driveComputerMoves();
   }
 
-  /** The close on a computer the open task left ran or kept something there (`PlacedCloses.closeThere`): its crewmate hears what, once per close. */
+  /** The close on a computer the open task left ran or kept something there (`PlacedCloses.closeThere`): its helper hears what, once per close. */
   tellLeftComputer(taskId: string, deviceId: string, report: LeftoversReport, order: string): void {
     this.computers.tellLeftComputer(taskId, deviceId, report, order);
   }

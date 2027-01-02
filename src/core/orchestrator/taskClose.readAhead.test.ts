@@ -1,6 +1,6 @@
 /**
- * A task's close waits for its read ahead (INF-17250): the close's own write
- * keeps where the task's time went, and the crewmate's sessions it reads for
+ * A task's close waits for its read ahead: the close's own write
+ * keeps where the task's time went, and the helper's sessions it reads for
  * that are taken in a slice at a time first. The wait comes before the close
  * changes anything, and a close that must record before anything yields has
  * it before its last look at what holds it.
@@ -91,7 +91,7 @@ describe("a close's read ahead", () => {
       expect(seen).toEqual({ ahead: 1, reads: 0 });
       expect(world.tasks.get(TASK)?.status).toBe("active");
       if (!ok)
-        world.cards.emitCrewmateCard(
+        world.cards.emitHelperCard(
           TASK,
           {
             id: "which-scale",

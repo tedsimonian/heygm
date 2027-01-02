@@ -11,12 +11,12 @@ import { taskEventActorSchema } from "./tasks";
  *
  * - a `decided` event, one per task a decision was about, all sharing the
  *   decision id as their `ref` and carrying `DecisionRecord` as `data`;
- * - the `data` of the `steered` and `interrupted` events the crew control
+ * - the `data` of the `steered` and `interrupted` events the studio control
  *   plane writes (`SteerEventData`, `InterruptEventData`).
  *
  * Nothing here is a copy of served text: the exact text lives once, in the
  * producer's own Pi session, and the record points at that entry and
- * fingerprints it. The captain's words are never copied into a record.
+ * fingerprints it. The person's words are never copied into a record.
  */
 
 export const DECISION_RECORD_SCHEMA = 1;
@@ -36,9 +36,9 @@ export const servedSegmentRecordSchema = z.object({
   origin: servedOriginSchema.optional(),
   /** The body's length in UTF-16 code units, as served. */
   length: z.number(),
-  /** The durable inbox row a wake or parked captain turn was delivered from. */
+  /** The durable inbox row a wake or parked person turn was delivered from. */
   inboxId: z.number().optional(),
-  /** That row's ref (a task id, a card id, `captain-turn`), verbatim. */
+  /** That row's ref (a task id, a card id, `person-turn`), verbatim. */
   ref: z.string().optional(),
 });
 export type ServedSegmentRecord = z.infer<typeof servedSegmentRecordSchema>;
@@ -62,9 +62,9 @@ export const decisionRecordSchema = z.object({
   startedAt: z.number(),
   endedAt: z.number(),
   producer: z.object({
-    /** The existing actor label: firstmate, supervisor, or host (a code-sorted repeat). */
+    /** The existing actor label: gm, supervisor, or host (a code-sorted repeat). */
     actor: taskEventActorSchema,
-    role: z.enum(["firstmate", "supervision"]),
+    role: z.enum(["gm", "supervision"]),
     model: z.object({ provider: z.string(), id: z.string() }).nullable(),
     accountId: z.string().nullable(),
     thinkingLevel: z.string().nullable(),
@@ -76,7 +76,7 @@ export const decisionRecordSchema = z.object({
     toolsSha: z.string().nullable(),
   }),
   /** What opened the decision, from the frame's own segment kinds. */
-  trigger: z.enum(["captain", "wake", "mixed"]),
+  trigger: z.enum(["person", "wake", "mixed"]),
   /** Null only for a decision no model was served (a host-sorted repeat). */
   served: z
     .object({
@@ -84,7 +84,7 @@ export const decisionRecordSchema = z.object({
       prompt: servedMessageRecordSchema.extend({
         prefix: z.object({ messageCount: z.number(), sha256: z.string() }).nullable(),
       }),
-      /** Captain words steered into the running turn, in order. */
+      /** Person words steered into the running turn, in order. */
       steers: z.array(servedMessageRecordSchema),
     })
     .nullable(),
@@ -105,12 +105,12 @@ export const decisionRecordSchema = z.object({
      * it issued carry this decision id as their `ref`.
      */
     tasks: z.array(z.string()),
-    verdict: z.enum(["routine", "captain"]).nullable(),
+    verdict: z.enum(["routine", "person"]).nullable(),
     /** The supervision_outcomes row, when the decision was a triage. */
     outcomeId: z.number().nullable(),
     /**
-     * The firstmate-lane inbox row an escalation enqueued: the id the
-     * Firstmate decision that consumes it lists on its wake segment.
+     * The gm-lane inbox row an escalation enqueued: the id the
+     * GM decision that consumes it lists on its wake segment.
      */
     handoffInboxId: z.number().nullable(),
   }),
@@ -118,25 +118,25 @@ export const decisionRecordSchema = z.object({
 export type DecisionRecord = z.infer<typeof decisionRecordSchema>;
 
 /**
- * The captain's click on one of a task card's own buttons - Start, Continue,
- * Drop task - as the typed source of the history entry it writes (FI3-695).
- * Firstmate's next context block lists these beside his card choices.
+ * The person's click on one of a task card's own buttons - Start, Continue,
+ * Drop task - as the typed source of the history entry it writes.
+ * GM's next context block lists these beside his card choices.
  */
 export const TASK_CARD_VIA = "task-card";
 
 /**
- * The task card's Crewmate tab (docs/task-card-tabs.md, "Typing"): a line
- * the captain typed there, and his ⌃C or Stop there, as the typed source of
+ * The task card's Helper tab (docs/task-card-tabs.md, "Typing"): a line
+ * the person typed there, and his ⌃C or Stop there, as the typed source of
  * the steer or the interrupt it writes.
  */
-export const CREWMATE_TAB_VIA = "crewmate-tab";
+export const HELPER_TAB_VIA = "helper-tab";
 
 /**
- * How a steer reached the crew control plane. `thread` is the captain's
+ * How a steer reached the studio control plane. `thread` is the person's
  * reply typed under a card (cards-as-threads phase 1) - the same path a
  * card click takes, distinguished so the record says which gesture it was.
  * `task-card` is the task card's Continue, told apart from the stall card's.
- * `crewmate-tab` is a line he typed in the task card's Crewmate tab.
+ * `helper-tab` is a line he typed in the task card's Helper tab.
  */
 export const steerViaSchema = z.enum([
   "tool",
@@ -144,7 +144,7 @@ export const steerViaSchema = z.enum([
   "supervision",
   "thread",
   TASK_CARD_VIA,
-  CREWMATE_TAB_VIA,
+  HELPER_TAB_VIA,
 ]);
 
 /**
@@ -184,7 +184,7 @@ export type RoundLines = z.infer<typeof roundLinesSchema>;
 /**
  * A review handoff's typed facts on its steer (docs/delivery-rigor.md, "A
  * review handoff on the record"): the record reads one sentence from them,
- * while the words the crewmate was sent stay in the Crewmate tab. `round`
+ * while the words the helper was sent stay in the Helper tab. `round`
  * counts the review verdicts already on the change's record, for reading
  * only: nothing holds, caps or routes by it.
  */
@@ -209,7 +209,7 @@ export const steerEventDataSchema = z.object({
   /** The decision that issued it, when one did. */
   decision: z.string().nullable(),
   /**
-   * The panel the captain made this move from, by its title, when a panel
+   * The panel the person made this move from, by its title, when a panel
    * made it on his click or key (docs/ui-plugins.md, "A panel's cards").
    */
   panel: z.string().optional(),
@@ -218,23 +218,23 @@ export const steerEventDataSchema = z.object({
   /** The durable inbox row carrying the message. */
   inboxId: z.number().nullable(),
   /**
-   * Where the captain's own words sit in the event's text, when the steer
-   * carries a reply the captain typed under a crewmate's card: the record's Activity
+   * Where the person's own words sit in the event's text, when the steer
+   * carries a reply the person typed under a helper's card: the record's Activity
    * reads them, and the card's title by `cardId`, rather than the whole
-   * message its crewmate was sent. A span, never a copy of the words.
+   * message its helper was sent. A span, never a copy of the words.
    */
   words: z.object({ from: z.number(), to: z.number() }).optional(),
   /**
-   * Where the text files block the crewmate read stood in the event's text, which leaves it
-   * out: a file's contents and paths are never recorded as the captain's line. The record's
-   * transcript matches the line in the crewmate's prompt around it.
+   * Where the text files block the helper read stood in the event's text, which leaves it
+   * out: a file's contents and paths are never recorded as the person's line. The record's
+   * transcript matches the line in the helper's prompt around it.
    */
   filesAt: z.number().optional(),
   /**
-   * The kept copies of the pictures the captain sent with it (docs/composer.md,
+   * The kept copies of the pictures the person sent with it (docs/composer.md,
    * "Pictures you sent"): the lane row that also names them is deleted once
    * delivered, so this is the line's lasting link. Never sent to a view
-   * (`taskDetail`), which reads them through `inf:pictures:sent`.
+   * (`taskDetail`), which reads them through `gm:pictures:sent`.
    */
   pictures: z.array(attachmentRefSchema).optional(),
   /**
@@ -243,14 +243,14 @@ export const steerEventDataSchema = z.object({
    */
   prompts: z.array(z.string()).optional(),
   /**
-   * The text files the captain sent with it, pasted or dropped, by name and
-   * size (docs/composer.md, "Files you sent"): the Crewmate tab draws each
+   * The text files the person sent with it, pasted or dropped, by name and
+   * size (docs/composer.md, "Files you sent"): the Helper tab draws each
    * as a row beside their words (`words`) in place of its preview.
    */
   files: z.array(sentFileSchema).optional(),
   /**
-   * With `files`, the captain's own words, redacted as the text is: the
-   * Crewmate tab shows them beside the rows even when redaction rewrote the
+   * With `files`, the person's own words, redacted as the text is: the
+   * Helper tab shows them beside the rows even when redaction rewrote the
    * text so far that `words` no longer spans them.
    */
   typed: z.string().optional(),
@@ -272,15 +272,15 @@ export const interruptEventDataSchema = z.object({
     "already-done",
   ]),
   error: z.string().nullable(),
-  via: z.enum(["tool", "shell", TASK_CARD_VIA, CREWMATE_TAB_VIA]),
+  via: z.enum(["tool", "shell", TASK_CARD_VIA, HELPER_TAB_VIA]),
   decision: z.string().nullable(),
   /**
-   * The panel the captain made this move from, by its title, when a panel
+   * The panel the person made this move from, by its title, when a panel
    * made it on his click or key (docs/ui-plugins.md, "A panel's cards").
    */
   panel: z.string().optional(),
   /**
-   * The stop that moving a started task back to the backlog made (INF-2062):
+   * The stop that moving a started task back to the backlog made:
    * part of that move, never a Stop click of its own.
    */
   backlog: z.literal(true).optional(),

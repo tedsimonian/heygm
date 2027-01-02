@@ -35,7 +35,7 @@ export function builtinOfferRow(id: string, row: { goal: string; why: string }):
 
 /**
  * The first sentence of where a clicked row's brief says it came from, as the
- * built-in reproduce offer's brief words it: what a scripted crewmate keys on.
+ * built-in reproduce offer's brief words it: what a scripted helper keys on.
  */
 export const CLICKED_ROW_PROVENANCE = (() => {
   const line = fillBrief(builtinOffer("reproduce").brief, "", "", false)

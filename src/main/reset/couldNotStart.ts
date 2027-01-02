@@ -11,13 +11,13 @@ import {
   noteStartAttempt,
   START_ATTEMPTS_SHOWN,
 } from "./startAttempts";
-import { resetWithoutFirstMate } from "./withoutFirstMate";
+import { resetWithoutGm } from "./withoutGm";
 
 /**
  * Counts this window start on its own folder, or, when earlier starts that
  * never got through reached `START_ATTEMPTS_SHOWN`, shows HeyGM could
  * not start instead and answers true: this start goes no further. The count
- * goes once a window is ready to show, and once the first mate or the view
+ * goes once a window is ready to show, and once the GM or the view
  * started (./app.ts).
  */
 export function couldNotStartYet(input: {
@@ -33,7 +33,7 @@ export function couldNotStartYet(input: {
       dataDir,
       hidden: input.hidden,
       restart: input.restart,
-      reset: resetWithoutFirstMate({
+      reset: resetWithoutGm({
         ...input.place,
         questionConfirms: true,
         restart: input.restart,
@@ -53,7 +53,7 @@ export function couldNotStartYet(input: {
  * the last starts never got as far as starting it, so this one shows a
  * standalone screen instead of trying again by itself. Try again starts the
  * app once more with the count gone; Reset HeyGM asks in place first,
- * then resets with no first mate running; Quit leaves the count, so the next
+ * then resets with no GM running; Quit leaves the count, so the next
  * start shows this screen again.
  */
 export async function showCouldNotStart(input: {

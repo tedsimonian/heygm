@@ -115,7 +115,7 @@ export async function serve(
   return {
     // The program and its paths as a person writes them, quoted where a folder has a space.
     runs: `'${process.execPath}' '${STAND_IN}' stdio ${era} '${file}'`,
-    // Whole, in one rename: the child polls this file while it runs (INF-2782).
+    // Whole, in one rename: the child polls this file while it runs.
     addNote: (text) => publishNotes(file, { notes: [...notes(), text] }),
     notes,
   };

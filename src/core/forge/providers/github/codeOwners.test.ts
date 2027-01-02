@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { codeOwnersFor, parseCodeOwners } from "./codeOwners";
 
 /**
- * INF-8759 piece 2: before the click, the merge card names who marking the
- * crew's draft ready would ask. GitHub asks a pull request's code owners
+ * Before the click, the merge card names who marking the
+ * studio's draft ready would ask. GitHub asks a pull request's code owners
  * then, so the app reads them from the CODEOWNERS file the way GitHub does.
  * The fixture is GitHub's own example file from "About code owners",
  * trimmed to the rules these cases reach.

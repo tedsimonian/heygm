@@ -25,7 +25,7 @@ export async function releaseClosedStoryPull(
   );
   const pull = number !== undefined && bound && forge.pull ? await forge.pull(number) : undefined;
   if (!pull || pull.number !== number || pull.state !== "closed" || pull.merged)
-    // i18n-exempt: a tool refusal served to the crewmate
+    // i18n-exempt: a tool refusal served to the helper
     throw new Error("This story is already published on its own pull request.");
   return { published: undefined, publication: undefined, reconciled: undefined };
 }

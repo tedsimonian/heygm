@@ -10,7 +10,7 @@ import {
   UseJournal,
 } from "./journal";
 
-// Intent: INF-14407, seen while fixing INF-14396 - one secret used once,
+// Intent: Seen while fixing an earlier task - one secret used once,
 // backed up, restored on the same computer and used again read "3 uses" in
 // Settings → Secrets → Use history, listing the first use twice and the
 // backup's copy above the newer use. Use history lists each use once and
@@ -34,7 +34,7 @@ const keys = async () => {
   return opened;
 };
 
-/** Two requests the crew made and the person refused, each under the request a real use gets (`randomUUID`). */
+/** Two requests the studio made and the person refused, each under the request a real use gets (`randomUUID`). */
 const USES = {
   deploy: {
     request: "6f1c2a9e-0b7d-4e3a-9c51-2d8e7f4a1b06",
@@ -290,7 +290,7 @@ describe("recovered use history", () => {
   });
 });
 
-// Intent: INF-14489, found while fixing INF-14407 - a recovery backup saved
+// Intent: Found while fixing an earlier task - a recovery backup saved
 // while an app sign-in's use was among its newest ten, restored on the same
 // computer after a fold counted that use (a busy day of web searches),
 // listed it twice: inside the counted line and again as recovered history.

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { KEEP_BOTH } from "@shared/firstMateRoles";
+import { KEEP_BOTH } from "@shared/gmRoles";
 import type { HomeDialAsk } from "@shared/homeMove";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -26,16 +26,16 @@ vi.mock("../utilityQos", async (importOriginal) =>
 /**
  * Your other devices check the new computer too (outside request #386: the
  * Mac's window was left empty after a move its home could reach but the Mac
- * could not). The captain's answer: a device that could not reach it warns
+ * could not). The person's answer: a device that could not reach it warns
  * on the Ready list, and Move now still goes.
  */
-describe("your devices check the computer the first mate moves to", () => {
+describe("your devices check the computer the GM moves to", () => {
   const LISTENS = ["192.168.1.30:47623", "100.64.0.9:47623"];
   const DEVICES = [
     { id: "mini", kind: "work", name: "Mac mini" },
     { id: "air", kind: "view", name: "MacBook Air" },
     { id: "linux", kind: "work", name: "Linux box" },
-    // A Mac whose window and work both follow the first mate after the move.
+    // A Mac whose window and work both follow the GM after the move.
     { id: "studio", kind: "mac", name: "Mac Studio" },
     { id: "phone", kind: "view", name: "iPhone", system: "ios" },
     // A phone whose app is older than its answer.
@@ -108,7 +108,7 @@ describe("your devices check the computer the first mate moves to", () => {
         speaks: (id) => ["air", "studio", "phone", "ipad"].includes(id),
         ask: (id, _name, ask) => answer(id === "studio" ? "studio:window" : id, ask),
       },
-      // A phone answers once its hello lists home-move-reach-phone (task INF-10525's goal 1).
+      // A phone answers once its hello lists home-move-reach-phone (task earlier task's goal 1).
       phone: {
         speaks: (id) => id === "phone",
         ask: (id, _name, ask) => answer(id, ask),
@@ -188,7 +188,7 @@ describe("your devices check the computer the first mate moves to", () => {
 
   /**
    * Outside request #1584: the Ready list said three Linux computers on this
-   * computer's SSH could reach the first mate after the move, and right after
+   * computer's SSH could reach the GM after the move, and right after
    * it they were out of reach, since their link stays on SSH (docs/devices.md,
    * "The Ready list"). Such a computer is named only by its SSH note.
    */

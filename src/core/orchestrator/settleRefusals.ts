@@ -31,10 +31,10 @@ type RefusalHost = Pick<
 /**
  * What forbids this task's record from closing (WI-12): an open child (the
  * parent close rule) or live work it waits on (the blocks rule), as a
- * structured refusal whose ways the Firstmate turns into effect buttons. A
+ * structured refusal whose ways the GM turns into effect buttons. A
  * discard abandons the work rather than completing it, so a wait on other
  * work cannot forbid it - only containment can. `proceed_with_open` is the
- * captain's leave to settle the task and keep its open children planned,
+ * person's leave to settle the task and keep its open children planned,
  * and so is his recorded override on the open parts; his override on the
  * waits passes every wait, whoever recorded it (`TaskGraph.holdingClose`).
  */
@@ -45,7 +45,7 @@ export function closeGateRefusal(
   proceedWithOpen: boolean,
 ): SettleRefusal | undefined {
   const delivery = host.tasks.get(taskId)?.delivery;
-  // The captain's override on the open parts is his leave to settle
+  // The person's override on the open parts is his leave to settle
   // keeping them planned, the same as `proceed_with_open`.
   if (!proceedWithOpen && !overridePasses(delivery, "parts", delivery?.headSha)) {
     const children = host.tasks.graph.closeRefusal(taskId);
@@ -53,14 +53,14 @@ export function closeGateRefusal(
       const refusal = withProceedWay(children, taskId, mode, inOwnBatch(host, taskId));
       return {
         ...refusal,
-        text: `${refusal.text} ${seatWords(softHoldWords("parts", "firstmate"))}`,
+        text: `${refusal.text} ${seatWords(softHoldWords("parts", "gm"))}`,
       };
     }
   }
   if (mode === "discard") return undefined;
   const waits = host.tasks.graph.blockerRefusal(taskId);
   return waits
-    ? { ...waits, text: `${waits.text} ${seatWords(softHoldWords("waits", "firstmate"))}` }
+    ? { ...waits, text: `${waits.text} ${seatWords(softHoldWords("waits", "gm"))}` }
     : waits;
 }
 
@@ -75,7 +75,7 @@ function withProceedWay(
   mode: "merge-pr" | "land" | "discard",
   batched: boolean,
 ): SettleRefusal {
-  // A way is served to the first mate, so its label stays English (docs/i18n.md).
+  // A way is served to the GM, so its label stays English (docs/i18n.md).
   const verb = inLanguage(SOURCE_LANGUAGE, () =>
     mode === "discard"
       ? "Discard"
@@ -169,35 +169,35 @@ export function notSignedInRefusal(
   };
 }
 
-/** Who asks for a merge: the captain's click, the first mate's merge call, or the app on autonomy. */
-export type MergeActor = "captain" | "firstmate" | "app";
+/** Who asks for a merge: the person's click, the GM's merge call, or the app on autonomy. */
+export type MergeActor = "person" | "gm" | "app";
 
 /**
- * The merge gate (INF-2744: "autonomy control should all be consistent"),
+ * The merge gate ("autonomy control should all be consistent"),
  * the one reader of autonomy for a merge, whoever asks and whichever pull
  * request it merges. Undefined lets the merge through; otherwise it is a
- * structured refusal (captain ruling 2026-09-20: "this should actually be
+ * structured refusal (person ruling 2026-09-20: "this should actually be
  * the same - repo default, per-task ask allowed").
  *
- * - The captain's click passes by itself: autonomy off means the merge is
+ * - The person's click passes by itself: autonomy off means the merge is
  *   his to make, so his click IS the way out.
- * - The first mate's merge call passes with autonomy on, or with his own
+ * - The GM's merge call passes with autonomy on, or with his own
  *   words passing the asks-first hold as a recorded override.
  * - The app needs the task policy or the grant recorded for this offer.
- *   A decision to ask or the crewmate's asksFirst keeps the merge for a click;
+ *   A decision to ask or the helper's asksFirst keeps the merge for a click;
  *   a stale grant cannot fall through to the project policy.
  *
- * Sending an untracked draft for review never passes the first mate or the app.
- * The captain must make a separate merge decision after the handoff.
+ * Sending an untracked draft for review never passes the GM or the app.
+ * The person must make a separate merge decision after the handoff.
  *
- * A withdrawn or outgrown merge approval holds the task for the captain
- * whatever autonomy says (FI3-304): only his new click merges it. The one
+ * A withdrawn or outgrown merge approval holds the task for the person
+ * whatever autonomy says: only his new click merges it. The one
  * way out the refusal names is the button it is already sitting on: the
  * merge card's merge action, by card id and action id. With no such card
- * open, the text says whose card is owed instead - or, when the captain's
+ * open, the text says whose card is owed instead - or, when the person's
  * click already approved this merge and that approval stands, that the
- * host merges it once the gates pass and that the click is no override
- * (INF-4525, INF-3284): nothing is owed and no way is named.
+ * host merges it once the gates pass and that the click is no override:
+ * nothing is owed and no way is named.
  */
 export function mergeGate(
   host: RefusalHost,
@@ -207,7 +207,7 @@ export function mergeGate(
   asksFirst?: string,
   scope?: { review?: string; head?: string; decision?: number | null },
 ): SettleRefusal | undefined {
-  if (actor === "captain") return undefined;
+  if (actor === "person") return undefined;
   const handoff = !scope?.review && mergeHandoff(record.delivery);
   if (handoff) {
     const open = !handoff.draft && host.cards.openMergeAction(record.id, { review: undefined });
@@ -237,15 +237,12 @@ export function mergeGate(
       text: draftMergeHoldWords(),
     };
   }
-  // His own words to the first mate are his consent too: an override on
-  // asking first lets the first mate's merge through.
-  if (
-    actor === "firstmate" &&
-    overridePasses(record.delivery, "asks-first", record.delivery?.headSha)
-  )
+  // His own words to the GM are his consent too: an override on
+  // asking first lets the GM's merge through.
+  if (actor === "gm" && overridePasses(record.delivery, "asks-first", record.delivery?.headSha))
     return undefined;
   const hold = mergeHold(record.delivery);
-  // The merge card for the pull request this merge sends (INF-2746).
+  // The merge card for the pull request this merge sends.
   const open = scope
     ? host.cards.openMergeAction(record.id, scope)
     : openCurrentMerge(host, record);
@@ -285,7 +282,7 @@ export function mergeGate(
   const verb = mode === "merge-pr" ? "Merging the pull request for" : "Merging";
   const repo = record.repoId ? host.repos.get(record.repoId) : undefined;
   const standing = repo ? `${repo.name} asks before merging` : "this task has no repository";
-  // A held Merge is no button to point at (INF-4031): its card waits for
+  // A held Merge is no button to point at: its card waits for
   // its author to bring it to the current version.
   const ways: SettleWay[] =
     open && !open.held
@@ -296,9 +293,9 @@ export function mergeGate(
     : asks
       ? `its helper asked the user to decide this merge: ${asks}`
       : `autonomy is off for this task (${standing})`;
-  // The captain's click already approved this merge (INF-4525): the host
+  // The person's click already approved this merge: the host
   // runs it, so no card is owed, and the click passes no hold.
-  const kept = !hold && !open && actor === "firstmate" ? keptByCaptain(record, scope) : undefined;
+  const kept = !hold && !open && actor === "gm" ? keptByPerson(record, scope) : undefined;
   if (kept) {
     const waits = kept.waiting
       ? ` Its merge waits on ${kept.waiting.on} at ${kept.waiting.head ?? candidateHead(kept)}: the host's note on that wait says who moves next, and that is never the user's click or a merge of yours.`
@@ -321,12 +318,12 @@ export function mergeGate(
     task,
     tasks: [],
     ways,
-    text: `${verb} ${task.key} "${record.title}" is not yours to do: ${why}. ${pointer} ${seatWords(softHoldWords("asks-first", "firstmate"))}`,
+    text: `${verb} ${task.key} "${record.title}" is not yours to do: ${why}. ${pointer} ${seatWords(softHoldWords("asks-first", "gm"))}`,
   };
 }
 
 /**
- * The open merge card for the task's current change (INF-2490, INF-2746):
+ * The open merge card for the task's current change:
  * the card that names its review, when another branch's pull request is
  * current, else the card for the task's own change.
  */
@@ -342,23 +339,23 @@ export function openCurrentMerge(
 }
 
 /**
- * The captain's own approval standing on the merge the gate is asked about
- * (INF-4525): the pull request `scope` names, else the task's current
+ * The person's own approval standing on the merge the gate is asked about:
+ * the pull request `scope` names, else the task's current
  * change, picked as `openCurrentMerge` picks its card. An approval the app
  * kept under autonomy is left out: autonomy off ends it on its next run.
  */
-function keptByCaptain(
+function keptByPerson(
   record: TaskRecord,
   scope?: { review?: string },
 ): MergeAuthorization | undefined {
-  const kept = standingApprovals(record.delivery).filter((item) => item.issuer === "captain");
+  const kept = standingApprovals(record.delivery).filter((item) => item.issuer === "person");
   const about = (review: string | undefined) => kept.find((item) => item.review?.id === review);
   if (scope) return about(scope.review);
   const review = currentReview(record);
   return (review ? about(review) : undefined) ?? about(undefined);
 }
 
-/** The stored review of the pull request the task reads now, when another branch's is current (INF-2490). */
+/** The stored review of the pull request the task reads now, when another branch's is current. */
 function currentReview(record: TaskRecord): string | undefined {
   const target = record.delivery?.checkTarget;
   return target
