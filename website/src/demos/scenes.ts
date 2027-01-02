@@ -6,12 +6,29 @@ import {
 import { crowd } from './story.ts';
 
 export type Values = Record<string, number>;
+/** An amount of money, written the way the reader's language does it. */
+export type Dollars = { dollars: number };
+const dollars = (amount: number): Dollars => ({ dollars: Math.round(amount) });
+export type Line = [line: number, numbers?: Record<string, number | Dollars>];
+
+/** Puts the numbers into a line. */
+export function write(lines: string[], [line, numbers = {}]: Line, lang: string) {
+	const region = lang.startsWith('ar') ? 'ar-u-nu-latn' : lang === 'en' ? 'en-US' : lang;
+	// The sign alone reads badly in Arabic, and in Brazil a lone $ looks like their own money.
+	const currencyDisplay = lang.startsWith('ar') ? 'name' : lang.startsWith('pt') ? 'symbol' : 'narrowSymbol';
+	const money = { style: 'currency', currency: 'USD', currencyDisplay, maximumFractionDigits: 0 } as const;
+	return lines[line]!.replace(/\{(\w+)\}/g, (_, name) => {
+		const one = numbers[name]!;
+		return typeof one === 'number' ? one.toLocaleString(region) : one.dollars.toLocaleString(region, money);
+	});
+}
+
 export interface Scene {
 	w: number;
 	h: number;
 	draw: (r: Rect, t: number, v: Values) => void;
-	/** One line under the picture: what just happened. */
-	say?: (v: Values) => string;
+	/** The line under the picture that says what just happened: which one, counted from 0, and the numbers in it. The lines are the `demo.<scene>.` words of src/content/i18n. */
+	say?: (v: Values) => Line;
 	/** The moment to show when a reader wants less motion. */
 	still: number;
 	/** Seconds until the picture stops moving. Without it, the picture loops. */
@@ -52,7 +69,7 @@ const jump: Scene = {
 		}
 		hero(r, 0, 0, 1, x, y);
 	},
-	say: (v) => ['One button, and every jump counts.', 'A second chance in the air, so players can be braver.', 'Slow and dreamy, with time to look around.'][v.kind!]!,
+	say: (v) => [v.kind!],
 };
 
 const fleet: Scene = {
@@ -60,7 +77,7 @@ const fleet: Scene = {
 	h: 144,
 	still: 1,
 	draw: (r, t, v) => crowd(r, t, (v.much! / 100) ** 1.5 * ease(part(t, 0, 0.5))),
-	say: (v) => (v.much! < 20 ? '"Make the jump a bit longer." A small job needs a small crew.' : v.much! < 65 ? '"Build the second world." Levels, art, music and code all move at once.' : '"Get the whole demo ready." Your GM fills the studio.'),
+	say: (v) => [v.much! < 20 ? 0 : v.much! < 65 ? 1 : 2],
 };
 
 const playtest: Scene = {
@@ -82,7 +99,7 @@ const playtest: Scene = {
 		if (y < 24) hero(r, 0, 0, 1, x, y);
 		if (p > 0.72) sprite(r, CROSS, 58, 30, 2);
 	},
-	say: (v) => (v.step ? 'It gets across every time. This build can go to you.' : "It falls every time. This build goes back to the levels guy, with the pictures."),
+	say: (v) => [v.step ? 1 : 0],
 };
 
 const swap: Scene = {
@@ -122,7 +139,7 @@ const loot: Scene = {
 	},
 	say(v) {
 		const lit = Math.round((1 - (1 - v.chance! / 100) ** 5) * 100);
-		return `Open five chests, and ${lit} players in 100 reach the bridge with a lamp. ${lit < 60 ? 'That will feel unfair.' : lit > 97 ? 'Nobody has to go looking.' : 'Most make it, and finding one still feels good.'}`;
+		return [lit < 60 ? 0 : lit > 97 ? 2 : 1, { lit }];
 	},
 };
 
@@ -163,7 +180,7 @@ const clash: Scene = {
 			r(C.ink, 94, 23, 4, 4);
 		}
 	},
-	say: (v) => (v.fish! > 13 ? 'Fishing pays so well that nobody fights. That systems clash is worth catching early.' : v.fish! < 7 ? 'Fishing barely pays, so the pond stays empty.' : 'Both are worth doing, so players pick what they enjoy.'),
+	say: (v) => [v.fish! < 7 ? 0 : v.fish! > 13 ? 2 : 1],
 };
 
 const ripple: Scene = {
@@ -195,7 +212,7 @@ const ripple: Scene = {
 			if (got) sprite(r, TICK, x < 96 ? x - 12 : x + 27, y + 9);
 		});
 	},
-	say: (v) => `The jump is now ${v.long} blocks long. The gap in the level, the hero's line about it, the code and the test all match.`,
+	say: (v) => [0, { long: v.long! }],
 };
 
 const net: Scene = {
@@ -228,7 +245,7 @@ const net: Scene = {
 		}
 		for (let i = 0; i < 3; i++) r(i < 3 - v.net! ? (v.net === 2 ? C.stop : C.mint) : C.grey, 91 + i * 4, 76 - i * 3, 3, 3 + i * 3);
 	},
-	say: (v) => ['Your friend sees you move almost as it happens.', "Your friend sees you a moment late. HeyGM's guide covers how to hide it.", 'Some of it never arrives, and you jump from place to place. Nobody should lose an item here.'][v.net!]!,
+	say: (v) => [v.net!],
 };
 
 const crash: Scene = {
@@ -256,7 +273,7 @@ const crash: Scene = {
 			r('#cfc3b2', x + 1, y + 7, 5, 1);
 		}
 	},
-	say: (v) => (v.group ? 'Three causes. The big pile gets fixed first.' : '42 crash reports, all shouting at once.'),
+	say: (v) => [v.group ? 1 : 0],
 };
 
 const computers: Scene = {
@@ -282,7 +299,7 @@ const computers: Scene = {
 			if (c > 0) for (let i = 0; i < 3; i++) r(C.yellow, x - 9 + ((t * 9 + i * 3) % 9), 33, 2, 2);
 		}
 	},
-	say: (v) => ['', 'One computer, and it does everything.', 'The gaming PC next door takes half the jobs.', 'Three computers, one studio. You still talk to one GM.'][v.many!]!,
+	say: (v) => [v.many! - 1],
 };
 
 const budget: Scene = {
@@ -309,7 +326,7 @@ const budget: Scene = {
 			for (let i = 0; i < 3; i++) r(C.ink, 159 + i * 7, 10, 3, 3);
 		}
 	},
-	say: (v) => `At $${v.limit}, HeyGM stops and asks you before it goes on.`,
+	say: (v) => [0, { limit: dollars(v.limit!) }],
 };
 
 const voice: Scene = {
@@ -360,7 +377,7 @@ const stutter: Scene = {
 			r(slow ? C.stop : C.mint, i * 3, 83 - tall, 2, tall);
 		}
 	},
-	say: (v) => (v.bad ? 'Same average speed, but the red frames took too long. Your eye catches every one.' : 'Every frame is on time, so the run looks smooth.'),
+	say: (v) => [v.bad ? 1 : 0],
 };
 
 const branch: Scene = {
@@ -394,7 +411,7 @@ const branch: Scene = {
 			if (i === 5) sprite(r, CHEST, x + 5, y + 5, 2, dim);
 		});
 	},
-	say: (v) => (v.pick ? 'Pip trusts the forest, and finds what the owl was hiding.' : 'Pip takes the lamp, and gets home just before the moon goes down.'),
+	say: (v) => [v.pick ? 1 : 0],
 };
 
 /** Forty chests in a row, by three ways of making luck. */
@@ -438,9 +455,7 @@ const luck: Scene = {
 	},
 	say(v) {
 		const list = pulls(v);
-		const won = list.filter(Boolean).length;
-		const feel = ['Exciting, and sometimes cruel.', 'After six empty chests, the next one always pays.', 'One in every five, shuffled.'][v.way!];
-		return `${won} lamps in 40 chests, and ${longest(list)} empty ones in a row at worst. ${feel}`;
+		return [v.way!, { won: list.filter(Boolean).length, dry: longest(list) }];
 	},
 };
 
@@ -480,13 +495,7 @@ const walk: Scene = {
 		hero(r, 0, 0, 1, x, y);
 		if (fix === 0) for (let i = 0; i < 3; i++) if ((t * 1.5) % 4 > i + 1) r(C.paper, x + 1 + i * 3, 41, 2, 2);
 	},
-	say: (v) =>
-		[
-			'A long walk with nothing to do. This is where people get bored.',
-			'Half the walk, and the next jump comes twice as fast.',
-			'The same walk, with something to reach for.',
-			"The moon sinks while you're out there, and suddenly you hurry.",
-		][v.fix!]!,
+	say: (v) => [v.fix!],
 };
 
 /** What is left of the sales on itch.io, Steam and the Epic Games Store. */
@@ -495,7 +504,6 @@ const KEEP = [
 	(sales: number) => sales * 0.7,
 	(sales: number) => Math.min(sales, 1e6) + Math.max(0, sales - 1e6) * 0.88,
 ];
-const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')}`;
 const share: Scene = {
 	w: 192,
 	h: 66,
@@ -517,8 +525,8 @@ const share: Scene = {
 	},
 	say(v) {
 		const sales = v.copies! * 10;
-		const [itch, steam, epic] = KEEP.map((keep) => money(keep(sales)));
-		return `${v.copies!.toLocaleString('en-US')} copies at $10 make ${money(sales)}. You keep ${itch} on itch.io at its usual 10%, ${steam} on Steam, or ${epic} on Epic, before card fees, refunds and taxes.`;
+		const [itch, steam, epic] = KEEP.map((keep) => dollars(keep(sales)));
+		return [0, { copies: v.copies!, price: dollars(10), sales: dollars(sales), itch: itch!, steam: steam!, epic: epic! }];
 	},
 };
 
@@ -546,17 +554,7 @@ const road: Scene = {
 			if (i < now) sprite(r, TICK, x + 14, 26);
 		});
 	},
-	say: (v) =>
-		[
-			'One sentence, one feeling, and the few things that must stay true.',
-			'Plain shapes and the core loop. Find out if it is fun while it is still cheap.',
-			'How big, what it looks like, and which parts come first.',
-			'One part at a time, playable the moment it is ready.',
-			'Real people play it. What they say goes straight back into Build.',
-			'Bugs, balance and the hundred small touches. New features wait.',
-			'A checklist for your store, and you press the button.',
-			'Listen, fix, and make the next update better than the last.',
-		][v.step!]!,
+	say: (v) => [v.step!],
 };
 
 /** Six approved parts of a game: one at a time with the person, or one after another. */
@@ -593,7 +591,7 @@ const keep: Scene = {
 		r(C.paper, 122, 65, 4, 3);
 		for (let i = 0; i < 5; i++) r(C.stop, 135 + i * 2, 60 + i, 2, 11 - i * 2);
 	},
-	say: (v) => (v.on ? 'All six parts, one after another. You come back to a bigger game.' : 'One part, then you play it. The next one starts when you say so.'),
+	say: (v) => [v.on ? 1 : 0],
 };
 
 export const SCENE = { jump, fleet, playtest, swap, loot, clash, ripple, net, crash, computers, budget, voice, stutter, branch, road, luck, walk, share, keep };

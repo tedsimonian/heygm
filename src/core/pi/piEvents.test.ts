@@ -138,6 +138,23 @@ describe("gmEventsFromPiEvent", () => {
     ]);
   });
 
+  it("types Codex's refusal of a model the ChatGPT plan leaves out, and no other provider's", () => {
+    const refused = {
+      type: "turn_end",
+      message: {
+        role: "assistant",
+        stopReason: "error",
+        errorMessage:
+          "The 'gpt-6.1-sol' model is not supported when using Codex with a ChatGPT account.",
+      },
+    };
+    expect(gmEventsFromPiEvent(refused, "t1", "openai-codex")[0]).toMatchObject({
+      type: "turn_failed",
+      cutOff: { class: "refused", model: "gpt-6.1-sol" },
+    });
+    expect(gmEventsFromPiEvent(refused, "t1", "openrouter")[0]).not.toHaveProperty("cutOff");
+  });
+
   // xAI's refusal for spent credits is a typed cut-off the
   // host holds the sign-in on; the same words from another provider are not.
   it("types xAI's 402 as a spent allowance with no reset, and no other provider's", () => {

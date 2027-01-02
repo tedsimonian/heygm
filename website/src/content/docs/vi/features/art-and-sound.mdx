@@ -1,0 +1,58 @@
+---
+title: Thư viện hình ảnh và âm thanh
+description: Mọi thứ làm nên hình và tiếng của trò chơi, ở một nơi, kèm giấy phép.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Bạn không bao giờ phải dừng lại vì thứ gì đó chưa vẽ xong. Trò chơi bắt đầu bằng những hình khối đơn giản, và bản thật thế chỗ khi đã sẵn sàng.
+
+<Try
+	scene="swap"
+	title="Kéo từ hình khối đơn giản đến bản vẽ hoàn chỉnh"
+	alt="Cùng một màn chơi hai lần: bên phải là những khối xám, bên trái là thung lũng ban đêm có cây và lá cờ. Đường ranh ở giữa di chuyển."
+	slide={{ key: 'wipe', label: 'Đã vẽ được bao nhiêu', from: 0, to: 100, at: 55, low: 'Hình khối đơn giản', high: 'Bản vẽ hoàn chỉnh' }}
+/>
+
+Hai bên đường ranh chơi y hệt nhau. Đó chính là điểm mấu chốt: bạn biết nó có vui không trước, rồi mới làm cho đẹp.
+
+## Có hình ảnh và âm thanh theo cách của bạn
+
+<Pick
+	title="Hình ảnh của bạn đến từ đâu?"
+	answers={[
+		{ pick: 'Tôi tự làm', name: 'Mang đồ của bạn đến', text: 'Chỉ cho GM thư mục hình của bạn. HeyGM sắp xếp, đặt tên và chọn ra những gì trò chơi cần.' },
+		{ pick: 'Tôi đã mua một gói', name: 'Nhập cả gói', text: 'HeyGM giữ giấy phép kèm theo, và chỉ dùng những mảnh hợp.' },
+		{ pick: 'Gói miễn phí', name: 'Để HeyGM tìm', text: 'Nó tìm những gói hợp phong cách của bạn, và kiểm tra từng giấy phép cho phép gì.' },
+		{ pick: 'Hình từ AI', name: 'Dùng gói bạn đang có', text: 'Gói Codex hoặc Grok có thể tạo hình.' },
+		{ pick: 'Công cụ chuyên dụng', name: 'Gọi chuyên gia', text: 'PixelLab cho pixel art, Tripo hoặc Meshy cho mô hình 3D, Blender cho các cảnh, ElevenLabs cho giọng nói, nhạc và hiệu ứng. <a href="../game-tools/">Kết nối một công cụ</a>' },
+	]}
+/>
+
+## Một phong cách, ở mọi nơi
+
+Một bức hình chủ đạo, một bảng màu và vài quy tắc ngắn định hình diện mạo trò chơi. Mọi thứ mới đều được làm cho khớp, kể cả menu. Nhạc và hiệu ứng cũng được chăm chút như vậy.
+
+HeyGM còn có thể xếp các nhân vật thành hàng bóng đen, để bạn nhận ra khi hai kẻ địch nhìn từ xa giống hệt nhau.
+
+## Kiểm tra trước khi đưa vào
+
+- **Hình:** đúng kích thước, đúng bảng màu, và tấm sprite chia đều.
+- **Mô hình:** không quá nặng cho trò chơi của bạn.
+- **Âm thanh:** không bị vỡ tiếng.
+
+Rồi mỗi tệp vào đúng chỗ engine của bạn sẽ tìm. Với Unreal Engine, GameMaker, Construct 3 và GDevelop, HeyGM để sẵn các tệp và chỉ bạn phải làm gì trong trình biên tập.
+
+## Giấy phép, đâu ra đấy
+
+Sau sáu tháng, trò chơi nào cũng có một hiệu ứng âm thanh không ai lần ra gốc gác. Của bạn thì không. Mỗi tài nguyên mang theo một bản ghi: ai làm, đến từ đâu và giấy phép đòi hỏi gì. Từ đó HeyGM viết phần ghi công, liệt kê thứ gì làm bằng AI cho những cửa hàng có hỏi, và giữ lại bất cứ thứ gì không được phép có trong trò chơi đem bán.
+
+## Việc trả phí chờ bạn
+
+HeyGM hỏi trước khi một việc vượt số tiền bạn đặt, và trước mỗi mô hình 3D mới cho đến khi bạn bảo thôi. [Đặt giới hạn](../../setup/costs/)
+
+## Bước tiếp theo
+
+- [Kết nối công cụ hình ảnh và âm thanh](../game-tools/)
+- [Cho trò chơi một diện mạo thống nhất](../../learn/art-direction/)
+- [Chuẩn bị hình cho cửa hàng](../launch/)

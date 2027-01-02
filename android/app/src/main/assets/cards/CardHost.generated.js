@@ -109237,41 +109237,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Change this amount`;
   }
   function gameCostFirst(input2) {
+    const deep = input2.deep;
     const high = input2.high;
     const low = input2.low;
     switch (currentLanguage()) {
       case "ar":
-        return `في اختباراتنا، استهلكت نسخة أولى صغيرة نحو ${low} إلى ${high}. واللعبة الأكبر تستهلك أكثر.`;
+        return `في اختباراتنا، استهلكت لعبة ثنائية الأبعاد صغيرة نحو ${low} إلى ${high}. واستهلكت لعبة ثلاثية الأبعاد غنية نحو ${deep}، مع الفحص الإضافي الذي بدأه HeyGM. وقد تستهلك لعبتك أكثر.`;
       case "cs":
-        return `V našich testech malá první verze spotřebovala asi ${low} až ${high}. Větší hra spotřebuje víc.`;
+        return `V našich testech malá 2D hra spotřebovala asi ${low} až ${high}. Bohatá 3D hra spotřebovala asi ${deep} i s kontrolou navíc, kterou spustil HeyGM. Ta vaše může spotřebovat víc.`;
       case "de":
-        return `In unseren Tests hat eine kleine erste Version etwa ${low} bis ${high} verbraucht. Ein größeres Spiel braucht mehr.`;
+        return `In unseren Tests hat ein kleines 2D-Spiel etwa ${low} bis ${high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa ${deep} verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.`;
       case "es":
-        return `En nuestras pruebas, una primera versión pequeña usó entre ${low} y ${high}, más o menos. Un juego más grande usa más.`;
+        return `En nuestras pruebas, un juego 2D pequeño usó entre ${low} y ${high}, más o menos. Un juego 3D elaborado usó unos ${deep}, con la revisión extra que HeyGM inició. El tuyo puede usar más.`;
       case "fr":
-        return `Dans nos tests, une petite première version a coûté environ ${low} à ${high}. Un jeu plus grand coûte plus.`;
+        return `Dans nos tests, un petit jeu 2D a coûté environ ${low} à ${high}. Un jeu 3D riche a coûté environ ${deep}, avec la vérification en plus lancée par HeyGM. Le vôtre peut coûter plus.`;
       case "ja":
-        return `私たちのテストでは、小さな最初のバージョンで約 ${low}～${high} かかりました。大きなゲームはもっとかかります。`;
+        return `私たちのテストでは、小さな2Dゲームで約 ${low}～${high} かかりました。作り込んだ3Dゲームでは、HeyGMが始めた追加の確認も含めて約 ${deep} でした。あなたのゲームはもっとかかることがあります。`;
       case "ko":
-        return `우리 테스트에서 작은 첫 버전에는 약 ${low}~${high}가 들었어요. 큰 게임은 더 들어요.`;
+        return `우리 테스트에서 작은 2D 게임에는 약 ${low}~${high}가 들었어요. 공들인 3D 게임에는 HeyGM이 시작한 추가 확인까지 약 ${deep}가 들었어요. 내 게임은 더 들 수 있어요.`;
       case "pl":
-        return `W naszych testach mała pierwsza wersja zużyła około ${low} do ${high}. Większa gra zużywa więcej.`;
+        return `W naszych testach mała gra 2D zużyła około ${low} do ${high}. Bogata gra 3D zużyła około ${deep}, razem z dodatkowym sprawdzeniem, które uruchomił HeyGM. Twoja może zużyć więcej.`;
       case "pt-BR":
-        return `Nos nossos testes, uma primeira versão pequena usou cerca de ${low} a ${high}. Um jogo maior usa mais.`;
+        return `Nos nossos testes, um jogo 2D pequeno usou cerca de ${low} a ${high}. Um jogo 3D caprichado usou cerca de ${deep}, com a revisão extra que o HeyGM iniciou. O seu pode usar mais.`;
       case "ru":
-        return `В наших проверках маленькая первая версия потратила примерно от ${low} до ${high}. Большая игра тратит больше.`;
+        return `В наших проверках маленькая 2D-игра потратила примерно от ${low} до ${high}. Богатая 3D-игра потратила примерно ${deep} вместе с дополнительной проверкой, которую запустил HeyGM. Ваша может потратить больше.`;
       case "vi":
-        return `Trong các lần thử của chúng tôi, một phiên bản đầu tiên nhỏ dùng khoảng ${low} đến ${high}. Trò chơi lớn hơn dùng nhiều hơn.`;
+        return `Trong các lần thử của chúng tôi, một trò chơi 2D nhỏ dùng khoảng ${low} đến ${high}. Một trò chơi 3D công phu dùng khoảng ${deep}, gồm cả lần kiểm tra thêm mà HeyGM tự bắt đầu. Trò chơi của bạn có thể dùng nhiều hơn.`;
       case "zh-Hans":
-        return `在我们的测试中，一个小的初版大约用了 ${low} 到 ${high}。更大的游戏会用得更多。`;
+        return `在我们的测试中，一个小的 2D 游戏大约用了 ${low} 到 ${high}。一个精致的 3D 游戏大约用了 ${deep}，包括 HeyGM 启动的额外检查。你的游戏可能会用得更多。`;
       case "zh-Hant":
-        return `在我們的測試中，一個小的初版大約用了 ${low} 到 ${high}。更大的遊戲會用得更多。`;
+        return `在我們的測試中，一個小的 2D 遊戲大約用了 ${low} 到 ${high}。一個精緻的 3D 遊戲大約用了 ${deep}，包括 HeyGM 啟動的額外檢查。你的遊戲可能會用得更多。`;
       case "en-XA":
-        return `[Îñ öûŕ ţéšţš, á šɱáļļ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${low} ţö ${high}. Å ƀîĝĝéŕ ĝáɱé ûšéš ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ öûŕ ţéšţš, á šɱáļļ 2Ð ĝáɱé ûšéð áƀöûţ ${low} ţö ${high}. Å ŕîçĥ 3Ð ĝáɱé ûšéð áƀöûţ ${deep}, ŵîţĥ ţĥé éẋţŕá çĥéçķ ĤéýĜṀ šţáŕţéð. Ýöûŕš çáñ ûšé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In our tests, a small first version used about ‬${low}‮ to ‬${high}‮. A bigger game uses more.‬`;
+        return `‮In our tests, a small 2D game used about ‬${low}‮ to ‬${high}‮. A rich 3D game used about ‬${deep}‮, with the extra check HeyGM started. Yours can use more.‬`;
     }
-    return `In our tests, a small first version used about ${low} to ${high}. A bigger game uses more.`;
+    return `In our tests, a small 2D game used about ${low} to ${high}. A rich 3D game used about ${deep}, with the extra check HeyGM started. Yours can use more.`;
   }
   function gameCostLimit(input2) {
     const limit = input2.limit;
@@ -109343,6 +109344,310 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The cost limit is off, so I do not stop to ask.‬`;
     }
     return `The cost limit is off, so I do not stop to ask.`;
+  }
+  function gameCostOnlyFirst(input2) {
+    const usd = input2.usd;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استهلكت النسخة الأولى من هذه اللعبة نحو ${usd}. ولم يُقَس أي جزء آخر بعد.`;
+      case "cs":
+        return `První verze této hry spotřebovala asi ${usd}. Žádná další část ještě není změřená.`;
+      case "de":
+        return `Die erste Version dieses Spiels hat etwa ${usd} verbraucht. Andere Teile sind noch nicht gemessen.`;
+      case "es":
+        return `La primera versión de este juego usó unos ${usd}. Aún no se ha medido ninguna otra parte.`;
+      case "fr":
+        return `La première version de ce jeu a coûté environ ${usd}. Aucune autre partie n’est encore mesurée.`;
+      case "ja":
+        return `このゲームの最初のバージョンは約 ${usd} かかりました。ほかの部分はまだ測っていません。`;
+      case "ko":
+        return `이 게임의 첫 버전에는 약 ${usd}가 들었어요. 다른 부분은 아직 잰 적이 없어요.`;
+      case "pl":
+        return `Pierwsza wersja tej gry zużyła około ${usd}. Innych części jeszcze nie zmierzono.`;
+      case "pt-BR":
+        return `A primeira versão deste jogo usou cerca de ${usd}. Nenhuma outra parte foi medida ainda.`;
+      case "ru":
+        return `Первая версия этой игры потратила примерно ${usd}. Другие части ещё не измерены.`;
+      case "vi":
+        return `Phiên bản đầu tiên của trò chơi này dùng khoảng ${usd}. Chưa có phần nào khác được đo.`;
+      case "zh-Hans":
+        return `这个游戏的初版大约用了 ${usd}。其他部分还没有测量过。`;
+      case "zh-Hant":
+        return `這個遊戲的初版大約用了 ${usd}。其他部分還沒有測量過。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ṽéŕšîöñ öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${usd}. Ñö öţĥéŕ þáŕţ îš ɱéášûŕéð ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first version of this game used about ‬${usd}‮. No other part is measured yet.‬`;
+    }
+    return `The first version of this game used about ${usd}. No other part is measured yet.`;
+  }
+  function gameCostOwnFirst(input2) {
+    const count = formatNumber(input2.count);
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+          case "one":
+            return `استهلكت آخر نسخة أولى لك نحو ${high}.`;
+          case "two":
+            return `استهلكت آخر نسختين أوليين لك نحو ${low} إلى ${high}.`;
+          case "few":
+            return `استهلكت آخر ${count} نسخ أولى لك نحو ${low} إلى ${high}.`;
+          case "many":
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+          default:
+            return `استهلكت آخر ${count} نسخة أولى لك نحو ${low} إلى ${high}.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Vaše poslední první verze spotřebovala asi ${high}.`;
+          case "few":
+            return `Vaše poslední ${count} první verze spotřebovaly asi ${low} až ${high}.`;
+          case "many":
+            return `Vašich posledních ${count} první verze spotřebovalo asi ${low} až ${high}.`;
+          default:
+            return `Vašich posledních ${count} prvních verzí spotřebovalo asi ${low} až ${high}.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Deine letzte erste Version hat etwa ${high} verbraucht.`;
+          default:
+            return `Deine letzten ${count} ersten Versionen haben etwa ${low} bis ${high} verbraucht.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Tu última primera versión usó unos ${high}.`;
+          case "many":
+            return `Tus últimas ${count} primeras versiones usaron entre ${low} y ${high}, más o menos.`;
+          default:
+            return `Tus últimas ${count} primeras versiones usaron entre ${low} y ${high}, más o menos.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Votre dernière première version a coûté environ ${high}.`;
+          case "many":
+            return `Vos ${count} dernières premières versions ont coûté environ ${low} à ${high}.`;
+          default:
+            return `Vos ${count} dernières premières versions ont coûté environ ${low} à ${high}.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `あなたの直近${count}件の最初のバージョンは、約 ${low}～${high} かかりました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `최근 첫 버전 ${count}개에는 약 ${low}~${high}가 들었어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Twoja ostatnia pierwsza wersja zużyła około ${high}.`;
+          case "few":
+            return `Twoje ostatnie ${count} pierwsze wersje zużyły około ${low} do ${high}.`;
+          case "many":
+            return `Twoje ostatnie ${count} pierwszych wersji zużyło około ${low} do ${high}.`;
+          default:
+            return `Twoje ostatnie ${count} pierwszej wersji zużyło około ${low} do ${high}.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Sua última primeira versão usou cerca de ${high}.`;
+          case "many":
+            return `Suas últimas ${count} primeiras versões usaram cerca de ${low} a ${high}.`;
+          default:
+            return `Suas últimas ${count} primeiras versões usaram cerca de ${low} a ${high}.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ваша последняя первая версия потратила примерно ${high}.`;
+          case "few":
+            return `Ваши последние ${count} первые версии потратили примерно от ${low} до ${high}.`;
+          case "many":
+            return `Ваши последние ${count} первых версий потратили примерно от ${low} до ${high}.`;
+          default:
+            return `Ваши последние ${count} первой версии потратили примерно от ${low} до ${high}.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phiên bản đầu tiên gần nhất của bạn dùng khoảng ${low} đến ${high}.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你最近 ${count} 个初版大约用了 ${low} 到 ${high}。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `你最近 ${count} 個初版大約用了 ${low} 到 ${high}。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ýöûŕ ļášţ ƒîŕšţ ṽéŕšîöñ ûšéð áƀöûţ ${high}. ~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ ļášţ ${count} ƒîŕšţ ṽéŕšîöñš ûšéð áƀöûţ ${low} ţö ${high}. ~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Your last first version used about ‬${high}‮.‬`;
+          default:
+            return `‮Your last ‬${count}‮ first versions used about ‬${low}‮ to ‬${high}‮.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Your last first version used about ${high}.`;
+      default:
+        return `Your last ${count} first versions used about ${low} to ${high}.`;
+    }
+  }
+  function gameCostParts(input2) {
+    const count = formatNumber(input2.count);
+    const high = input2.high;
+    const low = input2.low;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `استهلك آخر ${count} جزء مكتمل من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "one":
+            return `استهلك آخر جزء مكتمل من هذه اللعبة نحو ${high}.`;
+          case "two":
+            return `استهلك آخر جزأين مكتملين من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "few":
+            return `استهلكت آخر ${count} أجزاء مكتملة من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          case "many":
+            return `استهلك آخر ${count} جزءًا مكتملًا من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+          default:
+            return `استهلك آخر ${count} جزء مكتمل من هذه اللعبة نحو ${low} إلى ${high} لكل جزء.`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Poslední hotová část této hry spotřebovala asi ${high}.`;
+          case "few":
+            return `Poslední ${count} hotové části této hry spotřebovaly asi ${low} až ${high} každá.`;
+          case "many":
+            return `Posledních ${count} hotové části této hry spotřebovalo asi ${low} až ${high} každá.`;
+          default:
+            return `Posledních ${count} hotových částí této hry spotřebovalo asi ${low} až ${high} každá.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Der letzte fertige Teil dieses Spiels hat etwa ${high} verbraucht.`;
+          default:
+            return `Die letzten ${count} fertigen Teile dieses Spiels haben je etwa ${low} bis ${high} verbraucht.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La última parte terminada de este juego usó unos ${high}.`;
+          case "many":
+            return `Las últimas ${count} partes terminadas de este juego usaron entre ${low} y ${high} cada una, más o menos.`;
+          default:
+            return `Las últimas ${count} partes terminadas de este juego usaron entre ${low} y ${high} cada una, más o menos.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La dernière partie finie de ce jeu a coûté environ ${high}.`;
+          case "many":
+            return `Les ${count} dernières parties finies de ce jeu ont coûté environ ${low} à ${high} chacune.`;
+          default:
+            return `Les ${count} dernières parties finies de ce jeu ont coûté environ ${low} à ${high} chacune.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `このゲームの直近${count}件の完成した部分は、それぞれ約 ${low}～${high} かかりました。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이 게임에서 최근 완성한 부분 ${count}개에는 각각 약 ${low}~${high}가 들었어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ostatnia gotowa część tej gry zużyła około ${high}.`;
+          case "few":
+            return `Ostatnie ${count} gotowe części tej gry zużyły około ${low} do ${high} każda.`;
+          case "many":
+            return `Ostatnie ${count} gotowych części tej gry zużyło około ${low} do ${high} każda.`;
+          default:
+            return `Ostatnie ${count} gotowej części tej gry zużyło około ${low} do ${high} każda.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A última parte pronta deste jogo usou cerca de ${high}.`;
+          case "many":
+            return `As últimas ${count} partes prontas deste jogo usaram cerca de ${low} a ${high} cada uma.`;
+          default:
+            return `As últimas ${count} partes prontas deste jogo usaram cerca de ${low} a ${high} cada uma.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Последняя готовая часть этой игры потратила примерно ${high}.`;
+          case "few":
+            return `Последние ${count} готовые части этой игры потратили примерно от ${low} до ${high} каждая.`;
+          case "many":
+            return `Последние ${count} готовых частей этой игры потратили примерно от ${low} до ${high} каждая.`;
+          default:
+            return `Последние ${count} готовой части этой игры потратили примерно от ${low} до ${high} каждая.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phần đã xong gần nhất của trò chơi này dùng khoảng ${low} đến ${high} mỗi phần.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `这个游戏最近完成的 ${count} 个部分，每个大约用了 ${low} 到 ${high}。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `這個遊戲最近完成的 ${count} 個部分，每個大約用了 ${low} 到 ${high}。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ţĥé ļášţ ƒîñîšĥéð þáŕţ öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${high}. ~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ţĥé ļášţ ${count} ƒîñîšĥéð þáŕţš öƒ ţĥîš ĝáɱé ûšéð áƀöûţ ${low} ţö ${high} éáçĥ. ~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮The last finished part of this game used about ‬${high}‮.‬`;
+          default:
+            return `‮The last ‬${count}‮ finished parts of this game used about ‬${low}‮ to ‬${high}‮ each.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `The last finished part of this game used about ${high}.`;
+      default:
+        return `The last ${count} finished parts of this game used about ${low} to ${high} each.`;
+    }
   }
   function gameCostUses() {
     switch (currentLanguage()) {
@@ -155867,6 +156172,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Version ${head2}: ${answer}`;
   }
+  function mergeDirectionBanUnclear(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن نموذج القرار من تحديد ما إذا كان توجيهك ${id2} يمنع هذا الدمج، لذلك يسألك هذا الدمج.`;
+      case "cs":
+        return `Model pro rozhodování nedokázal určit, zda vaše zásada ${id2} toto sloučení zakazuje, takže se vás toto sloučení zeptá.`;
+      case "de":
+        return `Das Entscheidungsmodell konnte nicht feststellen, ob deine Anweisung ${id2} diese Zusammenführung verbietet, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `El modelo de decisión no pudo determinar si tu directriz ${id2} prohíbe esta fusión, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Le modèle de décision n’a pas pu déterminer si votre directive ${id2} interdit cette fusion : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `判断モデルは、指示 ${id2} がこのマージを禁じているか判断できなかったため、このマージはあなたに確認します。`;
+      case "ko":
+        return `결정 모델이 지침 ${id2}이(가) 이 병합을 금지하는지 판단하지 못해 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Modelowi decyzji nie udało się ustalić, czy twoja wytyczna ${id2} zabrania tego scalenia, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `O modelo de decisão não conseguiu determinar se sua diretriz ${id2} proíbe esta mesclagem, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `Модель принятия решений не смогла определить, запрещает ли ваше указание ${id2} это слияние, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Mô hình quyết định không xác định được liệu chỉ dẫn ${id2} của bạn có cấm lần hợp nhất này hay không, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `决策模型无法确定你的指示 ${id2} 是否禁止此次合并，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `決策模型無法確定你的指示 ${id2} 是否禁止這次合併，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ţéļļ ŵĥéţĥéŕ ýöûŕ ðîŕéçţîöñ ${id2} ƒöŕƀîðš ţĥîš ɱéŕĝé, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The decision model could not tell whether your direction ‬${id2}‮ forbids this merge, so this merge asks you.‬`;
+    }
+    return `The decision model could not tell whether your direction ${id2} forbids this merge, so this merge asks you.`;
+  }
+  function mergeDirectionHolds(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك توجيهك ${id2} قرار هذا الدمج لك`;
+      case "cs":
+        return `zásada ${id2} vám toto sloučení ponechává`;
+      case "de":
+        return `Anweisung ${id2} überlässt dir diese Zusammenführung`;
+      case "es":
+        return `la directriz ${id2} te reserva esta fusión`;
+      case "fr":
+        return `votre directive ${id2} vous réserve cette fusion`;
+      case "ja":
+        return `指示 ${id2} により、このマージはあなたが判断します`;
+      case "ko":
+        return `지침 ${id2}에 따라 이번 병합은 직접 결정합니다`;
+      case "pl":
+        return `wytyczna ${id2} zostawia to scalenie tobie`;
+      case "pt-BR":
+        return `sua diretriz ${id2} deixa esta mesclagem a seu critério`;
+      case "ru":
+        return `согласно указанию ${id2}, решение об этом слиянии принимаете вы`;
+      case "vi":
+        return `theo chỉ dẫn ${id2}, bạn quyết định lần hợp nhất này`;
+      case "zh-Hans":
+        return `根据你的指示 ${id2}，此次合并由你决定`;
+      case "zh-Hant":
+        return `根據你的指示 ${id2}，這次合併由你決定`;
+      case "en-XA":
+        return `[ðîŕéçţîöñ ${id2} ļéáṽéš ţĥîš ɱéŕĝé ţö ýöû ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮direction ‬${id2}‮ leaves this merge to you‬`;
+    }
+    return `direction ${id2} leaves this merge to you`;
+  }
   function mergeDirectionInvalidated() {
     switch (currentLanguage()) {
       case "ar":
@@ -155977,37 +156354,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const id2 = input2.id;
     switch (currentLanguage()) {
       case "ar":
-        return `يغطي توجيهك ${id2} هذا الدمج، لكن نموذج القرار لم يتمكن من قراءة تقييم للمخاطر في كلماته، لذلك يسألك هذا الدمج.`;
+        return `يغطي توجيهك ${id2} هذا الدمج، لكن نموذج القرار لم يتمكن من أن يقرأ بوضوح ما يقوله عن الدمج، لذلك يسألك هذا الدمج.`;
       case "cs":
-        return `Vaše zásada ${id2} by se na toto sloučení vztahovala, ale model pro rozhodování nemohl přečíst její znění pro hodnocení rizika, takže se vás toto sloučení zeptá.`;
+        return `Vaše zásada ${id2} by se na toto sloučení vztahovala, ale model pro rozhodování nedokázal jasně přečíst, co říká o slučování, takže se vás toto sloučení zeptá.`;
       case "de":
-        return `Deine Anweisung ${id2} würde diese Zusammenführung abdecken, aber das Entscheidungsmodell konnte ihre Worte nicht auf eine Risikobewertung hin lesen, daher fragt diese Zusammenführung dich.`;
+        return `Deine Anweisung ${id2} würde diese Zusammenführung abdecken, aber das Entscheidungsmodell konnte nicht klar lesen, was sie über Zusammenführungen sagt, daher fragt diese Zusammenführung dich.`;
       case "es":
-        return `Tu directriz ${id2} cubriría esta fusión, pero el modelo de decisión no pudo leer en sus palabras una calificación de riesgo, así que esta fusión te pregunta.`;
+        return `Tu directriz ${id2} cubriría esta fusión, pero el modelo de decisión no pudo leer con claridad lo que dice sobre las fusiones, así que esta fusión te pregunta.`;
       case "fr":
-        return `Votre directive ${id2} couvrirait cette fusion, mais le modèle de décision n’a pas pu lire dans ses mots une note de risque : cette fusion vous est donc demandée.`;
+        return `Votre directive ${id2} couvrirait cette fusion, mais le modèle de décision n’a pas pu lire clairement ce qu’elle dit des fusions : cette fusion vous est donc demandée.`;
       case "ja":
-        return `指示 ${id2} はこのマージに該当しますが、判断モデルがその文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。`;
+        return `指示 ${id2} はこのマージに該当しますが、判断モデルがマージについての内容を明確に読み取れなかったため、このマージはあなたに確認します。`;
       case "ko":
-        return `지침 ${id2}이(가) 이 병합에 해당하지만, 결정 모델이 그 문구에서 위험도 등급을 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
+        return `지침 ${id2}이(가) 이 병합에 해당하지만, 결정 모델이 병합에 관한 내용을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
       case "pl":
-        return `Twoja wytyczna ${id2} obejmowałaby to scalenie, ale model decyzji nie odczytał z jej słów oceny ryzyka, więc to scalenie pyta ciebie.`;
+        return `Twoja wytyczna ${id2} obejmowałaby to scalenie, ale model decyzji nie odczytał jasno, co mówi ona o scalaniu, więc to scalenie pyta ciebie.`;
       case "pt-BR":
-        return `Sua diretriz ${id2} abrangeria esta mesclagem, mas o modelo de decisão não conseguiu ler nas palavras dela uma classificação de risco, então esta mesclagem pergunta a você.`;
+        return `Sua diretriz ${id2} abrangeria esta mesclagem, mas o modelo de decisão não conseguiu ler com clareza o que ela diz sobre mesclagens, então esta mesclagem pergunta a você.`;
       case "ru":
-        return `Ваше указание ${id2} охватывало бы это слияние, но модель принятия решений не смогла прочитать в его словах оценку риска, поэтому это слияние спрашивает вас.`;
+        return `Ваше указание ${id2} охватывало бы это слияние, но модель принятия решений не смогла ясно прочитать, что в нём сказано о слияниях, поэтому это слияние спрашивает вас.`;
       case "vi":
-        return `Chỉ dẫn ${id2} của bạn áp dụng cho lần hợp nhất này, nhưng mô hình quyết định không đọc được mức đánh giá rủi ro trong lời của nó, nên lần hợp nhất này hỏi bạn.`;
+        return `Chỉ dẫn ${id2} của bạn áp dụng cho lần hợp nhất này, nhưng mô hình quyết định không đọc rõ được nó nói gì về việc hợp nhất, nên lần hợp nhất này hỏi bạn.`;
       case "zh-Hans":
-        return `你的指示 ${id2} 适用于此次合并，但决策模型无法从其文字中读出风险评级，因此此次合并需要询问你。`;
+        return `你的指示 ${id2} 适用于此次合并，但决策模型无法清楚读出它对合并的说法，因此此次合并需要询问你。`;
       case "zh-Hant":
-        return `你的指示 ${id2} 適用於這次合併，但決策模型無法從其文字中讀出風險評級，因此這次合併需要詢問你。`;
+        return `你的指示 ${id2} 適用於這次合併，但決策模型無法清楚讀出它對合併的說法，因此這次合併需要詢問你。`;
       case "en-XA":
-        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ŵöûļð çöṽéŕ ţĥîš ɱéŕĝé, ƀûţ ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð îţš ŵöŕðš ƒöŕ á ŕîšķ ŕáţîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ŵöûļð çöṽéŕ ţĥîš ɱéŕĝé, ƀûţ ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð çļéáŕļý ŵĥáţ îţ šáýš áƀöûţ ɱéŕĝîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your direction ‬${id2}‮ would cover this merge, but the decision model could not read its words for a risk rating, so this merge asks you.‬`;
+        return `‮Your direction ‬${id2}‮ would cover this merge, but the decision model could not read clearly what it says about merging, so this merge asks you.‬`;
     }
-    return `Your direction ${id2} would cover this merge, but the decision model could not read its words for a risk rating, so this merge asks you.`;
+    return `Your direction ${id2} would cover this merge, but the decision model could not read clearly what it says about merging, so this merge asks you.`;
   }
   function mergeDirectionSource(input2) {
     const id2 = input2.id;
@@ -156085,37 +156462,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const id2 = input2.id;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك ${id2}، لذلك يسألك هذا الدمج.`;
+        return `لم يتمكن نموذج القرار من أن يقرأ بوضوح ما يقوله توجيهك ${id2} عن الدمج، لذلك يسألك هذا الدمج.`;
       case "cs":
-        return `Model pro rozhodování nemohl přečíst vaši zásadu ${id2} pro hodnocení rizika, takže se vás toto sloučení zeptá.`;
+        return `Model pro rozhodování nedokázal jasně přečíst, co vaše zásada ${id2} říká o slučování, takže se vás toto sloučení zeptá.`;
       case "de":
-        return `Das Entscheidungsmodell konnte deine Anweisung ${id2} nicht auf eine Risikobewertung hin lesen, daher fragt diese Zusammenführung dich.`;
+        return `Das Entscheidungsmodell konnte nicht klar lesen, was deine Anweisung ${id2} über Zusammenführungen sagt, daher fragt diese Zusammenführung dich.`;
       case "es":
-        return `El modelo de decisión no pudo leer en tu directriz ${id2} una calificación de riesgo, así que esta fusión te pregunta.`;
+        return `El modelo de decisión no pudo leer con claridad lo que tu directriz ${id2} dice sobre las fusiones, así que esta fusión te pregunta.`;
       case "fr":
-        return `Le modèle de décision n’a pas pu lire dans votre directive ${id2} une note de risque : cette fusion vous est donc demandée.`;
+        return `Le modèle de décision n’a pas pu lire clairement ce que votre directive ${id2} dit des fusions : cette fusion vous est donc demandée.`;
       case "ja":
-        return `判断モデルが指示 ${id2} の文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。`;
+        return `判断モデルが指示 ${id2} のマージについての内容を明確に読み取れなかったため、このマージはあなたに確認します。`;
       case "ko":
-        return `결정 모델이 지침 ${id2}의 문구에서 위험도 등급을 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
+        return `결정 모델이 지침 ${id2}에서 병합에 관한 내용을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
       case "pl":
-        return `Model decyzji nie odczytał z twojej wytycznej ${id2} oceny ryzyka, więc to scalenie pyta ciebie.`;
+        return `Model decyzji nie odczytał jasno, co twoja wytyczna ${id2} mówi o scalaniu, więc to scalenie pyta ciebie.`;
       case "pt-BR":
-        return `O modelo de decisão não conseguiu ler na sua diretriz ${id2} uma classificação de risco, então esta mesclagem pergunta a você.`;
+        return `O modelo de decisão não conseguiu ler com clareza o que sua diretriz ${id2} diz sobre mesclagens, então esta mesclagem pergunta a você.`;
       case "ru":
-        return `Модель принятия решений не смогла прочитать в вашем указании ${id2} оценку риска, поэтому это слияние спрашивает вас.`;
+        return `Модель принятия решений не смогла ясно прочитать, что в вашем указании ${id2} сказано о слияниях, поэтому это слияние спрашивает вас.`;
       case "vi":
-        return `Mô hình quyết định không đọc được mức đánh giá rủi ro trong chỉ dẫn ${id2} của bạn, nên lần hợp nhất này hỏi bạn.`;
+        return `Mô hình quyết định không đọc rõ được chỉ dẫn ${id2} của bạn nói gì về việc hợp nhất, nên lần hợp nhất này hỏi bạn.`;
       case "zh-Hans":
-        return `决策模型无法从你的指示 ${id2} 中读出风险评级，因此此次合并需要询问你。`;
+        return `决策模型无法清楚读出你的指示 ${id2} 对合并的说法，因此此次合并需要询问你。`;
       case "zh-Hant":
-        return `決策模型無法從你的指示 ${id2} 中讀出風險評級，因此這次合併需要詢問你。`;
+        return `決策模型無法清楚讀出你的指示 ${id2} 對合併的說法，因此這次合併需要詢問你。`;
       case "en-XA":
-        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð ýöûŕ ðîŕéçţîöñ ${id2} ƒöŕ á ŕîšķ ŕáţîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð çļéáŕļý ŵĥáţ ýöûŕ ðîŕéçţîöñ ${id2} šáýš áƀöûţ ɱéŕĝîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The decision model could not read your direction ‬${id2}‮ for a risk rating, so this merge asks you.‬`;
+        return `‮The decision model could not read clearly what your direction ‬${id2}‮ says about merging, so this merge asks you.‬`;
     }
-    return `The decision model could not read your direction ${id2} for a risk rating, so this merge asks you.`;
+    return `The decision model could not read clearly what your direction ${id2} says about merging, so this merge asks you.`;
   }
   function mergeDirectionUnsure() {
     switch (currentLanguage()) {
@@ -156685,37 +157062,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const words2 = input2.words;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك ${id2} («${words2}»). كل دمج وفقه يسألك أولًا.`;
+        return `لم يتمكن نموذج القرار من أن يقرأ بوضوح ما يقوله توجيهك ${id2} («${words2}») عن الدمج. كل دمج وفقه يسألك أولًا.`;
       case "cs":
-        return `Model pro rozhodování nedokázal z vaší zásady ${id2} („${words2}“) vyčíst hodnocení rizik. Každé sloučení podle ní se vás nejdřív zeptá.`;
+        return `Model pro rozhodování nedokázal jasně přečíst, co vaše zásada ${id2} („${words2}“) říká o slučování. Každé sloučení podle ní se vás nejdřív zeptá.`;
       case "de":
-        return `Das Entscheidungsmodell konnte deine Anweisung ${id2} („${words2}“) nicht auf eine Risikobewertung hin lesen. Jede Zusammenführung nach ihr fragt dich zuerst.`;
+        return `Das Entscheidungsmodell konnte nicht klar lesen, was deine Anweisung ${id2} („${words2}“) über Zusammenführungen sagt. Jede Zusammenführung nach ihr fragt dich zuerst.`;
       case "es":
-        return `El modelo de decisión no pudo leer en tu directriz ${id2} («${words2}») una calificación de riesgo. Cada fusión según ella te pregunta primero.`;
+        return `El modelo de decisión no pudo leer con claridad lo que tu directriz ${id2} («${words2}») dice sobre las fusiones. Cada fusión según ella te pregunta primero.`;
       case "fr":
-        return `Le modèle de décision n’a pas pu lire dans votre directive ${id2} (« ${words2} ») une note de risque. Chaque fusion selon elle vous est d’abord demandée.`;
+        return `Le modèle de décision n’a pas pu lire clairement ce que votre directive ${id2} (« ${words2} ») dit des fusions. Chaque fusion selon elle vous est d’abord demandée.`;
       case "ja":
-        return `判断モデルは指示 ${id2}（「${words2}」）の文面からリスク評価を読み取れませんでした。この指示によるマージは、まずあなたに確認します。`;
+        return `判断モデルは指示 ${id2}（「${words2}」）のマージについての内容を明確に読み取れませんでした。この指示によるマージは、まずあなたに確認します。`;
       case "ko":
-        return `결정 모델이 지침 ${id2}(“${words2}”)의 문구에서 위험도 등급을 읽지 못했습니다. 이 지침에 따른 병합은 먼저 직접 확인을 요청합니다.`;
+        return `결정 모델이 지침 ${id2}(“${words2}”)에서 병합에 관한 내용을 분명히 읽지 못했습니다. 이 지침에 따른 병합은 먼저 직접 확인을 요청합니다.`;
       case "pl":
-        return `Model decyzji nie odczytał z twojej wytycznej ${id2} („${words2}”) oceny ryzyka. Każde scalenie według niej najpierw pyta ciebie.`;
+        return `Model decyzji nie odczytał jasno, co twoja wytyczna ${id2} („${words2}”) mówi o scalaniu. Każde scalenie według niej najpierw pyta ciebie.`;
       case "pt-BR":
-        return `O modelo de decisão não conseguiu ler na sua diretriz ${id2} (“${words2}”) uma classificação de risco. Cada mesclagem por ela pergunta a você primeiro.`;
+        return `O modelo de decisão não conseguiu ler com clareza o que sua diretriz ${id2} (“${words2}”) diz sobre mesclagens. Cada mesclagem por ela pergunta a você primeiro.`;
       case "ru":
-        return `Модель принятия решений не смогла прочитать в вашем указании ${id2} («${words2}») оценку риска. Каждое слияние по нему сначала спрашивает вас.`;
+        return `Модель принятия решений не смогла ясно прочитать, что в вашем указании ${id2} («${words2}») сказано о слияниях. Каждое слияние по нему сначала спрашивает вас.`;
       case "vi":
-        return `Mô hình quyết định không đọc được mức đánh giá rủi ro trong chỉ dẫn ${id2} của bạn (“${words2}”). Mỗi lần hợp nhất theo chỉ dẫn này sẽ hỏi bạn trước.`;
+        return `Mô hình quyết định không đọc rõ được chỉ dẫn ${id2} của bạn (“${words2}”) nói gì về việc hợp nhất. Mỗi lần hợp nhất theo chỉ dẫn này sẽ hỏi bạn trước.`;
       case "zh-Hans":
-        return `决策模型无法从你的指示 ${id2}（“${words2}”）中读出风险评级。依据它的每次合并都会先询问你。`;
+        return `决策模型无法清楚读出你的指示 ${id2}（“${words2}”）对合并的说法。依据它的每次合并都会先询问你。`;
       case "zh-Hant":
-        return `決策模型無法從你的指示 ${id2}（「${words2}」）中讀出風險評級。依據它的每次合併都會先詢問你。`;
+        return `決策模型無法清楚讀出你的指示 ${id2}（「${words2}」）對合併的說法。依據它的每次合併都會先詢問你。`;
       case "en-XA":
-        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð ýöûŕ ðîŕéçţîöñ ${id2} (“${words2}”) ƒöŕ á ŕîšķ ŕáţîñĝ. Éṽéŕý ɱéŕĝé ûñðéŕ îţ ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð çļéáŕļý ŵĥáţ ýöûŕ ðîŕéçţîöñ ${id2} (“${words2}”) šáýš áƀöûţ ɱéŕĝîñĝ. Éṽéŕý ɱéŕĝé ûñðéŕ îţ ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The decision model could not read your direction ‬${id2}‮ (“‬${words2}‮”) for a risk rating. Every merge under it asks you first.‬`;
+        return `‮The decision model could not read clearly what your direction ‬${id2}‮ (“‬${words2}‮”) says about merging. Every merge under it asks you first.‬`;
     }
-    return `The decision model could not read your direction ${id2} (“${words2}”) for a risk rating. Every merge under it asks you first.`;
+    return `The decision model could not read clearly what your direction ${id2} (“${words2}”) says about merging. Every merge under it asks you first.`;
+  }
+  function mergeRecheckAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر الحساب الذي يدمج به هذا المشروع`;
+      case "cs":
+        return `změnil se účet, kterým tento projekt slučuje`;
+      case "de":
+        return `das Konto, mit dem dieses Projekt zusammenführt, hat sich geändert`;
+      case "es":
+        return `cambió la cuenta con la que fusiona este proyecto`;
+      case "fr":
+        return `le compte avec lequel ce projet fusionne a changé`;
+      case "ja":
+        return `このプロジェクトのマージに使うアカウントが変わりました`;
+      case "ko":
+        return `이 프로젝트의 병합에 쓰는 계정이 바뀌었습니다`;
+      case "pl":
+        return `zmieniło się konto, z którego scala ten projekt`;
+      case "pt-BR":
+        return `a conta com que este projeto mescla mudou`;
+      case "ru":
+        return `изменился аккаунт, с которым этот проект выполняет слияния`;
+      case "vi":
+        return `tài khoản mà dự án này dùng để hợp nhất đã thay đổi`;
+      case "zh-Hans":
+        return `此项目用于合并的账户已更改`;
+      case "zh-Hant":
+        return `這個專案用於合併的帳號已變更`;
+      case "en-XA":
+        return `[ţĥé áççöûñţ ţĥîš þŕöĵéçţ ɱéŕĝéš ŵîţĥ çĥáñĝéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the account this project merges with changed‬`;
+    }
+    return `the account this project merges with changed`;
   }
   function mergeRecheckAsk(input2) {
     const changes = input2.changes;
@@ -158136,6 +158548,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your direction ${id2} changed or was retired after this task started, so this merge asks you.`;
   }
+  function mergeStartHoldElsewhere(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح توجيهك ${id2} بدمج التغييرات من دونك في فرع غير الفرع الرئيسي فقط. يترك التطبيق لك كل عملية دمج بموجبه.`;
+      case "cs":
+        return `Vaše zásada ${id2} dovoluje slučovat změny bez vás jen do jiné než hlavní větve. Každé sloučení podle ní nechává aplikace na vás.`;
+      case "de":
+        return `Deine Anweisung ${id2} lässt Änderungen ohne dich nur in einen anderen Branch als den Hauptbranch zusammenführen. Die App überlässt dir jede Zusammenführung unter dieser Anweisung.`;
+      case "es":
+        return `Tu directriz ${id2} permite fusionar cambios sin ti solo en una rama que no sea la principal. La app te deja a ti cada fusión bajo esa directriz.`;
+      case "fr":
+        return `Votre directive ${id2} laisse fusionner des modifications sans vous uniquement dans une branche autre que la branche principale. L’app vous laisse chaque fusion relevant de cette directive.`;
+      case "ja":
+        return `指示 ${id2} があなたの確認なしのマージを認めているのは、メインブランチ以外のブランチへのマージだけです。この指示によるマージは、すべてあなたに確認します。`;
+      case "ko":
+        return `지침 ${id2}은(는) 기본 분기가 아닌 분기로 병합할 때만 직접 확인 없이 병합하도록 허용해요. 이 지침에 따른 병합은 모두 직접 확인을 요청해요.`;
+      case "pl":
+        return `Twoja wytyczna ${id2} pozwala scalać zmiany bez ciebie tylko do gałęzi innej niż główna. Każde scalenie na jej podstawie aplikacja zostawia tobie.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} permite mesclar mudanças sem você apenas em um branch que não seja o principal. O app deixa com você cada mesclagem feita com base nela.`;
+      case "ru":
+        return `Ваше указание ${id2} разрешает сливать изменения без вас только в ветку, отличную от основной. Каждое слияние по этому указанию приложение оставляет вам.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn chỉ cho phép hợp nhất thay đổi mà không cần bạn vào một nhánh khác nhánh chính. Ứng dụng để bạn quyết định mọi lần hợp nhất theo chỉ dẫn này.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 只允许不经你就把更改合并到主分支以外的分支。依据这条指示的每次合并，应用都会留给你决定。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 只允許不經你就把變更合併到主分支以外的分支。依據這條指示的每次合併，應用程式都會留給你決定。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ļéţš çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ýöû öñļý îñţö á ƀŕáñçĥ öţĥéŕ ţĥáñ ţĥé ɱáîñ ƀŕáñçĥ. Ţĥé áþþ ļéáṽéš éṽéŕý ɱéŕĝé ûñðéŕ îţ ţö ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.‬`;
+    }
+    return `Your direction ${id2} lets changes merge without you only into a branch other than the main branch. The app leaves every merge under it to you.`;
+  }
   function mergeStartHoldRisk(input2) {
     const id2 = input2.id;
     switch (currentLanguage()) {
@@ -158172,41 +158620,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This change's risk ratings do not meet the risk rule in your direction ${id2}, so this merge asks you.`;
   }
+  function mergeStartHoldUnpermitted(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يقول توجيهك ${id2} إن التغييرات يمكن دمجها من دونك، لذلك يسألك هذا الدمج.`;
+      case "cs":
+        return `Vaše zásada ${id2} neříká, že se změny smí slučovat bez vás, takže se vás toto sloučení zeptá.`;
+      case "de":
+        return `Deine Anweisung ${id2} sagt nicht, dass Änderungen ohne dich zusammengeführt werden dürfen, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `Tu directriz ${id2} no dice que los cambios puedan fusionarse sin ti, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Votre directive ${id2} ne dit pas que des modifications peuvent être fusionnées sans vous : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `指示 ${id2} は、あなたの確認なしに変更をマージしてよいとは述べていないため、このマージはあなたに確認します。`;
+      case "ko":
+        return `지침 ${id2}에는 직접 확인 없이 변경을 병합해도 된다는 말이 없어 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Twoja wytyczna ${id2} nie mówi, że zmiany można scalać bez ciebie, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} não diz que mudanças podem ser mescladas sem você, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `В вашем указании ${id2} не сказано, что изменения можно сливать без вас, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn không nói rằng thay đổi được hợp nhất mà không cần bạn, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 没有说更改可以不经你就合并，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 沒有說變更可以不經你就合併，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ðöéš ñöţ šáý ţĥáţ çĥáñĝéš ɱáý ɱéŕĝé ŵîţĥöûţ ýöû, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ does not say that changes may merge without you, so this merge asks you.‬`;
+    }
+    return `Your direction ${id2} does not say that changes may merge without you, so this merge asks you.`;
+  }
   function mergeStartHoldUnread(input2) {
     const id2 = input2.id;
     switch (currentLanguage()) {
       case "ar":
-        return `ليس لدى نموذج القرار قراءة واضحة للمخاطر في توجيهك ${id2}، لذلك يسألك هذا الدمج.`;
+        return `ليس لدى نموذج القرار قراءة واضحة لما يقوله توجيهك ${id2} عن الدمج، لذلك يسألك هذا الدمج.`;
       case "cs":
-        return `Model pro rozhodování nemá z vaší zásady ${id2} jasné hodnocení rizik, takže se vás toto sloučení zeptá.`;
+        return `Model pro rozhodování nemá jasno v tom, co vaše zásada ${id2} říká o slučování, takže se vás toto sloučení zeptá.`;
       case "de":
-        return `Das Entscheidungsmodell hat keine klare Risikolesart deiner Anweisung ${id2}, daher fragt diese Zusammenführung dich.`;
+        return `Das Entscheidungsmodell hat keine klare Lesart davon, was deine Anweisung ${id2} über Zusammenführungen sagt, daher fragt diese Zusammenführung dich.`;
       case "es":
-        return `El modelo de decisión no tiene una lectura de riesgo clara de tu directriz ${id2}, así que esta fusión te pregunta.`;
+        return `El modelo de decisión no tiene una lectura clara de lo que tu directriz ${id2} dice sobre las fusiones, así que esta fusión te pregunta.`;
       case "fr":
-        return `Le modèle de décision n’a pas de lecture claire du risque dans votre directive ${id2} : cette fusion vous est donc demandée.`;
+        return `Le modèle de décision n’a pas de lecture claire de ce que votre directive ${id2} dit des fusions : cette fusion vous est donc demandée.`;
       case "ja":
-        return `判断モデルが指示 ${id2} のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。`;
+        return `判断モデルが指示 ${id2} のマージについての内容を明確に読み取れていないため、このマージはあなたに確認します。`;
       case "ko":
-        return `결정 모델이 지침 ${id2}의 위험도 기준을 분명히 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
+        return `결정 모델이 지침 ${id2}에서 병합에 관한 내용을 분명히 파악하지 못해 이 병합은 직접 확인을 요청합니다.`;
       case "pl":
-        return `Model decyzji nie ma jasnego odczytu ryzyka z twojej wytycznej ${id2}, więc to scalenie pyta ciebie.`;
+        return `Model decyzji nie ma jasnego odczytu tego, co twoja wytyczna ${id2} mówi o scalaniu, więc to scalenie pyta ciebie.`;
       case "pt-BR":
-        return `O modelo de decisão não tem uma leitura de risco clara da sua diretriz ${id2}, então esta mesclagem pergunta a você.`;
+        return `O modelo de decisão não tem uma leitura clara do que sua diretriz ${id2} diz sobre mesclagens, então esta mesclagem pergunta a você.`;
       case "ru":
-        return `У модели принятия решений нет ясной оценки риска в вашем указании ${id2}, поэтому это слияние спрашивает вас.`;
+        return `У модели принятия решений нет ясного понимания того, что в вашем указании ${id2} сказано о слияниях, поэтому это слияние спрашивает вас.`;
       case "vi":
-        return `Mô hình quyết định chưa đọc rõ mức rủi ro trong chỉ dẫn ${id2} của bạn, nên lần hợp nhất này hỏi bạn.`;
+        return `Mô hình quyết định chưa đọc rõ chỉ dẫn ${id2} của bạn nói gì về việc hợp nhất, nên lần hợp nhất này hỏi bạn.`;
       case "zh-Hans":
-        return `决策模型对你的指示 ${id2} 没有明确的风险解读，因此此次合并需要询问你。`;
+        return `决策模型对你的指示 ${id2} 关于合并的说法没有明确的解读，因此此次合并需要询问你。`;
       case "zh-Hant":
-        return `決策模型對你的指示 ${id2} 沒有明確的風險解讀，因此這次合併需要詢問你。`;
+        return `決策模型對你的指示 ${id2} 關於合併的說法沒有明確的解讀，因此這次合併需要詢問你。`;
       case "en-XA":
-        return `[Ţĥé ðéçîšîöñ ɱöðéļ ĥáš ñö çļéáŕ ŕîšķ ŕéáðîñĝ öƒ ýöûŕ ðîŕéçţîöñ ${id2}, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ ĥáš ñö çļéáŕ ŕéáðîñĝ öƒ ŵĥáţ ýöûŕ ðîŕéçţîöñ ${id2} šáýš áƀöûţ ɱéŕĝîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The decision model has no clear risk reading of your direction ‬${id2}‮, so this merge asks you.‬`;
+        return `‮The decision model has no clear reading of what your direction ‬${id2}‮ says about merging, so this merge asks you.‬`;
     }
-    return `The decision model has no clear risk reading of your direction ${id2}, so this merge asks you.`;
+    return `The decision model has no clear reading of what your direction ${id2} says about merging, so this merge asks you.`;
   }
   function mergeStartSet(input2) {
     const id2 = input2.id;
@@ -158350,6 +158834,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This merge waits until you answer the review:‬`;
     }
     return `This merge waits until you answer the review:`;
+  }
+  function mergeWordsAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك التوجيه قرار الدمج لك.`;
+      case "cs":
+        return `Zásada nechává slučování na vás.`;
+      case "de":
+        return `Eine Anweisung überlässt dir Zusammenführungen.`;
+      case "es":
+        return `Una directriz te reserva las fusiones.`;
+      case "fr":
+        return `Une directive vous réserve les fusions.`;
+      case "ja":
+        return `指示により、マージはあなたが判断します。`;
+      case "ko":
+        return `지침에 따라 병합은 직접 결정합니다.`;
+      case "pl":
+        return `Wytyczna zostawia scalanie tobie.`;
+      case "pt-BR":
+        return `Uma diretriz deixa as mesclagens a seu critério.`;
+      case "ru":
+        return `Указание оставляет слияния за вами.`;
+      case "vi":
+        return `Chỉ dẫn để bạn quyết định việc hợp nhất.`;
+      case "zh-Hans":
+        return `指示将合并交由你决定。`;
+      case "zh-Hant":
+        return `指示將合併交由你決定。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéáṽéš ɱéŕĝéš ţö ýöû. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction leaves merges to you.‬`;
+    }
+    return `A direction leaves merges to you.`;
+  }
+  function mergeWordsBansAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمنع التوجيه التطبيق من أي دمج في الفرع الرئيسي.`;
+      case "cs":
+        return `Zásada zakazuje aplikaci každé sloučení do hlavní větve.`;
+      case "de":
+        return `Eine Anweisung verbietet der App jede Zusammenführung in den Hauptbranch.`;
+      case "es":
+        return `Una directriz prohíbe a la app todas las fusiones en la rama principal.`;
+      case "fr":
+        return `Une directive interdit à l’app toute fusion dans la branche principale.`;
+      case "ja":
+        return `指示は、アプリによるメインブランチへのすべてのマージを禁じています。`;
+      case "ko":
+        return `지침은 앱이 기본 분기로 병합하는 것을 모두 금지합니다.`;
+      case "pl":
+        return `Wytyczna zabrania aplikacji wszystkich scaleń do głównej gałęzi.`;
+      case "pt-BR":
+        return `Uma diretriz proíbe ao app qualquer mesclagem no branch principal.`;
+      case "ru":
+        return `Указание запрещает приложению любое слияние в основную ветку.`;
+      case "vi":
+        return `Chỉ dẫn cấm ứng dụng thực hiện mọi lần hợp nhất vào nhánh chính.`;
+      case "zh-Hans":
+        return `指示禁止应用把任何更改合并到主分支。`;
+      case "zh-Hant":
+        return `指示禁止應用程式把任何變更合併到主分支。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ƒöŕƀîðš ţĥé áþþ éṽéŕý ɱéŕĝé îñţö ţĥé ɱáîñ ƀŕáñçĥ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction forbids the app every merge into the main branch.‬`;
+    }
+    return `A direction forbids the app every merge into the main branch.`;
+  }
+  function mergeWordsBansSome() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمنع التوجيه التطبيق من بعض عمليات الدمج.`;
+      case "cs":
+        return `Zásada zakazuje aplikaci některá sloučení.`;
+      case "de":
+        return `Eine Anweisung verbietet der App manche Zusammenführungen.`;
+      case "es":
+        return `Una directriz prohíbe a la app algunas fusiones.`;
+      case "fr":
+        return `Une directive interdit à l’app certaines fusions.`;
+      case "ja":
+        return `指示は、アプリによる一部のマージを禁じています。`;
+      case "ko":
+        return `지침은 앱의 일부 병합을 금지합니다.`;
+      case "pl":
+        return `Wytyczna zabrania aplikacji niektórych scaleń.`;
+      case "pt-BR":
+        return `Uma diretriz proíbe ao app algumas mesclagens.`;
+      case "ru":
+        return `Указание запрещает приложению некоторые слияния.`;
+      case "vi":
+        return `Chỉ dẫn cấm ứng dụng thực hiện một số lần hợp nhất.`;
+      case "zh-Hans":
+        return `指示禁止应用进行某些合并。`;
+      case "zh-Hant":
+        return `指示禁止應用程式進行某些合併。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ƒöŕƀîðš ţĥé áþþ šöɱé ɱéŕĝéš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction forbids the app some merges.‬`;
+    }
+    return `A direction forbids the app some merges.`;
+  }
+  function mergeWordsNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يذكر التوجيه من يدمج.`;
+      case "cs":
+        return `Zásada neříká, kdo slučuje.`;
+      case "de":
+        return `Eine Anweisung sagt nicht, wer zusammenführt.`;
+      case "es":
+        return `Una directriz no dice quién fusiona.`;
+      case "fr":
+        return `Une directive ne dit pas qui fusionne.`;
+      case "ja":
+        return `指示は、だれがマージするかを述べていません。`;
+      case "ko":
+        return `지침에는 누가 병합하는지에 대한 말이 없습니다.`;
+      case "pl":
+        return `Wytyczna nie mówi, kto scala.`;
+      case "pt-BR":
+        return `Uma diretriz não diz quem mescla.`;
+      case "ru":
+        return `В указании не сказано, кто выполняет слияние.`;
+      case "vi":
+        return `Chỉ dẫn không nói ai là người hợp nhất.`;
+      case "zh-Hans":
+        return `指示没有说明由谁合并。`;
+      case "zh-Hant":
+        return `指示沒有說明由誰合併。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ðöéš ñöţ šáý ŵĥö ɱéŕĝéš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction does not say who merges.‬`;
+    }
+    return `A direction does not say who merges.`;
+  }
+  function mergeWordsPermits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح التوجيه بدمج بعض التغييرات دون سؤالك.`;
+      case "cs":
+        return `Zásada dovoluje sloučit některé změny, aniž by se vás ptala.`;
+      case "de":
+        return `Eine Anweisung lässt manche Änderungen zusammenführen, ohne dich zu fragen.`;
+      case "es":
+        return `Una directriz permite fusionar algunos cambios sin preguntarte.`;
+      case "fr":
+        return `Une directive laisse fusionner certaines modifications sans vous demander.`;
+      case "ja":
+        return `指示は、一部の変更をあなたに確認せずにマージすることを認めています。`;
+      case "ko":
+        return `지침은 일부 변경을 묻지 않고 병합하도록 허용합니다.`;
+      case "pl":
+        return `Wytyczna pozwala scalać niektóre zmiany bez pytania ciebie.`;
+      case "pt-BR":
+        return `Uma diretriz permite mesclar algumas mudanças sem perguntar a você.`;
+      case "ru":
+        return `Указание разрешает сливать некоторые изменения, не спрашивая вас.`;
+      case "vi":
+        return `Chỉ dẫn cho phép hợp nhất một số thay đổi mà không hỏi bạn.`;
+      case "zh-Hans":
+        return `指示允许部分更改不询问你就合并。`;
+      case "zh-Hant":
+        return `指示允許部分變更不詢問你就合併。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéţš šöɱé çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ášķîñĝ ýöû. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction lets some changes merge without asking you.‬`;
+    }
+    return `A direction lets some changes merge without asking you.`;
+  }
+  function mergeWordsPermitsBansSome() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح التوجيه بدمج بعض التغييرات دون سؤالك ويمنع غيرها.`;
+      case "cs":
+        return `Zásada dovoluje sloučit některé změny, aniž by se vás ptala, a jiné zakazuje.`;
+      case "de":
+        return `Eine Anweisung lässt manche Änderungen zusammenführen, ohne dich zu fragen, und verbietet andere.`;
+      case "es":
+        return `Una directriz permite fusionar algunos cambios sin preguntarte y prohíbe otros.`;
+      case "fr":
+        return `Une directive laisse fusionner certaines modifications sans vous demander et en interdit d’autres.`;
+      case "ja":
+        return `指示は、一部の変更をあなたに確認せずにマージすることを認め、ほかの変更は禁じています。`;
+      case "ko":
+        return `지침은 일부 변경을 묻지 않고 병합하도록 허용하고 다른 변경은 금지합니다.`;
+      case "pl":
+        return `Wytyczna pozwala scalać niektóre zmiany bez pytania ciebie, a innych zabrania.`;
+      case "pt-BR":
+        return `Uma diretriz permite mesclar algumas mudanças sem perguntar a você e proíbe outras.`;
+      case "ru":
+        return `Указание разрешает сливать некоторые изменения, не спрашивая вас, и запрещает другие.`;
+      case "vi":
+        return `Chỉ dẫn cho phép hợp nhất một số thay đổi mà không hỏi bạn và cấm những thay đổi khác.`;
+      case "zh-Hans":
+        return `指示允许部分更改不询问你就合并，并禁止合并其他更改。`;
+      case "zh-Hant":
+        return `指示允許部分變更不詢問你就合併，並禁止合併其他變更。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéţš šöɱé çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ášķîñĝ ýöû áñð ƒöŕƀîðš öţĥéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction lets some changes merge without asking you and forbids others.‬`;
+    }
+    return `A direction lets some changes merge without asking you and forbids others.`;
+  }
+  function mergeWordsPermitsElsewhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح التوجيه بدمج التغييرات دون سؤالك في فرع غير الفرع الرئيسي فقط.`;
+      case "cs":
+        return `Zásada dovoluje sloučit změny, aniž by se vás ptala, jen do jiné než hlavní větve.`;
+      case "de":
+        return `Eine Anweisung lässt Änderungen nur in einen anderen Branch als den Hauptbranch zusammenführen, ohne dich zu fragen.`;
+      case "es":
+        return `Una directriz permite fusionar cambios sin preguntarte solo en una rama que no sea la principal.`;
+      case "fr":
+        return `Une directive laisse fusionner des modifications sans vous demander uniquement dans une branche autre que la branche principale.`;
+      case "ja":
+        return `指示は、メインブランチ以外のブランチへのマージに限り、あなたに確認せずに変更をマージすることを認めています。`;
+      case "ko":
+        return `지침은 기본 분기가 아닌 분기로 병합할 때만 묻지 않고 병합하도록 허용해요.`;
+      case "pl":
+        return `Wytyczna pozwala scalać zmiany bez pytania ciebie tylko do gałęzi innej niż główna.`;
+      case "pt-BR":
+        return `Uma diretriz permite mesclar mudanças sem perguntar a você apenas em um branch que não seja o principal.`;
+      case "ru":
+        return `Указание разрешает сливать изменения, не спрашивая вас, только в ветку, отличную от основной.`;
+      case "vi":
+        return `Chỉ dẫn chỉ cho phép hợp nhất thay đổi mà không hỏi bạn vào một nhánh khác nhánh chính.`;
+      case "zh-Hans":
+        return `指示只允许不询问你就把更改合并到主分支以外的分支。`;
+      case "zh-Hant":
+        return `指示只允許不詢問你就把變更合併到主分支以外的分支。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéţš çĥáñĝéš ɱéŕĝé ŵîţĥöûţ ášķîñĝ ýöû öñļý îñţö á ƀŕáñçĥ öţĥéŕ ţĥáñ ţĥé ɱáîñ ƀŕáñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction lets changes merge without asking you only into a branch other than the main branch.‬`;
+    }
+    return `A direction lets changes merge without asking you only into a branch other than the main branch.`;
   }
   function mergedAt(input2) {
     const at = input2.at;
@@ -247024,37 +247753,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseMergeReads() {
     switch (currentLanguage()) {
       case "ar":
-        return `عند طلب الدمج، يقارن نموذج القرار البطاقة وأسماء الملفات المعدّلة وأعداد الأسطر ومصدر المهمة والمراجعة وكلماتك بتوجيهاتك الدائمة. لا يُرسل محتوى الفروق.`;
+        return `عند طلب الدمج، يقارن نموذج القرار البطاقة وأسماء الملفات المعدّلة وأعداد الأسطر ومصدر المهمة والمراجعة والحساب الذي سيُجري الدمج وكلماتك بتوجيهاتك الدائمة. لا يُرسل محتوى الفروق.`;
       case "cs":
-        return `Při žádosti o sloučení porovná kartu, názvy a počty změněných souborů, původ úkolu, posouzení a vaše slova s vašimi trvalými zásadami. Žádný diff se neodesílá.`;
+        return `Při žádosti o sloučení porovná kartu, názvy a počty změněných souborů, původ úkolu, posouzení, účet, který by slučoval, a vaše slova s vašimi trvalými zásadami. Žádný diff se neodesílá.`;
       case "de":
-        return `Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.`;
+        return `Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung, das Konto, das zusammenführen würde, und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.`;
       case "es":
-        return `Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión y tus palabras con tus directrices permanentes. No se envía el diff.`;
+        return `Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión, la cuenta que haría la fusión y tus palabras con tus directrices permanentes. No se envía el diff.`;
       case "fr":
-        return `À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.`;
+        return `À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue, le compte qui fusionnerait et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.`;
       case "ja":
-        return `マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。`;
+        return `マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、マージに使うアカウント、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。`;
       case "ko":
-        return `병합을 요청하면 카드, 변경된 파일 이름과 줄 수, 작업의 시작 경위, 검토 결과 및 사용자의 말을 상시 지침과 비교합니다. 변경 내용은 보내지 않습니다.`;
+        return `병합을 요청하면 카드, 변경된 파일 이름과 줄 수, 작업의 시작 경위, 검토 결과, 병합할 계정 및 사용자의 말을 상시 지침과 비교합니다. 변경 내용은 보내지 않습니다.`;
       case "pl":
-        return `Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.`;
+        return `Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję, konto, które by scalało, i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.`;
       case "pt-BR":
-        return `Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.`;
+        return `Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão, a conta que faria a mesclagem e suas palavras com suas diretrizes permanentes. O diff não é enviado.`;
       case "ru":
-        return `При запросе слияния модель сопоставляет карточку, имена изменённых файлов и число строк, источник задачи, результат проверки и ваши слова с постоянными указаниями. Текст изменений не отправляется.`;
+        return `При запросе слияния модель сопоставляет карточку, имена изменённых файлов и число строк, источник задачи, результат проверки, аккаунт, который выполнит слияние, и ваши слова с постоянными указаниями. Текст изменений не отправляется.`;
       case "vi":
-        return `Khi có yêu cầu hợp nhất, mô hình đối chiếu thẻ, tên tệp đã đổi và số dòng, nguồn gốc nhiệm vụ, kết quả đánh giá và lời bạn với các chỉ dẫn thường trực. Nội dung khác biệt không được gửi đi.`;
+        return `Khi có yêu cầu hợp nhất, mô hình đối chiếu thẻ, tên tệp đã đổi và số dòng, nguồn gốc nhiệm vụ, kết quả đánh giá, tài khoản sẽ hợp nhất và lời bạn với các chỉ dẫn thường trực. Nội dung khác biệt không được gửi đi.`;
       case "zh-Hans":
-        return `请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。`;
+        return `请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果、执行合并的账户及你的原话与长期指示进行对照。不会发送差异内容。`;
       case "zh-Hant":
-        return `請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果及你的原話與長期指示比對。不會傳送差異內容。`;
+        return `請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果、執行合併的帳號及你的原話與長期指示比對。不會傳送差異內容。`;
       case "en-XA":
-        return `[Åţ á ɱéŕĝé ŕéǫûéšţ, çöɱþáŕé ţĥé çáŕð, çĥáñĝéð ƒîļé ñáɱéš áñð çöûñţš, ţášķ öŕîĝîñ, ŕéṽîéŵ áñð ýöûŕ ŵöŕðš ŵîţĥ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Ñö ðîƒƒ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åţ á ɱéŕĝé ŕéǫûéšţ, çöɱþáŕé ţĥé çáŕð, çĥáñĝéð ƒîļé ñáɱéš áñð çöûñţš, ţášķ öŕîĝîñ, ŕéṽîéŵ, ţĥé áççöûñţ ţĥáţ ŵöûļð ɱéŕĝé áñð ýöûŕ ŵöŕðš ŵîţĥ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Ñö ðîƒƒ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.‬`;
+        return `‮At a merge request, compare the card, changed file names and counts, task origin, review, the account that would merge and your words with your standing directions. No diff is sent.‬`;
     }
-    return `At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.`;
+    return `At a merge request, compare the card, changed file names and counts, task origin, review, the account that would merge and your words with your standing directions. No diff is sent.`;
   }
   function settingsDecisionUseReplyChecksDoes() {
     switch (currentLanguage()) {
@@ -421142,6 +421871,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameCostFirst,
     gameCostLimit,
     gameCostNoLimit,
+    gameCostOnlyFirst,
+    gameCostOwnFirst,
+    gameCostParts,
     gameCostUses,
     gameCutEpic,
     gameCutGooglePlay,
@@ -422427,6 +423159,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeContinues,
     mergeDirectionAsk,
     mergeDirectionAtVersion,
+    mergeDirectionBanUnclear,
+    mergeDirectionHolds,
     mergeDirectionInvalidated,
     mergeDirectionNone,
     mergeDirectionPermit,
@@ -422451,6 +423185,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeReadingNoHigh,
     mergeReadingNone,
     mergeReadingUnclear,
+    mergeRecheckAccount,
     mergeRecheckAsk,
     mergeRecheckDirectionAdded,
     mergeRecheckDirectionChanged,
@@ -422491,12 +423226,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeSetByGm,
     mergeSetInProject,
     mergeStartHoldChanged,
+    mergeStartHoldElsewhere,
     mergeStartHoldRisk,
+    mergeStartHoldUnpermitted,
     mergeStartHoldUnread,
     mergeStartSet,
     mergeStartSetItem,
     mergeUnsureAsks,
     mergeWaitsForReview,
+    mergeWordsAsks,
+    mergeWordsBansAll,
+    mergeWordsBansSome,
+    mergeWordsNothing,
+    mergeWordsPermits,
+    mergeWordsPermitsBansSome,
+    mergeWordsPermitsElsewhere,
     mergedAt,
     mergedChangeNewerOn,
     mergedChangeOn,
@@ -431957,9 +432701,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameConsoleNote": [],
     "gameContinue": [],
     "gameCostChange": [],
-    "gameCostFirst": ["high", "low"],
+    "gameCostFirst": ["deep", "high", "low"],
     "gameCostLimit": ["limit"],
     "gameCostNoLimit": [],
+    "gameCostOnlyFirst": ["usd"],
+    "gameCostOwnFirst": ["count", "high", "low"],
+    "gameCostParts": ["count", "high", "low"],
     "gameCostUses": [],
     "gameCutEpic": [],
     "gameCutGooglePlay": [],
@@ -433245,6 +433992,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeContinues": [],
     "mergeDirectionAsk": [],
     "mergeDirectionAtVersion": ["answer", "head"],
+    "mergeDirectionBanUnclear": ["id"],
+    "mergeDirectionHolds": ["id"],
     "mergeDirectionInvalidated": [],
     "mergeDirectionNone": [],
     "mergeDirectionPermit": ["id"],
@@ -433269,6 +434018,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeReadingNoHigh": [],
     "mergeReadingNone": [],
     "mergeReadingUnclear": ["id", "words"],
+    "mergeRecheckAccount": [],
     "mergeRecheckAsk": ["changes", "id"],
     "mergeRecheckDirectionAdded": ["id"],
     "mergeRecheckDirectionChanged": ["id"],
@@ -433309,12 +434059,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeSetByGm": [],
     "mergeSetInProject": [],
     "mergeStartHoldChanged": ["id"],
+    "mergeStartHoldElsewhere": ["id"],
     "mergeStartHoldRisk": ["id"],
+    "mergeStartHoldUnpermitted": ["id"],
     "mergeStartHoldUnread": ["id"],
     "mergeStartSet": ["id"],
     "mergeStartSetItem": ["id", "item"],
     "mergeUnsureAsks": [],
     "mergeWaitsForReview": [],
+    "mergeWordsAsks": [],
+    "mergeWordsBansAll": [],
+    "mergeWordsBansSome": [],
+    "mergeWordsNothing": [],
+    "mergeWordsPermits": [],
+    "mergeWordsPermitsBansSome": [],
+    "mergeWordsPermitsElsewhere": [],
     "mergedAt": ["at"],
     "mergedChangeNewerOn": ["change", "place"],
     "mergedChangeOn": ["change", "place"],
@@ -463357,7 +464116,7 @@ ${startersHtml()}`;
   const cutOffSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
-    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
+    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"), or on `refused` the one model the plan leaves out. */
     model: string().min(1).optional(),
     /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
     limit: string().min(1).optional()

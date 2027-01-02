@@ -1,0 +1,47 @@
+---
+title: Eine Engine wählen
+description: Lass das Spiel entscheiden. HeyGM arbeitet mit allen.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Frag das Internet, welche Engine du nehmen sollst, und du liest eine Woche lang. Es hängt von deinem Spiel ab, also fang dort an.
+
+<Pick
+	title="Was machst du?"
+	answers={[
+		{ pick: 'Eine Geschichte mit Entscheidungen', name: 'Ren’Py oder Twine', text: 'Sie sind für verzweigte Geschichten gemacht.' },
+		{ pick: 'Ein 2D-Spiel', name: 'Godot oder GameMaker', text: 'Starke 2D-Tools und schnell zu testen. Ein gutes Zuhause für Platformer, Roguelikes und Survival-Spiele.' },
+		{ pick: 'Ein Browserspiel', name: 'Phaser oder Godot', text: 'Phaser ist fürs Web gemacht, und Godot kann dorthin exportieren.' },
+		{ pick: '2D ohne Code', name: 'GDevelop oder Construct 3', text: 'Du baust mit Ereignissen und Blöcken.' },
+		{ pick: 'Ein klassisches RPG', name: 'RPG Maker MZ', text: 'Karten, Kämpfe und Dialoge sind schon drin.' },
+		{ pick: 'Ein kleines 3D-Spiel', name: 'Godot oder Unity', text: 'Ein leichterer Einstieg als ein großes 3D-Setup.' },
+		{ pick: 'Massen von Einheiten', name: 'Unity oder Unreal Engine', text: 'Beide kommen mit vielen beweglichen Teilen klar.' },
+		{ pick: 'Eine 3D-Welt, die echt aussieht', name: 'Unreal Engine oder Unity', text: 'Die stärksten Grafik-Tools.' },
+	]}
+/>
+
+HeyGM hat keinen Favoriten. Beim Schritt Prototyp schaut es auf dein Genre, deinen Look, deine Features und deine Geräte und schlägt zwei Engines vor, mit Begründung. Preis und Lizenzen spielen dabei nie eine Rolle. Nimm eine, wähl eine andere oder nenn eine Engine, von der es noch nie gehört hat.
+
+## Brauchst du überhaupt eine?
+
+Oft nicht. Ein kleines 2D-Spiel für den Browser läuft prima ohne Engine, und genau so entsteht dein erster Prototyp. Eine Geschichte aus Text und Entscheidungen kann in [Twine](https://twinery.org/) leben. Zu einer Engine kannst du immer noch wechseln, wenn das Spiel danach verlangt.
+
+## Was Engines kosten
+
+Die meisten Spiele schulden einer Engine nie etwas. Trotzdem ist es gut zu wissen, was passiert, wenn deins abhebt.
+
+| Engine | Was du zahlst |
+| --- | --- |
+| **Godot** | Nichts, niemals. Leg deinem Spiel [den Lizenztext](https://godotengine.org/license/) bei |
+| **Unity** | Personal ist kostenlos. Ab mehr als 200.000 $ Umsatz oder Förderung im Jahr brauchst du [einen bezahlten Tarif](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | Nichts auf die erste 1 Million $ eines Spiels. Danach [5 % der Einnahmen](https://www.unrealengine.com/license), wobei Verkäufe im Epic Games Store nicht zählen, oder [3,5 % für Spiele in Epics Programm Launch Everywhere](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Sagen wir, dein Unreal-Spiel verdient auf Steam 1.200.000 $. Die erste Million gehört dir. Du schuldest 5 % der übrigen 200.000 $, also 10.000 $.
+
+Die Preise wurden am 26. Dezember 2026 geprüft. Lies die Seite der Engine selbst, bevor du mit dem Verkaufen anfängst.
+
+## Nächste Schritte
+
+- [Deine Engine einrichten](../../features/engine-setup/)
+- [Sie mit deinem Studio verbinden](../../features/game-tools/)
+- [Einen Shop wählen](../stores/), der seine eigenen Kosten hat

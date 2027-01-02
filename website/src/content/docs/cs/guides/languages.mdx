@@ -1,0 +1,45 @@
+---
+title: Mluvte více jazyky
+description: Připravte se první den, překládejte na konci.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Tady je tlačítko nakreslené pro angličtinu a jedno postavené tak, aby mohlo růst.
+
+<Pick
+	title="Který jazyk?"
+	answers={[
+		{ pick: 'Angličtina', name: 'Vejde se do obou', text: '<span class="sample-word tight">Settings</span> <span class="sample-word">Settings</span>' },
+		{ pick: 'Němčina', name: 'Dojde místo', text: '<span class="sample-word tight" lang="de">Einstellungen</span> <span class="sample-word" lang="de">Einstellungen</span>' },
+		{ pick: 'Francouzština', name: 'O kousek delší', text: '<span class="sample-word tight" lang="fr">Paramètres</span> <span class="sample-word" lang="fr">Paramètres</span>' },
+		{ pick: 'Japonština', name: 'Krátké, když vaše písmo má ty znaky', text: '<span class="sample-word tight" lang="ja">設定</span> <span class="sample-word" lang="ja">設定</span>' },
+		{ pick: 'Arabština', name: 'Čte se zprava doleva', text: '<span class="sample-word tight" lang="ar" dir="rtl">الإعدادات</span> <span class="sample-word" lang="ar" dir="rtl">الإعدادات</span>' },
+		{ pick: 'Vymyšlený', name: 'Najde problém, než začnete překládat', text: '<span class="sample-word tight">[Šéţţîñĝš ~~~]</span> <span class="sample-word">[Šéţţîñĝš ~~~]</span>' },
+	]}
+/>
+
+Krátké anglické slovo může v jiném jazyce potřebovat [dvakrát až třikrát víc místa](https://www.w3.org/International/articles/article-text-size). HeyGM na to vaši hru připraví od začátku, i když ji chcete vydat jen v jednom.
+
+## Připravená od prvního dne
+
+- **Každé slovo bydlí v jazykových souborech,** nikdy zahrabané v kódu ani namalované v obrázcích.
+- **Textová pole mají kam růst.**
+- **Množná čísla, data a jména** se řídí pravidly každého jazyka.
+- **Písma a engine se kontrolují** pro jazyky, které vyberete. Japonština, arabština i thajština mají potřeby, o kterých je dobré vědět brzy.
+
+## Testujte vymyšleným jazykem
+
+Ještě než přeložíte jediný řádek, může HeyGM spustit hru v jazyce, který neexistuje, jako na posledním tlačítku nahoře. Každé slovo, které je pořád v obyčejné angličtině, někdo přehlédl. Každá uříznutá závorka znamená, že je pole malé.
+
+## Překládejte, až jsou slova hotová
+
+Jakmile je část hry konečná, HeyGM sepíše seznam slov, aby jména zůstala všude stejná, a pak překládá s poznámkami, kdo mluví a kde se řádek objeví. Před vydáním požádejte rodilého mluvčího, ať si hru zahraje. Zachytí vtip, který to nepřežil.
+
+## Kontrolujte každý jazyk, pokaždé
+
+Kdykoli se text změní, projde HeyGM všechny vaše jazyky a hledá chybějící řádky, rozbité zástupné značky, chybějící tvary množného čísla a řádky, které vypadají moc dlouhé. Pak hru v každém jazyce otevře a vyfotí obrazovky, které se obvykle rozbijí.
+
+## Další kroky
+
+- Nejdřív [schvalte příběh](../../features/story/)
+- [Připravte stránku v obchodě](../../features/launch/) ve stejných jazycích

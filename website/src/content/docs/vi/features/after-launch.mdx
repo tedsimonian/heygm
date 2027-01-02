@@ -1,0 +1,77 @@
+---
+title: Sau khi ra mắt
+description: Lắng nghe, sửa, cập nhật. Lần nào trò chơi của bạn cũng trở lại mạnh hơn.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Ngày đầu tiên là một ngày lạ. Những người bạn chưa từng gặp đang chơi trò của bạn, một nửa kẹt ở cùng một chỗ, và có người tìm ra cách đi xuyên tường. HeyGM ở lại cùng bạn cho những gì đến tiếp theo.
+
+## Lần theo lỗi sập
+
+<Try
+	scene="crash"
+	title="Bốn mươi hai báo cáo lỗi sập trước bữa sáng"
+	alt="Báo cáo lỗi sập nằm rải rác trên bàn. Khi được gom lại, chúng chia thành ba chồng, và chồng lớn nhất được đánh dấu."
+	pick={{ key: 'group', options: ['Như lúc mới đến', 'Gom nhóm'] }}
+/>
+
+Kết nối Sentry, BugSplat hoặc Firebase Crashlytics, và các báo cáo tự đến. Những báo cáo cùng nguyên nhân thành một ghi chú, kèm số người chơi gặp phải, để bạn bắt đầu với lỗi gây hại nhất. Nếu một lỗi đã sửa quay lại, bạn sẽ nhận một ghi chú mới.
+
+Có người gửi báo cáo tận tay bạn? Nhấn **Sửa một lỗi làm hỏng trò chơi** và đưa nó cho GM.
+
+## Nghe người chơi đã nói gì
+
+Người thì viết trên Discord. Người thì để lại đánh giá trên Steam, hoặc gửi bạn một email dài lúc 2 giờ sáng. HeyGM đọc hết những nơi đó giúp bạn và biến chúng thành một danh sách ngắn.
+
+<Look
+	alt="Bước New Game+ của lộ trình trong HeyGM, với một khung tên là Người chơi đã nói gì."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Chọn nơi', text: 'Trên lộ trình, ở bước <b>New Game+</b>, chọn nơi người chơi trò chuyện và nơi báo cáo lỗi sập gửi về. Mỗi trò chơi có danh sách riêng.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Gom lại', text: 'HeyGM xem một hai lần mỗi ngày, hoặc mỗi thứ Hai. Đang vội? Nhấn <b>Thu thập ngay</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Sắp xếp', text: 'Lỗi sập, bug, câu hỏi, mong muốn và lời khen. Ba người chơi gặp cùng một rắc rối thành một ghi chú, không phải ba.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'Trên bàn của bạn', text: 'Khi có gì mới, GM mang đến cho bạn <b>Hôm nay người chơi nói gì</b>, với ghi chú quan trọng nhất ở trên cùng.' },
+	]}
+/>
+
+HeyGM chỉ đọc ở đó. Nó không bao giờ trả lời người chơi, và tên, địa chỉ cùng các chi tiết riêng tư khác không có trong ghi chú của bạn. [Xem mọi nơi bạn kết nối được](../game-tools/#hear-from-your-players)
+
+Bạn quyết định làm gì với từng ghi chú, kể cả những ghi chú bạn tự dán vào.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Sửa', name: 'Một anh bắt tay vào ngay', text: 'Ghi chú thành một công việc, và phiên bản mới quay lại để bạn chơi.' },
+		{ pick: 'Vòng sau', name: 'Nó chờ bản cập nhật tiếp theo của bạn', text: 'Được giữ cùng những ghi chú khác, nên từ giờ đến lúc đó không gì bị mất.' },
+		{ pick: 'Để nguyên', name: 'Có những mong muốn thuộc về trò chơi khác', text: 'Một lời từ chối lịch sự cũng là câu trả lời hay. <a href="../../learn/feedback/">Cách phân biệt</a>' },
+	]}
+/>
+
+Một lỗi sập có thể đi thẳng từ đây đến một anh. Một mong muốn thì có **Làm điều này**, còn lời khen chỉ để bạn tận hưởng.
+
+## Ra những bản cập nhật được mong chờ
+
+Nhấn **Làm một bản cập nhật** và GM lên kế hoạch cùng bạn:
+
+- **File save cũ** vẫn mở được.
+- **Phiên bản cũ** vẫn còn đó, phòng khi bạn cần quay lại.
+- **Ghi chú bản vá** được viết cho con người, trong độ dài cửa hàng cho phép.
+
+Xuống dưới cùng trang đó, mỗi cửa hàng có một danh sách ngắn riêng: cách thử bản cập nhật trước, gửi đi, đăng ghi chú bản vá, và quay lại nếu có gì hỏng. Trên Google Play bạn bắt đầu với ít người chơi, còn trên Steam bạn có thể cho phiên bản cũ chạy lại.
+
+Bạn kiểm tra, và bạn đăng.
+
+## Làm phần tiếp theo
+
+Khi bạn sẵn sàng cho nhiều hơn là sửa lỗi, chọn **Làm một phần mới**. Trò chơi đi lại [vòng lặp Xây dựng và Demo](../roadmap/#5-demo), với mọi điều bạn học được từ người chơi thật ngay trước mắt.
+
+## Biết khi nào là xong
+
+Không phải trò chơi nào cũng cần sống mãi. Một bản vá cuối, một lời cảm ơn và một cái kết gọn gàng là cách hay để khép lại. Rồi HeyGM hỏi bạn muốn làm gì tiếp theo.
+
+## Bước tiếp theo
+
+- [Lắng nghe người chơi](../../learn/feedback/)
+- [Cân bằng trò chơi](../../learn/balance/) với những gì bạn đã học
+- [Quyết định bỏ bớt gì](../../learn/what-to-leave-out/), thêm một lần nữa

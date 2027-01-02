@@ -1,0 +1,40 @@
+---
+title: Tám kiểu vui
+description: “Làm cho vui” thì khó làm. “Làm cho căng thẳng” đã là một kế hoạch.
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Hỏi mười người chơi vì sao họ yêu một trò chơi, bạn sẽ nghe mười câu trả lời khác nhau. Người này yêu thử thách, người kia yêu thế giới trong đó, người thứ ba chỉ thích tụ tập với bạn bè. Ba nhà thiết kế game Robin Hunicke, Marc LeBlanc và Robert Zubek xếp những câu trả lời đó thành [tám kiểu vui](https://users.cs.northwestern.edu/~hunicke/MDA.pdf), và dạy chúng nhiều năm ở Game Developers Conference. Riot Games [đang dạy chúng ngày nay](https://www.riotgames.com/en/urf-academy/the-curriculum). Khi biết trò chơi của mình nhắm đến kiểu nào, mọi quyết định khác đều dễ hơn.
+
+<Pick
+	title="Người chơi của bạn yêu điều gì?"
+	answers={[
+		{ pick: 'Giác quan', name: 'Nhìn, nghe và chuyển động ra sao', text: 'Khi thiếu, bạn sẽ nghe: <b>“Thấy nhạt quá”</b>' },
+		{ pick: 'Nhập vai', name: 'Được làm một người khác', text: 'Khi thiếu, bạn sẽ nghe: <b>“Tôi chẳng thấy mình giống cướp biển”</b>' },
+		{ pick: 'Câu chuyện', name: 'Muốn biết chuyện gì xảy ra tiếp theo', text: 'Khi thiếu, bạn sẽ nghe: <b>“Tôi bỏ qua lời thoại”</b>' },
+		{ pick: 'Thử thách', name: 'Giỏi dần lên ở một việc khó', text: 'Khi thiếu, bạn sẽ nghe: <b>“Dễ quá”</b>' },
+		{ pick: 'Đồng đội', name: 'Chơi cùng nhau', text: 'Khi thiếu, bạn sẽ nghe: <b>“Chơi một mình cũng thế”</b>' },
+		{ pick: 'Khám phá', name: 'Tìm ra mọi thứ', text: 'Khi thiếu, bạn sẽ nghe: <b>“Ngoài kia chẳng có gì”</b>' },
+		{ pick: 'Thể hiện', name: 'Biến nó thành của riêng mình', text: 'Khi thiếu, bạn sẽ nghe: <b>“Lối build của ai cũng giống nhau”</b>' },
+		{ pick: 'Thư giãn', name: 'Tắt đầu óc và nghỉ ngơi', text: 'Khi thiếu, bạn sẽ nghe: <b>“Cứ như đi làm”</b>' },
+	]}
+/>
+
+## Bắt đầu từ cảm giác
+
+<Drawing name="fun" labels={['Luật chơi', 'Cách chơi', 'Cảm giác', 'Bạn', 'Người chơi']} alt="Luật chơi dẫn đến cách chơi, và cách chơi dẫn đến cảm giác. Bạn bắt đầu từ luật chơi. Người chơi bắt đầu từ cảm giác." />
+
+Bạn dựng luật chơi, luật chơi tạo ra cách chơi, và cách chơi tạo ra cảm giác. Người chơi gặp tất cả những thứ đó từ đầu bên kia: cảm giác đến trước, và hầu hết họ không bao giờ nghĩ đến luật. Vì vậy hãy quyết định trò chơi phải có cảm giác thế nào, rồi tìm những luật đưa bạn đến đó.
+
+## Đem ra dùng
+
+1. **Chọn hai.** Trò chơi nào đuổi theo cả tám thì cuối cùng chẳng có cái nào. Người chơi sẽ kể với bạn bè về hai cái nào?
+2. **Viết một dòng.** “Người chơi nên cảm thấy ___ khi ___.” Với một nhân vật chạy đua với trăng về nhà: *căng thẳng, khi ánh sáng bắt đầu tắt dần.*
+3. **Tìm thứ chống lại nó.** Đồng hồ đếm ngược phá hỏng một trò chơi thư giãn, kể cả khi đó là một cái đồng hồ tuyệt vời.
+
+:::tip[Nói với GM]
+HeyGM hỏi người chơi nên cảm thấy gì khi bạn bắt đầu một trò chơi, và câu trả lời đó phân định khi hai lựa chọn trông ngang nhau. Sau này đổi ý? Cứ nói với GM.
+:::
+
+**Nguồn:** *MDA: A Formal Approach to Game Design and Game Research*, của Hunicke, LeBlanc và Zubek. Những câu về điều bạn sẽ nghe là của riêng HeyGM.

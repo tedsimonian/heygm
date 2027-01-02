@@ -1,0 +1,54 @@
+---
+title: Una sola fuente de verdad
+description: Cada decisión sobre tu juego en un solo lugar, leída por todos los que lo construyen.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Pídele a una IA que construya un juego durante unas semanas, y tarde o temprano olvida algo. Vuelve el doble salto que quitaste. El tercer jefe no ha oído hablar nunca de los dos primeros.
+
+HeyGM guarda un registro de tu juego que dura más que cualquier conversación. Cambia una línea y mira adónde va:
+
+<Try
+	scene="ripple"
+	title="¿Qué tan largo debe ser el salto?"
+	alt="Un cuaderno en el centro envía un cambio por cables a cuatro cartuchos: niveles, historia, código y pruebas. Cada uno recibe una marca."
+	slide={{ key: 'long', label: 'Longitud del salto, en bloques', from: 3, to: 12, at: 6, low: 'Un saltito', high: 'Un gran salto' }}
+/>
+
+## Cada decisión, con su motivo
+
+<Look
+	alt="Una lista de decisiones sobre el juego de ejemplo. Cada una dice quién la tomó y por qué, y tiene un botón Cambiar."
+	stops={[
+		{ screen: 'decisions', area: '1 44 62 30', name: 'Qué', text: 'Cada decisión en palabras claras. «Una caída cuesta tres segundos, nunca una vida».' },
+		{ screen: 'decisions', area: '1 44 40 10', name: 'Quién y por qué', text: 'Ves si lo decidiste tú o un crack, y el motivo. Dentro de seis meses, ese motivo te ahorra una tarde.' },
+		{ screen: 'decisions', area: '60 44 39 30', name: 'Cámbialo', text: 'Pulsa <b>Cambiar</b> y dilo a tu manera. Todos los que trabajan en esa parte del juego se enteran de qué era, qué es ahora y por qué. También el crack que terminó hace una hora.' },
+	]}
+/>
+
+Lo que decides se queda decidido. Los cracks anotan lo que aprenden mientras construyen, y para cambiar una de tus líneas hace falta tu palabra.
+
+## Qué recuerda
+
+<Pick
+	title="¿Qué hay en el registro?"
+	answers={[
+		{ pick: 'La visión', name: 'La visión', text: 'Qué es tu juego y cómo debe sentirse, con tus propias palabras. <a href="../playtesting/#the-judge">El juez</a> lee cada versión nueva al lado de ella.' },
+		{ pick: 'Decisiones', name: 'Decisiones', text: '«La espada hace 14 de daño, porque las peleas se sentían lentas».' },
+		{ pick: 'La historia', name: 'La historia', text: 'Cada escena, personaje, lugar y secreto aprobado. <a href="../story/">Mira el storyboard</a>' },
+		{ pick: 'Tus sistemas', name: 'Tus sistemas', text: 'Botín, habilidades, niveles y lo demás, directo de los archivos de tu juego. <a href="../editors/">Mira los editores</a>' },
+		{ pick: 'Arte y sonido', name: 'Arte y sonido', text: 'Tus reglas de estilo, y de dónde salió cada archivo. <a href="../art-and-sound/">Mira la biblioteca</a>' },
+	]}
+/>
+
+## Vive con tu juego
+
+Tus decisiones, tus respuestas y los registros de arte están dentro de la carpeta de tu juego, en archivos normales. Haz commit de ellos con tu proyecto, y los motivos de tu juego irán adonde él vaya. Tu historia se guarda a salvo en HeyGM.
+
+## Siguientes pasos
+
+- [Aprueba tu historia](../story/), página a página
+- [Dales forma a los números](../editors/) en tus propios editores
+- [Escribe tus pilares](../../learn/pillars/), las decisiones que resuelven todas las demás

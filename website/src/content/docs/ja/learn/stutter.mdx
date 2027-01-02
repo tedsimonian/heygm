@@ -1,0 +1,51 @@
+---
+title: なめらかか、カクつくか
+description: いつ固まるかが、なぜ固まるかを教えてくれます。
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+なめらかなゲームは、1 秒に 60 枚の絵を描きます。1 枚に使えるのは約 1000 分の 17 秒。それより長くかかると、プレイヤーは引っかかりを感じます。たいてい、いちばん困る瞬間に。
+
+<Try
+	scene="stutter"
+	alt="小さな主人公が木々の横を走ります。下の棒の列は、1 枚ごとにかかった時間です。引っかかると、高い赤い棒が現れます。"
+	pick={{ key: 'bad', options: ['なめらか', '引っかかりあり'] }}
+/>
+
+つい、全部を簡単にしたくなります。その前に、*いつ* 起こるのかを確かめましょう。
+
+## 場面から原因を探す
+
+<Pick
+	title="ゲームが固まるのはいつ？"
+	answers={[
+		{ pick: '最初の爆発や魔法', name: 'エフェクトの準備がまだ終わっていない', text: 'ロード画面で準備しておきましょう。' },
+		{ pick: '新しいエリアに入るとき', name: 'エリア全体を一度に読み込んでいる', text: '着く前に読み込み始めましょう。' },
+		{ pick: '大きなウェーブが来たとき', name: '一瞬にたくさん作りすぎている', text: '少しずつ作りましょう。' },
+		{ pick: '短い固まりが、何度も何度も', name: 'メモリの片づけでゲームが止まる', text: '捨てる量を減らし、使い回しましょう。' },
+		{ pick: '遊ぶほど遅くなる', name: '何かがたまり続けて、消えない', text: '増え続けているものを見つけましょう。' },
+		{ pick: 'スマートフォンに閉じられる', name: 'メモリを使いすぎている', text: '遠くにあるものは手放しましょう。' },
+	]}
+/>
+
+ひとつの固まりに原因が 2 つあることもあるので、手がかりとして考えてください。
+
+- **エフェクトの準備：** Epic によると、Unreal ではエフェクトひとつの初回に [「数十ミリ秒以上」](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) かかることがあります。絵 1 枚に使える時間より長いのです。
+- **少しずつ作る：** Epic 自身の例では、[30 体を一度にではなく、1 枚につき 5 体ずつ](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine) 敵を作っています。
+- **片づけ：** Unity は、これが [ゲーム全体を止める](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection) しくみと、時間を分散する方法を説明しています。
+- **スマートフォン：** Android は [メモリを使いすぎるゲームを閉じます](https://developer.android.com/games/optimize/memory-overview)。別のアプリを開いている間によく起こります。
+
+## 疑っている相手は、無実かもしれない
+
+ラウンドが進むほど遅くなる、小さなシューティングゲームを思い浮かべてください。火花だらけなので、火花が怪しく見えます。でも本当の原因は、新しいラウンドのたびに、前の描画を止めずに新しい描画を始めていること。15 ラウンド後には、すべてが 16 回描かれています。そこを直せば、火花はひとつも減らさずに済みます。
+
+## 測る、ひとつ変える、また測る
+
+Riot の League of Legends のエンジニアは、この仕事を [3 つのステップ](https://www.riotgames.com/en/news/random-acts-optimization) で説明しています。いちばん遅いところを見つけ、なぜ遅いかを理解し、変えてまた測る。テストでは、コンピューターのプレイヤー 9 人で試合を埋め、大乱闘を起こしました。
+
+だから、静かな瞬間ではなく最悪の瞬間を試しましょう。動かしたい中でいちばん非力なコンピューターやスマートフォンで。
+
+:::tip[やってみよう]
+ゲームの同じところを、閉じずに 10 回遊んでください。10 回目が 1 回目より遅ければ、何かがたまっています。何をしていて、いつ固まったかを GM に伝えましょう。HeyGM はプレイテストのたびに [速度とメモリを見張っています](../../features/playtesting/)。
+:::

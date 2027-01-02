@@ -383,6 +383,19 @@ describe("the account-list safety rail (decision A)", () => {
     ).toEqual({ ok: true });
   });
 
+  it("trusts an answer that leaves out a model the provider itself refused, whatever else it leaves out", () => {
+    // A free ChatGPT plan's list leaves out every starter; the refusal of one
+    // proves the list knows the plan.
+    const free = { answer: [{ id: "grok-4.5" }], protectedIds: ["grok-4.7", "grok-4.6"], piIds };
+    expect(railVerdict({ ...free, refused: ["grok-4.7"] })).toEqual({ ok: true });
+    // A list that names the refused model proves nothing about the others.
+    expect(railVerdict({ ...free, refused: ["grok-4.5"] })).toMatchObject({ ok: false });
+    // Nor does one that names nothing Pi can run.
+    expect(
+      railVerdict({ ...free, answer: [{ id: "other" }], refused: ["grok-4.7"] }),
+    ).toMatchObject({ ok: false });
+  });
+
   it("waits for the account's catalog before trusting any answer", () => {
     expect(
       railVerdict({ answer: [{ id: "grok-4.7" }], protectedIds: [], piIds: undefined }),

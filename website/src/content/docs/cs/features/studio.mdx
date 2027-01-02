@@ -1,0 +1,73 @@
+---
+title: Studio
+description: Jeden GM na povídání a tolik agentů AI, kolik vaše hra potřebuje.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+HeyGM je softwarová továrna na hry a v továrně pracuje spousta agentů AI najednou. Můžete je všechny řídit sami. Nebo můžete mluvit s jedním.
+
+Ten jeden je váš **GM**. Ve stolní hře game master poslouchá hráče a vede celé dobrodružství. Ten váš poslouchá vás a vede studio.
+
+<Look
+	alt="Studio: červená herní konzole uprostřed desky plošných spojů a cartridge při práci na místech pojmenovaných herní design, příběh, úrovně, rozhraní, zvuk, grafika, animace, kód, testy a vydání."
+	stops={[
+		{ screen: 'studio', name: 'Deska', text: 'Vaše studio při práci. Poznáte, jak je rušno, aniž byste všechno četli.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'GM', text: 'Mění to, co řeknete, v úkoly, rozdává je a nosí vám výsledky.' },
+		{ screen: 'studio', area: '9 45 52 24', name: 'Borci', text: 'Rozsvícená cartridge pracuje. Ta, která vyskočí, vás potřebuje. Stiskněte ji a uvidíte, co dostala za úkol, jaký model používá a kolik utratila.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Úkoly', text: 'Každý úkol má srozumitelné jméno a můžete ho otevřít, kdykoli chcete.' },
+	]}
+/>
+
+## Tolik borců, kolik je potřeba
+
+Tři programátoři, čtyři grafici a tester ve stejnou chvíli? GM je spustí všechny. Jediné hranice jsou váš počítač a váš tarif AI, a vždycky můžete [přidat další počítač](../../setup/computers/).
+
+<Try
+	scene="fleet"
+	title="Jak velký je úkol?"
+	alt="GM uprostřed velké desky. Jak úkol roste, zacvakává kolem něj na místa víc a víc cartridge."
+	slide={{ key: 'much', label: 'Velikost úkolu', from: 0, to: 100, at: 35, low: 'Malá oprava', high: 'Celé demo' }}
+/>
+
+## Seznamte se s borci
+
+Každá část výroby hry má svého borce.
+
+<Pick
+	title="Kdo dělá co?"
+	answers={[
+		{ pick: 'Herní design', name: 'Borec přes herní design', text: 'Pravidla, systémy a to, jak se hra vysvětluje sama, bez stěny textu v tutoriálu.' },
+		{ pick: 'Příběh', name: 'Borec přes příběh', text: 'Postavy, scény, volby a dialogy. <a href="../story/">Podívejte se na storyboard</a>' },
+		{ pick: 'Úrovně', name: 'Borec přes úrovně', text: 'Mapy, tempo a místo, kde má být první děsivá chvíle.' },
+		{ pick: 'Rozhraní', name: 'Borec přes rozhraní', text: 'Menu, HUD a všechno, co hráči čtou.' },
+		{ pick: 'Zvuk', name: 'Borec přes zvuk', text: 'Efekty, hudba a hlasy.' },
+		{ pick: 'Grafika', name: 'Borec přes grafiku', text: 'Obrázky, sprity, modely a jeden styl, který to drží pohromadě. <a href="../art-and-sound/">Grafika a zvuk</a>' },
+		{ pick: 'Animace', name: 'Borec přes animace', text: 'Pohyb, načasování a pocit. Díky němu je skok příjemný.' },
+		{ pick: 'Kód', name: 'Borec přes kód', text: 'Kód, díky kterému to všechno běží.' },
+		{ pick: 'Testy', name: 'Borec přes testy', text: 'Hraje jednotlivé verze a kontroluje práci ostatních. <a href="../playtesting/">Jak probíhá playtesting</a>' },
+		{ pick: 'Vydání', name: 'Borec přes vydání', text: 'Verze, obchody a aktualizace.' },
+	]}
+/>
+
+Nikdy nemusíte vybírat. Řekněte „ať je boss děsivější“ a GM zjistí, jestli je to věc zvuku, animace, nebo obojího.
+
+## Co se stane, když o něco požádáte
+
+1. **Řeknete, co chcete,** psaním nebo [nahlas](../../setup/voice-and-shortcuts/).
+2. **GM to rozdělí.** Úkoly, které na sobě nezávisí, běží zároveň.
+3. **Každý borec pracuje na vlastní kopii** hry, takže nikdo nikomu nepřekáží.
+4. **HeyGM [výsledek zkontroluje](../playtesting/).** Otevře hru, zahraje si ji a nechá porotu, ať ji porovná s vaší vizí. Verze, která neprojde, se vrací.
+5. **Vy si ji zahrajete.** Nechte si ji, řekněte si o další pokus, nebo ji zahoďte.
+
+:::tip[Mluvte jako režisér]
+Řekněte, co má hráč cítit. „V jeskyni ať má člověk pocit, že zadržuje dech“ vás dostane dál než „sniž okolní světlo o 20 %“. Když chcete přesně 20 %, řekněte to a dostanete přesně 20 %.
+:::
+
+## Další kroky
+
+- [Nechte studio stavět dál](../keep-building/), zatímco děláte něco jiného
+- [Odpovídejte obrázky](../questions/), když slova nestačí
+- [Podívejte se, jak studio sdílí jeden záznam](../one-record/) o vaší hře
+- [Vyberte, které modely dělají které úkoly](../../setup/ai/)

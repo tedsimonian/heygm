@@ -1,0 +1,50 @@
+---
+title: Costes y límites
+description: HeyGM es gratis. Tú decides cuánto puede costar lo demás.
+---
+import Try from '../../../../components/Try.astro';
+import Look from '../../../../components/Look.astro';
+
+HeyGM es gratis y de código abierto. No hay suscripción a HeyGM, ni créditos que comprar, ni comisión sobre tu juego. Solo pagas la IA y las herramientas que eliges conectar.
+
+<Try
+	scene="budget"
+	title="¿Dónde debe parar?"
+	alt="Las monedas llenan una línea hasta llegar a una bandera. Entonces el GM se detiene y pregunta."
+	slide={{ key: 'limit', label: 'Tu límite de gasto para un trabajo', from: 5, to: 50, at: 20, low: '5 $', high: '50 $' }}
+/>
+
+## Dos límites, los dos tuyos
+
+- **El límite de gasto** es donde un trabajo se detiene en un punto seguro y te pregunta antes de gastar más. Empieza en 50 $. Súbelo, bájalo, desactívalo o pon uno distinto para cada juego.
+- **El límite para arte y sonido de pago** cubre las herramientas que cobran a tu cuenta, como una voz o un modelo 3D. Empieza en 1 $, y los trabajos pequeños se van sumando. Los modelos 3D nuevos siempre preguntan antes, hasta que lo cambies.
+
+Los dos están en **Configuración > IA y gastos**.
+
+## Lo ves venir
+
+<Look
+	alt="La hoja de inicio de un juego nuevo. Muestra la idea, lo que suele costar una primera versión pequeña y dónde se detiene el gasto."
+	stops={[
+		{ screen: 'cost', area: '18 40 64 28', name: 'Antes', text: 'Cada juego nuevo muestra lo que suele costar una primera versión con tu cuenta de IA, y dónde se detiene.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Durante', text: 'Abre cualquier trabajo para ver cuánto ha gastado hasta ahora.' },
+	]}
+/>
+
+Después, **Lo que usaste** muestra tus tokens y el coste probable por día, modelo, juego y trabajo. Con los mismos números, HeyGM sugiere formas de gastar menos, como pasar los trabajos sencillos a un modelo más pequeño. También cuenta cuántas veces el trabajo pasa a la primera, y [cuánto cuesta una parte terminada](../../features/keep-building/#a-card-after-every-round).
+
+## Qué cuesta cada cosa
+
+| Lo que usas | Lo que cuesta |
+| --- | --- |
+| **HeyGM** | Nada |
+| **Una suscripción de IA que ya tienes** | Nada extra. El trabajo cuenta para los límites de tu propio plan |
+| **Una IA de pago por uso** | Lo que cobre el proveedor por cada uso |
+| **Un modelo en tu propia computadora** | Electricidad |
+| **Herramientas de pago de arte y sonido** | Lo que esa herramienta cobre a tu cuenta |
+| **Paquetes gratuitos de arte y sonido** | Nada, siempre que respetes la licencia |
+
+Las tiendas y algunos motores tienen sus propios costes. Vale la pena conocer los dos antes de elegir.
+
+- [Compara las tiendas](../../guides/stores/)
+- [Compara lo que cobran los motores](../../guides/engines/#what-engines-cost)

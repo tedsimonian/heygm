@@ -1,0 +1,43 @@
+---
+title: Przynieś zaczętą grę
+description: Otwórz folder, powiedz, jak daleko jest gra, i oddaj zadania, których nie chcesz robić.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Ten projekt z trzema poziomami i bez menu? Gra z jamu, o którą ludzie wciąż pytają? HeyGM podejmie ją tam, gdzie została.
+
+<Look
+	alt="Dwa okna HeyGM: ekran startowy z przyciskiem dla istniejącej gry i mapa drogi gry, która jest już w kroku Budowa."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Otwórz', text: 'Naciśnij <b>Zacznij od istniejącej gry</b> i wybierz jej folder albo wklej jej adres z GitHuba lub innej strony z kodem.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Umieść', text: 'HeyGM czyta projekt i mówi, co znalazł, zanim cokolwiek doda. Powiedz, jak daleko jest gra, a otworzy się na tym kroku.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Ruszaj', text: 'Poproś o pierwszą rzecz z listy. Studio zajmie się resztą.' },
+	]}
+/>
+
+## Oddaj właściwe zadania
+
+Zostaw sobie to, co lubisz. Oddaj to, co od dawna czeka na liście.
+
+<Pick
+	title="Co ci przeszkadza?"
+	answers={[
+		{ pick: 'Brakujący kawałek', name: '„Dodaj menu pauzy, które pasuje do reszty interfejsu”.', text: 'Spec od interfejsu przegląda twoje menu i robi takie, które wygląda, jakby było tam od zawsze.' },
+		{ pick: 'Paskudny błąd', name: '„Plik zapisu psuje się, gdy zmieniam nazwę poziomu. Znajdź powód”.', text: 'Spec od kodu szuka przyczyny i ją naprawia, a nowa wersja przechodzi sprawdzenie, zanim do ciebie wróci.' },
+		{ pick: 'Balans', name: '„Powiedz, której broni nikt by nie wybrał”.', text: 'Daj swój arkusz z balansem, a spec od projektu gry przeczyta go w całości. <a href="../../learn/balance/">Więcej o balansie</a>' },
+		{ pick: 'Narzędzie', name: '„Zbuduj mi edytor fal wrogów”.', text: 'Dostajesz edytor zrobiony dla twoich własnych plików i możesz kształtować każdą falę ręcznie. <a href="../../features/editors/">Zobacz edytory</a>' },
+	]}
+/>
+
+## Twój projekt pozostaje twój
+
+- **Twój silnik, twoje foldery, twoje zasady.** HeyGM pracuje z tym, co jest. Powiedz GM raz, jak nazywasz rzeczy albo co nigdy nie może się zmienić.
+- **Twoje pliki są bezpieczne.** Każdy spec pracuje na osobnej kopii, dopóki praca nie jest gotowa do połączenia.
+- **Kontrola wersji to dla ciebie nowość?** HeyGM zacznie historię za ciebie i pominie wszystko, co wygląda na hasło lub klucz.
+
+## Następne kroki
+
+- [Podłącz silnik](../../features/game-tools/), żeby studio mogło pracować w twoim projekcie
+- [Niech HeyGM ją przetestuje](../../features/playtesting/)
+- [Zobacz, kto co robi](../../features/studio/) w studiu

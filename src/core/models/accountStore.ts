@@ -253,24 +253,36 @@ export function createAccountStore(
     // The Pi filters' safety rail (person's decision A): an answer that
     // leaves out a starter or kept id Pi can serve is not trusted to remove
     // it - it is an unrecognised answer, so no filter at all.
-    ...(rail === "home"
-      ? {}
-      : {
-          accept: (account: CatalogAccount, models: readonly ServedModel[]) =>
-            backendForProvider(account.providerId) !== "pi"
-              ? { ok: true as const }
-              : railVerdict({
-                  answer: models,
-                  protectedIds: rail.protectedIds(account.providerId),
-                  piIds: vault.piCatalogIds(account.accountId),
-                }),
-        }),
+    accept: (account: CatalogAccount, models: readonly ServedModel[]) => {
+      vault.refusedModels.noteList(
+        account.accountId,
+        models.map((model) => model.id),
+      );
+      return rail === "home" || backendForProvider(account.providerId) !== "pi"
+        ? { ok: true as const }
+        : railVerdict({
+            answer: models,
+            protectedIds: rail.protectedIds(account.providerId),
+            piIds: vault.piCatalogIds(account.accountId),
+            refused: vault.refusedModels.of(account.accountId),
+          });
+    },
     ...(onSettled ? { onSettled } : {}),
     ...(log ? { log } : {}),
     ...(info ? { info } : {}),
     ...(vaultOptions.now ? { now: vaultOptions.now } : {}),
   });
   const ownLists = served;
+  // A model the provider refused is judged with the account's own list again
+  // at once: a list that leaves it out is proven right, so the other models
+  // the plan lacks stop being offered before any of them is tried.
+  const refusedSeen = new Map<string, number>();
+  vault.onCutOffChange((accountId) => {
+    const refused = vault.refusedModels.of(accountId).length;
+    const grew = refused > (refusedSeen.get(accountId) ?? 0);
+    refusedSeen.set(accountId, refused);
+    if (grew) void ownLists.refresh(accountId);
+  });
   // Each account's own list is read after Pi's catalog lands, so the rail
   // judges it against the catalog it will narrow: a starter or kept model
   // that only just arrived is never filtered out by a list that omits it.

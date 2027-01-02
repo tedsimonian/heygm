@@ -1,0 +1,46 @@
+---
+title: Haz tu primer juego
+description: De una línea a algo que puedes jugar.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Necesitas una frase. Sin documento de diseño, sin motor, sin tableta gráfica. Aquí va el viaje completo con un juego de ejemplo llamado Moon Hop.
+
+<Look
+	alt="Cinco ventanas de HeyGM, de la primera pregunta a un juego que funciona."
+	stops={[
+		{ screen: 'start', area: '20 46 60 34', name: 'Dilo', text: 'Escribe lo que tengas, desde una línea hasta media página. También puedes añadir bocetos y capturas.' },
+		{ screen: 'cost', area: '16 22 68 60', name: 'Empieza', text: 'Una hoja muestra tu idea, lo que suele costar una primera versión con tu cuenta de IA y dónde se detiene el gasto.' },
+		{ screen: 'question', area: '18 30 63 30', name: 'Elige', text: 'HeyGM hace unas pocas preguntas cortas sobre este juego en concreto, y dibuja las respuestas. Señala la que tenías en mente.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Mira', text: 'Los cracks se ponen con tu primera versión. Quédate a mirar, o vete. El GM te llama cuando te necesita.' },
+		{ screen: 'runs', area: '19 8 63 62', name: 'Juega', text: 'En cuanto haya algo que ver, pulsa <b>Jugar ahora</b> y pruébalo.' },
+	]}
+/>
+
+:::tip[¿Todavía no tienes una idea?]
+Pulsa **Ayúdame a encontrar una idea**. HeyGM te muestra tres juegos pequeños con imágenes, y sigue hasta que uno te atrape.
+:::
+
+## ¿Fue divertido?
+
+Tu primera versión es el corazón del juego y nada más: formas simples y un bucle. Cuando la juegas, HeyGM hace la única pregunta que importa en ese momento.
+
+<Pick
+	title="¿Fue divertido?"
+	answers={[
+		{ pick: '¡Sí, otra vez!', name: 'Entonces hazlo más grande', text: 'Es hora de planear el resto del juego. <a href="../../features/roadmap/#3-plan">Ir al paso Plan</a>' },
+		{ pick: 'Casi', name: 'Di qué cambiarías', text: 'Con «el salto flota demasiado» basta. Vuelve una versión nueva, y juegas otra vez.' },
+		{ pick: 'Me aburrió', name: 'Bien, lo descubriste pronto', text: 'Di qué pasó, y el GM busca el motivo antes de que alguien dibuje un solo árbol. <a href="../../guides/not-fun/">Arregla un juego que no es divertido</a>' },
+	]}
+/>
+
+:::tip[Empieza pequeño a propósito]
+Jugable en un minuto, explicable en una frase. Cinco minutos con un prototipo feo te enseñan más que un mes de planes.
+:::
+
+## Siguientes pasos
+
+- [Sigue la hoja de ruta](../../features/roadmap/), del prototipo al lanzamiento
+- [Elige un motor](../../guides/engines/), si tu juego necesita uno
+- [Encuentra los pilares de tu juego](../../learn/pillars/) antes de que empiece a crecer

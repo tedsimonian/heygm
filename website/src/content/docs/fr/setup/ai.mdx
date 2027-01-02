@@ -1,0 +1,49 @@
+---
+title: Votre IA et vos modèles
+description: Faites tourner le studio avec l’IA que vous payez déjà.
+---
+import Pick from '../../../../components/Pick.astro';
+
+HeyGM ne vous vend pas un abonnement de plus. Connectez celui que vous avez, et tout votre studio tourne avec.
+
+<Pick
+	title="Qu’avez-vous ?"
+	answers={[
+		{ pick: 'Un abonnement', name: 'Connectez-vous, et c’est parti', text: 'Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code ou OpenCode Go. Antigravity marche pour les gars, pendant que votre GM tourne sur l’un des autres.' },
+		{ pick: 'Un compte API', name: 'Payez à l’usage', text: 'Connectez OpenRouter ou Amazon Bedrock, et payez au fournisseur ce que vous utilisez.' },
+		{ pick: 'Mon propre serveur', name: 'Apportez votre modèle', text: 'Tout serveur qui parle une API d’IA courante convient, y compris les modèles sur votre propre ordinateur.' },
+		{ pick: 'Plusieurs de ceux-là', name: 'Utilisez-les ensemble', text: 'Quand l’un n’a plus de quota, HeyGM passe le travail en attente à un autre, ou vous demande d’abord.' },
+	]}
+/>
+
+Ouvrez **Réglages > IA et dépenses > Comptes IA** pour ajouter, mettre en pause ou retirer un compte.
+
+## Le bon modèle pour chaque tâche
+
+Renommer un bouton ne demande pas le même cerveau qu’écrire du netcode. HeyGM classe les modèles par niveaux : les tâches faciles restent rapides et peu chères, et vos modèles les plus puissants gardent leur énergie.
+
+<Pick
+	title="Quel modèle prend la tâche ?"
+	answers={[
+		{ pick: 'Renommer un bouton', name: 'Un modèle Simple', text: 'De petits changements de texte et de nombres, faits en un instant.' },
+		{ pick: 'Ajouter un écran de carte', name: 'Un modèle Normal', text: 'La plupart des fonctions et des corrections arrivent ici.' },
+		{ pick: 'Écrire le netcode', name: 'Un modèle Difficile', text: 'Les gros systèmes, les bugs retors et les relectures soigneuses.' },
+		{ pick: 'L’impossible', name: 'À la demande', text: 'Votre modèle le plus puissant. Les gars ne l’utilisent que si vous le demandez.' },
+	]}
+/>
+
+Glissez un modèle vers un autre niveau dans **Modèles pour les tâches**, ou dites simplement lequel vous voulez : « Laisse Opus écrire cette scène. »
+
+## Un deuxième avis, d’un autre modèle
+
+Quand un travail a besoin d’une relecture, HeyGM préfère un modèle d’une autre entreprise que celui qui l’a fait. Deux modèles aux habitudes différentes en voient plus qu’un seul qui se vérifie lui-même. Le [juge](../../features/playtesting/#the-judge) qui compare chaque version à votre vision est lui aussi un de vos modèles, et ce n’est jamais celui qui a construit la version si vous en avez un autre assez puissant.
+
+## Un auteur choisi les yeux fermés
+
+Une histoire, c’est une affaire de goût, alors elle a son propre réglage. Avec le [test à l’aveugle](../../features/story/), quelques modèles écrivent le même moment, et vous choisissez celui que vous aimez avant de voir son nom.
+
+## Et ensuite
+
+- [Fixez une limite](../costs/) à ce qu’une tâche peut dépenser
+- [Utilisez plusieurs ordinateurs](../computers/)
+- [Découvrez le studio](../../features/studio/)

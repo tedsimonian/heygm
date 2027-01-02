@@ -1,0 +1,57 @@
+---
+title: Przygotuj się do premiery
+description: Strony w sklepie, wersje, sprawdzenia i słowa, które do nich pasują.
+---
+import Pick from '../../../../components/Pick.astro';
+import Ticks from '../../../../components/Ticks.astro';
+
+Skończenie gry i wydanie gry to dwie różne prace. Ta druga ma formularze, czekanie i jedenaście rozmiarów tego samego obrazka. HeyGM zamienia ją w listę, którą można po kolei odhaczać.
+
+<Ticks
+	title="Czy twoja gra mogłaby wyjść dzisiaj?"
+	items={[
+		'Wersja, która uruchamia się na cudzym komputerze',
+		'Strona w sklepie, która w pierwszej linijce mówi, czym jest gra',
+		'Zrzuty ekranu i zwiastun',
+		'<b>Raporty o awariach</b>, które pytają gracza, zanim cokolwiek zostanie wysłane',
+		'<b>Jedno miejsce na opinie</b>, żeby nie rozeszły się po pięciu aplikacjach',
+		'<b>Numery wersji</b>, z kopią każdej wydanej wersji',
+		'<b>Prawo do użycia wszystkiego</b>, co jest w grze, aż po ostatnią czcionkę',
+	]}
+	end="Na co więc czekasz? Naciśnij przycisk."
+/>
+
+Cztery ostatnie łatwo dodać przed wydaniem, a po nim to męka. Spec od wydania ustawi je razem z tobą, a po premierze HeyGM może [czytać opinie i raporty o awariach](../after-launch/) za ciebie.
+
+## Lista dla twojego sklepu
+
+Wybierz, skąd ludzie wezmą grę, a HeyGM pokaże kroki tego sklepu po kolei, z linkami do właściwych stron. Obejmuje to itch.io, Steam, Epic Games Store, Google Play i twoją własną stronę. Zacznij wcześnie: w niektórych sklepach czeka się miesiąc. [Porównaj sklepy](../../guides/stores/)
+
+## Niech się wieść niesie
+
+GM zna twoją grę lepiej niż jakikolwiek wynajęty copywriter, bo ma cały zapis.
+
+<Pick
+	title="Czego potrzebujesz?"
+	answers={[
+		{ pick: 'Tekstu do sklepu', name: 'Opis do sklepu', text: 'Taki, który mówi, czym jest gra, zanim ktoś przewinie dalej.' },
+		{ pick: 'Obrazków do sklepu', name: 'Obrazki do sklepu', text: 'Dopasowane do gry, w rozmiarach podanych na stronie twojego sklepu.' },
+		{ pick: 'Zrzutów ekranu', name: 'Zrzuty ekranu', text: 'Chwile, które pokazują grę z najlepszej strony.' },
+		{ pick: 'Zwiastuna', name: 'Lista ujęć do zwiastuna', text: 'Co pokazać, w jakiej kolejności i co zostawić graczowi do odkrycia.' },
+		{ pick: 'Prasy i postów', name: 'Tekst dla prasy i posty na premierę', text: 'Gotowe do wysłania pod twoim własnym nazwiskiem.' },
+	]}
+/>
+
+Wszystko przychodzi do ciebie jako szkic. Ty wybierasz, co pójdzie w świat, i to ty publikujesz.
+
+## Ostatnie spojrzenie
+
+Przed wielkim dniem HeyGM [gra w ostateczną wersję](../playtesting/), przegląda licencje zasobów, pisze listę autorów i wypisuje, co zrobiono z AI, dla sklepów, które o to pytają. Potem pobierz własną grę tak, jak zrobiłby to gracz, i zagraj w nią.
+
+A na koniec naciśnij w sklepie przycisk publikacji własną ręką. Ta chwila należy do ciebie.
+
+## Następne kroki
+
+- [Wybierz sklep](../../guides/stores/)
+- [Mów w kolejnych językach](../../guides/languages/), zanim przyjdzie premiera
+- [Zaplanuj czas po premierze](../after-launch/)

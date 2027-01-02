@@ -3061,9 +3061,16 @@
     <string name="gameConsoleNote">任天堂、索尼、微软等主机厂商要先批准你。先做电脑版，等待期间就可以边玩边测试。</string>
     <string name="gameContinue">继续</string>
     <string name="gameCostChange">更改这个金额</string>
-    <string name="gameCostFirst">在我们的测试中，一个小的初版大约用了 %2$s 到 %1$s。更大的游戏会用得更多。</string>
+    <string name="gameCostFirst">在我们的测试中，一个小的 2D 游戏大约用了 %3$s 到 %2$s。一个精致的 3D 游戏大约用了 %1$s，包括 HeyGM 启动的额外检查。你的游戏可能会用得更多。</string>
     <string name="gameCostLimit">花到大约 %1$s 时，我会停下来问你。</string>
     <string name="gameCostNoLimit">花费上限已关闭，所以我不会停下来问你。</string>
+    <string name="gameCostOnlyFirst">这个游戏的初版大约用了 %1$s。其他部分还没有测量过。</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="other">你最近 %1$s 个初版大约用了 %3$s 到 %2$s。</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="other">这个游戏最近完成的 %1$s 个部分，每个大约用了 %3$s 到 %2$s。</item>
+    </plurals>
     <string name="gameCostUses">这会使用你连接的 AI 账号。</string>
     <string name="gameCutEpic">每年前 100 万美元不收，之后收 12%%。</string>
     <string name="gameCutGooglePlay">在许多国家，每年前 100 万美元收 10%%，超出部分更高，玩家通过 Google 付款时再加 5%%。请查一查你的玩家所在的国家。</string>
@@ -4639,13 +4646,15 @@
     <string name="mergeContinues">这次合并之后，任务还会继续。</string>
     <string name="mergeDirectionAsk">你说过这类更改由你自己决定，所以正在等你同意。</string>
     <string name="mergeDirectionAtVersion">版本 %2$s：%1$s</string>
+    <string name="mergeDirectionBanUnclear">决策模型无法确定你的指示 %1$s 是否禁止此次合并，因此此次合并需要询问你。</string>
+    <string name="mergeDirectionHolds">根据你的指示 %1$s，此次合并由你决定</string>
     <string name="mergeDirectionInvalidated">该指示不再允许合并此版本</string>
     <string name="mergeDirectionNone">没有适用于此次合并的长期指示。</string>
     <string name="mergeDirectionPermit">你的指示 %1$s 允许此次合并。</string>
-    <string name="mergeDirectionReadingStopped">你的指示 %1$s 适用于此次合并，但决策模型无法从其文字中读出风险评级，因此此次合并需要询问你。</string>
+    <string name="mergeDirectionReadingStopped">你的指示 %1$s 适用于此次合并，但决策模型无法清楚读出它对合并的说法，因此此次合并需要询问你。</string>
     <string name="mergeDirectionSource">依据你的指示 %1$s：“%2$s”</string>
     <string name="mergeDirectionStale">版本或批准状态已更改，需要重新提议合并。</string>
-    <string name="mergeDirectionUnread">决策模型无法从你的指示 %1$s 中读出风险评级，因此此次合并需要询问你。</string>
+    <string name="mergeDirectionUnread">决策模型无法清楚读出你的指示 %1$s 对合并的说法，因此此次合并需要询问你。</string>
     <string name="mergeDirectionUnsure">决策模型无法确定是否有适用于此次合并的指示。</string>
     <string name="mergeDirectionUseOff">“按你的指示合并”已关闭</string>
     <string name="mergeHeldCommitted">这张卡片出现后，这个任务的分支上又有了一个更新的提交。卡片显示新提交后，合并按钮会回来。</string>
@@ -4662,7 +4671,8 @@
     <string name="mergeReadingAskNotAllLow">根据指示，除非每项风险都为低，更改由你决定。</string>
     <string name="mergeReadingNoHigh">指示仅在没有风险为高时合并更改。</string>
     <string name="mergeReadingNone">指示没有提到风险评级。</string>
-    <string name="mergeReadingUnclear">决策模型无法从你的指示 %1$s（“%2$s”）中读出风险评级。依据它的每次合并都会先询问你。</string>
+    <string name="mergeReadingUnclear">决策模型无法清楚读出你的指示 %1$s（“%2$s”）对合并的说法。依据它的每次合并都会先询问你。</string>
+    <string name="mergeRecheckAccount">此项目用于合并的账户已更改</string>
     <string name="mergeRecheckAsk">%1$s，在此版本重新读取后，根据你的指示 %2$s，此次合并由你决定</string>
     <string name="mergeRecheckDirectionAdded">新增了指示 %1$s</string>
     <string name="mergeRecheckDirectionChanged">指示 %1$s 已更改</string>
@@ -4703,12 +4713,21 @@
     <string name="mergeSetByGm">由你的 GM 为此任务设置。</string>
     <string name="mergeSetInProject">在此项目的设置中设定。</string>
     <string name="mergeStartHoldChanged">你的指示 %1$s 在此任务开始后被修改或撤销，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldElsewhere">你的指示 %1$s 只允许不经你就把更改合并到主分支以外的分支。依据这条指示的每次合并，应用都会留给你决定。</string>
     <string name="mergeStartHoldRisk">此变更的风险评级不满足你的指示 %1$s 中的风险规则，因此此次合并需要询问你。</string>
-    <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 没有明确的风险解读，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldUnpermitted">你的指示 %1$s 没有说更改可以不经你就合并，因此此次合并需要询问你。</string>
+    <string name="mergeStartHoldUnread">决策模型对你的指示 %1$s 关于合并的说法没有明确的解读，因此此次合并需要询问你。</string>
     <string name="mergeStartSet">由你的 GM 在此任务开始时依据你的指示 %1$s 设置。</string>
     <string name="mergeStartSetItem">由你的 GM 在此任务开始时依据你的指示 %1$s 第 %2$s 项设置。</string>
     <string name="mergeUnsureAsks">HeyGM 无法判断你是否允许了此次合并，因此需要询问你。</string>
     <string name="mergeWaitsForReview">此合并会等你回答审查的问题：</string>
+    <string name="mergeWordsAsks">指示将合并交由你决定。</string>
+    <string name="mergeWordsBansAll">指示禁止应用把任何更改合并到主分支。</string>
+    <string name="mergeWordsBansSome">指示禁止应用进行某些合并。</string>
+    <string name="mergeWordsNothing">指示没有说明由谁合并。</string>
+    <string name="mergeWordsPermits">指示允许部分更改不询问你就合并。</string>
+    <string name="mergeWordsPermitsBansSome">指示允许部分更改不询问你就合并，并禁止合并其他更改。</string>
+    <string name="mergeWordsPermitsElsewhere">指示只允许不询问你就把更改合并到主分支以外的分支。</string>
     <string name="mergedAt">已于 %1$s 合并</string>
     <string name="mergedChangeNewerOn">已在 %2$s 上合并 %1$s，其中包含批准版本之后的推送</string>
     <string name="mergedChangeOn">已在 %2$s 上合并 %1$s</string>
@@ -8224,7 +8243,7 @@
     <string name="settingsDecisionUseKindReads">每个新任务都会用适合这项工作的模型来运行，简单的任务因此更省你的套餐额度。它会读取任务的标题、目标和你的原话，以及所属项目和相关工作。</string>
     <string name="settingsDecisionUseMergeDoes">按你的指引检查合并</string>
     <string name="settingsDecisionUseMergeName">按你的指示合并</string>
-    <string name="settingsDecisionUseMergeReads">请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。</string>
+    <string name="settingsDecisionUseMergeReads">请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果、执行合并的账户及你的原话与长期指示进行对照。不会发送差异内容。</string>
     <string name="settingsDecisionUseReplyChecksDoes">提议记住你喜欢的做法</string>
     <string name="settingsDecisionUseReplyChecksName">提议长期指引</string>
     <string name="settingsDecisionUseReplyChecksReads">当你告诉 GM 你希望事情怎么做时，它会提议把这一点保留为项目的长期指引，这样你就不必再说一遍。它会读取你的新回复、回复前后的对话以及你回复的卡片。</string>

@@ -1,0 +1,40 @@
+---
+title: 平衡
+description: 平衡不是相等，而是每個選擇都值得選。
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+如果萵苣永遠最賺錢，你的種田遊戲就不再是種田遊戲了。它是萵苣遊戲。
+
+玩家不是故意跟你過不去。正如設計師 Soren Johnson 所說：[「只要有機會，玩家就會把樂趣從遊戲裡優化掉。」](https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/) 他參與製作過 Civilization III，在那款遊戲裡，砍掉森林再種回去很無聊，卻很賺，所以人們一做就是幾個小時。
+
+## 每個強的東西都需要一個答案
+
+<Drawing name="balance" labels={['攻擊', '格擋', '摔技']} alt="三個圓圍成一圈。攻擊克摔技，摔技克格擋，格擋克攻擊。" />
+
+<Pick
+	title="你的對手很愛格擋。你怎麼辦？"
+	answers={[
+		{ pick: '攻擊', name: '被擋住了', text: '他們早料到了。不過現在，他們知道你喜歡攻擊。' },
+		{ pick: '格擋', name: '你們倆都站著不動', text: '什麼也沒發生，觀眾席裡有人咳嗽了一聲。' },
+		{ pick: '摔技', name: '抓到了', text: '摔技克格擋。下次他們會有防備，那時你怎麼辦？' },
+	]}
+/>
+
+沒有哪個選擇永遠正確，所以你得猜對手要做什麼，而遊戲就活在這份猜測裡。設計師 David Sirlin 把那個答案叫做[反制](https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options)，沒有反制的招式，是最糟糕的平衡問題。
+
+## 檢查你自己的遊戲
+
+1. **故意用無聊的方式玩**。整局只做一件事。如果這樣能贏，不到星期二就會有人發現。
+2. **看看沒人選的東西**。Slay the Spire 的製作者會統計每張卡牌被拿走的頻率。這個數字太低時，它就[「基本上不算一張牌」](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder)。
+3. **先給弱的東西一份工作**，再給它們更大的數字。
+4. **別相信連勝的好運**。十場贏七場，很可能只是碰巧。
+
+## 好好地改
+
+一次只改一樣，而且要改到看得出來。然後再玩一遍。
+
+:::tip[試一試]
+為你遊戲裡的每件武器、每張卡牌或每種作物，補完這句話：*「當 ___ 時，就選這個。」* 補不出來，它就需要一份工作。你的[編輯器](../../features/editors/)能在儲存之前，讓你看到更動會帶來什麼。
+:::

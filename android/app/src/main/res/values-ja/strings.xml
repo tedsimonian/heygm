@@ -3061,9 +3061,16 @@
     <string name="gameConsoleNote">任天堂、ソニー、マイクロソフトなどのゲーム機メーカーに、まず承認してもらう必要があります。先にパソコン版を作れば、待つ間も遊んで試せます。</string>
     <string name="gameContinue">続ける</string>
     <string name="gameCostChange">この金額を変える</string>
-    <string name="gameCostFirst">私たちのテストでは、小さな最初のバージョンで約 %2$s～%1$s かかりました。大きなゲームはもっとかかります。</string>
+    <string name="gameCostFirst">私たちのテストでは、小さな2Dゲームで約 %3$s～%2$s かかりました。作り込んだ3Dゲームでは、HeyGMが始めた追加の確認も含めて約 %1$s でした。あなたのゲームはもっとかかることがあります。</string>
     <string name="gameCostLimit">約 %1$s になったら止まって、あなたに聞きます。</string>
     <string name="gameCostNoLimit">費用の上限がオフなので、止まって聞くことはありません。</string>
+    <string name="gameCostOnlyFirst">このゲームの最初のバージョンは約 %1$s かかりました。ほかの部分はまだ測っていません。</string>
+    <plurals name="gameCostOwnFirst">
+        <item quantity="other">あなたの直近%1$s件の最初のバージョンは、約 %3$s～%2$s かかりました。</item>
+    </plurals>
+    <plurals name="gameCostParts">
+        <item quantity="other">このゲームの直近%1$s件の完成した部分は、それぞれ約 %3$s～%2$s かかりました。</item>
+    </plurals>
     <string name="gameCostUses">つないだ AI アカウントを使います。</string>
     <string name="gameCutEpic">毎年、最初の100万ドルまでは0%%、そのあとは12%%です。</string>
     <string name="gameCutGooglePlay">多くの国では、毎年最初の100万ドルまでは10%%、それを超えると高くなり、Google で支払うとさらに5%%です。プレイヤーのいる国を調べてください。</string>
@@ -4639,13 +4646,15 @@
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
     <string name="mergeDirectionAsk">このような変更は自分で決めるとのことなので、あなたの承認を待っています。</string>
     <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
+    <string name="mergeDirectionBanUnclear">判断モデルは、指示 %1$s がこのマージを禁じているか判断できなかったため、このマージはあなたに確認します。</string>
+    <string name="mergeDirectionHolds">指示 %1$s により、このマージはあなたが判断します</string>
     <string name="mergeDirectionInvalidated">このバージョンのマージは指示で許可されなくなりました</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
     <string name="mergeDirectionPermit">指示 %1$s により、このマージは許可されています。</string>
-    <string name="mergeDirectionReadingStopped">指示 %1$s はこのマージに該当しますが、判断モデルがその文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。</string>
+    <string name="mergeDirectionReadingStopped">指示 %1$s はこのマージに該当しますが、判断モデルがマージについての内容を明確に読み取れなかったため、このマージはあなたに確認します。</string>
     <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>
     <string name="mergeDirectionStale">バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。</string>
-    <string name="mergeDirectionUnread">判断モデルが指示 %1$s の文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。</string>
+    <string name="mergeDirectionUnread">判断モデルが指示 %1$s のマージについての内容を明確に読み取れなかったため、このマージはあなたに確認します。</string>
     <string name="mergeDirectionUnsure">判断モデルは、このマージに該当する指示があるか判断できませんでした。</string>
     <string name="mergeDirectionUseOff">「指示に従ってマージ」がオフになりました</string>
     <string name="mergeHeldCommitted">このカードの表示後に、このタスクのブランチで新しいコミットが作られました。カードが新しいコミットを表示すると、マージが戻ります。</string>
@@ -4662,7 +4671,8 @@
     <string name="mergeReadingAskNotAllLow">指示により、すべてのリスクが低でない変更はあなたが判断します。</string>
     <string name="mergeReadingNoHigh">指示は、高のリスクがないときだけ変更をマージします。</string>
     <string name="mergeReadingNone">指示はリスク評価を挙げていません。</string>
-    <string name="mergeReadingUnclear">判断モデルは指示 %1$s（「%2$s」）の文面からリスク評価を読み取れませんでした。この指示によるマージは、まずあなたに確認します。</string>
+    <string name="mergeReadingUnclear">判断モデルは指示 %1$s（「%2$s」）のマージについての内容を明確に読み取れませんでした。この指示によるマージは、まずあなたに確認します。</string>
+    <string name="mergeRecheckAccount">このプロジェクトのマージに使うアカウントが変わりました</string>
     <string name="mergeRecheckAsk">%1$s。このバージョンで読み直したところ、指示 %2$s により、このマージはあなたが判断します</string>
     <string name="mergeRecheckDirectionAdded">指示 %1$s が追加されました</string>
     <string name="mergeRecheckDirectionChanged">指示 %1$s が変更されました</string>
@@ -4703,12 +4713,21 @@
     <string name="mergeSetByGm">このタスクのためにGMが設定しました。</string>
     <string name="mergeSetInProject">このプロジェクトの設定で決まっています。</string>
     <string name="mergeStartHoldChanged">このタスクの開始後に指示 %1$s が変更または廃止されたため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldElsewhere">指示 %1$s があなたの確認なしのマージを認めているのは、メインブランチ以外のブランチへのマージだけです。この指示によるマージは、すべてあなたに確認します。</string>
     <string name="mergeStartHoldRisk">この変更のリスク評価が指示 %1$s のリスク条件を満たさないため、このマージはあなたに確認します。</string>
-    <string name="mergeStartHoldUnread">判断モデルが指示 %1$s のリスク評価を明確に読み取れていないため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldUnpermitted">指示 %1$s は、あなたの確認なしに変更をマージしてよいとは述べていないため、このマージはあなたに確認します。</string>
+    <string name="mergeStartHoldUnread">判断モデルが指示 %1$s のマージについての内容を明確に読み取れていないため、このマージはあなたに確認します。</string>
     <string name="mergeStartSet">このタスクの開始時に、指示 %1$s に基づいてGMが設定しました。</string>
     <string name="mergeStartSetItem">このタスクの開始時に、指示 %1$s の項目 %2$s に基づいてGMが設定しました。</string>
     <string name="mergeUnsureAsks">このマージが許可されているか HeyGM には判断できなかったため、あなたに確認します。</string>
     <string name="mergeWaitsForReview">このマージは、レビューへのあなたの回答を待っています：</string>
+    <string name="mergeWordsAsks">指示により、マージはあなたが判断します。</string>
+    <string name="mergeWordsBansAll">指示は、アプリによるメインブランチへのすべてのマージを禁じています。</string>
+    <string name="mergeWordsBansSome">指示は、アプリによる一部のマージを禁じています。</string>
+    <string name="mergeWordsNothing">指示は、だれがマージするかを述べていません。</string>
+    <string name="mergeWordsPermits">指示は、一部の変更をあなたに確認せずにマージすることを認めています。</string>
+    <string name="mergeWordsPermitsBansSome">指示は、一部の変更をあなたに確認せずにマージすることを認め、ほかの変更は禁じています。</string>
+    <string name="mergeWordsPermitsElsewhere">指示は、メインブランチ以外のブランチへのマージに限り、あなたに確認せずに変更をマージすることを認めています。</string>
     <string name="mergedAt">%1$s にマージ</string>
     <string name="mergedChangeNewerOn">%2$s で %1$s をマージしました。承認後のバージョンへのプッシュも含まれています</string>
     <string name="mergedChangeOn">%2$s で %1$s をマージしました</string>
@@ -8224,7 +8243,7 @@
     <string name="settingsDecisionUseKindReads">新しいタスクはそれぞれ作業に合ったモデルで実行されるため、簡単なタスクではプランの利用枠の消費が少なくなります。タスクのタイトル、ゴール、あなたの言葉、そのプロジェクトと関連する作業を読み取ります。</string>
     <string name="settingsDecisionUseMergeDoes">マージを指示に照らして確認</string>
     <string name="settingsDecisionUseMergeName">指示に従ってマージ</string>
-    <string name="settingsDecisionUseMergeReads">マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。</string>
+    <string name="settingsDecisionUseMergeReads">マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、マージに使うアカウント、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。</string>
     <string name="settingsDecisionUseReplyChecksDoes">好みのやり方を覚えるよう提案</string>
     <string name="settingsDecisionUseReplyChecksName">方針を提案する</string>
     <string name="settingsDecisionUseReplyChecksReads">物事のやり方の好みをGMに伝えると、それをプロジェクトの方針として保持することを提案するので、同じことを繰り返し言う必要がなくなります。あなたの新しい返信、その前後の会話、返信したカードを読み取ります。</string>

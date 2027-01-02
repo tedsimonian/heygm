@@ -1,0 +1,74 @@
+---
+title: Czym jest HeyGM?
+description: Fabryka oprogramowania do projektowania i budowania gier, na twoim komputerze.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+Ty przynosisz pomysł. HeyGM przynosi studio: agentów AI, którzy projektują, rysują, kodują i testują twoją grę, a prowadzi ich jeden, z którym można pogadać, czyli GM (skrót od „game master”).
+
+To darmowa aplikacja na komputer z otwartym kodem, zrobiona do projektowania i tworzenia gier i do niczego więcej.
+
+<Film
+	alt="Animowana historia w sześciu scenach. Mały pomysł trafia do GM, GM rozdziela pracę, agenci zapełniają całą płytkę, poziom zmienia się z szarych kształtów w nocną dolinę, w teście bohater wpada w przerwę, którą ktoś naprawia, a gotowa gra działa na konsolce."
+	scenes={[
+		{ name: 'Powiedz', text: '„Mały bohater musi wrócić do domu, zanim zajdzie księżyc”. Jedna linijka wystarczy.' },
+		{ name: 'Podziel', text: 'Twój GM zamienia pomysł w zadania i daje każde właściwemu specowi.' },
+		{ name: 'Powiększ', text: 'Dwóch speców do drobnej poprawki, całe piętro do nowego świata. Zespół nie ma stałego rozmiaru.' },
+		{ name: 'Zbuduj', text: 'Poziomy, grafika, animacja i kod powstają w tym samym czasie, z tej samej historii i tych samych zasad.' },
+		{ name: 'Zagraj', text: 'HeyGM pierwszy gra w nową wersję. Jeśli bohater nie doskoczy, wersja wraca do naprawy.' },
+		{ name: 'Zatrzymaj', text: 'Dostajesz grę, w którą można od razu grać. Potem mówisz, co zmienić.' },
+	]}
+/>
+
+## Fabryka zbudowana dla gier
+
+Agent do kodowania daje ci jednego pracownika i okno czatu. **Fabryka oprogramowania daje całą linię produkcyjną**, z wieloma agentami, którzy planują, budują i sprawdzają naraz.
+
+HeyGM to harness, który napędza tę linię. Jego agenci znają się na głównych pętlach gry, tempie poziomów i walkach z bossami, a swoją pracę sprawdzają, grając.
+
+<Look
+	alt="Studio w HeyGM: czerwona konsolka na środku płytki drukowanej, a wokół niej kartridże przy pracy."
+	stops={[
+		{ screen: 'studio', name: 'Studio', text: 'Tak wygląda HeyGM przy pracy. Każdy kartridż to agent zajęty jedną częścią twojej gry.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'Twój GM', text: 'To z nim rozmawiasz. Planuje pracę, rozdziela ją i woła cię, gdy potrzebuje decyzji.' },
+		{ screen: 'studio', area: '10 6 82 20', name: 'Specy', text: 'U góry są projekt gry, historia, poziomy, interfejs i dźwięk. Na dole grafika, animacja, kod, testy i wydanie. <a href="../../features/studio/">Poznaj ich wszystkich</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: 'Ty', text: 'Naciśnij <b>Porozmawiaj z GM</b> i powiedz, co ma być dalej. To całe twoje zadanie.' },
+	]}
+/>
+
+## Co możesz z tym zrobić
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: 'Zacznij od jednej linijki', text: 'Dostań pierwszą wersję, w którą zagrasz w przeglądarce.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: 'Pokaż palcem, o co chodzi', text: 'HeyGM rysuje odpowiedzi, a ty wybierasz tę, która pasuje.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: 'Rozpisz storyboard', text: 'Sceny, postacie i wybory w jednym miejscu.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: 'Dostrój każdy system', text: 'Edytory zrobione dla twoich łupów, umiejętności, poziomów i nie tylko.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: 'Trzymaj wszystko w zgodzie', text: 'Zmień jedną decyzję, a dowie się całe studio.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: 'Używaj własnych narzędzi', text: 'Unity, Unreal, Godot, Blender, ElevenLabs i inne.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: 'Dojdź aż do wydania', text: 'Osiem kroków, z listą dla twojego sklepu.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: 'Sprawdzaj każdą wersję', text: 'Musi się otworzyć, działać i pasować do twojej wizji, zanim do ciebie trafi.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: 'Niech buduje dalej', text: 'Zatwierdź plan i wróć do większej gry.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: 'Słuchaj graczy', text: 'Discord, recenzje na Steam i raporty o awariach, ułożone w krótką listę.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: 'Napraw to, co nie bawi', text: 'Powiedz „w połowie zrobiło się nudno” i dojdź do przyczyny.' },
+	]}
+/>
+
+## To ty prowadzisz studio
+
+HeyGM pyta, zanim doda zmianę do gry, chyba że każesz mu [budować dalej](../../features/keep-building/). Pyta też, zanim płatne zadanie przekroczy twój limit. Gra leży w folderze na twoim własnym komputerze, a przycisk wydania naciskasz ty.
+
+| | |
+| --- | --- |
+| **Gry** | 2D i 3D, na przeglądarkę, telefon, komputer i konsolę |
+| **Silniki** | Dowolny albo żaden |
+| **AI** | Subskrypcja, którą już masz, albo twój własny serwer |
+| **Działa na** | Windows, Mac i Linux |
+| **Cena** | Za darmo i z otwartym kodem. Płacisz tylko za AI i narzędzia, które podłączysz |
+
+## Następne kroki
+
+- [Zainstaluj HeyGM](../install/) i podłącz swoją AI
+- [Zrób pierwszą grę](../first-game/), od jednej linijki do czegoś, w co można zagrać

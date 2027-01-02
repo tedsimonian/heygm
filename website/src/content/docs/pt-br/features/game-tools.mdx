@@ -1,0 +1,65 @@
+---
+title: Conecte suas ferramentas de jogo
+description: Traga seu motor, suas ferramentas de arte e suas contas. O HeyGM trabalha com elas.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+Seu estúdio não começa do zero. O HeyGM se conecta às ferramentas que quem faz jogos já usa, para que o cara certo possa abrir sua cena do Godot, limpar um modelo no Blender ou gravar uma fala pela sua conta da ElevenLabs.
+
+<Pick
+	title="Que ferramenta você usa?"
+	answers={[
+		{ pick: 'Unity', name: 'Unity', text: 'Os caras trabalham dentro do seu projeto com as ferramentas da própria Unity. Você precisa da Unity 6 ou mais nova.' },
+		{ pick: 'Unreal Engine', name: 'Unreal Engine', text: 'Eles trabalham com o projeto que você tem aberto no editor. Você precisa da Unreal Engine 5.8 ou mais nova.' },
+		{ pick: 'Godot', name: 'Godot', text: 'Eles constroem e mudam cenas, nós e scripts. Você precisa do Godot 4.7 ou mais novo.' },
+		{ pick: 'Blender', name: 'Blender', text: 'Eles constroem e editam cenas e modelos 3D. Você precisa do Blender 5.1 ou mais novo.' },
+		{ pick: 'PixelLab', name: 'PixelLab', text: 'Pixel art e sprites. Cole a chave da sua conta.' },
+		{ pick: 'Tripo', name: 'Tripo', text: 'Transforma palavras ou imagens em modelos 3D. Entre pelo navegador.' },
+		{ pick: 'Meshy', name: 'Meshy', text: 'Modelos 3D e texturas. Entre pelo navegador.' },
+		{ pick: 'ElevenLabs', name: 'ElevenLabs', text: 'Vozes, efeitos sonoros e música. Cole a chave da sua conta.' },
+		{ pick: 'Outra coisa', name: 'Qualquer coisa que fale MCP', text: 'Cole o endereço ou o comando. Você também pode adicionar <a href="../../setup/plugins/">skills e plugins</a> feitos para outras ferramentas de IA.' },
+	]}
+/>
+
+## Conecte uma
+
+1. Abra **Ajustes > Jogos e ferramentas**.
+2. Em **Ferramentas de arte e som** estão o Blender e suas contas de arte e som, e em **Outras conexões**, os motores.
+3. Aperte a ferramenta que quer. Para as que ficam no seu próprio computador, o HeyGM preenche os detalhes e mostra o que precisa estar pronto.
+
+## Ouça seus jogadores
+
+Seus jogadores já estão falando do seu jogo em algum lugar. Conecte esse lugar uma vez, e o HeyGM pode [reunir o que eles dizem](../after-launch/#hear-what-players-said) e organizar para você.
+
+<Pick
+	title="Onde seus jogadores conversam?"
+	answers={[
+		{ pick: 'Discord', name: 'Discord', text: 'Escolha um canal, ou um fórum como #bugs.' },
+		{ pick: 'Slack', name: 'Slack', text: 'O canal do seu grupo de teste ou do seu estúdio.' },
+		{ pick: 'Gmail', name: 'Gmail', text: 'Os e-mails que os jogadores mandam. Você escolhe quais contam.' },
+		{ pick: 'Análises da Steam', name: 'Análises da Steam', text: 'Cole o endereço da sua página na loja, e pronto. Não precisa entrar em nenhuma conta.' },
+		{ pick: 'Sentry', name: 'Sentry', text: 'Travamentos e erros de jogos em computadores, celulares e na web.' },
+		{ pick: 'BugSplat', name: 'BugSplat', text: 'Travamentos de jogos feitos com motores como Unity e Unreal.' },
+		{ pick: 'Firebase Crashlytics', name: 'Firebase Crashlytics', text: 'Travamentos de jogos de celular que já usam o Firebase.' },
+		{ pick: 'Em outro lugar', name: 'Outra ferramenta', text: 'Qualquer ferramenta com um servidor MCP, como o seu próprio controle de bugs.' },
+	]}
+/>
+
+<Shot screen="connections" alt="As conexões nos ajustes do HeyGM. Uma linha chamada Mensagens de jogadores e relatórios de travamento tem botões para Discord, Slack, Gmail, Sentry, BugSplat, Firebase Crashlytics e Outra ferramenta." caption="Ajustes > Jogos e ferramentas > Outras conexões" />
+
+Depois escolha os lugares para cada jogo no roteiro, em **New Game+**.
+
+## Onde mora o seu código
+
+O HeyGM trabalha com GitHub, GitHub Enterprise, GitLab e Bitbucket, então o histórico, as revisões e os lançamentos do seu jogo podem ficar onde estão. Você também pode conectar Google, Notion, Linear e mais, e deixar o estúdio reagir quando algo acontecer por lá.
+
+## Você controla os gastos
+
+São as suas próprias contas, então o HeyGM toma cuidado com elas. Um trabalho pequeno pode seguir abaixo do seu limite, que começa em US$ 1. Tudo o que passar disso, ou cujo preço o HeyGM não tem como saber, espera o seu sim. Algumas ações começam desligadas, como clonar uma voz, até você decidir diferente.
+
+## Próximos passos
+
+- [Instale seu motor](../engine-setup/), se ainda não tem
+- [Guarde cada item com a sua licença](../art-and-sound/) em uma só biblioteca
+- [Defina seus limites](../../setup/costs/)

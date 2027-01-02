@@ -1,0 +1,37 @@
+---
+title: 엔진 준비하기
+description: 엔진을 설치하고 돌아가게 하기까지, 한 걸음씩.
+---
+import Pick from '../../../../components/Pick.astro';
+
+게임 엔진을 처음 설치하는 일은 무언가를 움직이게 하는 것보다 오래 걸릴 수 있어요. 어떤 버전이죠? 이 열한 개 중 무엇을 체크하죠? SDK는 왜 달라고 하죠? HeyGM이 함께 짚어 줘요.
+
+<Pick
+	title="엔진이 이미 있나요?"
+	answers={[
+		{ pick: '있는 것 같아요', name: '찾아보기 누르기', text: 'HeyGM이 컴퓨터를 살펴봐요. 있으면 끝이에요.' },
+		{ pick: '특이한 곳에 있어요', name: '폴더 선택 누르기', text: '어디에 두었는지 HeyGM에 알려 주세요.' },
+		{ pick: '아직 없어요', name: '화면의 단계를 따라가기', text: 'Windows와 Linux에서는 만든 회사의 다운로드 페이지, 고를 파일, 중요한 옵션, 건드리지 말 옵션이 나와요. Mac에서는 <b>설치 방법 보기</b>를 누르면 GM이 안내해요.' },
+		{ pick: '막혔어요', name: '막혔어요, 도와주세요 누르기', text: '화면에 무엇이 있는지 GM에게 말하고 함께 풀어 보세요.' },
+	]}
+/>
+
+설치는 직접 하니까, 모르는 사이에 컴퓨터에 들어오는 건 없어요. 다 됐으면 **다시 찾기**를 눌러 잘됐는지 확인하세요.
+
+## HeyGM이 아는 엔진
+
+| | |
+| --- | --- |
+| **2D와 3D** | Godot, Unity, Unreal Engine, Defold |
+| **2D용** | GameMaker, GDevelop, Construct 3, RPG Maker MZ, LÖVE |
+| **웹용** | Phaser, Babylon.js, PlayCanvas |
+| **이야기용** | Ren'Py, Twine |
+| **코드에 사는 사람용** | MonoGame, Bevy |
+
+목록에 없나요? 이름을 입력하세요. HeyGM은 직접 만든 엔진을 포함해 어떤 엔진과도, 엔진 없이도 작동해요.
+
+## 다음 단계
+
+- [엔진 고르기](../../guides/engines/), 게임에 맞는 걸로
+- [스튜디오에 연결하기](../game-tools/)
+- [첫 게임 만들기](../../start/first-game/), 엔진 없이

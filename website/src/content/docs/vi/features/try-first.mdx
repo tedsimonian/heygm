@@ -1,0 +1,51 @@
+---
+title: Thử trước khi làm
+description: Xem các lựa chọn, hoặc nghịch thử, trước khi chốt một cái.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+“Bạn muốn hoàn toàn may mắn, có bảo hiểm, hay rút từ túi đã xáo?” là một câu hỏi tệ. Câu này hay hơn:
+
+<Try
+	scene="luck"
+	title="Kiểu may mắn nào thấy đúng?"
+	alt="Bốn mươi chiếc rương xếp thành hai hàng. Những chiếc có đèn thì sáng lên. Cách tạo ra may mắn làm chúng phân bố khác nhau."
+	pick={{ key: 'way', options: ['Hoàn toàn may mắn', 'Có bảo hiểm', 'Túi đã xáo'] }}
+	slide={{ key: 'seed', label: 'Kéo để thử như một người khác', from: 1, to: 24, at: 1 }}
+/>
+
+Có những lựa chọn chỉ rõ ràng khi bạn nhìn thấy hoặc cảm nhận được. Với chúng, HeyGM làm một thứ nhỏ để nghịch trước khi công việc thật bắt đầu.
+
+## Bản demo tí hon, cho những lựa chọn phải cảm nhận
+
+May mắn, cú nhảy, thời điểm trong chiến đấu và cái giá của cái chết, trên giấy đều trông ổn. HeyGM làm hẳn một món đồ chơi: hai ba lựa chọn, vài thanh kéo và một nút lớn. Bạn sẽ biết mình muốn cái nào từ lâu trước khi có ai làm cả hệ thống.
+
+## Hình vẽ, cho những lựa chọn nhìn là thấy
+
+Màn chơi nên làm bằng tay, ghép từ các phòng theo thứ tự mới, hay khoét ra như hang động? HeyGM vẽ phác từng kiểu. Phong cách cũng vậy: trước khi một diện mạo mới phủ lên bốn mươi sprite, bạn được xem hình của một cái.
+
+## Kỹ thuật đằng sau
+
+Bạn chọn người chơi được gì, còn HeyGM chọn cách làm vững chắc. Nó có sẵn hướng dẫn cho những hệ thống mà hầu hết trò chơi đều cần.
+
+<Pick
+	title="Bạn đang làm gì?"
+	answers={[
+		{ pick: 'Màn chơi', name: 'Màn chơi và thế giới', text: 'Làm bằng tay, tạo tự động, hoặc pha trộn cả hai.' },
+		{ pick: 'Lưu game', name: 'Lưu game', text: 'Điểm lưu, tự động lưu, lưu đám mây, và file save cũ vẫn mở được sau khi cập nhật.' },
+		{ pick: 'May mắn', name: 'May mắn', text: 'Rơi đồ công bằng, hạt giống ngẫu nhiên và xáo trộn.' },
+		{ pick: 'Kẻ địch', name: 'Kẻ địch', text: 'Chúng suy nghĩ thế nào, và tìm đường đến chỗ người chơi ra sao.' },
+		{ pick: 'Dữ liệu', name: 'Dữ liệu', text: 'Nơi chứa vật phẩm, hồ sơ và tài khoản người chơi.' },
+	]}
+/>
+
+:::tip[Cứ hỏi thôi]
+Hãy nói “cho tôi xem” về bất cứ điều gì bạn không hình dung được. GM sẽ vẽ ra hoặc làm cho chơi được, cách nào cho bạn biết nhiều hơn.
+:::
+
+## Bước tiếp theo
+
+- [Sửa một trò chơi chưa vui](../../guides/not-fun/)
+- [Trò chơi này có ổn không?](../../learn/will-it-work/)
+- [Tinh chỉnh kết quả](../editors/) trong trình chỉnh sửa

@@ -1,0 +1,45 @@
+---
+title: Nainstalujte HeyGM
+description: Pro Windows, Mac a Linux.
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+## Stažení
+
+**Už brzy.** Instalátory pro Windows, Mac a Linux budou na této stránce. Chcete o nich vědět mezi prvními? Stiskněte **Watch** na [stránce HeyGM na GitHubu](https://github.com/tedsimonian/heygm).
+
+## Instalace z příkazové řádky
+
+HeyGM si už dnes můžete sestavit ze zdrojového kódu. Potřebujete [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 24 nebo novější a [pnpm](https://pnpm.io/) 11.
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm dev
+```
+
+## Připojte svou AI
+
+Při prvním spuštění se HeyGM zeptá, která AI má vaše studio pohánět.
+
+<Pick
+	title="Jakou AI máte?"
+	answers={[
+		{ pick: 'Claude', name: 'Claude', text: 'Ještě nemáte na počítači Claude Code? Jedno tlačítko ho připraví za vás.' },
+		{ pick: 'Codex, Grok, Copilot nebo Kimi Code', name: 'Přihlaste se', text: 'Použijte účet a tarif, které už máte.' },
+		{ pick: 'OpenRouter', name: 'Vložte svůj klíč', text: 'Platíte OpenRouteru za to, co využijete.' },
+		{ pick: 'Vlastní server', name: 'Dejte HeyGM jeho adresu', text: 'Fungují i modely na vašem vlastním počítači. <a href="../../setup/ai/">Více o AI a modelech</a>' },
+	]}
+/>
+
+Pak vám GM položí jednu otázku a můžete vyrazit.
+
+<Shot screen="start" alt="Úvodní obrazovka HeyGM se ptá: Jakou hru uděláme? V poli je nápad o malém hrdinovi, který musí být doma, než zapadne měsíc." />
+
+## Další kroky
+
+- [Udělejte svou první hru](../first-game/)
+- [Přineste hru, kterou už máte rozdělanou](../your-own-game/)
+- [Vyberte, které modely dělají které úkoly](../../setup/ai/)

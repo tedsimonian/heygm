@@ -34,6 +34,8 @@ export type AccountServeability = {
     accountId: string,
     model: string,
   ): { since: number; resetsAt: number; limit?: string } | undefined;
+  /** Whether the provider said the account may not use this model (`AccountVault.refusedModels`); absent, never. */
+  refusesModel?(accountId: string, model: string): boolean;
   /** The account's provider as the person names it. */
   providerName(accountId: string): string;
   /**

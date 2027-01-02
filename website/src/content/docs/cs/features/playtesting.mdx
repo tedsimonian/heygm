@@ -1,0 +1,83 @@
+---
+title: Playtesting
+description: HeyGM každou verzi otevře, zahraje a posoudí, než se dostane k vám.
+---
+import Look from '../../../../components/Look.astro';
+import Shot from '../../../../components/Shot.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+AI, která řekne „hotovo“, vám toho moc neřekla. Otevře se hra? Funguje ještě skok? HeyGM to zjistí tím, že si ji zahraje.
+
+<Try
+	scene="playtest"
+	title="Poslali byste tuhle verzi do světa?"
+	alt="Nahraný zkušební běh ukázkové hry. Bez schodu v mezeře hrdina spadne. Se schodem dojde k vlajce."
+	pick={{ key: 'step', options: ['První verze', 'Po opravě'] }}
+/>
+
+## Kontroluje se každá verze
+
+Nic nenastavujete. Od první verze se děje tohle, ještě než o ní uslyšíte:
+
+1. **HeyGM hru otevře** a hlídá pád, zamrznutí, prázdnou obrazovku nebo chybu. Tahle kontrola nestojí vůbec žádnou AI.
+2. **Hraje podle pravidel vaší vlastní hry.** Větší úkoly mají své kontroly, třeba „hrdina se dostane přes řeku“. HeyGM mačká klávesy, aby to zjistil, a hlídá pomalé snímky a paměť, která pořád roste.
+3. **Verze, která neprojde, se vrací** k borci, který ji udělal, i s obrázky.
+4. **Porota čte každou verzi, která projde,** a porovná ji s vaší vizí.
+
+## Porota
+
+Chcete děsivější pády. Dostanete je, a teď každý pád vrátí hráče na začátek. Nic nespadlo, ale první den jste napsali „Pád vás nikdy nevrátí daleko“.
+
+**Porota** si ten řádek pamatuje. Je to druhá AI, která verzi nestavěla, a každou čte vedle [vaší vize](../one-record/). Když se řádek poruší, dostane borec jednu šanci to napravit. Co zbude, objeví se na vaší kartě, vedle vašich vlastních slov.
+
+<Look
+	alt="Karta hotové verze ukázkové hry. Říká, co se změnilo, že se hra otevře a běží a že porota má jeden řádek k prohlédnutí."
+	stops={[
+		{ screen: 'judge-card', area: '18 11 64 67', name: 'Karta', text: 'Takhle k vám přijde každá hotová verze: proč vznikla, co se změnilo a co našly kontroly.' },
+		{ screen: 'judge-card', area: '19 54 62 12', name: 'Porota', text: 'Pojmenuje řádek z vaší vize a to, co mu odporuje: „Po pádu teď začíná celá úroveň znovu.“' },
+		{ screen: 'judge-failed', area: '19 54 62 12', name: 'Neúspěšná kontrola', text: 'Když něco pořád neprochází, karta vám řekne co. Za zelené světlo se nic neschová.' },
+		{ screen: 'judge-card', area: '35 62 47 14', name: 'Rozhodujete vy', text: 'Stiskněte <b>Hrát</b> a podívejte se sami. Pak verzi přidejte do hry, řekněte si o kontrolu, nebo ji vyhoďte.' },
+	]}
+/>
+
+Porota jen radí. Možná je nový pád lepší a starý řádek musí pryč, a to řeknete vy. Chcete raději posuzovat sami? Je na to přepínač.
+
+<Shot screen="judge-switch" alt="Stránka nastavení GM a pomocníci s přepínačem Posoudit každou verzi podle mé vize." caption="Nastavení > GM a pomocníci" />
+
+## Jaké hry umí hrát
+
+Webové hry se kontrolují hned od první verze. U ostatních řekněte GM, ať kontroly nastaví, jakmile se hra otevře.
+
+<Pick
+	title="Co děláte?"
+	answers={[
+		{ pick: 'Web', name: 'Webová hra', text: 'Hraje se ve skryté stránce, zatímco pracujete dál, na jakémkoli počítači. Řekněte ano jednou pro celý projekt.' },
+		{ pick: 'Windows', name: 'Hra pro Windows', text: 'Hraje se ve vlastním okně na PC s Windows. Na chvíli si půjčí obrazovku, klávesnici a myš, takže se HeyGM ptá pokaždé.' },
+		{ pick: 'Linux', name: 'Hra pro Linux', text: 'Hraje se na vlastní skryté obrazovce, na počítači s Linuxem. Řekněte ano jednou pro celý projekt.' },
+		{ pick: 'Android', name: 'Hra pro Android', text: 'Hraje se na kopii vašeho emulátoru Androidu na jedno použití, na Windows nebo Linuxu. Řekněte ano jednou pro celý projekt.' },
+	]}
+/>
+
+Co se nepodařilo otevřít nebo otestovat, to vám řekne na kartě i s důvodem.
+
+## Druhý pár očí
+
+Vlastní chyby se hledají těžko a AI není jiná. Riskantní změna jde k borci, který ji nedělal, na modelu jiné firmy, pokud takový máte připojený.
+
+## Jestli je to zábava, to pořád víte vy
+
+Stroje nacházejí pády. Lidé nacházejí nudu. Když verze projde, zahrajte si ji sami a pak ji dejte [třem až pěti lidem](https://unity.com/blog/how-to-playtest-your-first-video-game), kteří ji nikdy neviděli.
+
+- **Předtím:** řekněte jim cíl a nic víc.
+- **Během:** dívejte se potichu, i když to bolí. Valve nedalo testerům Half-Life 2 [žádné rady ani odpovědi](https://cdn.fastly.steamstatic.com/apps/valve/2006/GDC2006_HL2DesignProcess.pdf). Zapište si, kde se zastaví, povzdechnou si, nebo se zasmějí.
+- **Potom:** zeptejte se, o co se snažili.
+
+Vložte do HeyGM, co řekli, a z každé poznámky se stane oprava, plán na příští kolo, nebo něco, co jste se rozhodli nechat být.
+
+## Další kroky
+
+- [Nechte studio stavět dál](../keep-building/), když se teď každá verze kontroluje
+- [Poslouchejte hráče](../../learn/feedback/) a slyšte, co tím myslí
+- [Opravte hru, která nebaví](../../guides/not-fun/)
+- [Vyhlaďte hru, která se seká](../../learn/stutter/)

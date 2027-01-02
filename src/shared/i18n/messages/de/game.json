@@ -62,9 +62,20 @@
   "gameConsoleNote": "Ein Konsolenhersteller wie Nintendo, Sony oder Microsoft muss dich zuerst zulassen. Mach zuerst die Computerversion, dann kannst du spielen und testen, während du wartest.",
   "gameContinue": "Weiter",
   "gameCostChange": "Betrag ändern",
-  "gameCostFirst": "In unseren Tests hat eine kleine erste Version etwa {low} bis {high} verbraucht. Ein größeres Spiel braucht mehr.",
+  "gameCostFirst": "In unseren Tests hat ein kleines 2D-Spiel etwa {low} bis {high} verbraucht. Ein aufwendiges 3D-Spiel hat etwa {deep} verbraucht, mit der zusätzlichen Prüfung, die HeyGM gestartet hat. Deins kann mehr brauchen.",
   "gameCostLimit": "Bei etwa {limit} halte ich an und frage dich.",
   "gameCostNoLimit": "Die Kostengrenze ist aus. Ich halte also nicht an, um zu fragen.",
+  "gameCostOnlyFirst": "Die erste Version dieses Spiels hat etwa {usd} verbraucht. Andere Teile sind noch nicht gemessen.",
+  "gameCostOwnFirst": {
+    "plural": "count",
+    "one": "Deine letzte erste Version hat etwa {high} verbraucht.",
+    "other": "Deine letzten {count} ersten Versionen haben etwa {low} bis {high} verbraucht."
+  },
+  "gameCostParts": {
+    "plural": "count",
+    "one": "Der letzte fertige Teil dieses Spiels hat etwa {high} verbraucht.",
+    "other": "Die letzten {count} fertigen Teile dieses Spiels haben je etwa {low} bis {high} verbraucht."
+  },
   "gameCostUses": "Das nutzt das KI-Konto, das du verbunden hast.",
   "gameCutEpic": "Nichts von der ersten Million Dollar im Jahr, danach 12 %.",
   "gameCutGooglePlay": "In vielen Ländern 10 % der ersten Million Dollar im Jahr, danach mehr, und 5 % mehr, wenn über Google bezahlt wird. Sieh nach, was in den Ländern deiner Spieler gilt.",

@@ -1,0 +1,47 @@
+---
+title: Vyberte engine
+description: Nechte rozhodnout hru. HeyGM pracuje se všemi.
+---
+import Pick from '../../../../components/Pick.astro';
+
+Zeptejte se internetu, který engine použít, a budete týden číst. Záleží na vaší hře, tak začněte u ní.
+
+<Pick
+	title="Co děláte?"
+	answers={[
+		{ pick: 'Příběh s volbami', name: "Ren'Py nebo Twine", text: 'Jsou postavené pro větvené příběhy.' },
+		{ pick: '2D hra', name: 'Godot nebo GameMaker', text: 'Silné 2D nástroje a rychlé testování. Dobrý domov pro plošinovky, roguelike a hry o přežití.' },
+		{ pick: 'Hra v prohlížeči', name: 'Phaser nebo Godot', text: 'Phaser je dělaný pro web a Godot do něj umí exportovat.' },
+		{ pick: '2D bez kódu', name: 'GDevelop nebo Construct 3', text: 'Stavíte z událostí a bloků.' },
+		{ pick: 'Klasické RPG', name: 'RPG Maker MZ', text: 'Mapy, souboje a dialogy jsou už uvnitř.' },
+		{ pick: 'Malá 3D hra', name: 'Godot nebo Unity', text: 'Lehčí začátek než velký 3D projekt.' },
+		{ pick: 'Davy jednotek', name: 'Unity nebo Unreal Engine', text: 'Oba zvládnou spoustu pohyblivých částí.' },
+		{ pick: '3D svět, který vypadá skutečně', name: 'Unreal Engine nebo Unity', text: 'Nejsilnější grafické nástroje.' },
+	]}
+/>
+
+HeyGM nemá žádný oblíbený. V kroku Prototyp se podívá na váš žánr, vzhled, funkce a zařízení a navrhne dva enginy i s důvody. Cena ani licence do toho nikdy nemluví. Vezměte jeden z nich, vyberte jiný, nebo jmenujte engine, o kterém nikdy neslyšel.
+
+## Potřebujete vůbec nějaký?
+
+Často ne. Malá 2D hra v prohlížeči běží spokojeně bez enginu a přesně tak vznikne váš první prototyp. Příběh z textu a voleb může bydlet v [Twine](https://twinery.org/). K enginu můžete přejít vždycky, až si o něj hra řekne.
+
+## Kolik stojí enginy
+
+Většina her nikdy žádnému enginu nic nedluží. I tak se vyplatí vědět, co se stane, když ta vaše vystřelí.
+
+| Engine | Kolik platíte |
+| --- | --- |
+| **Godot** | Nic, nikdy. Ke hře přiložte [text jeho licence](https://godotengine.org/license/) |
+| **Unity** | Personal je zdarma. Nad 200 000 $ tržeb nebo financování za rok potřebujete [placený tarif](https://unity.com/products/pricing-updates) |
+| **Unreal Engine** | Nic z prvního 1 milionu $, který hra vydělá. Potom [5 % z toho, co vydělá](https://www.unrealengine.com/license), prodeje v Epic Games Store se nepočítají, nebo [3,5 % pro hry v programu Launch Everywhere od Epicu](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9) |
+
+Řekněme, že vaše hra v Unrealu vydělá na Steamu 1 200 000 $. První milion je váš. Z dalších 200 000 $ dlužíte 5 %, tedy 10 000 $.
+
+Ceny byly ověřeny 26. prosince 2026. Než začnete prodávat, přečtěte si stránku samotného enginu.
+
+## Další kroky
+
+- [Nainstalujte si engine](../../features/engine-setup/)
+- [Připojte ho ke studiu](../../features/game-tools/)
+- [Vyberte obchod](../stores/), ten má vlastní náklady

@@ -1,0 +1,56 @@
+---
+title: Escolha uma loja
+description: Quanto cada loja custa, com quanto ela fica e quanto tempo faz você esperar.
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Você pode vender seu jogo em mais de um lugar, e muita gente faz isso. O que importa é aonde você vai primeiro.
+
+<Pick
+	title="Qual combina com você?"
+	answers={[
+		{ pick: 'É meu primeiro jogo', name: 'Comece pelo itch.io', text: 'Não custa nada, roda no navegador, e dá para ter uma página no ar hoje mesmo.' },
+		{ pick: 'Quero vender no PC', name: 'Steam, e comece cedo', text: 'Ponha sua página no ar assim que tiver algo que valha a pena mostrar. A espera é longa, e as listas de desejos contam desde o primeiro dia.' },
+		{ pick: 'Quero uma parte maior', name: 'Some a Epic Games Store', text: 'Ela não fica com nada do primeiro milhão de dólares por ano.' },
+		{ pick: 'É para celular', name: 'Google Play', text: 'Arrume seus testers cedo. Uma conta pessoal nova precisa de 12 deles por 14 dias.' },
+		{ pick: 'Já tenho um público', name: 'Seu próprio site', text: 'Fique com tudo, menos a taxa de pagamento.' },
+	]}
+/>
+
+Um bom caminho para um primeiro jogo de PC é uma demo gratuita no itch.io enquanto a sua página na Steam junta listas de desejos.
+
+## Com quanto você fica
+
+<Try
+	scene="share"
+	alt="Três pilhas de moedas, uma para cada loja. A parte vermelha é o que a loja retém."
+	slide={{ key: 'copies', label: 'Cópias vendidas a US$ 10', from: 100, to: 5000, at: 1000, low: '100', high: '5.000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+Alguns [motores também pedem uma parte](../engines/#what-engines-cost), quando um jogo ganha muito.
+
+## Lado a lado
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **Ideal para** | Demos, jams, jogos pequenos e web | Jogos de PC | Jogos de PC | Jogos de Android |
+| **Taxa para começar** | [Nenhuma](https://itch.io/docs/creators/faq) | [US$ 100 por jogo](https://partner.steamgames.com/doc/gettingstarted/appfee), devolvidos após US$ 1.000 em vendas | [US$ 100 por jogo](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [US$ 25, uma vez](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **Com quanto fica** | [Você escolhe, 10% se não mudar](https://itch.io/docs/creators/payments) | [30%, menos acima de US$ 10 milhões](https://techcrunch.com/?p=1753729) | [Nada do primeiro US$ 1 milhão por ano, depois 12%](https://store.epicgames.com/distribution) | [Depende do país e de como as pessoas pagam](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **Reserve** | Uma tarde | [30 dias](https://partner.steamgames.com/doc/gettingstarted/onboarding) depois de pagar a taxa | Cerca de três semanas | [14 dias com 12 testers](https://support.google.com/googleplay/android-developer/answer/14151465) em uma conta pessoal nova |
+| **Roda no navegador** | [Sim](https://itch.io/docs/creators/html5) | Não | Não | Não |
+
+Taxas de cartão podem se somar a isso. Preços e regras foram verificados em dezembro de 2026, e cada um tem link para a fonte.
+
+## O HeyGM tem a lista
+
+Escolha suas lojas no passo Lançamento, e o HeyGM mostra o que cada uma quer de você, em ordem: a conta, a taxa, os formulários, a página, a classificação indicativa, o envio e a verificação final. Os passos levam direto às páginas da própria loja, e o botão de publicar é você quem aperta.
+
+[Prepare-se para o lançamento](../../features/launch/)
+
+## Próximos passos
+
+- [Fale mais idiomas](../languages/), para mais gente poder comprar
+- [Planeje o que vem depois do lançamento](../../features/after-launch/)

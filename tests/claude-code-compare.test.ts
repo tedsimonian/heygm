@@ -356,6 +356,7 @@ const ROW_CHANGES: {
     to: { "claude-opus-5-5": { since: 1798000000000, resetsAt: 1798100000000 } },
     signIn: false,
   },
+  refusedModels: { to: { "gpt-6.1-sol": { since: 1798000000000 } }, signIn: false },
   keepGoingOnCredits: { to: true, signIn: false },
   useSavedResets: { to: true, signIn: false },
   useOn: { to: ["heygm"], signIn: false },
@@ -426,7 +427,7 @@ it("reads the same sign-in until the compared account's own sign-in changes", ()
         check([...picked, changes[next]!], next + 1);
   };
   check([], 0);
-  expect(combinations).toBe(1 + 42 + 861 + 11480);
+  expect(combinations).toBe(1 + 44 + 946 + 13244);
 });
 
 // Claude Code 2.1.346 loads each of these from any folder above the working copy (the AGENTS.md ones

@@ -1,0 +1,51 @@
+---
+title: Fluide ou saccadé
+description: Le moment où il se fige vous dit pourquoi il se fige.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Un jeu fluide dessine une nouvelle image 60 fois par seconde, ce qui laisse environ 17 millièmes de seconde pour chacune. Quand une image prend plus de temps, le joueur sent un à-coup, en général au pire moment possible.
+
+<Try
+	scene="stutter"
+	alt="Un petit héros court entre des arbres. En dessous, une rangée de barres montre le temps qu’a pris chaque image. De grandes barres rouges apparaissent quand le jeu saccade."
+	pick={{ key: 'bad', options: ['Fluide', 'Avec des saccades'] }}
+/>
+
+La correction tentante, c’est de tout simplifier. Demandez d’abord *quand* ça arrive.
+
+## Reliez le moment à une cause
+
+<Pick
+	title="Quand votre jeu se fige-t-il ?"
+	answers={[
+		{ pick: 'Première explosion ou premier sort', name: 'L’effet est encore en préparation', text: 'Préparez-le sur l’écran de chargement.' },
+		{ pick: 'En entrant dans une nouvelle zone', name: 'Toute la zone se charge d’un coup', text: 'Commencez à charger avant d’arriver.' },
+		{ pick: 'Une grosse vague arrive', name: 'Trop de choses sont créées en un instant', text: 'Créez-en quelques-unes à la fois.' },
+		{ pick: 'De petits blocages, encore et encore', name: 'Le jeu s’arrête pour nettoyer la mémoire', text: 'Jetez moins, réutilisez plus.' },
+		{ pick: 'Plus lent à mesure que je joue', name: 'Quelque chose s’accumule et ne part jamais', text: 'Trouvez ce qui n’arrête pas de grossir.' },
+		{ pick: 'Le téléphone le ferme', name: 'Il utilise trop de mémoire', text: 'Lâchez ce qui est loin.' },
+	]}
+/>
+
+Un même blocage peut avoir deux causes, alors prenez tout ça comme des pistes.
+
+- **Préparer les effets :** Epic dit qu’un seul effet dans Unreal peut prendre [« des dizaines de millisecondes ou plus »](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) la première fois. C’est plus long que ce qu’une image entière a le droit de prendre.
+- **Quelques-uns à la fois :** l’exemple d’Epic crée [5 ennemis par image au lieu de 30 d’un coup](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Nettoyer :** Unity explique comment ça peut [mettre tout le jeu en pause](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection), et comment l’étaler.
+- **Téléphones :** Android [ferme les jeux qui occupent trop de mémoire](https://developer.android.com/games/optimize/memory-overview), souvent pendant que vous êtes dans une autre application.
+
+## Ce que vous accusez est peut-être innocent
+
+Imaginez un petit jeu de tir qui ralentit à chaque manche. Il est plein d’étincelles, alors les étincelles ont l’air coupables. La vraie cause : chaque nouvelle manche recommence à dessiner le jeu sans arrêter la précédente. Après quinze manches, tout est dessiné seize fois. Corrigez ça, et vous pouvez garder toutes les étincelles.
+
+## Mesurez, changez une chose, mesurez encore
+
+Chez Riot, quelqu’un qui programme League of Legends décrit le travail en [trois étapes](https://www.riotgames.com/en/news/random-acts-optimization) : trouver la partie la plus lente, comprendre pourquoi elle l’est, puis la changer et mesurer à nouveau. Pour tester, l’équipe a rempli une partie de neuf joueurs gérés par l’ordinateur et lancé un énorme combat.
+
+Testez donc votre pire moment, pas un moment calme, sur l’ordinateur ou le téléphone le plus faible sur lequel votre jeu doit tourner.
+
+:::tip[À vous d’essayer]
+Jouez dix fois la même partie de votre jeu sans le fermer. Si la dixième fois est plus lente que la première, quelque chose s’accumule. Dites à votre GM ce que vous avez fait et quand ça s’est figé. HeyGM [surveille la vitesse et la mémoire](../../features/playtesting/) à chaque playtest.
+:::

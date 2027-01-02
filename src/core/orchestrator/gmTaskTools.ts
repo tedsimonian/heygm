@@ -316,7 +316,21 @@ export function gmTaskTools(host: GmTaskToolsHost): TaskToolsDelegate {
           // The answer to a task stuck at its provider (docs/inbox.md): the
           // app's own pick, never a model named here.
           if (input.unstick) {
-            const answer = await supervisor.turns.unstick(record.id, input.unstick, input.refusal);
+            // Words cited for a move take a model that costs more; only a citation counts,
+            // since a turn's words may be about something else.
+            const cited =
+              input.unstick === "move" && input.from
+                ? personWordsIn(host.authority(), input.from, (from) =>
+                    supervisor.overrides.citedPersonWords(record.id, from, { partOf: true }),
+                  )
+                : undefined;
+            if (cited && !cited.ok) throw new TaskGraphRefusal(cited.text);
+            const answer = await supervisor.turns.unstick(
+              record.id,
+              input.unstick,
+              input.refusal,
+              cited?.ok === true,
+            );
             if (!answer.ok) throw new TaskGraphRefusal(answer.text);
             tookEffect(record.id);
             return answer.text;

@@ -111,7 +111,8 @@ export type PiListReaderOptions = {
  * starter row and each model the user kept - that Pi can serve for the
  * account. One missing is read as an answer we do not understand, so the
  * filter does not apply at all: a read is never evidence that a default is
- * gone. The accepted cost is that a Pi default's death shows in the CI
+ * gone. Only the provider's own refusal of a model the answer leaves out is
+ * (`refused`), as on a free ChatGPT plan. The accepted cost is that a Pi default's death shows in the CI
  * check and at spawn, not here.
  */
 export function railVerdict(input: {
@@ -119,11 +120,18 @@ export function railVerdict(input: {
   protectedIds: readonly string[];
   /** What Pi's catalog serves the account, unfiltered; undefined while it loads. */
   piIds: readonly string[] | undefined;
+  /**
+   * Models the provider itself refused on this account. One of them missing
+   * from the answer proves the answer knows the plan, so it is trusted whole.
+   */
+  refused?: readonly string[];
 }): { ok: true } | { ok: false; detail: string } {
   if (!input.piIds) return { ok: false, detail: "the account's catalog is not ready" };
   const named = new Set(input.answer.map((model) => model.id));
   const pi = new Set(input.piIds);
   const missing = input.protectedIds.filter((id) => pi.has(id) && !named.has(id));
+  if (input.refused?.some((id) => !named.has(id)) && input.piIds.some((id) => named.has(id)))
+    return { ok: true };
   return missing.length > 0 ? { ok: false, detail: `omits ${missing.join(", ")}` } : { ok: true };
 }
 

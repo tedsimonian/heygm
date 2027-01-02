@@ -1,0 +1,51 @@
+---
+title: Opravte hru, která nebaví
+description: Řekněte, co jste cítili. HeyGM vám pomůže zjistit proč.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+„Je to nuda“ je jedna z nejužitečnějších věcí, které se dají o hře říct, a jedna z těch, se kterými se nejhůř něco dělá. HeyGM vezme, co jste cítili, najde pravděpodobnou příčinu a dá vám na výběr konkrétní změny.
+
+Řekněme, že jste napsali: **„Dlouho jsem čekal a nic se nedělo.“**
+
+<Try
+	scene="walk"
+	title="Stejná chvíle, tři opravy"
+	alt="Malý hrdina jde v noci po dlouhé prázdné cestě. Každá oprava tu cestu změní: zkrátí se, objeví se hvězdy, nebo zapadá měsíc."
+	pick={{ key: 'fix', options: ['Jak to je', 'Zkrátit cestu', 'Přidat něco k nalezení', 'Udělat z toho závod'] }}
+/>
+
+## 1. Řekněte, co se stalo
+
+Když se vrátíte z hraní, HeyGM se zeptá **Byla to zábava?** Vyberte **Ne, nudila mě** a popište tu chvíli vlastními slovy. Když to neumíte přesně pojmenovat, stiskněte **Nedokážu říct proč** a GM začne od samotné hry.
+
+## 2. Vyberte opravu
+
+GM pojmenuje nejpravděpodobnější příčinu a ukáže vám dva nebo tři způsoby opravy i to, jak by každý vypadal. Vyberte jeden, popište vlastní, nebo je všechny odmítněte. Dokud nevyberete, ve hře se nic nezmění.
+
+## 3. Zahrajte si ten rozdíl
+
+Správný borec udělá změnu, HeyGM novou verzi zkontroluje a vy si ji zahrajete. Nechte si ji, řekněte si o další pokus, nebo ji vyhoďte.
+
+## Co jste cítili?
+
+<Pick
+	title="Najděte, kde začít"
+	answers={[
+		{ pick: 'Nuda', name: 'Není o čem rozhodovat', text: 'Hledejte dlouhé úseky bez volby, překvapení nebo rizika. <a href="../../learn/kinds-of-fun/">Který druh zábavy chybí?</a>' },
+		{ pick: 'Frustrace', name: 'Prohrál jsem a nevím proč', text: 'Hráč často to nebezpečí neviděl. <a href="../../learn/art-direction/">Ať se to líp čte</a>' },
+		{ pick: 'Pořád stejné', name: 'Jedna volba je prostě lepší', text: 'Pak by ty ostatní ani nemusely existovat. <a href="../../learn/balance/">Dejte každé volbě důvod</a>' },
+		{ pick: 'Někdo mi to řekl', name: 'Řekl to někdo jiný', text: 'Věřte pocitu, pochybujte o opravě. <a href="../../learn/feedback/">Poslouchat hráče</a>' },
+	]}
+/>
+
+:::tip[Popište chvíli, ne řešení]
+„U druhé jeskyně mi to začalo být jedno“ dá HeyGM víc než „zmenši tu jeskyni“.
+:::
+
+## Další kroky
+
+- [Osm druhů zábavy](../../learn/kinds-of-fun/), abyste pojmenovali pocit, o který vám jde
+- [Vyzkoušejte, než se to postaví](../../features/try-first/), pro volby, které musíte cítit
+- [Editory systémů](../../features/editors/), když si chcete čísla doladit sami

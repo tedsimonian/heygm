@@ -1,0 +1,75 @@
+---
+title: Editores de sistemas
+description: Editores feitos para o seu jogo, para você moldar cada sistema à mão.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Estúdios grandes constroem as próprias ferramentas: um editor de árvores de habilidades, um de loot, um de missões, todos feitos para um só jogo. O HeyGM faz isso para o seu.
+
+Diga “quero ajustar os drops eu mesmo”, e ele constrói um editor em torno da sua tabela de loot de verdade. Veja por que isso vale a pena:
+
+<Try
+	scene="loot"
+	title="Com que frequência um baú deve ter uma lâmpada?"
+	alt="Fileiras de baús do tesouro se abrem um depois do outro. Os que têm uma lâmpada se acendem."
+	slide={{ key: 'chance', label: 'Chance de uma lâmpada', from: 2, to: 60, at: 20, low: 'Rara', high: 'Comum' }}
+/>
+
+Um único número, e um jogo completamente diferente. Você sente no instante em que arrasta, e isso é melhor do que discutir em uma planilha.
+
+## Mude, teste, salve
+
+<Look
+	alt="Um editor para os pulos do jogo de exemplo. Um vão fica mais estreito, e um teste mostra que 59 de 100 jogadores conseguiriam, contra 16 antes."
+	stops={[
+		{ screen: 'editor', area: '18 25 41 27', name: 'Escolha', text: 'Tudo o que existe no sistema, em cartões ou em tabela. Este editor é para os vãos do Moon Hop.' },
+		{ screen: 'editor', area: '18 53 31 46', name: 'Mude', text: 'Clique, arraste ou digite. Desfazer lembra seus últimos 200 passos.' },
+		{ screen: 'editor', area: '57 17 42 58', name: 'Teste', text: 'Teste a mudança com as regras do seu próprio jogo. Um vão mais estreito leva este pulo de 16 jogadores em 100 para 59.' },
+		{ screen: 'editor', area: '54 7 45 10', name: 'Salve', text: 'Os arquivos do seu jogo se atualizam para acompanhar.' },
+	]}
+/>
+
+## Se o seu jogo tem, dá para editar
+
+Não existe lista fixa, porque os editores vêm do seu jogo.
+
+<Pick
+	title="O que você quer moldar?"
+	answers={[
+		{ pick: 'Loot', name: 'Loot e drops', text: 'O que cai, com que frequência, e a chance real de cada item.' },
+		{ pick: 'Habilidades', name: 'Habilidades e poderes', text: 'Dano, custo, tempos de recarga e efeitos.' },
+		{ pick: 'Árvores passivas', name: 'Árvores passivas', text: 'Pontos, ligações e builds, desenhados como uma árvore que dá para arrastar.' },
+		{ pick: 'Fases', name: 'Fases e mapas', text: 'Uma grade que você pinta, um quadrado por vez.' },
+		{ pick: 'Inimigos', name: 'Inimigos e ondas', text: 'Quem aparece, quando, e quão durão é.' },
+		{ pick: 'Lojas', name: 'Criação de itens e lojas', text: 'Receitas, preços e recompensas.' },
+		{ pick: 'Dificuldade', name: 'Curvas de dificuldade', text: 'Como qualquer número cresce do nível 1 até o fim.' },
+		{ pick: 'Outra coisa', name: 'Aquilo de que o seu jogo é feito', text: 'Cartas, baralhos, missões, pneus, peixes, feitiços. Se vive no seu jogo, peça um editor.' },
+	]}
+/>
+
+Os editores trabalham nos arquivos JSON de onde o seu jogo lê os números. Se os seus estão enterrados no código, um cara pode tirá-los de lá primeiro.
+
+## Veja como tudo se conecta
+
+Uma espada é solta por um chefe, pedida por uma missão e melhorada por uma habilidade. Abra **Como tudo se conecta** e o HeyGM desenha essa teia a partir dos seus próprios dados. Aperte a espada para ver tudo o que uma mudança tocaria, além das pontas soltas, como uma arma que nada nunca solta.
+
+## Conflitos, pegos cedo
+
+Dois bons sistemas podem estragar um ao outro. Experimente:
+
+<Try
+	scene="clash"
+	title="Por quanto se vende um peixe?"
+	alt="Um campo entre um lago e dois monstros. Uma multidão de pequenos heróis vai para onde se paga melhor."
+	slide={{ key: 'fish', label: 'Moedas por um peixe, quando uma luta paga 10', from: 2, to: 20, at: 10, low: 'Trocados', high: 'Uma fortuna' }}
+/>
+
+Antes de construir um sistema novo, o HeyGM olha o que ele divide com os que você já tem, diz onde eles podem puxar para lados opostos e sugere uma saída. Sua decisão fica registrada, então a pergunta não volta no mês que vem.
+
+## Próximos passos
+
+- [Aprenda como os sistemas se encaixam](../../learn/parts-together/)
+- [Equilibre seu jogo](../../learn/balance/) para que cada escolha valha a pena
+- [Guarde suas decisões em um só lugar](../one-record/)

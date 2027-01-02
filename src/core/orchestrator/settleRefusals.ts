@@ -266,7 +266,9 @@ export function mergeGate(
       ? record.delivery?.mergeReviews?.find((item) => item.id === scope.review)?.headSha
       : (record.delivery?.headSha ?? record.delivery?.presentation?.completion?.head));
   const decision = read?.head === at ? read : undefined;
-  const id = decision?.start?.id ?? decision?.direction?.id;
+  // A ban stops a merge set at start too, and names the direction that bans it, not the one cited.
+  const start = decision?.start?.hold === "banned" ? undefined : decision?.start;
+  const id = start?.id ?? decision?.direction?.id;
   // i18n-exempt: a merge-tool refusal, served to the caller
   const unsure = "HeyGM could not tell whether a standing direction covers it";
   const ask = decision && answerAsks(decision) ? (id ? `d:${id}` : unsure) : undefined;

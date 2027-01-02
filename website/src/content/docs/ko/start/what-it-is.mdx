@@ -1,0 +1,74 @@
+---
+title: HeyGM이란?
+description: 게임을 디자인하고 만드는 소프트웨어 공장. 내 데스크톱에서 돌아가요.
+---
+import Film from '../../../../components/Film.astro';
+import Look from '../../../../components/Look.astro';
+import Tiles from '../../../../components/Tiles.astro';
+
+아이디어를 가져오세요. 스튜디오는 HeyGM이 가져와요. AI 에이전트들이 게임을 디자인하고, 그리고, 코딩하고, 테스트해요. 그들을 이끄는 건 직접 이야기할 수 있는 하나, GM(게임 마스터의 줄임말)이에요.
+
+무료 오픈 소스 데스크톱 앱이고, 오직 게임 디자인과 개발만을 위해 만들었어요.
+
+<Film
+	alt="여섯 장면으로 된 움직이는 이야기. 작은 아이디어가 GM에게 가고, GM이 일을 나눠 주고, 에이전트들이 보드를 가득 채워요. 회색 도형이던 레벨이 밤의 골짜기로 바뀌고, 테스트 플레이에서 떨어졌던 틈이 고쳐지고, 완성된 게임이 휴대용 게임기에서 돌아가요."
+	scenes={[
+		{ name: '말하기', text: '“작은 주인공이 달이 지기 전에 집에 가야 해요.” 한 줄이면 충분해요.' },
+		{ name: '나누기', text: 'GM이 아이디어를 작업으로 바꿔 알맞은 장인에게 하나씩 맡겨요.' },
+		{ name: '키우기', text: '작은 수정에는 장인 둘, 새로운 세계에는 한 층 가득. 정해진 팀 크기는 없어요.' },
+		{ name: '만들기', text: '레벨, 아트, 애니메이션, 코드가 같은 이야기와 같은 규칙으로 동시에 만들어져요.' },
+		{ name: '플레이하기', text: '새 버전은 HeyGM이 먼저 플레이해요. 주인공이 점프에 성공하지 못하면 다시 고치러 돌아가요.' },
+		{ name: '간직하기', text: '바로 집어 들고 할 수 있는 게임을 받아요. 그다음 무엇을 바꿀지 말하세요.' },
+	]}
+/>
+
+## 게임을 위해 지은 공장
+
+코딩 에이전트는 일꾼 하나와 채팅 창 하나를 줘요. **소프트웨어 공장은 생산 라인 전체를 줘요.** 수많은 에이전트가 한꺼번에 계획하고, 만들고, 검사해요.
+
+HeyGM은 그 라인을 돌리는 하네스예요. 에이전트들은 핵심 루프와 레벨 호흡, 보스전을 잘 알고, 자기가 한 일을 직접 플레이해서 확인해요.
+
+<Look
+	alt="HeyGM의 스튜디오. 회로 기판 한가운데에 빨간 휴대용 게임기가 있고, 둘레에서 카트리지들이 일하고 있어요."
+	stops={[
+		{ screen: 'studio', name: '스튜디오', text: '일하는 중인 HeyGM이에요. 카트리지 하나하나가 게임의 한 부분을 맡은 에이전트예요.' },
+		{ screen: 'studio', area: '40 27 21 20', name: 'GM', text: '이야기를 나누는 상대예요. 일을 계획하고, 나눠 주고, 결정이 필요하면 불러요.' },
+		{ screen: 'studio', area: '10 6 82 20', name: '장인들', text: '위쪽에는 게임 디자인, 이야기, 레벨, UI, 사운드가 있어요. 아래쪽에는 아트, 애니메이션, 코드, 테스트, 출시가 있어요. <a href="../../features/studio/">모두 만나 보기</a>' },
+		{ screen: 'studio', area: '34 78 32 16', name: '나', text: '<b>GM과 이야기하기</b>를 누르고 다음에 원하는 걸 말하세요. 할 일은 그게 전부예요.' },
+	]}
+/>
+
+## 이걸로 할 수 있는 일
+
+<Tiles
+	tiles={[
+		{ href: '../first-game/', scene: 'playtest', values: { step: 1 }, title: '한 줄로 시작하기', text: '브라우저에서 플레이할 수 있는 첫 버전을 받아요.' },
+		{ href: '../../features/questions/', screen: 'picked', area: '19 33 61 26', title: '원하는 걸 콕 집기', text: 'HeyGM이 답을 그려 주면, 맞아 보이는 걸 고르세요.' },
+		{ href: '../../features/story/', scene: 'branch', values: { pick: 0 }, title: '스토리보드로 펼치기', text: '장면, 등장인물, 선택을 한곳에서.' },
+		{ href: '../../features/editors/', screen: 'editor', area: '57 17 42 48', title: '모든 시스템 조정하기', text: '내 게임의 전리품, 스킬, 레벨 등에 맞춰 만든 에디터로.' },
+		{ href: '../../features/one-record/', scene: 'ripple', values: { long: 8 }, title: '늘 똑같이 맞춰 두기', text: '결정 하나를 바꾸면 스튜디오 전체가 알아요.' },
+		{ href: '../../features/game-tools/', scene: 'swap', values: { wipe: 55 }, title: '쓰던 도구 쓰기', text: 'Unity, Unreal, Godot, Blender, ElevenLabs 등.' },
+		{ href: '../../features/roadmap/', screen: 'roadmap', area: '2 13 42 60', title: '출시까지 따라가기', text: '여덟 단계와, 내 상점에 맞춘 체크리스트.' },
+		{ href: '../../features/playtesting/', screen: 'judge-card', area: '18 11 64 67', title: '모든 버전 검사하기', text: '열리고, 돌아가고, 비전에 맞아야 나에게 와요.' },
+		{ href: '../../features/keep-building/', scene: 'keep', values: { on: 1 }, title: '계속 만들게 두기', text: '계획을 승인하고, 더 커진 게임으로 돌아오세요.' },
+		{ href: '../../features/after-launch/', screen: 'said', area: '45 28 53 57', title: '플레이어 말 듣기', text: 'Discord, Steam 평가, 충돌 보고서를 짧은 목록으로 정리해요.' },
+		{ href: '../../guides/not-fun/', scene: 'clash', values: { fish: 15 }, title: '재미없는 곳 고치기', text: '“중간에 지루해졌어요”라고 말하면 원인을 찾아가요.' },
+	]}
+/>
+
+## 스튜디오의 주인은 나
+
+HeyGM은 게임에 변경을 넣기 전에 물어봐요. [계속 만들라고](../../features/keep-building/) 해 둔 경우는 예외예요. 유료 작업이 한도를 넘기 전에도 물어봐요. 게임은 내 컴퓨터의 폴더에 있고, 출시 버튼도 직접 눌러요.
+
+| | |
+| --- | --- |
+| **게임** | 2D와 3D, 웹, 모바일, 컴퓨터, 콘솔용 |
+| **엔진** | 아무 엔진이나, 없어도 돼요 |
+| **AI** | 이미 쓰는 구독, 또는 내 서버 |
+| **실행 환경** | Windows, Mac, Linux |
+| **가격** | 무료 오픈 소스. 연결한 AI와 도구 비용만 내요 |
+
+## 다음 단계
+
+- [HeyGM을 설치](../install/)하고 AI 연결하기
+- [첫 게임 만들기](../first-game/), 한 줄에서 플레이할 수 있는 것까지

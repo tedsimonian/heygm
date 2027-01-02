@@ -228,6 +228,7 @@ export class StudioSupervisor {
   private readonly storyNotes: StoryNoteReads;
   private readonly stopAllowedLinks: () => void;
   private readonly stopDirectionWatch: () => void;
+  private readonly stopMergeUseWatch: (() => void) | undefined;
   /** Takes a sign-in card where projects live down once nothing waits on it (#2089). */
   readonly forgeSignInWaits: ForgeSignInWaits;
   /** A rule's notes as a file: bound once the Scheduler exists, which is built after the studio. */
@@ -679,6 +680,7 @@ export class StudioSupervisor {
         ? {
             recheckMergeDecision: this.mergeDirections.recheck.bind(this.mergeDirections),
             approvalsRead: this.mergeDirections.approvalsRead.bind(this.mergeDirections),
+            directionsHeard: this.mergeDirections.heard.bind(this.mergeDirections),
           }
         : {}),
       resolveTaskRef: (ref, param) => this.intake.resolveTaskRef(ref, param),
@@ -746,9 +748,12 @@ export class StudioSupervisor {
     this.stopDirectionWatch =
       options.knowledge?.onChange(() =>
         queueMicrotask(() => {
-          if (!this.disposed) this.directionsChanged();
+          if (this.disposed) return;
+          this.readDirectionsAhead();
+          this.directionsChanged();
         }),
       ) ?? (() => {});
+    this.stopMergeUseWatch = this.mergeDirections?.onTurnedOn(() => this.readDirectionsAhead());
     this.briefs = new StudioBrief(options, {
       cards: this.cards,
       machineOf: (taskId) => this.facts.machineOf(taskId),
@@ -1000,6 +1005,8 @@ export class StudioSupervisor {
       // up leaves that card down: it comes up now, and a card up is redrawn.
       for (const record of this.options.tasks.listLive())
         this.integrationAsks.showWaiting(record.id, true);
+      // Before any approval runs again, so a ban not read yet holds it.
+      this.readDirectionsAhead();
       this.settling.settle.resumePendingSettles();
       this.settling.kept.resumeMergeAuthorizations();
       // A direction revised or retired while the app was closed ends the
@@ -1032,10 +1039,8 @@ export class StudioSupervisor {
 
   /**
    * `PersonOverrides.directionsChanged`, and each kept approval a direction
-   * issued that asks its question again (`KeptMerge.directionsChanged`), and
-   * the risk radar reading of each direction whose words have none kept
-   * (`MergeDirections.readAhead`), run from a hook or at start where a throw
-   * would be lost.
+   * issued that asks its question again (`KeptMerge.directionsChanged`), run
+   * from a hook or at start where a throw would be lost.
    */
   private directionsChanged(): void {
     try {
@@ -1048,9 +1053,22 @@ export class StudioSupervisor {
     } catch (caught) {
       console.warn("[studio] approvals issued under a direction could not be checked:", caught);
     }
-    this.mergeDirections?.readAhead().catch((caught) => {
-      console.warn("[studio] directions' risk radar readings could not be read ahead:", caught);
-    });
+  }
+
+  /**
+   * The readings of each direction whose words have none kept
+   * (`MergeDirections.readAhead`), which run the kept approvals again, since
+   * one the project's setting issued ends on a ban first read there.
+   */
+  private readDirectionsAhead(): void {
+    this.mergeDirections
+      ?.readAhead()
+      .then((read) => {
+        if (read && !this.disposed) this.settling.kept.directionsChanged();
+      })
+      .catch((caught) => {
+        console.warn("[studio] what directions say about merging could not be read ahead:", caught);
+      });
   }
 
   /**
@@ -1400,13 +1418,7 @@ export class StudioSupervisor {
       // The app merges from the task's open merge cards itself,
       // through the same gate as a card that goes up under autonomy; the
       // GM is not woken for it.
-      const released = this.helperCards.mergeOpenCards(taskId);
-      if (
-        record.delivery?.personWait?.cardId &&
-        released.includes(record.delivery.personWait.cardId)
-      ) {
-        this.options.tasks.delivery.clearPersonWait(taskId);
-      }
+      this.helperCards.mergeOpenCards(taskId);
       this.ladder.syncPersonGate(taskId, this.now());
     }
     // Care that rises asks for more before a merge, so the merge card
@@ -1690,6 +1702,7 @@ export class StudioSupervisor {
     this.cards.dispose();
     this.stopAllowedLinks();
     this.stopDirectionWatch();
+    this.stopMergeUseWatch?.();
     this.forgeSignInWaits.dispose();
     // Each program runs again from its record at the next start.
     this.programs.dispose();

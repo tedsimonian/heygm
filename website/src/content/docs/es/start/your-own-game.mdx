@@ -1,0 +1,43 @@
+---
+title: Trae un juego que ya empezaste
+description: Abre la carpeta, di por dónde vas y entrega los trabajos que no quieres hacer.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+¿Ese proyecto con tres niveles y sin menú? ¿El juego de la jam por el que todos siguen preguntando? HeyGM puede retomarlo donde lo dejaste.
+
+<Look
+	alt="Dos ventanas de HeyGM: la pantalla de inicio con un botón para un juego que ya existe, y la hoja de ruta de un juego que ya está en el paso Construir."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Ábrelo', text: 'Pulsa <b>Empezar con un juego que ya existe</b> y elige su carpeta, o pega su dirección de GitHub u otro sitio de código.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Ubícalo', text: 'HeyGM lee el proyecto y te dice qué encontró, antes de añadir nada. Di por dónde vas, y tu juego se abre en ese paso.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Sigue', text: 'Pide lo primero de tu lista. El estudio se encarga a partir de ahí.' },
+	]}
+/>
+
+## Entrega los trabajos adecuados
+
+Quédate con lo que disfrutas. Pasa lo que lleva tiempo esperando en tu lista.
+
+<Pick
+	title="¿Qué te trae de cabeza?"
+	answers={[
+		{ pick: 'Algo que falta', name: '«Añade un menú de pausa que combine con el resto de la interfaz».', text: 'El crack de la interfaz estudia los menús que tienes, y hace uno que parece haber estado ahí siempre.' },
+		{ pick: 'Un bug feo', name: '«La partida guardada se rompe cuando le cambio el nombre a un nivel. Averigua por qué».', text: 'El crack del código busca la causa y la arregla, y la versión nueva se comprueba antes de volver a ti.' },
+		{ pick: 'Equilibrio', name: '«Dime qué arma no elegiría nadie».', text: 'Entrega tu hoja de cálculo de equilibrio, y el crack del diseño la lee entera. <a href="../../learn/balance/">Más sobre el equilibrio</a>' },
+		{ pick: 'Una herramienta', name: '«Constrúyeme un editor para las oleadas de enemigos».', text: 'Recibes uno hecho para tus propios archivos, y puedes moldear cada oleada a mano. <a href="../../features/editors/">Mira los editores</a>' },
+	]}
+/>
+
+## Tu proyecto sigue siendo tuyo
+
+- **Tu motor, tus carpetas, tus reglas.** HeyGM trabaja con lo que hay. Dile al GM una sola vez cómo nombras las cosas o qué no debe cambiar nunca.
+- **Tus archivos están a salvo.** Cada crack trabaja en una copia aparte hasta que el trabajo está listo para unirse.
+- **¿Nunca usaste control de versiones?** HeyGM empieza un historial por ti, y deja fuera todo lo que parezca una contraseña o una clave.
+
+## Siguientes pasos
+
+- [Conecta tu motor](../../features/game-tools/) para que el estudio pueda trabajar dentro de tu proyecto
+- [Deja que HeyGM lo pruebe](../../features/playtesting/)
+- [Mira quién hace qué](../../features/studio/) en el estudio

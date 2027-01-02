@@ -1,0 +1,51 @@
+---
+title: Plynule, nebo trhaně
+description: Kdy to zamrzne, vám řekne proč.
+---
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Plynulá hra nakreslí nový obrázek 60krát za vteřinu, takže na každý má asi 17 tisícin vteřiny. Když jeden obrázek trvá déle, hráč ucítí škubnutí, většinou v té nejhorší možné chvíli.
+
+<Try
+	scene="stutter"
+	alt="Malý hrdina běží kolem stromů. Pod ním řada sloupců ukazuje, jak dlouho trval každý obrázek. Když hra škubne, objeví se vysoké červené sloupce."
+	pick={{ key: 'bad', options: ['Plynule', 'Se škubáním'] }}
+/>
+
+Láká to všechno zjednodušit. Nejdřív se zeptejte, *kdy* se to děje.
+
+## Spojte chvíli s příčinou
+
+<Pick
+	title="Kdy vaše hra zamrzá?"
+	answers={[
+		{ pick: 'První výbuch nebo kouzlo', name: 'Efekt se teprve připravuje', text: 'Připravte ho na načítací obrazovce.' },
+		{ pick: 'Vstup do nové oblasti', name: 'Celá oblast se načítá najednou', text: 'Začněte načítat, než tam hráč dojde.' },
+		{ pick: 'Přijde velká vlna', name: 'V jednu chvíli vzniká moc věcí', text: 'Vytvářejte je po několika.' },
+		{ pick: 'Krátká zamrznutí, pořád dokola', name: 'Hra se zastaví, aby uklidila paměť', text: 'Méně vyhazujte, víc používejte znovu.' },
+		{ pick: 'Čím déle hraju, tím je to pomalejší', name: 'Něco se hromadí a nikdy nezmizí', text: 'Najděte, co pořád roste.' },
+		{ pick: 'Telefon ji zavře', name: 'Používá moc paměti', text: 'Pusťte to, co je daleko.' },
+	]}
+/>
+
+Jedno zamrznutí může mít dvě příčiny, takže to berte jako stopy.
+
+- **Příprava efektů:** Epic říká, že jediný efekt v Unrealu může napoprvé trvat [„desítky milisekund nebo víc“](https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem). To je déle, než smí trvat celý obrázek.
+- **Po několika:** příklad od samotného Epicu vytváří [5 nepřátel na obrázek místo 30 najednou](https://dev.epicgames.com/documentation/en-us/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine).
+- **Úklid:** Unity vysvětluje, jak to může [zastavit celou hru](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/performance-memory/managed-memory/incremental-garbage-collection) a jak to rozložit v čase.
+- **Telefony:** Android [zavírá hry, které drží moc paměti](https://developer.android.com/games/optimize/memory-overview), často když jste v jiné aplikaci.
+
+## To, co obviňujete, může být nevinné
+
+Představte si malou střílečku, která se každým kolem zpomaluje. Je plná jisker, takže jiskry vypadají jako viník. Skutečná příčina je, že každé nové kolo začne hru kreslit znovu a to předchozí nezastaví. Po patnácti kolech se všechno kreslí šestnáctkrát. Opravte to a můžete si nechat každou jiskru.
+
+## Změřte, změňte jednu věc, změřte znovu
+
+Inženýr League of Legends z Riotu popisuje tu práci ve [třech krocích](https://www.riotgames.com/en/news/random-acts-optimization): najděte nejpomalejší část, pochopte, proč je pomalá, pak ji změňte a změřte znovu. K testování zaplnili zápas devíti počítačovými hráči a spustili obrovskou bitvu.
+
+Testujte tedy svou nejhorší chvíli, ne tu klidnou, a na nejslabším počítači nebo telefonu, na kterém má hra běžet.
+
+:::tip[Zkuste to]
+Zahrajte si stejnou část hry desetkrát, aniž byste ji zavřeli. Když je podesáté pomalejší než poprvé, něco se hromadí. Řekněte GM, co jste dělali a kdy to zamrzlo. HeyGM [hlídá rychlost a paměť](../../features/playtesting/) při každém playtestu.
+:::

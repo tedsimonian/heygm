@@ -1,0 +1,56 @@
+---
+title: 상점 고르기
+description: 상점마다 얼마가 들고, 얼마를 가져가고, 얼마나 기다리게 하는지.
+---
+
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+게임은 여러 곳에서 팔 수 있고, 많은 사람이 그렇게 해요. 중요한 건 어디를 먼저 가느냐예요.
+
+<Pick
+	title="어디가 맞을까요?"
+	answers={[
+		{ pick: '첫 게임이에요', name: 'itch.io로 시작하기', text: '돈이 들지 않고, 브라우저에서 플레이되고, 오늘 바로 페이지를 열 수 있어요.' },
+		{ pick: 'PC에서 팔고 싶어요', name: 'Steam, 그리고 일찍 시작하기', text: '보여 줄 만한 게 생기면 바로 페이지를 여세요. 기다림은 길고, 찜하기는 첫날부터 쌓여요.' },
+		{ pick: '더 큰 몫을 원해요', name: 'Epic Games Store 더하기', text: '1년에 첫 $1,000,000까지는 아무것도 가져가지 않아요.' },
+		{ pick: '휴대폰 게임이에요', name: 'Google Play', text: '테스터를 일찍 모으세요. 새 개인 계정은 테스터 12명이 14일 동안 필요해요.' },
+		{ pick: '팬이 있어요', name: '내 웹사이트', text: '결제 수수료만 빼고 모두 내 것이에요.' },
+	]}
+/>
+
+첫 PC 게임이라면 itch.io에 무료 데모를 두고, 그동안 Steam 페이지에서 찜하기를 모으는 길이 좋아요.
+
+## 내 몫으로 남는 돈
+
+<Try
+	scene="share"
+	alt="상점마다 하나씩, 동전 세 더미. 빨간 부분이 상점이 가져가는 몫이에요."
+	slide={{ key: 'copies', label: '$10에 팔린 수', from: 100, to: 5000, at: 1000, low: '100', high: '5,000' }}
+	under={['itch.io', 'Steam', 'Epic Games Store']}
+/>
+
+게임이 많이 벌면 [몫을 요구하는 엔진](../engines/#what-engines-cost)도 있어요.
+
+## 나란히 비교하기
+
+| | itch.io | Steam | Epic Games Store | Google Play |
+| --- | --- | --- | --- | --- |
+| **잘 맞는 게임** | 데모, 게임 잼, 작은 게임과 웹 게임 | PC 게임 | PC 게임 | Android 게임 |
+| **시작 비용** | [없음](https://itch.io/docs/creators/faq) | [게임마다 $100](https://partner.steamgames.com/doc/gettingstarted/appfee), 매출 $1,000를 넘으면 돌려줘요 | [게임마다 $100](https://dev.epicgames.com/docs/epic-games-store/get-started/get-started-steps/onboarding) | [$25, 한 번](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| **상점이 가져가는 몫** | [직접 정해요. 바꾸지 않으면 10%](https://itch.io/docs/creators/payments) | [30%, $10,000,000를 넘으면 더 적게](https://techcrunch.com/?p=1753729) | [1년에 첫 $1,000,000까지 없음, 그 뒤 12%](https://store.epicgames.com/distribution) | [나라와 결제 방법에 따라 달라요](https://support.google.com/googleplay/android-developer/answer/16954621) |
+| **걸리는 시간** | 반나절 | 비용을 낸 뒤 [30일](https://partner.steamgames.com/doc/gettingstarted/onboarding) | 약 3주 | 새 개인 계정은 [테스터 12명과 14일](https://support.google.com/googleplay/android-developer/answer/14151465) |
+| **브라우저에서 플레이** | [예](https://itch.io/docs/creators/html5) | 아니요 | 아니요 | 아니요 |
+
+카드 수수료가 따로 붙을 수 있어요. 가격과 규칙은 2026년 12월에 확인했고, 모두 출처로 링크가 걸려 있어요.
+
+## 체크리스트는 HeyGM에 있어요
+
+‘출시’ 단계에서 상점을 고르면 HeyGM이 상점마다 무엇을 요구하는지 순서대로 보여 줘요. 계정, 비용, 양식, 페이지, 연령 등급, 업로드, 마지막 점검이에요. 단계마다 상점의 공식 페이지로 바로 이어지고, 공개 버튼은 직접 눌러요.
+
+[출시 준비하기](../../features/launch/)
+
+## 다음 단계
+
+- [더 많은 언어로 말하기](../languages/), 더 많은 사람이 살 수 있게
+- [출시 이후 계획하기](../../features/after-launch/)

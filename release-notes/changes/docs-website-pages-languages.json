@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-website-pages-languages",
+      "reason": "Docs website only: every docs page and the small games on it now speak the 13 languages of the app beside English; app behavior is unchanged."
+    }
+  ]
+}

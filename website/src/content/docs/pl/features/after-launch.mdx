@@ -1,0 +1,77 @@
+---
+title: Po premierze
+description: Słuchaj, naprawiaj, aktualizuj. Twoja gra za każdym razem wraca silniejsza.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Dzień pierwszy to dziwny dzień. W twoją grę grają obcy ludzie, połowa utknęła w tym samym miejscu, a ktoś znalazł przejście przez ścianę. HeyGM zostaje z tobą na to, co potem.
+
+## Wytrop awarie
+
+<Try
+	scene="crash"
+	title="Czterdzieści dwa raporty o awariach przed śniadaniem"
+	alt="Raporty o awariach leżą rozrzucone na stole. Po pogrupowaniu układają się w trzy stosy, a największy jest zaznaczony."
+	pick={{ key: 'group', options: ['Tak, jak przychodzą', 'Pogrupuj'] }}
+/>
+
+Podłącz Sentry, BugSplat albo Firebase Crashlytics, a raporty przyjdą same. Te o wspólnej przyczynie stają się jedną notatką z liczbą graczy, których to spotkało, więc możesz zacząć od awarii, która boli najbardziej. Jeśli naprawiona kiedyś wróci, dostaniesz nową notatkę.
+
+Ktoś przysłał raport ręcznie? Naciśnij **Napraw awarię** i daj go GM.
+
+## Usłysz, co powiedzieli gracze
+
+Jedni piszą na Discordzie. Inni zostawiają recenzję na Steam albo wysyłają długiego maila o 2 w nocy. HeyGM czyta wszystkie te miejsca za ciebie i robi z nich krótką listę.
+
+<Look
+	alt="Krok New Game+ na mapie drogi w HeyGM, z ramką o nazwie Co powiedzieli gracze."
+	stops={[
+		{ screen: 'places', area: '45 0 53 64', name: 'Wybierz miejsca', text: 'Na mapie drogi, przy <b>New Game+</b>, wybierz, gdzie rozmawiają gracze i dokąd trafiają raporty o awariach. Każda gra ma własną listę.' },
+		{ screen: 'said', area: '45 0 53 24', name: 'Zebrane', text: 'HeyGM zagląda raz lub dwa razy dziennie albo w każdy poniedziałek. Nie chcesz czekać? Naciśnij <b>Zbierz teraz</b>.' },
+		{ screen: 'said', area: '45 28 53 57', name: 'Posortowane', text: 'Awarie, błędy, pytania, życzenia i pochwały. Trzech graczy z tym samym kłopotem to jedna notatka, nie trzy.' },
+		{ screen: 'said-card', area: '27 9 46 74', name: 'Na twoim biurku', text: 'Gdy przyjdzie coś nowego, GM przynosi <b>Co powiedzieli dziś gracze</b>, z najważniejszą notatką na samej górze.' },
+	]}
+/>
+
+HeyGM tylko tam czyta. Nigdy nie odpowiada graczowi, a nazwiska, adresy i inne prywatne dane nie trafiają do notatek. [Zobacz wszystkie miejsca, które można podłączyć](../game-tools/#hear-from-your-players)
+
+Ty decydujesz, co dzieje się z każdą notatką, także z tymi, które wklejasz samodzielnie.
+
+<Pick
+	title={'"The river level is way too long."'}
+	answers={[
+		{ pick: 'Napraw', name: 'Spec zaczyna od razu', text: 'Notatka staje się zadaniem, a nowa wersja wraca do ciebie do zagrania.' },
+		{ pick: 'Następna runda', name: 'Czeka na twoją następną aktualizację', text: 'Leży razem z innymi, więc do tego czasu nic nie zginie.' },
+		{ pick: 'Zostaw to', name: 'Niektóre życzenia pasują do innej gry', text: 'Uprzejme „nie” to dobra odpowiedź. <a href="../../learn/feedback/">Jak je odróżnić</a>' },
+	]}
+/>
+
+Awaria może iść stąd prosto do speca. Przy życzeniu jest zamiast tego **Zbuduj**, a pochwały są po prostu po to, żeby się nimi cieszyć.
+
+## Aktualizacje, na które się czeka
+
+Naciśnij **Zrób aktualizację**, a GM zaplanuje ją razem z tobą:
+
+- **Stare zapisy** nadal się otwierają.
+- **Stara wersja** zostaje pod ręką, na wypadek gdyby trzeba było wrócić.
+- **Informacje o zmianach** są pisane dla ludzi, w długości, na którą pozwala twój sklep.
+
+Niżej na tej samej stronie każdy z twoich sklepów ma własną krótką listę: jak najpierw wypróbować aktualizację, wysłać ją, opublikować informacje o zmianach i wrócić, jeśli coś się zepsuje. W Google Play zaczynasz od garstki graczy, a na Steam możesz znów włączyć starą wersję.
+
+Ty ją sprawdzasz i ty ją publikujesz.
+
+## Zbuduj następną część
+
+Gdy chcesz czegoś więcej niż poprawek, wybierz **Zbuduj nową część**. Gra jeszcze raz przechodzi [pętlę Budowy i Demo](../roadmap/#5-demo), a wszystko, czego nauczyli cię prawdziwi gracze, masz przed oczami.
+
+## Wiedzieć, kiedy koniec
+
+Nie każda gra musi żyć wiecznie. Ostatnia łatka, podziękowanie i czyste zakończenie to dobry sposób na finisz. Potem HeyGM pyta, co chcesz zrobić teraz.
+
+## Następne kroki
+
+- [Słuchaj graczy](../../learn/feedback/)
+- [Wyważ grę](../../learn/balance/), korzystając z tego, co już wiesz
+- [Zdecyduj, co pominąć](../../learn/what-to-leave-out/), jeszcze raz

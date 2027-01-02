@@ -398,6 +398,27 @@ describe("AccountVault", () => {
     expect(vault.availableModels()).toEqual([{ provider: "openai-codex", id: "gpt-5.5" }]);
   });
 
+  it("stops offering a model the provider says the account may not use, across a restart, and holds nothing else", async () => {
+    const paths = freshPaths();
+    const vault = AccountVault.create(paths);
+    const account = await vault.add("openai-codex", "oauth", bridge());
+    await vault.add("openai-codex", "oauth", bridge());
+    const other = vault.list().find((entry) => entry.id !== account.id);
+    const servedBy = (from: ReturnType<typeof AccountVault.create>) =>
+      from
+        .availableModelsByAccount()
+        .filter((row) => row.models.length > 0)
+        .map((row) => row.accountId);
+
+    vault.noteCutOff(account.id, { class: "refused", model: "gpt-5.5" });
+
+    expect(servedBy(vault)).toEqual([other?.id]);
+    expect(vault.cutOff(account.id)).toBeUndefined();
+    // The rail still reads the whole catalog.
+    expect(vault.piCatalogIds(account.id)).toEqual(["gpt-5.5"]);
+    expect(AccountVault.create(paths).refusedModels.of(account.id)).toEqual(["gpt-5.5"]);
+  });
+
   it("resolves quota auth through the account's own runtime", async () => {
     const vault = AccountVault.create(freshPaths());
     const account = await vault.add("openai-codex", "oauth", bridge());

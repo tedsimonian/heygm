@@ -1,0 +1,51 @@
+---
+title: Arregla un juego que no es divertido
+description: Di lo que sentiste. HeyGM te ayuda a descubrir por qué.
+---
+import Try from '../../../../components/Try.astro';
+import Pick from '../../../../components/Pick.astro';
+
+«Es aburrido» es de lo más útil que se puede decir de un juego, y de lo más difícil de convertir en algo concreto. HeyGM parte de lo que sentiste, busca la causa probable y te da cambios concretos para elegir.
+
+Digamos que escribiste: **«Esperé mucho rato y no pasó nada».**
+
+<Try
+	scene="walk"
+	title="El mismo momento, tres arreglos"
+	alt="Un pequeño héroe camina de noche por un sendero largo y vacío. Cada arreglo cambia el paseo: se acorta, aparecen estrellas o la luna se hunde."
+	pick={{ key: 'fix', options: ['Tal como está', 'Acortar el camino', 'Añadir algo que encontrar', 'Convertirlo en una carrera'] }}
+/>
+
+## 1. Di qué pasó
+
+Cuando vuelves de jugar, HeyGM pregunta **¿Fue divertido?** Elige **No, me aburrió** y describe el momento con tus propias palabras. Si no sabes señalarlo, pulsa **No sé decir por qué**, y el GM empieza por el propio juego.
+
+## 2. Elige un arreglo
+
+El GM nombra la causa más probable y te muestra dos o tres formas de arreglarla, y cómo se vería cada una. Elige una, describe la tuya o recházalas todas. Nada cambia en tu juego hasta que eliges.
+
+## 3. Juega la diferencia
+
+El crack adecuado hace el cambio, HeyGM comprueba la versión nueva y tú la juegas. Quédatela, pide otra pasada o descártala.
+
+## ¿Qué sentiste?
+
+<Pick
+	title="Encuentra por dónde empezar"
+	answers={[
+		{ pick: 'Aburrimiento', name: 'Nada que decidir', text: 'Busca tramos largos sin una decisión, una sorpresa o un riesgo. <a href="../../learn/kinds-of-fun/">¿Qué tipo de diversión falta?</a>' },
+		{ pick: 'Frustración', name: 'Morí, y no sé por qué', text: 'Muchas veces el jugador no podía ver el peligro. <a href="../../learn/art-direction/">Haz que se lea mejor</a>' },
+		{ pick: 'Siempre igual', name: 'Una opción es mejor y punto', text: 'Entonces las demás podrían no existir. <a href="../../learn/balance/">Dale un motivo a cada opción</a>' },
+		{ pick: 'Me lo dijeron', name: 'Lo dijo otra persona', text: 'Cree en la sensación, cuestiona la solución. <a href="../../learn/feedback/">Escuchar a los jugadores</a>' },
+	]}
+/>
+
+:::tip[Describe el momento, no la solución]
+«Dejó de importarme en la segunda cueva» le sirve más a HeyGM que «haz la cueva más pequeña».
+:::
+
+## Siguientes pasos
+
+- [Ocho tipos de diversión](../../learn/kinds-of-fun/), para ponerle nombre a la sensación que buscas
+- [Pruébalo antes de que esté construido](../../features/try-first/), para lo que hay que sentir
+- [Editores de sistemas](../../features/editors/), para ajustar los números tú

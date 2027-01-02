@@ -171,7 +171,7 @@ export type GmModelUsage = NonNullable<GmUsage["models"]>[number];
 export const cutOffSchema = z.object({
   class: z.enum(CUT_OFF_CLASSES),
   resetsAt: z.number().optional(),
-  /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
+  /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"), or on `refused` the one model the plan leaves out. */
   model: z.string().min(1).optional(),
   /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
   limit: z.string().min(1).optional(),

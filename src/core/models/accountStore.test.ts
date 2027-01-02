@@ -507,7 +507,7 @@ describe("Check for new models on a Pi account", () => {
     return catalog;
   }
 
-  async function grokStore() {
+  async function grokStore(protectedIds: string[] = []) {
     vi.stubEnv("PI_OFFLINE", undefined);
     const catalog = await startPiDev();
     const dir = scratchDir("heygm-account-store-");
@@ -515,6 +515,8 @@ describe("Check for new models on a Pi account", () => {
     const listReads: string[] = [];
     // Models the account's own list offers beyond Pi's catalog.
     const onlyListed: string[] = [];
+    // Models of that catalog the account's own list leaves out.
+    const unlisted = new Set<string>();
     // Shaped like xAI's own models answer, which Grok's list reads.
     const http: QuotaHttp = async (url) => {
       listReads.push(url);
@@ -522,7 +524,9 @@ describe("Check for new models on a Pi account", () => {
         status: 200,
         json: {
           object: "list",
-          data: [...catalog.served.map(({ id }) => id), ...onlyListed].map((id) => ({ id })),
+          data: [...catalog.served.map(({ id }) => id), ...onlyListed]
+            .filter((id) => !unlisted.has(id))
+            .map((id) => ({ id })),
         },
       };
     };
@@ -533,7 +537,7 @@ describe("Check for new models on a Pi account", () => {
         packaged: false,
         claudeConfigDir: () => join(dir, "claude-config"),
         http,
-        rail: { protectedIds: () => [] },
+        rail: { protectedIds: () => protectedIds },
       },
     );
     const account = await store.vault.add("xai", "api_key", {
@@ -546,7 +550,7 @@ describe("Check for new models on a Pi account", () => {
     // The sign-in's own refresh asks pi.dev once, which opens Pi's window.
     await grokIds();
     await catalogRefreshesSettled();
-    return { ...store, catalog, listReads, onlyListed, grokIds, accountId: account.id };
+    return { ...store, catalog, listReads, onlyListed, unlisted, grokIds, accountId: account.id };
   }
 
   it("asks pi.dev on a press inside Pi's window, and never on the schedule's reads", async () => {
@@ -568,6 +572,28 @@ describe("Check for new models on a Pi account", () => {
     expect(store.catalog.asked).toBe(opened + 1);
     expect(await store.grokIds()).toContain("grok-9.10");
     expect(store.listReads.length).toBe(listReadsBefore + 1);
+  });
+
+  it("trusts the account's own list once the provider refuses a model that list leaves out", async () => {
+    const protectedIds: string[] = [];
+    const store = await grokStore(protectedIds);
+    const [first, second] = await store.grokIds();
+    if (!first || !second) throw new Error("The Grok catalog holds too few models.");
+    const offered = () =>
+      store.vault.availableModelsByAccount().flatMap((row) => row.models.map((model) => model.id));
+    store.onlyListed.push(...(await store.grokIds()));
+    protectedIds.push(first, second);
+    store.unlisted.add(first).add(second);
+    await store.readAccount(store.accountId);
+    // The rail does not know this answer, so it filters nothing.
+    expect(offered()).toEqual(expect.arrayContaining([first, second]));
+
+    const readsBefore = store.listReads.length;
+    store.vault.noteCutOff(store.accountId, { class: "refused", model: first });
+    await vi.waitFor(() => expect(offered()).not.toContain(second));
+    expect(offered()).not.toContain(first);
+    expect(offered().length).toBeGreaterThan(0);
+    expect(store.listReads).toHaveLength(readsBefore + 1);
   });
 
   // Intent: Which the person chose to build: "a

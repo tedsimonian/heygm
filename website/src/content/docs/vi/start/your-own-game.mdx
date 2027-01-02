@@ -1,0 +1,43 @@
+---
+title: Mang theo trò chơi bạn đã bắt đầu
+description: Mở thư mục, nói bạn đã làm đến đâu, và giao những việc bạn không muốn làm.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+
+Dự án có ba màn mà chưa có menu? Trò chơi làm trong game jam mà mọi người cứ hỏi mãi? HeyGM có thể làm tiếp từ chỗ bạn dừng lại.
+
+<Look
+	alt="Hai cửa sổ của HeyGM: màn hình bắt đầu với nút mở một trò chơi có sẵn, và lộ trình của một trò chơi đã đến bước Xây dựng."
+	stops={[
+		{ screen: 'start', area: '22 66 56 12', name: 'Mở nó', text: 'Nhấn <b>Bắt đầu từ một trò chơi có sẵn</b> rồi chọn thư mục, hoặc dán địa chỉ của nó trên GitHub hay một trang lưu mã khác.' },
+		{ screen: 'roadmap', area: '1 12 44 74', name: 'Đặt đúng chỗ', text: 'HeyGM đọc dự án và kể bạn nghe nó thấy gì, trước khi thêm bất cứ thứ gì. Nói bạn đã làm đến đâu, và trò chơi mở ra ở đúng bước đó.' },
+		{ screen: 'roadmap', area: '45 23 54 40', name: 'Làm tiếp', text: 'Nhờ việc đầu tiên trong danh sách của bạn. Phần còn lại studio lo.' },
+	]}
+/>
+
+## Giao đúng việc
+
+Giữ lại phần bạn thích làm. Giao đi những việc đã nằm lâu trong danh sách.
+
+<Pick
+	title="Điều gì đang làm bạn bực?"
+	answers={[
+		{ pick: 'Một mảnh còn thiếu', name: '“Thêm menu tạm dừng cho hợp với phần giao diện còn lại.”', text: 'Anh giao diện nghiên cứu những menu bạn đang có, rồi làm một cái trông như đã ở đó từ đầu.' },
+		{ pick: 'Một bug khó chịu', name: '“File save bị hỏng khi tôi đổi tên một màn chơi. Tìm xem vì sao.”', text: 'Anh lập trình tìm nguyên nhân, sửa nó, và phiên bản mới được kiểm tra trước khi quay lại với bạn.' },
+		{ pick: 'Cân bằng', name: '“Cho tôi biết vũ khí nào sẽ không ai chọn.”', text: 'Đưa bảng tính cân bằng của bạn, và anh thiết kế game đọc hết. <a href="../../learn/balance/">Xem thêm về cân bằng</a>' },
+		{ pick: 'Một công cụ', name: '“Làm cho tôi trình chỉnh sửa các đợt kẻ địch.”', text: 'Bạn nhận được một cái làm riêng cho các tệp của bạn, và có thể tự tay chỉnh từng đợt. <a href="../../features/editors/">Xem các trình chỉnh sửa</a>' },
+	]}
+/>
+
+## Dự án của bạn vẫn là của bạn
+
+- **Engine của bạn, thư mục của bạn, luật của bạn.** HeyGM làm việc với những gì đang có. Chỉ cần nói với GM một lần về cách bạn đặt tên, hay điều gì không bao giờ được đổi.
+- **Tệp của bạn an toàn.** Mỗi anh làm trong một bản sao riêng cho đến khi công việc sẵn sàng để gộp.
+- **Chưa từng dùng quản lý phiên bản?** HeyGM mở lịch sử giúp bạn, và để ngoài bất cứ thứ gì trông giống mật khẩu hay khóa.
+
+## Bước tiếp theo
+
+- [Kết nối engine của bạn](../../features/game-tools/) để studio làm việc được trong dự án
+- [Để HeyGM chơi thử](../../features/playtesting/)
+- [Xem ai làm gì](../../features/studio/) trong studio

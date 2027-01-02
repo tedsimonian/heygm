@@ -1,0 +1,58 @@
+---
+title: Le storyboard de votre jeu
+description: Écrivez l’histoire, disposez les scènes, et faites construire tout le studio à partir de là.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Dans les jeux, les histoires dérivent. Un nom change d’orthographe, un personnage connaît un secret deux chapitres trop tôt, et une cinématique parle encore de l’épée que vous avez retirée au printemps. HeyGM garde votre histoire au même endroit, et tous ceux qui construisent le jeu la lisent là.
+
+<Try
+	scene="branch"
+	title="Le hibou fait une offre à Pip"
+	alt="Une petite carte de l’histoire. Le chemin s’allume du hibou jusqu’à Pip, puis vers une lampe et la maison, ou vers la forêt et un coffre."
+	pick={{ key: 'pick', options: ['Prendre la lampe', 'Faire confiance à la forêt'] }}
+/>
+
+## Toute l’histoire d’un coup d’œil
+
+<Look
+	alt="L’écran Histoire : quatre cartes de scène dans deux chapitres nommés Lost et The way back. Deux sont marquées comme approuvées et deux vous attendent."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Scènes', text: 'Votre jeu scène par scène, chapitre par chapitre. Déplacez une carte, ou ouvrez-la pour écrire le script et les embranchements.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Approuvée', text: 'Le studio ne construit qu’à partir des pages que vous avez approuvées. Une idée à laquelle vous réfléchissez encore ne se glisse donc jamais dans le jeu.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'En attente', text: 'Les brouillons sont à vous, amusez-vous. Si vous changez une page approuvée, HeyGM vous montre quel travail terminé reposait sur l’ancienne.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Écrire et Monde', text: 'Écrire, c’est pour les mots. Monde contient vos personnages, vos lieux, vos objets et vos secrets, avec une page pour chacun.' },
+	]}
+/>
+
+## Un monde qui a de la mémoire
+
+Mentionnez un personnage n’importe où, et HeyGM souligne le nom. Un coup d’œil vous dit qui c’est, où il apparaît pour la première fois et à quoi il est lié. Une faute dans le nom ? Il la repère aussi.
+
+Il cherche aussi les contradictions, comme un personnage qui meurt au chapitre deux et ouvre une boutique au chapitre quatre, et vous montre les deux lignes côte à côte.
+
+## De l’aide, sans perdre votre voix
+
+Demandez une suggestion sur n’importe quelle page, puis utilisez-la, changez-la ou ignorez-la. Vous hésitez sur l’IA qui doit écrire ? **Faites le test à l’aveugle :** donnez le même moment à quelques modèles, lisez-les sans voir les noms, et choisissez celui qui sonne comme votre jeu.
+
+## Pour tous les types de jeux
+
+<Pick
+	title="De quoi votre histoire a-t-elle besoin ?"
+	answers={[
+		{ pick: 'Scènes', name: 'Scènes', text: 'Chapitres, cinématiques, choix et embranchements.' },
+		{ pick: 'Choses à trouver', name: 'Choses à trouver', text: 'Des notes, des indices et des secrets que les joueurs assemblent.' },
+		{ pick: 'Répliques', name: 'Répliques', text: 'Des dialogues qui changent selon ce que le joueur a fait.' },
+		{ pick: 'Personnes inventées', name: 'Personnes inventées', text: 'Foules, clients et villageois, créés à partir de règles que vous fixez.' },
+	]}
+/>
+
+Un jeu narratif peut tout utiliser. Un jeu de plateforme se contentera peut-être de quatre scènes et d’un héros.
+
+## Et ensuite
+
+- [Façonnez les autres systèmes de votre jeu](../editors/) dans les éditeurs
+- [Donnez une voix à vos personnages](../game-tools/) avec ElevenLabs
+- [Traduisez votre histoire](../../guides/languages/) une fois les mots fixés

@@ -218,7 +218,7 @@ export function StartHome({ focusHandled }: { focusHandled?: RefObject<number> }
                   <blockquote className="gm-start-quote">{idea.text}</blockquote>
                 )}
                 {chips}
-                <CostNote first />
+                <CostNote work="first" />
                 {problem}
                 <div className="gm-game-foot">
                   <Button

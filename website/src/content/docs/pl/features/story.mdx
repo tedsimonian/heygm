@@ -1,0 +1,58 @@
+---
+title: Storyboard twojej gry
+description: Napisz historię, rozłóż sceny i niech całe studio na tym buduje.
+---
+import Look from '../../../../components/Look.astro';
+import Pick from '../../../../components/Pick.astro';
+import Try from '../../../../components/Try.astro';
+
+Historie w grach dryfują. Imię zmienia pisownię, postać zna tajemnicę dwa rozdziały za wcześnie, a w przerywniku wciąż jest mowa o mieczu, który wypadł z gry wiosną. HeyGM trzyma historię w jednym miejscu i stamtąd czytają ją wszyscy, którzy budują grę.
+
+<Try
+	scene="branch"
+	title="Sowa składa Pipowi ofertę"
+	alt="Mała mapa historii. Ścieżka zapala się od sowy do Pipa, a potem do lampy i domu albo do lasu i skrzyni."
+	pick={{ key: 'pick', options: ['Weź lampę', 'Zaufaj lasowi'] }}
+/>
+
+## Cała historia na jednym ekranie
+
+<Look
+	alt="Ekran Historia: cztery karty scen w dwóch rozdziałach o nazwach Lost i The way back. Dwie są oznaczone jako zatwierdzone, a dwie czekają na ciebie."
+	stops={[
+		{ screen: 'story', area: '9 23 42 54', name: 'Sceny', text: 'Twoja gra scena po scenie, rozdział po rozdziale. Przesuń kartę albo ją otwórz, żeby napisać scenariusz i rozgałęzienia.' },
+		{ screen: 'story', area: '9 24 42 24', name: 'Zatwierdzona', text: 'Studio buduje tylko ze stron, które mają twoją zgodę, więc pomysł, nad którym wciąż myślisz, nigdy nie prześlizgnie się do gry.' },
+		{ screen: 'story', area: '9 52 42 25', name: 'Czeka', text: 'Szkicami możesz się bawić. Jeśli zmienisz zatwierdzoną stronę, HeyGM pokaże, która gotowa praca opierała się na starej.' },
+		{ screen: 'story', area: '8 7 40 8', name: 'Pisz i Świat', text: 'Pisz jest od słów. Świat trzyma postacie, miejsca, przedmioty i tajemnice, każde na osobnej stronie.' },
+	]}
+/>
+
+## Świat, który sam siebie pamięta
+
+Wspomnij gdziekolwiek o postaci, a HeyGM podkreśli jej imię. Jedno spojrzenie mówi, kto to jest, gdzie pojawia się po raz pierwszy i z czym się łączy. Literówkę w imieniu też wyłapie.
+
+Szuka też sprzeczności, na przykład postaci, która ginie w drugim rozdziale, a w czwartym otwiera sklep, i pokazuje obie linijki obok siebie.
+
+## Pomoc bez utraty własnego głosu
+
+Poproś o podpowiedź na dowolnej stronie, a potem jej użyj, zmień ją albo zignoruj. Nie wiesz, która AI ma pisać? **Zrób ślepy test:** daj kilku modelom ten sam moment, przeczytaj wyniki z ukrytymi nazwami i wybierz ten, który brzmi jak twoja gra.
+
+## Do każdego rodzaju gry
+
+<Pick
+	title="Czego potrzebuje twoja historia?"
+	answers={[
+		{ pick: 'Scen', name: 'Sceny', text: 'Rozdziały, przerywniki, wybory i rozgałęzienia.' },
+		{ pick: 'Rzeczy do znalezienia', name: 'Rzeczy do znalezienia', text: 'Notatki, wskazówki i tajemnice, które gracze składają w całość.' },
+		{ pick: 'Kwestii', name: 'Kwestie', text: 'Dialogi, które zmieniają się zależnie od tego, co zrobił gracz.' },
+		{ pick: 'Wymyślonych ludzi', name: 'Wymyśleni ludzie', text: 'Tłumy, klienci i mieszkańcy, tworzeni według twoich zasad.' },
+	]}
+/>
+
+Gra fabularna może użyć wszystkiego. Platformówce mogą wystarczyć cztery sceny i bohater.
+
+## Następne kroki
+
+- [Ukształtuj inne systemy gry](../editors/) w edytorach
+- [Daj postaciom głos](../game-tools/) z ElevenLabs
+- [Przetłumacz historię](../../guides/languages/), gdy słowa są ustalone
