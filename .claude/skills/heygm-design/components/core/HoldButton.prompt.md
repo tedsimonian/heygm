@@ -27,7 +27,7 @@ In a card's foot, where the reply box needs that room, it keeps its own word and
 
 **The keys.**
 Enter and Space are held as the pointer is.
-A key still down after the act presses nothing that comes next.
+A key acts once however long it stays down, and holds nothing that gets focus next.
 Escape leaves the question, and focus returns to the button.
 
 **In a menu.**

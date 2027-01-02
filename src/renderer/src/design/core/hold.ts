@@ -1,4 +1,11 @@
-import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import {
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 /** How long a press lasts before it acts. `holdButton.css` draws the same time (`--hold-time`). */
 export const HOLD_MS = 1200;
@@ -32,6 +39,7 @@ export function useHold({
   const start = (key?: HeldKey) => {
     if (off || timer.current !== undefined) return;
     began.current = performance.now();
+    long.current = false;
     setHolding(true);
     timer.current = setTimeout(() => {
       timer.current = undefined;
@@ -57,7 +65,8 @@ export function useHold({
     if (event.altKey) return;
     // The browser's own click from a key would ask at once, before anyone could hold.
     event.preventDefault();
-    press(event.key === "Enter" ? "Enter" : "Space");
+    // A key still down repeats itself: it holds once, and never what gets focus next.
+    if (!event.repeat) press(event.key === "Enter" ? "Enter" : "Space");
   };
   return {
     holding,
@@ -72,11 +81,19 @@ export function useHold({
       onContextMenu: (event: { preventDefault: () => void }) => event.preventDefault(),
       onKeyDown: key(start),
       onKeyUp: key(() => {
-        if (timer.current === undefined) return;
+        if (timer.current === undefined) {
+          // The hold already acted; the next press, such as a screen reader's, is a new one.
+          long.current = false;
+          return;
+        }
         stop();
         clicked();
       }),
-      onClick: clicked,
+      onClick: (event: MouseEvent) => {
+        // A screen reader's or a switch's click has no press before it, so no hold ends with it.
+        if (event.detail === 0) long.current = false;
+        clicked();
+      },
     },
   };
 }
