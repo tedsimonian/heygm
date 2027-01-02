@@ -6,6 +6,41 @@
   font: 400 var(--text-base) / 1.5 var(--font-ui);
   color: var(--fg-1);
 }
+/* What a piece is about, as a color: what happens, people, places, lore and
+   items (docs/story.md, "Colors"). Each place that has a kind takes the
+   theme's own colors again, so paper in the dark look reads them too. */
+[data-story-screen] {
+  --kind: var(--fg-2);
+}
+[data-story-kind="happens"] {
+  --kind: var(--hot);
+}
+[data-story-kind="people"] {
+  --kind: var(--person);
+}
+[data-story-kind="places"] {
+  --kind: color-mix(in srgb, var(--ok) 50%, var(--hot));
+}
+[data-story-kind="lore"] {
+  --kind: var(--slot-premium);
+}
+[data-story-kind="items"] {
+  --kind: color-mix(in srgb, var(--warn) 55%, var(--slot-premium));
+}
+:is([data-story-screen], [data-story-kind]) {
+  --kind-dim: color-mix(in srgb, var(--kind) 14%, transparent);
+  --kind-line: color-mix(in srgb, var(--kind) 60%, transparent);
+}
+[data-story-mark] {
+  flex: none;
+  display: inline-block;
+  margin-inline-end: var(--space-2);
+  color: var(--kind);
+}
+[data-story-screen] [data-button="secondary"][data-story-kind] {
+  --button-second-bg: var(--kind-dim);
+  --button-second-line: var(--kind-line);
+}
 [data-story-main] {
   height: 100%;
   overflow-y: auto;
@@ -186,12 +221,19 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: var(--space-4);
-  align-items: start;
+}
+/* What a player finds ends its card, so its buttons stand on one line. */
+[data-story-grid] > [data-story-found-on] {
+  display: flex;
+}
+[data-story-found-on] > :last-child {
+  margin-block-start: auto;
 }
 [data-story-box],
 [data-story-truth] {
   display: grid;
   gap: var(--space-3);
+  align-content: start;
   min-width: 0;
   padding: var(--space-3) var(--space-4);
   border: 2px solid var(--line-1);

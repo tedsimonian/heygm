@@ -33,7 +33,7 @@ Its tabs show only where they hold something:
 - What you asked: the job's goal, the person's own words, its game, its tags and its pull requests (`RecordAsked`).
 - What can go wrong: every risk rating with its reason.
 - AI and cost, with the checks and settings: `RecordDetails`.
-- The safe copy: a drawing of the game beside the copy the helper works on, with the branch.
+- Copy: the branch drawing (below), with the copy's name.
 - Files: every file and picture its cards hold.
 
 Find reaches what the panel holds: "Switch the AI" and "Edit tags" open it on the right tab first (`src/renderer/src/app/shellCommands.ts`).
@@ -41,6 +41,25 @@ Find in a card (Ctrl+F) reads the card's own words, not the rest the panel holds
 In a narrow window the panel takes the place of Tasks, and showing Tasks again closes it.
 
 While the panel is open on a job, the page also shows the tabs to its Timeline, Cards, Files, Activity and helper ([The task card's tabs](task-card-tabs.md)).
+
+## The branch drawing
+
+The Copy tab draws the job's copy the way Git holds it, so a person sees what the copy came from (`BranchDrawing`, `src/renderer/src/cards/BranchDrawing.tsx`).
+`readTaskBranches` (`src/core/tasks/taskBranches.ts`) reads the game's line,
+the job's copy,
+a branch of its own that its work goes into,
+and up to three open copies in all beside it,
+from the project's folder,
+with no AI.
+Each line has its own color, one column and its name at its newest point, and the game's points are square where a copy's are round, so no line leans on its color alone.
+The save a copy started from says so in words, such as "Art guy's copy starts here", and the copy's line leaves from that point.
+A copy made from another copy leaves from that one's line.
+A copy that was added to the game runs back into the save that took it in.
+A copy with no save yet ends in an open point.
+Only the newest saves of each line, its first one and every point where lines meet are drawn;
+a dashed piece counts the saves between them that are left out.
+The tab reads while it is open and again when the job's record gains a line.
+Where the GM's computer does not hold the copy, as when another computer does the work, the tab says so instead of guessing.
 
 ## A risky change
 
@@ -75,4 +94,5 @@ A choice and finished work show their picture instead.
 ## Tests
 
 `src/renderer/src/cards/bodyFold.test.ts` holds what a card keeps, `RiskBand.test.ts` the warning, and `src/shared/jobQuest.test.ts` the steps.
-`tests/e2e/short-cards.spec.ts` presses them in the real window.
+`src/core/tasks/taskBranches.integration.test.ts` reads the branches from real Git, and `branchLayout.test.ts` holds how they are drawn.
+`tests/e2e/short-cards.spec.ts` and `tests/e2e/branch-drawing.spec.ts` press them in the real window.

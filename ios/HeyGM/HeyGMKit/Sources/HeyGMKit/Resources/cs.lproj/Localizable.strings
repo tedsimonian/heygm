@@ -671,6 +671,10 @@
 "cardAdvanced" = "Pokročilé informace";
 "cardAdvancedAi" = "AI a cena";
 "cardAdvancedAsked" = "Co jsi chtěl/a";
+"cardAdvancedBranchDrawing" = "Větve vaší hry od nejnovějšího uložení";
+"cardAdvancedBranchEmpty" = "Zatím tu není nic uloženo";
+"cardAdvancedBranchGone" = "Tato kopie není na počítači GM, takže její větve nelze nakreslit.";
+"cardAdvancedBranchStarts" = "Začíná zde: %1$@";
 "cardAdvancedClose" = "Zavřít";
 "cardAdvancedCopy" = "Kopie";
 "cardAdvancedCopyGame" = "Vaše hra";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "Pokračovat a doladit ji";
 "gameAndroidNote" = "K otestování hry pro Android potřebujete emulátor Androidu, tedy napodobený telefon v počítači. Později vám ukážu, jak ho nastavit.";
 "gameAnother" = "Začít další hru";
-"gameAnswersMore" = "Odpovědět na další otázky (%1$@)";
-"gameAnswersTitle" = "Co jste mi řekli";
+"gameAnswersAll" = "Odpovědět na všechny";
+"gameAnswersOpen" = "Zatím bez odpovědi, takže vybírá váš GM. Stiskněte otázku a odpovězte sami.";
+"gameAnswersTitle" = "Vaše volby";
 "gameArtistFree" = "Bezplatné balíčky grafiky";
 "gameArtistHave" = "Už nějakou mám";
 "gameArtistHaveEmpty" = "V této složce nejsou žádné soubory. Vyberte jinou.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "3D strategie nebo stavění";
 "gameGenreTitle" = "Jaká hra to je?";
 "gameGenreWhy" = "Stačí ta nejbližší možnost.";
+"gameGoNext" = "Další krok: %1$@";
 "gameGoOn" = "Přejít na: %1$@";
+"gameGoOpen" = "Otevřít plán cesty";
+"gameGoSee" = "Podívejte se, co vzniká";
+"gameGoShow" = "Jste na řadě: ukažte demo";
+"gameGoTry" = "Jste na řadě: zahrajte si prototyp";
 "gameGuideChecked" = "Přečteno na stránkách obchodů %1$@. Obchody svá pravidla mění, proto se před placením podívejte znovu.";
 "gameGuideConsole" = "Každý výrobce konzolí ukáže své kroky, až když vás přijme. Zeptejte se GM, jak se přihlásit.";
 "gameGuideCut" = "Co si nechá obchod";
@@ -3246,7 +3256,6 @@
 "gameReleasedSay" = "Moje hra je venku";
 "gameReleasedTitle" = "Je vaše hra venku?";
 "gameReleasedWhy" = "Poslední kroky v obchodě udělejte sami. GM vás vede a nikdy nezveřejňuje za vás.";
-"gameResume" = "Pokračovat ve hře %1$@";
 "gameRetryHint" = "Dopis odletí, ale v zahradě je teď o jedno světlo méně.";
 "gameRetryTitle" = "Co se stane, když hráč neuspěje?";
 "gameRetryWhy" = "A proč to bude chtít zkusit znovu? Přeskoč to, pokud ve tvé hře nejde prohrát.";
@@ -8770,7 +8779,7 @@
 "settingsLook" = "Tmavý nebo světlý";
 "settingsLookAbout" = "Další motivy jsou ve Vzhledu a zvuku.";
 "settingsMenuPaused" = "Pozastaveno";
-"settingsModelsAutomaticChoice" = "HeyGM vybírá model pro každý úkol. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.";
+"settingsModelsAutomaticChoice" = "HeyGM vybírá model pro každý úkol a sám přechází na nejnovější verzi. Model, který zařadíte sami, zůstane na svém místě. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.";
 "settingsModelsDormantPins" = "Tato připnutí byla před aktualizací vypnutá. HeyGM je nezkusí, dokud je neobnovíte. Chcete-li, aby aplikace HeyGM znovu sama vybírala, kde projekt běží, zvolte v sekci Projekty → Běží na možnost „Automaticky“.";
 "settingsModelsHeading" = "Modely";
 "settingsModelsNone" = "Nejdřív připojte účet AI. Pak tu můžete vybrat modely.";
@@ -8785,6 +8794,7 @@
 "settingsModelsSummaryAlwaysUse" = "připnuté: %1$@ ✱";
 "settingsModelsSummaryNew" = "nové: %1$@";
 "settingsModelsSummaryNotInUse" = "nepoužívané: %1$@";
+"settingsModelsTookOver" = "%2$@ přidal %1$@. HeyGM ho teď používá místo %3$@.";
 "settingsMoreOptions" = "Další možnosti";
 "settingsOffPanelFromProject" = "Z projektu %1$@";
 "settingsOpenNamed" = "Otevřít: %1$@";
@@ -11606,6 +11616,8 @@
 "uiCardStackShowNew" = "Zobrazit další novou kartu";
 "uiCardTaskRecord" = "Záznam úkolu";
 "uiCardViews" = "Zobrazení";
+"uiConfirmBack" = "Zpět";
+"uiConfirmTitle" = "Opravdu?";
 "uiConsentNotNow" = "Teď ne";
 "uiDayMonthAfter" = "Další měsíc";
 "uiDayMonthBefore" = "Předchozí měsíc";

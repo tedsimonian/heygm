@@ -11,6 +11,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button, TextArea } from "../design";
 import { chapterOf, useDesk, withFirstChapters } from "./desk";
+import { KIND_OF_PART, KindMark, type StoryKind } from "./Kind";
 import { Flag, Knob } from "./Knob";
 import { heldIn } from "./pagesOf";
 import { choicesIn, cut, partAbout, partWord, stopWord } from "./partWords";
@@ -43,25 +44,30 @@ function WayCard({
   title,
   about,
   drawing,
+  kind,
   onPick,
   ...rest
 }: {
   title: string;
   about: string;
   drawing?: ReactNode;
+  kind?: StoryKind;
   onPick: () => void;
   "data-story-tells"?: string;
   "data-story-begin"?: string;
 }) {
   return (
-    <button type="button" data-story-big="" {...rest} onClick={onPick}>
+    <button type="button" data-story-big="" data-story-kind={kind} {...rest} onClick={onPick}>
       {drawing ? (
         <span data-story-drawing="" aria-hidden="true">
           {drawing}
         </span>
       ) : null}
       <span>
-        <b>{title}</b>
+        <b>
+          {kind && !drawing ? <KindMark kind={kind} /> : null}
+          {title}
+        </b>
         <small>{about}</small>
       </span>
     </button>
@@ -115,6 +121,7 @@ export function Choose({ onWay, onNone }: { onWay: (way: Way) => void; onNone: (
       <div data-story-bigs="four">
         <WayCard
           data-story-tells="chapters"
+          kind="happens"
           title={m.storyWayChapters()}
           about={m.storyWayChaptersAbout()}
           drawing={DRAWN.chapters}
@@ -122,6 +129,7 @@ export function Choose({ onWay, onNone }: { onWay: (way: Way) => void; onNone: (
         />
         <WayCard
           data-story-tells="open"
+          kind="places"
           title={m.storyWayOpen()}
           about={m.storyWayOpenAbout()}
           drawing={DRAWN.open}
@@ -129,6 +137,7 @@ export function Choose({ onWay, onNone }: { onWay: (way: Way) => void; onNone: (
         />
         <WayCard
           data-story-tells="items"
+          kind="items"
           title={m.storyWayItems()}
           about={m.storyWayItemsAbout()}
           drawing={DRAWN.items}
@@ -193,11 +202,15 @@ export function Parts({ onDone }: { onDone: () => void }) {
               role="switch"
               aria-checked={checked}
               data-story-part={part}
+              data-story-kind={KIND_OF_PART[part]}
               onClick={() => turn(part)}
             >
               <i data-story-switch="" aria-hidden="true" />
               <span>
-                <b>{partWord(part)}</b>
+                <b>
+                  <KindMark kind={KIND_OF_PART[part]} />
+                  {partWord(part)}
+                </b>
                 <small>{partAbout(part)}</small>
                 {count > 0 ? (
                   <small data-story-held="">
@@ -246,6 +259,7 @@ export function Begin({
               <Knob stop={stop} />
               <WayCard
                 data-story-begin={stop.at}
+                kind="happens"
                 title={title(stop)}
                 about={about[stop.at]}
                 onPick={() => ask({ type: "event", stop: i })}
@@ -259,6 +273,7 @@ export function Begin({
         {parts.includes("people") ? (
           <WayCard
             data-story-begin="person"
+            kind="people"
             title={m.storyBeginPerson()}
             about={m.storyBeginPersonAbout()}
             onPick={() => ask({ type: "person" })}
@@ -267,6 +282,7 @@ export function Begin({
         {parts.includes("places") ? (
           <WayCard
             data-story-begin="place"
+            kind="places"
             title={m.storyBeginPlace()}
             about={m.storyBeginPlaceAbout()}
             onPick={() => ask({ type: "place" })}
@@ -275,6 +291,7 @@ export function Begin({
         {parts.includes("lore") ? (
           <WayCard
             data-story-begin="lore"
+            kind="lore"
             title={m.storyBeginLore()}
             about={m.storyBeginLoreAbout()}
             onPick={() => ask({ type: "lore" })}
@@ -298,10 +315,10 @@ export function Begin({
 
 const DEALT = ["who", "where", "trouble"] as const;
 type Dealt = (typeof DEALT)[number];
-const IDEAS: Record<Dealt, { title: () => string; ideas: () => string }> = {
-  who: { title: m.storyBeginPerson, ideas: m.storyDealWho },
-  where: { title: m.storyBeginPlace, ideas: m.storyDealWhere },
-  trouble: { title: m.storyDealHappens, ideas: m.storyDealTrouble },
+const IDEAS: Record<Dealt, { kind: StoryKind; title: () => string; ideas: () => string }> = {
+  who: { kind: "people", title: m.storyBeginPerson, ideas: m.storyDealWho },
+  where: { kind: "places", title: m.storyBeginPlace, ideas: m.storyDealWhere },
+  trouble: { kind: "happens", title: m.storyDealHappens, ideas: m.storyDealTrouble },
 };
 
 /** Three ideas that never met, for somebody who has none yet. No AI and no cost. */
@@ -361,17 +378,26 @@ export function Deal({ onBack, onUse }: { onBack: () => void; onUse: () => void 
   return (
     <section data-story-stack="loose" data-story-dealt="" aria-label={m.storyDealTitle()}>
       <Title title={m.storyDealTitle()}>{m.storyDealBody()}</Title>
-      <div data-story-bigs="">
+      <div data-story-bigs="" data-card-row="">
         {DEALT.map((card) => (
-          <article key={card} data-story-idea="" data-kept={kept.includes(card) || undefined}>
-            <h3>{IDEAS[card].title()}</h3>
+          <article
+            key={card}
+            data-story-idea=""
+            data-story-kind={IDEAS[card].kind}
+            data-kept={kept.includes(card) || undefined}
+          >
+            <h3>
+              <KindMark kind={IDEAS[card].kind} />
+              {IDEAS[card].title()}
+            </h3>
             <p key={cards[card]} data-story-come="">
               {idea(card)}
             </p>
-            <div>
+            <div data-card-foot="">
               <Button
                 size="sm"
                 variant="secondary"
+                data-story-kind={IDEAS[card].kind}
                 aria-pressed={kept.includes(card)}
                 onClick={() =>
                   setKept(

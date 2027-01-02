@@ -671,6 +671,10 @@
 "cardAdvanced" = "Informacje zaawansowane";
 "cardAdvancedAi" = "AI i koszt";
 "cardAdvancedAsked" = "Twoja prośba";
+"cardAdvancedBranchDrawing" = "Gałęzie twojej gry, od najnowszego zapisu";
+"cardAdvancedBranchEmpty" = "Nic tu jeszcze nie zapisano";
+"cardAdvancedBranchGone" = "Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.";
+"cardAdvancedBranchStarts" = "Zaczyna się tutaj: %1$@";
 "cardAdvancedClose" = "Zamknij";
 "cardAdvancedCopy" = "Kopia";
 "cardAdvancedCopyGame" = "Twoja gra";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "Przejdź do szlifowania";
 "gameAndroidNote" = "Aby przetestować grę na Androida, potrzebujesz emulatora Androida, czyli udawanego telefonu na komputerze. Później mogę pokazać, jak go skonfigurować.";
 "gameAnother" = "Zacznij kolejną grę";
-"gameAnswersMore" = "Odpowiedz na więcej pytań (%1$@)";
-"gameAnswersTitle" = "Co już wiem od ciebie";
+"gameAnswersAll" = "Odpowiedz na wszystkie";
+"gameAnswersOpen" = "Brak odpowiedzi, więc wybiera twój GM. Naciśnij pytanie, aby odpowiedzieć samodzielnie.";
+"gameAnswersTitle" = "Twoje wybory";
 "gameArtistFree" = "Darmowe paczki grafik";
 "gameArtistHave" = "Już ją mam";
 "gameArtistHaveEmpty" = "W tym folderze nie ma plików. Wybierz inny.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "Strategia lub budowanie 3D";
 "gameGenreTitle" = "Jaka to gra?";
 "gameGenreWhy" = "Wystarczy najbliższa odpowiedź.";
+"gameGoNext" = "Następny krok: %1$@";
 "gameGoOn" = "Przejdź do: %1$@";
+"gameGoOpen" = "Otwórz mapę drogi";
+"gameGoSee" = "Zobacz, co powstaje";
+"gameGoShow" = "Twoja kolej: pokaż demo";
+"gameGoTry" = "Twoja kolej: zagraj w prototyp";
 "gameGuideChecked" = "Przeczytane na stronach sklepów %1$@. Sklepy zmieniają zasady, więc sprawdź jeszcze raz przed zapłatą.";
 "gameGuideConsole" = "Każdy producent konsol pokazuje swoje kroki dopiero po przyjęciu cię. Zapytaj GM, jak się zgłosić.";
 "gameGuideCut" = "Ile zatrzymuje sklep";
@@ -3246,7 +3256,6 @@
 "gameReleasedSay" = "Moja gra już wyszła";
 "gameReleasedTitle" = "Czy twoja gra już wyszła?";
 "gameReleasedWhy" = "Ostatnie kroki w sklepie należą do ciebie. GM prowadzi i nigdy nie publikuje za ciebie.";
-"gameResume" = "Wznów %1$@";
 "gameRetryHint" = "List odlatuje, ale w ogrodzie jest teraz o jedno światło mniej.";
 "gameRetryTitle" = "Co się dzieje, gdy graczowi się nie uda?";
 "gameRetryWhy" = "I dlaczego zechce spróbować jeszcze raz? Pomiń to, jeśli w twojej grze nie da się przegrać.";
@@ -8770,7 +8779,7 @@
 "settingsLook" = "Ciemny lub jasny";
 "settingsLookAbout" = "Więcej motywów jest w sekcji Wygląd i dźwięk.";
 "settingsMenuPaused" = "Pauza";
-"settingsModelsAutomaticChoice" = "HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.";
+"settingsModelsAutomaticChoice" = "HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.";
 "settingsModelsDormantPins" = "Te przypięcia były wyłączone przed aktualizacją. HeyGM nie będzie ich próbować, dopóki ich nie przywrócisz. Aby HeyGM znów wybierało, gdzie działa projekt, wybierz „Automatycznie” w Projekty → Działa na.";
 "settingsModelsHeading" = "Modele";
 "settingsModelsNone" = "Najpierw połącz konto AI. Potem wybierzesz tu modele.";
@@ -8785,6 +8794,7 @@
 "settingsModelsSummaryAlwaysUse" = "przypięte: %1$@ ✱";
 "settingsModelsSummaryNew" = "nowe: %1$@";
 "settingsModelsSummaryNotInUse" = "nieużywane: %1$@";
+"settingsModelsTookOver" = "%2$@ ma nowy model %1$@. HeyGM używa go teraz zamiast %3$@.";
 "settingsMoreOptions" = "Więcej opcji";
 "settingsOffPanelFromProject" = "Z %1$@";
 "settingsOpenNamed" = "Otwórz: %1$@";
@@ -11606,6 +11616,8 @@
 "uiCardStackShowNew" = "Pokaż następną nową kartę";
 "uiCardTaskRecord" = "Dziennik zadania";
 "uiCardViews" = "Widoki";
+"uiConfirmBack" = "Wróć";
+"uiConfirmTitle" = "Na pewno?";
 "uiConsentNotNow" = "Nie teraz";
 "uiDayMonthAfter" = "Następny miesiąc";
 "uiDayMonthBefore" = "Poprzedni miesiąc";

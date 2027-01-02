@@ -30,7 +30,7 @@ so a draft,
 a recording,
 a call and files live on while the chat is closed.
 Talk to your GM,
-in the row under the board after Resume and Play,
+in the row under the board after the button that goes on and Play,
 opens it,
 as does everything that asks for the message box:
 its key,
@@ -41,7 +41,14 @@ a dropped file.
 Four buttons over an empty box each start a message for the person to finish.
 
 The row under the board (`game/GoOn.tsx`) keeps this game's own buttons together at its start:
-Resume with the game's name and its step as a badge, Play once there is something to play, and Talk to your GM.
+the game's name with its step as a badge, one button that says what is true now, Play once there is something to play, and Talk to your GM.
+That button opens the Roadmap, and `onwardOf` picks its words in this order:
+work that waits for the person ("Your turn"),
+work going on ("See what's being built"; a resting helper builds nothing),
+a prototype or a demo that is ready to play,
+and then the step that is next ("Next step: Polish"), where the badge would say the same and is left out.
+A long name is cut before the button's words are, and beside the message box the badge is left out.
+It is yellow unless helpers are at work, since that needs nobody; then it is a plain button with the blue light.
 New Game stands apart at its end.
 With the message box under it the row is as wide as the box.
 

@@ -5,6 +5,7 @@ import { seedProject } from "../../src/core/workspace/seedProject";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { emptyContent, type StoryContent } from "../../src/shared/story/types";
 import { scratchDir } from "../helpers/scratchDirs";
+import { unevenCardRows } from "./cardRows";
 import { launchApp } from "./launch";
 import { readSavedData } from "./savedData";
 import {
@@ -228,6 +229,8 @@ test("a game shows the story tools it needs, and each does what it says", async 
       await expect(
         screen.locator("[data-story-found-on]", { hasText: "Burned ring" }),
       ).toContainText(m.storyStateApproved());
+      // One approved and one not: the two cards still end on one line.
+      expect(await unevenCardRows(page)).toEqual([]);
     });
 
     await test.step("the line that fits best is said", async () => {

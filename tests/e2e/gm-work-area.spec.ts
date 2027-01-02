@@ -48,20 +48,24 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
     // The row under the board stays one line, which the board keeps clear of, whatever the name.
     const row = page.locator("[data-game-go-on]").getByRole("button");
     await expect(row).toHaveText([
-      new RegExp(`${m.gameResume({ name: "Frog Hops" })}.*${m.gameStepIdea()}$`),
       // The pen that changes the name has a picture and no word.
       "",
+      m.gameGoNext({ step: m.gameStepIdea() }),
       m.shellSideTalk(),
       m.gameNew(),
     ]);
-    await expect(row.first().locator("[data-game-step-badge]")).toBeInViewport({ ratio: 1 });
-    const [first, pen, talk, last] = await Promise.all(
+    // The long name gives way, and what the button says stays whole.
+    await expect(page.locator("[data-game-go-on]").getByText(/^Frog Hops/)).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(row.nth(1)).toBeInViewport({ ratio: 1 });
+    const [pen, first, talk, last] = await Promise.all(
       [0, 1, 2, 3].map((at) => row.nth(at).boundingBox()),
     );
-    if (!first || !pen || !talk || !last) throw new Error("The row under the board is not whole");
+    if (!pen || !first || !talk || !last) throw new Error("The row under the board is not whole");
     expect(first.y).toBe(last.y);
     // A new game stands apart from this game's own buttons.
-    expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (pen.x + pen.width));
+    expect(last.x - (talk.x + talk.width)).toBeGreaterThan(talk.x - (first.x + first.width));
 
     const art = m.studioPlaceArt();
     await pressKey(place(page, "art"), "Enter");
@@ -76,14 +80,14 @@ test("a picture asked from Art stands at Art, though the GM forgot to say so", a
       .poll(() => forgottenAreaCalls.areas, { timeout: 30_000 })
       .toEqual([undefined, "art"]);
     await pressKey(place(page, "art"), "Enter");
-    const coin = list(page).locator("[data-studio-closer-gm]").filter({ hasText: COIN_TITLE });
+    const coin = list(page).locator("[data-studio-closer-helper]").filter({ hasText: COIN_TITLE });
     await expect(coin).toBeVisible({ timeout: 30_000 });
     await expect(coin).toContainText("Art guy");
     await page.keyboard.press("Escape");
 
     await pressKey(place(page, "code"), "Enter");
     await expect(list(page)).toHaveAttribute("data-studio-closer", "code");
-    await expect(list(page).locator("[data-studio-closer-gm]")).toHaveCount(0);
+    await expect(list(page).locator("[data-studio-closer-helper]")).toHaveCount(0);
   } finally {
     await close();
   }

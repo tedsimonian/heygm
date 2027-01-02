@@ -671,6 +671,10 @@
 "cardAdvanced" = "معلومات متقدمة";
 "cardAdvancedAi" = "الذكاء الاصطناعي والتكلفة";
 "cardAdvancedAsked" = "ما طلبته";
+"cardAdvancedBranchDrawing" = "فروع لعبتك، الأحدث حفظًا أولًا";
+"cardAdvancedBranchEmpty" = "لا شيء محفوظ هنا بعد";
+"cardAdvancedBranchGone" = "هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.";
+"cardAdvancedBranchStarts" = "يبدأ هنا: %1$@";
 "cardAdvancedClose" = "إغلاق";
 "cardAdvancedCopy" = "النسخة";
 "cardAdvancedCopyGame" = "لعبتك";
@@ -2686,8 +2690,9 @@
 "gameAfterWholeSub" = "تابع إلى الصقل";
 "gameAndroidNote" = "لاختبار لعبة على Android تحتاج إلى محاكي Android، أي هاتف افتراضي على حاسوبك. يمكنني أن أريك طريقة إعداده لاحقًا.";
 "gameAnother" = "ابدأ لعبة أخرى";
-"gameAnswersMore" = "أجب عن أسئلة أخرى (%1$@)";
-"gameAnswersTitle" = "ما أخبرتني به";
+"gameAnswersAll" = "أجب عن كل الأسئلة";
+"gameAnswersOpen" = "لا إجابة بعد، لذلك يختار GM. اضغط على سؤال لتجيب عنه بنفسك.";
+"gameAnswersTitle" = "اختياراتك";
 "gameArtistFree" = "حزم رسوم مجانية";
 "gameArtistHave" = "لديّ بعضها بالفعل";
 "gameArtistHaveEmpty" = "لا توجد ملفات في هذا المجلد. اختر مجلدًا آخر.";
@@ -2892,7 +2897,12 @@
 "gameGenreStrategy3d" = "استراتيجية أو بناء ثلاثي الأبعاد";
 "gameGenreTitle" = "ما نوع اللعبة؟";
 "gameGenreWhy" = "يكفي اختيار الأقرب.";
+"gameGoNext" = "الخطوة التالية: %1$@";
 "gameGoOn" = "الانتقال إلى: %1$@";
+"gameGoOpen" = "افتح خارطة الطريق";
+"gameGoSee" = "شاهد ما يُبنى الآن";
+"gameGoShow" = "دورك: اعرض العرض التجريبي";
+"gameGoTry" = "دورك: العب النموذج الأولي";
 "gameGuideChecked" = "قُرئت من صفحات المتاجر نفسها في %1$@. تغيّر المتاجر قواعدها، فانظر مرة أخرى قبل أن تدفع.";
 "gameGuideConsole" = "لا يعرض كل صانع أجهزة ألعاب خطواته إلا بعد أن يقبلك. اسأل GM كيف تقدّم الطلب.";
 "gameGuideCut" = "ما يحتفظ به المتجر";
@@ -3246,7 +3256,6 @@
 "gameReleasedSay" = "لعبتي صدرت";
 "gameReleasedTitle" = "هل صدرت لعبتك؟";
 "gameReleasedWhy" = "أنجز الخطوات الأخيرة في المتجر بنفسك. GM يرشدك ولا ينشر نيابة عنك أبدًا.";
-"gameResume" = "استأنف %1$@";
 "gameRetryHint" = "تطير الرسالة بعيدًا، لكن في الحديقة الآن ضوء أقل.";
 "gameRetryTitle" = "ماذا يحدث عندما يفشل اللاعب؟";
 "gameRetryWhy" = "ولماذا سيرغب في المحاولة مرة أخرى؟ تخطَّ هذا السؤال إن لم يكن الفشل ممكنًا في لعبتك.";
@@ -8770,7 +8779,7 @@
 "settingsLook" = "داكن أو فاتح";
 "settingsLookAbout" = "توجد سمات أخرى في المظهر والصوت.";
 "settingsMenuPaused" = "متوقف مؤقتًا";
-"settingsModelsAutomaticChoice" = "يختار HeyGM نموذجًا لكل مهمة. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.";
+"settingsModelsAutomaticChoice" = "يختار HeyGM نموذجًا لكل مهمة وينتقل إلى أحدث إصدار من تلقاء نفسه. أما النموذج الذي تضعه بنفسك فيبقى في مكانه. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.";
 "settingsModelsDormantPins" = "لم تكن هذه النماذج المثبّتة مفعّلة قبل التحديث. لن يجرّبها HeyGM حتى تستعيدها. ليختار HeyGM حاسوب المشروع مجددًا، اختر «تلقائي» في المشاريع ← التشغيل على.";
 "settingsModelsHeading" = "النماذج";
 "settingsModelsNone" = "وصّل حساب ذكاء اصطناعي أولًا، ثم يمكنك اختيار النماذج هنا.";
@@ -8785,6 +8794,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ مثبّتة ✱";
 "settingsModelsSummaryNew" = "جديدة: %1$@";
 "settingsModelsSummaryNotInUse" = "غير مستخدمة: %1$@";
+"settingsModelsTookOver" = "أضاف %2$@ النموذج %1$@. يستخدمه HeyGM الآن بدلًا من %3$@.";
 "settingsMoreOptions" = "خيارات أخرى";
 "settingsOffPanelFromProject" = "من %1$@";
 "settingsOpenNamed" = "فتح %1$@";
@@ -11606,6 +11616,8 @@
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";
 "uiCardTaskRecord" = "سجل المهمة";
 "uiCardViews" = "طرق العرض";
+"uiConfirmBack" = "رجوع";
+"uiConfirmTitle" = "هل أنت متأكد؟";
 "uiConsentNotNow" = "ليس الآن";
 "uiDayMonthAfter" = "الشهر التالي";
 "uiDayMonthBefore" = "الشهر السابق";

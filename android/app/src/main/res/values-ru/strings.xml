@@ -872,6 +872,16 @@
     <string name="cardAdvanced">Подробности для опытных</string>
     <string name="cardAdvancedAi">ИИ и цена</string>
     <string name="cardAdvancedAsked">Твоя просьба</string>
+    <string name="cardAdvancedBranchDrawing">Ветки вашей игры, сначала новые сохранения</string>
+    <string name="cardAdvancedBranchEmpty">Здесь пока ничего не сохранено</string>
+    <string name="cardAdvancedBranchGone">Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="one">Ещё %1$s сохранение</item>
+        <item quantity="few">Ещё %1$s сохранения</item>
+        <item quantity="many">Ещё %1$s сохранений</item>
+        <item quantity="other">Ещё %1$s сохранения</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">Начинается здесь: %1$s</string>
     <string name="cardAdvancedClose">Закрыть</string>
     <string name="cardAdvancedCopy">Копия</string>
     <string name="cardAdvancedCopyGame">Ваша игра</string>
@@ -3325,8 +3335,9 @@
     <string name="gameAfterWholeSub">Перейти к доводке</string>
     <string name="gameAndroidNote">Чтобы проверить игру для Android, нужен эмулятор Android, то есть имитация телефона на компьютере. Позже я покажу, как его настроить.</string>
     <string name="gameAnother">Начать ещё одну игру</string>
-    <string name="gameAnswersMore">Ответить ещё на вопросы (%1$s)</string>
-    <string name="gameAnswersTitle">Что вы мне рассказали</string>
+    <string name="gameAnswersAll">Ответить на все</string>
+    <string name="gameAnswersOpen">Ответа пока нет, поэтому выбирает ваш GM. Нажмите на вопрос, чтобы ответить самим.</string>
+    <string name="gameAnswersTitle">Ваш выбор</string>
     <string name="gameArtistFree">Бесплатные наборы графики</string>
     <string name="gameArtistHave">У меня уже есть</string>
     <string name="gameArtistHaveEmpty">В этой папке нет файлов. Выберите другую.</string>
@@ -3543,7 +3554,12 @@
     <string name="gameGenreStrategy3d">3D-стратегия или строительство</string>
     <string name="gameGenreTitle">Что это за игра?</string>
     <string name="gameGenreWhy">Достаточно самого похожего варианта.</string>
+    <string name="gameGoNext">Следующий шаг: %1$s</string>
     <string name="gameGoOn">Дальше: %1$s</string>
+    <string name="gameGoOpen">Открыть дорожную карту</string>
+    <string name="gameGoSee">Посмотреть, что создаётся</string>
+    <string name="gameGoShow">Ваш ход: покажите демо</string>
+    <string name="gameGoTry">Ваш ход: сыграйте в прототип</string>
     <string name="gameGuideChecked">Прочитано на страницах магазинов %1$s. Магазины меняют правила, поэтому проверьте ещё раз перед оплатой.</string>
     <string name="gameGuideConsole">Каждый производитель консолей показывает свои шаги только после того, как примет вас. Спросите GM, как подать заявку.</string>
     <string name="gameGuideCut">Что оставляет себе магазин</string>
@@ -3903,7 +3919,6 @@
     <string name="gameReleasedSay">Моя игра вышла</string>
     <string name="gameReleasedTitle">Ваша игра вышла?</string>
     <string name="gameReleasedWhy">Последние шаги в магазине сделайте сами. GM помогает и никогда не публикует за вас.</string>
-    <string name="gameResume">Продолжить %1$s</string>
     <string name="gameRetryHint">Письмо уносит ветром, но в саду теперь на один огонёк меньше.</string>
     <string name="gameRetryTitle">Что происходит, когда игрок проигрывает?</string>
     <string name="gameRetryWhy">И почему ему захочется попробовать ещё раз? Пропустите, если в вашей игре нельзя проиграть.</string>
@@ -10525,7 +10540,7 @@
     <string name="settingsLook">Тёмный или светлый</string>
     <string name="settingsLookAbout">Другие темы — в разделе «Вид и звук».</string>
     <string name="settingsMenuPaused">На паузе</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM выбирает модель для каждой задачи и сам переходит на новейшую версию. Модель, которую вы разместили сами, остаётся на месте. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.</string>
     <string name="settingsModelsDormantPins">Эти закрепления были выключены до обновления. HeyGM не будет их пробовать, пока вы их не восстановите. Чтобы HeyGM снова сам выбирал, где работает проект, выберите «Автоматически» в разделе «Проекты → Работает на».</string>
     <string name="settingsModelsHeading">Модели</string>
     <string name="settingsModelsNone">Сначала подключите аккаунт ИИ. Потом здесь можно будет выбрать модели.</string>
@@ -10540,6 +10555,7 @@
     <string name="settingsModelsSummaryAlwaysUse">закреплено: %1$s ✱</string>
     <string name="settingsModelsSummaryNew">новых: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">не используется: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s: добавлена модель %1$s. Теперь HeyGM использует её вместо %3$s.</string>
     <string name="settingsMoreOptions">Ещё параметры</string>
     <string name="settingsOffPanelFromProject">Из %1$s</string>
     <string name="settingsOpenNamed">Открыть: %1$s</string>
@@ -13835,6 +13851,8 @@
     <string name="uiCardStackShowNew">Показать следующую новую карточку</string>
     <string name="uiCardTaskRecord">Журнал задачи</string>
     <string name="uiCardViews">Виды</string>
+    <string name="uiConfirmBack">Назад</string>
+    <string name="uiConfirmTitle">Вы уверены?</string>
     <string name="uiConsentNotNow">Не сейчас</string>
     <string name="uiDayMonthAfter">Следующий месяц</string>
     <string name="uiDayMonthBefore">Предыдущий месяц</string>

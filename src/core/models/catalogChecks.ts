@@ -1,11 +1,10 @@
 import {
   catalogDigest,
+  deadStarters,
   describeDigest,
   familyHeads,
-  staleDefaults,
   vanishedFamilies,
 } from "@shared/modelListing";
-import { STARTER_SLOTS } from "@shared/modelSlots";
 
 /**
  * The live catalog checks' one contract (docs/model-lists.md), shared by
@@ -13,12 +12,14 @@ import { STARTER_SLOTS } from "@shared/modelSlots";
  * asserts the same things and none fails on a mere catalog addition.
  *
  * It FAILS on what would break or quietly stale a default:
- * - a starter id the catalog no longer serves (a dead default);
+ * - a starter family the catalog no longer serves (a dead default);
  * - an id on a shipped list the catalog no longer serves (dead listed);
- * - a starter a generation behind its family, unless HELD_BACK says why;
  * - a tracked id the catalog no longer serves at all;
  * - for a hand-kept list (Claude's), a family whose newest generation the
  *   list does not name - an earlier task's shape.
+ *
+ * A newer generation of a starter's family is no failure: the app moves the
+ * starting levels to it by itself ("The newest generation takes over").
  *
  * Everything else - older generations re-listed, ids nobody tracks - is the
  * DIGEST: printed for a person at every run, never a failure.
@@ -38,9 +39,7 @@ export type CatalogCheck = { failures: string[]; digest: string };
 export function checkCatalog(input: CatalogCheckInput): CatalogCheck {
   const served = new Set(input.served);
   const failures: string[] = [];
-  const deadDefaults = Object.keys(STARTER_SLOTS[input.providerId] ?? {}).filter(
-    (id) => !served.has(id),
-  );
+  const deadDefaults = deadStarters(input.providerId, input.served);
   if (deadDefaults.length > 0) {
     failures.push(
       `Dead default in STARTER_SLOTS["${input.providerId}"] (no longer served): ${deadDefaults.join(", ")}`,
@@ -50,12 +49,6 @@ export function checkCatalog(input: CatalogCheckInput): CatalogCheck {
   if (deadListed.length > 0) {
     failures.push(
       `Dead id on ${input.providerId}'s shipped list (no longer served): ${deadListed.join(", ")}`,
-    );
-  }
-  for (const stale of staleDefaults(input.providerId, input.served)) {
-    if (stale.heldBack) continue;
-    failures.push(
-      `Default a generation behind: ${input.providerId} serves ${stale.newer} newer than the starter ${stale.id} - move STARTER_SLOTS to it, or add a HELD_BACK entry saying why not`,
     );
   }
   const vanished = vanishedFamilies(input.providerId, input.served);

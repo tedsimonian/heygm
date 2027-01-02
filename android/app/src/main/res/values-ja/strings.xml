@@ -773,6 +773,13 @@
     <string name="cardAdvanced">詳細情報</string>
     <string name="cardAdvancedAi">AIと費用</string>
     <string name="cardAdvancedAsked">あなたのお願い</string>
+    <string name="cardAdvancedBranchDrawing">ゲームのブランチ(新しい保存が先)</string>
+    <string name="cardAdvancedBranchEmpty">まだ何も保存されていません</string>
+    <string name="cardAdvancedBranchGone">このコピーはGMのコンピューターにないため、ブランチを描けません。</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">ほか%1$s件の保存</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">ここから開始: %1$s</string>
     <string name="cardAdvancedClose">閉じる</string>
     <string name="cardAdvancedCopy">コピー</string>
     <string name="cardAdvancedCopyGame">あなたのゲーム</string>
@@ -3007,8 +3014,9 @@
     <string name="gameAfterWholeSub">次に進んで磨き上げる</string>
     <string name="gameAndroidNote">Android ゲームを試すには、Android エミュレーター（コンピューター上の仮のスマートフォン）が必要です。設定方法はあとでご案内します。</string>
     <string name="gameAnother">別のゲームを始める</string>
-    <string name="gameAnswersMore">もっと質問に答える（%1$s）</string>
-    <string name="gameAnswersTitle">教えてもらったこと</string>
+    <string name="gameAnswersAll">すべてに答える</string>
+    <string name="gameAnswersOpen">まだ答えがないため、GMが選びます。自分で答えたい質問を押してください。</string>
+    <string name="gameAnswersTitle">選んだこと</string>
     <string name="gameArtistFree">無料のアート素材</string>
     <string name="gameArtistHave">もう持っています</string>
     <string name="gameArtistHaveEmpty">このフォルダにはファイルがありません。別のフォルダを選んでください。</string>
@@ -3219,7 +3227,12 @@
     <string name="gameGenreStrategy3d">3D 戦略・建設</string>
     <string name="gameGenreTitle">どんな種類のゲームですか？</string>
     <string name="gameGenreWhy">いちばん近いもので大丈夫です。</string>
+    <string name="gameGoNext">次のステップ：%1$s</string>
     <string name="gameGoOn">次へ：%1$s</string>
+    <string name="gameGoOpen">ロードマップを開く</string>
+    <string name="gameGoSee">作っているものを見る</string>
+    <string name="gameGoShow">あなたの番：デモを見せる</string>
+    <string name="gameGoTry">あなたの番：プロトタイプで遊ぶ</string>
     <string name="gameGuideChecked">%1$s にストア自身のページで確かめました。ストアの決まりは変わるので、支払う前にもう一度見てください。</string>
     <string name="gameGuideConsole">ゲーム機のメーカーは、あなたを受け入れてから手順を見せます。申し込み方は GM に聞いてください。</string>
     <string name="gameGuideCut">ストアの取り分</string>
@@ -3576,7 +3589,6 @@
     <string name="gameReleasedSay">ゲームを公開した</string>
     <string name="gameReleasedTitle">ゲームは公開されましたか？</string>
     <string name="gameReleasedWhy">ストアでの最後の手順は自分で行います。GM は案内しますが、代わりに公開することはありません。</string>
-    <string name="gameResume">%1$s を再開</string>
     <string name="gameRetryHint">手紙は飛ばされてしまいますが、庭の明かりが 1 つ減ります。</string>
     <string name="gameRetryTitle">失敗すると何が起きますか？</string>
     <string name="gameRetryWhy">そして、なぜもう一度やりたくなるのでしょうか？失敗のないゲームなら、この質問は飛ばしてください。</string>
@@ -9649,7 +9661,7 @@
     <string name="settingsLook">ダークかライトか</string>
     <string name="settingsLookAbout">ほかのテーマは「見た目と音」にあります。</string>
     <string name="settingsMenuPaused">一時停止中</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM はタスクごとにモデルを選び、最新バージョンへ自動で切り替えます。自分で配置したモデルはそのまま残ります。タスクにモデルを指定するか、先に試すモデルを固定できます。</string>
     <string name="settingsModelsDormantPins">これらの固定はアップデート前に無効でした。復元するまで HeyGM はこれらを試しません。プロジェクトの実行先を再び HeyGM に任せるには、「プロジェクト」→「実行先」で「自動」を選択します。</string>
     <string name="settingsModelsHeading">モデル</string>
     <string name="settingsModelsNone">先に AI アカウントを接続してください。その後ここでモデルを選べます。</string>
@@ -9664,6 +9676,7 @@
     <string name="settingsModelsSummaryAlwaysUse">固定 ✱ %1$s件</string>
     <string name="settingsModelsSummaryNew">%1$s個が新規</string>
     <string name="settingsModelsSummaryNotInUse">%1$s個が未使用</string>
+    <string name="settingsModelsTookOver">%2$s に %1$s が追加されました。HeyGM は今後 %3$s の代わりにこれを使います。</string>
     <string name="settingsMoreOptions">その他のオプション</string>
     <string name="settingsOffPanelFromProject">%1$s から</string>
     <string name="settingsOpenNamed">%1$sを開く</string>
@@ -12722,6 +12735,8 @@
     <string name="uiCardStackShowNew">次の新着カードを表示</string>
     <string name="uiCardTaskRecord">タスクの記録</string>
     <string name="uiCardViews">表示</string>
+    <string name="uiConfirmBack">戻る</string>
+    <string name="uiConfirmTitle">本当によろしいですか？</string>
     <string name="uiConsentNotNow">今はしない</string>
     <string name="uiDayMonthAfter">次の月</string>
     <string name="uiDayMonthBefore">前の月</string>

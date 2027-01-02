@@ -1,0 +1,16 @@
+{
+  "bump": "minor",
+  "entries": [
+    {
+      "id": "branches-as-a-git-tree",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "See where each copy of your game started",
+      "body": "Copy, in Advanced information, now draws the real branches of your game. Each one has its own color, every save is a point, and the point where a copy started says so. Other open copies show beside it.",
+      "noDocsSite": "No page of the docs site describes the Copy tab.",
+      "noPicture": "The drawing is made from each game's own saves.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

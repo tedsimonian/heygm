@@ -12,7 +12,7 @@ import {
   codexListReader,
   putServedCodexClientVersion,
 } from "./piAccountLists";
-import { createServedStarters, STARTERS_REFRESH_MS } from "./servedStarters";
+import { CODEX_RELEASE_URL, createServedStarters, STARTERS_REFRESH_MS } from "./servedStarters";
 
 afterEach(() => {
   putServedStarters(null);
@@ -48,6 +48,8 @@ const claude = account("anthropic-claude", Object.keys(STARTER_SLOTS["anthropic-
 function feed(...answers: (Response | Error)[]) {
   const calls: string[] = [];
   const fetchImpl = (async (input: string | URL | Request) => {
+    // Codex's release is asked beside the file; these tests answer the file alone.
+    if (String(input) === CODEX_RELEASE_URL) throw new TypeError("fetch failed");
     calls.push(String(input));
     const next = answers.shift();
     if (!next) throw new Error("no answer left");
@@ -295,5 +297,61 @@ describe("the served Codex client version", () => {
     expect(slots.slotsOf({ provider: "openai-codex", id: "gpt-6.1-terra" })).toEqual(
       STARTER_SLOTS["openai-codex"]?.["gpt-6.1-terra"],
     );
+  });
+
+  // Ted, 2027-01-02: new models show "without a patch or an update from us".
+  describe("with Codex's own newest release", () => {
+    /** The served file and the package registry, each answering as named. */
+    const answering = (file: Response | Error, release: Response | Error) =>
+      (async (input: string | URL | Request) => {
+        const answer = String(input) === CODEX_RELEASE_URL ? release : file;
+        if (answer instanceof Error) throw answer;
+        return answer.clone();
+      }) as typeof fetch;
+    const missing = new Response("404: Not Found", { status: 404 });
+    const askedAs = async () => {
+      const codex = codexList();
+      await codex.read();
+      return codex.asked;
+    };
+
+    it("asks as the newest release when nobody serves a file", async () => {
+      const { settings, clock } = setup([]);
+      const fetchImpl = answering(missing, json({ version: "0.180.0" }));
+      await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+      expect(await askedAs()).toEqual(["0.180.0"]);
+
+      // Kept for a start with no network.
+      putServedCodexClientVersion(undefined);
+      const offline = answering(new TypeError("fetch failed"), new TypeError("fetch failed"));
+      await createServedStarters({ settings, fetchImpl: offline, now: clock }).refresh();
+      expect(await askedAs()).toEqual(["0.180.0"]);
+    });
+
+    it("takes the newer of the file's version and the release", async () => {
+      const { settings, clock } = setup([]);
+      const fetchImpl = answering(
+        json({ ...served, codexClientVersion: "0.181.0" }),
+        json({ version: "0.180.0" }),
+      );
+      await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+      expect(await askedAs()).toEqual(["0.181.0"]);
+    });
+
+    it("counts the release when the file does not answer", async () => {
+      const { settings, clock } = setup([]);
+      const fetchImpl = answering(new TypeError("fetch failed"), json({ version: "0.180.0" }));
+      await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+      expect(await askedAs()).toEqual(["0.180.0"]);
+    });
+
+    it("keeps the shipped version when the registry names no plain version", async () => {
+      for (const answer of [json({ version: "0.181.0-alpha.1" }), json(null), missing]) {
+        const { settings, clock } = setup([]);
+        const fetchImpl = answering(missing, answer);
+        await createServedStarters({ settings, fetchImpl, now: clock }).refresh();
+        expect(await askedAs()).toEqual([CODEX_MODELS_CLIENT_VERSION]);
+      }
+    });
   });
 });

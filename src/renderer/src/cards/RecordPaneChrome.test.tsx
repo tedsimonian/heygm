@@ -192,12 +192,12 @@ function label(node: Node): string {
   return visible(node).trim();
 }
 
-/** Each slot's one button, marked when it is disabled; "" for an empty slot. */
+/** The end and the next slot's one button, marked when it is disabled; "" for an empty slot. */
 function slots(root: Node): { end: string; next: string } {
   const found = { end: "", next: "" };
   walk(root, (node) => {
     const slot = node.attribs?.["data-record-slot"] as "end" | "next" | undefined;
-    if (node.type !== ElementType.Tag || !slot) return;
+    if (node.type !== ElementType.Tag || (slot !== "end" && slot !== "next")) return;
     walk(node, (child) => {
       if (child.name !== "button") return;
       found[slot] = `${label(child)}${"disabled" in (child.attribs ?? {}) ? " (disabled)" : ""}`;
@@ -254,7 +254,7 @@ describe("task record action bar", () => {
   it("renders Start again alone in the next slot without confirmation", () => {
     const root = bar({ end: null, next: "start-again", blocked: false });
     expect(slots(root)).toEqual({ end: "", next: "Start again" });
-    expect(buttons(root)).toEqual(["Start again"]);
+    expect(buttons(root)).toEqual([HIDE_RECORD_LABEL, "Start again"]);
     expect(words(root)).toBe("");
   });
 
@@ -299,35 +299,42 @@ describe("task record action bar", () => {
   });
 
   it("puts Drop task first and the next step last, so Tab reaches them in the order shown", () => {
-    expect(buttons(bar(open({})))).toEqual([DROP_TASK_LABEL, "Start"]);
+    expect(buttons(bar(open({})))).toEqual([DROP_TASK_LABEL, HIDE_RECORD_LABEL, "Start"]);
     expect(buttons(bar(open({ end: "stop-task", next: "continue" })))).toEqual([
       DROP_TASK_LABEL,
+      HIDE_RECORD_LABEL,
       "Continue",
     ]);
     // Each slot sits at its own edge of one row: the end slot first, the next slot last.
     const row = marked(bar(open({})), "data-record-footer")?.children?.[0];
     const order = (row?.children ?? []).map((child) => child.attribs?.["data-record-slot"] ?? "");
-    expect(order).toEqual(["end", "", "next"]);
+    expect(order).toEqual(["end", "", "hide", "next"]);
   });
 
   // A plan, piece 3: "a Close as done button on a started task's
   // record" - in its own slot just left of the next step, so Tab reaches
   // Drop task, then Close as done, then the next step.
-  it("puts Close as done in its own slot just left of the next step, only when it is offered", () => {
+  it("puts Close as done in its own slot just left of Hide, only when it is offered", () => {
     const started = open({ end: "stop-task", next: "continue" });
     expect(buttons(bar(started, { closeDone: true }))).toEqual([
       DROP_TASK_LABEL,
       CLOSE_DONE_LABEL,
+      HIDE_RECORD_LABEL,
       "Continue",
     ]);
     const row = marked(bar(started, { closeDone: true }), "data-record-footer")?.children?.[0];
     const order = (row?.children ?? []).map((child) => child.attribs?.["data-record-slot"] ?? "");
-    expect(order).toEqual(["end", "", "done", "next"]);
-    expect(buttons(bar(started, { closeDone: false }))).toEqual([DROP_TASK_LABEL, "Continue"]);
+    expect(order).toEqual(["end", "", "done", "hide", "next"]);
+    expect(buttons(bar(started, { closeDone: false }))).toEqual([
+      DROP_TASK_LABEL,
+      HIDE_RECORD_LABEL,
+      "Continue",
+    ]);
     // An idle started task with nothing for the person still offers it.
     expect(buttons(bar(open({ end: "stop-task", next: null }), { closeDone: true }))).toEqual([
       DROP_TASK_LABEL,
       CLOSE_DONE_LABEL,
+      HIDE_RECORD_LABEL,
     ]);
   });
 
@@ -366,6 +373,7 @@ describe("task record action bar", () => {
     expect(buttons(inLanguage("de", () => bar(started, { move: { movable: true } })))).toEqual([
       "Aufgabe aufgeben",
       "Auf Computer verschieben",
+      "Ausblenden",
     ]);
     const waiting = inLanguage("de", () =>
       bar(started, {
@@ -398,12 +406,26 @@ describe("task record action bar", () => {
       "Aufgabe aufgeben",
       "Umzug abbrechen",
       "Ohne das verschieben",
+      "Ausblenden",
     ]);
     expect(words(waiting)).toBe(
       "Sie zieht zu diesem Computer um, sobald der aktuelle Durchgang ihres Helfers endet und Mac mini in Reichweite ist. " +
         "Sie macht mit dem Commit 9f3c2ab weiter, der vor 3 Stunden von diesem Computer geholt wurde. " +
         "Was nur Mac mini hat, bleibt dort: spätere Commits, nicht committete Änderungen, Dateien, die git nicht verfolgt, und die Dateien in ihren Aufgabenordnern dort.",
     );
+  });
+
+  // The person: with Drop task and Close as done alone, they read as the only actions.
+  it("draws Hide as the button of the row, and the two that end the task as plain words", () => {
+    const drawn = new Map<string, string | undefined>();
+    walk(bar(open({ end: "stop-task", next: null }), { closeDone: true }), (node) => {
+      if (node.name === "button") drawn.set(label(node), node.attribs?.["data-button"]);
+    });
+    expect(Object.fromEntries(drawn)).toEqual({
+      [DROP_TASK_LABEL]: "ghost",
+      [CLOSE_DONE_LABEL]: "ghost",
+      [HIDE_RECORD_LABEL]: "secondary",
+    });
   });
 
   it("draws no bar on an open row with no button", () => {

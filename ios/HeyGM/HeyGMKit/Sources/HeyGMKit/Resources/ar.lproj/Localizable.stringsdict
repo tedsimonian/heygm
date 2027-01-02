@@ -795,6 +795,30 @@
       <string>نجح الفحص الفاشل عند إعادة تشغيله. ستُدمج تلقائيًا فور انتهاء الـ %1$ld فحص الأخرى. لا يلزمك فعل شيء.</string>
     </dict>
   </dict>
+  <key>cardAdvancedBranchMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا حفظات أخرى</string>
+      <key>one</key>
+      <string>حفظة أخرى (%1$ld)</string>
+      <key>two</key>
+      <string>حفظتان أخريان (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld حفظات أخرى</string>
+      <key>many</key>
+      <string>%1$ld حفظة أخرى</string>
+      <key>other</key>
+      <string>%1$ld حفظة أخرى</string>
+    </dict>
+  </dict>
   <key>cardAfterMergeWait</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

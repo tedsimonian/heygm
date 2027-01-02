@@ -1,4 +1,4 @@
-import { HELD_BACK, STARTER_SLOTS, starterMap, TRACKED_FAMILIES } from "./modelSlots";
+import { type Slot, STARTER_SLOTS, starterMap, TRACKED_FAMILIES } from "./modelSlots";
 
 /**
  * The lean-list rule (person, 2026-09-23; docs/model-lists.md): which of a
@@ -126,28 +126,80 @@ export function listedIds(
   return listed;
 }
 
-function headFor(id: string, heads: readonly FamilyHead[]): FamilyHead | undefined {
-  return heads.find((head) => head.members.includes(id));
-}
-
-/** A starter row whose family has a newer served generation than it names. */
-export type StaleDefault = { id: string; newer: string; heldBack?: string };
+/**
+ * A starter row read as its family: the line, the levels it starts at and
+ * the oldest generation it may start on.
+ */
+export type StarterLine = { id: string; line: string; floor: number[]; slots: readonly Slot[] };
 
 /**
- * Starter rows a generation behind their family (the Grok 4.7 case). A row
- * held back in HELD_BACK carries its reason and is not a failure.
+ * A release number, never a date: an id such as grok-4-0709 or a dated
+ * snapshot would otherwise read as newer than every release of its family.
  */
-export function staleDefaults(providerId: string, served: readonly string[]): StaleDefault[] {
-  const heads = familyHeads(providerId, served);
-  const stale: StaleDefault[] = [];
-  for (const id of Object.keys(STARTER_SLOTS[providerId] ?? {})) {
-    const head = headFor(id, heads);
-    if (!head || head.id === id) continue;
-    if (compareVersions(modelLine(head.id).version, modelLine(id).version) <= 0) continue;
-    const reason = HELD_BACK[providerId]?.[id];
-    stale.push({ id, newer: head.id, ...(reason ? { heldBack: reason } : {}) });
+function isGeneration(version: readonly number[]): boolean {
+  return version.length > 0 && version.every((part) => part < 100);
+}
+
+/**
+ * One provider's starter rows as the families they start. Where a map names
+ * two generations of one family, only the newest row moves on; the older one
+ * was placed on purpose.
+ */
+export function starterLines(
+  providerId: string,
+  starters: Readonly<Record<string, readonly Slot[]>> = starterMap()[providerId] ?? {},
+): StarterLine[] {
+  const newest = new Map<string, StarterLine>();
+  for (const [id, slots] of Object.entries(starters)) {
+    const { line, version } = modelLine(id);
+    if (!isGeneration(version)) continue;
+    const other = newest.get(line);
+    if (!other || compareVersions(version, other.floor) > 0)
+      newest.set(line, { id, line, floor: version, slots });
   }
-  return stale;
+  return [...newest.values()];
+}
+
+/** The newest served generation a starter family may run on, at its starter row or newer. */
+export function newestOfLine(starter: StarterLine, served: readonly string[]): string | undefined {
+  let best: { id: string; version: number[] } | undefined;
+  for (const id of served) {
+    const { line, version } = modelLine(id);
+    if (line !== starter.line || !isGeneration(version)) continue;
+    if (compareVersions(version, starter.floor) < 0) continue;
+    if (!best || compareVersions(version, best.version) > 0) best = { id, version };
+  }
+  return best?.id;
+}
+
+/** Each served id's starting levels, every starter family on its newest served generation. */
+export function newestStarters(
+  providerId: string,
+  served: readonly string[],
+): Map<string, readonly Slot[]> {
+  const starters = starterMap()[providerId] ?? {};
+  const present = new Set(served);
+  const out = new Map<string, readonly Slot[]>(
+    Object.entries(starters).filter(([id]) => present.has(id)),
+  );
+  for (const line of starterLines(providerId, starters)) {
+    const newest = newestOfLine(line, served);
+    if (!newest || newest === line.id) continue;
+    out.delete(line.id);
+    out.set(newest, line.slots);
+  }
+  return out;
+}
+
+/** Shipped starter rows whose family the catalog serves in no generation they may start on. */
+export function deadStarters(providerId: string, served: readonly string[]): string[] {
+  const starters = STARTER_SLOTS[providerId] ?? {};
+  const present = new Set(served);
+  const lines = new Map(starterLines(providerId, starters).map((line) => [line.id, line]));
+  return Object.keys(starters).filter((id) => {
+    const line = lines.get(id);
+    return !present.has(id) && !(line && newestOfLine(line, served));
+  });
 }
 
 export function vanishedFamilies(providerId: string, served: readonly string[]): string[] {

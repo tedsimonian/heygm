@@ -773,6 +773,13 @@
     <string name="cardAdvanced">고급 정보</string>
     <string name="cardAdvancedAi">AI와 비용</string>
     <string name="cardAdvancedAsked">내가 부탁한 것</string>
+    <string name="cardAdvancedBranchDrawing">게임의 분기, 최신 저장부터</string>
+    <string name="cardAdvancedBranchEmpty">아직 저장된 것이 없습니다</string>
+    <string name="cardAdvancedBranchGone">이 사본은 GM의 컴퓨터에 없어 분기를 그릴 수 없습니다.</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">저장 %1$s개 더</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">여기서 시작: %1$s</string>
     <string name="cardAdvancedClose">닫기</string>
     <string name="cardAdvancedCopy">사본</string>
     <string name="cardAdvancedCopyGame">내 게임</string>
@@ -3007,8 +3014,9 @@
     <string name="gameAfterWholeSub">계속해서 다듬기</string>
     <string name="gameAndroidNote">Android 게임을 시험하려면 컴퓨터 안의 가상 휴대폰인 Android 에뮬레이터가 필요해요. 설정 방법은 나중에 알려 드릴게요.</string>
     <string name="gameAnother">다른 게임 시작하기</string>
-    <string name="gameAnswersMore">질문에 더 답하기(%1$s)</string>
-    <string name="gameAnswersTitle">알려 주신 내용</string>
+    <string name="gameAnswersAll">모두 답하기</string>
+    <string name="gameAnswersOpen">아직 답이 없어서 GM이 골라요. 직접 답하려면 질문을 누르세요.</string>
+    <string name="gameAnswersTitle">내 선택</string>
     <string name="gameArtistFree">무료 아트 팩</string>
     <string name="gameArtistHave">이미 가지고 있어요</string>
     <string name="gameArtistHaveEmpty">이 폴더에는 파일이 없어요. 다른 폴더를 골라 주세요.</string>
@@ -3219,7 +3227,12 @@
     <string name="gameGenreStrategy3d">3D 전략 또는 건설</string>
     <string name="gameGenreTitle">어떤 종류의 게임인가요?</string>
     <string name="gameGenreWhy">가장 가까운 것이면 돼요.</string>
+    <string name="gameGoNext">다음 단계: %1$s</string>
     <string name="gameGoOn">다음으로: %1$s</string>
+    <string name="gameGoOpen">로드맵 열기</string>
+    <string name="gameGoSee">만들고 있는 것 보기</string>
+    <string name="gameGoShow">내 차례: 데모 보여 주기</string>
+    <string name="gameGoTry">내 차례: 프로토타입 플레이하기</string>
     <string name="gameGuideChecked">%1$s에 스토어의 자체 페이지에서 확인했어요. 스토어는 규칙을 바꾸니, 돈을 내기 전에 다시 확인하세요.</string>
     <string name="gameGuideConsole">콘솔 제조사는 당신을 받아들인 뒤에만 단계를 보여 줘요. 신청 방법은 GM에게 물어보세요.</string>
     <string name="gameGuideCut">스토어가 가져가는 몫</string>
@@ -3576,7 +3589,6 @@
     <string name="gameReleasedSay">내 게임이 나왔어요</string>
     <string name="gameReleasedTitle">게임이 출시됐나요?</string>
     <string name="gameReleasedWhy">스토어의 마지막 단계는 직접 하세요. GM은 안내만 하고 대신 출시하지 않아요.</string>
-    <string name="gameResume">%1$s 이어서 하기</string>
     <string name="gameRetryHint">편지는 날아가지만, 이제 정원의 불빛이 하나 줄었어요.</string>
     <string name="gameRetryTitle">실패하면 어떤 일이 생기나요?</string>
     <string name="gameRetryWhy">그리고 왜 다시 해 보고 싶을까요? 실패가 없는 게임이라면 건너뛰세요.</string>
@@ -9649,7 +9661,7 @@
     <string name="settingsLook">어둡게 또는 밝게</string>
     <string name="settingsLookAbout">다른 테마는 모양과 소리에 있어요.</string>
     <string name="settingsMenuPaused">일시 정지됨</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM가 작업마다 모델을 골라요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM가 작업마다 모델을 고르고 최신 버전으로 알아서 바꿔요. 직접 배치한 모델은 그 자리에 그대로 있어요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.</string>
     <string name="settingsModelsDormantPins">이 모델들은 업데이트 전에 고정이 비활성화되어 있었어요. 복원하기 전에는 HeyGM가 이 모델을 시도하지 않아요. 프로젝트를 실행할 컴퓨터를 다시 자동으로 고르려면 프로젝트 → 실행 위치에서 자동을 선택하세요.</string>
     <string name="settingsModelsHeading">모델</string>
     <string name="settingsModelsNone">먼저 AI 계정을 연결하세요. 그러면 여기서 모델을 고를 수 있어요.</string>
@@ -9664,6 +9676,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s개 고정 ✱</string>
     <string name="settingsModelsSummaryNew">%1$s개 새로 추가됨</string>
     <string name="settingsModelsSummaryNotInUse">%1$s개 사용 안 함</string>
+    <string name="settingsModelsTookOver">%2$s에 %1$s 모델이 추가됐어요. 이제 HeyGM이 %3$s 대신 이 모델을 사용해요.</string>
     <string name="settingsMoreOptions">옵션 더 보기</string>
     <string name="settingsOffPanelFromProject">%1$s에서</string>
     <string name="settingsOpenNamed">%1$s 열기</string>
@@ -12722,6 +12735,8 @@
     <string name="uiCardStackShowNew">다음 새 카드 보기</string>
     <string name="uiCardTaskRecord">작업 기록</string>
     <string name="uiCardViews">보기</string>
+    <string name="uiConfirmBack">돌아가기</string>
+    <string name="uiConfirmTitle">정말 진행할까요?</string>
     <string name="uiConsentNotNow">나중에</string>
     <string name="uiDayMonthAfter">다음 달</string>
     <string name="uiDayMonthBefore">이전 달</string>

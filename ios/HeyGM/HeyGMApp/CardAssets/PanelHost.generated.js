@@ -26401,6 +26401,279 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What you asked`;
   }
+  function cardAdvancedBranchDrawing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فروع لعبتك، الأحدث حفظًا أولًا`;
+      case "cs":
+        return `Větve vaší hry od nejnovějšího uložení`;
+      case "de":
+        return `Die Branches deines Spiels, neuester Stand zuerst`;
+      case "es":
+        return `Las ramas de tu juego, el guardado más reciente primero`;
+      case "fr":
+        return `Les branches de votre jeu, la dernière sauvegarde en premier`;
+      case "ja":
+        return `ゲームのブランチ(新しい保存が先)`;
+      case "ko":
+        return `게임의 분기, 최신 저장부터`;
+      case "pl":
+        return `Gałęzie twojej gry, od najnowszego zapisu`;
+      case "pt-BR":
+        return `Os branches do seu jogo, o salvamento mais novo primeiro`;
+      case "ru":
+        return `Ветки вашей игры, сначала новые сохранения`;
+      case "vi":
+        return `Các nhánh của trò chơi, bản lưu mới nhất trước`;
+      case "zh-Hans":
+        return `游戏的分支,最新保存在前`;
+      case "zh-Hant":
+        return `遊戲的分支,最新儲存在前`;
+      case "en-XA":
+        return `[Ýöûŕ ĝáɱé'š ƀŕáñçĥéš, ñéŵéšţ šáṽé ƒîŕšţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your game's branches, newest save first‬`;
+    }
+    return `Your game's branches, newest save first`;
+  }
+  function cardAdvancedBranchEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء محفوظ هنا بعد`;
+      case "cs":
+        return `Zatím tu není nic uloženo`;
+      case "de":
+        return `Hier ist noch nichts gespeichert`;
+      case "es":
+        return `Aquí aún no hay nada guardado`;
+      case "fr":
+        return `Rien n’est encore enregistré ici`;
+      case "ja":
+        return `まだ何も保存されていません`;
+      case "ko":
+        return `아직 저장된 것이 없습니다`;
+      case "pl":
+        return `Nic tu jeszcze nie zapisano`;
+      case "pt-BR":
+        return `Nada salvo aqui ainda`;
+      case "ru":
+        return `Здесь пока ничего не сохранено`;
+      case "vi":
+        return `Chưa lưu gì ở đây`;
+      case "zh-Hans":
+        return `这里还没有保存内容`;
+      case "zh-Hant":
+        return `這裡還沒有儲存內容`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ šáṽéð ĥéŕé ýéţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing saved here yet‬`;
+    }
+    return `Nothing saved here yet`;
+  }
+  function cardAdvancedBranchGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه النسخة ليست على حاسوب GM، لذلك لا يمكن رسم فروعها.`;
+      case "cs":
+        return `Tato kopie není na počítači GM, takže její větve nelze nakreslit.`;
+      case "de":
+        return `Diese Kopie liegt nicht auf dem Computer des GM, darum lassen sich ihre Branches nicht zeichnen.`;
+      case "es":
+        return `Esta copia no está en la computadora del GM, así que no se pueden dibujar sus ramas.`;
+      case "fr":
+        return `Cette copie n’est pas sur l’ordinateur du GM, ses branches ne peuvent donc pas être dessinées.`;
+      case "ja":
+        return `このコピーはGMのコンピューターにないため、ブランチを描けません。`;
+      case "ko":
+        return `이 사본은 GM의 컴퓨터에 없어 분기를 그릴 수 없습니다.`;
+      case "pl":
+        return `Tej kopii nie ma na komputerze GM, więc nie można narysować jej gałęzi.`;
+      case "pt-BR":
+        return `Esta cópia não está no computador do GM, então não dá para desenhar seus branches.`;
+      case "ru":
+        return `Этой копии нет на компьютере GM, поэтому её ветки нельзя нарисовать.`;
+      case "vi":
+        return `Bản sao này không nằm trên máy tính của GM nên không vẽ được các nhánh của nó.`;
+      case "zh-Hans":
+        return `此副本不在 GM 的电脑上,因此无法画出它的分支。`;
+      case "zh-Hant":
+        return `此副本不在 GM 的電腦上,因此無法畫出它的分支。`;
+      case "en-XA":
+        return `[Ţĥîš çöþý îš ñöţ öñ ţĥé ĜṀ'š çöɱþûţéŕ, šö îţš ƀŕáñçĥéš çáññöţ ƀé ðŕáŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This copy is not on the GM's computer, so its branches cannot be drawn.‬`;
+    }
+    return `This copy is not on the GM's computer, so its branches cannot be drawn.`;
+  }
+  function cardAdvancedBranchMore(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا حفظات أخرى`;
+          case "one":
+            return `حفظة أخرى (${count})`;
+          case "two":
+            return `حفظتان أخريان (${count})`;
+          case "few":
+            return `${count} حفظات أخرى`;
+          case "many":
+            return `${count} حفظة أخرى`;
+          default:
+            return `${count} حفظة أخرى`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ještě ${count} uložení`;
+          case "few":
+            return `Ještě ${count} uložení`;
+          case "many":
+            return `Ještě ${count} uložení`;
+          default:
+            return `Ještě ${count} uložení`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} weiterer Stand`;
+          default:
+            return `${count} weitere Stände`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} guardado más`;
+          case "many":
+            return `${count} de guardados más`;
+          default:
+            return `${count} guardados más`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} autre sauvegarde`;
+          case "many":
+            return `${count} d’autres sauvegardes`;
+          default:
+            return `${count} autres sauvegardes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `ほか${count}件の保存`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `저장 ${count}개 더`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Jeszcze ${count} zapis`;
+          case "few":
+            return `Jeszcze ${count} zapisy`;
+          case "many":
+            return `Jeszcze ${count} zapisów`;
+          default:
+            return `Jeszcze ${count} zapisu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Mais ${count} salvamento`;
+          case "many":
+            return `Mais ${count} de salvamentos`;
+          default:
+            return `Mais ${count} salvamentos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ещё ${count} сохранение`;
+          case "few":
+            return `Ещё ${count} сохранения`;
+          case "many":
+            return `Ещё ${count} сохранений`;
+          default:
+            return `Ещё ${count} сохранения`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Thêm ${count} bản lưu`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `还有 ${count} 次保存`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `還有 ${count} 次儲存`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ɱöŕé šáṽé ~~~~]`;
+          default:
+            return `[${count} ɱöŕé šáṽéš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ more save‬`;
+          default:
+            return `${count}‮ more saves‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} more save`;
+      default:
+        return `${count} more saves`;
+    }
+  }
+  function cardAdvancedBranchStarts(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبدأ هنا: ${names}`;
+      case "cs":
+        return `Začíná zde: ${names}`;
+      case "de":
+        return `Beginnt hier: ${names}`;
+      case "es":
+        return `Empieza aquí: ${names}`;
+      case "fr":
+        return `Commence ici : ${names}`;
+      case "ja":
+        return `ここから開始: ${names}`;
+      case "ko":
+        return `여기서 시작: ${names}`;
+      case "pl":
+        return `Zaczyna się tutaj: ${names}`;
+      case "pt-BR":
+        return `Começa aqui: ${names}`;
+      case "ru":
+        return `Начинается здесь: ${names}`;
+      case "vi":
+        return `Bắt đầu từ đây: ${names}`;
+      case "zh-Hans":
+        return `从这里开始:${names}`;
+      case "zh-Hant":
+        return `從這裡開始:${names}`;
+      case "en-XA":
+        return `[${names} šţáŕţš ĥéŕé ~~~~]`;
+      case "ar-XB":
+        return `${names}‮ starts here‬`;
+    }
+    return `${names} starts here`;
+  }
   function cardAdvancedClose() {
     switch (currentLanguage()) {
       case "ar":
@@ -107615,76 +107888,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start another game`;
   }
-  function gameAnswersMore(input2) {
-    const count = input2.count;
+  function gameAnswersAll() {
     switch (currentLanguage()) {
       case "ar":
-        return `أجب عن أسئلة أخرى (${count})`;
+        return `أجب عن كل الأسئلة`;
       case "cs":
-        return `Odpovědět na další otázky (${count})`;
+        return `Odpovědět na všechny`;
       case "de":
-        return `Weitere Fragen beantworten (${count})`;
+        return `Alle beantworten`;
       case "es":
-        return `Responder más preguntas (${count})`;
+        return `Responder a todas`;
       case "fr":
-        return `Répondre à d’autres questions (${count})`;
+        return `Répondre à toutes`;
       case "ja":
-        return `もっと質問に答える（${count}）`;
+        return `すべてに答える`;
       case "ko":
-        return `질문에 더 답하기(${count})`;
+        return `모두 답하기`;
       case "pl":
-        return `Odpowiedz na więcej pytań (${count})`;
+        return `Odpowiedz na wszystkie`;
       case "pt-BR":
-        return `Responder mais perguntas (${count})`;
+        return `Responder a todas`;
       case "ru":
-        return `Ответить ещё на вопросы (${count})`;
+        return `Ответить на все`;
       case "vi":
-        return `Trả lời thêm câu hỏi (${count})`;
+        return `Trả lời tất cả`;
       case "zh-Hans":
-        return `回答更多问题（${count}）`;
+        return `全部回答`;
       case "zh-Hant":
-        return `回答更多問題（${count}）`;
+        return `全部回答`;
       case "en-XA":
-        return `[Åñšŵéŕ ɱöŕé ǫûéšţîöñš (${count}) ~~~~~~~~]`;
+        return `[Åñšŵéŕ áļļ öƒ ţĥéɱ ~~~~~~]`;
       case "ar-XB":
-        return `‮Answer more questions (‬${count}‮)‬`;
+        return `‮Answer all of them‬`;
     }
-    return `Answer more questions (${count})`;
+    return `Answer all of them`;
+  }
+  function gameAnswersOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا إجابة بعد، لذلك يختار GM. اضغط على سؤال لتجيب عنه بنفسك.`;
+      case "cs":
+        return `Zatím bez odpovědi, takže vybírá váš GM. Stiskněte otázku a odpovězte sami.`;
+      case "de":
+        return `Noch keine Antwort, also wählt dein GM. Drück auf eine Frage, um selbst zu antworten.`;
+      case "es":
+        return `Aún sin respuesta, así que elige tu GM. Pulsa una pregunta para responderla tú.`;
+      case "fr":
+        return `Pas encore de réponse : votre GM choisit. Appuyez sur une question pour répondre vous-même.`;
+      case "ja":
+        return `まだ答えがないため、GMが選びます。自分で答えたい質問を押してください。`;
+      case "ko":
+        return `아직 답이 없어서 GM이 골라요. 직접 답하려면 질문을 누르세요.`;
+      case "pl":
+        return `Brak odpowiedzi, więc wybiera twój GM. Naciśnij pytanie, aby odpowiedzieć samodzielnie.`;
+      case "pt-BR":
+        return `Ainda sem resposta, então seu GM escolhe. Pressione uma pergunta para responder você mesmo.`;
+      case "ru":
+        return `Ответа пока нет, поэтому выбирает ваш GM. Нажмите на вопрос, чтобы ответить самим.`;
+      case "vi":
+        return `Chưa có câu trả lời nên GM của bạn sẽ chọn. Nhấn vào một câu để tự trả lời.`;
+      case "zh-Hans":
+        return `还没有回答，所以由你的 GM 选择。按一个问题，就能自己回答。`;
+      case "zh-Hant":
+        return `還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。`;
+      case "en-XA":
+        return `[Ñö áñšŵéŕ ýéţ, šö ýöûŕ ĜṀ çĥööšéš. Þŕéšš öñé ţö áñšŵéŕ îţ ýöûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No answer yet, so your GM chooses. Press one to answer it yourself.‬`;
+    }
+    return `No answer yet, so your GM chooses. Press one to answer it yourself.`;
   }
   function gameAnswersTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما أخبرتني به`;
+        return `اختياراتك`;
       case "cs":
-        return `Co jste mi řekli`;
+        return `Vaše volby`;
       case "de":
-        return `Was du mir erzählt hast`;
+        return `Deine Entscheidungen`;
       case "es":
-        return `Lo que me contaste`;
+        return `Tus elecciones`;
       case "fr":
-        return `Ce que vous m’avez dit`;
+        return `Vos choix`;
       case "ja":
-        return `教えてもらったこと`;
+        return `選んだこと`;
       case "ko":
-        return `알려 주신 내용`;
+        return `내 선택`;
       case "pl":
-        return `Co już wiem od ciebie`;
+        return `Twoje wybory`;
       case "pt-BR":
-        return `O que você me contou`;
+        return `Suas escolhas`;
       case "ru":
-        return `Что вы мне рассказали`;
+        return `Ваш выбор`;
       case "vi":
-        return `Những gì bạn đã kể`;
+        return `Lựa chọn của bạn`;
       case "zh-Hans":
-        return `你告诉我的内容`;
+        return `你的选择`;
       case "zh-Hant":
-        return `你告訴我的內容`;
+        return `你的選擇`;
       case "en-XA":
-        return `[Ŵĥáţ ýöû ţöļð ɱé ~~~~~~]`;
+        return `[Ýöûŕ çĥöîçéš ~~~~]`;
       case "ar-XB":
-        return `‮What you told me‬`;
+        return `‮Your choices‬`;
     }
-    return `What you told me`;
+    return `Your choices`;
   }
   function gameArtistFree() {
     switch (currentLanguage()) {
@@ -115144,6 +115451,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The closest one is fine.`;
   }
+  function gameGoNext(input2) {
+    const step = input2.step;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الخطوة التالية: ${step}`;
+      case "cs":
+        return `Další krok: ${step}`;
+      case "de":
+        return `Nächster Schritt: ${step}`;
+      case "es":
+        return `Siguiente paso: ${step}`;
+      case "fr":
+        return `Étape suivante : ${step}`;
+      case "ja":
+        return `次のステップ：${step}`;
+      case "ko":
+        return `다음 단계: ${step}`;
+      case "pl":
+        return `Następny krok: ${step}`;
+      case "pt-BR":
+        return `Próximo passo: ${step}`;
+      case "ru":
+        return `Следующий шаг: ${step}`;
+      case "vi":
+        return `Bước tiếp theo: ${step}`;
+      case "zh-Hans":
+        return `下一步：${step}`;
+      case "zh-Hant":
+        return `下一步：${step}`;
+      case "en-XA":
+        return `[Ñéẋţ šţéþ: ${step} ~~~~]`;
+      case "ar-XB":
+        return `‮Next step: ‬${step}`;
+    }
+    return `Next step: ${step}`;
+  }
   function gameGoOn(input2) {
     const step = input2.step;
     switch (currentLanguage()) {
@@ -115179,6 +115522,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go on to: ‬${step}`;
     }
     return `Go on to: ${step}`;
+  }
+  function gameGoOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح خارطة الطريق`;
+      case "cs":
+        return `Otevřít plán cesty`;
+      case "de":
+        return `Roadmap öffnen`;
+      case "es":
+        return `Abrir la hoja de ruta`;
+      case "fr":
+        return `Ouvrir la feuille de route`;
+      case "ja":
+        return `ロードマップを開く`;
+      case "ko":
+        return `로드맵 열기`;
+      case "pl":
+        return `Otwórz mapę drogi`;
+      case "pt-BR":
+        return `Abrir o roteiro`;
+      case "ru":
+        return `Открыть дорожную карту`;
+      case "vi":
+        return `Mở lộ trình`;
+      case "zh-Hans":
+        return `打开路线图`;
+      case "zh-Hant":
+        return `開啟路線圖`;
+      case "en-XA":
+        return `[Öþéñ ţĥé Ŕöáðɱáþ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the Roadmap‬`;
+    }
+    return `Open the Roadmap`;
+  }
+  function gameGoSee() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاهد ما يُبنى الآن`;
+      case "cs":
+        return `Podívejte se, co vzniká`;
+      case "de":
+        return `Sieh, was gerade entsteht`;
+      case "es":
+        return `Mira lo que se está creando`;
+      case "fr":
+        return `Voir ce qui se construit`;
+      case "ja":
+        return `作っているものを見る`;
+      case "ko":
+        return `만들고 있는 것 보기`;
+      case "pl":
+        return `Zobacz, co powstaje`;
+      case "pt-BR":
+        return `Veja o que está sendo criado`;
+      case "ru":
+        return `Посмотреть, что создаётся`;
+      case "vi":
+        return `Xem những gì đang được làm`;
+      case "zh-Hans":
+        return `看看正在制作什么`;
+      case "zh-Hant":
+        return `看看正在製作什麼`;
+      case "en-XA":
+        return `[Šéé ŵĥáţ’š ƀéîñĝ ƀûîļţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮See what’s being built‬`;
+    }
+    return `See what’s being built`;
+  }
+  function gameGoShow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دورك: اعرض العرض التجريبي`;
+      case "cs":
+        return `Jste na řadě: ukažte demo`;
+      case "de":
+        return `Du bist dran: Zeig deine Demo`;
+      case "es":
+        return `Te toca: enseña tu demo`;
+      case "fr":
+        return `À vous : montrez votre démo`;
+      case "ja":
+        return `あなたの番：デモを見せる`;
+      case "ko":
+        return `내 차례: 데모 보여 주기`;
+      case "pl":
+        return `Twoja kolej: pokaż demo`;
+      case "pt-BR":
+        return `Sua vez: mostre sua demo`;
+      case "ru":
+        return `Ваш ход: покажите демо`;
+      case "vi":
+        return `Đến lượt bạn: cho xem demo`;
+      case "zh-Hans":
+        return `轮到你了：展示演示版`;
+      case "zh-Hant":
+        return `輪到你了：展示試玩版`;
+      case "en-XA":
+        return `[Ýöûŕ ţûŕñ: šĥöŵ ýöûŕ ðéɱö ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your turn: show your demo‬`;
+    }
+    return `Your turn: show your demo`;
+  }
+  function gameGoTry() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دورك: العب النموذج الأولي`;
+      case "cs":
+        return `Jste na řadě: zahrajte si prototyp`;
+      case "de":
+        return `Du bist dran: Spiel den Prototyp`;
+      case "es":
+        return `Te toca: juega el prototipo`;
+      case "fr":
+        return `À vous : jouez au prototype`;
+      case "ja":
+        return `あなたの番：プロトタイプで遊ぶ`;
+      case "ko":
+        return `내 차례: 프로토타입 플레이하기`;
+      case "pl":
+        return `Twoja kolej: zagraj w prototyp`;
+      case "pt-BR":
+        return `Sua vez: jogue o protótipo`;
+      case "ru":
+        return `Ваш ход: сыграйте в прототип`;
+      case "vi":
+        return `Đến lượt bạn: chơi bản thử`;
+      case "zh-Hans":
+        return `轮到你了：玩原型`;
+      case "zh-Hant":
+        return `輪到你了：玩原型`;
+      case "en-XA":
+        return `[Ýöûŕ ţûŕñ: þļáý ţĥé þŕöţöţýþé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your turn: play the prototype‬`;
+    }
+    return `Your turn: play the prototype`;
   }
   function gameGuideChecked(input2) {
     const date2 = input2.date;
@@ -127715,42 +128198,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Do the last steps in the store yourself. The GM guides you, and never publishes for you.‬`;
     }
     return `Do the last steps in the store yourself. The GM guides you, and never publishes for you.`;
-  }
-  function gameResume(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استأنف ${name}`;
-      case "cs":
-        return `Pokračovat ve hře ${name}`;
-      case "de":
-        return `${name} fortsetzen`;
-      case "es":
-        return `Reanudar ${name}`;
-      case "fr":
-        return `Reprendre ${name}`;
-      case "ja":
-        return `${name} を再開`;
-      case "ko":
-        return `${name} 이어서 하기`;
-      case "pl":
-        return `Wznów ${name}`;
-      case "pt-BR":
-        return `Retomar ${name}`;
-      case "ru":
-        return `Продолжить ${name}`;
-      case "vi":
-        return `Tiếp tục ${name}`;
-      case "zh-Hans":
-        return `继续 ${name}`;
-      case "zh-Hant":
-        return `繼續 ${name}`;
-      case "en-XA":
-        return `[Ŕéšûɱé ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Resume ‬${name}`;
-    }
-    return `Resume ${name}`;
   }
   function gameRetryHint() {
     switch (currentLanguage()) {
@@ -298583,37 +299030,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsModelsAutomaticChoice() {
     switch (currentLanguage()) {
       case "ar":
-        return `يختار HeyGM نموذجًا لكل مهمة. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.`;
+        return `يختار HeyGM نموذجًا لكل مهمة وينتقل إلى أحدث إصدار من تلقاء نفسه. أما النموذج الذي تضعه بنفسك فيبقى في مكانه. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.`;
       case "cs":
-        return `HeyGM vybírá model pro každý úkol. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.`;
+        return `HeyGM vybírá model pro každý úkol a sám přechází na nejnovější verzi. Model, který zařadíte sami, zůstane na svém místě. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.`;
       case "de":
-        return `HeyGM wählt für jede Aufgabe ein Modell. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.`;
+        return `HeyGM wählt für jede Aufgabe ein Modell und wechselt von selbst zur neuesten Version. Ein Modell, das du selbst einordnest, bleibt dort. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.`;
       case "es":
-        return `HeyGM elige un modelo para cada tarea. Indica uno para la tarea o fija los modelos que quieras probar primero.`;
+        return `HeyGM elige un modelo para cada tarea y pasa por sí solo a la versión más nueva. Un modelo que coloques tú se queda donde lo pusiste. Indica uno para la tarea o fija los modelos que quieras probar primero.`;
       case "fr":
-        return `HeyGM choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.`;
+        return `HeyGM choisit un modèle pour chaque tâche et passe de lui-même à la version la plus récente. Un modèle que vous placez vous-même reste où vous l’avez mis. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.`;
       case "ja":
-        return `HeyGM はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。`;
+        return `HeyGM はタスクごとにモデルを選び、最新バージョンへ自動で切り替えます。自分で配置したモデルはそのまま残ります。タスクにモデルを指定するか、先に試すモデルを固定できます。`;
       case "ko":
-        return `HeyGM가 작업마다 모델을 골라요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.`;
+        return `HeyGM가 작업마다 모델을 고르고 최신 버전으로 알아서 바꿔요. 직접 배치한 모델은 그 자리에 그대로 있어요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.`;
       case "pl":
-        return `HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.`;
+        return `HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.`;
       case "pt-BR":
-        return `O HeyGM escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.`;
+        return `O HeyGM escolhe um modelo para cada tarefa e passa sozinho para a versão mais nova. Um modelo que você mesmo posiciona fica onde está. Indique um modelo ou fixe os modelos que quer tentar primeiro.`;
       case "ru":
-        return `HeyGM выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.`;
+        return `HeyGM выбирает модель для каждой задачи и сам переходит на новейшую версию. Модель, которую вы разместили сами, остаётся на месте. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.`;
       case "vi":
-        return `HeyGM tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.`;
+        return `HeyGM tự chọn mô hình cho từng tác vụ và tự chuyển sang phiên bản mới nhất. Mô hình do bạn tự đặt sẽ giữ nguyên vị trí. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.`;
       case "zh-Hans":
-        return `HeyGM 会为每项任务选择模型。你也可以指定模型，或固定想优先尝试的模型。`;
+        return `HeyGM 会为每项任务选择模型，并自动换用最新版本。你自己安排的模型会留在原处。你也可以指定模型，或固定想优先尝试的模型。`;
       case "zh-Hant":
-        return `HeyGM 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。`;
+        return `HeyGM 會為每項任務選擇模型，並自動換用最新版本。你自己安排的模型會留在原處。你也可以為任務指定模型，或釘選想優先嘗試的模型。`;
       case "en-XA":
-        return `[ĤéýĜṀ çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ áñð ɱöṽéš ţö ţĥé ñéŵéšţ ṽéŕšîöñ ƀý îţšéļƒ. Å ɱöðéļ ýöû þļáçé ýöûŕšéļƒ šţáýš ŵĥéŕé ýöû þûţ îţ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM chooses a model for each task. Name one for a task, or pin models to try first.‬`;
+        return `‮HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.‬`;
     }
-    return `HeyGM chooses a model for each task. Name one for a task, or pin models to try first.`;
+    return `HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.`;
   }
   function settingsModelsDormantPins() {
     switch (currentLanguage()) {
@@ -299107,6 +299554,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count}‮ not in use‬`;
     }
     return `${count} not in use`;
+  }
+  function settingsModelsTookOver(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    const replaced = input2.replaced;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضاف ${provider} النموذج ${model}. يستخدمه HeyGM الآن بدلًا من ${replaced}.`;
+      case "cs":
+        return `${provider} přidal ${model}. HeyGM ho teď používá místo ${replaced}.`;
+      case "de":
+        return `${provider} hat ${model} hinzugefügt. HeyGM nutzt es jetzt anstelle von ${replaced}.`;
+      case "es":
+        return `${provider} añadió ${model}. HeyGM lo usa ahora en lugar de ${replaced}.`;
+      case "fr":
+        return `${provider} a ajouté ${model}. HeyGM l’utilise maintenant à la place de ${replaced}.`;
+      case "ja":
+        return `${provider} に ${model} が追加されました。HeyGM は今後 ${replaced} の代わりにこれを使います。`;
+      case "ko":
+        return `${provider}에 ${model} 모델이 추가됐어요. 이제 HeyGM이 ${replaced} 대신 이 모델을 사용해요.`;
+      case "pl":
+        return `${provider} ma nowy model ${model}. HeyGM używa go teraz zamiast ${replaced}.`;
+      case "pt-BR":
+        return `${provider} adicionou ${model}. O HeyGM agora o usa no lugar de ${replaced}.`;
+      case "ru":
+        return `${provider}: добавлена модель ${model}. Теперь HeyGM использует её вместо ${replaced}.`;
+      case "vi":
+        return `${provider} đã thêm ${model}. HeyGM giờ dùng mô hình này thay cho ${replaced}.`;
+      case "zh-Hans":
+        return `${provider} 新增了 ${model}。HeyGM 现在用它代替 ${replaced}。`;
+      case "zh-Hant":
+        return `${provider} 新增了 ${model}。HeyGM 現在用它代替 ${replaced}。`;
+      case "en-XA":
+        return `[${provider} áððéð ${model}. ĤéýĜṀ ñöŵ ûšéš îţ îñ þļáçé öƒ ${replaced}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ added ‬${model}‮. HeyGM now uses it in place of ‬${replaced}‮.‬`;
+    }
+    return `${provider} added ${model}. HeyGM now uses it in place of ${replaced}.`;
   }
   function settingsMoreOptions() {
     switch (currentLanguage()) {
@@ -409077,6 +409562,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Views`;
   }
+  function uiConfirmBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رجوع`;
+      case "cs":
+        return `Zpět`;
+      case "de":
+        return `Zurück`;
+      case "es":
+        return `Volver`;
+      case "fr":
+        return `Retour`;
+      case "ja":
+        return `戻る`;
+      case "ko":
+        return `돌아가기`;
+      case "pl":
+        return `Wróć`;
+      case "pt-BR":
+        return `Voltar`;
+      case "ru":
+        return `Назад`;
+      case "vi":
+        return `Quay lại`;
+      case "zh-Hans":
+        return `返回`;
+      case "zh-Hant":
+        return `返回`;
+      case "en-XA":
+        return `[Ĝö ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Go back‬`;
+    }
+    return `Go back`;
+  }
+  function uiConfirmTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هل أنت متأكد؟`;
+      case "cs":
+        return `Opravdu?`;
+      case "de":
+        return `Bist du sicher?`;
+      case "es":
+        return `¿Seguro?`;
+      case "fr":
+        return `Vous êtes sûr ?`;
+      case "ja":
+        return `本当によろしいですか？`;
+      case "ko":
+        return `정말 진행할까요?`;
+      case "pl":
+        return `Na pewno?`;
+      case "pt-BR":
+        return `Tem certeza?`;
+      case "ru":
+        return `Вы уверены?`;
+      case "vi":
+        return `Bạn có chắc không?`;
+      case "zh-Hans":
+        return `确定吗？`;
+      case "zh-Hant":
+        return `確定嗎？`;
+      case "en-XA":
+        return `[Åŕé ýöû šûŕé? ~~~~~]`;
+      case "ar-XB":
+        return `‮Are you sure?‬`;
+    }
+    return `Are you sure?`;
+  }
   function uiConsentNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -427344,6 +427899,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAdvanced,
     cardAdvancedAi,
     cardAdvancedAsked,
+    cardAdvancedBranchDrawing,
+    cardAdvancedBranchEmpty,
+    cardAdvancedBranchGone,
+    cardAdvancedBranchMore,
+    cardAdvancedBranchStarts,
     cardAdvancedClose,
     cardAdvancedCopy,
     cardAdvancedCopyGame,
@@ -429432,7 +429992,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameAfterWholeSub,
     gameAndroidNote,
     gameAnother,
-    gameAnswersMore,
+    gameAnswersAll,
+    gameAnswersOpen,
     gameAnswersTitle,
     gameArtistFree,
     gameArtistHave,
@@ -429640,7 +430201,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameGenreStrategy3d,
     gameGenreTitle,
     gameGenreWhy,
+    gameGoNext,
     gameGoOn,
+    gameGoOpen,
+    gameGoSee,
+    gameGoShow,
+    gameGoTry,
     gameGuideChecked,
     gameGuideConsole,
     gameGuideCut,
@@ -429995,7 +430561,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     gameReleasedSay,
     gameReleasedTitle,
     gameReleasedWhy,
-    gameResume,
     gameRetryHint,
     gameRetryTitle,
     gameRetryWhy,
@@ -434485,6 +435050,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsSummaryAlwaysUse,
     settingsModelsSummaryNew,
     settingsModelsSummaryNotInUse,
+    settingsModelsTookOver,
     settingsMoreOptions,
     settingsOffPanelFromProject,
     settingsOpenNamed,
@@ -437385,6 +437951,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardStackShowNew,
     uiCardTaskRecord,
     uiCardViews,
+    uiConfirmBack,
+    uiConfirmTitle,
     uiConsentNotNow,
     uiDayMonthAfter,
     uiDayMonthBefore,
@@ -438375,6 +438943,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAdvanced": [],
     "cardAdvancedAi": [],
     "cardAdvancedAsked": [],
+    "cardAdvancedBranchDrawing": [],
+    "cardAdvancedBranchEmpty": [],
+    "cardAdvancedBranchGone": [],
+    "cardAdvancedBranchMore": ["count"],
+    "cardAdvancedBranchStarts": ["names"],
     "cardAdvancedClose": [],
     "cardAdvancedCopy": [],
     "cardAdvancedCopyGame": [],
@@ -440463,7 +441036,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameAfterWholeSub": [],
     "gameAndroidNote": [],
     "gameAnother": [],
-    "gameAnswersMore": ["count"],
+    "gameAnswersAll": [],
+    "gameAnswersOpen": [],
     "gameAnswersTitle": [],
     "gameArtistFree": [],
     "gameArtistHave": [],
@@ -440671,7 +441245,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameGenreStrategy3d": [],
     "gameGenreTitle": [],
     "gameGenreWhy": [],
+    "gameGoNext": ["step"],
     "gameGoOn": ["step"],
+    "gameGoOpen": [],
+    "gameGoSee": [],
+    "gameGoShow": [],
+    "gameGoTry": [],
     "gameGuideChecked": ["date"],
     "gameGuideConsole": [],
     "gameGuideCut": [],
@@ -441026,7 +441605,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "gameReleasedSay": [],
     "gameReleasedTitle": [],
     "gameReleasedWhy": [],
-    "gameResume": ["name"],
     "gameRetryHint": [],
     "gameRetryTitle": [],
     "gameRetryWhy": [],
@@ -445516,6 +446094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsSummaryAlwaysUse": ["count"],
     "settingsModelsSummaryNew": ["count"],
     "settingsModelsSummaryNotInUse": ["count"],
+    "settingsModelsTookOver": ["model", "provider", "replaced"],
     "settingsMoreOptions": [],
     "settingsOffPanelFromProject": ["project"],
     "settingsOpenNamed": ["name"],
@@ -448416,6 +448995,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardStackShowNew": [],
     "uiCardTaskRecord": [],
     "uiCardViews": [],
+    "uiConfirmBack": [],
+    "uiConfirmTitle": [],
     "uiConsentNotNow": [],
     "uiDayMonthAfter": [],
     "uiDayMonthBefore": [],
@@ -461314,7 +461895,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings whose levels the person set themselves, which the newest
+     * generation never replaces (docs/model-lists.md, "The newest generation
+     * takes over"). Absent: not yet worked out from a record saved before this
+     * field (`ModelSlots.chosenIn`).
+     */
+    chosen: array(string()).optional()
   });
   record(string(), array(string()));
   const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;

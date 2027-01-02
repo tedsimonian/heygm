@@ -13,7 +13,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { expandDock, openRecord, recordBar, recordTab } from "./rails";
+import { expandDock, openRecord, recordBar, recordTab, sureAct } from "./rails";
 import { showCard } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
@@ -245,7 +245,7 @@ test("a task closed in the window keeps its lanes' minutes, and a card charts th
       // Command search reads what the record offers when it opens.
       await expect(recordBar(page).locator("[data-record-close-done]")).toBeEnabled();
       await runFromSearch(app, page, "task.close-done");
-      const yes = recordBar(page).locator("[data-record-close-done-confirm]");
+      const yes = sureAct(page);
       await expect(yes).toBeVisible();
       await pressKey(yes, "Enter");
       const detail = () => page.evaluate((id) => window.heygm.tasks.detail(id), harbour.id);

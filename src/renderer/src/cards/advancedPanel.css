@@ -101,49 +101,6 @@
 .gm-risk-steps i[data-on] {
   background: currentColor;
 }
-.gm-advanced .copy {
-  width: 100%;
-  max-width: 320px;
-}
-.gm-advanced .copy > path {
-  fill: none;
-  stroke-width: 4;
-}
-.gm-advanced .copy > path.game {
-  stroke: var(--ok);
-}
-.gm-advanced .copy > path.work {
-  stroke: var(--accent);
-}
-.gm-advanced .copy > path.later {
-  stroke: var(--line-3, var(--line-2));
-  stroke-dasharray: 6 6;
-}
-.gm-advanced .copy g.game {
-  fill: var(--ok);
-}
-.gm-advanced .copy g.work {
-  fill: var(--accent);
-}
-.gm-advanced .key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-}
-.gm-advanced .key li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.gm-advanced .key li::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background: var(--ok);
-}
-.gm-advanced .key li.work::before {
-  background: var(--accent);
-}
 /* The door to it, on the card's foot. */
 .gm-advanced-button {
   display: inline-flex;

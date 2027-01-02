@@ -773,6 +773,13 @@
     <string name="cardAdvanced">進階資訊</string>
     <string name="cardAdvancedAi">AI 與費用</string>
     <string name="cardAdvancedAsked">你的要求</string>
+    <string name="cardAdvancedBranchDrawing">遊戲的分支,最新儲存在前</string>
+    <string name="cardAdvancedBranchEmpty">這裡還沒有儲存內容</string>
+    <string name="cardAdvancedBranchGone">此副本不在 GM 的電腦上,因此無法畫出它的分支。</string>
+    <plurals name="cardAdvancedBranchMore">
+        <item quantity="other">還有 %1$s 次儲存</item>
+    </plurals>
+    <string name="cardAdvancedBranchStarts">從這裡開始:%1$s</string>
     <string name="cardAdvancedClose">關閉</string>
     <string name="cardAdvancedCopy">副本</string>
     <string name="cardAdvancedCopyGame">你的遊戲</string>
@@ -3007,8 +3014,9 @@
     <string name="gameAfterWholeSub">繼續打磨</string>
     <string name="gameAndroidNote">要測試 Android 遊戲，你需要一個 Android 模擬器，也就是電腦上的虛擬手機。我稍後可以教你怎麼設定。</string>
     <string name="gameAnother">再開始一個遊戲</string>
-    <string name="gameAnswersMore">回答更多問題（%1$s）</string>
-    <string name="gameAnswersTitle">你告訴我的內容</string>
+    <string name="gameAnswersAll">全部回答</string>
+    <string name="gameAnswersOpen">還沒有回答，所以由你的 GM 選擇。按一個問題，就能自己回答。</string>
+    <string name="gameAnswersTitle">你的選擇</string>
     <string name="gameArtistFree">免費美術素材包</string>
     <string name="gameArtistHave">我已經有一些</string>
     <string name="gameArtistHaveEmpty">這個資料夾裡沒有檔案。請選另一個。</string>
@@ -3219,7 +3227,12 @@
     <string name="gameGenreStrategy3d">3D 策略或建造</string>
     <string name="gameGenreTitle">這是哪一類遊戲？</string>
     <string name="gameGenreWhy">選最接近的就行。</string>
+    <string name="gameGoNext">下一步：%1$s</string>
     <string name="gameGoOn">前往：%1$s</string>
+    <string name="gameGoOpen">開啟路線圖</string>
+    <string name="gameGoSee">看看正在製作什麼</string>
+    <string name="gameGoShow">輪到你了：展示試玩版</string>
+    <string name="gameGoTry">輪到你了：玩原型</string>
     <string name="gameGuideChecked">%1$s 在商店自己的頁面上讀到。商店會改規則，付款前請再看一次。</string>
     <string name="gameGuideConsole">每家主機廠商只在接受你之後才給你看步驟。問問 GM 怎麼申請。</string>
     <string name="gameGuideCut">商店留下多少</string>
@@ -3576,7 +3589,6 @@
     <string name="gameReleasedSay">我的遊戲發行了</string>
     <string name="gameReleasedTitle">你的遊戲發行了嗎？</string>
     <string name="gameReleasedWhy">商店裡的最後幾步由你自己完成。GM 會引導你，但絕不會替你發行。</string>
-    <string name="gameResume">繼續 %1$s</string>
     <string name="gameRetryHint">信被吹走了，但花園裡的燈也少了一盞。</string>
     <string name="gameRetryTitle">玩家失敗時會發生什麼？</string>
     <string name="gameRetryWhy">他們為什麼會想再試一次？如果你的遊戲不會失敗，可以跳過。</string>
@@ -9649,7 +9661,7 @@
     <string name="settingsLook">深色或淺色</string>
     <string name="settingsLookAbout">更多佈景主題在「外觀和聲音」裡。</string>
     <string name="settingsMenuPaused">已暫停</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM 會為每項任務選擇模型，並自動換用最新版本。你自己安排的模型會留在原處。你也可以為任務指定模型，或釘選想優先嘗試的模型。</string>
     <string name="settingsModelsDormantPins">這些釘選的模型在更新前未啟用。除非你還原，HeyGM 不會嘗試它們。若要讓 HeyGM 再次選擇專案在哪台電腦執行，請在「專案 → 執行於」中選擇「自動」。</string>
     <string name="settingsModelsHeading">模型</string>
     <string name="settingsModelsNone">先連接一個 AI 帳號，然後就能在這裡選擇模型。</string>
@@ -9664,6 +9676,7 @@
     <string name="settingsModelsSummaryAlwaysUse">已釘選 %1$s 個 ✱</string>
     <string name="settingsModelsSummaryNew">%1$s 個新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 個未使用</string>
+    <string name="settingsModelsTookOver">%2$s 新增了 %1$s。HeyGM 現在用它代替 %3$s。</string>
     <string name="settingsMoreOptions">更多選項</string>
     <string name="settingsOffPanelFromProject">來自 %1$s</string>
     <string name="settingsOpenNamed">開啟%1$s</string>
@@ -12722,6 +12735,8 @@
     <string name="uiCardStackShowNew">顯示下一張新卡片</string>
     <string name="uiCardTaskRecord">任務紀錄</string>
     <string name="uiCardViews">檢視</string>
+    <string name="uiConfirmBack">返回</string>
+    <string name="uiConfirmTitle">確定嗎？</string>
     <string name="uiConsentNotNow">暫時不要</string>
     <string name="uiDayMonthAfter">下個月</string>
     <string name="uiDayMonthBefore">上個月</string>

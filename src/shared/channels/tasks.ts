@@ -14,6 +14,7 @@ import {
   studioTranscriptReadSchema,
 } from "../studioTranscript";
 import { taskAsksSchema } from "../taskAsks";
+import { taskBranchesSchema } from "../taskBranches";
 import {
   savedSignInsViewSchema,
   TASK_BROWSER_ASK_ANSWERS,
@@ -86,6 +87,16 @@ export const taskChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), panelReadSchema.optional()]),
     response: taskDetailSchema,
+  },
+  // The job's copy as Git holds it (docs/advanced-information.md, "The branch
+  // drawing"), read when the Copy tab shows it; null where this computer
+  // does not hold the copy (`task-branches.md`).
+  "gm:tasks:branches": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: taskBranchesSchema.nullable(),
   },
   // The task card's Helper tab (docs/task-card-tabs.md, "The Helper
   // tab"): the helper's sessions read as a transcript, its running turn's

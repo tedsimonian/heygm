@@ -33,6 +33,9 @@ A record is never persisted as a card, never emitted by an agent and never a fee
 
 **Its footer is the action bar: one shape in every open state; judgment calls stay on cards.**
 Every open record ends in one row of buttons read only from the task's typed state (`recordBarOf`), under the body, `--space-3` above it: the end slot holds the row's left edge and the next slot its right edge, in every state, so neither button moves when the state changes.
+`Hide` (secondary) stands just left of the next slot in every state, at the right edge itself while that slot is empty, and does what the top-right minus does.
+The two that end the task, `Drop task` and `Close as done`, are ghost buttons, so the safe way out is the one drawn as a button and the next step the only filled one.
+On a card too tight for the row, its last buttons move to a second line at the right edge.
 The row's edges line up with the body's labels.
 The row has no sentence of its own at rest: the reason beside the status pill and the body's attention box already say what happens next.
 The exceptions are a start that could not begin, which says `Could not start.` and its reason between Drop task and Try again in `--warn`, never in the title row, and a move to another computer that stands (below).
@@ -54,7 +57,7 @@ A row with no button draws nothing, and Done records have no bar.
 | A saved answer waits | Drop task | `Done` | - |
 | A question from the GM with no task | `Decline` | `Show the card` | - |
 
-`Drop task` (secondary) is the one verb that drops a task from its record, whatever its state.
+`Drop task` (ghost) is the one verb that drops a task from its record, whatever its state.
 Before the work starts it drops the record and the task never starts; once started it ends the task, keeping a copy of its unfinished work.
 The dropped task stays on its record, which the Tasks panel opens again with `Start again`.
 A row no host operation can end leaves the end slot empty.
@@ -66,19 +69,19 @@ A waiting decision outranks an interruption or a blocker, as the status does.
 Merge, discard and keep are never here.
 Every button is a Tab stop in the order shown and draws the shared focus ring.
 
-Drop task asks once, inline, and the sentence says whether unfinished work is kept: "Drop MOTH-12?
+Drop task asks "Are you sure?" in the dialog over the window (`../core/ConfirmDialog.prompt.md`), and its sentence says whether unfinished work is kept: "Drop MOTH-12?
 It won't start, and there is no unfinished work to keep.
 Its record stays." before the work starts, or "Drop MOTH-12?
 It ends the task and keeps a copy of its unfinished work." after.
-Cancel (secondary, takes focus) moves into the end slot at the left edge, the sentence (`--text-sm`, `--fg-2`) sits between the two buttons and wraps there on a narrow card, and the danger Drop task takes the next slot at the right edge, so a second click on the same spot cancels; Enter does not approve.
+Go back holds the focus, so Enter does not approve, and the dialog's own Drop task is the danger button.
 The sentence also names tasks still waiting on the work and open parts, which stay planned or keep working.
-Cancel, or hiding the record card, writes nothing.
-A click is pending until the record moves under it, and competing buttons disable immediately.
+Go back and Escape write nothing and leave the card as it was.
+Once agreed, the dialog goes and the card's own button is until the record moves under it, and competing buttons disable immediately.
 A refusal is an inline `--danger` `--text-sm` line under the row and writes nothing.
 
-`Close as done` (secondary) closes started work as done on the person's word (`docs/task-record.md`, "One close as done").
-It sits just left of the next slot, in its own slot, on every started work record that has no saved answer waiting for Done.
-It asks once, inline, the way Drop task does: Cancel takes the end slot and the focus, the sentence sits between, and a primary `Close as done` takes the next slot.
+`Close as done` (ghost) closes started work as done on the person's word (`docs/task-record.md`, "One close as done").
+It sits just left of Hide, in its own slot, on every started work record that has no saved answer waiting for Done.
+It asks the way Drop task does, with a primary `Close as done` in the dialog.
 The sentence says what the close does to the work: "Close this as done?
 A helper still working on it stops.
 Changes that are not in your game yet are saved, but not added to it."
@@ -89,7 +92,7 @@ Its press puts the other computers between the slots as one group of small radio
 A move that stands says where it is between the slots, with `Cancel move` in its place; what stays behind on a computer out of reach is said in `--warn`, with `Move without it`.
 A switch to another model and a change of reasoning each have their own line under the row while they wait, such as `Changing reasoning to High when this turn ends.`, with `Switch now` or `Change now` and `Keep <what runs>`.
 
-The top-right minus is `Hide`: it puts the record card away and never drops the task; the size control stands right before it (`ResponseCard.prompt.md`, "Maximize"), and a maximized record restores on Esc before a later Esc hides it.
+The top-right minus is the same `Hide` as the bar's: it puts the record card away and never drops the task; the size control stands right before it (`ResponseCard.prompt.md`, "Maximize"), and a maximized record restores on Esc before a later Esc hides it.
 Every other write to a task happens by talking to the GM while the card is shown.
 
 **The Info tab.**
@@ -129,7 +132,11 @@ A job's tabs, each only where it holds something, are `What it did`, `What you a
   `GOAL` is the goal whole in `--fg-1`, with the person's words folded under it, closed, the fold's name counting them (`Your 2 messages`): a quiet caret line in `--fg-3` that opens to why it was filed, why the GM built without a plan, the person's words verbatim behind a `--line-2` hairline, and later asks with their short ages.
   Then `PROJECT`, `TAGS` once the project has tags or the task carries one (`docs/task-tags.md`), and `PULL REQUESTS` while the task has more than one, a line for each in number order with its `#N` in mono, its state, and `merging it closes the task` on the one whose merge does.
   Tags are in `--fg-1`, parted by `,`, or `No tags` in `--fg-3`, then `Edit tags` as a quiet text button that opens the row menu (`RowMenu`) of the project's tags, each its name over its description with an on/off switch, a tick saving at once and leaving the menu open.
-- **Copy**: a drawing of the game's line in `--ok` with the helper's copy beside it in `--accent`, its key, `Your game is safe: the work happens in a copy.` and the copy's name in mono.
+- **Copy**: `Your game is safe: the work happens in a copy.`, then the branches as Git holds them, newest save first, and the copy's name in mono.
+  Each line is one 22px column, 3px wide: the game in `--ok` with square points, the job's copy in `--hot`, and other open copies in `--slot-premium`, `--warn` and `--person`, all with round points.
+  A line's name stands in its color at its newest point, and the save a copy started from says `Art guy's copy starts here` under its words in `--fg-3`.
+  A copy bends out of the point it started from; an open point is a copy with nothing saved yet; a dashed piece with `3 more saves` stands for saves left out.
+  Words that do not fit show whole on rest.
 - **Files**: the Files tab's list.
 - **AI and cost**: one row for each fact, its name in `--fg-3` in a 7.5em column and its value in `--fg-1`, `--text-sm`, a `--line-1` hairline under each: `Model`, `Difficulty` as its badge, `Reasoning`, the pull request with its checks as one state, `Review`, `Number` (the task's key), `Delivery` (`Pull request · Default rigor`), `Priority`, `Runs on`, `Use`, `Run` while a heavy run is declared, and `Spend`; then the footnote saying why that model, and Why this model.
   Model opens the model menu on started work that may switch (`docs/task-record.md`, "The model menu").
