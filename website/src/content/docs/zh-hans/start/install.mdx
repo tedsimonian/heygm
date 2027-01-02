@@ -1,0 +1,45 @@
+---
+title: 安装 HeyGM
+description: 适用于 Windows、Mac 和 Linux。
+---
+import Pick from '../../../../components/Pick.astro';
+import Shot from '../../../../components/Shot.astro';
+
+## 下载
+
+**即将推出**。Windows、Mac 和 Linux 的安装程序都会放在这个页面。想第一时间知道，就在 [HeyGM 的 GitHub 页面](https://github.com/tedsimonian/heygm)上点 **Watch**。
+
+## 用命令行安装
+
+现在就可以用源代码构建 HeyGM。你需要 [Git](https://git-scm.com/)、[Node.js](https://nodejs.org/) 24 或更新版本，以及 [pnpm](https://pnpm.io/) 11。
+
+```sh
+git clone https://github.com/tedsimonian/heygm.git
+cd heygm
+pnpm install
+pnpm dev
+```
+
+## 连接你的 AI
+
+第一次打开 HeyGM 时，它会问你用哪个 AI 来驱动工作室。
+
+<Pick
+	title="你有哪个 AI？"
+	answers={[
+		{ pick: 'Claude', name: 'Claude', text: '电脑上还没有 Claude Code？点一个按钮就能装好。' },
+		{ pick: 'Codex、Grok、Copilot 或 Kimi Code', name: '登录', text: '用你已有的账号和套餐。' },
+		{ pick: 'OpenRouter', name: '粘贴你的密钥', text: '用多少，就付给 OpenRouter 多少。' },
+		{ pick: '我自己的服务器', name: '把地址告诉 HeyGM', text: '在你自己电脑上跑的模型也行。<a href="../../setup/ai/">AI 和模型的更多内容</a>' },
+	]}
+/>
+
+接着 GM 会问你一个问题，然后就出发了。
+
+<Shot screen="start" alt="HeyGM 的起始画面在问：我们来做什么游戏？输入框里写着一个想法，说的是一个小主角得在月亮落下之前回到家。" />
+
+## 接下来
+
+- [做你的第一款游戏](../first-game/)
+- [带上你已经开始的游戏](../your-own-game/)
+- [选哪个模型做哪种任务](../../setup/ai/)

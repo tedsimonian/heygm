@@ -1,0 +1,40 @@
+---
+title: 八种乐趣
+description: “做得好玩点”很难做。“做得紧张点”就是个计划。
+---
+import Drawing from '../../../../components/LessonDrawing.astro';
+import Pick from '../../../../components/Pick.astro';
+
+问十位玩家为什么喜欢一款游戏，你会听到十个不同的答案。有人爱挑战，有人爱那个世界，还有人只是喜欢和朋友待在一起。游戏设计师 Robin Hunicke、Marc LeBlanc 和 Robert Zubek 把这些答案归成了[八种乐趣](https://users.cs.northwestern.edu/~hunicke/MDA.pdf)，并在 Game Developers Conference 上教了很多年。Riot Games [如今也在教](https://www.riotgames.com/en/urf-academy/the-curriculum)。一旦知道你的游戏追求哪几种，其他决定都会变得容易。
+
+<Pick
+	title="你的玩家爱什么？"
+	answers={[
+		{ pick: '感官', name: '看起来、听起来、动起来的样子', text: '缺了它，你会听到：<b>“感觉很平淡”</b>' },
+		{ pick: '幻想', name: '成为另一个人', text: '缺了它，你会听到：<b>“我没觉得自己是海盗”</b>' },
+		{ pick: '叙事', name: '想知道接下来会发生什么', text: '缺了它，你会听到：<b>“对话我都跳过”</b>' },
+		{ pick: '挑战', name: '把一件难事越做越好', text: '缺了它，你会听到：<b>“太简单了”</b>' },
+		{ pick: '陪伴', name: '一起玩', text: '缺了它，你会听到：<b>“还不如一个人玩”</b>' },
+		{ pick: '发现', name: '找到东西', text: '缺了它，你会听到：<b>“外面什么都没有”</b>' },
+		{ pick: '表达', name: '变成自己的样子', text: '缺了它，你会听到：<b>“大家的流派都一样”</b>' },
+		{ pick: '放松', name: '关掉脑子，歇一歇', text: '缺了它，你会听到：<b>“感觉像上班”</b>' },
+	]}
+/>
+
+## 从感受开始
+
+<Drawing name="fun" labels={['规则', '玩法', '感受', '你', '玩家']} alt="规则带来玩法，玩法带来感受。你从规则开始，玩家从感受开始。" />
+
+你制定规则，规则产生玩法，玩法产生感受。你的玩家是从另一头遇见这一切的：先有感受，而且大多数人从不去想规则。所以先决定游戏该是什么感觉，再去找能带你到那里的规则。
+
+## 用起来
+
+1. **挑两种**。八种都追的游戏，最后一种也得不到。你的玩家会向朋友提起哪两种？
+2. **写一行话**。“当 ___ 时，玩家应该感到 ___。”对一个和月亮赛跑回家的主角来说，就是：*当光开始暗下去时，感到紧张*。
+3. **找出和它打架的东西**。倒计时会毁掉一款放松的游戏，哪怕是个很棒的倒计时。
+
+:::tip[告诉 GM]
+开始做一款游戏时，HeyGM 会问玩家该有什么感受，当两个选项看起来一样好时，这个答案就能一锤定音。后来改主意了？告诉 GM。
+:::
+
+**来源：** *MDA: A Formal Approach to Game Design and Game Research*，作者 Hunicke、LeBlanc 和 Zubek。“你会听到”的那些话是 HeyGM 自己写的。
