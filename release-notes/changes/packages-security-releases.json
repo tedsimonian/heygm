@@ -1,0 +1,10 @@
+{
+  "bump": "patch",
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "packages-security-releases",
+      "reason": "Moves packages the app and its build tools use to newer releases. Nothing a person does or sees changes."
+    }
+  ]
+}
