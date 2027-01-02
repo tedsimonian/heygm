@@ -9078,6 +9078,7 @@ object PhoneMessages {
     fun `settingsModelsSummaryAlwaysUse`(`count`: String): String = PhoneWords.format("settingsModelsSummaryAlwaysUse", listOf(`count`))
     fun `settingsModelsSummaryNew`(`count`: String): String = PhoneWords.format("settingsModelsSummaryNew", listOf(`count`))
     fun `settingsModelsSummaryNotInUse`(`count`: String): String = PhoneWords.format("settingsModelsSummaryNotInUse", listOf(`count`))
+    fun `settingsModelsTookOver`(`model`: String, `provider`: String, `replaced`: String): String = PhoneWords.format("settingsModelsTookOver", listOf(`model`, `provider`, `replaced`))
     fun `settingsMoreOptions`(): String = PhoneWords.format("settingsMoreOptions", listOf())
     fun `settingsOffPanelFromProject`(`project`: String): String = PhoneWords.format("settingsOffPanelFromProject", listOf(`project`))
     fun `settingsOpenNamed`(`name`: String): String = PhoneWords.format("settingsOpenNamed", listOf(`name`))

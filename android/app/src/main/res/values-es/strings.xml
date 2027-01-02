@@ -10229,7 +10229,7 @@
     <string name="settingsLook">Oscuro o claro</string>
     <string name="settingsLookAbout">Hay más temas en Aspecto y sonido.</string>
     <string name="settingsMenuPaused">En pausa</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM elige un modelo para cada tarea. Indica uno para la tarea o fija los modelos que quieras probar primero.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM elige un modelo para cada tarea y pasa por sí solo a la versión más nueva. Un modelo que coloques tú se queda donde lo pusiste. Indica uno para la tarea o fija los modelos que quieras probar primero.</string>
     <string name="settingsModelsDormantPins">Estos modelos fijados estaban inactivos antes de actualizar. HeyGM no los probará hasta que los restaures. Para que HeyGM vuelva a elegir dónde se ejecuta un proyecto, selecciona Automático en Proyectos → Se ejecuta en.</string>
     <string name="settingsModelsHeading">Modelos</string>
     <string name="settingsModelsNone">Primero conecta una cuenta de IA. Luego podrás elegir modelos aquí.</string>
@@ -10244,6 +10244,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s fijados ✱</string>
     <string name="settingsModelsSummaryNew">nuevos: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">sin usar: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s añadió %1$s. HeyGM lo usa ahora en lugar de %3$s.</string>
     <string name="settingsMoreOptions">Más opciones</string>
     <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOpenNamed">Abrir %1$s</string>

@@ -37,11 +37,31 @@ Families are data, beside `STARTER_SLOTS` in `src/shared/modelSlots.ts`:
   - A provider outside the table - the person's own `models.json` providers - lists everything.
 - **"Newest"** is the version rule `newerId` routes by (the line is the id's prefix and suffix around the version).
   The probe digest shows every computed newest, so a misfire is visible.
-- **`HELD_BACK`** lists starter rows deliberately left a generation behind, each with the reason.
-  It is the only other way to answer the check below.
 
 The board orders rows by provider, then family by newest generation, newest generation first, then tier.
 So the listed rows are the head of each family group, a newcomer lands at the top of its family, and a generation the person kept sits right beneath the one that replaced it.
+
+## The newest generation takes over
+
+A starting level follows its family to the newest generation by itself,
+with no release and no served file (person,
+2027-01-02:
+"the most up-to-date model is always included in our platform without a patch or an update from us").
+`ModelSlots.reconcile` (`src/core/routing/modelSlots.ts`) does it on every beat that reads a list, through `newestOfLine` and `starterLines` in `src/shared/modelListing.ts`:
+
+- **The evidence is the account's own list.**
+  An account still on the shipped catalog keeps the generation it is on, and the older one leaves its levels only once every account of that provider has been read.
+  Two accounts that serve different newest generations each keep theirs, and routing takes the newer one wherever it can run.
+- **One family, one line.**
+  The newer id has the same words around the version, so `-fast` or `-preview` is another family, and a version part of 100 or more is a date, not a generation.
+- **A level the person set stays theirs.**
+  `chosen` in the slot record names each model they placed or turned off; nothing takes over from one until they reset the provider's levels.
+  A record saved before `chosen` existed reads every placement that differs from the starter row as theirs.
+- **The reasoning and speed** set on the older generation go with the levels.
+- **A family nobody has named yet** gets a row and starts in no level, since its name does not say what work it suits.
+- The GM's own model, a pin and a running task keep the model they name.
+
+The feed says it once, "HeyGM now uses it in place of Claude Opus 5.5" (`modelTookOver`); finding an account's first list is setup and says nothing.
 
 ## The served starter list
 
@@ -51,12 +71,23 @@ Its shape is `servedStartersSchema` in `src/shared/modelSlots.ts`: `{ "schema": 
 Each provider it names replaces that provider's `STARTER_SLOTS` rows whole; a provider it leaves out keeps the shipped rows.
 `createServedStarters` (`src/core/models/servedStarters.ts`) is its one reader: it asks at start and then once a day, keeps the last answer in the `served-starters` settings row, and puts it in force (`starterMap()`) for seeding, reset, the fallback, listing and the account-list rail.
 A 404 withdraws the list, so the shipped map alone applies; a failed request or a file that does not parse keeps the last answer.
-A served row changes where a model starts, never a level an install already saved: a model this install has seen keeps its levels until the person moves it or resets the provider's levels.
+A served row changes where a model starts,
+never a level an install already saved:
+a model this install has seen keeps its levels until the person moves it,
+resets the provider's levels,
+or a newer generation of its family takes over.
 The catalog checks read the shipped map, since that is what a release puts in the bundle.
 Changing the starting levels is a commit to that file in the tap; a development run names its own file with `HEYGM_STARTERS_URL`, and every journey points it at an unused port.
 
 The same file moves the Codex client version Codex's own model list is asked as (below, "Where "served" comes from"), so a new Codex model reaches every install with no release.
-`codexClientVersion` is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`; a lower one is ignored, since an older version only hides models, and a value that is not three dotted numbers is dropped without failing the rest of the file.
+The reader also asks the npm registry once a day which Codex release is newest (`CODEX_RELEASE_URL`),
+since Codex's list hides a new model from an older version;
+the newer of the two answers is used,
+and a failed request keeps the last one.
+A version is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`;
+a lower one is ignored,
+since an older version only hides models,
+and a value that is not three dotted numbers is dropped without failing the rest of the file.
 The reader keeps it with the last answer and puts it in force at its first refresh (`codexClientVersion()` in `src/core/models/piAccountLists.ts`).
 The account owner every computer builds (`createOwnAccounts`) builds the reader, with its store and whether the starting levels go in force as required options: the home keeps its answer in settings and puts both in force, and a computer that runs work keeps its answer in `served-starters.json` in its data folder and puts only the version in force, since it keeps no starting levels, so its own Codex list reads ask as the home's do.
 Each computer refreshes it on its own clock.
@@ -74,21 +105,11 @@ Each computer refreshes it on its own clock.
 | OpenRouter | Pi's catalog | - |
 
 Claude ships Haiku 5.5 (`claude-haiku-5-5`) as its low starter; Sonnet 5.5 remains medium, Opus 5.5 high and Fable 5.2 premium.
-Claude's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK`:
-Claude Code 2.1.356 serves Opus 5.6 and Sonnet 5.6,
-which `CLAUDE_MODELS` names and which list in no level,
-and moving the high and medium starters to them is a person call;
-`CLAUDE_MODELS` keeps naming both starters,
-since seeding runs only over the models served.
+These rows are where each family starts for an account nobody has read yet, and the floor it never drops below; the account's own list moves it on ("The newest generation takes over").
+Claude's high and medium rows stay on Opus 5.5 and Sonnet 5.5 because an older Claude Code serves nothing newer, while `CLAUDE_MODELS` names Opus 5.6 and Sonnet 5.6 beside them.
 Copilot's starters are the same Claude rows as Copilot serves them - Fable 5.1 premium, Opus 5.5 high, Sonnet 5.5 medium - with no low row: the person left out Haiku 4.5.
-Copilot's Fable 5.1 is in `HELD_BACK`: Pi 1.10.0 bundles Fable 5.2 there, which lists in no level, and moving the premium starter to it is a person call.
-Copilot's Opus 5.5 and Sonnet 5.5 are in `HELD_BACK` too:
-pi.dev's overlay serves Opus 5.6 and Sonnet 5.6 there,
-which list in no level,
-and moving the high and medium starters to them is a person call.
 OpenCode Go's starters are Kimi K3 high, Grok 4.7 medium, and GPT-6 Luna and Claude Haiku 5.5 low, with nothing in premium; its other families get a row in no level, by the listing rule above.
-Codex's GPT-6.1 Sol (high) and GPT-6 Astra (premium) are in `HELD_BACK` for the same reason: Pi 1.10.0 bundles GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra for Codex, which list in no level.
-Moving any of these starters is a person call, through the served starter list or a release.
+Moving a starter to another family is a person call, through the served starter list or a release; moving it along its own family needs neither.
 Antigravity's starters (person,
 an earlier task:
 "hydrogen on simple,
@@ -338,9 +359,8 @@ OpenAI's Codex rate card prices cached input at a twentieth of fresh input and c
 `src/core/models/catalogChecks.ts` is the one contract, shared by every live probe.
 
 **It fails on:**
-- a starter id no longer served (a dead default);
+- a starter id no longer served whose family has no newer generation either (a dead default);
 - a shipped-list id no longer served;
-- a starter a generation behind its family, unless `HELD_BACK` says why;
 - a tracked id no longer served at all;
 - for `CLAUDE_MODELS`, a family whose newest generation the list does not name.
 
@@ -353,7 +373,7 @@ OpenAI's Codex rate card prices cached input at a twentieth of fresh input and c
 | `piCatalogProbe.test.ts` - the live pi.dev overlay | macOS only (the verify job and developer Macs), skipped when pi.dev does not answer; a merge batch runs it as a warning that never holds the batch, and every alpha gates on it (`docs/testing.md`, "The swept batch") |
 
 Answering a failure is a one-line data edit:
-- move the starter row to the newer generation (a person call), or add a `HELD_BACK` entry with the reason;
+- move a dead starter row to a model the provider serves (a person call when it changes family);
 - add or retire a `TRACKED_FAMILIES` entry;
 - name the new generation in `CLAUDE_MODELS`.
 

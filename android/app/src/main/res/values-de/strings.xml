@@ -9937,7 +9937,7 @@
     <string name="settingsLook">Dunkel oder hell</string>
     <string name="settingsLookAbout">Mehr Designs gibt es unter Aussehen und Ton.</string>
     <string name="settingsMenuPaused">Pausiert</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM wählt für jede Aufgabe ein Modell. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM wählt für jede Aufgabe ein Modell und wechselt von selbst zur neuesten Version. Ein Modell, das du selbst einordnest, bleibt dort. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.</string>
     <string name="settingsModelsDormantPins">Diese angehefteten Modelle waren vor dem Update inaktiv. HeyGM versucht sie erst, wenn du sie wiederherstellst. Wähle unter Projekte → Läuft auf wieder „Automatisch“, damit HeyGM den Computer auswählt.</string>
     <string name="settingsModelsHeading">Modelle</string>
     <string name="settingsModelsNone">Verbinde zuerst ein KI-Konto. Dann kannst du hier Modelle wählen.</string>
@@ -9952,6 +9952,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s angeheftet ✱</string>
     <string name="settingsModelsSummaryNew">%1$s neu</string>
     <string name="settingsModelsSummaryNotInUse">%1$s nicht in Gebrauch</string>
+    <string name="settingsModelsTookOver">%2$s hat %1$s hinzugefügt. HeyGM nutzt es jetzt anstelle von %3$s.</string>
     <string name="settingsMoreOptions">Mehr Optionen</string>
     <string name="settingsOffPanelFromProject">Aus %1$s</string>
     <string name="settingsOpenNamed">%1$s öffnen</string>

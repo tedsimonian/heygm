@@ -8766,7 +8766,7 @@
 "settingsLook" = "Ciemny lub jasny";
 "settingsLookAbout" = "Więcej motywów jest w sekcji Wygląd i dźwięk.";
 "settingsMenuPaused" = "Pauza";
-"settingsModelsAutomaticChoice" = "HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.";
+"settingsModelsAutomaticChoice" = "HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.";
 "settingsModelsDormantPins" = "Te przypięcia były wyłączone przed aktualizacją. HeyGM nie będzie ich próbować, dopóki ich nie przywrócisz. Aby HeyGM znów wybierało, gdzie działa projekt, wybierz „Automatycznie” w Projekty → Działa na.";
 "settingsModelsHeading" = "Modele";
 "settingsModelsNone" = "Najpierw połącz konto AI. Potem wybierzesz tu modele.";
@@ -8781,6 +8781,7 @@
 "settingsModelsSummaryAlwaysUse" = "przypięte: %1$@ ✱";
 "settingsModelsSummaryNew" = "nowe: %1$@";
 "settingsModelsSummaryNotInUse" = "nieużywane: %1$@";
+"settingsModelsTookOver" = "%2$@ ma nowy model %1$@. HeyGM używa go teraz zamiast %3$@.";
 "settingsMoreOptions" = "Więcej opcji";
 "settingsOffPanelFromProject" = "Z %1$@";
 "settingsOpenNamed" = "Otwórz: %1$@";

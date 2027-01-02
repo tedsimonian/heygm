@@ -8766,7 +8766,7 @@
 "settingsLook" = "Тёмный или светлый";
 "settingsLookAbout" = "Другие темы — в разделе «Вид и звук».";
 "settingsMenuPaused" = "На паузе";
-"settingsModelsAutomaticChoice" = "HeyGM выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.";
+"settingsModelsAutomaticChoice" = "HeyGM выбирает модель для каждой задачи и сам переходит на новейшую версию. Модель, которую вы разместили сами, остаётся на месте. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.";
 "settingsModelsDormantPins" = "Эти закрепления были выключены до обновления. HeyGM не будет их пробовать, пока вы их не восстановите. Чтобы HeyGM снова сам выбирал, где работает проект, выберите «Автоматически» в разделе «Проекты → Работает на».";
 "settingsModelsHeading" = "Модели";
 "settingsModelsNone" = "Сначала подключите аккаунт ИИ. Потом здесь можно будет выбрать модели.";
@@ -8781,6 +8781,7 @@
 "settingsModelsSummaryAlwaysUse" = "закреплено: %1$@ ✱";
 "settingsModelsSummaryNew" = "новых: %1$@";
 "settingsModelsSummaryNotInUse" = "не используется: %1$@";
+"settingsModelsTookOver" = "%2$@: добавлена модель %1$@. Теперь HeyGM использует её вместо %3$@.";
 "settingsMoreOptions" = "Ещё параметры";
 "settingsOffPanelFromProject" = "Из %1$@";
 "settingsOpenNamed" = "Открыть: %1$@";

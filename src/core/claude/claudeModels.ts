@@ -13,8 +13,8 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
  * (Fable 5.1 replacing Fable 5 on Claude Code 2.1.278; Opus 5.5 replacing
  * Opus 5 on 2.1.280). It also names every Claude starter, since seeding
  * runs only over the models served: Opus 5.5 and Sonnet 5.5 stay here
- * beside Opus 5.6 and Sonnet 5.6 (Claude Code 2.1.356) while HELD_BACK keeps
- * them the high and medium starters. Earlier generations the client
+ * beside Opus 5.6 and Sonnet 5.6 (Claude Code 2.1.356), for a client too old
+ * to run those. Earlier generations the client
  * re-lists are not named: they are reachable by name once the runtime read
  * has them, and never listed on their own.
  */

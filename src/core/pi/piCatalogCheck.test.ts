@@ -62,7 +62,7 @@ describe("the pinned Pi catalog (hermetic catalog check)", () => {
   });
 
   for (const providerId of PI_PROVIDERS) {
-    it(`serves every ${providerId} default and tracked row, none a generation behind`, async () => {
+    it(`serves every ${providerId} default, or a newer generation of it, and tracked row`, async () => {
       const runtime = await pinnedRuntime();
       const served = runtime.getModels(providerId).map((model) => model.id);
       expect(served.length, `the pinned catalog has no ${providerId} models`).toBeGreaterThan(0);

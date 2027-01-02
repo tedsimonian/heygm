@@ -10521,7 +10521,7 @@
     <string name="settingsLook">Ciemny lub jasny</string>
     <string name="settingsLookAbout">Więcej motywów jest w sekcji Wygląd i dźwięk.</string>
     <string name="settingsMenuPaused">Pauza</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.</string>
     <string name="settingsModelsDormantPins">Te przypięcia były wyłączone przed aktualizacją. HeyGM nie będzie ich próbować, dopóki ich nie przywrócisz. Aby HeyGM znów wybierało, gdzie działa projekt, wybierz „Automatycznie” w Projekty → Działa na.</string>
     <string name="settingsModelsHeading">Modele</string>
     <string name="settingsModelsNone">Najpierw połącz konto AI. Potem wybierzesz tu modele.</string>
@@ -10536,6 +10536,7 @@
     <string name="settingsModelsSummaryAlwaysUse">przypięte: %1$s ✱</string>
     <string name="settingsModelsSummaryNew">nowe: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">nieużywane: %1$s</string>
+    <string name="settingsModelsTookOver">%2$s ma nowy model %1$s. HeyGM używa go teraz zamiast %3$s.</string>
     <string name="settingsMoreOptions">Więcej opcji</string>
     <string name="settingsOffPanelFromProject">Z %1$s</string>
     <string name="settingsOpenNamed">Otwórz: %1$s</string>

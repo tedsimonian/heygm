@@ -8766,7 +8766,7 @@
 "settingsLook" = "ダークかライトか";
 "settingsLookAbout" = "ほかのテーマは「見た目と音」にあります。";
 "settingsMenuPaused" = "一時停止中";
-"settingsModelsAutomaticChoice" = "HeyGM はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。";
+"settingsModelsAutomaticChoice" = "HeyGM はタスクごとにモデルを選び、最新バージョンへ自動で切り替えます。自分で配置したモデルはそのまま残ります。タスクにモデルを指定するか、先に試すモデルを固定できます。";
 "settingsModelsDormantPins" = "これらの固定はアップデート前に無効でした。復元するまで HeyGM はこれらを試しません。プロジェクトの実行先を再び HeyGM に任せるには、「プロジェクト」→「実行先」で「自動」を選択します。";
 "settingsModelsHeading" = "モデル";
 "settingsModelsNone" = "先に AI アカウントを接続してください。その後ここでモデルを選べます。";
@@ -8781,6 +8781,7 @@
 "settingsModelsSummaryAlwaysUse" = "固定 ✱ %1$@件";
 "settingsModelsSummaryNew" = "%1$@個が新規";
 "settingsModelsSummaryNotInUse" = "%1$@個が未使用";
+"settingsModelsTookOver" = "%2$@ に %1$@ が追加されました。HeyGM は今後 %3$@ の代わりにこれを使います。";
 "settingsMoreOptions" = "その他のオプション";
 "settingsOffPanelFromProject" = "%1$@ から";
 "settingsOpenNamed" = "%1$@を開く";

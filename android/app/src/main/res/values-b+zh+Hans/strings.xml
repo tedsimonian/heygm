@@ -9645,7 +9645,7 @@
     <string name="settingsLook">深色或浅色</string>
     <string name="settingsLookAbout">更多主题在“外观和声音”里。</string>
     <string name="settingsMenuPaused">已暂停</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM 会为每项任务选择模型。你也可以指定模型，或固定想优先尝试的模型。</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM 会为每项任务选择模型，并自动换用最新版本。你自己安排的模型会留在原处。你也可以指定模型，或固定想优先尝试的模型。</string>
     <string name="settingsModelsDormantPins">这些固定的模型在更新前未启用。恢复之前，HeyGM 不会尝试它们。要让 HeyGM 再次选择项目在哪台电脑上运行，请在“项目” → “运行于”中选择“自动”。</string>
     <string name="settingsModelsHeading">模型</string>
     <string name="settingsModelsNone">先连接一个 AI 账号，然后就能在这里选择模型。</string>
@@ -9660,6 +9660,7 @@
     <string name="settingsModelsSummaryAlwaysUse">已固定 %1$s 个 ✱</string>
     <string name="settingsModelsSummaryNew">%1$s 个新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 个未使用</string>
+    <string name="settingsModelsTookOver">%2$s 新增了 %1$s。HeyGM 现在用它代替 %3$s。</string>
     <string name="settingsMoreOptions">更多选项</string>
     <string name="settingsOffPanelFromProject">来自 %1$s</string>
     <string name="settingsOpenNamed">打开%1$s</string>

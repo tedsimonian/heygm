@@ -9078,6 +9078,7 @@ public enum PhoneMessages {
     public static func `settingsModelsSummaryAlwaysUse`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryAlwaysUse", [`count`]) }
     public static func `settingsModelsSummaryNew`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryNew", [`count`]) }
     public static func `settingsModelsSummaryNotInUse`(`count`: String) -> String { PhoneWords.format("settingsModelsSummaryNotInUse", [`count`]) }
+    public static func `settingsModelsTookOver`(`model`: String, `provider`: String, `replaced`: String) -> String { PhoneWords.format("settingsModelsTookOver", [`model`, `provider`, `replaced`]) }
     public static func `settingsMoreOptions`() -> String { PhoneWords.format("settingsMoreOptions", []) }
     public static func `settingsOffPanelFromProject`(`project`: String) -> String { PhoneWords.format("settingsOffPanelFromProject", [`project`]) }
     public static func `settingsOpenNamed`(`name`: String) -> String { PhoneWords.format("settingsOpenNamed", [`name`]) }
@@ -21521,6 +21522,7 @@ extension PhoneWords {
         "settingsModelsSummaryAlwaysUse": ["count"],
         "settingsModelsSummaryNew": ["count"],
         "settingsModelsSummaryNotInUse": ["count"],
+        "settingsModelsTookOver": ["model", "provider", "replaced"],
         "settingsMoreOptions": [],
         "settingsOffPanelFromProject": ["project"],
         "settingsOpenNamed": ["name"],

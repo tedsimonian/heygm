@@ -56,8 +56,9 @@ Then it holds `CLAUDE_MODELS` and the starter map to the shared catalog-check co
 It fails on what would break or quietly stale a default, never on a mere catalog addition:
 
 - **a family's newest generation missing** from `CLAUDE_MODELS` - invisible capacity, the earlier task shape;
-- **a dead id**, a starter or a `CLAUDE_MODELS` row the subscription no longer serves - that route fails at spawn, in front of a task;
-- **a default a generation behind** its family, unless `HELD_BACK` says why.
+- **a dead id**, a starter or a `CLAUDE_MODELS` row the subscription no longer serves - that route fails at spawn, in front of a task.
+
+A starter behind its family's newest generation is no failure: the app moves to the newest one by itself (`docs/model-lists.md`, "The newest generation takes over").
 
 Earlier generations the client re-lists are the digest: printed, never a failure.
 The app lists only each family's newest generation, and older ones stay reachable by name once the runtime read has them.

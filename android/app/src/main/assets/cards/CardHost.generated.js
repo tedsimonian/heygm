@@ -298173,37 +298173,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsModelsAutomaticChoice() {
     switch (currentLanguage()) {
       case "ar":
-        return `يختار HeyGM نموذجًا لكل مهمة. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.`;
+        return `يختار HeyGM نموذجًا لكل مهمة وينتقل إلى أحدث إصدار من تلقاء نفسه. أما النموذج الذي تضعه بنفسك فيبقى في مكانه. حدّد نموذجًا للمهمة أو ثبّت نماذج لتجربتها أولاً.`;
       case "cs":
-        return `HeyGM vybírá model pro každý úkol. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.`;
+        return `HeyGM vybírá model pro každý úkol a sám přechází na nejnovější verzi. Model, který zařadíte sami, zůstane na svém místě. Pro úkol můžete určit konkrétní model, nebo připnout modely, které se mají zkoušet jako první.`;
       case "de":
-        return `HeyGM wählt für jede Aufgabe ein Modell. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.`;
+        return `HeyGM wählt für jede Aufgabe ein Modell und wechselt von selbst zur neuesten Version. Ein Modell, das du selbst einordnest, bleibt dort. Nenne eines für die Aufgabe oder hefte Modelle an, die zuerst versucht werden.`;
       case "es":
-        return `HeyGM elige un modelo para cada tarea. Indica uno para la tarea o fija los modelos que quieras probar primero.`;
+        return `HeyGM elige un modelo para cada tarea y pasa por sí solo a la versión más nueva. Un modelo que coloques tú se queda donde lo pusiste. Indica uno para la tarea o fija los modelos que quieras probar primero.`;
       case "fr":
-        return `HeyGM choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.`;
+        return `HeyGM choisit un modèle pour chaque tâche et passe de lui-même à la version la plus récente. Un modèle que vous placez vous-même reste où vous l’avez mis. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.`;
       case "ja":
-        return `HeyGM はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。`;
+        return `HeyGM はタスクごとにモデルを選び、最新バージョンへ自動で切り替えます。自分で配置したモデルはそのまま残ります。タスクにモデルを指定するか、先に試すモデルを固定できます。`;
       case "ko":
-        return `HeyGM가 작업마다 모델을 골라요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.`;
+        return `HeyGM가 작업마다 모델을 고르고 최신 버전으로 알아서 바꿔요. 직접 배치한 모델은 그 자리에 그대로 있어요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.`;
       case "pl":
-        return `HeyGM wybiera model dla każdego zadania. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.`;
+        return `HeyGM wybiera model dla każdego zadania i sam przechodzi na najnowszą wersję. Model, który ustawisz samodzielnie, zostaje na swoim miejscu. Wskaż model dla zadania albo przypnij modele, których ma próbować najpierw.`;
       case "pt-BR":
-        return `O HeyGM escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.`;
+        return `O HeyGM escolhe um modelo para cada tarefa e passa sozinho para a versão mais nova. Um modelo que você mesmo posiciona fica onde está. Indique um modelo ou fixe os modelos que quer tentar primeiro.`;
       case "ru":
-        return `HeyGM выбирает модель для каждой задачи. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.`;
+        return `HeyGM выбирает модель для каждой задачи и сам переходит на новейшую версию. Модель, которую вы разместили сами, остаётся на месте. Укажите модель для задачи или закрепите модели, которые нужно пробовать первыми.`;
       case "vi":
-        return `HeyGM tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.`;
+        return `HeyGM tự chọn mô hình cho từng tác vụ và tự chuyển sang phiên bản mới nhất. Mô hình do bạn tự đặt sẽ giữ nguyên vị trí. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.`;
       case "zh-Hans":
-        return `HeyGM 会为每项任务选择模型。你也可以指定模型，或固定想优先尝试的模型。`;
+        return `HeyGM 会为每项任务选择模型，并自动换用最新版本。你自己安排的模型会留在原处。你也可以指定模型，或固定想优先尝试的模型。`;
       case "zh-Hant":
-        return `HeyGM 會為每項任務選擇模型。你也可以為任務指定模型，或釘選想優先嘗試的模型。`;
+        return `HeyGM 會為每項任務選擇模型，並自動換用最新版本。你自己安排的模型會留在原處。你也可以為任務指定模型，或釘選想優先嘗試的模型。`;
       case "en-XA":
-        return `[ĤéýĜṀ çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ĤéýĜṀ çĥööšéš á ɱöðéļ ƒöŕ éáçĥ ţášķ áñð ɱöṽéš ţö ţĥé ñéŵéšţ ṽéŕšîöñ ƀý îţšéļƒ. Å ɱöðéļ ýöû þļáçé ýöûŕšéļƒ šţáýš ŵĥéŕé ýöû þûţ îţ. Ñáɱé öñé ƒöŕ á ţášķ, öŕ þîñ ɱöðéļš ţö ţŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮HeyGM chooses a model for each task. Name one for a task, or pin models to try first.‬`;
+        return `‮HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.‬`;
     }
-    return `HeyGM chooses a model for each task. Name one for a task, or pin models to try first.`;
+    return `HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.`;
   }
   function settingsModelsDormantPins() {
     switch (currentLanguage()) {
@@ -298697,6 +298697,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count}‮ not in use‬`;
     }
     return `${count} not in use`;
+  }
+  function settingsModelsTookOver(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    const replaced = input2.replaced;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أضاف ${provider} النموذج ${model}. يستخدمه HeyGM الآن بدلًا من ${replaced}.`;
+      case "cs":
+        return `${provider} přidal ${model}. HeyGM ho teď používá místo ${replaced}.`;
+      case "de":
+        return `${provider} hat ${model} hinzugefügt. HeyGM nutzt es jetzt anstelle von ${replaced}.`;
+      case "es":
+        return `${provider} añadió ${model}. HeyGM lo usa ahora en lugar de ${replaced}.`;
+      case "fr":
+        return `${provider} a ajouté ${model}. HeyGM l’utilise maintenant à la place de ${replaced}.`;
+      case "ja":
+        return `${provider} に ${model} が追加されました。HeyGM は今後 ${replaced} の代わりにこれを使います。`;
+      case "ko":
+        return `${provider}에 ${model} 모델이 추가됐어요. 이제 HeyGM이 ${replaced} 대신 이 모델을 사용해요.`;
+      case "pl":
+        return `${provider} ma nowy model ${model}. HeyGM używa go teraz zamiast ${replaced}.`;
+      case "pt-BR":
+        return `${provider} adicionou ${model}. O HeyGM agora o usa no lugar de ${replaced}.`;
+      case "ru":
+        return `${provider}: добавлена модель ${model}. Теперь HeyGM использует её вместо ${replaced}.`;
+      case "vi":
+        return `${provider} đã thêm ${model}. HeyGM giờ dùng mô hình này thay cho ${replaced}.`;
+      case "zh-Hans":
+        return `${provider} 新增了 ${model}。HeyGM 现在用它代替 ${replaced}。`;
+      case "zh-Hant":
+        return `${provider} 新增了 ${model}。HeyGM 現在用它代替 ${replaced}。`;
+      case "en-XA":
+        return `[${provider} áððéð ${model}. ĤéýĜṀ ñöŵ ûšéš îţ îñ þļáçé öƒ ${replaced}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ added ‬${model}‮. HeyGM now uses it in place of ‬${replaced}‮.‬`;
+    }
+    return `${provider} added ${model}. HeyGM now uses it in place of ${replaced}.`;
   }
   function settingsMoreOptions() {
     switch (currentLanguage()) {
@@ -434071,6 +434109,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsSummaryAlwaysUse,
     settingsModelsSummaryNew,
     settingsModelsSummaryNotInUse,
+    settingsModelsTookOver,
     settingsMoreOptions,
     settingsOffPanelFromProject,
     settingsOpenNamed,
@@ -445098,6 +445137,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsSummaryAlwaysUse": ["count"],
     "settingsModelsSummaryNew": ["count"],
     "settingsModelsSummaryNotInUse": ["count"],
+    "settingsModelsTookOver": ["model", "provider", "replaced"],
     "settingsMoreOptions": [],
     "settingsOffPanelFromProject": ["project"],
     "settingsOpenNamed": ["name"],
@@ -466772,7 +466812,14 @@ ${startersHtml()}`;
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings whose levels the person set themselves, which the newest
+     * generation never replaces (docs/model-lists.md, "The newest generation
+     * takes over"). Absent: not yet worked out from a record saved before this
+     * field (`ModelSlots.chosenIn`).
+     */
+    chosen: array(string()).optional()
   });
   record(string(), array(string()));
   const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;

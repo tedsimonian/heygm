@@ -9645,7 +9645,7 @@
     <string name="settingsLook">Tối hay sáng</string>
     <string name="settingsLookAbout">Có thêm chủ đề trong Giao diện và âm thanh.</string>
     <string name="settingsMenuPaused">Đang tạm dừng</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM tự chọn mô hình cho từng tác vụ. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM tự chọn mô hình cho từng tác vụ và tự chuyển sang phiên bản mới nhất. Mô hình do bạn tự đặt sẽ giữ nguyên vị trí. Bạn có thể chỉ định một mô hình cho tác vụ, hoặc ghim các mô hình để thử trước.</string>
     <string name="settingsModelsDormantPins">Các mục ghim này đã tắt trước khi nâng cấp. HeyGM sẽ không thử chúng trừ khi bạn khôi phục. Để HeyGM tự chọn lại nơi chạy dự án, hãy chọn Tự động trong Dự án → Chạy trên.</string>
     <string name="settingsModelsHeading">Mô hình</string>
     <string name="settingsModelsNone">Hãy kết nối tài khoản AI trước. Sau đó bạn chọn mô hình ở đây.</string>
@@ -9660,6 +9660,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s đã ghim ✱</string>
     <string name="settingsModelsSummaryNew">%1$s mới</string>
     <string name="settingsModelsSummaryNotInUse">%1$s không dùng</string>
+    <string name="settingsModelsTookOver">%2$s đã thêm %1$s. HeyGM giờ dùng mô hình này thay cho %3$s.</string>
     <string name="settingsMoreOptions">Tùy chọn khác</string>
     <string name="settingsOffPanelFromProject">Từ %1$s</string>
     <string name="settingsOpenNamed">Mở %1$s</string>
