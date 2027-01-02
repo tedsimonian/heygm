@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.7.0 (2027-01-02)
+
+### New
+
+- **Make game pictures with OpenRouter**: Connect an OpenRouter account, then turn on OpenRouter under Image generation in Settings. Your helpers can then make icons, sprites and drawings with it, see-through backgrounds too. Each picture costs a few cents from your OpenRouter balance, so it stays off until you turn it on, and a plan you already pay for is used first. HeyGM picks the service and the model for you, and moves on to the next one when one is not available.
+
 ## 0.6.0 (2027-01-02)
 
 ### New
