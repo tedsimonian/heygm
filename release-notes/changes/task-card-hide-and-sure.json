@@ -1,0 +1,18 @@
+{
+  "bump": "patch",
+  "entries": [
+    {
+      "id": "task-card-hide-and-sure",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "A task's card has a Hide button, and asks before it ends a task",
+      "body": "Hide at the bottom of a task's card puts the card away and the work goes on. Drop task and Close as done now ask \"Are you sure?\" in the middle of the window and say what stops and what is kept.",
+      "noDocsSite": "No page names the buttons at the bottom of a task's card.",
+      "noPicture": "The change is one button and one short question.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

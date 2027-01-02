@@ -14585,6 +14585,8 @@
     <string name="uiCardStackShowNew">عرض البطاقة الجديدة التالية</string>
     <string name="uiCardTaskRecord">سجل المهمة</string>
     <string name="uiCardViews">طرق العرض</string>
+    <string name="uiConfirmBack">رجوع</string>
+    <string name="uiConfirmTitle">هل أنت متأكد؟</string>
     <string name="uiConsentNotNow">ليس الآن</string>
     <string name="uiDayMonthAfter">الشهر التالي</string>
     <string name="uiDayMonthBefore">الشهر السابق</string>

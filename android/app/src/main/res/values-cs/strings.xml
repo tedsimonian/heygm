@@ -13841,6 +13841,8 @@
     <string name="uiCardStackShowNew">Zobrazit další novou kartu</string>
     <string name="uiCardTaskRecord">Záznam úkolu</string>
     <string name="uiCardViews">Zobrazení</string>
+    <string name="uiConfirmBack">Zpět</string>
+    <string name="uiConfirmTitle">Opravdu?</string>
     <string name="uiConsentNotNow">Teď ne</string>
     <string name="uiDayMonthAfter">Další měsíc</string>
     <string name="uiDayMonthBefore">Předchozí měsíc</string>

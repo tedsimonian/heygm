@@ -13841,6 +13841,8 @@
     <string name="uiCardStackShowNew">Pokaż następną nową kartę</string>
     <string name="uiCardTaskRecord">Dziennik zadania</string>
     <string name="uiCardViews">Widoki</string>
+    <string name="uiConfirmBack">Wróć</string>
+    <string name="uiConfirmTitle">Na pewno?</string>
     <string name="uiConsentNotNow">Nie teraz</string>
     <string name="uiDayMonthAfter">Następny miesiąc</string>
     <string name="uiDayMonthBefore">Poprzedni miesiąc</string>

@@ -11983,6 +11983,8 @@ object PhoneMessages {
     fun `uiCardStackShowNew`(): String = PhoneWords.format("uiCardStackShowNew", listOf())
     fun `uiCardTaskRecord`(): String = PhoneWords.format("uiCardTaskRecord", listOf())
     fun `uiCardViews`(): String = PhoneWords.format("uiCardViews", listOf())
+    fun `uiConfirmBack`(): String = PhoneWords.format("uiConfirmBack", listOf())
+    fun `uiConfirmTitle`(): String = PhoneWords.format("uiConfirmTitle", listOf())
     fun `uiConsentNotNow`(): String = PhoneWords.format("uiConsentNotNow", listOf())
     fun `uiDayMonthAfter`(): String = PhoneWords.format("uiDayMonthAfter", listOf())
     fun `uiDayMonthBefore`(): String = PhoneWords.format("uiDayMonthBefore", listOf())

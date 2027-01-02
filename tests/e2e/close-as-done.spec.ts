@@ -7,13 +7,12 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { DELIVERY_BASIS_WORDS, deliveryFactsLabel } from "../../src/shared/deliveryFacts";
 import { CLOSE_DONE_LABEL, closeDoneConfirm } from "../../src/shared/recordCloseDone";
-import { DROP_CANCEL_LABEL } from "../../src/shared/recordDrop";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { launchApp } from "./launch";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
-import { pressRow, recordBar, recordCard } from "./rails";
+import { pressRow, recordBar, recordCard, sureAct, sureBack, sureBox } from "./rails";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /** The seeded task's own pull request, open on the stand-in GitHub. */
@@ -86,20 +85,22 @@ test("Close as done on a started task's record asks once, closes it on the perso
     await pressRow(page, key);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", "meter");
     const closeDone = recordBar(page).locator("[data-record-close-done]");
-    await expect(closeDone).toHaveText(CLOSE_DONE_LABEL);
+    await expect(closeDone).toHaveAccessibleName(CLOSE_DONE_LABEL);
 
     await runFromSearch(app, page, "task.close-done");
-    const confirm = recordBar(page).locator('[data-record-confirm="close-done"]');
-    await expect(confirm).toHaveText(closeDoneConfirm());
-    const cancel = recordBar(page).getByRole("button", { name: DROP_CANCEL_LABEL });
-    await expect(cancel).toBeFocused();
-    await pressKey(cancel, "Enter");
+    const confirm = sureBox(page);
+    await expect(confirm).toHaveAccessibleName("Are you sure?");
+    await expect(confirm).toHaveAccessibleDescription(closeDoneConfirm());
+    const back = sureBack(page);
+    await expect(back).toBeFocused();
+    await pressKey(back, "Enter");
     await expect(confirm).toHaveCount(0);
     expect(await detail()).toMatchObject({ status: "active" });
 
     await runFromSearch(app, page, "task.close-done");
     await expect(confirm).toBeVisible();
-    const yes = recordBar(page).locator("[data-record-close-done-confirm]");
+    const yes = sureAct(page);
+    await expect(yes).toHaveAccessibleName(CLOSE_DONE_LABEL);
     await pressKey(yes, "Enter");
     await expect
       .poll(detail, { timeout: 20_000 })

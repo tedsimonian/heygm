@@ -11606,6 +11606,8 @@
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";
 "uiCardTaskRecord" = "سجل المهمة";
 "uiCardViews" = "طرق العرض";
+"uiConfirmBack" = "رجوع";
+"uiConfirmTitle" = "هل أنت متأكد؟";
 "uiConsentNotNow" = "ليس الآن";
 "uiDayMonthAfter" = "الشهر التالي";
 "uiDayMonthBefore" = "الشهر السابق";

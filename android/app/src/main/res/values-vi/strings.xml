@@ -12725,6 +12725,8 @@
     <string name="uiCardStackShowNew">Hiện thẻ mới tiếp theo</string>
     <string name="uiCardTaskRecord">Hồ sơ tác vụ</string>
     <string name="uiCardViews">Chế độ xem</string>
+    <string name="uiConfirmBack">Quay lại</string>
+    <string name="uiConfirmTitle">Bạn có chắc không?</string>
     <string name="uiConsentNotNow">Để sau</string>
     <string name="uiDayMonthAfter">Tháng sau</string>
     <string name="uiDayMonthBefore">Tháng trước</string>

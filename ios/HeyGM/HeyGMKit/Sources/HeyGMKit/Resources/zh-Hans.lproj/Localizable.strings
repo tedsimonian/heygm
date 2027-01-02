@@ -11606,6 +11606,8 @@
 "uiCardStackShowNew" = "显示下一张新卡片";
 "uiCardTaskRecord" = "任务记录";
 "uiCardViews" = "视图";
+"uiConfirmBack" = "返回";
+"uiConfirmTitle" = "确定吗？";
 "uiConsentNotNow" = "暂不";
 "uiDayMonthAfter" = "下个月";
 "uiDayMonthBefore" = "上个月";

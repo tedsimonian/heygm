@@ -25,6 +25,7 @@ import {
   recordBarButton,
   recordCard,
   rowSummary,
+  sureAct,
 } from "./rails";
 import { BOARD_PANEL, boardsOnStage, boardTile, hideBoard, openBoardButton } from "./taskBoard";
 import { focusOn, pressKey } from "./windowKeys";
@@ -161,7 +162,7 @@ test("a started helper idle on one blocker rests in the case, and its tile, row 
     await expectRecordBody(page);
     await recordBarButton(page, "end").click();
     await expect(recordBar(page)).toHaveAttribute("data-record-footer", "confirm");
-    await recordBarButton(page, "next").click();
+    await sureAct(page).click();
     await expect
       .poll(async () => {
         const now = await page.evaluate(() => window.heygm.tasks.board());

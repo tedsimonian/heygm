@@ -11606,6 +11606,8 @@
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
 "uiCardTaskRecord" = "Hồ sơ tác vụ";
 "uiCardViews" = "Chế độ xem";
+"uiConfirmBack" = "Quay lại";
+"uiConfirmTitle" = "Bạn có chắc không?";
 "uiConsentNotNow" = "Để sau";
 "uiDayMonthAfter" = "Tháng sau";
 "uiDayMonthBefore" = "Tháng trước";
