@@ -2,6 +2,12 @@
 
 Every version of HeyGM, newest first.
 
+## 0.6.0 (2027-01-02)
+
+### New
+
+- **A Story page that fits your game**: Switch on only the parts your game needs: chapters, quests, lore to find, lines, item words, people and places. A game with chapters shows one line from the beginning to the end. Start with a person, a place or the end, and answer one short question at a time. One button puts a scene in your game, and the page shows where players meet it. Stories you already have stay whole.
+
 ## 0.5.6 (2027-01-02)
 
 ### Fixed
