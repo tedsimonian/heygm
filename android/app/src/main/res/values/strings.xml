@@ -9945,7 +9945,7 @@
     <string name="settingsLook">Dark or light</string>
     <string name="settingsLookAbout">More themes are in Look and sound.</string>
     <string name="settingsMenuPaused">Paused</string>
-    <string name="settingsModelsAutomaticChoice">HeyGM chooses a model for each task. Name one for a task, or pin models to try first.</string>
+    <string name="settingsModelsAutomaticChoice">HeyGM chooses a model for each task and moves to the newest version by itself. A model you place yourself stays where you put it. Name one for a task, or pin models to try first.</string>
     <string name="settingsModelsDormantPins">These pins were off before the upgrade. HeyGM won’t try them unless you restore them. To let HeyGM choose where a project runs again, choose Automatic in Projects → Runs on.</string>
     <string name="settingsModelsHeading">Models</string>
     <string name="settingsModelsNone">Connect an AI account first. Then you can choose models here.</string>
@@ -9960,6 +9960,7 @@
     <string name="settingsModelsSummaryAlwaysUse">%1$s pinned ✱</string>
     <string name="settingsModelsSummaryNew">%1$s new</string>
     <string name="settingsModelsSummaryNotInUse">%1$s not in use</string>
+    <string name="settingsModelsTookOver">%2$s added %1$s. HeyGM now uses it in place of %3$s.</string>
     <string name="settingsMoreOptions">More options</string>
     <string name="settingsOffPanelFromProject">From %1$s</string>
     <string name="settingsOpenNamed">Open %1$s</string>

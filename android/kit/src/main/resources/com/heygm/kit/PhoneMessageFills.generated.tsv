@@ -9077,6 +9077,7 @@ settingsModelsStartingLevelsSummary
 settingsModelsSummaryAlwaysUse	count	
 settingsModelsSummaryNew	count	
 settingsModelsSummaryNotInUse	count	
+settingsModelsTookOver	model,provider,replaced	
 settingsMoreOptions		
 settingsOffPanelFromProject	project	
 settingsOpenNamed	name	

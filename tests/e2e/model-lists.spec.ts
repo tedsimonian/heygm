@@ -4,9 +4,9 @@ import { expect, type Page, test } from "@playwright/test";
 import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import {
   modelAddedLead,
-  modelAddedNote,
   modelGoneLead,
   modelGoneNote,
+  modelTookOver,
 } from "../../src/core/routing/modelNews";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { levelList } from "../../src/shared/levelWords";
@@ -41,14 +41,16 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * against the app's real runtime read of a Claude account's catalog - the
  * stand-in client answers the SDK's model list as the installed client
  * does: each family's newest generation, the Opus 5.5 and Sonnet 5.5
- * starters held back behind them, and eight older generations, plus what
- * each test adds.
+ * starter rows behind them, and eight older generations, plus what each
+ * test adds.
  *
  * The two rules under test are the person's: nothing waits on a read, and
  * a failed read falls back to the shipped catalog silently. And the lean
  * rule itself: a family's newest generation is a row, the rest of the
  * catalog is reachable by name only, and the news is one line per new
- * generation and one per model that left - never one per catalog id.
+ * generation and one per model that left - never one per catalog id. The
+ * newest generation takes its family's levels by itself (person,
+ * 2027-01-02), and a level the person set stays theirs.
  */
 
 const CLAUDE_ACCOUNT = "acct_claude_lean";
@@ -192,33 +194,36 @@ test("a Claude account read at runtime: the newest generations, a kept model tha
   const listing = join(userDataDir, "claude-listing.json");
   seedClaudeAccount(userDataDir);
 
-  await test.step("lists each family's newest generation, says so once, and leaves the rest by name", async () => {
+  await test.step("starts on each family's newest generation and leaves the rest by name", async () => {
     writeClaudeModelListing(listing, WITH_SONNET_5_7);
     const app = await claudeLaunch(userDataDir, { listModelsFile: listing });
     try {
       await expectClaudeConnected(app.page, CLAUDE_ACCOUNT);
-      // One line for the new generation once the read lands, and none for
-      // the older ones.
-      await expect(feedLine(app.page, modelAddedNote(CLAUDE, "claude-sonnet-5-7", []))).toBeVisible(
-        { timeout: 25_000 },
-      );
-      await expect(feedLine(app.page, holding(modelAddedLead(CLAUDE)))).toHaveCount(1);
-
       const models = await openModels(app.page);
+      // The newest generation of a family holds the family's level, and the
+      // starter row it took over from holds none.
+      const medium = models.locator('[data-slot-group="medium"]');
+      await expect(
+        medium.getByRole("button", { name: "Claude Sonnet 5.7", exact: true }),
+      ).toBeVisible({ timeout: 25_000 });
       await expect(
         models
-          .locator('[data-slot-group="off"]')
-          .getByRole("button", { name: "Claude Sonnet 5.7", exact: true }),
-      ).toBeVisible({ timeout: 25_000 });
+          .locator('[data-slot-group="high"]')
+          .getByRole("button", { name: "Claude Opus 5.6", exact: true }),
+      ).toBeVisible();
+      await expect(
+        medium.getByRole("button", { name: MEDIUM_STARTER.name, exact: true }),
+      ).toHaveCount(0);
       // Six rows for fifteen served ids: each family's newest and the two
-      // held-back starters. Sonnet 5.6, no longer Sonnet's newest, is by
-      // name only.
+      // starter rows. Sonnet 5.6, no longer Sonnet's newest, is by name only.
       expect(await claudeRows(app.page)).toEqual(
         [
           ...SHIPPED_ROWS.filter((key) => key !== rowKey("claude-sonnet-5-6")),
           rowKey("claude-sonnet-5-7"),
         ].sort(),
       );
+      // Finding an account's first list is setup, not news.
+      await expect(feedLine(app.page, holding(modelAddedLead(CLAUDE)))).toHaveCount(0);
 
       // An older generation is reachable by name from a slot's picker, and
       // choosing it keeps it listed.
@@ -432,9 +437,16 @@ test("Check for new models reads an account's list now, from its row's menu or c
       { timeout: 25_000 },
     );
     await expect(line).toContainText(
-      m.settingsSubscriptionsModelCheckNewNotInUse({ model: "Claude Sonnet 5.7" }),
+      m.settingsSubscriptionsModelCheckNewUsedAt({
+        model: "Claude Sonnet 5.7",
+        levels: levelList(["medium"]),
+      }),
     );
     expect(readCount()).toBe(before + 1);
+    // The feed says once what took over from what.
+    await expect(
+      feedLine(app.page, modelTookOver(CLAUDE, "Claude Sonnet 5.7", "Claude Sonnet 5.6").text),
+    ).toHaveCount(1);
 
     const models = await openModels(app.page);
     const low = models.locator('[data-slot-group="low"]');
@@ -544,7 +556,10 @@ test("Check for new models reads a Claude account's list while the GM runs on it
       m.settingsSubscriptionsModelCheckDoneClaude({ version: CLAUDE_CODE_VERSION }),
     );
     await expect(line).toContainText(
-      m.settingsSubscriptionsModelCheckNewNotInUse({ model: "Claude Sonnet 5.7" }),
+      m.settingsSubscriptionsModelCheckNewUsedAt({
+        model: "Claude Sonnet 5.7",
+        levels: levelList(["medium"]),
+      }),
     );
     expect(readCount()).toBe(readsBefore + 1);
     await openModels(page);

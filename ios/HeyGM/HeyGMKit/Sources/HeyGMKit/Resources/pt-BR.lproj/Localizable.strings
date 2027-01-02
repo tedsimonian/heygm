@@ -8770,7 +8770,7 @@
 "settingsLook" = "Escuro ou claro";
 "settingsLookAbout" = "Há mais temas em Aparência e som.";
 "settingsMenuPaused" = "Pausada";
-"settingsModelsAutomaticChoice" = "O HeyGM escolhe um modelo para cada tarefa. Indique um modelo ou fixe os modelos que quer tentar primeiro.";
+"settingsModelsAutomaticChoice" = "O HeyGM escolhe um modelo para cada tarefa e passa sozinho para a versão mais nova. Um modelo que você mesmo posiciona fica onde está. Indique um modelo ou fixe os modelos que quer tentar primeiro.";
 "settingsModelsDormantPins" = "Estes modelos fixados estavam inativos antes da atualização. O HeyGM só os tenta se você os restaurar. Para voltar a deixar o HeyGM escolher o computador do projeto, selecione Automático em Projetos → Roda em.";
 "settingsModelsHeading" = "Modelos";
 "settingsModelsNone" = "Conecte primeiro uma conta de IA. Depois você pode escolher modelos aqui.";
@@ -8785,6 +8785,7 @@
 "settingsModelsSummaryAlwaysUse" = "%1$@ fixados ✱";
 "settingsModelsSummaryNew" = "novos: %1$@";
 "settingsModelsSummaryNotInUse" = "sem uso: %1$@";
+"settingsModelsTookOver" = "%2$@ adicionou %1$@. O HeyGM agora o usa no lugar de %3$@.";
 "settingsMoreOptions" = "Mais opções";
 "settingsOffPanelFromProject" = "De %1$@";
 "settingsOpenNamed" = "Abrir %1$@";

@@ -4,6 +4,7 @@
  * later successful read no longer serves. `provider` is the provider's
  * name as the person reads it, `slots` the levels the model is used at.
  */
+import { type Said, type SaidLine, said, saidLine } from "@shared/i18n/said";
 import type { ComputerSignIns } from "@shared/signIns";
 import type { Computer } from "../computers/computers";
 import type { ServedModels } from "../models/servedModels";
@@ -20,6 +21,11 @@ export function modelAddedNote(provider: string, id: string, slots: readonly str
   return slots.length > 0
     ? `${modelAddedLead(provider)}${id} to ${slots.join(" and ")}.`
     : `${modelAddedLead(provider)}${id} - it stays off until you place it in a slot.`;
+}
+
+/** A newer generation that took over the levels the one before it held, as the fact its line is worded from. */
+export function modelTookOver(provider: string, model: string, replaced: string): SaidLine {
+  return saidLine(said("settingsModelsTookOver", { provider, model, replaced }));
 }
 
 export function modelGoneLead(provider: string): string {
@@ -89,8 +95,8 @@ export type ModelNewsSources = {
   slots: Pick<ModelSlots, "departures" | "reconcile" | "labelOf">;
   /** The provider's name as the person reads it. */
   providerName: (providerId: string) => string;
-  /** One note on the feed. */
-  note: (text: string) => void;
+  /** One note on the feed, with the fact it is worded from when it has one. */
+  note: (text: string, said?: Said) => void;
 };
 
 /**
@@ -98,7 +104,8 @@ export type ModelNewsSources = {
  * newcomers - once each, as an ordinary feed line, because a model arriving
  * into a subscription is fleet news the person should see without a card.
  * A first-time seed for a provider announces nothing. A later arrival is
- * placed when the map names it, otherwise off until the user slots it.
+ * placed when the map names it or it is the newest generation of a family the
+ * map starts, otherwise off until the user slots it.
  *
  * It runs on the same beats the availability snapshot moves on: app start,
  * the daily liveness sweep, every quota refresh (which is also when a 4h
@@ -127,6 +134,10 @@ export function reconcileModelNews(sources: ModelNewsSources): void {
   }
   for (const notice of slots.reconcile()) {
     const name = providerName(notice.providerId);
-    note(modelAddedNote(name, notice.id, notice.slots ?? []));
+    if (notice.replaces) {
+      const label = (id: string) => slots.labelOf({ provider: notice.providerId, id }) ?? id;
+      const line = modelTookOver(name, label(notice.id), label(notice.replaces));
+      note(line.text, line.said);
+    } else note(modelAddedNote(name, notice.id, notice.slots ?? []));
   }
 }
